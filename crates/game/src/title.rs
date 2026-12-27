@@ -24,6 +24,7 @@ impl TitleMem {
 pub fn backdrop() -> World {
     let mut w = World::new(7, "", "", Avatar::default());
     w.flags.insert("lantern_lit".into());
+    w.finish_works(&[]);
     w.min = 1165.0;
     w.p.map = MapId::Town;
     let t = static_map(MapId::Town).props.iter().find(|p| p.kind == "lantern_tower").map(|p| (p.x, p.y)).unwrap_or((104, 64));

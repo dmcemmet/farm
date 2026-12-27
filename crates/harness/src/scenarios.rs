@@ -15,6 +15,40 @@ fn swing(r: &mut Rig) { r.tap(Act::Use); for _ in 0..80 { if r.g.w.p.act.is_none
 fn quiet(r: &mut Rig) { r.run(3); r.hear_out(); r.g.later.clear(); if r.g.menu.is_some() { r.g.menu = None } r.run(3) }
 
 pub const ALL: &[(&str, fn() -> Res)] = &[
+    ("mend the tea room and meet who moves in", || {
+        use sim::works::*;
+        let mut r = Rig::world(0, 9, 10.0).at(Town, 57, 48, Dir::Up);
+        r.g.w.works.clear();
+        r.g.w.flags.retain(|f| !f.starts_with("built_"));
+        let wren = sim::data::npc_ix("wren").unwrap();
+        for e in &DATA.events { if e.id != "works_begin" && e.id != "built_tearoom" { r.g.w.seen_events.insert(e.id.clone()); } }
+        r.g.w.seen_events.remove("works_begin");
+        r.g.w.flags.insert("arrived".into());
+        r.run(10); r.hear_out(); quiet(&mut r);
+        want!(r.g.w.flag("works_begun"), "nobody explained the empty houses");
+        r.g.w.finish_works(&["tearoom", "school", "netloft", "museum", "harbour", "gablehouse", "bakery", "bandstand"]);
+        r.g.w.works.insert("tearoom".into(), Work::default());
+        want!(r.g.w.npc_hidden(wren), "Wren is here before the roof is");
+        let s = site("tearoom").unwrap();
+        for (i, (k, n)) in s.needs.iter().enumerate() { r.g.w.p.inv[14 + i] = Some(sim::Stack::new(it(k), *n)) }
+        r.g.w.p.gold = s.gold as i64 + 50;
+        r = r.at(Town, s.sign.0, s.sign.1 + 1, Dir::Up); quiet(&mut r);
+        r.tap(Act::Interact); r.run(5);
+        want!(r.g.menu == Some(Menu::Of(Ui::Works("tearoom".into()))), "the notice didn't open: {:?}", r.g.menu);
+        r.tap(Act::Interact); r.run(3);
+        want!(r.g.w.stage("tearoom") == Stage::Raising && r.g.w.p.gold == 50, "handing things over did nothing");
+        let before = r.g.w.works["tearoom"].ready;
+        r.tap(Act::Interact); r.run(3);
+        want!(r.g.w.works["tearoom"].ready < before, "lending a hand didn't help");
+        r.tap(Act::Back); r.run(3);
+        for _ in 0..s.days + 1 { if r.g.w.stage("tearoom") == Stage::Done { break } r.g.w.end_day(false); }
+        r.g.w.ev.clear();
+        r.g.w.min = 660.0;
+        r = r.at(Town, 76, 43, Dir::Up); r.run(10); r.hear_out(); quiet(&mut r);
+        want!(r.g.w.seen_events.contains("built_tearoom") , "Wren never said hello");
+        want!(!r.g.w.npc_hidden(wren) && !r.g.w.shut(Tearoom), "the tea room is still shut");
+        Ok(())
+    }),
     ("new game with a keyboard", || {
         let mut r = Rig::new(1280, 720);
         r.run(30);

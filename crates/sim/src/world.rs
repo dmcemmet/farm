@@ -364,6 +364,8 @@ pub enum Ui {
     Chest(MapId, i32, i32),
     Cook,
     Board,
+    /// A job in the village, by its id.
+    Works(String),
     Ship,
     Museum,
     Perks,
@@ -435,6 +437,7 @@ pub struct World {
     pub deepest: u32,
     pub fest_done: Option<String>,
     pub build_queue: Option<(String, u32)>,
+    #[serde(default)] pub works: BTreeMap<String, crate::works::Work>,
     pub last_summary: Summary,
     #[serde(skip)] pub ev: Vec<Ev>,
     #[serde(skip)] pub mine: Option<Box<crate::mine::Mine>>,
@@ -457,7 +460,7 @@ impl World {
         inv[7] = Some(Stack::new(it("turnip_seeds"), 15));
         inv[8] = Some(Stack::new(it("bread"), 3));
         let mut w = World {
-            version: 2, seed, rng: Rng::new(seed), min: DAY_START, day: 0, weather: Weather::Sun,
+            version: 3, seed, rng: Rng::new(seed), min: DAY_START, day: 0, weather: Weather::Sun,
             tomorrow: Weather::Sun,
             p: Player {
                 name: name.into(), farm: farm.into(), avatar, map: MapId::FarmHouse, x: 4.5 * TILE, y: 5.8 * TILE,
@@ -469,7 +472,7 @@ impl World {
             soil: BTreeMap::new(), objs: BTreeMap::new(), npcs: crate::npc::spawn_all(), animals: vec![], coop: 0,
             barn: 0, hay: 0, ship: vec![], renown: 0, rank_claimed: 1, requests: vec![], flags: BTreeSet::new(),
             stats: BTreeMap::new(), quests: vec![], quests_done: BTreeSet::new(), seen_events: BTreeSet::new(),
-            museum: BTreeSet::new(), collection: BTreeMap::new(), deepest: 0, fest_done: None, build_queue: None,
+            museum: BTreeSet::new(), collection: BTreeMap::new(), deepest: 0, fest_done: None, works: BTreeMap::new(), build_queue: None,
             last_summary: Summary::default(), ev: vec![], mine: None, fishing: None, scene: None, fest: None,
             shadows: vec![], shadow_map: None, acc_min: 0.0, freeze_time: false, warp_cool: 0.0,
         };
@@ -576,6 +579,7 @@ impl World {
         if map.is_solid(tx, ty) {
             return !(air && map.low[(ty * map.w + tx) as usize]);
         }
+        if m == MapId::Town && (self.work_sign(m, tx, ty) || map.warp_at(tx, ty).is_some_and(|w| self.shut(w.to))) { return true }
         if let Some(o) = self.obj(m, tx, ty) {
             if o.solid() && !(air && o.low()) { return true }
         }
@@ -678,7 +682,8 @@ impl World {
         for n in fresh.into_iter().skip(w.npcs.len()) {
             w.npcs.push(n);
         }
-        if w.version < 2 { w.settle_into_new_maps(); w.version = 2 }
+        // Villages that never fell down: only the two new plots are still to come.
+        if w.version < 3 { w.settle_into_new_maps(); w.finish_works(&["bakery", "bandstand"]); w.version = 3 }
         if w.p.map == MapId::Mine {
             w.p.map = MapId::FarmHouse;
             w.p.x = 4.5 * TILE;

@@ -10,13 +10,13 @@ pub const TILE: f32 = 16.0;
 #[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Serialize, Deserialize)]
 pub enum MapId {
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic,
-    Museum, Manor, Ranch, BeachHut, WitchHut, Hermitage, Void, Mine, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse,
+    Museum, Manor, Ranch, BeachHut, WitchHut, Hermitage, Void, Mine, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery,
 }
 use MapId::*;
 
-pub const STATIC_MAPS: [MapId; 27] = [
+pub const STATIC_MAPS: [MapId; 28] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum,
-    Manor, Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse,
+    Manor, Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery,
 ];
 
 impl MapId {
@@ -27,7 +27,7 @@ impl MapId {
             Store => "store", Smithy => "smithy", Carpenter => "carpenter", Clinic => "clinic", Museum => "museum",
             Manor => "manor", Ranch => "ranch", BeachHut => "beachhut", WitchHut => "witchhut",
             Hermitage => "hermitage", Void => "void", Mine => "mine", Tearoom => "tearoom", School => "school", Harbour => "harbour", NetLoft => "netloft",
-            GableHouse => "gablehouse", LampHouse => "lamphouse",
+            GableHouse => "gablehouse", LampHouse => "lamphouse", Bakery => "bakery",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -43,7 +43,7 @@ impl MapId {
             Ranch => "Marsh Ranch", BeachHut => "Boatwright's Hut", WitchHut => "Sable's Cottage",
             Hermitage => "The Hermitage", Void => "Elsewhere", Mine => "The Underglow",
             Tearoom => "The Dog-Eared Page", School => "Wickmere School", Harbour => "Crane's Chandlery", NetLoft => "The Net Loft",
-            GableHouse => "Gable House", LampHouse => "The Lamp House",
+            GableHouse => "Gable House", LampHouse => "The Lamp House", Bakery => "Fennick & Fell, Bakers",
         }
     }
     pub fn outdoor(self) -> bool {
@@ -518,6 +518,7 @@ fn town() -> Map {
     m.path(&[(16, 35), (16, 42)], 2, G::Dirt);
     m.path(&[(22, 45), (22, 57), (14, 57), (14, 55)], 2, G::Dirt);
     m.path(&[(65, 28), (69, 28)], 2, G::Dirt);
+    m.path(&[(72, 30), (76, 30)], 2, G::Cobble);
     for y in 42..=44 { for x in 33..=39 { m.set(x, y, G::Plank) } }
     m.rect(93, 35, 13, 3, G::Plank);
     m.rect(93, 47, 15, 3, G::Plank);
@@ -536,6 +537,8 @@ fn town() -> Map {
     m.building("lamphouse", 95, 57, 7, 4, 3, LampHouse);
     m.building("carpenter", 12, 30, 9, 5, 4, Carpenter);
     m.building("ranch", 10, 50, 9, 5, 4, Ranch);
+    m.building("bakery", 73, 26, 8, 4, 3, Bakery);
+    m.prop("bandstand", 51, 67, 5, 3, true);
     m.prop("lantern_tower", 104, 64, 5, 3, true);
     m.prop("fountain", 57, 49, 3, 2, true);
     m.prop("board", 65, 40, 2, 1, true);
@@ -556,14 +559,14 @@ fn town() -> Map {
     for (k, x, y, w) in [("crates", 88, 46, 2), ("barrels", 91, 54, 1), ("lobsterpots", 89, 54, 2), ("nets", 88, 32, 2), ("anchor", 92, 30, 1), ("barrels", 92, 38, 1), ("lobsterpots", 97, 37, 2), ("crates", 103, 49, 2)] { m.prop(k, x, y, w, 1, true); }
     for (x, y) in [(118, 67), (116, 75), (110, 78), (101, 78), (118, 60), (112, 56), (108, 10), (112, 20), (109, 27)] { if m.at(x, y) == G::Water { m.prop("searock", x, y, 1, 1, true); } }
 
-    for (x, y) in [(12, 41), (26, 41), (41, 41), (51, 41), (72, 41), (81, 41), (52, 50), (64, 52), (60, 56), (56, 67), (60, 74), (72, 30), (68, 10), (72, 5), (45, 20), (57, 20), (72, 20), (85, 20), (88, 27), (92, 43), (54, 62), (70, 62), (84, 62), (92, 62), (100, 68), (112, 74), (20, 47)] { m.prop("lamppost", x, y, 1, 1, true); }
+    for (x, y) in [(12, 41), (26, 41), (41, 41), (51, 41), (72, 41), (81, 41), (52, 50), (64, 52), (60, 56), (56, 73), (60, 74), (72, 32), (68, 10), (72, 5), (45, 20), (57, 20), (72, 20), (85, 20), (88, 27), (92, 43), (54, 62), (70, 62), (84, 62), (92, 62), (100, 68), (112, 74), (20, 47)] { m.prop("lamppost", x, y, 1, 1, true); }
     for (x, y) in [(43, 18), (46, 18), (52, 18), (54, 18), (60, 18), (75, 18), (82, 18), (42, 39), (49, 39), (54, 38), (61, 38), (73, 39), (79, 39), (83, 39), (62, 60), (67, 60)] { m.prop("flowerbed", x, y, 2, 1, false); }
     for x in 44..52 { for y in 26..30 { if (x + y) % 2 == 0 && x != 48 { m.prop("flowers", x, y, 1, 1, false); } } }
     // ranch pasture
     for x in 6..=24 { m.prop("rail", x, 61, 1, 1, !(13..=15).contains(&x)); m.prop("rail", x, 73, 1, 1, true); }
     for y in 62..73 { m.prop("railv", 6, y, 1, 1, true); m.prop("railv", 24, y, 1, 1, true); }
     for (i, (x, y)) in [(10, 65), (19, 67), (13, 70), (21, 64)].iter().enumerate() { m.prop("pasture_animal", *x, *y, 1, 1, false).var = i as u32; }
-    for (x, y) in [(5, 8), (9, 14), (24, 10), (27, 24), (8, 26), (28, 34), (6, 36), (28, 50), (30, 70), (46, 72), (52, 75), (50, 69), (64, 75), (72, 72), (78, 76), (86, 70), (84, 9), (97, 12), (96, 25), (42, 8), (60, 8), (78, 6), (16, 20)] { m.prop("oaktree", x, y, 1, 1, true); }
+    for (x, y) in [(5, 8), (9, 14), (24, 10), (27, 24), (8, 26), (28, 34), (6, 36), (28, 50), (30, 70), (46, 72), (48, 75), (64, 75), (72, 72), (78, 76), (86, 70), (84, 9), (97, 12), (96, 25), (42, 8), (60, 8), (78, 6), (16, 20)] { m.prop("oaktree", x, y, 1, 1, true); }
     m.exit(0..=0, 42..=44, Farm, 78, 26);
     m.exit(57..=59, 79..=79, Beach, 30, 1);
     m.exit(69..=71, 0..=0, Mountain, 30, 46);
@@ -571,6 +574,8 @@ fn town() -> Map {
     for (n, x, y) in [("square", 58, 46), ("lantern", 106, 70), ("headland", 111, 72), ("bridge", 36, 43), ("riverbank", 41, 47), ("bench1", 51, 47), ("bench2", 65, 47), ("board", 66, 42), ("fountain", 55, 50), ("garden", 48, 28),
         ("memorial", 65, 28), ("playground", 45, 52), ("pasture", 14, 65), ("quay", 90, 45), ("jetty", 104, 48), ("mooring", 98, 36), ("lane", 84, 22), ("green", 54, 72), ("shore", 98, 20)] { m.spot(n, x, y) }
     for (i, x) in [68, 72, 76, 80].iter().enumerate() { m.spot(&format!("market{}", i + 1), *x, 49) }
+    // where a notice goes up for each job in the village, and where the builders stand
+    for s in &crate::works::SITES { let (x, y) = s.sign; m.spot(&format!("work_{}_a", s.id), x - 1, y + 1); m.spot(&format!("work_{}_b", s.id), x + 1, y + 1); }
     ring(&mut m, 58, 45, 8.0, 3.4);
     m.mark_wild(3, 3, 112, 74);
     // keep the town, the ranch and the headland tidy
@@ -579,17 +584,17 @@ fn town() -> Map {
     } }
     for (k, x, y, w, s) in [
         ("planter", 51, 38, 1, true), ("planter", 64, 38, 1, true), ("barrels", 52, 38, 1, true), ("planter", 41, 39, 1, true), ("cart", 60, 26, 2, true), ("planter", 81, 39, 1, true),
-        ("hedge", 73, 18, 1, true), ("hedge", 84, 18, 1, true), ("birdbath", 82, 26, 1, true), ("woodpile", 21, 34, 2, true), ("woodpile", 10, 35, 2, true), ("log", 21, 37, 2, true),
+        ("hedge", 73, 18, 1, true), ("hedge", 84, 18, 1, true), ("birdbath", 86, 25, 1, true), ("woodpile", 21, 34, 2, true), ("woodpile", 10, 35, 2, true), ("log", 21, 37, 2, true),
         ("haybale", 20, 53, 1, true), ("haybale", 21, 55, 1, true), ("haybale", 8, 55, 1, true), ("cart", 25, 55, 2, true), ("barrels", 83, 59, 1, true), ("crates", 82, 60, 2, true),
         ("laundry", 52, 58, 3, true), ("nets", 42, 60, 2, true), ("picket", 41, 53, 1, true), ("picket", 42, 53, 1, true), ("picket", 43, 53, 1, true), ("picket", 47, 53, 1, true), ("picket", 48, 53, 1, true),
-        ("vegbed", 64, 68, 3, false), ("vegbed", 64, 70, 3, false), ("vegbed", 68, 68, 3, false), ("vegbed", 68, 70, 3, false), ("scarecrow_prop", 72, 69, 1, true), ("vegbed", 12, 46, 3, false), ("vegbed", 78, 27, 3, false), ("vegbed", 78, 29, 3, false),
+        ("vegbed", 64, 68, 3, false), ("vegbed", 64, 70, 3, false), ("vegbed", 68, 68, 3, false), ("vegbed", 68, 70, 3, false), ("scarecrow_prop", 72, 69, 1, true), ("vegbed", 12, 46, 3, false), ("vegbed", 83, 27, 3, false), ("vegbed", 83, 29, 3, false),
         ("planter", 61, 59, 1, true), ("planter", 69, 59, 1, true), ("hydrangea", 60, 58, 1, true), ("hydrangea", 70, 57, 1, true), ("hydrangea", 41, 16, 1, true), ("hydrangea", 57, 16, 1, true), ("hydrangea", 85, 16, 1, true), ("hydrangea", 95, 17, 1, true),
         ("birdbath", 62, 26, 1, true), ("telescope", 101, 73, 1, true), ("campfire", 100, 24, 1, true), ("driftwood", 101, 27, 2, true), ("rowboat", 102, 16, 2, true), ("umbrella", 103, 9, 1, true),
     ] { m.dress(k, x, y, w, 1, s); }
     for x in 43..=56 { if !(47..=52).contains(&x) { m.dress("hedge", x, 20, 1, 1, true); } }
     m.landscape(411, 9, &[("oaktree", 1, true, 10), ("birchtree", 1, true, 6), ("mapletree", 1, true, 5), ("bush", 1, true, 6), ("hydrangea", 1, true, 4), ("rocks", 1, true, 3), ("log", 2, true, 1), ("wildflowers", 1, false, 16), ("tallgrass", 1, false, 16), ("fern", 1, false, 5)]);
     // no saplings pushing up beside the square, the quay or the tower
-    let stray = |p: &Prop| p.kind.ends_with("tree") && p.kind != "bigtree" && ((52..=66).contains(&p.x) && (38..=57).contains(&p.y) || (100..=116).contains(&p.x) && (60..=77).contains(&p.y) || (7..=23).contains(&p.x) && (60..=74).contains(&p.y));
+    let stray = |p: &Prop| p.kind.ends_with("tree") && p.kind != "bigtree" && ((52..=66).contains(&p.x) && (38..=57).contains(&p.y) || (100..=116).contains(&p.x) && (60..=77).contains(&p.y) || (7..=23).contains(&p.x) && (60..=74).contains(&p.y) || (47..=57).contains(&p.x) && (62..=74).contains(&p.y));
     for p in m.props.iter().filter(|p| stray(p)) { m.solid[(p.y * m.w + p.x) as usize] = false }
     m.props.retain(|p| !stray(p));
     m.clear_spots();

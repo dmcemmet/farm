@@ -39,6 +39,7 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
             Ui::Chest(m, x, y) => chest(cx, w, (*m, *x, *y)),
             Ui::Cook => recipes(cx, w, true, mem, None),
             Ui::Board => board(cx, w),
+            Ui::Works(s) => works(cx, w, s),
             Ui::Ship => ship(cx, w),
             Ui::Museum => museum(cx, w),
             Ui::Perks => perks(cx, w, mem),
@@ -383,12 +384,18 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         cx.text(x, y, t, c);
     };
     for p in &m.props {
-        let Some((label, name)) = chart::place(&p.kind) else { continue };
+        let Some((mut label, name)) = chart::place(&p.kind) else { continue };
+        let mut name = name.to_string();
+        if let Some(s) = sim::works::SITES.iter().find(|s| id == MapId::Town && s.prop == p.kind && w.stage(s.id) != sim::works::Stage::Done) {
+            let asked = w.works.contains_key(s.id);
+            if s.shut.is_some() || s.fresh { label = ""; name = if s.fresh { "An empty plot" } else { "An empty house" }.into() }
+            if asked { label = "Hands wanted"; name = format!("{}: {}", s.title, if w.stage(s.id) == sim::works::Stage::Raising { "being built" } else { "materials needed" }) }
+        }
         let (mx, foot) = (ox + q(p.x as f32 + p.w as f32 / 2.0), oy + q((p.y + p.h) as f32));
         let (hw, up) = (q(p.w as f32).max(12) / 2 + 1, if p.kind == "lantern_tower" { 26 } else { q(p.h as f32).max(12) + 3 });
         let resp = cx.area(key("mp", &[p.x as u32, p.y as u32]), r(mx - hw, foot - up, hw * 2, up + 2));
         if !label.is_empty() { note(cx, mx, foot + 2, label, if resp.hot { 0xff9c3c30 } else { 0xff4a3428 }) }
-        if resp.hot { cx.frame(r(mx - hw - 1, foot - up - 1, hw * 2 + 2, up + 4), 0xff9c3c30); cx.tip = Some((name.into(), String::new())) }
+        if resp.hot { cx.frame(r(mx - hw - 1, foot - up - 1, hw * 2 + 2, up + 4), 0xff9c3c30); cx.tip = Some((name, String::new())) }
     }
     // where the roads go
     let mut seen = vec![];
@@ -624,10 +631,66 @@ fn board(cx: &mut Cx, w: &mut World) -> Out {
         let ok = w.p.count(q.item) >= q.n;
         if cx.button_on(&format!("rq{i}"), r(c.x2() - 58, y + 45, 55, 14), if ok { "Deliver" } else { "Need more" }, ok, ok) { w.fill_request(i); break }
     }
+    if let Some(s) = w.current_work() { cx.text(b.x + 70, b.y2() - 9, &if w.stage(s.id) == sim::works::Stage::Raising { format!("Now building: {}", s.title) } else { format!("Hands wanted: {}", s.title) }, BLUE); }
     cx.prompts(b.x + 4, b.y2() - 9, &[(Act::Back, "Leave")]);
     if close_x(cx, a) { return Out::Close }
     Out::Stay
 }
+
+/// The notice at a job in the village: what it will be, what it still needs, and who is waiting to come.
+fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
+    use sim::works::*;
+    let Some(s) = site(id) else { return Out::Close };
+    let st = w.stage(id);
+    if st == Stage::Done { return Out::Close }
+    let a = mid(cx, 392, 208);
+    cx.window(a, s.title);
+    let b = a.inset(10);
+    // how it will look
+    let pw = r(b.x + 2, b.y + 6, 166, b.h - 10);
+    cx.well(pw);
+    let season = w.season();
+    let im = cx.sprite("plan", &[key(s.id, &[]) as u32, season as u32], || match s.prop {
+        "bandstand" => art::ruin::bandstand(2, season, false),
+        k => art::build::building(k, 0, season, false).map(|b| b.0).unwrap_or_else(|| art::props::prop(k, 0, season, 0, false, "")),
+    });
+    cx.put(im, pw.x + (pw.w - im.w as i32) / 2, pw.y + (134 - im.h as i32) / 2 + 4);
+    if s.folk.is_empty() { cx.text_mid(pw.x + pw.w / 2, pw.y2() - 27, "For everyone", SOFT) } else {
+        cx.text_mid(pw.x + pw.w / 2, pw.y2() - 45, "Waiting to move in", SOFT);
+        let folk: Vec<&str> = if s.id == "bakery" { vec!["toby", "nell"] } else { s.folk.to_vec() };
+        let n = folk.len() as i32;
+        for (i, f) in folk.iter().enumerate() { face(cx, npc_ix(f).unwrap(), pw.x + pw.w / 2 - n * 15 + i as i32 * 30 + 3, pw.y2() - 31) }
+    }
+    let (x, wd) = (pw.x2() + 10, b.x2() - pw.x2() - 14);
+    let mut y = cx.para(x, b.y + 8, wd, s.plea, SOFT) + 5;
+    if st == Stage::Raising {
+        let k = &w.works[id];
+        let left = k.ready.unwrap_or(w.day).saturating_sub(w.day);
+        cx.text(x, y, "Building is under way.", GREEN);
+        cx.text(x, y + 13, &if left <= 1 { "Finished by tomorrow morning.".to_string() } else { format!("Finished in {left} days.") }, INK);
+        cx.bar(r(x, y + 28, wd - 4, 8), 1.0 - (left as f32 - 0.5).max(0.0) / (s.days as f32 + 1.0), 0xc89048);
+        let today = k.helped == Some(w.day);
+        let ok = !today && left > 1 && w.p.stamina >= 25.0;
+        if cx.button_on("lend", r(x, y + 46, 120, 18), "Lend a hand", ok, ok) { w.help_with_work(id); }
+        cx.para(x, y + 70, wd, if today { "You've done your share for today." } else if left <= 1 { "They're only sweeping up now." } else if w.p.stamina < 25.0 { "You're too tired to swing a hammer." } else { "An hour and 25 stamina, once a day. They'll finish a day sooner." }, SOFT);
+    } else {
+        let mut any = false;
+        for (i, (item, n)) in World::work_needs(s).into_iter().enumerate() {
+            let got = w.work_given(s, i);
+            let have = match item { Some(k) => w.p.count(k), None => w.p.gold.max(0) as u32 };
+            any |= got < n && have > 0;
+            match item { Some(k) => { cx.icon(k, x, y - 3); cx.text(x + 20, y + 1, &k.def().name, INK); } None => { cx.coin(x + 5, y + 2); cx.text(x + 20, y + 1, "Gold", INK); } }
+            cx.text_r(x + wd - 58, y + 1, &if got >= n { "Done".to_string() } else { format!("{}/{}", commas(got), commas(n)) }, if got >= n { GREEN } else { INK });
+            if got < n { cx.text_r(x + wd - 4, y + 1, &if have > 99_999 { "plenty".into() } else { format!("have {}", have) }, if have > 0 { SOFT } else { FAINT }) }
+            y += 17;
+        }
+        if cx.button_on("putin", r(x, b.y2() - 30, 130, 18), "Hand over what I have", any, any) { w.give_to_work(id); }
+    }
+    cx.prompts(x, b.y2() - 8, &[(Act::Back, "Leave")]);
+    if close_x(cx, a) { return Out::Close }
+    Out::Stay
+}
+fn commas(n: u32) -> String { crate::ui::commas(n as i64) }
 
 fn museum(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 320, 180);

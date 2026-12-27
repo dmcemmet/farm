@@ -457,3 +457,91 @@ fn old_saves_move_into_the_bigger_town() {
     }
     assert_eq!(kept, 1);
 }
+
+#[test]
+fn the_village_mends_itself_one_job_at_a_time() {
+    use sim::works::*;
+    let mut w = world();
+    for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+    w.flags.insert("works_begun".into());
+    w.day = 5;
+    let folk: Vec<usize> = SITES.iter().flat_map(|s| s.folk).map(|f| sim::data::npc_ix(f).unwrap()).collect();
+    assert!(folk.len() >= 7 && folk.iter().all(|i| w.npc_hidden(*i)));
+    let door = |m: MapId| static_map(MapId::Town).warps.iter().find(|k| k.to == m).map(|k| (k.x, k.y)).unwrap();
+    for s in &SITES {
+        // held back until the village has grown enough
+        w.renown = RANKS[s.rank as usize - 1].1;
+        for _ in 0..=REST { w.end_day(false) }
+        assert_eq!(w.current_work().map(|k| k.id), Some(s.id));
+        assert!(w.quests.contains(&format!("work_{}", s.id)));
+        assert!(w.work_sign(MapId::Town, s.sign.0, s.sign.1) && w.tile_blocked(MapId::Town, s.sign.0, s.sign.1, false));
+        if let Some(m) = s.shut { let d = door(m); assert!(w.shut(m) && w.tile_blocked(MapId::Town, d.0, d.1, false), "{} was open", s.id) }
+        w.p.gold = 0;
+        w.p.inv.iter_mut().for_each(|s| *s = None);
+        assert!(!w.give_to_work(s.id), "took something from an empty bag");
+        // half now, half later
+        for (k, n) in s.needs { w.p.inv[20] = Some(Stack::new(it(k), n / 2)); w.give_to_work(s.id); }
+        assert_eq!(w.stage(s.id), Stage::Broken);
+        w.p.gold = 50_000;
+        for (k, n) in s.needs { w.p.inv[20] = Some(Stack::new(it(k), n + 7)); w.give_to_work(s.id); assert_eq!(w.p.count(it(k)), 7 + n / 2, "{k} was not given back"); w.p.inv[20] = None }
+        assert_eq!(w.p.gold, 50_000 - s.gold as i64);
+        assert_eq!(w.stage(s.id), Stage::Raising);
+        let left = |w: &World| w.works[s.id].ready.unwrap() - w.day;
+        let a = left(&w);
+        w.p.stamina = 100.0;
+        if a > 1 { assert!(w.help_with_work(s.id) && left(&w) == a - 1 && !w.help_with_work(s.id)); }
+        let mut nights = 0;
+        while w.stage(s.id) != Stage::Done { w.end_day(false); nights += 1; assert!(nights <= s.days + 1) }
+        if let Some(m) = s.shut { let d = door(m); assert!(!w.shut(m) && !w.tile_blocked(MapId::Town, d.0, d.1, false)) }
+        assert!(w.quests_done.contains(&format!("work_{}", s.id)), "{} never thanked anyone", s.id);
+        for f in s.folk { let i = sim::data::npc_ix(f).unwrap(); assert!(!w.npc_hidden(i) && w.npcs[i].map != MapId::Void, "{f} never came") }
+        let w2 = World::load(&w.save().unwrap()).unwrap();
+        assert_eq!(w2.stage(s.id), Stage::Done);
+    }
+    assert!(w.current_work().is_none());
+}
+
+#[test]
+fn nobody_visits_a_ruin() {
+    let mut w = world();
+    for day in 0..28 {
+        w.day = day;
+        for h in 6..25 {
+            w.min = h as f32 * 60.0;
+            w.schedule_npcs();
+            for (i, n) in w.npcs.iter().enumerate() {
+                if w.npc_hidden(i) { continue }
+                let m = MapId::from_key(n.goal.split('.').next().unwrap()).unwrap();
+                assert!(!w.shut(m), "{} is off to {} on day {day}", DATA.npcs[i].id, n.goal);
+            }
+        }
+    }
+}
+
+#[test]
+fn builders_turn_up_for_work() {
+    let mut w = world();
+    for s in &sim::works::SITES {
+        w.finish_works(&[s.id]);
+        w.works.insert(s.id.into(), sim::works::Work { given: vec![], ready: Some(99), helped: None, done: false });
+        w.day = 7;
+        w.weather = Weather::Sun;
+        w.min = 600.0;
+        w.schedule_npcs();
+        for n in ["rowan", "jory"] {
+            let n = &w.npcs[sim::data::npc_ix(n).unwrap()];
+            assert!(n.goal.starts_with("town.work_") && n.path.len() > 3, "{}: {} by {} steps", s.id, n.goal, n.path.len());
+        }
+        w.flags.remove(&format!("built_{}", s.id));
+        w.place_npcs_for_day();
+    }
+}
+
+#[test]
+fn villages_from_older_saves_stay_standing() {
+    let mut w = world();
+    w.version = 2;
+    let w = World::load(&w.save().unwrap()).unwrap();
+    assert!(!w.shut(MapId::Tearoom) && !w.npc_hidden(sim::data::npc_ix("wren").unwrap()));
+    assert!(w.shut(MapId::Bakery));
+}

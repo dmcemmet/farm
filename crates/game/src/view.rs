@@ -134,6 +134,7 @@ impl View {
         if self.leaf_t <= 0.0 && w.p.map.outdoor() {
             self.leaf_t = 0.55;
             for p in &m.props {
+                if w.prop_stage(w.p.map, &p.kind) != sim::works::Stage::Done { continue }
                 if let Some((cx, cy)) = art::build::chimney_at(&p.kind) {
                     let iw = p.w * 16 + 16;
                     let hh = match art_h(&p.kind) { Some(h) => h, None => continue };
@@ -321,6 +322,7 @@ impl View {
 
     fn props(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, dusk: bool, t: f32) {
         let id = w.p.map;
+        if id == MapId::Town { if let Some(s) = w.current_work() { let (x, y) = s.sign; let sp = c.get("notice", &[], art::ruin::notice); c.shadow(x * 16 + 8, y * 16 + 13, 14); c.push(y * 16 + 12, quad(sp, x * 16 - 3, y * 16 - 17)) } }
         let m = w.map(id);
         let fr = (t * 5.0) as u32 % 4;
         let slow = (t * 1.6) as u32 % 8;
@@ -352,6 +354,18 @@ impl View {
                 "flame_shrine" => ["flame_root", "flame_tide", "flame_ember", "flame_frost"].iter().enumerate().map(|(i, f)| (w.flag(f) as u32) << i).sum(),
                 "case" => if (w.museum.len() as u32) > p.var % 24 { 1 + p.var % 5 } else { 0 }, "trough" => (w.hay > 0) as u32, "flowerbed" => p.w as u32 * 1000 + p.var % 7, "cavelight" => m.biome, "bench" => 1, _ => p.var % 12 };
             let kh = key(k, &[]) as u32;
+            // what the village has not mended yet
+            let stage = w.prop_stage(id, k) as u8;
+            if k == "bandstand" { let on = lit && stage == 2; let sp = c.get("band", &[stage as u32, season as u32, on as u32], || art::ruin::bandstand(stage, season, on)); c.stand(sp, p.x, p.y, p.w, p.h, if stage == 0 { -26000 } else { z }, 0xffff_ffff); if on { let (x, y) = (p.x * 16 + 40, (p.y + p.h) * 16); for dx in [-17, 19] { c.light(x + dx, y - 51, 58, 0xffc870, 200) } } continue }
+            if stage < 2 && k == "fountain" { let sp = c.get("dry", &[stage as u32], || art::ruin::dry(stage)); c.stand(sp, p.x, p.y, p.w, p.h, z, 0xffff_ffff); continue }
+            if stage < 2 && art_h(k).is_some() {
+                let fresh = sim::works::SITES.iter().any(|s| s.prop == k && s.fresh);
+                let shut = sim::works::SITES.iter().any(|s| s.prop == k && s.shut.is_some());
+                let sp = c.get("ruin", &[kh, stage as u32, season as u32], || if stage == 1 { art::ruin::raising(k, season).unwrap() } else if fresh { art::ruin::plot(p.w, p.h, season) } else { art::ruin::ruined(k, season, 1 + shut as u8).unwrap() });
+                c.stand(sp, p.x, p.y, p.w, p.h, if stage == 0 && fresh { -26000 } else { z }, 0xffff_ffff);
+                continue;
+            }
+            let lit = lit && stage == 2;
             if let Some(h) = art_h(k) {
                 let on = lit && k != "coop" && k != "barn";
                 let sp = c.get("bld", &[kh, var, season as u32, on as u32], || art::build::building(k, var, season, on).unwrap().0);
@@ -738,7 +752,7 @@ impl View {
 
 /// Pixel height of building art.
 pub fn art_h(k: &str) -> Option<i32> {
-    Some(match k { "farmhouse" => 114, "inn" => 136, "store" => 110, "museum" => 120, "clinic" => 98, "smithy" => 106, "carpenter" => 110, "ranch" => 108, "manor" => 132, "beachhut" => 98, "witchhut" => 114, "tearoom" => 112, "school" => 118, "harbour" => 116, "netloft" => 98, "gablehouse" => 100, "lamphouse" => 94, "hermitage" => 88, "coop" => 94, "barn" => 118, _ => return None })
+    Some(match k { "farmhouse" => 114, "inn" => 136, "store" => 110, "museum" => 120, "clinic" => 98, "smithy" => 106, "carpenter" => 110, "ranch" => 108, "manor" => 132, "beachhut" => 98, "witchhut" => 114, "tearoom" => 112, "school" => 118, "harbour" => 116, "netloft" => 98, "gablehouse" => 100, "bakery" => 100, "lamphouse" => 94, "hermitage" => 88, "coop" => 94, "barn" => 118, _ => return None })
 }
 thread_local! { static BLIGHTS: std::cell::RefCell<HashMap<u64, Vec<(i32, i32)>>> = Default::default(); }
 impl Dc<'_> {

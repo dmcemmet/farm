@@ -8,7 +8,7 @@ Contents: [Villagers](#villagers) · [Festivals](#festivals) · [Quests](#quests
 
 ## Villagers
 
-35 people. ♥ marks those who can be courted.
+36 people. ♥ marks those who can be courted.
 
 | Name | What they do | Birthday | Loves | Can't stand |
 |---|---|---|---|---|
@@ -47,6 +47,7 @@ Contents: [Villagers](#villagers) · [Festivals](#festivals) · [Quests](#quests
 | Ambrose Lind | Retired clockmaker | Fall 25 | Gold Bar, Miner's Lamp, Cheese Board, Rusted Key | Slime Goo |
 | Sunniva Lind | Painter | Winter 16 | Sunflower, Sea Glass, Aquamarine, Peach | Bone Shard |
 | Tamsin Reed | Keeper of the empty tower | Winter 26 | Oil, Miner's Lamp, Sunflower, Mushroom Risotto | Bat Wing |
+| Nell Fell | Miller | Summer 6 | Wheat, Corn, Pumpkin Soup, Sunflower | Slime Goo |
 
 ## Festivals
 
@@ -82,6 +83,16 @@ Contents: [Villagers](#villagers) · [Festivals](#festivals) · [Quests](#quests
 | The Frost Flame | Story | The shrine asks for stillness: a snowdrop, a frost kale, a diamond and a cloth. |
 | The Hundredth Floor | Story | Carry the four flames to the bottom of the Underglow. She is still holding the door. |
 | Rekindling | Story | Go into Wickmere after six in the evening. Everyone is heading for the lighthouse. |
+| Lamps in the Lanes | Village | New posts and wicks for the street lamps. The notice is west of the inn. |
+| The Dry Fountain | Village | Stone and clay to mend the basin in the square. |
+| The Dog-Eared Page | Village | Mend the roof of the old bookshop east of the square, and Wren Halloway will open it. |
+| The Schoolhouse | Village | New slates and a stove for the school on the north street. There's a teacher waiting to come. |
+| The Net Loft | Village | A floor and a roof for the loft on the south street, so the Rudds can come home. |
+| The Museum Roof | Village | Juniper is running out of buckets. The notice is by the museum steps. |
+| The Chandlery | Village | Put the harbour's shop to rights, and more ships will call. |
+| Gable House | Village | Open up the shuttered house at the end of the north street for the Linds. |
+| A Bakery of Their Own | Village | Help raise the first new house in thirty years, on the plot north of the tea room. |
+| The Bandstand | Village | A roof for the music, on the green by the south street. |
 
 ## Crops
 

@@ -62,9 +62,9 @@ On an early night a lantern-moth called Vesper wakes in the Whisperwood. The lan
 
 It unfolds over five acts and a finale at whatever pace you farm. The years carry on after it.
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-five villagers" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all thirty-six villagers" width="100%">
 
-**Thirty-five people** live here. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+**Thirty-six people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
 
 ## The farm
 
@@ -92,7 +92,7 @@ A farm a few good years in, through the seasons:
 
 ![The Long Lantern lit again, out on the headland](docs/img/town_lantern.png)
 
-Wickmere is a harbour town. Straight streets run from the river to the quay, with the square and its fountain in the middle. There are fourteen buildings to walk into, among them a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
+Wickmere is a harbour town. Straight streets run from the river to the quay, with the square and its fountain in the middle. There are fifteen buildings to walk into, among them a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
 
 | The square | The quay |
 |---|---|
@@ -107,6 +107,20 @@ Wickmere is a harbour town. Straight streets run from the river to the quay, wit
 | ![The river at dusk](docs/img/town_river_dusk.png) | ![The Lantern Rest](docs/img/inn.png) |
 
 Fill requests from the board and ship goods to earn renown. Renown raises the **town's rank**, and each of the ten ranks opens something: the mine gate, better stock, finer upgrades.
+
+### Mending it
+
+The winter the lantern went out, storms took the roofs and half the village left up the coast. You arrive to dark street lamps, a dry fountain and boarded windows. As the village grows, notices go up one at a time at ten places. Bring timber, stone and gold in whatever amounts you have, then lend a hand on the scaffolding to finish sooner.
+
+Mended houses bring people home: a bookseller, a schoolteacher, a fishing family, a clockmaker and a painter. Later come two things the village never had, a bakery and a bandstand. Everyone who moves in has a routine, opinions and a birthday.
+
+| Before | During | After |
+|---|---|---|
+| ![A boarded-up house with holes in its roof](docs/img/ruin_tearoom.png) | ![The timber frame of a new bakery](docs/img/raise_bakery.png) | ![The bakery, open](docs/img/town_bakery.png) |
+
+| The notice | The bandstand |
+|---|---|
+| ![What the net loft still needs, and who is waiting to move in](docs/img/ui_works.png) | ![The bandstand in autumn](docs/img/town_bandstand.png) |
 
 The museum wants one of everything you dig up. The smith improves tools, the carpenter improves buildings, the shop's stock follows the seasons, and a travelling merchant comes on Saturdays.
 
@@ -198,7 +212,7 @@ cargo run --release -p harness -- all           # that, plus goldens, GPU parity
 cargo run --release -p harness -- shots farm    # look at any scene without playing to it
 ```
 
-The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 99 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
+The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 114 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
 
 | Crate | |
 |---|---|

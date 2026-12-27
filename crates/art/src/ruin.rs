@@ -1,0 +1,192 @@
+//! The same buildings before and during their mending: holed roofs, boarded windows, scaffolding, bare plots.
+use crate::build::building;
+use crate::canvas::*;
+
+const PLANK: [u32; 3] = [0xa88460, 0x987450, 0xb8946c];
+const NEW: u32 = 0xd8b078;
+
+/// Doorway offset in tiles for houses that can be boarded up, and the height of their front wall.
+fn front(kind: &str) -> (i32, i32) { match kind { "tearoom" => (3, 48), "school" => (4, 48), "museum" => (4, 60), "harbour" => (4, 50), "netloft" => (3, 44), "bakery" => (3, 46), _ => (3, 46) } }
+
+fn board(im: &mut Img, x0: i32, y0: i32, x1: i32, y1: i32, c: u32) {
+    let r = ramp(c);
+    for d in 0..4 { im.line(x0, y0 + d, x1, y1 + d, r[[4, 2, 2, 0][d as usize]]) }
+    for (x, y) in [(x0 + 1, y0 + 1), (x1 - 1, y1 + 1)] { im.set(x, y, rgb(0x3a3038)) }
+}
+/// A broken place in the roof: rafters over the dark, and jagged slates round the edge.
+fn hole(im: &mut Img, cx: i32, cy: i32, rx: i32, ry: i32, seed: u32, patch: Option<u32>) {
+    let inside = |x: i32, y: i32| { let (dx, dy) = ((x - cx) as f32 / rx as f32, (y - cy) as f32 / ry as f32); (dx * dx + dy * dy).sqrt() + (noise(x as f32 / 4.0, y as f32 / 3.0, seed) - 0.5) * 0.7 < 1.0 };
+    let s = im.clone();
+    for y in cy - ry * 2..=cy + ry * 2 { for x in cx - rx * 2..=cx + rx * 2 {
+        if !s.on(x, y) || !inside(x, y) { continue }
+        let rim = !inside(x, y - 1) || !inside(x - 1, y);
+        let c = match patch {
+            // fresh boards nailed across
+            Some(p) => { let k = (y - cy + 60) % 5; tone(rgb(p), if k == 0 { 0.9 } else if k == 4 { -1.5 } else { (hf((x + y / 5 * 17) / 19, y / 5, 3) - 0.5) * 0.8 }) }
+            None => { let rafter = (x - cx + 60) % 9 < 2; let batten = (y - cy + 60) % 8 == 0;
+                if rafter { rgb(if (x - cx + 60) % 9 == 0 { 0x8a6a4e } else { 0x5e4636 }) } else if batten { rgb(0x4e3a30) } else { mix(rgb(0x241e24), rgb(0x3a2e30), (y - cy + ry) as f32 / (ry * 2) as f32) } }
+        };
+        im.set(x, y, if rim && patch.is_none() { rgb(0x1c161c) } else { c });
+    } }
+    if patch.is_none() { for k in 0..10 { let a = k as f32 * 0.63; let (x, y) = (cx + (a.cos() * rx as f32 * 1.15) as i32, cy + (a.sin() * ry as f32 * 1.2) as i32); if s.on(x, y) { let c = s.get(x, y); im.rect(x, y, 3, 1, tone(c, 1.2)); im.rect(x, y + 1, 3, 1, tone(c, -1.4)) } } }
+}
+fn weeds(im: &mut Img, x0: i32, x1: i32, base: i32, season: usize, seed: u32) {
+    let g = ramp([0x6a9a50u32, 0x5c8c48, 0xa89050, 0x8c9484][season]);
+    for x in x0..x1 { let n = noise(x as f32 / 6.0, 1.0, seed); if n < 0.38 { continue } let h = ((n - 0.3) * 17.0) as i32 + (hash(x, 3, seed) % 3) as i32; for j in 0..h { im.set(x + (j > h / 2 && hash(x, 5, seed) % 2 == 0) as i32, base - 1 - j, g[if j > h - 2 { 3 } else if x % 2 == 0 { 2 } else { 1 }]) } }
+}
+fn pole(im: &mut Img, x: i32, y0: i32, y1: i32) { let r = ramp(0xb89468); for y in y0..y1 { im.set(x, y, r[3]); im.set(x + 1, y, r[2]); im.set(x + 2, y, r[0]) } }
+fn deck(im: &mut Img, x0: i32, x1: i32, y: i32) { let r = ramp(NEW); im.rect(x0, y, x1 - x0, 1, r[3]); im.rect(x0, y + 1, x1 - x0, 2, r[2]); im.rect(x0, y + 3, x1 - x0, 1, r[0]); let mut x = x0 + 14; while x < x1 { im.rect(x, y + 1, 1, 2, r[1]); x += 19 } }
+/// Poles, planks to stand on and a ladder, across the front of something `w` wide.
+fn scaffold(im: &mut Img, x0: i32, x1: i32, top: i32, base: i32) {
+    let n = ((x1 - x0) / 34).max(2);
+    let mid = top + (base - top) * 45 / 100;
+    for y in [top + 8, mid + 6] { deck(im, x0 - 2, x1 + 3, y) }
+    for k in 0..=n { pole(im, x0 + (x1 - x0 - 3) * k / n, top, base) }
+    im.line(x0 + 2, base - 4, x0 + (x1 - x0) / n, mid + 10, rgb(0xa88458)); im.line(x0 + 2, base - 3, x0 + (x1 - x0) / n, mid + 11, rgb(0x6e5438));
+    // ladder up the last bay
+    let lx = x1 - (x1 - x0) / n / 2 - 5;
+    for y in mid..base { im.set(lx, y, rgb(0xe0bc88)); im.set(lx + 1, y, rgb(0x8a6844)); im.set(lx + 9, y, rgb(0xe0bc88)); im.set(lx + 10, y, rgb(0x8a6844)); if y % 5 == 0 { im.rect(lx + 2, y, 7, 1, rgb(0xd0a874)); im.rect(lx + 2, y + 1, 7, 1, rgb(0x6e5438)) } }
+    // a bucket and a cloth left on the boards
+    let bx = x0 + (x1 - x0) / 3; im.rect(bx, mid + 1, 6, 5, rgb(0x7a8488)); im.rect(bx, mid + 1, 6, 1, rgb(0xb8c4c8)); im.rect(bx + 5, mid + 2, 1, 4, rgb(0x525a60));
+    im.rect(bx + 18, top + 9, 9, 8, rgb(0xc8b088)); im.rect(bx + 18, top + 16, 9, 1, rgb(0x8c7a5c)); im.rect(bx + 21, top + 9, 1, 7, rgb(0xa89470));
+}
+fn timber(im: &mut Img, x: i32, base: i32, n: i32) { for j in 0..n { for i in 0..(n - j) { let (cx, cy) = (x + j * 3 + i * 6, base - 3 - j * 5); im.ell(cx as f32 + 3.0, cy as f32, 3.4, 3.0, rgb(0x6e5038)); im.ell(cx as f32 + 3.0, cy as f32, 2.4, 2.0, rgb(NEW)); im.set(cx + 3, cy, rgb(0xa07c50)) } } }
+
+/// The house as nobody left it. `bad`: 2 abandoned and boarded, 1 lived in but leaking.
+pub fn ruined(kind: &str, season: usize, bad: u8) -> Option<Img> {
+    let (mut im, lights) = building(kind, 0, season, false)?;
+    let (w, h) = (im.w, im.h); let (door, wall_h) = front(kind); let wy = h - wall_h; let dx = 8 + door * 16;
+    let sd = kind.len() as u32 * 7;
+    // years of weather: colour gone, streaks under the eaves, damp rising from the ground
+    let amt = if bad == 2 { 0.42 } else { 0.18 };
+    for y in 0..h { for x in 0..w { if !im.on(x, y) { continue }
+        let c = im.get(x, y);
+        let streak = if y > wy { noise(x as f32 / 2.2, y as f32 / 24.0, sd) } else { noise(x as f32 / 7.0, y as f32 / 6.0, sd + 1) };
+        let damp = if y > h - 14 { (y - h + 14) as f32 / 14.0 * 0.9 } else { 0.0 };
+        im.set(x, y, tone(mix(c, rgb(0x6c6660), amt), -(streak - 0.45).max(0.0) * 2.6 * if bad == 2 { 1.0 } else { 0.5 } - damp * amt));
+    } }
+    let ry = (wy - 34).max(14) / 3;
+    if bad == 2 {
+        hole(&mut im, w * 28 / 100, wy - ry - 6, w / 8, ry, sd + 3, None);
+        hole(&mut im, w * 80 / 100, wy - ry - 2, w / 11, ry * 2 / 3, sd + 5, None);
+        for (lx, ly) in &lights { if *ly < wy - 2 || (*lx - dx - 8).abs() < 14 { continue } let (lx, ly) = (*lx, *ly);
+            // glass out, boards on
+            for y in ly - 5..ly + 6 { for x in lx - 6..lx + 6 { if im.on(x, y) { let c = im.get(x, y); im.set(x, y, mix(c, rgb(0x1e1a20), 0.72)) } } }
+            board(&mut im, lx - 11, ly - 7 + (lx % 3), lx + 11, ly - 5, PLANK[(lx % 3) as usize]); board(&mut im, lx - 11, ly + 2, lx + 11, ly + (lx % 4), PLANK[((lx + 1) % 3) as usize]); }
+        for (lx, ly) in &lights { if *ly < wy - 2 { for y in ly - 4..ly + 5 { for x in lx - 5..lx + 5 { if im.on(x, y) { let c = im.get(x, y); im.set(x, y, mix(c, rgb(0x1e1a20), 0.66)) } } } } }
+        board(&mut im, dx - 3, h - 23, dx + 19, h - 19, PLANK[0]); board(&mut im, dx - 3, h - 12, dx + 19, h - 15, PLANK[2]);
+        // slates in the grass
+        for k in 0..7 { let x = 10 + (hash(k, 2, sd) % (w - 24) as u32) as i32; if (x - dx - 8).abs() < 16 { continue } let c = im.get(w / 2, wy - 6); im.rect(x, h - 3 - k % 3, 5, 2, tone(c, 0.3)); im.rect(x, h - 2 - k % 3, 5, 1, tone(c, -1.6)) }
+        weeds(&mut im, 4, dx - 4, h, season, sd); weeds(&mut im, dx + 22, w - 4, h, season, sd + 9);
+    } else {
+        hole(&mut im, w * 30 / 100, wy - ry - 4, w / 9, ry, sd + 3, None);
+        // a tarpaulin, roped down, doing its best
+        let (tx, ty, tw, th) = (w * 66 / 100, wy - ry * 2 - 2, w / 5, ry * 3 / 2);
+        for j in 0..th { for i in 0..tw { let x = tx + i + j / 5; if im.on(x, ty + j) { let fold = ((i as f32 * 0.5 + j as f32 * 0.12).sin() * 0.8) - j as f32 / th as f32 * 0.8; im.set(x, ty + j, tone(rgb(0x8a8c6a), fold + if j == 0 { 1.4 } else if j == th - 1 { -1.6 } else { 0.0 })) } } }
+        for x in [tx, tx + tw] { im.line(x, ty, x + (x - w * 3 / 4) / 3, ty - 7, rgb(0xd8c8a0)); }
+        weeds(&mut im, 4, 40, h, season, sd);
+    }
+    Some(im)
+}
+
+/// Builders in: new boards on the roof, scaffolding across the front.
+pub fn raising(kind: &str, season: usize) -> Option<Img> {
+    if kind == "bakery" { return Some(frame(season)) }
+    let (mut im, _) = building(kind, 0, season, false)?;
+    let (w, h) = (im.w, im.h); let wy = h - front(kind).1; let ry = (wy - 34).max(14) / 3; let sd = kind.len() as u32 * 7;
+    for y in 0..h { for x in 0..w { if im.on(x, y) { let c = im.get(x, y); im.set(x, y, mix(c, rgb(0x8a8078), 0.12)) } } }
+    hole(&mut im, w * 28 / 100, wy - ry - 6, w / 8, ry, sd + 3, Some(NEW));
+    hole(&mut im, w * 80 / 100, wy - ry - 2, w / 11, ry * 2 / 3, sd + 5, Some(NEW));
+    scaffold(&mut im, 5, w - 6, wy - 10, h);
+    timber(&mut im, w / 2 - 34, h, 3);
+    Some(im)
+}
+
+/// A new house with its bones showing.
+fn frame(season: usize) -> Img {
+    let (full, _) = building("bakery", 0, season, false).unwrap();
+    let (w, h) = (full.w, full.h); let wy = h - 46; let mut im = Img::new(w, h);
+    // the far side of the frame, in shade, then the near one
+    for x in (14..w - 14).step_by(18) { im.rect(x, wy - 8, 2, 46, rgb(0x7a5e42)) }
+    im.rect(10, wy - 9, w - 20, 2, rgb(0x7a5e42));
+    for i in 10..w - 10 { for j in 0..8 { let r = ramp(0x9c9894); im.set(i, h - 8 + j, if j == 0 { r[4] } else if j == 7 || (i + j / 4 * 5) % 10 == 0 { r[0] } else if j == 4 { r[1] } else { r[2] }) } }
+    // half the wall is up
+    for y in wy + 22..h - 8 { for x in 12..w / 2 - 14 { let k = (y - wy) % 5; let r = ramp(NEW); im.set(x, y, if k == 4 { r[0] } else if k == 0 { r[3] } else { r[2] }) } }
+    for x in [10, 44, w / 2 - 14, w / 2 + 8, w - 46, w - 13] { pole(&mut im, x, wy, h - 8); im.rect(x + 3, wy + 3, 1, h - wy - 11, rgb(0x6e5438)) }
+    deck(&mut im, 8, w - 8, wy); deck(&mut im, 8, w - 8, wy + 20);
+    // rafters
+    let ridge = 26; let r = ramp(NEW);
+    for k in 0..8 { let x = 12 + (w - 27) * k / 7; let t = (x - w / 2) as f32 * 0.12; for y in ridge..wy { let xx = x - (t * (1.0 - (y - ridge) as f32 / (wy - ridge) as f32)) as i32; im.set(xx, y, r[3]); im.set(xx + 1, y, r[2]); im.set(xx + 2, y, r[0]) } }
+    deck(&mut im, 16, w - 16, ridge - 2); deck(&mut im, 11, w - 11, (ridge + wy) / 2);
+    im.outline();
+    scaffold(&mut im, w / 2 + 4, w - 4, wy - 14, h); timber(&mut im, 14, h, 4);
+    im
+}
+
+/// A plot marked out with pegs and string. `w`, `h` in tiles.
+pub fn plot(w: i32, h: i32, season: usize) -> Img {
+    let (pw, ph) = (w * 16, h * 16); let mut im = Img::new(pw, ph + 10);
+    for y in 14..ph + 4 { for x in 4..pw - 4 { let n = noise(x as f32 / 9.0, y as f32 / 7.0, 5) - ((x - pw / 2).abs() as f32 / pw as f32 * 1.1).powi(4) * 4.0 - ((y - ph / 2 - 8).abs() as f32 / ph as f32 * 1.1).powi(4) * 5.0; if n > 0.46 { let r = ramp([0xa88860u32, 0xb0905e, 0xa08058, 0xc8c4c0][season]); im.set(x, y, if n < 0.5 { r[1] } else if hash(x, y, 3) % 17 == 0 { r[0] } else if hash(x, y, 4) % 13 == 0 { r[3] } else { r[2] }) } } }
+    let pegs = [(5, 12), (pw - 9, 12), (pw - 9, ph + 2), (5, ph + 2)];
+    for k in 0..4 { let (a, b) = (pegs[k], pegs[(k + 1) % 4]); let n = (b.0 - a.0).abs().max((b.1 - a.1).abs()); for i in 0..=n { let t = i as f32 / n as f32; let sag = if a.1 == b.1 { (t * 3.14).sin() * 2.0 } else { 0.0 }; im.set(a.0 + 1 + ((b.0 - a.0) as f32 * t) as i32, a.1 - 4 + ((b.1 - a.1) as f32 * t + sag) as i32, rgb(0xf0e4c8)) } }
+    for (x, y) in pegs { let r = ramp(0xb08860); im.rect(x, y - 8, 3, 12, r[2]); im.rect(x, y - 8, 1, 12, r[4]); im.rect(x + 2, y - 7, 1, 11, r[0]); im.rect(x, y - 8, 3, 2, rgb(0xb85c48)) }
+    if h > 3 { timber(&mut im, pw - 44, ph - 6, 3); for (i, (x, y)) in [(18, 44), (28, 47), (22, 51)].into_iter().enumerate() { let r = ramp(0x9c9894); im.ell(x as f32 + 5.0, y as f32, 6.0, 3.6, r[0]); im.ell(x as f32 + 5.0, y as f32 - 0.8, 5.2, 2.8, r[2 + (i == 0) as usize]) } }
+    im
+}
+
+/// An eight-sided shelter for the village band. 0 pegged out, 1 going up, 2 finished.
+pub fn bandstand(stage: u8, season: usize, lit: bool) -> Img {
+    if stage == 0 { return plot(5, 3, season) }
+    let (w, h) = (92, 104); let mut im = Img::new(w, h); let cx = 46.0;
+    // stone drum with steps
+    let st = ramp(0xc0b6a4);
+    for j in 0..14 { im.ell(cx, h as f32 - 16.0 - j as f32 + 4.0, 42.0, 11.0, if j == 13 { st[3] } else if j > 10 { st[2] } else { st[1] }) }
+    for x in 6..86 { for y in h - 28..h { if im.on(x, y) && y > h - 18 && (x + (y / 5) * 6) % 12 == 0 && y % 5 != 0 { im.set(x, y, st[0]) } } }
+    im.ell(cx, h as f32 - 25.0, 38.0, 8.6, rgb(0xb08a60)); for x in (12..80).step_by(6) { for y in h - 34..h - 16 { if im.get(x, y) == rgb(0xb08a60) { im.set(x, y, rgb(0x8c6a48)) } } }
+    for j in 0..3 { im.rect(36 - j * 2, h - 14 + j * 4, 20 + j * 4, 4, st[3]); im.rect(36 - j * 2, h - 11 + j * 4, 20 + j * 4, 1, st[0]) }
+    let posts = [(9, 0), (24, 5), (65, 5), (80, 0)];
+    let wood = if stage == 1 { NEW } else { 0xf0e6d0 };
+    for x in [28, 61] { let r = ramp(wood); im.rect(x, 40, 2, h - 72, r[1]) }
+    for (x, d) in posts { let r = ramp(wood); im.rect(x, 38, 4, h - 64 + d, r[2]); im.rect(x, 38, 1, h - 64 + d, r[4]); im.rect(x + 3, 38, 1, h - 64 + d, r[0]) }
+    if stage == 2 {
+        // railings, bunting and the roof
+        for (a, b, y) in [(12, 24, h - 33), (68, 80, h - 33)] { for x in a..=b { let yy = y + if a < 40 { (x - a) / 3 } else { (b - x) / 3 }; im.set(x, yy, rgb(0xf0e6d0)); im.set(x, yy + 1, rgb(0xa89c88)); if x % 3 == 0 { im.rect(x, yy + 2, 1, 7, rgb(0xd8ccb4)) } } }
+        let col = 0x4f7f78; let r = ramp(col);
+        for j in 0..32 { let t = j as f32 / 32.0; let half = (4.0 + t.powf(0.82) * 41.0) as i32; for i in -half..=half { let u = i as f32 / half as f32; let panel = ((u * 0.98).asin() / 1.5708 * 4.0 + 4.0).floor() as i32; let seam = ((u * 0.98).asin() / 1.5708 * 4.0 + 4.0).fract() < 0.09; let l = [1.3, 1.0, 0.5, 0.1, -0.2, -0.6, -1.0, -1.4][panel.clamp(0, 7) as usize] + if j % 5 == 4 { -0.8 } else { 0.0 }; im.set(46 + i, 8 + j, if seam { r[0] } else { tone(rgb(col), l) }) } }
+        for i in -45..=45i32 { let y = 40 + ((1.0 - (i as f32 / 46.0).powi(2)).max(0.0).sqrt() * 6.0) as i32; for y0 in 38..y { im.over(46 + i, y0, r[1]); if !im.on(46 + i, y0) { im.set(46 + i, y0, r[1]) } } im.rect(46 + i, y, 1, 2, rgb(0xf0e6d0)); im.set(46 + i, y + 2, rgb(0x8c8070)); if (i + 45) % 6 < 5 { let e = ((i + 45) % 6 - 2).abs(); let c = [0xc06050u32, 0xe0b050, 0x5c8c84, 0xf0e6d0][((i + 45) / 6 % 4) as usize]; im.rect(46 + i, y + 3, 1, 4 - e, rgb(c)) } }
+        im.rect(44, 1, 4, 8, rgb(0xd8b050)); im.rect(44, 1, 1, 8, rgb(0xf8e090)); im.ball(46.0, 2.5, 3.0, 2.6, 0xe0b850);
+        for x in [27, 63] { im.rect(x, 50, 5, 6, rgb(if lit { 0xffe090 } else { 0xc8b888 })); im.rect(x, 49, 5, 1, rgb(0x4a4038)); im.rect(x, 56, 5, 1, rgb(0x4a4038)) }
+        // a music stand somebody has left
+        im.line(46, h - 24, 46, h - 38, rgb(0x4a4038)); im.rect(42, h - 43, 9, 6, rgb(0xf8f0dc)); im.rect(43, h - 41, 7, 1, rgb(0x8a8078)); im.rect(43, h - 39, 5, 1, rgb(0x8a8078));
+        im.outline(); if season == 3 { crate::build::snow(&mut im, 5) }
+    } else {
+        for k in 0..7 { let x = 8 + k * 12; im.line(46, 14, x, 40, rgb(NEW)); im.line(47, 14, x + 1, 40, rgb(0x8a6844)) }
+        deck(&mut im, 5, 88, 38); im.outline(); scaffold(&mut im, 2, 44, 34, h); timber(&mut im, 62, h, 3);
+    }
+    im
+}
+
+/// The fountain with no water in it: cracked stone and last autumn's leaves.
+pub fn dry(stage: u8) -> Img {
+    let mut im = crate::props::prop("fountain", 0, 0, 0, false, "");
+    for y in 0..im.h { for x in 0..im.w { if !im.on(x, y) { continue } let c = im.get(x, y); let (r, b) = ((c >> 16 & 255) as i32, (c & 255) as i32);
+        if b > r + 12 { im.set(x, y, if y < 36 { rgb(0x8c8478) } else { tone(rgb(0x7a7268), (noise(x as f32 / 4.0, y as f32 / 2.5, 6) - 0.5) * 2.0) }) } else { im.set(x, y, tone(mix(c, rgb(0x7c7668), 0.25), (noise(x as f32 / 6.0, y as f32 / 5.0, 9) - 0.6).min(0.0) * 1.4)) } } }
+    if stage == 0 {
+        for (x, y, c) in [(18, 41, 0xb08038u32), (24, 44, 0x9a5c34), (38, 42, 0xb89048), (43, 39, 0x8a6a3c), (31, 45, 0xa87038)] { im.rect(x, y, 3, 2, rgb(c)); im.set(x, y, tone(rgb(c), 1.0)) }
+        for (a, b, c, d) in [(36, 46, 39, 53), (39, 53, 37, 58), (37, 58, 41, 64), (14, 44, 17, 51), (17, 51, 14, 57)] { im.line(a, b, c, d, rgb(0x3c3634)); im.line(a + 1, b, c + 1, d, rgb(0x948c80)) }
+        weeds(&mut im, 6, 26, 62, 1, 31);
+    } else { scaffold(&mut im, 1, 58, 14, 64) }
+    im
+}
+
+/// The post a job is pinned to.
+pub fn notice() -> Img {
+    let mut im = Img::new(22, 32); let r = ramp(0xa87c54);
+    im.rect(10, 6, 3, 25, r[2]); im.rect(10, 6, 1, 25, r[4]); im.rect(12, 6, 1, 25, r[0]);
+    im.rect(1, 5, 20, 15, r[0]); im.rect(2, 5, 18, 14, r[2]); im.rect(2, 5, 18, 1, r[4]); im.rect(2, 12, 18, 1, r[1]);
+    im.poly(&[(0.0, 5.0), (11.0, 0.0), (22.0, 5.0)], r[1]); im.line(1, 4, 11, 0, r[4]);
+    im.rect(5, 7, 11, 11, rgb(0xf4e8cc)); im.rect(15, 8, 1, 10, rgb(0xc8b894)); im.rect(10, 6, 2, 2, rgb(0xb84c40));
+    // a little house, sketched
+    im.line(7, 12, 10, 9, rgb(0x6a5a50)); im.line(10, 9, 13, 12, rgb(0x6a5a50)); im.rect(8, 12, 5, 1, rgb(0x6a5a50)); im.rect(8, 12, 1, 4, rgb(0x6a5a50)); im.rect(12, 12, 1, 4, rgb(0x6a5a50)); im.rect(8, 16, 5, 1, rgb(0x6a5a50));
+    im.outline(); im
+}

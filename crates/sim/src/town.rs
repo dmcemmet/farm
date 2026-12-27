@@ -102,6 +102,12 @@ impl World {
                 let sea: Vec<_> = DATA.fish.iter().filter(|f| f.seasons[self.season()] && f.difficulty < 60 && f.places.iter().any(|p| p == "sea")).collect();
                 if !sea.is_empty() { let f = sea[r.below(sea.len())]; add(f.item.key(), f.item.def().price as i64 * 2) }
             }
+            "bakery" => {
+                for (i, p) in [("bread", 90), ("flour", 70), ("sugar", 80), ("fruit_tart", 440)] { add(i, p) }
+                // one pie a day, whichever Toby woke up thinking about
+                let pie = *Rng::mix(&[self.seed, self.day as u64, 67]).pick(&["rhubarb_pie", "apple_pie", "pumpkin_pie", "strawberry_cake"]);
+                add(pie, it(pie).def().price as i64 * 3 / 2);
+            }
             "smith" => {
                 for (i, p) in [("copper_ore", 45), ("iron_ore", 90), ("coal", 80)] { add(i, p) }
                 if rank >= 5 { add("silver_bar", 700) }
@@ -330,7 +336,7 @@ impl World {
             if self.deepest > 5 { pool.push((it("copper_ore"), 8)); pool.push((it("slime_goo"), 5)) }
             if self.deepest > 22 { pool.push((it("iron_bar"), 1)) }
             let (item, n) = *r.pick(&pool);
-            let npcs: Vec<usize> = (0..DATA.npcs.len()).filter(|i| !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine")).filter(|i| !self.requests.iter().any(|q| q.npc == *i)).collect();
+            let npcs: Vec<usize> = (0..DATA.npcs.len()).filter(|i| !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine") && !self.not_arrived(&DATA.npcs[*i].id)).filter(|i| !self.requests.iter().any(|q| q.npc == *i)).collect();
             let npc = *r.pick(&npcs);
             let mut gold = (item.def().price.max(4) as i64 * n as i64 * 5 / 2).max(80) + 40;
             if self.rank() >= 7 { gold = gold * 5 / 4 }
@@ -368,6 +374,7 @@ impl World {
     /// (current, needed) for a quest.
     pub fn quest_progress(&self, q: &QuestDef) -> (u32, u32) {
         let (k, v) = (&q.goal.0, &q.goal.1);
+        if k == "work" { return self.work_progress(v) }
         if k == "flag" { return (self.flag(v) as u32, 1) }
         let need: u32 = v.parse().unwrap_or(1);
         let have = match k.as_str() {

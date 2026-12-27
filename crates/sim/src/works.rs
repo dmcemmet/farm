@@ -1,0 +1,215 @@
+//! Mending Wickmere: one job at a time, the village puts itself back together, and people come home to it.
+use crate::data::*;
+use crate::map::*;
+use crate::world::*;
+use serde::{Deserialize, Serialize};
+
+pub struct Site {
+    pub id: &'static str,
+    /// The part of the town's artwork this job changes.
+    pub prop: &'static str,
+    pub title: &'static str,
+    /// Said on the notice at the site.
+    pub plea: &'static str,
+    /// Once finished, in the morning's news.
+    pub news: &'static str,
+    /// Nobody can go in until it is done.
+    pub shut: Option<MapId>,
+    /// There is nothing on the plot yet, not even a ruin.
+    pub fresh: bool,
+    /// The notice post in the village.
+    pub sign: (i32, i32),
+    pub needs: &'static [(&'static str, u32)],
+    pub gold: u32,
+    /// Days of building.
+    pub days: u32,
+    pub rank: u32,
+    pub renown: u32,
+    /// Who moves in.
+    pub folk: &'static [&'static str],
+}
+
+/// In the order the village gets round to them.
+pub const SITES: [Site; 10] = [
+    Site { id: "lamps", prop: "lamppost", title: "Lamps in the Lanes", sign: (50, 40), shut: None, fresh: false, needs: &[("wood", 30), ("stone", 20), ("fiber", 10)], gold: 0, days: 1, rank: 1, renown: 20, folk: &[],
+        plea: "Every street lamp in Wickmere is dark. New posts, new wicks, and we could walk home without tripping over Pim.", news: "The street lamps are mended. Wickmere will be lit tonight." },
+    Site { id: "fountain", prop: "fountain", title: "The Dry Fountain", sign: (62, 51), shut: None, fresh: false, needs: &[("stone", 40), ("clay", 5)], gold: 200, days: 2, rank: 1, renown: 25, folk: &[],
+        plea: "The basin cracked the winter the Lantern went out, and it hasn't held water since.", news: "There's water in the fountain. You can hear it from the bridge." },
+    Site { id: "tearoom", prop: "tearoom", title: "The Dog-Eared Page", sign: (78, 39), shut: Some(MapId::Tearoom), fresh: false, needs: &[("wood", 80), ("stone", 30), ("fiber", 20)], gold: 600, days: 3, rank: 2, renown: 40, folk: &["wren"],
+        plea: "A bookshop, once. Wren Halloway wrote from the city: mend the roof, and there'll be tea.", news: "The tea room is finished, and Wren Halloway has moved in." },
+    Site { id: "school", prop: "school", title: "The Schoolhouse", sign: (66, 18), shut: Some(MapId::School), fresh: false, needs: &[("wood", 90), ("stone", 60), ("copper_bar", 3)], gold: 1000, days: 3, rank: 2, renown: 40, folk: &["percival"],
+        plea: "Shut for years, with half the slates gone. There's a teacher who'll come if there's a room to teach in.", news: "The school bell rang this morning. Percival Thorne has come to teach." },
+    Site { id: "netloft", prop: "netloft", title: "The Net Loft", sign: (49, 60), shut: Some(MapId::NetLoft), fresh: false, needs: &[("wood", 120), ("fiber", 60), ("clay", 10)], gold: 1500, days: 3, rank: 3, renown: 50, folk: &["bettany", "cass", "finn"],
+        plea: "The Rudds left it when the fishing failed. They'd like to come home, if it had a floor.", news: "The Rudds are home: Bettany, Cass and Finn are in the Net Loft." },
+    Site { id: "museum", prop: "museum", title: "The Museum Roof", sign: (80, 18), shut: None, fresh: false, needs: &[("stone", 100), ("copper_bar", 5), ("quartz", 2)], gold: 1500, days: 2, rank: 3, renown: 50, folk: &[],
+        plea: "It rains on the Bronze Age. Juniper has moved the pottery twice, and the buckets are full.", news: "The museum roof is sound. Juniper has retired the buckets." },
+    Site { id: "harbour", prop: "harbour", title: "The Chandlery", sign: (88, 39), shut: None, fresh: false, needs: &[("wood", 150), ("iron_bar", 5), ("cloth", 1)], gold: 3000, days: 3, rank: 4, renown: 60, folk: &[],
+        plea: "Storm damage, thirty winters' worth. A sound chandlery would bring ships, and ships pay better.", news: "The chandlery is mended. Ottilie says your goods will fetch 5% more up the coast." },
+    Site { id: "gablehouse", prop: "gablehouse", title: "Gable House", sign: (92, 18), shut: Some(MapId::GableHouse), fresh: false, needs: &[("wood", 150), ("stone", 120), ("iron_bar", 3), ("quartz", 3)], gold: 4000, days: 4, rank: 5, renown: 60, folk: &["ambrose", "sunniva"],
+        plea: "The Linds locked it the year the clocks stopped agreeing. They write every spring to ask if it's still standing.", news: "Gable House has its windows back, and the Linds have come home." },
+    Site { id: "bakery", prop: "bakery", title: "A Bakery of Their Own", sign: (79, 30), shut: Some(MapId::Bakery), fresh: true, needs: &[("stone", 150), ("clay", 20), ("hardwood", 15), ("flour", 5)], gold: 8000, days: 5, rank: 6, renown: 80, folk: &["nell"],
+        plea: "Toby has drawn an oven on every napkin in the inn. Here's the plot. It'd be the first new house in thirty years.", news: "The bakery is open! Toby has moved in, with a miller called Nell." },
+    Site { id: "bandstand", prop: "bandstand", title: "The Bandstand", sign: (57, 70), shut: None, fresh: true, needs: &[("hardwood", 30), ("gold_bar", 2), ("cloth", 2)], gold: 10000, days: 4, rank: 7, renown: 100, folk: &[],
+        plea: "Not because anything's broken. Because there are enough of us now to need one.", news: "The bandstand is up on the green. Caspian has already scratched his name on it." },
+];
+/// Days between one job finishing and the next being pinned up.
+pub const REST: u32 = 3;
+
+#[derive(Copy, Clone, PartialEq, Eq, Debug)]
+pub enum Stage { Broken, Raising, Done }
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Work {
+    /// Handed over so far, one entry for each thing needed and the gold last.
+    pub given: Vec<u32>,
+    /// The morning it will be finished, once building has begun.
+    pub ready: Option<u32>,
+    /// The last day the player lent a hand.
+    pub helped: Option<u32>,
+    pub done: bool,
+}
+
+pub fn site(id: &str) -> Option<&'static Site> { SITES.iter().find(|s| s.id == id) }
+
+impl World {
+    pub fn stage(&self, id: &str) -> Stage {
+        match self.works.get(id) { Some(w) if w.done => Stage::Done, Some(w) if w.ready.is_some() => Stage::Raising, _ => Stage::Broken }
+    }
+    /// How the thing drawn as this prop stands today. Anything that never needed mending is done.
+    pub fn prop_stage(&self, m: MapId, prop: &str) -> Stage {
+        if m != MapId::Town { return Stage::Done }
+        SITES.iter().find(|s| s.prop == prop).map_or(Stage::Done, |s| self.stage(s.id))
+    }
+    /// The house is still a ruin, or not there at all.
+    pub fn shut(&self, m: MapId) -> bool {
+        SITES.iter().any(|s| s.shut == Some(m) && self.stage(s.id) != Stage::Done)
+    }
+    /// The job in hand: pinned up and not finished.
+    pub fn current_work(&self) -> Option<&'static Site> {
+        SITES.iter().find(|s| self.works.get(s.id).is_some_and(|w| !w.done))
+    }
+    pub(crate) fn not_arrived(&self, npc: &str) -> bool {
+        SITES.iter().any(|s| s.folk.contains(&npc) && self.stage(s.id) != Stage::Done)
+    }
+    /// The job whose notice, boarded door or broken thing is at this tile.
+    pub fn work_at(&self, m: MapId, x: i32, y: i32) -> Option<&'static Site> {
+        if m != MapId::Town { return None }
+        SITES.iter().filter(|s| self.stage(s.id) != Stage::Done).find(|s| {
+            self.works.contains_key(s.id) && s.sign == (x, y)
+                || (s.shut.is_some() || matches!(s.id, "fountain" | "bandstand")) && static_map(m).props.iter().any(|p| p.kind == s.prop && x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h)
+        })
+    }
+    pub fn work_sign(&self, m: MapId, x: i32, y: i32) -> bool {
+        m == MapId::Town && SITES.iter().any(|s| s.sign == (x, y) && self.works.get(s.id).is_some_and(|w| !w.done))
+    }
+    /// Look over a site: the notice if there is one, otherwise what can be seen from outside.
+    pub fn look_at_work(&mut self, s: &'static Site) {
+        if self.works.contains_key(s.id) { return self.ev.push(Ev::Open(Ui::Works(s.id.into()))) }
+        self.toast(match s.id {
+            "fountain" => "Dry, and cracked right across. Pennies in the leaves.",
+            "bakery" => "An empty plot. Somebody has paced it out with string, twice.",
+            "bandstand" => "A level bit of green with nothing on it. People slow down here anyway.",
+            _ => "Boarded up. Nobody has lived here for years.",
+        });
+    }
+    /// (thing, how many are needed) with the gold as `None`, last.
+    pub fn work_needs(s: &Site) -> Vec<(Option<ItemId>, u32)> {
+        let mut v: Vec<_> = s.needs.iter().map(|(k, n)| (Some(it(k)), *n)).collect();
+        if s.gold > 0 { v.push((None, s.gold)) }
+        v
+    }
+    pub fn work_given(&self, s: &Site, i: usize) -> u32 { self.works.get(s.id).and_then(|w| w.given.get(i)).copied().unwrap_or(0) }
+
+    /// Hand over as much of everything needed as the player is carrying. True if anything changed hands.
+    pub fn give_to_work(&mut self, id: &str) -> bool {
+        let Some(s) = site(id) else { return false };
+        if self.stage(id) != Stage::Broken || !self.works.contains_key(id) { return false }
+        let needs = World::work_needs(s);
+        let mut any = false;
+        let mut given: Vec<u32> = (0..needs.len()).map(|i| self.work_given(s, i)).collect();
+        for (i, (item, n)) in needs.iter().enumerate() {
+            let short = n - given[i].min(*n);
+            let k = match item { Some(it) => { let k = short.min(self.p.count(*it)); if k > 0 { self.p.take(*it, k); } k } None => { let k = (short as i64).min(self.p.gold.max(0)); self.p.gold -= k; k as u32 } };
+            given[i] += k;
+            any |= k > 0;
+        }
+        let full = needs.iter().zip(&given).all(|(n, g)| *g >= n.1);
+        let day = self.day;
+        let w = self.works.get_mut(id).unwrap();
+        w.given = given;
+        if full { w.ready = Some(day + s.days + 1) }
+        if !any { self.sfx("deny"); self.toast("You've nothing with you that they need."); return false }
+        self.sfx("place");
+        if full {
+            self.sfx("fanfare");
+            self.toast("That's everything! The village starts building in the morning.");
+            self.add_renown(10);
+        }
+        true
+    }
+    /// A day's work on the site: once a day, for some stamina, and it's finished a day sooner.
+    pub fn help_with_work(&mut self, id: &str) -> bool {
+        let (day, tired) = (self.day, self.p.stamina < 25.0);
+        let Some(w) = self.works.get_mut(id) else { return false };
+        let Some(ready) = w.ready.filter(|_| !w.done) else { return false };
+        if w.helped == Some(day) || ready <= day + 1 { return false }
+        if tired { self.sfx("deny"); self.toast("You're too tired to swing a hammer."); return false }
+        w.helped = Some(day);
+        w.ready = Some(ready - 1);
+        self.p.stamina -= 25.0;
+        self.pass_time(60.0);
+        self.xp(S_WOOD, 25);
+        self.sfx("chop"); self.sfx("clang"); self.sfx("place");
+        for n in ["rowan", "jory", "bram"] { if let Some(i) = npc_ix(n) { self.add_points(i, 10) } }
+        self.count("raised", 1);
+        self.toast("An hour of hammering. They'll be done a day sooner.");
+        true
+    }
+
+    /// Morning: finish what is due, and pin up the next job when the village is ready for it.
+    pub(crate) fn works_overnight(&mut self) {
+        if !self.flag("works_begun") { return }
+        if let Some(s) = self.current_work() {
+            if self.works[s.id].ready.is_some_and(|d| self.day >= d) {
+                self.finish_work(s.id);
+                self.add_renown(s.renown);
+                self.last_summary.notes.push(s.news.into());
+                self.stats.insert("work_day".into(), self.day);
+            }
+            return;
+        }
+        if self.day < self.stat("work_day") + REST { return }
+        let Some(s) = SITES.iter().find(|s| self.stage(s.id) != Stage::Done) else { return };
+        if self.rank() < s.rank { return }
+        self.offer_work(s);
+        self.last_summary.notes.push(format!("A notice has gone up in the village: {}.", s.title));
+    }
+    pub(crate) fn offer_work(&mut self, s: &'static Site) {
+        self.works.insert(s.id.into(), Work { given: vec![0; s.needs.len() + (s.gold > 0) as usize], ..Default::default() });
+        self.add_quest(&format!("work_{}", s.id));
+    }
+    fn finish_work(&mut self, id: &str) {
+        let w = self.works.entry(id.into()).or_default();
+        w.done = true;
+        self.flags.insert(format!("built_{id}"));
+    }
+    /// Everything standing and everybody moved in, for old saves, pictures and tests.
+    pub fn finish_works(&mut self, but: &[&str]) {
+        self.flags.insert("works_begun".into());
+        self.seen_events.insert("works_begin".into());
+        for s in SITES.iter().filter(|s| !but.contains(&s.id)) {
+            self.finish_work(s.id);
+            self.seen_events.insert(format!("built_{}", s.id));
+            self.quests.retain(|q| *q != format!("work_{}", s.id));
+            self.quests_done.insert(format!("work_{}", s.id));
+        }
+    }
+    /// (handed over, needed), counting the finished job as the last step.
+    pub(crate) fn work_progress(&self, id: &str) -> (u32, u32) {
+        let Some(s) = site(id) else { return (0, 1) };
+        let needs = World::work_needs(s);
+        if self.stage(id) == Stage::Done { return (100, 100) }
+        let part: f32 = needs.iter().enumerate().map(|(i, n)| self.work_given(s, i).min(n.1) as f32 / n.1 as f32).sum::<f32>() / needs.len() as f32;
+        ((part * 99.0) as u32, 100)
+    }
+}

@@ -9,4 +9,5 @@ pub mod bust;
 pub mod items;
 pub mod keys;
 pub mod props;
+pub mod ruin;
 pub mod terrain;

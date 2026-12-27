@@ -418,7 +418,7 @@ impl World {
     pub fn end_day(&mut self, passed_out: bool) {
         let mut sum = Summary { passed_out, ..Default::default() };
         let mut by: std::collections::BTreeMap<String, (u32, i64)> = Default::default();
-        let mult = if self.rank() >= 9 { 1.05 } else { 1.0 };
+        let mult = 1.0 + if self.rank() >= 9 { 0.05 } else { 0.0 } + if self.flag("built_harbour") { 0.05 } else { 0.0 };
         for s in std::mem::take(&mut self.ship) {
             let pk = match s.id.def().cat {
                 Cat::Crop | Cat::Flower | Cat::Fruit if self.p.perk("tiller") => 1.1,
@@ -706,6 +706,7 @@ impl World {
         if self.raining() {
             for s in self.soil.values_mut() { s.water = true }
         }
+        self.works_overnight();
         self.place_npcs_for_day();
         self.place_animals();
         self.roll_requests();
@@ -714,7 +715,7 @@ impl World {
         }
         let today = (self.season(), self.dom());
         for n in &DATA.npcs {
-            if n.birthday == today && n.id != "isolde" { self.last_summary.notes.push(format!("It's {}'s birthday.", n.first)) }
+            if n.birthday == today && n.id != "isolde" && !self.not_arrived(&n.id) { self.last_summary.notes.push(format!("It's {}'s birthday.", n.first)) }
         }
         self.check_quests();
     }

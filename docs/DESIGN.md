@@ -35,6 +35,17 @@ Homes: the manor, the inn (four lodgers and staff), the store, Gable House (a cl
 
 New villagers go at the end of `data/npcs3.txt`, since saves refer to them by position. Saves from before the town grew are fitted to the new map when loaded (`settle_into_new_maps`): belongings left in the village move to open ground nearby.
 
+### Mending the village
+
+The same winter the lantern went out, storms broke the village and families left. `sim::works` holds ten jobs, offered one at a time, each needing a town rank and a few quiet days after the last. A job goes from *broken*, to *raising* once its materials and gold are handed over (in parts, if you like), to *done* after some nights. Helping once a day costs an hour and 25 stamina and saves a day.
+
+- **Lamps, fountain:** the streets are dark and the basin is dry until they're mended.
+- **Tea room, school, net loft, Gable House:** boarded up. Nobody can go in, and their people don't live here, until they're done.
+- **Museum, chandlery:** open, but leaking. A mended chandlery adds 5% to everything shipped.
+- **Bakery, bandstand:** new, on empty plots. Toby moves out of the inn to bake with Nell, and Caspian plays on the green on Sundays.
+
+The map itself never changes: plots and houses always take up their finished space, so nothing you own is ever in the way of a building. Only the drawing, the doors and who is about depend on the stage. Drawings of ruins and scaffolding are made from the finished building (`art::ruin`). Saves from before this existed keep every house and neighbour they had, and get the bakery and bandstand as new jobs.
+
 ## How it works, and where it came from
 
 The two games' wikis were read for how their systems fit together. Names, text, art, music, maps and characters here are original.

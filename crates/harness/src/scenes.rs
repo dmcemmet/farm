@@ -7,6 +7,10 @@ pub type Scene = (&'static str, fn() -> Rig);
 fn fest(r: Rig) -> Rig { done(r.with(|w| w.pass_time(10.0))) }
 fn done(mut r: Rig) -> Rig { r.settle(); r }
 fn menu(m: Menu) -> Rig { let mut r = Rig::world(1, 9, 11.0).at(Farm, 40, 25, Dir::Right).with(lived_in); r.settle(); r.open(m); r }
+/// The village as it is found: nothing mended yet.
+fn ruins(w: &mut World) { w.works.clear(); w.flags.retain(|f| !f.starts_with("built_")); w.place_npcs_for_day(); w.ev.clear() }
+fn work(w: &mut World, id: &str, given: &[u32]) { w.works.insert(id.into(), sim::works::Work { given: given.to_vec(), ..Default::default() }); }
+fn raise(w: &mut World, id: &str) { w.works.insert(id.into(), sim::works::Work { ready: Some(w.day + 3), ..Default::default() }); w.place_npcs_for_day(); w.ev.clear() }
 fn tab(t: Tab) -> Rig { menu(Menu::Bag(t)) }
 fn ui(u: Ui) -> Rig { menu(Menu::Of(u)) }
 fn title(p: Page) -> Rig { let mut r = Rig::new(1440, 810); r.settle(); r.g.screen = Screen::Title(p); r.settle(); r }
@@ -34,6 +38,21 @@ pub const SCENES: &[Scene] = &[
     ("controls_xbox", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Xbox); r.settle(); r.open(Menu::Controls); r }),
     ("controls_playstation", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::PlayStation); r.settle(); r.open(Menu::Controls); r }),
     ("deck_controls", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Deck); r.i.screen = (1280, 800); r.settle(); r.open(Menu::Controls); r }),
+    ("ruin_tearoom", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 76, 43, Dir::Up).with(ruins).with(|w| { w.works.insert("tearoom".into(), Default::default()); }); r.settle(); r }),
+    ("ruin_north", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 70, 23, Dir::Up).with(ruins); r.settle(); r }),
+    ("ruin_south", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 50, 65, Dir::Up).with(ruins).with(|w| { work(w, "netloft", &[60, 60, 4, 900]); }); r.settle(); r }),
+    ("ruin_east", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 88, 45, Dir::Up).with(ruins); r.settle(); r }),
+    ("raise_tearoom", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 76, 43, Dir::Up).with(ruins).with(|w| { raise(w, "tearoom"); }); r.settle(); r }),
+    ("raise_bakery", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 78, 33, Dir::Up).with(ruins).with(|w| { raise(w, "bakery"); }); r.settle(); r }),
+    ("raise_bandstand", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 55, 74, Dir::Up).with(ruins).with(|w| { raise(w, "bandstand"); }); r.settle(); r }),
+    ("raise_school", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 64, 23, Dir::Up).with(ruins).with(|w| { raise(w, "school"); }); r.settle(); r }),
+    ("town_bakery", || done(Rig::world(0, 9, 11.0).at(Town, 78, 33, Dir::Up))),
+    ("town_bandstand", || done(Rig::world(2, 7, 13.0).at(Town, 55, 74, Dir::Up))),
+    ("bakery", || done(Rig::world(0, 9, 11.0).at(Bakery, 6, 8, Dir::Up))),
+    ("ruin_night", || { let mut r = Rig::world(0, 9, 21.0).at(Town, 60, 47, Dir::Up).with(ruins); r.settle(); r }),
+    ("ui_works", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 50, 62, Dir::Up).with(lived_in).with(ruins).with(|w| { work(w, "netloft", &[60, 60, 4, 900]); }); r.settle(); r.open(Menu::Of(Ui::Works("netloft".into()))); r }),
+    ("ui_works_raising", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 50, 62, Dir::Up).with(lived_in).with(ruins).with(|w| raise(w, "bakery")); r.settle(); r.open(Menu::Of(Ui::Works("bakery".into()))); r }),
+    ("map_ruins", || { let mut r = Rig::world(0, 9, 11.0).at(Town, 58, 47, Dir::Down).with(ruins).with(|w| work(w, "tearoom", &[10, 0, 0, 0])); r.settle(); r.open(Menu::Bag(Tab::Map)); r }),
     ("title_options", || title(Page::Options)),
     ("title_credits", || title(Page::Credits)),
     ("arrival", || { let mut r = Rig::new(1440, 810); r.g.start(World::new(5, "Robin", "Wickfield", Avatar::default()), 0); for _ in 0..900 { r.step(); if r.g.talk.is_some() { break } } r.run(200); r }),

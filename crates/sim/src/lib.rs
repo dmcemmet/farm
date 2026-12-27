@@ -13,6 +13,7 @@ pub mod npc;
 pub mod player;
 pub mod rng;
 pub mod town;
+pub mod works;
 pub mod world;
 
 pub use data::{find, it, Cat, ItemId, DATA};

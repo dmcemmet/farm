@@ -130,7 +130,7 @@ impl World {
         for i in 0..route.len() {
             let m = static_map(route[i]);
             let objs = self.objs.get(&route[i]);
-            let block = |x: i32, y: i32| objs.and_then(|o| o.get(&(x, y))).is_some_and(|o| o.solid());
+            let block = |x: i32, y: i32| objs.and_then(|o| o.get(&(x, y))).is_some_and(|o| o.solid()) || self.work_sign(route[i], x, y);
             if i + 1 == route.len() {
                 for p in astar(m, &block, cur, (to.1, to.2))?.into_iter().skip(1) { out.push_back((route[i], p.0, p.1)) }
             } else {
@@ -150,6 +150,9 @@ impl World {
         let day = DAYS[self.weekday()].to_lowercase();
         let season = SEASONS[self.season()].to_lowercase();
         let get = |k: &str| d.sched.iter().find(|s| s.0 == k).map(|s| &s.1);
+        // moving house changes everything about their day
+        if d.id == "toby" && !self.shut(MapId::Bakery) { if let Some(s) = get("bakery") { return s } }
+        if d.id == "caspian" && self.weekday() == 6 && !self.raining() && self.flag("built_bandstand") { if let Some(s) = get("bandstand") { return s } }
         (if self.raining() || self.weather == Weather::Snow && self.season() == 3 && self.dom() % 3 == 0 { get("rain") } else { None })
             .or_else(|| get(&day)).or_else(|| get(&season)).or_else(|| get("default")).expect("default schedule")
     }
@@ -158,24 +161,33 @@ impl World {
         match DATA.npcs[i].id.as_str() {
             "vesper" => !self.flag("vesper_met"),
             "isolde" => !self.flag("lantern_lit"),
-            _ => false,
+            id => self.not_arrived(id),
         }
+    }
+    /// Where the timetable wants them at `now`, passing over houses that are still ruins.
+    fn sched_goal(&self, i: usize, now: u32) -> Option<String> {
+        // builders spend the working day on the site
+        if (540..1020).contains(&now) && !self.raining() && self.weekday() < 5 && matches!(DATA.npcs[i].id.as_str(), "rowan" | "jory") {
+            if let Some(s) = self.current_work().filter(|s| self.stage(s.id) == crate::works::Stage::Raising) {
+                let k = if DATA.npcs[i].id == "rowan" { "a" } else { "b" };
+                return Some(format!("town.work_{}_{k}", s.id));
+            }
+        }
+        self.sched_for(i).iter().rev().filter(|e| e.0 <= now).map(|e| &e.1).find(|g| resolve_spot(g).is_none_or(|s| !self.shut(s.0))).cloned()
     }
 
     pub fn place_npcs_for_day(&mut self) {
         for i in 0..self.npcs.len() {
-            let home = if self.p.spouse == Some(i) { "farmhouse.kitchen" } else if DATA.npcs[i].id == "isolde" { "lamphouse.table" } else { &DATA.npcs[i].home };
-            let s = self.sched_for(i);
             // Before their first entry of the day people are at home.
-            let now = self.min as u32;
-            let spot = s.iter().rev().find(|e| e.0 <= now).map(|e| e.1.as_str()).filter(|_| self.p.spouse != Some(i)).unwrap_or(home);
-            let (m, x, y) = if self.npc_hidden(i) { (MapId::Void, 1, 1) } else { resolve_spot(spot).unwrap_or((MapId::Void, 1, 1)) };
+            let home = if self.p.spouse == Some(i) { "farmhouse.kitchen" } else if DATA.npcs[i].id == "isolde" { "lamphouse.table" } else if DATA.npcs[i].id == "toby" && !self.shut(MapId::Bakery) { "bakery.bed_toby" } else { &DATA.npcs[i].home };
+            let spot = self.sched_goal(i, self.min as u32).filter(|_| self.p.spouse != Some(i)).unwrap_or(home.to_string());
+            let (m, x, y) = if self.npc_hidden(i) { (MapId::Void, 1, 1) } else { resolve_spot(&spot).unwrap_or((MapId::Void, 1, 1)) };
             let n = &mut self.npcs[i];
             n.map = m;
             n.x = x as f32 * TILE + 8.0;
             n.y = y as f32 * TILE + 13.0;
             n.path.clear();
-            n.goal = spot.to_string();
+            n.goal = spot;
             n.talked = false;
             n.gifted = false;
             n.dir = Dir::Down;
@@ -188,7 +200,7 @@ impl World {
         let now = self.min as u32;
         for i in 0..self.npcs.len() {
             if self.npc_hidden(i) { continue }
-            let mut goal = self.sched_for(i).iter().rev().find(|e| e.0 <= now).map(|e| e.1.clone());
+            let mut goal = self.sched_goal(i, now);
             if self.p.spouse == Some(i) {
                 goal = Some(if now < 540 { "farmhouse.kitchen" } else if self.raining() || now > 1080 { "farmhouse.kitchen" } else { "farm.porch" }.to_string());
             }
@@ -303,6 +315,7 @@ impl World {
                 "sat" if self.weekday() == 5 => 5,
                 "dating" if n.dating && self.p.spouse != Some(i) => 5,
                 "married" if self.p.spouse == Some(i) => 8,
+                t if t == "bakery" && !self.shut(MapId::Bakery) => 4,
                 "y2" if self.year() == 2 => 2,
                 "y3" if self.year() >= 3 => 2,
                 t if t.starts_with("act") => { let k: u32 = t[3..].parse().unwrap_or(9); let a = self.act(); if a >= k && (k < 5 || self.flag("lantern_lit")) && !(k < 5 && self.flag("lantern_lit")) { 5 } else { 0 } }

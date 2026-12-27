@@ -15,7 +15,7 @@ pub fn place(kind: &str) -> Option<(&'static str, &'static str)> {
         "manor" => ("Manor", "The manor"), "beachhut" => ("Fishing hut", "Fishing hut"), "witchhut" => ("Sable's cottage", "Sable's cottage"), "hermitage" => ("Hermitage", "The hermitage"),
         "lantern_tower" => ("Long Lantern", "The Long Lantern"), "flame_shrine" => ("Four Flames", "Shrine of the four flames"), "vesper_shrine" => ("Moth shrine", "Moth shrine"),
         "mine_gate" => ("The Underglow", "The Underglow (mine)"), "tearoom" => ("Tea room", "The Dog-Eared Page, tea and books"), "school" => ("School", "The schoolhouse"), "harbour" => ("Chandlery", "Crane's Chandlery"), "netloft" => ("", "The Net Loft, home of the Rudds"),
-        "gablehouse" => ("", "Gable House, home of the Linds"), "lamphouse" => ("", "The Lamp House"), "fountain" => ("", "The square"), "ship" => ("", "The 'Second Thoughts'"), "telescope" => ("", "Telescope"), "board" => ("", "Notice board"), "stall" => ("", "Saturday market"), "shipbin" => ("", "Shipping bin"),
+        "gablehouse" => ("", "Gable House, home of the Linds"), "lamphouse" => ("", "The Lamp House"), "bakery" => ("Bakery", "Fennick & Fell, bakers"), "bandstand" => ("", "The bandstand"), "fountain" => ("", "The square"), "ship" => ("", "The 'Second Thoughts'"), "telescope" => ("", "Telescope"), "board" => ("", "Notice board"), "stall" => ("", "Saturday market"), "shipbin" => ("", "Shipping bin"),
         _ => return None,
     })
 }
@@ -114,6 +114,7 @@ pub fn draw(w: &World, id: MapId) -> Img {
             "oaktree" | "ancienttree" => marks.push((p.y + 1, p.x, Mark::Tree(0))), "birchtree" => marks.push((p.y + 1, p.x, Mark::Tree(2))), "mapletree" => marks.push((p.y + 1, p.x, Mark::Tree(3))),
             "palm" => marks.push((p.y + 1, p.x, Mark::Tree(200))),
             "palmbush" => if (p.x + p.y) % 2 == 0 { marks.push((p.y + 1, p.x, Mark::Tree(201))) },
+            n if w.prop_stage(id, n) != sim::works::Stage::Done && n != "lamppost" => { let s = sim::works::SITES.iter().find(|s| s.prop == n).unwrap(); marks.push((p.y + p.h, p.x, Mark::Prop(if s.fresh { "plot" } else if s.shut.is_some() { "ruin" } else { n }.into(), p.w))) }
             n => marks.push((p.y + p.h, p.x, Mark::Prop(n.into(), p.w))),
         }
     }
@@ -188,6 +189,10 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
         "harbour" => house(im, 23, 9, 8, 0x706864, 0x8aa4a8, true),
         "netloft" => house(im, 18, 8, 7, 0x7c7470, 0xd08a68, false),
         "gablehouse" => house(im, 18, 8, 8, 0x6c9084, 0xf0e4c8, true),
+        "bakery" => house(im, 20, 8, 8, 0xc08a48, 0xf4e2c0, true),
+        "ruin" => { house(im, 19, 8, 7, 0x8c8478, 0xb8ac98, false); im.rect(cx - 6, base - 13, 5, 3, INK); im.rect(cx + 4, base - 12, 3, 2, INK); im.line(cx - 2, base - 5, cx + 2, base - 1, rgb(0xd8c8a8)) }
+        "plot" => { let (x0, x1, y0) = (cx - wide / 2, cx + wide / 2, base - 8); for x in (x0..x1).step_by(3) { im.set(x, y0, INK); im.set(x, base, INK) } for y in (y0..base).step_by(3) { im.set(x0, y, INK); im.set(x1, y, INK) } }
+        "bandstand" => { let t = Img::text(&[".....#.....", "...##g##...", ".##ggggg##.", "###########", ".#.#...#.#.", ".#.#...#.#.", "###########", ".#wwwwwww#.", "..#######.."], &[('#', INK), ('g', 0x6c9084), ('w', 0xe4dccc)]); im.blit(&t, cx - 5, base - 9) }
         "lamphouse" => house(im, 17, 7, 6, 0x5a8078, 0xd8ccb8, false),
         "fountain" => { im.ell(cx as f32 + 0.5, base as f32 - 2.0, 4.5, 3.2, INK); im.ell(cx as f32 + 0.5, base as f32 - 2.4, 3.5, 2.2, rgb(0xa8ccd0)); im.rect(cx, base - 7, 1, 5, INK); im.set(cx - 1, base - 7, rgb(0xe8f0f0)); im.set(cx + 1, base - 7, rgb(0xe8f0f0)) }
         "ship" => { let t = Img::text(&["......#........", "......#w...#...", ".....w#ww..#w..", "....ww#www.#ww.", "...www#www.#ww.", "......#....#...", "###############", "#bbbbbbbbbbbbb#", ".#rrrrrrrrrrr#.", "..###########.."], &[('#', INK), ('w', 0xf4ead0), ('b', 0x7a949c), ('r', 0xb4584c)]); im.blit(&t, cx - 7, base - 10) }

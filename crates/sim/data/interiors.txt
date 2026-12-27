@@ -259,3 +259,16 @@ style=stone
 #.3..........#
 #p...DD......#
 spots 0=bed_tamsin:b 1=bed_isolde:b 2=table:c 3=window
+[bakery]
+style=shop
+####################
+##w#o#o##w###w##w###
+#...........#......#
+#.1.5.......#.0..2.#
+#.......xx..#......#
+#4..........=..rr..#
+#CCCC...h...#..rr..#
+#...........#tt3...#
+#p..........#ttc..p#
+#....DD....#########
+spots 0=bed_toby:b 1=oven 2=bed_nell:b 3=table:c 4=counter 5=oven2

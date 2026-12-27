@@ -773,6 +773,7 @@ impl World {
         if self.p.swim { return Some("Dive".into()) }
         if let Some(n) = self.npc_near(t) { return Some(format!("Talk to {}", DATA.npcs[n].first)) }
         if let Some(a) = self.animal_near(t) { return Some(format!("Pet {}", self.animals[a].name)) }
+        if let Some(s) = self.work_at(m, t.0, t.1) { return Some(if self.works.contains_key(s.id) { "See the Plans" } else { "Look" }.into()) }
         if let Some(o) = self.obj(m, t.0, t.1) {
             return Some(match o {
                 Obj::Forage(i) => format!("Pick {}", i.def().name),
@@ -808,6 +809,7 @@ impl World {
         if self.fest_interact(t) { return }
         if let Some(n) = self.npc_near(t) { return self.talk(n) }
         if let Some(a) = self.animal_near(t) { return self.pet_animal(a) }
+        if let Some(s) = self.work_at(m, x, y) { return self.look_at_work(s) }
         if self.interact_obj(x, y) { return }
         if m == MapId::Farm && self.soil.get(&t).is_some_and(|s| s.crop.as_ref().is_some_and(|c| c.ripe())) {
             self.harvest(x, y);
@@ -855,6 +857,7 @@ impl World {
             }
             "fountain" => self.toast(if self.season() == 3 { "Frozen mid-splash. Someone has given the ice a scarf." } else { "Pennies wink at the bottom. Most of the wishes are Pim's." }),
             "ship" => self.ev.push(Ev::Note("The 'Second Thoughts', trading ketch. Ottilie sends her up the coast with your turnips and gets news back.".into())),
+            "bandstand" => self.toast(if self.weekday() == 6 { "Caspian plays here on Sundays, and nobody pretends to be busy." } else { "Eight posts, one roof, very good echo." }),
             "well" => self.toast("Cold and clear. Something glints at the bottom."),
             "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere Village" } else { "South: The Whisperwood" }.into())),
             _ => {}
@@ -864,7 +867,7 @@ impl World {
     fn use_counter(&mut self, m: MapId) {
         let keeper = match m {
             MapId::Store => "mina", MapId::Inn => "dot", MapId::Smithy => "emeric", MapId::Carpenter => "bram",
-            MapId::Ranch => "hollis", MapId::Clinic => "linnea", MapId::Museum => "juniper", MapId::Tearoom => "wren", MapId::Harbour => "ottilie", _ => return,
+            MapId::Ranch => "hollis", MapId::Clinic => "linnea", MapId::Museum => "juniper", MapId::Tearoom => "wren", MapId::Harbour => "ottilie", MapId::Bakery => "toby", _ => return,
         };
         let n = &self.npcs[npc_ix(keeper).unwrap()];
         if n.map != m || !n.path.is_empty() {
@@ -879,6 +882,7 @@ impl World {
             MapId::Inn => Ui::Shop("inn".into()),
             MapId::Tearoom => Ui::Shop("tearoom".into()),
             MapId::Harbour => Ui::Shop("harbour".into()),
+            MapId::Bakery => Ui::Shop("bakery".into()),
             _ => Ui::Shop("clinic".into()),
         }));
     }
@@ -926,7 +930,7 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "shipbin" => "Ship Goods", "board" => "Read Board", "board_chest" => "Claim Rewards", "vesper_shrine" => "Commune",
         "flame_shrine" => "Make Offering", "kitchen" | "stove" => "Cook", "bigbed" => "Sleep", "mine_gate" => "Enter Mine",
         "counter" => "Shop", "stall" => "Browse", "memorial" | "sign" => "Read", "lantern_tower" => "Look",
-        "bookcase" => "Read", "telescope" => "Look", "well" | "fountain" | "ship" => "Look", _ => return None,
+        "bookcase" => "Read", "telescope" => "Look", "well" | "fountain" | "ship" | "bandstand" => "Look", _ => return None,
     })
 }
 
