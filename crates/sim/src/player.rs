@@ -322,7 +322,7 @@ impl World {
     pub fn till(&mut self, x: i32, y: i32) -> bool {
         if self.p.map != MapId::Farm || self.soil.contains_key(&(x, y)) || self.obj(MapId::Farm, x, y).is_some() { return false }
         if self.tile_blocked(MapId::Farm, x, y, false) || !matches!(static_map(MapId::Farm).at(x, y), G::Grass | G::Meadow | G::Dirt) { return false }
-        if static_map(MapId::Farm).props.iter().any(|p| x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h) { return false }
+        if static_map(MapId::Farm).props.iter().any(|p| !p.soft() && x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h) { return false }
         let wet = self.raining();
         self.soil.insert((x, y), Soil { water: wet, ..Default::default() });
         self.fx("dirt", x, y);

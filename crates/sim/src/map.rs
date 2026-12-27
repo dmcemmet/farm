@@ -70,6 +70,11 @@ pub struct Prop {
     pub var: u32,
 }
 
+impl Prop {
+    /// Loose greenery: it can be dug, built and planted over.
+    pub fn soft(&self) -> bool { matches!(self.kind.as_str(), "tallgrass" | "beachgrass" | "wildflowers" | "fern" | "shrooms") }
+}
+
 #[derive(Clone, Debug)]
 pub struct Warp {
     pub x: i32,
@@ -96,6 +101,29 @@ pub struct Map {
     pub style: String,
     /// Mine biome 0..4, otherwise 0
     pub biome: u32,
+}
+
+/// Long straight stretches become gentle S-bends that still start and end where they should.
+fn wander(pts: &[(i32, i32)], g: G) -> Vec<(i32, i32)> {
+    let mut v = vec![pts[0]];
+    for k in pts.windows(2) {
+        let ((ax, ay), (bx, by)) = (k[0], k[1]);
+        let (dx, dy) = ((bx - ax) as f32, (by - ay) as f32);
+        let len = (dx * dx + dy * dy).sqrt();
+        if len >= 14.0 && matches!(g, G::Dirt | G::Cobble | G::Water) {
+            let n = (len / 2.0) as i32;
+            let waves = (len / 17.0).round().max(1.0);
+            let amp = if g == G::Cobble { 1.15 } else { 1.7 };
+            let side = if hash2(ax, by, 3) % 2 == 0 { 1.0 } else { -1.0 };
+            for i in 1..n {
+                let t = i as f32 / n as f32;
+                let o = (t * std::f32::consts::TAU * waves / 2.0).sin() * (t * std::f32::consts::PI).sin().min(0.6) / 0.6 * amp * side;
+                v.push(((ax as f32 + dx * t - dy / len * o).round() as i32, (ay as f32 + dy * t + dx / len * o).round() as i32));
+            }
+        }
+        v.push((bx, by));
+    }
+    v
 }
 
 impl Map {
@@ -147,6 +175,8 @@ impl Map {
     }
     /// Polyline of the given width.
     pub fn path(&mut self, pts: &[(i32, i32)], w: i32, g: G) {
+        let bent = wander(pts, g);
+        let pts = &bent[..];
         for p in pts.windows(2) {
             let ((x0, y0), (x1, y1)) = (p[0], p[1]);
             let n = (x1 - x0).abs().max((y1 - y0).abs()).max(1);
@@ -220,6 +250,35 @@ impl Map {
                     let ok = matches!(self.g[k], G::Grass | G::Meadow | G::Rock | G::Sand);
                     self.wild[k] = ok && !near_path && !self.solid[k];
                 }
+            }
+        }
+    }
+    /// Place set dressing, but only where it blocks neither a road, a door nor a meeting place.
+    fn dress(&mut self, kind: &str, x: i32, y: i32, w: i32, h: i32, solid: bool) -> bool {
+        let gap = solid as i32;
+        for ty in y - gap..y + h + gap {
+            for tx in x - gap..x + w + gap {
+                let own = tx >= x && ty >= y && tx < x + w && ty < y + h;
+                if !self.inside(tx, ty) || own && self.is_solid(tx, ty) { return false }
+                if own && !matches!(self.at(tx, ty), G::Grass | G::Meadow | G::Sand | G::Rock) { return false }
+                if solid && (matches!(self.at(tx, ty), G::Plank) || self.warp_at(tx, ty).is_some() || self.spots.values().any(|s| (s.0 - tx).abs() < 2 && (s.1 - ty).abs() < 2)) { return false }
+            }
+        }
+        if self.props.iter().any(|p| x < p.x + p.w && x + w > p.x && y < p.y + p.h && y + h > p.y) { return false }
+        self.prop(kind, x, y, w, h, solid);
+        for ty in y..y + h { for tx in x..x + w { let k = (ty * self.w + tx) as usize; self.wild[k] = false } }
+        true
+    }
+    /// Groves, shrubs and rocks in the empty parts. `kinds` are (name, width, solid, weight).
+    fn landscape(&mut self, seed: u32, one_in: u32, kinds: &[(&str, i32, bool, u32)]) {
+        let total: u32 = kinds.iter().map(|k| k.3).sum();
+        for y in 2..self.h - 2 {
+            for x in 2..self.w - 2 {
+                // clumpy: some neighbourhoods are thick, others open
+                let thick = hash2(x / 7, y / 6, seed) % 3;
+                if hash2(x, y, seed + 1) % (one_in * (1 + thick * 2)) != 0 { continue }
+                let mut r = hash2(x, y, seed + 2) % total;
+                for k in kinds { if r < k.3 { self.dress(k.0, x, y, k.1, 1, k.2); break } r -= k.3 }
             }
         }
     }
@@ -408,6 +467,8 @@ fn farm() -> Map {
     m.spot("shrine", 24, 15);
     m.spot("porch", 40, 20);
     m.spot("gate", 74, 27);
+    for (k, x, y, w) in [("woodpile", 46, 15, 2), ("barrels", 35, 17, 1), ("hydrangea", 34, 15, 1), ("birdbath", 49, 20, 1), ("hydrangea", 46, 16, 1), ("planter", 38, 20, 1), ("planter", 42, 20, 1)] { m.dress(k, x, y, w, 1, true); }
+    m.landscape(451, 13, &[("wildflowers", 1, false, 12), ("tallgrass", 1, false, 10)]);
     m.mark_wild(3, 3, 74, 50);
     for y in 10..24 {
         for x in 20..72 {
@@ -426,7 +487,7 @@ fn town() -> Map {
     // river
     m.path(&[(32, 0), (31, 12), (30, 24), (31, 36), (28, 50), (29, 67)], 5, G::Water);
     // roads
-    m.path(&[(0, 28), (87, 28)], 3, G::Cobble);
+    m.path(&[(0, 28), (24, 28), (37, 28), (52, 28), (87, 28)], 3, G::Cobble);
     m.path(&[(61, 28), (61, 0)], 3, G::Cobble);
     m.path(&[(44, 28), (44, 67)], 3, G::Cobble);
     m.blob(44, 29, 9, 7, G::Cobble);
@@ -529,6 +590,16 @@ fn town() -> Map {
             }
         }
     }
+    for (k, x, y, w, s) in [
+        ("planter", 46, 21, 1, true), ("planter", 61, 21, 1, true), ("barrels", 48, 21, 1, true), ("cart", 32, 22, 2, true), ("planter", 33, 21, 1, true), ("planter", 43, 21, 1, true),
+        ("hedge", 70, 22, 2, true), ("hedge", 77, 22, 2, true), ("birdbath", 80, 23, 1, true), ("woodpile", 23, 17, 2, true), ("woodpile", 11, 18, 2, true), ("log", 22, 20, 2, true),
+        ("haybale", 21, 40, 1, true), ("haybale", 22, 41, 1, true), ("haybale", 9, 41, 1, true), ("cart", 23, 38, 2, true), ("barrels", 79, 34, 1, true), ("crates", 78, 35, 2, true),
+        ("laundry", 64, 40, 3, true), ("birdbath", 47, 42, 1, true), ("picket", 50, 41, 1, true), ("picket", 51, 41, 1, true), ("picket", 52, 41, 1, true), ("picket", 53, 41, 1, true), ("picket", 57, 41, 1, true), ("picket", 58, 41, 1, true),
+        ("birdbath", 45, 9, 1, true), ("vegbed", 65, 43, 3, false), ("vegbed", 65, 45, 3, false), ("vegbed", 69, 43, 3, false), ("scarecrow_prop", 69, 45, 1, true), ("vegbed", 12, 32, 3, false),
+        ("planter", 57, 37, 1, true), ("planter", 65, 37, 1, true), ("hydrangea", 56, 35, 1, true), ("hydrangea", 66, 35, 1, true), ("hydrangea", 38, 9, 1, true), ("hydrangea", 53, 9, 1, true), ("hydrangea", 69, 19, 1, true),
+    ] { m.dress(k, x, y, w, 1, s); }
+    for x in (37..=54).step_by(1) { if !(44..=47).contains(&x) { m.dress("hedge", x, 13, 1, 1, true); } }
+    m.landscape(411, 9, &[("oaktree", 1, true, 10), ("birchtree", 1, true, 6), ("mapletree", 1, true, 5), ("bush", 1, true, 6), ("hydrangea", 1, true, 4), ("rocks", 1, true, 3), ("log", 2, true, 1), ("wildflowers", 1, false, 16), ("tallgrass", 1, false, 16), ("fern", 1, false, 6)]);
     m.clear_spots();
     m
 }
@@ -556,7 +627,7 @@ fn forest() -> Map {
     m.blob(18, 43, 11, 7, G::Water);
     m.path(&[(56, 0), (55, 14), (57, 26), (54, 34)], 4, G::Water);
     m.path(&[(54, 34), (40, 47), (28, 45)], 3, G::Water);
-    m.path(&[(41, 0), (41, 28), (46, 37), (63, 41)], 3, G::Dirt);
+    m.path(&[(41, 0), (41, 28), (46, 37), (54, 39), (63, 41)], 3, G::Dirt);
     m.path(&[(41, 20), (32, 18), (32, 14)], 2, G::Dirt);
     m.path(&[(32, 18), (12, 29)], 2, G::Dirt);
     m.path(&[(14, 28), (20, 33)], 2, G::Dirt);
@@ -595,6 +666,7 @@ fn forest() -> Map {
     m.spot("stump", 46, 35);
     m.spot("pond", 20, 34);
     ring(&mut m, 41, 31, 6.0, 4.0);
+    m.landscape(421, 7, &[("birchtree", 1, true, 4), ("bush", 1, true, 5), ("rocks", 1, true, 4), ("log", 2, true, 4), ("fern", 1, false, 22), ("tallgrass", 1, false, 12), ("wildflowers", 1, false, 10), ("shrooms", 1, false, 8)]);
     m.mark_wild(4, 4, 56, 48);
     m.clear_spots();
     m
@@ -641,6 +713,8 @@ fn beach() -> Map {
     m.spot("tidepool", 46, 17);
     m.spot("boat", 34, 14);
     ring(&mut m, 41, 14, 6.0, 4.0);
+    for (k, x, y, w) in [("nets", 26, 7, 2), ("barrels", 16, 10, 1), ("campfire", 42, 17, 1), ("log", 39, 18, 2), ("log", 44, 18, 2), ("driftwood", 8, 19, 2), ("driftwood", 54, 19, 2), ("anchor", 28, 11, 1)] { m.dress(k, x, y, w, 1, true); }
+    m.landscape(431, 16, &[("beachgrass", 1, false, 16), ("driftwood", 2, true, 2), ("rocks", 1, true, 3), ("wildflowers", 1, false, 4)]);
     m.mark_wild(2, 7, 60, 14);
     m.clear_spots();
     m
@@ -693,6 +767,7 @@ fn mountain() -> Map {
     m.spot("quarry", 43, 30);
     m.spot("telescope", 52, 16);
     m.spot("mine_gate", 31, 14);
+    m.landscape(441, 11, &[("rocks", 1, true, 10), ("bush", 1, true, 3), ("log", 2, true, 2), ("fern", 1, false, 6), ("tallgrass", 1, false, 14), ("wildflowers", 1, false, 8)]);
     m.mark_wild(3, 9, 58, 36);
     m.clear_spots();
     m
