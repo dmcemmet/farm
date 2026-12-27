@@ -424,3 +424,12 @@ fn festival_opens_around_someone_already_waiting() {
     w.pass_time(10.0);
     assert!(w.fest.is_none());
 }
+
+#[test]
+fn reloading_does_not_forget_todays_present() {
+    let mut w = world();
+    w.npcs[3].gifted = true;
+    w.npcs[4].talked = true;
+    let w = World::load(&w.save().unwrap()).unwrap();
+    assert!(w.npcs[3].gifted && w.npcs[4].talked);
+}

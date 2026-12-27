@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/sim", "crates/art", "crates/game", "crates/app", "crates/harness"]
+members = ["crates/sim", "crates/art", "crates/game", "crates/gpu", "crates/app", "crates/harness"]
 
 [workspace.package]
 version = "0.1.0"
@@ -11,6 +11,7 @@ license = "MIT"
 sim = { path = "crates/sim" }
 art = { path = "crates/art" }
 game = { path = "crates/game" }
+gpu = { path = "crates/gpu" }
 serde = { version = "1", features = ["derive"] }
 ron = "0.12"
 png = "0.18"

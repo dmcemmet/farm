@@ -683,7 +683,10 @@ impl World {
             w.p.x = 4.5 * TILE;
             w.p.y = 5.8 * TILE;
         }
+        // back to where the hour finds them, remembering who has been spoken to today
+        let seen: Vec<_> = w.npcs.iter().map(|n| (n.talked, n.gifted)).collect();
         w.place_npcs_for_day();
+        for (n, s) in w.npcs.iter_mut().zip(seen) { (n.talked, n.gifted) = s }
         Ok(w)
     }
     pub fn arc_map(m: Map) -> Arc<Map> { Arc::new(m) }

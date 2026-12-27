@@ -74,7 +74,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 let mut y = vh / 2 + 4;
                 if any && cx.button("cont", r(x, y, 120, 19), "Continue") { next = Page::Load }
                 if any { y += 23 }
-                if cx.button("new", r(x, y, 120, 19), "New farm") { next = Page::Create; tm.avatar = Avatar::default(); tm.name = "Robin".into(); tm.farm = "Wickfield".into(); tm.field = 9; tm.dirty = true }
+                if cx.button("new", r(x, y, 120, 19), "New farm") { next = Page::Create; tm.avatar = Avatar::default(); tm.name = "Robin".into(); tm.farm = "Wickfield".into(); tm.field = 0; tm.dirty = true }
                 y += 23;
                 if cx.button("opt", r(x, y, 120, 19), "Settings") { next = Page::Options }
                 y += 23;
@@ -143,8 +143,7 @@ fn create(cx: &mut Cx, tm: &mut TitleMem, next: &mut Page, act: &mut Option<(u8,
     cx.well(r(b.x, b.y + 4, 106, 138));
     let l = tm.avatar.look();
     let k = key(&format!("{l:?}"), &[]);
-    let s = cx.sprite("face", &[k as u32], || art::chars::portrait(&l, "happy"));
-    cx.put(s, b.x + 5, b.y + 6);
+    cx.face(&l, "happy", b.x + 5, b.y + 6, true);
     let d = [Dir::Down, Dir::Right, Dir::Up, Dir::Left][((cx.t * 0.7) as usize) % 4];
     let f = (cx.t * 6.0) as u8 % 4;
     let s = cx.sprite("cc", &[k as u32, d as u32, f as u32], || art::chars::sprite(&l, d, art::chars::Pose::Walk(f)));
@@ -157,7 +156,7 @@ fn create(cx: &mut Cx, tm: &mut TitleMem, next: &mut Page, act: &mut Option<(u8,
         let q = cx.area(key("fld", &[i as u32]), f);
         cx.well(f);
         if q.hot { cx.frame(f, 0xffe09030) }
-        if q.click { tm.field = i }
+        if q.click { tm.field = i; tm.dirty = true }
         let t = if i == 0 { &mut tm.name } else { &mut tm.farm };
         if tm.field == i {
             if tm.dirty && !cx.inp.text.is_empty() { t.clear() }

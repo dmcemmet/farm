@@ -8,4 +8,5 @@ license.workspace = true
 sim.workspace = true
 art.workspace = true
 game.workspace = true
+gpu.workspace = true
 png.workspace = true

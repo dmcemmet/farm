@@ -33,9 +33,11 @@ pub struct View {
     pub hide_player: bool,
     /// Something on screen moved during the last frame.
     pub busy: bool,
+    /// Only others are moving: half the frame rate is plenty.
+    pub stir: bool,
 }
 impl Default for View {
-    fn default() -> Self { View { cam: (0.0, 0.0), bits: vec![], nums: vec![], shake: 0.0, flash: 0.0, emotes: vec![], ground: Img::new(16, 16), ground_id: 0, wet: vec![], seed: 1, ground_key: (None, 9, 0, 0), snap: true, leaf_t: 0.0, hide_player: false, busy: false } }
+    fn default() -> Self { View { cam: (0.0, 0.0), bits: vec![], nums: vec![], shake: 0.0, flash: 0.0, emotes: vec![], ground: Img::new(16, 16), ground_id: 0, wet: vec![], seed: 1, ground_key: (None, 9, 0, 0), snap: true, leaf_t: 0.0, hide_player: false, busy: false, stir: false } }
 }
 
 struct Dc<'a> { a: &'a mut Atlas, items: Vec<(i32, Quad)>, lights: Vec<Light>, cx: i32, cy: i32, w: i32, h: i32 }
@@ -110,6 +112,7 @@ impl View {
     }
 
     pub fn tick(&mut self, dt: f32, w: &World) {
+        self.stir = false;
         self.busy = !self.bits.is_empty() || !self.nums.is_empty() || self.shake > 0.0 || self.flash > 0.0;
         for b in &mut self.bits {
             b.t += dt;
@@ -159,7 +162,9 @@ impl View {
         if k == self.ground_key { return }
         self.ground_key = k;
         self.ground = art::terrain::bake(m, k.1);
-        self.ground_id += 1;
+        // unique for the life of the program: a new View must never look like an old one to the renderer
+        static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        self.ground_id = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let lava = m.g.contains(&G::Lava);
         self.wet = (0..m.w * m.h).map(|i| { let (x, y) = (i % m.w * 16, i / m.w * 16); if (y..y + 16).any(|y| (x..x + 16).any(|x| self.ground.px[(y * self.ground.w + x) as usize] >> 24 != 255)) { 1 + lava as u8 } else { 0 } }).collect();
     }
@@ -556,7 +561,7 @@ impl View {
                 let l = &DATA.npcs[i].look;
                 let (tx, ty) = n.tile();
                 let sits = !n.moving && w.map(id).props.iter().any(|p| matches!(p.kind.as_str(), "chair" | "bench") && ty == p.y && tx >= p.x && tx < p.x + p.w);
-                let pose = if n.moving { self.busy = true; Pose::Walk(step(n.walk)) } else if sits { Pose::Sit } else if blink(i as u32) && n.dir == Dir::Down { Pose::Blink } else { Pose::Walk(0) };
+                let pose = if n.moving { self.stir = true; Pose::Walk(step(n.walk)) } else if sits { Pose::Sit } else if blink(i as u32) && n.dir == Dir::Down { Pose::Blink } else { Pose::Walk(0) };
                 Self::person(c, l, hash_look(l), n.x, n.y, 0.0, n.dir, pose, false, None);
                 if let Some(e) = self.emotes.iter().find(|e| e.0 == i) { emote(c, e.1, n.x as i32, n.y as i32 - 52) }
                 else if w.dom() == DATA.npcs[i].birthday.1 && w.season() == DATA.npcs[i].birthday.0 && n.met && !n.gifted { emote(c, '★', n.x as i32, n.y as i32 - 52) }
@@ -610,7 +615,7 @@ impl View {
             if a.map != Some(id) { continue }
             let (x, y) = (a.x as i32, a.y as i32);
             if !c.seen(x - 20, y - 30, 40, 36) { continue }
-            if a.moving { self.busy = true }
+            if a.moving { self.stir = true }
             let f = if a.eating > 0.0 { 4 } else if a.moving { (t * 6.0) as u32 % 4 } else { 0 };
             let k = sim::farm::ANIMALS.iter().position(|k| k.id == a.kind).unwrap_or(0) as u32;
             let left = a.dir == Dir::Left;

@@ -128,10 +128,7 @@ fn items(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     // the farmer
     cx.well(r(b.x + 2, y, 72, 118));
     let l = w.p.avatar.look();
-    let k = key(&format!("{l:?}"), &[]);
-    let s = cx.sprite("face", &[k as u32], || art::chars::portrait(&l, "happy"));
-    let s2 = Sp { x: s.x + 14, y: s.y, w: 68, h: 96 };
-    cx.put(s2, b.x + 4, y + 2);
+    cx.face(&l, "happy", b.x + 4 - 15, y + 2, false);
     cx.text_mid(b.x + 38, y + 102, &w.p.name.clone(), INK);
     let x = b.x + 82;
     cx.text(x, y + 2, &format!("{} Farm", w.p.farm), INK);
@@ -280,7 +277,7 @@ fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     cx.well(r(x, b.y + 2, b.x2() - x - 1, b.h - 4));
     if !w.npcs[i].met { cx.para(x + 8, b.y + 10, 150, "You haven't met yet. Say hello when you see them around the village.", SOFT); return Out::Stay }
     let l = &d.look;
-    crate::hud::bust(cx, l, i as u32, "", x + 3, b.y + 5);
+    crate::hud::bust(cx, l, "", x + 3, b.y + 5);
     let tx = x + 104;
     let tw = b.x2() - tx - 5;
     let mut y = b.y + 8;
@@ -785,7 +782,7 @@ fn festival(cx: &mut Cx, w: &mut World) -> Out {
     cx.window(a, &d.name);
     let b = a.inset(12);
     let l = &DATA.npcs[d.host].look;
-    crate::hud::bust(cx, l, d.host as u32, "happy", b.x - 2, b.y + 4);
+    crate::hud::bust(cx, l, "happy", b.x - 2, b.y + 4);
     cx.para(b.x + 98, b.y + 8, b.w - 100, &d.intro, INK);
     if cx.button("fgo", r(b.x + 100, b.y + 76, 90, 18), "Let's begin!") {
         match d.kind.as_str() { "dance" => return Out::Go(Menu::Pick(Pick::Dance)), "potluck" => return Out::Go(Menu::Pick(Pick::Potluck)), "gifts" => return Out::Go(Menu::Pick(Pick::Gifts)), _ => { w.fest_start(None); return Out::Close } }

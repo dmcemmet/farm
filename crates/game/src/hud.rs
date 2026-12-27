@@ -217,10 +217,7 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
                 // each speaker sits before a round of coloured glass, leaded like the Lantern itself
         let bg = glass(cx, back);
         cx.put(bg, p.x + 3, p.y + 3);
-        let ph = key(&t.mood, &[]) as u32;
-        let av = key(&format!("{look:?}"), &[]) as u32;
-        let s = cx.sprite("port", &[ix, ph, av], || { let mut m = art::chars::portrait(&look, &t.mood); arch(&mut m); m });
-        cx.put(s, p.x + 3, p.y + 3);
+        cx.face(&look, &t.mood, p.x + 3, p.y + 3, true);
         let fr = cx.sprite("pframe", &[], || {
             let mut m = Img::new(102, 102); let br = ramp(0xa48c62);
             // arched brass window
@@ -271,7 +268,7 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
 }
 
 /// Trim a 96x96 picture to the shape of the portrait window.
-fn arch(m: &mut Img) { for y in 0..26 { for x in 0..m.w { let (fx, fy) = (x as f32 - 47.5, y as f32 + 3.0); if fy < 29.0 && (fx / 48.5).powi(2) + ((29.0 - fy) / 25.5).powi(2) > 1.0 { m.set(x, y, 0) } } } }
+pub fn arch(m: &mut Img) { let k = m.w as f32 / 96.0; for y in 0..(26.0 * k) as i32 { for x in 0..m.w { let (fx, fy) = ((x as f32 + 0.5) / k - 48.0, (y as f32 + 0.5) / k + 2.5); if fy < 29.0 && (fx / 48.5).powi(2) + ((29.0 - fy) / 25.5).powi(2) > 1.0 { m.set(x, y, 0) } } } }
 
 pub fn glass(cx: &mut Cx, back: u32) -> Sp {
     cx.sprite("pbg", &[back], || {
@@ -291,11 +288,8 @@ pub fn glass(cx: &mut Cx, back: u32) -> Sp {
         })
 }
 /// Portrait on its glass, for menus.
-pub fn bust(cx: &mut Cx, look: &sim::data::Look, id: u32, mood: &str, x: i32, y: i32) {
+pub fn bust(cx: &mut Cx, look: &sim::data::Look, mood: &str, x: i32, y: i32) {
     let bg = glass(cx, key(&format!("{:?}", look.topcol), &[]) as u32 % 4);
     cx.put(bg, x, y);
-    let ph = key(mood, &[]) as u32;
-    let av = key(&format!("{look:?}"), &[]) as u32;
-    let s = cx.sprite("port", &[id, ph, av], || { let mut m = art::chars::portrait(look, mood); arch(&mut m); m });
-    cx.put(s, x, y);
+    cx.face(look, mood, x, y, true);
 }

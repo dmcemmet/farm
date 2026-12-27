@@ -35,7 +35,7 @@ impl Atlas {
     fn seed(&mut self) { let mut w = Img::new(4, 4); w.rect(0, 0, 4, 4, rgb(0xffffff)); let s = self.put(key("white", &[]), &w); self.white = Sp { x: s.x + 1, y: s.y + 1, w: 2, h: 2 } }
     /// Call between frames: starts over when nearly full. Returns true if everything was dropped.
     pub fn maintain(&mut self) -> bool {
-        if self.bottom < ATLAS - 260 { return false }
+        if self.bottom < ATLAS - 460 { return false }
         self.clear();
         true
     }
@@ -86,6 +86,9 @@ pub struct Light { pub x: i16, pub y: i16, pub r: i16, pub power: i16, pub color
 /// Everything needed to put one picture on screen.
 #[derive(Clone, Default)]
 pub struct Frame {
+    /// Screen pixels per game pixel. The world is drawn at 1 and enlarged; the interface is
+    /// drawn straight at this size so illustrations keep their detail.
+    pub scale: i32,
     pub w: i32,
     pub h: i32,
     pub world: Vec<Quad>,
@@ -109,7 +112,7 @@ impl Frame {
             fn write_i16(&mut self, v: i16) { self.write_u64(v as u16 as u64) }
         }
         let mut h = F(0x9e3779b97f4a7c15);
-        (self.w, self.h, self.ambient).hash(&mut h);
+        (self.w, self.h, self.scale, self.ambient).hash(&mut h);
         self.world.hash(&mut h); self.ui.hash(&mut h); self.lights.hash(&mut h);
         h.finish()
     }
@@ -152,8 +155,11 @@ fn put(out: &mut Img, q: &Quad, pages: &[&Img; 2]) {
 }
 /// Number of brightness steps in lamp light: visible bands, like the hardware of the era.
 pub const LIGHT_STEPS: f32 = 24.0;
-/// Reference renderer.
-pub fn raster(f: &Frame, atlas: &Img, ground: &Img) -> Img {
+/// Reference renderer at game resolution.
+pub fn raster(f: &Frame, atlas: &Img, ground: &Img) -> Img { raster_at(f, atlas, ground, 1) }
+/// Reference renderer at `k` screen pixels per game pixel.
+pub fn raster_at(f: &Frame, atlas: &Img, ground: &Img, k: i32) -> Img {
+    let k = k.max(1);
     let mut out = Img::new(f.w, f.h);
     out.px.fill(rgb(0x140f1c));
     let pages = [atlas, ground];
@@ -172,6 +178,7 @@ pub fn raster(f: &Frame, atlas: &Img, ground: &Img) -> Img {
         }
         for (d, l) in out.px.iter_mut().zip(&l) { let m = |k: u32, v: f32| ((((*d >> k & 255) as f32) * ((v * LIGHT_STEPS + 0.5).floor() / LIGHT_STEPS)).round() as u32) << k; *d = 0xff00_0000 | m(16, l[0]) | m(8, l[1]) | m(0, l[2]) }
     }
-    for q in &f.ui { put(&mut out, q, &pages) }
+    if k > 1 { let mut big = Img::new(f.w * k, f.h * k); for (y, row) in big.px.chunks_mut((f.w * k) as usize).enumerate() { let s = &out.px[(y as i32 / k * f.w) as usize..][..f.w as usize]; for (d, c) in row.chunks_mut(k as usize).zip(s) { d.fill(*c) } } out = big }
+    for q in &f.ui { put(&mut out, &Quad { x: q.x * k as i16, y: q.y * k as i16, w: q.w * k as i16, h: q.h * k as i16, ..*q }, &pages) }
     out
 }

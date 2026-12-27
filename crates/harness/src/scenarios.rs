@@ -1,0 +1,227 @@
+//! Playing the game the way people do: every step below goes in as key presses, clicks, taps,
+//! sticks or gestures, and the outcome is read back from the world.
+use crate::*;
+use game::settings::Store;
+use game::title::Page;
+use sim::fishing::Phase;
+use sim::map::MapId::*;
+
+type Res = Result<(), String>;
+macro_rules! want { ($c:expr, $($m:tt)*) => { if !$c { return Err(format!($($m)*)) } } }
+
+fn spring() -> Rig { let mut r = Rig::world(0, 9, 10.0).at(Farm, 44, 26, Dir::Down); for y in 20..34 { for x in 38..52 { r.g.w.remove(Farm, x, y); } } r.settle(); r }
+fn pick(r: &mut Rig, id: &str) { let i = r.g.w.p.inv.iter().position(|s| s.as_ref().is_some_and(|s| s.id.key() == id)).unwrap_or_else(|| panic!("no {id}")); if i < 12 { r.tap(Act::slot(i)) } }
+fn swing(r: &mut Rig) { r.tap(Act::Use); for _ in 0..80 { if r.g.w.p.act.is_none() { break } r.step() } r.run(6) }
+fn quiet(r: &mut Rig) { r.run(3); r.hear_out(); r.g.later.clear(); if r.g.menu.is_some() { r.g.menu = None } r.run(3) }
+
+pub const ALL: &[(&str, fn() -> Res)] = &[
+    ("new game with a keyboard", || {
+        let mut r = Rig::new(1280, 720);
+        r.run(30);
+        want!(r.g.screen == Screen::Title(Page::Main), "should open on the title");
+        r.tap(Act::Down); // hands on the keys
+        for _ in 0..8 { if r.g.screen == Screen::Title(Page::Create) { break } r.tap(Act::Up); r.tap(Act::Interact); if r.g.screen != Screen::Title(Page::Create) && r.g.screen != Screen::Title(Page::Main) { r.tap(Act::Back) } }
+        want!(r.g.screen == Screen::Title(Page::Create), "couldn't reach the new game page: {:?}", r.g.screen);
+        want!(r.g.typing(), "letters should be letters here");
+        r.i.text = "Tess".into(); r.step(); r.i.text = "!".into(); r.step(); r.i.backspace = 1; r.step();
+        want!(r.g.title.name == "Tess", "typed name came out as {:?}", r.g.title.name);
+        Ok(())
+    }),
+    ("grow a turnip, keyboard only", || {
+        let mut r = spring();
+        let t = (44, 27);
+        pick(&mut r, "hoe"); swing(&mut r);
+        want!(r.g.w.soil.contains_key(&t), "hoe didn't till {t:?}");
+        pick(&mut r, "turnip_seeds"); swing(&mut r);
+        want!(r.g.w.soil[&t].crop.is_some(), "seed not planted");
+        for d in 0..12 {
+            if r.g.w.soil.get(&t).and_then(|s| s.crop.as_ref()).is_some_and(|c| c.ripe()) { want!(d >= 3, "ripe too soon"); break }
+            r = r.at(Farm, 44, 26, Dir::Down); r.settle(); pick(&mut r, "can"); swing(&mut r);
+            want!(r.g.w.soil[&t].water || r.g.w.raining(), "day {d}: not watered; holding {:?}, energy {}, talk {:?} menu {:?} scene {:?} at {:?} soil {:?}", r.g.w.p.held(), r.g.w.p.stamina, r.g.talk, r.g.menu, r.g.w.scene.is_some(), r.g.w.p.tile(), r.g.w.soil.get(&t));
+            r.g.w.end_day(false); quiet(&mut r);
+        }
+        r = r.at(Farm, 44, 26, Dir::Down); r.settle(); quiet(&mut r);
+        let had = r.g.w.p.count(sim::data::it("turnip"));
+        r.tap(Act::Interact); r.run(40);
+        want!(r.g.w.p.count(sim::data::it("turnip")) > had, "nothing harvested");
+        Ok(())
+    }),
+    ("till where the mouse points", || {
+        let mut r = spring();
+        pick(&mut r, "hoe"); r.aim(45, 27); r.click(); r.run(60);
+        want!(r.g.w.soil.contains_key(&(45, 27)), "diagonal click should till that tile, got {:?}", r.g.w.soil.keys().collect::<Vec<_>>());
+        Ok(())
+    }),
+    ("till with a controller", || {
+        let mut r = spring().device(Device::Xbox);
+        r.i.stick = (1.0, 0.0); r.run(10); r.i.stick = (0.0, 0.0); r.run(5);
+        want!(r.g.w.p.dir == Dir::Right, "stick should turn the farmer");
+        let at = r.g.w.p.tile();
+        swing(&mut r);
+        want!(r.g.w.soil.contains_key(&(at.0 + 1, at.1)), "X should till ahead");
+        Ok(())
+    }),
+    ("click to walk", || {
+        let mut r = spring();
+        r.g.settings.click_walk = true; r.i.device = Device::Touchpad;
+        r.aim(49, 30); r.click(); r.run(300);
+        let t = r.g.w.p.tile();
+        want!((t.0 - 49).abs() <= 1 && (t.1 - 30).abs() <= 1, "ended at {t:?}");
+        want!(r.g.w.soil.is_empty(), "walking shouldn't swing the hoe");
+        Ok(())
+    }),
+    ("walls stop you", || {
+        let mut r = Rig::world(0, 9, 10.0).at(FarmHouse, 5, 6, Dir::Up); r.settle();
+        for a in [Act::Up, Act::Left, Act::Right] { r.hold(a, 240); let p = &r.g.w.p; want!(p.map != FarmHouse || !r.g.w.box_blocked(p.map, p.x, p.y, false), "stuck in a wall going {a:?}") }
+        Ok(())
+    }),
+    ("walk out of the front door", || {
+        let mut r = Rig::world(0, 9, 10.0).at(FarmHouse, 5, 6, Dir::Down); r.settle();
+        let id = r.g.view.ground_id;
+        let door = r.g.w.map(FarmHouse).warps[0].clone(); r.put(door.x, door.y - 1, Dir::Down);
+        r.hold(Act::Down, 60);
+        want!(r.g.w.p.map == Farm, "still in {:?}", r.g.w.p.map);
+        want!(r.g.view.ground_id != id, "the ground picture didn't change");
+        Ok(())
+    }),
+    ("a new game never keeps the old ground", || {
+        let mut r = Rig::new(1280, 720); r.run(5);
+        let id = r.g.view.ground_id;
+        r.g.start(World::new(3, "A", "B", Avatar::default()), 0); r.run(3);
+        want!(r.g.view.ground_id != id, "ground {id} reused, so the renderer would show the title's grass");
+        Ok(())
+    }),
+    ("chop a tree", || {
+        let mut r = spring();
+        let trees: Vec<_> = r.g.w.objs[&Farm].iter().filter(|(_, o)| matches!(o, Obj::Tree { .. })).map(|(k, _)| *k).collect();
+        let t = trees.into_iter().find(|t| !r.g.w.tile_blocked(Farm, t.0 - 1, t.1, false)).ok_or("no reachable tree")?;
+        r.put(t.0 - 1, t.1, Dir::Right); pick(&mut r, "axe");
+        let had = r.g.w.p.count(sim::data::it("wood"));
+        for _ in 0..25 { swing(&mut r); if r.g.w.p.stamina < 20.0 { r.g.w.p.stamina = 100.0 } }
+        want!(r.g.w.p.count(sim::data::it("wood")) > had, "no wood after 25 swings at {t:?}");
+        Ok(())
+    }),
+    ("pinch zooms", || {
+        let mut r = spring(); r.i.screen = (2560, 1440); r.run(2);
+        let s = r.g.scale; r.i.pinch = 0.4; r.step(); r.step();
+        want!(r.g.scale == s + 1, "scale {} -> {}", s, r.g.scale);
+        r.i.pinch = f32::MIN_POSITIVE; r.step();
+        Ok(())
+    }),
+    ("two-finger scroll turns the hotbar", || {
+        let mut r = spring(); r.i.device = Device::Touchpad;
+        r.i.scroll = 1.0; r.step(); want!(r.g.w.p.sel == 1, "slot {}", r.g.w.p.sel);
+        for _ in 0..4 { r.i.scroll = 0.25; r.step() }
+        want!(r.g.w.p.sel == 2, "small movements should add up, slot {}", r.g.w.p.sel);
+        r.i.scroll = -3.0; r.step(); want!(r.g.w.p.sel == 11, "should wrap, slot {}", r.g.w.p.sel);
+        Ok(())
+    }),
+    ("every menu page opens with a pad", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Deck);
+        r.settle(); r.tap(Act::Menu);
+        let mut seen = vec![];
+        for _ in 0..8 { let Some(Menu::Bag(t)) = r.g.menu.clone() else { return Err(format!("bag closed after {seen:?}, menu {:?} screen {:?} scene {}", r.g.menu, r.g.screen, r.g.w.scene.is_some())) }; if !seen.contains(&t) { seen.push(t) } for a in [Act::Down, Act::Right, Act::Down, Act::Up] { r.tap(a) } r.tap(Act::TabNext) }
+        want!(seen.len() == 8, "only saw {seen:?}");
+        r.tap(Act::Back); want!(r.g.menu.is_none(), "Back should close the bag");
+        Ok(())
+    }),
+    ("buy seeds with a pad", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Store, 6, 7, Dir::Up).device(Device::Xbox);
+        r.settle(); r.open(Menu::Of(Ui::Shop("store".into())));
+        let g = r.g.w.p.gold;
+        for _ in 0..12 { r.tap(Act::Interact); if r.g.w.p.gold < g { return Ok(()) } r.tap(Act::Down) }
+        Err("gold never went down".into())
+    }),
+    ("move things about the bag with a mouse", || {
+        let mut r = spring(); r.open(Menu::Bag(Tab::Items));
+        let q = r.g.frame.ui.iter().filter(|q| q.w == 20 && q.h == 20).map(|q| (q.x as i32, q.y as i32, q.w as i32)).collect::<Vec<_>>();
+        let q: Vec<_> = q.iter().filter(|a| q.iter().filter(|b| b.1 == a.1).count() >= 12).cloned().collect();
+        want!(q.len() >= 36, "expected a grid of slots, found {}", q.len());
+        let mut rows: Vec<_> = q.clone(); rows.sort_by_key(|q| (q.1, q.0)); rows.dedup();
+        let s = r.g.scale as f32;
+        let (a, b) = (rows[0], *rows.iter().find(|x| x.1 > rows[0].1 + 30).ok_or("one row only")?);
+        let first = r.g.w.p.inv[0].clone();
+        for c in [a, b] { r.point((c.0 + c.2 / 2) as f32 * s, (c.1 + c.2 / 2) as f32 * s); r.click() }
+        want!(r.g.w.p.inv[0] != first, "the first slot still holds the hoe; clicked {a:?} then {b:?}, row {:?}", &rows[..3]);
+        want!(r.g.w.p.inv.iter().flatten().any(|s| Some(s) == first.as_ref()), "the hoe was lost");
+        Ok(())
+    }),
+    ("give a present", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 46, 31, Dir::Down); r.settle();
+        let i = sim::data::npc_ix("mina").unwrap();
+        r.g.w.npcs[i].met = true;
+        let n = &mut r.g.w.npcs[i]; n.map = Town; n.x = 46.0 * 16.0 + 8.0; n.y = 32.0 * 16.0 + 12.0; n.path.clear(); n.pause = 60.0;
+        let love = DATA.npcs[i].loves[0].clone();
+        let love = DATA.items.iter().find(|d| format!("{love:?}").contains(&d.id)).map(|d| d.id.clone()).unwrap_or("strawberry".into());
+        r.g.w.p.inv[0] = Some(Stack::new(sim::data::it(&love), 1)); r.g.w.p.sel = 0;
+        let p = r.g.w.npcs[i].points;
+        r.tap(Act::Use); r.run(30); quiet(&mut r);
+        want!(r.g.w.npcs[i].points > p, "friendship didn't rise ({love})");
+        want!(r.g.w.p.inv[0].is_none(), "the present is still in the bag");
+        Ok(())
+    }),
+    ("catch a fish", || {
+        for try_ in 0..6 {
+            let mut r = Rig::world(1, 9, 10.0).at(Beach, 33, 35, Dir::Down).with(|w| { w.p.sel = 6; w.rng = sim::rng::Rng::new(90 + try_) });
+            r.settle(); r.hold(Act::Use, 40);
+            let had: u32 = r.g.w.p.inv.iter().flatten().map(|s| s.n).sum();
+            for _ in 0..5000 {
+                match r.g.w.fishing.as_ref().map(|f| f.phase) { None => break, Some(Phase::Bite) => r.tap(Act::Use), Some(Phase::Reel) => { let f = r.g.w.fishing.as_ref().unwrap(); if f.bar + r.g.w.fishing_bar() * 0.5 < f.fish_y { r.i.press(Act::Use) } else { r.i.release(Act::Use) } r.step() } _ => r.step() }
+            }
+            r.i.release(Act::Use); r.run(60);
+            if r.g.w.p.inv.iter().flatten().map(|s| s.n).sum::<u32>() > had { return Ok(()) }
+        }
+        Err("six casts, nothing landed".into())
+    }),
+    ("fight in the mine", || {
+        let mut r = Rig::world(0, 9, 10.0); r.g.w.enter_floor(4); r.g.w.p.tiers.insert("sword".into(), 3); r.run(20); pick(&mut r, "sword");
+        want!(r.g.w.mine.as_ref().is_some_and(|m| !m.mons.is_empty()), "floor 4 should have monsters");
+        let (x, y) = { let m = &r.g.w.mine.as_ref().unwrap().mons[0]; (m.x, m.y) };
+        r.g.w.p.x = x - 14.0; r.g.w.p.y = y; r.g.w.p.dir = Dir::Right; r.g.w.p.max_health = 900.0; r.g.w.p.health = 900.0;
+        for _ in 0..40 {
+            let Some(m) = r.g.w.mine.as_ref().and_then(|m| m.mons.first()) else { return Ok(()) };
+            if m.dead { return Ok(()) }
+            let (dx, dy) = (m.x - r.g.w.p.x, m.y - r.g.w.p.y); r.g.w.p.dir = Dir::of(dx, dy); swing(&mut r);
+            if let Some(m) = r.g.w.mine.as_ref().and_then(|m| m.mons.first()) { let (mx, my) = (m.x, m.y); let d = ((mx - r.g.w.p.x).powi(2) + (my - r.g.w.p.y).powi(2)).sqrt(); if d > 20.0 { r.g.w.p.x = mx - 14.0; r.g.w.p.y = my } }
+        }
+        Err("forty swings and it still stands".into())
+    }),
+    ("save, quit to title, carry on", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in); r.settle();
+        r.g.slot = 1; r.g.save(); let (g, d, n) = (r.g.w.p.gold, r.g.w.day, r.g.w.soil.len());
+        r.g.w.p.gold = 1;
+        want!(r.g.load(1), "save didn't load"); r.run(10);
+        want!((r.g.w.p.gold, r.g.w.day, r.g.w.soil.len()) == (g, d, n), "came back different");
+        Ok(())
+    }),
+    ("a damaged save falls back to the one before", || {
+        let dir = std::env::temp_dir().join(format!("wickmere-test-{}", std::process::id()));
+        let mut s = DirStore(dir.clone());
+        s.write("save0", "first")?; s.write("save0", "second")?;
+        want!(s.read("save0").as_deref() == Some("second") && s.backup("save0").as_deref() == Some("first"), "backup not kept");
+        let _ = std::fs::remove_dir_all(dir);
+        Ok(())
+    }),
+    ("the day ends in bed", || {
+        let mut r = Rig::world(0, 9, 22.0).at(FarmHouse, 5, 6, Dir::Up); r.settle();
+        let d = r.g.w.day; r.open(Menu::Of(Ui::Sleep));
+        for _ in 0..6 { r.tap(Act::Interact); if r.g.w.day > d { break } r.tap(Act::Up) }
+        want!(r.g.w.day == d + 1, "still day {}", r.g.w.day);
+        r.run(5); want!(r.g.w.hour() < 7.0, "woke at {}", r.g.w.clock());
+        Ok(())
+    }),
+    ("prompts match what you hold", || {
+        let p: Vec<_> = [Device::Keys, Device::Touchpad, Device::Xbox, Device::PlayStation, Device::Deck].iter().map(|d| d.prompt(Act::Interact)).collect();
+        want!(p == ["E", "2-tap", "A", "X", "A"], "{p:?}");
+        Ok(())
+    }),
+    ("nothing moves, nothing is redrawn", || {
+        let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 6, Dir::Down); r.settle(); r.open(Menu::Bag(Tab::Skills)); r.run(60);
+        let (f, s) = (r.frames, r.still); r.i.dt = 1.0 / 6.0; r.run(60);
+        let k = (r.still - s) as f32 / (r.frames - f) as f32;
+        want!(k > 0.5, "only {:.0}% of idle menu frames were identical", k * 100.0);
+        want!(matches!(r.g.pace(), Pace::Fps(n) if n <= 6), "an open menu asked for {:?}", r.g.pace());
+        r.i.focused = false; r.run(2); want!(r.g.pace() == Pace::Idle, "in the background a menu should sleep, not {:?}", r.g.pace());
+        Ok(())
+    }),
+];

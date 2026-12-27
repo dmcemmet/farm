@@ -28,3 +28,16 @@ pub fn load(p: &std::path::Path) -> Option<Img> {
     for (o, c) in im.px.iter_mut().zip(buf.chunks_exact(k)) { *o = 0xff000000 | (c[0] as u32) << 16 | (c[1.min(k - 1)] as u32) << 8 | c[2.min(k - 1)] as u32 }
     Some(im)
 }
+/// Compare a scene with its blessed picture, or make it the blessed one. Kept at game resolution.
+pub fn check(n: &str, r: &crate::Rig, bless: bool) -> Result<(), String> {
+    let a = art::draw::raster(&r.g.frame, &r.g.atlas.img, &r.g.view.ground);
+    let p = dir().join(format!("{n}.png"));
+    if bless { return a.save_png(&p, 1).map_err(|e| e.to_string()) }
+    let b = load(&p).ok_or_else(|| format!("{n}: no blessed picture; run `harness golden --bless {n}`"))?;
+    let d = compare(&a, &b);
+    if d.share <= 0.005 { return Ok(()) }
+    let _ = std::fs::create_dir_all("out/golden");
+    let _ = d.picture.save_png(format!("out/golden/{n}-diff.png").as_ref(), 2);
+    let _ = a.save_png(format!("out/golden/{n}-now.png").as_ref(), 2);
+    Err(format!("{n}: {:.1}% of pixels changed; see out/golden/{n}-diff.png", d.share * 100.0))
+}

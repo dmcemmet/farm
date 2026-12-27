@@ -101,6 +101,13 @@ impl<'a> Cx<'a> {
     pub fn h(&self) -> i32 { self.f.h }
     // ---- primitives ----
     pub fn sprite(&mut self, tag: &str, n: &[u32], f: impl FnOnce() -> Img) -> Sp { self.atlas.get(key(tag, n), f) }
+    /// An illustrated bust, painted at the density of the screen. `arch` trims it to a portrait frame.
+    pub fn face(&mut self, look: &sim::data::Look, mood: &str, x: i32, y: i32, arch: bool) {
+        let d = density(self.f.scale);
+        let k = key("face", &[key(&format!("{look:?}"), &[]) as u32, key(mood, &[]) as u32, d as u32, arch as u32]);
+        let s = self.atlas.get(k, || { let mut m = art::portrait::portrait(look, mood, d); if arch { crate::hud::arch(&mut m) } m });
+        self.f.ui.push(quad(s, x, y).size(art::portrait::SIZE, art::portrait::SIZE));
+    }
     pub fn put(&mut self, s: Sp, x: i32, y: i32) { self.f.ui.push(quad(s, x, y)) }
     pub fn fill(&mut self, a: R, c: u32) { let w = self.atlas.white; self.f.ui.push(quad(w, a.x, a.y).size(a.w, a.h).flat(if c >> 24 == 0 { c | 0xff00_0000 } else { c })) }
     pub fn frame(&mut self, a: R, c: u32) { self.fill(r(a.x, a.y, a.w, 1), c); self.fill(r(a.x, a.y2() - 1, a.w, 1), c); self.fill(r(a.x, a.y + 1, 1, a.h - 2), c); self.fill(r(a.x2() - 1, a.y + 1, 1, a.h - 2), c) }
@@ -375,6 +382,8 @@ impl<'a> Cx<'a> {
     }
 }
 
+/// Detail to paint portraits at: the screen's own, or an even fraction of it on very large ones.
+pub fn density(scale: i32) -> i32 { match scale { ..=4 => scale.max(1), s => (2..=4).rev().find(|d| s % d == 0).unwrap_or(4) } }
 pub fn commas(g: i64) -> String {
     let s = g.abs().to_string();
     let mut o = String::new();

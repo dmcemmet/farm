@@ -54,6 +54,7 @@ pub struct Game {
     pub rumble: f32,
     pub title: title::TitleMem,
     clock: f32,
+    world_t: f32,
     acc: f32,
     idle: f32,
     fade: f32,
@@ -73,7 +74,7 @@ impl Game {
         let mut g = Game {
             screen: Screen::Title(title::Page::Main), w: title::backdrop(), view: Default::default(), atlas: Atlas::new(), frame: Frame::default(), focus: Default::default(),
             menu: None, mem: Mem::default(), talk: None, queue: VecDeque::new(), later: VecDeque::new(), toasts: vec![], gots: vec![], banner: None, banners: VecDeque::new(), settings, store,
-            sounds: vec![], quit: false, slot: 0, spell: 0, rumble: 0.0, title: Default::default(), clock: 0.0, acc: 0.0, idle: 9.0, fade: 1.0, path: vec![], path_hit: false,
+            sounds: vec![], quit: false, slot: 0, spell: 0, rumble: 0.0, title: Default::default(), clock: 0.0, world_t: 0.0, acc: 0.0, idle: 9.0, fade: 1.0, path: vec![], path_hit: false,
             held_use: false, walking: false, walk_toggle: false, pace: Pace::Fps(60), scale: 3, last_map: None,
         };
         g.title.refresh(g.store.as_ref());
@@ -128,6 +129,8 @@ impl Game {
         if w.raining() { return "rain" }
         ["spring", "summer", "fall", "winter"][w.season()]
     }
+    /// A name is being typed, so letters are letters.
+    pub fn typing(&self) -> bool { self.screen == Screen::Title(title::Page::Create) }
     pub fn pace(&self) -> Pace { self.pace }
     pub fn blocked(&self) -> bool { self.menu.is_some() || self.talk.is_some() }
 
@@ -143,6 +146,7 @@ impl Game {
         let (vw, vh) = ((sw + self.scale - 1) / self.scale, (sh + self.scale - 1) / self.scale);
         self.atlas.maintain();
         self.frame.clear(vw, vh);
+        self.frame.scale = self.scale;
         let ptr = inp.pointer.map(|p| ((p.0 / self.scale as f32) as i32, (p.1 / self.scale as f32) as i32));
         self.clock += inp.dt;
         self.rumble = 0.0;
@@ -168,6 +172,7 @@ impl Game {
             else if fast { Pace::Fps(full) }
             else if self.menu.is_some() && self.focus.mouse { Pace::Fps(4) }
             else if self.blocked() { Pace::Fps(6) }
+            else if self.view.stir { Pace::Fps(calm.max(30).min(full)) }
             else { Pace::Fps(calm) };
     }
 
@@ -183,7 +188,7 @@ impl Game {
         let mut aim = None;
         let mut hint = None;
         if !blocked && !self.blocked() {
-            if self.focus.mouse && !inp.device.pad() { aim = ptr.map(|p| self.view.screen_to_world(&self.frame, p.0, p.1)) }
+            if self.focus.mouse { aim = ptr.map(|p| self.view.screen_to_world(&self.frame, p.0, p.1)) }
             let c = self.control(inp, ptr, aim);
             self.acc = (self.acc + inp.dt).min(0.25);
             let mut first = true;
@@ -200,6 +205,9 @@ impl Game {
             if first { self.carry(&c) }
         }
         self.scene_line();
+        // the press that opened a window must not also act inside it
+        let spent;
+        let inp = if !blocked && self.blocked() { spent = Input { pressed: 0, left_pressed: false, right_pressed: false, ..inp.clone() }; &spent } else { inp };
         let v = &mut self.view;
         v.tick(inp.dt, &self.w);
         for t in &mut self.toasts { t.t += inp.dt }
@@ -219,7 +227,9 @@ impl Game {
         } else { None };
         // animation time only advances in visible steps, which is what lets still frames be skipped
         let t = (self.clock * 16.0).floor() / 16.0;
-        self.view.draw(&self.w, &mut self.atlas, &mut self.frame, t, inp.dt, target);
+        // behind a menu the world holds its breath, so an open bag costs next to nothing
+        if self.menu.is_none() { self.world_t = t }
+        self.view.draw(&self.w, &mut self.atlas, &mut self.frame, self.world_t, inp.dt, target);
         if !self.settings.shake { self.view.shake = 0.0 }
         let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
         self.title.ui_from = self.frame.ui.len();

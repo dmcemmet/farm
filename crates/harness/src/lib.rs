@@ -1,7 +1,11 @@
 //! Drives the real game with synthetic input and looks at what comes out.
 //! No window, GPU, sound card or clock is involved, so runs are exactly repeatable.
 pub mod bot;
+pub mod checks;
 pub mod golden;
+pub mod parity;
+pub mod power;
+pub mod scenarios;
 pub mod scenes;
 
 use art::canvas::Img;
@@ -67,7 +71,7 @@ impl Rig {
     pub fn open(&mut self, m: Menu) { self.g.open(m); self.settle() }
     /// Page through whatever is being said, taking the first choice.
     pub fn hear_out(&mut self) { for _ in 0..4000 { if self.g.talk.is_none() && self.g.queue.is_empty() && self.g.w.scene.is_none() { break } if self.g.talk.is_some() { self.tap(Act::Interact) } else { self.step() } } }
-    pub fn picture(&self) -> Img { art::draw::raster(&self.g.frame, &self.g.atlas.img, &self.g.view.ground) }
+    pub fn picture(&self) -> Img { art::draw::raster_at(&self.g.frame, &self.g.atlas.img, &self.g.view.ground, self.g.frame.scale) }
 }
 
 /// A farm a hard worker might have by their second summer: used for screenshots, soak and performance.
@@ -94,4 +98,19 @@ pub fn lived_in(w: &mut World) {
     w.last_summary = Summary { lines: vec![("Crops".into(), 24, 1840), ("Animal goods".into(), 9, 1290), ("Fish".into(), 3, 410), ("Forage".into(), 6, 260)], total: 3800, renown: 60, notes: vec!["Clover had a good day and left something for you.".into()], passed_out: false };
     w.place_animals();
     w.ev.clear();
+}
+
+/// Run scenes across the machine's cores.
+pub fn each(want: &(dyn Fn(&str) -> bool + Sync), f: impl Fn(&'static str, fn() -> Rig) + Sync) {
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let n = std::thread::available_parallelism().map_or(2, |n| n.get());
+    std::thread::scope(|s| for _ in 0..n { s.spawn(|| while let Some((k, g)) = scenes::SCENES.get(next.fetch_add(1, std::sync::atomic::Ordering::Relaxed)) { if want(k) { f(k, *g) } }); });
+}
+type Case = (&'static str, fn() -> Result<(), String>);
+/// Run named cases in parallel; a crash counts as a failure of that case alone.
+pub fn run_all(v: &[Case], want: &(dyn Fn(&str) -> bool + Sync)) -> Vec<(&'static str, Result<(), String>)> {
+    std::thread::scope(|s| {
+        let h: Vec<_> = v.iter().filter(|c| want(c.0)).map(|c| (c.0, s.spawn(c.1))).collect();
+        h.into_iter().map(|(n, h)| (n, h.join().unwrap_or_else(|e| Err(format!("crashed: {}", e.downcast_ref::<String>().cloned().or(e.downcast_ref::<&str>().map(|s| s.to_string())).unwrap_or_default()))))).collect()
+    })
 }
