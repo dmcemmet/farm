@@ -21,24 +21,44 @@ pub struct Talk { pub who: Option<String>, pub mood: String, pub text: String, p
 
 pub const TALK_LINES: usize = 5;
 
-pub fn weather_icon(w: Weather) -> Img {
-    let mut m = Img::new(14, 12);
-    let cloud = |m: &mut Img, c: u32| { m.ell(4.5, 5.0, 3.6, 2.8, rgb(c)); m.ell(8.5, 4.2, 4.2, 3.6, rgb(c)); m.rect(2, 5, 10, 3, rgb(c)) };
-    match w {
-        Weather::Sun => { for k in 0..8 { let a = k as f32 * 0.785; m.line(7, 6, (7.0 + a.cos() * 6.2) as i32, (6.0 + a.sin() * 5.6) as i32, rgb(0xf8b030)) } m.ell(6.5, 5.5, 3.6, 3.6, rgb(0xffd848)); m.ell(6.0, 5.0, 2.0, 2.0, rgb(0xfff0a0)) }
-        Weather::Rain => { cloud(&mut m, 0x90a0c0); for x in [3, 6, 9] { m.line(x + 1, 9, x, 11, rgb(0x4890e0)) } }
-        Weather::Storm => { cloud(&mut m, 0x687088); m.poly(&[(8.0, 6.0), (5.0, 10.0), (7.0, 10.0), (6.0, 12.0), (10.0, 8.5), (8.0, 8.5)], rgb(0xffd840)) }
-        Weather::Snow => { cloud(&mut m, 0xb8c4d8); for (x, y) in [(3, 10), (6, 9), (9, 10), (7, 11)] { m.set(x, y, rgb(0x70a8f0)) } }
-        Weather::Wind => { for (y, a, b) in [(3, 2, 11), (6, 0, 13), (9, 3, 10)] { m.line(a, y, b, y, rgb(0x78a0b0)); m.set(b, y - 1, rgb(0x78a0b0)) } m.rect(5, 1, 2, 1, rgb(0x68b050)); m.rect(9, 7, 2, 1, rgb(0xe08030)) }
-    }
+/// A little brass-rimmed disc of enamel, shaded from `top` to `foot`.
+fn medal(top: u32, foot: u32, draw: impl Fn(&mut Img)) -> Img {
+    let mut m = Img::new(17, 17);
+    for y in 0..17 { for x in 0..17 { m.set(x, y, mix(rgb(top), rgb(foot), ((y as f32 - 2.0) / 12.0 + (bayer(x, y) - 0.5) * 0.12).clamp(0.0, 1.0))) } }
+    draw(&mut m);
+    let b = ramp(0xa48c62);
+    for y in 0..17 { for x in 0..17 { let (dx, dy) = (x as f32 - 8.0, y as f32 - 8.0); let d = (dx * dx + dy * dy).sqrt(); if d > 8.4 { m.set(x, y, 0) } else if d > 7.4 { m.set(x, y, rgb(0x1d1a18)) } else if d > 6.4 { m.set(x, y, b[(2.0 - (dx + dy) / 7.0).round().clamp(1.0, 4.0) as usize]) } } }
     m
 }
+/// The sky as it is now, seen through a porthole.
+pub fn weather_icon(w: Weather, night: bool) -> Img {
+    let (top, foot) = match (w, night) { (Weather::Sun | Weather::Wind, false) => (0x5c9cc8, 0xb8dce0), (Weather::Rain, false) => (0x56687c, 0x8a9ca8), (Weather::Storm, false) => (0x3c4454, 0x6c7480), (Weather::Snow, false) => (0x8498ac, 0xc4d0d8), _ => (0x202c40, 0x46566c) };
+    medal(top, foot, |m| {
+        let cloud = |m: &mut Img, x: i32, y: i32, c: u32| for (dx, dy, n) in [(2, 0, 3), (1, 1, 6), (0, 2, 8), (0, 3, 9)] { m.rect(x + dx, y + dy, n, 1, tone(rgb(c), [1.2, 0.6, 0.0, -1.0][dy as usize])) };
+        let orb = |m: &mut Img, x: f32, y: f32| if night { m.ell(x, y, 3.4, 3.4, rgb(0xf4ecc8)); m.ell(x + 1.8, y - 1.0, 2.8, 2.8, rgb(top)); for (a, b) in [(4, 5), (12, 10), (11, 4)] { m.set(a, b, rgb(0xe8e4d0)) } } else { m.ell(x, y, 4.6, 4.6, mix(rgb(0xffe9a0), rgb(foot), 0.45)); m.ell(x, y, 3.2, 3.2, rgb(0xf8c848)); m.ell(x - 0.6, y - 0.6, 1.8, 1.8, rgb(0xfff0b0)) };
+        match w {
+            Weather::Sun => { orb(m, 8.5, 7.5); if !night { m.rect(3, 12, 11, 3, rgb(0x6c9c5c)); m.rect(3, 12, 11, 1, rgb(0x94bc70)) } }
+            Weather::Rain => { cloud(m, 4, 4, 0xc0ccd4); for (x, y) in [(5, 9), (8, 10), (11, 9), (6, 12), (9, 13)] { m.set(x + 1, y, rgb(0xb8e0f4)); m.set(x, y + 1, rgb(0x7cbce0)) } }
+            Weather::Storm => { cloud(m, 4, 4, 0x8c94a4); for (x, y, n) in [(8, 8, 2), (7, 9, 2), (7, 10, 3), (8, 11, 1), (7, 12, 1)] { m.rect(x, y, n, 1, rgb(0xffdc68)) } }
+            Weather::Snow => { cloud(m, 4, 4, 0xe8eef2); for (x, y) in [(5, 9), (8, 10), (11, 9), (6, 12), (10, 12), (8, 13)] { m.set(x, y, 0xffff_ffff) } }
+            Weather::Wind => { orb(m, 6.0, 5.5); for (x, y, n) in [(3, 8, 8), (5, 10, 9), (3, 12, 6)] { m.rect(x, y, n, 1, rgb(0xf4f8f8)) } m.set(11, 7, rgb(0xf4f8f8)); m.set(14, 9, rgb(0xf4f8f8)); m.rect(10, 12, 2, 1, rgb(0xd88840)) }
+        }
+    })
+}
+/// Blossom, leaf, maple, snowflake.
 fn season_icon(s: usize) -> Img {
-    let i = [("tulip", 0), ("sunflower", 1), ("maple", 2), ("snowdrop", 3)][s].0;
-    if let Some(i) = find(i) { return art::items::icon(i) }
-    let mut m = Img::new(16, 16);
-    let c = ramp(0xe07030);
-    m.poly(&[(8.0, 1.0), (10.0, 5.0), (14.0, 4.0), (13.0, 8.0), (15.0, 10.0), (10.0, 12.0), (8.0, 14.0), (6.0, 12.0), (1.0, 10.0), (3.0, 8.0), (2.0, 4.0), (6.0, 5.0)], c[2]); m.line(8, 4, 8, 15, c[1]); m.outline(); m
+    let (top, foot) = [(0x7cac78, 0x4c7c5c), (0xe8c468, 0xc89444), (0x7c5444, 0x503430), (0x6c94b0, 0x40607c)][s];
+    let rows: [&[&str]; 4] = [
+        &["...aba...", "...aaa...", ".aa.a.aa.", "abaayaaba", ".aayyyaa.", "...aya...", "..aa.aa..", ".aba.aba.", "..a...a.."],
+        &[".......gg", "....ggghg", "...gghhg.", "..ggehgg.", ".ggehggd.", ".gehgggd.", ".ehgggd..", ".edddd...", "e........"],
+        &["....r....", "..r.r.r..", "..rrorr..", "r.rrorr.r", "rrrorrrrr", ".rrrorrd.", "..rrodd..", "...rod...", "....b...."],
+        &["...w.w...", ".w..w..w.", "..w.w.w..", "w..www..w", ".wwwwwww.", "w..www..w", "..w.w.w..", ".w..w..w.", "...w.w..."],
+    ];
+    medal(top, foot, |m| {
+        let im = Img::text(rows[s], &[('a', 0xf8c4d0), ('b', if s == 0 { 0xfff4f4 } else { 0xc89060 }), ('y', 0xf4cc58), ('g', 0x4c8c44), ('h', 0x84bc5c), ('e', 0xd8e89c), ('d', if s == 1 { 0x2f6438 } else { 0xb84c28 }), ('r', 0xe87c38), ('o', 0xf8c060), ('w', 0xf0f8fc)]);
+        let mut dark = im.clone(); for p in dark.px.iter_mut() { if *p != 0 { *p = tone(rgb(foot), -1.3) } }
+        m.blit(&dark, 4, 5); m.blit(&im, 4, 4);
+    })
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -50,7 +70,7 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
     let c = r(vw - 125, 8 + up, 90, 41);
     cx.panel_small(c);
     let s = cx.sprite("season", &[w.season() as u32], || season_icon(w.season()));
-    cx.put(s, c.x + 5, c.y + 4);
+    cx.put(s, c.x + 3, c.y + 4);
     cx.text(c.x + 23, c.y + 5, &format!("{} {}", DAYS[w.weekday()], w.dom()), INK);
     cx.text(c.x + 23, c.y + 15, &w.clock(), if late { RED } else { SOFT });
         cx.gold_r(c.x2() - 15, c.y + 28, w.p.gold, GOLD);
@@ -77,8 +97,9 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
         m.rect(20, 20, 3, 3, rgb(0xa48c62)); m.set(21, 21, rgb(0xf0e0b8)); m
     });
     cx.put(hands, fx, fy);
-    let wi = cx.sprite("weather", &[w.weather as u32], || weather_icon(w.weather));
-    cx.put(wi, c.x + 5, c.y + 26);
+    let night = !(360.0..1185.0).contains(&w.min);
+    let wi = cx.sprite("weather", &[w.weather as u32, night as u32], || weather_icon(w.weather, night));
+    cx.put(wi, c.x + 3, c.y + 21);
     // meters, bottom right
     let mut y = vh - 9;
     for (v, m, col, tag) in [(w.p.stamina, w.p.max_stamina, 0x68c848u32, 0), (w.p.health, w.p.max_health, 0xf05050, 1), (w.p.mana, w.p.max_mana, 0x7890f0, 2)] {

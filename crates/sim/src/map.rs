@@ -522,7 +522,7 @@ fn town() -> Map {
     m.building("smithy", 69, 30, 9, 5, 4, Smithy);
     m.building("carpenter", 13, 13, 9, 5, 4, Carpenter);
     m.building("ranch", 11, 36, 9, 5, 4, Ranch);
-    m.prop("lantern_tower", 43, 26, 3, 2, true);
+    m.prop("lantern_tower", 42, 25, 5, 3, true);
     m.prop("board", 48, 24, 2, 1, true);
     m.prop("board_chest", 51, 24, 1, 1, true);
     m.prop("memorial", 65, 10, 2, 1, true);
@@ -530,7 +530,7 @@ fn town() -> Map {
     m.prop("bench", 49, 32, 2, 1, false);
     m.prop("swing", 51, 43, 3, 1, true);
     m.prop("slide", 56, 44, 2, 1, true);
-    for (i, x) in [63, 66, 70, 74].iter().enumerate() {
+    for (i, x) in [63, 67, 71, 75].iter().enumerate() {
         m.prop("stall", *x, 24, 3, 1, true).var = i as u32;
     }
     for (x, y) in [(36, 26), (52, 26), (36, 33), (52, 33), (59, 25), (59, 31), (70, 26), (20, 26), (24, 31), (10, 26), (42, 42), (47, 50), (42, 58), (63, 16), (63, 6), (80, 26)] {

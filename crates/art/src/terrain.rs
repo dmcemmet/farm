@@ -12,7 +12,7 @@ fn pal(season: usize) -> Pal {
         _ => Pal { grass: 0xe4eef8, blade: 0xc4d4ea, meadow: 0xf0f6fc, dirt: 0xc0b4b8, sand: 0xe8e4e4, leaf: [0xc4d4ea, 0xffffff, 0xb0c4e0] },
     }
 }
-const CAVE: [(u32, u32, u32); 5] = [(0x8a7868, 0x5c5060, 0x382e44), (0x6a8a98, 0x3e6078, 0x263850), (0x7a7450, 0x4c5a40, 0x2c3430), (0x8a5850, 0x5c3438, 0x34202c), (0x807ca0, 0x54507c, 0x2c2848)];
+const CAVE: [(u32, u32, u32); 5] = [(0x8a7868, 0x5c5060, 0x382e44), (0x6a8a98, 0x3e6078, 0x263850), (0x7a7450, 0x4c5a40, 0x2c3430), (0x8a5850, 0x5c3438, 0x34202c), (0x918c84, 0x5f5c5e, 0x2e2c30)];
 
 fn is_wet(g: G) -> bool { matches!(g, G::Water | G::Lava) }
 fn rank(g: G) -> i32 { match g { G::Water | G::Lava => 0, G::Sand => 1, G::Dirt => 2, G::Cobble => 3, G::Rock => 4, G::CaveFloor => 2, G::Cliff | G::CaveWall => 6, _ => 5 } }
@@ -124,7 +124,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
         }
     }
     // centre of a plaza gets a laid pattern
-    let hub = m.props.iter().find(|q| q.kind == "lantern_tower").map(|q| (q.x as f32 * 16.0 + 24.0, q.y as f32 * 16.0 + 30.0));
+    let hub = m.props.iter().find(|q| q.kind == "lantern_tower").map(|q| ((q.x * 16 + q.w * 8) as f32, ((q.y + q.h) * 16 - 2) as f32));
     for y in 0..h { for x in 0..w {
         let g = tg(x, y);
         let (tx, ty) = (x / 16, y / 16);

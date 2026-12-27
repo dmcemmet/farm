@@ -50,7 +50,7 @@ pub fn text() -> String {
 pub fn path() -> std::path::PathBuf { std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/ALMANAC.md") }
 
 /// Scenes the README and docs show.
-pub const PICTURES: &[&str] = &["title", "title_create", "farm_spring", "farm_summer", "farm_fall", "farm_winter", "farm_pasture", "farmhouse", "town_market", "town_night", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "menu_bag", "menu_people", "menu_skills", "menu_map", "ui_shop", "deck_play"];
+pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "menu_bag", "menu_people", "menu_skills", "menu_map", "ui_shop", "deck_play"];
 pub fn write() -> std::io::Result<()> {
     std::fs::write(path(), text())?;
     let dir = path().parent().unwrap().join("img");

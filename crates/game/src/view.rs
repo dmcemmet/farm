@@ -301,7 +301,7 @@ impl View {
         }
 
         // ---- light ----
-        let amb = if night { 0x5058a0 } else if out { daylight(hour, w.weather, w.season()) } else if id == MapId::Mine { [0x8478a0, 0x6888a8, 0x7c8868, 0x986058, 0x605c98][m.biome.min(4) as usize] } else if id == MapId::Void { 0x40386c } else if hour > 19.0 || hour < 6.3 { 0xb89890 } else if w.raining() { 0xd0d0e0 } else { 0xffffff };
+        let amb = if night { 0x5058a0 } else if out { daylight(hour, w.weather, w.season()) } else if id == MapId::Mine { [0x8478a0, 0x6888a8, 0x7c8868, 0x986058, 0x74707a][m.biome.min(4) as usize] } else if id == MapId::Void { 0x40386c } else if hour > 19.0 || hour < 6.3 { 0xb89890 } else if w.raining() { 0xd0d0e0 } else { 0xffffff };
         f.ambient = amb & 0xffffff;
         let bright = (amb >> 16 & 255) + (amb >> 8 & 255) + (amb & 255);
         if bright < 640 {
@@ -325,13 +325,13 @@ impl View {
         let fr = (t * 5.0) as u32 % 4;
         let slow = (t * 1.6) as u32 % 8;
         for p in &m.props {
-            if !c.seen(p.x * 16 - 40, (p.y + p.h) * 16 - 190, p.w * 16 + 80, 200) { continue }
+            if !c.seen(p.x * 16 - 40, (p.y + p.h) * 16 - 250, p.w * 16 + 80, 260) { continue }
             let z = (p.y + p.h) * 16 - if p.h > 1 { 2 } else { 4 };
             let k = p.kind.as_str();
             if p.soft() && (w.obj(id, p.x, p.y).is_some() || id == MapId::Farm && (w.soil.contains_key(&(p.x, p.y)) || w.tile_blocked(id, p.x, p.y, false))) { continue }
             match k {
                 "oaktree" | "birchtree" | "mapletree" | "bigtree" | "pinetree" | "ancienttree" => {
-                    let kind = match k { "pinetree" => 1, "oaktree" => 0, "birchtree" => 2, "mapletree" => 3, _ => [0, 3, 0, 2, 1][p.var as usize % 5] };
+                    let kind = match k { "pinetree" => 1, "oaktree" => 0, "birchtree" => 2, "mapletree" => 3, _ => sim::farm::wild_tree(m, p.x, p.y, p.var) };
                     self.tree(w, c, p.x + (p.w - 1) / 2, p.y + p.h - 1, kind, 0, season, slow, k == "ancienttree");
                     continue;
                 }
@@ -372,7 +372,9 @@ impl View {
             let bob = if matches!(k, "boat" | "rowboat" | "lilypad") { (slow / 2 % 2) as i32 } else { 0 };
             let z = match k { "chair" => p.y * 16 + 2, "lilypad" | "rail" if k == "lilypad" => -27000, "stairs" | "mushring" => -26000, _ if wall_prop(k) => (p.y + 1) * 16 - 20, _ => z };
             // a mirrored chair on the far side of a table faces it
-            c.stand(sp, p.x, p.y, p.w, p.h, z, 0xffff_ffff);
+            // you can see yourself through the tower when you walk behind it
+            let behind = k == "lantern_tower" && w.scene.is_none() && (w.p.x - (p.x * 16 + p.w * 8) as f32).abs() < 36.0 && w.p.y < (p.y * 16 + 8) as f32 && w.p.y > (p.y * 16 - 170) as f32;
+            c.stand(sp, p.x, p.y, p.w, p.h, z, if behind { 0x90ff_ffff } else { 0xffff_ffff });
             if let Some(q) = c.items.last_mut() { q.1.y += bob as i16 }
             if matches!(k, "tallgrass" | "beachgrass" | "fern" | "wildflowers") {
                 // brushing through it, and the odd breeze
@@ -389,9 +391,9 @@ impl View {
                 "stove" | "kitchen" => c.light(x, y - 14, 26, 0xff9848, 70),
                 "cauldron" => c.light(x, y - 18, 40, 0x70e070, 120),
                 "altar" | "vesper_shrine" => c.light(x, y - 30, 44, 0xb8a0ff, 120),
-                "lantern_tower" if var == 1 => c.light(x, y - 122, 170, 0xffd070, 256),
+                "lantern_tower" if var == 1 => c.light(x, y - 198, 230, 0xffd070, 256),
                 "flame_shrine" => for i in 0..4 { if var >> i & 1 == 1 { c.light(x - 15 + i * 10, y - 34, 44, [0x80f090, 0x70c0ff, 0xffa050, 0xd8d8ff][i as usize], 130) } },
-                "cavelight" => c.light(x, y - 8, 52, [0xffb84a, 0x60e0f8, 0xa0f070, 0xff7838, 0xb0a0ff][m.biome.min(4) as usize], 190),
+                "cavelight" => c.light(x, y - 8, 52, [0xffb84a, 0x60e0f8, 0xa0f070, 0xff7838, 0xf0d898][m.biome.min(4) as usize], 190),
                 "mineexit" => c.light(x, y - 8, 60, 0xd8ecff, 200),
                 "window" if !dusk => c.light(x, y + 4, 34, 0xfff0d0, 60),
                 "campfire" if lit => c.light(x, y - 8, 64 + fr as i32 * 2, 0xff9848, 210),
@@ -412,12 +414,13 @@ impl View {
     #[allow(clippy::too_many_arguments)]
     fn tree(&mut self, w: &World, c: &mut Dc, tx: i32, ty: i32, kind: u8, fruit: u8, season: usize, slow: u32, _old: bool) {
         let (x, y) = (tx * 16 + 8, ty * 16 + 16);
-        if !c.seen(x - 32, y - 84, 64, 90) { return }
+        if !c.seen(x - 40, y - 108, 80, 112) { return }
         c.shadow(x, y - 3, 34);
-        let bare = season == 3 && kind != 1;
+        let bare = season == 3 && !sim::farm::evergreen(kind);
+        let shape = hash(tx, ty, 62) % if kind >= 10 { 8 } else { 3 };
         let sp = c.get("trunk", &[kind as u32], || art::props::tree_trunk(kind));
         if !bare { c.push(y - 4, quad(sp, x - 14, y - 30)) }
-        let sp = c.get("top", &[kind as u32, season as u32, fruit.min(3) as u32], || art::props::tree_top(kind, season, fruit));
+        let sp = c.get("top", &[kind as u32, season as u32, fruit.min(3) as u32, shape], || art::props::tree_top(kind, season, fruit, shape));
         // hide-and-seek: fade the canopy when somebody is behind it
         let behind = |px: f32, py: f32| (px - x as f32).abs() < 24.0 && py < y as f32 - 6.0 && py > y as f32 - 66.0;
         let fade = !bare && behind(w.p.x, w.p.y) && w.scene.is_none();
@@ -425,7 +428,7 @@ impl View {
         let tint = [0xffffffu32, 0xf4fcf0, 0xfff8ec, 0xecf4ec, 0xffffff][v as usize % 5];
         let sway = if !bare && (slow + (tx * 3 + ty) as u32) % 8 < if w.weather == Weather::Wind || w.weather == Weather::Storm { 4 } else { 1 } { 1 } else { 0 };
         let hit = w.p.act.as_ref().is_some_and(|a| a.done && a.target == (tx, ty) && a.t < a.dur * 0.8);
-        c.push(y - 3, quad(sp, x - 28 + sway + hit as i32, y - if bare { 60 } else { 80 }).flip(v / 5 % 2 == 0).tint(if fade { 0x7800_0000 } else { 0xff00_0000 } | tint));
+        c.push(y - 3, quad(sp, x - sp.w as i32 / 2 + sway + hit as i32, y - sp.h as i32 - if bare { 0 } else if kind == 4 { 6 } else { 20 }).flip(v / 5 % 2 == 0).tint(if fade { 0x7800_0000 } else { 0xff00_0000 } | tint));
     }
 
     fn objects(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, t: f32) {
@@ -444,7 +447,7 @@ impl View {
                 let sp = c.get("litter", &[m.biome, k], || art::props::litter(m.biome, k));
                 let (px, py) = (x * 16 - 2 + (v / 101 % 5) as i32 - 2, y * 16 - 3);
                 c.push(if k == 6 { -30001 } else { y * 16 + 8 }, quad(sp, px, py).flip(v / 997 % 2 == 0));
-                if matches!(k, 4 | 8) { c.light(px + 10, py + 8, 20, [0xffc870, 0x80e8f8, 0xb8f088, 0xff9058, 0xc4b0ff][m.biome.min(4) as usize], 70) }
+                if matches!(k, 4 | 8) { c.light(px + 10, py + 8, 20, [0xffc870, 0x80e8f8, 0xb8f088, 0xff9058, 0xf4dc98][m.biome.min(4) as usize], 70) }
             } }
         }
         for (&(x, y), o) in objs {

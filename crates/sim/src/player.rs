@@ -401,7 +401,7 @@ impl World {
                     let n = self.rng.range(2, 5) as u32;
                     self.give(Stack::new(it("sap"), n));
                     if kind < 10 {
-                        if self.rng.chance(0.6) { self.give(Stack::new(it(if kind == 1 { "pine_cone" } else { "acorn" }), 1)) }
+                        if self.rng.chance(0.6) { self.give(Stack::new(it(if crate::farm::evergreen(kind) { "pine_cone" } else { "acorn" }), 1)) }
                         self.put(m, x, y, Obj::Stump { hp: 6 });
                     }
                     self.xp(S_WOOD, 12);
@@ -603,7 +603,7 @@ impl World {
                 let kind = if cat == Cat::Sapling {
                     let k = s.id.key().trim_end_matches("_sapling");
                     10 + FRUIT_TREES.iter().position(|f| f.0 == k).unwrap() as u8
-                } else if s.id.key() == "acorn" { [0, 2, 3][self.rng.below(3)] } else { 1 };
+                } else if s.id.key() == "acorn" { [0, 2, 3, 4, 5, 7, 8, 9][self.rng.below(8)] } else { [1, 1, 6][self.rng.below(3)] };
                 self.p.take_held(1);
                 self.put(m, x, y, Obj::Tree { kind, stage: 0, hp: 4, fruit: 0, age: 0 });
                 self.sfx("plant");

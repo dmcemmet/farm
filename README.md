@@ -50,15 +50,17 @@ It unfolds over five acts and a finale at whatever pace you farm. The years carr
 
 <img src="docs/img/cast.png" alt="Portraits of all twenty-five villagers" width="100%">
 
-**Twenty-five people** live here. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits have six moods.
+**Twenty-five people** live here. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
 
 ## The farm
 
+A farm a few good years in, through the seasons:
+
 | Spring | Summer |
 |---|---|
-| ![Spring](docs/img/farm_spring.png) | ![Summer](docs/img/farm_summer.png) |
+| ![Spring](docs/img/sample_spring.png) | ![Summer](docs/img/sample_summer.png) |
 | **Fall** | **Winter** |
-| ![Fall](docs/img/farm_fall.png) | ![Winter](docs/img/farm_winter.png) |
+| ![Fall](docs/img/sample_fall.png) | ![Winter](docs/img/sample_winter.png) |
 
 - **35 crops** across four seasons, winter included. Some climb trellises, some regrow, all have quality. Fruit trees too.
 - Till, water, fertilise. Upgraded hoes and cans charge up to work a wider patch.
@@ -66,11 +68,15 @@ It unfolds over five acts and a finale at whatever pace you farm. The years carr
 - Kegs, preserve jars, furnaces, looms and bee houses turn one thing into a dearer thing.
 - A bigger house, coop and barn, built by Bram while you get on with things.
 
-![Animals by the coop and barn](docs/img/farm_pasture.png)
+| The orchard | The pasture |
+|---|---|
+| ![Fruit trees in rows, with beehives between them](docs/img/farm_orchard.png) | ![Animals by the coop and barn](docs/img/farm_pasture.png) |
 
 <img src="docs/img/items.png" alt="Every item in the game" width="100%">
 
 ## The village
+
+![The Long Lantern lit again, above the shop and the inn](docs/img/town_lantern.png)
 
 | Saturday market | After dark |
 |---|---|
@@ -96,7 +102,9 @@ The museum wants one of everything you dig up. The smith improves tools, the car
 | **Hollow Ridge** | **Fishing** |
 | ![The mine gate on the ridge](docs/img/mountain.png) | ![Reeling in a fish](docs/img/fishing.png) |
 
-Forage changes with the season. Fish show as shadows in the water, so cast just ahead of them, then keep the bar over the fish. Any shore is a place to swim, and there are things to dive for.
+![Willows round the witch's pond in autumn](docs/img/forest_pond.png)
+
+Ten kinds of tree grow wild, in stands: willows by water, spruce and pine on the heights, hawthorn that flowers in spring and carries berries through the snow. Forage changes with the season. Fish show as shadows in the water, so cast just ahead of them, then keep the bar over the fish. Any shore is a place to swim, and there are things to dive for.
 
 ## The mine
 
@@ -162,7 +170,7 @@ cargo run --release -p harness -- all           # that, plus goldens, GPU parity
 cargo run --release -p harness -- shots farm    # look at any scene without playing to it
 ```
 
-The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 72 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
+The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 78 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
 
 | Crate | |
 |---|---|

@@ -6,6 +6,8 @@ use crate::chars::{body, feminine, sprite, Pose};
 use sim::Dir;
 use sim::data::Look;
 
+/// Side of a portrait in interface units.
+pub const SIZE: i32 = 96;
 /// Pixels along one side of the picture.
 const N: i32 = 64;
 
@@ -29,7 +31,7 @@ pub fn bust(l: &Look, mood: &str) -> Img {
     let fem = feminine(l);
     let (skin, r) = (ramp(l.skin), ramp(l.haircol));
     // tall hats need the headroom; everyone else sits higher
-    let up = if ["hat_wizard", "hat_top", "hat_chef", "antennae"].iter().any(|k| has(k)) { 11 } else { 8 };
+    let up = if ["hat_wizard", "hat_top", "hat_chef", "antennae"].iter().any(|k| has(k)) { 11 } else if child { 12 } else { 8 };
     let mut im = double(&sprite(l, Dir::Down, Pose::Bust).crop(0, h0 - up, N / 2, N / 2));
     let t = up * 2; // crown of the skull
     let c = N / 2; // the face is symmetric about the line between c - 1 and c
@@ -118,7 +120,7 @@ pub fn bust(l: &Look, mood: &str) -> Img {
     }
 
     // brows show through the fringe
-    let bc = if hs == "bald" || hs == "balding" { rgb(0xc4bcc0) } else if dark && l.haircol != 0xe8e4f0 { mix(r[1], ink, 0.35) } else { r[1] };
+    let bc = if hs == "bald" || hs == "balding" && !has("beard") { rgb(0xc4bcc0) } else if dark && l.haircol != 0xe8e4f0 { mix(r[1], ink, 0.35) } else { r[1] };
     let thick = has("thickbrow") || matches!(hs, "bald" | "balding");
     for k in [-1, 1] {
         if patch && k > 0 { continue }
@@ -145,11 +147,11 @@ pub fn bust(l: &Look, mood: &str) -> Img {
         _ if has("shy") => { dots(&[(-1, 0, 3)], lip); dots(&[(-1, 2, 2)], skin[1]) }
         _ => {
             dots(&[(-2, 0, 4)], lip); dots(&[(-1, 1, 2)], rose); if fem { dots(&[(-1, -1, 1), (0, -1, 1)], rose) } else { dots(&[(-1, 2, 2)], skin[1]) }
-            if has("smirk") { dots(&[(2, -1, 1), (3, -2, 1)], lip) } else if has("wistful") { dots(&[(-3, 1, 1), (2, 1, 1)], mix(lip, skin[2], 0.3)) } else { dots(&[(-3, -1, 1), (2, -1, 1)], mix(lip, skin[2], 0.3)) }
+            if has("smirk") { dots(&[(2, -1, 1), (3, -2, 1)], lip) } else if has("wistful") { dots(&[(-3, 0, 1), (2, 0, 1)], mix(lip, skin[2], 0.55)) } else { dots(&[(-3, -1, 1), (2, -1, 1)], mix(lip, skin[2], 0.3)) }
         }
     }
     if has("mustache") || beard {
-        let g = if hs == "balding" { ramp(0xf0f0f4) } else { r }; let w = if beard { 6 } else { 8 };
+        let g = if hs == "balding" && !beard { ramp(0xf0f0f4) } else { r }; let w = if beard { 6 } else { 8 };
         for k in [-1, 1] { for i in 0..w { let x = if k < 0 { c - 1 - i } else { c + i }; let y = my - 3 + i / 4 - if hs == "balding" && i > 5 { 2 } else { 0 }; let h = if i == w - 1 { 1 } else { 2 }; im.rect(x, y, 1, h, if beard { mix(g[1], g[2], 0.35) } else { g[2] }); im.set(x, y, if k < 0 && i > 0 && i < 5 { g[3] } else { g[2] }); im.set(x, y + h - 1 + (h == 2) as i32, mix(g[1], g[0], beard as i32 as f32 * 0.4)) } }
         im.set(c - 1, my - 3, g[1]);
     }

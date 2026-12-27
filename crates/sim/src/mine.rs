@@ -23,21 +23,21 @@ macro_rules! mk { ($id:expr,$n:expr,$ai:ident,$hp:expr,$d:expr,$s:expr,$xp:expr,
     MonKind { id: $id, name: $n, ai: Ai::$ai, hp: $hp, dmg: $d, speed: $s, xp: $xp, loot: $l, biome: $b, col: $c } } }
 pub const MONSTERS: [MonKind; 16] = [
     mk!("slime", "Moss Slime", Hop, 18, 6, 78.0, 4, "slime_goo", 0, (0x68c860, 0xc0ffb0)),
-    mk!("bat", "Cave Bat", Fly, 14, 7, 62.0, 5, "bat_wing", 0, (0x6a5490, 0xa898d0)),
+    mk!("bat", "Cave Bat", Fly, 14, 7, 62.0, 5, "bat_wing", 0, (0x6e5860, 0xb89a98)),
     mk!("clod", "Rock Clod", Ambush, 28, 8, 48.0, 7, "clod_core", 0, (0x9aa0ac, 0xf0a870)),
     mk!("tideslime", "Tide Slime", Hop, 42, 11, 86.0, 8, "slime_goo", 1, (0x4898d8, 0xb0e8ff)),
     mk!("crab", "Lantern Crab", Chase, 55, 13, 56.0, 10, "crab_shell", 1, (0xd06848, 0xffb090)),
     mk!("jelly", "Drift Jelly", Shoot, 38, 12, 26.0, 10, "slime_goo", 1, (0xd888c8, 0xffe0f8)),
-    mk!("sporeling", "Sporeling", Shoot, 70, 15, 30.0, 13, "spore_cap", 2, (0xa058b0, 0xf0c0ff)),
+    mk!("sporeling", "Sporeling", Shoot, 70, 15, 30.0, 13, "spore_cap", 2, (0xa04c5c, 0xf0dcc0)),
     mk!("rootling", "Rootling", Chase, 95, 17, 62.0, 14, "fiber", 2, (0x8a6840, 0x90c858)),
     mk!("deepclod", "Deep Clod", Ambush, 110, 19, 54.0, 15, "clod_core", 2, (0x7a7a90, 0xd0e0f8)),
     mk!("ember", "Ember Wisp", Shoot, 110, 21, 42.0, 18, "ember_ash", 3, (0xf06828, 0xffe060)),
     mk!("magslime", "Magma Slime", Hop, 150, 24, 96.0, 20, "slime_goo", 3, (0xd84020, 0xffb040)),
     mk!("cinderbat", "Cinder Bat", Fly, 105, 22, 78.0, 18, "bat_wing", 3, (0x8a3028, 0xff9040)),
     mk!("bonelamp", "Bonelamp", Chase, 190, 27, 66.0, 25, "bone_shard", 4, (0xece4d0, 0x58d8c8)),
-    mk!("shade", "Gloamling", Shade, 160, 29, 84.0, 28, "gloam_wisp", 4, (0x382c70, 0xb0a0ff)),
-    mk!("ghostbat", "Pale Flit", Fly, 140, 26, 88.0, 24, "gloam_wisp", 4, (0xb8b8e8, 0xffffff)),
-    mk!("gloam", "The Gloam", Boss, 1400, 30, 40.0, 500, "gloam_wisp", 9, (0x241a50, 0x9080f0)),
+    mk!("shade", "Gloamling", Shade, 160, 29, 84.0, 28, "gloam_wisp", 4, (0x4c4250, 0xf0c070)),
+    mk!("ghostbat", "Pale Flit", Fly, 140, 26, 88.0, 24, "gloam_wisp", 4, (0xb8c0c8, 0xffffff)),
+    mk!("gloam", "The Gloam", Boss, 1400, 30, 40.0, 500, "gloam_wisp", 9, (0x443844, 0xf0b058)),
 ];
 
 #[derive(Clone, Debug)]
@@ -582,7 +582,7 @@ impl World {
                                         let o = self.rng.f();
                                         for j in 0..n {
                                             let a = (j as f32 + o) / n as f32 * std::f32::consts::TAU;
-                                            mine.shots.push(Shot { x: m.x, y: m.y - 14.0, vx: a.cos() * 62.0, vy: a.sin() * 62.0, life: 3.2, dmg: 22, col: 0xb0a0ff });
+                                            mine.shots.push(Shot { x: m.x, y: m.y - 14.0, vx: a.cos() * 62.0, vy: a.sin() * 62.0, life: 3.2, dmg: 22, col: 0xf0b868 });
                                         }
                                         self.ev.push(Ev::Sfx("shoot"));
                                         m.t = if rage { 1.3 } else { 2.0 };

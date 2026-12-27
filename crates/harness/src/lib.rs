@@ -101,6 +101,44 @@ pub fn lived_in(w: &mut World) {
     w.ev.clear();
 }
 
+/// A farm a few good years in: fenced plots with paths between, an orchard, a yard of machines, animals out.
+pub fn sample_farm(w: &mut World) {
+    lived_in(w);
+    let (f, season) = (MapId::Farm, w.season());
+    w.soil.clear();
+    let map = sim::map::static_map(f);
+    let clear = |w: &mut World, x0: i32, y0: i32, x1: i32, y1: i32| for y in y0..=y1 { for x in x0..=x1 { w.remove(f, x, y); } };
+    clear(w, 20, 19, 60, 42);
+    let put = |w: &mut World, x: i32, y: i32, k: &str| { let Some(i) = sim::data::find(k) else { panic!("no item called {k}") }; if w.tile_blocked(f, x, y, false) { return } w.put(f, x, y, if i.def().cat == Cat::Machine { Obj::Machine { id: i, input: None, out: None, left: 0.0 } } else { Obj::Deco(i) }) };
+    // plots: four crops to a plot in tidy rows, a sprinkler in the middle, a scarecrow at one corner
+    let crops: Vec<_> = DATA.crops.iter().filter(|c| c.seasons[season]).collect();
+    if !crops.is_empty() {
+        for (n, (x0, y0)) in [(43, 20), (50, 20), (43, 31), (50, 31), (43, 37), (50, 37)].into_iter().enumerate() {
+            for y in 0..5 { for x in 0..6 {
+                let t = (x0 + x, y0 + y);
+                if (x, y) == (2, 2) { put(w, t.0, t.1, "sprinkler2"); continue }
+                if w.tile_blocked(f, t.0, t.1, false) || !matches!(map.at(t.0, t.1), sim::map::G::Grass | sim::map::G::Meadow) { continue }
+                let c = crops[(n * 2 + (y > 2) as usize) % crops.len()]; let full = c.stages.len() as u8;
+                let stage = if n % 3 == 2 { full.saturating_sub(1 + (y == 4) as u8) } else { full };
+                w.soil.insert(t, Soil { water: true, fert: None, crop: Some(Crop { item: c.item, stage, day: 0, regrowing: false, dead: false }) });
+            } }
+        }
+    }
+    for y in 30..42 { put(w, 42, y, "fence"); put(w, 56, y, "fence"); if y != 36 { put(w, 49, y, "stone_path") } }
+    for x in 42..57 { if x != 49 { put(w, x, 30, "fence") } put(w, x, 36, "stone_path"); put(w, x, 42, "fence") }
+    for (x, y) in [(49, 20), (49, 21), (49, 22), (49, 23), (49, 24)] { put(w, x, y, "stone_path") }
+    for (x, y, k) in [(56, 21, "scarecrow"), (56, 22, "keg"), (56, 23, "keg"), (56, 24, "preserves"), (57, 30, "scarecrow"), (41, 30, "lamp_post"), (57, 36, "lamp_post"), (48, 30, "torch"), (50, 30, "torch")] { if sim::data::find(k).is_some() { w.remove(f, x, y); put(w, x, y, k) } }
+    // the orchard, with hives between the rows
+    for (n, y) in [30, 34, 38].into_iter().enumerate() { for (i, x) in [23, 27, 31, 35].into_iter().enumerate() {
+        if w.tile_blocked(f, x, y, false) { continue }
+let kind = if (i + n * 3) % 7 == 6 { 12 } else { [[11, 15], [12, 13], [10, 14], [10, 11]][season][(i + n) % 2] }; let ripe = sim::world::FRUIT_TREES[kind - 10].1 == season;
+        w.put(f, x, y, Obj::Tree { kind: kind as u8, stage: 4, hp: 14, fruit: if ripe { 2 + (i % 2) as u8 } else { 0 }, age: 60 });
+        if i < 3 { put(w, x + 2, y, if (i + n) % 2 == 0 { "bee_house" } else { "flower_pot" }) }
+    } }
+    w.place_animals();
+    w.ev.clear();
+}
+
 /// Run scenes across the machine's cores.
 pub fn each(want: &(dyn Fn(&str) -> bool + Sync), f: impl Fn(&'static str, fn() -> Rig) + Sync) {
     let next = std::sync::atomic::AtomicUsize::new(0);

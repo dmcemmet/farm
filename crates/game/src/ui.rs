@@ -106,7 +106,7 @@ impl<'a> Cx<'a> {
         let d = density(self.f.scale);
         let k = key("face", &[key(&format!("{look:?}"), &[]) as u32, key(mood, &[]) as u32, d as u32, arch as u32]);
         let s = self.atlas.get(k, || { let mut m = art::bust::portrait(look, mood, d); if arch { crate::hud::arch(&mut m) } m });
-        self.f.ui.push(quad(s, x, y).size(art::portrait::SIZE, art::portrait::SIZE));
+        self.f.ui.push(quad(s, x, y).size(art::bust::SIZE, art::bust::SIZE));
     }
     pub fn put(&mut self, s: Sp, x: i32, y: i32) { self.f.ui.push(quad(s, x, y)) }
     pub fn fill(&mut self, a: R, c: u32) { let w = self.atlas.white; self.f.ui.push(quad(w, a.x, a.y).size(a.w, a.h).flat(if c >> 24 == 0 { c | 0xff00_0000 } else { c })) }
@@ -346,7 +346,7 @@ impl<'a> Cx<'a> {
     pub fn hearts(&mut self, x: i32, y: i32, n: u32, max: u32) {
         for i in 0..max { let on = i < n; let s = self.sprite("hrt", &[on as u32], || Img::text(&[".##.##.", "#ww#ww#", "#wwwww#", "#wwwww#", ".#www#.", "..#w#..", "...#..."], &[('#', if on { 0x8a2048 } else { 0x5f564b }), ('w', if on { 0xff6880 } else { 0x3b352f })])); self.put(s, x + i as i32 * 8, y) }
     }
-    pub fn coin(&mut self, x: i32, y: i32) { let s = self.sprite("coin", &[], || Img::text(&["..###..", ".#www#.", "#wwoww#", "#wowow#", "#wwoww#", ".#www#.", "..###.."], &[('#', 0x8a5010), ('w', 0xffd048), ('o', 0xd89020)])); self.put(s, x, y) }
+    pub fn coin(&mut self, x: i32, y: i32) { let s = self.sprite("coin", &[], || Img::text(&["..ooo..", ".ohhgo.", "ohgggdo", "ohgdgdo", "ohgggdo", ".ogddo.", "..ooo.."], &[('o', 0x7a5420), ('h', 0xfff0a8), ('g', 0xf0c048), ('d', 0xc08828)])); self.put(s, x, y) }
     pub fn gold(&mut self, x: i32, y: i32, g: i64, c: u32) { let e = self.text(x, y, &commas(g), c); self.coin(e + 2, y + 1) }
     pub fn gold_r(&mut self, x: i32, y: i32, g: i64, c: u32) { self.text_r(x - 10, y, &commas(g), c); self.coin(x - 8, y + 1) }
     /// `[A] Label` prompts along the bottom of a window.

@@ -9,7 +9,7 @@
 
 **`sim`** holds the rules. `World::tick(dt, &Control)` moves everything on and pushes events (`Ev`) for anyone who wants to show or play them. It has its own random generator, reads no clock and touches no files, so the same seed and inputs always give the same farm. Content is plain text in `crates/sim/data`, parsed once at start; a typo there fails a test, not a player.
 
-**`art`** draws. Every sprite is a function returning an `Img`. Sprites are drawn the first time they are asked for and packed into one 2048² atlas. World art is pixel art in one three-quarter projection; `paint.rs` is a small vector painter used for portraits, which are illustrated and drawn at the screen's own density.
+**`art`** draws. Every sprite is a function returning an `Img`. Sprites are drawn the first time they are asked for and packed into one 2048² atlas. World art is pixel art in one three-quarter projection; `bust.rs` builds the portraits from the walking sprites.
 
 **`game`** turns a `World` and an `Input` into a `Frame`: two lists of quads (world and interface), a list of lights and an ambient colour. It knows nothing about windows or devices.
 

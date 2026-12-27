@@ -85,6 +85,18 @@ pub const COOP_CAP: [usize; 4] = [0, 4, 6, 8];
 const NAMES: [&str; 28] = ["Bun", "Clover", "Pickle", "Mabel", "Truffle", "Button", "Pudding", "Hazel", "Sprout", "Dumpling", "Biscuit", "Fern",
     "Marble", "Waffle", "Nutmeg", "Olive", "Pepper", "Mochi", "Juniper Jr", "Bramble", "Toffee", "Maple", "Figgy", "Posy", "Noodle", "Tansy", "Crumpet", "Moss"];
 
+/// Pines and spruces: green all winter, and they drop cones.
+pub fn evergreen(kind: u8) -> bool { matches!(kind, 1 | 6) }
+/// What grows wild at a spot. Trees of a kind stand together, willows keep to the water and conifers to the heights.
+pub fn wild_tree(map: &Map, x: i32, y: i32, roll: u32) -> u8 {
+    let h = |a: i32, b: i32, s: u32| crate::rng::hash2(a, b, s);
+    let wet = (-3..=3).any(|b| (-3..=3).any(|a| map.at(x + a, y + b) == G::Water));
+    if wet && h(x, y, 311) % 5 < 3 { return 4 }
+    if map.id == MapId::Mountain { return [1, 6, 1, 6, 5][(h(x / 7, y / 7, 312) as usize + (h(x, y, 313) % 4 == 0) as usize) % 5] }
+    let stand = [0, 3, 8, 2, 7, 1, 9, 5, 6, 0, 2][h(x / 9, y / 8, 314) as usize % 11];
+    if h(x, y, 315) % 5 < 2 { stand } else { [0, 2, 3, 1, 7, 8, 5, 6, 0, 3][(roll + h(x, y, 316)) as usize % 10] }
+}
+
 impl World {
     pub fn farm_building_blocks(&self, x: i32, y: i32) -> bool {
         (self.coop > 0 && (55..61).contains(&x) && (13..17).contains(&y) && (x, y) != crate::player::COOP_DOOR)
@@ -111,7 +123,7 @@ impl World {
                     let mut hit = |p: f32| { lim += p; f < lim };
                     let near_tree = (-1..=1).any(|a| (-1..=1).any(|b| matches!(self.obj(id, x + a, y + b), Some(Obj::Tree { .. }))));
                     let o = if grassy && !near_tree && hit(tree) {
-                        let kind = if id == MapId::Mountain { 1 } else { [0, 0, 1, 2, 3][r.below(5)] };
+                        let roll = r.below(5) as u32; let kind = wild_tree(map, x, y, roll);
                         Obj::Tree { kind, stage: if r.chance(0.85) { 4 } else { r.range(1, 3) as u8 }, hp: 14, fruit: 0, age: 0 }
                     } else if hit(rock) || g == G::Rock && r.chance(0.12) {
                         Obj::Rock { kind: if id == MapId::Farm && r.chance(0.03) { 9 } else { 0 }, hp: 2 }
@@ -517,7 +529,7 @@ impl World {
                 let (x, y) = (self.rng.below(map.w as usize) as i32, self.rng.below(map.h as usize) as i32);
                 if map.is_wild(x, y) && self.obj(id, x, y).is_none() && self.objs.get(&id).map(|o| o.len()).unwrap_or(0) < 420 {
                     let o = if map.at(x, y) == G::Rock { Obj::Rock { kind: if self.rng.chance(0.15) { 1 } else { 0 }, hp: 2 } }
-                        else { match self.rng.below(4) { 0 => Obj::Twig, 1 => Obj::Weed(self.rng.below(3) as u8), 2 => Obj::Grass(self.rng.below(3) as u8), _ => Obj::Tree { kind: if id == MapId::Mountain { 1 } else { self.rng.below(4) as u8 }, stage: 1, hp: 8, fruit: 0, age: 0 } } };
+                        else { match self.rng.below(4) { 0 => Obj::Twig, 1 => Obj::Weed(self.rng.below(3) as u8), 2 => Obj::Grass(self.rng.below(3) as u8), _ => Obj::Tree { kind: { let roll = self.rng.below(4) as u32; wild_tree(map, x, y, roll) }, stage: 1, hp: 8, fruit: 0, age: 0 } } };
                     self.put(id, x, y, o);
                 }
             }

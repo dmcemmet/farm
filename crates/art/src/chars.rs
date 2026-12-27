@@ -433,7 +433,7 @@ fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, blen: i32) ->
         "locs" => { for y in hy + 11..hy + blen { if (y - hy) % 5 == 3 { for x in 0..CW { if h.on(x, y) && x % 3 != 2 { h.set(x, y, rgb(0xe8b83c)) } } } } }
         _ => {}
     }
-    if has("streak") { let c = rgb(if l.haircol == 0x3a2a5e { 0xb8a0f0 } else { 0xf4ecec }); for y in 0..CH { let dy = y - hy; let x = if back { continue } else if side { hx - 1 - (dy - 1).max(0) / 4 } else { hx - 4 - (dy - 1).clamp(0, 6) / 2 }; if dy < 14 && h.on(x, y) { h.set(x, y, c); if dy < 5 && h.on(x + 1, y) { h.set(x + 1, y, mix(c, r[2], 0.35)) } } } }
+    if has("streak") { let c = rgb(if l.haircol == 0x3a2a5e { 0xb8a0f0 } else { 0xf4ecec }); for y in 0..CH { let dy = y - hy; let x = if back { continue } else if side { hx - 1 - (dy - 1).max(0) / 4 } else { hx - 4 - (dy - 1).clamp(0, 3) }; if dy < 14 && h.on(x, y) { h.set(x, y, c); if dy < 5 && h.on(x + 1, y) { h.set(x + 1, y, mix(c, r[2], 0.35)) } } } }
     // the fringe throws a little shade on the brow
     if !back { for y in hy + 1..hy + 7 { for x in hx - 6..hx + 6 { if h.on(x, y) && !h.on(x, y + 1) { let q = hd.get(x, y + 1); if q == skin[2] || q == skin[3] { hd.set(x, y + 1, mix(skin[1], skin[2], 0.35)) } } } } }
     hd.blit(&h, 0, 0);

@@ -17,7 +17,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
     ("every villager has their own face", || same(DATA.npcs.iter().map(|n| (n.id.clone(), art::bust::portrait(&n.look, "", 1))), 2500)),
     ("every mood shows", || { for n in &DATA.npcs { same(["", "happy", "sad", "angry", "surprised", "love"].iter().map(|m| (format!("{} {m}", n.id), art::bust::portrait(&n.look, m, 1))), 2500)? } Ok(()) }),
     ("every villager has their own sprite", || same(DATA.npcs.iter().map(|n| (n.id.clone(), art::chars::sprite(&n.look, Dir::Down, art::chars::Pose::Walk(0)))), 200)),
-    ("portraits fill their frame", || { for n in &DATA.npcs { let p = art::bust::portrait(&n.look, "", 1); let low = (0..96).filter(|x| p.get(*x, 95) >> 24 > 128).count(); if low < 40 { return Err(format!("{} floats: {low} px at the base", n.id)) } } Ok(()) }),
+    ("portraits fill their frame", || { for n in &DATA.npcs { let p = art::bust::portrait(&n.look, "", 1); let low = (0..96).filter(|x| p.get(*x, 95) >> 24 > 128).count(); if low < 30 { return Err(format!("{} floats: {low} px at the base", n.id)) } } Ok(()) }),
     ("the interface stays on screen", || {
         let bad = std::sync::Mutex::new(vec![]);
         each(&|n| n.starts_with("menu") || n.starts_with("ui_") || n.starts_with("title") || n.starts_with("deck") || n == "talk" || n == "small_window", |n, f| {

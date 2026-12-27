@@ -20,11 +20,11 @@ fn main() {
     }
     s.save_png(&out.join("buildings.png"), 2).unwrap();
     // props
-    let mut s = Img::new(560, 900); s.rect(0, 0, 560, 900, g);
+    let mut s = Img::new(560, 1300); s.rect(0, 0, 560, 1300, g);
     let (mut x, mut y, mut mh) = (2, 2, 0);
     let mut add = |im: &Img| { if x + im.w > 558 { x = 2; y += mh + 3; mh = 0 } s.blit(im, x, y); x += im.w + 3; mh = mh.max(im.h) };
-    for se in 0..4 { for k in [0u8, 1, 2, 3, 10, 11] { add(&art::props::tree_top(k, se, 3)) } }
-    for k in 0..4 { add(&art::props::tree_trunk(k)); for st in 0..4 { add(&art::props::sapling(k, st, 0)) } }
+    for k in 0..10u8 { for v in 0..3 { add(&art::props::tree_top(k, 1, 0, v)) } } for se in [0, 2, 3] { for k in 0..12u8 { add(&art::props::tree_top(k, se, 3, k as u32 % 3)) } }
+    for k in 0..7 { add(&art::props::tree_trunk(k)); for st in 0..4 { add(&art::props::sapling(k, st, 0)) } }
     for k in 0..10 { add(&art::props::rock(k, 0, 0)) }
     for k in ["vesper_shrine", "shipbin", "well", "flowerbed", "sign", "lantern_tower", "board", "memorial", "bench", "swing", "slide", "stall", "lamppost", "flowers", "rail", "railv", "bush", "flame_shrine", "standing_stone", "mushring", "lilypad", "palm", "palmbush", "searock", "boat", "rowboat", "crates", "umbrella", "mine_gate", "telescope", "minecart", "boulder", "mineexit", "cavelight", "window", "painting", "hearth", "forge", "wallshelf", "shelf", "bookcase", "altar", "kitchen", "stove", "chair", "plant", "lamp", "anvil", "case", "trough", "cauldron", "cot", "bed", "bigbed", "desk", "wardrobe", "stairs"] { add(&art::props::prop(k, 1, 0, 0, true, "inn")) }
     add(&art::props::prop("table", 201, 0, 0, false, "inn")); add(&art::props::prop("counter", 4, 0, 0, false, "inn"));

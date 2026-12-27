@@ -94,7 +94,7 @@ pub const FRUIT_TREES: [(&str, usize); 6] =
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum Obj {
-    /// kind 0 oak, 1 pine, 2 birch, 3 maple, 10+ fruit tree. stage 0..=4 (4 = grown)
+    /// kind 0 oak, 1 pine, 2 birch, 3 maple, 4 willow, 5 poplar, 6 spruce, 7 hawthorn, 8 chestnut, 9 copper beech, 10+ fruit tree. stage 0..=4 (4 = grown)
     Tree { kind: u8, stage: u8, hp: i32, fruit: u8, age: u32 },
     Stump { hp: i32 },
     /// Old-growth stump, needs a copper axe, gives hardwood.

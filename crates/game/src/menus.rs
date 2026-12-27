@@ -375,7 +375,7 @@ fn minimap(w: &World, id: MapId) -> Img {
     } }
     let q = |v: i32| (v as f32 * k) as i32;
     let mut trees: Vec<(i32, i32, u32)> = vec![];
-    let leaf = |k: u32| [[0x58a048u32, 0x3a7a4c, 0x80b850, 0x58a048], [0x4a9040, 0x2e6a48, 0x68a848, 0x4a9040], [0xc87830, 0x3a6a48, 0xe0b040, 0xc84830], [0xa8b8c8, 0x7aa0a0, 0xc8d0dc, 0xa8b8c8]][s][k as usize % 4];
+    let leaf = |k: u32| [[0x58a048u32, 0x3a7a4c, 0x80b850, 0x58a048], [0x4a9040, 0x2e6a48, 0x68a848, 0x4a9040], [0xc87830, 0x3a6a48, 0xe0b040, 0xc84830], [0xa8b8c8, 0x7aa0a0, 0xc8d0dc, 0xa8b8c8]][s][match k { 1 | 6 => 1, 2 | 4 | 5 => 2, 3 | 7 | 9 => 3, _ => 0 }];
     for p in &m.props { if p.kind.ends_with("tree") || p.kind == "palm" { trees.push((p.x, p.y + p.h, leaf(match p.kind.as_str() { "pinetree" => 1, "birchtree" => 2, "mapletree" => 3, _ => 0 }))) } }
     if let Some(o) = w.objs.get(&id) { for (p, o) in o { if let Obj::Tree { stage: 3.., kind, .. } = o { trees.push((p.0, p.1 + 1, leaf(*kind as u32))) } } }
     trees.sort_by_key(|t| (t.1, t.0));
@@ -671,7 +671,7 @@ fn lift(cx: &mut Cx, w: &mut World) -> Out {
         let (x, y) = (b.x + 4 + ((k - 1) % 4) as i32 * 60, b.y + 28 + ((k - 1) / 4) as i32 * 22);
         let ok = f <= w.deepest;
         if cx.button_on(&format!("fl{f}"), r(x, y, 56, 18), &if ok { f.to_string() } else { "--".into() }, false, ok) { w.enter_floor(f); return Out::Close }
-        let c = [0xff88b068, 0xff58a0c8, 0xffa088c0, 0xffd87040, 0xff8078c0][sim::mine::biome(f) as usize];
+        let c = [0xff88b068, 0xff58a0c8, 0xffa088c0, 0xffd87040, 0xffc8b078][sim::mine::biome(f) as usize];
         cx.fill(r(x + 4, y + 13, 48, 2), if ok { c } else { FAINT });
     }
     cx.prompts(b.x + 4, b.y2() - 8, &[(Act::Back, "Stay here")]);
