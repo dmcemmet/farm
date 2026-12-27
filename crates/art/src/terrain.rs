@@ -43,7 +43,9 @@ pub fn bake(m: &Map, season: usize) -> Img {
         let near_hard = (-1..=1).any(|a| (-1..=1).any(|b| hard(at(x / 16 + a, y / 16 + b))));
         // and roads near the houses keep a trim edge, so it's plain where you can build; banks still meander
         let trim = matches!(m.id, sim::map::MapId::Farm | sim::map::MapId::Town) && !(-2..=2).any(|a| (-2..=2).any(|b| at(x / 16 + a, y / 16 + b) == G::Water));
-        let k = if near_hard { 0.25 } else if trim { 0.3 } else { 1.0 };
+        // dressed stone: the harbour wall runs dead straight
+        let quay = (-1..=1).any(|a| (-1..=1).any(|b| at(x / 16 + a, y / 16 + b) == G::Cobble)) && (-1..=1).any(|a| at(x / 16 + a, y / 16) == G::Water);
+        let k = if quay { 0.0 } else if near_hard { 0.25 } else if trim { 0.3 } else { 1.0 };
         let (fx, fy) = ((x as f32 + 0.5 + wx * k) / 16.0, (y as f32 + 0.5 + wy * k) / 16.0);
         let (tx, ty) = (fx.floor() as i32, fy.floor() as i32);
         let mut votes: [(G, f32); 9] = [(G::Void, 0.0); 9];
@@ -126,7 +128,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
         }
     }
     // centre of a plaza gets a laid pattern
-    let hub = m.props.iter().find(|q| q.kind == "lantern_tower").map(|q| ((q.x * 16 + q.w * 8) as f32, ((q.y + q.h) * 16 - 2) as f32));
+    let hub = m.props.iter().find(|q| q.kind == "fountain").map(|q| ((q.x * 16 + q.w * 8) as f32, ((q.y + q.h) * 16 - 2) as f32));
     for y in 0..h { for x in 0..w {
         let g = tg(x, y);
         let (tx, ty) = (x / 16, y / 16);
@@ -154,6 +156,12 @@ pub fn bake(m: &Map, season: usize) -> Img {
                 if hash(x, y, 15) % 71 == 0 { tone(b, -1.1) } else { dt(b, l, x, y) }
             }
             G::Cobble => {
+                // big pale coping stones along the water
+                if let Some(d) = (1..=7).find(|d| is_wet(tg(x + d, y))) {
+                    let r = ramp(if season == 3 { 0xc4c8d0 } else { 0xb8ac98 }); let k = y.rem_euclid(12);
+                    im.set(x, y, if d == 7 || k == 11 { r[0] } else if d == 1 { r[1] } else if k == 0 || d == 6 { r[4] } else { tone(r[3], (hf(y.div_euclid(12), 3, 61) - 0.5) * 0.8) });
+                    continue
+                }
                 let (id, row, sx, sy) = stone(x, y);
                 let v = hf(id, row, 17);
                 let warm = noise(x as f32 / 70.0, y as f32 / 60.0, 18);
@@ -300,7 +308,7 @@ fn scatter(m: &Map, season: usize, im: &mut Img, tg: &dyn Fn(i32, i32) -> G) {
     }
     // reeds and lily pads along quiet banks
     if m.id != sim::MapId::Beach { for tx in 0..m.w { for ty in 1..m.h {
-        if m.at(tx, ty) != G::Water { continue }
+        if m.at(tx, ty) != G::Water || m.id == sim::MapId::Town && tx > 80 { continue }
         let k = hash(tx, ty, 207);
         let up = m.at(tx, ty - 1); let side = matches!(m.at(tx - 1, ty), G::Grass) || matches!(m.at(tx + 1, ty), G::Grass);
         if (matches!(up, G::Grass) || side) && k % 3 == 0 {

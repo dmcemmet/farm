@@ -457,7 +457,7 @@ impl World {
         inv[7] = Some(Stack::new(it("turnip_seeds"), 15));
         inv[8] = Some(Stack::new(it("bread"), 3));
         let mut w = World {
-            version: 1, seed, rng: Rng::new(seed), min: DAY_START, day: 0, weather: Weather::Sun,
+            version: 2, seed, rng: Rng::new(seed), min: DAY_START, day: 0, weather: Weather::Sun,
             tomorrow: Weather::Sun,
             p: Player {
                 name: name.into(), farm: farm.into(), avatar, map: MapId::FarmHouse, x: 4.5 * TILE, y: 5.8 * TILE,
@@ -678,6 +678,7 @@ impl World {
         for n in fresh.into_iter().skip(w.npcs.len()) {
             w.npcs.push(n);
         }
+        if w.version < 2 { w.settle_into_new_maps(); w.version = 2 }
         if w.p.map == MapId::Mine {
             w.p.map = MapId::FarmHouse;
             w.p.x = 4.5 * TILE;

@@ -373,8 +373,11 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let (ox, oy) = (area.x + (area.w - sp.w as i32) / 2, area.y + ((area.h - sp.h as i32) / 2).max(1));
     cx.put(sp, ox, oy);
     // written on the sheet: names in ink on a breath of bare paper
-    let note = |cx: &mut Cx, x: i32, y: i32, t: &str, c: u32| {
+    let mut used: Vec<R> = vec![];
+    let mut note = |cx: &mut Cx, x: i32, y: i32, t: &str, c: u32| {
         let n = art::font::text_w(t); let x = (x - n / 2).clamp(ox + 7, ox + sp.w as i32 - n - 7);
+        // names that would run into each other step down a line
+        let mut y = y; for _ in 0..3 { if used.iter().any(|u| x < u.x + u.w && x + n > u.x && y < u.y + u.h && y + 8 > u.y) { y += 8 } } used.push(r(x - 1, y, n + 2, 8));
         cx.fill(r(x - 2, y + 1, n + 4, 7), 0xb0ecdfbe); cx.fill(r(x - 1, y, n + 2, 9), 0x70ecdfbe);
         cx.text(x, y, t, c);
     };

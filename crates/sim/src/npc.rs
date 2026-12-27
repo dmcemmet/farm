@@ -164,7 +164,7 @@ impl World {
 
     pub fn place_npcs_for_day(&mut self) {
         for i in 0..self.npcs.len() {
-            let home = if self.p.spouse == Some(i) { "farmhouse.kitchen" } else if DATA.npcs[i].id == "isolde" { "manor.study" } else { &DATA.npcs[i].home };
+            let home = if self.p.spouse == Some(i) { "farmhouse.kitchen" } else if DATA.npcs[i].id == "isolde" { "lamphouse.table" } else { &DATA.npcs[i].home };
             let s = self.sched_for(i);
             // Before their first entry of the day people are at home.
             let now = self.min as u32;
@@ -194,7 +194,7 @@ impl World {
             }
             if let Some(f) = self.festival_today() {
                 if now + 90 >= f.from && now < f.to && DATA.npcs[i].id != "vesper" && DATA.npcs[i].id != "zephyrine" {
-                    goal = Some(format!("{}.f{}", f.map, i % 24));
+                    goal = Some(format!("{}.f{}", f.map, i % RING));
                 }
             }
             let Some(goal) = goal else { continue };

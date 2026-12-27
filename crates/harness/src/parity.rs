@@ -22,7 +22,7 @@ pub fn run(g: &mut Gpu, want: &dyn Fn(&str) -> bool) -> Vec<Result<String, Strin
         r.g.start(World::new(3, "Robin", "Wickfield", Avatar::default()), 0); r.g.w.flags.insert("arrived".into()); r.g.w.scene = None; r.run(40); stop(&mut r, "session-house");
         r = r.at(MapId::Farm, 47, 23, Dir::Down); r.run(40); stop(&mut r, "session-farm");
         r.open(Menu::Bag(Tab::People)); stop(&mut r, "session-people");
-        r.g.menu = None; r.i.screen = (1920, 1080); r = r.at(MapId::Town, 46, 31, Dir::Down); r.g.w.min = 1290.0; r.run(40); stop(&mut r, "session-town-night");
+        r.g.menu = None; r.i.screen = (1920, 1080); r = r.at(MapId::Town, 60, 45, Dir::Down); r.g.w.min = 1290.0; r.run(40); stop(&mut r, "session-town-night");
         r.g.w.enter_floor(46); r.run(40); stop(&mut r, "session-mine");
     }
     out

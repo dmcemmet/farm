@@ -14,7 +14,7 @@ fn main() {
     let mut p = Img::new(w * 6, w * 5); p.px.fill(rgb(0xb8a88c));
     for (r, k) in [0usize, 7, 9, 12, 17].iter().enumerate() { for (i, m) in m.iter().enumerate() { lay(&mut p, &portrait(&n[*k].look, m, 3), i as i32 * w, r as i32 * w) } }
     p.save_png(format!("{}/moods.png", a[0]).as_ref(), 1).unwrap();
-    for part in 0..3 {
+    for part in 0..4 {
         let mut o = Img::new(CW * 9, 9 * (CH + 2)); o.px.fill(rgb(0x7ab858));
         for r in 0..9 { if let Some(c) = n.get(part * 9 + r) { for (i, (d, p)) in [(Dir::Down, Pose::Walk(0)), (Dir::Down, Pose::Walk(1)), (Dir::Down, Pose::Walk(3)), (Dir::Right, Pose::Walk(0)), (Dir::Right, Pose::Walk(1)), (Dir::Right, Pose::Walk(3)), (Dir::Up, Pose::Walk(0)), (Dir::Left, Pose::Swing(1)), (Dir::Down, Pose::Hold)].iter().enumerate() { o.blit(&sprite(&c.look, *d, *p), i as i32 * CW, r as i32 * (CH + 2)) } } }
         o.save_png(format!("{}/s{part}.png", a[0]).as_ref(), 5).unwrap();

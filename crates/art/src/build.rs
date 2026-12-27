@@ -223,6 +223,9 @@ impl B {
             "cross" => p(self, &[(-1, -4, 3, 9, 0xe85868), (-4, -1, 9, 3, 0xe85868)]),
             "moth" => p(self, &[(-5, -3, 4, 5, 0xf4e8c0), (2, -3, 4, 5, 0xf4e8c0), (-1, -3, 3, 7, 0x6a4a80), (-4, -2, 2, 2, 0x8a60a0), (3, -2, 2, 2, 0x8a60a0)]),
             "hen" => p(self, &[(-3, -1, 6, 4, 0xfff8ec), (1, -4, 3, 4, 0xfff8ec), (4, -2, 2, 1, 0xf0a030), (1, -5, 2, 1, 0xe04040), (-5, -3, 3, 3, 0xe8dccc)]),
+            "cup" => p(self, &[(-4, -2, 7, 5, 0xfff8ec), (3, -1, 2, 1, 0xfff8ec), (4, 0, 1, 1, 0xfff8ec), (3, 1, 2, 1, 0xfff8ec), (-3, -2, 5, 1, 0x9a5a34), (-5, 3, 9, 1, 0xd8c8b0), (-2, -5, 1, 2, 0xf4e8d8), (1, -5, 1, 2, 0xf4e8d8)]),
+            "book" => p(self, &[(-5, -3, 5, 7, 0xfff8ec), (1, -3, 5, 7, 0xf0e4cc), (0, -3, 1, 8, 0x7a4a30), (-4, -1, 3, 1, 0x8a7a70), (-4, 1, 3, 1, 0x8a7a70), (2, -1, 3, 1, 0x8a7a70), (2, 1, 3, 1, 0x8a7a70)]),
+            "wheel" => p(self, &[(-1, -5, 2, 10, 0xe0b878), (-5, -1, 10, 2, 0xe0b878), (-3, -4, 6, 1, 0xc08848), (-3, 3, 6, 1, 0xc08848), (-4, -3, 1, 6, 0xc08848), (3, -3, 1, 6, 0xc08848), (-1, -1, 2, 2, 0x5a3a28)]),
             "fish" => p(self, &[(-3, -2, 6, 4, 0x70b8e0), (3, -3, 2, 6, 0x4888c0), (-2, -1, 1, 1, 0x101020)]),
             _ => {}
         }
@@ -264,7 +267,7 @@ pub fn snow(im: &mut Img, depth: i32) {
 
 /// Smoke rises from here (relative to the image), if the building has a chimney.
 pub fn chimney_at(kind: &str) -> Option<(i32, i32)> {
-    Some(match kind { "farmhouse" => (127, 10), "inn" => (32, 10), "smithy" => (124, 6), "store" => (32, 14), "carpenter" => (128, 14), "ranch" => (30, 16), "witchhut" => (92, 14), "beachhut" => (24, 12), "manor" => (34, 8), _ => return None })
+    Some(match kind { "farmhouse" => (127, 10), "inn" => (32, 10), "smithy" => (124, 6), "store" => (32, 14), "carpenter" => (128, 14), "ranch" => (30, 16), "witchhut" => (92, 14), "beachhut" => (24, 12), "manor" => (34, 8), "tearoom" => (108, 14), "harbour" => (28, 12), "netloft" => (22, 12), "gablehouse" => (102, 10), "lamphouse" => (24, 12), "school" => (132, 14), _ => return None })
 }
 
 /// `var`: house level for the farmhouse, building tier for coop and barn.
@@ -273,6 +276,7 @@ pub fn building(kind: &str, var: u32, season: usize, lit: bool) -> Option<(Img, 
     let (fw, fh, up, door) = match kind {
         "farmhouse" => (9, 5, 34, 4), "inn" => (11, 6, 40, 5), "store" => (9, 5, 30, 4), "museum" => (10, 5, 40, 4), "clinic" => (7, 4, 34, 3),
         "smithy" => (9, 5, 26, 4), "carpenter" => (9, 5, 30, 4), "ranch" => (9, 5, 28, 4), "manor" => (13, 5, 52, 6), "beachhut" => (8, 4, 34, 4),
+        "tearoom" => (8, 5, 32, 3), "school" => (9, 5, 38, 4), "harbour" => (9, 5, 36, 4), "netloft" => (7, 4, 34, 3), "gablehouse" => (7, 4, 36, 3), "lamphouse" => (7, 4, 30, 3),
         "witchhut" => (7, 4, 50, 3), "hermitage" => (6, 4, 24, 3), "coop" => (6, 4, 30, 2), "barn" => (8, 5, 38, 3), _ => return None,
     };
     let (w, h) = (fw * 16 + 16, fh * 16 + up);
@@ -421,6 +425,85 @@ pub fn building(kind: &str, var: u32, season: usize, lit: bool) -> Option<(Img, 
             b.im.ell(51.0, wy as f32 + 31.0, 6.0, 6.0, rgb(0xf4f0e8)); b.im.ell(51.0, wy as f32 + 31.0, 2.6, 2.6, rgb(0x6a98a4)); for (x, y) in [(-6, -1), (3, -1), (-1, -6), (-1, 3)] { b.im.rect(51 + x, wy + 31 + y, 3, 3, rgb(0xe05048)) }
             b.door(dx, h, 0xe07850, false); b.vane(100, 21, "fish"); b.lantern(dx - 6, h - 25); b.dormer(56, 30, 0xa8ccd0, 0xd8b468, 0xf8f4e8);
             for (k, c) in [0xf06050u32, 0xf8f0e0, 0x58a0c8, 0xf0c048].into_iter().enumerate() { let x = 26 + k as i32 * 9; b.im.rect(x + 1, h - 13, 1, 4, rgb(0xb8a888)); b.im.ball(x as f32 + 1.5, h as f32 - 7.0, 2.8, 3.2, c); b.im.rect(x - 1, h - 7, 6, 1, rgb(0xffffff)) } b.im.rect(24, h - 14, 34, 1, rgb(0xb8a888)); b.im.thick(118.0, h as f32 - 1.0, 124.0, h as f32 - 40.0, 1.0, rgb(0xd8a868)); b.im.thick(122.0, h as f32 - 1.0, 128.0, h as f32 - 36.0, 1.0, rgb(0xa87848));
+        }
+        "tearoom" => {
+            let wall_h = 48; let wy = h - wall_h;
+            b.chimney(103, 16, 28);
+            b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Plaster, 0xf0dcc0); b.beam(x0 + 2, h - 18, iw - 4, 18, 0x5a7a6a); for x in (x0 + 8..x0 + iw - 6).step_by(10) { b.im.rect(x, h - 16, 1, 14, rgb(0x44604f)) } b.corners(x0 + 2, wy, iw - 4, wall_h, 0x5a7a6a, false);
+            b.roof(1, 30, w - 2, wy - 28, 10, 0xa8584a, 0);
+            b.gable(100, 24, 30, 42, Wall::Plaster, 0xf0dcc0, 0xa8584a); b.window(94, 44, 13, 12, 0x5a7a6a, None); b.dormer(34, 38, 0xf0dcc0, 0xa8584a, 0xf4ecd8); b.vane(62, 27, "moon");
+            // a bow window full of books and cakes
+            b.im.rect(82, h - 34, 42, 24, rgb(0x44604f)); b.window(84, h - 33, 38, 19, 0xf4ecd8, None);
+            for (k, c) in [0xb84c44u32, 0x4a7a8a, 0xd8a848, 0x6a8a4a, 0x8a5a78, 0xc87848].into_iter().enumerate() { b.im.rect(87 + k as i32 * 3, h - 21 - (k as i32 % 3), 2, 6 + (k as i32 % 3), rgb(c)) }
+            for (x, c) in [(109, 0xf8e8d0u32), (116, 0xe88a98)] { b.im.rect(x - 2, h - 18, 6, 3, rgb(c)); b.im.rect(x - 2, h - 19, 6, 1, rgb(0xfff4ec)); b.im.set(x, h - 20, rgb(0xd84848)) }
+            b.awning(79, h - 44, 48, 10, 0x5a7a6a, 0xf4ecd8);
+            b.window(17, wy + 12, 18, 15, 0xf4ecd8, Some(0x5a7a6a)); b.planter(16, wy + 30, 20);
+            b.sign(dx - 3, wy + 1, 22, 14, 0x6a4a34, "cup");
+            b.door(dx, h, 0xa8584a, true); b.lantern(dx - 7, h - 26); b.seasonal(dx, h); b.roses(&[(12, h - 2), (12, h - 18), (13, h - 34)], 0xf0a0a8);
+        }
+        "school" => {
+            let wall_h = 48; let wy = h - wall_h;
+            b.chimney(127, 17, 26);
+            b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Brick, 0xb87058); b.corners(x0 + 2, wy, iw - 4, wall_h, 0xf0e4cc, true);
+            b.roof(1, 34, w - 2, wy - 32, 10, 0x5a6a78, 0);
+            // the bell cote
+            b.beam(dx - 1, 14, 18, 20, 0xf0e4cc); b.im.rect(dx + 3, 17, 10, 13, rgb(0x3a3038)); b.im.ball(dx as f32 + 8.0, 23.0, 3.6, 4.0, 0xe0b040); b.im.rect(dx + 4, 26, 8, 1, rgb(0xb88830));
+            b.im.poly(&[(dx as f32 - 5.0, 15.0), (dx as f32 + 8.0, 3.0), (dx as f32 + 21.0, 15.0)], rgb(0x5a6a78)); b.im.poly(&[(dx as f32 - 3.0, 14.0), (dx as f32 + 8.0, 4.0), (dx as f32 + 8.0, 14.0)], rgb(0x7a8a98));
+            b.gable(dx + 8, 38, 30, 30, Wall::Brick, 0xc07a60, 0x5a6a78);
+            for x in [18, 38, 102, 122] { b.window(x, wy + 11, 14, 22, 0xf0e4cc, None) }
+            b.sign(dx - 4, wy + 1, 24, 13, 0x4a5a4a, "book"); b.door(dx, h, 0x4a7a5a, true); b.lantern(dx - 7, h - 26); b.lantern(dx + 20, h - 26); b.seasonal(dx, h);
+            for (x, t) in [(20, 0u32), (28, 1), (126, 2)] { b.im.rect(x, h - 8, 6, 8, rgb([0x4a7a9a, 0xc85848, 0xd8a840][t as usize])); b.im.rect(x + 1, h - 9, 4, 1, rgb(0x5a3a28)) }
+        }
+        "harbour" => {
+            let wall_h = 50; let wy = h - wall_h;
+            b.chimney(23, 15, 28);
+            b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Plank, 0x6a8a94); b.wall(x0 + 2, h - 14, iw - 4, 14, Wall::Stone, 0x98948c); b.corners(x0 + 2, wy, iw - 4, wall_h, 0xf0ece0, false);
+            b.roof(1, 32, w - 2, wy - 30, 10, 0x5a5450, 0);
+            b.gable(112, 24, 32, 48, Wall::Plank, 0x7a9aa4, 0x5a5450);
+            // hoist over the loft doors
+            b.im.rect(103, 47, 18, 18, rgb(0x5a3a28)); b.beam(104, 48, 8, 17, 0xb07a4c); b.beam(112, 48, 8, 17, 0xa06a40); b.beam(110, 38, 5, 4, 0x6a4a34); b.im.rect(112, 42, 1, 9, rgb(0xd8c8a0)); b.im.rect(111, 50, 3, 3, rgb(0x5a5a66));
+            b.dormer(44, 38, 0x7a9aa4, 0x5a5450, 0xf0ece0); b.vane(74, 29, "fish");
+            for x in [18, 100, 124] { b.window(x, wy + 14, 15, 14, 0xf0ece0, None) } b.sign(dx - 5, wy + 2, 26, 14, 0x3a5a6a, "wheel");
+            b.door(dx, h, 0xb85a40, false); b.lantern(dx - 7, h - 26); b.seasonal(dx, h);
+            // life ring, coil of rope, buoys
+            b.im.ell(47.0, wy as f32 + 24.0, 7.0, 7.0, rgb(0xf4f0e8)); b.im.ell(47.0, wy as f32 + 24.0, 3.2, 3.2, rgb(0x5a7a84)); for (x, y) in [(-7, -1), (4, -1), (-1, -7), (-1, 4)] { b.im.rect(47 + x, wy + 24 + y, 3, 3, rgb(0xc85040)) }
+            for k in 0..3 { b.im.ell(26.0, h as f32 - 3.0 - k as f32 * 2.5, 7.0 - k as f32 * 0.6, 2.6, rgb(0x8a6a44)); b.im.ell(26.0, h as f32 - 3.8 - k as f32 * 2.5, 6.0 - k as f32 * 0.6, 1.8, rgb(0xd0ac74)) }
+            for (k, c) in [0xc85040u32, 0xf0e8d8, 0xe0a840].into_iter().enumerate() { let x = 106 + k as i32 * 9; b.im.rect(x, h - 16, 1, 5, rgb(0xb8a888)); b.im.ball(x as f32 + 0.5, h as f32 - 8.0, 3.2, 4.0, c) }
+        }
+        "netloft" => {
+            let wall_h = 44; let wy = h - wall_h;
+            b.chimney(17, 14, 24);
+            b.wall(x0 + 3, wy, iw - 6, wall_h, Wall::Plank, 0xc8785a); b.corners(x0 + 3, wy, iw - 6, wall_h, 0xf4ecdc, false);
+            b.roof(1, 28, w - 2, wy - 26, 9, 0x6a6460, 0);
+            b.gable(86, 22, 26, 40, Wall::Plank, 0xd08a68, 0x6a6460); b.window(80, 41, 12, 11, 0xf4ecdc, None); b.dormer(38, 34, 0xd08a68, 0x6a6460, 0xf4ecdc);
+            for x in [16, 88] { b.window(x, wy + 12, 16, 14, 0xf4ecdc, Some(0x4a6a78)) }
+            // nets drying along the eaves
+            for i in 0..46 { let sag = ((i % 23) as f32 / 23.0 * 3.14).sin() * 7.0; for j in 0..6 + sag as i32 { if (i + j) % 7 == 0 || (i - j + 70) % 7 == 0 { b.im.set(74 + i, wy + 1 + j, rgb(0xdcd0b0)) } } } for i in [74, 97, 119] { b.im.ball(i as f32, wy as f32 + 2.0, 2.0, 2.0, 0xe0a040) }
+            b.door(dx, h, 0x4a6a78, false); b.lantern(dx + 19, h - 26); b.seasonal(dx, h); b.beam(14, h - 10, 14, 10, 0xa8784c); b.im.rect(15, h - 11, 12, 2, rgb(0xb8c8d0)); b.im.rect(18, h - 13, 5, 2, rgb(0x8aa4b4));
+        }
+        "gablehouse" => {
+            let wall_h = 46; let wy = h - wall_h;
+            b.chimney(97, 12, 30);
+            b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Timber, 0xf0e4c8); b.corners(x0 + 2, wy, iw - 4, wall_h, 0x7a5a44, false);
+            b.roof(1, 30, w - 2, wy - 28, 9, 0x5a8078, 0);
+            b.gable(dx + 8, 14, 38, 58, Wall::Timber, 0xf0e4c8, 0x5a8078);
+            // a clock without a hurry
+            b.im.ell(dx as f32 + 8.0, 41.0, 8.0, 8.0, rgb(0x7a5a44)); b.im.ell(dx as f32 + 8.0, 41.0, 6.4, 6.4, rgb(if lit { 0xffe8a8 } else { 0xfaf4e4 })); b.im.line(dx + 8, 41, dx + 8, 36, rgb(0x302830)); b.im.line(dx + 8, 41, dx + 11, 43, rgb(0x302830));
+            for x in [15, 89] { b.window(x, wy + 13, 17, 15, 0x7a5a44, Some(0xd89a50)); b.planter(x - 1, wy + 31, 19) }
+            b.door(dx, h, 0xd08a40, true); b.lantern(dx - 7, h - 26); b.seasonal(dx, h); b.vane(dx + 8, 11, "arrow"); b.ivy(x0 + 4, wy, 12, 40, 7);
+            // an easel by the step
+            b.im.line(82, h - 1, 86, h - 18, rgb(0x8a6040)); b.im.line(91, h - 1, 87, h - 18, rgb(0x8a6040)); b.im.rect(80, h - 17, 14, 10, rgb(0xf8f4e8)); b.im.rect(81, h - 16, 12, 4, rgb(0x9cc8d8)); b.im.rect(81, h - 12, 12, 4, rgb(0x4a88a0)); b.im.rect(88, h - 15, 2, 2, rgb(0xf0c050));
+        }
+        "lamphouse" => {
+            let wall_h = 44; let wy = h - wall_h;
+            b.chimney(19, 14, 24);
+            b.wall(x0 + 3, wy, iw - 6, wall_h, Wall::Stone, 0xd0c4b0); b.corners(x0 + 3, wy, iw - 6, wall_h, 0xb0785c, true);
+            b.roof(1, 24, w - 2, wy - 22, 9, 0x4a7a70, 0);
+            b.gable(86, 20, 24, 36, Wall::Stone, 0xd0c4b0, 0x4a7a70); b.im.ell(86.0, 42.0, 5.5, 5.5, rgb(0xb0785c)); b.im.ell(86.0, 42.0, 4.0, 4.0, rgb(if lit { 0xffe08a } else { 0x8ab4bc })); b.im.rect(86, 38, 1, 8, rgb(0xb0785c)); b.im.rect(82, 42, 8, 1, rgb(0xb0785c));
+            for x in [17, 88] { b.window(x, wy + 13, 15, 14, 0xf4ecdc, Some(0x4a7a70)) }
+            b.sign(dx - 2, wy + 1, 20, 13, 0x6a4a34, "lantern"); b.door(dx, h, 0x4a7a70, true); b.lantern(dx - 7, h - 25); b.seasonal(dx, h);
+            // broom and oil cans
+            b.im.line(112, h - 2, 108, h - 24, rgb(0xc89a60)); b.im.rect(109, h - 8, 6, 7, rgb(0xd8b860)); for (x, c) in [(16, 0x8a6a4au32), (23, 0x5a7a74)] { b.im.rect(x, h - 8, 6, 8, rgb(c)); b.im.rect(x, h - 8, 1, 8, tone(rgb(c), 1.0)); b.im.rect(x + 2, h - 10, 2, 2, rgb(0xb8a070)) }
         }
         "witchhut" => {
             let wall_h = 46; let wy = h - wall_h;

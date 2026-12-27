@@ -185,3 +185,77 @@ style=stone
 #01#
 ####
 spots 0=away 1=b
+[tearoom]
+style=shop
+######################
+##H#w#H##w###o##w#####
+#..........#.........#
+#.tt..tt...#.0.....H.#
+#.1c..2c...#.........#
+#..........=...rrr...#
+#.3........#...rrr..H#
+#CCCC......#p........#
+#p...DD....###########
+spots 0=bed_wren:b 1=table1:c 2=table2:c 3=counter
+[school]
+style=cottage
+########################
+##w##H##w##w##w###o##w##
+#..............#.......#
+#..1...........#.0...H.#
+#..............#.......#
+#.dd..dd..dd...#..rr...#
+#.2c..3c..4c...=..rr...#
+#.dd..dd..dd...#.......#
+#.cc..cc..cc...#tt5....#
+#..............#ttc...p#
+#p.....DD.....p#########
+spots 0=bed_percival:b 1=desk 2=seat1:c 3=seat2:c 4=seat3:c 5=table:c
+[harbour]
+style=cottage
+########################
+##w##h#h##w###w#o##w####
+#...........#..........#
+#.dd....xx..#.0...1....#
+#.2.........#..........#
+#.3.........=.....rr.H.#
+#CCCC...x...#.tt4.rr...#
+#.......xx..#.ttc......#
+#p...DD...x.############
+spots 0=bed_ottilie:b 1=bed_jory:b 2=desk 3=counter 4=table:c
+[netloft]
+style=cottage
+################
+##w##o#k#w#h####
+#..............#
+#.0..1....2..R.#
+#..............#
+#....rrrr......#
+#.tt.rrrr...x..#
+#.tt3........x.#
+#.cc...DD.....p#
+spots 0=bed_bettany:b 1=bed_cass:b 2=bed_finn:b 3=table:c
+[gablehouse]
+style=cottage
+################
+##w##o#H#w#w####
+#..............#
+#.0..1.....dd..#
+#..........2...#
+#..rrrr........#
+#..rrrr..tt3...#
+#p.......ttc...#
+#......DD.....p#
+spots 0=bed_ambrose:b 1=bed_sunniva:b 2=desk 3=table:c
+[lamphouse]
+style=stone
+##############
+##w##o##w#H###
+#............#
+#.0....1..R..#
+#............#
+#..rrrr..tt2.#
+#..rrrr..ttc.#
+#.3..........#
+#p...DD......#
+spots 0=bed_tamsin:b 1=bed_isolde:b 2=table:c 3=window

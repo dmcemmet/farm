@@ -147,10 +147,10 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         Ok(())
     }),
     ("give a present", || {
-        let mut r = Rig::world(0, 9, 11.0).at(Town, 46, 31, Dir::Down); r.settle();
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 60, 45, Dir::Down); r.settle();
         let i = sim::data::npc_ix("mina").unwrap();
         r.g.w.npcs[i].met = true;
-        let n = &mut r.g.w.npcs[i]; n.map = Town; n.x = 46.0 * 16.0 + 8.0; n.y = 32.0 * 16.0 + 12.0; n.path.clear(); n.pause = 60.0;
+        let n = &mut r.g.w.npcs[i]; n.map = Town; n.x = 60.0 * 16.0 + 8.0; n.y = 46.0 * 16.0 + 12.0; n.path.clear(); n.pause = 60.0;
         let love = DATA.npcs[i].loves[0].clone();
         let love = DATA.items.iter().find(|d| format!("{love:?}").contains(&d.id)).map(|d| d.id.clone()).unwrap_or("strawberry".into());
         r.g.w.p.inv[0] = Some(Stack::new(sim::data::it(&love), 1)); r.g.w.p.sel = 0;
