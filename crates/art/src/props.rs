@@ -61,7 +61,9 @@ fn cyl(im: &mut Img, x: i32, y: i32, w: i32, h: i32, c: u32) {
     for i in 0..w { let t = i as f32 / w as f32; im.rect(x + i, y, 1, h - rise(i, w, round_foot(w)), if t < 0.12 { r[2] } else if t < 0.35 { r[3] } else if t < 0.7 { r[2] } else { r[1] }) }
 }
 /// Leafy mass made of overlapping clumps, lit as one volume.
-fn foliage(im: &mut Img, clumps: &[(f32, f32, f32)], col: u32, seed: u32, bounds: (f32, f32, f32, f32)) {
+fn foliage(im: &mut Img, clumps: &[(f32, f32, f32)], col: u32, seed: u32, bounds: (f32, f32, f32, f32)) { leaves(im, clumps, col, seed, bounds, 1.0) }
+/// `grain` is how much the single leaves show against the big masses.
+fn leaves(im: &mut Img, clumps: &[(f32, f32, f32)], col: u32, seed: u32, bounds: (f32, f32, f32, f32), grain: f32) {
     let (cx, cy, rx, ry) = bounds;
     let r = [tone(rgb(col), -2.6), tone(rgb(col), -1.5), tone(rgb(col), -0.5), rgb(col), tone(rgb(col), 0.9), tone(rgb(col), 1.9)];
     let mut depth = vec![-9.0f32; (im.w * im.h) as usize];
@@ -87,7 +89,7 @@ fn foliage(im: &mut Img, clumps: &[(f32, f32, f32)], col: u32, seed: u32, bounds
                 let (u, w) = ((px as f32 + 0.5 - ox) / 4.6, (py as f32 + 0.5 - oy) / 3.9); let q = u * u + w * w;
                 if q < near { near = q; leaf = 0.5 - q * 0.75 - u * 0.3 - w * 0.75 + (hf(gx, gy, seed + 7) - 0.5) * 0.7 }
             } }
-            let l = 2.7 + glob * 1.3 + loc * 1.15 + leaf - if d > 0.82 { 0.7 } else { 0.0 };
+            let l = 2.7 + glob * 1.3 + loc * (1.75 - 0.6 * grain) + leaf * grain - if d > 0.82 { 0.7 } else { 0.0 };
             im.px[k] = r[l.clamp(0.0, 5.0) as usize];
         } }
     }
@@ -162,6 +164,7 @@ pub fn tree_top(kind: u8, season: usize, fruit: u8, shape: u32) -> Img {
         return im;
     }
     let scatter = |im: &mut Img, n: i32, c: &[u32], big: bool| for i in 0..n { let (x, y) = (4 + (hash(i, 1, s) % (im.w as u32 - 8)) as i32, 5 + (hash(i, 2, s) % (im.h as u32 - 10)) as i32); if im.on(x, y) && im.on(x + 2, y + 2) && im.on(x - 1, y) { let q = rgb(c[i as usize % c.len()]); im.set(x, y, q); im.set(x + 1, y, tone(q, -0.4)); if big { im.set(x, y + 1, tone(q, -0.9)); im.set(x + 1, y + 1, tone(q, -1.4)) } } };
+    if kind >= 10 { return orchard_top(kind, season, fruit, shape) }
     if kind == 4 {
         // a willow: a low dome, and curtains of leaves hanging off it nearly to the grass
         let mut im = Img::new(66, 70); let r = ramp(col); let lean = shape as f32 * 2.0 - 2.0;
@@ -191,7 +194,6 @@ pub fn tree_top(kind: u8, season: usize, fruit: u8, shape: u32) -> Img {
     };
     let mut c = c; let mid = w as f32 / 2.0;
     if kind == 2 { for p in &mut c { p.0 = mid + (p.0 - mid) * 0.8; } }
-    if kind >= 10 { for p in &mut c { p.1 = 58.0 - (58.0 - p.1) * 0.84; p.0 = 28.0 + (p.0 - 28.0) * 1.05 } }
     let mut im = Img::new(w, h);
     foliage(&mut im, &c, col, s, (mid, h as f32 * 0.53, mid - 1.0, h as f32 * 0.47));
     im.outline();
@@ -206,17 +208,66 @@ pub fn tree_top(kind: u8, season: usize, fruit: u8, shape: u32) -> Img {
         (8, 2) => scatter(&mut im, 16, &[0x7a4028, 0xc8c868], true),
         _ => {}
     }
-    if kind >= 10 {
-        let fc = [0xe03c38u32, 0xc8203c, 0xffb088, 0xff9a30, 0x7a4ab0, 0xc8d850][(kind - 10) as usize % 6];
-// every tree hangs its fruit its own way: spots drawn by lot, none too close to another
-        let mut spots: Vec<(i32, i32)> = vec![];
-        for i in 0..200 {
-            if spots.len() >= fruit as usize * 2 + (shape as usize % 2) * (fruit > 0) as usize { break }
-            let (x, y) = (7 + (hash(i, 21, s) % 42) as i32, 16 + (hash(i, 22, s) % 36) as i32);
-            if [(-4, 0), (4, 0), (0, -5), (0, 5)].iter().all(|(a, b)| im.on(x + a, y + b)) && spots.iter().all(|p| (p.0 - x).pow(2) + (p.1 - y).pow(2) > 81) { spots.push((x, y)) }
+    im
+}
+/// The six fruit trees. Each has its own crown of a few big, quiet leaf masses, and carries its fruit in
+/// small clusters in the shade under them. A tree that is bearing keeps its leaves green.
+fn orchard_top(kind: u8, season: usize, fruit: u8, shape: u32) -> Img {
+    let k = (kind - 10) as usize % 6; // apple, cherry, peach, orange, plum, pear
+    let s = kind as u32 * 13 + 3 + shape * 41;
+    let green = [0x6a9c48u32, 0x5c9450, 0x74a44c, 0x3f8048, 0x5f8c58, 0x7ca850][k];
+    let blossom = season == 0 && fruit == 0;
+    let col = if fruit > 0 { if season == 2 { [0x84984a, 0, 0, 0, 0x74884e, 0][k] } else { green } } else {
+        match season { 0 => match k { 1 => 0xf0b4c8, 2 => 0xeca8a4, _ => tone(rgb(green), 0.5) & 0xffffff }, 1 => green, _ => [0xa89848, 0xc07848, 0xc89c50, 0x4c8048, 0x9c8450, 0xc0a450][k] }
+    };
+    let mut c: Vec<(f32, f32, f32)> = match k {
+        0 => vec![(28.0, 36.0, 13.0), (28.0, 47.0, 11.5), (16.0, 44.0, 11.5), (41.0, 43.0, 11.5), (13.0, 31.0, 9.5), (44.0, 30.0, 9.0), (21.0, 26.0, 12.5), (37.0, 24.0, 12.0)],
+        1 => vec![(28.0, 48.0, 10.0), (15.0, 41.0, 10.0), (42.0, 40.0, 10.0), (28.0, 35.0, 13.0), (18.0, 25.0, 11.0), (39.0, 23.0, 10.5), (28.0, 14.0, 10.0)],
+        2 => vec![(28.0, 48.0, 10.5), (15.0, 42.0, 11.0), (42.0, 42.0, 11.0), (28.0, 36.0, 13.5), (14.0, 31.0, 10.5), (42.0, 30.0, 11.0), (28.0, 26.0, 11.0)],
+        3 => vec![(28.0, 46.0, 12.0), (17.0, 41.0, 12.0), (39.0, 41.0, 12.0), (15.0, 29.0, 10.5), (41.0, 29.0, 10.5), (28.0, 30.0, 14.5), (28.0, 21.0, 11.5)],
+        4 => vec![(28.0, 48.0, 10.0), (18.0, 43.0, 10.5), (38.0, 42.0, 10.5), (16.0, 30.0, 10.5), (39.0, 28.0, 11.0), (27.0, 32.0, 12.0), (28.0, 18.0, 11.0)],
+        _ => vec![(28.0, 49.0, 10.0), (18.0, 45.0, 10.0), (38.0, 45.0, 10.0), (27.0, 37.0, 12.0), (19.0, 29.0, 9.5), (37.0, 28.0, 9.5), (28.0, 20.0, 10.5), (28.0, 10.5, 7.5)],
+    };
+    for (i, p) in c.iter_mut().enumerate().skip(1) { p.0 += (hf(i as i32, 31, s) - 0.5) * 4.0; p.1 += (hf(i as i32, 32, s) - 0.5) * 3.0; p.2 += (hf(i as i32, 33, s) - 0.5) * 1.2 }
+    let mut im = Img::new(56, 60);
+    leaves(&mut im, &c, col, s, (28.0, 31.0, 25.0, 27.0), 0.5);
+    im.outline();
+    if blossom && !matches!(k, 1 | 2) {
+        // tufts of flower on the sunny shoulders of each mass
+        let pale = [0xf8dcdcu32, 0, 0, 0xf8f4e4, 0xf4ecf0, 0xf8f4ec][k];
+        for (i, p) in c.iter().enumerate() { for q in 0..3 { let a = 3.5 + hf(i as i32, q + 40, s) * 1.9; let d = p.2 * (0.35 + hf(i as i32, q + 50, s) * 0.35); let (x, y) = ((p.0 + a.cos() * d) as i32, (p.1 + a.sin() * d) as i32); for (dx, dy, m) in [(0, 0, 0.9), (1, 0, 0.7), (0, 1, 0.55), (1, 1, 0.4), (-1, 0, 0.45), (0, -1, 0.5)] { let b = im.get(x + dx, y + dy); if b >> 24 != 0 { im.set(x + dx, y + dy, mix(b, rgb(pale), m)) } } } }
+    }
+    if fruit == 0 { return im }
+    let leaf = im.clone();
+    let fc = [0xc4443cu32, 0xac2c40, 0xe8986c, 0xe08c38, 0x70487c, 0xccc468][k];
+    // look for the shady hollows: dark leaves with a lit mass above them
+    let light = |p: u32| (p >> 16 & 255) + (p >> 8 & 255) + (p & 255);
+    let mut spots: Vec<(i32, i32)> = vec![];
+    let want = 1 + fruit as usize;
+    for pass in 0..2 { for i in 0..260 {
+        if spots.len() >= want { break }
+        let (x, y) = (8 + (hash(i, 21, s) % 40) as i32, 18 + (hash(i, 22, s) % 35) as i32);
+        let inside = [(-5, 0), (6, 0), (0, -6), (0, 5), (4, 4), (-4, 4)].iter().all(|(a, b)| leaf.on(x + a, y + b));
+        let here: u32 = (-2..3).map(|d| light(leaf.get(x + d, y + 1))).sum(); let above: u32 = (-2..3).map(|d| light(leaf.get(x + d, y - 6))).sum();
+        if inside && (pass == 1 || here + 130 < above) && spots.iter().all(|p| (p.0 - x).pow(2) + (p.1 - y).pow(2) * 3 / 2 > 260) { spots.push((x, y)) }
+    } }
+    for (n, &(x, y)) in spots.iter().enumerate() {
+        // the hollow itself, darker round the cluster
+        for dy in -3..5 { for dx in -5..7i32 { let q = (dx as f32 - 0.5).powi(2) / 26.0 + (dy as f32 - 1.0).powi(2) / 13.0; if q < 1.0 { let b = im.get(x + dx, y + dy); if b >> 24 != 0 { im.set(x + dx, y + dy, tone(b, if q < 0.55 { -1.1 } else { -0.5 })) } } } }
+        let body: &[&str] = match k { 1 => &[".#.", "###", ".#."], 5 => &[".##.", ".##.", "####", "####", ".##."], 4 => &[".##.", "####", "####", ".##."], _ => &[".###.", "#####", "#####", ".###."] };
+        let set: &[(i32, i32)] = match (k, hash(n as i32, 60, s) % 3) { (1, 0) => &[(-3, 1), (1, 2), (3, 0)], (1, _) => &[(-2, 1), (2, 2)], (_, 0) => &[(-4, 0), (1, 1)], _ => &[(-2, 0)] };
+        for (fx, fy) in set {
+            let (h, w) = (body.len() as i32, body[0].len() as i32);
+            for (j, row) in body.iter().enumerate() { for (i, ch) in row.chars().enumerate() { if ch != '#' { continue }
+                let (px, py) = (x + fx + i as i32, y + fy + j as i32); let b = leaf.get(px, py); if b >> 24 == 0 { continue }
+                let l = 0.5 - (i as f32 / (w - 1) as f32) * 0.9 - (j as f32 / (h - 1) as f32) * 1.0 + if (i as i32, j as i32) == (1, 1) && k != 1 { 0.8 } else { 0.0 };
+                im.set(px, py, mix(tone(rgb(fc), l), b, 0.14));
+            } }
+            if k == 1 { im.set(x + fx + 1, y + fy - 1, tone(rgb(green), -1.6)); im.set(x + (fx + 1) / 2, y + fy - 2, tone(rgb(green), -1.6)) }
         }
-        for (x, y) in &spots { im.ball(*x as f32, *y as f32, 3.0, 3.0, fc); im.set(x - 1, y - 2, rgb(0xffffff)); im.set(*x, y - 4, rgb(0x4a3428)) }
-        if season == 0 && kind != 11 && kind != 12 { scatter(&mut im, 24, &[0xffffff], false) }
+        // a spray of leaves comes down over the top of it
+        let g = leaf.get(x, y - 4); let g = if g >> 24 == 0 { rgb(col) } else { g };
+        for (dx, dy, t) in [(-3, -2, 0.5), (-2, -2, 0.7), (-1, -2, 0.2), (-2, -1, 0.0), (0, -2, -0.2), (1, -2, 0.5), (2, -2, 0.1), (3, -1, -0.5), (-4, -1, -0.3)] { if k != 1 || dy < -1 { im.over(x + dx, y + dy + (k == 1) as i32 * -1, tone(g, t)) } }
     }
     im
 }

@@ -41,7 +41,9 @@ pub fn bake(m: &Map, season: usize) -> Img {
         let wy = (noise(x as f32 / 23.0, y as f32 / 23.0, 102) - 0.5) * amp + (noise(x as f32 / 7.0, y as f32 / 7.0, 104) - 0.5) * 4.5;
         // keep things true right beside carpentry
         let near_hard = (-1..=1).any(|a| (-1..=1).any(|b| hard(at(x / 16 + a, y / 16 + b))));
-        let k = if near_hard { 0.25 } else { 1.0 };
+        // and roads near the houses keep a trim edge, so it's plain where you can build; banks still meander
+        let trim = matches!(m.id, sim::map::MapId::Farm | sim::map::MapId::Town) && !(-2..=2).any(|a| (-2..=2).any(|b| at(x / 16 + a, y / 16 + b) == G::Water));
+        let k = if near_hard { 0.25 } else if trim { 0.3 } else { 1.0 };
         let (fx, fy) = ((x as f32 + 0.5 + wx * k) / 16.0, (y as f32 + 0.5 + wy * k) / 16.0);
         let (tx, ty) = (fx.floor() as i32, fy.floor() as i32);
         let mut votes: [(G, f32); 9] = [(G::Void, 0.0); 9];

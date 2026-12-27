@@ -3,6 +3,7 @@ use crate::input::*;
 use crate::settings::*;
 use crate::ui::*;
 use art::canvas::*;
+use crate::chart;
 use art::draw::*;
 use art::font;
 use sim::data::*;
@@ -354,43 +355,6 @@ fn hint_for(i: ItemId) -> String {
 
 // ---------------------------------------------------------------- map
 const AREAS: [MapId; 5] = [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain];
-/// Map scale in pixels per tile, chosen so every area fills the frame.
-fn mini_k(id: MapId) -> f32 { let m = static_map(id); (262.0 / m.w as f32).min(188.0 / m.h as f32) }
-/// The painted ground, shrunk, with trees and roofs drawn back on at a readable size.
-fn minimap(w: &World, id: MapId) -> Img {
-    let m = static_map(id);
-    let s = w.season();
-    let k = mini_k(id);
-    let big = art::terrain::bake(m, s);
-    let mut im = Img::new((m.w as f32 * k) as i32, (m.h as f32 * k) as i32);
-    let st = 16.0 / k;
-    for y in 0..im.h { for x in 0..im.w {
-        let (mut r, mut g, mut b, mut a, mut n) = (0, 0, 0, 0, 0);
-        for j in 0..4 { for i in 0..4 {
-            let c = big.get(((x as f32 + i as f32 / 4.0) * st) as i32, ((y as f32 + j as f32 / 4.0) * st) as i32);
-            n += 1; if c >> 24 > 0xf0 { r += c >> 16 & 255; g += c >> 8 & 255; b += c & 255 } else { a += 1; let v = if (x + y * 2) % 9 < 2 { 0x80c4f0 } else { 0x4c9cdcu32 }; r += v >> 16; g += v >> 8 & 255; b += v & 255 }
-        } }
-        let _ = a;
-        im.set(x, y, 0xff000000 | (r / n) << 16 | (g / n) << 8 | b / n);
-    } }
-    let q = |v: i32| (v as f32 * k) as i32;
-    let mut trees: Vec<(i32, i32, u32)> = vec![];
-    let leaf = |k: u32| [[0x58a048u32, 0x3a7a4c, 0x80b850, 0x58a048], [0x4a9040, 0x2e6a48, 0x68a848, 0x4a9040], [0xc87830, 0x3a6a48, 0xe0b040, 0xc84830], [0xa8b8c8, 0x7aa0a0, 0xc8d0dc, 0xa8b8c8]][s][match k { 1 | 6 => 1, 2 | 4 | 5 => 2, 3 | 7 | 9 => 3, _ => 0 }];
-    for p in &m.props { if p.kind.ends_with("tree") || p.kind == "palm" { trees.push((p.x, p.y + p.h, leaf(match p.kind.as_str() { "pinetree" => 1, "birchtree" => 2, "mapletree" => 3, _ => 0 }))) } }
-    if let Some(o) = w.objs.get(&id) { for (p, o) in o { if let Obj::Tree { stage: 3.., kind, .. } = o { trees.push((p.0, p.1 + 1, leaf(*kind as u32))) } } }
-    trees.sort_by_key(|t| (t.1, t.0));
-    for (x, y, c) in trees { let (x, y) = (q(x) as f32 + k / 2.0, q(y) as f32 - 2.0); im.ell(x + 0.6, y + 1.2, 2.7, 2.2, 0x60182010); im.ell(x, y - 1.0, 2.6, 2.6, tone(rgb(c), -1.2)); im.ell(x - 0.4, y - 1.6, 2.0, 1.9, rgb(c)); im.set(x as i32 - 1, y as i32 - 3, tone(rgb(c), 1.3)) }
-    let mut roofs: Vec<(i32, i32, i32, i32, u32)> = m.props.iter().filter_map(|p| { let c = match p.kind.as_str() { "farmhouse" => 0xc84c44u32, "inn" => 0x3c6a88, "store" => 0x7a68a0, "museum" => 0x58907c, "clinic" => 0x58a8b8, "smithy" => 0x5a4a5c, "carpenter" => 0x5a8a4a, "ranch" => 0xa06a40, "manor" => 0x5a5a98, "beachhut" => 0x48a0a8, "witchhut" => 0x7a48a0, "hermitage" => 0x9a7a50, "lantern_tower" => 0xf0c040, "mine_gate" => 0x484050, "flame_shrine" | "vesper_shrine" => 0xb0a8e0, _ => return None }; Some((p.x, p.y, p.w, p.h, c)) }).collect();
-    if id == MapId::Farm { for (lv, x, y, ww, h) in [(w.coop, 55, 13, 6, 4), (w.barn, 63, 12, 8, 5)] { if lv > 0 { roofs.push((x, y, ww, h, 0xc05040)) } } }
-    for (x, y, ww, h, c) in roofs {
-        let (x, y, ww, h) = (q(x), q(y), q(ww).max(6), q(h).max(6));
-        im.rect(x - 1, y, ww + 2, h + 1, rgb(0x40283a));
-        im.rect(x, y + h / 2, ww, h - h / 2, rgb(0xf0dcb8)); im.rect(x + ww / 2 - 1, y + h - 3, 2, 3, rgb(0x6a4030));
-        for i in 0..h * 2 / 3 { let t = (h * 2 / 3 - i) / 3; im.rect(x - 1 + t, y - 2 + i, ww + 2 - t * 2, 1, tone(rgb(c), if i == 0 { 1.4 } else if i % 3 == 2 { -0.7 } else { 0.2 })) }
-    }
-    if id == MapId::Farm { for (p, s) in &w.soil { im.rect(q(p.0), q(p.1), (k + 0.9) as i32, (k + 0.9) as i32, rgb(if s.crop.is_some() { 0x6a7a34 } else { 0x8a5a38 })) } }
-    im
-}
 fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let here = AREAS.iter().position(|a| *a == w.p.map);
     if mem.sub == 0 { mem.area = here.unwrap_or_else(|| AREAS.iter().position(|a| static_map(*a).warps.iter().any(|k| k.to == w.p.map)).unwrap_or(0)); mem.sub = 1 }
@@ -400,30 +364,59 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     }
     let id = AREAS[mem.area];
     let m = static_map(id);
-    let stamp = w.day * 8 + w.objs.get(&id).map_or(0, |o| o.len() as u32) + w.soil.len() as u32 * 977 + w.coop as u32 + w.barn as u32;
-    let sp = cx.sprite("mini", &[id as u32, stamp], || minimap(w, id));
+    let stamp = w.day * 8 + w.objs.get(&id).map_or(0, |o| o.len() as u32) + w.soil.len() as u32 * 977 + w.coop as u32 + w.barn as u32 + w.flag("lantern_lit") as u32 * 7;
+    let sp = cx.sprite("mini", &[id as u32, stamp], || chart::draw(w, id));
     let area = r(b.x + 108, b.y, b.w - 110, b.h);
-    let k = mini_k(id);
+    let k = chart::scale(id);
     let q = |v: f32| (v * k) as i32;
     cx.well(area);
     let (ox, oy) = (area.x + (area.w - sp.w as i32) / 2, area.y + ((area.h - sp.h as i32) / 2).max(1));
     cx.put(sp, ox, oy);
+    // written on the sheet: names in ink on a breath of bare paper
+    let note = |cx: &mut Cx, x: i32, y: i32, t: &str, c: u32| {
+        let n = art::font::text_w(t); let x = (x - n / 2).clamp(ox + 7, ox + sp.w as i32 - n - 7);
+        cx.fill(r(x - 2, y + 1, n + 4, 7), 0xb0ecdfbe); cx.fill(r(x - 1, y, n + 2, 9), 0x70ecdfbe);
+        cx.text(x, y, t, c);
+    };
     for p in &m.props {
-        let name = match p.kind.as_str() { "farmhouse" => "Your farmhouse", "inn" => "The inn", "store" => "General store", "museum" => "Museum", "clinic" => "Clinic", "smithy" => "Emeric's smithy", "carpenter" => "Bram's workshop", "ranch" => "Hollis's ranch", "manor" => "The manor", "beachhut" => "Fishing hut", "witchhut" => "Sable's cottage", "hermitage" => "The hermitage", "lantern_tower" => "The Long Lantern", "flame_shrine" => "Shrine of the four flames", "vesper_shrine" => "Moth shrine", "mine_gate" => "The Underglow (mine)", "board" => "Notice board", "stall" => "Saturday market", "shipbin" => "Shipping bin", _ => continue };
-        let a = r(ox + q(p.x as f32) - 1, oy + q(p.y as f32) - 2, q(p.w as f32) + 2, q(p.h as f32) + 3);
-        let resp = cx.area(key("mp", &[p.x as u32, p.y as u32]), a);
-        if resp.hot { cx.frame(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xffffffff); cx.tip = Some((name.into(), String::new())) }
+        let Some((label, name)) = chart::place(&p.kind) else { continue };
+        let (mx, foot) = (ox + q(p.x as f32 + p.w as f32 / 2.0), oy + q((p.y + p.h) as f32));
+        let (hw, up) = (q(p.w as f32).max(12) / 2 + 1, if p.kind == "lantern_tower" { 26 } else { q(p.h as f32).max(12) + 3 });
+        let resp = cx.area(key("mp", &[p.x as u32, p.y as u32]), r(mx - hw, foot - up, hw * 2, up + 2));
+        if !label.is_empty() { note(cx, mx, foot + 2, label, if resp.hot { 0xff9c3c30 } else { 0xff4a3428 }) }
+        if resp.hot { cx.frame(r(mx - hw - 1, foot - up - 1, hw * 2 + 2, up + 4), 0xff9c3c30); cx.tip = Some((name.into(), String::new())) }
     }
+    // where the roads go
+    let mut seen = vec![];
+    for g in &m.warps { if g.to.outdoor() && !seen.contains(&g.to) {
+        seen.push(g.to);
+        let v: Vec<_> = m.warps.iter().filter(|o| o.to == g.to).collect(); let n = v.len() as f32;
+        let (x, y) = (ox + q(v.iter().map(|o| o.x as f32 + 0.5).sum::<f32>() / n), oy + q(v.iter().map(|o| o.y as f32 + 0.5).sum::<f32>() / n));
+        let t = match g.to { MapId::Farm => "Farm", MapId::Town => "Village", MapId::Forest => "Whisperwood", MapId::Beach => "Beach", _ => "Hollow Ridge" };
+        let c = 0xff7a3a2c;
+        let (ax, ay, side) = if g.x <= 1 { (ox + 8, y, 0) } else if g.x >= m.w - 2 { (ox + sp.w as i32 - 9, y, 1) } else if g.y <= 1 { (x, oy + 7, 2) } else { (x, oy + sp.h as i32 - 8, 3) };
+        for i in 0..4 { match side { 0 => cx.fill(r(ax - 3 + i, ay - i, 1, i * 2 + 1), c), 1 => cx.fill(r(ax + 3 - i, ay - i, 1, i * 2 + 1), c), 2 => cx.fill(r(ax - i, ay - 3 + i, i * 2 + 1, 1), c), _ => cx.fill(r(ax - i, ay + 3 - i, i * 2 + 1, 1), c) } }
+        let n = art::font::text_w(t);
+        match side { 0 => note(cx, ax + 5 + n / 2, ay - 4, t, c), 1 => note(cx, ax - 5 - n / 2, ay - 4, t, c), 2 => note(cx, ax + 8 + n / 2, ay - 4, t, c), _ => note(cx, ax + 8 + n / 2, ay - 4, t, c) }
+    } }
+    let rose = cx.sprite("rose", &[], chart::compass);
+    let (rx, ry) = match id { MapId::Mountain => (ox + sp.w as i32 - 42, oy + 8), MapId::Forest => (ox + 8, oy + sp.h as i32 - 42), MapId::Farm => (ox + q(24.0), oy + sp.h as i32 - 48), _ => (ox + sp.w as i32 - 42, oy + sp.h as i32 - 42) };
+    cx.put(rose, rx, ry);
     for (i, n) in w.npcs.iter().enumerate() { if n.map == id && n.met && !w.npc_hidden(i) { let (x, y) = (ox + q(n.x / 16.0), oy + q(n.y / 16.0)); let l = &DATA.npcs[i].look; cx.fill(r(x - 2, y - 2, 5, 5), 0xff30202c); cx.fill(r(x - 1, y - 1, 3, 1), l.haircol); cx.fill(r(x - 1, y, 3, 2), l.skin); let q = cx.ptr.is_some_and(|p| cx.focus.mouse && r(x - 3, y - 3, 7, 7).has(p)); if q { cx.tip = Some((DATA.npcs[i].first.clone(), String::new())) } } }
     if here == Some(mem.area) {
         let (x, y) = (ox + q(w.p.x / 16.0), oy + q(w.p.y / 16.0));
         let up = (cx.t * 2.0) as i32 % 2;
-        cx.fill(r(x - 2, y - 7 - up, 5, 4), 0xff401820); cx.fill(r(x - 1, y - 6 - up, 3, 3), 0xfff04040); cx.fill(r(x, y - 3 - up, 1, 2), 0xff401820);
+        let pin = cx.sprite("pin", &[], chart::pin); cx.fill(r(x - 2, y, 5, 1), 0x60302018); cx.put(pin, x - 3, y - 9 - up);
     }
+    // who is about, as far as you know them
     let mut y = b.y + 112;
-    cx.text(b.x + 4, y, "Paths lead", SOFT); y += 11;
-    let mut seen = vec![];
-    for k in &m.warps { if k.to.outdoor() && !seen.contains(&k.to) { seen.push(k.to); let d = if k.x <= 1 { "West" } else if k.x >= m.w - 2 { "East" } else if k.y <= 1 { "North" } else { "South" }; cx.text(b.x + 4, y, &format!("{d}: {}", k.to.title().trim_start_matches("The ")), INK); y += 11 } }
+    let about: Vec<usize> = (0..w.npcs.len()).filter(|i| w.npcs[*i].map == id && w.npcs[*i].met && !w.npc_hidden(*i)).collect();
+    cx.text(b.x + 4, y, if about.is_empty() { "Nobody you know is here" } else { "Out and about" }, SOFT); y += 11;
+    for (row, i) in about.iter().enumerate() {
+        if row == 5 && about.len() > 6 { cx.text(b.x + 14, y, &format!("and {} more", about.len() - 5), SOFT); break }
+        let l = &DATA.npcs[*i].look; cx.fill(r(b.x + 4, y + 1, 7, 7), 0xff30202c); cx.fill(r(b.x + 5, y + 2, 5, 2), l.haircol); cx.fill(r(b.x + 5, y + 4, 5, 3), l.skin);
+        cx.text(b.x + 14, y, &DATA.npcs[*i].first, INK); y += 11;
+    }
     Out::Stay
 }
 

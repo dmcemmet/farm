@@ -1,6 +1,7 @@
 //! Presentation and interface of *Lanterns of Wickmere*, free of any window, GPU or OS code.
 //! Feed it an [`input::Input`], get back a [`art::draw::Frame`] and a list of sounds.
 pub mod audio;
+pub mod chart;
 pub mod hud;
 pub mod input;
 pub mod menus;

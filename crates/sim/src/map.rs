@@ -103,7 +103,7 @@ pub struct Map {
     pub biome: u32,
 }
 
-/// Long straight stretches become gentle S-bends that still start and end where they should.
+/// Water everywhere, and trails out in the wilds, bend: long straight stretches become gentle S-bends that still start and end where they should.
 fn wander(pts: &[(i32, i32)], g: G) -> Vec<(i32, i32)> {
     let mut v = vec![pts[0]];
     for k in pts.windows(2) {
@@ -175,7 +175,8 @@ impl Map {
     }
     /// Polyline of the given width.
     pub fn path(&mut self, pts: &[(i32, i32)], w: i32, g: G) {
-        let bent = wander(pts, g);
+        // roads on the farm and in the village run dead straight, which leaves square plots to build on
+        let bent = if matches!(self.id, Farm | Town) && g != G::Water { pts.to_vec() } else { wander(pts, g) };
         let pts = &bent[..];
         for p in pts.windows(2) {
             let ((x0, y0), (x1, y1)) = (p[0], p[1]);
@@ -447,8 +448,8 @@ fn farm() -> Map {
     m.blob(66, 45, 4, 3, G::Water);
     m.path(&[(40, 19), (40, 27), (79, 27)], 3, G::Dirt);
     m.path(&[(39, 27), (39, 55)], 3, G::Dirt);
-    m.path(&[(40, 22), (24, 22), (13, 16)], 2, G::Dirt);
-    m.path(&[(13, 16), (13, 0)], 3, G::Dirt);
+    m.path(&[(40, 22), (13, 22)], 2, G::Dirt);
+    m.path(&[(13, 23), (13, 0)], 3, G::Dirt);
     m.path(&[(24, 22), (24, 15)], 2, G::Cobble);
     m.path(&[(57, 27), (57, 17)], 2, G::Dirt);
     m.path(&[(66, 27), (66, 17)], 2, G::Dirt);
