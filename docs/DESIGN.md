@@ -44,7 +44,9 @@ The same winter the lantern went out, storms broke the village and families left
 - **Museum, chandlery:** open, but leaking. A mended chandlery adds 5% to everything shipped.
 - **Bakery, bandstand:** new, on empty plots. Toby moves out of the inn to bake with Nell, and Caspian plays on the green on Sundays.
 
-The map itself never changes: plots and houses always take up their finished space, so nothing you own is ever in the way of a building. Only the drawing, the doors and who is about depend on the stage. Drawings of ruins and scaffolding are made from the finished building (`art::ruin`). Saves from before this existed keep every house and neighbour they had, and get the bakery and bandstand as new jobs.
+The farm has three jobs of its own (`works::FARM`): the farmhouse roof (maximum stamina +10), the old coop and the old barn. They're open from the first day, in any order and alongside the village's. Walk up to the building to see its plans. Bram's larger sizes come after, and his jobs put up scaffolding too.
+
+The map itself never changes: plots and houses always take up their finished space, so nothing you own is ever in the way of a building. Only the drawing, the doors and who is about depend on the stage. Drawings of ruins and scaffolding are made from the finished building (`art::ruin`). Saves from before this existed keep every house and neighbour they had, and get the bakery and bandstand as new jobs. If they hadn't built a coop or barn, anything left where the ruins now stand moves to open ground nearby, and growing crops there come back as seeds.
 
 ## How it works, and where it came from
 

@@ -386,7 +386,7 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     for p in &m.props {
         let Some((mut label, name)) = chart::place(&p.kind) else { continue };
         let mut name = name.to_string();
-        if let Some(s) = sim::works::SITES.iter().find(|s| id == MapId::Town && s.prop == p.kind && w.stage(s.id) != sim::works::Stage::Done) {
+        if let Some(s) = sim::works::site_of(id, &p.kind).filter(|s| w.stage(s.id) != sim::works::Stage::Done) {
             let asked = w.works.contains_key(s.id);
             if s.shut.is_some() || s.fresh { label = ""; name = if s.fresh { "An empty plot" } else { "An empty house" }.into() }
             if asked { label = "Hands wanted"; name = format!("{}: {}", s.title, if w.stage(s.id) == sim::works::Stage::Raising { "being built" } else { "materials needed" }) }
@@ -652,10 +652,10 @@ fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
     let season = w.season();
     let im = cx.sprite("plan", &[key(s.id, &[]) as u32, season as u32], || match s.prop {
         "bandstand" => art::ruin::bandstand(2, season, false),
-        k => art::build::building(k, 0, season, false).map(|b| b.0).unwrap_or_else(|| art::props::prop(k, 0, season, 0, false, "")),
+        k => art::build::building(k, matches!(k, "coop" | "barn") as u32, season, false).map(|b| b.0).unwrap_or_else(|| art::props::prop(k, 0, season, 0, false, "")),
     });
     cx.put(im, pw.x + (pw.w - im.w as i32) / 2, pw.y + (134 - im.h as i32) / 2 + 4);
-    if s.folk.is_empty() { cx.text_mid(pw.x + pw.w / 2, pw.y2() - 27, "For everyone", SOFT) } else {
+    if s.folk.is_empty() { cx.text_mid(pw.x + pw.w / 2, pw.y2() - 27, if s.map == MapId::Farm { "Yours to keep" } else { "For everyone" }, SOFT) } else {
         cx.text_mid(pw.x + pw.w / 2, pw.y2() - 45, "Waiting to move in", SOFT);
         let folk: Vec<&str> = if s.id == "bakery" { vec!["toby", "nell"] } else { s.folk.to_vec() };
         let n = folk.len() as i32;
@@ -850,6 +850,7 @@ fn build(cx: &mut Cx, w: &mut World) -> Out {
                 cx.gold_r(c.x2() - 6, y + 4, g, if w.p.gold >= g { INK } else { RED });
                 if q.click { w.order_build(what); }
             }
+            None if lv == 0 => { cx.text(c.x + 5, y + 30, if what == "farmhouse" { "Get the roof mended before you add to it." } else { "The old one on your farm needs mending first. Go and look it over." }, FAINT); }
             None => { cx.text(c.x + 5, y + 30, if lv >= if what == "farmhouse" { 2 } else { 3 } { "As grand as it gets." } else { "Bram needs a higher town rank for this." }, FAINT); }
         }
     }

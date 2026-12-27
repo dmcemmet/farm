@@ -6,6 +6,9 @@ use crate::world::*;
 pub const REACH: f32 = 30.0;
 pub const COOP_DOOR: (i32, i32) = (57, 16);
 pub const BARN_DOOR: (i32, i32) = (66, 16);
+/// x, y, width, height
+pub const COOP_PLOT: (i32, i32, i32, i32) = (55, 13, 6, 4);
+pub const BARN_PLOT: (i32, i32, i32, i32) = (63, 12, 8, 5);
 
 /// Tiles affected by a charged hoe or watering can.
 pub fn charge_area(tier: u8, t: (i32, i32), d: Dir) -> Vec<(i32, i32)> {

@@ -545,3 +545,52 @@ fn villages_from_older_saves_stay_standing() {
     assert!(!w.shut(MapId::Tearoom) && !w.npc_hidden(sim::data::npc_ix("wren").unwrap()));
     assert!(w.shut(MapId::Bakery));
 }
+
+#[test]
+fn the_farm_is_put_back_together_by_hand() {
+    use sim::player::*;
+    use sim::works::*;
+    let mut w = World::new(9, "Tess", "Wickfield", Avatar::default());
+    for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+    w.ev.clear();
+    let top = w.p.max_stamina;
+    assert!(!w.order_build("coop") && !w.buy_animal("chicken") && w.tile_blocked(MapId::Farm, COOP_DOOR.0, COOP_DOOR.1, false));
+    for s in &FARM {
+        let at = match s.id { "coop" => COOP_DOOR, "barn" => BARN_DOOR, _ => (42, 18) };
+        let found = w.work_at(MapId::Farm, at.0, at.1).unwrap();
+        assert_eq!(found.id, s.id);
+        w.look_at_work(found);
+        assert!(w.quests.contains(&format!("work_{}", s.id)));
+        w.p.gold = s.gold as i64;
+        w.p.inv.iter_mut().for_each(|s| *s = None);
+        for (i, (k, n)) in s.needs.iter().enumerate() { w.p.inv[20 + i] = Some(Stack::new(it(k), *n)) }
+        assert!(w.give_to_work(s.id) && w.prop_stage(MapId::Farm, s.prop) == Stage::Raising);
+        w.day = w.day / 7 * 7;
+        w.works.get_mut(s.id).unwrap().ready = Some(w.day + 2);
+        w.weather = Weather::Sun;
+        w.min = 600.0;
+        w.schedule_npcs();
+        let rowan = &w.npcs[sim::data::npc_ix("rowan").unwrap()];
+        assert!(rowan.goal.starts_with("farm.work_") && rowan.path.len() > 3, "{} {}", rowan.goal, rowan.path.len());
+        for _ in 0..2 { w.end_day(false) }
+        assert_eq!(w.stage(s.id), Stage::Done);
+        assert!(w.quests_done.contains(&format!("work_{}", s.id)));
+    }
+    assert!(w.coop == 1 && w.barn == 1 && w.p.max_stamina == top + 10.0);
+    assert!(!w.tile_blocked(MapId::Farm, COOP_DOOR.0, COOP_DOOR.1, false) && !w.tile_blocked(MapId::Farm, BARN_DOOR.0, BARN_DOOR.1, false));
+    w.p.gold = 90_000;
+    assert!(w.buy_animal("chicken") && build_cost_known(&w));
+}
+fn build_cost_known(w: &World) -> bool { ["coop", "barn", "farmhouse"].iter().all(|k| sim::town::build_cost(w, k).is_some()) }
+
+#[test]
+fn belongings_are_cleared_out_of_the_ruins_plots() {
+    let mut w = world();
+    w.version = 2;
+    let chests = |w: &World| w.objs[&MapId::Farm].iter().filter(|(_, o)| matches!(o, Obj::Chest(_))).map(|(p, _)| *p).collect::<Vec<_>>();
+    let before = chests(&w).len();
+    for p in [(56, 14), (64, 13), (70, 16)] { w.put(MapId::Farm, p.0, p.1, Obj::Chest(vec![Some(Stack::new(it("wood"), 5))])) }
+    let w = World::load(&w.save().unwrap()).unwrap();
+    assert_eq!(chests(&w).len(), before + 3);
+    assert!(chests(&w).iter().all(|p| !w.farm_building_blocks(p.0, p.1)));
+}

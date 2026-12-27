@@ -114,12 +114,12 @@ pub fn draw(w: &World, id: MapId) -> Img {
             "oaktree" | "ancienttree" => marks.push((p.y + 1, p.x, Mark::Tree(0))), "birchtree" => marks.push((p.y + 1, p.x, Mark::Tree(2))), "mapletree" => marks.push((p.y + 1, p.x, Mark::Tree(3))),
             "palm" => marks.push((p.y + 1, p.x, Mark::Tree(200))),
             "palmbush" => if (p.x + p.y) % 2 == 0 { marks.push((p.y + 1, p.x, Mark::Tree(201))) },
-            n if w.prop_stage(id, n) != sim::works::Stage::Done && n != "lamppost" => { let s = sim::works::SITES.iter().find(|s| s.prop == n).unwrap(); marks.push((p.y + p.h, p.x, Mark::Prop(if s.fresh { "plot" } else if s.shut.is_some() { "ruin" } else { n }.into(), p.w))) }
+            n if w.prop_stage(id, n) != sim::works::Stage::Done && n != "lamppost" => { let s = sim::works::site_of(id, n).unwrap(); marks.push((p.y + p.h, p.x, Mark::Prop(if s.fresh { "plot" } else if s.ruin() { "ruin" } else { n }.into(), p.w))) }
             n => marks.push((p.y + p.h, p.x, Mark::Prop(n.into(), p.w))),
         }
     }
     if let Some(o) = w.objs.get(&id) { for (p, o) in o { if let Obj::Tree { stage: 3.., kind, .. } = o { marks.push((p.1 + 1, p.0, Mark::Tree(*kind))) } } }
-    if id == MapId::Farm { for (lv, x, y, ww, h, n) in [(w.coop, 55, 13, 6, 4, "coop"), (w.barn, 63, 12, 8, 5, "barn")] { if lv > 0 { marks.push((y + h, x, Mark::Prop(n.into(), ww))) } } }
+    if id == MapId::Farm { for (lv, x, y, ww, h, n) in [(w.coop, 55, 13, 6, 4, "coop"), (w.barn, 63, 12, 8, 5, "barn")] { marks.push((y + h, x, Mark::Prop(if lv > 0 { n } else { "ruin" }.into(), ww))) } }
     let rank = |m: &Mark| match m { Mark::Tree(n) => *n as u32, Mark::Prop(n, ..) => 1000 + n.len() as u32 };
     marks.sort_by_key(|t| (t.0, t.1, rank(&t.2)));
     for (ty, tx, mark) in marks {

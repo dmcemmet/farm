@@ -6,7 +6,7 @@ const PLANK: [u32; 3] = [0xa88460, 0x987450, 0xb8946c];
 const NEW: u32 = 0xd8b078;
 
 /// Doorway offset in tiles for houses that can be boarded up, and the height of their front wall.
-fn front(kind: &str) -> (i32, i32) { match kind { "tearoom" => (3, 48), "school" => (4, 48), "museum" => (4, 60), "harbour" => (4, 50), "netloft" => (3, 44), "bakery" => (3, 46), _ => (3, 46) } }
+fn front(kind: &str) -> (i32, i32) { match kind { "tearoom" => (3, 48), "school" => (4, 48), "museum" => (4, 60), "harbour" => (4, 50), "netloft" => (3, 44), "bakery" => (3, 46), "farmhouse" => (4, 50), "coop" => (2, 40), "barn" => (3, 52), _ => (3, 46) } }
 
 fn board(im: &mut Img, x0: i32, y0: i32, x1: i32, y1: i32, c: u32) {
     let r = ramp(c);
@@ -52,21 +52,21 @@ fn scaffold(im: &mut Img, x0: i32, x1: i32, top: i32, base: i32) {
 }
 fn timber(im: &mut Img, x: i32, base: i32, n: i32) { for j in 0..n { for i in 0..(n - j) { let (cx, cy) = (x + j * 3 + i * 6, base - 3 - j * 5); im.ell(cx as f32 + 3.0, cy as f32, 3.4, 3.0, rgb(0x6e5038)); im.ell(cx as f32 + 3.0, cy as f32, 2.4, 2.0, rgb(NEW)); im.set(cx + 3, cy, rgb(0xa07c50)) } } }
 
-/// The house as nobody left it. `bad`: 2 abandoned and boarded, 1 lived in but leaking.
-pub fn ruined(kind: &str, season: usize, bad: u8) -> Option<Img> {
-    let (mut im, lights) = building(kind, 0, season, false)?;
+/// The house as nobody left it: `empty` and boarded up, or lived in but leaking.
+pub fn ruined(kind: &str, var: u32, season: usize, lit: bool, empty: bool) -> Option<Img> {
+    let (mut im, lights) = building(kind, var, season, lit)?;
     let (w, h) = (im.w, im.h); let (door, wall_h) = front(kind); let wy = h - wall_h; let dx = 8 + door * 16;
     let sd = kind.len() as u32 * 7;
     // years of weather: colour gone, streaks under the eaves, damp rising from the ground
-    let amt = if bad == 2 { 0.42 } else { 0.18 };
+    let amt = if empty { 0.42 } else { 0.18 };
     for y in 0..h { for x in 0..w { if !im.on(x, y) { continue }
         let c = im.get(x, y);
         let streak = if y > wy { noise(x as f32 / 2.2, y as f32 / 24.0, sd) } else { noise(x as f32 / 7.0, y as f32 / 6.0, sd + 1) };
         let damp = if y > h - 14 { (y - h + 14) as f32 / 14.0 * 0.9 } else { 0.0 };
-        im.set(x, y, tone(mix(c, rgb(0x6c6660), amt), -(streak - 0.45).max(0.0) * 2.6 * if bad == 2 { 1.0 } else { 0.5 } - damp * amt));
+        im.set(x, y, tone(mix(c, rgb(0x6c6660), amt), -(streak - 0.45).max(0.0) * 2.6 * if empty { 1.0 } else { 0.5 } - damp * amt));
     } }
     let ry = (wy - 34).max(14) / 3;
-    if bad == 2 {
+    if empty {
         hole(&mut im, w * 28 / 100, wy - ry - 6, w / 8, ry, sd + 3, None);
         hole(&mut im, w * 80 / 100, wy - ry - 2, w / 11, ry * 2 / 3, sd + 5, None);
         for (lx, ly) in &lights { if *ly < wy - 2 || (*lx - dx - 8).abs() < 14 { continue } let (lx, ly) = (*lx, *ly);
@@ -89,14 +89,13 @@ pub fn ruined(kind: &str, season: usize, bad: u8) -> Option<Img> {
     Some(im)
 }
 
-/// Builders in: new boards on the roof, scaffolding across the front.
-pub fn raising(kind: &str, season: usize) -> Option<Img> {
+/// Builders in: scaffolding across the front, and new boards on the roof if it was `old`.
+pub fn raising(kind: &str, var: u32, season: usize, lit: bool, old: bool) -> Option<Img> {
     if kind == "bakery" { return Some(frame(season)) }
-    let (mut im, _) = building(kind, 0, season, false)?;
+    let (mut im, _) = building(kind, var, season, lit)?;
     let (w, h) = (im.w, im.h); let wy = h - front(kind).1; let ry = (wy - 34).max(14) / 3; let sd = kind.len() as u32 * 7;
     for y in 0..h { for x in 0..w { if im.on(x, y) { let c = im.get(x, y); im.set(x, y, mix(c, rgb(0x8a8078), 0.12)) } } }
-    hole(&mut im, w * 28 / 100, wy - ry - 6, w / 8, ry, sd + 3, Some(NEW));
-    hole(&mut im, w * 80 / 100, wy - ry - 2, w / 11, ry * 2 / 3, sd + 5, Some(NEW));
+    if old { hole(&mut im, w * 28 / 100, wy - ry - 6, w / 8, ry, sd + 3, Some(NEW)); hole(&mut im, w * 80 / 100, wy - ry - 2, w / 11, ry * 2 / 3, sd + 5, Some(NEW)) }
     scaffold(&mut im, 5, w - 6, wy - 10, h);
     timber(&mut im, w / 2 - 34, h, 3);
     Some(im)

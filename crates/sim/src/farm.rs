@@ -99,8 +99,10 @@ pub fn wild_tree(map: &Map, x: i32, y: i32, roll: u32) -> u8 {
 
 impl World {
     pub fn farm_building_blocks(&self, x: i32, y: i32) -> bool {
-        (self.coop > 0 && (55..61).contains(&x) && (13..17).contains(&y) && (x, y) != crate::player::COOP_DOOR)
-            || (self.barn > 0 && (63..71).contains(&x) && (12..17).contains(&y) && (x, y) != crate::player::BARN_DOOR)
+        use crate::player::*;
+        let on = |a: (i32, i32, i32, i32)| (a.0..a.0 + a.2).contains(&x) && (a.1..a.1 + a.3).contains(&y);
+        // the old coop and barn stand there from the start; only the doors depend on their being mended
+        on(COOP_PLOT) && !(self.coop > 0 && (x, y) == COOP_DOOR) || on(BARN_PLOT) && !(self.barn > 0 && (x, y) == BARN_DOOR)
     }
 
     /// First-day scatter of trees, stones, weeds and grass.
@@ -166,6 +168,18 @@ impl World {
         }
         let farm = static_map(MapId::Farm);
         if let Some(o) = self.objs.get_mut(&MapId::Farm) { o.retain(|p, o| farm.at(p.0, p.1) != G::Dirt || !matches!(o, Obj::Tree { kind: 0..=9, .. } | Obj::Rock { .. } | Obj::Weed(_) | Obj::Twig | Obj::Grass(_) | Obj::Stump { .. } | Obj::BigStump { .. })) }
+        // older farms had open ground where the ruins of the coop and barn stand now
+        for (lv, a) in [(self.coop, crate::player::COOP_PLOT), (self.barn, crate::player::BARN_PLOT)] {
+            if lv > 0 { continue }
+            for (x, y) in (a.0..a.0 + a.2).flat_map(|x| (a.1..a.1 + a.3).map(move |y| (x, y))) {
+                if let Some(c) = self.soil.remove(&(x, y)).and_then(|s| s.crop) { self.give(Stack::new(c.def().seeds, 1)); }
+                let Some(o) = self.objs.get_mut(&MapId::Farm).and_then(|o| o.remove(&(x, y))) else { continue };
+                if matches!(o, Obj::Tree { kind: 0..=9, .. } | Obj::Rock { .. } | Obj::Weed(_) | Obj::Grass(_) | Obj::Forage(_) | Obj::Dig | Obj::Twig | Obj::Stump { .. } | Obj::BigStump { .. }) { continue }
+                let free = |w: &World, x: i32, y: i32| farm.inside(x, y) && farm.at(x, y) == G::Grass && !w.tile_blocked(MapId::Farm, x, y, false) && w.obj(MapId::Farm, x, y).is_none() && !w.soil.contains_key(&(x, y));
+                let to = (0..60i32).find_map(|d| (-d..=d).flat_map(|p| (-d..=d).map(move |q| (p, q))).filter(|(p, q)| p.abs().max(q.abs()) == d).map(|(p, q)| (x + p, y + q)).find(|t| free(self, t.0, t.1)));
+                if let Some((x, y)) = to { self.put(MapId::Farm, x, y, o) }
+            }
+        }
         if self.p.map == MapId::Town { (self.p.x, self.p.y) = (58.0 * TILE + 8.0, 45.0 * TILE + 12.0) }
     }
 
@@ -609,7 +623,6 @@ impl World {
             if self.day >= d {
                 match b.as_str() { "coop" => self.coop += 1, "barn" => self.barn += 1, _ => self.p.house += 1 }
                 self.build_queue = None;
-                self.clear_building_site(&b);
                 sum.notes.push(format!("Bram finished work on your {b}."));
             }
         }
@@ -622,16 +635,6 @@ impl World {
         self.start_day();
         self.ev.push(Ev::Open(Ui::DaySummary));
         self.ev.push(Ev::Warp);
-    }
-
-    fn clear_building_site(&mut self, b: &str) {
-        let (xs, ys) = match b { "coop" => (54..62, 12..19), "barn" => (62..72, 11..19), _ => return };
-        for x in xs {
-            for y in ys.clone() {
-                self.remove(MapId::Farm, x, y);
-                self.soil.remove(&(x, y));
-            }
-        }
     }
 
     fn wet(&mut self, v: &[(i32, i32)]) {

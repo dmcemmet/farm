@@ -354,18 +354,12 @@ impl View {
                 "flame_shrine" => ["flame_root", "flame_tide", "flame_ember", "flame_frost"].iter().enumerate().map(|(i, f)| (w.flag(f) as u32) << i).sum(),
                 "case" => if (w.museum.len() as u32) > p.var % 24 { 1 + p.var % 5 } else { 0 }, "trough" => (w.hay > 0) as u32, "flowerbed" => p.w as u32 * 1000 + p.var % 7, "cavelight" => m.biome, "bench" => 1, _ => p.var % 12 };
             let kh = key(k, &[]) as u32;
-            // what the village has not mended yet
+            // what has not been mended yet
             let stage = w.prop_stage(id, k) as u8;
             if k == "bandstand" { let on = lit && stage == 2; let sp = c.get("band", &[stage as u32, season as u32, on as u32], || art::ruin::bandstand(stage, season, on)); c.stand(sp, p.x, p.y, p.w, p.h, if stage == 0 { -26000 } else { z }, 0xffff_ffff); if on { let (x, y) = (p.x * 16 + 40, (p.y + p.h) * 16); for dx in [-17, 19] { c.light(x + dx, y - 51, 58, 0xffc870, 200) } } continue }
             if stage < 2 && k == "fountain" { let sp = c.get("dry", &[stage as u32], || art::ruin::dry(stage)); c.stand(sp, p.x, p.y, p.w, p.h, z, 0xffff_ffff); continue }
-            if stage < 2 && art_h(k).is_some() {
-                let fresh = sim::works::SITES.iter().any(|s| s.prop == k && s.fresh);
-                let shut = sim::works::SITES.iter().any(|s| s.prop == k && s.shut.is_some());
-                let sp = c.get("ruin", &[kh, stage as u32, season as u32], || if stage == 1 { art::ruin::raising(k, season).unwrap() } else if fresh { art::ruin::plot(p.w, p.h, season) } else { art::ruin::ruined(k, season, 1 + shut as u8).unwrap() });
-                c.stand(sp, p.x, p.y, p.w, p.h, if stage == 0 && fresh { -26000 } else { z }, 0xffff_ffff);
-                continue;
-            }
-            let lit = lit && stage == 2;
+            if stage < 2 && art_h(k).is_some() { self.unmended(w, c, id, k, var, (p.x, p.y, p.w, p.h), season, lit, dusk); continue }
+            let lit = lit && stage == 2; // broken lamps stay dark
             if let Some(h) = art_h(k) {
                 let on = lit && k != "coop" && k != "barn";
                 let sp = c.get("bld", &[kh, var, season as u32, on as u32], || art::build::building(k, var, season, on).unwrap().0);
@@ -417,12 +411,27 @@ impl View {
         }
         if id == MapId::Farm {
             for (k, lv, x, y, bw, bh) in [("coop", w.coop, 55, 13, 6, 4), ("barn", w.barn, 63, 12, 8, 5)] {
-                if lv == 0 { continue }
+                if w.prop_stage(id, k) != sim::works::Stage::Done { self.unmended(w, c, id, k, lv as u32, (x, y, bw, bh), season, lit, dusk); continue }
                 let sp = c.get("bld", &[key(k, &[]) as u32, lv as u32, season as u32, lit as u32], || art::build::building(k, lv as u32, season, lit).unwrap().0);
                 c.stand(sp, x, y, bw, bh, (y + bh) * 16 - 2, 0xffff_ffff);
                 if lit { c.light(x * 16 + bw * 8, (y + bh) * 16 - 20, 40, 0xffc060, 120) }
             }
         }
+    }
+
+    /// A ruin, a bare plot, a leaking house, or any of them with the builders in.
+    #[allow(clippy::too_many_arguments)]
+    fn unmended(&mut self, w: &World, c: &mut Dc, id: MapId, k: &str, var: u32, p: (i32, i32, i32, i32), season: usize, lit: bool, dusk: bool) {
+        let s = sim::works::site_of(id, k);
+        let old = s.is_some_and(|s| w.stage(s.id) != sim::works::Stage::Done);
+        let raising = w.prop_stage(id, k) == sim::works::Stage::Raising;
+        let (fresh, ruin) = (old && s.unwrap().fresh, old && s.unwrap().ruin());
+        // people live in the leaking ones, and light their lamps
+        let on = lit && !ruin && !fresh && !matches!(k, "coop" | "barn");
+        let sp = c.get("ruin", &[key(k, &[]) as u32, var, season as u32, raising as u32 | (old as u32) << 1 | (on as u32) << 2], || if raising { art::ruin::raising(k, var, season, on, old).unwrap() } else if fresh { art::ruin::plot(p.2, p.3, season) } else { art::ruin::ruined(k, var, season, on, ruin).unwrap() });
+        let foot = (p.1 + p.3) * 16;
+        c.stand(sp, p.0, p.1, p.2, p.3, if fresh && !raising { -26000 } else { foot - 2 }, 0xffff_ffff);
+        if on { if let Some(h) = art_h(k) { for (lx, ly) in c.a_lights(k, var, season) { c.light(p.0 * 16 - 8 + lx, foot - h + ly, 30, 0xffc060, if dusk { 150 } else { 50 }) } } }
     }
 
     #[allow(clippy::too_many_arguments)]

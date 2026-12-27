@@ -47,17 +47,15 @@ pub const OFFERS: [Offer; 4] = [
 
 pub const UPGRADES: [(&str, u32, i64); 5] = [("copper_bar", 5, 1500), ("iron_bar", 5, 4000), ("silver_bar", 5, 8000), ("gold_bar", 5, 16000), ("glimmer_bar", 5, 30000)];
 
-/// (what, level, gold, materials, days)
+/// What Bram asks for the next size up. The first coop and barn are mended, not bought: see `works::FARM`.
 pub fn build_cost(w: &World, what: &str) -> Option<(i64, Vec<(&'static str, u32)>, u32)> {
     let r = w.rank();
     Some(match (what, match what { "coop" => w.coop, "barn" => w.barn, _ => w.p.house }) {
-        ("coop", 0) => (4000, vec![("wood", 200), ("stone", 60)], 2),
         ("coop", 1) => (9000, vec![("wood", 300), ("stone", 120)], 2),
         ("coop", 2) if r >= 6 => (18000, vec![("hardwood", 30), ("stone", 200)], 2),
-        ("barn", 0) => (6000, vec![("wood", 250), ("stone", 100)], 3),
         ("barn", 1) => (12000, vec![("wood", 350), ("stone", 150)], 2),
         ("barn", 2) if r >= 6 => (24000, vec![("hardwood", 40), ("stone", 250)], 2),
-        ("farmhouse", 0) => (8000, vec![("wood", 300)], 3),
+        ("farmhouse", 0) if w.stage("roof") == crate::works::Stage::Done => (8000, vec![("wood", 300)], 3),
         ("farmhouse", 1) if r >= 6 => (30000, vec![("hardwood", 60), ("stone", 200)], 3),
         _ => return None,
     })
@@ -153,7 +151,7 @@ impl World {
     pub fn buy_animal(&mut self, kind: &str) -> bool {
         let k = crate::farm::animal_kind(kind);
         let lv = if k.barn { self.barn } else { self.coop };
-        if lv == 0 { self.toast(format!("You'll need a {} first. Talk to Bram.", if k.barn { "barn" } else { "coop" })); return false }
+        if lv == 0 { self.toast(format!("Mend the old {} on your farm first.", if k.barn { "barn" } else { "coop" })); return false }
         if self.animals_in(k.barn) >= crate::farm::COOP_CAP[lv as usize] { self.toast("There's no more room for animals."); return false }
         if self.p.gold < k.price { self.toast("You can't afford that."); self.sfx("deny"); return false }
         self.p.gold -= k.price;

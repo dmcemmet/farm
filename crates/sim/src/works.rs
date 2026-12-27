@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 
 pub struct Site {
     pub id: &'static str,
+    pub map: MapId,
     /// The part of the town's artwork this job changes.
     pub prop: &'static str,
     pub title: &'static str,
@@ -31,26 +32,35 @@ pub struct Site {
 
 /// In the order the village gets round to them.
 pub const SITES: [Site; 10] = [
-    Site { id: "lamps", prop: "lamppost", title: "Lamps in the Lanes", sign: (50, 40), shut: None, fresh: false, needs: &[("wood", 30), ("stone", 20), ("fiber", 10)], gold: 0, days: 1, rank: 1, renown: 20, folk: &[],
+    Site { id: "lamps", map: MapId::Town, prop: "lamppost", title: "Lamps in the Lanes", sign: (50, 40), shut: None, fresh: false, needs: &[("wood", 30), ("stone", 20), ("fiber", 10)], gold: 0, days: 1, rank: 1, renown: 20, folk: &[],
         plea: "Every street lamp in Wickmere is dark. New posts, new wicks, and we could walk home without tripping over Pim.", news: "The street lamps are mended. Wickmere will be lit tonight." },
-    Site { id: "fountain", prop: "fountain", title: "The Dry Fountain", sign: (62, 51), shut: None, fresh: false, needs: &[("stone", 40), ("clay", 5)], gold: 200, days: 2, rank: 1, renown: 25, folk: &[],
+    Site { id: "fountain", map: MapId::Town, prop: "fountain", title: "The Dry Fountain", sign: (62, 51), shut: None, fresh: false, needs: &[("stone", 40), ("clay", 5)], gold: 200, days: 2, rank: 1, renown: 25, folk: &[],
         plea: "The basin cracked the winter the Lantern went out, and it hasn't held water since.", news: "There's water in the fountain. You can hear it from the bridge." },
-    Site { id: "tearoom", prop: "tearoom", title: "The Dog-Eared Page", sign: (78, 39), shut: Some(MapId::Tearoom), fresh: false, needs: &[("wood", 80), ("stone", 30), ("fiber", 20)], gold: 600, days: 3, rank: 2, renown: 40, folk: &["wren"],
+    Site { id: "tearoom", map: MapId::Town, prop: "tearoom", title: "The Dog-Eared Page", sign: (78, 39), shut: Some(MapId::Tearoom), fresh: false, needs: &[("wood", 80), ("stone", 30), ("fiber", 20)], gold: 600, days: 3, rank: 2, renown: 40, folk: &["wren"],
         plea: "A bookshop, once. Wren Halloway wrote from the city: mend the roof, and there'll be tea.", news: "The tea room is finished, and Wren Halloway has moved in." },
-    Site { id: "school", prop: "school", title: "The Schoolhouse", sign: (66, 18), shut: Some(MapId::School), fresh: false, needs: &[("wood", 90), ("stone", 60), ("copper_bar", 3)], gold: 1000, days: 3, rank: 2, renown: 40, folk: &["percival"],
+    Site { id: "school", map: MapId::Town, prop: "school", title: "The Schoolhouse", sign: (66, 18), shut: Some(MapId::School), fresh: false, needs: &[("wood", 90), ("stone", 60), ("copper_bar", 3)], gold: 1000, days: 3, rank: 2, renown: 40, folk: &["percival"],
         plea: "Shut for years, with half the slates gone. There's a teacher who'll come if there's a room to teach in.", news: "The school bell rang this morning. Percival Thorne has come to teach." },
-    Site { id: "netloft", prop: "netloft", title: "The Net Loft", sign: (49, 60), shut: Some(MapId::NetLoft), fresh: false, needs: &[("wood", 120), ("fiber", 60), ("clay", 10)], gold: 1500, days: 3, rank: 3, renown: 50, folk: &["bettany", "cass", "finn"],
+    Site { id: "netloft", map: MapId::Town, prop: "netloft", title: "The Net Loft", sign: (49, 60), shut: Some(MapId::NetLoft), fresh: false, needs: &[("wood", 120), ("fiber", 60), ("clay", 10)], gold: 1500, days: 3, rank: 3, renown: 50, folk: &["bettany", "cass", "finn"],
         plea: "The Rudds left it when the fishing failed. They'd like to come home, if it had a floor.", news: "The Rudds are home: Bettany, Cass and Finn are in the Net Loft." },
-    Site { id: "museum", prop: "museum", title: "The Museum Roof", sign: (80, 18), shut: None, fresh: false, needs: &[("stone", 100), ("copper_bar", 5), ("quartz", 2)], gold: 1500, days: 2, rank: 3, renown: 50, folk: &[],
+    Site { id: "museum", map: MapId::Town, prop: "museum", title: "The Museum Roof", sign: (80, 18), shut: None, fresh: false, needs: &[("stone", 100), ("copper_bar", 5), ("quartz", 2)], gold: 1500, days: 2, rank: 3, renown: 50, folk: &[],
         plea: "It rains on the Bronze Age. Juniper has moved the pottery twice, and the buckets are full.", news: "The museum roof is sound. Juniper has retired the buckets." },
-    Site { id: "harbour", prop: "harbour", title: "The Chandlery", sign: (88, 39), shut: None, fresh: false, needs: &[("wood", 150), ("iron_bar", 5), ("cloth", 1)], gold: 3000, days: 3, rank: 4, renown: 60, folk: &[],
+    Site { id: "harbour", map: MapId::Town, prop: "harbour", title: "The Chandlery", sign: (88, 39), shut: None, fresh: false, needs: &[("wood", 150), ("iron_bar", 5), ("cloth", 1)], gold: 3000, days: 3, rank: 4, renown: 60, folk: &[],
         plea: "Storm damage, thirty winters' worth. A sound chandlery would bring ships, and ships pay better.", news: "The chandlery is mended. Ottilie says your goods will fetch 5% more up the coast." },
-    Site { id: "gablehouse", prop: "gablehouse", title: "Gable House", sign: (92, 18), shut: Some(MapId::GableHouse), fresh: false, needs: &[("wood", 150), ("stone", 120), ("iron_bar", 3), ("quartz", 3)], gold: 4000, days: 4, rank: 5, renown: 60, folk: &["ambrose", "sunniva"],
+    Site { id: "gablehouse", map: MapId::Town, prop: "gablehouse", title: "Gable House", sign: (92, 18), shut: Some(MapId::GableHouse), fresh: false, needs: &[("wood", 150), ("stone", 120), ("iron_bar", 3), ("quartz", 3)], gold: 4000, days: 4, rank: 5, renown: 60, folk: &["ambrose", "sunniva"],
         plea: "The Linds locked it the year the clocks stopped agreeing. They write every spring to ask if it's still standing.", news: "Gable House has its windows back, and the Linds have come home." },
-    Site { id: "bakery", prop: "bakery", title: "A Bakery of Their Own", sign: (79, 30), shut: Some(MapId::Bakery), fresh: true, needs: &[("stone", 150), ("clay", 20), ("hardwood", 15), ("flour", 5)], gold: 8000, days: 5, rank: 6, renown: 80, folk: &["nell"],
+    Site { id: "bakery", map: MapId::Town, prop: "bakery", title: "A Bakery of Their Own", sign: (79, 30), shut: Some(MapId::Bakery), fresh: true, needs: &[("stone", 150), ("clay", 20), ("hardwood", 15), ("flour", 5)], gold: 8000, days: 5, rank: 6, renown: 80, folk: &["nell"],
         plea: "Toby has drawn an oven on every napkin in the inn. Here's the plot. It'd be the first new house in thirty years.", news: "The bakery is open! Toby has moved in, with a miller called Nell." },
-    Site { id: "bandstand", prop: "bandstand", title: "The Bandstand", sign: (57, 70), shut: None, fresh: true, needs: &[("hardwood", 30), ("gold_bar", 2), ("cloth", 2)], gold: 10000, days: 4, rank: 7, renown: 100, folk: &[],
+    Site { id: "bandstand", map: MapId::Town, prop: "bandstand", title: "The Bandstand", sign: (57, 70), shut: None, fresh: true, needs: &[("hardwood", 30), ("gold_bar", 2), ("cloth", 2)], gold: 10000, days: 4, rank: 7, renown: 100, folk: &[],
         plea: "Not because anything's broken. Because there are enough of us now to need one.", news: "The bandstand is up on the green. Caspian has already scratched his name on it." },
+];
+/// What the storms left of the farm. These are the player's own: open from the first day, in any order.
+pub const FARM: [Site; 3] = [
+    Site { id: "roof", map: MapId::Farm, prop: "farmhouse", title: "The Farmhouse Roof", sign: (44, 19), shut: None, fresh: false, needs: &[("wood", 50), ("stone", 20), ("fiber", 15)], gold: 0, days: 1, rank: 1, renown: 10, folk: &[],
+        plea: "Odile put a tarpaulin over the worst of it and called it ventilation. You'd sleep better under slates.", news: "The farmhouse roof is mended. You slept properly for once: maximum stamina +10." },
+    Site { id: "coop", map: MapId::Farm, prop: "coop", title: "The Old Coop", sign: (57, 17), shut: None, fresh: false, needs: &[("wood", 200), ("stone", 60)], gold: 3000, days: 2, rank: 1, renown: 15, folk: &[],
+        plea: "Odile's hens lived better than she did, once. The floor's sound. The rest is mostly nettles.", news: "The coop is standing again, with room for chickens, ducks and rabbits." },
+    Site { id: "barn", map: MapId::Farm, prop: "barn", title: "The Old Barn", sign: (66, 17), shut: None, fresh: false, needs: &[("wood", 250), ("stone", 100), ("copper_bar", 5)], gold: 5000, days: 3, rank: 1, renown: 20, folk: &[],
+        plea: "The frame has stood two hundred years and can stand two hundred more, if somebody keeps the rain off it.", news: "The barn is standing again, with room for cows, sheep and friends." },
 ];
 /// Days between one job finishing and the next being pinned up.
 pub const REST: u32 = 3;
@@ -69,22 +79,42 @@ pub struct Work {
     pub done: bool,
 }
 
-pub fn site(id: &str) -> Option<&'static Site> { SITES.iter().find(|s| s.id == id) }
+pub fn all() -> impl Iterator<Item = &'static Site> { SITES.iter().chain(&FARM) }
+pub fn site(id: &str) -> Option<&'static Site> { all().find(|s| s.id == id) }
+/// The job that changes this part of a map's artwork.
+pub fn site_of(m: MapId, prop: &str) -> Option<&'static Site> { all().find(|s| s.map == m && s.prop == prop) }
+
+impl Site {
+    /// Stood empty for years, rather than lived in and leaking.
+    pub fn ruin(&self) -> bool { self.shut.is_some() || matches!(self.id, "coop" | "barn") }
+    /// The tiles it stands on.
+    fn covers(&self, x: i32, y: i32) -> bool {
+        let on = |a: (i32, i32, i32, i32)| x >= a.0 && x < a.0 + a.2 && y >= a.1 && y < a.1 + a.3;
+        match self.id { "coop" => on(crate::player::COOP_PLOT), "barn" => on(crate::player::BARN_PLOT), _ => static_map(self.map).props.iter().any(|p| p.kind == self.prop && on((p.x, p.y, p.w, p.h))) }
+    }
+}
 
 impl World {
     pub fn stage(&self, id: &str) -> Stage {
+        if id == "coop" && self.coop > 0 || id == "barn" && self.barn > 0 { return Stage::Done }
         match self.works.get(id) { Some(w) if w.done => Stage::Done, Some(w) if w.ready.is_some() => Stage::Raising, _ => Stage::Broken }
     }
     /// How the thing drawn as this prop stands today. Anything that never needed mending is done.
     pub fn prop_stage(&self, m: MapId, prop: &str) -> Stage {
-        if m != MapId::Town { return Stage::Done }
-        SITES.iter().find(|s| s.prop == prop).map_or(Stage::Done, |s| self.stage(s.id))
+        // Bram's own jobs put up scaffolding too
+        if m == MapId::Farm && self.build_queue.as_ref().is_some_and(|q| q.0 == prop) { return Stage::Raising }
+        site_of(m, prop).map_or(Stage::Done, |s| self.stage(s.id))
     }
     /// The house is still a ruin, or not there at all.
     pub fn shut(&self, m: MapId) -> bool {
         SITES.iter().any(|s| s.shut == Some(m) && self.stage(s.id) != Stage::Done)
     }
-    /// The job in hand: pinned up and not finished.
+    /// Where the builders are: (the village's job, the farm's).
+    pub(crate) fn building_at(&self) -> (Option<&'static Site>, Option<&'static Site>) {
+        let up = |s: &&Site| self.stage(s.id) == Stage::Raising;
+        (SITES.iter().find(up), FARM.iter().find(up))
+    }
+    /// The village's job in hand: pinned up and not finished.
     pub fn current_work(&self) -> Option<&'static Site> {
         SITES.iter().find(|s| self.works.get(s.id).is_some_and(|w| !w.done))
     }
@@ -93,10 +123,10 @@ impl World {
     }
     /// The job whose notice, boarded door or broken thing is at this tile.
     pub fn work_at(&self, m: MapId, x: i32, y: i32) -> Option<&'static Site> {
-        if m != MapId::Town { return None }
-        SITES.iter().filter(|s| self.stage(s.id) != Stage::Done).find(|s| {
-            self.works.contains_key(s.id) && s.sign == (x, y)
-                || (s.shut.is_some() || matches!(s.id, "fountain" | "bandstand")) && static_map(m).props.iter().any(|p| p.kind == s.prop && x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h)
+        if !matches!(m, MapId::Town | MapId::Farm) { return None }
+        all().filter(|s| s.map == m && self.stage(s.id) != Stage::Done).find(|s| {
+            m == MapId::Town && self.works.contains_key(s.id) && s.sign == (x, y)
+                || (m == MapId::Farm || s.shut.is_some() || matches!(s.id, "fountain" | "bandstand")) && s.covers(x, y)
         })
     }
     pub fn work_sign(&self, m: MapId, x: i32, y: i32) -> bool {
@@ -104,6 +134,10 @@ impl World {
     }
     /// Look over a site: the notice if there is one, otherwise what can be seen from outside.
     pub fn look_at_work(&mut self, s: &'static Site) {
+        if s.map == MapId::Farm {
+            if self.build_queue.as_ref().is_some_and(|q| q.0 == s.prop) { return self.toast("Bram's people are hard at it.") }
+            if !self.works.contains_key(s.id) { self.offer_work(s) }
+        }
         if self.works.contains_key(s.id) { return self.ev.push(Ev::Open(Ui::Works(s.id.into()))) }
         self.toast(match s.id {
             "fountain" => "Dry, and cracked right across. Pennies in the leaves.",
@@ -142,7 +176,7 @@ impl World {
         self.sfx("place");
         if full {
             self.sfx("fanfare");
-            self.toast("That's everything! The village starts building in the morning.");
+            self.toast("That's everything! The builders start in the morning.");
             self.add_renown(10);
         }
         true
@@ -168,6 +202,13 @@ impl World {
 
     /// Morning: finish what is due, and pin up the next job when the village is ready for it.
     pub(crate) fn works_overnight(&mut self) {
+        for s in &FARM {
+            if self.stage(s.id) != Stage::Raising || self.works[s.id].ready.is_none_or(|d| self.day < d) { continue }
+            self.finish_work(s.id);
+            if s.id == "roof" { self.p.max_stamina += 10.0; self.p.stamina += 10.0 }
+            self.add_renown(s.renown);
+            self.last_summary.notes.push(s.news.into());
+        }
         if !self.flag("works_begun") { return }
         if let Some(s) = self.current_work() {
             if self.works[s.id].ready.is_some_and(|d| self.day >= d) {
@@ -191,13 +232,14 @@ impl World {
     fn finish_work(&mut self, id: &str) {
         let w = self.works.entry(id.into()).or_default();
         w.done = true;
+        match id { "coop" => self.coop = self.coop.max(1), "barn" => self.barn = self.barn.max(1), _ => {} }
         self.flags.insert(format!("built_{id}"));
     }
-    /// Everything standing and everybody moved in, for old saves, pictures and tests.
+    /// Everything in the village standing, everybody moved in and the farmhouse dry, for old saves, pictures and tests.
     pub fn finish_works(&mut self, but: &[&str]) {
         self.flags.insert("works_begun".into());
         self.seen_events.insert("works_begin".into());
-        for s in SITES.iter().filter(|s| !but.contains(&s.id)) {
+        for s in SITES.iter().chain(&FARM[..1]).filter(|s| !but.contains(&s.id)) {
             self.finish_work(s.id);
             self.seen_events.insert(format!("built_{}", s.id));
             self.quests.retain(|q| *q != format!("work_{}", s.id));

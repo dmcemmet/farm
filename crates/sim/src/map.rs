@@ -471,6 +471,7 @@ fn farm() -> Map {
     m.spot("shrine", 24, 15);
     m.spot("porch", 40, 20);
     m.spot("gate", 74, 27);
+    for s in &crate::works::FARM { let (x, y) = s.sign; m.spot(&format!("work_{}_a", s.id), x - 1, y + 1); m.spot(&format!("work_{}_b", s.id), x + 1, y + 1); }
     for (k, x, y, w) in [("woodpile", 46, 15, 2), ("barrels", 35, 17, 1), ("hydrangea", 34, 15, 1), ("birdbath", 49, 20, 1), ("hydrangea", 46, 16, 1), ("planter", 38, 20, 1), ("planter", 42, 20, 1)] { m.dress(k, x, y, w, 1, true); }
     m.landscape(451, 13, &[("wildflowers", 1, false, 12), ("tallgrass", 1, false, 10)]);
     m.mark_wild(3, 3, 74, 50);

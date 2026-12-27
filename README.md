@@ -80,7 +80,9 @@ A farm a few good years in, through the seasons:
 - Till, water, fertilise. Upgraded hoes and cans charge up to work a wider patch.
 - **Eight kinds of animal**, from chickens to alpacas, each in several coats. Pet them, feed them, let them out in good weather.
 - Kegs, preserve jars, furnaces, looms and bee houses turn one thing into a dearer thing.
-- A bigger house, coop and barn, built by Bram while you get on with things.
+- Odile's barn and coop are ruins and the farmhouse roof leaks. Mend them with timber, stone and gold as you find it, then have Bram make them bigger.
+
+![The old coop and barn on the first morning, boarded up with holes in their roofs](docs/img/farm_ruins.png)
 
 | The orchard | The pasture |
 |---|---|
@@ -212,7 +214,7 @@ cargo run --release -p harness -- all           # that, plus goldens, GPU parity
 cargo run --release -p harness -- shots farm    # look at any scene without playing to it
 ```
 
-The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 114 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
+The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 119 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
 
 | Crate | |
 |---|---|

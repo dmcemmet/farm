@@ -130,7 +130,7 @@ impl World {
         for i in 0..route.len() {
             let m = static_map(route[i]);
             let objs = self.objs.get(&route[i]);
-            let block = |x: i32, y: i32| objs.and_then(|o| o.get(&(x, y))).is_some_and(|o| o.solid()) || self.work_sign(route[i], x, y);
+            let block = |x: i32, y: i32| objs.and_then(|o| o.get(&(x, y))).is_some_and(|o| o.solid()) || self.work_sign(route[i], x, y) || route[i] == MapId::Farm && self.farm_building_blocks(x, y);
             if i + 1 == route.len() {
                 for p in astar(m, &block, cur, (to.1, to.2))?.into_iter().skip(1) { out.push_back((route[i], p.0, p.1)) }
             } else {
@@ -168,9 +168,11 @@ impl World {
     fn sched_goal(&self, i: usize, now: u32) -> Option<String> {
         // builders spend the working day on the site
         if (540..1020).contains(&now) && !self.raining() && self.weekday() < 5 && matches!(DATA.npcs[i].id.as_str(), "rowan" | "jory") {
-            if let Some(s) = self.current_work().filter(|s| self.stage(s.id) == crate::works::Stage::Raising) {
-                let k = if DATA.npcs[i].id == "rowan" { "a" } else { "b" };
-                return Some(format!("town.work_{}_{k}", s.id));
+            let (town, farm) = self.building_at();
+            let rowan = DATA.npcs[i].id == "rowan";
+            // with two jobs on, they take one each
+            if let Some(s) = if rowan { farm.or(town) } else { town.or(farm) } {
+                return Some(format!("{}.work_{}_{}", s.map.key(), s.id, if rowan { "a" } else { "b" }));
             }
         }
         self.sched_for(i).iter().rev().filter(|e| e.0 <= now).map(|e| &e.1).find(|g| resolve_spot(g).is_none_or(|s| !self.shut(s.0))).cloned()

@@ -11,7 +11,8 @@ wait 0.6
 say barnaby [happy]There you are! Mind the thistles, mind the rake, mind the... everything, really. Welcome to Wickfield Farm!
 move barnaby 40 24
 say barnaby Your great-aunt Odile ran this place alone for thirty years. She left it to you. She was very exact about it.
-say barnaby [sad]It has run a little wild since. So has the village, if I'm honest.
+say barnaby [sad]It has run a little wild since. The storms had the roof off the barn, and the coop, and a bit of the house. The village is much the same, if I'm honest.
+say barnaby Walk up to any of them when you've some timber to spare. Bram's people will do the climbing.
 narrate He presses a cold iron key and a folded letter into your hand.
 say barnaby There are tools in the chest and fifteen turnip seeds from Mina at the general store. Till, plant, water. Nature does the difficult part.
 say barnaby [happy]The village is just east. Come and meet everyone! And, ah... get to bed before two in the morning. Things get strange in the dark, these days.
@@ -76,6 +77,18 @@ say barnaby I'll pin up a notice at whichever place comes next. Bring materials 
 say hesper Start with the lamps, dear. I'd like to see who I'm talking to.
 flag works_begun
 quest work_lamps
+end
+[built_barn]
+when=map farm|flag built_barn|hour 6-22
+scene farm 66 19
+place player 66 20 up
+place bram 64 19 right
+place hollis 68 19 left
+say hollis I danced in that barn, the summer before the flood. Odile called the steps from the hayloft. Got most of them wrong.
+say bram Two hundred years old, that ridge beam. All we did was keep it company.
+say hollis [happy]Smells of nothing but sawdust. That won't do. Come and see me about a cow.
+heart bram 40
+heart hollis 60
 end
 [built_lamps]
 when=map town|flag built_lamps|hour 6-22

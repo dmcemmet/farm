@@ -73,7 +73,7 @@ Contents: [Villagers](#villagers) · [Festivals](#festivals) · [Quests](#quests
 | Gone Fishing | Starter | Catch three fish. The river in town is a good start. |
 | Hot Metal | Starter | Smelt a copper bar in a furnace. |
 | A Better Edge | Starter | Have Emeric upgrade a tool. |
-| Small Hooves | Starter | Build a coop with Bram and buy an animal from Hollis. |
+| Small Hooves | Starter | Mend the old coop east of the farmhouse, then buy an animal from Hollis. |
 | Glass Cases | Starter | Donate five things to Juniper at the museum. |
 | House Warming | Starter | Cook three meals in your kitchen. |
 | Known by Name | Starter | Reach 4 hearts with five villagers. |
@@ -93,6 +93,9 @@ Contents: [Villagers](#villagers) · [Festivals](#festivals) · [Quests](#quests
 | Gable House | Village | Open up the shuttered house at the end of the north street for the Linds. |
 | A Bakery of Their Own | Village | Help raise the first new house in thirty years, on the plot north of the tea room. |
 | The Bandstand | Village | A roof for the music, on the green by the south street. |
+| The Farmhouse Roof | Village | Bring timber, stone and fiber to your own front wall and get the roof mended. |
+| The Old Coop | Village | Mend Odile's coop, east of the farmhouse. |
+| The Old Barn | Village | Mend the big barn at the east end of the farm. |
 
 ## Crops
 
@@ -354,16 +357,31 @@ Emeric reworks any tool, one step at a time:
 | 4 | 5 Gold Bar | 16000g |
 | 5 | 5 Glimmerite Bar | 30000g |
 
-Bram builds:
+Mending what the storms left, on the farm in any order and in the village one job at a time:
+
+| Job | Where | Gold | Materials | Takes | Town rank |
+|---|---|---|---|---|---|
+| The Farmhouse Roof | Farm | 0g | 50 Wood, 20 Stone, 15 Fiber | 1 days | 1 |
+| The Old Coop | Farm | 3000g | 200 Wood, 60 Stone | 2 days | 1 |
+| The Old Barn | Farm | 5000g | 250 Wood, 100 Stone, 5 Copper Bar | 3 days | 1 |
+| Lamps in the Lanes | Village | 0g | 30 Wood, 20 Stone, 10 Fiber | 1 days | 1 |
+| The Dry Fountain | Village | 200g | 40 Stone, 5 Clay | 2 days | 1 |
+| The Dog-Eared Page | Village | 600g | 80 Wood, 30 Stone, 20 Fiber | 3 days | 2 |
+| The Schoolhouse | Village | 1000g | 90 Wood, 60 Stone, 3 Copper Bar | 3 days | 2 |
+| The Net Loft | Village | 1500g | 120 Wood, 60 Fiber, 10 Clay | 3 days | 3 |
+| The Museum Roof | Village | 1500g | 100 Stone, 5 Copper Bar, 2 Quartz | 2 days | 3 |
+| The Chandlery | Village | 3000g | 150 Wood, 5 Iron Bar, 1 Cloth | 3 days | 4 |
+| Gable House | Village | 4000g | 150 Wood, 120 Stone, 3 Iron Bar, 3 Quartz | 4 days | 5 |
+| A Bakery of Their Own | Village | 8000g | 150 Stone, 20 Clay, 15 Hardwood, 5 Flour | 5 days | 6 |
+| The Bandstand | Village | 10000g | 30 Hardwood, 2 Gold Bar, 2 Cloth | 4 days | 7 |
+
+Once they stand, Bram makes them bigger:
 
 | Building and level | Gold | Materials | Takes |
 |---|---|---|---|
-| Coop 1 | 4000g | 200 Wood, 60 Stone | 2 days |
 | Coop 2 | 9000g | 300 Wood, 120 Stone | 2 days |
 | Coop 3 | 18000g | 30 Hardwood, 200 Stone | 2 days |
-| Barn 1 | 6000g | 250 Wood, 100 Stone | 3 days |
 | Barn 2 | 12000g | 350 Wood, 150 Stone | 2 days |
 | Barn 3 | 24000g | 40 Hardwood, 250 Stone | 2 days |
-| Farmhouse 2 | 8000g | 300 Wood | 3 days |
 | Farmhouse 3 | 30000g | 60 Hardwood, 200 Stone | 3 days |
 

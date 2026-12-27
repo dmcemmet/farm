@@ -40,7 +40,9 @@ pub fn text() -> String {
     table(&mut o, "Rank | Name | Renown | What changes", sim::world::RANKS.iter().enumerate().map(|(i, r)| format!("{} | {} | {} | {}", i + 1, r.0, r.1, r.2)));
     o.push_str("## Upgrades and building\n\nEmeric reworks any tool, one step at a time:\n\n");
     table(&mut o, "Tier | Bars | Gold", sim::town::UPGRADES.iter().enumerate().map(|(i, u)| format!("{} | {} {} | {}g", i + 1, u.1, it(u.0).def().name, u.2)));
-    o.push_str("Bram builds:\n\n");
+    o.push_str("Mending what the storms left, on the farm in any order and in the village one job at a time:\n\n");
+    table(&mut o, "Job | Where | Gold | Materials | Takes | Town rank", sim::works::FARM.iter().chain(&sim::works::SITES).map(|s| format!("{} | {} | {}g | {} | {} days | {}", s.title, if s.map == MapId::Farm { "Farm" } else { "Village" }, s.gold, s.needs.iter().map(|m| format!("{} {}", m.1, it(m.0).def().name)).collect::<Vec<_>>().join(", "), s.days, s.rank)));
+    o.push_str("Once they stand, Bram makes them bigger:\n\n");
     let mut w = World::new(1, "", "", Avatar::default()); w.renown = 9999;
     let mut rows = vec![];
     for what in ["coop", "barn", "farmhouse"] { for l in 0..3u8 { match what { "coop" => w.coop = l, "barn" => w.barn = l, _ => w.p.house = l } if let Some((g, m, days)) = sim::town::build_cost(&w, what) { rows.push(format!("{} {} | {}g | {} | {} days", what[..1].to_uppercase() + &what[1..], l + if what == "farmhouse" { 2 } else { 1 }, g, m.iter().map(|m| format!("{} {}", m.1, it(m.0).def().name)).collect::<Vec<_>>().join(", "), days)) } } }
@@ -50,7 +52,7 @@ pub fn text() -> String {
 pub fn path() -> std::path::PathBuf { std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/ALMANAC.md") }
 
 /// Scenes the README and docs show.
-pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_square", "town_quay", "town_headland", "tearoom", "school", "ruin_tearoom", "raise_bakery", "town_bakery", "town_bandstand", "ui_works", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "controls_keys", "controls_xbox", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
+pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_square", "town_quay", "town_headland", "tearoom", "school", "ruin_tearoom", "farm_ruins", "raise_bakery", "town_bakery", "town_bandstand", "ui_works", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "controls_keys", "controls_xbox", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
 pub fn write() -> std::io::Result<()> {
     std::fs::write(path(), text())?;
     let dir = path().parent().unwrap().join("img");
