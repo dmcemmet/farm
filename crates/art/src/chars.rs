@@ -94,6 +94,9 @@ fn tresses(h: &mut Img, hs: &str, hx: i32, hy: i32, len: i32, side: bool, sw: i3
 fn strands(h: &mut Img, col: u32, hx: i32, hy: i32, soft: bool) {
     let r = ramp(col);
     let base = rgb(col);
+    // on near-black hair the strands catch light instead of holding shade
+    let dark = (base >> 16 & 255) + (base >> 8 & 255) + (base & 255) < 0xa0;
+    let groove = if dark { mix(base, r[3], 0.45) } else { r[1] };
     let s = h.clone();
     for y in 0..h.h { for x in 0..h.w {
         if s.get(x, y) != base { continue }
@@ -102,7 +105,7 @@ fn strands(h: &mut Img, col: u32, hx: i32, hy: i32, soft: bool) {
         let c = if soft { let (u, v) = ((x + (y / 3) % 2 * 2) % 4, y % 3); if !s.on(x, y + 1) || !s.on(x + 1, y) || v == 2 && u < 3 || u == 3 && v == 1 { r[1] } else if v == 0 && u == 1 && dx < 4 { mix(r[2], r[3], if dy < 4 { 1.0 } else { 0.5 }) } else if dx > 6 { mix(r[1], base, 0.5) } else { base } }
             else if !s.on(x, y + 1) || !s.on(x + 1, y) { r[1] }
             else if (2..=3).contains(&top) && dy < 4 && (-6..2).contains(&dx) { if dx == -2 { base } else if top == 2 && (-5..-2).contains(&dx) { mix(r[3], r[4], 0.5) } else { r[3] } }
-            else if dy > 2 && (dx * 7 + 70) % 3 == 0 { r[1] }
+            else if dy > 2 && (dx * 7 + 70) % 3 == 0 { groove }
             else if dx > 5 || dy > 8 && dx > 2 { r[1] } else { base };
         h.set(x, y, c);
     } }
@@ -121,7 +124,10 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let step = walking && f % 2 == 1;
     let bob = if step { -1 } else { 0 };
     let c = 16;
-    let hy = h0 + bob; // crown of the skull
+    let sit = pose == Pose::Sit;
+    // seated, the body comes down until the legs fold
+    let drop = if sit { (CH - 3 - (h0 + 12 + if child { 1 } else { 2 } + th) - if child { 5 } else { 7 }).clamp(0, 7) } else { 0 };
+    let hy = h0 + bob + drop; // crown of the skull
     let hh = 12;
     let ny = hy + hh; // neck
     let ty = ny + if child { 1 } else { 2 }; // shoulders
@@ -153,19 +159,23 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let boot = if has("tallboots") { 5 } else { 2 };
     let leg = |im: &mut Img, x: i32, off: i32, lift: i32, dark: bool, w: i32| {
         for y in ly..gy - lift {
-            let t = (y - ly) as f32 / (gy - ly) as f32; let xx = x + (off as f32 * t).round() as i32; let sho = y >= gy - lift - boot; let r = if sho { &shoe } else { &bot };
+            let t = (y - ly) as f32 / (gy - ly) as f32; let xx = x + (off as f32 * t).round() as i32; let sho = y >= gy - lift - boot; let r = if sho { &shoe } else { &bot }; let hem = y + 1 == gy - lift - boot;
             let w = if side && t > 0.35 && !sho { w - 1 } else { w };
-            for k in 0..w { im.set(xx + k, y, r[if dark { 1 - (k == w - 1) as usize } else if k == 0 && w > 3 { 3 } else if k == w - 1 { 1 } else { 2 }]) }
+            for k in 0..w { im.set(xx + k, y, r[if hem { 1 - dark as usize } else if dark { 1 - (k == w - 1) as usize } else if k == 0 && w > 3 { 3 } else if k == w - 1 { 1 } else { 2 }]) }
         }
-        for y in ly..gy - lift { let t = (y - ly) as f32 / (gy - ly) as f32; let xx = x + (off as f32 * t).round() as i32; let sho = y >= gy - lift - boot; let r = if sho { &shoe } else { &bot }; for k in 0..w { im.set(xx + k, y, r[if dark { 1 - (k == w - 1) as usize } else if k == 0 && w > 3 { 3 } else if k == w - 1 { 1 } else { 2 }]) } }
         let xx = x + off; if side { im.rect(xx, gy - lift - 2, w + 1, 2, shoe[if dark { 1 } else { 2 }]) } im.rect(xx, gy - lift - 1, w + side as i32, 1, shoe[0]);
     };
-    if side { let (a, b) = if walking { [(0, 0), (5, -5), (0, 0), (-5, 5)][f as usize] } else { (0, 0) }; leg(&mut im, c - 2, b, (b < 0) as i32, true, 4); leg(&mut im, c - 2, a, (a < 0) as i32, false, 4) }
+    if sit {
+        let w = if hip > 4 { 4 } else { 3 };
+        if side { im.rect(c - 3, ly, 9, 4, bot[2]); im.rect(c - 3, ly, 9, 1, bot[3]); im.rect(c - 3, ly + 3, 5, 1, bot[1]); im.rect(c + 3, ly + 4, 3, (gy - ly - 6).max(0), bot[1]); im.rect(c + 3, gy - 2, 4, 1, shoe[2]); im.rect(c + 3, gy - 1, 5, 1, shoe[0]) }
+        else { for x in [c - 1 - w, c + 1] { im.rect(x, ly, w, 3, bot[3]); im.rect(x + w - 1, ly, 1, 3, bot[2]); im.rect(x, ly + 3, w, (gy - ly - 5).max(0), bot[1]); im.rect(x, gy - 2, w, 1, shoe[2]); im.rect(x, gy - 1, w, 1, shoe[0]) } im.rect(c - 1, ly, 2, 3, bot[1]) }
+    }
+    else if side { let (a, b) = if walking { [(0, 0), (5, -5), (0, 0), (-5, 5)][f as usize] } else { (0, 0) }; leg(&mut im, c - 2, b, (b < 0) as i32, true, 4); leg(&mut im, c - 2, a, (a < 0) as i32, false, 4) }
     else { let w = if hip > 4 { 4 } else { 3 }; let (a, b) = if walking { [(0, 0), (2, 0), (0, 0), (0, 2)][f as usize] } else { (0, 0) }; leg(&mut im, c - 1 - w, 0, a, false, w); leg(&mut im, c + 1, 0, b, false, w); im.rect(c - 1, ly, 2, 2, bot[1]) }
 
     // ---- torso ----
     let main = match l.top.as_str() { "overalls" | "apron" => &und, _ => &top };
-    let half = |y: i32| -> (i32, i32) { let t = y as f32 / th as f32; let v = if t < 0.55 { sh as f32 + (wa - sh) as f32 * t / 0.55 } else { wa as f32 + (hip - wa) as f32 * (t - 0.55) / 0.45 }; let v = v.round() as i32; if side { let d = (v * 2 / 3).max(3); (d + lean, d - (l.build == "stout" && t < 0.3) as i32) } else { (v, v) } };
+    let half = |y: i32| -> (i32, i32) { let t = y as f32 / th as f32; let v = if t < 0.55 { sh as f32 + (wa - sh) as f32 * t / 0.55 } else { wa as f32 + (hip - wa) as f32 * (t - 0.55) / 0.45 }; let v = v.round() as i32; if side { let d = (v * 2 / 3).max(3) + (v > 5) as i32; (d + lean, d - (l.build == "stout" && t < 0.3) as i32) } else { (v, v) } };
     for y in 0..th { let (a, b) = half(y); let (a, b) = if y == 0 { (a - 1, b - 1) } else { (a, b) }; for x in -a..b { im.set(c + x, ty + y, if x >= b - 2 { main[1] } else if x == -a { main[3] } else if y == th - 1 { main[1] } else { main[2] }) } }
     let (wl, wr) = half(th - 1);
     if robe {
@@ -179,7 +189,15 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             "vest" => { let w = if side { 1 } else { 2 }; im.rect(fc - w, ty, w * 2, th, und[2]); im.rect(fc - w - 1, ty, 1, th, top[1]); if !side { im.rect(fc + w, ty, 1, th, top[0]); im.set(fc, ty + 4, und[0]); im.set(fc, ty + 7, und[0]) } }
             "coat" => { im.rect(fc - 1, ty, 2, th, und[2]); im.set(fc - 2, ty, top[4]); im.set(fc - 2, ty + 1, top[4]); im.set(fc - 2, ty + 2, top[3]); if !side { im.set(fc + 1, ty, top[3]); im.set(fc + 1, ty + 1, top[3]) } for y in 0..4 { im.rect(c - wl, ly + y, wl - 1, 1, top[2]); im.rect(c - wl, ly + y, 1, 1, top[3]); if !side { im.rect(c + 1, ly + y, wr - 1, 1, top[1]) } } }
             "overalls" => { let w = if side { 2 } else { sh - 1 }; im.rect(fc - w, ty + 3, w * 2, th - 3, top[2]); im.rect(fc + w - 2, ty + 3, 2, th - 3, top[1]); im.rect(c - wl, ty + 6, wl + wr, th - 6, top[2]); im.rect(c + wr - 2, ty + 6, 2, th - 6, top[1]); if !side { im.rect(fc - w, ty, 1, 4, top[3]); im.rect(fc + w - 1, ty, 1, 4, top[1]); im.set(fc - w, ty + 3, rgb(0xffd860)); im.set(fc + w - 1, ty + 3, rgb(0xffd860)); im.rect(fc - 1, ty + 5, 3, 1, top[0]) } }
-            "apron" => { let w = if side { 2 } else { sh - 1 }; im.rect(fc - w, ty + 2, w * 2, th + 3, top[2]); im.rect(fc + w - 1, ty + 2, 1, th + 3, top[1]); if !side { im.set(fc - w, ty + 1, top[2]); im.set(fc + w - 1, ty + 1, top[2]); im.rect(fc - 2, ty + 7, 4, 1, top[0]) } im.rect(c - wl, ty + 6, wl + wr, 1, top[1]) }
+            "apron" => {
+                let w = if side { 2 } else { sh - 1 };
+                if !side { for x in [fc - w + 1, fc + w - 2] { im.rect(x, ty, 1, 3, top[1]) } }
+                im.rect(fc - w + 1, ty + 2, w * 2 - 2, 4, top[2]); im.rect(fc - w + 1, ty + 2, w * 2 - 2, 1, top[3]); im.rect(fc + w - 2, ty + 3, 1, 3, top[1]);
+                im.rect(c - wl, ty + 6, wl + wr, 1, top[1]);
+                let end = ty + th + 5;
+                for y in ty + 7..end { let k = (y > ty + 9 && !side) as i32; let (a, b) = (fc - w - k - side as i32 * 2, fc + w + k); for x in a..b { im.set(x, y, if y == end - 1 || x == b - 1 { top[1] } else if x == a { top[3] } else if !side && (x - fc == -w + 1 || x - fc == w - 2) && y > ty + 9 { mix(top[1], top[2], 0.4) } else { top[2] }) } }
+                if !side { im.rect(fc - 2, ty + 8, 4, 3, mix(top[1], top[2], 0.45)); im.rect(fc - 2, ty + 8, 4, 1, top[1]) }
+            }
             "sweater" => { for x in -wl..wr { let k = (x + 20) % 3; im.over(c + x, ty + 4 - (k == 1) as i32, top[4]); im.over(c + x, ty + 7 - (k == 0) as i32, top[4]) } im.rect(c - wl, ly - 1, wl + wr, 1, top[0]) }
             "robe" => { im.rect(fc, ty, 1, th + 5, und[2]); im.rect(c - wl, ly - 3, wl + wr, 1, und[2]); im.set(fc, ly - 3, rgb(0xffe080)) }
             "dress" => { im.rect(c - wl, ly - 3, wl + wr, 1, und[2]); if !side { im.rect(c - 4, ty, 8, 1, und[3]); im.rect(c - 3, ty + 1, 6, 1, und[2]); im.rect(c - 1, ty, 2, 1, skin[2]); if child { im.rect(c - 2, ty + 1, 4, 1, rgb(0xf2c25a)); im.rect(c - 1, ty + 2, 2, 1, rgb(0xd09a38)) } } }
@@ -190,6 +208,11 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             "overalls" => { im.rect(c - wl, ty + 6, wl + wr, th - 6, top[2]); im.line(c - 3, ty, c + 1, ty + 6, top[1]); im.line(c + 2, ty, c - 2, ty + 6, top[2]) }
             "apron" => { im.rect(c - wl, ty + 6, wl + wr, 1, top[2]); im.rect(c - 2, ty + 7, 2, 3, top[2]); im.rect(c + 1, ty + 7, 2, 2, top[1]) }
             "coat" => { for y in 0..4 { im.rect(c - wl, ly + y, wl + wr, 1, top[2]); im.set(c, ly + y, top[0]) } im.rect(c - 2, ty + 5, 4, 1, top[0]) }
+            "dress" => { im.rect(c - wl, ly - 3, wl + wr, 1, und[2]); im.rect(c - 1, ly - 3, 2, 3, und[2]); im.set(c - 2, ly - 2, und[1]); im.set(c + 1, ly - 2, und[1]) }
+            "robe" => { im.rect(c - wl, ly - 3, wl + wr, 1, und[2]); im.rect(c, ly - 2, 1, 5, und[1]) }
+            "vest" => { im.rect(c, ty + 2, 1, th - 3, top[1]); im.rect(c - 2, ty + 6, 4, 1, top[0]) }
+            "sweater" => { for x in -wl..wr { let k = (x + 20) % 3; im.over(c + x, ty + 4 - (k == 1) as i32, top[4]) } im.rect(c - wl, ly - 1, wl + wr, 1, top[0]) }
+            "shirt" => { im.rect(c - sh + 1, ty + 2, sh * 2 - 2, 1, top[1]); im.rect(c, ty + 3, 1, th - 3, mix(top[1], top[2], 0.5)) }
             _ => {}
         }
     }
@@ -202,6 +225,12 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     if has("patches") { im.rect(c - 3, ly + 1, 2, 2, rgb(0xb89060)); im.rect(c + 1, ty + 4, 2, 2, rgb(0x9a7a50)) }
     if (has("yarn")) && !back { im.ball(c as f32 - wl as f32, ly as f32 + 1.0, 2.4, 2.4, 0x60b0c8) }
     if cape && back { for y in ty..ty + th + 6 { let k = (y - ty) / 5; let sw = if step && y > ty + 8 { if f == 1 { 1 } else { -1 } } else { 0 }; for x in c - sh - k..c + sh + k { im.set(x + sw, y, if (x + k) % 4 == 0 { cc[1] } else if x > c + 2 { cc[1] } else { cc[2] }) } } }
+    if has("lute") && back {
+        // slung across the back, neck over the shoulder
+        let w = ramp(0xb87840); let (x, y) = (c as f32 - 1.0, ty as f32 + 7.0);
+        im.line(c + 2, ty + 3, c + 7, ty - 4, rgb(0x5e3a28)); im.line(c + 3, ty + 3, c + 8, ty - 4, rgb(0x7a4a30));
+        im.ell(x, y + 1.0, 4.4, 4.0, w[1]); im.ell(x - 0.6, y + 0.6, 3.6, 3.2, w[2]); im.rect(c - 4, ty + 6, 2, 3, w[3]); im.rect(c - 1, ty + 5, 1, 6, w[1]);
+    }
     if has("wings") && back { wings(&mut im, ty, false) }
 
     // ---- arms ----
@@ -216,9 +245,10 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let len = if child { 5.0 } else { th as f32 - 2.0 };
     let (xl, xr) = ((c - sh - 1 - wide) as f32, (c + sh - 1) as f32);
     match pose {
+        Pose::Swing(0) if side => arm(&mut im, c as f32 - 2.0, ya, c as f32 - 10.0, ya - 7.0, false),
         Pose::Swing(k) => if side { let (x, y) = [(c as f32 - 5.0, -6.0), (c as f32 + 7.0, 0.0), (c as f32 + 6.0, 6.0)][k.min(2) as usize]; arm(&mut im, c as f32 - 1.0, ya, x, ya + y, false) }
-            else { let y = [-8.0, 1.0, 6.0][k.min(2) as usize]; let i = if k == 0 { 0.0 } else { 3.0 }; arm(&mut im, xl, ya, xl + i, ya + y, false); arm(&mut im, xr, ya, xr - i, ya + y, true) },
-        Pose::Hold => if side { arm(&mut im, c as f32 - 1.0, ya, c as f32 + 1.0, ya - 10.0, false) } else { arm(&mut im, xl, ya, c as f32 - 11.0, ya - 8.0, false); arm(&mut im, xr, ya, c as f32 + 9.0, ya - 8.0, true); for x in [c - 10, c + 8] { im.rect(x, ty - 11, 2, 4, skin[2]) } },
+            else { let y = [-8.0, 1.0, 6.0][k.min(2) as usize]; let i = if k == 0 { -3.0 } else { 3.0 }; arm(&mut im, xl, ya, xl + i, ya + y, false); arm(&mut im, xr, ya, xr - i, ya + y, true) },
+        Pose::Hold => if side { arm(&mut im, c as f32 + 1.0, ya, c as f32 + 10.0, ya - 9.0, false); im.rect(c + 10, ty - 11, 2, 3, skin[2]) } else { arm(&mut im, xl, ya, c as f32 - 11.0, ya - 8.0, false); arm(&mut im, xr, ya, c as f32 + 9.0, ya - 8.0, true); for x in [c - 10, c + 8] { im.rect(x, ty - 11, 2, 4, skin[2]) } },
         _ => { let s = if walking { [0.0, 1.0, 0.0, -1.0][f as usize] } else { 0.0 }; if side { arm(&mut im, c as f32 - 1.5, ya, c as f32 - 1.5 - s * 3.5, ya + len - s.abs(), false) } else { arm(&mut im, xl, ya, xl, ya + len - s, false); arm(&mut im, xr, ya, xr, ya + len + s, true) } }
     }
     if has("book") && !matches!(pose, Pose::Swing(_) | Pose::Hold) && !back { let x = if side { c } else { c - sh - 2 }; im.rect(x, ty + 5, 5, 5, rgb(0x4a78a8)); im.rect(x + 1, ty + 9, 4, 1, rgb(0xfff4e0)) }
@@ -249,11 +279,11 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     im.outline();
     if has("veil") {
         // sheer cloth, hung from the brim after the ink so the face shows through
-        for y in hy + 4..ny + 3 {
+        for y in hy + 4..ny {
             let w = 9;
             for x in hx - w..hx + w {
                 let edge = x == hx - w || x == hx + w - 1; let net = (x + y) % 4 == 0 || (x - y).rem_euclid(4) == 0; let c = rgb(0xfff8e4);
-                if im.on(x, y) { let k = if edge { 0.6 } else if net { 0.26 } else { 0.1 }; im.set(x, y, mix(im.get(x, y), c, k)) } else if edge || net || y == ny + 2 { im.set(x, y, mix(c, rgb(0x8a8468), if edge { 0.35 } else { 0.1 })) }
+                if im.on(x, y) { let k = if edge { 0.6 } else if y == ny - 1 { 0.45 } else if net { 0.24 } else { 0.1 }; im.set(x, y, mix(im.get(x, y), c, k)) } else if edge { im.set(x, y, mix(c, rgb(0x8a8468), if edge { 0.35 } else { 0.1 })) }
             }
         }
     }
@@ -307,14 +337,28 @@ fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, blen: i32) ->
             hd.set(hx + 7, hy + 8, skin[2]); if has("bignose") { hd.set(hx + 7, hy + 7, skin[2]) }
             hd.set(hx + 6, hy + 9, skin[1]); hd.rect(hx + 1, hy + 9, 2, 1, blush);
             eye(&mut hd, hx + 3, if fem { -1 } else { 1 });
-            hd.rect(hx + 4, hy + 10, 2, 1, mix(skin[0], rgb(0xb04048), 0.45));
+            let lip = mix(skin[0], rgb(0xb04048), 0.45);
+            if has("grin") { hd.rect(hx + 3, hy + 10, 3, 1, 0xffff_ffff); hd.set(hx + 2, hy + 9, lip); hd.rect(hx + 3, hy + 11, 2, 1, lip) }
+            else { hd.rect(hx + 4, hy + 10, 2, 1, lip); if has("smirk") || has("soft") { hd.set(hx + 3, hy + 9, mix(lip, skin[2], 0.35)) } if has("stern") { hd.set(hx + 3, hy + 10, lip); hd.rect(hx + 3, ey - 2, 2, 1, brow); hd.set(hx + 5, ey - 1, brow) } }
             if thick { hd.rect(hx + 3, ey - 2, 3, 1, brow) }
         } else {
             eye(&mut hd, hx - 4, -1); eye(&mut hd, hx + 2, 1);
             hd.rect(hx - 6, hy + 9, 2, 1, blush); hd.rect(hx + 4, hy + 9, 2, 1, blush);
             hd.set(hx, hy + 8, skin[1]); if has("bignose") { hd.rect(hx - 1, hy + 8, 2, 1, skin[1]); hd.set(hx - 1, hy + 7, skin[3]) }
-            hd.rect(hx - 1, hy + 10, 2, 1, mix(skin[0], rgb(0xb04048), if fem { 0.6 } else { 0.35 }));
-            if has("gaptooth") { hd.set(hx, hy + 10, 0xffff_ffff) }
+            // the mouth wears the same resting expression as the portrait
+            let lip = mix(skin[0], rgb(0xb04048), if fem { 0.6 } else { 0.35 }); let faint = mix(lip, skin[2], 0.45);
+            if has("grin") { hd.rect(hx - 2, hy + 10, 4, 1, lip); hd.rect(hx - 1, hy + 10, 2, 1, 0xffff_ffff); hd.rect(hx - 1, hy + 11, 2, 1, lip) }
+            else if has("shy") { hd.set(hx - 1, hy + 10, lip); hd.set(hx, hy + 10, faint) }
+            else {
+                hd.rect(hx - 1, hy + 10, 2, 1, lip);
+                if has("smirk") { hd.set(hx + 1, hy + 9, mix(lip, skin[2], 0.2)) }
+                if has("soft") { hd.set(hx - 2, hy + 9, faint); hd.set(hx + 1, hy + 9, faint) }
+                if has("stern") { hd.set(hx - 2, hy + 10, lip); hd.set(hx + 1, hy + 10, lip) }
+                if has("wistful") { hd.set(hx - 2, hy + 11, faint); hd.set(hx + 1, hy + 11, faint) }
+            }
+            if !thick { let b = mix(brow, skin[2], 0.45); let up = has("smirk") as i32; hd.rect(hx - 5, ey - 2, 2, 1, b); hd.rect(hx + 3, ey - 2 - up, 2, 1, b) }
+            if has("stern") { hd.set(hx - 3, ey - 1, brow); hd.set(hx + 2, ey - 1, brow) }
+            if has("gaptooth") { hd.set(hx, hy + 10, lip) }
             if thick { hd.rect(hx - 5, ey - 2, 3, 1, brow); hd.rect(hx + 2, ey - 2, 3, 1, brow); hd.set(hx - 5, ey - 1, mix(brow, skin[2], 0.5)); hd.set(hx + 4, ey - 1, mix(brow, skin[2], 0.5)) }
             if has("freckles") { for (x, y) in [(-3, 8), (2, 8), (-4, 9), (3, 9)] { hd.set(hx + x, hy + y, mix(skin[2], skin[1], 0.8)) } }
             if has("wrinkles") { hd.set(hx - 3, hy + 10, skin[1]); hd.set(hx + 2, hy + 10, skin[1]) }
@@ -363,8 +407,8 @@ fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, blen: i32) ->
             "messybun" => { h.ell(bx as f32, by as f32 + 0.5, 4.0, 3.0, hair); h.set(bx - 4, by - 2, hair); h.set(bx + 3, by - 3, hair) }
             "updo" => { h.ell(bx as f32, by as f32 + 0.5, 4.8, 3.2, hair) }
             "locs" => h.ell(bx as f32, by as f32 + 1.0, 4.4, 2.6, hair),
-            "ponytail" => { if side { for k in 0..14 { let o = [0, 1, 2, 2, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1][k as usize]; let w = if k > 11 { 2 } else { 4 }; h.rect(hx - 9 - o + if k > 6 { -sw.abs() } else { 0 }, hy + 1 + k, w, 1, hair) } } else if back { for k in 0..15 { h.rect(hx - 2 + (k > 7) as i32 * sw - (k > 3 && k < 11) as i32, hy + 3 + k, 4 + (k > 3 && k < 11) as i32 * 2 - (k > 13) as i32 * 2, 1, hair) } } else { for k in 0..14 { let o = [0, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1][k as usize]; h.rect(hx + 7 + o - (k == 0) as i32, hy + 1 + k, if k > 11 { 1 } else { 3 }, 1, hair) } } }
-            "pigtails" => for s in if side { vec![-9] } else { vec![-10, 9] } { h.ell((hx + s) as f32 + 0.5, hy as f32 + 8.0, 2.4, 4.6, hair); h.rect(hx + s, hy + 12, 1, 2, hair) },
+            "ponytail" => { if side { for k in 0..14 { let o = [0, 1, 2, 2, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1][k as usize]; let w = if k > 11 { 2 } else { 4 }; h.rect(hx - 9 - o + if k > 6 { -sw.abs() } else { 0 }, hy + 1 + k, w, 1, hair) } } else if back { for k in 0..15 { h.rect(hx - 2 + (k > 7) as i32 * sw - (k > 3 && k < 11) as i32, hy + 3 + k, 4 + (k > 3 && k < 11) as i32 * 2 - (k > 13) as i32 * 2, 1, hair) } } else { for k in 0..14 { let o = [0, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1][k as usize]; h.rect(hx + 7 + o - (k == 0) as i32 + (k > 6) as i32 * sw.max(0), hy + 1 + k, if k > 11 { 1 } else { 3 }, 1, hair) } } }
+            "pigtails" => for s in if side { vec![-9] } else { vec![-10, 9] } { let o = if side { -sw.abs() } else { sw }; h.ell((hx + s) as f32 + 0.5, hy as f32 + 7.0, 2.4, 3.6, hair); h.ell((hx + s + o) as f32 + 0.5, hy as f32 + 9.0, 2.4, 3.6, hair); h.rect(hx + s + o, hy + 12, 1, 2, hair) },
             "curly" => for i in 0..11 { let a = 3.14 * (0.96 + i as f32 / 10.0 * 1.08); h.ell(hx as f32 - 0.5 - side as i32 as f32 + a.cos() * 8.0, hy as f32 + 5.0 + a.sin() * 7.0, 2.0, 2.0, hair) },
             "afro" => { let (cx, cy) = (hx as f32 - side as i32 as f32 * 1.6 - 0.5, hy as f32 + 2.6); for i in 0..18 { let a = 6.28 * i as f32 / 18.0; if !back && a.sin() > 0.35 || side && a.cos() > 0.25 && a.sin() > -0.35 { continue } h.ell(cx + a.cos() * 7.6, cy + a.sin() * 6.4, 3.0, 3.0, hair) } }
             _ => {}
@@ -380,12 +424,12 @@ fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, blen: i32) ->
         "ponytail" => { let g = rgb(0xe8b83c); if side { h.rect(hx - 8, hy + 2, 1, 2, g) } else if back { h.rect(hx - 2, hy + 4, 4, 1, g) } else { h.rect(hx + 7, hy + 2, 1, 2, g) } }
         "pigtails" => for s in if side { vec![-8] } else { vec![-9, 8] } { h.rect(hx + s, hy + 3, 1, 2, accent[3]) },
         "bun" | "messybun" | "updo" if !hatted => { let (bx, by) = if side { (hx - 5, hy - 3) } else { (hx, hy - 4) }; for x in -2..3 { if h.on(bx + x, by + 3) { h.set(bx + x, by + 3, r[1]) } } h.rect(bx - 2, by - 1, 2, 1, r[3]); if hs == "messybun" { h.line(bx - 5, by - 2, bx + 4, by + 2, rgb(0xe8c050)); h.set(bx - 5, by - 2, rgb(0xf0a0a0)) } }
-        "braid" => { let (x, y) = if back { (hx - 2, hy + 9) } else if side { (hx - 7, hy + 9) } else { (hx + 5, hy + 9) }; let n = if back { 5 } else { 4 }; for k in 0..n { let o = k % 2; h.rect(x, y + k * 3, 4, 2, r[2]); h.set(x + 3 * (1 - o), y + k * 3, r[1]); h.set(x + 3 * o, y + k * 3 + 1, r[1]); h.set(x + o + 1, y + k * 3, r[3]); h.rect(x + 1, y + k * 3 + 2, 2, 1, r[1]) } h.rect(x + 1, y + n * 3 - 1, 2, 1, accent[3]); h.rect(x + 1, y + n * 3, 2, 2, r[1]) }
+        "braid" => { let (x, y) = if back { (hx - 2, hy + 9) } else if side { (hx - 7, hy + 9) } else { (hx + 5, hy + 9) }; let n = if back { 5 } else { 4 }; let x0 = x; let swing = if side { -sw.abs() } else { sw }; for k in 0..n { let o = k % 2; let x = x0 + (k > 1) as i32 * swing; h.rect(x, y + k * 3, 4, 2, r[2]); h.set(x + 3 * (1 - o), y + k * 3, r[1]); h.set(x + 3 * o, y + k * 3 + 1, r[1]); h.set(x + o + 1, y + k * 3, r[3]); h.rect(x + 1, y + k * 3 + 2, 2, 1, r[1]) } let x = x0 + swing; h.rect(x + 1, y + n * 3 - 1, 2, 1, accent[3]); h.rect(x + 1, y + n * 3, 2, 2, r[1]) }
         "crownbraid" => { for x in -7..7i32 { let y = [3, 1, 0, -1, -1, -2, -2, -2, -2, -1, -1, 0, 1, 3][(x + 7) as usize]; let x = hx + x - side as i32; let k = (x + 40) % 3; h.set(x, hy + y - 1, if k == 0 { r[1] } else { r[3] }); h.set(x, hy + y, if k == 1 { r[1] } else { r[3] }); h.set(x, hy + y + 1, r[1]) } }
         "locs" => { for y in hy + 11..hy + blen { if (y - hy) % 5 == 3 { for x in 0..CW { if h.on(x, y) && x % 3 != 2 { h.set(x, y, rgb(0xe8b83c)) } } } } }
         _ => {}
     }
-    if has("streak") { let c = rgb(if l.haircol == 0x3a2a5e { 0xb8a0f0 } else { 0xf4ecec }); for y in 0..CH { let dy = y - hy; let x = if back { continue } else if side { hx + 2 - (dy - 1).max(0) / 2 } else { hx - 4 - (dy - 1).clamp(0, 6) / 2 }; if dy < 14 && h.on(x, y) { h.set(x, y, c); if dy < 5 && h.on(x + 1, y) { h.set(x + 1, y, mix(c, r[2], 0.35)) } } } }
+    if has("streak") { let c = rgb(if l.haircol == 0x3a2a5e { 0xb8a0f0 } else { 0xf4ecec }); for y in 0..CH { let dy = y - hy; let x = if back { continue } else if side { hx - 1 - (dy - 1).max(0) / 4 } else { hx - 4 - (dy - 1).clamp(0, 6) / 2 }; if dy < 14 && h.on(x, y) { h.set(x, y, c); if dy < 5 && h.on(x + 1, y) { h.set(x + 1, y, mix(c, r[2], 0.35)) } } } }
     // the fringe throws a little shade on the brow
     if !back { for y in hy + 1..hy + 7 { for x in hx - 6..hx + 6 { if h.on(x, y) && !h.on(x, y + 1) { let q = hd.get(x, y + 1); if q == skin[2] || q == skin[3] { hd.set(x, y + 1, mix(skin[1], skin[2], 0.35)) } } } } }
     hd.blit(&h, 0, 0);

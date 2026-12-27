@@ -30,4 +30,11 @@ fn main() {
         for (k, d) in [Dir::Down, Dir::Right, Dir::Up].iter().enumerate() { let q = sprite(&l, *d, Pose::Walk(0)); for v in 0..q.h * 3 { for u in 0..q.w * 3 { let c = q.get(u / 3, v / 3); if c >> 24 != 0 { p.set(x + k as i32 * 96 + u, y + 96 * s + v, c) } } } }
     }
     p.save_png(format!("{}/you.png", a[0]).as_ref(), 1).unwrap();
+    // every frame of six builds
+    let mut o = Img::new(CW * 15, 6 * (CH + 2)); o.px.fill(rgb(0x7ab858));
+    for (r, k) in [0usize, 15, 13, 24, 12, 22].iter().enumerate() {
+        let mut i = 0;
+        for (d, ps) in [(Dir::Down, vec![Pose::Walk(1), Pose::Walk(2), Pose::Walk(3), Pose::Swing(0), Pose::Swing(1), Pose::Swing(2), Pose::Sit]), (Dir::Right, vec![Pose::Walk(1), Pose::Walk(2), Pose::Walk(3), Pose::Swing(0), Pose::Swing(1), Pose::Swing(2), Pose::Hold]), (Dir::Up, vec![Pose::Walk(1)])] { for p in ps { o.blit(&sprite(&n[*k].look, d, p), i * CW, r as i32 * (CH + 2)); i += 1 } }
+    }
+    o.save_png(format!("{}/frames.png", a[0]).as_ref(), 4).unwrap();
 }

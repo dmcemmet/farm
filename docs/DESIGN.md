@@ -53,6 +53,7 @@ Exact numbers are in the [Almanac](ALMANAC.md).
 
 - **World:** pixel art in the spirit of 16-bit consoles. One projection, a three-quarter view from the south, for everything from houses to parasols. Terrain edges are organic, never square, and dressed with grass, stones, flowers and leaves by season.
 - **People:** small sprites with distinct silhouettes; large illustrated portraits with smooth ink lines and flat colour. Three values per material, cool shadows, warm lights, coloured lines, never black. Light always falls from the upper left.
+- **Faces at rest:** each `look` line in `crates/sim/data/npcs*.txt` names a head tilt (`tilt-3`) and an expression (`smirk`, `soft`, `calm`, `grin`, `shy`, `stern`, `wistful`). The portrait and the walking sprite both follow it. Sprites are 32×48.
 - **Interface:** smoked oak and aged brass, cream text, a round clock with hands. No bright blues. The pointer's companion is a small moth.
 - **Light:** lamps, windows, fires and glow-worms light the night in visible steps.
 

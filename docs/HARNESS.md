@@ -44,3 +44,7 @@ A session returns `Ok(())` or says what went wrong:
 - A new game showed the title screen's grass on the farmhouse floor.
 - Saving and reloading let you give someone a second present in a day.
 - Typing on the new farm page did nothing until a box was clicked.
+
+## Looking at the people
+
+`cargo run --release -p art --example people OUT_DIR [scale]` writes sheets of every portrait, mood and sprite, the walking, sitting and tool frames of six builds, and a spread of player looks. Use it when changing `portrait.rs` or `chars.rs`.

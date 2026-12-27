@@ -37,9 +37,15 @@ pub fn brush(line: &[P], w: impl Fn(f32) -> f32) -> Vec<P> {
 
 /// One transparent layer, premultiplied.
 #[derive(Clone)]
-pub struct Layer { pub s: f32, pub w: usize, pub h: usize, px: Vec<[f32; 4]>, cov: Vec<f32> }
+pub struct Layer { pub s: f32, pub w: usize, pub h: usize, px: Vec<[f32; 4]>, cov: Vec<f32>, turn: Turn }
+/// A turn of everything painted, about a point: cosine, sine, and the point.
+pub type Turn = (f32, f32, P);
+pub const STILL: Turn = (1.0, 0.0, (0.0, 0.0));
 impl Layer {
-    pub fn new(w: f32, h: f32, s: f32) -> Layer { let (w, h) = ((w * s).round() as usize, (h * s).round() as usize); Layer { s, w, h, px: vec![[0.0; 4]; w * h], cov: vec![0.0; w] } }
+    pub fn new(w: f32, h: f32, s: f32) -> Layer { let (w, h) = ((w * s).round() as usize, (h * s).round() as usize); Layer { s, w, h, px: vec![[0.0; 4]; w * h], cov: vec![0.0; w], turn: STILL } }
+    pub fn turned(mut self, t: Turn) -> Layer { self.turn = t; self }
+    fn there(&self, p: P) -> P { let (c, s, o) = self.turn; let (x, y) = (p.0 - o.0, p.1 - o.1); (o.0 + x * c - y * s, o.1 + x * s + y * c) }
+    fn back(&self, p: P) -> P { let (c, s, o) = self.turn; let (x, y) = (p.0 - o.0, p.1 - o.1); (o.0 + x * c + y * s, o.1 - x * s + y * c) }
     fn dot(&mut self, i: usize, c: u32, a: f32, atop: bool) {
         let p = &mut self.px[i];
         let a = if atop { a * p[3] } else { a };
@@ -53,6 +59,8 @@ impl Layer {
     pub fn poly_with(&mut self, p: &[P], atop: bool, f: impl Fn(f32, f32) -> (u32, f32)) {
         const SUB: usize = 4;
         let s = self.s;
+        let moved: Vec<P> = if self.turn.1 != 0.0 { p.iter().map(|q| self.there(*q)).collect() } else { vec![] };
+        let p = if moved.is_empty() { p } else { &moved[..] };
         let (y0, y1) = p.iter().fold((f32::MAX, f32::MIN), |b, q| (b.0.min(q.1 * s), b.1.max(q.1 * s)));
         let mut xs: Vec<(f32, i32)> = vec![];
         for y in y0.floor().max(0.0) as usize..(y1.ceil().max(0.0) as usize).min(self.h) {
@@ -78,7 +86,7 @@ impl Layer {
                     }
                 }
             }
-            for x in lo..hi { let v = self.cov[x].min(1.0); self.cov[x] = 0.0; if v > 0.003 { let (c, a) = f((x as f32 + 0.5) / s, (y as f32 + 0.5) / s); self.dot(y * self.w + x, c, a * v, atop) } }
+            for x in lo..hi { let v = self.cov[x].min(1.0); self.cov[x] = 0.0; if v > 0.003 { let q = self.back(((x as f32 + 0.5) / s, (y as f32 + 0.5) / s)); let (c, a) = f(q.0, q.1); self.dot(y * self.w + x, c, a * v, atop) } }
         }
     }
     pub fn blob(&mut self, p: &[P], c: u32) { self.poly(&curve(p, true), c, 1.0, false) }
@@ -96,7 +104,7 @@ impl Layer {
     /// Soft-edged patch of colour on what is there.
     pub fn glow(&mut self, x: f32, y: f32, rx: f32, ry: f32, c: u32, a: f32) { self.poly_with(&round(x, y, rx, ry), true, |px, py| { let d = 1.0 - (((px - x) / rx).powi(2) + ((py - y) / ry).powi(2)).min(1.0); (c, a * d * d * (3.0 - 2.0 * d)) }) }
     /// Colour everything already painted.
-    pub fn wash(&mut self, f: impl Fn(f32, f32) -> (u32, f32)) { for y in 0..self.h { for x in 0..self.w { let i = y * self.w + x; if self.px[i][3] > 0.0 { let (c, a) = f((x as f32 + 0.5) / self.s, (y as f32 + 0.5) / self.s); self.dot(i, c, a.clamp(0.0, 1.0), true) } } } }
+    pub fn wash(&mut self, f: impl Fn(f32, f32) -> (u32, f32)) { for y in 0..self.h { for x in 0..self.w { let i = y * self.w + x; if self.px[i][3] > 0.0 { let q = self.back(((x as f32 + 0.5) / self.s, (y as f32 + 0.5) / self.s)); let (c, a) = f(q.0, q.1); self.dot(i, c, a.clamp(0.0, 1.0), true) } } } }
     /// Ink line of the given width around the whole layer.
     pub fn contour(&mut self, w: f32, c: u32) {
         let r = w * self.s; let n = r.ceil() as i32;
@@ -117,7 +125,7 @@ impl Layer {
     }
     pub fn over(&mut self, o: &Layer) { for (d, s) in self.px.iter_mut().zip(&o.px) { let k = 1.0 - s[3]; for j in 0..4 { d[j] = d[j] * k + s[j] } } }
     /// Rub out inside a shape.
-    pub fn erase(&mut self, p: &[P]) { let mut m = Layer::new(self.w as f32 / self.s, self.h as f32 / self.s, self.s); m.poly(p, 0, 1.0, false); for (d, s) in self.px.iter_mut().zip(&m.px) { for v in d.iter_mut() { *v *= 1.0 - s[3] } } }
+    pub fn erase(&mut self, p: &[P]) { let mut m = Layer::new(self.w as f32 / self.s, self.h as f32 / self.s, self.s).turned(self.turn); m.poly(p, 0, 1.0, false); for (d, s) in self.px.iter_mut().zip(&m.px) { for v in d.iter_mut() { *v *= 1.0 - s[3] } } }
     /// This layer's silhouette shifted and laid as shade onto another.
     pub fn cast(&self, to: &mut Layer, dx: f32, dy: f32, c: u32, a: f32) { let (ox, oy) = ((dx * self.s) as i32, (dy * self.s) as i32); for y in 0..self.h as i32 { for x in 0..self.w as i32 { let (u, v) = (x - ox, y - oy); if u < 0 || v < 0 || u >= self.w as i32 || v >= self.h as i32 { continue } let k = self.px[(v * self.w as i32 + u) as usize][3]; if k > 0.0 { to.dot((y * self.w as i32 + x) as usize, c, a * k, true) } } } }
     pub fn image(&self) -> Img { let mut im = Img::new(self.w as i32, self.h as i32); for (o, p) in im.px.iter_mut().zip(&self.px) { if p[3] > 0.004 { let q = |v: f32| (v / p[3] * 255.0).round().clamp(0.0, 255.0) as u32; *o = ((p[3] * 255.0).round() as u32) << 24 | q(p[0]) << 16 | q(p[1]) << 8 | q(p[2]) } } im }
