@@ -1,0 +1,81 @@
+minnow|Brook Minnow|Fish|30|8|fish|9ab8c8|e8f4f8|Small, silver and always in a hurry.
+sunny|Sunperch|Fish|45|12|fish|e8b040|fff0b0|A splash of light in the shallows.
+carp|Mudcarp|Fish|35|12|fish|8a7a50|c8b888|Unbothered. Moisturised. In a pond.
+trout|Speckled Trout|Fish|70|15|fish|a87860|f0d0b8|Speckled like a river stone.
+salmon|Redfin Salmon|Fish|95|20|fish|e07868|ffd0c0|Heading home, uphill, as always.
+pike|Reed Pike|Fish|110|18|longfish|6a8a50|c8d8a0|All teeth, no manners.
+catfish|Old Whiskers|Fish|190|22|fish|5a5868|a8a8b8|Only stirs in the rain.
+eel|Lamp Eel|Fish|100|20|eel|4a5a48|f0e060|A row of dim lights along its flank.
+sturgeon|Lake Sturgeon|Fish|220|25|longfish|707888|c0c8d0|Older than the lighthouse.
+bluegill|Bluegill|Fish|50|12|fish|4a80c0|f0a850|Nibbles your toes if you swim.
+sardine|Sardine|Fish|30|8|fish|80a0c0|e0f0ff|Best met in large numbers.
+flounder|Flounder|Fish|100|15|flat|b09870|e8dcb8|Both eyes on you.
+tuna|Skipjack|Fish|120|20|fish|3a5890|c8d8f0|Pure muscle and opinion.
+seabream|Rosy Bream|Fish|85|18|fish|f08890|ffd8d8|Served at every Wickmere wedding.
+squid|Ink Squid|Fish|90|14|squid|c8a0c0|f8e0f0|Leaves a good excuse behind.
+octopus|Harbour Octopus|Fish|170|18|squid|d06050|ffb0a0|Has solved three of Maren's traps.
+puffer|Pufferfish|Fish|180|-40|puffer|e8d060|fff8c8|Do not startle. Do not eat.
+lobster|Blue Lobster|Fish|150|24|lobster|3868c0|90c0ff|One in two million, says Nettie, daily.
+icefish|Glass Icefish|Fish|95|14|fish|c0e4f4|ffffff|You can read a letter through it.
+snowtrout|Snow Trout|Fish|80|16|fish|a8c0d8|f8fcff|Prefers holes cut in the ice.
+cavefish|Blind Cavefish|Fish|140|14|fish|e8c8d0|fff4f4|Knows exactly where you are.
+lavaeel|Cinder Eel|Fish|420|30|eel|c03820|ffc040|The line smokes when it bites.
+ghostfish|Hollowfin|Fish|160|15|fish|b8b0e0|f4f0ff|Seen best from the corner of the eye.
+moonray|Moonlit Ray|Fish|380|30|flat|6a70c0|f8f0b0|Surfaces only on clear nights.
+anglerlight|The Last Lampfish|Fish|1500|60|puffer|2a3060|ffd860|It has been carrying a light down there all along.
+fried_egg|Fried Egg|Dish|60|50|plate|fff8f0|ffc030|Sunny side always.
+porridge|Morning Porridge|Dish|80|65|bowl|f0e0c0|d8a060|Dot's cure for everything.
+turnip_soup|Turnip Soup|Dish|110|75|bowl|f4e8f0|c878a8|The first soup of spring.
+salad|Garden Salad|Dish|120|80|bowl|70c050|e85040|Crunch, politely.
+veg_medley|Vegetable Medley|Dish|150|105|bowl|e87838|68b048|The whole garden in one pan.
+grilled_fish|Grilled Fish|Dish|110|70|plate|c89058|f0d8a8|A squeeze of anything sour, and done.
+chowder|Harbour Chowder|Dish|180|110|bowl|f8ecd0|e8a070|Nettie guards the recipe with her life. Now you have it.
+sashimi|Sashimi|Dish|95|45|plate|f08878|fff0e8|The knife does all the work.
+omelette|Farm Omelette|Dish|160|115|plate|ffd860|68b048|Folded like a letter.
+bread|Hearth Bread|Dish|75|55|loaf|d89848|f8d898|Toby taps the bottom and listens.
+strawberry_cake|Strawberry Cake|Dish|320|130|cake|fff0f4|e83a50|Three layers and a small argument over the last slice.
+rhubarb_pie|Rhubarb Pie|Dish|400|120|pie|e8b060|d04860|Sour, sweet, sour, gone.
+apple_pie|Apple Pie|Dish|380|125|pie|e8b060|e8c878|Left on the sill, on purpose.
+pumpkin_pie|Pumpkin Pie|Dish|420|130|pie|d89040|f08828|Smells like the end of October.
+pumpkin_soup|Pumpkin Soup|Dish|340|120|bowl|f09030|fff0c0|Served in the pumpkin if Gus is showing off.
+pepper_poppers|Pepper Poppers|Dish|210|80|skewer|e84028|f8d060|Speed up for a while. So will you.
+corn_chowder|Corn Chowder|Dish|190|105|bowl|ffe080|68b048|Late summer in a pot.
+tomato_stew|Tomato Stew|Dish|200|110|bowl|e04830|ffb070|Improves overnight. Never lasts.
+fruit_tart|Fruit Tart|Dish|360|110|pie|f0c078|c04080|Jewels on custard.
+cheese_board|Cheese Board|Dish|520|140|plate|f8d050|b07040|For friends who linger.
+mushroom_risotto|Mushroom Risotto|Dish|290|125|bowl|e8d8b8|a87848|Stir. Keep stirring. Now stir.
+miners_lunch|Miner's Lunch|Dish|210|100|skewer|c88850|68b048|Mining +2. Wrapped in waxed paper.
+spicy_eel|Spicy Eel|Dish|260|100|skewer|b04828|ffd060|Luck +1 and a strong drink of water.
+hot_cocoa|Hot Cocoa|Dish|130|60|mug|8a5030|fff4e8|Two hands around the cup.
+berry_tea|Berry Tea|Dish|140|60|mug|c04870|ffc0d0|Restores a little mana.
+yam_roast|Honeyed Yams|Dish|300|120|plate|d87838|ffd868|Edges burnt to candy, as they should be.
+starlit_supper|Starlit Supper|Dish|900|200|plate|a0b0ff|ffe890|Cooked once a year, for the whole table.
+chest|Chest|Machine|50|0|chest|b07840|e0b060|Holds 36 stacks.
+furnace|Furnace|Machine|150|0|furnace|8a8c98|ff8830|Turns 5 ore and 1 coal into a bar.
+preserves|Preserves Crock|Machine|180|0|crock|b06848|f0d0a0|Turns fruit and vegetables into jam.
+keg|Keg|Machine|200|0|barrel|9a6438|d0a060|Ferments fruit to wine, vegetables to juice.
+cheese_press|Cheese Press|Machine|220|0|press|a87848|f8d050|Turns milk into cheese.
+mayo_maker|Mayo Whisk|Machine|180|0|press|c8c8d8|fff8dc|Turns eggs into mayonnaise.
+loom|Loom|Machine|260|0|loom|a87040|d8c8f0|Turns wool into cloth.
+mill|Hand Mill|Machine|200|0|press|a8a8b0|f0e0c0|Wheat to flour, beet to sugar, seeds to oil.
+bee_house|Bee House|Machine|220|0|beehouse|f0c050|a87038|Makes honey every four days outside winter.
+seed_maker|Seed Maker|Machine|300|0|press|78a058|e0f0a0|Turns a crop back into seeds.
+sprinkler|Copper Sprinkler|Machine|100|0|sprinkler|c8703c|a0d8f0|Waters the 4 tiles beside it each morning.
+sprinkler2|Silver Sprinkler|Machine|400|0|sprinkler|c4d0e4|a0d8f0|Waters the 8 tiles around it each morning.
+sprinkler3|Glimmer Sprinkler|Machine|1000|0|sprinkler|58d8c8|a0f0ff|Waters the 24 tiles around it each morning.
+scarecrow|Scarecrow|Machine|60|0|scarecrow|e0bc50|c05838|Keeps the crows honest within 8 tiles.
+torch|Torch|Decor|5|0|torch|a87040|ffb040|A little light goes a long way.
+lamp_post|Lamp Post|Decor|120|0|lamppost|4a4858|ffe090|Wickmere pattern, cast iron.
+fence|Wood Fence|Decor|2|0|fence|b8804c|e0b070|Hop over it. The sheep can't. Usually.
+stone_path|Stone Path|Decor|2|0|pathtile|a8acb8|d0d4dc|Walk a bit faster along it.
+wood_path|Plank Path|Decor|2|0|pathtile|b8804c|e0b070|Walk a bit faster along it.
+flower_pot|Flower Pot|Decor|60|0|pot|c87850|f07090|Changes with the season.
+garden_bench|Garden Bench|Decor|150|0|bench|a87040|d0a060|Sit a while.
+moth_statue|Moth Statue|Decor|800|0|statue|b8b8d0|fff0a0|Vesper pretends not to like it.
+hoe|Hoe|Tool|0|0|hoe|a87040|a0a8b8|Tills soil. Hold to charge once upgraded.
+can|Watering Can|Tool|0|0|can|70a0c8|c0e0f8|Waters soil. Hold to charge once upgraded.
+axe|Axe|Tool|0|0|axe|a87040|a0a8b8|Chops trees, stumps and branches.
+pick|Pickaxe|Tool|0|0|pick|a87040|a0a8b8|Breaks rocks and ore.
+sword|Sword|Tool|0|0|sword|a87040|c8d0e0|For what waits in the Underglow.
+rod|Fishing Rod|Tool|0|0|rod|a87040|e8e8f0|Hold to cast, press when the float dips.
+scythe|Scythe|Tool|0|0|scythe|a87040|c8d0e0|Cuts weeds and grass into fiber and hay.

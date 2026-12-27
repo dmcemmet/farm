@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/sim", "crates/art", "crates/game", "crates/app", "crates/harness"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+sim = { path = "crates/sim" }
+art = { path = "crates/art" }
+game = { path = "crates/game" }
+serde = { version = "1", features = ["derive"] }
+ron = "0.12"
+png = "0.18"
+
+# The software renderer has to be fast even in debug builds.
+[profile.dev]
+opt-level = 1
+[profile.dev.package.art]
+opt-level = 3
+[profile.release]
+lto = "thin"
+codegen-units = 4

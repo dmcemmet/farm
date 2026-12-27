@@ -1,0 +1,19 @@
+# id|kind|title|description|goal|reward
+# goals: ship n | item id:n(,..) | talk n | flag f | floor n | catch n | rank n | harvest n | animals n | museum n | till n | water n | smelt n | cook n | upgrade n | friends n
+start_till|tutorial|Break Ground|Use your hoe to till six patches of soil.|till 6|turnip_seeds:5
+start_plant|tutorial|First Rows|Plant and harvest five crops.|harvest 5|potato_seeds:5,g:100
+start_talk|tutorial|Good Neighbours|Introduce yourself to ten people in Wickmere.|talk 10|g:300,bread:3
+start_board|tutorial|Many Hands|Reach Town Rank 2 by shipping goods and filling requests.|rank 2|g:500
+start_fish|tutorial|Gone Fishing|Catch three fish. The river in town is a good start.|catch 3|bait:20
+start_smelt|tutorial|Hot Metal|Smelt a copper bar in a furnace.|smelt 1|coal:10
+start_upgrade|tutorial|A Better Edge|Have Emeric upgrade a tool.|upgrade 1|g:500
+start_animal|tutorial|Small Hooves|Build a coop with Bram and buy an animal from Hollis.|animals 1|hay:20
+start_museum|tutorial|Glass Cases|Donate five things to Juniper at the museum.|museum 5|geode:3
+start_cook|tutorial|House Warming|Cook three meals in your kitchen.|cook 3|flour:3,sugar:3
+start_friends|tutorial|Known by Name|Reach 4 hearts with five villagers.|friends 5|stamina_fruit:1
+act1|story|The Rooted Flame|Vesper needs an offering at the Whisperwood shrine: five turnips, a cabbage, a morel and a wild leek. The mine gate on the ridge may matter too.|flag flame_root|heat_scroll:1
+act2|story|The Tidal Flame|The shrine asks for the sea: a flounder, a coral, a melon and three iron bars.|flag flame_tide|heat_scroll:2
+act3|story|The Ember Flame|The shrine asks for warmth: a pumpkin, three gold bars, a ruby and a jar of honey.|flag flame_ember|heat_scroll:3
+act4|story|The Frost Flame|The shrine asks for stillness: a snowdrop, a frost kale, a diamond and a cloth.|flag flame_frost|heat_scroll:4
+act5|story|The Hundredth Floor|Carry the four flames to the bottom of the Underglow. She is still holding the door.|flag isolde_free|starlight_jelly:3
+finale|story|Rekindling|Go to the town square after six in the evening.|flag lantern_lit|g:10000

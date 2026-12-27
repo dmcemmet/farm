@@ -1,0 +1,187 @@
+# '#' wall  '.' floor  D exit  symbols map to spots (:c chair :b bed)
+[farmhouse]
+style=cottage
+################
+##w##o##w##kskk#
+#..............#
+#.0..l......tt.#
+#...rrrr....tt.#
+#...rrrr...1...#
+#p..rrrr......p#
+#......DD......#
+spots 0=bed:B 1=kitchen
+[inn]
+style=inn
+################################
+##w##w###o####w##w##############
+#H.......5........kkskk#.p.R...#
+#..tt........tt...2.3..#1....4.#
+#..tt.0c.....tt....7.6.#.......#
+#.!c..c@....$c.c%..CCCC#...rr..#
+#.....rrrrrr...........=...rr..#
+#..tt.rrrrrr.tt........#.......#
+#..tt.rrrrrr.tt........#8....9.#
+#.&c.*......+c.c?..SSSS#.......#
+#.....rrrrrr.......S~SS#R....p.#
+#p.......DD........SSSS#########
+spots 0=table1 !=table2 @=table2b $=table3 %=table4 &=table5 *=table6 +=table7 ?=table8 5=hearth 2=kitchen 3=kitchen2 6=counter 7=counter2 ~=stage 1=bed_dot:b 4=bed_gus:b 8=bed_toby:b 9=bed_pim:b
+[inn_up]
+style=inn
+############
+##w##w##w###
+#0...R..H..#
+#.....rr...#
+#l....rr...#
+#....DD...p#
+spots 0=room_caspian:b
+[store]
+style=shop
+########################
+##hhhhh##w##w##o########
+#..........#...........#
+#.hh.hh....#.0..1....2.#
+#.....3....#...........#
+#.hh.hh....#....rrr....#
+#.5........=...4ttc....#
+#CCCC......#...cttc....#
+#..........#p.........R#
+#p...DD...x#############
+spots 0=bed_mina:b 1=bed_oswin:b 2=bed_poppy:b 3=shelf 4=table:c 5=counter
+[smithy]
+style=stone
+######################
+##f##x####w###o##w####
+#..........#.........#
+#..a.......#.0....1..#
+#..2.......#.........#
+#.4....xx..=...rrr...#
+#CCCC......#..3ttc...#
+#..........#...rrr..p#
+#x...DD...x###########
+spots 0=bed_emeric:b 1=bed_greta:b 2=anvil 3=table:c 4=counter
+[carpenter]
+style=cottage
+######################
+##w##h#h#w####o##w####
+#..........#.........#
+#.dd...xx..#.0....1..#
+#..2.......#.........#
+#.4........=...rr....#
+#CCCC......#..3ttc...#
+#..........#..cttc..p#
+#x...DD...x###########
+spots 0=bed_bram:b 1=bed_rowan:b 2=bench 3=table:c 4=counter
+[clinic]
+style=clinic
+####################
+##w##h##w###w##H####
+#..........#.......#
+#.y..y..y..#.0..dd.#
+#..........#.....1.#
+#.2........=..rr...#
+#CCCC......#..rr...#
+#..........#p.....R#
+#p...DD...p#########
+spots 0=bed_linnea:b 1=desk 2=counter
+[museum]
+style=museum
+############################
+##H#H#w##v##v##v##w##H#H####
+#..........................#
+#..m.m.m........m.m.m.m....#
+#...............1..........#
+#..m.m.m........m.m.m.m....#
+#.........rrrrrr...........#
+#..HH.....rrrrrr....tt.....#
+#..HH.....rrr0rr...2ttc....#
+#.........CCCCCC...........#
+#p........................p#
+#............DD............#
+spots 0=desk 1=shelf 2=reading:c
+[manor]
+style=manor
+##############################
+##w##v##w##o##w##v##w####w####
+#H.........4.......H#..0...1.#
+#....rrrrrr.........#........#
+#.dd.rrrrrr..cttttc.#..rrr...#
+#..3.rrrrrr..cttttc.=..rrr...#
+#p...rrrrrr.....5...#........#
+#...................#..2...R.#
+#l.......DD........l#........#
+spots 0=bed_barnaby:B 1=bed_hesper:b 2=bed_juniper:b 3=study 4=parlor 5=table
+[ranch]
+style=cottage
+######################
+##w##h#h##w###o##w####
+#..........#.........#
+#.L........#.0....1..#
+#.2........#.........#
+#.4........=...rr....#
+#CCCC......#..3ttc...#
+#..........#..cttc..p#
+#x...DD...x###########
+spots 0=bed_hollis:b 1=bed_edda:b 2=loom 3=table:c 4=counter
+[beachhut]
+style=cottage
+################
+##w##o##w##h####
+#..............#
+#.0..3....dd.1.#
+#.........4....#
+#...rrr........#
+#..2ttc......x.#
+#...rrr......x.#
+#p.....DD......#
+spots 0=bed_maren:b 1=bed_nettie:b 2=table:c 3=hearth 4=bench
+[witchhut]
+style=witch
+################
+##H#w##o#w#H####
+#..............#
+#.0....u....dd.#
+#......1.....2.#
+#...rrrr.......#
+#p..rrrr....H..#
+#...rrrr......p#
+#......DD......#
+spots 0=bed_sable:b 1=cauldron 2=books
+[hermitage]
+style=stone
+############
+###A####o###
+#..1.......#
+#........0.#
+#..rrr.....#
+#..rrr.2t..#
+#....DD...x#
+spots 0=bed_alder:b 1=altar 2=table:c
+[coop]
+style=barn
+################
+####w####w######
+#gggggggg....x.#
+#..............#
+#.0..1..2..3...#
+#..............#
+#.4..5..6..7...#
+#......DD......#
+spots 0=a0 1=a1 2=a2 3=a3 4=a4 5=a5 6=a6 7=a7
+[barn]
+style=barn
+####################
+####w#####w####w####
+#gggggggg......x.x.#
+#..................#
+#..0...1...2...3...#
+#..................#
+#..................#
+#..4...5...6...7...#
+#........DD........#
+spots 0=a0 1=a1 2=a2 3=a3 4=a4 5=a5 6=a6 7=a7
+[void]
+style=stone
+####
+#01#
+####
+spots 0=away 1=b

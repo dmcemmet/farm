@@ -1,0 +1,5 @@
+[package]
+name = "wickmere"
+version.workspace = true
+edition.workspace = true
+license.workspace = true

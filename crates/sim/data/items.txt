@@ -1,0 +1,129 @@
+# id|Name|category|price|energy|shape|colA|colB|description
+wood|Wood|Resource|2|0|log|a8703c|e0b070|Good honest timber.
+hardwood|Hardwood|Resource|15|0|log|6e3f28|b87848|Dense wood from old stumps.
+stone|Stone|Resource|2|0|chunk|9aa0ac|c8ced8|Half of Wickmere is made of this.
+fiber|Fiber|Resource|1|0|strands|7ab84a|b0dc70|Tough plant strands for rope and cloth.
+sap|Sap|Resource|2|0|drop|e09830|ffd070|Sticky. Very sticky.
+clay|Clay|Resource|20|0|lump|b8785a|dca488|Cool grey-red clay from tilled ground.
+coal|Coal|Resource|15|0|chunk|34303e|66607a|Feeds the furnace.
+hay|Hay|Resource|5|0|bale|e0bc50|f8e08a|Dried grass for hungry animals.
+driftwood|Driftwood|Resource|12|0|log|b8a890|e4d8c0|The sea sanded it smooth.
+moth_dust|Moth Dust|Resource|30|0|pile|e8d0ff|ffffff|Shed by Vesper. Hums when held.
+copper_ore|Copper Ore|Ore|8|0|ore|c8703c|f0a870|Warm-coloured rock from the Upper Hollows.
+iron_ore|Iron Ore|Ore|14|0|ore|8c94a8|c8d0e0|Heavy grey ore from the Tidal Caves.
+silver_ore|Silver Ore|Ore|22|0|ore|c4d0e4|f6faff|Bright threads of silver from Deeproot.
+gold_ore|Gold Ore|Ore|34|0|ore|e8b430|fff08c|Gleams even in the dark of the Cinderways.
+glimmer_ore|Glimmerite Ore|Ore|75|0|ore|58d8c8|d0fff4|Light, trapped and gone solid.
+copper_bar|Copper Bar|Bar|60|0|bar|c8703c|f0a870|Smelted from copper ore.
+iron_bar|Iron Bar|Bar|120|0|bar|8c94a8|c8d0e0|Smelted from iron ore.
+silver_bar|Silver Bar|Bar|180|0|bar|c4d0e4|f6faff|Smelted from silver ore.
+gold_bar|Gold Bar|Bar|260|0|bar|e8b430|fff08c|Smelted from gold ore.
+glimmer_bar|Glimmerite Bar|Bar|600|0|bar|58d8c8|d0fff4|The metal the Long Lantern was cast from.
+quartz|Quartz|Gem|25|0|gem|e8e4f4|ffffff|A clear, common crystal.
+amethyst|Amethyst|Gem|100|0|gem|9a50d0|dca8ff|Said to keep a clear head.
+topaz|Topaz|Gem|80|0|gem|f0a030|ffe090|Honey turned to stone.
+aquamarine|Aquamarine|Gem|180|0|gem|48b8d8|b8f4ff|A piece of still sea.
+jade|Jade|Gem|200|0|gem|48b070|a8f0b8|Smooth and always cool.
+emerald|Emerald|Gem|250|0|gem|20a050|80f0a0|Deep as the Whisperwood.
+ruby|Ruby|Gem|250|0|gem|d02848|ff8898|A live coal that never burns out.
+diamond|Diamond|Gem|750|0|gem|c0ecff|ffffff|Hard, bright, coveted.
+moonstone|Moonstone|Gem|420|0|gem|b8c8f0|fff8ff|It brightens when someone tells the truth.
+geode|Geode|Mineral|50|0|geode|8a7a6a|b070d0|Emeric can crack this open.
+old_coin|Lampkeeper Coin|Artifact|90|0|coin|d8a840|fff0a0|A lantern on one side, a moth on the other.
+clay_doll|Clay Doll|Artifact|110|0|doll|c08058|e8b890|Someone small loved this very much.
+bone_flute|Bone Flute|Artifact|140|0|flute|ece4d0|b8a888|Two notes still work.
+rusted_key|Rusted Key|Artifact|100|0|key|a86a40|d8a070|Opens nothing anyone remembers.
+glass_float|Glass Float|Artifact|130|0|orb|50b0a0|c8fff0|Net float from before the harbour closed.
+fossil_fern|Fossil Fern|Artifact|150|0|tablet|a89a80|5a6a50|A fern that never met a human.
+miners_lamp|Miner's Lamp|Artifact|200|0|lamp|8a7a50|ffd070|The initials I.V. are scratched into its base.
+carved_tablet|Carved Tablet|Artifact|220|0|tablet|8a90a0|58d8c8|Lampkeeper script: 'We share the dark, so it is small.'
+silver_locket|Silver Locket|Artifact|260|0|ring|d0d8e8|f090a0|Two sisters, smiling. The faces are worn away.
+moth_idol|Moth Idol|Artifact|320|0|doll|c8b0f0|ffe8a0|Vesper refuses to say if it is a good likeness.
+ancient_seed|Ancient Seed|Artifact|180|0|nut|7a5a3a|ffb84a|Warm to the touch. Perhaps it would still grow?
+dragon_tooth|Drake Tooth|Artifact|300|0|fang|f4ecd8|c8b890|From something that slept under the mountain.
+wild_leek|Wild Leek|Forage|45|20|herb|f0f4e0|5aa84c|Smells of rain and onions.
+dandelion|Dandelion|Forage|32|15|flower|ffd42c|7ab84a|Wish responsibly.
+violet|Wood Violet|Forage|38|8|flower|7a58d0|ffd860|Shy, purple, everywhere once you look.
+fiddlehead|Fiddlehead|Forage|60|20|curl|6fb84a|b0e070|A fern still thinking about it.
+morel|Morel|Forage|110|18|shroom|b08850|e8d0a0|Never tell anyone where you found it.
+wild_grape|Fox Grape|Forage|58|20|berries|6a48a0|b090e0|The foxes leave you a few.
+sweet_pea|Sweet Pea|Forage|46|6|flower|f090c0|ffe0f0|Climbs any fence and perfumes the lane.
+spiceberry|Spiceberry|Forage|72|22|berries|e05030|ffb060|Fills the mouth with warmth.
+chanterelle|Chanterelle|Forage|120|30|shroom|f0a030|ffd880|Apricot-scented gold.
+sea_shell|Spiral Shell|Forage|36|0|shell|f4d0b8|e08a80|If you listen: only the sea. Probably.
+coral|Coral|Forage|82|0|coral|f06a70|ffc0b0|Washed up after a good storm.
+sea_glass|Sea Glass|Forage|64|0|shard|70d0b8|d8fff0|Broken things, given time.
+hazelnut|Hazelnut|Forage|88|18|nut|b87840|e8c088|Pim hoards them.
+blackberry|Blackberry|Forage|34|22|berries|3a2850|8a68b0|Bring long sleeves.
+elderberry|Elderberry|Forage|48|14|berries|4a2060|a060a0|Cook before eating, says Linnea. Twice.
+red_cap|Red Cap|Forage|70|-20|shroom|d83830|fff4e8|Pretty. Do not.
+winter_fern|Winter Fern|Forage|55|16|curl|70a8a0|c0ece0|It uncurls when no one watches.
+frost_berry|Frost Berry|Forage|68|20|berries|80b8f0|e8f8ff|Tiny cold sparks on the tongue.
+snow_truffle|Snow Yam|Forage|100|30|lump|d0c8e0|f4f0ff|Dig where the snow lies crooked.
+crocus|Crocus|Forage|62|5|flower|b080f0|ffc040|It comes up through the last snow.
+holly|Holly|Forage|60|-30|holly|30803c|e03040|For doors, not for eating.
+egg|Egg|Animal|50|20|egg|fff4e4|e8d0b0|Still warm.
+large_egg|Large Egg|Animal|95|30|egg|f0c8a0|d09868|The hen would like it noted that this was difficult.
+golden_egg|Golden Egg|Animal|400|60|egg|ffd84a|fff4a0|Laid by a hen of rare plumage.
+duck_egg|Duck Egg|Animal|95|28|egg|d8f0e0|a8d0b8|Rich and faintly green.
+feather|Down Feather|Animal|125|0|feather|f8f4f0|a8c0d8|Soft as the inside of a sleeve.
+rabbit_wool|Angora Tuft|Animal|180|0|fluff|f8ece4|e0c8c0|Barely there at all.
+milk|Milk|Animal|125|38|milk|fbfbff|78a8e0|Creamy, from a contented cow.
+large_milk|Large Milk|Animal|190|50|milk|fffbea|e8a840|From a *very* contented cow.
+goat_milk|Goat Milk|Animal|225|42|milk|f8f4ec|a07850|Grassy and a little stubborn.
+wool|Wool|Animal|340|0|fluff|f4f0e8|c8c0b0|A fleece full of static and burrs.
+alpaca_wool|Alpaca Fleece|Animal|420|0|fluff|e0b888|b88858|Finer than wool, twice as smug.
+truffle|Truffle|Animal|525|15|lump|4a3830|806858|Only pigs truly know where these are.
+honey|Honey|Artisan|110|40|jar|f0a828|ffe080|Tastes of whatever was in flower.
+cheese|Cheese|Artisan|235|65|cheese|f8d050|fff0a0|Aged in a Wickmere cellar.
+goat_cheese|Goat Cheese|Artisan|410|70|cheese|f4ece0|ffffff|Crumbly, bright and proud.
+mayo|Mayonnaise|Artisan|195|30|jar|fff8dc|f0e0a0|Thick enough to stand a spoon in.
+duck_mayo|Duck Mayonnaise|Artisan|380|45|jar|f8f0c0|c8d8a0|Rich in a way that requires sitting down.
+cloth|Cloth|Artisan|480|0|cloth|d8c8f0|a890d0|Woven on the farmhouse loom.
+jam|Jam|Artisan|100|30|jar|d83858|ff90a0|Summer with a lid on.
+wine|Wine|Artisan|150|25|bottle|8a2850|d06080|Give it time; it gives it back.
+juice|Juice|Artisan|100|40|bottle|e88830|ffc070|Pressed this morning.
+truffle_oil|Truffle Oil|Artisan|1060|20|bottle|b89030|f0d880|A drop is plenty.
+flour|Flour|Artisan|55|2|sack|f8f0e0|d8c8a8|Milled from your own wheat.
+sugar|Sugar|Artisan|60|10|sack|ffffff|f090b0|Beets make it, bakers take it.
+oil|Oil|Artisan|75|3|bottle|e8c840|fff090|Pressed from sunflower or corn.
+slime_goo|Slime Goo|Monster|6|0|drop|68c860|c0ffb0|It wobbles when you laugh.
+bat_wing|Bat Wing|Monster|18|0|wing|5a4878|9880b8|Leathery and not at all clean.
+clod_core|Clod Core|Monster|28|0|orb|b08058|f0c890|The pebble a rock clod thinks with.
+spore_cap|Spore Cap|Monster|22|0|shroom|a058b0|f0c0ff|Do not sniff.
+crab_shell|Cave Crab Shell|Monster|32|0|shell|d06848|ffb090|Harder than most helmets.
+ember_ash|Ember Ash|Monster|45|0|pile|e05828|ffd050|Refuses to go cold.
+bone_shard|Bone Shard|Monster|38|0|fang|ece4d0|b0a488|Some knight's knuckle.
+gloam_wisp|Gloam Wisp|Monster|80|0|drop|4838a0|b0a0ff|A thought nobody finished.
+fertilizer|Rich Compost|Fertilizer|10|0|sack|7a5030|a8c050|Till it in: better quality crops.
+fertilizer2|Moonlit Compost|Fertilizer|40|0|sack|4a4070|d0c0ff|Till it in: far better quality crops.
+speed_gro|Quickroot|Fertilizer|25|0|sack|409060|c0ff80|Till it in: crops grow 15% faster.
+retain_soil|Dewkeeper|Fertilizer|15|0|sack|4070a0|a0e0ff|Till it in: soil often stays wet overnight.
+bait|Bait|Special|2|0|pile|c07850|f0b090|Fish bite twice as fast. Used automatically.
+heart_treat|Heart Treat|Special|400|0|heart|f06090|ffd0e0|Feed one to a fond animal and expect company.
+bouquet|Bouquet|Special|100|0|bouquet|f06a8a|fff0a0|Says it, so that you don't have to.
+moth_pendant|Moth Pendant|Special|2500|0|pendant|c0a8ff|ffe890|In Wickmere, this is how you propose.
+heart_crystal|Heart Crystal|Special|500|0|heart|e83858|ffb0c0|Use: maximum health +15.
+stamina_fruit|Emberplum|Special|500|100|fruit|f0a030|ffe880|Use: maximum stamina +15.
+mana_drop|Mana Drop|Special|300|0|drop|5890ff|d0e8ff|Use: maximum mana +1.
+starlight_jelly|Starlight Jelly|Special|250|60|orb|a0b0ff|fff8d0|Restores everything. Wobbles beautifully.
+heat_scroll|Lampkeeper Scroll|Special|300|0|scroll|f0e0b0|c05838|Use: gain 40 Essence.
+odile_letter|Odile's Letter|Quest|0|0|scroll|f8f0dc|7a58d0|'The light was never mine, dear. I only carried it.'
+root_flame|Rooted Flame|Quest|0|0|flame|58c858|e8ffa0|One quarter of the Long Lantern.
+tide_flame|Tidal Flame|Quest|0|0|flame|3898e8|c0f4ff|One quarter of the Long Lantern.
+ember_flame|Ember Flame|Quest|0|0|flame|f07828|fff080|One quarter of the Long Lantern.
+frost_flame|Frost Flame|Quest|0|0|flame|b0b8ff|ffffff|One quarter of the Long Lantern.
+apple_sapling|Apple Sapling|Sapling|800|0|sapling|e03838|60a840|Fruits every day in Fall once grown (21 days).
+cherry_sapling|Cherry Sapling|Sapling|700|0|sapling|d82050|60a840|Fruits every day in Spring once grown (21 days).
+peach_sapling|Peach Sapling|Sapling|1000|0|sapling|ffa878|60a840|Fruits every day in Summer once grown (21 days).
+orange_sapling|Orange Sapling|Sapling|900|0|sapling|ff9420|60a840|Fruits every day in Summer once grown (21 days).
+plum_sapling|Plum Sapling|Sapling|900|0|sapling|7a3ab0|60a840|Fruits every day in Fall once grown (21 days).
+pear_sapling|Pear Sapling|Sapling|850|0|sapling|c0d048|60a840|Fruits every day in Spring once grown (21 days).
+acorn|Acorn|Seed|10|0|nut|a87038|7a4a28|Plant it and wait for an oak.
+pine_cone|Pine Cone|Seed|10|0|nut|7a5238|b08050|Plant it and wait for a pine.
+apple|Apple|Fruit|100|38|fruit|e03838|ff9080|Crisp as a clear morning.
+cherry|Cherry|Fruit|80|30|cherry|d82050|ff80a0|Always in pairs, like good news.
+peach|Peach|Fruit|140|38|fruit|ffa878|ffd8b0|Furry on the outside. Relatable.
+orange|Orange|Fruit|100|38|fruit|ff9420|ffd070|Sunshine in segments.
+plum|Plum|Fruit|110|38|fruit|7a3ab0|c090e8|Dusty purple, yellow within.
+pear|Pear|Fruit|90|38|pear|c0d048|f0f8a0|Ripe for exactly one afternoon.

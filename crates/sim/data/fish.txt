@@ -1,0 +1,26 @@
+# id|places|seasons|from hour|to hour|weather|difficulty 1-100|style
+minnow|river,lake|SUFW|6|26|any|10|smooth
+sunny|river,lake|SU|6|19|sun|20|smooth
+carp|lake|SUF|6|26|any|15|smooth
+trout|river|SF|6|20|any|35|dart
+salmon|river|F|6|19|any|50|mixed
+pike|lake|UW|8|22|any|60|dart
+catfish|river,lake|SF|6|26|rain|75|mixed
+eel|river,sea|SUF|18|26|any|65|dart
+sturgeon|lake|UW|6|19|any|78|mixed
+bluegill|river,lake|U|6|20|any|28|smooth
+sardine|sea|SFW|6|19|any|25|dart
+flounder|sea|SU|6|20|any|50|sinker
+tuna|sea|UW|6|19|any|70|smooth
+seabream|sea|SUFW|6|26|any|40|smooth
+squid|sea|W|18|26|any|72|sinker
+octopus|sea|U|6|13|any|88|sinker
+puffer|sea|U|12|16|sun|80|dart
+lobster|sea|FW|6|26|any|66|sinker
+icefish|river,sea|W|6|26|any|55|dart
+snowtrout|river,lake|W|6|26|any|32|mixed
+cavefish|mine|SUFW|6|26|any|58|dart
+lavaeel|lava|SUFW|6|26|any|90|mixed
+ghostfish|mine|SUFW|6|26|any|50|mixed
+moonray|sea|SUF|20|26|sun|84|smooth
+anglerlight|mine|F|18|26|any|96|mixed

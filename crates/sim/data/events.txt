@@ -1,0 +1,527 @@
+# [id] then when= conditions; script lines: verb args
+# conditions: map, hearts npc:n, flag, noflag, season, day>=, year>=, hour a-b, rank
+[arrival]
+when=manual
+fade out
+scene farm 40 24
+place barnaby 42 24 left
+place player 38 24 right
+fade in
+wait 0.6
+say barnaby [happy]There you are! Mind the thistles, mind the rake, mind the... everything, really. Welcome to Wickfield Farm!
+move barnaby 40 24
+say barnaby Your great-aunt Odile ran this place alone for thirty years. She left it to you. She was very exact about it.
+say barnaby [sad]It has run a little wild since. So has the village, if I'm honest.
+narrate He presses a cold iron key and a folded letter into your hand.
+say barnaby There are tools in the chest and fifteen turnip seeds from Mina at the general store. Till, plant, water. Nature does the difficult part.
+say barnaby [happy]The village is just east. Come and meet everyone! And, ah... get to bed before two in the morning. Things get strange in the dark, these days.
+move barnaby 50 24
+hide barnaby
+give odile_letter 1
+flag arrived
+end
+[vesper_wakes]
+when=map farmhouse|day>= 3|flag arrived
+fade out
+scene farm 24 16
+place vesper 24 15 down
+place player 25 19 up
+night
+fade in
+narrate You wake past midnight. A light is moving between the trees.
+emote player !
+say vesper Oh! Oh. You can see me? You're looking *at* me. Not through. At!
+say vesper I am Vesper. I'm a lantern-moth. I kept the Long Lantern with Odile, back when it burned.
+choice vesper There was a lantern?|What happened to it?=v1|You're a very large moth.=v2
+label v1
+say vesper [sad]It went out. Thirty years ago, on one night, and the whole valley forgot why. I remember only that it was not an accident.
+goto v3
+label v2
+say vesper [happy]Thank you! I've been working on it. ...But the Lantern, yes. It went out thirty years ago, and the valley forgot why.
+label v3
+say vesper Its four flames sank into the ground. Without them the seasons run thin, and the Gloam comes up a little further every year.
+say vesper Tending things leaves Essence in your hands. Bring it to my shrine and I will teach you what Odile knew.
+narrate You learned the spell Dewfall! It waters the ground around you. (Mana: 2)
+spell dewfall
+heart vesper 60
+flag vesper_met
+quest act1
+fade out
+scene farmhouse 4 5
+fade in
+end
+[mine_opens]
+when=map mountain|flag vesper_met|rank 2
+scene mountain 33 17
+place greta 32 14 down
+place emeric 34 14 down
+place barnaby 30 15 right
+say barnaby [sad]I really must advise against this. The mine was sealed for a reason. I can't quite recall the reason. But there was one!
+say greta The reason was fear, Barnaby. We've had thirty years of it and it hasn't grown a single turnip.
+say emeric Gate's rusted through anyway. One good hit.
+sfx clang
+shake 0.6
+narrate The gate to the Underglow groans open.
+say greta The lift runs every fifth floor, once you've reached it. Take a sword. The rocks have got ideas.
+give sword_upgrade 0
+flag mine_open
+end
+[flame_root]
+when=manual
+scene forest 32 14
+place vesper 34 13 left
+narrate Green fire climbs out of the shrine bowl and does not burn it.
+sfx flame
+flash 0.8
+say vesper [happy]The Rooted Flame! Oh, it still smells of rain!
+narrate In the light you see a farmhouse window. Two girls lean out of it, laughing. One is Odile. The other has red hair.
+say vesper [sad]You saw her too. Good. Keep hold of that, @. It wants to slide away.
+spell growth
+narrate You learned the spell Quicken! It hurries your crops along. (Mana: 4)
+heart vesper 60
+flag flame_root
+quest act2
+end
+[flame_tide]
+when=manual
+scene forest 32 14
+place vesper 34 13 left
+place juniper 30 14 right
+narrate Blue fire laps the edges of the bowl like a small tide.
+sfx flame
+flash 0.8
+narrate You see the old mine flooding. Men shouting. A red-haired girl with a lamp, walking down as everyone else runs up.
+say juniper [surprised]I saw that. I SAW that! The missing night! There was a flood, and somebody went down!
+say juniper I've a name from a ledger margin. Isolde. Odile's sister. Why is there no grave? Why is there no *record*?
+say vesper [sad]Because the dark took the shape of her, and then you all forgot the shape.
+flag flame_tide
+quest act3
+max stamina 15
+narrate The tide's strength fills you. Maximum stamina +15.
+end
+[flame_ember]
+when=manual
+scene forest 32 14
+place vesper 34 13 left
+place barnaby 29 15 right
+place hesper 30 13 right
+narrate The bowl roars with orange fire. Every bird in the Whisperwood goes quiet.
+sfx flame
+flash 0.8
+narrate You see the town square, and the Long Lantern blazing. A young man with a chain of office begs Odile to put it out.
+say hesper [surprised]Barnaby. That's you.
+say barnaby [sad]...Yes. Yes. I'd half convinced myself it was a dream.
+say barnaby We thought the light had called the flood. I asked her to put it out. Then the forgetting came, and I was *grateful* for it.
+say hesper [sad]Oh, my boy. You've been carrying that all alone.
+flag flame_ember
+quest act4
+max health 25
+narrate Warmth settles behind your ribs. Maximum health +25.
+end
+[flame_frost]
+when=manual
+scene forest 32 14
+place vesper 34 13 left
+place alder 30 14 right
+narrate White fire, silent as snowfall, stands up in the bowl.
+sfx flame
+flash 0.8
+narrate You see seventeen miners stumbling out into the snow. The girl with the lamp counts them, smiles, and turns back to hold the door against the dark.
+say alder [sad]Seventeen. I was the ninth. She put her own scarf on me.
+say vesper She is holding it still. At the hundredth floor. Bring all four flames down, @. Bring her *home*.
+flag flame_frost
+quest act5
+spell sunbreath
+narrate You learned the spell Lampfire! A burst of light that scorches Gloam. (Mana: 3)
+end
+[isolde]
+when=manual
+night
+narrate The dark folds in on itself, smaller and smaller, until it is a woman in an old lamp-keeper's coat, sitting on the floor, very tired.
+place isolde 13 9 down
+say isolde ...Is it morning? I told them I'd hold it until morning.
+choice isolde Her lamp has been empty for a long time.|It's morning. You can let go.=m1|You don't have to hold it alone.=m2
+label m1
+say isolde [sad]Can I? If I let go it goes up. Into the houses. It's made of everything they couldn't bear.
+goto m3
+label m2
+say isolde [surprised]That's what Odile always said. 'Share the dark, Izzy, and it's small.' I thought she was being poetic.
+label m3
+narrate You hold out the four flames. She lights her lamp from your hands.
+flash 1.0
+say isolde [happy]Oh. There you are, all of you. I'd forgotten how *loud* a village is.
+flag isolde_free
+quest finale
+end
+[rekindling]
+when=map town|flag isolde_free|hour 18-26
+fade out
+scene town 44 30
+night
+place vesper 46 28 down
+place isolde 42 28 down
+place barnaby 47 28 left
+place hesper 40 28 right
+place juniper 39 30 right
+place greta 48 30 left
+place emeric 49 31 left
+place dot 38 31 right
+place toby 37 32 right
+place pim 41 32 up
+place poppy 46 32 up
+place alder 50 29 left
+place nettie 36 30 right
+place maren 35 31 right
+place bram 51 30 left
+place rowan 52 31 left
+place player 44 29 up
+fade in
+narrate The whole village is in the square. Nobody arranged it. Everybody simply remembered to come.
+say hesper Isolde Vane. You've still got my hair ribbon.
+say isolde [happy]You've still got my slingshot, Hesper.
+say barnaby [sad]Miss Vane, I... we... I wrote you out of the book.
+say isolde Then write me back in, Barnaby. I'll wait. I'm good at it.
+say vesper Together, then. All hands. It was never meant to be one person's light.
+narrate You lift the four flames into the cage of the Long Lantern.
+sfx flame
+flash 1.5
+music lantern
+flag lantern_lit
+say pim [surprised]WHOA.
+say isolde [love]There. Nobody has to hold it by themselves any more.
+narrate Gold runs out along the river, over the roofs, up the ridge, and all the way back to your farm.
+renown 300
+quest done
+fade out
+narrate Lanterns of Wickmere. The story rests here, but the seasons go on. Thank you for keeping the light.
+scene town 44 31
+fade in
+end
+[maren_2]
+when=map beach|hearts maren:2|hour 6-19
+scene beach 32 14
+place maren 34 14 left
+say maren [happy]Hold this. No, the *other* end. If I let go she rolls into the surf and I cry in front of the gulls.
+narrate You brace the half-built hull while Maren hammers a peg home.
+choice maren There. What d'you think?|She's beautiful.=a|Is it meant to lean?=b
+label a
+heart maren 40
+say maren [love]She is, isn't she? People usually say 'sturdy'.
+goto c
+label b
+heart maren 25
+say maren [happy]It's a *jaunty* lean! ...Yes, fine, I'll fix the lean.
+label c
+say maren Come back when she floats. Or if she doesn't. I'll need moral support either way.
+end
+[maren_6]
+when=map beach|hearts maren:6|hour 18-26
+scene beach 32 24
+place maren 33 24 down
+narrate Maren sits at the end of the pier with a small lamp in her lap.
+say maren I light it every year. For Mum. Silly, one little lamp against all that.
+choice maren You can hardly see it past the breakers.|Sit down beside her.=a|Light a second lamp.=b
+label a
+heart maren 50
+say maren [sad]...Thanks for not saying anything clever.
+goto c
+label b
+heart maren 70
+say maren [love]Two lamps. That's not a candle any more, that's a *harbour*.
+label c
+narrate You stay until the oil runs out.
+end
+[rowan_2]
+when=map forest|hearts rowan:2|hour 9-17
+scene forest 40 30
+place rowan 42 30 left
+say rowan Shh. There. Top branch. Tawny owl. She lets me watch if I don't talk.
+wait 0.6
+choice rowan ...I'm talking. I've ruined it.|Whisper: 'She's still there.'=a|Hoot at her.=b
+label a
+heart rowan 40
+say rowan [happy]So she is. So are you.
+goto c
+label b
+heart rowan 30
+sfx bird
+say rowan [surprised]She... she answered you. Three years, and she's never answered *me*!
+label c
+end
+[rowan_6]
+when=map carpenter|hearts rowan:6
+scene carpenter 5 5
+place rowan 3 4 down
+place bram 8 4 left
+say bram Son. That bench. Your mum's. It's been sanded every spring by a fool who couldn't say why.
+say rowan [sad]I thought you couldn't stand to look at it.
+say bram Couldn't stand for it to be *dusty*. Use it. She'd want owls on it. Dozens.
+heart rowan 60
+heart bram 50
+narrate You step outside and let them have the room.
+end
+[sable_2]
+when=map forest|hearts sable:2|hour 9-19
+scene forest 14 32
+place sable 15 32 left
+say sable Stand there. Precisely there. You're blocking the wind from my seedlings, and you're better than a fence.
+choice sable They've stopped shivering. Remarkable. Do you do this professionally?|I'm outstanding in my field.=a|I could stay a while.=b
+label a
+heart sable 40
+say sable [happy]...I hate that I laughed. Leave. No, stay. Then leave.
+goto c
+label b
+heart sable 40
+say sable [surprised]Oh. Well. Yes. The seedlings would like that.
+label c
+end
+[sable_6]
+when=map mountain|hearts sable:6|hour 18-26
+scene mountain 50 17
+place sable 52 17 left
+night
+say sable Look. No, above the square. See how the stars bend round it? Something bright used to live there, and the sky kept its seat.
+say sable [sad]I've been lonely in the way that sky is. Very politely. For years.
+choice sable |Take her hand.=a|Tell her the seat's still kept.=b
+label a
+heart sable 70
+say sable [love]Your hand is freezing. Don't you dare move it.
+goto c
+label b
+heart sable 60
+say sable [love]That's either astronomy or a confession. I accept both.
+label c
+end
+[toby_2]
+when=map inn|hearts toby:2|hour 6-20
+scene inn 16 4
+place toby 18 3 down
+sfx clang
+say toby [surprised]Don't look in the oven! It's fine! It's a *char* loaf! It's rustic!
+choice toby |Eat a slice, heroically.=a|Open a window.=b
+label a
+heart toby 50
+say toby [love]You ate it. You ate ALL of it. Are you all right? Blink if you're all right.
+goto c
+label b
+heart toby 30
+say toby [happy]Practical! I like practical. I'm going to need so much practical.
+label c
+end
+[toby_6]
+when=map inn|hearts toby:6|hour 14-24
+scene inn 17 7
+place toby 15 7 right
+place dot 18 6 down
+say toby [sad]Mum. The city letter. I should've told you.
+say dot I steamed it open in spring, love. I've been practising being proud and not crying. How'm I doing?
+say toby [sad]You're crying.
+say dot I'm *proud-crying*. Go or stay, the hook with your name's not moving.
+heart toby 60
+heart dot 40
+say toby [happy]I'm staying. I want to. And I want to put a farm on the menu. An actual, specific farm.
+end
+[juniper_2]
+when=map museum|hearts juniper:2|hour 8-18
+scene museum 13 6
+place juniper 15 6 left
+say juniper Quick, a second opinion. Ceremonial goblet, or egg cup?
+choice juniper It'll be on the plaque for a century.|Ceremonial egg cup.=a|Definitely a goblet.=b
+label a
+heart juniper 50
+say juniper [happy]'Ceremonial egg cup.' Oh, that's *so* defensible.
+goto c
+label b
+heart juniper 30
+say juniper It's four centimetres tall. A ceremonial goblet for a mouse. ...Actually, I love that.
+label c
+end
+[juniper_6]
+when=map town|hearts juniper:6|hour 17-24
+scene town 64 12
+place juniper 66 12 left
+say juniper I took a rubbing. The last line's been chiselled off. Somebody *worked* at it.
+say juniper [sad]It's my father's handwriting on the mason's bill. I found it filed under 'Drainage'.
+choice juniper |He was afraid.=a|You should ask him.=b
+label a
+heart juniper 50
+say juniper Yes. I've been so angry I forgot to consider he might be a person.
+goto c
+label b
+heart juniper 60
+say juniper [happy]Yes. With you standing there? He's worse at lying in front of company.
+label c
+end
+[caspian_2]
+when=map inn|hearts caspian:2|hour 17-24
+scene inn 18 8
+place caspian 20 10 up
+say caspian Requests! Anything! A ballad? A jig? A stern look set to music?
+choice caspian |Something true.=a|The baron song!=b
+label a
+heart caspian 50
+wait 0.8
+say caspian [surprised]...I don't have one of those ready. How awful. I'll have to write it.
+goto c
+label b
+heart caspian 40
+say caspian [happy]All nineteen verses! Dot, bar the doors!
+label c
+end
+[caspian_6]
+when=map town|hearts caspian:6|hour 10-20
+scene town 36 35
+place caspian 38 35 left
+say caspian [sad]A letter came. My sister's. I've been holding it since Tuesday as though it were a live crab.
+choice caspian |Read it with him.=a|Offer to hold the crab.=b
+label a
+heart caspian 70
+narrate It says: 'You great idiot. Come for Starfeast. Bring whoever taught you to write without rhyming.'
+goto c
+label b
+heart caspian 60
+say caspian [happy]Ha! ...All right. All right. 'You great idiot,' it begins. Oh, she's *forgiven* me.
+label c
+end
+[linnea_2]
+when=map clinic|hearts linnea:2|hour 8-18
+scene clinic 5 5
+place linnea 7 5 left
+say linnea Sit. You've been limping since Tuesday and thought I wouldn't notice from across the square.
+choice linnea |It's just a splinter.=a|You were watching me walk?=b
+label a
+heart linnea 40
+say linnea [happy]It's a *fence*. You have most of a fence in there. Hold still.
+goto c
+label b
+heart linnea 50
+say linnea [surprised]Clinically! I was watching clinically. ...Hold still, or I'll use the cold hands.
+label c
+end
+[linnea_6]
+when=map clinic|hearts linnea:6|hour 16-24
+scene clinic 14 4
+place linnea 16 4 down
+narrate Linnea is asleep on a pile of case notes. All of them are about memory.
+choice linnea |Put a blanket over her.=a|Put the kettle on.=b
+label a
+heart linnea 60
+say linnea ...Mmf. Dosage. Oh! How long have I...? You stayed?
+goto c
+label b
+heart linnea 60
+say linnea ...Is that tea? Nobody makes *me* tea. That's not how it works.
+label c
+say linnea [love]I look after everyone. I hadn't noticed there was anyone on the other side of that.
+end
+[emeric_2]
+when=map smithy|hearts emeric:2|hour 8-18
+scene smithy 6 5
+place emeric 3 4 right
+say emeric You. Tongs. Hold that. Don't let it drop.
+sfx clang
+sfx clang
+choice emeric Steady. Good. You didn't flinch.|I flinched on the inside.=a|What are we making?=b
+label a
+heart emeric 50
+say emeric [happy]Heh. That's where I do it too.
+goto c
+label b
+heart emeric 40
+say emeric Hinge. ...Fancy hinge. Bit of a rose on it. Don't tell Gran.
+label c
+end
+[emeric_6]
+when=map mountain|hearts emeric:6|hour 14-22
+scene mountain 20 20
+place emeric 22 20 left
+say emeric Springs are good for burns. And for thinking. I'm not much use at the second one.
+say emeric [sad]I make things to last. Hinges. Gates. I've never been sure anybody'd want the maker to.
+choice emeric |I would.=a|Hand him the good towel.=b
+label a
+heart emeric 80
+say emeric [love]...Right. Good. I'm going to put my head under the water for a bit.
+goto c
+label b
+heart emeric 60
+say emeric [happy]You always know the right tool.
+label c
+end
+[wedding]
+when=manual
+fade out
+scene town 44 30
+place player 43 30 right
+place spouse 45 30 left
+place barnaby 44 29 down
+place dot 40 33 up
+place hesper 41 34 up
+place pim 47 34 up
+place poppy 48 33 up
+place gus 39 34 up
+place greta 49 34 up
+fade in
+music wedding
+say barnaby [happy]Friends! We are gathered because these two have been insufferable for months, and at last we may do something about it.
+say spouse [love]I had a whole speech. It's gone. You looked at me and it just went.
+say barnaby Then by the river, the ridge and the lamp between: be married!
+sfx fanfare
+petals
+say hesper [happy]Kiss, already! I'm ninety!
+fade out
+scene farm 40 24
+fade in
+flag married
+end
+[meteor]
+when=map farm|flag vesper_met|season summer|day>= 15|hour 20-26
+night
+sfx whoosh
+flash 0.7
+narrate A streak of green light falls beyond the ridge, humming a chord you nearly recognise.
+give glimmer_ore 3
+narrate Something small and warm lands in the grass at your feet.
+end
+[aurora]
+when=map farm|season winter|day>= 16|hour 19-26|year>= 1
+night
+flash 0.3
+narrate The whole sky unrolls in green and violet. For a moment it looks like someone shaking out a blanket.
+mana 2
+narrate You feel lighter. Mana restored.
+end
+[gloam_night]
+when=map farm|season fall|day>= 20|hour 21-26|noflag lantern_lit|flag vesper_met
+night
+shake 0.4
+place vesper 41 22 down
+say vesper [sad]Do you feel it? The Gloam is standing at the end of the lane. It never comes in. It only looks at the windows.
+choice vesper |Leave a lamp out for it.=a|Close the shutters.=b
+label a
+heart vesper 60
+narrate In the morning the lamp is empty, and someone has straightened the gate.
+give gloam_wisp 2
+goto c
+label b
+heart vesper 20
+narrate It waits a while. Then it goes away, slowly, the way a person would.
+label c
+end
+[isolde_visit]
+when=map farm|flag lantern_lit|year>= 2|hour 8-18
+scene farm 40 24
+place isolde 42 24 left
+say isolde [happy]I came to see the kitchen window. She used to throw turnips out of it. *At* me.
+say isolde You kept her chair. Thank you. I'm going to sit in it and complain about your fences.
+give moonstone 1
+narrate Isolde Vane will be staying at the Quills'. She has thirty years of gossip to catch up on.
+end
+[year3]
+when=map farmhouse|year>= 3
+night
+place vesper 6 5 left
+say vesper [happy]Two whole years, @! May I show you something? Odile left it in the attic for this very day.
+narrate A jar of seeds, labelled in a careful hand: 'For when you've decided to stay.'
+give lanternbloom_seeds 12
+heart vesper 100
+end
