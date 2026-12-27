@@ -533,11 +533,11 @@ impl View {
 
     fn person(c: &mut Dc, l: &Look, lh: u32, x: f32, y: f32, z: f32, dir: Dir, pose: Pose, swim: bool, tint: Option<u32>) {
         let (xi, yi) = (x.round() as i32, y.round() as i32);
-        if !c.seen(xi - 16, yi - 46, 32, 50) { return }
+        if !c.seen(xi - 16, yi - 52, 32, 56) { return }
         let pk = match pose { Pose::Walk(f) => f as u32, Pose::Swing(f) => 10 + f as u32, Pose::Hold => 20, Pose::Sit => 21, Pose::Blink => 22 };
         let sp = c.get("char", &[lh, dir as u32, pk], || art::chars::sprite(l, dir, pose));
-        let mut q = quad(sp, xi - 16, yi - 39 - z as i32);
-        if swim { q.sh = 27; q.h = 27; q.y += 11 } else { c.shadow(xi, yi - 1, 16) }
+        let mut q = quad(sp, xi - 16, yi - 45 - z as i32);
+        if swim { q.sh = 33; q.h = 33; q.y += 11 } else { c.shadow(xi, yi - 1, 16) }
         c.push(yi, q);
         if let Some(k) = tint { c.push(yi, q.flat(k)) }
         if swim { let s = c.get("wake", &[], || { let mut im = Img::new(22, 5); im.ell(10.5, 2.0, 11.0, 2.4, 0x90e8fcff); im }); c.push(yi + 1, quad(s, xi - 11, yi - 3)) }

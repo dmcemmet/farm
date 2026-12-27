@@ -250,7 +250,7 @@ fn skills(cx: &mut Cx, w: &mut World, b: R) -> Out {
 fn face(cx: &mut Cx, i: usize, x: i32, y: i32) {
     // the head from the walking sprite
     let l = &DATA.npcs[i].look;
-    let s = cx.sprite("head", &[i as u32], || art::chars::sprite(l, Dir::Down, art::chars::Pose::Walk(0)).crop(5, 0, 22, 22));
+    let s = cx.sprite("head", &[i as u32], || art::chars::face(l));
     cx.put(s, x, y);
 }
 fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {

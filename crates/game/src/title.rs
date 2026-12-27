@@ -147,7 +147,7 @@ fn create(cx: &mut Cx, tm: &mut TitleMem, next: &mut Page, act: &mut Option<(u8,
     let d = [Dir::Down, Dir::Right, Dir::Up, Dir::Left][((cx.t * 0.7) as usize) % 4];
     let f = (cx.t * 6.0) as u8 % 4;
     let s = cx.sprite("cc", &[k as u32, d as u32, f as u32], || art::chars::sprite(&l, d, art::chars::Pose::Walk(f)));
-    cx.put(s, b.x + 37, b.y + 100);
+    cx.put(s, b.x + 37, b.y + 94);
     // names
     let x = b.x + 114;
     for (i, lab) in ["Name", "Farm"].iter().enumerate() {
