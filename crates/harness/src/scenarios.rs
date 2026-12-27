@@ -213,6 +213,11 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
     ("prompts match what you hold", || {
         let p: Vec<_> = [Device::Keys, Device::Touchpad, Device::Xbox, Device::PlayStation, Device::Deck].iter().map(|d| d.prompt(Act::Interact)).collect();
         want!(p == ["E", "2-tap", "A", "X", "A"], "{p:?}");
+        let v: Vec<_> = [Device::Keys, Device::Touchpad, Device::Xbox, Device::PlayStation, Device::Deck].iter().map(|d| d.icon(Act::Interact)).collect();
+        want!(v == ["E", "tap2", "xa", "cross", "da"], "{v:?}");
+        // settings lead to the controls page, and back leads to settings again
+        let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 6, Dir::Down); r.settle(); r.open(Menu::Controls); r.tap(Act::Back); r.run(3);
+        want!(r.g.menu == Some(Menu::Bag(Tab::System)), "Back from the controls went to {:?}", r.g.menu);
         Ok(())
     }),
     ("nothing moves, nothing is redrawn", || {

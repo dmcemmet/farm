@@ -142,17 +142,17 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
         if idle < 2.5 { cx.text_out(hx + 5 + w.p.sel as i32 * 21 - (font::text_w(&n) / 2 - 8).min(w.p.sel as i32 * 21), hy - 13, &n, CREAM) }
     }
     // spell
-    if let Some(sp) = w.p.spells.get(spell) { let i = sim::player::spell_info(sp); let k = cx.inp.device.prompt(Act::Spell); cx.text_out(6, vh - 14, &format!("{k} {}", i.0), 0xffd8c8ff) }
+    if let Some(sp) = w.p.spells.get(spell) { let i = sim::player::spell_info(sp); let k = cx.inp.device.icon(Act::Spell); let e = cx.button_icon(6, vh - 17, k); cx.text_out(e + 4, vh - 15, i.0, 0xffd8c8ff) }
     for (i, b) in w.p.buffs.iter().enumerate() { cx.text_out(6, vh - 28 - i as i32 * 11, &format!("+{} {} {}m", b.amount, b.kind, b.left as i32), 0xffb8f0a0) }
     // what a press would do
     if let Some(h) = hint {
-        let k = cx.inp.device.prompt(Act::Interact);
-        let wd = font::text_w(k) + font::text_w(h) + 18;
+        let k = cx.inp.device.icon(Act::Interact);
+        let kw = cx.sprite("btn", &[key(k, &[]) as u32], || art::keys::icon(k)).w as i32;
+        let wd = kw + font::text_w(h) + 13;
         let (x, y) = ((hx + hw / 2) - wd / 2, hy - 28);
-        cx.dark(r(x, y, wd, 15));
-        cx.fill(r(x + 3, y + 2, font::text_w(k) + 5, 11), 0xfff0dcb0);
-        cx.text(x + 6, y + 3, k, DUSK);
-        cx.text(x + font::text_w(k) + 13, y + 3, h, CREAM);
+        cx.dark(r(x, y - 1, wd, 17));
+        cx.button_icon(x + 4, y + 1, k);
+        cx.text(x + kw + 8, y + 3, h, CREAM);
     }
     // place name and mine floor
     if let Some(m) = &w.mine { if w.p.map == MapId::Mine {
@@ -235,8 +235,8 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
         let (look, name, ix) = if id == "player" { (w.p.avatar.look(), w.p.name.clone(), 900) } else { let i = npc_ix(id).unwrap_or(0); (DATA.npcs[i].look.clone(), DATA.npcs[i].first.clone(), i as u32) };
         let p = r(a.x + 5, a.y - 30, 102, 102);
         let back = key(&format!("{:?}", look.topcol), &[]) as u32 % 4;
-                // each speaker sits before a round of coloured glass, leaded like the Lantern itself
-        let bg = glass(cx, back);
+                // each speaker sits before one plain colour
+        let bg = backdrop(cx, back);
         cx.put(bg, p.x + 3, p.y + 3);
         cx.face(&look, &t.mood, p.x + 3, p.y + 3, true);
         let fr = cx.sprite("pframe", &[], || {
@@ -291,26 +291,13 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
 /// Trim a 96x96 picture to the shape of the portrait window.
 pub fn arch(m: &mut Img) { let k = m.w as f32 / 96.0; for y in 0..(26.0 * k) as i32 { for x in 0..m.w { let (fx, fy) = ((x as f32 + 0.5) / k - 48.0, (y as f32 + 0.5) / k + 2.5); if fy < 29.0 && (fx / 48.5).powi(2) + ((29.0 - fy) / 25.5).powi(2) > 1.0 { m.set(x, y, 0) } } } }
 
-pub fn glass(cx: &mut Cx, back: u32) -> Sp {
-    cx.sprite("pbg", &[back], || {
-            let (c, d) = [(0xb4c4aeu32, 0x6f8478), (0xdcc8a0, 0x9a8468), (0xb8c0c8, 0x747e88), (0xd8bcaa, 0x957468)][back as usize];
-            let mut m = Img::new(96, 96);
-            for y in 0..96 { for x in 0..96 {
-                let (dx, dy) = (x as f32 - 48.0, y as f32 - 44.0);
-                let q = (dx * dx + dy * dy).sqrt(); let an = dy.atan2(dx);
-                let spoke = ((an / std::f32::consts::TAU * 16.0 + 16.0).fract() - 0.5).abs() > 0.5 - 0.35 / (q * 0.045).max(0.3) * 0.12 * 4.0;
-                let ring = (q - 31.0).abs() < 0.8 || (q - 45.0).abs() < 0.8;
-                let k = (q / 66.0 + bayer(x, y) * 0.1).clamp(0.0, 1.0);
-                let facet = hf((an / std::f32::consts::TAU * 16.0 + 16.0) as i32, (q > 31.0) as i32 + (q > 45.0) as i32, 5 + back) * 0.22;
-                let g = mix(rgb(c), rgb(d), ((k + facet) * 5.0).floor() / 5.0);
-                m.set(x, y, if ring || spoke && q > 31.0 { mix(rgb(d), rgb(0x3a342f), 0.3) } else { g });
-            } }
-            arch(&mut m); m
-        })
+/// The plain colour behind a portrait.
+pub fn backdrop(cx: &mut Cx, back: u32) -> Sp {
+    cx.sprite("pbg", &[back], || { let mut m = Img::new(96, 96); m.px.fill(rgb([0x94a69a, 0xb8a684, 0x98a2aa, 0xb29a88][back as usize])); arch(&mut m); m })
 }
-/// Portrait on its glass, for menus.
+/// Portrait on its backdrop, for menus.
 pub fn bust(cx: &mut Cx, look: &sim::data::Look, mood: &str, x: i32, y: i32) {
-    let bg = glass(cx, key(&format!("{:?}", look.topcol), &[]) as u32 % 4);
+    let bg = backdrop(cx, key(&format!("{:?}", look.topcol), &[]) as u32 % 4);
     cx.put(bg, x, y);
     cx.face(look, mood, x, y, true);
 }

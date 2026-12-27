@@ -1,6 +1,6 @@
 # Controls
 
-The game never asks which key was pressed. Every device is turned into the same short list of intentions (`Act` in `crates/game/src/input.rs`), and on-screen prompts follow whatever was touched last. Prompts can be fixed in Settings.
+The game never asks which key was pressed. Every device is turned into the same short list of intentions (`Act` in `crates/game/src/input.rs`), and on-screen prompts follow whatever was touched last. Prompts can be fixed in Settings, which also has a page showing all of this. The buttons are drawn in `crates/art/src/keys.rs`.
 
 ## Keyboard
 

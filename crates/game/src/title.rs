@@ -7,13 +7,13 @@ use art::canvas::*;
 use art::font;
 
 #[derive(Clone, Debug, PartialEq)]
-pub enum Page { Main, Load, Create, Options, Erase(usize), Credits }
+pub enum Page { Main, Load, Create, Options, Erase(usize), Credits, Controls }
 
 #[derive(Default)]
 pub struct TitleMem {
     pub saves: Vec<Option<(String, String)>>,
     pub avatar: Avatar, pub name: String, pub farm: String, pub field: usize, pub dir: usize,
-    pub pinch: f32, pub scroll: f32, pub carry: (bool, bool, bool), pub stuck: f32, pub ui_from: usize, pub seed: u64, pub dirty: bool,
+    pub pinch: f32, pub scroll: f32, pub carry: (bool, bool, bool), pub stuck: f32, pub ui_from: usize, pub seed: u64, pub dirty: bool, pub controls: usize,
 }
 impl TitleMem {
     pub fn refresh(&mut self, s: &dyn Store) {
@@ -80,6 +80,15 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 y += 23;
                 if cx.button("quit", r(x, y, 58, 19), "Quit") { g.quit = true }
                 if cx.button("about", r(x + 62, y, 58, 19), "About") { next = Page::Credits }
+                // a quiet word in the corner when there is something newer
+                let b = r(6, vh - 36, 132, 18);
+                match &g.update_state {
+                    Update::None => {}
+                    Update::Offered(v) => if cx.button("upd", b, &format!("Get version {v}")) { g.update_wanted = true },
+                    Update::Loading(n) => { cx.text_out(8, vh - 28, &format!("Fetching the new version: {n}%"), CREAM); }
+                    Update::Ready(_) => if cx.button("upd", b, "Restart to update") { g.restart = true; g.quit = true },
+                    Update::Failed(why) => { cx.text_out(8, vh - 48, why, CREAM); if cx.button("upd", b, "Try again") { g.update_wanted = true } }
+                }
                 cx.text_out(6, vh - 14, concat!("v", env!("CARGO_PKG_VERSION")), CREAM);
             }
             Page::Load | Page::Erase(_) => {
@@ -103,9 +112,10 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
             Page::Options => {
                 let a = r(vw / 2 - 190, vh / 2 - 102, 380, 206);
                 cx.window(a, "Settings");
-                match menus::system(cx, a.inset(10), &mut g.settings) { Out::Save => save_set = true, Out::Quit => g.quit = true, Out::Title => next = Page::Main, _ => {} }
+                match menus::system(cx, a.inset(10), &mut g.settings, false) { Out::Go(_) => next = Page::Controls, Out::Save => save_set = true, Out::Quit => g.quit = true, Out::Title => next = Page::Main, _ => {} }
                 if inp.hit(Act::Back) { next = Page::Main }
             }
+            Page::Controls => { let a = r(vw / 2 - 202, vh / 2 - 109, 404, 218); if menus::controls(cx, a, &mut tm.controls) { next = Page::Options } }
             Page::Credits => {
                 let a = r(vw / 2 - 170, vh / 2 - 100, 340, 200);
                 cx.window(a, "About");

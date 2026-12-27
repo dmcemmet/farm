@@ -280,11 +280,11 @@ fn load() -> Data {
         let st: Vec<u8> = f[3].split(',').map(num).collect();
         let days: u32 = st.iter().map(|d| *d as u32).sum();
         let names: Vec<&str> = (0..4).filter(|i| seasons(f[2])[*i]).map(|i| SEASONS[i]).collect();
-        let re = if f[4] != "0" { format!(" Regrows every {} days.", f[4]) } else { String::new() };
+        let re = if f[4] != "0" { format!(", then every {} days", f[4]) } else { String::new() };
         items.push(ItemDef {
             id: format!("{}_seeds", f[0]), name: format!("{} Seeds", f[1]), cat: Cat::Seed, price: (sp / 2).max(1),
             energy: 0, shape: "seeds".into(), a, b,
-            desc: format!("Plant in {}. Ready in {days} days.{re}", names.join(" or ")),
+            desc: format!("Plant in {}. Ready in {days} days{re}.", names.join(" or ")),
         });
         crop_rows.push(f);
     }

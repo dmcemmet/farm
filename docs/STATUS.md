@@ -29,6 +29,10 @@ These need hardware the project hasn't been near:
 1. A playtest on each system, starting with the Deck.
 2. Balance.
 3. More scenes for the villagers who can't be courted.
-4. Packages: an app bundle and signing for macOS, an installer or zip for Windows, Flatpak for Linux.
+4. Signing for macOS and Windows, and a Flatpak. Until then both systems warn before the first start.
 5. Key rebinding. Today, remap through Steam Input or the operating system.
 6. Other languages. All text is in data files except the interface's own.
+
+## Installing and updating
+
+The installer and the updater are tested on Linux against make-believe releases: good files, damaged ones, ones that won't start, rolling back and removing. One full update has been clicked through in a real window. The release workflow, the Windows and macOS packages, and "Add to Steam" on a real Deck **have not been run yet**.

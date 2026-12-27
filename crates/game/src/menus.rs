@@ -15,7 +15,7 @@ pub enum Tab { Items, Craft, Skills, People, Journal, Finds, Map, System }
 pub const TABS: [(Tab, &str); 8] = [(Tab::Items, "Bag"), (Tab::Craft, "Crafting"), (Tab::Skills, "Skills"), (Tab::People, "Neighbours"), (Tab::Journal, "Journal"), (Tab::Finds, "Collection"), (Tab::Map, "Map"), (Tab::System, "Settings")];
 
 #[derive(Clone, Debug, PartialEq)]
-pub enum Menu { Bag(Tab), Of(Ui), Note(String), Pick(Pick) }
+pub enum Menu { Bag(Tab), Of(Ui), Note(String), Pick(Pick), Controls }
 #[derive(Clone, Debug, PartialEq)]
 pub enum Pick { Dance, Potluck, Gifts }
 
@@ -32,6 +32,7 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
     let o = match m {
         Menu::Bag(t) => bag(cx, w, *t, mem, st),
         Menu::Note(s) => note(cx, s),
+        Menu::Controls => { let a = mid(cx, 404, 218); if controls(cx, a, &mut mem.sub) { return Out::Go(Menu::Bag(Tab::System)) } Out::Stay }
         Menu::Pick(p) => pick(cx, w, p),
         Menu::Of(u) => match u {
             Ui::Shop(s) => shop(cx, w, s, mem),
@@ -84,7 +85,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings) -
         if hot { cx.tip = Some((TABS[i].1.into(), String::new())); if cx.inp.left_pressed { go = Some(i) } }
     }
     cx.panel(a);
-    if cx.inp.device.pad() { let k = (cx.inp.device.prompt(Act::TabPrev), cx.inp.device.prompt(Act::TabNext)); cx.text_out(a.x - 2, a.y - 10, k.0, CREAM); cx.text_out(a.x + 226, a.y - 10, k.1, CREAM); }
+    if cx.inp.device.pad() { let k = (cx.inp.device.icon(Act::TabPrev), cx.inp.device.icon(Act::TabNext)); cx.button_icon(a.x - 8, a.y - 14, k.0); cx.button_icon(a.x + 226, a.y - 14, k.1); }
     cx.text_out(a.x2() - 8 - font::text_w(TABS[ti].1), a.y - 11, TABS[ti].1, CREAM);
     let b = a.inset(10);
     let out = match tab {
@@ -95,7 +96,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings) -
         Tab::Journal => journal(cx, w, b),
         Tab::Finds => finds(cx, w, b, mem),
         Tab::Map => map(cx, w, b, mem),
-        Tab::System => system(cx, b, st),
+        Tab::System => system(cx, b, st, true),
     };
     if let Some(i) = go { cx.sfx.push("ui_move"); cx.focus.cur = None; mem.sel = 0; mem.sub = 0; return Out::Go(Menu::Bag(TABS[i].0)) }
     if close_x(cx, a) { return Out::Close }
@@ -421,7 +422,8 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
 }
 
 // ---------------------------------------------------------------- settings
-pub fn system(cx: &mut Cx, b: R, st: &mut Settings) -> Out {
+/// `playing`: opened from a farm, rather than from the title screen.
+pub fn system(cx: &mut Cx, b: R, st: &mut Settings, playing: bool) -> Out {
     let mut y = b.y + 2;
     let x = b.x + 4;
     let vx = b.x + 112;
@@ -438,34 +440,87 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings) -> Out {
         dir
     };
     let pct = |v: u8| format!("{}%", v as u32 * 10);
-    let d = opt(cx, "Music", pct(st.music), y); st.music = (st.music as i32 + d).rem_euclid(11) as u8; y += 17;
-    let d = opt(cx, "Sound", pct(st.sound), y); st.sound = (st.sound as i32 + d).rem_euclid(11) as u8; y += 17;
-    let d = opt(cx, "Zoom", if st.zoom == 0 { "Automatic".into() } else { format!("{:+}", st.zoom) }, y); st.zoom = (st.zoom as i32 + d + 2).rem_euclid(5) as i8 - 2; y += 17;
-    let d = opt(cx, "Power use", ["Automatic", "Full speed", "Balanced", "Saver"][st.power as usize].into(), y); st.power = (st.power as i32 + d).rem_euclid(4) as u8; y += 17;
-    let d = opt(cx, "Fullscreen", onoff(st.fullscreen), y); if d != 0 { st.fullscreen ^= true } y += 17;
-    let d = opt(cx, "Click to walk", onoff(st.click_walk), y); if d != 0 { st.click_walk ^= true } y += 17;
-    let d = opt(cx, "Screen shake", onoff(st.shake), y); if d != 0 { st.shake ^= true } y += 17;
-    let d = opt(cx, "Rumble", onoff(st.rumble), y); if d != 0 { st.rumble ^= true } y += 17;
-    let d = opt(cx, "Text speed", ["Gentle", "Brisk", "Instant"][st.text as usize].into(), y); st.text = (st.text as i32 + d).rem_euclid(3) as u8; y += 17;
-    let d = opt(cx, "Button prompts", ["Automatic", "Keyboard", "Xbox", "PlayStation", "Steam Deck"][st.prompts as usize].into(), y); st.prompts = (st.prompts as i32 + d).rem_euclid(5) as u8;
+    let d = opt(cx, "Music", pct(st.music), y); st.music = (st.music as i32 + d).rem_euclid(11) as u8; y += 16;
+    let d = opt(cx, "Sound", pct(st.sound), y); st.sound = (st.sound as i32 + d).rem_euclid(11) as u8; y += 16;
+    let d = opt(cx, "Zoom", if st.zoom == 0 { "Automatic".into() } else { format!("{:+}", st.zoom) }, y); st.zoom = (st.zoom as i32 + d + 2).rem_euclid(5) as i8 - 2; y += 16;
+    let d = opt(cx, "Power use", ["Automatic", "Full speed", "Balanced", "Saver"][st.power as usize].into(), y); st.power = (st.power as i32 + d).rem_euclid(4) as u8; y += 16;
+    let d = opt(cx, "Fullscreen", onoff(st.fullscreen), y); if d != 0 { st.fullscreen ^= true } y += 16;
+    let d = opt(cx, "Click to walk", onoff(st.click_walk), y); if d != 0 { st.click_walk ^= true } y += 16;
+    let d = opt(cx, "Screen shake", onoff(st.shake), y); if d != 0 { st.shake ^= true } y += 16;
+    let d = opt(cx, "Rumble", onoff(st.rumble), y); if d != 0 { st.rumble ^= true } y += 16;
+    let d = opt(cx, "Text speed", ["Gentle", "Brisk", "Instant"][st.text as usize].into(), y); st.text = (st.text as i32 + d).rem_euclid(3) as u8; y += 16;
+    let d = opt(cx, "Button prompts", ["Automatic", "Keyboard", "Xbox", "PlayStation", "Steam Deck"][st.prompts as usize].into(), y); st.prompts = (st.prompts as i32 + d).rem_euclid(5) as u8; y += 16;
+    let d = opt(cx, "Look for updates", onoff(st.updates), y); if d != 0 { st.updates ^= true }
     let bx = b.x2() - 118;
     cx.para(bx, b.y + 4, 116, "The game saves by itself each time you sleep.", SOFT);
     let mut out = Out::Stay;
-    if cx.button("Title screen", r(bx, b.y + 46, 112, 18), "Title screen") { out = Out::Title }
-    if cx.button("Quit", r(bx, b.y + 68, 112, 18), "Quit to desktop") { out = Out::Quit }
-    let d = cx.inp.device;
-    let help: &[(Act, &str)] = &[(Act::Use, "Tool / place"), (Act::Interact, "Talk / open"), (Act::Jump, "Jump"), (Act::Spell, "Cast spell"), (Act::Menu, "Bag"), (Act::Map, "Map")];
-    for (i, h) in help.iter().enumerate() { cx.prompt(bx, b.y + 102 + i as i32 * 14, h.0, h.1); }
-    let _ = d;
+    if cx.button("Controls", r(bx, b.y + 40, 112, 18), "Controls") { out = Out::Go(Menu::Controls) }
+    if cx.button("Title screen", r(bx, b.y + 62, 112, 18), if playing { "Title screen" } else { "Back" }) { out = Out::Title }
+    if cx.button("Quit", r(bx, b.y + 84, 112, 18), "Quit to desktop") { out = Out::Quit }
     if change && matches!(out, Out::Stay) { out = Out::Save }
     out
+}
+/// What every button does, a page for each kind of device. `sel`: 0 follows what is in the player's hands. True when done.
+pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
+    cx.window(a, "Controls");
+    let b = a.inset(10);
+    let done = cx.button("ctlback", r(b.x + b.w / 2 - 40, b.y2() - 16, 80, 17), "Back") || cx.inp.hit(Act::Back);
+    let now = cx.inp.device;
+    let mine = match now { Device::Keys => 0, Device::Touchpad => 1, _ => 2 };
+    let mut at = if *sel == 0 { mine } else { *sel - 1 };
+    let turn = cx.inp.hit(Act::TabNext) as usize + cx.inp.hit(Act::TabPrev) as usize * 2;
+    if turn > 0 { at = (at + turn) % 3; *sel = at + 1 }
+    // the highlight starts on the page that is showing, and follows it
+    if turn > 0 || cx.focus.cur.is_none() { cx.focus.cur = Some(key(&format!("ctl{at}"), &[])) }
+    let w = (b.w - 16) / 3;
+    for (i, t) in ["Keyboard and mouse", "Trackpad", "Controller"].iter().enumerate() {
+        if cx.button_on(&format!("ctl{i}"), r(b.x + 2 + i as i32 * (w + 6), b.y + 5, w, 16), t, i == at, true) { *sel = i + 1 }
+    }
+    type Row<'a> = (Vec<&'a str>, &'a str);
+    let pad = if now.pad() { now } else { Device::Xbox };
+    let i = |x: Act| pad.icon(x);
+    let rt = if pad == Device::Xbox { "RT" } else { "R2" };
+    let (left, right): (Vec<Row>, Vec<Row>) = match at {
+        0 => (vec![
+            (vec!["W", "A", "S", "D"], "Walk"), (vec!["Shift"], "Walk slowly"), (vec!["lmb", "C"], "Use, place, plant"), (vec!["rmb", "E"], "Talk, open, pick up"),
+            (vec!["Space"], "Jump, dive"), (vec!["wheel", "1", "-", "0"], "Choose from the hotbar"), (vec!["R"], "Cast a spell"), (vec!["Shift", "R"], "Change spell"), (vec!["Esc"], "Pause"),
+        ], vec![
+            (vec!["Tab"], "Bag"), (vec!["M"], "Map"), (vec!["J"], "Journal"), (vec!["Q", "R"], "Turn the tabs"), (vec!["lmb", "E"], "Choose"), (vec!["rmb", "X"], "Half, or five at once"),
+            (vec!["Z"], "Sort the bag"), (vec!["+", "-"], "Zoom"), (vec!["F11"], "Fullscreen"),
+        ]),
+        1 => (vec![
+            (vec!["tap"], "Walk there, or use"), (vec!["tap2"], "Talk, open, pick up"), (vec!["slide"], "Choose from the hotbar"), (vec!["pinch"], "Zoom"), (vec!["tap22"], "Map"),
+        ], vec![
+            (vec!["tap"], "Choose"), (vec!["tap2"], "Half, or five at once"), (vec!["slide"], "Scroll a list"), (vec!["Space"], "Jump, dive"), (vec!["Tab"], "Bag"), (vec!["Esc"], "Pause, back"),
+        ]),
+        _ => (vec![
+            (vec!["ls", "dpad"], "Walk"), (vec![i(Act::Walk)], "Walk slowly, on or off"), (vec![i(Act::Use), rt], "Use, place, plant"), (vec![i(Act::Interact)], "Talk, open, pick up"),
+            (vec![i(Act::Jump)], "Jump, dive"), (vec![i(Act::HotPrev), i(Act::HotNext), "rs"], "Choose from the hotbar"), (vec![i(Act::Spell)], "Cast a spell"), (vec!["menu"], "Pause"),
+        ], vec![
+            (vec![i(Act::Menu)], "Bag"), (vec![i(Act::Map)], "Map"), (vec![i(Act::Journal)], "Journal"), (vec![i(Act::TabPrev), i(Act::TabNext)], "Turn the tabs"),
+            (vec![i(Act::Interact)], "Choose"), (vec![i(Act::Alt)], "Half, or five at once"), (vec![i(Act::Back)], "Back"),
+        ]),
+    };
+    let half = b.w / 2;
+    for (k, (rows, head)) in [(left, "Out and about"), (right, "In menus, and anywhere")].into_iter().enumerate() {
+        let x = b.x + 4 + k as i32 * half;
+        cx.text(x, b.y + 28, head, BLUE);
+        for (n, (keys, what)) in rows.iter().enumerate() {
+            let y = b.y + 40 + n as i32 * 15;
+            let mut e = x;
+            for t in keys { e = if *t == "-" && keys.len() == 4 { cx.fill(r(e, y + 6, 3, 1), SOFT); e + 5 } else { cx.button_icon(e, y, t) + 2 } }
+            cx.text(x + 66, y + 2, what, INK);
+        }
+    }
+    if at == 1 { cx.para(b.x + 4, b.y + 134, b.w - 8, "Everything can be done with one-finger taps alone. The keyboard works alongside. Click to walk is under Settings.", SOFT); }
+    done
 }
 fn onoff(b: bool) -> String { if b { "On" } else { "Off" }.into() }
 
 // ---------------------------------------------------------------- shops
 fn shop(cx: &mut Cx, w: &mut World, id: &str, mem: &mut Mem) -> Out {
     let a = mid(cx, 372, 200);
-    let title = match id { "store" => "Mina's General Store", "inn" => "The Inn", "clinic" => "Clinic", "smith" => "Emeric's Smithy", "ranch" => "Hollis's Ranch", _ => "Zephyrine's Cart" };
+    let title = match id { "store" => "Mina's General Store", "inn" => "The Inn", "clinic" => "Clinic", "smith" => "Emeric's Smithy", "ranch" => "Hollis's Ranch", "tearoom" => "The Dog-Eared Page", "harbour" => "Crane's Chandlery", _ => "Zephyrine's Cart" };
     cx.window(a, title);
     let b = a.inset(10);
     let v = w.shop_stock(id);

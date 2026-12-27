@@ -18,9 +18,11 @@ pub struct Settings {
     pub rumble: bool,
     pub text: u8,
     pub prompts: u8,
+    /// Look for a newer version once a day.
+    pub updates: bool,
 }
 impl Default for Settings {
-    fn default() -> Self { Settings { music: 6, sound: 8, zoom: 0, power: 0, fullscreen: false, click_walk: cfg!(target_os = "macos"), shake: true, rumble: true, text: 1, prompts: 0 } }
+    fn default() -> Self { Settings { music: 6, sound: 8, zoom: 0, power: 0, fullscreen: false, click_walk: cfg!(target_os = "macos"), shake: true, rumble: true, updates: true, text: 1, prompts: 0 } }
 }
 
 /// Named text blobs: saves and settings.

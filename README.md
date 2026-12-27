@@ -16,6 +16,20 @@ Written in Rust for **Windows, macOS, Linux and Steam Deck**. All artwork, music
 
 ## Play it
 
+**Steam Deck and Linux.** On a Deck, switch to Desktop Mode, open Konsole and run:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/dmcemmet/farm/main/install.sh | bash
+```
+
+It installs into your home folder without a password, adds a menu entry, and offers to add the game to Steam. Run it again to update. Add `-s -- --rollback` after `bash` to go back a version, or `-s -- --uninstall` to remove the game and keep your farms.
+
+**Windows and macOS.** Take the zip from the [latest release](https://github.com/dmcemmet/farm/releases/latest). The programs aren't signed, so both systems ask before the first start.
+
+Released versions look for a newer one once a day and offer it in the corner of the title screen. Nothing is downloaded until you press the button, and *Look for updates* in Settings turns it off.
+
+### From source
+
 You need [Rust](https://rustup.rs) (stable). On Debian, Ubuntu and relatives, also:
 
 ```sh
@@ -36,7 +50,7 @@ cargo run --release -p wickmere
 
 The game saves when you sleep and keeps the save before that as a spare. `WICKMERE_DIR` puts saves elsewhere. `--cpu` draws without a graphics card.
 
-On a Steam Deck, add the Linux build as a non-Steam game and follow the [controller setup](docs/CONTROLS.md#steam-deck).
+On a Steam Deck, follow the [controller setup](docs/CONTROLS.md#steam-deck).
 
 ## The story
 
@@ -152,7 +166,11 @@ The [Almanac](docs/ALMANAC.md) lists every villager, crop, fish, recipe and more
 | Zoom | + and − | pinch | |
 | Pause | Esc | | Menu |
 
-A plain left click also talks, opens and harvests when that is obviously what is under the pointer, so the game can be played with one button. Prompts on screen change to match whatever you last touched. [Everything else, including the Steam Deck's two trackpads](docs/CONTROLS.md).
+A plain left click also talks, opens and harvests when that is obviously what is under the pointer, so the game can be played with one button. Buttons on screen are drawn to match whatever you last touched, and Settings has a page of them. [Everything else, including the Steam Deck's two trackpads](docs/CONTROLS.md).
+
+| Keyboard and mouse | Controller |
+|---|---|
+| ![The controls page for a keyboard](docs/img/controls_keys.png) | ![The controls page for a controller](docs/img/controls_xbox.png) |
 
 ![Steam Deck at 1280 by 800](docs/img/deck_play.png)
 
@@ -180,7 +198,7 @@ cargo run --release -p harness -- all           # that, plus goldens, GPU parity
 cargo run --release -p harness -- shots farm    # look at any scene without playing to it
 ```
 
-The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 93 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
+The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 99 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
 
 | Crate | |
 |---|---|
@@ -191,4 +209,4 @@ The harness plays the real game with synthetic keys, clicks, gestures and sticks
 | `crates/app` | The window, controllers and speakers. |
 | `crates/harness` | Plays, looks, compares, measures. |
 
-Further reading: [Architecture](docs/ARCHITECTURE.md) · [Design and story](docs/DESIGN.md) · [Controls](docs/CONTROLS.md) · [Harness](docs/HARNESS.md) · [Almanac](docs/ALMANAC.md) · [Status](docs/STATUS.md)
+Further reading: [Architecture](docs/ARCHITECTURE.md) · [Design and story](docs/DESIGN.md) · [Controls](docs/CONTROLS.md) · [Harness](docs/HARNESS.md) · [Almanac](docs/ALMANAC.md) · [Releasing](docs/RELEASING.md) · [Status](docs/STATUS.md)
