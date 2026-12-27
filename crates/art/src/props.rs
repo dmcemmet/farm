@@ -648,7 +648,16 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
         // ---- village clutter ----
         "planter" => { im = Img::new(20, 28); cyl(&mut im, 3, 16, 14, 11, 0xa06a40); for y in [20, 25] { hoop(&mut im, 3, y, 14, 1, 0x5a5468); im.set(6, y - 1, rgb(0xa8a4b8)) } im.ell(10.0, 16.0, 7.0, 2.2, ramp(0xa06a40)[3]); im.ell(10.0, 16.2, 5.8, 1.4, rgb(0x5a3a28)); blossom(&mut im, 2, 5, 16, 11, season, var) }
         "barrels" => { im = Img::new(26, 34); let b = machine("keg", 0, false); im.blit(&b, 7, -2); im.blit(&b, -2, 3); im.blit(&ground_obj("crate", 0, false, 0).crop(0, 6, 20, 18), 9, 16); return im }
-        "hedge" => { let ww = 16; im = Img::new(ww + 2, 24); let c = [0x4f9c48, 0x3f8840, 0x8a8a40, 0x5a7a70][season]; let g = ramp(c); for y in 4..23 { for x in 0..ww + 2 { let q = noise(x as f32 / 2.6 + var as f32, y as f32 / 2.2, 5); let edge = y == 4 && hash(x, var as i32, 3) % 3 == 0; if edge { continue } im.set(x, y, if y < 8 { if q > 0.45 { g[4] } else { g[3] } } else if y > 20 { g[0] } else if q > 0.6 { g[3] } else if q > 0.35 { g[2] } else { g[1] }) } } if season < 2 { for i in 0..4 { let (x, y) = (2 + (hash(i, var as i32, 7) % 13) as i32, 6 + (hash(i, var as i32, 8) % 12) as i32); im.rect(x, y, 2, 2, rgb([0xffffff, 0xf8a0b8][season])); } } im.rect(0, 23, ww + 2, 1, ink(c)); if snowy { snow(&mut im, 4) } return im }
+        "hedge" => return hedge(var, season),
+        "bin" => { im = Img::new(16, 24); cyl(&mut im, 2, 8, 12, 14, 0x5c7a68); for x in [4, 7, 10] { im.rect(x, 10, 1, 11, rgb(0x3c5448)) } hoop(&mut im, 2, 12, 12, 1, 0x8aa898); im.ell(8.0, 8.0, 7.0, 2.6, rgb(0x7c9a88)); im.ell(8.0, 8.2, 5.2, 1.5, rgb(0x20282a)); if var % 2 == 0 { im.rect(6, 5, 4, 3, rgb(0xf0e8d4)); im.rect(8, 4, 3, 2, rgb(0xd0c4a8)) } else { im.rect(5, 6, 3, 2, rgb(0xc88848)); im.rect(9, 5, 2, 3, rgb(0xe8e0cc)) } }
+        "postbox" => { im = Img::new(18, 32); let r = ramp(0xb4503c); im.rect(5, 26, 8, 4, rgb(0x3a3438)); cyl(&mut im, 3, 10, 12, 17, 0xb4503c); im.ell(9.0, 10.0, 7.5, 4.0, r[1]); im.ell(9.0, 8.6, 6.4, 3.6, r[3]); im.ell(8.0, 7.6, 3.4, 1.6, r[4]); im.rect(5, 14, 8, 2, rgb(0x2a1c1c)); im.rect(5, 16, 8, 1, r[4]); im.rect(6, 19, 6, 4, rgb(0xf4e8cc)); im.rect(7, 20, 4, 1, rgb(0x8a7a68)); hoop(&mut im, 3, 25, 12, 1, 0xd8a850) }
+        "topiary" => { im = Img::new(20, 34); cyl(&mut im, 5, 24, 10, 8, 0xb87850); im.ell(10.0, 24.0, 5.0, 1.8, rgb(0x5a3a28)); im.rect(9, 17, 2, 7, rgb(0x6e5038)); let c = [0x58a04c, 0x458c42, 0x8a8a40, 0x5a7a70][season]; let g = ramp(c); for (cy, rr) in [(14.0f32, 7.4f32), (5.6, 4.6)] { for y in 0..24 { for x in 0..20 { let (dx, dy) = (x as f32 + 0.5 - 10.0, y as f32 + 0.5 - cy); let d = (dx * dx + dy * dy).sqrt() / rr; if d < 1.0 { let l = -dx * 0.5 - dy + (noise(x as f32 / 1.8, y as f32 / 1.8, 5 + var) - 0.5) * 7.0; im.set(x, y, g[if l > 4.0 { 4 } else if l > 0.5 { 3 } else if l > -4.0 { 2 } else { 1 }]) } } } } }
+        "railing" => { im = Img::new(18, 22); let r = ramp(0x4a5650); for x in [1, 5, 9, 13] { im.rect(x, 5, 2, 15, r[2]); im.rect(x, 5, 1, 15, r[4]); im.set(x, 3, r[4]); im.rect(x, 4, 2, 1, r[3]) } for y in [7, 17] { im.rect(0, y, 18, 1, r[4]); im.rect(0, y + 1, 18, 1, r[1]) } if snowy { snow(&mut im, 2) } return im }
+        "fingerpost" => { im = Img::new(38, 46); beam(&mut im, 18, 4, 3, 40, 0x8a6444); im.ell(19.5, 3.5, 2.6, 2.4, rgb(0xd8b050)); for (y, left, c) in [(8, false, 0xe8dcc0u32), (16, true, 0xdccfae), (24, false, 0xe8dcc0)] { let r = ramp(c); let (a, b) = if left { (4, 24) } else { (15, 33) }; im.rect(a, y, b - a, 6, r[2]); im.rect(a, y, b - a, 1, r[4]); im.rect(a, y + 5, b - a, 1, r[0]); for k in 0..3 { let x = if left { a - 1 - k } else { b + k }; im.rect(x, y + k, 1, 6 - k * 2, r[2]) } for x in (a + 3..b - 3).step_by(3) { im.rect(x, y + 2, 2, 1, rgb(0x5a4a40)); im.rect(x, y + 3, 1, 1, rgb(0x5a4a40)) } } }
+        "cafe" => { im = Img::new(40, 40); for x in [2, 28] { let r = ramp(0x5c7a68); im.rect(x, 20, 9, 2, r[3]); im.rect(x, 22, 9, 1, r[0]); for q in [x, x + 7] { im.rect(q, 22, 2, 11, r[1]) } let bx = if x < 10 { x } else { x + 7 }; im.rect(bx, 9, 2, 12, r[3]); im.rect(bx, 9, 1, 12, r[4]) } let t = ramp(0xe8dcc0); im.rect(19, 19, 2, 15, rgb(0x4a5650)); im.rect(14, 34, 12, 2, rgb(0x4a5650)); im.ell(20.0, 19.5, 9.0, 3.6, t[0]); im.ell(20.0, 18.0, 9.0, 3.6, t[3]); im.rect(15, 14, 4, 4, rgb(0xf8f4ec)); im.rect(15, 14, 4, 1, rgb(0x7a4a34)); im.set(19, 15, rgb(0xd8d0c4)); im.rect(23, 13, 2, 5, rgb(0x6a9a8a)); im.rect(22, 10, 2, 3, rgb([0xf0a0a8, 0xf0d060, 0xd87040, 0xf4f0ea][season])); im.rect(24, 9, 2, 3, rgb([0xf8d8e0, 0xf8f0d0, 0xe0a040, 0xc84840][season])) }
+        "pump" => { im = Img::new(26, 38); let r = ramp(0x55706a); im.ell(13.0, 33.0, 11.0, 4.4, rgb(0x8a847a)); im.ell(13.0, 32.0, 10.0, 3.8, rgb(0xb4aca0)); cyl(&mut im, 9, 10, 7, 22, 0x55706a); im.ell(12.5, 9.5, 4.6, 3.0, r[3]); im.rect(12, 4, 1, 4, r[4]); im.rect(15, 15, 6, 2, r[3]); im.rect(20, 15, 2, 5, r[2]); im.line(9, 12, 3, 9, r[4]); im.line(9, 13, 3, 10, r[1]); im.line(3, 9, 2, 20, r[3]); im.line(4, 10, 3, 20, r[1]); im.rect(18, 26, 7, 7, rgb(0xa8845c)); im.rect(18, 26, 7, 1, rgb(0xd8b888)); im.rect(18, 29, 7, 1, rgb(0x6a6470)); im.rect(24, 27, 1, 6, rgb(0x7a5a3c)) }
+        "bicycle" => { im = Img::new(38, 28); for cx in [8.0f32, 29.0] { for k in 0..60 { let a = k as f32 * 0.105; let (x, y) = (cx + a.cos() * 6.6, 19.0 + a.sin() * 6.6); im.set(x as i32, y as i32, rgb(0x3a3438)) } for k in 0..6 { let a = k as f32 * 1.047; im.line(cx as i32, 19, (cx + a.cos() * 5.0) as i32, (19.0 + a.sin() * 5.0) as i32, rgb(0x9a9ca0)) } im.rect(cx as i32 - 1, 18, 2, 2, rgb(0x5a5460)) } let c = rgb(0x4f8078); let d = rgb(0x7cb0a4); for (a, b, x, y) in [(8, 19, 14, 10), (14, 10, 25, 10), (25, 10, 17, 19), (17, 19, 14, 10), (8, 19, 17, 19), (29, 19, 25, 8)] { im.line(a, b, x, y, c); im.line(a, b - 1, x, y - 1, d) } im.rect(11, 7, 6, 2, rgb(0x6a4434)); im.rect(24, 6, 5, 1, rgb(0x3a3438)); im.rect(28, 7, 7, 6, rgb(0xc89a60)); im.rect(28, 7, 7, 1, rgb(0xe8c890)); im.rect(28, 10, 7, 1, rgb(0x9a7040)); blossom(&mut im, 27, 2, 8, 5, season, var) }
+        "plaza" => return plaza(season),
         "picket" => { im = Img::new(18, 20); for x in [1, 5, 9, 13] { im.rect(x, 4, 3, 15, rgb(0xf8f0e4)); im.rect(x + 2, 5, 1, 14, rgb(0xcabfb8)); im.set(x + 1, 3, rgb(0xf8f0e4)) } for y in [8, 14] { im.rect(0, y, 18, 2, rgb(0xe8dcd0)); im.rect(0, y + 1, 18, 1, rgb(0xb8aca8)) } }
         "cart" => {
             // a handcart at rest: one tall wheel this side, shafts forward on a prop
@@ -967,5 +976,66 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
     }
     im.outline();
     if snowy && !kind.starts_with("case") { snow(&mut im, 4) }
+    im
+}
+
+/// The paving of the village square: seventeen tiles each way, pale flags inside a darker kerb, with a ring round the fountain.
+fn plaza(season: usize) -> Img {
+    let n = 17 * 16; let mut im = Img::new(n, n);
+    let mid = n as f32 / 2.0;
+    let slab = |x: i32, y: i32, w: i32, h: i32, i: i32, j: i32, c: u32| { // (offset in slab, size, which slab, colour)
+        let v = (hf(i, j, 71) - 0.5) * 0.7;
+        let l = if y == 0 || x == 0 { 0.55 } else if y == h - 1 || x == w - 1 { -1.15 } else { 0.0 };
+        let speck = if hash(x + i * 31, y + j * 17, 72) % 41 == 0 { -0.45 } else { 0.0 };
+        tone(rgb(c), v + l + speck)
+    };
+    for y in 0..n { for x in 0..n {
+        let edge = x.min(y).min(n - 1 - x).min(n - 1 - y);
+        let (dx, dy) = (x as f32 + 0.5 - mid, y as f32 + 0.5 - mid - 8.0);
+        let d = (dx * dx + dy * dy * 1.25).sqrt();
+        let c = if edge < 8 {
+            // kerb: long stones laid along each side
+            let along = if y.min(n - 1 - y) < x.min(n - 1 - x) { x } else { y };
+            slab(along % 16, edge, 16, 8, along / 16, (x > y) as i32 + 2 * (x + y > n) as i32, 0x9a8e86)
+        } else if (50.0..60.0).contains(&d) {
+            let a = ((dy.atan2(dx) / std::f32::consts::TAU + 0.5) * 28.0 * 8.0) as i32;
+            slab(a % 8, (d - 50.0) as i32, 8, 10, a / 8, 9, 0xa4968a)
+        } else {
+            let row = (y - 8) / 16; let sx = x - 8 + (row % 2) * 8;
+            slab(sx % 16, (y - 8) % 16, 16, 16, sx / 16, row, 0xc2b49e)
+        };
+        im.set(x, y, c);
+    } }
+    if season == 3 {
+        // swept clear, with frost in the joints and a bank of snow along the kerb
+        for y in 0..n { for x in 0..n {
+            let e = x.min(y).min(n - 1 - x).min(n - 1 - y) as f32; let c = im.get(x, y);
+            let bank = 5.0 + noise(x as f32 / 11.0, y as f32 / 11.0, 73) * 9.0;
+            im.set(x, y, if e < bank - 1.0 { rgb(if hash(x, y, 75) % 23 == 0 { 0xd4dee8 } else { 0xe6ecf2 }) } else if e < bank { rgb(0xb8c4d2) } else { mix(c, rgb(0xc4ccda), 0.48) });
+        } }
+    } else if season == 2 {
+        for k in 0..70 { let (x, y) = ((hf(k, 1, 74) * n as f32) as i32, (hf(k, 2, 74) * n as f32) as i32); let c = [0xc07838u32, 0xb85c38, 0xd0a048][k as usize % 3]; im.rect(x, y, 2, 1, rgb(c)) }
+    }
+    im
+}
+
+/// A clipped hedge, one tile of it. `var`: 1 joined to the west, 2 east, 4 north, 8 south; the rest is variety.
+fn hedge(var: u32, season: usize) -> Img {
+    let (west, east, north, south, v) = (var & 1 != 0, var & 2 != 0, var & 4 != 0, var & 8 != 0, (var >> 4) as i32);
+    let mut im = Img::new(16, 26); let c = [0x4c9444, 0x3c8040, 0x86803c, 0x587468][season]; let g = ramp(c); let line = ink(c);
+    // the flat top, and the clipped face below it where nothing carries on to the south
+    let (top, lip) = (3, if south { 26 } else { 14 });
+    for y in top..26 { for x in 0..16 {
+        let leaf = hash(x / 2 + v * 8, (y + x % 2) / 2, 5) % 8;
+        im.set(x, y, if y < lip { if leaf == 0 { g[2] } else if leaf < 3 { g[4] } else { g[3] } }
+            else if y == lip { g[2] } else if y > 22 { g[0] } else if leaf == 0 { g[3] } else if leaf < 4 { g[2] } else { g[1] });
+    } }
+    if !north { for x in 0..16 { im.set(x, top, g[4]); im.set(x, top - 1, line) } } else { for x in 0..16 { for y in 0..top { im.set(x, y, g[3]) } } }
+    if !south { im.rect(0, 25, 16, 1, line) }
+    for y in 0..26 { if !im.on(0, y) { continue } if !west { im.set(0, y, line); im.set(1, y, if y < lip { g[4] } else { g[2] }) } if !east { im.set(15, y, line); im.set(14, y, if y < lip { g[2] } else { g[0] }) } }
+    // corners rounded off with the shears
+    if !north { if !west { for (x, y) in [(0, top - 1), (0, top), (1, top - 1)] { im.set(x, y, 0) } im.set(1, top, line) } if !east { for (x, y) in [(15, top - 1), (15, top), (14, top - 1)] { im.set(x, y, 0) } im.set(14, top, line) } }
+    if season < 2 && v % 3 == 0 { let (x, y) = (4 + v % 7, 6 + v % 5); im.rect(x, y, 2, 2, rgb([0xf8f4f0, 0xf0a8b8][season])); im.rect(x + 4, y + 3, 1, 1, rgb([0xf8f4f0, 0xf0a8b8][season])) }
+    if season == 3 { for y in top..lip { for x in 0..16 { if im.on(x, y) && im.get(x, y) != line && hash(x + v * 16, y, 9) % 9 != 0 { im.set(x, y, rgb(if y == lip - 1 && !south { 0xc4d0dc } else { 0xeef2f6 })) } } } }
     im
 }

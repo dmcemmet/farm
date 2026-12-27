@@ -40,7 +40,7 @@ pub const SITES: [Site; 10] = [
         plea: "A bookshop, once. Wren Halloway wrote from the city: mend the roof, and there'll be tea.", news: "The tea room is finished, and Wren Halloway has moved in." },
     Site { id: "school", map: MapId::Town, prop: "school", title: "The Schoolhouse", sign: (66, 18), shut: Some(MapId::School), fresh: false, needs: &[("wood", 90), ("stone", 60), ("copper_bar", 3)], gold: 1000, days: 3, rank: 2, renown: 40, folk: &["percival"],
         plea: "Shut for years, with half the slates gone. There's a teacher who'll come if there's a room to teach in.", news: "The school bell rang this morning. Percival Thorne has come to teach." },
-    Site { id: "netloft", map: MapId::Town, prop: "netloft", title: "The Net Loft", sign: (49, 60), shut: Some(MapId::NetLoft), fresh: false, needs: &[("wood", 120), ("fiber", 60), ("clay", 10)], gold: 1500, days: 3, rank: 3, renown: 50, folk: &["bettany", "cass", "finn"],
+    Site { id: "netloft", map: MapId::Town, prop: "netloft", title: "The Net Loft", sign: (49, 70), shut: Some(MapId::NetLoft), fresh: false, needs: &[("wood", 120), ("fiber", 60), ("clay", 10)], gold: 1500, days: 3, rank: 3, renown: 50, folk: &["bettany", "cass", "finn"],
         plea: "The Rudds left it when the fishing failed. They'd like to come home, if it had a floor.", news: "The Rudds are home: Bettany, Cass and Finn are in the Net Loft." },
     Site { id: "museum", map: MapId::Town, prop: "museum", title: "The Museum Roof", sign: (80, 18), shut: None, fresh: false, needs: &[("stone", 100), ("copper_bar", 5), ("quartz", 2)], gold: 1500, days: 2, rank: 3, renown: 50, folk: &[],
         plea: "It rains on the Bronze Age. Juniper has moved the pottery twice, and the buckets are full.", news: "The museum roof is sound. Juniper has retired the buckets." },
@@ -50,7 +50,7 @@ pub const SITES: [Site; 10] = [
         plea: "The Linds locked it the year the clocks stopped agreeing. They write every spring to ask if it's still standing.", news: "Gable House has its windows back, and the Linds have come home." },
     Site { id: "bakery", map: MapId::Town, prop: "bakery", title: "A Bakery of Their Own", sign: (79, 30), shut: Some(MapId::Bakery), fresh: true, needs: &[("stone", 150), ("clay", 20), ("hardwood", 15), ("flour", 5)], gold: 8000, days: 5, rank: 6, renown: 80, folk: &["nell"],
         plea: "Toby has drawn an oven on every napkin in the inn. Here's the plot. It'd be the first new house in thirty years.", news: "The bakery is open! Toby has moved in, with a miller called Nell." },
-    Site { id: "bandstand", map: MapId::Town, prop: "bandstand", title: "The Bandstand", sign: (57, 70), shut: None, fresh: true, needs: &[("hardwood", 30), ("gold_bar", 2), ("cloth", 2)], gold: 10000, days: 4, rank: 7, renown: 100, folk: &[],
+    Site { id: "bandstand", map: MapId::Town, prop: "bandstand", title: "The Bandstand", sign: (56, 80), shut: None, fresh: true, needs: &[("hardwood", 30), ("gold_bar", 2), ("cloth", 2)], gold: 10000, days: 4, rank: 7, renown: 100, folk: &[],
         plea: "Not because anything's broken. Because there are enough of us now to need one.", news: "The bandstand is up on the green. Caspian has already scratched his name on it." },
 ];
 /// What the storms left of the farm. These are the player's own: open from the first day, in any order.

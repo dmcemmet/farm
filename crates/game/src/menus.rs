@@ -383,19 +383,25 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         cx.fill(r(x - 2, y + 1, n + 4, 7), 0xb0ecdfbe); cx.fill(r(x - 1, y, n + 2, 9), 0x70ecdfbe);
         cx.text(x, y, t, c);
     };
+    let mut flags = vec![];
     for p in &m.props {
-        let Some((mut label, name)) = chart::place(&p.kind) else { continue };
-        let mut name = name.to_string();
+        let Some(name) = chart::place(&p.kind) else { continue };
+        let (mut name, mut wanted) = (name.to_string(), false);
         if let Some(s) = sim::works::site_of(id, &p.kind).filter(|s| w.stage(s.id) != sim::works::Stage::Done) {
             let asked = w.works.contains_key(s.id);
-            if s.shut.is_some() || s.fresh { label = ""; name = if s.fresh { "An empty plot" } else { "An empty house" }.into() }
-            if asked { label = "Hands wanted"; name = format!("{}: {}", s.title, if w.stage(s.id) == sim::works::Stage::Raising { "being built" } else { "materials needed" }) }
+            if s.shut.is_some() || s.fresh { name = if s.fresh { "An empty plot" } else { "An empty house" }.into() }
+            if asked { wanted = true; name = format!("{}: {}", s.title, if w.stage(s.id) == sim::works::Stage::Raising { "being built" } else { "materials needed" }) }
         }
         let (mx, foot) = (ox + q(p.x as f32 + p.w as f32 / 2.0), oy + q((p.y + p.h) as f32));
-        let (hw, up) = (q(p.w as f32).max(12) / 2 + 1, if p.kind == "lantern_tower" { 26 } else { q(p.h as f32).max(12) + 3 });
+        let (hw, up) = (q(p.w as f32 * 0.8).max(14) / 2 + 1, if p.kind == "lantern_tower" { 26 } else { q(p.h as f32).clamp(14, 17) });
         let resp = cx.area(key("mp", &[p.x as u32, p.y as u32]), r(mx - hw, foot - up, hw * 2, up + 2));
-        if !label.is_empty() { note(cx, mx, foot + 2, label, if resp.hot { 0xff9c3c30 } else { 0xff4a3428 }) }
+        if wanted { flags.push((mx + 3, foot - up - 6)) }
         if resp.hot { cx.frame(r(mx - hw - 1, foot - up - 1, hw * 2 + 2, up + 4), 0xff9c3c30); cx.tip = Some((name, String::new())) }
+    }
+    // a pennant over every place where hands are wanted
+    for (x, y) in flags {
+        cx.fill(r(x - 1, y - 1, 3, 13), 0xff30202c); cx.fill(r(x, y, 1, 11), 0xffe8d8b8);
+        for j in 0..7i32 { let n = 8 - (j - 3).abs() * 2; cx.fill(r(x + 2, y - 1 + j, n + 1, 1), 0xff30202c); if j > 0 && j < 6 { cx.fill(r(x + 1, y - 1 + j, n, 1), 0xffc4503c) } }
     }
     // where the roads go
     let mut seen = vec![];

@@ -368,9 +368,9 @@ impl<'a> Cx<'a> {
     }
     pub fn draw_tip(&mut self) {
         let Some((t, body)) = self.tip.take() else { return };
-        let lines = font::wrap(&body, 150);
+        let lines = if body.is_empty() { vec![] } else { font::wrap(&body, 150) };
         let w = lines.iter().map(|l| font::text_w(l)).max().unwrap_or(0).max(font::text_w(&t)) + 16;
-        let h = lines.len() as i32 * font::LINE + if body.is_empty() { 17 } else { 28 };
+        let h = lines.len() as i32 * font::LINE + if body.is_empty() { 20 } else { 28 };
         let anchor = if self.focus.mouse { self.ptr.map(|p| (p.0 + 10, p.1 + 8)) } else { self.focus.cur.and_then(|c| self.focus.now.iter().find(|w| w.0 == c)).map(|w| (w.1.x2() + 4, w.1.y + 4)) };
         let Some((x, y)) = anchor else { return };
         let x = if x + w > self.w() - 4 { (x - w - 26).max(4) } else { x };

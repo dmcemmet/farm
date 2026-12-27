@@ -327,6 +327,7 @@ impl View {
         let fr = (t * 5.0) as u32 % 4;
         let slow = (t * 1.6) as u32 % 8;
         for p in &m.props {
+            if p.kind == "plaza" { let sp = c.get("plaza", &[season as u32], || art::props::prop("plaza", 0, season, 0, false, "")); c.stand(sp, p.x, p.y, p.w, p.h, -31000, 0xffff_ffff); continue }
             if !c.seen(p.x * 16 - 40, (p.y + p.h) * 16 - 250, p.w * 16 + 80, 260) { continue }
             let z = (p.y + p.h) * 16 - if p.h > 1 { 2 } else { 4 };
             let k = p.kind.as_str();
@@ -352,7 +353,7 @@ impl View {
             }
             let var = match k { "farmhouse" => w.p.house as u32, "table" => (p.w * 100 + p.h) as u32, "counter" => p.w as u32, "lantern_tower" => w.flag("lantern_lit") as u32, "mine_gate" => w.flag("mine_open") as u32,
                 "flame_shrine" => ["flame_root", "flame_tide", "flame_ember", "flame_frost"].iter().enumerate().map(|(i, f)| (w.flag(f) as u32) << i).sum(),
-                "case" => if (w.museum.len() as u32) > p.var % 24 { 1 + p.var % 5 } else { 0 }, "trough" => (w.hay > 0) as u32, "flowerbed" => p.w as u32 * 1000 + p.var % 7, "cavelight" => m.biome, "bench" => 1, _ => p.var % 12 };
+                "case" => if (w.museum.len() as u32) > p.var % 24 { 1 + p.var % 5 } else { 0 }, "trough" => (w.hay > 0) as u32, "flowerbed" => p.w as u32 * 1000 + p.var % 7, "cavelight" => m.biome, "hedge" => p.var, "bench" => 1, _ => p.var % 12 };
             let kh = key(k, &[]) as u32;
             // what has not been mended yet
             let stage = w.prop_stage(id, k) as u8;

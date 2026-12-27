@@ -5,10 +5,10 @@ use crate::canvas::*;
 #[derive(Clone, Copy, PartialEq)]
 pub enum Wall { Plank, Plaster, Timber, Stone, Brick, Log }
 
-pub struct B { pub im: Img, pub lit: bool, pub season: usize, pub lights: Vec<(i32, i32)> }
+pub struct B { pub im: Img, pub lit: bool, pub season: usize, pub lights: Vec<(i32, i32)>, tiles: Img, panes: Vec<(i32, i32, i32, i32)> }
 
 impl B {
-    fn new(w: i32, h: i32, lit: bool, season: usize) -> B { B { im: Img::new(w, h), lit, season, lights: vec![] } }
+    fn new(w: i32, h: i32, lit: bool, season: usize) -> B { B { im: Img::new(w, h), lit, season, lights: vec![], tiles: Img::new(w, h), panes: vec![] } }
 
     pub fn wall(&mut self, x: i32, y: i32, w: i32, h: i32, m: Wall, col: u32) {
         let r = ramp(col);
@@ -81,6 +81,7 @@ impl B {
         // ridge tiles
         let r = ramp(col);
         for i in inset - 1..w - inset + 1 { let k = (i - inset + 60) % 9; self.im.set(x + i, y - 2, if k == 0 { r[1] } else { r[3] }); self.im.set(x + i, y - 1, if k == 0 { r[0] } else if k == 1 { rgb(0xfff4e0) } else { r[4] }); self.im.set(x + i, y, if k == 0 { r[0] } else { r[3] }); self.im.set(x + i, y + 1, if k == 0 { r[0] } else { r[2] }); self.im.set(x + i, y + 2, r[0]) }
+        for j in 3..h - 1 { let ins = (inset as f32 * (1.0 - j as f32 / h as f32)) as i32; for i in ins + 1..w - ins - 1 { let c = self.im.get(x + i, y + j); self.tiles.set(x + i, y + j, c) } }
         // the eaves stand proud of the wall: fascia, gutter, rafter ends and the shade beneath
         for i in 0..w {
             for d in 4..11 { let c = self.im.get(x + i, y + h + d); if c != 0 && i > 5 && i < w - 6 { self.im.set(x + i, y + h + d, tone(mix(c, rgb(0x4a3a78), 0.22 - (d - 4) as f32 * 0.02), -1.5 + (d - 4) as f32 * 0.16)) } }
@@ -130,7 +131,7 @@ impl B {
         for i in 0..w { let c = self.im.get(x + i, y); self.im.set(x + i, y, tone(mix(c, rgb(0x283058), 0.4), -0.6)) }
         self.im.rect(x - 3, y + h, w + 6, 2, r[3]); self.im.rect(x - 3, y + h, w + 6, 1, r[4]); self.im.rect(x - 3, y + h + 2, w + 6, 1, r[0]);
         for i in -2..w + 3 { for d in 3..5 { let c = self.im.get(x + i, y + h + d); if c != 0 { self.im.set(x + i, y + h + d, tone(c, -0.9)) } } }
-        self.lights.push((x + w / 2, y + h / 2));
+        self.lights.push((x + w / 2, y + h / 2)); self.panes.push((x, y, w, h));
     }
     /// Little roofed window standing out of the slope.
     pub fn dormer(&mut self, cx: i32, y: i32, wall: u32, roof: u32, frame: u32) {
@@ -272,7 +273,18 @@ pub fn chimney_at(kind: &str) -> Option<(i32, i32)> {
 }
 
 /// `var`: house level for the farmhouse, building tier for coop and barn.
-pub fn building(kind: &str, var: u32, season: usize, lit: bool) -> Option<(Img, Vec<(i32, i32)>)> {
+pub fn building(kind: &str, var: u32, season: usize, lit: bool) -> Option<(Img, Vec<(i32, i32)>)> { Some(build(kind, var, season, lit)?.finish()) }
+
+/// Where bare roof shows: not the gables, dormers and chimneys standing in front of it, and none of the walls.
+pub fn roof_mask(kind: &str, var: u32) -> Option<Vec<bool>> {
+    let b = build(kind, var, 0, false)?;
+    Some((0..b.im.w * b.im.h).map(|i| { let (x, y) = (i % b.im.w, i / b.im.w); b.tiles.on(x, y) && b.tiles.get(x, y) == b.im.get(x, y) }).collect())
+}
+
+/// Every window, as (x, y, width, height).
+pub fn panes(kind: &str, var: u32) -> Vec<(i32, i32, i32, i32)> { build(kind, var, 0, false).map(|b| b.panes).unwrap_or_default() }
+
+fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
     // (footprint w, h, extra height, door offset)
     let (fw, fh, up, door) = match kind {
         "farmhouse" => (9, 5, 34, 4), "inn" => (11, 6, 40, 5), "store" => (9, 5, 30, 4), "museum" => (10, 5, 40, 4), "clinic" => (7, 4, 34, 3),
@@ -575,5 +587,5 @@ pub fn building(kind: &str, var: u32, season: usize, lit: bool) -> Option<(Img, 
             for k in 0..var as i32 { b.im.rect(120 + k * 4, wy + 10, 2, 2, rgb(0xffd850)) }
         }
     }
-    Some(b.finish())
+    Some(b)
 }

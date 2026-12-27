@@ -142,11 +142,11 @@ heart poppy 30
 end
 [built_netloft]
 when=map town|flag built_netloft|hour 6-22
-scene town 47 62
-place player 47 62 up
-place bettany 47 60 down
-place cass 45 61 right
-place finn 49 61 left
+scene town 47 72
+place player 47 72 up
+place bettany 47 70 down
+place cass 45 71 right
+place finn 49 71 left
 say bettany My mother's hooks are still in the beam. I counted them. All forty.
 say cass Mm. It's a good floor.
 say finn SCREE! That's 'thank you' in gull. It's also 'chip'.
@@ -204,11 +204,11 @@ heart dot 30
 end
 [built_bandstand]
 when=map town|flag built_bandstand|hour 6-22
-scene town 55 73
-place player 55 73 up
-place caspian 53 71 down
-place barnaby 51 72 right
-place hesper 57 72 left
+scene town 55 83
+place player 55 83 up
+place caspian 53 81 down
+place barnaby 51 82 right
+place hesper 57 82 left
 petals
 say barnaby [happy]That's the last notice on my list. I turned it over to see if there was anything on the back.
 say hesper We thought we were waiting for the village to come back. It was only waiting to be asked.
@@ -324,29 +324,29 @@ end
 [rekindling]
 when=map town|flag isolde_free|hour 18-26
 fade out
-scene town 106 70
+scene town 106 80
 night
-place vesper 108 68 down
-place isolde 104 68 down
-place barnaby 109 68 left
-place hesper 102 68 right
-place juniper 101 70 right
-place greta 110 70 left
-place emeric 111 71 left
-place dot 100 71 right
-place toby 99 72 right
-place pim 103 72 up
-place poppy 108 72 up
-place alder 112 69 left
-place nettie 98 70 right
-place maren 97 71 right
-place bram 113 70 left
-place rowan 114 71 left
-place tamsin 110 68 left
-place finn 106 73 up
-place ottilie 102 73 up
-place cass 99 73 up
-place player 106 69 up
+place vesper 108 78 down
+place isolde 104 78 down
+place barnaby 109 78 left
+place hesper 102 78 right
+place juniper 101 80 right
+place greta 110 80 left
+place emeric 111 81 left
+place dot 100 81 right
+place toby 99 82 right
+place pim 103 82 up
+place poppy 108 82 up
+place alder 112 79 left
+place nettie 98 80 right
+place maren 97 81 right
+place bram 113 80 left
+place rowan 114 81 left
+place tamsin 110 78 left
+place finn 106 83 up
+place ottilie 102 83 up
+place cass 99 83 up
+place player 106 79 up
 fade in
 narrate The whole village is out on Lantern Head. Nobody arranged it. Everybody simply remembered to come.
 say hesper Isolde Vane. You've still got my hair ribbon.
@@ -366,7 +366,7 @@ renown 300
 quest done
 fade out
 narrate Lanterns of Wickmere. The story rests here, but the seasons go on. Thank you for keeping the light.
-scene town 106 71
+scene town 106 81
 fade in
 end
 [maren_2]
@@ -626,12 +626,12 @@ scene town 58 44
 place player 57 44 right
 place spouse 59 44 left
 place barnaby 58 43 down
-place dot 54 47 up
+place dot 54 45 right
 place hesper 55 48 up
 place pim 61 48 up
-place poppy 62 47 up
-place gus 53 48 up
-place greta 63 48 up
+place poppy 62 45 left
+place gus 53 45 right
+place greta 63 45 left
 fade in
 music wedding
 say barnaby [happy]Friends! We are gathered because these two have been insufferable for months, and at last we may do something about it.
@@ -733,8 +733,8 @@ say finn [happy]Now you've got to share your chips. For ever. It's the law.
 end
 [tamsin_4]
 when=map town|hearts tamsin:4|hour 9-21|noflag lantern_lit
-scene town 104 70
-place tamsin 106 70 left
+scene town 104 80
+place tamsin 106 80 left
 say tamsin I found this behind the hundred-and-first step. It's a tally. Two hands. One does neat little gates of five. The other just scratches.
 say tamsin [sad]Every night for eleven years. And then only the neat ones, for one night more. And then nothing.
 choice tamsin |There were two keepers.=a|Keep sweeping.=b

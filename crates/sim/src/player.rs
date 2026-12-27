@@ -861,6 +861,13 @@ impl World {
             "fountain" => self.toast(if self.season() == 3 { "Frozen mid-splash. Someone has given the ice a scarf." } else { "Pennies wink at the bottom. Most of the wishes are Pim's." }),
             "ship" => self.ev.push(Ev::Note("The 'Second Thoughts', trading ketch. Ottilie sends her up the coast with your turnips and gets news back.".into())),
             "bandstand" => self.toast(if self.weekday() == 6 { "Caspian plays here on Sundays, and nobody pretends to be busy." } else { "Eight posts, one roof, very good echo." }),
+            "bin" => self.toast(["An apple core and a very stern shopping list.", "Somebody has folded their rubbish.", "Empty. Barnaby checks them himself."][(x + y) as usize % 3]),
+            "postbox" => self.toast("Next collection: when Finn remembers."),
+            "pump" => self.toast("Three creaks, then water. It's always three."),
+            "bicycle" => self.toast("The basket smells of peppermint. Not yours, sadly."),
+            "cafe" => self.toast("Someone's left a cup of tea and a crossword. Four across is wrong."),
+            "topiary" => self.toast("Clipped with a spirit level, by the look of it."),
+            "fingerpost" => self.ev.push(Ev::Note("North: Hollow Ridge. South: Lampwater Beach. West: Wickfield Farm. East: mind the edge.".into())),
             "well" => self.toast("Cold and clear. Something glints at the bottom."),
             "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere Village" } else { "South: The Whisperwood" }.into())),
             _ => {}
@@ -932,8 +939,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
     Some(match k {
         "shipbin" => "Ship Goods", "board" => "Read Board", "board_chest" => "Claim Rewards", "vesper_shrine" => "Commune",
         "flame_shrine" => "Make Offering", "kitchen" | "stove" => "Cook", "bigbed" => "Sleep", "mine_gate" => "Enter Mine",
-        "counter" => "Shop", "stall" => "Browse", "memorial" | "sign" => "Read", "lantern_tower" => "Look",
-        "bookcase" => "Read", "telescope" => "Look", "well" | "fountain" | "ship" | "bandstand" => "Look", _ => return None,
+        "counter" => "Shop", "stall" => "Browse", "memorial" | "sign" | "fingerpost" => "Read", "lantern_tower" => "Look",
+        "bookcase" => "Read", "telescope" => "Look", "well" | "fountain" | "ship" | "bandstand" | "bin" | "postbox" | "pump" | "bicycle" | "cafe" | "topiary" => "Look", _ => return None,
     })
 }
 

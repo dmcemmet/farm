@@ -460,7 +460,7 @@ impl World {
         inv[7] = Some(Stack::new(it("turnip_seeds"), 15));
         inv[8] = Some(Stack::new(it("bread"), 3));
         let mut w = World {
-            version: 3, seed, rng: Rng::new(seed), min: DAY_START, day: 0, weather: Weather::Sun,
+            version: 4, seed, rng: Rng::new(seed), min: DAY_START, day: 0, weather: Weather::Sun,
             tomorrow: Weather::Sun,
             p: Player {
                 name: name.into(), farm: farm.into(), avatar, map: MapId::FarmHouse, x: 4.5 * TILE, y: 5.8 * TILE,
@@ -683,7 +683,9 @@ impl World {
             w.npcs.push(n);
         }
         // Villages that never fell down: only the two new plots are still to come.
-        if w.version < 3 { w.settle_into_new_maps(); w.finish_works(&["bakery", "bandstand"]); w.version = 3 }
+        if w.version < 4 { w.settle_into_new_maps() }
+        if w.version < 3 { w.finish_works(&["bakery", "bandstand"]) }
+        w.version = 4;
         if w.p.map == MapId::Mine {
             w.p.map = MapId::FarmHouse;
             w.p.x = 4.5 * TILE;

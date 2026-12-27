@@ -46,7 +46,7 @@ The same winter the lantern went out, storms broke the village and families left
 
 The farm has three jobs of its own (`works::FARM`): the farmhouse roof (maximum stamina +10), the old coop and the old barn. They're open from the first day, in any order and alongside the village's. Walk up to the building to see its plans. Bram's larger sizes come after, and his jobs put up scaffolding too.
 
-The map itself never changes: plots and houses always take up their finished space, so nothing you own is ever in the way of a building. Only the drawing, the doors and who is about depend on the stage. Drawings of ruins and scaffolding are made from the finished building (`art::ruin`). Saves from before this existed keep every house and neighbour they had, and get the bakery and bandstand as new jobs. If they hadn't built a coop or barn, anything left where the ruins now stand moves to open ground nearby, and growing crops there come back as seeds.
+The map itself never changes: plots and houses always take up their finished space, so nothing you own is ever in the way of a building. Only the drawing, the doors and who is about depend on the stage. Drawings of ruins and scaffolding are made from the finished building (`art::ruin`): holes and tarpaulins go only where bare roof shows (`build::roof_mask`), and boards are cut to each window. Saves from before this existed keep every house and neighbour they had, and get the bakery and bandstand as new jobs. If they hadn't built a coop or barn, anything left where the ruins now stand moves to open ground nearby, and growing crops there come back as seeds.
 
 ## How it works, and where it came from
 
@@ -80,7 +80,7 @@ Exact numbers are in the [Almanac](ALMANAC.md).
 - **Trees:** ten wild kinds in three shapes each, plus six fruit trees, each with its own crown. Fruit sits singly or in pairs in the shaded hollows, and a bearing tree keeps its leaves green so the fruit reads. `farm::wild_tree` decides what grows where.
 - **Season and weather** are a pair of small brass-rimmed medallions beside the clock. The weather one shows the moon after dark.
 - **Roads:** on the farm and in the village they run straight, along the tile grid, so there are square plots to build on. Trails in the wilds bend.
-- **The map page** (`game::chart`) is drawn as an inked, colour-washed chart on old paper that changes with the season, your fields and your buildings.
+- **The map page** (`game::chart`) is drawn as an inked, colour-washed chart on old paper that changes with the season, your fields and your buildings. Buildings are small, each with its own mark; their names appear only when pointed at, and a red pennant flies where hands are wanted.
 - **Round things look round:** the foot of a well, barrel, pot or plinth curves like its rim.
 - **Stone:** rocks are solids cut by planes, in eight shapes. Ore runs across them in a seam. Each stretch of the mine dresses its stone (frost, moss, glowing cracks, runes) and strews its own litter on the floor.
 - **The Gloam** wears warm charcoal, with every light it has swallowed burning behind its ribs.

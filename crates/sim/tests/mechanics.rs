@@ -594,3 +594,18 @@ fn belongings_are_cleared_out_of_the_ruins_plots() {
     assert_eq!(chests(&w).len(), before + 3);
     assert!(chests(&w).iter().all(|p| !w.farm_building_blocks(p.0, p.1)));
 }
+
+#[test]
+fn the_square_is_square_and_open_on_every_side() {
+    let m = static_map(MapId::Town);
+    let p = m.props.iter().find(|p| p.kind == "plaza").unwrap();
+    let f = m.props.iter().find(|p| p.kind == "fountain").unwrap();
+    assert_eq!(p.w, p.h);
+    // to the nearest half tile
+    assert!(((p.x * 2 + p.w) - (f.x * 2 + f.w)).abs() <= 1 && ((p.y * 2 + p.h) - (f.y * 2 + f.h)).abs() <= 1, "the fountain is off centre");
+    for y in p.y..p.y + p.h { for x in p.x..p.x + p.w { assert_eq!(m.at(x, y), G::Cobble) } }
+    let w = world();
+    for to in [(3, 43), (58, 86), (70, 3), (90, 50), (45, 52), (78, 58)] {
+        assert!(w.find_path((MapId::Town, 58, 46), (MapId::Town, to.0, to.1)).is_some(), "no way from the square to {to:?}");
+    }
+}
