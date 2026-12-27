@@ -215,14 +215,5 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
     }
 }
 
-/// A compass rose for the corner of the sheet.
-pub fn compass() -> Img {
-    let mut im = Img::new(33, 33);
-    im.ell(16.5, 16.5, 11.5, 11.5, mix(INK, 0xffe6d6b0, 0.3)); im.ell(16.5, 16.5, 10.5, 10.5, rgb(0xecdfbe)); im.ell(16.5, 16.5, 8.0, 8.0, mix(INK, 0xffe6d6b0, 0.55)); im.ell(16.5, 16.5, 7.2, 7.2, rgb(0xecdfbe));
-    // light half and dark half to each point
-    for d in 0..15 { let h = (14 - d) / 4; for a in -h..=h { let dark = if a > 0 { INK } else if a < 0 { rgb(0xf8f0d8) } else { INK };
-        im.set(16 + a, 16 - d, if d > 6 { if a > 0 { rgb(0x8c3c34) } else { rgb(0xb4584c) } } else { dark }); im.set(16 - a, 16 + d, dark); im.set(16 + d, 16 + a, dark); im.set(16 - d, 16 - a, dark) } }
-    im
-}
 /// A pin for where you are.
 pub fn pin() -> Img { Img::text(&["..###..", ".#hrr#.", "#hrwrr#", "#rwwwd#", "#rrwrd#", ".#rrd#.", ".#rrd#.", "..#r#..", "..#d#..", "...#..."], &[('#', 0x3c2420), ('h', 0xf0a08c), ('r', 0xc8483c), ('d', 0x94302c), ('w', 0xf8ecd0)]) }
