@@ -355,11 +355,16 @@ impl<'a> Cx<'a> {
         for (a, t) in v { x = self.prompt(x, y, *a, t) + 8 }
     }
     pub fn prompt(&mut self, x: i32, y: i32, a: Act, t: &str) -> i32 {
-        let k = self.inp.device.prompt(a);
-        let w = font::text_w(k) + 6;
-        self.fill(r(x + 1, y - 2, w - 2, 12), 0xff1d1a18); self.fill(r(x, y - 1, w, 10), 0xff1d1a18); self.fill(r(x + 1, y - 1, w - 2, 9), 0xfff0dcb0);
-        self.text(x + 3, y - 1, k, DUSK);
-        self.text(x + w + 3, y, t, SOFT)
+        let k = self.inp.device.icon(a);
+        let e = self.button_icon(x, y - 2, k);
+        self.text(e + 3, y, t, SOFT)
+    }
+    /// A button's picture with its top at `y`. Returns where it ends.
+    pub fn button_icon(&mut self, x: i32, y: i32, name: &str) -> i32 {
+        if name.is_empty() { return x }
+        let s = self.sprite("btn", &[key(name, &[]) as u32], || art::keys::icon(name));
+        self.put(s, x, y);
+        x + s.w as i32
     }
     pub fn draw_tip(&mut self) {
         let Some((t, body)) = self.tip.take() else { return };
@@ -395,15 +400,12 @@ pub fn commas(g: i64) -> String {
 pub fn describe(s: &Stack, w: &World) -> (String, String) {
     let d = s.id.def();
     let name = if d.cat == Cat::Tool { sim::farm::tool_name(s.id.key(), w.p.tier(s.id.key())) } else { s.name() };
+    // descriptions carry what makes a thing particular; only plain numbers are added here
     let mut b = d.desc.clone();
-    if d.cat == Cat::Seed {
-        if let Some(c) = sim::data::crop_by_seed(s.id) {
-            let c = &DATA.crops[c];
-            let ss: Vec<_> = (0..4).filter(|i| c.seasons[*i]).map(|i| sim::data::SEASONS[i]).collect();
-            b += &format!("\n{}. {} days{}", ss.join(", "), c.days(), if c.regrow > 0 { format!(", then every {}", c.regrow) } else { String::new() });
-        }
-    }
-    if s.energy() > 0 { b += &format!("\n+{} stamina", s.energy()) } else if s.energy() < 0 { b += "\nNot good to eat" }
-    if s.price() > 0 && d.cat != Cat::Tool { b += &format!("\nSells for {}g", commas(s.price() as i64)); if s.n > 1 { b += &format!(" ({}g)", commas(s.price() as i64 * s.n as i64)) } }
+    if d.cat == Cat::Tool && w.p.tier(s.id.key()) > 0 { b = b.replace(" once upgraded", "") }
+    let e = s.energy();
+    if e != 0 && !matches!(s.id.key(), "starlight_jelly" | "stamina_fruit") { b += &format!("\n{e:+} stamina") }
+    let p = s.price() as i64;
+    if p > 0 && d.cat != Cat::Tool { b += &if s.n > 1 { format!("\nSells for {}g each, {}g in all", commas(p), commas(p * s.n as i64)) } else { format!("\nSells for {}g", commas(p)) } }
     (name, b.trim().to_string())
 }

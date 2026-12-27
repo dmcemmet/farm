@@ -14,6 +14,7 @@ wgpu = { version = "29", default-features = false }
 softbuffer = "0.4.8"
 gilrs = "0.11.2"
 cpal = "0.18.2"
+sha2 = "0.11.3"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 evdev = "0.13"

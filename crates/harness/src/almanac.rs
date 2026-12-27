@@ -50,12 +50,15 @@ pub fn text() -> String {
 pub fn path() -> std::path::PathBuf { std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/ALMANAC.md") }
 
 /// Scenes the README and docs show.
-pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_square", "town_quay", "town_headland", "tearoom", "school", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
+pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_square", "town_quay", "town_headland", "tearoom", "school", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "controls_keys", "controls_xbox", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
 pub fn write() -> std::io::Result<()> {
     std::fs::write(path(), text())?;
     let dir = path().parent().unwrap().join("img");
     std::fs::create_dir_all(&dir)?;
     each(&|n| PICTURES.contains(&n), |n, f| { f().picture().save_png(&dir.join(format!("{n}.png")), 1).unwrap() });
+    // what menus and docks show
+    let m = art::bust::portrait(&DATA.npcs[0].look, "happy", 1).crop(14, 4, 64, 64);
+    m.save_png(&dir.join("icon.png"), 4)?;
     // the cast
     let n = DATA.npcs.len() as i32; let (c, s) = (7, 192);
     let mut im = Img::new(c * (s + 6) + 6, (n + c - 1) / c * (s + 6) + 6); im.px.fill(0xff2a2622);

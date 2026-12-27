@@ -4,6 +4,7 @@ mod keys;
 mod pads;
 mod screen;
 mod speaker;
+mod update;
 
 use game::{input::*, settings::*, Game, Pace};
 use std::sync::Arc;
@@ -44,6 +45,7 @@ struct App {
     swipe: f32,
     smoke: Option<Smoke>,
     cpu: bool,
+    updater: update::Updater,
 }
 /// `--smoke <seconds>`: run a scripted visit in a real window, then report and quit.
 struct Smoke { until: Instant, start: Instant, ticks: u32, shown: u32, busy: Duration }
@@ -69,6 +71,7 @@ impl App {
                 el.exit();
             }
         }
+        self.updater.tick(&mut self.g);
         self.g.update(&self.inp);
         self.inp.next();
         for s in self.g.sounds.drain(..) { self.speaker.play(s) }
@@ -195,7 +198,8 @@ fn icon() -> Option<Icon> {
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    if a.iter().any(|s| s == "--help" || s == "-h") { println!("wickmere [--cpu] [--smoke SECONDS]\n  --cpu     draw without a graphics card\n  --smoke   open, walk about, report, close\nWICKMERE_DIR sets where saves go; WGPU_BACKEND picks vulkan, metal, dx12 or gl."); return }
+    if a.iter().any(|s| s == "--help" || s == "-h") { println!("wickmere [--cpu] [--smoke SECONDS] [--version]\n  --cpu     draw without a graphics card\n  --smoke   open, walk about, report, close\nWICKMERE_DIR sets where saves go; WGPU_BACKEND picks vulkan, metal, dx12 or gl."); return }
+    if a.iter().any(|s| s == "--version" || s == "-V") { println!("wickmere {}", env!("CARGO_PKG_VERSION")); return }
     let smoke = a.iter().position(|s| s == "--smoke").map(|i| a.get(i + 1).and_then(|s| s.parse().ok()).unwrap_or(5.0f32));
     let el = match EventLoop::<pads::Event>::with_user_event().build() { Ok(e) => e, Err(e) => { eprintln!("No display to open a window on: {e}"); std::process::exit(1) } };
     let store: Box<dyn Store> = if smoke.is_some() { Box::new(MemStore::default()) } else { Box::new(DirStore(data_dir())) };
@@ -203,7 +207,9 @@ fn main() {
     let mut inp = Input::new(1280, 720);
     if pads::on_deck() { inp.device = Device::Deck }
     let now = Instant::now();
-    let mut app = App { g: Game::new(store), inp, win: None, screen: None, speaker: speaker::Speaker::new(), pads, last: now, poke: true, hash: 0, hidden: false, dirty: true, full: false, alt: false, cursor: true, swipe: 0.0,
+    let updater = if smoke.is_some() { update::Updater::none() } else { update::Updater::new(&data_dir()) };
+    let mut app = App { updater, g: Game::new(store), inp, win: None, screen: None, speaker: speaker::Speaker::new(), pads, last: now, poke: true, hash: 0, hidden: false, dirty: true, full: false, alt: false, cursor: true, swipe: 0.0,
         smoke: smoke.map(|s| Smoke { until: now + Duration::from_secs_f32(s), start: now, ticks: 0, shown: 0, busy: Duration::ZERO }), cpu: a.iter().any(|s| s == "--cpu") || std::env::var_os("WICKMERE_CPU").is_some() };
     if let Err(e) = el.run_app(&mut app) { eprintln!("{e}"); std::process::exit(1) }
+    if app.g.restart { app.updater.restart() }
 }

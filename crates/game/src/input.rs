@@ -42,6 +42,17 @@ impl Device {
             _ => match a { Act::Interact => "A", Act::Use => "X", Act::Jump | Act::Back => "B", Act::Menu => "Y", Act::Alt | Act::Sort => "X", Act::TabPrev => "LB", Act::TabNext => "RB", Act::Map => "View", Act::Spell => "LT", _ => "" },
         }
     }
+    /// The picture of a button, by its name in `art::keys`. Empty if this device has none for it.
+    pub fn icon(self, a: Act) -> &'static str {
+        use Act::*;
+        match self {
+            Device::Keys => match a { Interact => "E", Use => "lmb", Alt => "rmb", Jump => "Space", Back => "Esc", Menu => "Tab", Map => "M", Journal => "J", Spell | TabNext => "R", TabPrev => "Q", Sort => "Z", Walk => "Shift", HotPrev | HotNext => "wheel", ZoomIn => "+", ZoomOut => "-", _ => "" },
+            Device::Touchpad => match a { Use => "tap", Interact | Alt => "tap2", HotPrev | HotNext => "slide", ZoomIn | ZoomOut => "pinch", a => Device::Keys.icon(a) },
+            Device::PlayStation => match a { Interact => "cross", Use | Alt | Sort => "square", Jump | Back => "circle", Menu => "triangle", HotPrev | TabPrev => "L1", HotNext | TabNext => "R1", Spell => "L2", Map => "share", Walk => "l3", Journal => "r3", _ => "" },
+            Device::Deck => match a { Interact => "da", Use | Alt | Sort => "dx", Jump | Back => "db", Menu => "dy", HotPrev | TabPrev => "L1", HotNext | TabNext => "R1", Spell => "L2", Map => "view", Walk => "l3", Journal => "r3", _ => "" },
+            Device::Xbox => match a { Interact => "xa", Use | Alt | Sort => "xx", Jump | Back => "xb", Menu => "xy", HotPrev | TabPrev => "LB", HotNext | TabNext => "RB", Spell => "LT", Map => "view", Walk => "l3", Journal => "r3", _ => "" },
+        }
+    }
 }
 
 #[derive(Clone, Debug, Default)]

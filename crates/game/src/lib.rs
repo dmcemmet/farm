@@ -29,7 +29,16 @@ pub enum Screen { Title(title::Page), Play }
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub enum Pace { Fps(u32), /** Nothing changes until there is input. */ Idle }
 
+/// Where a newer version of the game has got to. The window looks after the fetching.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub enum Update { #[default] None, Offered(String), Loading(u8), Ready(String), Failed(String) }
+
 pub struct Game {
+    pub update_state: Update,
+    /// The player asked for the offered version.
+    pub update_wanted: bool,
+    /// Quit, then start again.
+    pub restart: bool,
     pub screen: Screen,
     pub w: World,
     pub view: view::View,
@@ -73,6 +82,7 @@ impl Game {
     pub fn new(store: Box<dyn Store>) -> Game {
         let settings: Settings = store.read("settings").and_then(|s| ron::from_str(&s).ok()).unwrap_or_default();
         let mut g = Game {
+            update_state: Update::None, update_wanted: false, restart: false,
             screen: Screen::Title(title::Page::Main), w: title::backdrop(), view: Default::default(), atlas: Atlas::new(), frame: Frame::default(), focus: Default::default(),
             menu: None, mem: Mem::default(), talk: None, queue: VecDeque::new(), later: VecDeque::new(), toasts: vec![], gots: vec![], banner: None, banners: VecDeque::new(), settings, store,
             sounds: vec![], quit: false, slot: 0, spell: 0, rumble: 0.0, title: Default::default(), clock: 0.0, world_t: 0.0, acc: 0.0, idle: 9.0, fade: 1.0, path: vec![], path_hit: false,

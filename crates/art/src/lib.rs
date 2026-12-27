@@ -7,5 +7,6 @@ pub mod draw;
 pub mod font;
 pub mod bust;
 pub mod items;
+pub mod keys;
 pub mod props;
 pub mod terrain;

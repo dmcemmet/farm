@@ -1,0 +1,58 @@
+name: release
+# Raise `version` in Cargo.toml on main, then press "Run workflow" (or push a matching tag, such as v0.2.0).
+on:
+  workflow_dispatch:
+  push: { tags: ["v*"] }
+concurrency: { group: release, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs: { version: "${{ steps.v.outputs.version }}" }
+    steps:
+      - uses: actions/checkout@v6
+      - id: v
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Version '$v' isn't three plain numbers"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$v" ]; then echo "::error::Tag $GITHUB_REF_NAME, but Cargo.toml says $v"; exit 1; fi
+          if [ "$GITHUB_REF_TYPE" = branch ] && [ "$GITHUB_REF_NAME" != main ]; then echo "::error::Releases are made from main"; exit 1; fi
+          if gh release view "v$v" >/dev/null 2>&1; then echo "::error::v$v is already released. Raise the version in Cargo.toml"; exit 1; fi
+          echo "version=$v" >>"$GITHUB_OUTPUT"
+  build:
+    needs: version
+    strategy:
+      matrix:
+        # the oldest supported Linux image, so the program also runs on SteamOS
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash } }
+    env:
+      # where this build looks for newer ones; builds without it never look
+      WICKMERE_UPDATES: https://github.com/${{ github.repository }}/releases
+    steps:
+      - uses: actions/checkout@v6
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --locked --workspace
+      - run: ./dist/package.sh
+      - uses: actions/upload-artifact@v7
+        with: { name: "release-${{ matrix.os }}", path: dist/out, if-no-files-found: error }
+  publish:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with: { pattern: "release-*", merge-multiple: true, path: files }
+      - run: |
+          cd files
+          bash ../dist/manifest.sh "$VERSION" >../manifest.txt && mv ../manifest.txt . && cat manifest.txt
+          for f in wickmere-linux-x86_64 wickmere-windows-x86_64.exe wickmere-macos-universal wickmere.png; do test -s "$f"; done
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Lanterns of Wickmere $VERSION" --generate-notes ./*

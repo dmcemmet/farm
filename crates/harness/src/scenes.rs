@@ -26,8 +26,14 @@ fn floor(n: u32) -> Rig {
 
 pub const SCENES: &[Scene] = &[
     ("title", || title(Page::Main)),
+    ("title_update", || { let mut r = title(Page::Main); r.g.update_state = game::Update::Offered("0.2.0".into()); r.settle(); r }),
     ("title_create", || title(Page::Create)),
     ("title_load", || title(Page::Load)),
+    ("controls_keys", || menu(Menu::Controls)),
+    ("controls_trackpad", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Touchpad); r.settle(); r.open(Menu::Controls); r }),
+    ("controls_xbox", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Xbox); r.settle(); r.open(Menu::Controls); r }),
+    ("controls_playstation", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::PlayStation); r.settle(); r.open(Menu::Controls); r }),
+    ("deck_controls", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Deck); r.i.screen = (1280, 800); r.settle(); r.open(Menu::Controls); r }),
     ("title_options", || title(Page::Options)),
     ("title_credits", || title(Page::Credits)),
     ("arrival", || { let mut r = Rig::new(1440, 810); r.g.start(World::new(5, "Robin", "Wickfield", Avatar::default()), 0); for _ in 0..900 { r.step(); if r.g.talk.is_some() { break } } r.run(200); r }),
