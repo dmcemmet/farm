@@ -25,6 +25,7 @@ pub struct View {
     pub ground: Img,
     /// Changes whenever `ground` does.
     pub ground_id: u64,
+    wet: Vec<u8>,
     seed: u32,
     ground_key: (Option<MapId>, usize, u32, u32),
     snap: bool,
@@ -34,7 +35,7 @@ pub struct View {
     pub busy: bool,
 }
 impl Default for View {
-    fn default() -> Self { View { cam: (0.0, 0.0), bits: vec![], nums: vec![], shake: 0.0, flash: 0.0, emotes: vec![], ground: Img::new(16, 16), ground_id: 0, seed: 1, ground_key: (None, 9, 0, 0), snap: true, leaf_t: 0.0, hide_player: false, busy: false } }
+    fn default() -> Self { View { cam: (0.0, 0.0), bits: vec![], nums: vec![], shake: 0.0, flash: 0.0, emotes: vec![], ground: Img::new(16, 16), ground_id: 0, wet: vec![], seed: 1, ground_key: (None, 9, 0, 0), snap: true, leaf_t: 0.0, hide_player: false, busy: false } }
 }
 
 struct Dc<'a> { a: &'a mut Atlas, items: Vec<(i32, Quad)>, lights: Vec<Light>, cx: i32, cy: i32, w: i32, h: i32 }
@@ -159,6 +160,8 @@ impl View {
         self.ground_key = k;
         self.ground = art::terrain::bake(m, k.1);
         self.ground_id += 1;
+        let lava = m.g.contains(&G::Lava);
+        self.wet = (0..m.w * m.h).map(|i| { let (x, y) = (i % m.w * 16, i / m.w * 16); if (y..y + 16).any(|y| (x..x + 16).any(|x| self.ground.px[(y * self.ground.w + x) as usize] >> 24 != 255)) { 1 + lava as u8 } else { 0 } }).collect();
     }
 
     pub fn world_to_screen(&self, f: &Frame, x: f32, y: f32) -> (i32, i32) { ((x - self.cam.0.round()) as i32 + f.w / 2, (y - self.cam.1.round()) as i32 + f.h / 2) }
@@ -192,8 +195,8 @@ impl View {
         let (x1, y1) = (((cx + f.w) / 16).min(m.w - 1), ((cy + f.h) / 16).min(m.h - 1));
         let wf = (t * 5.0) as u32 % 8;
         for y in y0..=y1 { for x in x0..=x1 {
-            let g = m.at(x, y);
-            if !matches!(g, G::Water | G::Lava) { continue }
+            // shorelines wander off the grid, so the bake says where water shows
+            let g = match self.wet[(y * m.w + x) as usize] { 0 => continue, 1 => G::Water, _ => G::Lava };
             let kind = if g == G::Lava { 3 } else if id == MapId::Mine { 2 } else if id == MapId::Beach { 1 } else if season == 3 { 4 } else { 0 };
             let s = c.get("liq", &[kind, wf], || art::terrain::liquid(kind as u8, wf as u8));
             let s = Sp { x: s.x + (x % 2) as i16 * 16, y: s.y + (y % 2) as i16 * 16, w: 16, h: 16 };
@@ -437,7 +440,7 @@ impl View {
                 Obj::Tree { kind, stage, .. } => { let sp = c.get("sap", &[*kind as u32, *stage as u32, season as u32], || art::props::sapling(*kind, *stage, season)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) }
                 Obj::Stump { .. } => go(c, "stump", false),
                 Obj::BigStump { .. } => go(c, "bigstump", false),
-                Obj::Rock { kind, .. } => { let sp = c.get("rock", &[*kind as u32, biome], || art::props::rock(*kind, biome, false)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff); if let Some(q) = c.items.last_mut() { q.1.x += hit as i16 } if *kind == 6 { c.light(mx, my - 8, 26, 0xb0c8ff, 80) } }
+                Obj::Rock { kind, .. } => { let v = hash(x, y, 77); let sp = c.get("rock", &[*kind as u32, biome, v % 2], || art::props::rock(*kind, biome, v % 2 == 0)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff); if let Some(q) = c.items.last_mut() { if v / 2 % 2 == 0 { q.1.flags |= 2 } q.1.x += hit as i16 } if *kind == 6 { c.light(mx, my - 8, 26, 0xb0c8ff, 80) } }
                 Obj::Weed(v) => { let sp = c.get("weed", &[*v as u32 % 4, season as u32], || art::props::weed(*v % 4, season)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) }
                 Obj::Grass(v) => { let sp = c.get("grass", &[*v as u32 % 4, season as u32], || art::props::grass(*v % 4, season)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff); if (slow + x as u32) % 6 == 0 { if let Some(q) = c.items.last_mut() { q.1.x += 1 } } }
                 Obj::Twig => go(c, "twig", false),
@@ -482,7 +485,39 @@ impl View {
                 }
             }
         }
-        if let Some(fe) = &w.fest { for (x, y) in &fe.items {
+        if let Some(fe) = &w.fest {
+            // garlands strung between poles around the gathering
+            let d = &DATA.fests[fe.def];
+            let ring: Vec<(i32, i32)> = (0..24).filter_map(|i| sim::map::resolve_spot(&format!("{}.f{i}", d.map))).filter(|s| s.0 == id).map(|s| (s.1, s.2)).collect();
+            if !ring.is_empty() {
+                let (lx, hx) = (ring.iter().map(|p| p.0).min().unwrap(), ring.iter().map(|p| p.0).max().unwrap());
+                let (ly, hy) = (ring.iter().map(|p| p.1).min().unwrap(), ring.iter().map(|p| p.1).max().unwrap());
+                let glow = d.from >= 1800 || d.id == "starfeast";
+                let cols: [u32; 4] = match d.id.as_str() { "blossom" => [0xf8a8c8, 0xffffff, 0xf07898, 0xffe0a0], "fair" => [0xe08030, 0xf0c040, 0xb04830, 0x809040], "hollow" => [0xe87828, 0x7848a0, 0x50a060, 0xd8d0e0], "derby" | "starfeast" => [0xd83848, 0xf8f8ff, 0x3a9058, 0xf0c850], "sprig" => [0x68b848, 0xf0e060, 0xf08090, 0xffffff], _ => [0x48a0d8, 0xf0d060, 0xf07858, 0xffffff] };
+                let poles: Vec<(i32, i32)> = [(lx - 1, hy - 1), (lx - 1, ly), ((lx + hx) / 2 - 3, ly - 2), ((lx + hx) / 2 + 3, ly - 2), (hx + 1, ly), (hx + 1, hy - 1)].iter().map(|p| (p.0 * 16 + 8, p.1 * 16 + 14)).collect();
+                let post = c.get("festpole", &[season as u32], || { let mut im = Img::new(10, 46); im.rect(4, 4, 2, 41, rgb(0xb07c4c)); im.rect(5, 4, 1, 41, rgb(0x885838)); for y in 0..10 { im.rect(4, 8 + y * 4, 2, 1, rgb(0xf4ece0)) } im.ball(5.0, 3.0, 2.6, 2.6, 0xf0c040); im.outline(); im });
+                for p in &poles { c.push(p.1, quad(post, p.0 - 5, p.1 - 45)) }
+                for (n, k) in poles.windows(2).enumerate() {
+                    let ((ax, ay), (bx, by)) = (k[0], k[1]);
+                    let len = (((bx - ax).pow(2) + (by - ay).pow(2)) as f32).sqrt();
+                    let z = ay.max(by) + 2;
+                    let steps = (len / 3.0) as i32;
+                    let wh = c.a.white;
+                    for i in 0..=steps {
+                        let q = i as f32 / steps as f32;
+                        let sag = 14.0 * 4.0 * q * (1.0 - q) + (t * 1.2 + n as f32 + q * 5.0).sin().round() * 0.8;
+                        let (x, y) = (ax + ((bx - ax) as f32 * q) as i32, ay - 40 + ((by - ay) as f32 * q + sag) as i32);
+                        if !c.seen(x - 40, y - 40, 80, 80) { continue }
+                        c.push(z, quad(wh, x, y).size(3, 1).flat(0xff5a4050));
+                        if i % 3 == 1 {
+                            let col = cols[(i / 3 + n as i32) as usize % 4];
+                            if glow { let s = c.get("lampion", &[col], || { let mut im = Img::new(9, 11); im.rect(3, 0, 3, 2, rgb(0x503848)); im.ball(4.5, 5.8, 3.8, 4.2, col); im.rect(3, 4, 3, 3, mix(rgb(col), rgb(0xfffbe0), 0.7)); im.outline(); im }); c.push(z + 1, quad(s, x - 4, y)); if lit && i % 6 == 1 { c.light(x, y + 5, 40, mix(rgb(col), rgb(0xffe0a0), 0.5) & 0xffffff, 130) } }
+                            else { let s = c.get("flag", &[col], || { let mut im = Img::new(8, 9); im.poly(&[(1.0, 1.0), (7.0, 1.0), (4.0, 8.0)], rgb(col)); im.rect(1, 1, 6, 1, tone(rgb(col), 1.2)); im.outline(); im }); c.push(z + 1, quad(s, x - 4, y)) }
+                        }
+                    }
+                }
+            }
+            for (x, y) in &fe.items {
             let doll = DATA.fests[fe.def].kind == "hunt";
             let sp = c.get("festitem", &[doll as u32], || if doll { let mut im = art::props::machine("scarecrow", 0, false); im = im.crop(2, 2, 20, 28); im } else { art::items::icon(it("moth_dust")) });
             c.stand(sp, *x, *y, 1, 1, y * 16 + 12, 0xffff_ffff);

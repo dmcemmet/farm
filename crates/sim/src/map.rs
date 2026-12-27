@@ -739,10 +739,10 @@ fn mountain() -> Map {
             m.set(x, y, G::Cliff);
         }
     }
-    m.blob(17, 22, 4, 3, G::Water);
+    m.blob(17, 21, 5, 2, G::Water);
     m.path(&[(31, 47), (31, 20), (33, 11)], 3, G::Dirt);
     m.path(&[(0, 37), (31, 37)], 3, G::Dirt);
-    m.path(&[(31, 24), (22, 24), (9, 18)], 2, G::Dirt);
+    m.path(&[(31, 24), (24, 25), (12, 25), (9, 18)], 2, G::Dirt);
     m.path(&[(31, 22), (51, 16)], 2, G::Dirt);
     m.prop("mine_gate", 32, 8, 3, 2, true);
     m.spot("mine_door", 33, 10);
@@ -763,7 +763,7 @@ fn mountain() -> Map {
     m.exit(0..=0, 36..=38, Farm, 12, 1);
     m.border("pinetree", 2);
     m.spot("overlook", 14, 14);
-    m.spot("springs", 22, 22);
+    m.spot("springs", 21, 24);
     m.spot("quarry", 43, 30);
     m.spot("telescope", 52, 16);
     m.spot("mine_gate", 31, 14);

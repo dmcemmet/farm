@@ -77,7 +77,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings) -
         let on = i == ti;
         let b = r(a.x + 14 + i as i32 * 26, a.y - 16 - on as i32 * 2, 24, 22);
         let hot = cx.focus.mouse && cx.ptr.is_some_and(|p| b.has(p));
-        cx.fill(b, 0xff4a2c20); cx.fill(b.inset(1), if on { 0xfffbe9c4 } else if hot { 0xfff0cc90 } else { 0xffc89058 });
+        cx.tab_bg(b, on, hot);
         let s = cx.sprite("tab", &[i as u32], || tab_icon(i));
         cx.put(s, b.x + 4, b.y + 2);
         if hot { cx.tip = Some((TABS[i].1.into(), String::new())); if cx.inp.left_pressed { go = Some(i) } }
@@ -193,7 +193,7 @@ fn recipes(cx: &mut Cx, w: &mut World, cooking: bool, mem: &mut Mem, at: Option<
         cx.slot_bg(x, y, false, q.hot);
         let known = w.unlocked(rc);
         let s = cx.sprite("item", &[rc.out.0 as u32], || art::items::icon(rc.out));
-        if known { cx.put(s, x + 2, y + 2); if !w.can_make(rc) { cx.fill(r(x + 1, y + 1, 18, 18), 0xa0dcb684) } } else { cx.f.ui.push(quad(s, x + 2, y + 2).flat(0x90604838)) }
+        if known { cx.put(s, x + 2, y + 2); if !w.can_make(rc) { cx.fill(r(x + 1, y + 1, 18, 18), 0xb0302b27) } } else { cx.f.ui.push(quad(s, x + 2, y + 2).flat(0xff24201e)) }
         if q.hot { hot = Some(i); mem.sel = i; if !cx.focus.mouse { let a = r(x, y, 20, 20); let _ = a; } }
         if q.click || q.alt { let n = if q.alt { 5 } else { 1 }; for _ in 0..n { if !w.make(rc) { break } } }
     }
@@ -234,11 +234,11 @@ fn skills(cx: &mut Cx, w: &mut World, b: R) -> Out {
         let y = b.y + 2 + i as i32 * 21;
         let a = r(b.x + 2, y, b.w - 4, 19);
         let q = cx.area(key("skill", &[i as u32]), a);
-        if q.hot { cx.fill(a, 0x40f0a840) }
+        if q.hot { cx.lit(a) }
         cx.icon(it(SKILL_ICONS[i]), a.x + 2, y + 1);
         let lv = w.p.level(i);
         cx.text(a.x + 22, y + 5, SKILLS[i], INK);
-        for k in 0..10 { let on = k < lv; cx.fill(r(a.x + 100 + k as i32 * 12, y + 4, 10, 10), 0xff6a4030); cx.fill(r(a.x + 101 + k as i32 * 12, y + 5, 8, 8), if on { if k == 4 || k == 9 { 0xffe87038 } else { 0xfff0b030 } } else { 0xffd8b484 }); }
+        for k in 0..10 { let on = k < lv; cx.fill(r(a.x + 100 + k as i32 * 12, y + 4, 10, 10), 0xff5f564b); cx.fill(r(a.x + 101 + k as i32 * 12, y + 5, 8, 8), if on { if k == 4 || k == 9 { 0xffff8850 } else { 0xffffc858 } } else { 0xff282421 }); }
         cx.text(a.x + 226, y + 5, &lv.to_string(), INK);
         let (lo, hi) = (if lv == 0 { 0 } else { XP_TABLE[lv as usize - 1] }, *XP_TABLE.get(lv as usize).unwrap_or(&XP_TABLE[9]));
         if lv < 10 { cx.bar(r(a.x + 242, y + 6, 60, 7), (w.p.xp[i] - lo) as f32 / (hi - lo) as f32, 0x68b8e0) }
@@ -280,9 +280,8 @@ fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     cx.well(r(x, b.y + 2, b.x2() - x - 1, b.h - 4));
     if !w.npcs[i].met { cx.para(x + 8, b.y + 10, 150, "You haven't met yet. Say hello when you see them around the village.", SOFT); return Out::Stay }
     let l = &d.look;
-    let sp = cx.sprite("port", &[i as u32, 0], || art::chars::portrait(l, ""));
-    cx.put(sp, x + 2, b.y + 4);
-    let tx = x + 96;
+    crate::hud::bust(cx, l, i as u32, "", x + 3, b.y + 5);
+    let tx = x + 104;
     let tw = b.x2() - tx - 5;
     let mut y = b.y + 8;
     for l in font::wrap(&d.name, tw) { cx.text(tx, y, &l, INK); y += 10 }
@@ -344,7 +343,7 @@ fn finds(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         cx.slot_bg(x, y, false, q.hot);
         let s = cx.sprite("item", &[i.0 as u32], || art::items::icon(*i));
         let n = w.collection.get(i.key()).copied();
-        if n.is_some() { cx.put(s, x + 2, y + 2) } else { cx.f.ui.push(quad(s, x + 2, y + 2).flat(0x70604838)) }
+        if n.is_some() { cx.put(s, x + 2, y + 2) } else { cx.f.ui.push(quad(s, x + 2, y + 2).flat(0xff24201e)) }
         if w.museum.contains(i.key()) { cx.star(2, x + 12, y + 1) }
         if q.hot { cx.tip = Some(match n { Some(n) => (i.def().name.clone(), format!("{}\nFound: {}", i.def().desc, n)), None => ("???".into(), hint_for(*i)) }) }
     }
@@ -358,59 +357,76 @@ fn hint_for(i: ItemId) -> String {
 
 // ---------------------------------------------------------------- map
 const AREAS: [MapId; 5] = [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain];
+/// Map scale in pixels per tile, chosen so every area fills the frame.
+fn mini_k(id: MapId) -> f32 { let m = static_map(id); (262.0 / m.w as f32).min(188.0 / m.h as f32) }
+/// The painted ground, shrunk, with trees and roofs drawn back on at a readable size.
 fn minimap(w: &World, id: MapId) -> Img {
     let m = static_map(id);
     let s = w.season();
-    let mut im = Img::new(m.w * 2, m.h * 2);
-    let g = [0x8ac858u32, 0x68b048, 0xd0a848, 0xe8f0f8][s];
-    for y in 0..m.h { for x in 0..m.w {
-        let c = match m.at(x, y) { G::Grass => g, G::Meadow => [0xa0d868, 0x80c058, 0xe0b858, 0xf4f8fc][s], G::Dirt => 0xd0a474, G::Cobble => 0xb8b0b0, G::Sand => 0xf4dca0, G::Water => 0x58a8e0, G::Rock => 0xa8a098, G::Cliff => 0x887868, G::Plank => 0xa87848, _ => 0x504050 };
-        for k in 0..4 { let (px, py) = (x * 2 + k % 2, y * 2 + k / 2); let v = if m.at(x, y) == G::Water { ((px + py * 2) % 9 == 0) as i32 as f32 } else { hf(px, py, 3) * 0.5 - 0.25 }; im.set(px, py, tone(rgb(c), v)) }
+    let k = mini_k(id);
+    let big = art::terrain::bake(m, s);
+    let mut im = Img::new((m.w as f32 * k) as i32, (m.h as f32 * k) as i32);
+    let st = 16.0 / k;
+    for y in 0..im.h { for x in 0..im.w {
+        let (mut r, mut g, mut b, mut a, mut n) = (0, 0, 0, 0, 0);
+        for j in 0..4 { for i in 0..4 {
+            let c = big.get(((x as f32 + i as f32 / 4.0) * st) as i32, ((y as f32 + j as f32 / 4.0) * st) as i32);
+            n += 1; if c >> 24 > 0xf0 { r += c >> 16 & 255; g += c >> 8 & 255; b += c & 255 } else { a += 1; let v = if (x + y * 2) % 9 < 2 { 0x80c4f0 } else { 0x4c9cdcu32 }; r += v >> 16; g += v >> 8 & 255; b += v & 255 }
+        } }
+        let _ = a;
+        im.set(x, y, 0xff000000 | (r / n) << 16 | (g / n) << 8 | b / n);
     } }
-    let tree = [0x4a9040u32, 0x3a7a38, 0xb86830, 0x8aa8a8][s];
-    let mut dot = |x: i32, y: i32| { im.ell(x as f32 * 2.0 + 0.5, y as f32 * 2.0, 1.9, 1.7, tone(rgb(tree), hf(x, y, 5) - 0.6)); im.set(x * 2, y * 2 - 1, tone(rgb(tree), 1.2)) };
-    for p in &m.props { if p.kind.ends_with("tree") || p.kind == "palm" { dot(p.x, p.y + p.h - 1) } }
-    if let Some(o) = w.objs.get(&id) { for (p, o) in o { if matches!(o, Obj::Tree { stage: 3.., .. }) { dot(p.0, p.1) } } }
-    for p in &m.props {
-        let roof = match p.kind.as_str() { "farmhouse" => 0xc84c44u32, "inn" => 0x3c6a88, "store" => 0x7a68a0, "museum" => 0x58907c, "clinic" => 0x58a8b8, "smithy" => 0x5a4a5c, "carpenter" => 0x5a8a4a, "ranch" => 0xa06a40, "manor" => 0x3c3c5c, "beachhut" => 0xe0c070, "witchhut" => 0x6a48a0, "hermitage" => 0x888058, "stall" => 0xe05850, "lantern_tower" => 0xf0c040, "flame_shrine" => 0x70b8a0, "vesper_shrine" => 0xc0b0e8, "mine_gate" => 0x302838, "boat" => 0xc86848, _ => continue };
-        let (x, y, ww, h) = (p.x * 2, p.y * 2, p.w * 2, p.h * 2);
-        im.rect(x - 1, y - 1, ww + 2, h + 2, rgb(0x40283a)); im.rect(x, y, ww, h, rgb(roof)); im.rect(x, y, ww, (h / 2).max(1), tone(rgb(roof), 1.0)); if h > 5 { im.rect(x, y2(y, h) - 3, ww, 3, rgb(0xf0dcb8)); im.rect(x + ww / 2 - 1, y2(y, h) - 3, 2, 3, rgb(0x6a4030)) }
+    let q = |v: i32| (v as f32 * k) as i32;
+    let mut trees: Vec<(i32, i32, u32)> = vec![];
+    let leaf = |k: u32| [[0x58a048u32, 0x3a7a4c, 0x80b850, 0x58a048], [0x4a9040, 0x2e6a48, 0x68a848, 0x4a9040], [0xc87830, 0x3a6a48, 0xe0b040, 0xc84830], [0xa8b8c8, 0x7aa0a0, 0xc8d0dc, 0xa8b8c8]][s][k as usize % 4];
+    for p in &m.props { if p.kind.ends_with("tree") || p.kind == "palm" { trees.push((p.x, p.y + p.h, leaf(match p.kind.as_str() { "pinetree" => 1, "birchtree" => 2, "mapletree" => 3, _ => 0 }))) } }
+    if let Some(o) = w.objs.get(&id) { for (p, o) in o { if let Obj::Tree { stage: 3.., kind, .. } = o { trees.push((p.0, p.1 + 1, leaf(*kind as u32))) } } }
+    trees.sort_by_key(|t| (t.1, t.0));
+    for (x, y, c) in trees { let (x, y) = (q(x) as f32 + k / 2.0, q(y) as f32 - 2.0); im.ell(x + 0.6, y + 1.2, 2.7, 2.2, 0x60182010); im.ell(x, y - 1.0, 2.6, 2.6, tone(rgb(c), -1.2)); im.ell(x - 0.4, y - 1.6, 2.0, 1.9, rgb(c)); im.set(x as i32 - 1, y as i32 - 3, tone(rgb(c), 1.3)) }
+    let mut roofs: Vec<(i32, i32, i32, i32, u32)> = m.props.iter().filter_map(|p| { let c = match p.kind.as_str() { "farmhouse" => 0xc84c44u32, "inn" => 0x3c6a88, "store" => 0x7a68a0, "museum" => 0x58907c, "clinic" => 0x58a8b8, "smithy" => 0x5a4a5c, "carpenter" => 0x5a8a4a, "ranch" => 0xa06a40, "manor" => 0x5a5a98, "beachhut" => 0x48a0a8, "witchhut" => 0x7a48a0, "hermitage" => 0x9a7a50, "lantern_tower" => 0xf0c040, "mine_gate" => 0x484050, "flame_shrine" | "vesper_shrine" => 0xb0a8e0, _ => return None }; Some((p.x, p.y, p.w, p.h, c)) }).collect();
+    if id == MapId::Farm { for (lv, x, y, ww, h) in [(w.coop, 55, 13, 6, 4), (w.barn, 63, 12, 8, 5)] { if lv > 0 { roofs.push((x, y, ww, h, 0xc05040)) } } }
+    for (x, y, ww, h, c) in roofs {
+        let (x, y, ww, h) = (q(x), q(y), q(ww).max(6), q(h).max(6));
+        im.rect(x - 1, y, ww + 2, h + 1, rgb(0x40283a));
+        im.rect(x, y + h / 2, ww, h - h / 2, rgb(0xf0dcb8)); im.rect(x + ww / 2 - 1, y + h - 3, 2, 3, rgb(0x6a4030));
+        for i in 0..h * 2 / 3 { let t = (h * 2 / 3 - i) / 3; im.rect(x - 1 + t, y - 2 + i, ww + 2 - t * 2, 1, tone(rgb(c), if i == 0 { 1.4 } else if i % 3 == 2 { -0.7 } else { 0.2 })) }
     }
-    if id == MapId::Farm { for (lv, x, y, ww, h) in [(w.coop, 55, 13, 6, 4), (w.barn, 63, 12, 8, 5)] { if lv > 0 { im.rect(x * 2 - 1, y * 2 - 1, ww * 2 + 2, h * 2 + 2, rgb(0x40283a)); im.rect(x * 2, y * 2, ww * 2, h * 2, rgb(0xc05040)) } } for (x, y) in w.soil.keys() { im.rect(x * 2, y * 2, 2, 2, rgb(0x8a5a3c)) } }
+    if id == MapId::Farm { for (p, s) in &w.soil { im.rect(q(p.0), q(p.1), (k + 0.9) as i32, (k + 0.9) as i32, rgb(if s.crop.is_some() { 0x6a7a34 } else { 0x8a5a38 })) } }
     im
 }
-fn y2(y: i32, h: i32) -> i32 { y + h }
 fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let here = AREAS.iter().position(|a| *a == w.p.map);
     if mem.sub == 0 { mem.area = here.unwrap_or_else(|| AREAS.iter().position(|a| static_map(*a).warps.iter().any(|k| k.to == w.p.map)).unwrap_or(0)); mem.sub = 1 }
     for (i, a) in AREAS.iter().enumerate() {
         // laid out as a compass: mountain north, forest south, farm west, town and beach east
-        if cx.button_on(&format!("ma{i}"), r(b.x + 2, b.y + 4 + [1, 2, 3, 4, 0][i] * 20, 96, 17), a.title(), mem.area == i, true) { mem.area = i }
+        if cx.button_on(&format!("ma{i}"), r(b.x + 2, b.y + 4 + [1, 2, 3, 4, 0][i] * 20, 100, 17), a.title(), mem.area == i, true) { mem.area = i }
     }
     let id = AREAS[mem.area];
     let m = static_map(id);
     let stamp = w.day * 8 + w.objs.get(&id).map_or(0, |o| o.len() as u32) + w.soil.len() as u32 * 977 + w.coop as u32 + w.barn as u32;
     let sp = cx.sprite("mini", &[id as u32, stamp], || minimap(w, id));
-    let area = r(b.x + 104, b.y + 2, b.w - 106, b.h - 4);
+    let area = r(b.x + 108, b.y, b.w - 110, b.h);
+    let k = mini_k(id);
+    let q = |v: f32| (v * k) as i32;
     cx.well(area);
-    let (ox, oy) = (area.x + (area.w - sp.w as i32) / 2, area.y + ((area.h - sp.h as i32) / 2).max(2));
+    let (ox, oy) = (area.x + (area.w - sp.w as i32) / 2, area.y + ((area.h - sp.h as i32) / 2).max(1));
     cx.put(sp, ox, oy);
     for p in &m.props {
         let name = match p.kind.as_str() { "farmhouse" => "Your farmhouse", "inn" => "The inn", "store" => "General store", "museum" => "Museum", "clinic" => "Clinic", "smithy" => "Emeric's smithy", "carpenter" => "Bram's workshop", "ranch" => "Hollis's ranch", "manor" => "The manor", "beachhut" => "Fishing hut", "witchhut" => "Sable's cottage", "hermitage" => "The hermitage", "lantern_tower" => "The Long Lantern", "flame_shrine" => "Shrine of the four flames", "vesper_shrine" => "Moth shrine", "mine_gate" => "The Underglow (mine)", "board" => "Notice board", "stall" => "Saturday market", "shipbin" => "Shipping bin", _ => continue };
-        let a = r(ox + p.x * 2 - 1, oy + p.y * 2 - 1, p.w * 2 + 2, p.h * 2 + 2);
-        let q = cx.area(key("mp", &[p.x as u32, p.y as u32]), a);
-        if q.hot { cx.frame(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xffffffff); cx.tip = Some((name.into(), String::new())) }
+        let a = r(ox + q(p.x as f32) - 1, oy + q(p.y as f32) - 2, q(p.w as f32) + 2, q(p.h as f32) + 3);
+        let resp = cx.area(key("mp", &[p.x as u32, p.y as u32]), a);
+        if resp.hot { cx.frame(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xffffffff); cx.tip = Some((name.into(), String::new())) }
     }
-    for (i, n) in w.npcs.iter().enumerate() { if n.map == id && n.met && !w.npc_hidden(i) { let (x, y) = (ox + (n.x / 8.0) as i32, oy + (n.y / 8.0) as i32); let l = &DATA.npcs[i].look; cx.fill(r(x - 2, y - 2, 5, 5), 0xff30202c); cx.fill(r(x - 1, y - 1, 3, 1), l.haircol); cx.fill(r(x - 1, y, 3, 2), l.skin); let q = cx.ptr.is_some_and(|p| cx.focus.mouse && r(x - 3, y - 3, 7, 7).has(p)); if q { cx.tip = Some((DATA.npcs[i].first.clone(), String::new())) } } }
+    for (i, n) in w.npcs.iter().enumerate() { if n.map == id && n.met && !w.npc_hidden(i) { let (x, y) = (ox + q(n.x / 16.0), oy + q(n.y / 16.0)); let l = &DATA.npcs[i].look; cx.fill(r(x - 2, y - 2, 5, 5), 0xff30202c); cx.fill(r(x - 1, y - 1, 3, 1), l.haircol); cx.fill(r(x - 1, y, 3, 2), l.skin); let q = cx.ptr.is_some_and(|p| cx.focus.mouse && r(x - 3, y - 3, 7, 7).has(p)); if q { cx.tip = Some((DATA.npcs[i].first.clone(), String::new())) } } }
     if here == Some(mem.area) {
-        let (x, y) = (ox + (w.p.x / 8.0) as i32, oy + (w.p.y / 8.0) as i32);
+        let (x, y) = (ox + q(w.p.x / 16.0), oy + q(w.p.y / 16.0));
         let up = (cx.t * 2.0) as i32 % 2;
         cx.fill(r(x - 2, y - 7 - up, 5, 4), 0xff401820); cx.fill(r(x - 1, y - 6 - up, 3, 3), 0xfff04040); cx.fill(r(x, y - 3 - up, 1, 2), 0xff401820);
     }
     let mut y = b.y + 112;
     cx.text(b.x + 4, y, "Paths lead", SOFT); y += 11;
     let mut seen = vec![];
-    for k in &m.warps { if k.to.outdoor() && !seen.contains(&k.to) { seen.push(k.to); let d = if k.x <= 1 { "West" } else if k.x >= m.w - 2 { "East" } else if k.y <= 1 { "North" } else { "South" }; cx.text(b.x + 4, y, &format!("{d}: {}", k.to.title()), INK); y += 11 } }
+    for k in &m.warps { if k.to.outdoor() && !seen.contains(&k.to) { seen.push(k.to); let d = if k.x <= 1 { "West" } else if k.x >= m.w - 2 { "East" } else if k.y <= 1 { "North" } else { "South" }; cx.text(b.x + 4, y, &format!("{d}: {}", k.to.title().trim_start_matches("The ")), INK); y += 11 } }
     Out::Stay
 }
 
@@ -423,7 +439,7 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings) -> Out {
     let mut opt = |cx: &mut Cx, name: &str, val: String, y: i32| -> i32 {
         let a = r(x, y, 226, 16);
         let q = cx.area(key(name, &[]), a);
-        if q.hot { cx.fill(a, 0x50f0a840) }
+        if q.hot { cx.lit(a) }
         cx.text(x + 4, y + 3, name, INK);
         cx.text_mid(vx + 62, y + 3, &val, BLUE);
         cx.text(vx + 8, y + 3, "<", SOFT); cx.text(vx + 112, y + 3, ">", SOFT);
@@ -552,8 +568,8 @@ fn board(cx: &mut Cx, w: &mut World) -> Out {
     for (i, q) in rq.iter().enumerate().take(4) {
         let (x, y) = (b.x + 4 + (i % 2) as i32 * ((b.w - 8) / 2), b.y + 33 + (i / 2) as i32 * 64);
         let c = r(x, y, (b.w - 14) / 2, 60);
-        cx.fill(c, 0xff8a5c3c); cx.fill(c.inset(1), 0xfffff4d8);
-        cx.fill(r(x + c.w / 2 - 2, y - 1, 4, 4), 0xffd84840);
+        cx.well(c);
+        cx.fill(r(x + c.w / 2 - 2, y - 2, 4, 5), 0xff7a4a28); cx.fill(r(x + c.w / 2 - 1, y - 1, 2, 3), 0xffd8bc84);
         face(cx, q.npc, x + 3, y + 5);
         cx.icon(q.item, x + 27, y + 4);
         cx.text(x + 45, y + 4, &format!("{} x{}", q.item.def().name, q.n), INK);
@@ -598,8 +614,8 @@ fn perks(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
         let q = cx.area(key("pk", &[i as u32]), r(x, y, 24, 18));
         let own = w.p.perk(p.id);
         let can = w.p.level(sk) >= p.level;
-        cx.fill(r(x, y, 24, 18), if q.hot { 0xfff09030 } else { 0xff7a5040 });
-        cx.fill(r(x + 1, y + 1, 22, 16), if own { 0xfff8d860 } else if can && w.p.essence >= p.cost { 0xffd8c0f8 } else if can { 0xffe8d0b0 } else { 0xffb89c88 });
+        cx.fill(r(x, y, 24, 18), if q.hot { 0xffd8bc84 } else { 0xff5f564b });
+        cx.fill(r(x + 1, y + 1, 22, 16), if own { 0xffc88838 } else if can && w.p.essence >= p.cost { 0xff5c7060 } else if can { 0xff464038 } else { 0xff282421 });
         if own { cx.star(2, x + 9, y + 5) } else if can { cx.text_mid(x + 12, y + 5, &p.cost.to_string(), INK) } else { cx.text_mid(x + 12, y + 5, &format!("L{}", p.level), SOFT) }
         if q.hot { mem.sel = i }
         if q.click { w.buy_perk(i); }
@@ -625,7 +641,7 @@ fn shrine(cx: &mut Cx, w: &mut World) -> Out {
     cx.window(a, "The Four Flames");
     let b = a.inset(12);
     let names = ["Root", "Tide", "Ember", "Frost"];
-    for i in 0..4 { let on = w.flag(OFFERS[i].event); let x = b.x + 30 + i as i32 * 56; cx.icon(it(OFFERS[i].flame), x, b.y + 4); if !on { cx.fill(r(x, b.y + 4, 16, 16), 0xb0fbe9c4) } cx.text_mid(x + 8, b.y + 22, names[i], if on { GREEN } else { FAINT }) }
+    for i in 0..4 { let on = w.flag(OFFERS[i].event); let x = b.x + 30 + i as i32 * 56; cx.icon(it(OFFERS[i].flame), x, b.y + 4); if !on { cx.fill(r(x, b.y + 4, 16, 16), 0xb0342f2b) } cx.text_mid(x + 8, b.y + 22, names[i], if on { GREEN } else { FAINT }) }
     match w.current_offer() {
         None => { let s = if (0..4).all(|i| w.flag(OFFERS[i].event)) { "Every bowl is alight. What's left to do is below, on the hundredth floor." } else { "The bowls are quiet. Perhaps there is more to do before the next will answer." }; cx.para(b.x + 6, b.y + 44, b.w - 12, s, SOFT); }
         Some(i) => {
@@ -769,8 +785,7 @@ fn festival(cx: &mut Cx, w: &mut World) -> Out {
     cx.window(a, &d.name);
     let b = a.inset(12);
     let l = &DATA.npcs[d.host].look;
-    let s = cx.sprite("port", &[d.host as u32, 1], || art::chars::portrait(l, "happy"));
-    cx.put(s, b.x - 4, b.y + 4);
+    crate::hud::bust(cx, l, d.host as u32, "happy", b.x - 2, b.y + 4);
     cx.para(b.x + 98, b.y + 8, b.w - 100, &d.intro, INK);
     if cx.button("fgo", r(b.x + 100, b.y + 76, 90, 18), "Let's begin!") {
         match d.kind.as_str() { "dance" => return Out::Go(Menu::Pick(Pick::Dance)), "potluck" => return Out::Go(Menu::Pick(Pick::Potluck)), "gifts" => return Out::Go(Menu::Pick(Pick::Gifts)), _ => { w.fest_start(None); return Out::Close } }

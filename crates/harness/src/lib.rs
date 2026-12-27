@@ -1,1 +1,97 @@
+//! Drives the real game with synthetic input and looks at what comes out.
+//! No window, GPU, sound card or clock is involved, so runs are exactly repeatable.
+pub mod bot;
+pub mod golden;
+pub mod scenes;
 
+use art::canvas::Img;
+use game::{input::*, menus::*, settings::*, *};
+use sim::*;
+
+/// A game plus the hands holding it.
+pub struct Rig {
+    pub g: Game,
+    pub i: Input,
+    pub frames: u64,
+    /// Frames whose picture was identical to the one before; the shell skips these entirely.
+    pub still: u64,
+    pub sounds: Vec<&'static str>,
+    last: u64,
+}
+impl Rig {
+    pub fn new(w: i32, h: i32) -> Rig { Rig { g: Game::new(Box::new(MemStore::default())), i: Input::new(w, h), frames: 0, still: 0, sounds: vec![], last: 0 } }
+    /// In play, past the opening scene, on a sunny morning.
+    pub fn world(season: u32, day: u32, hour: f32) -> Rig {
+        let mut r = Rig::new(1440, 810);
+        let mut w = World::new(5, "Robin", "Wickfield", Avatar::default());
+        for f in ["arrived"] { w.flags.insert(f.into()); }
+        for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+        w.set_date(1, season, day);
+        w.weather = if season == 3 { Weather::Snow } else { Weather::Sun };
+        w.min = hour * 60.0;
+        r.g.start(w, 0);
+        // everyone is already where their day has taken them
+        for h in 6..=hour as u32 { r.g.w.min = (h * 60) as f32; r.g.w.schedule_npcs(); }
+        r.g.w.min = hour * 60.0;
+        r.g.w.schedule_npcs();
+        for n in &mut r.g.w.npcs { if let Some(&(m, x, y)) = n.path.back() { n.map = m; n.x = x as f32 * 16.0 + 8.0; n.y = y as f32 * 16.0 + 13.0; n.path.clear() } }
+        r.g.w.ev.clear();
+        r
+    }
+    pub fn at(mut self, m: MapId, x: i32, y: i32, d: Dir) -> Rig { self.g.w.p.map = m; self.put(x, y, d); self.g.view.reset(); self }
+    pub fn put(&mut self, x: i32, y: i32, d: Dir) { let p = &mut self.g.w.p; p.x = x as f32 * 16.0 + 8.0; p.y = y as f32 * 16.0 + 12.0; p.dir = d }
+    pub fn device(mut self, d: Device) -> Rig { self.i.device = d; self }
+    pub fn with(mut self, f: impl FnOnce(&mut World)) -> Rig { f(&mut self.g.w); self }
+    pub fn step(&mut self) {
+        self.g.update(&self.i);
+        self.i.next();
+        self.sounds.append(&mut self.g.sounds);
+        let h = self.g.frame.hash();
+        if h == self.last { self.still += 1 }
+        self.last = h;
+        self.frames += 1;
+    }
+    pub fn run(&mut self, n: usize) { for _ in 0..n { self.step() } }
+    pub fn tap(&mut self, a: Act) { self.i.press(a); self.step(); self.i.release(a); self.run(3) }
+    pub fn hold(&mut self, a: Act, n: usize) { self.i.press(a); self.run(n); self.i.release(a); self.step() }
+    pub fn point(&mut self, x: f32, y: f32) { self.i.pointer = Some((x, y)); self.i.pointer_moved = true; self.step() }
+    /// Point at the middle of a tile.
+    pub fn aim(&mut self, x: i32, y: i32) {
+        let p = self.g.view.world_to_screen(&self.g.frame, x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 8.0);
+        let s = self.g.scale as f32;
+        self.point((p.0 as f32 + 0.5) * s, (p.1 as f32 + 0.5) * s);
+    }
+    pub fn click(&mut self) { self.i.left_pressed = true; self.i.left_down = true; self.step(); self.i.left_down = false; self.run(3) }
+    pub fn right_click(&mut self) { self.i.right_pressed = true; self.step(); self.run(3) }
+    pub fn settle(&mut self) { self.run(50) }
+    pub fn open(&mut self, m: Menu) { self.g.open(m); self.settle() }
+    /// Page through whatever is being said, taking the first choice.
+    pub fn hear_out(&mut self) { for _ in 0..4000 { if self.g.talk.is_none() && self.g.queue.is_empty() && self.g.w.scene.is_none() { break } if self.g.talk.is_some() { self.tap(Act::Interact) } else { self.step() } } }
+    pub fn picture(&self) -> Img { art::draw::raster(&self.g.frame, &self.g.atlas.img, &self.g.view.ground) }
+}
+
+/// A farm a hard worker might have by their second summer: used for screenshots, soak and performance.
+pub fn lived_in(w: &mut World) {
+    let s = w.season();
+    w.p.gold = 48_250; w.p.house = 1; w.p.essence = 3400; w.renown = 2600; w.deepest = 45; w.coop = 2; w.barn = 2; w.hay = 80;
+    w.p.max_mana = 8.0; w.p.mana = 6.0; w.p.spells = ["dewfall", "growth", "sunbreath", "mend"].iter().map(|s| s.to_string()).collect();
+    w.p.xp = [4900, 2200, 1400, 900, 3400, 800, 500, 400, 2300];
+    for t in ["hoe", "can", "axe", "pick", "sword", "rod"] { w.p.tiers.insert(t.into(), 2); }
+    for (k, n) in [("chicken", 3), ("duck", 1), ("rabbit", 1), ("cow", 2), ("sheep", 1), ("alpaca", 1), ("goat", 1), ("pig", 1)] { for c in 0..n { if sim::farm::ANIMALS.iter().any(|a| a.id == k) { w.add_animal(k, c); let a = w.animals.last_mut().unwrap(); a.age = 20; a.friend = 500 + c as i32 * 130; a.ready = c == 0; } } }
+    let crops: Vec<_> = DATA.crops.iter().filter(|c| c.seasons[s]).collect();
+    for y in 0..6 { for x in 0..9 {
+        let t = (42 + x, 24 + y);
+        w.remove(MapId::Farm, t.0, t.1);
+        let c = crops[(x as usize / 2 + (y as usize / 3) * 5) % crops.len()];
+        let n = c.stages.len();
+        w.soil.insert(t, Soil { water: (x + y) % 4 != 0 || y > 2, fert: None, crop: Some(Crop { item: c.item, stage: if y % 3 == 2 { n as u8 } else { ((x + y) as usize % (n + 1)) as u8 }, day: 0, regrowing: false, dead: false }) });
+    } }
+    for (x, y, k) in [(41, 23, "scarecrow"), (52, 23, "keg"), (54, 23, "furnace"), (56, 23, "preserves"), (53, 27, "bee_house"), (55, 27, "sprinkler2")] { if let Some(i) = sim::data::find(k) { w.remove(MapId::Farm, x, y); w.put(MapId::Farm, x, y, Obj::Machine { id: i, input: None, out: None, left: 0.0 }) } }
+    for (k, n) in [("wood", 180), ("stone", 140), ("copper_bar", 12), ("iron_bar", 7), ("turnip", 24), ("strawberry", 9), ("egg", 5), ("milk", 3), ("ruby", 1), ("coal", 22), ("clay", 14), ("fiber", 60), ("apple", 4), ("honey", 2)] { if let Some(i) = sim::data::find(k) { let mut st = Stack::new(i, n); if n < 10 { st.q = (n % 3) as u8 } w.p.give(st); } }
+    for (i, n) in w.npcs.iter_mut().enumerate() { n.met = i % 6 != 5; n.points = (i as i32 * 337) % 2100 }
+    for i in DATA.items.iter().step_by(2) { w.collection.insert(i.id.clone(), 3); }
+    w.roll_requests();
+    w.last_summary = Summary { lines: vec![("Crops".into(), 24, 1840), ("Animal goods".into(), 9, 1290), ("Fish".into(), 3, 410), ("Forage".into(), 6, 260)], total: 3800, renown: 60, notes: vec!["Clover had a good day and left something for you.".into()], passed_out: false };
+    w.place_animals();
+    w.ev.clear();
+}

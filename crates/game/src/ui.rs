@@ -17,14 +17,23 @@ impl R {
     pub fn y2(&self) -> i32 { self.y + self.h }
 }
 
-pub const INK: u32 = 0xff4a2c34;
-pub const SOFT: u32 = 0xff8a6450;
-pub const FAINT: u32 = 0xffb8946c;
+// The interface is quiet: smoked oak panes with cut corners in thin aged brass, so the world keeps the colour.
+/// Main text on a pane.
+pub const INK: u32 = 0xffefe6d4;
+pub const SOFT: u32 = 0xffb8ac9a;
+pub const FAINT: u32 = 0xff857a6c;
 pub const CREAM: u32 = 0xfffff4dc;
-pub const RED: u32 = 0xffc03c40;
-pub const GREEN: u32 = 0xff3c8048;
-pub const BLUE: u32 = 0xff3c64a0;
-pub const GOLD: u32 = 0xffa86c10;
+pub const RED: u32 = 0xffe08a78;
+pub const GREEN: u32 = 0xffa4c494;
+pub const BLUE: u32 = 0xffa0bccc;
+pub const GOLD: u32 = 0xffdcbc7c;
+/// Text on lit glass and key caps.
+pub const DUSK: u32 = 0xff3a2030;
+pub const NIGHT: u32 = 0xff282421;
+pub const BRASS: u32 = 0xffa48c62;
+
+/// Rectangle with its corners cut off, the house shape for every pane.
+fn cut_rect(im: &mut Img, x: i32, y: i32, w: i32, h: i32, k: i32, c: u32) { for j in 0..h { let e = (k - j).max(k - (h - 1 - j)).max(0); im.rect(x + e, y + j, w - e * 2, 1, c) } }
 
 /// What happened to a widget this frame.
 #[derive(Copy, Clone, Debug, Default)]
@@ -72,7 +81,7 @@ impl Focus {
             return;
         }
         let here = self.cur.and_then(|c| self.prev.iter().find(|w| w.0 == c)).copied();
-        let Some((id, a)) = here else { self.cur = self.prev.first().map(|w| w.0); return };
+        let Some((id, a)) = here else { self.cur = self.prev.iter().min_by_key(|w| (w.1.y / 6, w.1.x)).map(|w| w.0); return };
         if !step { return }
         let (ax, ay) = a.mid();
         let best = self.prev.iter().filter(|w| w.0 != id).filter_map(|w| {
@@ -130,34 +139,45 @@ impl<'a> Cx<'a> {
     }
     // ---- skin ----
     pub fn panel(&mut self, a: R) {
-        self.fill(r(a.x + 3, a.y + 4, a.w, a.h), 0x50140c20);
+        self.fill(r(a.x + 4, a.y + 5, a.w - 4, a.h - 2), 0x600c0a08);
         let s = self.sprite("panel", &[], || {
-            let mut im = Img::new(28, 28);
-            let wood = ramp(0xa8683c);
-            im.rect(1, 0, 26, 28, wood[0]); im.rect(0, 1, 28, 26, wood[0]);
-            im.rect(1, 1, 26, 26, wood[2]); im.rect(1, 1, 26, 1, wood[4]); im.rect(1, 1, 1, 26, wood[3]); im.rect(1, 26, 26, 1, wood[1]); im.rect(26, 1, 1, 26, wood[1]);
-            im.rect(4, 4, 20, 20, wood[0]); im.rect(5, 5, 18, 18, rgb(0xfbe9c4)); im.rect(5, 5, 18, 1, rgb(0xe0c090)); im.rect(5, 5, 1, 18, rgb(0xe8cca0)); im.rect(5, 22, 18, 1, rgb(0xfff8e4));
-            // brass corners
-            for (cx, cy) in [(0, 0), (22, 0), (0, 22), (22, 22)] { im.rect(cx, cy, 6, 6, rgb(0x6a3c20)); im.rect(cx + 1, cy + 1, 4, 4, rgb(0xe8b048)); im.rect(cx + 1, cy + 1, 4, 1, rgb(0xffe8a0)); im.set(cx + 2, cy + 3, rgb(0x9a6420)); im.set(cx + 3, cy + 3, rgb(0xb87c28)) }
-            for (x, y) in [(0, 0), (27, 0), (0, 27), (27, 27)] { im.set(x, y, 0) }
+            let mut im = Img::new(48, 48);
+            let br = ramp(0xa48c62);
+            cut_rect(&mut im, 0, 0, 48, 48, 9, rgb(0x1d1a18));
+            cut_rect(&mut im, 1, 1, 46, 46, 9, br[2]);
+            cut_rect(&mut im, 2, 2, 44, 44, 9, rgb(0x1d1a18));
+            cut_rect(&mut im, 3, 3, 42, 42, 9, rgb(0x4a433c));
+            cut_rect(&mut im, 4, 4, 40, 40, 9, rgb(0x342f2b));
+            // light catches the upper left of the metal
+            for i in 10..38 { im.set(i, 1, br[4]); im.set(1, i, br[3]); im.set(46, i, br[1]); im.set(i, 46, br[1]) }
+            for i in 0..9 { im.set(1 + i, 10 - i, br[4]) }
+            // scrollwork: a curl growing inward from each corner, with a bead of glass
+            for (fx, fy) in [(false, false), (true, false), (false, true), (true, true)] {
+                let mut p = |x: i32, y: i32, c: u32| im.set(if fx { 47 - x } else { x }, if fy { 47 - y } else { y }, c);
+                for (x, y) in [(5, 14), (6, 15), (7, 15), (8, 14), (8, 13), (7, 12), (14, 5), (15, 6), (15, 7), (14, 8), (13, 8), (12, 7), (9, 11), (10, 10), (11, 9), (5, 16), (16, 5), (5, 17), (17, 5), (5, 18), (18, 5)] { p(x, y, br[2]) }
+                for (x, y, c) in [(3, 3, 0x120f28u32), (4, 3, 0x1d1a18), (3, 4, 0x1d1a18), (5, 3, 0x1d1a18), (3, 5, 0x1d1a18), (4, 5, 0x1d1a18), (5, 4, 0x1d1a18), (4, 4, 0xffc860)] { p(x, y, rgb(c)) }
+            }
             im
         });
-        self.nine(s, a, 7);
+        self.nine(s, a, 20);
     }
-    /// Panel with a ribbon title.
+    /// Panel with its title on a lit glass plate, hung from chains.
     pub fn window(&mut self, a: R, title: &str) {
         self.panel(a);
-        let w = font::text_w(title) + 30;
+        let w = (font::text_w(title) + 36).max(70);
         let x = a.x + (a.w - w) / 2;
-        let s = self.sprite("ribbon", &[], || {
-            let mut im = Img::new(36, 19);
-            let c = ramp(0xb8443c); let d = ramp(0x8a2c34);
-            im.poly(&[(0.0, 5.0), (12.0, 5.0), (12.0, 19.0), (0.0, 19.0), (4.0, 12.0)], d[2]); im.poly(&[(24.0, 5.0), (36.0, 5.0), (32.0, 12.0), (36.0, 19.0), (24.0, 19.0)], d[1]);
-            im.rect(6, 1, 24, 15, c[2]); im.rect(6, 1, 24, 1, c[4]); im.rect(6, 3, 24, 1, rgb(0xf0c060)); im.rect(6, 13, 24, 1, rgb(0xf0c060)); im.rect(6, 15, 24, 1, c[1]);
-            im.outline(); im
+        let s = self.sprite("plate", &[], || {
+            let mut im = Img::new(48, 21);
+            let br = ramp(0xa48c62);
+            cut_rect(&mut im, 0, 2, 48, 17, 8, rgb(0x1d1a18)); cut_rect(&mut im, 1, 3, 46, 15, 7, br[2]); cut_rect(&mut im, 2, 4, 44, 13, 6, rgb(0x4a3a2c));
+            for j in 0..11 { let e = (5 - j).max(j - 5).max(0); for i in 3 + e..45 - e { let k = 1.0 - ((j as f32 - 5.0) / 6.0).abs(); im.set(i, 5 + j, mix(rgb(0xc8b083), rgb(0xe6d6b0), k)) } }
+            for i in 9..39 { im.set(i, 3, br[4]); im.set(i, 17, br[1]) }
+            for x in [7, 40] { im.rect(x, 0, 1, 4, br[3]); im.rect(x - 1, 1, 3, 1, br[1]) }
+            im
         });
-        self.nine_h(s, r(x, a.y - 9, w, 19), 12);
-        self.text_mid(a.x + a.w / 2, a.y - 5, title, CREAM);
+        self.fill(r(x + 6, a.y - 13, w - 12, 23), 0x10ffe8c0);
+        self.nine_h(s, r(x, a.y - 10, w, 21), 14);
+        self.text_mid(a.x + a.w / 2, a.y - 4, title, DUSK);
     }
     fn nine_h(&mut self, s: Sp, a: R, b: i32) {
         for (sx, sw, x, w) in [(0, b, a.x, b), (b, s.w as i32 - b * 2, a.x + b, a.w - b * 2), (s.w as i32 - b, b, a.x2() - b, b)] {
@@ -165,29 +185,46 @@ impl<'a> Cx<'a> {
         }
     }
     pub fn well(&mut self, a: R) {
-        let s = self.sprite("well", &[], || { let mut im = Img::new(12, 12); im.rect(0, 0, 12, 12, rgb(0xb8895c)); im.rect(1, 1, 10, 10, rgb(0xf0d4a4)); im.rect(1, 1, 10, 1, rgb(0xd4ac7c)); im.rect(1, 1, 1, 10, rgb(0xdcb888)); for p in [(0, 0), (11, 0), (0, 11), (11, 11)] { im.set(p.0, p.1, 0) } im });
-        self.nine(s, a, 3);
+        let s = self.sprite("well", &[], || { let mut im = Img::new(16, 16); cut_rect(&mut im, 0, 0, 16, 16, 3, rgb(0x5f564b)); cut_rect(&mut im, 1, 1, 14, 14, 3, rgb(0x24201e)); cut_rect(&mut im, 2, 2, 12, 12, 2, rgb(0x282421)); for i in 4..12 { im.set(i, 15, rgb(0x6a6156)) } im });
+        self.nine(s, a, 5);
     }
     pub fn dark(&mut self, a: R) {
-        let s = self.sprite("dark", &[], || { let mut im = Img::new(12, 12); im.rect(0, 0, 12, 12, 0xe0241828); im.rect(1, 1, 10, 10, 0xd03a2a40); im.rect(1, 1, 10, 1, 0xd05a4664); for p in [(0, 0), (11, 0), (0, 11), (11, 11)] { im.set(p.0, p.1, 0) } im });
-        self.nine(s, a, 3);
+        let s = self.sprite("dark", &[], || { let mut im = Img::new(16, 16); cut_rect(&mut im, 0, 0, 16, 16, 3, 0xe81d1a18); cut_rect(&mut im, 1, 1, 14, 14, 3, 0xe02e2a27); for i in 4..12 { im.set(i, 1, 0xf06f665a) } im.set(1, 7, 0xffa48c62); im.set(1, 8, 0xffa48c62); im });
+        self.nine(s, a, 5);
     }
-    fn cap(&mut self, a: R, hot: bool, on: bool) {
-        let s = self.sprite("cap", &[hot as u32, on as u32], || {
-            let mut im = Img::new(14, 14);
-            let c = ramp(if on { 0xe8b048 } else if hot { 0xf8d890 } else { 0xe4bc84 });
-            im.rect(0, 0, 14, 14, rgb(0x6a3c2c)); im.rect(1, 1, 12, 12, c[2]); im.rect(1, 1, 12, 1, c[4]); im.rect(1, 11, 12, 2, c[1]);
-            for p in [(0, 0), (13, 0), (0, 13), (13, 13)] { im.set(p.0, p.1, 0) }
+    pub fn tab_bg(&mut self, a: R, on: bool, hot: bool) {
+        let s = self.sprite("tabbg", &[on as u32, hot as u32, a.h as u32], || {
+            let mut im = Img::new(a.w, a.h);
+            let br = ramp(if on || hot { 0xc4a874 } else { 0x6e604a });
+            // a little gabled lantern
+            for (k, c) in [(0, rgb(0x1d1a18)), (1, br[2]), (2, rgb(0x1d1a18))] { for j in k..a.h { let e = (8 - (j - k) * 2).max(k); im.rect(e.max(k), j, a.w - e.max(k) * 2, 1, c) } }
+            for j in 3..a.h { let e = (8 - (j - 3) * 2).max(3); im.rect(e, j, a.w - e * 2, 1, if on { mix(rgb(0xe6d6b0), rgb(0xbfa678), j as f32 / a.h as f32) } else if hot { rgb(0x6c5f4b) } else { rgb(0x3d3731) }) }
             im
         });
-        self.nine(s, a, 4);
+        self.put(s, a.x, a.y);
     }
-    /// Pointing hand, bobbing gently beside the focused widget when no pointer is in use.
+    /// Lozenge of glass; `hot` lights it.
+    fn cap(&mut self, a: R, hot: bool, on: bool) {
+        let s = self.sprite("cap", &[hot as u32, on as u32], || {
+            let mut im = Img::new(20, 20);
+            let br = ramp(if hot || on { 0xc4a874 } else { 0x786850 });
+            cut_rect(&mut im, 0, 0, 20, 20, 5, rgb(0x1d1a18)); cut_rect(&mut im, 1, 1, 18, 18, 5, br[2]);
+            for i in 6..14 { im.set(i, 1, br[4]); im.set(i, 18, br[1]) }
+            let (a, b) = if hot { (0xecdfc0, 0xcdb68c) } else if on { (0x657868, 0x4a5a4e) } else { (0x554c43, 0x3b352f) };
+            for j in 0..16 { let e = (4 - j).max(j - 11).max(0); im.rect(2 + e, 2 + j, 16 - e * 2, 1, mix(rgb(a), rgb(b), j as f32 / 15.0)) }
+            im
+        });
+        self.nine(s, a, 6);
+    }
+    /// A small moth of light keeps beside whatever is chosen when no pointer is in use.
     fn hand(&mut self, a: R) {
         if self.focus.mouse { return }
-        let s = self.sprite("hand", &[], || Img::text(&["..####.........", ".#wwww######...", "#wwwwwwwwwww#..", "#wwwwwwwwwww#..", "#wwwww######...", "#wwwwww#.......", "#wwwww##.......", ".#wwww#........", "..####........."], &[('#', 0x3a2030), ('w', 0xfff4e0)]));
-        let bob = (self.t * 3.0) as i32 % 2;
-        self.put(s, a.x - 12 + bob, a.y + a.h / 2 - 4);
+        let f = (self.t * 4.0) as i32 % 2;
+        let s = self.sprite("moth", &[f as u32], || if f == 0 { Img::text(&[".#.......#.", "#o#.b.b.#o#", "#ow#.b.#wo#", "#oww#b#wwo#", ".#owwbwwo#.", "..#owbwo#..", ".#oo#b#oo#.", ".#o#.b.#o#.", "..#.....#.."], &[('#', 0x7a4a28), ('w', 0xfff8d8), ('o', 0xffc860), ('b', 0x4a3a2c)]) } else { Img::text(&["...........", "..#.b.b.#..", "..##.b.##..", "..#w#b#w#..", "..#owbwo#..", "..#owbwo#..", "...#obo#...", "...#.b.#...", "..........."], &[('#', 0x7a4a28), ('w', 0xfff8d8), ('o', 0xffc860), ('b', 0x4a3a2c)]) });
+        let (x, y) = (a.x - 12, a.y + a.h / 2 - 5 + (self.t * 2.0) as i32 % 2);
+        let g = self.sprite("mglow", &[], || { let mut im = Img::new(21, 21); for y in 0..21 { for x in 0..21 { let d = (((x - 10) * (x - 10) + (y - 10) * (y - 10)) as f32).sqrt() / 10.5; if d < 1.0 { im.set(x, y, (((1.0 - d) * 6.0).ceil() / 6.0 * 70.0) as u32 * 0x1000000 | 0xffc860) } } } im });
+        self.put(g, x - 5, y - 6);
+        self.put(s, x, y);
     }
     // ---- widgets ----
     pub fn area(&mut self, id: u64, a: R) -> Resp {
@@ -203,15 +240,22 @@ impl<'a> Cx<'a> {
     pub fn button_on(&mut self, name: &str, a: R, label: &str, on: bool, enabled: bool) -> bool {
         let q = self.area(key(name, &[]), a);
         self.cap(a, q.hot, on);
-        self.text_mid(a.x + a.w / 2, a.y + (a.h - 9) / 2, label, if enabled { INK } else { FAINT });
+        self.text_mid(a.x + a.w / 2, a.y + (a.h - 9) / 2, label, if !enabled { if q.hot { 0xffa07848 } else { FAINT } } else if q.hot { DUSK } else { INK });
         if q.hot { self.hand(a) }
         if q.click { self.sfx.push(if enabled { "ui_ok" } else { "deny" }) }
         q.click && enabled
     }
+    /// Lamplight falling across a row.
+    pub fn lit(&mut self, a: R) {
+        let s = self.sprite("litrow", &[], || { let mut im = Img::new(64, 4); for x in 0..64 { for y in 0..4 { im.set(x, y, (((1.0 - x as f32 / 72.0) * 70.0) as u32) << 24 | 0xd8c090) } } im });
+        self.f.ui.push(quad(s, a.x, a.y).size(a.w, a.h));
+        self.fill(r(a.x, a.y, 2, a.h), 0xffd8bc84);
+        self.fill(r(a.x + 2, a.y, a.w - 2, 1), 0x60d8c8a4); self.fill(r(a.x + 2, a.y2() - 1, a.w - 2, 1), 0x60d8c8a4);
+    }
     /// One line in a list.
     pub fn row(&mut self, id: u64, a: R) -> Resp {
         let q = self.area(id, a);
-        if q.hot { self.fill(a, 0x60f0a840); self.frame(a, 0xffc07830); self.hand(a) }
+        if q.hot { self.lit(a); self.hand(a) }
         if q.click { self.sfx.push("ui_ok") }
         q
     }
@@ -229,8 +273,8 @@ impl<'a> Cx<'a> {
         if max > 0 {
             let h = (a.h * vis as i32 / rows as i32).max(10);
             let y = a.y + (a.h - h) * s / max;
-            self.fill(r(a.x2() - 4, a.y, 3, a.h), 0xffd8b484);
-            self.fill(r(a.x2() - 4, y, 3, h), 0xffa06c44);
+            self.fill(r(a.x2() - 4, a.y, 3, a.h), 0xff24201e);
+            self.fill(r(a.x2() - 4, y, 3, h), BRASS);
         }
         // rows just outside stay reachable by pad
         if !self.focus.mouse {
@@ -255,7 +299,18 @@ impl<'a> Cx<'a> {
         if s.n > 1 { let t = s.n.to_string(); let tw = font::text_w(&t); self.text_out(x + 17 - tw, y + 9, &t, CREAM) }
     }
     pub fn slot_bg(&mut self, x: i32, y: i32, on: bool, hot: bool) {
-        let s = self.sprite("slot", &[on as u32, hot as u32], || { let mut im = Img::new(20, 20); im.rect(0, 0, 20, 20, rgb(if on { 0xc83c34 } else if hot { 0xe89830 } else { 0x9a6c48 })); im.rect(1, 1, 18, 18, rgb(if on || hot { 0xfff0c8 } else { 0xe8c898 })); im.rect(2, 2, 16, 16, rgb(if hot || on { 0xf8dcac } else { 0xdcb684 })); im.rect(2, 2, 16, 1, rgb(0xc49a6c)); im.rect(2, 2, 1, 16, rgb(0xcca476)); for p in [(0, 0), (19, 0), (0, 19), (19, 19)] { im.set(p.0, p.1, 0) } im });
+        let s = self.sprite("slot", &[on as u32, hot as u32], || {
+            let mut im = Img::new(20, 20);
+            cut_rect(&mut im, 0, 0, 20, 20, 3, rgb(if on { 0xe4cc98 } else if hot { 0xb89c6c } else { 0x5f564b }));
+            cut_rect(&mut im, 1, 1, 18, 18, 3, rgb(if on || hot { 0x302a26 } else { 0x24201e }));
+            for y in 2..18 { for x in 2..18 { if !im.on(x, y) || (x < 4 || x > 15) && (y < 4 || y > 15) && (x.min(19 - x) + y.min(19 - y)) < 6 { continue }
+                let d = (((x as f32 - 9.5).powi(2) + (y as f32 - 9.5).powi(2)).sqrt() / 11.0).min(1.0);
+                let c = if on { mix(rgb(0xcdb486), rgb(0x7d6c50), d) } else if hot { mix(rgb(0x857660), rgb(0x544b40), d) } else { mix(rgb(0x4b443c), rgb(0x37322c), d) };
+                im.set(x, y, c) } }
+            // a glint across the glass
+            for k in 0..5 { im.over(4 + k, 8 - k, if on { 0x60ffffff } else { 0x30ffffff }) }
+            im
+        });
         self.put(s, x, y);
     }
     /// Inventory slot widget, 20x20.
@@ -264,20 +319,25 @@ impl<'a> Cx<'a> {
         let q = self.area(id, a);
         self.slot_bg(x, y, on, q.hot);
         if let Some(s) = s { self.stack(w, s, x + 2, y + 2); if q.hot { self.tip = Some(describe(s, w)) } }
-        if dim { self.fill(r(x + 1, y + 1, 18, 18), 0x90dcb684) }
+        if dim { self.fill(r(x + 2, y + 2, 16, 16), 0xa0302b27) }
         if q.hot { self.hand(a) }
         q
     }
+    /// A glass tube between brass caps, with a bright wick where the level stands.
     pub fn bar(&mut self, a: R, k: f32, c: u32) {
-        self.fill(a, 0xff4a2c34);
-        let b = a.inset(1);
-        self.fill(b, 0xff7a5a50);
+        self.fill(r(a.x + 1, a.y, a.w - 2, a.h), 0xff1d1a18);
+        self.fill(r(a.x, a.y + 1, 2, a.h - 2), BRASS); self.fill(r(a.x2() - 2, a.y + 1, 2, a.h - 2), BRASS);
+        let b = r(a.x + 2, a.y + 1, a.w - 4, a.h - 2);
+        self.fill(b, 0xff3a342f);
         let w = (b.w as f32 * k.clamp(0.0, 1.0)).round() as i32;
-        self.fill(r(b.x, b.y, w, b.h), c | 0xff00_0000);
-        self.fill(r(b.x, b.y, w, 1), 0x70ffffff);
+        let c = c | 0xff00_0000;
+        self.fill(r(b.x, b.y, w, b.h), c);
+        self.fill(r(b.x, b.y + b.h - b.h / 3, w, b.h / 3), 0x38180838);
+        self.fill(r(b.x, b.y, w, 1), 0x80ffffff);
+        if w > 1 && w < b.w { self.fill(r(b.x + w - 1, b.y, 1, b.h), 0xfffff4c8) }
     }
     pub fn hearts(&mut self, x: i32, y: i32, n: u32, max: u32) {
-        for i in 0..max { let on = i < n; let s = self.sprite("hrt", &[on as u32], || Img::text(&[".##.##.", "#ww#ww#", "#wwwww#", "#wwwww#", ".#www#.", "..#w#..", "...#..."], &[('#', if on { 0x8a2038 } else { 0xb8946c }), ('w', if on { 0xf05068 } else { 0xe8cca0 })])); self.put(s, x + i as i32 * 8, y) }
+        for i in 0..max { let on = i < n; let s = self.sprite("hrt", &[on as u32], || Img::text(&[".##.##.", "#ww#ww#", "#wwwww#", "#wwwww#", ".#www#.", "..#w#..", "...#..."], &[('#', if on { 0x8a2048 } else { 0x5f564b }), ('w', if on { 0xff6880 } else { 0x3b352f })])); self.put(s, x + i as i32 * 8, y) }
     }
     pub fn coin(&mut self, x: i32, y: i32) { let s = self.sprite("coin", &[], || Img::text(&["..###..", ".#www#.", "#wwoww#", "#wowow#", "#wwoww#", ".#www#.", "..###.."], &[('#', 0x8a5010), ('w', 0xffd048), ('o', 0xd89020)])); self.put(s, x, y) }
     pub fn gold(&mut self, x: i32, y: i32, g: i64, c: u32) { let e = self.text(x, y, &commas(g), c); self.coin(e + 2, y + 1) }
@@ -290,8 +350,8 @@ impl<'a> Cx<'a> {
     pub fn prompt(&mut self, x: i32, y: i32, a: Act, t: &str) -> i32 {
         let k = self.inp.device.prompt(a);
         let w = font::text_w(k) + 6;
-        self.fill(r(x + 1, y - 2, w - 2, 12), 0xff3a2434); self.fill(r(x, y - 1, w, 10), 0xff3a2434); self.fill(r(x + 1, y - 1, w - 2, 9), 0xfff4e4c8);
-        self.text(x + 3, y - 1, k, INK);
+        self.fill(r(x + 1, y - 2, w - 2, 12), 0xff1d1a18); self.fill(r(x, y - 1, w, 10), 0xff1d1a18); self.fill(r(x + 1, y - 1, w - 2, 9), 0xfff0dcb0);
+        self.text(x + 3, y - 1, k, DUSK);
         self.text(x + w + 3, y, t, SOFT)
     }
     pub fn draw_tip(&mut self) {
@@ -309,9 +369,9 @@ impl<'a> Cx<'a> {
         for l in lines { self.text(x + 8, yy, &l, SOFT); yy += font::LINE }
     }
     pub fn panel_small(&mut self, a: R) {
-        self.fill(r(a.x + 2, a.y + 2, a.w, a.h), 0x50140c20);
-        let s = self.sprite("psm", &[], || { let mut im = Img::new(16, 16); let w = ramp(0xa8683c); im.rect(0, 0, 16, 16, w[0]); im.rect(1, 1, 14, 14, w[2]); im.rect(1, 1, 14, 1, w[4]); im.rect(3, 3, 10, 10, w[0]); im.rect(4, 4, 8, 8, rgb(0xfbe9c4)); for p in [(0, 0), (15, 0), (0, 15), (15, 15)] { im.set(p.0, p.1, 0) } im });
-        self.nine(s, a, 5);
+        self.fill(r(a.x + 2, a.y + 2, a.w, a.h), 0x600c0a08);
+        let s = self.sprite("psm", &[], || { let mut im = Img::new(20, 20); let br = ramp(0xa48c62); cut_rect(&mut im, 0, 0, 20, 20, 4, rgb(0x1d1a18)); cut_rect(&mut im, 1, 1, 18, 18, 4, br[2]); cut_rect(&mut im, 2, 2, 16, 16, 4, rgb(0x1d1a18)); cut_rect(&mut im, 3, 3, 14, 14, 3, rgb(0x352f2b)); for i in 5..15 { im.set(i, 1, br[4]); im.set(i, 18, br[1]) } im });
+        self.nine(s, a, 6);
     }
 }
 

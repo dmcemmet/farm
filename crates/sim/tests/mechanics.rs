@@ -410,3 +410,17 @@ fn hop_a_fence() {
     for i in 0..60 { w.tick(1.0 / 60.0, &Control { mx: 1.0, jump: i == 0, ..Default::default() }) }
     assert!(w.p.x > 51.0 * TILE, "jumping should clear it: {}", w.p.x / TILE);
 }
+
+#[test]
+fn festival_opens_around_someone_already_waiting() {
+    let mut w = World::new(5, "A", "B", Avatar::default());
+    let f = DATA.fests.iter().find(|f| f.id == DATA.fests[0].id).unwrap();
+    w.set_date(1, f.season as u32, f.day);
+    w.p.map = MapId::from_key(&f.map).unwrap();
+    w.min = f.from as f32 - 5.0;
+    w.pass_time(10.0);
+    assert!(w.fest.is_some());
+    w.min = f.to as f32;
+    w.pass_time(10.0);
+    assert!(w.fest.is_none());
+}

@@ -230,7 +230,7 @@ impl Game {
         let mut out = Out::Stay;
         {
             let mut cx = Cx { atlas: &mut self.atlas, f: &mut self.frame, inp, focus: &mut self.focus, ptr, sfx: &mut self.sounds, t, tip: None };
-            if self.w.scene.is_none() { picked = hud::draw(&mut cx, &self.w, &self.toasts, &self.gots, self.banner.as_ref(), hint.as_deref(), self.spell, self.idle); }
+            if self.w.scene.is_none() { picked = hud::draw(&mut cx, &self.w, &self.toasts, &self.gots, self.banner.as_ref(), hint.as_deref(), self.spell, self.idle, !matches!(menu, Some(Menu::Bag(_)))); }
             if let Some(f) = &self.w.fishing { hud::fishing(&mut cx, &self.w, f, at) }
             if let Some(m) = &menu { if !matches!(m, Menu::Note(_)) { cx.fill(r(0, 0, vw, vh), 0x60140c20) } out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings) }
             else if let Some(k) = &mut talk { done = hud::talk(&mut cx, &self.w, k, self.settings.text) }

@@ -636,6 +636,8 @@ impl World {
         if self.acc_min >= 10.0 {
             self.acc_min -= 10.0;
             self.schedule_npcs();
+            // it may open, or wind down, while you stand there; never mid-contest
+            if self.fest.as_ref().is_none_or(|f| f.active.is_none()) { self.check_festival_entry() }
             self.check_events();
             if (self.min as u32) / 10 == 1440 / 10 {
                 self.toast("It's midnight. You should get some sleep soon.");

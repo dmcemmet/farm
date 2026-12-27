@@ -206,7 +206,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             eye(&mut hd, hx - 4, -1); eye(&mut hd, hx + 2, 1);
             hd.rect(hx - 5, hy + 8, 2, 1, blush); hd.rect(hx + 3, hy + 8, 2, 1, blush);
             hd.set(hx, hy + 7, skin[1]); if has("bignose") { hd.rect(hx - 1, hy + 7, 2, 1, skin[1]); hd.set(hx - 1, hy + 7, tone(skin[2], 0.8)) }
-            hd.rect(hx - 1, hy + 9, 2, 1, tone(skin[1], -1.4)); if has("gaptooth") { hd.set(hx, hy + 9, rgb(0xffffff)) }
+            hd.rect(hx - 1, hy + 9, 2, 1, mix(skin[0], rgb(0xb04048), 0.55)); if has("gaptooth") { hd.set(hx, hy + 9, rgb(0xffffff)) }
             if has("thickbrow") { hd.rect(hx - 5, ey - 2, 3, 1, brow); hd.rect(hx + 2, ey - 2, 3, 1, brow) }
             if has("freckles") { for x in [-3, 2] { hd.set(hx + x, hy + 8, skin[1]) } }
         }
@@ -217,7 +217,14 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         if has("monocle") { let x = hx + 1; for (a, b) in [(1, -1), (2, -1), (1, 3), (2, 3), (0, 0), (0, 1), (0, 2), (3, 0), (3, 1), (3, 2)] { hd.set(x + a, ey + b, rgb(0xf0c850)) } hd.set(x + 4, ey + 4, rgb(0xf0c850)) }
         if has("eyepatch") { hd.rect(hx + 1, ey - 1, 4, 4, ink); hd.line(hx - 6, ey - 3, hx + 5, ey - 1, ink) }
         let r = ramp(l.haircol);
-        if has("beard") || has("longbeard") { let n = if has("longbeard") { 10 } else { 4 }; for y in 0..n { let i = if y < 2 { 0 } else { (y - 1) / 2 }; let (a, b) = if side { (hx - 1 + i, hx + 6 - i / 2) } else { (hx - 6 + i, hx + 6 - i) }; for x in a..b { hd.set(x, hy + 8 + y, if (x + y) % 4 == 0 { r[1] } else if x < hx { r[3] } else { r[2] }) } } hd.rect(if side { hx + 4 } else { hx - 1 }, hy + 9, 2, 1, tone(skin[1], -1.6)); for y in 5..9 { hd.set(if side { hx - 1 } else { hx - 6 }, hy + y, r[2]); if !side { hd.set(hx + 5, hy + y, r[1]) } } }
+        if has("beard") || has("longbeard") {
+            // a rounded jaw-hugging shape: sideburns, bare cheeks, lit from the left
+            let rows: &[(i32, i32)] = if has("longbeard") { &[(-6, 6), (-6, 6), (-5, 5), (-5, 5), (-4, 4), (-4, 4), (-3, 3), (-2, 2)] } else { &[(-6, 6), (-5, 5), (-4, 4)] };
+            let shade = |x: i32, y: i32, last: bool| if last || x > hx + 3 { r[1] } else if x < hx - 2 && y < 2 { mix(r[2], r[3], 0.6) } else { r[2] };
+            for (y, (a, b)) in rows.iter().enumerate() { let (a, b) = if side { (hx + (a / 3), hx + b.min(&5) + 1) } else { (hx + a, hx + b) }; for x in a..b { hd.set(x, hy + 9 + y as i32, shade(x, y as i32, y + 1 == rows.len())) } }
+            if side { for x in 2..6 { hd.set(hx + x, hy + 8, r[2]) } for y in 6..9 { hd.set(hx - 1, hy + y, r[2]) } hd.rect(hx + 4, hy + 9, 2, 1, tone(skin[1], -1.2)) }
+            else { for x in -2..2 { hd.set(hx + x, hy + 8, r[2]) } for y in 6..9 { hd.set(hx - 6, hy + y, r[2]); hd.set(hx + 5, hy + y, r[1]) } hd.set(hx - 5, hy + 8, r[2]); hd.set(hx + 4, hy + 8, r[1]); hd.rect(hx - 1, hy + 9, 2, 1, tone(skin[1], -1.2)) }
+        }
         if has("stubble") || has("soot") { for x in -4..5 { if x % 2 == 0 { hd.over(hx + x, hy + 9, tone(skin[1], -0.6)) } } }
         if has("mustache") { let r = if hs == "balding" { ramp(0xf0f0f4) } else { r }; if side { hd.rect(hx + 3, hy + 8, 4, 1, r[2]) } else { hd.rect(hx - 4, hy + 8, 8, 1, r[2]); hd.set(hx - 5, hy + 7, r[3]); hd.set(hx + 4, hy + 7, r[2]) } }
         if has("wheat") { hd.line(hx + 1, hy + 9, hx + 5, hy + 8, rgb(0xe8c858)); hd.set(hx + 6, hy + 7, rgb(0xffe890)) }
@@ -283,7 +290,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         hd.rect(hx - w, hy, w * 2, 1, rgb(band)); hd.rect(hx - brim, hy + 1, brim * 2, 1, r[3]); hd.rect(hx - brim, hy + 2, brim * 2, 1, r[1]);
     };
     if has("hat_straw") { brimmed(&mut hd, 0xe8c468, 10, 5, 6, 0xc05040); for x in (hx - 9..hx + 10).step_by(3) { hd.set(x, hy + 2, rgb(0xb08838)) } }
-    if has("veil") { for y in hy + 3..hy + 12 { for x in hx - 9..hx + 9 { if (x + y) % 3 == 0 && !(y < hy + 10 && (hx - 5..hx + 6).contains(&x) && !back) { hd.set(x, y, rgb(0xf4ecd8)) } } } }
+    if has("veil") { for y in hy + 3..hy + 13 { for x in hx - 8..hx + 8 { if (x < hx - 6 || x > hx + 5 || back) && (!back || x % 3 == 0) && !(y < hy + 10 && (hx - 5..hx + 6).contains(&x) && !back) { hd.set(x, y, rgb(if x % 2 == 0 { 0xf4ecd8 } else { 0xd8ccac })) } } } }
     if has("hat_top") { brimmed(&mut hd, 0x3a3048, 8, 7, 5, 0xc04858) }
     if has("hat_captain") { let r = ramp(0xf4f4f8); hd.rect(hx - 7, hy - 3, 14, 3, r[2]); hd.rect(hx - 6, hy - 4, 12, 1, r[3]); hd.rect(hx + 4, hy - 3, 3, 3, r[1]); hd.rect(hx - 6, hy, 12, 2, rgb(0x2f4a6f)); if !back { hd.rect(hx - 5, hy + 2, 11, 1, rgb(0x1e2438)); hd.rect(hx - 1, hy - 2, 2, 3, rgb(0xffd050)) } }
     if has("hat_chef") { let r = ramp(0xf8f8fc); hd.ell(hx as f32, hy as f32 - 4.0, 8.0, 4.0, r[2]); hd.ell(hx as f32 + 4.0, hy as f32 - 3.5, 4.0, 3.0, r[1]); hd.rect(hx - 6, hy - 2, 12, 4, r[2]); for x in [-4, -1, 2] { hd.rect(hx + x, hy - 2, 1, 3, r[1]) } }
