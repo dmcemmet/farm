@@ -94,6 +94,8 @@ The museum wants one of everything you dig up. The smith improves tools, the car
 | **Your bag** | **Skills** |
 | ![The bag](docs/img/menu_bag.png) | ![The skills page](docs/img/menu_skills.png) |
 
+![The village on the map page](docs/img/map_town.png)
+
 ## The wilds
 
 | The Whisperwood | Lampwater Beach |
@@ -170,7 +172,7 @@ cargo run --release -p harness -- all           # that, plus goldens, GPU parity
 cargo run --release -p harness -- shots farm    # look at any scene without playing to it
 ```
 
-The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 78 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
+The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 82 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
 
 | Crate | |
 |---|---|

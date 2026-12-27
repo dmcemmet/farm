@@ -56,8 +56,10 @@ Exact numbers are in the [Almanac](ALMANAC.md).
 - **Faces at rest:** each `look` line in `crates/sim/data/npcs*.txt` names a head tilt (`tilt-3`) and an expression (`smirk`, `soft`, `calm`, `grin`, `shy`, `stern`, `wistful`). The portrait and the walking sprite both follow it. Sprites are 32×48.
 - **Interface:** smoked oak and aged brass, cream text, a round clock with hands. No bright blues. The pointer's companion is a small moth.
 - **Light:** lamps, windows, fires and glow-worms light the night in visible steps. All three colour channels take the step together, so the edge of a pool of light keeps its hue.
-- **Trees:** ten wild kinds in three shapes each, plus six fruit trees that each hang their fruit differently. `farm::wild_tree` decides what grows where.
+- **Trees:** ten wild kinds in three shapes each, plus six fruit trees, each with its own crown. Fruit sits singly or in pairs in the shaded hollows, and a bearing tree keeps its leaves green so the fruit reads. `farm::wild_tree` decides what grows where.
 - **Season and weather** are a pair of small brass-rimmed medallions beside the clock. The weather one shows the moon after dark.
+- **Roads:** on the farm and in the village they run straight, along the tile grid, so there are square plots to build on. Trails in the wilds bend.
+- **The map page** (`game::chart`) is drawn as an inked, colour-washed chart on old paper that changes with the season, your fields and your buildings.
 - **Round things look round:** the foot of a well, barrel, pot or plinth curves like its rim.
 - **Stone:** rocks are solids cut by planes, in eight shapes. Ore runs across them in a seam. Each stretch of the mine dresses its stone (frost, moss, glowing cracks, runes) and strews its own litter on the floor.
 - **The Gloam** wears warm charcoal, with every light it has swallowed burning behind its ribs.
