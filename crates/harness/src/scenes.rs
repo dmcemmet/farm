@@ -78,6 +78,13 @@ pub const SCENES: &[Scene] = &[
     ("farm_fall", || done(Rig::world(2, 17, 16.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
     ("farm_winter", || done(Rig::world(3, 6, 12.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
     ("sample_spring", || done(Rig::world(0, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
+    ("sprinklers", || {
+        let mut r = Rig::world(1, 9, 6.6).at(Farm, 40, 26, Dir::Up).with(|w| {
+            for x in 26..56 { for y in 16..34 { w.remove(Farm, x, y); w.soil.insert((x, y), Default::default()); } }
+            for (k, x, y) in [("sprinkler", 32, 20), ("sprinkler2", 37, 20), ("sprinkler_row", 42, 20), ("sprinkler_spin", 47, 20), ("sprinkler_feed", 33, 28), ("sprinkler3", 38, 28), ("sprinkler_tower", 47, 28)] { w.put(Farm, x, y, Obj::Machine { id: it(k), input: None, out: None, left: 0.0 }) }
+        });
+        r.settle(); r
+    }),
     ("sample_summer", || done(Rig::world(1, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
     ("sample_fall", || done(Rig::world(2, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
     ("sample_winter", || done(Rig::world(3, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
@@ -176,6 +183,7 @@ pub const SCENES: &[Scene] = &[
     ("ui_notices", || { let mut r = Rig::world(0, 20, 11.0).at(Inn, 17, 2, Dir::Up).with(friends); r.settle(); r.open(Menu::Of(Ui::Board)); r }),
     ("ui_errands", || { let mut r = Rig::world(0, 20, 11.0).at(Inn, 17, 2, Dir::Up).with(friends).with(|w| { for e in ["neil", "jug", "quest"] { w.take_errand(e); } }); r.settle(); r.open(Menu::Bag(Tab::Journal)); r }),
     ("board_harbour", || done(Rig::world(0, 20, 11.0).at(Town, 85, 49, Dir::Up))),
+    ("mine_loot", || { let mut r = Rig::world(1, 9, 13.0).with(lived_in); r.g.w.enter_floor(62); r.g.w.set_loot_for_show(); r.settle(); r }),
     ("board_mine", || done(Rig::world(0, 20, 11.0).at(Mountain, 24, 15, Dir::Up))),
     ("ui_ship", || ui(Ui::Ship)),
     ("ui_museum", || ui(Ui::Museum)),

@@ -699,3 +699,45 @@ fn neighbours_jobs_can_all_be_finished() {
         assert!(w.errand_done(&e.id) && !w.errand_open(e));
     }
 }
+
+/// Packs, strongboxes and urns turn up all the way down, can be reached, and give up every blade and charm in time.
+#[test]
+fn the_mine_is_worth_searching() {
+    use sim::loot::*;
+    let mut w = world();
+    for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+    w.p.max_health = 9999.0;
+    let (mut seen, mut boxes) = ([0; 3], 0);
+    for round in 0..3 {
+        for floor in 1..100 {
+            w.day = 10 + round * 9;
+            w.p.inv = vec![None; 36];
+            w.enter_floor(floor);
+            let here: Vec<((i32, i32), u8)> = w.objs[&MapId::Mine].iter().filter_map(|(p, o)| if let Obj::Cache(k, false) = o { Some((*p, *k)) } else { None }).collect();
+            if round == 0 && floor % 10 == 0 { assert!(here.iter().any(|h| h.1 == BOX), "no strongbox on floor {floor}") }
+            for (p, k) in here {
+                seen[k as usize] += 1; boxes += (k == BOX) as i32;
+                assert!(!w.map(MapId::Mine).is_solid(p.0, p.1 + 1) && w.map(MapId::Mine).warp_at(p.0, p.1).is_none());
+                (w.p.x, w.p.y, w.p.dir) = (p.0 as f32 * 16.0 + 8.0, (p.1 + 1) as f32 * 16.0 + 12.0, Dir::Up);
+                w.p.inv = vec![None; 36];
+                w.interact(p);
+                assert!(matches!(w.obj(MapId::Mine, p.0, p.1), Some(Obj::Cache(_, true))), "floor {floor}: nothing happened");
+                w.interact(p);
+                assert!(w.hint(p).is_none());
+            }
+        }
+    }
+    assert!(seen.iter().all(|n| *n > 25) && boxes < 90, "{seen:?}");
+    for id in BLADES.iter().map(|b| b.id).chain(CHARMS.iter().map(|c| c.0)) { assert!(w.collection.contains_key(id), "nobody would ever find {id}") }
+    // each stretch's finds beat the sword you would be carrying there, but not by miles
+    for b in &BLADES {
+        let sword = [7, 14, 23, 36, 54, 82][b.biome as usize] as f32 / 0.28;
+        let k = b.dmg as f32 * (1.0 + b.crit * 1.5) / b.dur / sword;
+        assert!((1.15..2.6).contains(&k), "{}: {k}", b.id);
+    }
+    // a charm works from the bag and nowhere else
+    w.p.inv = vec![None; 36];
+    let bare = w.blade_damage("ember_brand");
+    w.p.give(Stack::new(it("cinder_bead"), 1));
+    assert_eq!(w.blade_damage("ember_brand"), bare + 6);
+}

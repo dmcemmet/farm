@@ -249,7 +249,7 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
     let tw = a.x2() - tx - 14;
     cx.panel(a);
     if let Some(id) = &who {
-        let (look, name, ix) = if id == "player" { (w.p.avatar.look(), w.p.name.clone(), 900) } else { let i = npc_ix(id).unwrap_or(0); (w.look(i), DATA.npcs[i].first.clone(), i as u32) };
+        let (look, name, ix) = if id == "player" { (w.p.avatar.look(), w.p.name.clone(), 900) } else if let Some((k, s)) = sim::event::STRANGERS.iter().enumerate().find(|(_, s)| s.0 == id) { (sim::data::parse_look(s.2), s.1.to_string(), 901 + k as u32) } else { let i = npc_ix(id).unwrap_or(0); (w.look(i), DATA.npcs[i].first.clone(), i as u32) };
         let p = r(a.x + 5, a.y - 30, 102, 102);
         let back = key(&format!("{:?}", look.topcol), &[]) as u32 % 4;
                 // each speaker sits before one plain colour

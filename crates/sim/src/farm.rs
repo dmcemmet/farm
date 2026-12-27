@@ -289,7 +289,7 @@ impl World {
         let hc = h.id.def().cat;
         let made: Option<(Stack, u32, Option<(ItemId, u32)>, f32)> = match key {
             "preserves" if matches!(hc, Cat::Crop | Cat::Fruit | Cat::Forage) && h.id.def().energy > 0 => Some((Stack { of: Some(h.id), ..Stack::new(it("jam"), 1) }, 1, None, 1500.0)),
-            "keg" if matches!(hc, Cat::Fruit) || matches!(h.id.key(), "grape" | "strawberry" | "blueberry" | "melon" | "cranberry" | "starfruit" | "icemelon") => Some((Stack { of: Some(h.id), ..Stack::new(it("wine"), 1) }, 1, None, 5400.0)),
+            "keg" if matches!(hc, Cat::Fruit) || matches!(h.id.key(), "grape" | "strawberry" | "blueberry" | "melon" | "cranberry" | "starfruit" | "icemelon" | "raspberry" | "frostberry") => Some((Stack { of: Some(h.id), ..Stack::new(it("wine"), 1) }, 1, None, 5400.0)),
             "keg" if hc == Cat::Crop => Some((Stack { of: Some(h.id), ..Stack::new(it("juice"), 1) }, 1, None, 3600.0)),
             "seed_maker" => crop_by_item(h.id).map(|c| (Stack::new(DATA.crops[c].seeds, 2), 1, None, 20.0)),
             _ => DATA.processes.iter().find(|p| p.machine == id && p.input == h.id).map(|p| {
@@ -384,7 +384,7 @@ impl World {
 
     pub fn place_animals(&mut self) {
         let out = self.weather == Weather::Sun || self.weather == Weather::Wind;
-        let outside = out && self.season() != 3 && self.hour() < 18.0;
+        let outside = out && self.season() != 3 && self.hour() < self.sun().1 - 1.0;
         let (mut c, mut b) = (0, 0);
         for a in &mut self.animals {
             let barn = a.k().barn;
@@ -407,7 +407,7 @@ impl World {
 
     pub(crate) fn tick_animals(&mut self, dt: f32) {
         if self.animals.is_empty() { return }
-        if self.hour() >= 18.0 && self.animals.iter().any(|a| a.map == Some(MapId::Farm)) && self.p.map != MapId::Farm {
+        if self.hour() >= self.sun().1 - 1.0 && self.animals.iter().any(|a| a.map == Some(MapId::Farm)) && self.p.map != MapId::Farm {
             self.place_animals();
         }
         for i in 0..self.animals.len() {
@@ -537,11 +537,10 @@ impl World {
         for ((x, y), o) in farm {
             match o {
                 Obj::Machine { id, input, out, left } => match id.key() {
-                    "sprinkler" => self.wet(&[(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)]),
-                    "sprinkler2" | "sprinkler3" => {
-                        let r = if id.key() == "sprinkler2" { 1 } else { 2 };
-                        let v: Vec<_> = (-r..=r).flat_map(|a| (-r..=r).map(move |b| (x + a, y + b))).collect();
+                    k if k.starts_with("sprinkler") => {
+                        let v = sprinkled(k, (x, y));
                         self.wet(&v);
+                        if k == "sprinkler_feed" { for t in &v { if let Some(so) = self.soil.get_mut(t) { if so.fert.is_none() && so.crop.is_none() { so.fert = Some(it("fertilizer")) } } } }
                     }
                     "bee_house" if season != 3 && out.is_none() => {
                         let k = format!("bee_{x}_{y}");
@@ -757,6 +756,7 @@ pub fn fmt_min(m: f32) -> String {
 }
 pub const TIER_NAMES: [&str; 6] = ["Worn", "Copper", "Iron", "Silver", "Gold", "Glimmerite"];
 pub fn tool_name(t: &str, tier: u8) -> String {
+    if crate::loot::blade(t).is_some() { return it(t).def().name.clone() }
     format!("{} {}", TIER_NAMES[tier.min(5) as usize], it(t).def().name)
 }
 fn machine_help(k: &str) -> &'static str {
@@ -771,4 +771,18 @@ fn machine_help(k: &str) -> &'static str {
         "seed_maker" => "Hold a crop to turn it into seeds.",
         _ => "It hums to itself.",
     }
+}
+
+/// The tiles a sprinkler standing at `at` waters each morning.
+pub fn sprinkled(key: &str, at: (i32, i32)) -> Vec<(i32, i32)> {
+    let hit: fn(i32, i32) -> bool = match key {
+        "sprinkler" => |a, b| a.abs() + b.abs() == 1,
+        "sprinkler_row" => |a, b| b == 0 && a.abs() <= 3,
+        "sprinkler2" | "sprinkler_feed" => |a, b| a.abs().max(b.abs()) == 1,
+        "sprinkler_spin" => |a, b| a.abs() + b.abs() <= 2,
+        "sprinkler3" => |a, b| a.abs().max(b.abs()) <= 2,
+        "sprinkler_tower" => |a, b| a * a + b * b <= 18,
+        _ => |_, _| false,
+    };
+    (-4..=4).flat_map(|b| (-4..=4).map(move |a| (a, b))).filter(|&(a, b)| (a, b) != (0, 0) && hit(a, b)).map(|(a, b)| (at.0 + a, at.1 + b)).collect()
 }

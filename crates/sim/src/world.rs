@@ -113,6 +113,7 @@ pub enum Obj {
     Lever(bool),
     Treasure(Stack),
     Fountain(bool),
+    /** A pack, strongbox or urn; has it been searched? */ Cache(u8, bool),
     Lift,
 }
 impl Obj {
@@ -507,7 +508,16 @@ impl World {
     pub fn year(&self) -> u32 { self.day / 112 + 1 }
     pub fn weekday(&self) -> usize { (self.day % 7) as usize }
     pub fn hour(&self) -> f32 { self.min / 60.0 }
-    pub fn raining(&self) -> bool { matches!(self.weather, Weather::Rain | Weather::Storm) }
+    /// When the sun comes up and goes down today. The longest day falls in the middle of summer, the shortest in the middle of winter.
+    pub fn sun(&self) -> (f32, f32) {
+        let k = ((self.day % 112) as f32 - 41.5) / 112.0 * std::f32::consts::TAU;
+        (6.0 - 1.0 * k.cos(), 19.0 + 1.6 * k.cos())
+    }
+    /// Dark enough outside for lamps.
+    pub fn is_dark(&self) -> bool { let (up, down) = self.sun(); self.hour() > down - 0.9 || self.hour() < up + 0.5 }
+    /// The weather to be seen: a story scene can bring its own.
+    pub fn sky(&self) -> Weather { self.scene.as_ref().and_then(|s| s.sky).unwrap_or(self.weather) }
+    pub fn raining(&self) -> bool { matches!(self.sky(), Weather::Rain | Weather::Storm) }
     pub fn clock(&self) -> String {
         let m = (self.min as u32 / 10) * 10;
         let h = m / 60 % 24;

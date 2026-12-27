@@ -9,6 +9,7 @@ pub mod farm;
 pub mod festival;
 pub mod fishing;
 pub mod life;
+pub mod loot;
 pub mod map;
 pub mod tale;
 pub mod mine;

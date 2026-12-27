@@ -36,7 +36,7 @@ bread|Hearth Bread|Dish|75|55|loaf|d89848|f8d898|Toby taps the bottom and listen
 strawberry_cake|Strawberry Cake|Dish|320|130|cake|fff0f4|e83a50|Three layers and a small argument over the last slice.
 rhubarb_pie|Rhubarb Pie|Dish|400|120|pie|e8b060|d04860|Sour, sweet, sour, gone.
 apple_pie|Apple Pie|Dish|380|125|pie|e8b060|e8c878|Left on the sill, on purpose.
-pumpkin_pie|Pumpkin Pie|Dish|420|130|pie|d89040|f08828|Smells like the end of October.
+pumpkin_pie|Pumpkin Pie|Dish|420|130|pie|d89040|f08828|Smells like the last week of Fall.
 pumpkin_soup|Pumpkin Soup|Dish|340|120|bowl|f09030|fff0c0|Served in the pumpkin if Gus is showing off.
 pepper_poppers|Pepper Poppers|Dish|210|80|skewer|e84028|f8d060|Speed up for a while. So will you.
 corn_chowder|Corn Chowder|Dish|190|105|bowl|ffe080|68b048|Late summer in a pot.
@@ -79,3 +79,29 @@ pick|Pickaxe|Tool|0|0|pick|a87040|a0a8b8|Breaks rocks and ore.
 sword|Sword|Tool|0|0|sword|a87040|c8d0e0|For what waits in the Underglow.
 rod|Fishing Rod|Tool|0|0|rod|a87040|e8e8f0|Hold to cast, press when the float dips.
 scythe|Scythe|Tool|0|0|scythe|a87040|c8d0e0|Cuts weeds and grass into fiber and hay.
+canary_knife|Canary Knife|Tool|0|0|canary_knife|b8c0c8|e8c048|Small, bright, and very quick.
+pit_hammer|Pit Hammer|Tool|0|0|pit_hammer|808890|8a5a38|Slow to swing. Nothing argues with it twice.
+wreck_cutlass|Wrecker's Cutlass|Tool|0|0|wreck_cutlass|9cb4b4|c89a48|Still sharp after a century of salt.
+kedge_anchor|Kedge Anchor|Tool|0|0|kedge_anchor|687880|b8864c|Technically a boat part.
+thornblade|Thornblade|Tool|0|0|thornblade|78a058|6a4830|It was a root once. It hasn't quite stopped.
+root_maul|Root Maul|Tool|0|0|root_maul|8a6844|9cb860|A knot of old oak on the end of a pole.
+ember_brand|Ember Brand|Tool|0|0|ember_brand|d06838|ffe08c|Warm to hold, even in winter.
+slag_cleaver|Slag Cleaver|Tool|0|0|slag_cleaver|6c6064|f0a050|Poured, not forged. Heavy as an argument.
+night_glass|Night Glass|Tool|0|0|night_glass|40565c|9cd8d0|You can see the edge only when it moves.
+keepers_glaive|Keeper's Glaive|Tool|0|0|keepers_glaive|e0c070|5c8c88|A lampkeeper's wick trimmer, for a very large lamp.
+canary_feather|Canary Feather|Quest|0|0|canary_feather|e8c040|7a5a40|While it's in your bag, ladders are easier to find.
+limpet_ring|Limpet Ring|Quest|0|0|limpet_ring|d0b898|88a8a4|While it's in your bag, blows hurt less.
+root_knot|Root Knot|Quest|0|0|root_knot|8a6844|90b458|While it's in your bag, wounds close slowly in the mine.
+cinder_bead|Cinder Bead|Quest|0|0|cinder_bead|c04828|ffd080|While it's in your bag, you hit harder.
+keepers_lens|Keeper's Lens|Quest|0|0|keepers_lens|d0a848|9cd0c8|While it's in your bag, you see where to strike, and further.
+sprinkler_row|Row Sprinkler|Machine|140|0|sprinkler|b87448|a0d8f0|A pipe that waters 3 tiles to its left and 3 to its right each morning.
+sprinkler_spin|Spinning Sprinkler|Machine|550|0|sprinkler|c8a048|a0d8f0|Whirls round and waters a diamond of 12 tiles each morning.
+sprinkler_feed|Compost Sprinkler|Machine|800|0|sprinkler|6e8c4c|a0d8f0|Waters the 8 tiles around it and works Rich Compost into any that are empty.
+sprinkler_tower|Rain Tower|Machine|2400|0|sprinkler|5a9a90|a0f0ff|Waters every tile within 4 steps each morning. Hard to miss.
+garden_slaw|Garden Slaw|Dish|130|70|bowl|b8dc80|d8506c|Quick to make and quicker to vanish.
+asparagus_eggs|Eggs and Asparagus|Dish|190|95|plate|8cba5c|ffd050|The best breakfast Spring has to offer.
+cucumber_bites|Cucumber Bites|Dish|170|75|plate|a8d080|f4ecd0|Mina cuts the crusts off. Toby quietly eats the crusts.
+raspberry_fool|Raspberry Fool|Dish|290|100|bowl|f0b0b8|cc3456|Cream and berries, folded twice and no more.
+roast_roots|Roast Roots|Dish|280|120|plate|d8a058|e8d8a0|Sticky at the edges, sweet all through.
+broccoli_bake|Broccoli Bake|Dish|360|125|bowl|e8b848|5e9a4c|The one way Pim has ever finished it.
+winter_hash|Winter Hash|Dish|260|120|plate|8cc060|d8b070|Yesterday's supper, only better.

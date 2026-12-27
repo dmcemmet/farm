@@ -4,7 +4,22 @@ use crate::map::*;
 use crate::world::*;
 
 #[derive(Clone, Debug)]
-pub struct Actor { pub id: String, pub x: f32, pub y: f32, pub dir: Dir, pub to: Option<(f32, f32)>, pub walk: f32, pub moving: bool, pub emote: Option<(char, f32)> }
+pub struct Actor { pub id: String, pub x: f32, pub y: f32, pub dir: Dir, pub to: Option<(f32, f32)>, pub walk: f32, pub moving: bool, pub emote: Option<(char, f32)>, pub speed: f32, /** What they are busy with, if anything. */ pub act: Option<(crate::life::Doing, Dir)> }
+/// Scenery that only exists for the length of a scene.
+#[derive(Clone, Debug)]
+pub struct Extra { pub kind: String, pub x: f32, pub y: f32, pub to: Option<(f32, f32)>, pub speed: f32 }
+
+/// People who pass through a story without moving in.
+pub const STRANGERS: [(&str, &str, &str); 7] = [
+    ("captain", "Captain Wray", "skin:a8704c hair:braid haircol:c8c4bc eye:4a6a6a top:coat topcol:6a3a34 under:f0e8d8 bottom:3a3a3c acc:hat_captain,earrings,square,keen,wrinkles,tilt2,smirk build:tall"),
+    ("surveyor", "Mr Plimm", "skin:f0d0b4 hair:swept haircol:6a5a4a eye:5a6a6a top:coat topcol:6a6e68 under:f4f0e4 bottom:4a4a48 acc:glasses,bowtie,pencil,long,tilt-2,shy build:lanky"),
+    ("ada", "Ada Marlow", "skin:d8a888 hair:bun haircol:8a7a6a eye:4a6a5a top:coat topcol:5a7a6a under:f0e4cc bottom:4a4440 acc:scarf,satchel,round,wrinkles,tilt3,wistful build:adult"),
+    ("elsie", "Elsie Marlow", "skin:e0b494 hair:pigtails haircol:a87a48 eye:4a6a5a top:dress topcol:c87850 under:f4ecd8 bottom:c87850 acc:freckles,gaptooth,roundeyes,round,tilt-4,grin build:child"),
+    ("thomas", "Thomas Marlow", "skin:d8a888 hair:balding haircol:b0a898 eye:5a6a5a top:vest topcol:7a6a4a under:f0e8d4 bottom:4a4440 acc:beard,hat_flat,round,bignose,tilt2,soft build:stout"),
+    ("marta", "Marta", "skin:8a5a3c hair:ponytail haircol:2e2420 eye:6a5a3a top:shirt topcol:b89048 under:f4ecd8 bottom:4a5a5a acc:neckerchief,badge,round,keen,tilt3,grin build:petite"),
+    ("tom", "Tom Stone", "skin:d0a078 hair:crew haircol:5a4638 eye:5a5a4a top:vest topcol:7a5a40 under:e8dcc4 bottom:4a4440 acc:hat_flat,neckerchief,round,thickbrow,rosy,tilt-3,grin build:broad"),
+];
+pub fn stranger(id: &str) -> Option<&'static (&'static str, &'static str, &'static str)> { STRANGERS.iter().find(|s| s.0 == id) }
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Line { pub who: Option<String>, pub mood: String, pub text: String, pub choices: Vec<(String, String)> }
@@ -22,6 +37,22 @@ pub struct Scene {
     pub night: bool,
     pub petals: bool,
     pub music: Option<String>,
+    pub extras: Vec<Extra>,
+    /** Where the camera has been told to look. */ pub look: Option<(f32, f32)>,
+    /** Where the player has been told to walk. */ pub walk: Option<(f32, f32)>,
+    pub sky: Option<Weather>,
+    pub hour: Option<f32>,
+    /** Everything from this line of tiles down is under water. */ pub flood: Option<(f32, f32)>,
+    pub confetti: bool,
+    pub fireworks: bool,
+    /** Long ago: the colours of an old photograph. */ pub past: bool,
+    /** The player is only watching. */ pub absent: bool,
+}
+
+/// Every pastime by name, for `act`.
+fn doing(s: &str) -> Option<crate::life::Doing> {
+    use crate::life::Doing::*;
+    [Idle, Chat, Gaze, Warm, Eat, Drink, Cards, Cheer, Dance, Strum, Squeeze, Serve, Cook, Knead, Stir, Hammer, Saw, Chop, Weave, Write, Teach, Learn, Tinker, Dust, Sweep, Coil, Net, Dig, Tend, Fish, Water, Rake, Read, Knit, Paint, Carve, Play, Pray, Spyglass].into_iter().find(|d| format!("{d:?}").eq_ignore_ascii_case(s))
 }
 
 fn dir(s: Option<&str>) -> Dir {
@@ -35,6 +66,7 @@ impl World {
             "map" => self.p.map.key() == a,
             "fri" => self.weekday() == 4,
             "after" => self.day >= a.parse().unwrap(),
+            "ch" => { let (n, k) = a.split_once(':').unwrap(); self.tales_heard(npc_ix(n).unwrap()) as u32 >= k.parse::<u32>().unwrap() }
             "seen" => self.seen_events.contains(a),
             "flag" => self.flag(a),
             "noflag" => !self.flag(a),
@@ -50,7 +82,10 @@ impl World {
     pub fn check_events(&mut self) {
         if self.scene.is_some() || self.fest.is_some() || self.fishing.is_some() { return }
         for e in &DATA.events {
+            // the town's own story keeps to one scene a day, however long you have been away from it
+            if e.conds.iter().any(|c| c[0] == "after") && self.stat("arc_day") == self.day { continue }
             if e.manual || self.seen_events.contains(&e.id) || !e.conds.iter().all(|c| self.cond(c)) { continue }
+            if e.conds.iter().any(|c| c[0] == "after") { self.stats.insert("arc_day".into(), self.day); }
             self.start_event(&e.id);
             return;
         }
@@ -63,7 +98,7 @@ impl World {
         self.seen_events.insert(id.into());
         self.p.act = None;
         self.fishing = None;
-        self.scene = Some(Scene { id: id.into(), script: e.script.clone(), pc: 0, wait: 0.0, actors: vec![], line: None, fade: 0.0, fade_to: 0.0, night: false, petals: false, music: None });
+        self.scene = Some(Scene { id: id.into(), script: e.script.clone(), pc: 0, wait: 0.0, actors: vec![], line: None, fade: 0.0, fade_to: 0.0, night: false, petals: false, music: None, extras: vec![], look: None, walk: None, sky: None, hour: None, flood: None, confetti: false, fireworks: false, past: false, absent: false });
     }
     fn who(&self, s: &str) -> String {
         if s == "spouse" { DATA.npcs[(self.stat("fiance").max(1) - 1) as usize].id.clone() } else { s.into() }
@@ -87,7 +122,7 @@ impl World {
             if let Some((tx, ty)) = a.to {
                 let (dx, dy) = (tx - a.x, ty - a.y);
                 let d = (dx * dx + dy * dy).sqrt();
-                let st = 48.0 * dt;
+                let st = a.speed * dt;
                 a.moving = true;
                 if d <= st { a.x = tx; a.y = ty; a.to = None } else {
                     a.dir = Dir::of(dx, dy);
@@ -97,7 +132,21 @@ impl World {
                 }
             }
         }
-        let busy = s.wait > 0.0 || s.line.is_some() || s.actors.iter().any(|a| a.to.is_some()) || (s.fade - s.fade_to).abs() > 0.01;
+        for e in &mut s.extras {
+            if let Some((tx, ty)) = e.to {
+                let (dx, dy) = (tx - e.x, ty - e.y);
+                let (d, st) = ((dx * dx + dy * dy).sqrt(), e.speed * dt);
+                if d <= st { (e.x, e.y, e.to) = (tx, ty, None) } else { e.x += dx / d * st; e.y += dy / d * st }
+            }
+        }
+        self.p.moving = false;
+        if let Some((tx, ty)) = s.walk {
+            let (dx, dy) = (tx - self.p.x, ty - self.p.y);
+            let (d, st) = ((dx * dx + dy * dy).sqrt(), 54.0 * dt);
+            if d <= st { (self.p.x, self.p.y) = (tx, ty); s.walk = None } else { self.p.dir = Dir::of(dx, dy); self.p.x += dx / d * st; self.p.y += dy / d * st; self.p.walk += st; self.p.moving = true }
+        }
+        if let Some((y, to)) = &mut s.flood { *y += (*to - *y).clamp(-dt * 70.0, dt * 70.0) }
+        let busy = s.walk.is_some() || s.wait > 0.0 || s.line.is_some() || s.actors.iter().any(|a| a.to.is_some()) || (s.fade - s.fade_to).abs() > 0.01;
         s.wait -= dt;
         if busy { self.scene = Some(s); return }
         let mut steps = 0;
@@ -127,15 +176,34 @@ impl World {
                     let (x, y, d) = (px(w[1]), py(w[2]), dir(w.get(3).copied()));
                     if id == "player" { self.p.x = x; self.p.y = y; self.p.dir = d } else {
                         s.actors.retain(|a| a.id != id);
-                        s.actors.push(Actor { id, x, y, dir: d, to: None, walk: 0.0, moving: false, emote: None });
+                        s.actors.push(Actor { id, x, y, dir: d, to: None, walk: 0.0, moving: false, emote: None, speed: 48.0, act: None });
                     }
                 }
-                "move" => {
+                // `move` waits for them to arrive; `go` and `run` let the script carry on until something else waits
+                "move" | "go" | "run" => {
                     let t = (px(w[1]), py(w[2]));
                     let id = self.who(w[0]);
-                    if let Some(a) = s.actors.iter_mut().find(|a| a.id == id) { a.to = Some(t) }
-                    break;
+                    if id == "player" { s.walk = Some(t) }
+                    else if let Some(a) = s.actors.iter_mut().find(|a| a.id == id) { a.to = Some(t); a.act = None; a.speed = if cmd == "run" { 92.0 } else { 48.0 } }
+                    if cmd == "move" { break }
                 }
+                "face" => { let d = dir(w.get(1).copied()); if w[0] == "player" { self.p.dir = d } else if let Some(a) = s.actors.iter_mut().find(|a| a.id == w[0]) { a.dir = d } }
+                "act" => {
+                    let d = if w[1] == "stop" { None } else { Some(doing(w[1]).unwrap_or_else(|| panic!("nobody knows how to {} in {}", w[1], s.id))) };
+                    for a in s.actors.iter_mut().filter(|a| w[0] == "all" || a.id == w[0]) { let to = w.get(2).map_or(a.dir, |x| dir(Some(x))); a.act = d.map(|d| (d, to)); a.dir = to }
+                }
+                "look" => s.look = if w[0] == "player" { None } else { Some((px(w[0]), py(w[1]))) },
+                "extra" => s.extras.push(Extra { kind: w[0].into(), x: px(w[1]), y: py(w[2]), to: None, speed: 0.0 }),
+                "sail" => { let t = (px(w[1]), py(w[2])); let v = w.get(3).map_or(30.0, |v| v.parse().unwrap()); if let Some(e) = s.extras.iter_mut().find(|e| e.kind == w[0]) { e.to = Some(t); e.speed = v } }
+                "clear" => s.extras.retain(|e| e.kind != w[0]),
+                "sky" => s.sky = Some(match w[0] { "rain" => Weather::Rain, "storm" => Weather::Storm, "snow" => Weather::Snow, "wind" => Weather::Wind, _ => Weather::Sun }),
+                "hour" => { s.hour = Some(w[0].parse().unwrap()); s.night = false }
+                "flood" => { let y = w[0].parse::<f32>().unwrap() * TILE; let from = s.flood.map_or(y, |f| f.0); s.flood = Some((from, y)) }
+                "dry" => s.flood = None,
+                "confetti" => s.confetti = true,
+                "fireworks" => s.fireworks = true,
+                "past" => { s.past = w[0] == "on"; if !s.past { s.absent = false } }
+                "hide" if w[0] == "player" => s.absent = true,
                 "hide" => s.actors.retain(|a| a.id != w[0]),
                 "night" => s.night = true,
                 "petals" => s.petals = true,
@@ -151,6 +219,31 @@ impl World {
                     break;
                 }
                 "label" => {}
+                "unless" => if !self.flag(w[0]) { let l = format!("label {}", w[1]); s.pc = s.script.iter().position(|x| *x == l).unwrap_or_else(|| panic!("no {l} in {}", s.id)) },
+                // everybody who isn't on yet, each in their own chair at the inn
+                "company" => for (n, x, y) in crate::life::SEATS {
+                    let i = npc_ix(n).unwrap();
+                    if self.npc_hidden(i) || s.actors.iter().any(|a| a.id == n) { continue }
+                    let act = Some((if (x + y) % 3 == 0 { crate::life::Doing::Eat } else { crate::life::Doing::Drink }, if y < 7 { Dir::Up } else { Dir::Down }));
+                    s.actors.push(Actor { id: n.into(), x: x as f32 * TILE + 8.0, y: y as f32 * TILE + 13.0, dir: Dir::Down, to: None, walk: 0.0, moving: false, emote: None, speed: 48.0, act });
+                },
+                // everybody who isn't on yet, in rows round a spot, looking up at it
+                "gather" => {
+                    let (cx, cy): (i32, i32) = (w[0].parse().unwrap(), w[1].parse().unwrap());
+                    let mut k = 0i32;
+                    for (i, n) in DATA.npcs.iter().enumerate() {
+                        if self.npc_hidden(i) || s.actors.iter().any(|a| a.id == n.id) { continue }
+                        while k < 200 {
+                            let (row, col) = (k / 11, k % 11);
+                            k += 1;
+                            let (x, y) = (cx + (col - 5) * 2 + row % 2, cy + row * 2);
+                            let taken = s.actors.iter().any(|a| (a.x - x as f32 * TILE - 8.0).abs() < 12.0 && (a.y - y as f32 * TILE - 13.0).abs() < 12.0) || self.p.tile() == (x, y);
+                            if taken || self.map(self.p.map).is_solid(x, y) || self.map(self.p.map).at(x, y) == G::Water { continue }
+                            s.actors.push(Actor { id: n.id.clone(), x: x as f32 * TILE + 8.0, y: y as f32 * TILE + 13.0, dir: Dir::Up, to: None, walk: 0.0, moving: false, emote: None, speed: 48.0, act: None });
+                            break;
+                        }
+                    }
+                }
                 "goto" => { let l = format!("label {}", w[0]); s.pc = s.script.iter().position(|x| *x == l).unwrap_or_else(|| panic!("no {l} in {}", s.id)) }
                 "sfx" => { let k = SFX.iter().find(|k| **k == w[0]).unwrap_or_else(|| panic!("unknown sfx {}", w[0])); self.sfx(k); s.wait = 0.25; break }
                 "shake" => self.ev.push(Ev::Shake(w[0].parse().unwrap())),

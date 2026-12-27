@@ -6,7 +6,7 @@ const PLANK: [u32; 3] = [0xa88460, 0x987450, 0xb8946c];
 const NEW: u32 = 0xd8b078;
 
 /// Doorway offset in tiles for houses that can be boarded up, and the height of their front wall.
-fn front(kind: &str) -> (i32, i32) { match kind { "tearoom" => (3, 48), "school" => (4, 48), "museum" => (4, 60), "harbour" => (4, 50), "netloft" => (3, 44), "bakery" => (3, 46), "farmhouse" => (4, 50), "coop" => (2, 40), "barn" => (3, 52), _ => (3, 46) } }
+fn front(kind: &str) -> (i32, i32) { match kind { "tearoom" => (3, 60), "school" => (4, 60), "museum" => (4, 72), "harbour" => (4, 62), "netloft" => (3, 56), "bakery" => (3, 58), "farmhouse" => (4, 62), "coop" => (2, 52), "barn" => (3, 64), _ => (3, 58) } }
 
 fn board(im: &mut Img, x0: i32, y0: i32, x1: i32, y1: i32, c: u32) {
     let r = ramp(c);
@@ -116,8 +116,8 @@ pub fn ruined(kind: &str, var: u32, season: usize, lit: bool, empty: bool) -> Op
             board(&mut im, a, y + ph / 4 - 1 + tilt, b, y + ph / 4 - 1 - tilt, PLANK[n % 3]);
             board(&mut im, a, y + ph * 3 / 4 - 1 - tilt, b, y + ph * 3 / 4 - 1 + tilt, PLANK[(n + 1) % 3]);
         }
-        let (a, b) = if kind == "barn" { (dx - 9, dx + 25) } else { (dx - 2, dx + 17) };
-        board(&mut im, a, h - 23, b, h - 19, PLANK[0]); board(&mut im, a, h - 11, b, h - 15, PLANK[2]);
+        let (a, b) = if kind == "barn" { (dx - 9, dx + 25) } else { (dx - 4, dx + 19) };
+        board(&mut im, a, h - 31, b, h - 27, PLANK[0]); board(&mut im, a, h - 14, b, h - 18, PLANK[2]);
         // slates in the grass
         for k in 0..7 { let x = 10 + (hash(k, 2, sd) % (w - 24) as u32) as i32; if (x - dx - 8).abs() < 16 { continue } let c = im.get(w / 2, wy - 6); im.rect(x, h - 3 - k % 3, 5, 2, tone(c, 0.3)); im.rect(x, h - 2 - k % 3, 5, 1, tone(c, -1.6)) }
         weeds(&mut im, 4, dx - 4, h, season, sd); weeds(&mut im, dx + 22, w - 4, h, season, sd + 9);
@@ -136,7 +136,7 @@ pub fn ruined(kind: &str, var: u32, season: usize, lit: bool, empty: bool) -> Op
             for (x, y) in [(cx - rx + 1, cy - ry + 1), (cx + rx - 2, cy - ry + 1), (cx - rx + 3, cy + ry - 2), (cx + rx, cy + ry - 2)] { if roof.at(x, y) { im.set(x, y, rgb(0xe8dcb8)) } }
         }
         weeds(&mut im, 4, 40, h, season, sd);
-        if kind == "farmhouse" { for (a, b, y) in [(4, 52, wy), (w - 52, w - 3, wy), (dx - 24, dx - 1, h - 26), (dx + 17, dx + 40, h - 26)] { wither(&mut im, a, y, b, h) } }
+        if kind == "farmhouse" { for (a, b, y) in [(4, 52, wy), (w - 52, w - 3, wy), (dx - 24, dx - 1, h - 38), (dx + 17, dx + 40, h - 38)] { wither(&mut im, a, y, b, h) } }
     }
     Some(im)
 }
@@ -156,9 +156,9 @@ pub fn raising(kind: &str, var: u32, season: usize, lit: bool, old: bool) -> Opt
 /// A new house with its bones showing.
 fn frame(season: usize) -> Img {
     let (full, _) = building("bakery", 0, season, false).unwrap();
-    let (w, h) = (full.w, full.h); let wy = h - 46; let mut im = Img::new(w, h);
+    let (w, h) = (full.w, full.h); let wy = h - 58; let mut im = Img::new(w, h);
     // the far side of the frame, in shade, then the near one
-    for x in (14..w - 14).step_by(18) { im.rect(x, wy - 8, 2, 46, rgb(0x7a5e42)) }
+    for x in (14..w - 14).step_by(18) { im.rect(x, wy - 8, 2, 58, rgb(0x7a5e42)) }
     im.rect(10, wy - 9, w - 20, 2, rgb(0x7a5e42));
     for i in 10..w - 10 { for j in 0..8 { let r = ramp(0x9c9894); im.set(i, h - 8 + j, if j == 0 { r[4] } else if j == 7 || (i + j / 4 * 5) % 10 == 0 { r[0] } else if j == 4 { r[1] } else { r[2] }) } }
     // half the wall is up

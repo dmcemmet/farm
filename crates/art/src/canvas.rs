@@ -18,12 +18,12 @@ pub fn mix(a: u32, b: u32, t: f32) -> u32 {
 /// Shade a colour the way 16-bit artists do: shadows drift to violet, highlights to warm yellow.
 /// `l` runs from -3 (deep shadow) to +3 (bright highlight).
 pub fn tone(c: u32, l: f32) -> u32 {
-    if l < 0.0 { mix(mix(c, rgb(0x000000), (-l * 0.16).min(0.7)), rgb(0x2a1850), (-l * 0.17).min(0.6)) }
+    if l < 0.0 { mix(mix(c, rgb(0x000000), (-l * 0.16).min(0.7)), rgb(0x2a1c30), (-l * 0.17).min(0.6)) }
     else { mix(mix(c, rgb(0xffffff), (l * 0.13).min(0.7)), rgb(0xfff0a8), (l * 0.12).min(0.5)) }
 }
 pub fn ramp(c: u32) -> [u32; 5] { let c = rgb(c); [tone(c, -2.2), tone(c, -1.0), c, tone(c, 1.0), tone(c, 2.2)] }
 /// Dark outline colour belonging to a fill.
-pub fn ink(c: u32) -> u32 { mix(mix(c, rgb(0x000000), 0.52), rgb(0x24123c), 0.38) }
+pub fn ink(c: u32) -> u32 { mix(mix(c, rgb(0x000000), 0.52), rgb(0x24182c), 0.38) }
 
 /// 4x4 ordered dither threshold in 0..1
 pub fn bayer(x: i32, y: i32) -> f32 {
@@ -86,13 +86,15 @@ impl Img {
             }
         }
     }
-    /// Lit ball: five-tone ramp, light from the upper left, dithered bands.
+    /// Lit ball, in flat bands like everything else here: mostly its own colour, light from the upper
+    /// left, a crescent of shade on the far side.
     pub fn ball(&mut self, cx: f32, cy: f32, rx: f32, ry: f32, col: u32) {
-        let r = ramp(col);
-        self.ell_with(cx, cy, rx, ry, |dx, dy, x, y| {
-            let l = 0.62 - (dx * 0.5 + dy * 0.62) * 0.75 - (dx * dx + dy * dy) * 0.28;
-            let d = if rx > 5.0 { (bayer(x, y) - 0.5) * 0.13 } else { 0.0 };
-            r[((l + d) * 4.6).clamp(0.0, 4.0) as usize]
+        let c = rgb(col);
+        let r = [tone(c, -1.5), tone(c, -0.8), c, tone(c, 0.7), tone(c, 1.5)];
+        self.ell_with(cx, cy, rx, ry, |dx, dy, _, _| {
+            let u = dx * 0.5 + dy * 0.62 + (dx * dx + dy * dy) * 0.2;
+            let (hx, hy) = (dx + 0.4, dy + 0.44);
+            r[if u > 0.8 { 0 } else if u > 0.42 { 1 } else if hx * hx + hy * hy < 0.075 { 4 } else if u < -0.16 { 3 } else { 2 }]
         });
     }
     /// Filled polygon (even-odd).

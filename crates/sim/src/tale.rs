@@ -301,6 +301,12 @@ impl World {
     pub fn look(&self, i: usize) -> Look {
         let n = &DATA.npcs[i];
         let mut l = n.look.clone();
+        // thirty years ago
+        if self.scene.as_ref().is_some_and(|s| s.past) && n.id != "isolde" {
+            if matches!(l.hair.as_str(), "bald" | "balding") { l.hair = "swept".into() }
+            l.haircol = if n.id == "alder" { 0x6a4630 } else { 0x7a5a3c };
+            l.acc.retain(|a| !matches!(a.as_str(), "longbeard" | "beard" | "mustache" | "wrinkles" | "droop" | "hat_flat"));
+        }
         if l.build == "child" { l.build = match (n.id.as_str(), self.year()) { (_, ..=3) => "child", (_, 4..=6) => "petite", ("poppy", _) => "adult", ("pim", _) => "tall", _ => "lanky" }.into() }
         l
     }

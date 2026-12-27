@@ -252,12 +252,12 @@ impl World {
 
     pub fn swing(&mut self, tool: ItemId, target: (i32, i32), charge: u8) {
         if self.p.act.is_some() { return }
-        if self.p.stamina <= 0.0 && tool.key() != "sword" {
+        if self.p.stamina <= 0.0 && !crate::loot::is_weapon(tool.key()) {
             self.toast("You're exhausted. Eat something or get some rest.");
             self.sfx("deny");
             return;
         }
-        let dur = match tool.key() { "sword" => 0.28, "scythe" => 0.30, "can" => 0.40, _ => 0.38 };
+        let dur = match tool.key() { k if crate::loot::blade(k).is_some() => crate::loot::blade(k).unwrap().dur, "sword" => 0.28, "scythe" => 0.30, "can" => 0.40, _ => 0.38 };
         self.sfx(match tool.key() { "can" => "pour", _ => "swing" });
         self.p.act = Some(Action { kind: ActKind::Swing(tool), t: 0.0, dur, done: false, target, charge });
     }
@@ -313,8 +313,8 @@ impl World {
                 }
                 if hit { self.sfx("cut") }
             }
-            "sword" => {
-                self.sword_hit(tier);
+            k if crate::loot::is_weapon(k) => {
+                self.sword_hit(k);
                 let (x, y) = t;
                 if matches!(self.obj(m, x, y), Some(Obj::Weed(_) | Obj::Crate(_))) { self.cut(x, y); }
             }
@@ -791,6 +791,7 @@ impl World {
                 Obj::Lift => "Use Lift".into(),
                 Obj::Lever(false) => "Pull Lever".into(),
                 Obj::Treasure(_) => "Open".into(),
+                Obj::Cache(_, false) => "Search".into(),
                 Obj::Fountain(false) => "Drink".into(),
                 Obj::Deco(i) if i.key() == "garden_bench" => "Sit".into(),
                 _ => return None,
@@ -868,7 +869,7 @@ impl World {
                 self.ev.push(Ev::Note(v[i].into()));
             }
             "telescope" => {
-                let s = if self.hour() >= 19.0 { "The stars bend around an empty place above Lantern Head." } else { if m == MapId::Town { "Water, all the way out. One sail, a long way off, that never seems to come nearer." } else { "You can see your farm from here. Somebody ought to weed it." } };
+                let s = if self.hour() >= self.sun().1 { "The stars bend around an empty place above Lantern Head." } else { if m == MapId::Town { "Water, all the way out. One sail, a long way off, that never seems to come nearer." } else { "You can see your farm from here. Somebody ought to weed it." } };
                 self.ev.push(Ev::Note(s.into()));
             }
             "fountain" => self.toast(if self.season() == 3 { "Frozen mid-splash. Someone has given the ice a scarf." } else { "Pennies wink at the bottom. Most of the wishes are Pim's." }),
@@ -941,7 +942,7 @@ impl World {
                     self.put(m, x, y, Obj::Tree { kind, stage, hp, fruit: 0, age });
                 }
             }
-            Obj::Ladder | Obj::Lever(_) | Obj::Treasure(_) | Obj::Fountain(_) | Obj::Lift => self.mine_interact(x, y),
+            Obj::Ladder | Obj::Lever(_) | Obj::Treasure(_) | Obj::Cache(..) | Obj::Fountain(_) | Obj::Lift => self.mine_interact(x, y),
             _ => return false,
         }
         true

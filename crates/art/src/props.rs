@@ -422,85 +422,6 @@ pub fn litter(biome: u32, v: u32) -> Img {
 }
 
 /// A growing crop, 20x36 (gourds and heads are wider at the base).
-pub fn crop(form: &str, id: &str, stage: usize, n: usize, ripe: bool, dead: bool, a: u32, b: u32) -> Img {
-    let mut im = Img::new(20, 36);
-    let gy = 32;
-    let gcol = match id { "winterroot" | "icemelon" | "snowpea" => 0x68b0a0, "frostkale" => 0x4a9090, "eggplant" => 0x6a9a50, "beet" => 0x6a9a4c, _ => 0x5cae48 };
-    if dead {
-        let r = ramp(0x9a7a58);
-        for (x, dx, h) in [(8, -3, 6), (10, 0, 9), (12, 3, 5)] { im.line(x, gy, x + dx, gy - h, r[2]); im.line(x + dx, gy - h, x + dx * 2, gy - h + 2, r[1]) }
-        im.outline(); return im;
-    }
-    let g = ramp(gcol);
-    let t = if n == 0 { 1.0 } else { stage as f32 / n as f32 };
-    if stage == 0 { for (x, y) in [(5, 31), (10, 32), (14, 31), (8, 33)] { im.rect(x, y, 2, 1, rgb(0xe8d8a0)); im.set(x, y + 1, rgb(0xa08858)) } return im }
-    if stage == 1 && n > 2 && form != "trellis" { im.line(10, gy, 10, gy - 4, g[1]); im.poly(&[(10.0, 28.0), (5.0, 25.0), (6.0, 29.0)], g[3]); im.poly(&[(10.0, 28.0), (15.0, 25.0), (14.0, 29.0)], g[2]); im.outline(); return im }
-    let ball = |im: &mut Img, x: f32, y: f32, s: f32, c: u32| { im.ball(x, y, s, s, c); im.set(x as i32 - 1, y as i32 - 1, tone(rgb(c), 2.4)) };
-    let leaf = |im: &mut Img, x: f32, y: f32, dx: f32, dy: f32, w: f32, sh: usize| { im.poly(&[(x, y), (x + dx * 0.5 - dy.abs() * 0.15 * w, y + dy * 0.6 - w), (x + dx, y + dy), (x + dx * 0.55, y + dy * 0.4 + w)], g[sh]); im.line(x as i32, y as i32, (x + dx * 0.8) as i32, (y + dy * 0.8) as i32, g[sh.saturating_sub(1)]) };
-    match form {
-        "root" => {
-            let h = 6.0 + t * 8.0;
-            for (dx, k, s) in [(-7.0, 0.6, 1), (7.0, 0.6, 1), (-4.5, 0.9, 2), (4.5, 0.9, 2), (0.0, 1.1, 3)] { leaf(&mut im, 10.0, gy as f32 - 1.0, dx * (0.5 + t * 0.5), -h * k, 1.6 + t, s) }
-            if id == "beet" { im.line(10, gy, 10, gy - 6, rgb(0xc03060)); im.line(9, gy, 6, gy - 6, rgb(0xc03060)) }
-            if ripe { im.ball(10.0, gy as f32, 4.4, 3.4, a); im.rect(7, gy - 3, 6, 1, ramp(b)[2]) }
-        }
-        "head" => {
-            let s = 3.0 + t * 5.0;
-            for i in 0..7 { let an = 3.4 + i as f32 / 6.0 * 2.6; im.ell(10.0 + an.cos() * s * 0.72, gy as f32 - 2.0 + an.sin() * s * 0.6, s * 0.5, s * 0.5, ramp(if ripe { b } else { gcol })[1 + (i % 2) as usize]) }
-            im.ball(10.0, gy as f32 - s * 0.6, s * 0.82, s * 0.8, if ripe { a } else { gcol });
-            if ripe { let r = ramp(b); im.line(10, gy - 9, 10, gy - 1, r[2]); im.line(10, gy - 5, 6, gy - 8, r[2]); im.line(10, gy - 4, 14, gy - 7, r[2]); if id == "artichoke" { for i in 0..4 { for j in 0..3 { im.over(5 + i * 3 + j % 2, gy - 8 + j * 3, r[3]) } } } }
-        }
-        "bush" => {
-            let s = 4.0 + t * 4.0;
-            foliage(&mut im, &[(6.5, gy as f32 - s * 0.6, s * 0.75), (13.5, gy as f32 - s * 0.6, s * 0.75), (10.0, gy as f32 - s * 1.3, s * 0.85)], gcol, 9, (10.0, gy as f32 - s, 10.0, 10.0));
-            if t > 0.7 && !ripe { for (x, y) in [(6, 24), (13, 25), (10, 19)] { im.rect(x, y, 2, 2, rgb(0xffffff)); im.set(x, y, rgb(0xffe880)) } }
-            if ripe { let big = matches!(id, "pepper" | "eggplant" | "starfruit"); for (x, y) in [(5.5, 26.0), (13.5, 27.0), (10.0, 21.0), (9.0, 30.0), (15.0, 22.0)] { if big { im.ball(x, y + 0.5, 2.0, 3.0, a) } else { ball(&mut im, x, y, 2.2, a) } } }
-        }
-        "trellis" => {
-            let w = ramp(0xb08050);
-            for x in [3, 16] { im.rect(x, 6, 2, 27, w[2]); im.rect(x + 1, 6, 1, 27, w[1]) }
-            for y in [9, 17, 25] { im.rect(2, y, 17, 1, w[3]); im.rect(2, y + 1, 17, 1, w[1]) }
-            let top = gy as f32 - 4.0 - t * 20.0;
-            let mut c = vec![]; let mut y = gy as f32 - 3.0; let mut i = 0; while y > top { c.push((6.0 + (i % 3) as f32 * 4.0, y, 3.0 + t)); y -= 2.4; i += 1 }
-            foliage(&mut im, &c, gcol, 11, (10.0, 20.0, 10.0, 16.0));
-            if t > 0.7 && !ripe { for (x, y) in [(6, 14), (13, 19), (9, 24)] { im.rect(x, y, 2, 2, rgb(0xfff4c0)) } }
-            if ripe { for (x, y) in [(6.0, 12.0), (13.5, 15.0), (7.5, 20.0), (14.0, 24.0), (6.0, 28.0)] { match id { "pea" | "snowpea" => { im.thick(x - 1.0, y - 2.0, x + 1.0, y + 3.0, 1.2, ramp(a)[3]); im.line(x as i32, y as i32 - 1, x as i32 + 1, y as i32 + 2, ramp(b)[1]) } "grape" => { for (dx, dy) in [(-1.5, 0.0), (1.5, 0.0), (0.0, 2.0), (0.0, 4.0)] { ball(&mut im, x + dx, y + dy, 1.7, a) } } _ => ball(&mut im, x, y, 2.9, a) } } }
-        }
-        "flower" => {
-            let h = (5.0 + t * 11.0) as i32;
-            for (x, k) in [(10, 0), (5, 4), (15, 3)] {
-                let top = gy - h + k; im.line(x, gy, x, top, g[1]); leaf(&mut im, x as f32, gy as f32 - 2.0, -3.0, -3.0, 1.2, 2); leaf(&mut im, x as f32, gy as f32 - 3.0, 3.0, -3.0, 1.2, 3);
-                let (fx, fy) = (x as f32 + 0.5, top as f32);
-                if !ripe { if t > 0.6 { im.ball(fx, fy, 1.8, 2.2, a) } continue }
-                let r = ramp(a);
-                match id {
-                    "tulip" => { im.poly(&[(fx - 3.0, fy - 3.0), (fx - 1.0, fy - 1.5), (fx, fy - 4.5), (fx + 1.0, fy - 1.5), (fx + 3.0, fy - 3.0), (fx + 2.5, fy + 2.0), (fx, fy + 3.0), (fx - 2.5, fy + 2.0)], r[2]); im.rect(fx as i32 - 1, fy as i32 - 2, 2, 4, r[3]) }
-                    "lavender" => for q in 0..4 { im.ball(fx, fy - 2.0 + q as f32 * 2.2, 1.9, 1.5, a) },
-                    "snowdrop" => { im.poly(&[(fx, fy - 2.0), (fx + 3.0, fy + 3.0), (fx, fy + 4.0), (fx - 3.0, fy + 3.0)], r[2]); im.set(fx as i32, fy as i32 - 2, g[2]) }
-                    "sunflower" => { for q in 0..10 { let an = q as f32 * 0.628; im.ell(fx + an.cos() * 3.4, fy + an.sin() * 3.4, 1.4, 1.4, r[2 + (q % 2) as usize]) } im.ball(fx, fy, 2.3, 2.3, b) }
-                    _ => { for q in 0..5 { let an = q as f32 * 1.256 - 1.57; im.ball(fx + an.cos() * 2.3, fy + an.sin() * 2.3, 1.7, 1.7, a) } im.ell(fx, fy, 1.4, 1.4, ramp(b)[3]) }
-                }
-            }
-        }
-        "stalks" => { let h = 5.0 + t * 12.0; let c = ramp(if t > 0.5 { a } else { gcol }); for (x, dx) in [(7.0, -3.0), (10.0, 0.0), (13.0, 3.0)] { im.thick(x, gy as f32, x + dx, gy as f32 - h, 1.2, c[2]); im.line(x as i32, gy, (x + dx) as i32, (gy as f32 - h) as i32, c[3]); im.ball(x + dx, gy as f32 - h, 3.0 + t * 1.6, 2.4 + t * 1.4, if t > 0.5 { b } else { gcol }) } }
-        "corn" => {
-            let h = 6.0 + t * 24.0; im.rect(9, gy - h as i32, 3, h as i32, g[2]); im.rect(11, gy - h as i32, 1, h as i32, g[1]);
-            let mut y = 3.0; let mut s = 1.0; while y < h - 1.0 { leaf(&mut im, 10.0 + s, gy as f32 - y, s * 7.0, -4.0, 1.3, if s > 0.0 { 2 } else { 3 }); y += 5.0; s = -s }
-            if t > 0.7 { for i in 0..3 { im.line(10, gy - h as i32, 8 + i * 2, gy - h as i32 - 3, rgb(0xe8d080)) } }
-            if ripe { for (x, y) in [(7.0, 20.0), (14.0, 14.0)] { im.ball(x, y, 2.2, 4.2, a); for k in 0..3 { im.over(x as i32 - 1 + k % 2, y as i32 - 2 + k * 2, rgb(0xfff4b0)) } im.poly(&[(x - 2.5, y), (x, y + 5.0), (x + 2.5, y), (x, y + 2.0)], g[1]) } }
-        }
-        "grain" => { let h = 5.0 + t * 15.0; for i in 0..6 { let x = 3 + i * 3; let dx = ((i % 3) - 1) as i32; let c = if ripe { ramp(if id == "amaranth" { 0x9a8a48 } else { 0xd0a848 }) } else { g }; let k = h as i32 - (i % 2) as i32 * 2; im.line(x, gy, x + dx, gy - k, c[1 + (i % 2) as usize]); if t > 0.7 { let e = ramp(if ripe { a } else { gcol }); for q in 0..5 { im.rect(x + dx - (q % 2), gy - k + q, 2, 1, e[3 - (q % 2) as usize]) } } } }
-        _ => {
-            let s = 4.0 + t * 3.0;
-            for (x, y) in [(6.0, 0.0), (14.0, 0.0), (10.0, -3.0)] { im.ell(x, gy as f32 + y - 3.0, s * 0.8, s * 0.6, g[1]); im.ell(x - 0.5, gy as f32 + y - 3.7, s * 0.65, s * 0.45, g[2]); im.set(x as i32 - 1, gy + y as i32 - 5, g[4]) }
-            if t > 0.7 && !ripe { im.ball(10.0, gy as f32 - 4.0, 3.5, 3.0, gcol); im.rect(4, gy - 7, 3, 3, rgb(0xffd850)) }
-            if ripe { let r = ramp(a); im.ball(10.0, gy as f32 - 4.5, 8.5, 6.8, a); for (x, k) in [(4, 1), (7, 0), (13, 0), (16, -1)] { im.line(x, gy - 9, x - k * 1, gy, if id == "pumpkin" { r[1] } else { ramp(b)[if x > 10 { 1 } else { 2 }] }) } im.rect(5, gy - 9, 2, 2, r[4]); im.rect(9, gy - 13, 3, 3, g[1]); im.rect(9, gy - 13, 2, 1, g[3]) }
-        }
-    }
-    im.outline();
-    im
-}
-
 pub fn weed(v: u8, season: usize) -> Img {
     let mut im = Img::new(18, 18);
     let g = ramp([0x5a9c40, 0x4a8a3c, 0xa8803c, 0x98a898][season]);
@@ -517,6 +438,7 @@ pub fn grass(v: u8, season: usize) -> Img {
 }
 /// Twig, stumps, diggable spots and everything else that can lie on the ground.
 pub fn ground_obj(kind: &str, biome: u32, on: bool, frame: u8) -> Img {
+    if let Some(k) = kind.strip_prefix("cache") { return crate::loot::cache(k.parse().unwrap_or(0), biome, on) }
     let w = ramp(WOOD);
     let mut im = Img::new(20, 24);
     match kind {
@@ -602,6 +524,41 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
         }
         "loom" => { beam(&mut im, 1, 5, 3, 23, WOOD); beam(&mut im, 14, 5, 3, 23, WOOD); beam(&mut im, 1, 4, 16, 3, WOOD); beam(&mut im, 1, 22, 16, 3, WOOD); for x in 4..14 { im.rect(x, 7, 1, 15, rgb(if x % 2 == 0 { 0xf4ecf8 } else { 0xc8b8e0 })) } im.rect(4, 15, 10, 7, rgb(0xb8a0e0)); for x in 4..14 { if (x / 2) % 2 == 0 { im.rect(x, 17, 1, 2, rgb(0xf0c0e0)) } } if on { im.rect(5 + o * 5, 13, 4, 2, w[4]) } }
         "bee_house" => { beam(&mut im, 3, 24, 2, 4, 0x7a5438); beam(&mut im, 13, 24, 2, 4, 0x7a5438); beam(&mut im, 2, 15, 14, 5, 0xf0c050); beam(&mut im, 2, 20, 14, 5, 0xe8b440); im.poly(&[(0.0, 15.0), (3.0, 9.0), (15.0, 9.0), (18.0, 15.0)], ramp(0xa87038)[2]); im.rect(3, 9, 12, 1, ramp(0xa87038)[4]); im.rect(6, 22, 6, 1, rgb(0x3a2430)); im.rect(7, 17, 4, 1, rgb(0x3a2430)); for (x, y) in [(3 + o * 2, 6), (14 - o, 12)] { im.rect(x, y, 2, 1, rgb(0xffd840)); im.set(x + 1, y, rgb(0x2a2030)) } }
+        "sprinkler_row" => {
+            // a pipe along the row, with a jet every few inches
+            let r = ramp(0xb87448); for x in [2, 14] { im.rect(x, 24, 2, 4, rgb(0x6a5a50)); im.rect(x, 24, 1, 4, rgb(0x8a7868)) }
+            im.rect(0, 21, 18, 4, r[2]); im.rect(0, 21, 18, 1, r[4]); im.rect(0, 24, 18, 1, r[1]); for x in [0, 5, 11, 16] { im.rect(x, 20, 2, 6, r[3]); im.rect(x + 1, 20, 1, 6, r[1]) }
+            for x in [2, 8, 14] { im.rect(x, 18, 2, 3, rgb(0x9aa4a8)); im.set(x, 18, rgb(0xe0e8e8)) }
+            im.ell(9.0, 18.5, 0.1, 0.1, 0); for (x, y) in [(8, 26), (9, 26), (7, 27), (10, 27), (8, 28), (9, 28)] { im.set(x, y, rgb(0xb84c3c)) } im.set(8, 27, rgb(0xe88868));
+        }
+        "sprinkler_spin" => {
+            let r = ramp(0xc8a048); let k = ramp(0x5c6468);
+            for (x0, x1) in [(8.0, 3.0), (10.0, 15.0), (9.0, 9.0)] { im.thick(x0, 18.0, x1, 27.0, 0.8, k[2]); im.rect(x1 as i32 - 1, 27, 2, 1, k[1]) }
+            im.rect(8, 11, 3, 9, r[2]); im.rect(8, 11, 1, 9, r[4]); im.rect(10, 11, 1, 9, r[1]);
+            // four arms going round
+            let q = o as f32; for (dx, dy) in [(7.0 - q * 3.0, q * 1.6), (-7.0 + q * 3.0, -q * 1.6), (q * 5.0, -2.2 + q * 0.4), (-q * 5.0, 2.2 - q * 0.4)] { im.line(9, 11, (9.0 + dx) as i32, (11.0 + dy) as i32, r[1]); im.rect((9.0 + dx) as i32, (10.0 + dy) as i32, 2, 2, r[3]) }
+            im.ball(9.5, 10.5, 2.4, 2.0, 0xc8a048);
+        }
+        "sprinkler_feed" => {
+            let r = ramp(0xacb4c0); let g = ramp(0x6e8c4c);
+            drum(&mut im, 9, 28, 6, 3, 0xacb4c0); im.rect(8, 17, 3, 8, r[2]); im.rect(8, 17, 1, 8, r[4]);
+            // the hopper of compost on top, with a leaf painted on it
+            im.rect(4, 9, 11, 8, g[2]); im.rect(4, 9, 2, 8, g[3]); im.rect(13, 9, 2, 8, g[1]); im.rect(4, 15, 11, 1, g[1]); im.poly(&[(5.0, 17.0), (14.0, 17.0), (11.0, 20.0), (8.0, 20.0)], g[1]);
+            im.ell(9.5, 9.0, 5.6, 1.8, g[3]); im.ell(9.5, 9.0, 4.2, 1.1, rgb(0x5c4030)); for (x, y) in [(9, 11), (8, 12), (9, 12), (10, 12), (8, 13), (9, 13), (9, 14)] { im.set(x, y, rgb(0xe8e4c0)) }
+            for s in [-1i32, 1] { im.line(9 + s, 22, 9 + s * 6, 20, r[2]); im.ell((9 + s * 6) as f32 + 0.5, 19.6, 1.6, 1.6, r[if s < 0 { 3 } else { 1 }]) }
+        }
+        "sprinkler_tower" => {
+            im = Img::new(26, 50);
+            let w = ramp(0xa07850);
+            // a raised tank on braced legs
+            for (x0, x1) in [(7, 3), (18, 22)] { im.line(x0, 22, x1, 47, w[3]); im.line(x0 + 1, 22, x1 + 1, 47, w[1]) }
+            im.rect(12, 24, 2, 23, rgb(0x8c9498)); im.rect(12, 24, 1, 23, rgb(0xc4ccd0));
+            for (y, a, b) in [(30, 6, 20), (39, 4, 22)] { im.rect(a, y, b - a, 2, w[2]); im.rect(a, y, b - a, 1, w[3]) }
+            im.line(6, 38, 19, 32, w[1]); im.line(19, 38, 6, 32, w[2]);
+            drum(&mut im, 13, 25, 9, 12, 0x5a9a90); for y in [14, 21] { im.rect(4, y, 18, 1, rgb(0x3c5c5c)) } im.rect(6, 15, 1, 5, rgb(0xb8e0d8));
+            im.poly(&[(3.0, 12.0), (13.0, 5.0), (23.0, 12.0)], w[2]); im.poly(&[(13.0, 5.0), (23.0, 12.0), (15.0, 12.0)], w[1]); im.line(4, 11, 13, 5, w[4]);
+            im.rect(12, 2, 2, 4, rgb(0xc8a048)); im.rect(8 + o, 1, 10 - o * 2, 2, rgb(0xd8b458)); im.set(8 + o, 0, rgb(0xf0e0a0)); im.set(17 - o, 0, rgb(0xf0e0a0));
+        }
         "sprinkler" | "sprinkler2" | "sprinkler3" => { let c = match id { "sprinkler" => 0xb87448, "sprinkler2" => 0xacb4c0, _ => 0x5cbcac }; let r = ramp(c);
             drum(&mut im, 9, 28, 6, 3, c); im.ell(9.0, 25.4, 5.6, 2.0, r[3]); im.rect(7, 17, 4, 8, r[2]); im.rect(7, 17, 1, 8, r[4]); im.rect(10, 17, 1, 8, r[1]); im.rect(6, 21, 6, 2, r[1]); im.rect(6, 21, 6, 1, r[3]);
             for s in [-1i32, 1] { im.thick(9.0, 17.0, (9 + s * 5) as f32, 15.0, 1.0, r[2]); im.ell((9 + s * 6) as f32, 14.4, 1.8, 1.8, r[if s < 0 { 3 } else { 1 }]); im.rect(8 + s * 6, 13, 1, 1, rgb(0xd8f0f4)) } im.ball(9.0, 15.0, 2.6, 2.4, c); im.set(8, 13, rgb(0xffffff)); if id == "sprinkler3" { im.rect(8, 10, 2, 3, r[4]) } }

@@ -614,7 +614,7 @@ fn town() -> Map {
     for x in 6..=24 { m.prop("rail", x, 61, 1, 1, !(13..=15).contains(&x)); m.prop("rail", x, 73, 1, 1, true); }
     for y in 62..73 { m.prop("railv", 6, y, 1, 1, true); m.prop("railv", 24, y, 1, 1, true); }
     for (i, (x, y)) in [(10, 65), (19, 67), (13, 70), (21, 64)].iter().enumerate() { m.prop("pasture_animal", *x, *y, 1, 1, false).var = i as u32; }
-    for (x, y) in [(5, 8), (9, 14), (24, 10), (27, 24), (8, 26), (28, 34), (6, 36), (28, 50), (30, 70), (46, 82), (48, 85), (64, 85), (72, 82), (78, 86), (86, 80), (84, 9), (97, 12), (96, 25), (42, 8), (60, 8), (78, 6), (16, 20)] { m.prop("oaktree", x, y, 1, 1, true); }
+    for (x, y) in [(5, 8), (9, 14), (24, 10), (27, 24), (8, 26), (28, 34), (6, 36), (28, 50), (30, 70), (44, 82), (66, 86), (72, 82), (78, 86), (86, 80), (84, 9), (97, 12), (96, 25), (42, 8), (60, 8), (78, 6), (16, 20)] { m.prop("oaktree", x, y, 1, 1, true); }
     m.exit(0..=0, 42..=44, Farm, 78, 26);
     m.exit(57..=59, 89..=89, Beach, 30, 1);
     m.exit(69..=71, 0..=0, Mountain, 30, 46);
@@ -628,7 +628,7 @@ fn town() -> Map {
     m.mark_wild(3, 3, 112, 84);
     // keep the town, the ranch and the headland tidy
     for y in 0..90 { for x in 0..120 {
-        if x >= 92 && y > 28 || (41..=92).contains(&x) && (11..=76).contains(&y) || (6..=25).contains(&x) && (46..=74).contains(&y) { let k = (y * m.w + x) as usize; m.wild[k] = false }
+        if x >= 92 && y > 28 || (41..=92).contains(&x) && (11..=76).contains(&y) || (45..=67).contains(&x) && (76..=87).contains(&y) || (6..=25).contains(&x) && (46..=74).contains(&y) { let k = (y * m.w + x) as usize; m.wild[k] = false }
     } }
     for (k, x, y, w, s) in [
         ("planter", 51, 38, 1, true), ("planter", 64, 38, 1, true), ("barrels", 52, 38, 1, true), ("planter", 41, 39, 1, true), ("planter", 81, 39, 1, true),

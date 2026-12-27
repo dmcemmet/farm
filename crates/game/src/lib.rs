@@ -68,6 +68,7 @@ pub struct Game {
     acc: f32,
     idle: f32,
     fade: f32,
+    bars: f32,
     path: Vec<(i32, i32)>,
     path_hit: bool,
     held_use: bool,
@@ -85,7 +86,7 @@ impl Game {
             update_state: Update::None, update_wanted: false, restart: false,
             screen: Screen::Title(title::Page::Main), w: title::backdrop(), view: Default::default(), atlas: Atlas::new(), frame: Frame::default(), focus: Default::default(),
             menu: None, mem: Mem::default(), talk: None, queue: VecDeque::new(), later: VecDeque::new(), toasts: vec![], gots: vec![], banner: None, banners: VecDeque::new(), settings, store,
-            sounds: vec![], quit: false, slot: 0, spell: 0, rumble: 0.0, title: Default::default(), clock: 0.0, world_t: 0.0, acc: 0.0, idle: 9.0, fade: 1.0, path: vec![], path_hit: false,
+            sounds: vec![], quit: false, slot: 0, spell: 0, rumble: 0.0, title: Default::default(), clock: 0.0, world_t: 0.0, acc: 0.0, idle: 9.0, fade: 1.0, bars: 0.0, path: vec![], path_hit: false,
             held_use: false, walking: false, walk_toggle: false, pace: Pace::Fps(60), scale: 3, last_map: None,
         };
         g.title.refresh(g.store.as_ref());
@@ -169,6 +170,10 @@ impl Game {
         let scene_fade = if let Screen::Play = self.screen { self.w.scene.as_ref().map_or(0.0, |s| s.fade) } else { 0.0 };
         let f = ((self.fade.max(scene_fade) * 12.0).round() / 12.0).clamp(0.0, 1.0);
         if f > 0.0 { let q = quad(self.atlas.white, 0, 0).size(vw, vh).flat(((f * 255.0) as u32) << 24 | 0x120c1c); if scene_fade > self.fade { let n = self.title.ui_from.min(self.frame.ui.len()); self.frame.ui.insert(n, q) } else { self.frame.ui.push(q) } }
+        // story scenes are watched through a wider, lower window
+        let on = matches!(self.screen, Screen::Play) && self.w.scene.is_some();
+        self.bars = (self.bars + if on { inp.dt } else { -inp.dt } * 3.0).clamp(0.0, 1.0);
+        if self.bars > 0.0 { let h = (self.bars * vh as f32 * 0.07) as i32; for y in [0, vh - h] { self.frame.ui.insert(0, quad(self.atlas.white, 0, y).size(vw, h).flat(0xff14100e)) } }
         self.set_pace(&inp);
     }
     fn zoom(&mut self, d: i8) { self.settings.zoom = (self.settings.zoom + d).clamp(-2, 2); self.save_settings(); self.view.reset() }
@@ -320,7 +325,7 @@ impl Game {
                 let me = self.w.p.tile();
                 let near = (t.0 - me.0).abs() <= 1 && (t.1 - me.1).abs() <= 1;
                 let gift = self.w.p.held().is_some_and(|s| s.giftable()) && self.w.npc_near(t).is_some();
-                let fight = self.w.p.held().is_some_and(|s| s.id.key() == "sword") && self.w.p.map == MapId::Mine;
+                let fight = self.w.p.held().is_some_and(|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
                 let what = self.w.hint(t).filter(|h| h != "Shake" && h != "Dive");
                 if near && what.is_some() && !gift && !fight { c.use_pressed = false; self.held_use = false; c.use_held = false; c.interact = true }
                 else if !near && self.settings.click_walk && !fight {

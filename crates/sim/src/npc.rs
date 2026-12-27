@@ -163,6 +163,8 @@ impl World {
         match DATA.npcs[i].id.as_str() {
             "vesper" => !self.flag("vesper_met"),
             "isolde" => !self.flag("lantern_lit"),
+            // grown up and gone, but home on the Friday coach, and all winter
+            "pim" | "poppy" | "finn" if self.seen_events.contains("send_off") && !self.seen_events.contains("roll_again") && self.weekday() < 4 && self.season() != 3 => true,
             id => self.not_arrived(id),
         }
     }
