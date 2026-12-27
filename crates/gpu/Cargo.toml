@@ -1,0 +1,9 @@
+[package]
+name = "gpu"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+art.workspace = true
+wgpu = { version = "29", default-features = false, features = ["std", "wgsl", "vulkan", "metal", "dx12", "gles"] }
+pollster = "1"

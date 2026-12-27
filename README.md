@@ -1,1 +1,184 @@
-# farm
+# Lanterns of Wickmere
+
+![The village square at dusk](docs/img/title.png)
+
+A farming game about a village that has been getting darker for thirty years, and the person who inherits the farm at the edge of it. You grow things, make friends, go down the mine, and find out why the great lantern in the square went out.
+
+It takes after *Stardew Valley* and *Fields of Mistria*, and leans towards the second: a jump button, swimming off any shore, a town that ranks up as you help it, perks bought with Essence, a little magic, and a story with a spirit in it.
+
+Written in Rust for **Windows, macOS, Linux and Steam Deck**. All artwork, music and sound is made by code in this repository; there are no image or audio assets to download.
+
+> **State of play:** a playable prototype with its designs mostly settled. It has been run on Linux with a software graphics driver. It compiles for Windows and macOS but **has not been played on them, on a real graphics card, or on a Steam Deck**. See [what is and isn't tested](docs/STATUS.md).
+
+## Contents
+
+- [Play it](#play-it) · [The story](#the-story) · [The farm](#the-farm) · [The village](#the-village) · [The wilds](#the-wilds) · [The mine](#the-mine) · [Festivals](#festivals) · [Controls](#controls) · [Easy on the battery](#easy-on-the-battery) · [For developers](#for-developers)
+
+## Play it
+
+You need [Rust](https://rustup.rs) (stable). On Debian, Ubuntu and relatives, also:
+
+```sh
+sudo apt install libasound2-dev libudev-dev
+```
+
+Then, on any system:
+
+```sh
+cargo run --release -p wickmere
+```
+
+| | Saves are kept in |
+|---|---|
+| Windows | `%APPDATA%\Wickmere` |
+| macOS | `~/Library/Application Support/Wickmere` |
+| Linux, Steam Deck | `~/.local/share/wickmere` |
+
+The game saves when you sleep and keeps the save before that as a spare. `WICKMERE_DIR` puts saves elsewhere. `--cpu` draws without a graphics card.
+
+On a Steam Deck, add the Linux build as a non-Steam game and follow the [controller setup](docs/CONTROLS.md#steam-deck).
+
+## The story
+
+![Barnaby welcoming you to the farm](docs/img/talk.png)
+
+Your great-aunt Odile kept Wickfield Farm alone for thirty years, and has left it to you. She was very exact about it. In the village square stands the Long Lantern, a tower that hasn't been lit since before most people can remember, and nobody quite wants to say why.
+
+On an early night a lantern-moth called Vesper wakes in the Whisperwood. The lantern had four flames. Each can be coaxed back with an offering, and each brings a memory with it. The last thing you need is at the hundredth floor of the mine.
+
+It unfolds over five acts and a finale at whatever pace you farm. The years carry on after it.
+
+<img src="docs/img/cast.png" alt="Portraits of all twenty-five villagers" width="100%">
+
+**Twenty-five people** live here. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+
+## The farm
+
+A farm a few good years in, through the seasons:
+
+| Spring | Summer |
+|---|---|
+| ![Spring](docs/img/sample_spring.png) | ![Summer](docs/img/sample_summer.png) |
+| **Fall** | **Winter** |
+| ![Fall](docs/img/sample_fall.png) | ![Winter](docs/img/sample_winter.png) |
+
+- **35 crops** across four seasons, winter included. Some climb trellises, some regrow, all have quality. Fruit trees too.
+- Till, water, fertilise. Upgraded hoes and cans charge up to work a wider patch.
+- **Eight kinds of animal**, from chickens to alpacas, each in several coats. Pet them, feed them, let them out in good weather.
+- Kegs, preserve jars, furnaces, looms and bee houses turn one thing into a dearer thing.
+- A bigger house, coop and barn, built by Bram while you get on with things.
+
+| The orchard | The pasture |
+|---|---|
+| ![Fruit trees in rows, with beehives between them](docs/img/farm_orchard.png) | ![Animals by the coop and barn](docs/img/farm_pasture.png) |
+
+<img src="docs/img/items.png" alt="Every item in the game" width="100%">
+
+## The village
+
+![The Long Lantern lit again, above the shop and the inn](docs/img/town_lantern.png)
+
+| Saturday market | After dark |
+|---|---|
+| ![Market stalls](docs/img/town_market.png) | ![Lamps in the square](docs/img/town_night.png) |
+| **By the river** | **Friday at the inn** |
+| ![The river at dusk](docs/img/town_river_dusk.png) | ![The Lantern Rest](docs/img/inn.png) |
+
+Fill requests from the board and ship goods to earn renown. Renown raises the **town's rank**, and each of the ten ranks opens something: the mine gate, better stock, finer upgrades.
+
+The museum wants one of everything you dig up. The smith improves tools, the carpenter improves buildings, the shop's stock follows the seasons, and a travelling merchant comes on Saturdays.
+
+| Trading | Neighbours |
+|---|---|
+| ![The general store](docs/img/ui_shop.png) | ![The neighbours page](docs/img/menu_people.png) |
+| **Your bag** | **Skills** |
+| ![The bag](docs/img/menu_bag.png) | ![The skills page](docs/img/menu_skills.png) |
+
+## The wilds
+
+| The Whisperwood | Lampwater Beach |
+|---|---|
+| ![A witch's hut in the woods](docs/img/forest_hut.png) | ![The beach](docs/img/beach.png) |
+| **Hollow Ridge** | **Fishing** |
+| ![The mine gate on the ridge](docs/img/mountain.png) | ![Reeling in a fish](docs/img/fishing.png) |
+
+![Willows round the witch's pond in autumn](docs/img/forest_pond.png)
+
+Ten kinds of tree grow wild, in stands: willows by water, spruce and pine on the heights, hawthorn that flowers in spring and carries berries through the snow. Forage changes with the season. Fish show as shadows in the water, so cast just ahead of them, then keep the bar over the fish. Any shore is a place to swim, and there are things to dive for.
+
+## The mine
+
+| Upper Hollows | Deeproot |
+|---|---|
+| ![](docs/img/mine_1.png) | ![](docs/img/mine_3.png) |
+| **Cinderways** | **Lantern Ruins** |
+| ![](docs/img/mine_4.png) | ![](docs/img/mine_5.png) |
+
+A hundred floors in five regions, laid out afresh each visit. Break rock to find the way down; a lift stops every fifth floor; a seal every twentieth wants an offering. Ore, gems, relics and **sixteen monsters** that hop, stalk, shoot, hide or fade. Pass out and you wake at home, somewhat the worse for it.
+
+Doing things well leaves **Essence**, which buys 27 perks and fuels four spells.
+
+## Festivals
+
+| The Blossom Dance | Drifting Lights |
+|---|---|
+| ![](docs/img/festival.png) | ![](docs/img/festival_lights.png) |
+
+Eight a year, each with something to do: a hunt, a dance, a shared pot, floating lamps, a judged display, a night maze, an ice-fishing derby and a secret gift. Other events come unannounced, including meteors, auroras, weddings, and a few that wait for a later year.
+
+The [Almanac](docs/ALMANAC.md) lists every villager, crop, fish, recipe and more. It is one long spoiler.
+
+## Controls
+
+| | Keyboard and mouse | Trackpad | Controller |
+|---|---|---|---|
+| Walk | WASD or arrows | click where to go | left stick, D-pad |
+| Use tool, place, plant | left click, C | tap | X, right trigger |
+| Talk, open, pick up | E, right click | two-finger tap | A |
+| Jump, dive | Space | | B |
+| Choose from the hotbar | 1–0, wheel | two-finger scroll | LB, RB, right stick |
+| Bag · Map · Journal | Tab · M · J | two-finger double tap for the map | Y · View · R3 |
+| Cast a spell | R | | LT |
+| Zoom | + and − | pinch | |
+| Pause | Esc | | Menu |
+
+A plain left click also talks, opens and harvests when that is obviously what is under the pointer, so the game can be played with one button. Prompts on screen change to match whatever you last touched. [Everything else, including the Steam Deck's two trackpads](docs/CONTROLS.md).
+
+![Steam Deck at 1280 by 800](docs/img/deck_play.png)
+
+## Easy on the battery
+
+Most of a farming game is a picture that isn't changing. So the game works out each frame as a short list of sprites, and if the list matches the last one **the graphics card is never woken**. It asks for only as many updates as the moment needs: 60 a second while you walk, 15 while you stand, a handful with a menu open, none with a menu open in the background. A paused audio stream is really paused.
+
+Measured by the harness on this repository's test machine; graphics driver work is not included.
+
+| Situation | Updates/s | Pictures drawn/s | Game CPU per update |
+|---|--:|--:|--:|
+| Walking about the farm | 60 | 60 | 0.05 ms |
+| Standing on a busy farm | 28 | 25 | 0.04 ms |
+| Standing indoors | 15 | 5 | 0.01 ms |
+| Bag open | 6 | 4 | 0.05 ms |
+| Bag open, window in background | 0 | 0 | none |
+
+[How it works](docs/ARCHITECTURE.md#power).
+
+## For developers
+
+```sh
+cargo test --release --workspace                # everything that needs no graphics card
+cargo run --release -p harness -- all           # that, plus goldens, GPU parity and costs
+cargo run --release -p harness -- shots farm    # look at any scene without playing to it
+```
+
+The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 78 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
+
+| Crate | |
+|---|---|
+| `crates/sim` | The rules and all content. No graphics, no clock, fully repeatable. |
+| `crates/art` | Draws every sprite, building, portrait and tile. |
+| `crates/game` | Scenes, interface, input meaning, music and sound. |
+| `crates/gpu` | The wgpu renderer: Vulkan, Metal, DirectX 12, OpenGL. |
+| `crates/app` | The window, controllers and speakers. |
+| `crates/harness` | Plays, looks, compares, measures. |
+
+Further reading: [Architecture](docs/ARCHITECTURE.md) · [Design and story](docs/DESIGN.md) · [Controls](docs/CONTROLS.md) · [Harness](docs/HARNESS.md) · [Almanac](docs/ALMANAC.md) · [Status](docs/STATUS.md)

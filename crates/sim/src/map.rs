@@ -1,0 +1,782 @@
+//! Static maps: hand-placed outdoor areas built with small painting helpers, interiors parsed from text.
+use crate::data::*;
+use crate::rng::hash2;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::sync::LazyLock;
+
+pub const TILE: f32 = 16.0;
+
+#[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Serialize, Deserialize)]
+pub enum MapId {
+    Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic,
+    Museum, Manor, Ranch, BeachHut, WitchHut, Hermitage, Void, Mine,
+}
+use MapId::*;
+
+pub const STATIC_MAPS: [MapId; 21] = [
+    Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum,
+    Manor, Ranch, BeachHut, WitchHut, Hermitage, Void,
+];
+
+impl MapId {
+    pub fn key(self) -> &'static str {
+        match self {
+            Farm => "farm", FarmHouse => "farmhouse", Coop => "coop", Barn => "barn", Town => "town",
+            Forest => "forest", Beach => "beach", Mountain => "mountain", Inn => "inn", InnUp => "inn_up",
+            Store => "store", Smithy => "smithy", Carpenter => "carpenter", Clinic => "clinic", Museum => "museum",
+            Manor => "manor", Ranch => "ranch", BeachHut => "beachhut", WitchHut => "witchhut",
+            Hermitage => "hermitage", Void => "void", Mine => "mine",
+        }
+    }
+    pub fn from_key(s: &str) -> Option<MapId> {
+        STATIC_MAPS.iter().copied().chain([Mine]).find(|m| m.key() == s)
+    }
+    pub fn title(self) -> &'static str {
+        match self {
+            Farm => "Wickfield Farm", FarmHouse => "Farmhouse", Coop => "Coop", Barn => "Barn",
+            Town => "Wickmere Village", Forest => "The Whisperwood", Beach => "Lampwater Beach",
+            Mountain => "Hollow Ridge", Inn => "The Lantern Rest", InnUp => "Guest Room",
+            Store => "Penhallow's General", Smithy => "Stone & Stone, Smiths", Carpenter => "Ashby Carpentry",
+            Clinic => "Wickmere Clinic", Museum => "Wickmere Museum", Manor => "Quill Manor",
+            Ranch => "Marsh Ranch", BeachHut => "Boatwright's Hut", WitchHut => "Sable's Cottage",
+            Hermitage => "The Hermitage", Void => "Elsewhere", Mine => "The Underglow",
+        }
+    }
+    pub fn outdoor(self) -> bool {
+        matches!(self, Farm | Town | Forest | Beach | Mountain)
+    }
+}
+
+#[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]
+pub enum G {
+    Grass, Meadow, Dirt, Cobble, Sand, Water, Rock, Cliff, Plank, Floor, Rug, Wall, Void, CaveFloor, CaveWall, Lava,
+}
+impl G {
+    pub fn solid(self) -> bool {
+        matches!(self, G::Cliff | G::Wall | G::Void | G::CaveWall | G::Lava)
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Prop {
+    pub kind: String,
+    /// Top-left tile of the footprint.
+    pub x: i32,
+    pub y: i32,
+    pub w: i32,
+    pub h: i32,
+    pub solid: bool,
+    pub var: u32,
+}
+
+impl Prop {
+    /// Loose greenery: it can be dug, built and planted over.
+    pub fn soft(&self) -> bool { matches!(self.kind.as_str(), "tallgrass" | "beachgrass" | "wildflowers" | "fern" | "shrooms") }
+}
+
+#[derive(Clone, Debug)]
+pub struct Warp {
+    pub x: i32,
+    pub y: i32,
+    pub to: MapId,
+    pub tx: i32,
+    pub ty: i32,
+}
+
+#[derive(Clone)]
+pub struct Map {
+    pub id: MapId,
+    pub w: i32,
+    pub h: i32,
+    pub g: Vec<G>,
+    pub solid: Vec<bool>,
+    /// Solid but short enough to hop over.
+    pub low: Vec<bool>,
+    /// Tiles where wild objects (trees, forage, debris) may appear.
+    pub wild: Vec<bool>,
+    pub props: Vec<Prop>,
+    pub spots: HashMap<String, (i32, i32)>,
+    pub warps: Vec<Warp>,
+    pub style: String,
+    /// Mine biome 0..4, otherwise 0
+    pub biome: u32,
+}
+
+/// Long straight stretches become gentle S-bends that still start and end where they should.
+fn wander(pts: &[(i32, i32)], g: G) -> Vec<(i32, i32)> {
+    let mut v = vec![pts[0]];
+    for k in pts.windows(2) {
+        let ((ax, ay), (bx, by)) = (k[0], k[1]);
+        let (dx, dy) = ((bx - ax) as f32, (by - ay) as f32);
+        let len = (dx * dx + dy * dy).sqrt();
+        if len >= 14.0 && matches!(g, G::Dirt | G::Cobble | G::Water) {
+            let n = (len / 2.0) as i32;
+            let waves = (len / 17.0).round().max(1.0);
+            let amp = if g == G::Cobble { 1.15 } else { 1.7 };
+            let side = if hash2(ax, by, 3) % 2 == 0 { 1.0 } else { -1.0 };
+            for i in 1..n {
+                let t = i as f32 / n as f32;
+                let o = (t * std::f32::consts::TAU * waves / 2.0).sin() * (t * std::f32::consts::PI).sin().min(0.6) / 0.6 * amp * side;
+                v.push(((ax as f32 + dx * t - dy / len * o).round() as i32, (ay as f32 + dy * t + dx / len * o).round() as i32));
+            }
+        }
+        v.push((bx, by));
+    }
+    v
+}
+
+impl Map {
+    pub fn blank(id: MapId, w: i32, h: i32, g: G) -> Map {
+        let n = (w * h) as usize;
+        Map {
+            id, w, h, g: vec![g; n], solid: vec![false; n], low: vec![false; n], wild: vec![false; n], props: vec![],
+            spots: HashMap::new(), warps: vec![], style: String::new(), biome: 0,
+        }
+    }
+    pub fn inside(&self, x: i32, y: i32) -> bool {
+        x >= 0 && y >= 0 && x < self.w && y < self.h
+    }
+    pub fn at(&self, x: i32, y: i32) -> G {
+        if self.inside(x, y) { self.g[(y * self.w + x) as usize] } else { G::Void }
+    }
+    pub fn set(&mut self, x: i32, y: i32, g: G) {
+        if self.inside(x, y) {
+            let i = (y * self.w + x) as usize;
+            self.g[i] = g;
+        }
+    }
+    pub fn is_solid(&self, x: i32, y: i32) -> bool {
+        !self.inside(x, y) || self.solid[(y * self.w + x) as usize] || self.at(x, y).solid()
+    }
+    pub fn is_wild(&self, x: i32, y: i32) -> bool {
+        self.inside(x, y) && self.wild[(y * self.w + x) as usize] && !self.is_solid(x, y)
+    }
+    pub fn warp_at(&self, x: i32, y: i32) -> Option<&Warp> {
+        self.warps.iter().find(|w| w.x == x && w.y == y)
+    }
+    pub fn rect(&mut self, x: i32, y: i32, w: i32, h: i32, g: G) {
+        for j in y..y + h {
+            for i in x..x + w {
+                self.set(i, j, g);
+            }
+        }
+    }
+    pub fn blob(&mut self, cx: i32, cy: i32, rx: i32, ry: i32, g: G) {
+        for y in cy - ry - 1..=cy + ry + 1 {
+            for x in cx - rx - 1..=cx + rx + 1 {
+                let (dx, dy) = ((x - cx) as f32 / rx as f32, (y - cy) as f32 / ry as f32);
+                let wob = (hash2(x / 2, y / 2, 7) % 100) as f32 / 500.0;
+                if dx * dx + dy * dy <= 1.0 + wob - 0.1 {
+                    self.set(x, y, g);
+                }
+            }
+        }
+    }
+    /// Polyline of the given width.
+    pub fn path(&mut self, pts: &[(i32, i32)], w: i32, g: G) {
+        let bent = wander(pts, g);
+        let pts = &bent[..];
+        for p in pts.windows(2) {
+            let ((x0, y0), (x1, y1)) = (p[0], p[1]);
+            let n = (x1 - x0).abs().max((y1 - y0).abs()).max(1);
+            for i in 0..=n {
+                let x = x0 + (x1 - x0) * i / n;
+                let y = y0 + (y1 - y0) * i / n;
+                self.rect(x - (w - 1) / 2, y - (w - 1) / 2, w, w, g);
+            }
+        }
+    }
+    pub fn prop(&mut self, kind: &str, x: i32, y: i32, w: i32, h: i32, solid: bool) -> &mut Prop {
+        if solid {
+            for j in y..y + h {
+                for i in x..x + w {
+                    if self.inside(i, j) {
+                        let k = (j * self.w + i) as usize;
+                        self.solid[k] = true;
+                        self.low[k] = kind.starts_with("rail");
+                    }
+                }
+            }
+        }
+        let var = hash2(x, y, 99) % 1000;
+        self.props.push(Prop { kind: kind.into(), x, y, w, h, solid, var });
+        self.props.last_mut().unwrap()
+    }
+    pub fn spot(&mut self, n: &str, x: i32, y: i32) {
+        self.spots.insert(n.into(), (x, y));
+    }
+    /// Building with a door on the bottom row leading to an interior.
+    fn building(&mut self, kind: &str, x: i32, y: i32, w: i32, h: i32, door: i32, to: MapId) {
+        self.prop(kind, x, y, w, h, true);
+        let (dx, dy) = (x + door, y + h - 1);
+        let k = (dy * self.w + dx) as usize;
+        self.solid[k] = false;
+        let (ix, iy) = interior_entry(to);
+        self.warps.push(Warp { x: dx, y: dy, to, tx: ix, ty: iy });
+        self.spot(&format!("door_{}", to.key()), dx, dy + 1);
+    }
+    fn border(&mut self, kind: &str, thick: i32) {
+        for y in 0..self.h {
+            for x in 0..self.w {
+                let d = x.min(y).min(self.w - 1 - x).min(self.h - 1 - y);
+                let t = thick + (hash2(x / 3, y / 3, 5) % 2) as i32;
+                if d < t && matches!(self.at(x, y), G::Grass | G::Meadow) && !self.is_solid(x, y) {
+                    if (x + y * 2) % 3 != 0 || d == 0 {
+                        self.prop(kind, x, y, 1, 1, true);
+                    } else {
+                        self.prop("bush", x, y, 1, 1, true);
+                    }
+                }
+            }
+        }
+    }
+    fn exit(&mut self, xs: std::ops::RangeInclusive<i32>, ys: std::ops::RangeInclusive<i32>, to: MapId, tx: i32, ty: i32) {
+        let (x0, y0) = (*xs.start(), *ys.start());
+        let horiz = xs.end() - xs.start() > ys.end() - ys.start();
+        for y in ys {
+            for x in xs.clone() {
+                let (ax, ay) = if horiz { (tx + x - x0, ty) } else { (tx, ty + y - y0) };
+                self.warps.push(Warp { x, y, to, tx: ax, ty: ay });
+            }
+        }
+    }
+    fn mark_wild(&mut self, x: i32, y: i32, w: i32, h: i32) {
+        for j in y..y + h {
+            for i in x..x + w {
+                if self.inside(i, j) {
+                    let near_path = (-1..=1).any(|a| (-1..=1).any(|b| matches!(self.at(i + a, j + b), G::Dirt | G::Cobble | G::Plank)));
+                    let k = (j * self.w + i) as usize;
+                    let ok = matches!(self.g[k], G::Grass | G::Meadow | G::Rock | G::Sand);
+                    self.wild[k] = ok && !near_path && !self.solid[k];
+                }
+            }
+        }
+    }
+    /// Place set dressing, but only where it blocks neither a road, a door nor a meeting place.
+    fn dress(&mut self, kind: &str, x: i32, y: i32, w: i32, h: i32, solid: bool) -> bool {
+        let gap = solid as i32;
+        for ty in y - gap..y + h + gap {
+            for tx in x - gap..x + w + gap {
+                let own = tx >= x && ty >= y && tx < x + w && ty < y + h;
+                if !self.inside(tx, ty) || own && self.is_solid(tx, ty) { return false }
+                if own && !matches!(self.at(tx, ty), G::Grass | G::Meadow | G::Sand | G::Rock) { return false }
+                if solid && (matches!(self.at(tx, ty), G::Plank) || self.warp_at(tx, ty).is_some() || self.spots.values().any(|s| (s.0 - tx).abs() < 2 && (s.1 - ty).abs() < 2)) { return false }
+            }
+        }
+        if self.props.iter().any(|p| x < p.x + p.w && x + w > p.x && y < p.y + p.h && y + h > p.y) { return false }
+        self.prop(kind, x, y, w, h, solid);
+        for ty in y..y + h { for tx in x..x + w { let k = (ty * self.w + tx) as usize; self.wild[k] = false } }
+        true
+    }
+    /// Groves, shrubs and rocks in the empty parts. `kinds` are (name, width, solid, weight).
+    fn landscape(&mut self, seed: u32, one_in: u32, kinds: &[(&str, i32, bool, u32)]) {
+        let total: u32 = kinds.iter().map(|k| k.3).sum();
+        for y in 2..self.h - 2 {
+            for x in 2..self.w - 2 {
+                // clumpy: some neighbourhoods are thick, others open
+                let thick = hash2(x / 7, y / 6, seed) % 3;
+                if hash2(x, y, seed + 1) % (one_in * (1 + thick * 2)) != 0 { continue }
+                let mut r = hash2(x, y, seed + 2) % total;
+                for k in kinds { if r < k.3 { self.dress(k.0, x, y, k.1, 1, k.2); break } r -= k.3 }
+            }
+        }
+    }
+    /// Keep a clear radius around every named spot so villagers never get walled in.
+    fn clear_spots(&mut self) {
+        let s: Vec<_> = self.spots.values().copied().collect();
+        for (sx, sy) in s {
+            for y in sy - 2..=sy + 2 {
+                for x in sx - 2..=sx + 2 {
+                    if self.inside(x, y) {
+                        let k = (y * self.w + x) as usize;
+                        self.wild[k] = false;
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn interior_def(id: MapId) -> &'static InteriorDef {
+    DATA.interiors.iter().find(|i| i.id == id.key()).unwrap_or_else(|| panic!("no interior {}", id.key()))
+}
+fn interior_door(id: MapId) -> (i32, i32) {
+    let d = interior_def(id);
+    for (y, r) in d.rows.iter().enumerate() {
+        if let Some(x) = r.find('D') {
+            return (x as i32, y as i32);
+        }
+    }
+    (1, 1)
+}
+/// Where the player stands after entering.
+pub fn interior_entry(id: MapId) -> (i32, i32) {
+    let (x, y) = interior_door(id);
+    (x, y - 1)
+}
+
+static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
+    let mut m: HashMap<MapId, Map> = HashMap::new();
+    for id in STATIC_MAPS {
+        m.insert(id, match id {
+            Farm => farm(), Town => town(), Forest => forest(), Beach => beach(), Mountain => mountain(),
+            _ => interior(id),
+        });
+    }
+    // Interior doors lead back to the tile below the matching outdoor door.
+    let mut back: Vec<(MapId, MapId, i32, i32)> = vec![];
+    for o in [Farm, Town, Forest, Beach, Mountain] {
+        for w in &m[&o].warps {
+            if !w.to.outdoor() {
+                back.push((w.to, o, w.x, w.y + 1));
+            }
+        }
+    }
+    // The coop and barn are built during play; their outer doors are handled by the player code.
+    back.push((Coop, Farm, crate::player::COOP_DOOR.0, crate::player::COOP_DOOR.1 + 1));
+    back.push((Barn, Farm, crate::player::BARN_DOOR.0, crate::player::BARN_DOOR.1 + 1));
+    for (inside, out, x, y) in back {
+        let (dx, dy) = interior_door(inside);
+        let map = m.get_mut(&inside).unwrap();
+        for i in 0..2 {
+            map.warps.push(Warp { x: dx + i, y: dy, to: out, tx: x, ty: y });
+        }
+    }
+    // Caspian's rented room hangs off the inn.
+    let (dx, dy) = interior_door(InnUp);
+    let up = m.get_mut(&InnUp).unwrap();
+    for i in 0..2 {
+        up.warps.push(Warp { x: dx + i, y: dy, to: Inn, tx: 30, ty: 3 });
+    }
+    let (ex, ey) = interior_entry(InnUp);
+    let inn = m.get_mut(&Inn).unwrap();
+    inn.prop("stairs", 30, 2, 1, 1, false);
+    inn.warps.push(Warp { x: 30, y: 2, to: InnUp, tx: ex, ty: ey });
+    m
+});
+
+pub fn static_map(id: MapId) -> &'static Map {
+    MAPS.get(&id).unwrap_or(&MAPS[&Void])
+}
+
+fn interior(id: MapId) -> Map {
+    let d = interior_def(id);
+    let w = d.rows.iter().map(|r| r.len()).max().unwrap() as i32;
+    let h = d.rows.len() as i32;
+    let mut m = Map::blank(id, w, h, G::Void);
+    m.style = d.style.clone();
+    let at = |x: i32, y: i32| -> char {
+        if x < 0 || y < 0 { return ' ' }
+        d.rows.get(y as usize).and_then(|r| r.as_bytes().get(x as usize)).map(|b| *b as char).unwrap_or(' ')
+    };
+    for y in 0..h {
+        for x in 0..w {
+            let c = at(x, y);
+            // A wall tile with floor somewhere to the south reads as wall face; letters inside wall rows are hung on it.
+            let wall_row = y <= 1;
+            let mut g = match c { ' ' => G::Void, '#' => G::Wall, 'r' => G::Rug, _ => G::Floor };
+            if wall_row && c != ' ' {
+                g = G::Wall;
+            }
+            m.set(x, y, g);
+            let hang = |m: &mut Map, k: &str| { m.prop(k, x, y, 1, 1, true); };
+            match c {
+                'w' => hang(&mut m, "window"),
+                'v' => hang(&mut m, "painting"),
+                'o' if wall_row => hang(&mut m, "hearth"),
+                'h' if wall_row => hang(&mut m, "wallshelf"),
+                'H' if wall_row => hang(&mut m, "bookcase"),
+                'f' => hang(&mut m, "forge"),
+                'x' if wall_row => hang(&mut m, "barrel"),
+                'A' => hang(&mut m, "altar"),
+                'k' if wall_row => hang(&mut m, "kitchen"),
+                's' if wall_row => hang(&mut m, "stove"),
+                'k' => hang(&mut m, "kitchen"),
+                's' => hang(&mut m, "stove"),
+                't' if at(x - 1, y) != 't' && at(x, y - 1) != 't' => {
+                    let mut tw = 1;
+                    while at(x + tw, y) == 't' { tw += 1 }
+                    let mut th = 1;
+                    while at(x, y + th) == 't' { th += 1 }
+                    m.prop("table", x, y, tw, th, true);
+                }
+                'c' => { m.prop("chair", x, y, 1, 1, false); }
+                'h' => hang(&mut m, "shelf"),
+                'H' => hang(&mut m, "bookcase"),
+                'C' if at(x - 1, y) != 'C' => {
+                    let mut tw = 1;
+                    while at(x + tw, y) == 'C' { tw += 1 }
+                    m.prop("counter", x, y, tw, 1, true);
+                }
+                'p' => hang(&mut m, "plant"),
+                'l' => hang(&mut m, "lamp"),
+                'a' => hang(&mut m, "anvil"),
+                'L' => hang(&mut m, "loomprop"),
+                'm' => hang(&mut m, "case"),
+                'S' => { m.set(x, y, G::Plank); }
+                '~' => { m.set(x, y, G::Plank); }
+                'x' => hang(&mut m, "barrel"),
+                'g' => { m.prop("trough", x, y, 1, 1, true); }
+                'u' => hang(&mut m, "cauldron"),
+                'y' => { m.prop("cot", x, y, 1, 1, true); }
+                'd' if at(x - 1, y) != 'd' => { m.prop("desk", x, y, 2, 1, true); }
+                'R' => hang(&mut m, "wardrobe"),
+                _ => {}
+            }
+            if !matches!(c, '.' | '#' | ' ') && at(x - 1, y) == 'r' && d.spots.iter().any(|s| s.0 == c) {
+                m.set(x, y, G::Rug);
+            }
+            if let Some((_, name, kind)) = d.spots.iter().find(|s| s.0 == c) {
+                m.spot(name, x, y);
+                match kind {
+                    'c' => { m.prop("chair", x, y, 1, 1, false); }
+                    'b' => { m.prop("bed", x, y, 1, 2, true); }
+                    'B' => { m.prop("bigbed", x, y, 2, 2, true); }
+                    _ => {}
+                }
+            }
+        }
+    }
+    m
+}
+
+fn farm() -> Map {
+    let mut m = Map::blank(Farm, 80, 56, G::Grass);
+    m.blob(13, 43, 7, 5, G::Water);
+    m.blob(66, 45, 4, 3, G::Water);
+    m.path(&[(40, 19), (40, 27), (79, 27)], 3, G::Dirt);
+    m.path(&[(39, 27), (39, 55)], 3, G::Dirt);
+    m.path(&[(40, 22), (24, 22), (13, 16)], 2, G::Dirt);
+    m.path(&[(13, 16), (13, 0)], 3, G::Dirt);
+    m.path(&[(24, 22), (24, 15)], 2, G::Cobble);
+    m.path(&[(57, 27), (57, 17)], 2, G::Dirt);
+    m.path(&[(66, 27), (66, 17)], 2, G::Dirt);
+    m.building("farmhouse", 36, 14, 9, 5, 4, FarmHouse);
+    m.prop("vesper_shrine", 23, 12, 3, 2, true);
+    m.prop("shipbin", 46, 18, 2, 1, true);
+    m.prop("well", 32, 18, 2, 2, true);
+    m.prop("flowerbed", 36, 19, 3, 1, false);
+    m.prop("flowerbed", 42, 19, 3, 1, false);
+    m.prop("sign", 76, 25, 1, 1, true);
+    m.prop("sign", 36, 53, 1, 1, true);
+    m.exit(79..=79, 26..=28, Town, 1, 27);
+    m.exit(38..=40, 55..=55, Forest, 40, 1);
+    m.exit(12..=14, 0..=0, Mountain, 1, 36);
+    m.border("bigtree", 2);
+    m.spot("shrine", 24, 15);
+    m.spot("porch", 40, 20);
+    m.spot("gate", 74, 27);
+    for (k, x, y, w) in [("woodpile", 46, 15, 2), ("barrels", 35, 17, 1), ("hydrangea", 34, 15, 1), ("birdbath", 49, 20, 1), ("hydrangea", 46, 16, 1), ("planter", 38, 20, 1), ("planter", 42, 20, 1)] { m.dress(k, x, y, w, 1, true); }
+    m.landscape(451, 13, &[("wildflowers", 1, false, 12), ("tallgrass", 1, false, 10)]);
+    m.mark_wild(3, 3, 74, 50);
+    for y in 10..24 {
+        for x in 20..72 {
+            if x > 32 || y < 18 {
+                let k = (y * m.w + x) as usize;
+                m.wild[k] = false;
+            }
+        }
+    }
+    m.clear_spots();
+    m
+}
+
+fn town() -> Map {
+    let mut m = Map::blank(Town, 88, 68, G::Grass);
+    // river
+    m.path(&[(32, 0), (31, 12), (30, 24), (31, 36), (28, 50), (29, 67)], 5, G::Water);
+    // roads
+    m.path(&[(0, 28), (24, 28), (37, 28), (52, 28), (87, 28)], 3, G::Cobble);
+    m.path(&[(61, 28), (61, 0)], 3, G::Cobble);
+    m.path(&[(44, 28), (44, 67)], 3, G::Cobble);
+    m.blob(44, 29, 9, 7, G::Cobble);
+    m.path(&[(45, 24), (45, 11)], 2, G::Cobble);
+    m.path(&[(38, 28), (38, 21)], 2, G::Cobble);
+    m.path(&[(54, 28), (54, 21)], 2, G::Cobble);
+    m.path(&[(74, 28), (74, 21)], 2, G::Cobble);
+    m.path(&[(73, 28), (73, 34)], 2, G::Dirt);
+    m.path(&[(61, 28), (61, 37)], 2, G::Cobble);
+    m.path(&[(61, 38), (45, 38)], 2, G::Dirt);
+    m.path(&[(61, 13), (68, 13)], 2, G::Dirt);
+    m.path(&[(17, 28), (17, 18)], 2, G::Dirt);
+    m.path(&[(15, 28), (15, 40)], 2, G::Dirt);
+    m.path(&[(44, 47), (52, 47)], 2, G::Dirt);
+    for y in 26..=30 {
+        for x in 26..=36 {
+            if m.at(x, y) == G::Water && (27..=29).contains(&y) {
+                m.set(x, y, G::Plank);
+            }
+        }
+    }
+    for y in 27..=29 {
+        for x in 28..=33 {
+            m.set(x, y, G::Plank);
+        }
+    }
+    m.building("manor", 39, 6, 13, 5, 6, Manor);
+    m.building("inn", 49, 15, 11, 6, 5, Inn);
+    m.building("store", 34, 16, 9, 5, 4, Store);
+    m.building("museum", 70, 16, 10, 5, 4, Museum);
+    m.building("clinic", 58, 33, 7, 4, 3, Clinic);
+    m.building("smithy", 69, 30, 9, 5, 4, Smithy);
+    m.building("carpenter", 13, 13, 9, 5, 4, Carpenter);
+    m.building("ranch", 11, 36, 9, 5, 4, Ranch);
+    m.prop("lantern_tower", 42, 25, 5, 3, true);
+    m.prop("board", 48, 24, 2, 1, true);
+    m.prop("board_chest", 51, 24, 1, 1, true);
+    m.prop("memorial", 65, 10, 2, 1, true);
+    m.prop("bench", 38, 31, 2, 1, false);
+    m.prop("bench", 49, 32, 2, 1, false);
+    m.prop("swing", 51, 43, 3, 1, true);
+    m.prop("slide", 56, 44, 2, 1, true);
+    for (i, x) in [63, 67, 71, 75].iter().enumerate() {
+        m.prop("stall", *x, 24, 3, 1, true).var = i as u32;
+    }
+    for (x, y) in [(36, 26), (52, 26), (36, 33), (52, 33), (59, 25), (59, 31), (70, 26), (20, 26), (24, 31), (10, 26), (42, 42), (47, 50), (42, 58), (63, 16), (63, 6), (80, 26)] {
+        m.prop("lamppost", x, y, 1, 1, true);
+    }
+    for (x, y) in [(39, 11), (42, 11), (48, 11), (50, 11), (34, 21), (41, 21), (50, 21), (57, 21), (70, 21), (77, 21), (58, 37), (63, 37)] {
+        m.prop("flowerbed", x, y, 2, 1, false);
+    }
+    for x in 34..42 {
+        for y in 38..43 {
+            if (x + y) % 2 == 0 && x != 37 {
+                m.prop("flowers", x, y, 1, 1, false);
+            }
+        }
+    }
+    // ranch pasture
+    for x in 6..=24 {
+        m.prop("rail", x, 44, 1, 1, !(14..=16).contains(&x));
+        m.prop("rail", x, 56, 1, 1, true);
+    }
+    for y in 45..56 {
+        m.prop("railv", 6, y, 1, 1, true);
+        m.prop("railv", 24, y, 1, 1, true);
+    }
+    for (i, (x, y)) in [(10, 48), (19, 50), (13, 53), (21, 47)].iter().enumerate() {
+        m.prop("pasture_animal", *x, *y, 1, 1, false).var = i as u32;
+    }
+    for (x, y) in [(5, 6), (9, 9), (24, 8), (24, 20), (8, 20), (38, 47), (36, 54), (52, 55), (58, 50), (66, 44), (72, 48), (80, 40), (82, 12), (68, 6), (56, 6), (78, 56), (62, 58), (20, 62), (36, 8), (26, 46), (35, 62)] {
+        m.prop("oaktree", x, y, 1, 1, true);
+    }
+    m.exit(0..=0, 27..=29, Farm, 78, 26);
+    m.exit(43..=45, 67..=67, Beach, 30, 1);
+    m.exit(60..=62, 0..=0, Mountain, 30, 46);
+    m.border("bigtree", 2);
+    m.spot("square", 44, 33);
+    m.spot("lantern", 44, 30);
+    m.spot("bridge", 31, 28);
+    m.spot("riverbank", 34, 36);
+    m.spot("bench1", 38, 31);
+    m.spot("bench2", 50, 32);
+    m.spot("board", 49, 26);
+    m.spot("garden", 37, 40);
+    m.spot("memorial", 65, 12);
+    m.spot("playground", 53, 45);
+    m.spot("pasture", 15, 47);
+    for (i, x) in [64, 67, 71, 75].iter().enumerate() {
+        m.spot(&format!("market{}", i + 1), *x, 26);
+    }
+    ring(&mut m, 44, 31, 7.0, 4.0);
+    m.mark_wild(3, 3, 82, 62);
+    for y in 0..68 {
+        for x in 0..88 {
+            // keep the village core tidy
+            if (33..=80).contains(&x) && (10..=46).contains(&y) || (6..=25).contains(&x) && (30..=57).contains(&y) {
+                let k = (y * m.w + x) as usize;
+                m.wild[k] = false;
+            }
+        }
+    }
+    for (k, x, y, w, s) in [
+        ("planter", 46, 21, 1, true), ("planter", 61, 21, 1, true), ("barrels", 48, 21, 1, true), ("cart", 32, 22, 2, true), ("planter", 33, 21, 1, true), ("planter", 43, 21, 1, true),
+        ("hedge", 70, 22, 2, true), ("hedge", 77, 22, 2, true), ("birdbath", 80, 23, 1, true), ("woodpile", 23, 17, 2, true), ("woodpile", 11, 18, 2, true), ("log", 22, 20, 2, true),
+        ("haybale", 21, 40, 1, true), ("haybale", 22, 41, 1, true), ("haybale", 9, 41, 1, true), ("cart", 23, 38, 2, true), ("barrels", 79, 34, 1, true), ("crates", 78, 35, 2, true),
+        ("laundry", 64, 40, 3, true), ("birdbath", 47, 42, 1, true), ("picket", 50, 41, 1, true), ("picket", 51, 41, 1, true), ("picket", 52, 41, 1, true), ("picket", 53, 41, 1, true), ("picket", 57, 41, 1, true), ("picket", 58, 41, 1, true),
+        ("birdbath", 45, 9, 1, true), ("vegbed", 65, 43, 3, false), ("vegbed", 65, 45, 3, false), ("vegbed", 69, 43, 3, false), ("scarecrow_prop", 69, 45, 1, true), ("vegbed", 12, 32, 3, false),
+        ("planter", 57, 37, 1, true), ("planter", 65, 37, 1, true), ("hydrangea", 56, 35, 1, true), ("hydrangea", 66, 35, 1, true), ("hydrangea", 38, 9, 1, true), ("hydrangea", 53, 9, 1, true), ("hydrangea", 69, 19, 1, true),
+    ] { m.dress(k, x, y, w, 1, s); }
+    for x in (37..=54).step_by(1) { if !(44..=47).contains(&x) { m.dress("hedge", x, 13, 1, 1, true); } }
+    m.landscape(411, 9, &[("oaktree", 1, true, 10), ("birchtree", 1, true, 6), ("mapletree", 1, true, 5), ("bush", 1, true, 6), ("hydrangea", 1, true, 4), ("rocks", 1, true, 3), ("log", 2, true, 1), ("wildflowers", 1, false, 16), ("tallgrass", 1, false, 16), ("fern", 1, false, 6)]);
+    m.clear_spots();
+    m
+}
+
+/// 24 festival standing spots `f0..f23`.
+fn ring(m: &mut Map, cx: i32, cy: i32, rx: f32, ry: f32) {
+    let mut used = vec![];
+    for i in 0..24 {
+        let a = i as f32 / 24.0 * std::f32::consts::TAU;
+        let mut k = 1.0;
+        let p = loop {
+            let p = (cx + (a.cos() * rx * k).round() as i32, cy + (a.sin() * ry * k).round() as i32);
+            if !used.contains(&p) && !m.is_solid(p.0, p.1) && m.at(p.0, p.1) != G::Water || k > 2.0 {
+                break p;
+            }
+            k += 0.12;
+        };
+        used.push(p);
+        m.spot(&format!("f{i}"), p.0, p.1);
+    }
+}
+
+fn forest() -> Map {
+    let mut m = Map::blank(Forest, 64, 56, G::Grass);
+    m.blob(18, 43, 11, 7, G::Water);
+    m.path(&[(56, 0), (55, 14), (57, 26), (54, 34)], 4, G::Water);
+    m.path(&[(54, 34), (40, 47), (28, 45)], 3, G::Water);
+    m.path(&[(41, 0), (41, 28), (46, 37), (54, 39), (63, 41)], 3, G::Dirt);
+    m.path(&[(41, 20), (32, 18), (32, 14)], 2, G::Dirt);
+    m.path(&[(32, 18), (12, 29)], 2, G::Dirt);
+    m.path(&[(14, 28), (20, 33)], 2, G::Dirt);
+    // bridge over the stream
+    for y in 36..=44 {
+        for x in 44..=54 {
+            if m.at(x, y) == G::Water && (39..=41).contains(&y) && x >= 46 {
+                m.set(x, y, G::Plank);
+            }
+        }
+    }
+    m.building("witchhut", 8, 24, 7, 4, 3, WitchHut);
+    m.prop("flame_shrine", 31, 11, 3, 2, true);
+    for (x, y) in [(28, 13), (36, 13), (28, 9), (36, 9)] {
+        m.prop("standing_stone", x, y, 1, 1, true);
+    }
+    m.prop("bench", 40, 32, 2, 1, false);
+    m.prop("old_stump", 45, 33, 2, 1, true);
+    for (x, y) in [(16, 27), (6, 30), (24, 22), (37, 24), (46, 26), (49, 12)] {
+        m.prop("mushring", x, y, 1, 1, false);
+    }
+    for i in 0..10 {
+        let (x, y) = (10 + (hash2(i, 1, 3) % 16) as i32, 38 + (hash2(i, 2, 3) % 10) as i32);
+        if m.at(x, y) == G::Water {
+            m.prop("lilypad", x, y, 1, 1, false);
+        }
+    }
+    for (x, y) in [(22, 6), (12, 10), (18, 16), (48, 8), (48, 20), (28, 26), (34, 38), (30, 34), (24, 30), (50, 48), (36, 51), (60, 50), (58, 34), (6, 18), (6, 36), (38, 8)] {
+        m.prop("ancienttree", x, y, 2, 1, true);
+    }
+    m.exit(40..=42, 0..=0, Farm, 38, 54);
+    m.exit(63..=63, 40..=42, Beach, 1, 14);
+    m.border("bigtree", 3);
+    m.spot("shrine", 32, 15);
+    m.spot("clearing", 41, 30);
+    m.spot("stump", 46, 35);
+    m.spot("pond", 20, 34);
+    ring(&mut m, 41, 31, 6.0, 4.0);
+    m.landscape(421, 7, &[("birchtree", 1, true, 4), ("bush", 1, true, 5), ("rocks", 1, true, 4), ("log", 2, true, 4), ("fern", 1, false, 22), ("tallgrass", 1, false, 12), ("wildflowers", 1, false, 10), ("shrooms", 1, false, 8)]);
+    m.mark_wild(4, 4, 56, 48);
+    m.clear_spots();
+    m
+}
+
+fn beach() -> Map {
+    let mut m = Map::blank(Beach, 64, 44, G::Sand);
+    m.rect(0, 0, 64, 6, G::Grass);
+    for x in 0..64 {
+        let top = 5 + (hash2(x / 4, 0, 4) % 3) as i32;
+        for y in 0..top {
+            m.set(x, y, G::Grass);
+        }
+        let sea = 22 + ((x as f32 * 0.2).sin() * 2.0) as i32 + ((x as f32 * 0.07).cos() * 2.0) as i32;
+        for y in sea..44 {
+            m.set(x, y, G::Water);
+        }
+    }
+    m.blob(50, 16, 3, 2, G::Water);
+    m.path(&[(31, 0), (31, 10)], 3, G::Dirt);
+    m.path(&[(0, 15), (6, 15)], 3, G::Dirt);
+    m.rect(32, 19, 3, 18, G::Plank);
+    m.rect(29, 34, 9, 3, G::Plank);
+    m.building("beachhut", 17, 6, 8, 4, 4, BeachHut);
+    m.prop("boat", 35, 12, 4, 2, true);
+    m.prop("crates", 25, 9, 2, 1, true);
+    m.prop("umbrella", 42, 13, 1, 1, true);
+    m.prop("umbrella", 12, 18, 1, 1, true);
+    m.prop("rowboat", 38, 30, 2, 1, true);
+    for (x, y) in [(6, 8), (28, 7), (46, 7), (56, 9), (60, 14), (10, 11), (38, 8)] {
+        m.prop("palm", x, y, 1, 1, true);
+    }
+    for (x, y) in [(5, 28), (14, 32), (50, 30), (58, 27), (44, 36)] {
+        m.prop("searock", x, y, 1, 1, true);
+    }
+    for (x, y) in [(31, 21), (35, 21), (29, 33), (37, 33)] {
+        m.prop("lamppost", x, y, 1, 1, true);
+    }
+    m.exit(30..=32, 0..=0, Town, 43, 66);
+    m.exit(0..=0, 14..=16, Forest, 62, 40);
+    m.border("palmbush", 1);
+    m.spot("pier", 33, 33);
+    m.spot("sand", 40, 16);
+    m.spot("tidepool", 46, 17);
+    m.spot("boat", 34, 14);
+    ring(&mut m, 41, 14, 6.0, 4.0);
+    for (k, x, y, w) in [("nets", 26, 7, 2), ("barrels", 16, 10, 1), ("campfire", 42, 17, 1), ("log", 39, 18, 2), ("log", 44, 18, 2), ("driftwood", 8, 19, 2), ("driftwood", 54, 19, 2), ("anchor", 28, 11, 1)] { m.dress(k, x, y, w, 1, true); }
+    m.landscape(431, 16, &[("beachgrass", 1, false, 16), ("driftwood", 2, true, 2), ("rocks", 1, true, 3), ("wildflowers", 1, false, 4)]);
+    m.mark_wild(2, 7, 60, 14);
+    m.clear_spots();
+    m
+}
+
+fn mountain() -> Map {
+    let mut m = Map::blank(Mountain, 64, 48, G::Grass);
+    m.rect(0, 0, 64, 12, G::Cliff);
+    m.blob(33, 13, 12, 4, G::Rock);
+    m.blob(44, 30, 9, 6, G::Rock);
+    m.blob(52, 14, 6, 4, G::Rock);
+    m.blob(12, 13, 9, 4, G::Rock);
+    m.rect(0, 0, 64, 9, G::Cliff);
+    // lower ledge
+    for x in 0..24 {
+        for y in 28..31 {
+            m.set(x, y, G::Cliff);
+        }
+    }
+    for x in 52..64 {
+        for y in 22..25 {
+            m.set(x, y, G::Cliff);
+        }
+    }
+    m.blob(17, 21, 5, 2, G::Water);
+    m.path(&[(31, 47), (31, 20), (33, 11)], 3, G::Dirt);
+    m.path(&[(0, 37), (31, 37)], 3, G::Dirt);
+    m.path(&[(31, 24), (24, 25), (12, 25), (9, 18)], 2, G::Dirt);
+    m.path(&[(31, 22), (51, 16)], 2, G::Dirt);
+    m.prop("mine_gate", 32, 8, 3, 2, true);
+    m.spot("mine_door", 33, 10);
+    m.building("hermitage", 6, 13, 6, 4, 3, Hermitage);
+    m.prop("telescope", 53, 14, 1, 1, true);
+    m.prop("crates", 38, 11, 2, 1, true);
+    m.prop("minecart", 28, 12, 2, 1, true);
+    for (x, y) in [(36, 13), (29, 18), (34, 26), (34, 38), (24, 35)] {
+        m.prop("lamppost", x, y, 1, 1, true);
+    }
+    for (x, y) in [(22, 18), (12, 24), (4, 24), (40, 18), (46, 20), (58, 30), (56, 38), (38, 40), (12, 41), (20, 43), (6, 34), (24, 32), (60, 18), (26, 14)] {
+        m.prop("pinetree", x, y, 1, 1, true);
+    }
+    for (x, y) in [(40, 26), (50, 28), (48, 34), (36, 17), (56, 12)] {
+        m.prop("boulder", x, y, 2, 1, true);
+    }
+    m.exit(30..=32, 47..=47, Town, 60, 1);
+    m.exit(0..=0, 36..=38, Farm, 12, 1);
+    m.border("pinetree", 2);
+    m.spot("overlook", 14, 14);
+    m.spot("springs", 21, 24);
+    m.spot("quarry", 43, 30);
+    m.spot("telescope", 52, 16);
+    m.spot("mine_gate", 31, 14);
+    m.landscape(441, 11, &[("rocks", 1, true, 10), ("bush", 1, true, 3), ("log", 2, true, 2), ("fern", 1, false, 6), ("tallgrass", 1, false, 14), ("wildflowers", 1, false, 8)]);
+    m.mark_wild(3, 9, 58, 36);
+    m.clear_spots();
+    m
+}
+
+/// Position of a `map.spot` reference.
+pub fn resolve_spot(s: &str) -> Option<(MapId, i32, i32)> {
+    let (m, p) = s.split_once('.')?;
+    let id = if p == "room_caspian" { InnUp } else { MapId::from_key(m)? };
+    let (x, y) = *static_map(id).spots.get(p)?;
+    Some((id, x, y))
+}

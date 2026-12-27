@@ -1,0 +1,119 @@
+//! Every place and every screen, staged. Used for golden images and for the README.
+use crate::*;
+use game::title::Page;
+use MapId::*;
+
+pub type Scene = (&'static str, fn() -> Rig);
+fn fest(r: Rig) -> Rig { done(r.with(|w| w.pass_time(10.0))) }
+fn done(mut r: Rig) -> Rig { r.settle(); r }
+fn menu(m: Menu) -> Rig { let mut r = Rig::world(1, 9, 11.0).at(Farm, 40, 25, Dir::Right).with(lived_in); r.settle(); r.open(m); r }
+fn tab(t: Tab) -> Rig { menu(Menu::Bag(t)) }
+fn ui(u: Ui) -> Rig { menu(Menu::Of(u)) }
+fn title(p: Page) -> Rig { let mut r = Rig::new(1440, 810); r.settle(); r.g.screen = Screen::Title(p); r.settle(); r }
+fn floor(n: u32) -> Rig {
+    let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| { w.p.sel = 5; w.enter_floor(n) });
+    // stand near a monster if there is one, so the picture has some life in it
+    if let Some((x, y)) = r.g.w.mine.as_ref().and_then(|m| m.mons.first().map(|m| (m.x, m.y))) {
+        let me = (r.g.w.p.x, r.g.w.p.y);
+        let l = ((x - me.0).powi(2) + (y - me.1).powi(2)).sqrt();
+        let mut k = 0.0;
+        while k < l { let t = 1.0 - k / l; let p = (me.0 + (x - me.0) * t, me.1 + (y - me.1) * t); if k > 46.0 && !r.g.w.box_blocked(Mine, p.0, p.1, false) { r.g.w.p.x = p.0; r.g.w.p.y = p.1; break } k += 4.0 }
+    }
+    r.g.toasts.clear(); r.g.w.p.hurt = 0.4;
+    r.run(45);
+    r
+}
+
+pub const SCENES: &[Scene] = &[
+    ("title", || title(Page::Main)),
+    ("title_create", || title(Page::Create)),
+    ("title_load", || title(Page::Load)),
+    ("title_options", || title(Page::Options)),
+    ("title_credits", || title(Page::Credits)),
+    ("arrival", || { let mut r = Rig::new(1440, 810); r.g.start(World::new(5, "Robin", "Wickfield", Avatar::default()), 0); for _ in 0..900 { r.step(); if r.g.talk.is_some() { break } } r.run(200); r }),
+    ("farm_spring", || done(Rig::world(0, 9, 10.0).at(Farm, 44, 23, Dir::Down))),
+    ("farm_summer", || done(Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
+    ("farm_fall", || done(Rig::world(2, 17, 16.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
+    ("farm_winter", || done(Rig::world(3, 6, 12.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
+    ("sample_spring", || done(Rig::world(0, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
+    ("sample_summer", || done(Rig::world(1, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
+    ("sample_fall", || done(Rig::world(2, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
+    ("sample_winter", || done(Rig::world(3, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
+    ("farm_orchard", || done(Rig::world(2, 9, 10.0).at(Farm, 29, 32, Dir::Down).with(sample_farm))),
+    ("farm_pasture", || done(Rig::world(1, 9, 11.0).at(Farm, 58, 17, Dir::Down).with(lived_in))),
+    ("farmhouse", || done(Rig::world(0, 9, 7.0).at(FarmHouse, 5, 6, Dir::Down))),
+    ("coop", || done(Rig::world(3, 9, 9.0).at(Coop, 6, 7, Dir::Up).with(lived_in).with(|w| w.place_animals()))),
+    ("barn", || done(Rig::world(3, 9, 9.0).at(Barn, 7, 7, Dir::Up).with(lived_in).with(|w| w.place_animals()))),
+    ("town_square", || done(Rig::world(0, 6, 11.0).at(Town, 46, 31, Dir::Down))),
+    ("town_lantern", || done(Rig::world(1, 9, 20.4).at(Town, 48, 22, Dir::Down).with(|w| { w.flags.insert("lantern_lit".into()); }))),
+    ("town_market", || done(Rig::world(1, 6, 12.0).at(Town, 68, 26, Dir::Up))),
+    ("town_river_dusk", || done(Rig::world(2, 9, 19.0).at(Town, 36, 40, Dir::Left))),
+    ("town_night", || done(Rig::world(0, 9, 21.5).at(Town, 46, 30, Dir::Down))),
+    ("town_rain", || { let mut r = Rig::world(0, 9, 14.0).at(Town, 38, 22, Dir::Down).with(|w| w.weather = Weather::Rain); r.run(120); r }),
+    ("town_snow", || { let mut r = Rig::world(3, 9, 16.0).at(Town, 46, 30, Dir::Down); r.run(120); r }),
+    ("town_ranch", || done(Rig::world(1, 9, 10.0).at(Town, 15, 46, Dir::Down))),
+    ("forest", || done(Rig::world(1, 9, 9.0).at(Forest, 32, 18, Dir::Up))),
+    ("forest_pond", || done(Rig::world(2, 9, 15.0).at(Forest, 18, 35, Dir::Down))),
+    ("forest_hut", || done(Rig::world(0, 9, 19.5).at(Forest, 13, 30, Dir::Up))),
+    ("beach", || done(Rig::world(1, 9, 10.0).at(Beach, 33, 17, Dir::Down))),
+    ("beach_pier", || done(Rig::world(1, 9, 19.0).at(Beach, 33, 31, Dir::Down))),
+    ("mountain", || done(Rig::world(2, 9, 15.0).at(Mountain, 31, 14, Dir::Up))),
+    ("mountain_springs", || done(Rig::world(1, 9, 10.0).at(Mountain, 19, 24, Dir::Up))),
+    ("mountain_hermitage", || done(Rig::world(3, 9, 10.0).at(Mountain, 9, 19, Dir::Up))),
+    ("inn", || done(Rig::world(0, 5, 19.0).at(Inn, 9, 8, Dir::Up))),
+    ("store", || done(Rig::world(0, 9, 11.0).at(Store, 6, 7, Dir::Up))),
+    ("smithy", || done(Rig::world(0, 9, 11.0).at(Smithy, 6, 7, Dir::Up))),
+    ("museum", || done(Rig::world(0, 9, 11.0).at(Museum, 7, 7, Dir::Up))),
+    ("manor", || done(Rig::world(0, 9, 11.0).at(Manor, 7, 7, Dir::Up))),
+    ("clinic", || done(Rig::world(0, 9, 11.0).at(Clinic, 6, 7, Dir::Up))),
+    ("witchhut", || done(Rig::world(0, 9, 11.0).at(WitchHut, 5, 6, Dir::Up))),
+    ("mine_1", || floor(3)),
+    ("mine_2", || floor(24)),
+    ("mine_3", || floor(46)),
+    ("mine_4", || floor(67)),
+    ("mine_5", || floor(88)),
+    ("fishing", || {
+        let mut r = Rig::world(1, 9, 10.0).at(Beach, 33, 35, Dir::Down).with(|w| w.p.sel = 6);
+        r.settle();
+        r.hold(Act::Use, 40);
+        for _ in 0..3000 { if r.g.w.fishing.as_ref().is_some_and(|f| f.phase == sim::fishing::Phase::Bite) { r.tap(Act::Use); break } if r.g.w.fishing.is_none() { r.hold(Act::Use, 40) } r.step() }
+        r.run(50);
+        r
+    }),
+    ("talk", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 46, 31, Dir::Down);
+        let i = sim::data::npc_ix("mina").unwrap();
+        r.g.w.npcs[i].met = true;
+        let n = &mut r.g.w.npcs[i]; n.map = Town; n.x = 46.0 * 16.0 + 8.0; n.y = 32.0 * 16.0 + 12.0; n.path.clear(); n.pause = 60.0;
+        r.g.w.talk(i); r.run(200); r
+    }),
+    ("festival", || fest(Rig::world(0, 24, 11.0).at(Forest, 41, 33, Dir::Up))),
+    ("festival_lights", || fest(Rig::world(1, 28, 20.5).at(Beach, 41, 17, Dir::Down))),
+    ("festival_starfeast", || fest(Rig::world(3, 25, 13.0).at(Town, 45, 33, Dir::Up))),
+    ("menu_bag", || tab(Tab::Items)),
+    ("menu_craft", || tab(Tab::Craft)),
+    ("menu_skills", || tab(Tab::Skills)),
+    ("menu_people", || tab(Tab::People)),
+    ("menu_journal", || tab(Tab::Journal)),
+    ("menu_finds", || tab(Tab::Finds)),
+    ("menu_map", || tab(Tab::Map)),
+    ("menu_system", || tab(Tab::System)),
+    ("ui_shop", || ui(Ui::Shop("store".into()))),
+    ("ui_cook", || ui(Ui::Cook)),
+    ("ui_board", || ui(Ui::Board)),
+    ("ui_ship", || ui(Ui::Ship)),
+    ("ui_museum", || ui(Ui::Museum)),
+    ("ui_perks", || ui(Ui::Perks)),
+    ("ui_shrine", || ui(Ui::Shrine)),
+    ("ui_lift", || ui(Ui::Lift)),
+    ("ui_sleep", || ui(Ui::Sleep)),
+    ("ui_smith", || ui(Ui::Smith)),
+    ("ui_build", || ui(Ui::Build)),
+    ("ui_ranch", || ui(Ui::Ranch)),
+    ("ui_summary", || ui(Ui::DaySummary)),
+    ("ui_chest", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 40, 25, Dir::Right).with(lived_in).with(|w| { w.remove(Farm, 41, 25); let mut v = vec![None; 36]; for (i, d) in DATA.items.iter().skip(40).take(17).enumerate() { v[i * 2] = Some(Stack::new(it(&d.id), 3 + i as u32)) } w.put(Farm, 41, 25, Obj::Chest(v)) }); r.settle(); r.open(Menu::Of(Ui::Chest(Farm, 41, 25))); r }),
+    ("note", || menu(Menu::Note(DATA.items.iter().find(|i| i.id == "odile_letter").map(|i| i.desc.clone()).unwrap_or_default()))),
+    ("deck_play", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Deck); r.i.screen = (1280, 800); r.settle(); r }),
+    ("deck_bag", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Deck); r.i.screen = (1280, 800); r.settle(); r.open(Menu::Bag(Tab::Items)); r }),
+    ("small_window", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in); r.i.screen = (854, 480); r.settle(); r.open(Menu::Bag(Tab::Craft)); r }),
+];

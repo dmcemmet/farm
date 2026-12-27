@@ -1,0 +1,11 @@
+[package]
+name = "harness"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+sim.workspace = true
+art.workspace = true
+game.workspace = true
+gpu.workspace = true
+png.workspace = true

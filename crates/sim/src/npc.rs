@@ -1,0 +1,437 @@
+//! Villagers: schedules, pathfinding across maps, conversation, gifts, romance.
+use crate::data::*;
+use crate::map::*;
+use crate::rng::Rng;
+use crate::world::*;
+use serde::{Deserialize, Serialize};
+use std::collections::{BinaryHeap, HashMap, VecDeque};
+use std::sync::{LazyLock, Mutex};
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Npc {
+    pub points: i32,
+    pub met: bool,
+    pub talked: bool,
+    pub gifted: bool,
+    pub dating: bool,
+    pub gifts_known: Vec<ItemId>,
+    #[serde(skip, default = "vmap")] pub map: MapId,
+    #[serde(skip)] pub x: f32,
+    #[serde(skip)] pub y: f32,
+    #[serde(skip)] pub dir: Dir,
+    #[serde(skip)] pub path: VecDeque<(MapId, i32, i32)>,
+    #[serde(skip)] pub goal: String,
+    #[serde(skip)] pub moving: bool,
+    #[serde(skip)] pub walk: f32,
+    #[serde(skip)] pub pause: f32,
+    #[serde(skip)] pub line_no: u32,
+}
+fn vmap() -> MapId { MapId::Void }
+
+pub fn spawn_all() -> Vec<Npc> {
+    DATA.npcs.iter().map(|_| Npc {
+        points: 0, met: false, talked: false, gifted: false, dating: false, gifts_known: vec![], map: MapId::Void, x: 24.0,
+        y: 24.0, dir: Dir::Down, path: VecDeque::new(), goal: String::new(), moving: false, walk: 0.0, pause: 0.0, line_no: 0,
+    }).collect()
+}
+
+/// Cumulative points for each heart, between Mistria's gentle curve and Stardew's flat 250.
+pub const HEARTS: [i32; 10] = [80, 180, 290, 420, 570, 750, 950, 1180, 1440, 1755];
+impl Npc {
+    pub fn hearts(&self) -> u32 {
+        HEARTS.iter().filter(|h| self.points >= **h).count() as u32
+    }
+    pub fn tile(&self) -> (i32, i32) {
+        ((self.x / TILE).floor() as i32, ((self.y - 2.0) / TILE).floor() as i32)
+    }
+}
+
+fn walk_cost(g: G) -> Option<u32> {
+    match g {
+        G::Water => None,
+        g if g.solid() => None,
+        G::Cobble | G::Plank | G::Floor | G::Rug => Some(10),
+        G::Dirt => Some(11),
+        _ => Some(22),
+    }
+}
+
+/// Grid A* on one map. The goal tile itself may be solid (beds, chairs).
+pub fn astar(m: &Map, block: &dyn Fn(i32, i32) -> bool, from: (i32, i32), to: (i32, i32)) -> Option<Vec<(i32, i32)>> {
+    let ix = |p: (i32, i32)| (p.1 * m.w + p.0) as usize;
+    if !m.inside(from.0, from.1) || !m.inside(to.0, to.1) { return None }
+    let mut best = vec![u32::MAX; (m.w * m.h) as usize];
+    let mut prev = vec![u32::MAX; (m.w * m.h) as usize];
+    let mut q = BinaryHeap::new();
+    let h = |p: (i32, i32)| ((p.0 - to.0).abs() + (p.1 - to.1).abs()) as u32 * 10;
+    best[ix(from)] = 0;
+    q.push((std::cmp::Reverse(h(from)), from));
+    while let Some((_, p)) = q.pop() {
+        if p == to {
+            let mut v = vec![p];
+            let mut k = ix(p);
+            while prev[k] != u32::MAX {
+                k = prev[k] as usize;
+                v.push((k as i32 % m.w, k as i32 / m.w));
+            }
+            v.reverse();
+            return Some(v);
+        }
+        for d in [(0, 1), (0, -1), (1, 0), (-1, 0)] {
+            let n = (p.0 + d.0, p.1 + d.1);
+            if !m.inside(n.0, n.1) { continue }
+            let c = if n == to { 10 } else {
+                if m.is_solid(n.0, n.1) || block(n.0, n.1) || m.warp_at(n.0, n.1).is_some() { continue }
+                match walk_cost(m.at(n.0, n.1)) { Some(c) => c, None => continue }
+            };
+            let g = best[ix(p)] + c;
+            if g < best[ix(n)] {
+                best[ix(n)] = g;
+                prev[ix(n)] = ix(p) as u32;
+                q.push((std::cmp::Reverse(g + h(n)), n));
+            }
+        }
+    }
+    None
+}
+
+/// Shortest chain of maps between two maps, by breadth-first search over warps.
+fn map_route(a: MapId, b: MapId) -> Option<Vec<MapId>> {
+    static CACHE: LazyLock<Mutex<HashMap<(MapId, MapId), Option<Vec<MapId>>>>> = LazyLock::new(Default::default);
+    if let Some(r) = CACHE.lock().unwrap().get(&(a, b)) { return r.clone() }
+    let mut prev: HashMap<MapId, MapId> = HashMap::new();
+    let mut q = VecDeque::from([a]);
+    let mut found = a == b;
+    while let Some(m) = q.pop_front() {
+        if m == b { found = true; break }
+        for w in &static_map(m).warps {
+            if w.to != a && !prev.contains_key(&w.to) {
+                prev.insert(w.to, m);
+                q.push_back(w.to);
+            }
+        }
+    }
+    let r = found.then(|| {
+        let mut v = vec![b];
+        let mut c = b;
+        while c != a { c = prev[&c]; v.push(c) }
+        v.reverse();
+        v
+    });
+    CACHE.lock().unwrap().insert((a, b), r.clone());
+    r
+}
+
+impl World {
+    pub fn find_path(&self, from: (MapId, i32, i32), to: (MapId, i32, i32)) -> Option<VecDeque<(MapId, i32, i32)>> {
+        let route = map_route(from.0, to.0)?;
+        let mut out = VecDeque::new();
+        let mut cur = (from.1, from.2);
+        for i in 0..route.len() {
+            let m = static_map(route[i]);
+            let objs = self.objs.get(&route[i]);
+            let block = |x: i32, y: i32| objs.and_then(|o| o.get(&(x, y))).is_some_and(|o| o.solid());
+            if i + 1 == route.len() {
+                for p in astar(m, &block, cur, (to.1, to.2))?.into_iter().skip(1) { out.push_back((route[i], p.0, p.1)) }
+            } else {
+                // nearest warp that leads the right way
+                let w = m.warps.iter().filter(|w| w.to == route[i + 1]).min_by_key(|w| (w.x - cur.0).abs() + (w.y - cur.1).abs())?;
+                for p in astar(m, &block, cur, (w.x, w.y))?.into_iter().skip(1) { out.push_back((route[i], p.0, p.1)) }
+                out.push_back((w.to, w.tx, w.ty));
+                cur = (w.tx, w.ty);
+            }
+        }
+        Some(out)
+    }
+
+    /// Which schedule applies today.
+    pub fn sched_for(&self, i: usize) -> &'static Vec<(u32, String)> {
+        let d = &DATA.npcs[i];
+        let day = DAYS[self.weekday()].to_lowercase();
+        let season = SEASONS[self.season()].to_lowercase();
+        let get = |k: &str| d.sched.iter().find(|s| s.0 == k).map(|s| &s.1);
+        (if self.raining() || self.weather == Weather::Snow && self.season() == 3 && self.dom() % 3 == 0 { get("rain") } else { None })
+            .or_else(|| get(&day)).or_else(|| get(&season)).or_else(|| get("default")).expect("default schedule")
+    }
+
+    pub fn npc_hidden(&self, i: usize) -> bool {
+        match DATA.npcs[i].id.as_str() {
+            "vesper" => !self.flag("vesper_met"),
+            "isolde" => !self.flag("lantern_lit"),
+            _ => false,
+        }
+    }
+
+    pub fn place_npcs_for_day(&mut self) {
+        for i in 0..self.npcs.len() {
+            let home = if self.p.spouse == Some(i) { "farmhouse.kitchen" } else if DATA.npcs[i].id == "isolde" { "manor.study" } else { &DATA.npcs[i].home };
+            let s = self.sched_for(i);
+            // Before their first entry of the day people are at home.
+            let now = self.min as u32;
+            let spot = s.iter().rev().find(|e| e.0 <= now).map(|e| e.1.as_str()).filter(|_| self.p.spouse != Some(i)).unwrap_or(home);
+            let (m, x, y) = if self.npc_hidden(i) { (MapId::Void, 1, 1) } else { resolve_spot(spot).unwrap_or((MapId::Void, 1, 1)) };
+            let n = &mut self.npcs[i];
+            n.map = m;
+            n.x = x as f32 * TILE + 8.0;
+            n.y = y as f32 * TILE + 13.0;
+            n.path.clear();
+            n.goal = spot.to_string();
+            n.talked = false;
+            n.gifted = false;
+            n.dir = Dir::Down;
+            n.moving = false;
+        }
+    }
+
+    /// Send people on their way when their schedule says so.
+    pub fn schedule_npcs(&mut self) {
+        let now = self.min as u32;
+        for i in 0..self.npcs.len() {
+            if self.npc_hidden(i) { continue }
+            let mut goal = self.sched_for(i).iter().rev().find(|e| e.0 <= now).map(|e| e.1.clone());
+            if self.p.spouse == Some(i) {
+                goal = Some(if now < 540 { "farmhouse.kitchen" } else if self.raining() || now > 1080 { "farmhouse.kitchen" } else { "farm.porch" }.to_string());
+            }
+            if let Some(f) = self.festival_today() {
+                if now + 90 >= f.from && now < f.to && DATA.npcs[i].id != "vesper" && DATA.npcs[i].id != "zephyrine" {
+                    goal = Some(format!("{}.f{}", f.map, i % 24));
+                }
+            }
+            let Some(goal) = goal else { continue };
+            if self.npcs[i].goal == goal { continue }
+            let to = resolve_spot(&goal).unwrap_or((MapId::Void, 1, 1));
+            let n = &self.npcs[i];
+            let t = n.tile();
+            if let Some(p) = self.find_path((n.map, t.0, t.1), to) {
+                self.npcs[i].path = p;
+            } else {
+                // travellers come and go by cart
+                let n = &mut self.npcs[i];
+                n.path.clear();
+                n.map = to.0;
+                n.x = to.1 as f32 * TILE + 8.0;
+                n.y = to.2 as f32 * TILE + 13.0;
+            }
+            self.npcs[i].goal = goal;
+        }
+    }
+
+    pub(crate) fn tick_npcs(&mut self, dt: f32) {
+        let (pm, px, py) = (self.p.map, self.p.x, self.p.y);
+        for n in &mut self.npcs {
+            n.moving = false;
+            if n.pause > 0.0 { n.pause -= dt; continue }
+            let mut left = 46.0 * dt;
+            while left > 0.0 {
+                let Some(&(m, tx, ty)) = n.path.front() else { break };
+                let (gx, gy) = (tx as f32 * TILE + 8.0, ty as f32 * TILE + 13.0);
+                if m != n.map {
+                    n.map = m;
+                    n.x = gx;
+                    n.y = gy;
+                    n.path.pop_front();
+                    continue;
+                }
+                let (dx, dy) = (gx - n.x, gy - n.y);
+                let d = (dx * dx + dy * dy).sqrt();
+                n.moving = true;
+                if d > 0.5 { n.dir = Dir::of(dx, dy) }
+                if d <= left {
+                    n.x = gx;
+                    n.y = gy;
+                    n.walk += d;
+                    left -= d.max(0.01);
+                    n.path.pop_front();
+                    if n.path.is_empty() { n.dir = Dir::Down }
+                } else {
+                    n.x += dx / d * left;
+                    n.y += dy / d * left;
+                    n.walk += left;
+                    left = 0.0;
+                }
+            }
+            // people look up when you walk by
+            if !n.moving && n.map == pm {
+                let (dx, dy) = (px - n.x, py - n.y);
+                if dx * dx + dy * dy < 900.0 { n.dir = Dir::of(dx, dy) }
+            }
+        }
+    }
+
+    pub fn asleep(&self, i: usize) -> bool {
+        let n = &self.npcs[i];
+        n.path.is_empty() && (n.goal.contains(".bed_") || n.goal.contains("room_")) && (self.hour() >= 20.0 || self.hour() < 9.0)
+    }
+
+    pub fn npc_near(&self, t: (i32, i32)) -> Option<usize> {
+        let (cx, cy) = (t.0 as f32 * TILE + 8.0, t.1 as f32 * TILE + 12.0);
+        (0..self.npcs.len())
+            .filter(|i| self.npcs[*i].map == self.p.map && !self.npc_hidden(*i))
+            .map(|i| (i, (self.npcs[i].x - cx).abs().max((self.npcs[i].y - cy).abs() * 0.8)))
+            .filter(|(_, d)| *d < 14.0)
+            .min_by(|a, b| a.1.total_cmp(&b.1)).map(|a| a.0)
+    }
+
+    pub fn add_points(&mut self, i: usize, p: i32) {
+        let n = &mut self.npcs[i];
+        let a = n.hearts();
+        let cap = if self.p.spouse == Some(i) || !DATA.npcs[i].romance { 1755 } else if n.dating { 1755 } else if DATA.npcs[i].romance { HEARTS[7] + 200 } else { 1755 };
+        n.points = (n.points + p).clamp(0, cap.max(n.points));
+        if n.hearts() > a {
+            let h = n.hearts();
+            self.ev.push(Ev::Toast(format!("{} ♥ {}", DATA.npcs[i].first, h)));
+            self.ev.push(Ev::Sfx("heart"));
+        }
+    }
+
+    pub fn act(&self) -> u32 {
+        ["flame_root", "flame_tide", "flame_ember", "flame_frost"].iter().filter(|f| self.flag(f)).count() as u32 + if self.flag("lantern_lit") { 1 } else { 0 }
+    }
+
+    /// Choose something for them to say.
+    pub fn pick_line(&mut self, i: usize) -> String {
+        let d = &DATA.npcs[i];
+        let n = &self.npcs[i];
+        let h = n.hearts();
+        let mut pool: Vec<(&str, usize)> = vec![];
+        for (tag, text) in &d.lines {
+            let w = match tag.as_str() {
+                "any" => 2,
+                t if t == SEASONS[self.season()].to_lowercase() => 3,
+                "rain" if self.raining() => 5,
+                "fri" if self.weekday() == 4 => 5,
+                "sat" if self.weekday() == 5 => 5,
+                "dating" if n.dating && self.p.spouse != Some(i) => 5,
+                "married" if self.p.spouse == Some(i) => 8,
+                "y2" if self.year() == 2 => 2,
+                "y3" if self.year() >= 3 => 2,
+                t if t.starts_with("act") => { let k: u32 = t[3..].parse().unwrap_or(9); let a = self.act(); if a >= k && (k < 5 || self.flag("lantern_lit")) && !(k < 5 && self.flag("lantern_lit")) { 5 } else { 0 } }
+                t if t.len() > 1 && t.starts_with('h') && t[1..].parse::<u32>().is_ok() => { let k: u32 = t[1..].parse().unwrap(); if h >= k && h < k + 3 { 5 } else { 0 } }
+                _ => 0,
+            };
+            if w > 0 { pool.push((text, w)) }
+        }
+        let mut r = Rng::mix(&[self.seed, self.day as u64, i as u64, n.line_no as u64]);
+        self.npcs[i].line_no += 1;
+        let tot: usize = pool.iter().map(|p| p.1).sum();
+        let mut k = r.below(tot.max(1));
+        for (t, w) in &pool {
+            if k < *w { return t.to_string() }
+            k -= w;
+        }
+        "...".into()
+    }
+
+    pub fn say(&mut self, i: usize, text: &str) {
+        let (mood, body) = split_mood(text);
+        let body = body.replace('@', &self.p.name);
+        self.ev.push(Ev::Say { npc: i, mood, text: body });
+    }
+
+    pub fn talk(&mut self, i: usize) {
+        if self.asleep(i) {
+            return self.toast(format!("{} is fast asleep.", DATA.npcs[i].first));
+        }
+        let n = &mut self.npcs[i];
+        n.pause = 2.0;
+        n.dir = match self.p.dir { Dir::Down => Dir::Up, Dir::Up => Dir::Down, Dir::Left => Dir::Right, Dir::Right => Dir::Left };
+        self.sfx("talk");
+        // hand in a request
+        if let Some(r) = self.requests.iter().position(|r| r.npc == i && self.p.count(r.item) >= r.n) {
+            return self.fill_request(r);
+        }
+        if !self.npcs[i].met {
+            self.npcs[i].met = true;
+            self.npcs[i].talked = true;
+            self.count("talk", 1);
+            self.add_points(i, 20);
+            let l = DATA.npcs[i].lines.iter().find(|l| l.0 == "intro").map(|l| l.1.clone()).unwrap_or_default();
+            self.say(i, &l);
+            self.check_quests();
+            return;
+        }
+        if !self.npcs[i].talked {
+            self.npcs[i].talked = true;
+            self.add_points(i, if self.p.perk("charming") { 12 } else { 8 });
+        }
+        let fest = self.fest.is_some() && DATA.npcs[i].lines.iter().any(|l| l.0 == "fest");
+        let t = if fest && self.rng.chance(0.7) { DATA.npcs[i].lines.iter().find(|l| l.0 == "fest").unwrap().1.clone() } else { self.pick_line(i) };
+        self.say(i, &t);
+    }
+
+    /// -2 hate .. 2 love
+    pub fn taste(&self, i: usize, s: ItemId) -> i32 {
+        let d = &DATA.npcs[i];
+        if d.loves.contains(&s) { return 2 }
+        if d.hates.contains(&s) { return -2 }
+        if d.likes.contains(&s) { return 1 }
+        if d.dislikes.contains(&s) { return -1 }
+        match s.def().cat {
+            Cat::Dish | Cat::Artisan | Cat::Flower | Cat::Fruit | Cat::Gem => 1,
+            Cat::Monster | Cat::Ore | Cat::Fertilizer | Cat::Resource => -1,
+            _ => 0,
+        }
+    }
+
+    pub fn gift(&mut self, i: usize) {
+        if self.asleep(i) { return self.toast("Let them sleep.") }
+        let Some(s) = self.p.held().cloned() else { return };
+        let d = &DATA.npcs[i];
+        match s.id.key() {
+            "bouquet" => {
+                if !d.romance { return self.say(i, "[surprised]Oh! That's... I think you mean that for somebody else.") }
+                if self.npcs[i].dating { return self.say(i, "[love]Another one? You do know I already said yes.") }
+                if self.npcs[i].hearts() < 7 { return self.say(i, "[sad]It's lovely, @. But let's get to know one another a bit better first?") }
+                self.p.take_held(1);
+                self.npcs[i].dating = true;
+                self.add_points(i, 60);
+                self.sfx("fanfare");
+                self.ev.push(Ev::Fx("heart", self.npcs[i].map, self.npcs[i].x, self.npcs[i].y - 26.0));
+                return self.say(i, "[love]Is this... for me? Yes. Yes! I was starting to think I'd have to buy one myself.");
+            }
+            "moth_pendant" => {
+                if !self.npcs[i].dating || self.npcs[i].hearts() < 10 { return self.say(i, "[surprised]@! That's a moth pendant. Do you know what that...? Not yet. Ask me when we're both sure.") }
+                if self.p.spouse.is_some() || self.flag("engaged") { return self.toast("You are already spoken for.") }
+                if self.p.house < 1 { return self.say(i, "[love]Yes! But, my love, one bed and a stove? Let's have Bram see to the house first.") }
+                self.p.take_held(1);
+                self.stats.insert("fiance".into(), i as u32 + 1);
+                self.flags.insert("engaged".into());
+                self.stats.insert("wedding_day".into(), self.day + 3);
+                return self.say(i, "[love]Yes. A hundred times, yes! Three days. I'll need three days, or I'll burst.");
+            }
+            _ => {}
+        }
+        if self.npcs[i].gifted { return self.toast(format!("You've already given {} something today.", d.first)) }
+        self.p.take_held(1);
+        let t = self.taste(i, s.id);
+        // Mistria's gentle gift scale, Stardew's quality multiplier.
+        let mut p = [-15, -8, 5, 20, 40][(t + 2) as usize] as f32;
+        if t > 0 { p *= [1.0, 1.1, 1.25, 1.5][s.q as usize] }
+        let bday = d.birthday == (self.season(), self.dom());
+        if bday { p = p.max(5.0) * 4.0 }
+        let n = &mut self.npcs[i];
+        n.gifted = true;
+        n.pause = 2.0;
+        if !n.met { n.met = true; self.count("talk", 1) }
+        if !self.npcs[i].gifts_known.contains(&s.id) { self.npcs[i].gifts_known.push(s.id) }
+        self.add_points(i, p as i32);
+        self.count("gifts", 1);
+        let tag = ["dislike", "dislike", "neutral", "like", "love"][(t + 2) as usize];
+        let l = d.lines.iter().find(|l| l.0 == tag).map(|l| l.1.clone()).unwrap_or("Thank you.".into());
+        let l = if bday { format!("{}You remembered my birthday! {}", if t >= 0 { "[happy]" } else { "" }, split_mood(&l).1) } else if t == -2 { format!("[angry]{}", split_mood(&l).1) } else { l };
+        self.sfx(if t > 0 { "heart" } else { "talk" });
+        if t > 0 { self.ev.push(Ev::Fx("heart", self.npcs[i].map, self.npcs[i].x, self.npcs[i].y - 26.0)) }
+        self.say(i, &l);
+        self.check_quests();
+    }
+}
+
+/// Split a leading `[mood]` tag from a line.
+pub fn split_mood(t: &str) -> (String, &str) {
+    if let Some(r) = t.strip_prefix('[') {
+        if let Some((m, b)) = r.split_once(']') {
+            return (m.into(), b);
+        }
+    }
+    ("".into(), t)
+}

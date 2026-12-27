@@ -1,0 +1,50 @@
+name: build and test
+on:
+  push: { branches: [main] }
+  pull_request:
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # the oldest supported image, so the binary also runs on SteamOS
+          - { os: ubuntu-22.04, name: linux }
+          - { os: windows-latest, name: windows }
+          - { os: macos-latest, name: macos }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev libxkbcommon-x11-0 libwayland-dev mesa-vulkan-drivers xvfb
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: ${{ matrix.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: ${{ matrix.os }}-
+      - run: cargo build --release --locked --workspace
+      - run: cargo test --release --locked --workspace
+      - name: Pictures, graphics card parity and a real window
+        if: runner.os == 'Linux'
+        run: |
+          ./target/release/harness golden
+          ./target/release/harness gpu
+          ./target/release/harness bot --seeds 8 --frames 6000
+          ./target/release/harness power
+          xvfb-run -a ./target/release/wickmere --smoke 8
+          xvfb-run -a ./target/release/wickmere --cpu --smoke 5
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: "pictures-${{ matrix.name }}", path: out, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wickmere-${{ matrix.name }}
+          path: |
+            target/release/wickmere
+            target/release/wickmere.exe
+          if-no-files-found: error
