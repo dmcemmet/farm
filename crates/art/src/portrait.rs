@@ -42,7 +42,7 @@ pub fn portrait(l: &Look, mood: &str) -> Img {
     let gold = ramp(0xf0c048);
     let cx = 46.0f32;
     // face shape: cheek, jaw, chin half widths and face length
-    let (ck, jw, cn, len) = if child { (17.5, 14.5, 6.0, 38.0) } else if has("round") { (17.5, 15.5, 7.0, 42.0) } else if has("square") { (17.0, 16.0, 9.0, 46.0) } else if has("sharp") { (15.5, 11.0, 3.0, 47.0) } else if has("long") { (15.0, 12.5, 5.5, 50.0) } else { (16.0, 13.0, 5.0, 45.0) };
+    let (ck, jw, cn, len) = if child { (17.5, 14.5, 3.6, 39.0) } else if has("round") { (17.5, 15.5, 4.4, 43.0) } else if has("square") { (17.0, 16.0, 6.2, 47.0) } else if has("sharp") { (15.5, 11.5, 1.8, 48.0) } else if has("long") { (15.0, 12.8, 3.6, 51.0) } else { (16.0, 13.4, 3.2, 46.5) };
     let (jw, cn) = if fem && !has("square") { (jw - 0.8, cn - 1.0) } else { (jw, cn) };
     let crown = if child { 24.0 } else if elder { 19.0 } else if matches!(l.build.as_str(), "tall" | "lanky" | "broad") { 13.0 } else { 16.0 };
     let chin = crown + len;
@@ -65,7 +65,7 @@ pub fn portrait(l: &Look, mood: &str) -> Img {
         "bob" => hb.blob(&[(cx - hw, crown + 12.0), (cx, c0 - 2.0), (cx + hw, crown + 12.0), (cx + hw + 3.0, chin - 8.0), (cx + hw - 2.0, chin + 6.0), (cx, chin + 2.0), (cx - hw + 2.0, chin + 6.0), (cx - hw - 3.0, chin - 8.0)], hair),
         "locs" => for i in 0..9 { let x = cx - hw - 3.0 + i as f32 * (hw * 2.0 + 6.0) / 8.0; let k = (i as f32 - 4.0).abs(); hb.thick(x, crown + 16.0, x + (i as f32 - 4.0) * 0.9, 68.0 + k * 3.5, 2.7, hair) },
         "bald" | "balding" | "mohawk" | "crew" => {}
-        _ => hb.blob(&[(cx - hw + 0.5, crown + 12.0), (cx, c0 - 1.0), (cx + hw - 0.5, crown + 12.0), (cx + hw - 1.0, chin - 12.0), (cx + 8.0, chin - 1.0), (cx - 8.0, chin - 1.0), (cx - hw + 1.0, chin - 12.0)], hair),
+        _ => hb.blob(&[(cx - hw + 0.5, crown + 12.0), (cx, c0 - 1.0), (cx + hw - 0.5, crown + 12.0), (cx + hw - 1.0, chin - 12.0), (cx + 8.0, chin - 7.0), (cx - 8.0, chin - 7.0), (cx - hw + 1.5, chin - 14.0)], hair),
     }
     match hs {
         "ponytail" => { hb.blob(&[(cx + 13.0, crown + 6.0), (cx + 27.0, crown + 1.0), (cx + 36.0, crown + 16.0), (cx + 33.0, crown + 38.0), (cx + 37.0, crown + 58.0), (cx + 26.0, crown + 48.0), (cx + 24.0, crown + 24.0)], hair) }
@@ -92,9 +92,9 @@ pub fn portrait(l: &Look, mood: &str) -> Img {
     // ---------------------------------------------------------- body
     let mut b = Img::new(PW, PH);
     let sw = match l.build.as_str() { "child" => 20.0, "petite" => 23.0, "lanky" => 25.0, "broad" => 36.0, "stout" => 34.0, "stocky" => 31.0, "elder" => 25.0, "tall" => 27.0, _ => 26.0 } - if fem { 1.0 } else { 0.0 };
-    let bx = cx - 1.0;
+    let bx = cx + 0.5;
     let sy = (chin + if child { 9.0 } else if l.build == "broad" || l.build == "stout" { 9.0 } else { 13.0 }).min(80.0); // shoulder line
-    let nw = match l.build.as_str() { "broad" => 11.0, "stout" | "stocky" => 9.5, "child" => 5.5, _ => if fem { 6.5 } else { 8.0 } };
+    let nw = match l.build.as_str() { "broad" => 11.0, "stout" | "stocky" => 9.5, "child" => 5.5, _ => if fem { 6.0 } else { 7.6 } };
     // neck: a column that widens into the trapezius, lit from the left, throat shadow under the jaw
     let nk = [(bx - nw - 0.5, chin - 12.0), (bx + nw + 0.5, chin - 12.0), (bx + nw - 1.0, chin + 2.0), (bx + nw - 1.0, sy - 6.0), (bx + nw + 1.5, sy - 3.0), (bx + nw + 5.0, sy - 0.5), (bx + nw + 12.0, sy + 3.0), (bx + 6.0, sy + 13.0), (bx - 6.0, sy + 13.0), (bx - nw - 11.0, sy + 3.0), (bx - nw - 4.0, sy - 0.5), (bx - nw - 0.5, sy - 3.0), (bx - nw + 1.0, sy - 6.0), (bx - nw + 1.0, chin + 2.0)];
     b.poly(&nk, skin[2]);
@@ -197,13 +197,17 @@ pub fn portrait(l: &Look, mood: &str) -> Img {
     // near ear (viewer's left)
     if !matches!(hs, "bob" | "long" | "flow" | "curly" | "wild" | "afro") { h.ell(cx - ck + 0.5, ey + 3.0, 3.6, 5.2, skin[2]); h.ell(cx - ck + 0.8, ey + 3.4, 1.8, 3.2, skin[1]); h.set((cx - ck) as i32, ey as i32 + 3, skin[0]) }
     let r = 0.94; // the far side is foreshortened
-    let face = [(cx - ck, ey - 6.0), (cx - ck + 2.0, crown + 7.0), (cx - ck * 0.55, crown + 1.0), (cx + 1.0, crown - 0.5), (cx + ck * 0.62, crown + 1.5), (cx + ck * r - 1.0, crown + 8.0), (cx + ck * r - 0.3, ey - 5.0), (cx + ck * r - 1.6, ey + 1.0), (cx + ck * r + 0.2, ey + 6.0), (cx + jw * r, chin - 9.0), (cx + cn + 4.0, chin - 1.5), (cx + 2.0, chin), (cx - cn + 2.0, chin - 0.5), (cx - jw * 0.72, chin - 6.0), (cx - jw - 0.8, chin - 13.0), (cx - ck, ey + 4.0)];
+    let m = cx + 3.4; // the chin sits under the mouth
+    let face = [(cx - ck, ey - 6.0), (cx - ck + 2.0, crown + 7.0), (cx - ck * 0.55, crown + 1.0), (cx + 1.0, crown - 0.5), (cx + ck * 0.62, crown + 1.5), (cx + ck * r - 1.0, crown + 8.0), (cx + ck * r - 0.3, ey - 5.0), (cx + ck * r - 1.6, ey + 1.0), (cx + ck * r + 0.2, ey + 6.0), (m + jw * 0.93, chin - 14.0), (m + jw * 0.70, chin - 7.0), (m + cn + 2.2, chin - 2.0), (m + cn * 0.4, chin), (m - cn * 0.6, chin), (m - cn - 2.8, chin - 1.8), (cx - jw * 0.62, chin - 6.5), (cx - jw * 0.94, chin - 13.0), (cx - ck, ey + 4.0)];
     h.blob(&face, skin[2]);
     for y in 0..PH { for x in 0..PW { if h.get(x, y) == skin[2] && x as f32 > cx - ck + 0.0 {
         let (u, v) = ((x as f32 - cx) / ck, (y as f32 - ey) / (chin - ey));
         let mut l = 2.0 + (bayer(x, y) - 0.5) * 0.3;
         l += if u < -0.25 && v < 0.35 && v > -1.0 { 0.45 } else { 0.0 };
-        l -= ((u - 0.52).max(0.0) * 1.9 + (v - 0.68).max(0.0) * 1.6).min(1.2);
+        l -= ((u - 0.52).max(0.0) * 1.9 + (v - 0.86).max(0.0) * 2.2).min(1.2);
+        let jaw = (x as f32 - m) / (jw * (1.25 - v * 0.75)).max(1.0);
+        if v > 0.35 && jaw > 0.62 { l -= 0.8 }
+        if v > 0.8 && jaw.abs() < 0.3 && v < 0.93 { l += 0.35 }
         if v > 0.3 && u < -0.78 { l -= 0.7 } // under the cheekbone, near side
         h.set(x, y, skin[(l.round() as i32).clamp(1, 3) as usize]);
     } } }
@@ -268,14 +272,14 @@ pub fn portrait(l: &Look, mood: &str) -> Img {
         }
     }
     // nose
-    let ny = ey + len * 0.17;
+    let ny = ey + len * 0.145;
     let ni = ny as i32;
     if has("bignose") { h.ell(fx + 1.5, ny, 5.0, 3.8, skin[1]); h.ell(fx + 0.8, ny - 0.6, 4.2, 3.0, skin[2]); h.ell(fx + 0.5, ny - 1.5, 2.0, 1.2, skin[3]); h.line(fi - 2, ni + 3, fi + 4, ni + 3, skin[0]); h.line(fi + 5, ni - 7, fi + 6, ni, skin[1]) }
     else if has("keen") || has("long") || has("square") { h.line(fi + 3, ei, fi + 4, ni - 1, skin[1]); h.rect(fi + 1, ni - 1, 2, 2, skin[3]); h.set(fi + 4, ni, skin[0]); h.line(fi, ni + 2, fi + 4, ni + 2, skin[0]); h.set(fi - 1, ni + 1, skin[1]) }
     else if child { h.rect(fi + 1, ni, 2, 1, skin[1]); h.set(fi + 1, ni - 1, skin[3]) }
     else { h.line(fi + 3, ni - 4, fi + 4, ni, skin[1]); h.set(fi + 1, ni - 1, skin[3]); h.line(fi + 1, ni + 1, fi + 3, ni + 1, skin[0]) }
     // mouth
-    let my = (chin - len * 0.165).round() as i32;
+    let my = (chin - len * 0.205).round() as i32;
     let mx = fi + 1;
     let lip = mix(skin[0], rgb(if fem { 0xc02848 } else { 0x702838 }), if fem { 0.6 } else { 0.4 });
     let inside = rgb(0x6a1a30);

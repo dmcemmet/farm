@@ -71,7 +71,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
                 let corner = (sx == 1 || sx == cw - 1) && (sy == 1 || sy == 6);
                 if sx == 0 || sy == 0 || corner { tone(b, -2.0) } else if sy == 1 || sx == 1 { tone(b, 0.9 + v * 0.4) } else if sy == 6 || sx == cw - 1 { tone(b, -0.9) } else { tone(b, (v - 0.5) * 1.1 + if hash(x, y, 2) % 13 == 0 { -0.6 } else { 0.0 }) }
             }
-            G::Rock => { let b = rgb(if season == 3 { 0xc4c8d8 } else { 0xa8a098 }); let n = noise(x as f32 / 8.0, y as f32 / 6.0, 19); let e = noise(x as f32 / 8.0 + 0.15, y as f32 / 6.0 + 0.2, 19) - n; let mut c = tone(b, (n - 0.5) * 1.2 + e * 9.0); if hash(x / 3, y / 2, 23) % 29 == 0 { c = tone(b, -1.4) } c }
+            G::Rock => { let b = rgb(if season == 3 { 0xc4c8d8 } else { 0xa8a098 }); let n = noise(x as f32 / 8.0, y as f32 / 6.0, 19); let e = noise(x as f32 / 8.0 + 0.15, y as f32 / 6.0 + 0.2, 19) - n; let mut c = tone(b, (n - 0.5) * 0.9 + if e.abs() > 0.06 { e * 5.0 } else { 0.0 }); if hash(x / 3, y / 2, 23) % 29 == 0 { c = tone(b, -1.4) } c }
             G::Plank => { let vert = is_wet(at(tx - 1, ty)) || is_wet(at(tx + 1, ty)) || at(tx - 1, ty) != G::Plank || at(tx + 1, ty) != G::Plank; let indoor = !m.id.outdoor(); let b = rgb(if indoor { 0x9a6844 } else { 0xb48450 });
                 let run_v = m.id == sim::MapId::Beach && ty < 34; let _ = vert;
                 let (a, q) = if run_v || indoor { (y, x) } else { (x, y) };
@@ -166,7 +166,7 @@ fn cliff(m: &Map, tx: i32, ty: i32, x: i32, y: i32, season: usize) -> u32 {
         // plateau: dark grass with boulders
         let b = rgb(match season { 3 => 0xd4dff0, 2 => 0xa08a48, _ => 0x5a9450 });
         let n = noise(x as f32 / 13.0, y as f32 / 10.0, 57); let e = noise(x as f32 / 13.0 + 0.1, y as f32 / 10.0 + 0.13, 57) - n;
-        if n > 0.7 { tone(base, e * 14.0 + 0.2) } else if n > 0.665 { tone(b, -1.7) } else { let k = hash(x / 3, y / 3, 59); tone(b, (n - 0.5) * 0.9 + if k % 7 == 0 { -0.7 } else if k % 11 == 0 { 0.6 } else { 0.0 }) }
+        if n > 0.7 { tone(base, e * 9.0 + 0.2) } else if n > 0.665 { tone(b, -1.7) } else { let k = hash(x / 3, y / 3, 59); tone(b, (n - 0.5) * 0.9 + if k % 23 == 0 { -0.6 } else if k % 31 == 0 { 0.5 } else { 0.0 }) }
     }
 }
 fn cave_wall(m: &Map, tx: i32, ty: i32, x: i32, y: i32) -> u32 {
