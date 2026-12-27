@@ -10,13 +10,13 @@ pub const TILE: f32 = 16.0;
 #[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Serialize, Deserialize)]
 pub enum MapId {
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic,
-    Museum, Manor, Ranch, BeachHut, WitchHut, Hermitage, Void, Mine,
+    Museum, Manor, Ranch, BeachHut, WitchHut, Hermitage, Void, Mine, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse,
 }
 use MapId::*;
 
-pub const STATIC_MAPS: [MapId; 21] = [
+pub const STATIC_MAPS: [MapId; 27] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum,
-    Manor, Ranch, BeachHut, WitchHut, Hermitage, Void,
+    Manor, Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse,
 ];
 
 impl MapId {
@@ -26,7 +26,8 @@ impl MapId {
             Forest => "forest", Beach => "beach", Mountain => "mountain", Inn => "inn", InnUp => "inn_up",
             Store => "store", Smithy => "smithy", Carpenter => "carpenter", Clinic => "clinic", Museum => "museum",
             Manor => "manor", Ranch => "ranch", BeachHut => "beachhut", WitchHut => "witchhut",
-            Hermitage => "hermitage", Void => "void", Mine => "mine",
+            Hermitage => "hermitage", Void => "void", Mine => "mine", Tearoom => "tearoom", School => "school", Harbour => "harbour", NetLoft => "netloft",
+            GableHouse => "gablehouse", LampHouse => "lamphouse",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -41,6 +42,8 @@ impl MapId {
             Clinic => "Wickmere Clinic", Museum => "Wickmere Museum", Manor => "Quill Manor",
             Ranch => "Marsh Ranch", BeachHut => "Boatwright's Hut", WitchHut => "Sable's Cottage",
             Hermitage => "The Hermitage", Void => "Elsewhere", Mine => "The Underglow",
+            Tearoom => "The Dog-Eared Page", School => "Wickmere School", Harbour => "Crane's Chandlery", NetLoft => "The Net Loft",
+            GableHouse => "Gable House", LampHouse => "The Lamp House",
         }
     }
     pub fn outdoor(self) -> bool {
@@ -461,7 +464,7 @@ fn farm() -> Map {
     m.prop("flowerbed", 42, 19, 3, 1, false);
     m.prop("sign", 76, 25, 1, 1, true);
     m.prop("sign", 36, 53, 1, 1, true);
-    m.exit(79..=79, 26..=28, Town, 1, 27);
+    m.exit(79..=79, 26..=28, Town, 1, 42);
     m.exit(38..=40, 55..=55, Forest, 40, 1);
     m.exit(12..=14, 0..=0, Mountain, 1, 36);
     m.border("bigtree", 2);
@@ -483,140 +486,135 @@ fn farm() -> Map {
     m
 }
 
+/// The harbour town: a grid of straight streets between the river and the sea. The square and its fountain sit in
+/// the middle, the quay runs down the east side, and the Long Lantern stands by itself out on Lantern Head.
 fn town() -> Map {
-    let mut m = Map::blank(Town, 88, 68, G::Grass);
-    // river
-    m.path(&[(32, 0), (31, 12), (30, 24), (31, 36), (28, 50), (29, 67)], 5, G::Water);
-    // roads
-    m.path(&[(0, 28), (24, 28), (37, 28), (52, 28), (87, 28)], 3, G::Cobble);
-    m.path(&[(61, 28), (61, 0)], 3, G::Cobble);
-    m.path(&[(44, 28), (44, 67)], 3, G::Cobble);
-    m.blob(44, 29, 9, 7, G::Cobble);
-    m.path(&[(45, 24), (45, 11)], 2, G::Cobble);
-    m.path(&[(38, 28), (38, 21)], 2, G::Cobble);
-    m.path(&[(54, 28), (54, 21)], 2, G::Cobble);
-    m.path(&[(74, 28), (74, 21)], 2, G::Cobble);
-    m.path(&[(73, 28), (73, 34)], 2, G::Dirt);
-    m.path(&[(61, 28), (61, 37)], 2, G::Cobble);
-    m.path(&[(61, 38), (45, 38)], 2, G::Dirt);
-    m.path(&[(61, 13), (68, 13)], 2, G::Dirt);
-    m.path(&[(17, 28), (17, 18)], 2, G::Dirt);
-    m.path(&[(15, 28), (15, 40)], 2, G::Dirt);
-    m.path(&[(44, 47), (52, 47)], 2, G::Dirt);
-    for y in 26..=30 {
-        for x in 26..=36 {
-            if m.at(x, y) == G::Water && (27..=29).contains(&y) {
-                m.set(x, y, G::Plank);
-            }
-        }
+    let mut m = Map::blank(Town, 120, 80, G::Grass);
+    m.path(&[(38, 0), (37, 14), (36, 30), (36, 46), (33, 62), (34, 79)], 5, G::Water);
+    // the sea: a sandy shore, then the harbour wall, then the headland
+    for y in 0..80 {
+        let wob = ((y as f32 * 0.31).sin() * 1.6 + (y as f32 * 0.13).cos() * 1.4) as i32;
+        let x0 = if y < 30 { 105 + wob - (y - 22).max(0) } else if y < 56 { 93 } else { 95 + wob - (y - 68).max(0) / 2 };
+        for x in x0..120 { m.set(x, y, G::Water) }
     }
-    for y in 27..=29 {
-        for x in 28..=33 {
-            m.set(x, y, G::Plank);
-        }
-    }
-    m.building("manor", 39, 6, 13, 5, 6, Manor);
-    m.building("inn", 49, 15, 11, 6, 5, Inn);
-    m.building("store", 34, 16, 9, 5, 4, Store);
-    m.building("museum", 70, 16, 10, 5, 4, Museum);
-    m.building("clinic", 58, 33, 7, 4, 3, Clinic);
-    m.building("smithy", 69, 30, 9, 5, 4, Smithy);
-    m.building("carpenter", 13, 13, 9, 5, 4, Carpenter);
-    m.building("ranch", 11, 36, 9, 5, 4, Ranch);
-    m.prop("lantern_tower", 42, 25, 5, 3, true);
-    m.prop("board", 48, 24, 2, 1, true);
-    m.prop("board_chest", 51, 24, 1, 1, true);
-    m.prop("memorial", 65, 10, 2, 1, true);
-    m.prop("bench", 38, 31, 2, 1, false);
-    m.prop("bench", 49, 32, 2, 1, false);
-    m.prop("swing", 51, 43, 3, 1, true);
-    m.prop("slide", 56, 44, 2, 1, true);
-    for (i, x) in [63, 67, 71, 75].iter().enumerate() {
-        m.prop("stall", *x, 24, 3, 1, true).var = i as u32;
-    }
-    for (x, y) in [(36, 26), (52, 26), (36, 33), (52, 33), (59, 25), (59, 31), (70, 26), (20, 26), (24, 31), (10, 26), (42, 42), (47, 50), (42, 58), (63, 16), (63, 6), (80, 26)] {
-        m.prop("lamppost", x, y, 1, 1, true);
-    }
-    for (x, y) in [(39, 11), (42, 11), (48, 11), (50, 11), (34, 21), (41, 21), (50, 21), (57, 21), (70, 21), (77, 21), (58, 37), (63, 37)] {
-        m.prop("flowerbed", x, y, 2, 1, false);
-    }
-    for x in 34..42 {
-        for y in 38..43 {
-            if (x + y) % 2 == 0 && x != 37 {
-                m.prop("flowers", x, y, 1, 1, false);
-            }
-        }
-    }
+    m.blob(97, 60, 10, 6, G::Grass);
+    m.blob(104, 68, 12, 9, G::Grass);
+    let land = m.clone();
+    for y in 0..80 { for x in 86..120 {
+        let wet = |k: i32| (-k..=k).any(|a| (-k..=k).any(|b| a * a + b * b <= k * k + 1 && x + a < 120 && y + b < 80 && land.at(x + a, y + b) == G::Water));
+        if land.at(x, y) == G::Grass && wet(2) && !(30..56).contains(&y) { m.set(x, y, if y < 30 || y > 77 { G::Sand } else { G::Rock }) }
+    } }
+    // streets
+    m.path(&[(0, 43), (90, 43)], 3, G::Cobble);
+    m.path(&[(70, 43), (70, 0)], 3, G::Cobble);
+    m.path(&[(58, 43), (58, 79)], 3, G::Cobble);
+    m.path(&[(43, 22), (90, 22), (90, 64)], 3, G::Cobble);
+    m.path(&[(43, 64), (98, 64), (98, 70), (105, 70)], 3, G::Cobble);
+    m.rect(88, 30, 5, 26, G::Cobble);
+    m.rect(62, 49, 27, 4, G::Cobble);
+    m.blob(58, 45, 10, 7, G::Cobble);
+    m.blob(106, 70, 8, 4, G::Cobble);
+    for (x, y0, y1) in [(49, 18, 22), (63, 18, 22), (78, 18, 22), (90, 18, 22), (46, 39, 43), (58, 38, 43), (76, 39, 43), (86, 39, 43), (47, 60, 64), (65, 60, 64), (77, 60, 64), (98, 61, 64)] { m.path(&[(x, y0), (x, y1)], 2, G::Cobble) }
+    m.path(&[(16, 35), (16, 42)], 2, G::Dirt);
+    m.path(&[(22, 45), (22, 57), (14, 57), (14, 55)], 2, G::Dirt);
+    m.path(&[(65, 28), (69, 28)], 2, G::Dirt);
+    for y in 42..=44 { for x in 33..=39 { m.set(x, y, G::Plank) } }
+    m.rect(93, 35, 13, 3, G::Plank);
+    m.rect(93, 47, 15, 3, G::Plank);
+
+    m.building("manor", 43, 13, 13, 5, 6, Manor);
+    m.building("school", 59, 13, 9, 5, 4, School);
+    m.building("museum", 74, 13, 10, 5, 4, Museum);
+    m.building("gablehouse", 87, 14, 7, 4, 3, GableHouse);
+    m.building("store", 42, 34, 9, 5, 4, Store);
+    m.building("inn", 53, 32, 11, 6, 5, Inn);
+    m.building("tearoom", 73, 34, 8, 5, 3, Tearoom);
+    m.building("harbour", 82, 34, 9, 5, 4, Harbour);
+    m.building("netloft", 44, 56, 7, 4, 3, NetLoft);
+    m.building("clinic", 62, 56, 7, 4, 3, Clinic);
+    m.building("smithy", 73, 55, 9, 5, 4, Smithy);
+    m.building("lamphouse", 95, 57, 7, 4, 3, LampHouse);
+    m.building("carpenter", 12, 30, 9, 5, 4, Carpenter);
+    m.building("ranch", 10, 50, 9, 5, 4, Ranch);
+    m.prop("lantern_tower", 104, 64, 5, 3, true);
+    m.prop("fountain", 57, 49, 3, 2, true);
+    m.prop("board", 65, 40, 2, 1, true);
+    m.prop("board_chest", 68, 40, 1, 1, true);
+    m.prop("memorial", 65, 26, 2, 1, true);
+    for (x, y) in [(51, 47), (64, 47), (112, 70), (52, 26)] { m.prop("bench", x, y, 2, 1, false); }
+    m.prop("swing", 42, 49, 3, 1, true);
+    m.prop("slide", 47, 50, 2, 1, true);
+    for (i, x) in [67, 71, 75, 79].iter().enumerate() { m.prop("stall", *x, 47, 3, 1, true).var = i as u32; }
+    // the working harbour
+    m.prop("ship", 95, 39, 8, 3, true);
+    m.prop("rowboat", 95, 51, 2, 1, true);
+    m.prop("rowboat", 102, 45, 2, 1, true);
+    m.prop("boat", 103, 51, 4, 2, true);
+    m.prop("crane", 91, 40, 1, 1, true);
+    for y in [33, 46, 51] { m.prop("bollard", 92, y, 1, 1, true); }
+    for (x, y) in [(94, 35), (105, 35), (94, 47), (107, 47)] { m.prop("lamppost", x, y, 1, 1, true); }
+    for (k, x, y, w) in [("crates", 88, 46, 2), ("barrels", 91, 54, 1), ("lobsterpots", 89, 54, 2), ("nets", 88, 32, 2), ("anchor", 92, 30, 1), ("barrels", 92, 38, 1), ("lobsterpots", 97, 37, 2), ("crates", 103, 49, 2)] { m.prop(k, x, y, w, 1, true); }
+    for (x, y) in [(118, 67), (116, 75), (110, 78), (101, 78), (118, 60), (112, 56), (108, 10), (112, 20), (109, 27)] { if m.at(x, y) == G::Water { m.prop("searock", x, y, 1, 1, true); } }
+
+    for (x, y) in [(12, 41), (26, 41), (41, 41), (51, 41), (72, 41), (81, 41), (52, 50), (64, 52), (60, 56), (56, 67), (60, 74), (72, 30), (68, 10), (72, 5), (45, 20), (57, 20), (72, 20), (85, 20), (88, 27), (92, 43), (54, 62), (70, 62), (84, 62), (92, 62), (100, 68), (112, 74), (20, 47)] { m.prop("lamppost", x, y, 1, 1, true); }
+    for (x, y) in [(43, 18), (46, 18), (52, 18), (54, 18), (60, 18), (75, 18), (82, 18), (42, 39), (49, 39), (54, 38), (61, 38), (73, 39), (79, 39), (83, 39), (62, 60), (67, 60)] { m.prop("flowerbed", x, y, 2, 1, false); }
+    for x in 44..52 { for y in 26..30 { if (x + y) % 2 == 0 && x != 48 { m.prop("flowers", x, y, 1, 1, false); } } }
     // ranch pasture
-    for x in 6..=24 {
-        m.prop("rail", x, 44, 1, 1, !(14..=16).contains(&x));
-        m.prop("rail", x, 56, 1, 1, true);
-    }
-    for y in 45..56 {
-        m.prop("railv", 6, y, 1, 1, true);
-        m.prop("railv", 24, y, 1, 1, true);
-    }
-    for (i, (x, y)) in [(10, 48), (19, 50), (13, 53), (21, 47)].iter().enumerate() {
-        m.prop("pasture_animal", *x, *y, 1, 1, false).var = i as u32;
-    }
-    for (x, y) in [(5, 6), (9, 9), (24, 8), (24, 20), (8, 20), (38, 47), (36, 54), (52, 55), (58, 50), (66, 44), (72, 48), (80, 40), (82, 12), (68, 6), (56, 6), (78, 56), (62, 58), (20, 62), (36, 8), (26, 46), (35, 62)] {
-        m.prop("oaktree", x, y, 1, 1, true);
-    }
-    m.exit(0..=0, 27..=29, Farm, 78, 26);
-    m.exit(43..=45, 67..=67, Beach, 30, 1);
-    m.exit(60..=62, 0..=0, Mountain, 30, 46);
+    for x in 6..=24 { m.prop("rail", x, 61, 1, 1, !(13..=15).contains(&x)); m.prop("rail", x, 73, 1, 1, true); }
+    for y in 62..73 { m.prop("railv", 6, y, 1, 1, true); m.prop("railv", 24, y, 1, 1, true); }
+    for (i, (x, y)) in [(10, 65), (19, 67), (13, 70), (21, 64)].iter().enumerate() { m.prop("pasture_animal", *x, *y, 1, 1, false).var = i as u32; }
+    for (x, y) in [(5, 8), (9, 14), (24, 10), (27, 24), (8, 26), (28, 34), (6, 36), (28, 50), (30, 70), (46, 72), (52, 75), (50, 69), (64, 75), (72, 72), (78, 76), (86, 70), (84, 9), (97, 12), (96, 25), (42, 8), (60, 8), (78, 6), (16, 20)] { m.prop("oaktree", x, y, 1, 1, true); }
+    m.exit(0..=0, 42..=44, Farm, 78, 26);
+    m.exit(57..=59, 79..=79, Beach, 30, 1);
+    m.exit(69..=71, 0..=0, Mountain, 30, 46);
     m.border("bigtree", 2);
-    m.spot("square", 44, 33);
-    m.spot("lantern", 44, 30);
-    m.spot("bridge", 31, 28);
-    m.spot("riverbank", 34, 36);
-    m.spot("bench1", 38, 31);
-    m.spot("bench2", 50, 32);
-    m.spot("board", 49, 26);
-    m.spot("garden", 37, 40);
-    m.spot("memorial", 65, 12);
-    m.spot("playground", 53, 45);
-    m.spot("pasture", 15, 47);
-    for (i, x) in [64, 67, 71, 75].iter().enumerate() {
-        m.spot(&format!("market{}", i + 1), *x, 26);
-    }
-    ring(&mut m, 44, 31, 7.0, 4.0);
-    m.mark_wild(3, 3, 82, 62);
-    for y in 0..68 {
-        for x in 0..88 {
-            // keep the village core tidy
-            if (33..=80).contains(&x) && (10..=46).contains(&y) || (6..=25).contains(&x) && (30..=57).contains(&y) {
-                let k = (y * m.w + x) as usize;
-                m.wild[k] = false;
-            }
-        }
-    }
+    for (n, x, y) in [("square", 58, 46), ("lantern", 106, 70), ("headland", 111, 72), ("bridge", 36, 43), ("riverbank", 41, 47), ("bench1", 51, 47), ("bench2", 65, 47), ("board", 66, 42), ("fountain", 55, 50), ("garden", 48, 28),
+        ("memorial", 65, 28), ("playground", 45, 52), ("pasture", 14, 65), ("quay", 90, 45), ("jetty", 104, 48), ("mooring", 98, 36), ("lane", 84, 22), ("green", 54, 72), ("shore", 98, 20)] { m.spot(n, x, y) }
+    for (i, x) in [68, 72, 76, 80].iter().enumerate() { m.spot(&format!("market{}", i + 1), *x, 49) }
+    ring(&mut m, 58, 45, 8.0, 3.4);
+    m.mark_wild(3, 3, 112, 74);
+    // keep the town, the ranch and the headland tidy
+    for y in 0..80 { for x in 0..120 {
+        if x >= 92 && y > 28 || (41..=92).contains(&x) && (11..=66).contains(&y) || (6..=25).contains(&x) && (46..=74).contains(&y) { let k = (y * m.w + x) as usize; m.wild[k] = false }
+    } }
     for (k, x, y, w, s) in [
-        ("planter", 46, 21, 1, true), ("planter", 61, 21, 1, true), ("barrels", 48, 21, 1, true), ("cart", 32, 22, 2, true), ("planter", 33, 21, 1, true), ("planter", 43, 21, 1, true),
-        ("hedge", 70, 22, 2, true), ("hedge", 77, 22, 2, true), ("birdbath", 80, 23, 1, true), ("woodpile", 23, 17, 2, true), ("woodpile", 11, 18, 2, true), ("log", 22, 20, 2, true),
-        ("haybale", 21, 40, 1, true), ("haybale", 22, 41, 1, true), ("haybale", 9, 41, 1, true), ("cart", 23, 38, 2, true), ("barrels", 79, 34, 1, true), ("crates", 78, 35, 2, true),
-        ("laundry", 64, 40, 3, true), ("birdbath", 47, 42, 1, true), ("picket", 50, 41, 1, true), ("picket", 51, 41, 1, true), ("picket", 52, 41, 1, true), ("picket", 53, 41, 1, true), ("picket", 57, 41, 1, true), ("picket", 58, 41, 1, true),
-        ("birdbath", 45, 9, 1, true), ("vegbed", 65, 43, 3, false), ("vegbed", 65, 45, 3, false), ("vegbed", 69, 43, 3, false), ("scarecrow_prop", 69, 45, 1, true), ("vegbed", 12, 32, 3, false),
-        ("planter", 57, 37, 1, true), ("planter", 65, 37, 1, true), ("hydrangea", 56, 35, 1, true), ("hydrangea", 66, 35, 1, true), ("hydrangea", 38, 9, 1, true), ("hydrangea", 53, 9, 1, true), ("hydrangea", 69, 19, 1, true),
+        ("planter", 51, 38, 1, true), ("planter", 64, 38, 1, true), ("barrels", 52, 38, 1, true), ("planter", 41, 39, 1, true), ("cart", 60, 26, 2, true), ("planter", 81, 39, 1, true),
+        ("hedge", 73, 18, 1, true), ("hedge", 84, 18, 1, true), ("birdbath", 82, 26, 1, true), ("woodpile", 21, 34, 2, true), ("woodpile", 10, 35, 2, true), ("log", 21, 37, 2, true),
+        ("haybale", 20, 53, 1, true), ("haybale", 21, 55, 1, true), ("haybale", 8, 55, 1, true), ("cart", 25, 55, 2, true), ("barrels", 83, 59, 1, true), ("crates", 82, 60, 2, true),
+        ("laundry", 52, 58, 3, true), ("nets", 42, 60, 2, true), ("picket", 41, 53, 1, true), ("picket", 42, 53, 1, true), ("picket", 43, 53, 1, true), ("picket", 47, 53, 1, true), ("picket", 48, 53, 1, true),
+        ("vegbed", 64, 68, 3, false), ("vegbed", 64, 70, 3, false), ("vegbed", 68, 68, 3, false), ("vegbed", 68, 70, 3, false), ("scarecrow_prop", 72, 69, 1, true), ("vegbed", 12, 46, 3, false), ("vegbed", 78, 27, 3, false), ("vegbed", 78, 29, 3, false),
+        ("planter", 61, 59, 1, true), ("planter", 69, 59, 1, true), ("hydrangea", 60, 58, 1, true), ("hydrangea", 70, 57, 1, true), ("hydrangea", 41, 16, 1, true), ("hydrangea", 57, 16, 1, true), ("hydrangea", 85, 16, 1, true), ("hydrangea", 95, 17, 1, true),
+        ("birdbath", 62, 26, 1, true), ("telescope", 101, 73, 1, true), ("campfire", 100, 24, 1, true), ("driftwood", 101, 27, 2, true), ("rowboat", 102, 16, 2, true), ("umbrella", 103, 9, 1, true),
     ] { m.dress(k, x, y, w, 1, s); }
-    for x in (37..=54).step_by(1) { if !(44..=47).contains(&x) { m.dress("hedge", x, 13, 1, 1, true); } }
-    m.landscape(411, 9, &[("oaktree", 1, true, 10), ("birchtree", 1, true, 6), ("mapletree", 1, true, 5), ("bush", 1, true, 6), ("hydrangea", 1, true, 4), ("rocks", 1, true, 3), ("log", 2, true, 1), ("wildflowers", 1, false, 16), ("tallgrass", 1, false, 16), ("fern", 1, false, 6)]);
+    for x in 43..=56 { if !(47..=52).contains(&x) { m.dress("hedge", x, 20, 1, 1, true); } }
+    m.landscape(411, 9, &[("oaktree", 1, true, 10), ("birchtree", 1, true, 6), ("mapletree", 1, true, 5), ("bush", 1, true, 6), ("hydrangea", 1, true, 4), ("rocks", 1, true, 3), ("log", 2, true, 1), ("wildflowers", 1, false, 16), ("tallgrass", 1, false, 16), ("fern", 1, false, 5)]);
+    // no saplings pushing up beside the square, the quay or the tower
+    let stray = |p: &Prop| p.kind.ends_with("tree") && p.kind != "bigtree" && ((52..=66).contains(&p.x) && (38..=57).contains(&p.y) || (100..=116).contains(&p.x) && (60..=77).contains(&p.y) || (7..=23).contains(&p.x) && (60..=74).contains(&p.y));
+    for p in m.props.iter().filter(|p| stray(p)) { m.solid[(p.y * m.w + p.x) as usize] = false }
+    m.props.retain(|p| !stray(p));
     m.clear_spots();
     m
 }
 
-/// 24 festival standing spots `f0..f23`.
+/// How many people a festival has room for.
+pub const RING: usize = 40;
+/// Festival standing spots, `f0` upwards.
 fn ring(m: &mut Map, cx: i32, cy: i32, rx: f32, ry: f32) {
-    let mut used = vec![];
-    for i in 0..24 {
-        let a = i as f32 / 24.0 * std::f32::consts::TAU;
-        let mut k = 1.0;
+    // two loose rings, spaced evenly along the ground so nobody stands on anybody's toes
+    let at = |t: f32| (t.cos() * rx, t.sin() * ry);
+    let mut len = vec![0.0f32];
+    for i in 1..=360 { let (a, b) = (at((i as f32 - 1.0).to_radians()), at((i as f32).to_radians())); len.push(len[i - 1] + (a.0 - b.0).hypot(a.1 - b.1)) }
+    let mut used: Vec<(i32, i32)> = vec![];
+    for i in 0..RING {
+        let want = i as f32 / RING as f32 * len[360];
+        let a = (len.iter().position(|l| *l >= want).unwrap_or(0) as f32).to_radians();
+        let mut k = if i % 2 == 0 { 1.0 } else { 1.4 };
         let p = loop {
             let p = (cx + (a.cos() * rx * k).round() as i32, cy + (a.sin() * ry * k).round() as i32);
-            if !used.contains(&p) && !m.is_solid(p.0, p.1) && m.at(p.0, p.1) != G::Water || k > 2.0 {
-                break p;
-            }
-            k += 0.12;
+            let open = !m.is_solid(p.0, p.1) && m.inside(p.0, p.1) && (-1..=1).all(|a| (-1..=1).all(|b| m.at(p.0 + a, p.1 + b) != G::Water));
+            let crowded = used.iter().any(|u| (u.0 - p.0).abs() + (u.1 - p.1).abs() <= 1);
+            if open && !crowded || open && k > 2.4 && !used.contains(&p) || k > 4.0 { break p }
+            k += 0.1;
         };
         used.push(p);
         m.spot(&format!("f{i}"), p.0, p.1);
@@ -706,7 +704,7 @@ fn beach() -> Map {
     for (x, y) in [(31, 21), (35, 21), (29, 33), (37, 33)] {
         m.prop("lamppost", x, y, 1, 1, true);
     }
-    m.exit(30..=32, 0..=0, Town, 43, 66);
+    m.exit(30..=32, 0..=0, Town, 57, 78);
     m.exit(0..=0, 14..=16, Forest, 62, 40);
     m.border("palmbush", 1);
     m.spot("pier", 33, 33);
@@ -760,7 +758,7 @@ fn mountain() -> Map {
     for (x, y) in [(40, 26), (50, 28), (48, 34), (36, 17), (56, 12)] {
         m.prop("boulder", x, y, 2, 1, true);
     }
-    m.exit(30..=32, 47..=47, Town, 60, 1);
+    m.exit(30..=32, 47..=47, Town, 69, 1);
     m.exit(0..=0, 36..=38, Farm, 12, 1);
     m.border("pinetree", 2);
     m.spot("overlook", 14, 14);

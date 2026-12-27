@@ -1,8 +1,8 @@
 # Lanterns of Wickmere
 
-![The village square at dusk](docs/img/title.png)
+![Lantern Head at dusk](docs/img/title.png)
 
-A farming game about a village that has been getting darker for thirty years, and the person who inherits the farm at the edge of it. You grow things, make friends, go down the mine, and find out why the great lantern in the square went out.
+A farming game about a village that has been getting darker for thirty years, and the person who inherits the farm at the edge of it. You grow things, make friends, go down the mine, and find out why the great lantern on the headland went out.
 
 It takes after *Stardew Valley* and *Fields of Mistria*, and leans towards the second: a jump button, swimming off any shore, a town that ranks up as you help it, perks bought with Essence, a little magic, and a story with a spirit in it.
 
@@ -42,15 +42,15 @@ On a Steam Deck, add the Linux build as a non-Steam game and follow the [control
 
 ![Barnaby welcoming you to the farm](docs/img/talk.png)
 
-Your great-aunt Odile kept Wickfield Farm alone for thirty years, and has left it to you. She was very exact about it. In the village square stands the Long Lantern, a tower that hasn't been lit since before most people can remember, and nobody quite wants to say why.
+Your great-aunt Odile kept Wickfield Farm alone for thirty years, and has left it to you. She was very exact about it. On the headland past the harbour stands the Long Lantern, a lighthouse that hasn't been lit since before most people can remember, and nobody quite wants to say why.
 
 On an early night a lantern-moth called Vesper wakes in the Whisperwood. The lantern had four flames. Each can be coaxed back with an offering, and each brings a memory with it. The last thing you need is at the hundredth floor of the mine.
 
 It unfolds over five acts and a finale at whatever pace you farm. The years carry on after it.
 
-<img src="docs/img/cast.png" alt="Portraits of all twenty-five villagers" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all thirty-five villagers" width="100%">
 
-**Twenty-five people** live here. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+**Thirty-five people** live here. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
 
 ## The farm
 
@@ -76,7 +76,15 @@ A farm a few good years in, through the seasons:
 
 ## The village
 
-![The Long Lantern lit again, above the shop and the inn](docs/img/town_lantern.png)
+![The Long Lantern lit again, out on the headland](docs/img/town_lantern.png)
+
+Wickmere is a harbour town. Straight streets run from the river to the quay, with the square and its fountain in the middle. There are fourteen buildings to walk into, among them a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
+
+| The square | The quay |
+|---|---|
+| ![The fountain in the square](docs/img/town_square.png) | ![A trading ketch at the quay](docs/img/town_quay.png) |
+| **The tea room** | **School** |
+| ![The Dog-Eared Page](docs/img/tearoom.png) | ![A lesson at the schoolhouse](docs/img/school.png) |
 
 | Saturday market | After dark |
 |---|---|
@@ -172,7 +180,7 @@ cargo run --release -p harness -- all           # that, plus goldens, GPU parity
 cargo run --release -p harness -- shots farm    # look at any scene without playing to it
 ```
 
-The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 82 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
+The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 93 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
 
 | Crate | |
 |---|---|

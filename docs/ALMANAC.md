@@ -8,7 +8,7 @@ Contents: [Villagers](#villagers) · [Festivals](#festivals) · [Quests](#quests
 
 ## Villagers
 
-25 people. ♥ marks those who can be courted.
+35 people. ♥ marks those who can be courted.
 
 | Name | What they do | Birthday | Loves | Can't stand |
 |---|---|---|---|---|
@@ -37,6 +37,16 @@ Contents: [Villagers](#villagers) · [Festivals](#festivals) · [Quests](#quests
 | Vesper | Lantern-moth spirit | Spring 1 | Lanternbloom, Moth Dust, Honey, Moonstone | Wool |
 | Zephyrine | Travelling merchant | Fall 1 | Glimmerite Bar, Moonstone, Golden Egg, Starlight Jelly | Clay |
 | Isolde Vane | The other Lampkeeper | Winter 1 | Silver Locket, Miner's Lamp, Turnip, Turnip Soup | Bat Wing |
+| Ottilie Crane | Harbourmaster & chandler | Spring 11 | Harbour Chowder, Skipjack, Iron Bar, Honeyed Yams | Slime Goo |
+| Jory Crane | Deckhand | Summer 20 | Grilled Fish, Honeymelon, Glass Float, Pepper Poppers | Red Cap |
+| Wren Halloway | Tea room & bookshop | Fall 14 | Berry Tea, Fruit Tart, Lavender | Ink Squid |
+| Percival Thorne | Schoolteacher | Winter 9 | Apple, Apple Pie, Fossil Fern, Berry Tea | Pufferfish |
+| Bettany Rudd | Net-maker | Summer 6 | Sardine, Vegetable Medley, Cloth, Spiral Shell | Ember Ash |
+| Cass Rudd | Fisher | Winter 22 | Hot Cocoa, Pumpkin Soup, Hardwood, Rosy Bream | Bat Wing |
+| Finn Rudd | Definitely a gull | Spring 27 | Hearth Bread, Down Feather, Cave Crab Shell, Grilled Fish | Ink Squid |
+| Ambrose Lind | Retired clockmaker | Fall 25 | Gold Bar, Miner's Lamp, Cheese Board, Rusted Key | Slime Goo |
+| Sunniva Lind | Painter | Winter 16 | Sunflower, Sea Glass, Aquamarine, Peach | Bone Shard |
+| Tamsin Reed | Keeper of the empty tower | Winter 26 | Oil, Miner's Lamp, Sunflower, Mushroom Risotto | Bat Wing |
 
 ## Festivals
 
@@ -71,7 +81,7 @@ Contents: [Villagers](#villagers) · [Festivals](#festivals) · [Quests](#quests
 | The Ember Flame | Story | The shrine asks for warmth: a pumpkin, three gold bars, a ruby and a jar of honey. |
 | The Frost Flame | Story | The shrine asks for stillness: a snowdrop, a frost kale, a diamond and a cloth. |
 | The Hundredth Floor | Story | Carry the four flames to the bottom of the Underglow. She is still holding the door. |
-| Rekindling | Story | Go to the town square after six in the evening. |
+| Rekindling | Story | Go into Wickmere after six in the evening. Everyone is heading for the lighthouse. |
 
 ## Crops
 

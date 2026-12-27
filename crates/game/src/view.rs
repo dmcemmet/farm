@@ -202,7 +202,7 @@ impl View {
         for y in y0..=y1 { for x in x0..=x1 {
             // shorelines wander off the grid, so the bake says where water shows
             let g = match self.wet[(y * m.w + x) as usize] { 0 => continue, 1 => G::Water, _ => G::Lava };
-            let kind = if g == G::Lava { 3 } else if id == MapId::Mine { 2 } else if id == MapId::Beach { 1 } else if season == 3 { 4 } else { 0 };
+            let kind = if g == G::Lava { 3 } else if id == MapId::Mine { 2 } else if id == MapId::Beach || id == MapId::Town && x > 80 { 1 } else if season == 3 { 4 } else { 0 };
             let s = c.get("liq", &[kind, wf], || art::terrain::liquid(kind as u8, wf as u8));
             let s = Sp { x: s.x + (x % 2) as i16 * 16, y: s.y + (y % 2) as i16 * 16, w: 16, h: 16 };
             f.world.push(quad(s, x * 16 - cx, y * 16 - cy));
@@ -364,12 +364,12 @@ impl View {
                 continue;
             }
             if k == "board_chest" && w.rank() <= w.rank_claimed && p.var % 2 > 5 { continue }
-            let anim = matches!(k, "hearth" | "forge" | "cauldron" | "flame_shrine" | "searock" | "lantern_tower" | "boat" | "rowboat" | "laundry" | "campfire");
+            let anim = matches!(k, "hearth" | "forge" | "cauldron" | "flame_shrine" | "searock" | "lantern_tower" | "boat" | "rowboat" | "ship" | "fountain" | "laundry" | "campfire");
             let fr = if anim { fr % 2 } else { 0 };
             let plit = lit && matches!(k, "lamppost" | "window" | "lamp" | "lantern_tower" | "stall") || matches!(k, "lamp") || lit && k == "campfire";
             let st = key(&m.style, &[]) as u32;
             let sp = c.get("prop", &[kh, var, season as u32, fr, plit as u32, st], || art::props::prop(k, var, season, fr as u8, plit, &m.style));
-            let bob = if matches!(k, "boat" | "rowboat" | "lilypad") { (slow / 2 % 2) as i32 } else { 0 };
+            let bob = if matches!(k, "boat" | "rowboat" | "ship" | "lilypad") { (slow / 2 % 2) as i32 } else { 0 };
             let z = match k { "chair" => p.y * 16 + 2, "lilypad" | "rail" if k == "lilypad" => -27000, "stairs" | "mushring" => -26000, _ if wall_prop(k) => (p.y + 1) * 16 - 20, _ => z };
             // a mirrored chair on the far side of a table faces it
             // you can see yourself through the tower when you walk behind it
@@ -738,7 +738,7 @@ impl View {
 
 /// Pixel height of building art.
 pub fn art_h(k: &str) -> Option<i32> {
-    Some(match k { "farmhouse" => 114, "inn" => 136, "store" => 110, "museum" => 120, "clinic" => 98, "smithy" => 106, "carpenter" => 110, "ranch" => 108, "manor" => 132, "beachhut" => 98, "witchhut" => 114, "hermitage" => 88, "coop" => 94, "barn" => 118, _ => return None })
+    Some(match k { "farmhouse" => 114, "inn" => 136, "store" => 110, "museum" => 120, "clinic" => 98, "smithy" => 106, "carpenter" => 110, "ranch" => 108, "manor" => 132, "beachhut" => 98, "witchhut" => 114, "tearoom" => 112, "school" => 118, "harbour" => 116, "netloft" => 98, "gablehouse" => 100, "lamphouse" => 94, "hermitage" => 88, "coop" => 94, "barn" => 118, _ => return None })
 }
 thread_local! { static BLIGHTS: std::cell::RefCell<HashMap<u64, Vec<(i32, i32)>>> = Default::default(); }
 impl Dc<'_> {

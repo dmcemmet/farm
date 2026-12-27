@@ -94,6 +94,14 @@ impl World {
                 add(s.out.key(), s.out.def().price as i64 * 2);
             }
             "clinic" => for (i, p) in [("berry_tea", 320), ("honey", 260), ("elderberry", 120), ("garlic", 130)] { add(i, p) },
+            "tearoom" => for (i, p) in [("berry_tea", 300), ("hot_cocoa", 200), ("fruit_tart", 480), ("strawberry_cake", 620), ("honey", 260), ("jam", 380)] { add(i, p) },
+            "harbour" => {
+                for (i, p) in [("bait", 5), ("sea_glass", 90), ("coral", 220), ("glass_float", 420), ("driftwood", 40), ("clay", 30), ("cloth", 1050)] { add(i, p) }
+                // the morning's catch, whatever is in season
+                let mut r = Rng::mix(&[self.seed, self.day as u64, 53]);
+                let sea: Vec<_> = DATA.fish.iter().filter(|f| f.seasons[self.season()] && f.difficulty < 60 && f.places.iter().any(|p| p == "sea")).collect();
+                if !sea.is_empty() { let f = sea[r.below(sea.len())]; add(f.item.key(), f.item.def().price as i64 * 2) }
+            }
             "smith" => {
                 for (i, p) in [("copper_ore", 45), ("iron_ore", 90), ("coal", 80)] { add(i, p) }
                 if rank >= 5 { add("silver_bar", 700) }

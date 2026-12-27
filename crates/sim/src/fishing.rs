@@ -31,7 +31,7 @@ pub struct Fishing {
 impl World {
     pub fn fish_pool(&self) -> Vec<usize> {
         let place = match self.p.map {
-            MapId::Town => "river",
+            MapId::Town => if self.p.x > 80.0 * TILE { "sea" } else { "river" },
             MapId::Forest => if self.p.x > 25.0 * TILE * 1.4 { "river" } else { "lake" },
             MapId::Farm => "lake",
             MapId::Beach => "sea",

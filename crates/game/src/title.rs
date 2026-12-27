@@ -20,14 +20,14 @@ impl TitleMem {
         self.saves = (0..3).map(|i| { let n = format!("save{i}"); let w = s.read(&n).and_then(|t| World::load(&t).ok()).or_else(|| s.backup(&n).and_then(|t| World::load(&t).ok()))?; Some((format!("{}, {} Farm", w.p.name, w.p.farm), format!("{} {}, Year {}   {}g", sim::data::SEASONS[w.season()], w.dom(), w.year(), commas(w.p.gold)))) }).collect();
     }
 }
-/// The village at dusk, with the lantern lit.
+/// Lantern Head at dusk, with the lantern lit.
 pub fn backdrop() -> World {
     let mut w = World::new(7, "", "", Avatar::default());
     w.flags.insert("lantern_lit".into());
     w.min = 1165.0;
     w.p.map = MapId::Town;
-    let t = static_map(MapId::Town).props.iter().find(|p| p.kind == "lantern_tower").map(|p| (p.x, p.y)).unwrap_or((42, 25));
-    w.p.x = t.0 as f32 * 16.0 + 192.0;
+    let t = static_map(MapId::Town).props.iter().find(|p| p.kind == "lantern_tower").map(|p| (p.x, p.y)).unwrap_or((104, 64));
+    w.p.x = t.0 as f32 * 16.0 - 100.0;
     w.p.y = t.1 as f32 * 16.0 - 72.0;
     w.ev.clear();
     w

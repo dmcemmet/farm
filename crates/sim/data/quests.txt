@@ -16,4 +16,4 @@ act2|story|The Tidal Flame|The shrine asks for the sea: a flounder, a coral, a m
 act3|story|The Ember Flame|The shrine asks for warmth: a pumpkin, three gold bars, a ruby and a jar of honey.|flag flame_ember|heat_scroll:3
 act4|story|The Frost Flame|The shrine asks for stillness: a snowdrop, a frost kale, a diamond and a cloth.|flag flame_frost|heat_scroll:4
 act5|story|The Hundredth Floor|Carry the four flames to the bottom of the Underglow. She is still holding the door.|flag isolde_free|starlight_jelly:3
-finale|story|Rekindling|Go to the town square after six in the evening.|flag lantern_lit|g:10000
+finale|story|Rekindling|Go into Wickmere after six in the evening. Everyone is heading for the lighthouse.|flag lantern_lit|g:10000

@@ -50,14 +50,14 @@ pub fn text() -> String {
 pub fn path() -> std::path::PathBuf { std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/ALMANAC.md") }
 
 /// Scenes the README and docs show.
-pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
+pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_square", "town_quay", "town_headland", "tearoom", "school", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
 pub fn write() -> std::io::Result<()> {
     std::fs::write(path(), text())?;
     let dir = path().parent().unwrap().join("img");
     std::fs::create_dir_all(&dir)?;
     each(&|n| PICTURES.contains(&n), |n, f| { f().picture().save_png(&dir.join(format!("{n}.png")), 1).unwrap() });
     // the cast
-    let n = DATA.npcs.len() as i32; let (c, s) = (9, 192);
+    let n = DATA.npcs.len() as i32; let (c, s) = (7, 192);
     let mut im = Img::new(c * (s + 6) + 6, (n + c - 1) / c * (s + 6) + 6); im.px.fill(0xff2a2622);
     for (i, p) in DATA.npcs.iter().enumerate() { let i = i as i32; let (x, y) = (6 + i % c * (s + 6), 6 + i / c * (s + 6)); im.rect(x, y, s, s, [0xff8f9c86, 0xffb8a27c, 0xff8c949c, 0xffb0917f][(i % 4) as usize]); let q = art::bust::portrait(&p.look, if i % 3 == 1 { "happy" } else { "" }, 2); lay(&mut im, &q, x, y, 1) }
     im.save_png(&dir.join("cast.png"), 1)?;

@@ -108,7 +108,7 @@ place hesper 30 13 right
 narrate The bowl roars with orange fire. Every bird in the Whisperwood goes quiet.
 sfx flame
 flash 0.8
-narrate You see the town square, and the Long Lantern blazing. A young man with a chain of office begs Odile to put it out.
+narrate You see the headland, and the Long Lantern blazing above the sea. A young man with a chain of office begs Odile to put it out.
 say hesper [surprised]Barnaby. That's you.
 say barnaby [sad]...Yes. Yes. I'd half convinced myself it was a dream.
 say barnaby We thought the light had called the flood. I asked her to put it out. Then the forgetting came, and I was *grateful* for it.
@@ -156,27 +156,31 @@ end
 [rekindling]
 when=map town|flag isolde_free|hour 18-26
 fade out
-scene town 44 30
+scene town 106 70
 night
-place vesper 46 28 down
-place isolde 42 28 down
-place barnaby 47 28 left
-place hesper 40 28 right
-place juniper 39 30 right
-place greta 48 30 left
-place emeric 49 31 left
-place dot 38 31 right
-place toby 37 32 right
-place pim 41 32 up
-place poppy 46 32 up
-place alder 50 29 left
-place nettie 36 30 right
-place maren 35 31 right
-place bram 51 30 left
-place rowan 52 31 left
-place player 44 29 up
+place vesper 108 68 down
+place isolde 104 68 down
+place barnaby 109 68 left
+place hesper 102 68 right
+place juniper 101 70 right
+place greta 110 70 left
+place emeric 111 71 left
+place dot 100 71 right
+place toby 99 72 right
+place pim 103 72 up
+place poppy 108 72 up
+place alder 112 69 left
+place nettie 98 70 right
+place maren 97 71 right
+place bram 113 70 left
+place rowan 114 71 left
+place tamsin 110 68 left
+place finn 106 73 up
+place ottilie 102 73 up
+place cass 99 73 up
+place player 106 69 up
 fade in
-narrate The whole village is in the square. Nobody arranged it. Everybody simply remembered to come.
+narrate The whole village is out on Lantern Head. Nobody arranged it. Everybody simply remembered to come.
 say hesper Isolde Vane. You've still got my hair ribbon.
 say isolde [happy]You've still got my slingshot, Hesper.
 say barnaby [sad]Miss Vane, I... we... I wrote you out of the book.
@@ -189,12 +193,12 @@ music lantern
 flag lantern_lit
 say pim [surprised]WHOA.
 say isolde [love]There. Nobody has to hold it by themselves any more.
-narrate Gold runs out along the river, over the roofs, up the ridge, and all the way back to your farm.
+narrate Gold runs out across the water, back along the river, over the roofs, up the ridge, and all the way back to your farm.
 renown 300
 quest done
 fade out
 narrate Lanterns of Wickmere. The story rests here, but the seasons go on. Thank you for keeping the light.
-scene town 44 31
+scene town 106 71
 fade in
 end
 [maren_2]
@@ -280,7 +284,7 @@ when=map mountain|hearts sable:6|hour 18-26
 scene mountain 50 17
 place sable 52 17 left
 night
-say sable Look. No, above the square. See how the stars bend round it? Something bright used to live there, and the sky kept its seat.
+say sable Look. No, above the headland. See how the stars bend round it? Something bright used to live there, and the sky kept its seat.
 say sable [sad]I've been lonely in the way that sky is. Very politely. For years.
 choice sable |Take her hand.=a|Tell her the seat's still kept.=b
 label a
@@ -338,8 +342,8 @@ label c
 end
 [juniper_6]
 when=map town|hearts juniper:6|hour 17-24
-scene town 64 12
-place juniper 66 12 left
+scene town 64 28
+place juniper 66 28 left
 say juniper I took a rubbing. The last line's been chiselled off. Somebody *worked* at it.
 say juniper [sad]It's my father's handwriting on the mason's bill. I found it filed under 'Drainage'.
 choice juniper |He was afraid.=a|You should ask him.=b
@@ -370,8 +374,8 @@ label c
 end
 [caspian_6]
 when=map town|hearts caspian:6|hour 10-20
-scene town 36 35
-place caspian 38 35 left
+scene town 42 47
+place caspian 44 47 left
 say caspian [sad]A letter came. My sister's. I've been holding it since Tuesday as though it were a live crab.
 choice caspian |Read it with him.=a|Offer to hold the crab.=b
 label a
@@ -450,16 +454,16 @@ end
 [wedding]
 when=manual
 fade out
-scene town 44 30
-place player 43 30 right
-place spouse 45 30 left
-place barnaby 44 29 down
-place dot 40 33 up
-place hesper 41 34 up
-place pim 47 34 up
-place poppy 48 33 up
-place gus 39 34 up
-place greta 49 34 up
+scene town 58 44
+place player 57 44 right
+place spouse 59 44 left
+place barnaby 58 43 down
+place dot 54 47 up
+place hesper 55 48 up
+place pim 61 48 up
+place poppy 62 47 up
+place gus 53 48 up
+place greta 63 48 up
 fade in
 music wedding
 say barnaby [happy]Friends! We are gathered because these two have been insufferable for months, and at last we may do something about it.
@@ -524,4 +528,55 @@ say vesper [happy]Two whole years, @! May I show you something? Odile left it in
 narrate A jar of seeds, labelled in a careful hand: 'For when you've decided to stay.'
 give lanternbloom_seeds 12
 heart vesper 100
+end
+[ottilie_4]
+when=map town|hearts ottilie:4|hour 9-19
+scene town 88 45
+place ottilie 90 45 left
+say ottilie Stand here. Now look out. Tell me how many ships you see.
+choice ottilie |One.=a|Eleven berths.=b
+label a
+heart ottilie 40
+say ottilie Correct. I like a person who doesn't round up.
+goto c
+label b
+heart ottilie 60
+say ottilie [surprised]...Yes. That's how I count them, too.
+label c
+narrate She chalks something on the harbour board. It's your name, next to berth number four.
+end
+[finn_4]
+when=map town|hearts finn:4|hour 13-18
+scene town 47 52
+place finn 45 52 right
+place pim 45 54 up
+say finn SCREE. We're doing a test. To join the flock you have to do the noise.
+choice finn |SCREE!=a|A dignified nod.=b
+label a
+heart finn 60
+heart pim 20
+say pim [surprised]WHOA. That was a REAL one.
+goto c
+label b
+heart finn 40
+say finn Owl. All right. We can have ONE owl.
+label c
+say finn [happy]Now you've got to share your chips. For ever. It's the law.
+end
+[tamsin_4]
+when=map town|hearts tamsin:4|hour 9-21|noflag lantern_lit
+scene town 104 70
+place tamsin 106 70 left
+say tamsin I found this behind the hundred-and-first step. It's a tally. Two hands. One does neat little gates of five. The other just scratches.
+say tamsin [sad]Every night for eleven years. And then only the neat ones, for one night more. And then nothing.
+choice tamsin |There were two keepers.=a|Keep sweeping.=b
+label a
+heart tamsin 60
+say tamsin Two hooks. Two hands. Then why does nobody ever say the other name?
+goto c
+label b
+heart tamsin 50
+say tamsin [happy]Ha. Yes. Somebody ought to be here when it's wanted.
+label c
+narrate She runs a cloth over the lowest bracket, though it's already clean.
 end

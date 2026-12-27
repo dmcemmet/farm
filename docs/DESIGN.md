@@ -8,7 +8,7 @@ A gentle farming game with a mystery in the middle. Days are fourteen minutes lo
 
 ## The story
 
-Odile and Isolde Vane kept the Long Lantern together. Thirty years ago the mine flooded and the **Gloam**, a dark made of everything the village couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, then turned back to hold the door shut.
+Odile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, together. Thirty years ago the mine flooded and the **Gloam**, a dark made of everything the village couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, then turned back to hold the door shut.
 
 The village thought the lantern's light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting: nobody remembered that Isolde had ever lived. Only Odile and Vesper the moth knew, and Odile kept the farm alone until she left it to you.
 
@@ -23,9 +23,17 @@ Each flame you bring back returns a piece of that night.
 | 5 | | the hundredth floor, where Isolde is still holding the door |
 | Finale | | the whole village, one lamp each, relights the lantern |
 
-The Gloam is grief that nobody would share, and the ending turns on that: *share the dark, and it's small.* Isolde afterwards lives in the village, with thirty years of gossip to catch up on. Events continue into the second and third years.
+The Gloam is grief that nobody would share, and the ending turns on that: *share the dark, and it's small.* Isolde afterwards lives at the Lamp House, below the tower, with thirty years of gossip to catch up on. Events continue into the second and third years.
 
 Eight villagers can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding three days later.
+
+## The town
+
+Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle, the market and quay lie east of it, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
+
+Homes: the manor, the inn (four lodgers and staff), the store, Gable House (a clockmaker and a painter), the schoolhouse, the tea room, the chandlery (harbourmaster and nephew), the Net Loft (a fishing family), the clinic, the smithy, the Lamp House, and the carpenter and ranch across the river.
+
+New villagers go at the end of `data/npcs3.txt`, since saves refer to them by position. Saves from before the town grew are fitted to the new map when loaded (`settle_into_new_maps`): belongings left in the village move to open ground nearby.
 
 ## How it works, and where it came from
 

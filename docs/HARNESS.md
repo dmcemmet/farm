@@ -10,7 +10,7 @@ cargo run --release -p harness -- <command> [part of a name]
 |---|---|---|---|
 | `play` | 22 scripted sessions. Grow a turnip by keyboard, till with a stick, click to walk, pinch, catch a fish, fight, save and load. Input goes in as presses; results are read from the world. | yes | yes |
 | `checks` | Every item, face, mood and sprite is distinct and not empty. The interface stays on screen. The atlas has room. | yes | yes |
-| `golden` | Compares 82 scenes with `crates/harness/goldens`. Fails if over 0.5% of pixels change noticeably, and writes a picture of the difference to `out/golden`. | | Linux |
+| `golden` | Compares 93 scenes with `crates/harness/goldens`. Fails if over 0.5% of pixels change noticeably, and writes a picture of the difference to `out/golden`. | | Linux |
 | `gpu` | Draws every scene, and one long session, on the graphics card and compares with the reference renderer. | | Linux, software Vulkan |
 | `bot` | Random input on every device at changing window sizes, checking that the farmer stays possible and that saves survive a round trip. | short | longer |
 | `power` | Plays scenes at the pace the game asks for; counts updates, pictures and CPU time. | | reported |

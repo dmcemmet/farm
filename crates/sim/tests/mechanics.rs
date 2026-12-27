@@ -27,7 +27,7 @@ fn next_day(w: &mut World) {
 #[test]
 fn data_is_consistent() {
     assert!(DATA.items.len() > 250, "{}", DATA.items.len());
-    assert!(DATA.crops.len() >= 34 && DATA.npcs.len() >= 24 && DATA.fish.len() >= 24);
+    assert!(DATA.crops.len() >= 34 && DATA.npcs.len() >= 35 && DATA.fish.len() >= 24);
     for n in &DATA.npcs {
         assert!(!n.name.is_empty() && n.loves.len() >= 3, "{}", n.id);
         for t in ["intro", "any", "love", "like", "neutral", "dislike"] {
@@ -57,7 +57,7 @@ fn every_scheduled_spot_exists_and_is_reachable() {
         }
     }
     for f in &DATA.fests {
-        for i in 0..24 { assert!(resolve_spot(&format!("{}.f{i}", f.map)).is_some()) }
+        for i in 0..map::RING { assert!(resolve_spot(&format!("{}.f{i}", f.map)).is_some()) }
     }
 }
 
@@ -365,7 +365,7 @@ fn story_can_be_finished() {
     finish_scene(&mut w);
     assert!(w.flag("isolde_free"));
     w.min = 1100.0;
-    w.warp(MapId::Town, 44, 34);
+    w.warp(MapId::Town, 58, 46);
     finish_scene(&mut w);
     assert!(w.flag("lantern_lit"));
 }
@@ -432,4 +432,28 @@ fn reloading_does_not_forget_todays_present() {
     w.npcs[4].talked = true;
     let w = World::load(&w.save().unwrap()).unwrap();
     assert!(w.npcs[3].gifted && w.npcs[4].talked);
+}
+
+#[test]
+fn old_saves_move_into_the_bigger_town() {
+    let mut w = world();
+    w.version = 1;
+    w.npcs.truncate(25);
+    w.p.map = MapId::Town;
+    (w.p.x, w.p.y) = (56.0 * 16.0, 35.0 * 16.0); // inside what is now the inn
+    w.objs.insert(MapId::Town, Default::default());
+    let mut c = vec![None; 36];
+    c[0] = Some(Stack::new(it("diamond"), 3));
+    w.put(MapId::Town, 56, 35, Obj::Chest(c));
+    w.put(MapId::Town, 58, 43, Obj::Tree { kind: 0, stage: 4, hp: 14, fruit: 0, age: 0 });
+    let w = World::load(&w.save().unwrap()).unwrap();
+    assert_eq!(w.npcs.len(), DATA.npcs.len());
+    let m = static_map(MapId::Town);
+    assert!(!m.is_solid((w.p.x / 16.0) as i32, (w.p.y / 16.0) as i32));
+    let mut kept = 0;
+    for (p, o) in &w.objs[&MapId::Town] {
+        assert!(!m.is_solid(p.0, p.1) && m.at(p.0, p.1) != G::Cobble, "{o:?} at {p:?}");
+        if let Obj::Chest(c) = o { assert_eq!(c[0].as_ref().unwrap().n, 3); kept += 1 }
+    }
+    assert_eq!(kept, 1);
 }

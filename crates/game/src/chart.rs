@@ -14,7 +14,8 @@ pub fn place(kind: &str) -> Option<(&'static str, &'static str)> {
         "clinic" => ("Clinic", "Clinic"), "smithy" => ("Smithy", "Emeric's smithy"), "carpenter" => ("Workshop", "Bram's workshop"), "ranch" => ("Ranch", "Hollis's ranch"),
         "manor" => ("Manor", "The manor"), "beachhut" => ("Fishing hut", "Fishing hut"), "witchhut" => ("Sable's cottage", "Sable's cottage"), "hermitage" => ("Hermitage", "The hermitage"),
         "lantern_tower" => ("Long Lantern", "The Long Lantern"), "flame_shrine" => ("Four Flames", "Shrine of the four flames"), "vesper_shrine" => ("Moth shrine", "Moth shrine"),
-        "mine_gate" => ("The Underglow", "The Underglow (mine)"), "telescope" => ("", "Telescope"), "board" => ("", "Notice board"), "stall" => ("", "Saturday market"), "shipbin" => ("", "Shipping bin"),
+        "mine_gate" => ("The Underglow", "The Underglow (mine)"), "tearoom" => ("Tea room", "The Dog-Eared Page, tea and books"), "school" => ("School", "The schoolhouse"), "harbour" => ("Chandlery", "Crane's Chandlery"), "netloft" => ("", "The Net Loft, home of the Rudds"),
+        "gablehouse" => ("", "Gable House, home of the Linds"), "lamphouse" => ("", "The Lamp House"), "fountain" => ("", "The square"), "ship" => ("", "The 'Second Thoughts'"), "telescope" => ("", "Telescope"), "board" => ("", "Notice board"), "stall" => ("", "Saturday market"), "shipbin" => ("", "Shipping bin"),
         _ => return None,
     })
 }
@@ -182,6 +183,14 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
         "smithy" => house(im, 24, 9, 8, 0x706864, 0xc0b4a4, false),
         "carpenter" => house(im, 24, 9, 8, 0x7c9458, 0xdcbc8c, true),
         "ranch" => house(im, 24, 9, 8, 0xa87c50, 0xf0e0c0, true),
+        "tearoom" => house(im, 21, 9, 8, 0xa8584a, 0xf0dcc0, true),
+        "school" => { house(im, 23, 9, 8, 0x6c7888, 0xc88a70, false); im.rect(cx - 2, base - 21, 5, 5, INK); im.rect(cx - 1, base - 20, 3, 3, rgb(0xe8c058)) }
+        "harbour" => house(im, 23, 9, 8, 0x706864, 0x8aa4a8, true),
+        "netloft" => house(im, 18, 8, 7, 0x7c7470, 0xd08a68, false),
+        "gablehouse" => house(im, 18, 8, 8, 0x6c9084, 0xf0e4c8, true),
+        "lamphouse" => house(im, 17, 7, 6, 0x5a8078, 0xd8ccb8, false),
+        "fountain" => { im.ell(cx as f32 + 0.5, base as f32 - 2.0, 4.5, 3.2, INK); im.ell(cx as f32 + 0.5, base as f32 - 2.4, 3.5, 2.2, rgb(0xa8ccd0)); im.rect(cx, base - 7, 1, 5, INK); im.set(cx - 1, base - 7, rgb(0xe8f0f0)); im.set(cx + 1, base - 7, rgb(0xe8f0f0)) }
+        "ship" => { let t = Img::text(&["......#........", "......#w...#...", ".....w#ww..#w..", "....ww#www.#ww.", "...www#www.#ww.", "......#....#...", "###############", "#bbbbbbbbbbbbb#", ".#rrrrrrrrrrr#.", "..###########.."], &[('#', INK), ('w', 0xf4ead0), ('b', 0x7a949c), ('r', 0xb4584c)]); im.blit(&t, cx - 7, base - 10) }
         "manor" => { house(im, 34, 12, 9, 0x6c7888, 0xe8dcc4, true) }
         "beachhut" => house(im, 26, 9, 8, 0x6ca0a0, 0xe0c898, false),
         "witchhut" => house(im, 24, 9, 12, 0x7c6484, 0xc8b498, true),
@@ -215,14 +224,5 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
     }
 }
 
-/// A compass rose for the corner of the sheet.
-pub fn compass() -> Img {
-    let mut im = Img::new(33, 33);
-    im.ell(16.5, 16.5, 11.5, 11.5, mix(INK, 0xffe6d6b0, 0.3)); im.ell(16.5, 16.5, 10.5, 10.5, rgb(0xecdfbe)); im.ell(16.5, 16.5, 8.0, 8.0, mix(INK, 0xffe6d6b0, 0.55)); im.ell(16.5, 16.5, 7.2, 7.2, rgb(0xecdfbe));
-    // light half and dark half to each point
-    for d in 0..15 { let h = (14 - d) / 4; for a in -h..=h { let dark = if a > 0 { INK } else if a < 0 { rgb(0xf8f0d8) } else { INK };
-        im.set(16 + a, 16 - d, if d > 6 { if a > 0 { rgb(0x8c3c34) } else { rgb(0xb4584c) } } else { dark }); im.set(16 - a, 16 + d, dark); im.set(16 + d, 16 + a, dark); im.set(16 - d, 16 - a, dark) } }
-    im
-}
 /// A pin for where you are.
 pub fn pin() -> Img { Img::text(&["..###..", ".#hrr#.", "#hrwrr#", "#rwwwd#", "#rrwrd#", ".#rrd#.", ".#rrd#.", "..#r#..", "..#d#..", "...#..."], &[('#', 0x3c2420), ('h', 0xf0a08c), ('r', 0xc8483c), ('d', 0x94302c), ('w', 0xf8ecd0)]) }

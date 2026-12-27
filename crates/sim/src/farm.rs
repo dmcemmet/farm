@@ -105,6 +105,17 @@ impl World {
 
     /// First-day scatter of trees, stones, weeds and grass.
     pub fn populate(&mut self) {
+        self.scatter(&[MapId::Farm, MapId::Forest, MapId::Town, MapId::Mountain]);
+        let mut c: Vec<Option<Stack>> = vec![None; 36];
+        c[0] = Some(Stack::new(it("wood"), 20));
+        c[1] = Some(Stack::new(it("cabbage_seeds"), 2));
+        c[2] = Some(Stack::new(it("torch"), 4));
+        self.put(MapId::FarmHouse, 8, 3, Obj::Chest(c));
+        for _ in 0..3 { self.spawn_forage() }
+    }
+
+    /// Trees, stones, weeds and grass over the wild parts of these areas.
+    pub fn scatter(&mut self, areas: &[MapId]) {
         let mut r = Rng::mix(&[self.seed, 1]);
         for (id, tree, rock, weed, twig, grass, big) in [
             (MapId::Farm, 0.055, 0.05, 0.09, 0.04, 0.05, 0.004),
@@ -112,6 +123,7 @@ impl World {
             (MapId::Town, 0.035, 0.0, 0.01, 0.006, 0.03, 0.0),
             (MapId::Mountain, 0.05, 0.05, 0.01, 0.01, 0.02, 0.0),
         ] {
+            if !areas.contains(&id) { continue }
             let map = static_map(id);
             for y in 0..map.h {
                 for x in 0..map.w {
@@ -137,12 +149,24 @@ impl World {
                 }
             }
         }
-        let mut c: Vec<Option<Stack>> = vec![None; 36];
-        c[0] = Some(Stack::new(it("wood"), 20));
-        c[1] = Some(Stack::new(it("cabbage_seeds"), 2));
-        c[2] = Some(Stack::new(it("torch"), 4));
-        self.put(MapId::FarmHouse, 8, 3, Obj::Chest(c));
-        for _ in 0..3 { self.spawn_forage() }
+    }
+
+    /// Saves from before the town grew: clear what grew where streets and houses now are, move anything the
+    /// player had set down there to open ground, and step them out of any wall.
+    pub(crate) fn settle_into_new_maps(&mut self) {
+        let map = static_map(MapId::Town);
+        let old = self.objs.remove(&MapId::Town).unwrap_or_default();
+        let kept: Vec<_> = old.into_iter().filter(|(_, o)| matches!(o, Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_))).collect();
+        self.scatter(&[MapId::Town]);
+        for ((x, y), o) in kept {
+            let free = |w: &World, x: i32, y: i32| map.inside(x, y) && !map.is_solid(x, y) && matches!(map.at(x, y), G::Grass | G::Sand) && map.spots.values().all(|s| (s.0 - x).abs() + (s.1 - y).abs() > 2) && !matches!(w.obj(MapId::Town, x, y), Some(Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_)));
+            let spot = (0..80i32).find_map(|d| (-d..=d).flat_map(|a| (-d..=d).map(move |b| (a, b))).filter(|(a, b)| a.abs().max(b.abs()) == d).map(|(a, b)| (x + a, y + b)).find(|p| free(self, p.0, p.1)));
+            let (x, y) = spot.unwrap_or((x, y));
+            self.put(MapId::Town, x, y, o);
+        }
+        let farm = static_map(MapId::Farm);
+        if let Some(o) = self.objs.get_mut(&MapId::Farm) { o.retain(|p, o| farm.at(p.0, p.1) != G::Dirt || !matches!(o, Obj::Tree { kind: 0..=9, .. } | Obj::Rock { .. } | Obj::Weed(_) | Obj::Twig | Obj::Grass(_) | Obj::Stump { .. } | Obj::BigStump { .. })) }
+        if self.p.map == MapId::Town { (self.p.x, self.p.y) = (58.0 * TILE + 8.0, 45.0 * TILE + 12.0) }
     }
 
     fn spawn_forage(&mut self) {

@@ -850,9 +850,11 @@ impl World {
                 self.ev.push(Ev::Note(v[i].into()));
             }
             "telescope" => {
-                let s = if self.hour() >= 19.0 { "The stars bend around an empty place above the village square." } else { "You can see your farm from here. Somebody ought to weed it." };
+                let s = if self.hour() >= 19.0 { "The stars bend around an empty place above Lantern Head." } else { if m == MapId::Town { "Water, all the way out. One sail, a long way off, that never seems to come nearer." } else { "You can see your farm from here. Somebody ought to weed it." } };
                 self.ev.push(Ev::Note(s.into()));
             }
+            "fountain" => self.toast(if self.season() == 3 { "Frozen mid-splash. Someone has given the ice a scarf." } else { "Pennies wink at the bottom. Most of the wishes are Pim's." }),
+            "ship" => self.ev.push(Ev::Note("The 'Second Thoughts', trading ketch. Ottilie sends her up the coast with your turnips and gets news back.".into())),
             "well" => self.toast("Cold and clear. Something glints at the bottom."),
             "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere Village" } else { "South: The Whisperwood" }.into())),
             _ => {}
@@ -862,7 +864,7 @@ impl World {
     fn use_counter(&mut self, m: MapId) {
         let keeper = match m {
             MapId::Store => "mina", MapId::Inn => "dot", MapId::Smithy => "emeric", MapId::Carpenter => "bram",
-            MapId::Ranch => "hollis", MapId::Clinic => "linnea", MapId::Museum => "juniper", _ => return,
+            MapId::Ranch => "hollis", MapId::Clinic => "linnea", MapId::Museum => "juniper", MapId::Tearoom => "wren", MapId::Harbour => "ottilie", _ => return,
         };
         let n = &self.npcs[npc_ix(keeper).unwrap()];
         if n.map != m || !n.path.is_empty() {
@@ -875,6 +877,8 @@ impl World {
             MapId::Museum => Ui::Museum,
             MapId::Store => Ui::Shop("store".into()),
             MapId::Inn => Ui::Shop("inn".into()),
+            MapId::Tearoom => Ui::Shop("tearoom".into()),
+            MapId::Harbour => Ui::Shop("harbour".into()),
             _ => Ui::Shop("clinic".into()),
         }));
     }
@@ -922,7 +926,7 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "shipbin" => "Ship Goods", "board" => "Read Board", "board_chest" => "Claim Rewards", "vesper_shrine" => "Commune",
         "flame_shrine" => "Make Offering", "kitchen" | "stove" => "Cook", "bigbed" => "Sleep", "mine_gate" => "Enter Mine",
         "counter" => "Shop", "stall" => "Browse", "memorial" | "sign" => "Read", "lantern_tower" => "Look",
-        "bookcase" => "Read", "telescope" => "Look", "well" => "Look", _ => return None,
+        "bookcase" => "Read", "telescope" => "Look", "well" | "fountain" | "ship" => "Look", _ => return None,
     })
 }
 

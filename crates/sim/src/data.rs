@@ -445,7 +445,7 @@ pub fn parse_look(s: &str) -> Look {
 
 fn parse_npcs(g: &dyn Fn(&str) -> ItemId) -> Vec<NpcDef> {
     let mut out: Vec<NpcDef> = vec![];
-    for l in lines(include_str!("../data/npcs1.txt")).chain(lines(include_str!("../data/npcs2.txt"))) {
+    for l in lines(include_str!("../data/npcs1.txt")).chain(lines(include_str!("../data/npcs2.txt"))).chain(lines(include_str!("../data/npcs3.txt"))) {
         if let Some(id) = l.strip_prefix('[').and_then(|x| x.strip_suffix(']')) {
             out.push(NpcDef {
                 id: id.into(), name: String::new(), first: String::new(), role: String::new(), birthday: (0, 1),

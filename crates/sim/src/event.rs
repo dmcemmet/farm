@@ -168,6 +168,14 @@ impl World {
                     self.check_quests();
                     if self.p.map == MapId::Mine && self.mine.is_none() { self.p.map = MapId::FarmHouse }
                     if matches!(s.id.as_str(), "rekindling" | "vesper_wakes" | "wedding") { self.place_npcs_for_day() }
+                    // A tree may have grown where the script stood us: step to the nearest open tile.
+                    if self.box_blocked(self.p.map, self.p.x, self.p.y, false) {
+                        let (x, y) = self.p.tile();
+                        let near = (1..12i32).flat_map(|d| (-d..=d).flat_map(move |a| (-d..=d).map(move |b| (a, b))).filter(move |(a, b)| a.abs().max(b.abs()) == d))
+                            .map(|(a, b)| ((x + a) as f32 * TILE + 8.0, (y + b) as f32 * TILE + 12.0))
+                            .find(|p| !self.box_blocked(self.p.map, p.0, p.1, false));
+                        if let Some(p) = near { (self.p.x, self.p.y) = p }
+                    }
                     // Carry on after the big ones wherever the script left us.
                     return;
                 }

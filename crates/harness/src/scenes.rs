@@ -44,14 +44,25 @@ pub const SCENES: &[Scene] = &[
     ("farmhouse", || done(Rig::world(0, 9, 7.0).at(FarmHouse, 5, 6, Dir::Down))),
     ("coop", || done(Rig::world(3, 9, 9.0).at(Coop, 6, 7, Dir::Up).with(lived_in).with(|w| w.place_animals()))),
     ("barn", || done(Rig::world(3, 9, 9.0).at(Barn, 7, 7, Dir::Up).with(lived_in).with(|w| w.place_animals()))),
-    ("town_square", || done(Rig::world(0, 6, 11.0).at(Town, 46, 31, Dir::Down))),
-    ("town_lantern", || done(Rig::world(1, 9, 20.4).at(Town, 48, 22, Dir::Down).with(|w| { w.flags.insert("lantern_lit".into()); }))),
-    ("town_market", || done(Rig::world(1, 6, 12.0).at(Town, 68, 26, Dir::Up))),
-    ("town_river_dusk", || done(Rig::world(2, 9, 19.0).at(Town, 36, 40, Dir::Left))),
-    ("town_night", || done(Rig::world(0, 9, 21.5).at(Town, 46, 30, Dir::Down))),
-    ("town_rain", || { let mut r = Rig::world(0, 9, 14.0).at(Town, 38, 22, Dir::Down).with(|w| w.weather = Weather::Rain); r.run(120); r }),
-    ("town_snow", || { let mut r = Rig::world(3, 9, 16.0).at(Town, 46, 30, Dir::Down); r.run(120); r }),
-    ("town_ranch", || done(Rig::world(1, 9, 10.0).at(Town, 15, 46, Dir::Down))),
+    ("town_square", || done(Rig::world(0, 6, 11.0).at(Town, 60, 45, Dir::Down))),
+    ("town_lantern", || done(Rig::world(1, 9, 20.4).at(Town, 102, 61, Dir::Left).with(|w| { w.flags.insert("lantern_lit".into()); }))),
+    ("town_quay", || done(Rig::world(1, 9, 13.5).at(Town, 90, 43, Dir::Right))),
+    ("town_headland", || done(Rig::world(0, 9, 10.0).at(Town, 107, 71, Dir::Up))),
+    ("town_lane", || done(Rig::world(2, 9, 12.0).at(Town, 72, 22, Dir::Down))),
+    ("town_south", || done(Rig::world(1, 9, 15.0).at(Town, 58, 64, Dir::Down))),
+    ("town_shore", || done(Rig::world(1, 9, 11.0).at(Town, 97, 18, Dir::Down))),
+    ("tearoom", || done(Rig::world(2, 9, 14.0).at(Tearoom, 5, 6, Dir::Up))),
+    ("school", || done(Rig::world(0, 9, 10.0).at(School, 7, 8, Dir::Up))),
+    ("harbour", || done(Rig::world(0, 9, 10.0).at(Harbour, 6, 7, Dir::Left))),
+    ("netloft", || done(Rig::world(0, 9, 19.0).at(NetLoft, 9, 7, Dir::Up))),
+    ("gablehouse", || done(Rig::world(0, 9, 19.5).at(GableHouse, 6, 6, Dir::Up))),
+    ("lamphouse", || done(Rig::world(0, 9, 20.5).at(LampHouse, 6, 6, Dir::Up))),
+    ("town_market", || done(Rig::world(1, 6, 12.0).at(Town, 74, 50, Dir::Up))),
+    ("town_river_dusk", || done(Rig::world(2, 9, 19.0).at(Town, 42, 47, Dir::Left))),
+    ("town_night", || done(Rig::world(0, 9, 21.5).at(Town, 60, 46, Dir::Down))),
+    ("town_rain", || { let mut r = Rig::world(0, 9, 14.0).at(Town, 58, 40, Dir::Down).with(|w| w.weather = Weather::Rain); r.run(120); r }),
+    ("town_snow", || { let mut r = Rig::world(3, 9, 16.0).at(Town, 60, 46, Dir::Down); r.run(120); r }),
+    ("town_ranch", || done(Rig::world(1, 9, 10.0).at(Town, 14, 60, Dir::Down))),
     ("forest", || done(Rig::world(1, 9, 9.0).at(Forest, 32, 18, Dir::Up))),
     ("forest_pond", || done(Rig::world(2, 9, 15.0).at(Forest, 18, 35, Dir::Down))),
     ("forest_hut", || done(Rig::world(0, 9, 19.5).at(Forest, 13, 30, Dir::Up))),
@@ -81,15 +92,15 @@ pub const SCENES: &[Scene] = &[
         r
     }),
     ("talk", || {
-        let mut r = Rig::world(0, 9, 11.0).at(Town, 46, 31, Dir::Down);
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 60, 45, Dir::Down);
         let i = sim::data::npc_ix("mina").unwrap();
         r.g.w.npcs[i].met = true;
-        let n = &mut r.g.w.npcs[i]; n.map = Town; n.x = 46.0 * 16.0 + 8.0; n.y = 32.0 * 16.0 + 12.0; n.path.clear(); n.pause = 60.0;
+        let n = &mut r.g.w.npcs[i]; n.map = Town; n.x = 60.0 * 16.0 + 8.0; n.y = 46.0 * 16.0 + 12.0; n.path.clear(); n.pause = 60.0;
         r.g.w.talk(i); r.run(200); r
     }),
     ("festival", || fest(Rig::world(0, 24, 11.0).at(Forest, 41, 33, Dir::Up))),
     ("festival_lights", || fest(Rig::world(1, 28, 20.5).at(Beach, 41, 17, Dir::Down))),
-    ("festival_starfeast", || fest(Rig::world(3, 25, 13.0).at(Town, 45, 33, Dir::Up))),
+    ("festival_starfeast", || fest(Rig::world(3, 25, 13.0).at(Town, 58, 47, Dir::Up))),
     ("menu_bag", || tab(Tab::Items)),
     ("menu_craft", || tab(Tab::Craft)),
     ("menu_skills", || tab(Tab::Skills)),
@@ -97,7 +108,7 @@ pub const SCENES: &[Scene] = &[
     ("menu_journal", || tab(Tab::Journal)),
     ("menu_finds", || tab(Tab::Finds)),
     ("menu_map", || tab(Tab::Map)),
-    ("map_town", || { let mut r = Rig::world(2, 9, 11.0).at(Town, 47, 33, Dir::Down).with(lived_in); r.settle(); r.open(Menu::Bag(Tab::Map)); r }),
+    ("map_town", || { let mut r = Rig::world(2, 9, 11.0).at(Town, 60, 45, Dir::Down).with(lived_in); r.settle(); r.open(Menu::Bag(Tab::Map)); r }),
     ("map_forest", || { let mut r = Rig::world(0, 9, 11.0).at(Forest, 41, 30, Dir::Down).with(lived_in); r.settle(); r.open(Menu::Bag(Tab::Map)); r }),
     ("map_beach", || { let mut r = Rig::world(1, 9, 11.0).at(Beach, 38, 15, Dir::Down).with(lived_in); r.settle(); r.open(Menu::Bag(Tab::Map)); r }),
     ("map_mountain", || { let mut r = Rig::world(3, 9, 11.0).at(Mountain, 33, 16, Dir::Down).with(lived_in); r.settle(); r.open(Menu::Bag(Tab::Map)); r }),

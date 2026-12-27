@@ -29,7 +29,7 @@ impl World {
         self.fest = Some(Fest { def, active: None, score: 0, done: self.fest_done.is_some(), items: vec![], partner: None, result: String::new() });
         for i in 0..self.npcs.len() {
             if matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine") || self.npc_hidden(i) { continue }
-            let g = format!("{}.f{}", f.map, i % 24);
+            let g = format!("{}.f{}", f.map, i % RING);
             if let Some((mm, x, y)) = resolve_spot(&g) {
                 let n = &mut self.npcs[i];
                 n.map = mm;
@@ -79,10 +79,10 @@ impl World {
                 let mut items = vec![];
                 for _ in 0..5000 {
                     if items.len() == n { break }
-                    let (x, y) = (self.rng.range(22, 68), self.rng.range(12, 52));
-                    let near = (x - 44).abs() + (y - 30).abs();
+                    let (x, y) = (self.rng.range(40, 87), self.rng.range(23, 66));
+                    let near = (x - 58).abs() + (y - 45).abs();
                     if m.is_solid(x, y) || m.at(x, y) == G::Water || self.obj(map, x, y).is_some() || near < 9 || m.warp_at(x, y).is_some() { continue }
-                    let ok = crate::npc::astar(m, &|a, b| self.obj(map, a, b).is_some_and(|o| o.solid()), (44, 32), (x, y)).is_some();
+                    let ok = crate::npc::astar(m, &|a, b| self.obj(map, a, b).is_some_and(|o| o.solid()), (58, 45), (x, y)).is_some();
                     if ok { items.push((x, y)) }
                 }
                 self.fest.as_mut().unwrap().items = items;
@@ -182,7 +182,7 @@ impl World {
                 text = format!("You followed {score} of 6 wisps through the dark.");
                 if score >= 5 { text += " The last one was holding something for you."; self.give(Stack::new(it("moonstone"), 1)); self.give(Stack::new(it("lanternbloom_seeds"), 2)); renown = 40 }
                 else if score >= 2 { self.give(Stack::new(it("moth_dust"), 3)) }
-                text += " In the square, everybody has left one flower on the empty step.";
+                text += " Out on Lantern Head, everybody has left one flower on the empty step.";
             }
             "derby" => {
                 text = format!("The horn sounds! You landed {score} fish.");

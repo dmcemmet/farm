@@ -5,7 +5,7 @@ use sim::rng::Rng;
 /// Mash for `frames`; reports the first broken promise.
 pub fn mash(seed: u64, frames: usize) -> Result<String, String> {
     let mut q = Rng::new(seed);
-    let maps = [(MapId::Farm, 47, 23), (MapId::Town, 46, 31), (MapId::Forest, 32, 18), (MapId::Beach, 33, 17), (MapId::Mountain, 31, 14), (MapId::Inn, 9, 8), (MapId::FarmHouse, 5, 6)];
+    let maps = [(MapId::Farm, 47, 23), (MapId::Town, 60, 45), (MapId::Forest, 32, 18), (MapId::Beach, 33, 17), (MapId::Mountain, 31, 14), (MapId::Inn, 9, 8), (MapId::FarmHouse, 5, 6)];
     let (m, x, y) = maps[seed as usize % maps.len()];
     let mut r = Rig::world(seed as u32 % 4, 3 + seed as u32 % 20, 9.0).at(m, x, y, Dir::Down).with(lived_in);
     if seed % 8 == 7 { r.g.w.enter_floor(1 + (seed as u32 * 13) % 95) }

@@ -373,8 +373,11 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let (ox, oy) = (area.x + (area.w - sp.w as i32) / 2, area.y + ((area.h - sp.h as i32) / 2).max(1));
     cx.put(sp, ox, oy);
     // written on the sheet: names in ink on a breath of bare paper
-    let note = |cx: &mut Cx, x: i32, y: i32, t: &str, c: u32| {
+    let mut used: Vec<R> = vec![];
+    let mut note = |cx: &mut Cx, x: i32, y: i32, t: &str, c: u32| {
         let n = art::font::text_w(t); let x = (x - n / 2).clamp(ox + 7, ox + sp.w as i32 - n - 7);
+        // names that would run into each other step down a line
+        let mut y = y; for _ in 0..3 { if used.iter().any(|u| x < u.x + u.w && x + n > u.x && y < u.y + u.h && y + 8 > u.y) { y += 8 } } used.push(r(x - 1, y, n + 2, 8));
         cx.fill(r(x - 2, y + 1, n + 4, 7), 0xb0ecdfbe); cx.fill(r(x - 1, y, n + 2, 9), 0x70ecdfbe);
         cx.text(x, y, t, c);
     };
@@ -399,9 +402,6 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         let n = art::font::text_w(t);
         match side { 0 => note(cx, ax + 5 + n / 2, ay - 4, t, c), 1 => note(cx, ax - 5 - n / 2, ay - 4, t, c), 2 => note(cx, ax + 8 + n / 2, ay - 4, t, c), _ => note(cx, ax + 8 + n / 2, ay - 4, t, c) }
     } }
-    let rose = cx.sprite("rose", &[], chart::compass);
-    let (rx, ry) = match id { MapId::Mountain => (ox + sp.w as i32 - 42, oy + 8), MapId::Forest => (ox + 8, oy + sp.h as i32 - 42), MapId::Farm => (ox + q(24.0), oy + sp.h as i32 - 48), _ => (ox + sp.w as i32 - 42, oy + sp.h as i32 - 42) };
-    cx.put(rose, rx, ry);
     for (i, n) in w.npcs.iter().enumerate() { if n.map == id && n.met && !w.npc_hidden(i) { let (x, y) = (ox + q(n.x / 16.0), oy + q(n.y / 16.0)); let l = &DATA.npcs[i].look; cx.fill(r(x - 2, y - 2, 5, 5), 0xff30202c); cx.fill(r(x - 1, y - 1, 3, 1), l.haircol); cx.fill(r(x - 1, y, 3, 2), l.skin); let q = cx.ptr.is_some_and(|p| cx.focus.mouse && r(x - 3, y - 3, 7, 7).has(p)); if q { cx.tip = Some((DATA.npcs[i].first.clone(), String::new())) } } }
     if here == Some(mem.area) {
         let (x, y) = (ox + q(w.p.x / 16.0), oy + q(w.p.y / 16.0));
