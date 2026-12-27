@@ -18,6 +18,8 @@ cargo run --release -p harness -- <command> [part of a name]
 | `docs` | Rewrites `docs/ALMANAC.md` and `docs/img`. | checked | checked |
 | `all` | Everything except `shots` and `docs`. | | |
 
+The CI column is what `.github/workflows/ci.yml` asks for; see [Status](STATUS.md) for whether it has run.
+
 After changing the look on purpose, run `golden`, look at the differences, then `golden --bless`.
 
 `wickmere --smoke 8` tests the last part: it opens a real window, starts a game, walks about, prints which renderer it used and closes.

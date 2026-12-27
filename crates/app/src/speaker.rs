@@ -7,17 +7,18 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Arc;
 
 enum Say { Play(&'static str), Track(&'static str), Level(f32, f32) }
-pub struct Speaker { stream: Option<cpal::Stream>, to: Sender<Say>, track: &'static str, level: (u8, u8), quiet: Arc<AtomicBool>, on: bool }
+pub struct Speaker { stream: Option<cpal::Stream>, to: Sender<Say>, track: &'static str, level: (u8, u8), quiet: Arc<AtomicBool>, on: bool, listen: bool }
 
 impl Speaker {
     pub fn new() -> Speaker {
         let (to, from) = channel();
         let quiet = Arc::new(AtomicBool::new(false));
         let stream = open(from, quiet.clone()).map_err(|e| eprintln!("No sound: {e}")).ok();
-        Speaker { stream, to, track: "", level: (255, 255), quiet, on: false }
+        Speaker { stream, to, track: "", level: (255, 255), quiet, on: false, listen: true }
     }
-    pub fn play(&mut self, s: &'static str) { if self.on || self.level.1 > 0 { self.wake(); let _ = self.to.send(Say::Play(s)); } }
+    pub fn play(&mut self, s: &'static str) { if self.listen && self.level.1 > 0 { self.wake(); let _ = self.to.send(Say::Play(s)); } }
     pub fn set(&mut self, track: &'static str, music: u8, sound: u8, listen: bool) {
+        self.listen = listen;
         if self.stream.is_none() { return }
         if track != self.track { self.track = track; let _ = self.to.send(Say::Track(track)); }
         if (music, sound) != self.level { self.level = (music, sound); let c = |v: u8| (v as f32 / 10.0).powf(1.6); let _ = self.to.send(Say::Level(c(music) * 0.8, c(sound))); if listen { self.wake() } }

@@ -138,7 +138,7 @@ impl ApplicationHandler<pads::Event> for App {
                     if k == winit::keyboard::KeyCode::Backspace { self.inp.backspace += 1 }
                     if let Some(t) = &event.text { self.inp.text.extend(t.chars().filter(|c| !c.is_control())) }
                 }
-                for a in keys::acts(k, typing) { if !down { self.inp.release(*a) } else if !event.repeat { self.inp.press(*a) } }
+                for a in keys::acts(k, typing && down) { if !down { self.inp.release(*a) } else if !event.repeat { self.inp.press(*a) } }
                 let d = if self.inp.device == Device::Touchpad { Device::Touchpad } else { Device::Keys };
                 self.used(d);
             }
