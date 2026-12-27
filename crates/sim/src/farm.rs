@@ -97,6 +97,9 @@ pub fn wild_tree(map: &Map, x: i32, y: i32, roll: u32) -> u8 {
     if h(x, y, 315) % 5 < 2 { stand } else { [0, 2, 3, 1, 7, 8, 5, 6, 0, 3][(roll + h(x, y, 316)) as usize % 10] }
 }
 
+/// The clearest ground on the farm on the first morning.
+pub const FIRST_PLOT: (std::ops::RangeInclusive<i32>, std::ops::RangeInclusive<i32>) = (42..=57, 30..=39);
+
 impl World {
     pub fn farm_building_blocks(&self, x: i32, y: i32) -> bool {
         use crate::player::*;
@@ -112,7 +115,7 @@ impl World {
         c[0] = Some(Stack::new(it("wood"), 20));
         c[1] = Some(Stack::new(it("cabbage_seeds"), 2));
         c[2] = Some(Stack::new(it("torch"), 4));
-        self.put(MapId::FarmHouse, 8, 3, Obj::Chest(c));
+        self.put(MapId::FarmHouse, 13, 6, Obj::Chest(c));
         for _ in 0..3 { self.spawn_forage() }
     }
 
@@ -131,7 +134,9 @@ impl World {
                 for x in 0..map.w {
                     if !map.is_wild(x, y) { continue }
                     let g = map.at(x, y);
-                    let f = r.f();
+                    let mut f = r.f();
+                    // a first plot by the lane, with nothing heavier on it than weeds
+                    if id == MapId::Farm && FIRST_PLOT.0.contains(&x) && FIRST_PLOT.1.contains(&y) { f = 0.105 + f * 0.6 }
                     let grassy = matches!(g, G::Grass | G::Meadow);
                     let mut lim = 0.0;
                     let mut hit = |p: f32| { lim += p; f < lim };
@@ -181,6 +186,28 @@ impl World {
             }
         }
         if self.p.map == MapId::Town { (self.p.x, self.p.y) = (58.0 * TILE + 8.0, 45.0 * TILE + 12.0) }
+    }
+
+    /// Things the player has set down that now stand in a wall, a pond or a new piece of furniture move to the nearest
+    /// open tile; plain growth there goes, and a crop comes back as its seed.
+    pub(crate) fn settle_farm(&mut self) {
+        for id in [MapId::Farm, MapId::FarmHouse] {
+            let map = static_map(id);
+            let bad = |x: i32, y: i32| !map.inside(x, y) || map.is_solid(x, y) || map.at(x, y) == G::Water;
+            let mut stuck: Vec<_> = self.objs.get(&id).into_iter().flatten().map(|(p, _)| *p).filter(|p| bad(p.0, p.1)).collect();
+            stuck.sort();
+            for (x, y) in stuck {
+                let Some(o) = self.objs.get_mut(&id).and_then(|o| o.remove(&(x, y))) else { continue };
+                if !matches!(o, Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_)) { continue }
+                let to = (1..60i32).find_map(|d| (-d..=d).flat_map(|a| (-d..=d).map(move |b| (a, b))).filter(|(a, b)| a.abs().max(b.abs()) == d).map(|(a, b)| (x + a, y + b)).find(|t| !bad(t.0, t.1) && self.obj(id, t.0, t.1).is_none() && !(id == MapId::Farm && self.soil.contains_key(t))));
+                if let Some((x, y)) = to { self.put(id, x, y, o) }
+            }
+        }
+        let farm = static_map(MapId::Farm);
+        let mut lost: Vec<_> = self.soil.keys().filter(|p| farm.is_solid(p.0, p.1) || farm.at(p.0, p.1) == G::Water).copied().collect();
+        lost.sort();
+        for p in lost { if let Some(c) = self.soil.remove(&p).and_then(|s| s.crop) { self.give(Stack::new(c.def().seeds, 1)) } }
+        if self.p.map == MapId::FarmHouse { (self.p.x, self.p.y) = (8.5 * TILE, 5.8 * TILE) }
     }
 
     fn spawn_forage(&mut self) {

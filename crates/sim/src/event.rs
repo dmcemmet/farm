@@ -33,6 +33,9 @@ impl World {
         let a = c.get(1).map(|s| s.as_str()).unwrap_or("");
         match c[0].as_str() {
             "map" => self.p.map.key() == a,
+            "fri" => self.weekday() == 4,
+            "after" => self.day >= a.parse().unwrap(),
+            "seen" => self.seen_events.contains(a),
             "flag" => self.flag(a),
             "noflag" => !self.flag(a),
             "season" => SEASONS[self.season()].eq_ignore_ascii_case(a),
@@ -188,10 +191,10 @@ impl World {
 }
 
 /// Every sound effect name used anywhere; the synthesiser must implement all of them.
-pub const SFX: [&str; 66] = [
+pub const SFX: [&str; 67] = [
     "step_grass", "step_stone", "step_wood", "swim", "jump", "land", "splash", "door", "locked", "deny", "swing", "pour", "till", "plant", "harvest",
     "pickup", "chop", "treefall", "clink", "rockbreak", "break", "cut", "rustle", "place", "furnace", "chest", "charge", "eat", "gulp", "magic",
     "levelup", "fanfare", "quest", "coin", "ship", "craft", "sizzle", "donate", "talk", "heart", "emote", "clang", "flame", "bird", "whoosh", "bell",
     "cast", "plop", "bite", "hook", "reel", "catch", "ladder", "descend", "hit", "monsterdie", "hurt", "shoot", "cluck", "quack", "moo", "baa", "oink", "squeak",
-    "ui_move", "ui_ok",
+    "ui_move", "ui_ok", "cheers",
 ];

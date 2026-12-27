@@ -37,9 +37,9 @@ impl MapId {
         match self {
             Farm => "Wickfield Farm", FarmHouse => "Farmhouse", Coop => "Coop", Barn => "Barn",
             Town => "Wickmere Village", Forest => "The Whisperwood", Beach => "Lampwater Beach",
-            Mountain => "Hollow Ridge", Inn => "The Lantern Rest", InnUp => "Guest Room",
+            Mountain => "Hollow Ridge", Inn => "The Lantern Rest", InnUp => "Upstairs at the Inn",
             Store => "Penhallow's General", Smithy => "Stone & Stone, Smiths", Carpenter => "Ashby Carpentry",
-            Clinic => "Wickmere Clinic", Museum => "Wickmere Museum", Manor => "Quill Manor",
+            Clinic => "Wickmere Clinic", Museum => "Wickmere Museum", Manor => "The Quills' House",
             Ranch => "Marsh Ranch", BeachHut => "Boatwright's Hut", WitchHut => "Sable's Cottage",
             Hermitage => "The Hermitage", Void => "Elsewhere", Mine => "The Underglow",
             Tearoom => "The Dog-Eared Page", School => "Wickmere School", Harbour => "Crane's Chandlery", NetLoft => "The Net Loft",
@@ -351,12 +351,12 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
     let (dx, dy) = interior_door(InnUp);
     let up = m.get_mut(&InnUp).unwrap();
     for i in 0..2 {
-        up.warps.push(Warp { x: dx + i, y: dy, to: Inn, tx: 30, ty: 3 });
+        up.warps.push(Warp { x: dx + i, y: dy, to: Inn, tx: 35, ty: 3 });
     }
     let (ex, ey) = interior_entry(InnUp);
     let inn = m.get_mut(&Inn).unwrap();
-    inn.prop("stairs", 30, 2, 1, 1, false);
-    inn.warps.push(Warp { x: 30, y: 2, to: InnUp, tx: ex, ty: ey });
+    inn.prop("stairs", 35, 2, 1, 1, false);
+    inn.warps.push(Warp { x: 35, y: 2, to: InnUp, tx: ex, ty: ey });
     m
 });
 
@@ -378,17 +378,27 @@ fn interior(id: MapId) -> Map {
         for x in 0..w {
             let c = at(x, y);
             // A wall tile with floor somewhere to the south reads as wall face; letters inside wall rows are hung on it.
-            let wall_row = y <= 1;
+            let wall_row = y <= 1 || !matches!(c, '.' | '#' | 'D') && matches!(at(x - 1, y), '#' | '_') && matches!(at(x + 1, y), '#' | '_') && at(x, y - 1) == '#';
             let mut g = match c { ' ' => G::Void, '#' => G::Wall, 'r' => G::Rug, _ => G::Floor };
             if wall_row && c != ' ' {
                 g = G::Wall;
             }
             m.set(x, y, g);
+            if let Some((_, kind, var, w, solid)) = d.uses.iter().find(|u| u.0 == c) {
+                let chair = matches!(kind.as_str(), "armchair" | "rocker");
+                let p = m.prop(kind, x, y, *w, 1, *solid && !chair);
+                if let Some(v) = var { p.var = *v }
+                if !wall_row && at(x - 1, y) == 'r' && chair { m.set(x, y, G::Rug) }
+                continue;
+            }
             let hang = |m: &mut Map, k: &str| { m.prop(k, x, y, 1, 1, true); };
             match c {
                 'w' => hang(&mut m, "window"),
                 'v' => hang(&mut m, "painting"),
-                'o' if wall_row => hang(&mut m, "hearth"),
+                'o' if wall_row => { m.prop("hearth", x, y, 2, 1, true); }
+                '=' => { m.prop("sill", x, y, 1, 1, false); }
+                '_' if at(x - 1, y) != '_' && at(x, y - 1) == '_' => { let mut tw = 1; while at(x + tw, y) == '_' { tw += 1 } m.prop("doorway", x, y, tw, 1, false); }
+                'D' if at(x - 1, y) != 'D' => { m.prop("mat", x, y, 2, 1, false); }
                 'h' if wall_row => hang(&mut m, "wallshelf"),
                 'H' if wall_row => hang(&mut m, "bookcase"),
                 'f' => hang(&mut m, "forge"),
@@ -418,7 +428,18 @@ fn interior(id: MapId) -> Map {
                 'a' => hang(&mut m, "anvil"),
                 'L' => hang(&mut m, "loomprop"),
                 'm' => hang(&mut m, "case"),
-                'S' => { m.set(x, y, G::Plank); }
+                'i' => hang(&mut m, "roundbell"),
+                'B' if at(x - 1, y) != 'B' => { m.prop("buffet", x, y, 4, 1, true); }
+                'Q' => hang(&mut m, "bottles"),
+                'O' => hang(&mut m, "dartboard"),
+                'M' => hang(&mut m, "bigfish"),
+                'F' => { m.prop("greathearth", x, y, 5, 2, true); }
+                'K' => { m.prop("kegs", x, y, 2, 1, true); }
+                'P' => hang(&mut m, "innpost"),
+                'W' => hang(&mut m, "coats"),
+                'j' => { m.set(x, y, G::Rug); m.prop("inncat", x, y, 1, 1, false); }
+                'e' => { m.prop("armchair", x, y, 1, 1, false); }
+                'S' | '^' => { m.set(x, y, G::Plank); }
                 '~' => { m.set(x, y, G::Plank); }
                 'x' => hang(&mut m, "barrel"),
                 'g' => { m.prop("trough", x, y, 1, 1, true); }
@@ -442,13 +463,29 @@ fn interior(id: MapId) -> Map {
             }
         }
     }
+    // no two quilts, plants or worktops in a row alike
+    let shift = id.key().len() as u32;
+    for p in m.props.iter_mut() { match p.kind.as_str() { "bed" => p.var = (p.x * 2 + p.y) as u32 / 3 + shift, "kitchen" => p.var = p.x as u32, "plant" => p.var = (p.x * 3 + p.y) as u32 / 2 + shift, _ => {} } }
+    // a chair faces whatever it was pulled up to: 0 out into the room, 1 right, 2 left, 3 away
+    let table = |x: i32, y: i32| matches!(at(x, y), 't' | 'C' | 'd');
+    for p in m.props.iter_mut().filter(|p| p.kind == "chair") {
+        p.var = if table(p.x + 1, p.y) { 1 } else if table(p.x - 1, p.y) { 2 } else if table(p.x, p.y + 1) { 0 } else if table(p.x, p.y - 1) { 3 } else { 0 };
+    }
+    if id == Inn {
+        for p in m.props.iter_mut() { if p.kind == "armchair" { p.var = if p.x < 16 { 1 } else { 2 } } if p.kind == "table" { p.var = (p.x == crate::life::CARDS.0 && p.y == crate::life::CARDS.1) as u32 } }
+        for (n, x, y) in crate::life::SEATS { m.spot(&format!("seat_{n}"), x, y) }
+        for (k, (x, y)) in crate::life::FLOOR.into_iter().enumerate() { m.spot(&format!("dance{k}"), x, y) }
+        // where the regulars sit by day
+        for (n, who) in [("table1", "toby"), ("table2", "maren"), ("table2b", "wren"), ("table3", "emeric"), ("table4", "juniper"), ("table5", "sable"), ("table6", "bram")] { let q = crate::life::SEATS.iter().find(|q| q.0 == who).unwrap(); m.spot(n, q.1, q.2) }
+    }
     m
 }
 
 fn farm() -> Map {
     let mut m = Map::blank(Farm, 80, 56, G::Grass);
-    m.blob(13, 43, 7, 5, G::Water);
-    m.blob(66, 45, 4, 3, G::Water);
+    // the ponds keep to the corners, so that the ground on both sides of the lane is one open field
+    m.blob(9, 47, 6, 5, G::Water);
+    m.blob(72, 49, 4, 3, G::Water);
     m.path(&[(40, 19), (40, 27), (79, 27)], 3, G::Dirt);
     m.path(&[(39, 27), (39, 55)], 3, G::Dirt);
     m.path(&[(40, 22), (13, 22)], 2, G::Dirt);
@@ -471,7 +508,7 @@ fn farm() -> Map {
     m.spot("shrine", 24, 15);
     m.spot("porch", 40, 20);
     m.spot("gate", 74, 27);
-    for s in &crate::works::FARM { let (x, y) = s.sign; m.spot(&format!("work_{}_a", s.id), x - 1, y + 1); m.spot(&format!("work_{}_b", s.id), x + 1, y + 1); }
+    for s in crate::works::FARM.iter().filter(|s| s.map == Farm) { let (x, y) = s.sign; m.spot(&format!("work_{}_a", s.id), x - 1, y + 1); m.spot(&format!("work_{}_b", s.id), x + 1, y + 1); }
     for (k, x, y, w) in [("woodpile", 46, 15, 2), ("barrels", 35, 17, 1), ("hydrangea", 34, 15, 1), ("birdbath", 49, 20, 1), ("hydrangea", 46, 16, 1), ("planter", 38, 20, 1), ("planter", 42, 20, 1)] { m.dress(k, x, y, w, 1, true); }
     m.landscape(451, 13, &[("wildflowers", 1, false, 12), ("tallgrass", 1, false, 10)]);
     m.mark_wild(3, 3, 74, 50);
@@ -552,6 +589,7 @@ fn town() -> Map {
     m.prop("lantern_tower", 104, 74, 5, 3, true);
     m.prop("fountain", 57, 49, 3, 2, true);
     m.prop("board", 65, 40, 2, 1, true);
+    m.prop("board", 85, 47, 2, 1, true);
     m.prop("board_chest", 68, 40, 1, 1, true);
     m.prop("memorial", 65, 26, 2, 1, true);
     for (x, y) in [(53, 47), (62, 47), (53, 54), (62, 54), (112, 80), (51, 26), (73, 56), (81, 56), (46, 47)] { m.prop("bench", x, y, 2, 1, false); }
@@ -799,10 +837,11 @@ fn mountain() -> Map {
     m.prop("telescope", 53, 14, 1, 1, true);
     m.prop("crates", 38, 11, 2, 1, true);
     m.prop("minecart", 28, 12, 2, 1, true);
+    m.prop("board", 24, 13, 2, 1, true);
     for (x, y) in [(36, 13), (29, 18), (34, 26), (34, 38), (24, 35)] {
         m.prop("lamppost", x, y, 1, 1, true);
     }
-    for (x, y) in [(22, 18), (12, 24), (4, 24), (40, 18), (46, 20), (58, 30), (56, 38), (38, 40), (12, 41), (20, 43), (6, 34), (24, 32), (60, 18), (26, 14)] {
+    for (x, y) in [(22, 18), (12, 24), (4, 24), (40, 18), (46, 20), (58, 30), (56, 38), (38, 40), (12, 41), (20, 43), (6, 34), (24, 32), (60, 18)] {
         m.prop("pinetree", x, y, 1, 1, true);
     }
     for (x, y) in [(40, 26), (50, 28), (48, 34), (36, 17), (56, 12)] {
@@ -824,8 +863,10 @@ fn mountain() -> Map {
 
 /// Position of a `map.spot` reference.
 pub fn resolve_spot(s: &str) -> Option<(MapId, i32, i32)> {
+    // "+1" is one step to the right of the spot, for whoever came along
+    let (s, k) = match s.split_once('+') { Some((s, k)) => (s, k.parse::<i32>().ok()?), None => (s, 0) };
     let (m, p) = s.split_once('.')?;
     let id = if p == "room_caspian" { InnUp } else { MapId::from_key(m)? };
     let (x, y) = *static_map(id).spots.get(p)?;
-    Some((id, x, y))
+    Some((id, x + k, y))
 }

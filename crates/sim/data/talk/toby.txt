@@ -1,0 +1,131 @@
+a: Hello! Sorry about the flour. I shook hands with the postman and now there's two of me.
+a: Bread rule one: be patient. Bread rule two: I'm not patient. There's no rule three.
+a: You've got a baker's elbows! That's a compliment. It's a really good compliment.
+a: What's your favourite cake? | Chocolate. > +5 > [happy]A classic! I respect it. I'll need a day, a bigger bowl, and nobody watching. | I don't eat cake. > +5 > [surprised]...I'm fine. It's fine! I'll just stand here until I understand.
+a: Pim's my little brother. If anything's missing, check Pim. If Pim's missing, check the pantry.
+a: I named the oven Gertrude. She runs hot on the left. We don't talk about it in front of her.
+a+morn: [happy]You're up too! There's a secret club for people who are up. This is it! It's us!
+a+eve: I should be in bed. The dough's in bed. The dough's more sensible than me.
+b: You said the rye was 'interesting'. I've been up two nights. Try this one! Be cruel!
+b: Dad tastes everything I make and says 'more pepper'. Even the custard. ESPECIALLY the custard.
+b: Can I tell you a secret? | Always. > +8 > I don't like raisins. I've been putting them in for years. For the PEOPLE, @. | Is it about raisins? > +8 > [surprised]How did you know? Is it my face? I pull a face, don't I?
+b: When I'm nervous I bake. We've got forty scones. I'm just mentioning it.
+b: Mum hums when the inn's full. She doesn't know she does it. I bake to it.
+b: I dropped a whole tray today and nobody laughed. Then Pim laughed. Then all of us did. It was sort of brilliant.
+b: You know when something smells right? I get that with people too. You smell of hay, mostly. Good hay!
+b+eve: I saved you the end piece. It's the best bit. I've never given anyone the end piece.
+b: I'd like to make something nobody's ever eaten before. On purpose, I mean. I've done it by accident loads.
+c: I do my best thinking when you're leaning on that counter. Please never fix your posture.
+c: I had a rotten morning and then I thought, 'I'll tell @.' And it was already half better!
+c: I'm not always cheerful, you know. I just think somebody ought to be. You're allowed to see the other bit.
+c: Close your eyes and open your mouth. | Trust him. > +10 > [love]Plum and honey! I made it up this morning. It's called an '@'. You can't sue me. | Is this a trick? > +10 > [happy]It's CAKE! It's always cake! What kind of life have you had?
+c: You came in out of the cold and I forgot the bread. I FORGOT the BREAD. Do you know what that means?
+c: Mum's set you a place on Sundays. She didn't ask me. She just started doing it.
+c+rain: You're soaked! Sit by Gertrude. She's moody but she's warm. We've got that in common.
+c+eve: I like the end of the day. You, me, one last bun. We could split it. You have it. No, split it!
+spring+a: Everything's got eggs in it this month. The hens are showing off.
+spring+b: I made you a birthday cake. I know it isn't your birthday. I got excited.
+spring+c: [happy]Come and smell this dough. It smells like the first day of the holidays!
+summer+a: Don't come in the kitchen. I've melted. This is just an apron talking.
+summer+b: I tried to make ice cream. I made cold soup. Gus sold it as cold soup. It sold out!
+summer+c: Let's take a picnic somewhere with a breeze. I'll carry everything. I've already packed. I packed on Monday.
+fall+a: Apples! Apples, apples, apples. I'm not all right about apples.
+fall+b: I made a pumpkin loaf with a face on it. Now nobody'll cut it. He lives on the shelf. He's called Neil.
+fall+c: It gets dark early, and then your boots go past the window, and it's not so dark.
+winter+a: Come in, come in, shut the door! You're letting the warm out!
+winter+b: I put a hot bun in each pocket before I go out. You should try it. Then you eat your pockets.
+winter+c: I left a loaf on your step at five this morning. You were asleep. I waved at the house. I felt daft. I'd do it again.
+inn: Try the pie! I didn't make it. Dad did. Have water ready.
+inn+b: [happy]This is my favourite bit! Everybody in one room, and all of them eating!
+inn+c: I keep looking up to see if you're still here. You are! Good. Carry on.
+party: [happy]FRIDAY! I've been up since four and I'm going to dance until I fall into the trifle!
+party+c: [love]Dance with me? I'll lead. I can't lead. We'll sort of roll.
+dark: Gran said folk used to come in for a midnight bun by lantern light. A midnight BUN, @. We had it all, and we lost it.
+lit: [happy]Midnight buns are BACK! People walk up to see the light, and then they're hungry! It's the perfect business!
+y2: The sailors ate everything. They ate Neil. I'm not ready to talk about Neil.
+y3: I baked for two days straight in the flood. My arms gave out, so Nell held me up and I kept going.
+y4: If the road comes, there'll be travellers. Hungry ones! And then I think about the orchard, and I put the rolling pin down.
+y5: I made a cake for each candidate. That's not bribery. It's three cakes.
+y6: A man cried into my rye today. He said it tasted of being nine. That's the best review I'll ever get.
+y7: No rain, no wheat. We're baking with acorn flour. It's not bad! It's not GOOD. It's very brave.
+y8: I made Hesper's cake. Ninety candles! We had to stand Gus next to it with a bucket.
+y9: Pim's taller than me. PIM is. I looked up at him and he patted me on the head, @.
+y10: Ten years of you eating things I shouldn't have served. You never once made the face. Thank you.
+a: If you hear a bang, that's the oven door. If you hear two, come and get me!
+a: You're new! I love new! Do you want a roll? It's free! Everything's free if I like you! That's why we've got no money!
+a: I burn myself about twice a day. It's fine! I know which bits are hot now. All of it!
+a+rain: Rain! Everybody wants soup and nobody wants cake. I'll be brave.
+b: I've got a new idea. It's a pie INSIDE a loaf. Emeric said 'Why?' That's what they'll say in the history books!
+b: Rowan carved me a rolling pin with a face. I talk to it. It's a very good listener.
+b: What did your mum cook when you were poorly? | Soup, mostly. > +8 > What sort? Thick or thin? I'm not being nosy. I'm going to make it. | She burned everything. > +8 > [happy]Then you'll feel at home here!
+b: The trick with pastry is cold hands. I've got hot hands. I hold a fish first. Don't tell the customers.
+b: Somebody left a flower on the counter and no note. I've been smiling at everyone just in case!
+b+noon: Lunch rush! Stand there! Look hungry! It helps the queue!
+c: I've started saying 'we' when I talk about things. 'We should get more plums.' I hope that's all right.
+c: You're the only person I don't try to be funny for. It just falls out.
+c: I had a wobble today. A sad one. I thought about you laughing at Neil and it went off again.
+c: Do you ever get so happy you have to go and stand in the pantry? I'm just back from the pantry.
+sun: Sunday rolls! They're the same as Monday rolls, but I'm wearing a clean shirt!
+sat: Market day! I sold out by ten, and then I missed the bread. I actually missed it.
+inn+a: You're here! Sit next to Bram, he looks scary but he shares his chips!
+party+a: Have you eaten? You haven't eaten! Here's a pie! Here's a different pie!
+winter: Snow's just flour that the sky dropped. I think about that every year. Every single year.
+b: Oswin's honey, Nell's flour, Hollis's butter, your eggs. I only stir it! It's not my cake at all! It's everybody's cake! I'm just the one with the bowl!
+b: Mister Quill's the mayor, and he still queues up like everybody else! He lets people go in front of him! It takes him about an HOUR to buy a loaf!
+b: Tamsin came in, and she looked at the cinnamon buns like they'd said her name. I put one in her pocket. I ran away!
+c: Emeric fixed my peel, and he wouldn't take any money. So I made him a bun shaped like an anvil. He's not eaten it. He's put it on a SHELF.
+fall+b: I make Mister Alder a loaf with no salt, 'cause he says that he's not used to it. I put a tiny bit in. A bit more every week. I'm bringing him home by the TONGUE.
+== Up Since Four :: Toby isn't sleeping, and it isn't because of the bread.
+- [happy]Morning! I'm great! I made nine kinds of roll! I couldn't sleep, so I just kept going!
+- That was a joke. Well. It was nine kinds of roll. I've not really slept since a letter came.
+? What sort of letter? > +25 > The sort with a gold edge. From a very big bakery, in a very big city. Shh. Oh no. I've said it out loud now.
+? Sit down for a minute. > +30 > * He sits on a flour sack and is quiet for a whole minute. // - Huh. I think I'm tired, @. I hadn't stopped long enough to find out.
+- Don't tell Mum. I'll tell her myself. When I'm forty.
+== The Gold Edge :: Toby has been offered a place at a grand bakery in the city.
+- 'Our Head Baker tasted your honey loaf on her travels.' She was only here for a lunch! She had seconds!
+- It's everything I ever wanted when I was twelve. So why do I feel like I've swallowed a brick?
+? Maybe you want something else now. > +30 > ...Nobody told me you could change what you want. I thought it was like your feet. You just get the ones you get.
+? You should tell your mum. > +25 +dot:10 > You're right. I will. I'll do it with cake. I'll do it with so much cake that she can't see me.
+? I'd go, if I were you. > +20 > Would you? [sad]Oh. No, that's fair! That's a fair answer. I did ask. ...I think I was hoping you'd say something else.
+== Gran's Card :: Toby found his gran's recipe, with a line missing.
+- I found Gran's recipe card. For her lantern loaf! She made it every winter. I thought it was lost.
+- But there's one line rubbed out. It says 'let it rise until' and then nothing. Until WHAT, Gran?
+? Try every hour there is. > +30 > [happy]That's twenty-four loaves! That's the best worst idea I've ever heard! Get your sleeves up!
+? Ask Hesper. She'd know. > +35 +hesper:20 > * Hesper closes her eyes for a while. 'Until the light comes round, dear.' // - [surprised]She timed it by the LANTERN. That's why nobody's been able to make it since!
+== The Lantern Loaf :: Toby finally baked his gran's loaf, and made up his mind.
+- Taste this. Don't say anything. Just taste it.
+* It tastes of honey and smoke, and faintly of somebody's kitchen a long time ago.
+- That's it. That's HER. I got it on the thirty-first go. And I was standing there at five in the morning, howling, and I thought, 'I can't do this in the city.'
+? So you're staying? > +35 > [happy]I'm staying! I wrote back. I put a slice in with the letter. I hope that it wasn't a long post.
+? She'd be proud. > +40 > [love]Don't! I've only just stopped! ...Yes. I think so too. Have another slice. Have the end piece.
+== The Rival :: The city baker came to see what Toby had chosen over her.
+- She came! The Head Baker! She walked in, in a HAT, and she ordered one of everything!
+- I dropped a tray on my foot. She ate it all. She never said a word. Then she asked for my gran's name, and wrote it in a little book.
+? What did she say? > +35 > 'I'd have made you famous.' And then, 'You'd have been miserable.' And she bought eleven loaves for the coach.
+? How's your foot? > +30 > [happy]It's purple! It was worth it! I'm never washing that plate!
+== Too Much :: Toby works too hard and finally asks for help.
+- I fell asleep in the dough. My whole face. Nell found me. There's a sort of cast of me now. It's quite good.
+- I can't say no to people, @. They ask for a cake and they look so happy. So I say yes, and then it's three in the morning.
+? Practise on me. Ask me something. > +35 > All right. Go on, ask ME for a cake. '...No.' [surprised]Oh, that was horrible! Again! 'No!' Ha! NO!
+? What if you made fewer things? > +35 > Fewer. Just the good ones. People would wait. They'd have to talk to each other. That's basically what an inn is!
+== The Competition :: Toby entered a grand baking contest and came fourth.
+- FOURTH! Out of sixty! There was a man who made a swan out of sugar and it MOVED!
+- I made rye bread. Just rye bread. I didn't have anything to prove, so I made the thing I'd want to eat.
+? Fourth is amazing. > +35 > [happy]I know! I got a ribbon! It's green! I've put it on Gertrude!
+? Were you disappointed? > +40 > For about a minute. Then one of the judges came back, with no hat on, and asked if there was any left. That's the prize, isn't it?
+== Dot's Chair :: Toby's mother is slowing down, and he's worried.
+- Mum sat down. In the middle of the lunch rush. In a CHAIR. I've never seen her use one.
+- She says it's only her knees. I've got the bakery and I'm forty steps away, and it feels like the city all over again.
+? She raised you to have your own door. > +40 +dot:20 > She said that. Those exact words! Have you two been talking? You've been talking.
+? Take one evening a week. > +35 +dot:30 > Tuesdays! I'll do Tuesdays. She'll sit there and tell me I'm doing it wrong. She'll love it.
+== The Little Baker :: A child in the village wants to learn from Toby.
+- There's a tiny person who comes in every day and stands there. She can't see over the counter. I can only see the bow.
+- Today I looked over, and she'd made a bun out of mud. It had really good SHAPE, @.
+? Get her a stool. > +40 > I've made her one! It's got three steps! She called my sourdough 'a bit proud'. She's six! She's RIGHT!
+? What did you say? > +40 > I ate it. I ate the mud bun. What else could I do? She was watching!
+== Until the Light Comes Round :: Ten years on, Toby wrote a new line on the recipe card.
+- I've been meaning to show you. Gran's card. I've filled in the line. I didn't rub anything out. I just wrote underneath.
+* In careful, floury handwriting it says: 'Let it rise until everyone's home.'
+? It's perfect. > +50 > [love]It's really bad instructions! It could be any time! But that's what it means. That's what she was waiting for.
+? Who's it for, next? > +50 > [happy]Whoever gets the apron! But they've got to burn at least forty loaves first. That's the tradition. I've just decided.
+- Same time tomorrow? I'll save you the end piece. I always do.

@@ -28,5 +28,8 @@ work_gablehouse|town|Gable House|Open up the shuttered house at the end of the n
 work_bakery|town|A Bakery of Their Own|Help raise the first new house in thirty years, on the plot north of the tea room.|work bakery|fruit_tart:3
 work_bandstand|town|The Bandstand|A roof for the music, on the green by the south street.|work bandstand|starlight_jelly:2
 work_roof|town|The Farmhouse Roof|Bring timber, stone and fiber to your own front wall and get the roof mended.|work roof|bread:3
+work_floor|town|The Rotten Floor|Timber and stone for the soft boards by your own front door.|work floor|bread:3
+work_windows|town|Boarded Windows|Glass and curtains, and there will be morning in the farmhouse.|work windows|fried_egg:2
+work_hearth|town|The Cold Hearth|Clear the farmhouse chimney and light the first fire in years.|work hearth|coal:20
 work_coop|town|The Old Coop|Mend Odile's coop, east of the farmhouse.|work coop|hay:20
 work_barn|town|The Old Barn|Mend the big barn at the east end of the farm.|work barn|hay:40

@@ -76,7 +76,7 @@ pub struct Quad {
     pub x: i16, pub y: i16, pub w: i16, pub h: i16,
     /// ARGB multiplier.
     pub tint: u32,
-    /// bit 0 page (0 atlas, 1 ground), bit 1 mirror, bits 2.. mode
+    /// bit 0 page (0 atlas, 1 ground), bit 1 mirror, bits 2..4 mode, bits 16.. how far the top edge leans to the right
     pub flags: u32,
 }
 #[repr(C)]
@@ -125,6 +125,9 @@ impl Quad {
     pub fn tint(mut self, c: u32) -> Quad { self.tint = c; self }
     pub fn flat(mut self, c: u32) -> Quad { self.tint = c; self.flags |= (FLAT as u32) << 2; self }
     pub fn size(mut self, w: i32, h: i32) -> Quad { self.w = w as i16; self.h = h as i16; self }
+    /// Push the top edge `k` pixels to the right and leave the bottom where it is.
+    pub fn lean(mut self, k: i32) -> Quad { self.flags = self.flags & 0xffff | (k as i16 as u16 as u32) << 16; self }
+    pub fn leaning(&self) -> i32 { (self.flags >> 16) as u16 as i16 as i32 }
     pub fn ground(mut self) -> Quad { self.flags |= 1; self }
 }
 
@@ -145,6 +148,7 @@ fn put(out: &mut Img, q: &Quad, pages: &[&Img; 2]) {
     for y in y0.max(0)..(y0 + h).min(out.h) {
         let sy = q.sy as i32 + (y - y0) * q.sh as i32 / h;
         if sy < 0 || sy >= src.h { continue }
+        let x0 = x0 + q.leaning() * (h - 1 - (y - y0)) / h;
         for x in x0.max(0)..(x0 + w).min(out.w) {
             let k = (x - x0) * q.sw as i32 / w;
             let sx = q.sx as i32 + if q.flags & 2 != 0 { q.sw as i32 - 1 - k } else { k };

@@ -136,6 +136,7 @@ pub fn ruined(kind: &str, var: u32, season: usize, lit: bool, empty: bool) -> Op
             for (x, y) in [(cx - rx + 1, cy - ry + 1), (cx + rx - 2, cy - ry + 1), (cx - rx + 3, cy + ry - 2), (cx + rx, cy + ry - 2)] { if roof.at(x, y) { im.set(x, y, rgb(0xe8dcb8)) } }
         }
         weeds(&mut im, 4, 40, h, season, sd);
+        if kind == "farmhouse" { for (a, b, y) in [(4, 52, wy), (w - 52, w - 3, wy), (dx - 24, dx - 1, h - 26), (dx + 17, dx + 40, h - 26)] { wither(&mut im, a, y, b, h) } }
     }
     Some(im)
 }
@@ -239,4 +240,81 @@ pub fn notice() -> Img {
     // a little house, sketched
     im.line(7, 12, 10, 9, rgb(0x6a5a50)); im.line(10, 9, 13, 12, rgb(0x6a5a50)); im.rect(8, 12, 5, 1, rgb(0x6a5a50)); im.rect(8, 12, 1, 4, rgb(0x6a5a50)); im.rect(12, 12, 1, 4, rgb(0x6a5a50)); im.rect(8, 16, 5, 1, rgb(0x6a5a50));
     im.outline(); im
+}
+
+// ---------------------------------------------------------------- the farmhouse, indoors
+/// Two tiles by two of floor that nobody should trust: 0 broken, 1 with new joists in and half the boards down.
+pub fn floor_hole(stage: u8) -> Img {
+    let mut im = Img::new(34, 34);
+    let (dark, deep) = (rgb(0x1e1618), rgb(0x2e2224));
+    for y in 0..34 { for x in 0..34 {
+        // boards run across and break off at different lengths
+        let row = y / 6; let (l, rr) = (3 + (hash(row, 1, 5) % 8) as i32, 31 - (hash(row, 2, 5) % 9) as i32);
+        if y < 3 || y > 31 || x < l || x > rr { continue }
+        let edge = x < l + 2 || x > rr - 2; let joist = x % 14 < 3;
+        im.set(x, y, if y % 6 == 0 && edge { rgb(0xc49468) } else if edge { rgb(0x5a4030) } else if joist { rgb(if stage == 1 { [0xd8b078, 0xc49a64, 0x8a6844][(x % 14) as usize] } else { [0x5e4636, 0x4e382c, 0x3a2a24][(x % 14) as usize] }) } else if (x + y) % 9 == 0 { deep } else { dark });
+    } }
+    if stage == 1 {
+        for (y, n) in [(4, 26), (10, 22), (16, 27)] { let r = ramp(NEW); im.rect(4, y, n, 5, r[2]); im.rect(4, y, n, 1, r[3]); im.rect(4, y + 5, n, 1, r[0]); im.set(6, y + 2, rgb(0x5a4a40)); im.set(n + 1, y + 2, rgb(0x5a4a40)) }
+        im.rect(24, 24, 9, 2, rgb(0xa8703c)); im.rect(30, 22, 3, 6, rgb(0x8a94a0));
+    } else {
+        // a board gone in at one end, splinters, and something green coming up
+        let r = ramp(0xa87c54); for d in 0..4 { im.line(5, 8 + d, 25, 17 + d, r[[3, 2, 2, 0][d as usize]]) }
+        for (x, y) in [(9, 24), (22, 27), (27, 9), (13, 4)] { im.line(x, y, x + 3, y - 2, rgb(0xd0a878)) }
+        let g = ramp(0x6a9a50); for (x, h) in [(14, 7), (16, 10), (18, 6), (20, 8)] { for j in 0..h { im.set(x + j / 5 * if x > 16 { 1 } else { -1 }, 31 - j, g[if j > h - 3 { 3 } else { 1 + (j % 2) as usize }]) } }
+        im.set(16, 20, rgb(0xf4ecd8)); im.set(17, 21, rgb(0xf4ecd8)); im.set(16, 21, rgb(0xe8c050));
+    }
+    im
+}
+/// A window with boards where the glass was; or the new frame, waiting for its curtains.
+pub fn boarded(stage: u8, seed: u32) -> Img {
+    let mut im = Img::new(16, 26);
+    im.rect(1, 3, 14, 17, rgb(0x6e5a48)); im.rect(1, 3, 14, 1, rgb(0x9a8268)); im.rect(1, 19, 14, 1, rgb(0x4a3a30));
+    if stage == 1 {
+        im.rect(1, 3, 14, 17, rgb(NEW)); im.rect(1, 3, 14, 1, rgb(0xf0d0a0)); im.rect(3, 5, 10, 13, rgb(0xc8e4ec)); for k in 0..5 { im.set(5 + k, 14 - k, rgb(0xf4fcff)); im.set(5 + k, 15 - k, rgb(0xf4fcff)) } im.rect(7, 5, 2, 13, rgb(NEW)); im.rect(3, 11, 10, 1, rgb(NEW));
+        return im;
+    }
+    im.rect(3, 5, 10, 13, rgb(0x241e24));
+    // daylight at the edges
+    for (x, y, h) in [(3, 5, 3), (12, 9, 4), (4, 16, 2)] { im.rect(x, y, 1, h, rgb(0xd8ecf0)) }
+    let t = seed as i32 % 2 * 2 - 1;
+    board(&mut im, 0, 6 + t, 15, 6 - t, PLANK[0]); board(&mut im, 0, 11 - t, 15, 11 + t, PLANK[1]); board(&mut im, 0, 15, 15, 15 + t, PLANK[2]);
+    im
+}
+/// The fireplace with half its chimney in it, or swept out and half rebuilt.
+pub fn cold_hearth(stage: u8) -> Img { crate::room::hearth("cottage", stage, 0) }
+/// A corner nobody has dusted.
+pub fn cobweb(left: bool) -> Img {
+    let mut im = Img::new(15, 15); let c = 0x90e8e4dc;
+    for (x, y) in [(14, 0), (12, 6), (6, 12), (0, 14)] { im.line(0, 0, x, y, c) }
+    for k in [5, 9, 13] { im.line(k, 0, k * 9 / 10, k * 4 / 10, c); im.line(k * 9 / 10, k * 4 / 10, k * 4 / 10, k * 9 / 10, c); im.line(k * 4 / 10, k * 9 / 10, 0, k, c) }
+    if left { im } else { im.flip() }
+}
+/// The bucket under the worst of the roof.
+pub fn bucket() -> Img {
+    let mut im = Img::new(14, 14); let r = ramp(0x8a949a);
+    im.poly(&[(1.0, 4.0), (13.0, 4.0), (11.0, 13.0), (3.0, 13.0)], r[2]); im.rect(3, 5, 1, 7, r[3]); im.rect(10, 5, 1, 7, r[1]); im.ell(7.0, 4.0, 6.0, 2.2, r[3]); im.ell(7.0, 4.0, 5.0, 1.5, rgb(0x6a9ab0)); im.rect(4, 9, 6, 1, r[1]);
+    im
+}
+/// Flowers nobody has watered: greens to straw, petals to brown, and some of them gone altogether.
+pub fn wither(im: &mut Img, x0: i32, y0: i32, x1: i32, y1: i32) {
+    for y in y0..y1 { for x in x0..x1 {
+        if !im.on(x, y) { continue }
+        let c = im.get(x, y); let (r, g, b) = ((c & 255) as i32, (c >> 8 & 255) as i32, (c >> 16 & 255) as i32);
+        let (r, g, b) = if rgb(0xff0000) & 255 == 255 { (r, g, b) } else { (b, g, r) };
+        let leaf = g > r + 2 && g > b + 12;
+        let petal = r >= g && b > g - 8 && r.max(b) - g > 34 || r > 215 && g > 165 && b < 150 || b > r && b > g && b - g > 40;
+        if !leaf && !petal { continue }
+        let v = (r * 3 + g * 5 + b) as f32 / 9.0 / 255.0;
+        im.set(x, y, mix(rgb(if leaf { 0x5e4c30 } else { 0x4e3a2c }), rgb(if leaf { 0xbca468 } else { 0xa07c54 }), v));
+    } }
+}
+/// A bed, a pot or a bush as the first morning finds it.
+pub fn withered(kind: &str, var: u32, season: usize) -> Img {
+    let mut im = crate::props::prop(kind, var, season, 0, false, "");
+    let (w, h) = (im.w, im.h);
+    wither(&mut im, 0, 0, w, h);
+    // white petals don't last either, and heads droop
+    for y in 0..h { for x in 0..w { let c = im.get(x, y); if im.on(x, y) && y < h - 9 && c == rgb(0xffffff) { im.set(x, y, rgb(0xa89878)) } } }
+    im
 }

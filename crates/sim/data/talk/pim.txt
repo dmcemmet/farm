@@ -1,0 +1,134 @@
+a: Is that mud? Is it farm mud? Can I have some?
+a: I'm nine. Well, I'm eight. But I'm nearly nine, and I round up. Mister Thorne taught us rounding.
+a: What's the biggest thing you've ever hit with a sword?
+a: I can hold my breath until I go purple. Do you want to see? | Go on, then. > +5 > * He goes pink, then red, then a sort of plum. // - [happy]HAH! That was a RECORD! | Please don't. > +5 > That's what Mum says. That's what EVERYBODY says. Nobody loves science.
+a: I'm not allowed in the mine. I'm allowed NEAR the mine. I've measured. It's this near.
+a: If you find a skull, can I have it? You can keep the rest.
+a+morn: I ran all the way here! There's no reason! I just had legs!
+a+noon: I swapped my lunch for a beetle. The beetle got away. So now I've got no lunch, and I've got no beetle.
+a+eve: It's nearly bedtime. If you see my mum, you haven't seen me.
+a+rain: PUDDLES! That one's deep! That one's REALLY deep! ...My boot's gone.
+b: I told everybody that you're my friend. You don't have to do anything. It's just so they know.
+b: I named a slime after you. It's the best one. It ate a spoon.
+b: What are you scared of? | The dark, a bit. > +8 > [surprised]ME TOO! I thought that grown-ups got it taken out! Like tonsils! | Nothing. > +8 > Nothing? Not even geese? You should be scared of geese. I'm telling you as a friend.
+b: Toby said that I can lick the bowl if I wash it after. I lick it so good that you can't even tell the difference.
+b: I'm digging a hole. I don't know what it's for yet. You've got to dig it first. THEN you find out.
+b: Finn says he's a gull. I said I'm a dragon. Poppy said that we're both 'suspects'.
+b: I fell off the roof! Only the low one! I did a roll! Doctor Frost said that it was a 'very good roll', and then she shouted at me.
+b: Do you ever wake up and you feel like you're going to burst, and nothing's even happened yet? That's me. That's every day.
+b: Dad's songs have got rude words in. He says they haven't. But he goes red.
+b: Bram's got a finger that doesn't bend. He told me that a shark did it. He told Finn that it was a door.
+c: I drew us. That's you. That's me. That's the slime. That's the sun, he's got sunglasses. You can put it on your wall.
+c: If I had a secret base, you'd be allowed in. I do have a secret base. It's behind the barrels. Don't step on the biscuits.
+c: You're my best grown-up. I made a list, and you're the top. Mum's not on it, 'cause she's Mum. That's a different list.
+c: Do you want to know what I'm going to be? | Tell me. > +10 > An explorer! Or a cook! Or a bard! Or a dragon! I'm going to do one each on different days! | A dragon? > +10 > [happy]YES! You GET it! Nobody else GETS it!
+c: When I can't sleep, I pretend that I'm at your farm. I count the chickens. One of them's always being silly.
+c: I'm going to tell you a real secret, and you can't laugh. I still sleep with my blanket. His name's Gordon.
+c: You always listen right to the end. Even when I forget what the end was.
+spring: The frogs are back! I missed them so much! I hugged one!
+spring+b: I planted a biscuit. I'm going to have a biscuit tree. Don't tell Toby, he'll want half.
+summer: No school! NO SCHOOL! I've been awake since it was dark! I've been swimming TWICE!
+summer+b: I caught a crab! He's called Mister Pinch! He's got my finger! This is him now! OW!
+fall: There's a pile of leaves, and I'm going to jump in it. I did it already. I'm going to do it AGAIN.
+fall+b: On Hollow Night I'm going to be a ghost. A ghost with a sword. Because what's the first ghost going to do?
+winter: SNOWBALL! ...Oh, no. That was the Mayor.
+winter+b: I licked the pump. It's all right. I'm all right. My tongue's a bit shorter.
+sun: Mum makes me have a bath on Sundays. I'm the cleanest I'll ever be. Look. LOOK. It's horrible.
+sat: That cart lady gave me a marble with a storm in it! If you hold it up to your ear, it's really far away!
+inn: I'm helping! I'm carrying the bread! I've only eaten some of it!
+inn+b: I'm allowed to stay up until eight! That's basically midnight!
+party: [happy]I'm going to dance until I'm SICK! I did it last week! It was BRILLIANT!
+party+b: Come on! Do the one where you spin! No, FASTER! You've got to spin until the room does it for you!
+dark: I'm not scared of the dark. I just like to know what's in it. What's in it?
+lit: I can see my hand at NIGHT! I can see EVERYTHING! I stayed up and I read a whole book, and I hate books!
+lit+b: That lady, Isolde, held a door shut for THIRTY YEARS. I tried to do it. I did it for four minutes. My arms fell off.
+y2: A sailor taught me a knot, and then he taught me how to get out of it. I tied up Finn. We only know the first half.
+y3: I was in the FLOOD! I was in a BATHTUB! I was the captain! We rescued two chickens and a grandma!
+y4: If they build a road, then there'll be coaches, and robbers! I asked if there'd definitely be robbers. They said 'probably not'. So I don't know which side I'm on.
+y5: I'm twelve now. I'm basically a man. Mum says that basically men still have to do the potatoes.
+y5+b: I went down the mine. Just to floor one. With you. It was dark, and it dripped, and I loved it, and I'd like to never do it again until I'm fifteen.
+y6: My voice is doing a thing. It goes up. Don't make me laugh, I'll sound like a gate.
+y6+b: I've been helping Dad in the kitchen. He yells all the time. But it's happy yelling. I think I've got it, too.
+y7: I carried water for the whole street. Fifty buckets. My arms are like rope. Feel that. Go on. That's bucket.
+y7+c: I used to think that being brave was jumping off things. I think it might be getting up at five.
+y8: I played for Hesper's birthday. In front of everybody. My hands shook so hard that it sounded like I meant it.
+y8+b: Mum's started asking me what I'm 'going to do'. I said, 'The washing-up.' She laughed, but it was a funny sort of laugh.
+y9: I'm seventeen, and I've got a bag packed. I keep unpacking it to check what's in it. It's mostly pie.
+y9+c: What if I go and I hate it? What if I go and I love it? Did you feel like this, before you came here?
+y10: I'm back! I saw eleven ports! I've got a beard! It's THERE! Look, there's one! And there's another one, over there!
+y10+c: You know what nobody tells you about leaving? The whole way out, you're thinking about who you'll tell.
+a: I've got a scab that looks like a horse. No, turn your head. There. That's the tail.
+a: What do you call a cow with no legs? Ground beef! Dad told me that one. Hollis cried.
+b: I wrote a story at school. Everybody died in it. Mister Thorne said it had 'a strong ending'.
+b: Poppy knows forty-one ways to tell if somebody's lying. I just look at their ears.
+b: I can whistle now! It's only one note! I'm going to do it ALL DAY!
+b: Rowan made me a sword. It's wood. He said, 'It's a stick.' But he made it pointy, so I know what he meant.
+c: You didn't laugh when I fell off the bandstand. You waited until I laughed. That's how I know.
+c: I saved you half my toffee. I only licked it on one side. That's the side I'm keeping.
+fri: It's FRIDAY! That's the best one! They should make them all Friday!
+a: Have you ever eaten a worm? It's all right. You can tell me.
+b: I timed it. I can get from the inn to your gate in four minutes. If there's a cow in the way, it's six.
+y5+c: I'm too big for the bathtub now. I sat in it anyway. I just wanted to see.
+y6+c: I found my old sword. It's so SMALL. I've put it over my door. I might need it.
+y10+b: I learned to cook on a ship. In a storm. Upside down, sometimes. Dad cried when I made the stew. He said, 'More pepper,' and then he cried some more.
+b: The Mayor came to play marbles with us! He's got his OWN marbles! He let me win. He said he didn't, but he did!
+b: Emeric lets me do the bellows! I'm the lungs! He says that I'm the best lungs he's ever had!
+b: I told Mister Percival that I'd got a stomach ache. He said, 'Is it the test?' He KNEW. He gave me a biscuit, and he made me do the test.
+b: Greta showed me how to spit. You've got to do it from the back. She can hit a bucket from the DOOR.
+c: Miss Linnea's got a skeleton! He's called Henry! She lets me shake his hand if I've washed mine!
+c: I took Alder some of Dad's stew, and he told me about the mine. The real bit. He held on to my sleeve. I didn't tell anybody. You're the first one.
+winter+b: Mister Ambrose is building me a clock that goes backwards. He says that by the time I'm ninety, I'll be nine. I can't WAIT.
+y4+b: Nell let me turn the big stone. I got it round ONCE. I had to lie down. She said, 'That's a loaf, that is.' I made a LOAF. With my BACK.
+== The Slime :: Pim is hiding a slime under his bed.
+- You've got to swear. You've got to spit and swear. ...All right, you don't have to spit. But LOOK.
+* In a jam jar there is a very small slime. It wobbles at you.
+- He's called Derek. He came up in the drain. Everybody says that they're bad. But he's just little, and he's wet, and nobody asked him.
+? He needs air holes. > +25 > I DID air holes! I'm not a MONSTER! ...I'll do more air holes.
+? What does he eat? > +25 > Socks! It's the best pet in the WORLD!
+? He might get big, Pim. > +25 > I know. I've thought about that. When he's as big as me, I'll take him back to the mine, and I'll tell him to be nice to people. So then you'll know which one he is.
+== The Dark :: Pim can't sleep because of something he saw.
+- Can I ask you a thing? It's not for me. It's for a friend. My friend's scared of the dark.
+- He says that it's not the dark that he minds. It's when the dark's looking at him.
+? Tell your friend that I'm scared too. > +30 > Yeah? And you go down there ANYWAY? ...I'll tell him. He'll feel loads better. He was going to ask to sleep in Toby's room.
+? A big moth with a light watches over us. > +35 > I KNEW it! I SAW her! She's real! Then she can look at the dark, and the dark can look at HER, and I can go to SLEEP!
+== Gordon :: Pim gave his blanket to somebody who needed it more.
+- I haven't got Gordon any more. I'm not crying. It's just windy.
+- There was a new boy, off the boat. He hadn't got anything. He was shaking. So I gave him Gordon. And now it's bedtime, and I keep thinking that I left the door open.
+? That was the bravest thing you've ever done. > +40 > Braver than the roof? ...Braver than the ROOF. Huh. It doesn't feel like it. The roof felt loads better.
+? Do you want to borrow something of mine? > +40 > * You give him your old scarf. He sniffs it. // - It smells of cow. ...It's good. It's a good smell. I'm going to call him Gordon Two.
+== What Mum Doesn't Say :: Pim has noticed that his parents worry about money.
+- I heard Mum and Dad doing the counting. They do it when they think that I'm asleep. They do it in whispers. They never whisper.
+- I've got nine coins. And the marble. I put them in the till, but I didn't say.
+? They'll be all right, Pim. > +40 +dot:10 > Do you promise? You can't promise. Mister Thorne says you can't promise the future. ...But you came, and you eat loads of pie. So that's helping.
+? You're a good son. > +40 +dot:10 > Mum found the marble. She came and she sat on my bed. She didn't say anything. She just put it back in my hand, and shut my fingers up.
+== The Song in the Pantry :: Pim has been writing music in secret.
+- Don't tell anybody. I made up a song. It hasn't got any bottoms in it. It's a proper one.
+- I play it in the pantry, with the door shut. The onions have heard it. I think that it might be all right.
+? Play it for me. > +40 > * It's short, and a bit wobbly, and it's about waiting for somebody to come home. It isn't like him at all. Or perhaps it is. // - You've gone quiet. Is it rubbish? ...Oh. OH. It's the OTHER kind of quiet.
+? Play it to Caspian. > +40 +caspian:20 > I did. He went and he looked out of the window for ages. Then he said, 'That's not fair.' And then he taught me the proper chords.
+== Derek :: Something in the mine remembered Pim.
+- You won't believe it. I went down with you to floor one, right? And I saw a big one. A big slime. As big as a DOOR.
+- And it had a SOCK in it, @. A stripy sock. It was my sock.
+? What did you do? > +40 > I said, 'Derek?' And it wobbled. And then it just sort of moved over, so that we could go past. He was NICE. I told him to be nice, and he was NICE!
+? You raised him well. > +40 > I had him for three weeks, when I was eight. I didn't think that three weeks was very long. I suppose it depends what you do with it.
+== The Kitchen or the Road :: Pim is torn between two lives. :: 6
+- Dad wants me in the kitchen. He'd never say it. He just keeps leaving knives where I can find them.
+- And I like it. I'm good at it. But I look at the ships, and it's like when I was little. It's like I'm going to burst. How do you know which bit of you is right?
+? Both of them are. > +45 > ...You're no help at all. That's so annoying. That's probably true.
+? Which one would you regret? > +45 > If I don't go, I'll always wonder. If I do go, the kitchen'll still be there, being shouted at. ...Oh. That's the answer, isn't it? I said it out loud. I hate it when that works.
+== The Dark, Again :: Pim helped a frightened child. :: 8
+- There was a little kid at the inn. She wouldn't go up the stairs. She said that the dark was looking at her.
+- And I opened my mouth to say, 'Don't be daft.' And then I remembered being eight.
+? What did you tell her? > +50 > I told her that I was scared of it too. And she said, 'And you go up there ANYWAY?' And I nearly laughed, @. Because that's what I said to you.
+? What did you do? > +50 > I sat on the stairs with her. I told her about the moth. I lent her Gordon Two. I'm nearly six foot tall, and I'd still got him. Don't tell the ships.
+== The Bag by the Door :: Pim is leaving, and he came to say goodbye. :: 9
+- So. It's tomorrow. The Second Thoughts, up the coast, and then on. A year. I'm going as the cook's boy.
+- I've said goodbye to everybody. I left you until last. I thought that I'd have worked out what to say.
+? You don't have to say it. > +50 > You always listened right to the end. Even when I forgot what the end was. ...I've forgotten what the end was.
+? Write to us. > +50 > Every port. I'll draw it, if I can't spell it. And I'll come back, @. I'm not doing a Caspian. I'm doing a whale. They go round, and they come home.
+* He hugs you hard enough to hurt. He's taller than you are. You hadn't noticed when that happened.
+== Eleven Ports :: Ten years on, Pim came home.
+- Eleven ports. I had soup in all of them. I kept a list. D'you want to hear it?
+? Every one. > +50 > Fish. Fish. Beetroot. Something with eyes in it. Fish... And I'd be sitting there, and it'd be good, and I'd think, 'It wants shouting at.' I got to the eleventh, and I put down the spoon, and I asked when the next boat was.
+? You're home. > +50 > I looked at the coast, coming in. It was dark. And then there was the light. And I heard Dad. From the HARBOUR, @. I could hear him yelling at a pan. I've never run so fast in my life. And I used to run EVERYWHERE.
+- There's an apron on the hook in the hall. My great-gran's. Mum's never said a word about it. She thinks I haven't seen it. I'm going to put it on tomorrow, and I'm just going to walk in.

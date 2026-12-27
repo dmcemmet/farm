@@ -54,9 +54,15 @@ pub const SITES: [Site; 10] = [
         plea: "Not because anything's broken. Because there are enough of us now to need one.", news: "The bandstand is up on the green. Caspian has already scratched his name on it." },
 ];
 /// What the storms left of the farm. These are the player's own: open from the first day, in any order.
-pub const FARM: [Site; 3] = [
+pub const FARM: [Site; 6] = [
     Site { id: "roof", map: MapId::Farm, prop: "farmhouse", title: "The Farmhouse Roof", sign: (44, 19), shut: None, fresh: false, needs: &[("wood", 50), ("stone", 20), ("fiber", 15)], gold: 0, days: 1, rank: 1, renown: 10, folk: &[],
         plea: "Odile put a tarpaulin over the worst of it and called it ventilation. You'd sleep better under slates.", news: "The farmhouse roof is mended. You slept properly for once: maximum stamina +10." },
+    Site { id: "floor", map: MapId::FarmHouse, prop: "floor", title: "The Rotten Floor", sign: (9, 6), shut: None, fresh: false, needs: &[("wood", 80), ("stone", 15)], gold: 0, days: 1, rank: 1, renown: 10, folk: &[],
+        plea: "The boards by the door went soft years ago. Odile knew where to step. You found out where not to.", news: "The farmhouse floor is sound. You got to bed without falling through anything: maximum health +10." },
+    Site { id: "windows", map: MapId::FarmHouse, prop: "window", title: "Boarded Windows", sign: (9, 1), shut: None, fresh: false, needs: &[("wood", 40), ("quartz", 3), ("cloth", 1)], gold: 1000, days: 1, rank: 1, renown: 15, folk: &[],
+        plea: "A storm had the glass, and Odile had the boards. New panes and a bit of curtain, and there'd be morning in here again.", news: "There's glass in the farmhouse windows, and morning coming through it: maximum stamina +10." },
+    Site { id: "hearth", map: MapId::FarmHouse, prop: "hearth", title: "The Cold Hearth", sign: (5, 1), shut: None, fresh: false, needs: &[("stone", 120), ("clay", 10), ("iron_bar", 3)], gold: 2500, days: 2, rank: 1, renown: 20, folk: &[],
+        plea: "Half the chimney is in the fireplace. The jackdaws were very comfortable. Sweep it, line it, and the house would have a heart again.", news: "The farmhouse hearth is lit. The whole house smells of woodsmoke and toast: maximum health and stamina +10." },
     Site { id: "coop", map: MapId::Farm, prop: "coop", title: "The Old Coop", sign: (57, 17), shut: None, fresh: false, needs: &[("wood", 200), ("stone", 60)], gold: 3000, days: 2, rank: 1, renown: 15, folk: &[],
         plea: "Odile's hens lived better than she did, once. The floor's sound. The rest is mostly nettles.", news: "The coop is standing again, with room for chickens, ducks and rabbits." },
     Site { id: "barn", map: MapId::Farm, prop: "barn", title: "The Old Barn", sign: (66, 17), shut: None, fresh: false, needs: &[("wood", 250), ("stone", 100), ("copper_bar", 5)], gold: 5000, days: 3, rank: 1, renown: 20, folk: &[],
@@ -90,7 +96,7 @@ impl Site {
     /// The tiles it stands on.
     fn covers(&self, x: i32, y: i32) -> bool {
         let on = |a: (i32, i32, i32, i32)| x >= a.0 && x < a.0 + a.2 && y >= a.1 && y < a.1 + a.3;
-        match self.id { "coop" => on(crate::player::COOP_PLOT), "barn" => on(crate::player::BARN_PLOT), _ => static_map(self.map).props.iter().any(|p| p.kind == self.prop && on((p.x, p.y, p.w, p.h))) }
+        match self.id { "floor" => on((9, 5, 2, 2)), "coop" => on(crate::player::COOP_PLOT), "barn" => on(crate::player::BARN_PLOT), _ => static_map(self.map).props.iter().any(|p| p.kind == self.prop && on((p.x, p.y, p.w, p.h))) }
     }
 }
 
@@ -123,10 +129,10 @@ impl World {
     }
     /// The job whose notice, boarded door or broken thing is at this tile.
     pub fn work_at(&self, m: MapId, x: i32, y: i32) -> Option<&'static Site> {
-        if !matches!(m, MapId::Town | MapId::Farm) { return None }
+        if !matches!(m, MapId::Town | MapId::Farm | MapId::FarmHouse) { return None }
         all().filter(|s| s.map == m && self.stage(s.id) != Stage::Done).find(|s| {
             m == MapId::Town && self.works.contains_key(s.id) && s.sign == (x, y)
-                || (m == MapId::Farm || s.shut.is_some() || matches!(s.id, "fountain" | "bandstand")) && s.covers(x, y)
+                || (m != MapId::Town || s.shut.is_some() || matches!(s.id, "fountain" | "bandstand")) && s.covers(x, y)
         })
     }
     pub fn work_sign(&self, m: MapId, x: i32, y: i32) -> bool {
@@ -134,7 +140,7 @@ impl World {
     }
     /// Look over a site: the notice if there is one, otherwise what can be seen from outside.
     pub fn look_at_work(&mut self, s: &'static Site) {
-        if s.map == MapId::Farm {
+        if s.map != MapId::Town {
             if self.build_queue.as_ref().is_some_and(|q| q.0 == s.prop) { return self.toast("Bram's people are hard at it.") }
             if !self.works.contains_key(s.id) { self.offer_work(s) }
         }
@@ -205,7 +211,8 @@ impl World {
         for s in &FARM {
             if self.stage(s.id) != Stage::Raising || self.works[s.id].ready.is_none_or(|d| self.day < d) { continue }
             self.finish_work(s.id);
-            if s.id == "roof" { self.p.max_stamina += 10.0; self.p.stamina += 10.0 }
+            if matches!(s.id, "roof" | "windows" | "hearth") { self.p.max_stamina += 10.0; self.p.stamina += 10.0 }
+            if matches!(s.id, "floor" | "hearth") { self.p.max_health += 10.0; self.p.health += 10.0 }
             self.add_renown(s.renown);
             self.last_summary.notes.push(s.news.into());
         }
@@ -235,16 +242,19 @@ impl World {
         match id { "coop" => self.coop = self.coop.max(1), "barn" => self.barn = self.barn.max(1), _ => {} }
         self.flags.insert(format!("built_{id}"));
     }
-    /// Everything in the village standing, everybody moved in and the farmhouse dry, for old saves, pictures and tests.
+    /// Everything in the village standing, everybody moved in and the farmhouse snug, for old saves, pictures and tests.
     pub fn finish_works(&mut self, but: &[&str]) {
         self.flags.insert("works_begun".into());
         self.seen_events.insert("works_begin".into());
-        for s in SITES.iter().chain(&FARM[..1]).filter(|s| !but.contains(&s.id)) {
+        for s in SITES.iter().chain(&FARM[..4]).filter(|s| !but.contains(&s.id)) {
             self.finish_work(s.id);
             self.seen_events.insert(format!("built_{}", s.id));
             self.quests.retain(|q| *q != format!("work_{}", s.id));
             self.quests_done.insert(format!("work_{}", s.id));
         }
+    }
+    pub(crate) fn finish_home(&mut self) {
+        for id in ["floor", "windows", "hearth"] { self.finish_work(id); self.quests_done.insert(format!("work_{id}")); }
     }
     /// (handed over, needed), counting the finished job as the last step.
     pub(crate) fn work_progress(&self, id: &str) -> (u32, u32) {

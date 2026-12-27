@@ -1,0 +1,132 @@
+a: Hello again! Are you settling in? If anything leaks, come and get me. I've got a bucket and a ladder.
+a: I say a few words at the festivals. Juniper times me. My best is forty seconds.
+a: The office door is always open. The handle's broken. Bram's been told.
+a: If something's broken, tell me. If I can't mend it, I'll know who can. That's most of the job.
+a: People expect a mayor to have a gold chain. There was one. We sold it to pay for the school stove.
+a: How do you find our village? | It's lovely. > +5 > [happy]Isn't it? Oh, I am glad. I walk round it every morning and I never get tired of it. | It's a bit run-down. > +5 > Ah. Yes. I do walk past those roofs rather quickly. ...Thank you for not walking past.
+a+morn: Good morning! I've already lost my spectacles, my pen, and the agenda. So we're off to a normal start.
+a+eve: The lamps are being lit. I always stop to watch. Even just the two or three.
+a+noon: I've got a cheese sandwich, and a wall to sit on. That's lunch sorted.
+a+rain: I'd planned to inspect the drains today. I believe the drains are now inspecting me.
+b: If I've got to stand up and say something, I try it out on the ducks first. I get so nervous. The ducks have been very patient.
+b: My daughter cleverly explained to me that a 'committee' is a way of being late together.
+b: I do worry, you know. People hear 'mayor', and they suppose that I've got a plan.
+b: May I ask your honest opinion of my speeches? | They're heartfelt. > +8 > You're very kind. That's what one says of a bad singer. But you're kind. | They're quite long. > +8 > [happy]Ha! Mina said the very same, and she charged me for the time!
+b: I found my first letter of office today. I'd promised 'a new roof on every house within the year'. That was thirty-one years ago.
+b: Mother still straightens my collar before meetings. I'm fifty-eight. I hope that she never stops.
+b: Bram and I haven't agreed on one thing since we were boys. I'd trust him with my life. Not with my drains.
+b: One learns to smile in this job. One has to be careful not to forget how to do the other things.
+b: When I was a boy I wanted to be a pirate. Captain Crabbe says I'd have been a dreadful one. I'd have apologised to the ships.
+b+eve: I walk round the square before bed. I count the lit windows. There's one more, these days.
+b: The accounts are balanced! Mina balanced them. I held the lamp.
+c: I look forward to our chats. You never ask for a new gutter first.
+c: I've been in office half my life. I think that you may be the first friend I've made in it.
+c: I'm told I'm easier to talk to lately. I've stopped holding the door shut from the inside. It's a great deal less tiring.
+c: May I tell you something that isn't for the minutes? | Of course. > +10 > I was never sure that I was any good at this. And then you came, and people started mending things. I'd forgotten that it only takes one person to start. | You can always tell me. > +10 > [happy]I know. It's a remarkable thing to know. I sleep better than I have in years.
+c: Juniper laughed at breakfast. At something I'd said! On purpose! I've written it down so I can say it again.
+c: You've mud on your boots, you're late, and you've brought a chicken. I can't tell you how it cheers me up.
+c: I had such a clear, light sort of feeling today. I looked for the word. I believe it's 'forgiven'. One doesn't get much practice with it.
+c+eve: Come in and sit by the fire. I shan't make a speech. I might make cocoa.
+spring+a: The daffodils are out along the wall! I put the bulbs in last autumn. I'd forgotten where. It's been a lovely surprise.
+spring+b: I plant a row of beans every spring. They never come up. I believe the ducks have an arrangement.
+spring+c: A new year on the farm, and a new leaf in my notebook. I've written 'Be braver' at the top. I've underlined it.
+summer+a: Do drink something. I fainted at the Feast one year. I'd been carrying tables since six. I woke up under one.
+summer+b: I helped Hollis with the hay today. I fell asleep in it. He covered me with a sheep blanket and went home.
+summer+c: Mother and I sat out until ten last night. She told me what I was like as a baby. 'Loud, and very sorry about it.'
+fall+a: The fair's coming. I do hope nobody brings another giant marrow. The last one had to be buried.
+fall+b: I've never cared for this season. The nights came in fast that year. ...Forgive me. How's your harvest?
+fall+c: I put out a flower on Hollow Night. I used to put it out after dark, so that nobody would ask me who it was for.
+winter+a: Snow! The one thing that makes every roof in the village look mended.
+winter+b: I lent my gloves to Pim, and my scarf to a snowman. I'm keeping my hands in my pockets.
+winter+c: Do come for supper. There's too much soup and too much quiet up at our house, and you're good at both.
+sun: I'm off duty on Sundays. I still sweep the square. I just do it more slowly.
+sat: Zephyrine sold me a key this morning. She said I'd know what it was for. I've tried it in everything but the biscuit tin. ...One moment.
+fri: Everyone will be at the inn tonight. The best council meetings in this village have always been held by accident.
+inn: I'm just here as a private citizen. Though if anyone would like a few words...
+inn+b: I've got a joke! It's about a bridge. Oh, no. I've started at the end again.
+inn+c: Look at them all. I used to sit in my office on nights like this and read about 'community'. In a pamphlet.
+party: [happy]What a turnout! What a noise! I've been trodden on by four generations!
+party+c: Mother's asked me to dance. I'm terribly nervous. She taught me, and she'll notice.
+dark: You were looking at the old lantern? Yes, well. It's a landmark. It's chiefly for the pigeons.
+dark+c: One day I should like to tell you about that lantern. Not today. I'm working up to it. I've been working up to it for years.
+lit: I can see it from my desk. I've moved my desk so that I can see it from my desk.
+lit+c: Miss Vane said good morning to me. Just that. 'Good morning, Barnaby.' I had to go and sit in the coat cupboard for a little while.
+y3: I stood in that water up to my waistcoat, and nobody waited for a speech. They just looked at me and said, 'Where do you want us?' I'll never forget it.
+y4: I've had forty letters about the road. Thirty-nine of them are from Greta.
+y5: I gave my notice today. I'd written a very long speech. Then I looked at everybody and I just said, 'Thank you.' It got the biggest cheer of my career.
+y6: I meet the coaches now. That's my whole job. I stand there in my cap and I say, 'Welcome home.' I've never been better at anything.
+y7: Mina's given me charge of the well rota. I'm very strict. I turned myself away yesterday.
+y8: My mother's ninety! She asked me for one present. She said, 'Stop apologising to me, dear.' It's harder than you'd think.
+y9: Poppy came to say goodbye before college. She shook my hand, and told me I was cleared of all charges. I'm not ashamed to say that I wept.
+y10: They've asked me to read out the roll. All the names. I've asked if I may read hers first.
+y2: Nobody left the village last year. Not one person. I went round twice, to make sure.
+b: Do you know, a sailor asked me the way to the harbour today. A SAILOR. I walked him all the way there. I'd have carried him.
+c: You needn't bring anything when you visit. You always bring something. It's usually a vegetable. I look forward to it all week.
+a: I name every pothole on the coast road. It saves having to fix them. That one's called Gerald.
+b: I can't abide a silence at a meeting. I've agreed to four bridges that way.
+b: Ambrose lets me win at chess on my birthday. He thinks that I don't know. I always thank his bishop.
+b: Emeric's done our front railings with lions on them. They look very like cats. I say good morning to them every day.
+b: Oswin wrote to me about the bees. It was four pages. It was the best report I've had in office. It ended with, 'I'm sorry to be a bother.'
+b: Nettie says that I'd be lost at sea. I'm quite often lost at the bakery.
+b: I asked Caspian for an anthem, and I asked for it to be 'dignified'. We compromised. There's only one verse about beer.
+a: Do forgive Greta. She writes to me weekly. She's never yet begun a letter with 'Dear'.
+c: Linnea told me to take a deep breath. I hadn't noticed that I'd stopped. I think that it may have been in about my third year of office.
+c: Sunniva painted me as a turnip. I've hung it in the hall. It's the only portrait that's ever looked like how I feel.
+c: Percival lets me be the dunce in his history lesson. I sit there in the paper hat, and nine children explain to me where I went wrong. I can't tell you how it clears the head.
+winter+b: Gus lets me stir. I'm only allowed to go clockwise. It's a great responsibility.
+spring+b: Hollis's goat got into the council chamber. She ate the agenda. It was the shortest meeting on record, and I believe we all felt that she'd made a good point.
+y6+b: I walk past Bram's new houses. He lets me hold the end of the tape. Sixty-three years old, and I've been promoted.
+y7+b: Alder and I carry water together. He does the left, and I do the right. We've not spilled any since we stopped being polite about it.
+== A Matter of Some Delicacy :: Barnaby is hiding a letter from the Coast Council.
+- Ah! You haven't seen me. That is, you have, but I'm not behind this hedge. I'm admiring it.
+- There's a letter. From the Coast Council. I've read it six times, and it's the same every time.
+? What does it say? > +25 > That a village has to show it's alive. Isn't that a dreadful thing to be asked? I'll have to tell everyone. On Friday, perhaps. Or the Friday after that.
+? You don't have to carry it alone. > +30 > [surprised]No? ...No. I've got rather used to doing so. One gets a sort of dent in the shoulder. Thank you. I'll read it out. I shall. Soon.
+== The Locked Drawer :: Barnaby keeps one drawer locked, and it troubles him.
+- You're looking at the third drawer. Everyone does. It's the only one with a lock.
+- I tell people it's the emergency biscuits. I've told so many people so many small things, over the years.
+? Is it heavy? > +25 > [sad]It's one sheet of paper. It's the heaviest thing in the building.
+? I like biscuits. > +25 > [happy]Ha! Yes. Do have one. They're in the second drawer. ...Bless you. You let me off just then, didn't you? I noticed.
+== The Walk to the Memorial :: Barnaby finally walked to the memorial.
+- I've walked to work by the back lane for thirty years. It takes four minutes longer. It doesn't go past the memorial.
+- This morning my feet just went the other way. I stood in front of it. There's a space on it. I'm the reason there's a space.
+? What did you do? > +35 > I took off my hat. I said, 'Good morning, Miss Vane.' It isn't much. But it was out loud.
+? It took courage. > +35 > It took thirty years, which is hardly the same thing. But I went. I'd like to go again tomorrow. Would you ask me whether I did?
+== The Page :: Barnaby carries the missing page in his coat.
+- I'd like you to see this. I've shown it to Juniper, and now I'd like to show it to a friend.
+* It's a single page, soft as cloth from being folded. There's one line on it, in a young man's careful hand.
+- [sad]I meant to burn it. I lit the match. I burned my thumb, and I put the page in my pocket. I've been a coward in both directions.
+? You kept it safe. > +40 > I... yes. I suppose that's another way to say it. I hid it, and I kept it. It's possible to have done both. How very odd. I've only ever told myself the one.
+? Put it back, Barnaby. > +40 +juniper:20 > I will. With paste. And with my name beside it. Juniper has offered to hold the ruler.
+== Out of Office :: Barnaby wonders whether he should still be mayor.
+- I've written two letters. One says that I resign. The other says I don't. I've been carrying them both about, in case it comes to me.
+- A man who's lied to his own village. Should he be the one to look after it?
+? Ask the village. > +40 > I did. I stood up at the inn. Do you know what Bram said? 'We knew you were hiding something, you great turnip. We thought that you were ill.'
+? What would you do better now? > +40 > I'd tell them things. Even the bad things. ...Especially those. Oh. That's rather a good first line for a third letter, isn't it?
+== An Apology, Drafted :: Barnaby wants to say sorry to Isolde and can't find the words.
+{lantern_lit}- I've been trying to write to Miss Vane. I live four streets away, and I'm writing her a letter. This is draft thirty-one.
+{!lantern_lit}- I've been trying to write an apology. To somebody who can't read it. This is draft thirty-one.
+- They all begin with 'I'. Have you ever noticed that about an apology? It's always about the wrong person.
+? Start with her. > +40 > * He writes for a moment. Then he turns the page round. It says: 'You were brave, and I was not, and you should have been thanked every day.' // - There. Now I think I can sign it.
+? Say it plainly. > +40 > Plainly. 'I was wrong.' [surprised]Good heavens. Three words. I've got thirty-one drafts, and it was only ever three words.
+== Someone Else's List :: Barnaby is getting used to life after being mayor. :: 5
+- I woke up at six. I got the list out, and I put on my cap. And then I remembered. It isn't my list any more. I sat on the end of the bed with it in my lap.
+- Nobody needs me before breakfast. It's a very quiet thing, not being needed before breakfast.
+? Come and help on the farm. > +40 > * He collects eggs for an hour, thanking each hen by name. // - [happy]I was USEFUL! Look! Eleven! And not one of them had to be put to a vote!
+? What did you want to be, before? > +40 > Before all this? ...I wanted to grow beans. I was so bad at it that I went into politics. I'm going to go and shout at some beans.
+== Beans :: Barnaby finally grew his beans.
+- Come. Come quickly. Don't frighten them.
+* There are nine bean plants behind the Quills' house. Each one has a small flag and a name.
+- [happy]They came UP, @! Thirty-four years, and they came up! That one's Gerald. He's named after a pothole.
+? They're magnificent. > +45 > They are! I didn't make one speech. I just gave them water, and I came back the next day. ...I do wish that somebody had told me that about people. When I was younger.
+? What will you do with them? > +45 +hesper:20 > Mother's having the first plate. She's been eating shop beans to spare my feelings since I was twenty-eight.
+== Mother and Son :: Barnaby and Hesper talk about the years they lost.
+- I asked Mother if she was angry with me. For all of it. The forgetting. She lost whole years, @. I'd thought I was sparing her.
+- She thought about it for a good long time. She put down her knitting. She never puts down her knitting.
+? What did she say? > +45 +hesper:20 > 'I was, dear. One spring.' That's all! ONE SPRING! She'd been cross with me for a month, and she'd got over it, and she'd never mentioned it!
+? How do you feel? > +45 > Light. And rather foolish. I've been punishing the man for thirty-odd years, and it turns out that the sentence was one month.
+== The First Name :: Ten years on, Barnaby reads out the roll.
+- I've done it. I read the roll. All of it, from the bandstand. I didn't lose my place. I didn't add a joke.
+- I read hers first. 'Isolde Vane.' And there wasn't a sound. And then somebody at the back said, 'Here.' It was only her. She was just answering. As if it were school.
+? You put it right. > +50 > [love]We did. I only held the paper. ...You know, I used to think that a mayor was someone who had the answers. I believe it's just someone who reads out the names, and waits to hear who's there.
+? Whose name was last? > +50 > [love]Yours, my dear friend. It's alphabetical by farm. I was so looking forward to it that I read it out twice.

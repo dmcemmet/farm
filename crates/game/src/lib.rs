@@ -135,7 +135,7 @@ impl Game {
         if w.fest.is_some() { return "festival" }
         if w.p.map == MapId::Mine { return if w.mine.as_ref().is_some_and(|m| m.mons.iter().any(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead)) { "boss" } else if w.mine.as_ref().is_some_and(|m| m.map.biome >= 3) { "deep" } else { "mine" } }
         if w.p.map == MapId::Void { return "deep" }
-        if w.p.map == MapId::Inn { return "inn" }
+        if w.p.map == MapId::Inn { return if w.inn_party() { "party" } else { "inn" } }
         if w.min > 1200.0 { return "night" }
         if w.raining() { return "rain" }
         ["spring", "summer", "fall", "winter"][w.season()]
@@ -245,12 +245,14 @@ impl Game {
         let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
         self.title.ui_from = self.frame.ui.len();
 
+        let words: Vec<((i32, i32), String)> = self.w.bubbles.iter().map(|b| { let n = &self.w.npcs[b.npc]; (self.view.world_to_screen(&self.frame, n.x, n.y - 50.0), b.text.clone()) }).collect();
         let mut picked = None;
         let (mut menu, mut talk) = (self.menu.take(), self.talk.take());
         let mut done = None;
         let mut out = Out::Stay;
         {
             let mut cx = Cx { atlas: &mut self.atlas, f: &mut self.frame, inp, focus: &mut self.focus, ptr, sfx: &mut self.sounds, t, tip: None };
+            if self.w.scene.is_none() && menu.is_none() { for (at, s) in &words { hud::bubble(&mut cx, at.0, at.1, s) } }
             if self.w.scene.is_none() { picked = hud::draw(&mut cx, &self.w, &self.toasts, &self.gots, self.banner.as_ref(), hint.as_deref(), self.spell, self.idle, !matches!(menu, Some(Menu::Bag(_)))); }
             if let Some(f) = &self.w.fishing { hud::fishing(&mut cx, &self.w, f, at) }
             if let Some(m) = &menu { if !matches!(m, Menu::Note(_)) { cx.fill(r(0, 0, vw, vh), 0x60140c20) } out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings) }
@@ -266,7 +268,7 @@ impl Game {
             Out::Title => { menu = None; self.to_title() }
             Out::Quit => self.quit = true,
         }
-        if let Some(c) = done { let scene = talk.as_ref().is_some_and(|t| t.scene); talk = None; self.focus.reset(); if scene { self.w.scene_advance(if c == usize::MAX { 0 } else { c }) } }
+        if let Some(c) = done { let (scene, chat) = talk.as_ref().map_or((false, false), |t| (t.scene, t.chat)); talk = None; self.focus.reset(); if chat { self.w.chat_advance(c) } if scene { self.w.scene_advance(if c == usize::MAX { 0 } else { c }) } }
         self.menu = menu;
         self.talk = talk;
         self.events();
@@ -279,8 +281,9 @@ impl Game {
 
     fn scene_line(&mut self) {
         if self.talk.is_some() { return }
-        let Some(l) = self.w.scene.as_ref().and_then(|s| s.line.clone()) else { return };
-        self.talk = Some(Talk { who: l.who, mood: l.mood, text: l.text, choices: l.choices.into_iter().map(|c| c.0).collect(), scene: true, ..Default::default() });
+        let chat = self.w.chat.as_ref().and_then(|c| c.line.clone());
+        let (chat, l) = match (chat, self.w.scene.as_ref().and_then(|s| s.line.clone())) { (Some(l), _) => (true, l), (_, Some(l)) => (false, l), _ => return };
+        self.talk = Some(Talk { who: l.who, mood: l.mood, text: l.text, choices: l.choices.into_iter().map(|c| c.0).collect(), scene: !chat, chat, ..Default::default() });
         self.focus.reset();
     }
 

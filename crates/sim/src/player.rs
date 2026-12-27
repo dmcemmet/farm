@@ -104,6 +104,8 @@ impl World {
 
     fn move_player(&mut self, dt: f32, c: &Control) {
         let len = (c.mx * c.mx + c.my * c.my).sqrt();
+        self.p.dance = (self.p.dance - dt).max(0.0);
+        if len > 0.15 { self.p.dance = 0.0; if let Some((x, y)) = self.p.seat.take() { self.p.x = x; self.p.y = y } }
         let m = self.p.map;
         if len > 0.15 {
             let k = if len > 1.0 { 1.0 / len } else { 1.0 };
@@ -799,6 +801,9 @@ impl World {
                 if c.ripe() { return Some(format!("Harvest {}", c.item.def().name)) }
             }
         }
+        if self.p.seat.is_some() { return None }
+        if self.can_dance() && self.prop_at(m, t.0, t.1).is_none() { return Some("Dance".into()) }
+        if self.inn_evening() && self.prop_at(m, t.0, t.1).is_some_and(|p| p.kind == "roundbell") { return Some(format!("Buy a Round ({}g)", self.round_price())) }
         self.prop_at(m, t.0, t.1).filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed")).and_then(|p| prop_hint(&p.kind)).map(|s| s.into())
     }
 
@@ -818,10 +823,12 @@ impl World {
             self.harvest(x, y);
             return;
         }
-        let Some(kind) = self.prop_at(m, x, y).map(|p| p.kind.clone()) else { return };
+        if self.p.seat.is_some() { return }
+        let Some(kind) = self.prop_at(m, x, y).map(|p| p.kind.clone()) else { if self.can_dance() { self.start_dancing() } return };
         match kind.as_str() {
             "shipbin" => self.ev.push(Ev::Open(Ui::Ship)),
             "board" => self.ev.push(Ev::Open(Ui::Board)),
+            "innboard" => self.ev.push(Ev::Open(Ui::Board)),
             "board_chest" => self.claim_rank(),
             "vesper_shrine" if self.flag("vesper_met") => self.ev.push(Ev::Open(Ui::Perks)),
             "vesper_shrine" => self.toast("A moth of worn stone. It feels as if it's listening."),
@@ -833,6 +840,12 @@ impl World {
             "bigbed" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Sleep)),
             "mine_gate" => self.enter_mine_gate(),
             "counter" => self.use_counter(m),
+            "chair" | "bench" | "armchair" => self.sit(x, y),
+            "inncat" => { self.sfx("squeak"); self.toast(["Ballast opens one eye, and closes it.", "Ballast purrs like a small mill.", "Ballast puts a paw on your boot. You live here now."][self.min as usize / 7 % 3]) }
+            "dartboard" => self.toast("Three darts in the board. Eleven holes in the wall. Most are Greta's."),
+            "bigfish" => self.toast("'Caught by N. Crabbe.' Under it, in pencil: 'Bought by N. Crabbe.'"),
+            "roundbell" => self.buy_round(),
+            "buffet" => self.use_buffet(),
             "stall" => {
                 if self.weekday() == 5 && self.min < 1140.0 { self.ev.push(Ev::Open(Ui::Shop("market".into()))) }
                 else { self.toast("Market stalls. Zephyrine sets up here on Saturdays.") }
@@ -937,9 +950,9 @@ impl World {
 
 pub fn prop_hint(k: &str) -> Option<&'static str> {
     Some(match k {
-        "shipbin" => "Ship Goods", "board" => "Read Board", "board_chest" => "Claim Rewards", "vesper_shrine" => "Commune",
+        "shipbin" => "Ship Goods", "board" => "Read Board", "innboard" => "Read Board", "board_chest" => "Claim Rewards", "vesper_shrine" => "Commune",
         "flame_shrine" => "Make Offering", "kitchen" | "stove" => "Cook", "bigbed" => "Sleep", "mine_gate" => "Enter Mine",
-        "counter" => "Shop", "stall" => "Browse", "memorial" | "sign" | "fingerpost" => "Read", "lantern_tower" => "Look",
+        "counter" => "Shop", "chair" | "bench" | "armchair" => "Sit", "inncat" => "Stroke Ballast", "dartboard" | "bigfish" => "Look", "roundbell" => "Ring the Bell", "buffet" => "Help Yourself", "stall" => "Browse", "memorial" | "sign" | "fingerpost" => "Read", "lantern_tower" => "Look",
         "bookcase" => "Read", "telescope" => "Look", "well" | "fountain" | "ship" | "bandstand" | "bin" | "postbox" | "pump" | "bicycle" | "cafe" | "topiary" => "Look", _ => return None,
     })
 }

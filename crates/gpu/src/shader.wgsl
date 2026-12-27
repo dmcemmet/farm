@@ -21,7 +21,8 @@ struct Quad {
   let k = i32(view.scale);
   o.dst = at * k;
   o.src = src;
-  o.pos = place(vec2f(o.dst.xy) + corner(i) * vec2f(o.dst.zw), view.size);
+  let lean = (bitcast<i32>(flags) >> 16u) * k;
+  o.pos = place(vec2f(o.dst.xy) + corner(i) * vec2f(o.dst.zw) + vec2f(select(f32(min(lean, 0)), f32(max(lean, 0)), (i & 1u) == 1u), 0.0), view.size);
   o.tint = vec4f(f32(tint >> 16u & 255u), f32(tint >> 8u & 255u), f32(tint & 255u), f32(tint >> 24u)) / 255.0;
   o.flags = flags;
   return o;
@@ -31,7 +32,12 @@ fn out(c: vec3f) -> vec3f {
   return select(pow((c + 0.055) / 1.055, vec3f(2.4)), c / 12.92, c <= vec3f(0.04045));
 }
 @fragment fn paint(q: Quad) -> @location(0) vec4f {
-  let p = vec2i(q.pos.xy) - q.dst.xy;
+  var p = vec2i(q.pos.xy) - q.dst.xy;
+  let lean = bitcast<i32>(q.flags) >> 16u;
+  if lean != 0 {
+    p.x -= lean * (q.dst.w - 1 - p.y) / q.dst.w;
+    if p.x < 0 || p.x >= q.dst.z { discard; }
+  }
   var s = p * q.src.zw / q.dst.zw;
   if (q.flags & 2u) != 0u { s.x = q.src.z - 1 - s.x; }
   s += q.src.xy;

@@ -396,7 +396,16 @@ fn cave_wall(m: &Map, x: i32, y: i32, drop: i32, rise: i32, wall: &dyn Fn(i32, i
         dt(b, l, x, y)
     }
 }
+/// Floors are darker where a wall stands over them, and a little warmer in the middle of the room.
 fn floor(m: &Map, x: i32, y: i32) -> u32 {
+    let c = flat(m, x, y); let w = |a: i32, b: i32| m.at(a, b) == G::Wall; let (tx, ty, px, py) = (x / 16, y / 16, x % 16, y % 16);
+    let mut l = 0.0f32;
+    if w(tx, ty - 1) { l -= (1.5 - py as f32 * 0.17).max(0.0) }
+    if w(tx - 1, ty) { l -= (1.0 - px as f32 * 0.16).max(0.0) }
+    if w(tx + 1, ty) { l -= (0.5 - (15 - px) as f32 * 0.16).max(0.0) }
+    if l < 0.0 { tone(c, l) } else { c }
+}
+fn flat(m: &Map, x: i32, y: i32) -> u32 {
     let g = m.at(x / 16, y / 16);
     let plank = |b: u32, wd: i32| { let r = y.div_euclid(wd); let k = y.rem_euclid(wd); let off = (hash(r, 1, 71) % 48) as i32; let q = (x + off).rem_euclid(48); let v = hf((x + off).div_euclid(48), r, 73) - 0.5; let grain = noise(x as f32 / 9.0, y as f32 * 0.9, 75); let b = rgb(b); if k == 0 || q == 0 { tone(b, -1.5) } else if k == 1 { tone(b, 0.6 + v) } else { tone(b, v * 0.9 + if grain > 0.7 { -0.5 } else { 0.0 }) } };
     let tile = |a: u32, b: u32, s: i32| { let (i, j) = (x.div_euclid(s), y.div_euclid(s)); let (kx, ky) = (x.rem_euclid(s), y.rem_euclid(s)); let c = rgb(if (i + j) % 2 == 0 { a } else { b }); if kx == 0 || ky == 0 { tone(c, 0.8) } else if kx == s - 1 || ky == s - 1 { tone(c, -0.9) } else { tone(c, (hf(i, j, 79) - 0.5) * 0.5) } };
@@ -404,27 +413,33 @@ fn floor(m: &Map, x: i32, y: i32) -> u32 {
         let same = |a: i32, b: i32| m.at(a, b) == G::Rug;
         let (tx, ty, px, py) = (x / 16, y / 16, x % 16, y % 16);
         let mut d = 16; if !same(tx - 1, ty) { d = d.min(px) } if !same(tx + 1, ty) { d = d.min(15 - px) } if !same(tx, ty - 1) { d = d.min(py) } if !same(tx, ty + 1) { d = d.min(15 - py) }
-        let (a, b, c) = match m.style.as_str() { "inn" => (0xb04040, 0xe8c070, 0x8a2c38), "manor" => (0x3f5494, 0xe8d088, 0x2c3a70), "museum" => (0x7a4a8a, 0xe8d0a0, 0x5a346a), "witch" => (0x4a3a7a, 0xb0a0f0, 0x342858), "clinic" => (0x78b8c0, 0xf0f8f8, 0x5898a4), "stone" => (0x9a5a40, 0xe8b878, 0x743e30), "shop" => (0x4a8a60, 0xf0e0b0, 0x34684a), _ => (0xc06848, 0xf4dca8, 0x94483a) };
+        let (a, b, c) = match m.style.as_str() { "inn" => (0xb04040, 0xe8c070, 0x8a2c38), "manor" => (0x4a6e70, 0xe0cc94, 0x35545a), "museum" => (0x44705e, 0xe4d0a0, 0x305446), "witch" => (0x56683e, 0xd8c078, 0x3e4e2e), "clinic" => (0x78b8c0, 0xf0f8f8, 0x5898a4), "stone" => (0x9a5a40, 0xe8b878, 0x743e30), "shop" => (0x4a8a60, 0xf0e0b0, 0x34684a), _ => (0xc06848, 0xf4dca8, 0x94483a) };
         return if d == 0 { if (x + y) % 2 == 0 { rgb(b) } else { tone(rgb(a), -1.5) } } else if d == 2 || d == 3 { rgb(b) } else if d < 5 { rgb(a) } else { let q = ((x.rem_euclid(16) - 8).abs() + (y.rem_euclid(16) - 8).abs()) as i32; if q == 6 { rgb(b) } else if q < 3 { rgb(b) } else if q < 6 { rgb(c) } else if (x + y) % 2 == 0 { rgb(a) } else { tone(rgb(a), -0.3) } };
     }
     match m.style.as_str() {
         "inn" => plank(0xa8683c, 6), "shop" => plank(0xc89c68, 8), "stone" => { let (i, j) = ((x + y.div_euclid(12) % 2 * 9).div_euclid(18), y.div_euclid(12)); let (kx, ky) = ((x + y.div_euclid(12) % 2 * 9).rem_euclid(18), y.rem_euclid(12)); let b = rgb(0x8c8894); if kx == 0 || ky == 0 { tone(b, -1.6) } else if kx == 1 || ky == 1 { tone(b, 0.9) } else { tone(b, (hf(i, j, 81) - 0.5) * 1.3) } }
-        "clinic" => tile(0xf0f0ec, 0xc4dce0, 16), "museum" => tile(0xd8d0dc, 0x9088a8, 16), "manor" => plank(0x8a5038, 5), "witch" => plank(0x6a4a5c, 7),
+        "clinic" => tile(0xf0f0ec, 0xc4dce0, 16), "museum" => tile(0xdcd6c6, 0xa4aea0, 16), "manor" => plank(0x8a5038, 5), "witch" => plank(0x745848, 7),
         "barn" => { let c = plank(0xa87c50, 8); let k = hash(x / 3, y, 83); if k % 15 == 0 { rgb(0xe8c860) } else if k % 31 == 0 { rgb(0xf8e090) } else { c } }
         _ => plank(0xc08c58, 7),
     }
 }
 fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
     let solid = |a: i32, b: i32| matches!(m.at(a, b), G::Wall | G::Void);
-    let cap = rgb(match m.style.as_str() { "stone" => 0x4a4454, "museum" => 0x4a3c5c, "witch" => 0x34243c, "clinic" => 0x5a7080, "barn" => 0x5a3428, _ => 0x4c3230 });
+    let cap = rgb(match m.style.as_str() { "stone" => 0x4a4454, "museum" => 0x3e4640, "witch" => 0x342a26, "clinic" => 0x5a7080, "barn" => 0x5a3428, _ => 0x4c3230 });
     let open = |a: i32, b: i32| m.inside(a, b) && !solid(a, b);
-    let mut k = -1; if open(tx, ty + 1) { k = 15 - py } else if ty == 0 && open(tx, ty + 2) || ty > 0 && open(tx, ty + 2) && m.at(tx, ty + 1) == G::Wall && ty <= 1 { k = 31 - py } else if ty == 0 && m.at(tx, 1) == G::Wall && (open(tx, 2)) { k = 31 - py }
+    if ty > 1 && !m.style.is_empty() {
+        // the end of a partition, or the side of a doorway: one stout post
+        let k = if open(tx, ty + 1) { 15 - py } else if open(tx, ty + 2) && m.at(tx, ty + 1) == G::Wall { 31 - py } else { -1 };
+        let by = if open(tx, ty + 1) { ty } else { ty + 1 };
+        if (0..28).contains(&k) && !(solid(tx - 1, by) || solid(tx + 1, by)) { let w = rgb(if m.style == "stone" { 0x7a5a40 } else if m.style == "clinic" { 0xb8c4c0 } else { 0x86583a }); return if px == 0 || px == 15 { tone(w, -2.0) } else if k > 25 { tone(w, 1.6) } else if k == 24 || k == 4 { tone(w, -1.4) } else if px < 3 { tone(w, 1.0) } else if px > 12 { tone(w, -0.9) } else if (px * 7 + y / 5) % 9 == 0 { tone(w, -0.5) } else { w } }
+    }
+    let mut k = -1; if open(tx, ty + 1) { k = 15 - py } else if ty > 1 && solid(tx, ty + 1) && open(tx, ty + 2) && (solid(tx - 1, ty + 1) || solid(tx + 1, ty + 1)) { k = 31 - py } else if ty == 0 && open(tx, ty + 2) || ty > 0 && open(tx, ty + 2) && m.at(tx, ty + 1) == G::Wall && ty <= 1 { k = 31 - py } else if ty == 0 && m.at(tx, 1) == G::Wall && (open(tx, 2)) { k = 31 - py }
     if k < 0 || k > 28 {
         let d = [(open(tx - 1, ty), px), (open(tx + 1, ty), 15 - px), (open(tx, ty - 1), py)].iter().filter(|q| q.0).map(|q| q.1).min().unwrap_or(9);
         return if d == 0 { tone(cap, -1.6) } else if d < 3 { tone(cap, 1.3) } else if k > 28 { tone(cap, if k == 29 { -1.0 } else { 1.0 }) } else { cap };
     }
     // wallpaper above, wainscot below
-    let (paper, wood) = match m.style.as_str() { "inn" => (0xe8c890, 0x8a5434), "shop" => (0xc8dcb0, 0xa87848), "stone" => (0x9a94a0, 0x6a6474), "clinic" => (0xe8f4f4, 0x88b8c0), "museum" => (0xc8b8d8, 0x6a4a78), "manor" => (0xb8c4dc, 0x7a4834), "witch" => (0x7a5a8a, 0x4a3040), "barn" => (0xb86848, 0x8a4a34), _ => (0xf4dcae, 0xa87048) };
+    let (paper, wood) = match m.style.as_str() { "inn" => (0xe8c890, 0x8a5434), "shop" => (0xc8dcb0, 0xa87848), "stone" => (0x9a94a0, 0x6a6474), "clinic" => (0xe8f4f4, 0x88b8c0), "museum" => (0xc6ceb4, 0x6e5844), "manor" => (0xc2cebe, 0x7a4e38), "witch" => (0x707658, 0x4a3a30), "barn" => (0xb86848, 0x8a4a34), _ => (0xf4dcae, 0xa87048) };
     if m.style == "stone" { let row = y.div_euclid(7); let q = x + row * 5; let (kx, ky) = (q.rem_euclid(12), y.rem_euclid(7)); let v = hf(q.div_euclid(12), row, 85) - 0.5; let b = rgb(paper); return if kx == 0 || ky == 0 { tone(b, -1.8) } else if ky == 1 { tone(b, 0.8) } else { tone(b, v * 1.4 - if k < 3 { 0.9 } else { 0.0 }) } }
     if m.style == "barn" { let b = rgb(paper); let kx = x.rem_euclid(8); return if k < 2 { tone(b, -2.0) } else if kx == 0 { tone(b, -1.7) } else if kx == 1 { tone(b, 0.6) } else { tone(b, (hf(x.div_euclid(8), 1, 87) - 0.5) * 0.9 - (k > 25) as i32 as f32) } }
     if k < 11 { let b = rgb(wood); let kx = x.rem_euclid(16); if k == 10 { tone(b, 1.8) } else if k == 9 { tone(b, -1.2) } else if k < 2 { tone(b, -1.2 + k as f32 * 0.6) } else if (kx == 2 || kx == 13) && (3..8).contains(&k) || (k == 7 || k == 3) && (2..14).contains(&kx) { tone(b, if kx == 2 || k == 7 { -1.3 } else { 0.9 }) } else { b } }

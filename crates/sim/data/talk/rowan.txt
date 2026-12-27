@@ -1,0 +1,130 @@
+a: Sorry. I wasn't ignoring you. I was listening to that branch.
+a: You can touch the carvings. They like it. I think they like it.
+a: I don't say much. It's not you. The words just take the long way round.
+a: That's ash. That's oak. That one's elm, and it's in a bad mood.
+a: Do you like owls? | Very much. > +5 > [happy]Oh, good. That would've been an awkward afternoon otherwise. | I prefer ducks. > +5 > Ducks are all right. They're owls who don't worry about anything.
+a: There's a knack to being quiet in a wood. You have to mean it.
+a+morn: I like it before people are up. No offence. You're quite a quiet person.
+a+eve: The light's going. This is when the grain shows best.
+b: I left a mouse on your gatepost. A wooden one. In case you wondered.
+b: Dad said my joints were 'sound'. I wrote down the date.
+b: Can I ask you something? Do you ever make a thing and then not want anyone to see it? | All the time. > +8 > Oh. I thought that was only me. That helps, actually. | Show me and I'll be nice. > +8 > It's a hedgehog. It came out worried. You're the first person who's met him.
+b: Emeric made me a new gouge. He didn't say it was a present. He just left it on the bench and walked away fast.
+b: I talk more when you're here. Dad noticed. He asked if I was ill.
+b: I got lost in the forest once when I was six. I wasn't scared. I just thought I lived there now.
+b: Every tree I cut, I say thank you. Out loud. I'd like you to keep that to yourself.
+b+eve: Stay a minute. The bats come out just after the bell. There. Did you see?
+b: People ask if I'll take over from Dad. I don't like the question. It's got a coffin in it.
+c: When I've had a bad day I think about telling you about it. Then it's a bit less bad.
+c: I carved your dog. I know you haven't got a dog. I thought you might like one.
+c: You never finish my sentences for me. Everybody does. I hadn't noticed how tired it made me.
+c: I'm going to try saying a whole feeling in one go. | Take your time. > +10 > [love]I'm happier than I used to be, and you're why. ...That was two feelings. | I'm ready. > +10 > [love]You matter to me. Phew. I need to sit on a log.
+c: Dad laughed at supper. A real one. I'd forgotten it's exactly the same as mine.
+c: If the forest ever goes quiet all at once, stand still and take my hand. It only means a hawk. I just like the second part.
+c+rain: Listen to that roof. I put those shingles on. Every drop that doesn't come in is a small compliment.
+c+eve: I'll walk you home. I know you know the way. That isn't what I'm offering.
+spring+a: Don't cut anything with buds on it. It's trying its best.
+spring+b: There's a nest in the workshop. We've moved the saw. Dad's idea. Don't tell anyone he's soft.
+spring+c: [happy]The sapling's got leaves! The one I planted for you. Seven leaves. I've named four.
+summer+a: It's too hot for sawing. I'm sorting pegs. It's very nearly a hobby.
+summer+b: Come to the clearing at noon. It's green all the way up, like standing in a bottle.
+summer+c: We could sleep out. I've a blanket and I know which roots to avoid.
+fall+a: Everybody rakes the leaves up. I don't know why. They only just got down here.
+fall+b: Mum loved this bit of the year. She used to bring the best leaves in and put them in Dad's hat.
+fall+c: I put a leaf in Dad's hat this morning. He didn't take it out. He wore it all day.
+winter+a: Mind the step. It's ice. I've carved it a sign, but the sign's under the snow.
+winter+b: I do the small things in winter. Buttons. Birds. A very small chair, for no one.
+winter+c: Your hands are cold. Here. I've been holding this mug for ten minutes to get mine ready.
+inn: I'm all right here by the wall. The wall and I have an agreement.
+inn+b: If I go quiet, I haven't gone anywhere. I'm just resting my face.
+inn+c: I like it in here now. I can hear you laughing over all the noise. I use it to find my way back.
+party: It's very loud. I'm having a nice time. Both are true.
+party+c: [love]I don't dance. ...Is that the slow one? I might dance a bit.
+dark: There's a gap in the trees that points at the headland. I think somebody used to look out through it.
+lit: The owls hunt by the lantern now. She's had two chicks. The owl. Not the lantern.
+y2: More people means more chairs. I like chairs. A chair's just a way of saying stay.
+y3: After the flood we cut oak for a month. I said thank you forty times a day. I meant every one.
+y4: They want the road to go through the clearing. I stood up in the meeting. I actually stood up and talked.
+y5: Dad says I should stand for the council. I said I'd sooner stand for the lamp-post.
+y6: A woman came back who knew Mum when she was my age. She said Mum was shy. SHY, @.
+y7: The young trees are thirsty. I've been carrying buckets out at night so Dad won't tell me to rest.
+y8: Hesper asked for an owl for her ninetieth. I gave her ninety. They're quite small.
+y9: I'm teaching Pim to carve. He's loud. The wood seems to like it. I don't understand either of them.
+y10: The sapling's taller than me now. Ten rings. If you put your ear on it, you can hear it not hurrying.
+a: That's a good stick. You've got an eye. I'd keep that stick.
+a: I'm Rowan. I said that already, didn't I? Sorry. I got to the end of my list.
+a: The birds are quiet today. It isn't about us, I don't think.
+a+rain: There's a dry spot under the beech, if you need it. It fits one. I can stand.
+b: I like your farm. It's got good corners.
+b: I heard you coming. You step on the same root every time. I've got quite fond of it.
+b: What's it like, growing things? | Slow. Then all at once. > +8 > Oh. That's like carving. That's exactly like carving. | Muddy. > +8 > [happy]Ha. Yes. I can see. You've got some on your ear.
+b: Toby asked me to carve him a rolling pin. I did. It's got a face. He says it's helping.
+b: I counted my words yesterday. Two hundred and six. A lot of them were 'sorry'.
+b+noon: I've got two apples. That's one too many for me. That's sort of an invitation.
+c: I was going to say something, and then you smiled, and it's gone off into the trees.
+c: You're easy to be near. Like a good wall. That came out wrong. It's the best thing I know how to say.
+c: Dad calls you 'your friend from the farm'. He says it like it's a title.
+c: I'd like to be old here. I've never thought about being old before. It looks nice from this side.
+sun: Dad has a lie-in on Sundays. Till six.
+sat: I don't go to the market. I send an owl. It sits on Zephyrine's cart and looks stern.
+inn+a: Hello. Do you want to sit? It's a good chair. I made it.
+party+a: If you need to get out for a bit, there's a step round the back. It's where I'll be.
+winter: Look. Fox tracks. She stopped here and thought about something. So did I, just now.
+b: Cass asked me for a gull. He didn't say what for. I gave it a bit of a turn to the head. As if it had just seen somebody that it knew.
+b: Percival puts the quiet ones next to me. We don't say anything. We make spoons. They're very good spoons.
+c: Edda told me that Dad's got some of Mum's blue in his hat. She wasn't supposed to say. I looked at that hat all through supper.
+== The Shelf :: Rowan has a shelf of carvings that nobody has seen.
+- There's a shelf behind the timber stack. I've never shown anyone. There's about ninety of them. They're mostly owls.
+- I think they might be good. I think that's what I'm scared of. If they're bad I can just keep going.
+? Show one person. Just me. > +30 > * There are ninety-four. In the lamplight, every one of them seems about to blink. // - You're not saying anything. Is that... Oh. You're smiling.
+? What would your mum say? > +25 > [sad]She'd say, 'Get them off that shelf, they can't see anything.' ...Oh. She really would.
+- I'll bring one out. One. The brave one. He's third from the left.
+== Two Words :: Rowan wants to hear his father say something about the owls.
+- Dad saw the owl on the counter. He picked it up. He turned it over. He put it down and said, 'Good base.'
+- Good BASE, @. I don't know if that's the best thing he's ever said to me, or nothing at all.
+? From Bram, that's a poem. > +25 +bram:10 > [happy]Ha. Yes. I suppose it's got two whole words in it.
+? Ask him what he meant. > +25 > Ask. Out loud. To his face. ...I'll put it on the list, under 'fight a bear'.
+? Tell him what you need. > +35 +bram:20 > I need him to see me. Is that how you'd say it? I'll practise on the owl.
+== The Carousel :: A fair up the coast wants Rowan to carve a carousel.
+- A letter came. There's a fair in Saltreach, and they're building a carousel. Forty animals. They saw one of my owls. They want ME.
+- It's three months there. In a city. With people on every side. I've read it so many times it's gone soft.
+? Go. You'll be wonderful. > +30 !rowan_go > I might be. I might also hide in a cupboard. Is it possible to do both?
+? Could you carve them here? > +35 > [surprised]...I could ask. I could just ASK. I hadn't thought of it. I thought it was go or don't.
+- Dad read it as well. He went out and sharpened every single one of my tools. He never said a word.
+== Forty Animals :: Rowan is carving the carousel at home, with everyone's help.
+- They said yes. I carve them here, and Ottilie ships them up. Four animals a month.
+{rowan_go}- I did go for a week, though, to see it. I only hid in one cupboard. You told me I'd be wonderful, and I kept thinking it.
+- I've done a hare, a heron and a horse. Not one person in that city's going to know the horse is Hollis's Bessamy.
+? Will you hide an owl on it? > +35 > [happy]There's one on every animal. Really small. Behind an ear or under the saddle. You're the only one who knows.
+? How's your dad about it? > +30 +bram:20 > He's painting them. He asked if he could. His hands shook a bit on the first one. The heron's the best blue you ever saw.
+== The Clearing :: Rowan wants to protect the clearing where his mother is remembered.
+- I never told you why it's that clearing. It's where they met. Mum was up a tree. Dad was underneath it with a saw.
+- She wouldn't come down until he promised to leave it. It's still there. It's the big one.
+? Let's put a bench there. > +35 > I've made one. It took three goes. I wanted you to be the first to sit on it. ...It creaks. I'll leave the creak in.
+? Tell me about her. > +40 > * He talks for almost an hour. It's the most you've ever heard him say. The light goes right down through the leaves. // - Thank you. I didn't know I had that much of her left.
+== A Bad Winter :: Rowan stopped carving for a while, and started again.
+- I haven't carved anything since the first snow. I sit down and it's just a piece of wood.
+- It's not sad exactly. It's like when you've walked into a room and can't think why.
+? You don't have to make anything. > +35 > No? ...No. I thought if I stopped, there wouldn't be anything left of me for people to like.
+? Come and help me with the animals. > +35 > * Rowan mucks out in silence, and scratches every single ear. // - They don't want anything clever, do they? They just want you to turn up.
+- I found a knot in the firewood this morning that looks a bit like a face. I've put it to one side. Only to one side.
+== Bram's Hands :: Bram's hands are getting stiff. Rowan has noticed.
+- Dad dropped a chisel. He laughed it off. Then he did it again and he didn't laugh.
+- He'd never ask. He'd saw his own foot off before he'd ask.
+? Make it easy for him. > +35 +bram:30 > I told him I can't do the fine measuring without him. It isn't even a lie. He was so pleased he hummed.
+? Just take over the heavy work. > +30 > I've been getting up an hour before him. He thinks we've got mice who stack timber.
+== The Name on the Sign :: Rowan has to decide about the name over the workshop door.
+- Dad's painting a new sign. He left a gap after 'Ashby' and walked off to have his tea. It's a very loud gap.
+- It could say 'and Son'. It could say nothing. He says it's up to me.
+? What feels like yours? > +40 > [happy]I put an owl in it. Just an owl. He looked at it for ages. Then he said, 'Good base,' and we both had to go outside.
+? You can be both. > +40 > Houses and owls. Yes. I used to think I'd got to pick. I think I only wanted to be asked.
+== The Student :: Rowan is teaching a class, to everyone's surprise.
+- I've got six pupils now. On Thursdays. I open my mouth and sentences come out. Whole ones, with ends.
+- There's a boy who never talks. I put a bit of lime wood next to him and didn't say anything about it.
+? What did he make? > +40 > A stone. He carved a wooden stone. It's perfect. I told him, 'Good base.' I'm turning into my father, and I don't mind.
+? You were that boy. > +40 > I was. And somebody walked into my wood and hooted at my owl. I think about that a lot.
+== Ninety-Five :: Ten years on, the shelf behind the timber stack is empty.
+- I cleared the shelf out today. The old one, behind the timber. There's only one left on it.
+- I've given all the others away. One each. Everyone's got one on a windowsill, all down the street. When the lamps are lit it looks like the whole village is awake.
+? Who's the last one for? > +50 > * He puts it in your hands. It isn't an owl. It's a small wooden person in muddy boots. // - [love]It's you. It's the one I kept wanting to get right.
+? What will you put on the shelf now? > +50 > [happy]Jam. Isn't that good? I haven't got anything left to hide, so I'm going to put jam on it.

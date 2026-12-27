@@ -1,0 +1,134 @@
+a: Stand up straight. You're not a question mark.
+a: What do you want? ...That wasn't rude. That was a question. Learn the difference.
+a: I've got no time for foolishness. I've got some time on Sundays.
+a: Are those your good boots? Those are your GOOD boots?
+a: You hold that pick like it's a baby. | Is that wrong? > +5 > Depends. Are you planning to hit a rock with a baby? Two hands. Knees bent. There. | It's a nice pick. > +5 > Hmph. It is. I made the head. You're forgiven.
+a: The mine doesn't hate you. It doesn't know you're there. That's worse. Mind yourself.
+a: I've buried better men than you, and shod worse horses.
+a+morn: You're late. I don't know what for. But at your age I'd been up for two hours.
+a+noon: Eat something. You look like a rake that's lost its head.
+a+eve: Get yourself home before dark. If you don't, take a lamp. If you've no lamp, take mine, and stop looking at me like that.
+a+rain: It's water. You won't melt. You're not that sweet.
+b: You've got calluses. Let me see. ...Good. You've earned your supper.
+b: My grandson thinks that I'm deaf. I'm not. I'm choosy.
+b: I argued with Nettie until midnight. I can't remember what about. I'm winning, though.
+b: What do you do when you're frightened? | I keep going. > +8 > That's right. There isn't any trick to it. People think there's a trick. | I run away. > +8 > [happy]Hah! And you're still here! So it works. Good. Run faster.
+b: I've got a drawer full of thank-you notes. I never answered any of them. I was busy. I read them, though. I've read them all twice.
+b: In my day we didn't have 'feelings'. We had a shed. You went and you stood in it.
+b: That lift in the mine's got nineteen gears. I can hear if one's off, from up at the gate. The seventh wants oil.
+b: Emeric makes too much of his edges and not enough of his dinner. Tell him. He doesn't listen to me. He just nods, like his grandfather.
+b: I don't like many people. I've got it down to nine. You can work out for yourself if you're one of them.
+b: A good nail doesn't get noticed. That's the point of it. Write that down.
+b: I was the first woman to hold a hammer in that forge. They said that it'd be bad luck. It was. For them.
+c: I put a loaf in your bag. Don't thank me. If you thank me, I'll have to be nice about it.
+c: When you go down there, I sit by the gate. I'm not waiting. I like the gate.
+c: You remind me of somebody. Me. It's very annoying.
+c: Come here. Closer. Hold my hands. | Hold them. > +10 > There. They don't shake when somebody's got hold of them. ...Five minutes. Then we'll say that we were looking at the weather. | Are you all right? > +10 > No. I'm seventy-nine. Hold my hands anyway.
+c: I'm proud of you. There. If you repeat that, I'll say you've had a knock on the head.
+c: I made it to this age by being too stubborn to stop. I recommend it.
+c: That boy smiled today. At nothing. At a bucket. I put it down to you. I'll allow it.
+c+eve: Sit. Put your feet on the fender. My husband used to sit there. He'd have liked you. He'd have liked you better than me.
+spring+a: Everyone's dug up something. Bring it here, and I'll tell you if it's treasure or a hinge. It's a hinge.
+spring+b: I put a row of onions in. By myself. It took me three days. I've told everybody it took one.
+spring+c: Walk me up to the ridge. I want to see the thaw. You can carry the flask, and I'll carry the conversation.
+summer+a: Too hot for the forge, too hot for sense. The young ones take their shirts off. I've seen it. I've seen better.
+summer+b: I sit in the mine gate when it's hot. Best draught in the county. The bats and I have an arrangement.
+summer+c: I had an ice, today. A strawberry one. With you. In public. I've got a reputation, you know.
+fall+a: Sharpen everything now. When your hands are cold is no time to find out that it's blunt.
+fall+b: He came home, that night, with frost on his moustache. It was only fall. I should've asked him then. You always think that there'll be a better time to ask.
+fall+c: I keep a lamp out on Hollow Night. I couldn't tell you who it's for. ...I could tell you. It's for him. In case he remembers something, and he wants to come and say.
+winter+a: Shut the door! Were you born in a barn? ...Were you? No shame in it. Shut the door.
+winter+b: I taught Emeric to forge in the winter. He was five. I stood him on a box. The box is still there. I tell people that it's for nails.
+winter+c: My hands hurt. I'm not complaining. I'm reporting it. You may pass me that cushion.
+sun: I don't go to church. I talk to Him direct, and I've had some complaints.
+sat: Market day. I told that Zephyrine that her steel was soft. She said, 'So is yours, dear.' I've been thinking about it all day.
+fri: I'm going to the inn. I'm going to sit in my chair. I'm going to disapprove. I look forward to it all week.
+inn: That's my stool. It's been my stool since before your mother was born.
+inn+b: Look at him. My grandson. He's looking at that girl's gate latch, and he thinks that it's the latch he likes.
+inn+c: You. Here. This drink's too full. Take the top off it. ...Good. Now it's company.
+party: That's not music! That's a cart going down the stairs! ...Play it again.
+party+c: Help me up. I'm going to show them how it's done. One verse. If I go down, you tell them that it was part of it.
+dark: Never you mind what's at the bottom. You mind what's in front of your feet.
+lit: Put that back up, have they? About time. ...It's a good flame. It's very steady. That's my chimney.
+lit+c: He carried lamp oil down for her. My husband. That's why it's on the gloves. He went down as far as he dared, and he left it on the stair. He never knew that he'd done it. I know it now.
+y2: Too many people. I've had to nod four times on the way here. My neck's gone.
+y3: I sat on the anvil, in the flood, with my boots off. I told them, 'This stood through the last one.' I meant the anvil. They all looked at me.
+y4: I wrote to the Coast Council about that road. Thirty-nine letters. I ran out of polite ones by the fourth.
+y5: I voted. I'm not telling you who for. I pressed so hard that it went through the table.
+y6: Somebody's put in a forge at the end of the new street. It's a girl. She's rough. She's got no idea. She'll do.
+y7: I've gone back to carrying water. One cup at a time. It still counts. Every cup counts.
+y8: Hesper's ninety, and she's getting a cake. I'm eighty-six, and I got a cushion. I sat on it. I've got to admit that it's a good cushion.
+y9: I told that Finn that he'd break his neck on that tower. He said, 'Then I'll only do it once.' I laughed so hard that I had to be held up.
+y10: Still here? So am I. I've got a list of the people who said that I wouldn't be. I'm going through it.
+b: You asked me for advice, and you took it. That's twice this year that somebody's done that. I had to sit down.
+b: I don't cry. I've got one bad eye, and it leaks. It leaks at weddings.
+c: When I'm gone, you're to have my good hammer. Not yet. Put it down. I said not YET.
+a: Don't call me 'ma'am'. I work for a living.
+b: I can tell what's wrong with a thing by the sound of it. People, too. You're humming. You weren't, before.
+c: You go on and on at me about resting. Nobody's done that since he died. ...I might sit down. For a minute. To shut you up.
+a: That lad Jory tried to help me over the road. I'm not proud of what I said. He's a quick runner.
+b: I was wrong about something in the first year of my marriage. I've been careful since.
+b: The mayor sweeps the square himself. Every morning. I told him that he'd missed a bit. He said, 'Thank you, Greta,' and he went back and did it. You can't have a proper row with a man like that.
+b: That Isolde's got a voice like a gate. I like it. You know where she is.
+b: Wren gave me a book. I told her that I don't read. She said, 'It's about a woman who shouts at a mountain.' I finished it on Tuesday.
+b: Percival brings his class to look at me. I'm 'living history'. I told them that I'm living, and they can keep the rest.
+b: Hollis cried on my good coat. A duck had hatched. I've never washed that coat. I don't know why.
+b: Oswin said good morning to me at the top of his voice. I nearly went in the trough. Good for him.
+c: I told Linnea about the pains. I don't tell people. She didn't fuss. She said, 'Right, then.' That's a proper doctor, that is.
+c: Tamsin's got nobody to tell her that she's done well. So I went up there, and I told her that it was clean. I had to sit down on the way. Twice.
+fall+b: Edda did Tom's waistcoat. She found his pencil in the pocket. She'd put it back, when she'd finished. She never said. She let me find it.
+winter+b: Nettie and I had a row about which of us is going to go first. I told her, 'You. You're late for everything else.' We've not laughed so much in years.
+y6+b: That girl at the new forge has burned her other eyebrow off. So now she's even.
+== Soft :: Greta decides whether you are worth teaching.
+- You're going down that mine. Everybody can see it. You've got that look. Like a moth that's heard about lamps.
+- So. Tell me what you'd do if your light went out.
+? Stand still and listen. > +30 > ...Hmph. That's right. That's exactly right. Who taught you that? Nobody? Then you've got something between your ears. Come back tomorrow.
+? Panic. > +25 > [happy]HAH! Good! They all say that they wouldn't! Everybody panics. You do it for ten breaths. You count them. And then you stop, and you stand still, and you listen. Say it back to me.
+== The Gloves :: Greta still has the gloves her husband wore that night.
+- You see those? On the nail? Those were Tom's. He came home in them, that night. The night that nobody talks about.
+- He didn't know where he'd been. He stood in that doorway and he said, 'I've left somebody, Greta.' And in the morning he'd forgotten that he'd said it. I hadn't.
+? You've carried that alone. > +35 > I tried to tell people. They'd look at me. All their faces would go smooth. Like butter. So I stopped. ...You're not going smooth. You're just looking at me.
+? What did he mean? > +30 > I've asked those gloves that for thirty years. There's lamp oil on them. Somebody down there needed a light. That's as far as I ever got.
+== The Drawer of Flowers :: Greta was too hard on Emeric, and she knows it.
+- I found the boy's flowers. In the bottom drawer. I've been in that forge for sixty years. I never made a thing in it that was only for looking at.
+- And I said that the stems were too thick. That's what I said to him. I stood there, and my heart was going like a hammer, and I said THAT.
+? Were they too thick? > +35 +emeric:10 > They were! ...That's not the point. He's fixed them. He left one by my cup. I've not used that cup since. I drink out of the jug.
+? Tell him about your heart. > +40 +emeric:25 > I'm seventy-nine. I've never said a thing like that in my life. ...What would I even say? 'It's good'? Just that? With nothing after it? It sounds like I've been cut off.
+== I've Left Somebody :: Greta finally knows who her husband left behind.
+{lantern_lit}- That woman came to see me. Vane. She stood right there. She looked at the gloves, and she said, 'He brought me the oil. I heard his boots.'
+{!lantern_lit}- I know who it was, now. The whole village does. Isolde Vane. She was down there, holding that door. And Tom took her oil.
+- He went BACK. Everyone else was running up those stairs, and my Tom turned round and went down, with a can of oil. He didn't leave her. He went as far as a man could.
+? He was a good man. > +40 > He was a great soft lump. He cried at lambs. I shouted at him for forgetting his keys. ...I'd give every hammer I own to shout at him about his keys.
+? Now you both can rest. > +40 > Rest? I don't rest. ...I took them down off the nail. I've put them by the bed. On his side.
+== The New Hammer :: Greta is teaching a girl who has no idea what she's doing. :: 6
+- There's a girl, off the coast road. She's bought the old stable. She's put an anvil in it. She's got it at the wrong HEIGHT, @. I could see it from the lane.
+- I told myself that it's none of my business. I told myself all the way up her path.
+? What did she do? > +45 > She looked at me, and she said, 'Are you Greta Stone? You made the lift.' She'd come here because of my LIFT. ...I moved the anvil. I've got to go back on Thursday.
+? You're enjoying this. > +45 > I am NOT. She's dreadful. She's slow, she's stubborn, and she burned her eyebrow off. [happy]She's exactly like me. It's going to take years.
+== The Last Nail :: Greta made her last nail.
+- I made a nail, today. It took me from breakfast to noon. It's bent. It's the worst nail I've made since I was six.
+- I know what it was. I'm not a fool. That was the last one. I put my hammer down, and I thought, 'Well. That's that, then.'
+? What will you do with the nail? > +45 +emeric:15 > I was going to throw it in the scrap. The boy got there first. He's hung his coat on it. He's hammered it into the wall by the door, all bent, and he's hung his good coat on it. He never said a word.
+? How many did you make? > +45 > I worked it out once. A million, near enough. They're in every wall in this village. If the lot of you want to know what's holding you up, it's me.
+== Thirty-Nine Letters :: Greta won an argument with the Coast Council.
+- They wrote back. The Coast Council. After thirty-nine letters. They sent a man. He had a little case.
+- He said, 'Mrs Stone, we've had a lot of letters from you.' I said, 'You've had a lot of roads from you.'
+? What happened? > +45 > I took him to the orchard. I sat him down under a tree. I gave him a plum. I didn't say anything. I let him eat it. It took him ten minutes. And then he got out his little map, and he moved the line.
+? You should write more letters. > +45 > I've started. I've got a list. There's a man in Saltreach who makes the worst hinges in the country. He doesn't know what's coming.
+== What the Doctor Said :: Greta got some news about her heart.
+- I've been to see the Frost girl. It's my heart. It's 'tired'. She used that word. I said, 'It's not tired, it's just been busy.'
+- She says I could have years. She says that I could have a Tuesday. I told her that I've got things on, on Tuesday.
+? Are you afraid? > +50 > ...Of going? No. Tom's there. I've got a list for him. I'm afraid that the boy won't eat. That's all. You'll see that he eats?
+? Then let's not waste it. > +50 > That's right. That's the right answer. Get my coat. I want to see the sea, and I want to be rude to Nettie. In that order.
+== 'It's Good' :: Greta said it out loud at last.
+- I did it. I said it to him. I'd had it in my mouth for eight years, and I spat it out.
+- He was making a rose. I stood behind him. And I said, 'It's good.' And then I didn't say anything else. I bit my tongue so hard that I tasted iron.
+? What did Emeric do? > +50 +emeric:30 > He didn't turn round. He just stopped. The hammer stopped. And he said, 'The stems are a bit thick.' And we both laughed. We laughed until I had to hang on to the anvil.
+? I'm proud of you, Greta. > +50 +emeric:20 > [surprised]Are you? ...Hmph. Nobody's said that to me since Tom. It's... yes. It's as good as they make out, isn't it? I should've been handing it out by the bucket.
+== The Good Hammer :: Ten years on, Greta gives you her hammer.
+- Right. Now. Hold out your hands.
+* She lays her hammer across them. The handle is worn into the shape of a grip. When you close your fingers on it, it fits.
+- I told you 'not yet', all those years ago. Well. It's yet.
+? But you're still here. > +50 > Of COURSE I'm still here! What's the use of giving a thing away when you can't see their face? ...That's what I wanted. That. That face. I'm going to be warm on that all winter.
+? It fits my hand. > +50 > It does, does it? It took me sixty years to wear that handle down. And then you turn up, soft as butter, with mud on your nose, and it fits. [love]I always knew that I was making it for somebody.
+- Stand up straight. ...No. No, leave it. You are.

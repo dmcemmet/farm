@@ -1,0 +1,134 @@
+a: You walked up here. On purpose. Forgive me. I'm only getting used to it.
+a: Sit, if you like. The rock is very patient.
+a: I have a spoon, a bowl, and a view. Some days that seems a lot.
+a: A jackdaw stole my hat. I think that it looks better on her.
+a: What are you carrying? | Nothing. > +5 > Then you've come the right way. Most people don't notice how heavy it is until they put it down. | A pickaxe. > +5 > Ah. I had one. You can lean it there. It won't mind waiting.
+a: I speak slowly because I've had nobody to interrupt me.
+a: The mountain isn't tall. We're only a long way down.
+a+morn: The mist is still lying in the valley. It looks like a bowl of milk that somebody's left out for us.
+a+noon: Porridge. Yes, at noon. Nobody's ever stopped me.
+a+eve: One by one, the windows come on, down there. I count them. It's how I say good night.
+a+rain: I like the rain. It's the only visitor that never asks how I am.
+b: I've started to talk to you when you're not here. You're very wise. You agree with me about nearly everything.
+b: Do you know what I miss? Not the wine. Not the songs. It's somebody saying, 'You've got porridge in your beard.'
+b: I came up here to be alone. It took me ten years to find out that I'd brought somebody with me, and he was very cross.
+b: Do you pray? | In my way. > +8 > It's the only way there is. Mine is mostly sweeping. | Not really. > +8 > You watered a dead-looking stick for nine days. I saw you. We needn't call it anything.
+b: Percival brings the children up, once a year. Finn asked me if I was a wizard. I said no. He patted my hand, and he told me not to give up.
+b: I found an old sandwich of mine in the mine, once. Thirty years old. I'm afraid that I was tempted.
+b: I used to be afraid of the dark. Then I was afraid of the light, because of what I'd see. Now I'm mostly afraid of my knees.
+b: Emeric sharpens my spade, and he won't take a coin for it. So I leave him stones. He thinks that they're a message. They're only nice stones.
+b: There's a goat up there who hates me. It's good to have somebody who holds you to a standard.
+b: Silence is a skill. I've had thirty years of practice, and you undid it with one bag of turnips.
+b: Greta climbed all the way up here to tell me that I'm a coward. Then she had some tea. Then she climbed down. I've thought about it every day.
+c: I heard your step on the path, and I put the second bowl out. I didn't think about it. My hands did it.
+c: You've cost me my peace. I'd like you to know that it wasn't worth much.
+c: I used to think that holiness was a high place. I think now that it's somebody saving you the crusty end.
+c: May I tell you what I pray for? | Please. > +10 > It used to be to forget. Then it was to remember. Now I only ask for good weather, on the days that you come. | Is it private? > +10 > It was. It's that you'd come round the bend with your boots undone. And there you are. You see? It works.
+c: If I'm ever not here, and the pot's still warm, just wait. I'll only be looking at something.
+c: I laughed so loudly at what you said last week that a stone fell off the ridge. I've put it back.
+c: There's room on this rock for two. There always was. I'd been sitting in the middle.
+spring+a: The snowdrops have come. I've apologised to every one that I trod on.
+spring+b: The thaw's singing in the gullies. Come and hear it. It knows three notes, and it's very proud of them.
+spring+c: I picked foxgloves. I'm seventy-nine years old, and I went pink at a flower.
+summer+a: You're warm. The springs are over there. I'll look at the other mountain.
+summer+b: I slept out on the ridge. There were so many stars that I felt I ought to tidy up.
+summer+c: I can see your farm from here. I can see you, very small, chasing something. I cheered.
+fall+a: Mushrooms, in the fall. That one's supper. That one's a funeral. Please ask me first.
+fall+b: Everybody dreads it, the leaves coming down. But look at the tree. It doesn't flinch.
+fall+c: It was the fall when I came up here. I had a blanket and a loaf. I was going to stay for a week.
+winter+a: You'll want to go down before four. The path plays tricks when the light's low.
+winter+b: The quiet comes right up to the door, in winter. I say, 'Good morning.' It's only polite.
+winter+c: It's cold. Take the good blanket. I'll have the one with the character.
+fri: I can hear the inn from up here, on a Friday, when the wind's right. I used to put wool in my ears. I've stopped that.
+inn: It's very bright. It's very... there are so many elbows. I'm quite all right. I'm only getting my bearings.
+inn+b: Gus gave me soup, and he shouted at it for me. I felt very looked after.
+inn+c: I counted these windows from up there for thirty years. It's odd to be on this side of one.
+party: Oh, my. Do they do this EVERY week? And they get up the next day?
+party+c: Hesper asked me to hold her stick, and then she danced off without it. I've been standing here, holding it, for three songs. I've never been so content.
+dark: I had a lamp on my hat, and it went out. We all had lamps, and they all went out. And then there was one, a long way below us. That's all I have.
+lit: I look down, at night, and it goes round. It passes over me, too. All the way up here. I'd thought that I was out of reach.
+lit+c: I've remembered her face. She had freckles. She said, 'Off you go, then,' as if we were late for school.
+y2: There are sails in the bay. From up here they look like washing. I'd forgotten that the world was so well laundered.
+y3: The river took the lower path. So I came down the hard way, with a rope, and I carried a family's clock up to the ridge. It was still going.
+y4: They ask me what I think about the road. I think that I went to a great deal of trouble to live where there isn't one.
+y5: I voted. I'd not done it before. I folded it so many times that Juniper had to use tweezers.
+y6: A family came up to see where they used to picnic. The rock had their names on it. I'd been sweeping round them for years. I never knew whose they were.
+y7: The springs didn't dry. So I carry two buckets down, every morning. It's thirty years since I was any use before breakfast.
+y8: I gave her a foxglove, on her birthday. She's got ninety of them, now. I've been in arrears.
+y9: The children are off to see the world. Go, I told them. But write to somebody. That was the part that I left out.
+y10: I sleep near the kitchen, these days. In the morning somebody drops a pan. It's the loveliest bell I've ever heard.
+b: I tried to grow a turnip. It came up the size of a button. I had it for supper. I had it for quite a long time.
+c: I taught a boy to sit still today. He lasted for four breaths. He was so proud of himself. I was, too.
+a: Mind the edge. It's a fine view, but it's a poor short cut.
+b: Oswin tells me that bees never truly live alone. They tried it, he says, and they didn't care for it. He gave me a very long look.
+sun: On Sundays I ring the little bell. Nobody comes. I ring it for the ones who are lying in bed, and feeling pleased about it.
+b: Hollis brought a sheep up to see me. He thought that we might get on. We did. She stayed until Thursday.
+b: Linnea climbs up here once a season, to listen to my chest. She stands and looks out for a long while. I don't believe that she comes for the chest.
+b: Juniper left me a pencil and a very polite note. She'd like to know 'anything at all'. I've begun. I've written, 'It was dark.'
+b: Rowan leaves carvings along the path. A wren. A hare. I've never seen him do it. I turn each one a little, so that he'll know I've looked.
+b: Wren sends up a book with whoever's coming. I read it twice, and I send it down. We've been having a conversation for three years. We've hardly met.
+b: Bram and I built the hut together. He wouldn't take payment. He said, 'It wants a second chair.' I told him that I'd not need one. He built it anyway.
+a: That's a fine hat. I had a hat. There's a jackdaw who can tell you all about it.
+a: It's a long way down. It's only a short way up. I've never understood that.
+c: Emeric comes to the springs, at night. We sit in the warm water and look straight ahead. He told me once that he was lonely. I said that I was, too. And then we were a bit less so.
+c: Isolde won't let me thank her. She's told me that every time I do, I've got to eat a radish.
+c: Finn asks me what the mountain's thinking. I used to have a good answer for that. Now I say, 'What do you think?' His are a great deal better.
+spring+b: Dot sent up a pie. It had a note in it. 'There's a seat by the fire. That's all.' I've read it as often as anything I own.
+summer+b: Sable walked up to see the stars from higher. She told me their names. I told her what I'd been calling them. She's written down two of mine.
+fall+b: Cass left a fish on my step. A mile and a half, uphill. He'd gone by the time that I opened the door. I said, 'Thank you,' to the path.
+winter+b: Greta sends me a scarf every winter, and a letter telling me I don't deserve it. I wear the one, and I keep the other.
+y5+b: Barnaby came up here, after he'd stopped being mayor. We sat. He said, 'What do you DO all day?' I said, 'You're doing it.' He was rather good at it by sundown.
+== What the Mountain Is For :: Alder says that he came up the mountain to get away from something.
+- You've come up four times. The others came once. They wanted wisdom. I gave them soup, and they went away.
+? Why do you live up here? > +25 > ...I used to say, 'To listen.' It's a fine answer. It has a robe on. The true answer is that I was hiding. And then I'd been hiding for so long that people called it holy.
+? I just wanted the soup. > +30 > [happy]Hah! Oh, that hurt. I've not laughed since the spring. It uses all the muscles that I'd been saving. Sit. Sit down. There's plenty.
+== The Hat :: Alder found his old miner's hat and a dead flower in it.
+- I found my hat. In the bottom of the chest. The lamp's gone. But look, there's something in the place where the lamp should be.
+* It's a pressed foxglove, brown and thin as paper.
+- I don't remember putting it there. But my hand went up, just now, to take the hat off. As if I were standing at somebody's gate.
+? Whose gate? > +30 > I can see the latch. It's got a bit of blue wool on it. And I'm happy. I can feel that I'm happy. And there's nobody's face. ...Who has blue wool, in the village?
+? Hesper knits in blue. > +35 +hesper:10 > ...Hesper. Hesper. Oh. Say it again. No. Don't. I think that if you say it again, I'll have to do something about it.
+== The Gate :: Alder has remembered Hesper and is afraid to go down to her.
+- I remember. All of it. I walked her home on Saturdays. I was going to ask her. I'd bought a ring, and I kept it in my boot, because I was frightened that I'd lose it.
+- And then I came up out of that mine, and I couldn't look at anybody. I thought that it was shame. It was. But I didn't know that I was leaving HER. I'd forgotten that there was anyone to leave.
+? Be brave. Go and tell her. > +35 +hesper:20 !alder_brave > I went down seventeen hundred feet into the dark, every day, for nine years. I never once thought twice. It's forty steps from the lane to her gate. ...Would you tell me to do it again? In that same voice?
+? Is it too late? > +30 +hesper:10 !alder_brave > I've been asking the mountain that. It said nothing. It's been saying nothing for thirty years, and I've been calling it an answer. ...I'll go on Sunday.
+== Seventeen Men :: Alder tells you what happened in the mine that night.
+- I'd like to tell you about the night. I've never told it right through. I may stop.
+- There were seventeen of us. The dark came up the shaft. It wasn't smoke. It was like being very, very sad, all at once, in your lungs. We couldn't find the stairs.
+- And there was a girl, with a lamp. She stood on the steps, and she counted us past her. 'One. Two. Mind your head. Three.' I was the last. I said, 'What about you?'
+? What did she say? > +40 > 'I'm just going to get the door.' As if there was a draught. And I went UP, @. I went up. And by the time that I got to the top, I couldn't have told you why I was crying.
+? You did what she asked. > +40 > She'd asked us to live. I came up here instead. I've been thinking about that. It's not quite the same thing, is it?
+== Number Seventeen :: Alder met Isolde again.
+- She was here. Isolde. She came up the path, and she looked at me, and she pointed. 'Seventeen,' she said. 'You had porridge in your beard.'
+{lantern_lit}- I got down on my knees. I'd planned to, for thirty years. She pulled me straight up again. She said, 'Don't be daft, you'll never get back up.'
+{!lantern_lit}- At least, I dreamed it. I dream it most nights now. She always pulls me up off my knees. She says, 'Don't be daft.'
+? What did you want to say to her? > +40 +isolde:15 > 'I'm sorry.' But when I opened my mouth, I said, 'Thank you.' I'd had the wrong word, all this time. I'd been carrying the wrong word up and down a mountain.
+? Did you eat together? > +40 +isolde:15 > Porridge. She had three bowls. She said it was terrible. She said that it was the best thing she'd ever eaten.
+== The Ring in the Boot :: Alder still has the ring he bought long ago.
+- I've still got it. The ring. It was in the toe of the left boot. I'd been wondering for years why I had a limp.
+? Will you give it to her? > +40 +hesper:15 > I did. I put it on the tea tray, between the milk and the sugar. She stirred her tea, and she looked at it. 'That's not going to fit over my knuckle,' she said. And she put it on her knitting needle.
+? What are you waiting for? > +40 +hesper:15 > I've stopped waiting. I put it next to her cup. She said, 'You might have said something.' I said that I'd meant to, but there'd been a mountain in the way.
+- It's on the needle still. It goes click, click, when she knits. I can hear it from the gate.
+== The Children's Path :: Alder is teaching the children to walk in the dark.
+- Percival has asked me for a favour. The children are afraid of the mine. They've grown up on stories about it. He'd like somebody to take them in. Just as far as the first bend.
+- I've not been under that arch since I came up out of it.
+? You could go together. > +45 +percival:10 > We held hands. All in a row. I went in first. I said, 'I'll count you. One. Two. Mind your head. Three.' And my voice did something. And little Finn, at the back, said, 'And who counts YOU?'
+? You don't have to. > +45 +percival:10 > No. That's why I did it. I counted them in, and I counted them out. And at the gate, Pim turned round and he said, 'Seventeen.' There were only four of us. I asked him what he meant. 'I don't know,' he said. 'I just thought that somebody should say it.'
+== Bad Knees :: Alder fell on the mountain and lay there all night.
+- I had a fall. It was Tuesday. I lay on the path, looking up. I couldn't get my leg to agree with me. It got dark.
+- And I'd always said that that's how I'd like to go. With the stars. Very peaceful. And do you know what I thought? I thought, 'I've got soup with Hesper on Wednesday.'
+? Who found you? > +45 +linnea:10 +hesper:10 > Everybody. The whole hill was covered in lamps. I hadn't come to say good night to the baker. He'd noticed. I'd been up here for thirty years, sure that nobody would. ...They'd have noticed the first week, wouldn't they?
+? Will you come down now? > +45 +hesper:20 > I told the mountain that I was thinking about it. It said nothing. I said, 'Yes, I know. You always say that.'
+== Wednesday :: Alder has moved in with Hesper.
+- I brought my chair. There's a hook for my hat. There's a cat who disapproves of me. I've got everything that a man could ask for.
+- On the first morning, she didn't know me. She opened her eyes, and she said, 'Who are you?' I'd been so afraid of that. For weeks.
+? What did you say? > +50 +hesper:20 > I took off my hat, and I said, 'I'm the man who walks you home.' And she thought about it. She said, 'Well, you've got very comfortable.' And she moved over.
+? That must have been hard. > +50 +hesper:20 > It wasn't, in the end. I once forgot her for thirty years. She can forget me for a morning. I know the way back, you see. I can sit there and hold the lamp.
+== Off You Go, Then :: Ten years on, Alder takes you back to the ridge.
+- Would you walk up with me? It's only the one last time. I left something up there.
+* It takes most of the day. The hut is as he left it. He takes the second bowl down off the shelf, and he puts it in your hands.
+- That was always yours. I put it out for you, that first winter, before I knew that I'd done it.
+? What will happen to the hut? > +50 > I'll leave the door on the latch, and some oats in the tin. Somebody will come up that path, one day, with something heavy. They'll be so sure that nobody's ever felt it before. I've left them a note. It says, 'Have some soup. Then go home.'
+? Are you sad to leave it? > +50 > I thought that I'd be. But listen. ...It's so quiet. And all I can think is that they'll have started supper.
+- [happy]Well. Off you go, then. I'm right behind you.

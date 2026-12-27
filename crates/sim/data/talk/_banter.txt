@@ -1,0 +1,610 @@
+# [who who] tags, then the lines. [* *] is small talk between any two, called a and b.
+[* *]
+a: Did you hear the wind last night?
+b: I thought it was Gus singing.
+[* *]
+a: How's your knee?
+b: It says rain.
+a: It said that yesterday.
+b: It's a very patient knee.
+[* *] morn
+a: You're up early, {b}.
+b: I'm not up. I'm just vertical.
+[* *] eve
+a: Long day?
+b: It was the usual length. I just noticed more of it.
+[* *] rain
+a: Will it stop, do you think?
+b: It always has so far.
+[* *] winter
+a: Are your toes cold?
+b: I couldn't tell you. We've lost touch.
+[* *] summer
+a: Is it hot, or is it me?
+b: It's hot. You're fine.
+[* *] spring
+a: Something smells nice.
+b: That's the spring. It's free. Take as much as you like.
+[* *] fall
+a: The leaves are coming down.
+b: Every year! You'd think they'd learn.
+[* *]
+a: Have you seen what they're growing up at the farm?
+b: I have. I've started buying bigger pans.
+[* *]
+a: I've lost my gloves.
+b: You're wearing them.
+a: ...So I am. Don't tell anyone.
+[* *]
+a: What's the news?
+b: There isn't any.
+a: Oh, good. I like it when there isn't any.
+[* *]
+a: You look well, {b}.
+b: Do I? I'd better go home and tell the mirror.
+[* *]
+a: I had the strangest dream. You were in it.
+b: What was I doing?
+a: The washing-up.
+b: That IS strange.
+[* *] sat
+a: Did you buy anything at the market?
+b: I only went to look.
+a: So what's in the bag?
+b: Some of what I looked at.
+[* *] fri
+a: Are you going tonight?
+b: To the inn? On a Friday? What do you think I am, ill?
+[* *] inn
+a: Is that your drink or mine?
+b: Yours is the empty one.
+a: It wasn't empty a minute ago.
+b: No. It was very nice.
+[* *] inn
+a: One more, and then I'm going home.
+b: You said that two ago.
+[* *] party
+a: Can you hear me?
+b: Half past eight!
+a: No, I said... never mind. Happy Friday!
+[* *] party
+a: Are you dancing?
+b: I'm resting. I'm going to dance in a minute.
+a: You've been resting since spring.
+[* *] lit
+a: I still look up at it, every night.
+b: So do I. I walked into a gate on Tuesday.
+[* *] dark
+a: The nights are getting darker, don't you think?
+b: They always say that. ...But yes. I do think so.
+[* *] y3
+a: Is your cellar dry yet?
+b: Nearly. I found a fish in it.
+a: What did you do?
+b: We talked. He had to go.
+[* *] y7
+a: You could do with a wash.
+b: So could you.
+a: Shall we both just stand further away?
+[* *] y10
+a: Ten years. Where did they go?
+b: I think we used them. I don't think we wasted many.
+# --- the inn: along the bar
+[greta emeric] inn
+greta: Sit up straight.
+emeric: I'm thirty-one, Gran.
+greta: Then you've had plenty of practice.
+[greta emeric] inn
+greta: That farmer's looking at you.
+emeric: They're looking at the pie.
+greta: Nobody looks at a pie like that. Well. Gus does.
+[sable maren]
+maren: Is it true that you talk to bats?
+sable: They talk to me. I'm merely polite.
+maren: What do they say?
+sable: 'Where is it?' Mostly. They're not deep.
+[sable maren] y4
+sable: You've stopped looking at the door.
+maren: Have I?
+sable: You used to sit where you could see out. You sit where you can see in, now.
+maren: ...Huh. Pass the crisps.
+[maren jory]
+jory: Can your boat go to the edge of the map?
+maren: That's only where the paper stops.
+jory: That's what I'm ASKING!
+[maren emeric]
+maren: I need forty nails.
+emeric: What for?
+maren: A boat.
+emeric: Where's it going?
+maren: Nowhere. I just like the noise.
+emeric: ...Fifty. You always drop ten.
+[sable greta] inn
+greta: You're in Tom's old seat.
+sable: I shall move.
+greta: Did I say move? He'd have liked you. He was frightened of everything.
+[jory sable]
+jory: Is it true that you can see the future?
+sable: Yes. You're about to spill that.
+jory: I'm not going to... oh.
+sable: It's a gift.
+[nettie hesper] inn
+nettie: D'ye remember the captain with the parrot?
+hesper: I remember the parrot, dear. He had better manners.
+[nettie hesper] party
+hesper: Is this the rude one?
+nettie: They're all the rude one, Hes.
+hesper: Oh, good. I'll have the second verse.
+# --- the settle: the Quills and the Penhallows
+[mina barnaby]
+mina: You've written 'about nine' in the accounts, Barnaby.
+barnaby: It was about nine.
+mina: Nine WHAT?
+barnaby: I was hoping you'd know.
+[mina barnaby] y5
+barnaby: Is it dreadful of me to sleep so well?
+mina: Yes. I've got your drains, your bridge and your goat complaint.
+barnaby: I'll bring you some biscuits.
+mina: You'll bring me the KEY to the biscuits.
+[oswin barnaby]
+barnaby: Oswin! How are the bees?
+oswin: They're very well. They asked after you.
+barnaby: Did they?
+oswin: No. But I'm sure they would.
+[poppy barnaby]
+poppy: Where were you on Tuesday?
+barnaby: I was sweeping the square.
+poppy: Can anyone confirm that?
+barnaby: The square can. It's very clean.
+[poppy barnaby] y5
+poppy: You don't look guilty any more.
+barnaby: Don't I?
+poppy: No. It's really hard to draw you now.
+# --- the long table
+[hollis rowan]
+hollis: Son, that owl of yours has got my cow spellbound.
+rowan: Which owl?
+hollis: The one on the gate. She says good night to it.
+rowan: ...He'd like that.
+[edda toby]
+edda: What do you call that green, on the tart?
+toby: Gooseberry!
+edda: I've been trying to get that green for nine years. Can I have the tart?
+toby: To EAT?
+edda: Eventually.
+[edda rowan]
+edda: Your cuffs have gone again, love.
+rowan: It's the bark.
+edda: It's the pockets. You keep birds in them.
+[nell hollis]
+nell: That barley of yours is good. It fights back.
+hollis: I'm sorry about that.
+nell: No. I like it. It makes me feel useful.
+[nell toby]
+toby: Do you think it needs more cinnamon?
+nell: It needs a wall round it. It's a very wobbly cake.
+toby: It's a MOUSSE.
+nell: Then it's a very good one.
+[nell toby] y3
+nell: You hummed all through the kneading today.
+toby: Did I? Sorry!
+nell: I wasn't complaining. The dough came up like a balloon.
+[juniper bram]
+juniper: How old is this table?
+bram: Older than us. I've done the legs twice.
+juniper: And the top?
+bram: Three times.
+juniper: Then it isn't... never mind. It's a lovely table.
+[juniper toby]
+juniper: They used to make bread in the shape of the sun, here. Six hundred years ago.
+toby: What was in it?
+juniper: Mostly gravel.
+toby: I could do it with cheese!
+[pim linnea]
+pim: Miss Linnea, if I swallowed a marble, would it come out?
+linnea: Have you swallowed a marble?
+pim: No.
+linnea: Pim.
+pim: It was only a SMALL one.
+[linnea nell]
+linnea: You're carrying that on the wrong side.
+nell: I'm carrying it on the side that's got the arm.
+linnea: ...I'll see you on Thursday. Bring the arm.
+[linnea juniper]
+linnea: I took a day off.
+juniper: What did you DO?
+linnea: I counted the hours. There were nine.
+juniper: You're getting better at it. Last time you made a chart.
+[edda hollis]
+hollis: What are you smiling at?
+edda: You've got a chick in your hat.
+hollis: That's Susan. She wanted to come.
+[bram ottilie]
+bram: Your third shelf was a hair low. I came by and did it.
+ottilie: I hadn't reported it.
+bram: No.
+ottilie: ...Thank you, Bram. It's very straight.
+[bram ottilie] f.bram_hint
+ottilie: You've sawdust on your collar.
+bram: Aye.
+ottilie: I'm only mentioning it. I wasn't looking.
+bram: No. Nor was I.
+[bram ottilie] y6
+bram: You've let your hair down.
+ottilie: It's a pilot scheme.
+bram: It's a good one.
+[toby rowan]
+toby: If your owl was a cake, what sort of cake would it be?
+rowan: ...Quiet. With nuts.
+toby: That's EXACTLY what I thought!
+# --- the far table
+[isolde alder] lit
+alder: I've never known what to say to you.
+isolde: 'Pass the salt.' That'll do. I LOVE that one.
+alder: ...Pass the salt, Miss Vane.
+isolde: There you go!
+[isolde tamsin] lit
+isolde: Did you dust the BACK of the lens?
+tamsin: Every day.
+isolde: I never did! Not once! Eleven years!
+tamsin: I know. I could tell.
+[isolde ottilie] lit
+isolde: Do you ever just leave a rope in a heap?
+ottilie: No.
+isolde: Do you want to try? I'll stand guard.
+ottilie: ...A small one.
+[alder tamsin]
+tamsin: Can you see my lamp from the ridge?
+alder: Every night. I say good night to it.
+tamsin: I'll tell it. It'll be pleased.
+[ottilie tamsin]
+ottilie: Your west window was dark on Monday.
+tamsin: I went to bed early.
+ottilie: I'd got my boots on. I just thought that you should know.
+# --- cards
+[wren percival]
+wren: You've got a very good hand.
+percival: How do you know?
+wren: You've gone pink, and you've apologised to your cards.
+[wren percival] y3
+percival: I've read the book you lent me.
+wren: And?
+percival: I'd like to talk about the bit in your handwriting.
+[ambrose sunniva] inn
+sunniva: Which is this one, darling?
+ambrose: The queen of hearts.
+sunniva: You always say that.
+ambrose: You always hold her.
+[wren sunniva]
+sunniva: What colour's that book?
+wren: Brown.
+sunniva: It is NOT. Tell me again, and be brave.
+wren: ...Like tea that somebody forgot, because they were happy.
+sunniva: THERE we are.
+[ambrose percival]
+ambrose: It's your turn, Mister Thorne.
+percival: I was just considering.
+ambrose: You've been considering for four minutes and nine seconds. Do take your time.
+[wren ambrose]
+wren: Do you never lose, Ambrose?
+ambrose: I lost to my wife in the year that we met.
+wren: At cards?
+ambrose: At everything.
+# --- the Rudds
+[bettany cass]
+bettany: You've not said a word all night, love.
+cass: I was going to. You were in the way.
+bettany: ...Cass Rudd, was that a JOKE?
+[finn bettany]
+finn: Mum, can I have a chip?
+bettany: You've got chips.
+finn: Yours have been looked after.
+[bettany ottilie]
+bettany: You want to come out with us on Sunday. We're doing nothing at all.
+ottilie: At what time?
+bettany: That's not how nothing works, love.
+[cass emeric]
+emeric: Hook holding up?
+cass: Mm.
+emeric: Good.
+cass: Good hook.
+emeric: ...Good.
+[cass alder]
+cass: I left you a fish.
+alder: I found it. I left you a stone.
+cass: It's on the windowsill.
+alder: It's a good stone.
+# --- serving
+[dot gus]
+gus: DOT! WHERE'S MY LADLE?
+dot: It's in your HAND, Gus!
+gus: ...THANK YOU, MY LOVE!
+[dot gus] fri
+dot: Is that a normal amount of pepper?
+gus: It's Friday!
+dot: That's not what I asked.
+[dot toby]
+dot: Have you eaten?
+toby: I'm a BAKER, Mum.
+dot: That's not what I asked.
+[dot caspian]
+dot: You could pay something towards the room, love.
+caspian: I'm paying in atmosphere.
+dot: We've got plenty of atmosphere. What we haven't got is a new mop.
+caspian: ...I shall buy you a mop. I shall buy you a MAGNIFICENT mop.
+[caspian jory] party
+caspian: On the beat, dear boy. ON the beat.
+jory: Which one's the beat?
+caspian: The one that you keep missing.
+jory: Oh, THAT one!
+[pim gus]
+pim: Dad, can I put the pepper in?
+gus: A bit! Not... that's... HA! That's my BOY!
+# --- out and about
+[barnaby greta]
+greta: You've missed a bit.
+barnaby: Where?
+greta: There. No. There. I'll wait.
+barnaby: Thank you, Greta. I'd have been up all night.
+[barnaby bram]
+bram: Give me that hammer before you hurt it.
+barnaby: I'm helping!
+bram: You're helping the way that rain helps. Hold the ladder.
+barnaby: I'm very good at the ladder.
+[barnaby hollis]
+hollis: Did you sleep at all?
+barnaby: Not a wink. How's the calf?
+hollis: She's up, and she's had her breakfast. I've called her Mayor.
+barnaby: Oh, Hollis. That's the nicest thing that anybody's ever done.
+[barnaby linnea]
+linnea: Did you do your breathing exercises?
+barnaby: I did two. Then somebody needed a wheel put back on.
+linnea: That's two more than last week. I'm calling it a recovery.
+[barnaby isolde] lit
+barnaby: Good morning, Miss Vane.
+isolde: Good morning, Barnaby. Bun?
+barnaby: I... yes. Thank you. I'd love one.
+[barnaby edda]
+edda: Your elbow's gone through, Barnaby.
+barnaby: I was moving the school piano.
+edda: By yourself?
+barnaby: I wanted it to be a surprise.
+[linnea edda]
+edda: Take the lavender, too. It's for your pillow.
+linnea: Does it work?
+edda: No idea, pet. But it's nice when somebody's put it there.
+[linnea sable]
+linnea: The thyme's worked on nine out of ten.
+sable: And the tenth?
+linnea: He ate the label.
+sable: Then it's worked on ten.
+[emeric greta]
+emeric: Is it straight?
+greta: No.
+emeric: Where's it off?
+greta: It isn't. I just like to see you check.
+[emeric alder]
+emeric: Quiet up here.
+alder: It was.
+emeric: ...Sorry.
+alder: No. It was too quiet. Sit down.
+[emeric linnea]
+linnea: Show me your hands.
+emeric: They're fine.
+linnea: That one's smoking.
+emeric: It does that.
+[hesper alder]
+hesper: Do you come here often?
+alder: I'm starting to.
+hesper: You're a very restful sort of person. Have we met?
+alder: ...I believe that we have. I don't mind doing it again.
+[hesper alder] f.alder_brave
+hesper: You're late.
+alder: Only a little.
+hesper: Thirty years, dear. I've let the tea go cold.
+alder: I'll put the kettle on.
+[juniper hesper]
+juniper: Gran, who planted that yew?
+hesper: Nobody, dear. It was just there one day, looking cross.
+[hollis alder]
+hollis: You were a terror at school, you know.
+alder: So you keep telling me.
+hollis: You put a hen in the teacher's desk.
+alder: ...What sort of hen?
+hollis: A real good one.
+[mina bettany]
+mina: You've put in eleven mackerel. I paid for four.
+bettany: Did I? I can't count, love.
+mina: You can count perfectly well!
+bettany: Prove it.
+[mina edda]
+mina: Do you never plan it out first?
+edda: I do! And then the wool's got other ideas.
+mina: I should fire the wool.
+[mina dot]
+dot: Do you still dance, Mina?
+mina: Only when I'm stocktaking.
+dot: I still look at the ships.
+mina: I know. I see you, from my window. I always wave. You never see.
+[oswin hollis]
+oswin: You've got a bee on you.
+hollis: Is she all right?
+oswin: She's asleep.
+hollis: I'd best stand here a while, then.
+[oswin bram]
+oswin: ...
+bram: ...
+oswin: That was nice.
+bram: Aye.
+[oswin linnea]
+linnea: How many stings?
+oswin: Three. It was my fault. I sneezed.
+linnea: I've put you down as 'forgives easily'.
+[percival juniper]
+percival: Is it 'an historic' or 'a historic'?
+juniper: I've ended friendships over that.
+percival: ...I'll say 'old'.
+[percival cass]
+percival: How are the commas?
+cass: Good, thanks.
+percival: That was one! You used one!
+cass: Did I.
+[percival pim]
+pim: If I'm not here tomorrow, is it still a school day?
+percival: I'm afraid so.
+pim: What if NOBODY'S here?
+percival: Then I'd still ring the bell. I used to do that.
+[wren emeric]
+wren: Did you like the one with the shipwreck?
+emeric: I cried.
+wren: Which part?
+emeric: The anchor. It was so well made.
+[wren linnea]
+wren: Would you like a story, or a chair?
+linnea: The chair. ...Perhaps a very short story.
+[wren tamsin]
+tamsin: I finished the whale one.
+wren: What did you think?
+tamsin: He should have left her alone. She was only being a whale.
+[jory ottilie]
+ottilie: Where's your hat?
+jory: Which one?
+ottilie: The one from this morning.
+jory: It's gone to sea, Auntie!
+[jory nell]
+nell: You've got flour on your nose.
+jory: I haven't been in the bakery!
+nell: No. I have. I just touched it.
+[jory nell] y4
+jory: I got you a stone! It's got a hole in it!
+nell: What's it for?
+jory: I looked through it, and I saw your window!
+nell: ...Give it here. That's going on the shelf.
+[jory cass]
+jory: Is it always this quiet?
+cass: It was.
+jory: ...Oh! That was a JOKE! Cass did a JOKE!
+[finn nettie]
+finn: Captain, permission to be a gull.
+nettie: Granted. Mind me chips.
+[finn rowan]
+finn: Is it a gull yet?
+rowan: Nearly. I'm waiting for him to look at me.
+[finn oswin]
+finn: Do bees have names?
+oswin: They've all got the same one. It's a sort of hum.
+[poppy greta]
+poppy: Who broke the church window?
+greta: I'm no snitch.
+poppy: Was it you?
+greta: Drink your milk.
+[poppy bram]
+poppy: What are you measuring?
+bram: Twice.
+poppy: That's not an answer.
+bram: It is if you're a joiner.
+[pim finn]
+pim: Bet I can hold my breath longer than you!
+finn: Gulls don't have bets. ...How long?
+[pim poppy]
+pim: Tell him that I was with you!
+poppy: I can't. You weren't.
+pim: You're the WORST at crimes, Poppy.
+poppy: That's the nicest thing you've ever said.
+[pim poppy] y9
+pim: Will you write?
+poppy: Every week. I'll expect replies. With dates on.
+pim: I'll send you a map of everywhere I didn't get arrested.
+[tamsin cass]
+cass: Coal.
+tamsin: You carried it all the way up?
+cass: I was passing.
+tamsin: There's tea.
+cass: ...I'll pass slowly.
+[tamsin bettany]
+bettany: Your coat's done up wrong.
+tamsin: Is it?
+bettany: Come here. There. When did somebody last do that for you?
+tamsin: ...I don't think that they have.
+[sunniva rowan]
+sunniva: What's that bark, dear? I've got it as violet.
+rowan: It's violet.
+sunniva: BLESS you.
+[sunniva emeric]
+sunniva: You're wasted on nails!
+emeric: People need nails.
+sunniva: People need ROSES, darling. They just don't like to say.
+[sunniva linnea]
+linnea: How many fingers am I holding up?
+sunniva: A lovely number of them.
+linnea: Sunniva.
+sunniva: Three, and a wedding.
+[toby oswin]
+oswin: It's the lime blossom. It'll want something plain.
+toby: Shortbread?
+oswin: ...Shortbread. Oh, my.
+[toby emeric]
+toby: Did you eat the anvil bun?
+emeric: No.
+toby: It'll go hard!
+emeric: It's an anvil.
+[caspian hesper]
+caspian: Any requests, madam?
+hesper: Something that I used to dance to.
+caspian: How did it go?
+hesper: Round and round, mostly.
+[caspian wren]
+caspian: I've rhymed 'heart' with 'cart'.
+wren: And how do you feel about that?
+caspian: Ashamed. But it's a very good cart.
+[caspian bram]
+caspian: Would you make me a lute stand?
+bram: What's wrong with the floor?
+caspian: It has no drama.
+bram: ...I'll give it a curve. One curve.
+[nettie maren]
+nettie: Yer knot's slippin'.
+maren: It's meant to slip.
+nettie: Aye. Yer mum's did, too. Never lost a boat with it.
+[nettie gus]
+nettie: This soup's got a boot in it.
+gus: That's a mushroom!
+nettie: It's got LACES, Gus.
+[nettie greta]
+greta: You smell of fish.
+nettie: You smell of coal.
+greta: Budge up, then.
+[zephyrine juniper] sat
+juniper: How old is this spoon?
+zephyrine: How old would you like it to be?
+juniper: ACCURATE.
+zephyrine: Ah. That's extra.
+[zephyrine mina] sat
+mina: You're selling my buttons.
+zephyrine: I'm selling A button, darling. It has a past.
+mina: I know. I sold it to you.
+[zephyrine toby] sat
+zephyrine: A dream of cakes, for a cake?
+toby: I dream of cakes for free!
+zephyrine: Then you're the richest man at the market.
+[alder nell]
+alder: You put salt in it.
+nell: Just a pinch.
+alder: It tastes like being asked in.
+[barnaby hesper]
+hesper: Come here. Your collar.
+barnaby: Mother, I'm fifty-eight.
+hesper: And still crooked, dear.
+[edda bettany] wed
+edda: So what did he SAY?
+bettany: He said, 'Mm.'
+edda: He never!
+bettany: He DID! In front of everybody!
+[barnaby percival]
+percival: The class would like you to be the king who loses.
+barnaby: I'd be delighted. Do I get a horse?
+percival: You get Pim.
+[barnaby nettie]
+nettie: Ye've swept me sand off the steps.
+barnaby: I'm sorry. Would you like it back?
+nettie: Aye. That was GOOD sand.

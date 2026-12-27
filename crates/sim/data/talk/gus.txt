@@ -1,0 +1,130 @@
+a: You're thin. You're not thin? You will be, if you keep walking about without a sausage.
+a: I put a bit of pepper in everything. In the stew, a bit. In the pie, a bit. In the custard, a bit. It's called a theme.
+a: Taste that. No, don't talk. Taste. Good? GOOD. If it's not good, don't tell me until Thursday.
+a: How hot do you like it? | Hot as you can. > +5 > [happy]HA! I like you! Dot! DOT! We've got a live one! | Mild, please. > +5 > That's all right. That's fine. I'm not upset. I'll just be over here, waving a pepper NEAR it.
+a: A knife should be sharp, a pan should be heavy, and a cook should be fat. Two out of three isn't bad.
+a: I've got a system. Everything's in its place. The place is the floor.
+a: People ask what's in the stew. I say, 'Tuesday.' They stop asking.
+a+morn: Breakfast! The only meal that forgives you.
+a+eve: You hear that sizzle? That's applause.
+a+rain: Rain means stew. Sun means stew, but outside.
+b: I made something new. It's got plums in it. And fish. And regret. I'll try it again tomorrow.
+b: Your turnips are good. They've got attitude. I like a vegetable that talks back.
+b: My ladle's on the wall there. I had nothing else when I came here. No name, no boots. A ladle. So I thought, 'Right. I must be a cook.'
+b: What's the best thing you ever ate? | Something from home. > +8 > It always is. You know why? It wasn't the food. It was who yelled at you to come and eat it. | Your stew. > +8 > [happy]Say it louder! Say it near the window!
+b: Dot says that I shout. I don't shout. I've got a big chest, and a lot of feelings.
+b: Toby uses SCALES. He weighs the flour! My own boy! I look away. I think of the sea.
+b: Never cook angry. It gets into the gravy. I made a sad quiche once, and three people cried.
+b: That Linnea ate my hottest pepper soup and she didn't blink. She said, 'Interesting.' I went home and I lay down.
+b: You want to know if people love each other? Watch who gives who the last potato.
+b+noon: Don't stand there! That's where I throw things! It's lunchtime!
+c: You eat like somebody who's glad to be here. That's the best thing that I can say about a person.
+c: I made you a plate. You weren't here. I made it anyway. The dog ate it. He says thank you.
+c: When I came out of that sea, I'd got nobody. Now I can't sit down for people. I can't find my own chair! It's WONDERFUL!
+c: Do you know why I use so much pepper? | Tell me. > +10 > I woke up on that beach, and I couldn't feel a thing. I was cold right through. Dot gave me a hot pepper broth. And I FELT it. So. Now everybody gets some. | Because you love it? > +10 > I hate it, a bit. It makes my nose run. But it makes people's faces wake up. It's worth a runny nose, that.
+c: You ever need anything lifted, buried, or fried, you come to me first.
+c: I'm not clever, I know that. But I know when somebody's hungry, and it isn't for food. You had that, when you came. You haven't got it now.
+c: Dot hummed today. At the sink. The happy one. I stood in the cold store so that I wouldn't put her off.
+c+eve: Come round the back. I've got the crispy bits off the bottom of the pan. That's not on the menu. That's for friends.
+spring+a: Wild leeks! I love a wild leek! It's an onion that's been in a fight!
+spring+b: The first peas. You eat them raw, standing up, with your eyes shut. That's the only recipe.
+spring+c: I've put a pot of basil on your gate. Talk to it. Not about pepper. It gets jealous.
+summer+a: It's hot in there. I've been cooked. If I lie down, turn me over in twenty minutes.
+summer+b: Hot pepper season! It's like having a birthday, but it hurts!
+summer+c: I take my supper down to the beach. To the place where she found me. I say thanks. I don't know who to. I just say it at the water.
+fall+a: Pumpkins! You can put anything in a pumpkin! I put a chicken in one! I put a smaller pumpkin in one!
+fall+b: There's a time every fall when I nearly remember. It's a smell. Tar and oranges. And then it's gone.
+fall+c: You bring me a crate of those potatoes, and I'll make you something that'll have you seeing your own grandmother.
+winter+a: Eat! It's winter! You've got to put a layer on! Look at me! I've never been cold in my life!
+winter+b: I leave a pot on the back step on cold nights. It's empty in the morning, and it's washed. I've never asked.
+winter+c: Sit there. I'm going to feed you until you can't button your coat. That's love, that is. That's how you do it.
+sun: Roast on Sunday. If you miss it, I'll take it personally. I take everything personally. It's why I'm good.
+sat: I got a new pepper at the market. The seller wore gloves. I'm so excited.
+fri: Big night! I've been chopping since noon! I've cried so much that I've got nothing left for the songs!
+inn: Did you eat? How much? That's not how much. Sit.
+inn+b: You see table two? They've gone quiet. That's the pie. That's what a good pie does. It shuts up a whole table.
+inn+c: I like to look through the hatch. All those heads. I count them. I think, 'Fed, fed, fed, fed.' It calms me down.
+party: [happy]FRIDAY! EAT! DANCE! EAT AGAIN! THAT'S HOW IT GOES!
+party+c: You see her? By the taps? In the good apron? I'm going to ask her to dance. She'll say no. Watch. This is the best bit of my week.
+dark: I don't like it black out there. I leave a lamp in the kitchen window. If somebody else washes up, I want them to know which way to crawl.
+lit: You know what I thought, when it lit? I thought, 'I know that light.' I've got no memory of it. But my feet turned round and walked towards it.
+lit+c: If that lamp had been on, I might never have been wrecked here. I thought about it all night. I went and found the switch, in my head. I'd leave it off. I'd leave it off every time.
+y2: Sailors can EAT! I made a stew for thirty. Eleven of them ate it. I've never felt so understood.
+y3: Three days of water. I cooked on the landing, on a bucket. I made soup out of everything. There was a boot in there, at one point. Nobody complained.
+y4: They'd put the road through the plum trees. My PLUMS, @. I wrote a letter. It was mostly drawings.
+y5: I'm voting for Dot. She's not running. I'm voting for her anyway. I vote for her every day.
+y6: A woman came in, off the coach. She heard me shouting at an onion, and she dropped her bag. She knew my voice.
+y7: No water to boil. So I fry. I grill. I pickle. I made a dry soup. We don't talk about it.
+y8: Ninety candles, on one cake! They stood me next to it, with a bucket! I've trained my whole life for that!
+y9: I taught Pim my stew. All of it. I'd never told anybody. He put it in a notebook. He asked, 'How much pepper?' I said, 'Son, look at their faces.'
+y10: Ten years of your vegetables! I've cooked every one! I never burned a single... I burned SOME. But with respect!
+a: That's not smoke. That's flavour, leaving.
+b: Bram eats the same thing every night. Pie, no gravy. I put gravy on it once. We didn't speak for a month.
+c: You looked sad when you came in. I put an extra dumpling in. You're smiling now. That's science.
+b: I sing when I cook. I don't know where I got the songs. They're in some other language. Nettie says that they're filthy.
+a: You grow it, I'll cook it. That's a deal. Shake. ...Sorry. That's butter.
+b: Edda's husband brings me the milk. He tells me which cow it's from! He tells me her MOOD! I put it on the menu! 'Rice pudding, contented.'
+b: Emeric made me a pan. You could sail in it. I cried on it, and it hissed.
+b: Percival eats like a bird. Like a small, worried bird. I hide butter in things for him.
+b: You know who knows food? Sable. That one from the woods. She smelled my stew and she said, 'More thyme.' She was RIGHT! I've been haunted.
+b: Oswin's honey goes in the ham. He came to see it done. He took off his hat to the ham.
+b: Nell's bread can stand up to my gravy. I shook her hand. She shook mine. I heard a click.
+a: Mina wants a receipt for the onions. I gave her an onion. I wrote on it.
+a: You smell that? That's garlic, saying hello.
+c: Cass sat in my kitchen for two hours. He didn't talk. I didn't talk! ME! I just fed him. He got up, and he washed his plate. I think that we're brothers now.
+c: Tamsin comes down with nothing on her but dust. Nobody feeds a woman who climbs that many stairs! I send her home with a pot. It's got a lid. It's got a hat, that pot.
+c: Percival counts the children. I count the plates. We caught each other at it. We nodded.
+spring+b: Wren asked for a sandwich that you can eat with one hand and no crumbs. I worked on it for a WEEK. She said it was 'well plotted'.
+summer+b: Alder came down, and he ate four bowls. He said that he'd forgotten about salt. How do you forget about SALT? I gave him a bag to take home.
+fall+b: Nettie and me, we do the crab races. For buttons. Mine's called Butter. He's slow, but he's delicious. ...He's DEDICATED. I meant dedicated.
+winter+b: Barnaby stands in the kitchen door when it's cold. He asks if there's anything he can do. I put a spoon in his hand. Now he's stirring. He's so happy.
+y6+b: The new people bring me recipes. One of them's got a dumpling that made me sit on the floor. I've asked if I can marry the dumpling. Dot said, 'After closing.'
+y5+b: Mina wanted to know why pepper's the biggest thing in the village budget. I made her a soup. She approved the budget.
+== Tar and Oranges :: Gus lost a year of his life and sometimes smells it.
+- Smell that! Did you smell it? Tar and oranges! ...No. It's gone. It's always gone.
+- I had a life, before the beach. I must have. I've got a scar here, and I don't know the story. I tell people it was a swordfish.
+? Does it frighten you? > +25 > It used to. I used to lie awake. What if I'd been a bad man? And then Dot said, 'You cried when you dropped an egg. You weren't a bad man.'
+? Maybe Nettie knows the ship. > +30 +nettie:10 > [surprised]Nettie! She's got lists! She's got all of the ships! All these years, I've been feeding that woman, and I never asked!
+== The Name on the List :: Nettie found a ship that might have been his.
+- Nettie found it. Three ships were lost, the year that the light went out. One was a trader, with oranges on board. She's called the Marigold.
+- There's a list of the crew. It says, 'Cook: A. Costa.' That's me, @. That's ME. I've got a letter in front of me. A!
+? Costa. It suits you. > +30 > [happy]COSTA! It sounds like something frying! I've been a Fennick for twenty-eight years. I took Dot's name, because I'd got none. I'm a Costa! ...I think that I'm still a Fennick, too.
+? Does anything come back? > +30 > No. Nothing. But I used to think that there was a hole there. And it isn't a hole. It's got oranges in it.
+== Nine Plates :: Gus learns that others from his ship were never found.
+- [sad]There were nine on that ship. I'm the one that got to the beach. I never knew. I've been singing in that kitchen for all these years, and I never knew that there were eight more.
+? You couldn't have known. > +35 > No. But I know now. So I'm going to do what I know how to do. I'm making nine plates tonight. You can help me carry.
+? Say their names. > +40 > * He reads them from Nettie's list, slowly, with his hat off. Someone at the bar puts down a glass. One by one, so does everybody else. // - There. That's all of us in out of the wet.
+== A Letter to Marigold :: Gus wrote to the port that the ship had sailed from.
+- I wrote to the port. The one the ship came from. Toby did the spelling. I said, 'Does anybody know a cook with an A in his name? He's loud.'
+- What if there's a family? What if they've been sad about me for thirty years, and I was here, putting pepper in things?
+? Then they'll be so glad. > +40 > You think so? Yes. Yes! If it was Toby. If it was Pim. If he turned up fat, and shouting? I'd break the DOOR down.
+? Whatever happens, you've got us. > +40 > I know that. I look at the plates, and I know it. All right. I'm posting it. HOLD MY ONION.
+== The Sister :: A letter came back from someone who knew him.
+- She wrote back! There's a sister! I've got a SISTER! She's called Rosa! She says that I was always loud!
+- My name's Augustin. AUGUSTIN! I picked 'Gus' because it was on the ladle! It was on the ladle because it was MY LADLE!
+? What else does she say? > +40 > That I used to burn the rice. That I sang to the pots. That I left home to cook on a ship, because I wanted to feed people who were a long way from home. [sad]I'd have liked him, wouldn't I? That boy. I'd have liked him.
+? Is she coming? > +40 > In the summer! With her children! And THEIR children! Dot's counting the beds! I'm going to need a bigger pan!
+== Rosa's Rice :: Rosa came to the inn.
+- She's here. She's in my kitchen. She's telling me that I'm holding the spoon wrong.
+- She made our mother's rice. I put it in my mouth and I remembered a blue door. Just that. A blue door, with the sun on it. After all these years.
+? Hold on to it. > +45 > I asked Bram to paint the kitchen door. Blue. He asked, 'What sort of blue?' I couldn't tell him. I just cried on him until he got it right.
+? What was the rice like? > +45 > Burned! She says that it's always burned! That's the RECIPE! It wasn't me! I was doing it RIGHT!
+== Too Hot :: Gus had to admit that he can't taste any more.
+- I've got to tell you a thing. You can't tell Dot. ...I can't taste it. The pepper. For months, now. I can't taste much at all.
+- That's why it's been so hot. I keep putting more in. A cook who can't taste, @. It's like a fish that can't swim.
+? Ask Toby to taste for you. > +45 +toby:20 > He puts the spoon in his mouth, and he tells me. 'Bit more salt, Dad.' And I put it in. And everybody says it's the best I've ever done. We're a good cook, the two of us.
+? See Doctor Frost. > +45 +linnea:10 > She says that it's the pepper! I burned it off! It'll come back, if I stop! For a MONTH! A month with no pepper! I'd rather go back in the sea!
+== Without a Recipe :: Gus is writing a cookbook, more or less.
+- Juniper says I've got to write it down. The stew. For 'the archive'. I said, 'You can't write down a stew. It's like writing down a hug.'
+? Try. I'll help. > +45 > * You write while he waves his arms. The finished recipe says: 'Onions. More onions. Something that somebody grew. Shout at it. Wait until the window steams up. Feed everyone.' // - [happy]That's it! That's EXACTLY it! How did you KNOW?
+? Draw it. > +45 > I drew it! That's the pot. That's the fire. That's all of the people. It's mostly people. Juniper had it framed.
+== Fifteen Hundred Dances :: Gus and Dot have been married for a long time.
+- You know how many times I've asked Dot to dance? I worked it out. Every Friday, for more than thirty years. Over fifteen hundred.
+- And every time, just for a second, when she says no, I think, 'What if she means it, this time?' I've never told anybody that.
+? Have you told her? > +50 +dot:30 > I did. She went all quiet. And on Friday, she came round the bar, before I'd even opened my mouth. She held out her hand. SHE asked ME. I dropped the whole trifle.
+? She never means it. > +50 +dot:20 > I know. Up here, I know. But there's still a man on a beach in there somewhere, who can't believe his luck. He's never going to believe it. That's all right. It keeps him polite.
+== A Lamp in the Window :: Ten years on, somebody else washed up on the beach.
+- There was a boy, on the beach. This morning. His boat went over. He was cold right through. He'd crawled up to the kitchen door. He said that he'd seen the lamp.
+- I gave him the broth. The pepper one. And he coughed, and he went red, and then his face woke up. I knew it. I KNEW that face. It was mine.
+? What will happen to him? > +50 > He'll go home, when he's better. He's got a home. But he asked if he could hold the ladle, and I took it down off the wall. I've never let anyone touch that ladle. He stirred. He was TERRIBLE. It was beautiful.
+? You kept the lamp lit. > +50 > [love]Every night. For all these years. I never knew if it was any use. You don't, do you? You just put it in the window. ...Come on. Sit down. There's soup. There's always soup.

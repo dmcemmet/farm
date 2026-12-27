@@ -1,0 +1,128 @@
+a: Come where I can see you, dear. No, that's the coat stand. There you are.
+a: I forget names, and I never forget a kindness. It works out quite fairly.
+a: You're from the farm. I knew that. I wanted to see if I knew it.
+a: Sit down, sit down. Nobody was ever sorry that they'd had a sit-down.
+a: Do you take sugar? | Yes, please. > +5 > Good. I don't trust people who don't. They're always planning something. | No, thank you. > +5 > Oh, dear. Well. I'm sure you've got other qualities.
+a: My son's the mayor. Nobody was more surprised than he was. He'd only gone to the meeting to put the chairs out.
+a: The young ones think that I don't hear them. I don't. But I do like to be asked.
+a+morn: I'm always up with the birds. I don't care for their conversation, but they mean well.
+a+eve: It's getting dim. Would you read me the clock, dear? No, the big one. No matter. It's later than it was.
+a+rain: Listen to that. We used to put out every pot in the house. It was like an orchestra of cooks.
+b: I've knitted you something. It was going to be a hat. It may be a tea cosy. You decide.
+b: You always wait for me to finish my sentences. Even the ones that I've lost. That's lovely manners.
+b: I had a word this morning, and it flew off before I could use it. If you see it, it's blue, and it means 'long ago'.
+b: Shall I tell you a secret about getting old? | Yes, please. > +8 > You're still nine, inside. It's only the knees that are eighty. I still want to climb that wall. | Will I like it? > +8 > [happy]Not one bit! But you'll be in very good company, dear.
+b: I taught half of this village to knit. You can tell which half. They're the warm ones.
+b: Dot sends me the heel of the loaf. She thinks that I like it. I give it to the ducks. We've been doing it for eleven years, and I'd be so sorry if she stopped.
+b: You have a look of somebody. I'll get it. Don't tell me. ...No. But she was kind, whoever she was.
+b: Juniper asks me such careful questions. I tell her, 'Just ask, dear. I'm old, I'm not a vase.'
+b: When you lose your place in the day, look out of the window and find something that's growing. That's what I do.
+b+noon: Is it lunch? I've had lunch. I may have had it twice. It was very nice both times.
+c: I knew your step on the path! I said to the kettle, 'That's my farmer.'
+c: I may forget what you told me, dear. I won't forget that you came.
+c: You're the first person in years to ask me what I think about tomorrow. They all want yesterday.
+c: Would you hold this wool? | Hold it. > +10 > * You sit with your hands out while she winds. Neither of you says a word for ten minutes. // - [love]There. That's what I miss, when people say they're lonely. It's not talk. It's somebody to hold the other end. | For how long? > +10 > [happy]Until you're forty! Go on. It's only a small ball.
+c: If I ever don't know you, tell me about the time you fell in the duck pond. I'd know you anywhere by that.
+c: I've put you in my prayers, just after the family, and well before the government.
+c: I wasn't afraid of forgetting, you know. I was afraid of nobody minding. And then you wrote it on a card for me, and put it by my bed.
+c+eve: Stay until I nod off. You needn't creep out. I like to hear a door shut kindly.
+spring+a: Is that a primrose? I had a dress that colour. I was told that I was a menace in it.
+spring+b: The sweet peas are up. I talk to them. They're climbing towards somebody, that's how they look. I know just how they feel.
+spring+c: Another spring, dear! I'd ordered it, but you can never be sure that they'll deliver.
+summer+a: I like the heat. It gets into the bits that the fire can't reach.
+summer+b: We used to swim off the rocks. In our petticoats! There were three of us. There were three. I'm nearly sure.
+summer+c: Take off your shoes and put your feet in this bowl. I've got lavender in it. We're ladies of leisure until four.
+fall+a: The evenings draw in. I keep a light in my window. I couldn't tell you why. My mother did it.
+fall+b: I always feel that I've left something on the stove, this time of year. I go and look. It's never the stove.
+fall+c: Will you walk with me to the memorial? I like to say good evening. It's rude, otherwise. We've known each other such a long time.
+winter+a: Wrap up, dear. A cold's only a visitor, but it does stay to supper.
+winter+b: It's my birthday this month. I'm a number. I'd rather have a cake.
+winter+c: Snow! Do you know, I still open the curtains slowly, in case it's a present.
+sun: I put on my good brooch on Sundays. It's not for anybody. It's so that the brooch gets out.
+sat: That Zephyrine never ages a day. I said so to her. She said, 'I pay in advance.' Isn't that peculiar?
+inn: It's so nice and noisy. When you're old, people keep turning the world down.
+inn+b: Have they done the one about the sailor yet? I'm only allowed to sing the first verse.
+inn+c: If I drop off, don't wake me. I like to dream with people in the room.
+party: [happy]Friday! I had a nap from two until five. I'm going to outlast the lot of you.
+party+c: [love]Give me your arm, dear. One turn around the floor. My feet remember it. I'm just along for the ride.
+dark: It should be brighter than this, at night. Don't you think? I always think so. And then I can't say why.
+lit: [happy]There it is, there it is! Oh, turn me round, dear, I want to feel it on my face.
+lit+c: Isolde came to tea. She's exactly as cheeky as she was. She said, 'You got old, Hes.' I said, 'You got late.' We laughed until the cups rattled.
+y2: There's a sailor boy who carries my basket up the hill. He calls me 'ma'am'. I've slowed right down. I don't want to waste him.
+y3: I sat on the top stair, all through the flood, and I told the little ones about the last one. It helps them, to know that there's an after.
+y4: Is it to be a road? There was a road when I was a girl. It went away. They do, you know. You can't trust them.
+y5: Barnaby's stopped being mayor! I've got my boy home. He's under my feet, and he's useless with beans, and I'm so happy.
+y6: The Marlows came back! They'd a little girl, with plaits. She's got a little girl, with plaits. I gave her a toffee, and then I had to sit down.
+y7: You can smell the dust. My mother used to say that the rain's only resting. She'd set a clean glass out for it, every night.
+y8: Ninety, dear! NINETY! I've outlived two doctors, three mayors, and a tortoise.
+y9: They're all going off, the little ones. I gave each of them a pair of socks. You can't go wrong if your feet know that somebody loves them.
+y10: Ten years, is it? You came up my path and I called you Odile. I wasn't so very wrong, dear. I wasn't so very wrong at all.
+y2+c: I've written a list of all the people that I love, to keep it handy. It takes both sides of the card.
+b: Alder came down from his mountain today, for a loaf. He held the door for me. He's got such tired eyes. I always think he's about to say something.
+a: I've got a brother. Or I had. No, I'm thinking of a dog. He was a very good dog.
+b: Don't grow up too fast, dear. ...How old are you? Oh. Well, then. Don't grow up any further.
+c: I'd like you to have my recipe for apple cake. It isn't written down anywhere. You'll have to come on Thursdays, until you've got it.
+fri: It's Friday. I know that it's Friday, because my feet are tapping, and nobody's told them to.
+c: You made me laugh so much, on Tuesday. Or somebody did. It had your boots on.
+b: Mina does my shopping, and she tells me that everything's 'on offer'. I taught that girl her numbers. I know just what she's up to.
+b: Emeric brought me a poker with a curl on the end. He said, 'It's to stop it rolling.' Then he looked at his boots. It's a rose, dear. Anybody can see that it's a rose.
+b: Hollis reads me the names of the new calves. I've suggested 'Kevin' every year.
+b: That Sable comes for tea. She says such cross little things, and she always does the washing-up.
+b: Oswin reads to me on a Sunday. He's got a lovely voice, when he forgets that he's using it.
+a: Greta and I haven't agreed since we were six. It's kept us both alive.
+c: Edda and I are teaching each other. She's showing me how to do it right, and I'm showing her how to do it wrong. She's coming along.
+c: Tamsin carried me up some stairs, once, or down them. I remember her shoulder. It smelled of soap. I felt as safe as a cup in a cupboard.
+c: Caspian plays me the old ones. He pretends that he's forgotten how it goes, so I'll sing it to him. He's a kind boy, under all that hat.
+fall+b: Nettie and I sat on the wall and we shouted at boats. They were very nice about it.
+winter+b: Percival brings the little ones to sing under my window. I turn my ear trumpet round, and I shout down it, 'LOVELY!' I haven't got an ear trumpet. It's a funnel.
+y7+c: Alder doesn't take sugar. All those years, I'd been worrying about what he was like, and it was right there. He just doesn't take sugar.
+== What's Your Name, Dear? :: Hesper has good days and bad days.
+- Hello, dear. Now, I do know you. Don't say. You're the... you've got the... oh, bother it.
+? I'm @. From the farm. > +25 > @. Yes! Of course. @, from the farm, with the kind hands. I'll put you by the kettle. That's where I keep the things I want to find again.
+? Take your time. > +30 > [surprised]Nobody ever says that. They always tell me, quickly, as if they were frightened of the gap. ...@! There. I found you by myself. Thank you, dear.
+- I do have days when it's all quite clear. I want you to know that I'm in here, on the other days, too. I'm only looking for the light switch.
+== The Man at the Gate :: Hesper remembers someone who used to walk her home.
+- There was a man who walked me home from the dances. I was a widow by then, with a grown boy. It was quite the scandal.
+- He never came past the gate. He'd say, 'Goodnight, Hesper,' and he would take his hat off. I can see the hat. I can't see the man.
+? What sort of hat? > +25 > A miner's hat. With a place for the lamp. He used to put a flower where the lamp should go. Isn't that a silly thing to remember? It was always foxglove.
+? Were you fond of him? > +30 > [love]Oh, I was going to marry him, dear. He hadn't asked. I was only waiting for him to notice. And then... I don't know. There isn't an 'and then'.
+== Foxglove :: Hesper worked out who the man was.
+- Alder brought me a loaf from the baker. I'd dropped my stick, you see, and he bent down to get it. And there was a foxglove in his buttonhole.
+- It all came in at once. Like when you open a door in the wind. It's him, @. It's HIM. He's been up on that hill for thirty years.
+? Does he know that you know? > +35 > No. I said, 'Thank you, that's very kind.' And I shut the door, and I stood behind it like a girl of fifteen.
+? Go to him! > +35 > I'm eighty-two, dear. I don't 'go to' people. I arrange to be sitting somewhere. ...The garden, I think. On Sunday. In my blue.
+- Don't you say a word to him. Unless he's slow. If he's slow, you may say several.
+== Goodnight, Hesper :: Alder and Hesper sat together in the garden.
+- He came. On Sunday. He stood by the gate, with his hat in his hands. I said, 'You can come through it, you know. It's never been locked.'
+{alder_brave}- He said that you had told him to be brave. You are a dear, interfering person.
+- He'd forgotten me too, you see. We'd each forgotten the other, and we'd both been lonely in the very same shape.
+? What happened then? > +40 +alder:30 > We talked until the bats came out. And then he walked me the forty steps to my own front door. 'Goodnight, Hesper,' he said. And I said, 'You're late.'
+? I'm so happy for you. > +40 +alder:20 > [love]So am I! At my age! I put salt in my tea, and I drank it anyway!
+== The Card by the Bed :: Hesper asks for help with remembering.
+- I've a job for you. I want it done properly, so I'm not asking Barnaby.
+- I want a card by my bed. For the mornings when I wake up, and I'm not sure. It should say the important things. Not the date. I don't care about the date.
+? What should it say? > +40 > Write this. 'You are Hesper. You are loved. It's all right not to know. Somebody is coming with the tea.' ...That's it. That's everything, isn't it? It's quite short.
+? I'll write it now. > +40 > * You write it in your best hand. She reads it twice, and presses it to her cardigan. // - What lovely handwriting. I'll believe it, in handwriting like that.
+== The Song :: Hesper teaches the old lantern song to the children.
+- They want me to teach them the lantern song. All of the verses. I said, 'I hope you've brought sandwiches.'
+- I was so worried. I thought, what if I stand up there, and it's gone? But do you know, it isn't in my head at all. It's in my feet.
+? Did they learn it? > +40 > The little ones did, in an hour. Children don't mind not understanding. It just goes in. They'll be eighty, one day, and it'll come out of their feet.
+? Will you teach me? > +40 > [happy]You've got a dreadful voice, dear! Sing up! That's right! It was never meant to be pretty. It was meant to be heard from the boats.
+== A Bad Week :: Hesper had a bad week and forgot nearly everyone.
+- They tell me that I had a bad week. I called Juniper by her mother's name. I asked Barnaby when his father would be home.
+- [sad]I'm not sorry for myself. I'm sorry for them. It's like being the only one who isn't at the funeral.
+? They'd rather have you like this. > +45 > Would they? ...You know, that's just what I'd have said about my own mother. How annoying, to be told a true thing in my own voice.
+? Did the card help? > +45 > It did. I read it, and I thought, 'Well, that's nice for her, whoever she is.' And then Alder came in with the tea. Just as it said. And I thought, 'Oh! It's ME!'
+== Ninety :: Hesper turned ninety, and she had something to say. :: 8
+- They all wanted a speech. I don't care for them, so I kept it to one line.
+? What was it? > +50 > I said, 'I forgot you all once, and I found out that I still loved you. So don't you worry.' And then I said, 'Cake.'
+? How does ninety feel? > +50 > Like being the last guest at a very good party, dear. My shoes are off. Nobody's going to ask me to stack the chairs.
+== Alder's Roof :: Alder is getting too old for the mountain.
+- He's coming down off that hill. I've told him. He's been carrying water up a mountain for thirty-seven years, to look at a view. We've got a view here. It's got a kettle in front of it.
+? What did he say? > +50 +alder:30 > He said, 'What will people think?' I said, 'They'll think you've got more sense than you used to.' He's bringing his chair on Wednesday.
+? Will you marry? > +50 +alder:20 > [happy]We're thinking about it, dear. We don't want to rush. It's only been forty years.
+== The Other End of the Wool :: Ten years on, Hesper gives you what she has been knitting.
+- It's finished, dear. I started it when you came. I kept thinking that it was done, and then something nice would happen, and I'd have to do another row.
+* It is a blanket, and it's enormous. Every stripe is a different colour. There must be hundreds.
+? What are the stripes? > +50 > The days that you came to see me. I didn't trust my head with them, so I gave them to my hands. The yellow ones are when you brought cake.
+? I don't know what to say. > +50 > [love]Then don't, dear. Just take the other end. That's right. ...Now, isn't that warm? That's what I was trying to say, the whole time.

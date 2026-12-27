@@ -1,0 +1,134 @@
+a: That's a landlubber's walk if ever I saw one. Ye've got both feet on the ground. Disgustin'.
+a: Don't touch me rod. Don't touch me chair. Ye can touch the kettle.
+a: I've been round the world six times. Got lost for four of 'em.
+a: Sit down, turnip. Yer blockin' the horizon.
+a: Can ye swim? | Like a fish. > +5 > Fish don't swim, they just live there. But all right. I'll throw ye in later, and we'll see. | Not very well. > +5 > Hah! Nor can I! Fifty years at sea! It does wonders for yer steerin'!
+a: That gull's called Bernard. He owes me a sandwich.
+a: I don't tell lies. I tell stories that've been out in the weather.
+a+morn: Been up since four. The sea was already up. She always is. Smug.
+a+noon: Chowder for lunch. Chowder for supper. If I'm feelin' wild, there's chowder.
+a+eve: Red sky. That's a good day tomorrow. Or a fire. Either way, bring a chair.
+a+rain: Stop hunchin'! It's only the sea, comin' to visit!
+b: I had a parrot, once. He could swear in nine languages. He retired. He's a vicar now.
+b: I like ye. Ye laugh in the right places, and ye bring yer own biscuits.
+b: Four blue lobsters, I've caught. And I put every one of 'em back. Don't tell the inn. I've got a reputation.
+b: What's yer favourite sort of weather? | A good storm. > +8 > THERE'S a sailor! There's one in there somewhere! It's just got turnips on top! | Clear and calm. > +8 > Aye. The young ones laugh. But ye get to my age, and flat water's as good as a hymn.
+b: That lass Maren's rebuildin' that boat plank by plank. Good hands. Her mum's hands. ...I've got a bit of grit in me eye. The other one. The one that ain't there.
+b: I play cards with Gus, of a Tuesday. He cheats. I cheat better. We've both got a lovely collection of each other's buttons.
+b: Ye know how to tell a good knot? It holds when ye need it, and it lets go when ye ask. I've known marriages worse built than a bowline.
+b: I drew that chart meself. The bit that says 'Here be nothin' much'? That was a Wednesday.
+b: Jory asked me how I got to be a captain. I said the last one fell in. He's been very careful round me since.
+b: Greta says I'm a menace. I've had it put on a cushion.
+b: Finn asked me to teach him to talk to gulls. So I taught him what I shout at Bernard. His mother's had words with me.
+c: I never had young 'uns. Had a crew. It's the same thing, but with more scurvy.
+c: If I had me old ship, I'd give ye the wheel. For a minute. In open water. With nothin' to hit.
+c: Ye've got a look about ye today. Like a boat ridin' low. Come on. Out with it. What're ye carryin'?
+c: What d'ye reckon happens, at the end? | We go home. > +10 > Aye. With the tide. That's how I'd have it. Everybody on the quay, wavin', and somebody shoutin' that I'm late. | I don't know. > +10 > Nor do I. I've charted everythin' else. I'm quite lookin' forward to an empty bit of paper.
+c: I'm glad ye came by. I'd been sittin' here agreein' with meself, and it's bad for the character.
+c: Maren made me a scarf. It's dreadful. It's got a sleeve. I've worn it every day since.
+c: That bench there? Best seat in the world, and I've been all round it to check.
+spring+a: First sail of the year! Not mine. I just like shoutin' it.
+spring+b: I scrape the boat, I tar the boat, I swear at the boat. That's spring.
+spring+c: Come out with me in the dinghy. We won't catch nothin'. We'll just be rude to the harbour from a new direction.
+summer+a: Put a hat on! Yer noddle's goin' the colour of a boiled crab!
+summer+b: Swam in the moonlight last night. I frightened a seal. He frightened me first.
+summer+c: Sleepin' on the beach is good for ye. Ye wake up with sand in yer ears, and ye can't hear any nonsense until noon.
+fall+a: Big blow comin'. Check yer shutters. Then check yer neighbour's.
+fall+b: Fall's when I go quiet. It were a fall night. ...Never mind. Pass the salt.
+fall+c: On me birthday I pour one out for every ship I sailed on. There were eleven. By the end I'm very fond of the sea.
+winter+a: Cold? I've been so cold that I had to snap me beard off. I never had a beard. That's how cold it was.
+winter+b: The sea goes black, this time of year. Ye look at her, and she don't look back. I light a candle. It's daft. I light it anyway.
+winter+c: Get in here. Boots off. I've put a drop of somethin' in the cocoa. It's mostly cocoa. It's partly cocoa.
+sun: I don't sail on a Sunday. Not religious. Just had a very bad one, once.
+sat: Zephyrine sold me a compass that points to what ye want most. It just points at the inn. I could've told her that for nothin'.
+fri: Friday! I've washed! Smell that! That's SOAP!
+inn: This is me chair. I've worn it to the shape of me. If ye sit in it, ye'll come over all salty.
+inn+b: Did I tell ye about the whale? I did? Which one? There's a longer one.
+inn+c: Look at this lot. I've seen palaces. I've seen a mountain made of glass. I'd swap 'em all for this one smelly room.
+party: [happy]MORE! Louder! I want 'em to hear us in SALTREACH!
+party+c: Up! Up on yer feet! I'm eighty next year, or I might be, I lost count in the tropics! DANCE!
+dark: Ye can't bring a boat in here after dark. Not now. There's rocks out there with names. I knew the lads that they're named for.
+lit: Nine leagues, turnip! I sat on the sand and I blubbed like a babby! Bernard was embarrassed for me!
+lit+c: If that'd been burnin', that night... no. It wasn't. But it's burnin' now, for some other lass's mum. That'll do. That'll have to do.
+y2: There's a tall ship in, and I know her captain. I taught her! She was the cabin girl! She called me 'ma'am'! I nearly fell in!
+y3: They wanted a boat to get folk off the low houses, in the flood. In the dark, in that water. I never even stopped to put me hat on. I went, @. This time I WENT.
+y4: A road! What's wrong with the big wet road that's already there?
+y5: I stood for mayor. My whole policy was 'Free chowder'. I got nine votes. I only know eight people that I'd bribed.
+y6: A fella came off the boat, and he says, 'You brought my grandparents out of here, Captain.' He shook me hand. He wouldn't let go of it.
+y7: Never thought I'd be short of water. I've spent me whole life tryin' to keep it out.
+y8: Hesper's ninety, and she says that I'm to behave at her party. I've bought a cannon. It's a small one.
+y9: They've all got their sea bags packed, the young 'uns. I gave 'em each a bit of string. They said, 'What's it for?' I said, 'Ye'll know.' I don't know either. But ye always need string.
+y10: Ten years, turnip. Ye've still got a landlubber's walk. I've got rather fond of it.
+b: I've got a bottle here with a letter in it. Found it off the Cape. It just says, 'Sorry, wrong bottle.' I think about that a lot.
+b: Ottilie logs every boat in and out. I asked her to log me chair. She did. 'Vessel: chair. Berth: permanent.' Lovely woman.
+a: Never whistle on a boat. It calls the wind. Never whistle near me, neither. It calls me.
+c: I don't say it much. But when I see ye comin' down that beach, me heart goes up like a flag.
+b: Doctor Frost told me to give up the pipe. So I gave it up. I'm just holdin' it. For a friend. The smoke's the friend's.
+c: Me eye? D'ye want the truth? It was a cork. A birthday party. I was forty-one. I've never told a soul. If ye breathe a word, it was a kraken.
+b: Caspian's put me in a song. I've got both eyes in it, and I'm six foot tall. I've told him to leave it.
+b: Ottilie runs a tight harbour. If she'd been on my crew, we'd have been home for tea every time. We'd never have discovered anythin', mind.
+b: Percival asked me to talk to the little 'uns about geography. I showed 'em me scars. That one's the Cape. That one's a very bad pub.
+b: Hollis gave me a duckling. Me! It follows me about. Bernard's not speakin' to either of us.
+b: That Isolde's got a mouth on her like a bosun. I'd have followed her anywhere.
+b: Bettany makes me nets, and I tell her they're too good for fish. She says they're too good for ME.
+b: Linnea comes for a swim when she thinks nobody's lookin'. She does twelve lengths, dead straight. Then she floats on her back, and she giggles. I've never let on.
+a: Ye see that harbour? Clean as a whistle. That's Ottilie. Ye see that beach? That's me.
+c: Cass and me've got a sort of a club. We never talk about it. We just both know what's out there. He brings the cheese.
+c: Hesper sings, and I do the rude bits. We've been threatened with the vicar.
+c: Gus was off a ship called the Marigold. I found her on me list. I'd drawn a line under that name, thirty years back. And he'd been servin' me soup.
+winter+b: Rowan carved me a whale. It's got a look on its face. How'd he know about the look?
+y5+b: Mina banned me cannon. In writin'. It's the nicest letter I've ever had. It says, 'with the greatest affection' and 'on pain of a fine'.
+== Salt :: Nettie warns you about the sea, and stops halfway through.
+- Sit. I'll tell ye the only rule there is. If ye hear somebody callin' from the water, ye go. Ye don't think. Ye don't look at the sky. Ye go.
+- I've broken it once.
+? What happened? > +25 > ...Nothin'. That's what happened. Nothin' at all. It's the loudest thing that I ever did. Drink yer tea.
+? You don't have to say. > +30 > No. I don't. Ye're a good lad or lass or whatever ye are, turnip. I'm an old coward with a nice hat. Drink yer tea.
+== The Only Boat :: Nettie tells you why she didn't sail after Maren's mother.
+- I want to tell ye somethin', and then I want ye to not be nice about it.
+- That night. When the light went. Maren's mum was out past the head, and she was burnin' a flare. I saw it. I had the only boat fit to go. I had me hand on the rope.
+- [sad]And there was a crowd on that quay. Little 'uns. The sea was comin' over the wall. And I thought, 'If I go, that's the boat gone, and there's forty here.' So I let go of the rope.
+? You saved forty people. > +30 > Aye. That's what I say to meself. It's a good, sound sum. I've done it every night for thirty years. It always comes out the same, and there's always a flare in it.
+? Maren doesn't know, does she? > +35 > She thinks that nobody saw. I've sat across from that girl at breakfast for all her grown life. And I pass her the jam.
+== The Flare :: You tell Nettie what you think she ought to do about Maren.
+- She asked me. Straight out. 'What happened that night, Nettie?' I put me spoon down, and I walked right out to the end of the pier.
+- I've faced hurricanes. I've faced a mutiny. I can't face that one lass over a boiled egg.
+? She deserves to hear it from you. > +35 +maren:20 !nettie_told > She'll hate me. ...Aye, well. She's got the right. Better that she hates me true than loves me wrong. I'll do it. I'll do it before I've got me hat on, or I'll run.
+? She'll still love you. > +35 +maren:15 !nettie_told > Ye can't promise that. Ye've got no business promisin' that. ...Say it again. I'm goin' in.
+== Boiled Eggs :: Nettie and Maren are talking again.
+- She didn't come back for nine days. I set the table every mornin'. I ate two eggs. I hate eggs.
+- And then this mornin', the door opens. And she sits down. And she doesn't say a word. She just passes me the jam.
+? And what did you do? > +40 +maren:20 > I ate it. I didn't have any bread. I just ate the jam. I'd have eaten the spoon.
+? I'm glad. > +40 +maren:15 > She said, 'You should've told me years ago.' And I said, 'I know.' And she said, 'I'd have made the same call.' And then we both looked at the sea for a good long while, 'cause it was that or look at each other.
+== Bernard :: Something is wrong with Nettie's gull.
+- He's not come. Bernard. Three days. I've left out a whole sandwich. With the crusts ON.
+- It's only a gull. There's ten thousand of the beggars. I don't know why I'm standin' here.
+? Shall we look for him? > +40 +finn:15 > * Finn finds him, under the pier, with a hook in his wing. Nettie holds him in her coat while Linnea cuts it free. Nettie swears, very gently, the whole time. // - He BIT me! Did ye see that? He bit me! Oh, ye wicked, wicked bird. I missed ye.
+? You're allowed to miss him. > +40 +finn:15 > Aye, well. I'm not good at it. I'm... hold on. Is that Finn? What's he got up his jumper? Is that... BERNARD! Ye feathered SWINE! Where've ye BEEN?
+== The Low Houses :: Nettie went out in a storm for the first time in thirty-three years. :: 3
+- Folk keep shakin' me hand. About the flood. I wish that they'd stop it.
+- I heard somebody shout, that's all. From the water. And me legs just went. I was at the oars before I knew it. I'm eighty, near enough. I'd got me nightcap on.
+? Were you afraid? > +40 +maren:10 > There wasn't time. I looked round, and there was somebody else in the boat, at the other oar. Maren. She never said a word. She'd just got in. We brought off eleven.
+? You kept the rule. > +40 +maren:10 > I did. I kept the rule. It don't make up for the other. I thought that it would. But it sits next to it now. So that one's not so lonely.
+== The Name on the Wall :: Nettie went to the memorial for the first time.
+- I went up to that memorial. I've never been. I always say I've got a bad knee. I've got two very good knees.
+- I found her. 'Ingrid Tallow.' I'd brought a flower. I felt a right fool. So I said, 'Yer girl's done well. She's got yer hands. She burns everythin' she cooks.'
+? I'm sure she heard you. > +45 +maren:15 > I don't know about that. But I'll tell ye what. I turned round, and there was Cass. He'd come for his brother. He gave me a nod. I gave him a nod. We've lived on the same beach for thirty years, and we'd never once mentioned it.
+? That took courage. > +45 +maren:15 > It took a flask. ...It took both.
+== The Whale :: Nettie finally tells the true version of the whale story.
+- Ye've heard me tell the whale. There's one version where I wrestle it. There's one where it's got a town on its back. D'ye want the real one?
+- I was nineteen. We were becalmed. Dead flat. Eleven days. No water left. I went up on deck to be by meself, and I'd made up me mind that that was that.
+- And she came up. Right next to me. She didn't do a thing. She just looked. An eye as big as a plate. She stayed there all night. And in the mornin' there was wind.
+? Why do you never tell it that way? > +45 > 'Cause they'd go quiet. And then somebody'd be kind to me. It's a lot easier to say that I wrestled it.
+? Thank you for telling me. > +45 > That's what I try to do, ye know. When somebody's becalmed. I can't bring any wind. I just come up alongside.
+== The Last Voyage :: Nettie went to sea one more time.
+- We did it. Maren took me out. In her mum's boat. Past the head. I sat in the bow, like a figurehead, wrapped in about nine blankets.
+- She said, 'Do you want the wheel?' And I said, 'No, lass. I know where it goes. I want to see where YOU go.'
+? How was it? > +50 +maren:20 > It was flat as a plate. There was a bit of sun. We had egg sandwiches. I've crossed oceans, @. That was the best one. We were gone for three hours.
+? Where did she take you? > +50 +maren:20 > To the place. Where the flare was. She'd got a wreath. We put it in together. And then she turned the boat round. And she looked at the light, and she said, 'Come on, Nettie. Let's go home.' And we DID.
+== Yer Watch, Turnip :: Ten years on, Nettie hands over her telescope.
+- Here. Take it. Don't argue. It's got a crack in it, and it smells of fish.
+* It's her brass telescope. Scratched along the side, in tiny letters, are the names of eleven ships. Beneath them, newer, is a twelfth: 'The Good Ship Turnip.'
+- I can't see the horizon no more. Not with this eye. It's all just light and wet. So somebody's got to do the lookin'.
+? What should I look for? > +50 > Anybody comin' in. Anybody goin' out. And anybody who's just sittin' there, not movin'. Ye go to them first. Ye'll know what to do. It's what ye did with me.
+? I'll tell you what I see. > +50 > [happy]Will ye? Every day? Even if it's nothin'? ...ESPECIALLY if it's nothin'. Go on, then. Start now. Tell me what the sea's doin'.
+* You look. You tell her. It takes quite a long time, and she laughs in all the right places.

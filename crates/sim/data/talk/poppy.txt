@@ -1,0 +1,135 @@
+a: State your business. ...That's fine. I just like to ask.
+a: I'm not nosy. I'm thorough.
+a: You've got straw on you. So you've been in a barn. Or a scarecrow fight. I'll find out which.
+a: Where were you at half past ten this morning? | On my farm. > +5 > Can anybody confirm that? Can the cow? ...I'll be speaking to the cow. | That's private. > +5 > Interesting. Very interesting. I'm underlining it.
+a: I've got a magnifying glass, a notebook, and a biscuit. The biscuit isn't evidence. It's lunch.
+a: Everybody's hiding something. Usually it's sweets.
+a: I'm ten in the summer. My handwriting's already eleven.
+a+morn: Good morning. If it IS a good morning. I've not finished checking.
+a+noon: I'm on my lunch break. Crimes will have to wait until one.
+a+eve: I'm doing my rounds. I check all of the doors. The bakery's never locked. I've told him.
+a+rain: Rain washes away footprints. It's the enemy of justice.
+b: I moved you from 'suspects' to 'witnesses'. It's a big step. Don't waste it.
+b: My mother has a locked drawer. I could open it. I've decided that it'd be rude. That was a hard week.
+b: I've solved four cases this month. Two of them were Pim.
+b: Would you make a good detective? | I notice things. > +8 > What colour's my hair ribbon? Don't look! ...It's red. You looked. But you looked FAST. | I trust people too much. > +8 > That's all right. You can be the one who's nice to them. Then I come in.
+b: Finn tried to report a missing fish. He was holding it. He said it was 'missing the sea'.
+b: The trick is to write down the boring things. It's always in the boring things.
+b: Father goes red if you ask him anything. He'd be a terrible criminal. It's very restful, having one in the house.
+b: Did you know that footprints get deeper at the front when you're sad? No. Nor did I. I'm testing it.
+b: I asked the Mayor thirty questions. He answered twenty-nine. I went home and I drew a circle around the other one.
+b: People will tell you anything, if you don't say anything. You just look at them. Like this. ...See? You want to tell me something.
+c: I've got a file on you. It's forty pages. It says 'Friend' on the front. I had to buy a different colour of ink.
+c: If anything ever happens to you, I'd find out who did it. I just thought that you'd sleep better.
+c: You're the only one who asks me how the case is going, and then listens to the whole case.
+c: Can I tell you something off the record? | Off the record. > +10 > Sometimes I make the mysteries up. Because if there's a mystery, then it means that something's going to be explained. | I'm listening. > +10 > I don't always like finding out. People think I do. I like it when I'm nearly there. After that, you've got to know it for ever.
+c: I made you a badge. It says 'Deputy'. I spelled it right. I checked.
+c: I wrote down one good thing about everybody. It took me all day. It's my longest case, and there wasn't even a crime.
+c: You never laugh at the magnifying glass. I noticed that on the very first day. It's on page one.
+spring+a: Somebody has been digging in the flower beds. The suspect's got big ears and a white tail.
+spring+b: I'm pressing leaves, in case they're ever needed in court.
+spring+c: We should go and look for clues in the woods. There isn't a case. I just think that there'd be clues.
+summer+a: Sand is no good for prints. It's got no memory.
+summer+b: I had a birthday. I got a lock-picking set. It was from Emeric. Mother's gone quiet.
+summer+c: I taught you how to follow somebody without being seen. You were awful. I had the best afternoon of my life.
+fall+a: It gets dark at five. That's when it all happens. That's when I have to be in bed.
+fall+b: On Hollow Night, everybody wears a mask. I knew all of them in four minutes. It's the shoes.
+fall+c: I left a flower for the name on the memorial. I'm not sad. I just think that somebody ought to be on her side.
+winter+a: Fresh snow! The whole village is a piece of paper, and everybody's writing on it!
+winter+b: I tracked a set of prints for an hour. They were mine. I'd gone in a circle. I've put it down as 'training'.
+winter+c: Sit by the stove. I'll read you my old cases. You can say, 'Good heavens,' in the right places.
+sun: I tidy my evidence on Sundays. I found a sandwich from the spring. It's a different kind of evidence now.
+sat: Zephyrine's cart has no wheel marks behind it. Not one. I've measured. I've asked her, and she gave me a sweet.
+fri: They all go to the inn tonight. If you wanted to rob a house, you'd do it tonight. I've told everyone. Nobody has thanked me.
+inn: I sit with my back to the wall. You've got to. Also, it's near the puddings.
+inn+b: See him? He's had three. See her? She's only pretending to have one. See Dad? He's humming. That's everyone.
+party: I'm not dancing. I'm observing. ...That's just how I observe.
+party+b: I've got a new rule. On Fridays, I put the notebook in my coat. I still notice things. I just don't tell them that I have.
+dark: Why would a village have a lighthouse, and never say what it was for? I asked nine people. They all looked at their shoes.
+lit: Case number one. My first ever case. 'What was in the space?' It's CLOSED. I wrote it in capitals.
+lit+b: Miss Vane read my whole file about her. She said that I'd got her height wrong. I've put in a correction.
+y2: The sailors have got tattoos! It's like being able to read people! That one loves his mum!
+y3: In the flood, I made the list of who was safe. I went round, and I ticked them off. I did it six times. It's the most important list I've ever made.
+y4: Somebody moved the road surveyors' pegs. In the night. All of them. I know who it was. It was nine different people. It might have been ten.
+y5: I'm thirteen. I've had cards printed. 'P. Penhallow. Enquiries.' There's one for you. There's one for everybody. I had two hundred printed.
+y5+b: My mother's the mayor now. So I can't take cases against the council. It's called a 'conflict of interest'. It's very annoying.
+y6: A lady asked me to find her brother. A real case. A grown-up one. I didn't sleep. I found him, @. He was two villages away. He'd been looking for her, too.
+y7: Somebody's been filling the old folks' water jugs at night. I found out who. I've decided that some cases stay open.
+y8: Hesper asked me to find her glasses. They were on her head. I said that it was a very difficult case. I charged her one toffee.
+y9: I got in. The Academy. In Saltreach. To study law. I read the letter four times, to make sure that it was real. I checked the watermark.
+y9+c: You were my first witness. Will you look after the notebook? The first one. I don't want to lose it. And I don't want to take it, either.
+y10: I'm home for the holidays. I've got spectacles now. I look exactly as clever as I've always felt.
+y10+b: The professors asked me where I'd learned to question a witness. I said, 'There was a boy who ate a loaf.'
+a: There are eleven cats in Wickmere, and only four of them belong to anyone. Think about that.
+b: I asked Alder if he'd ever done a crime. He thought about it for ten minutes. He said, 'Not enough of the right ones.'
+c: If you were a mystery, I wouldn't solve you. I'd just keep turning the pages.
+b: Juniper says I can be her assistant when I'm twelve. I've put it in my diary. I've put it in HER diary.
+a: Don't move. You're standing on a clue. ...No. It's just a leaf. You can go.
+b: Pim's given up lying to me. He just says, 'Yes, all right, it was me.' It's taken all of the sport out of it.
+c: Mum smiled at you today before you'd even said anything. She doesn't do that. I've made a note.
+y6+c: I used to think that the truth was like a prize. You find it, and you win. I think it's more like a baby bird. You've got to be careful what you do with your hands.
+b: Emeric has got eleven different sighs. I've made a chart. Number seven's the one for when somebody nice has just left.
+b: I'm teaching Mister Alder about fingerprints. His have nearly worn off. He said, 'I'd make a very good burglar.' I've got my eye on him.
+b: Doctor Frost lets me look down the microscope. I looked at my own spit. There's a whole CITY in there. I've not swallowed since.
+b: Greta knows who broke the church window. She won't tell me. She says, 'He's sorry.' She's been saying it since before Mum was born.
+b: I followed Percival for a whole hour. He went to the tea room, and he went home, and then he went back to the tea room. He'd forgotten his hat. He was WEARING his hat.
+b: Hollis can't lie. I asked if he'd seen my pencil. He said no, and then he burst into tears. The goat had it.
+c: Ottilie gave me a rubber stamp. It says 'RECEIVED'. I've been receiving things all day. I've received my dad.
+c: I asked Bram if he missed his wife. You're not meant to ask that. He put down his hammer. He said, 'Nobody ever does ask.' We sat on the step. He told me how she laughed.
+fall+b: Tamsin and I keep watch on the tower. I do the looking, and she does the biscuits. We've seen nothing suspicious. It was wonderful.
+winter+b: Cass left footprints right up to the edge of the jetty, and then they stopped. I ran all the way home. He'd got in a BOAT. It's a very good lesson about boats.
+y4+b: Caspian says that I've got a 'nose for a story'. I told him that I've got a nose for the truth. He asked me, 'What's the difference?' I've been up all night.
+== Case Number Ten :: Poppy is investigating the blank space on the memorial.
+- I'm glad you're here. I need somebody tall. Case number ten. The Empty Space.
+- There's a memorial, and it's got a gap. You can feel it with your finger. Someone took a name OFF. Why would you put a name up, and then take it off?
+? Maybe it was too sad. > +25 > Then you'd leave it up. That's what they're FOR. ...Unless it was sad, and it was somebody's fault. Oh. Oh, that's good. You're good.
+? I'll lift you up. > +30 > * She sits on your shoulders and goes over the stone with her magnifying glass, breathing hard. // - There's a letter! It's an 'I'! Don't drop me! There's an 'I'!
+- This stays between us. And Miss Juniper. And the cow.
+== The Whispering :: Poppy's parents are whispering, and she's afraid of what it means.
+- I need to talk to you. It's not about the memorial. It's about a private client.
+- Say there was a girl. And her mum's got a locked drawer, and her dad's sad, and they both stop talking when she comes in. What would you think?
+? I'd ask them. > +30 > She can't. Because what if they TELL her? She can solve anybody's case but that one.
+? It isn't always bad news. > +30 > [sad]I've looked it up. In stories, it's always bad news. ...But stories have got to be about something. I suppose that real people might just be whispering about soup.
+- You can tell the girl that you'll be about. If she needs a deputy.
+== Case Closed :: Poppy found out what was in the locked drawer.
+- I've got an announcement. The private client's case is closed. It was a STORY. My mum writes STORIES.
+- I was so scared. I'd packed a bag. I'd put in Dad's hat, so that I'd have something of his. And it was a book about a woman with a sword!
+? You must be so relieved. > +40 > I cried on the evidence. I'm not putting that in the file. ...I'm in it. Did you know? There's a cabin girl who notices everything. She saves them all in chapter twelve.
+? What did you learn? > +40 > That if you only look for clues to a bad thing, you'll find them. All of the same clues were there for the good thing. I hadn't even opened that page.
+== I. V. :: Poppy is proud of what she found out, and sad about it too.
+{lantern_lit}- She's real. Isolde Vane. I. V. I found her with a bit of charcoal, and then you went and got her. She came to my HOUSE. She ate a scone.
+{!lantern_lit}- I know the name now. The whole village does. Isolde Vane. I. V. I found it with a bit of charcoal.
+- And do you know what I felt? I thought that I'd be happy. I went and I hid in the shed. Because it was the Mayor. And I like the Mayor. He gave me a badge.
+? You can like someone who did wrong. > +40 +barnaby:10 > Can you? In the books, once you've found out who did it, they get taken away. Nobody ever says what you do if he lives next door, and he's sorry.
+? What did you do? > +40 +barnaby:15 > I went to see him. I said, 'You didn't answer question thirty.' And he did, @. He answered it. He took his hat off to do it.
+== The Client :: A stranger asks Poppy to find somebody who doesn't want to be found.
+- I've had a man in. He wants me to find his wife. He says that she ran off. He's offering a lot of money.
+- I've found her. It took me a day. She's here. She's not lost, @. She's hiding. She's got a bruise that's gone yellow.
+? Don't tell him. > +45 > I'm not GOING to. I told him that the trail had gone cold. I looked him right in the eye. I've never lied on a case before. I'd do it again before breakfast.
+? Tell Linnea and Bram. > +45 +linnea:10 +bram:10 > I already did. The Doctor's seen to her. And Bram went and stood next to the man, and he didn't say anything. He just had a hammer. The man's gone.
+- I thought that finding out was the whole job. It's not. It's only the first half.
+== The Unsolved One :: Poppy admits that one case beats her every time.
+- I've got one that I can't solve. I've had it for years. It's Zephyrine.
+- She's in a drawing in the museum. In a crowd. It's two hundred years old. She's got the same HAT, @. I asked her about it, and she said, 'Didn't it come out well?'
+? What if you never find out? > +45 > I used to hate that. I used to lie there and grind my teeth. ...I think I like it now. I like that there's one. It's like leaving a window open.
+? Shall I ask her for you? > +45 > NO! ...No. Don't. She might TELL you.
+== The Wrong Man :: Poppy accused somebody, and she was wrong.
+- [sad]I got one wrong. There was money gone, from the school. I said that it was the new boy. I said it in front of people. I had four clues.
+- It was behind the stove. It'd fallen. He'd done nothing. He'd just had a face that looked like he was used to being blamed.
+? Say it as loudly as you accused him. > +45 +percival:10 > I did. I stood on a chair. I said, 'I was wrong, and I'm sorry, and it was me who was lazy.' He didn't say anything. But the next day, he sat at my table.
+? Everybody gets one wrong. > +45 > I'm keeping it. In the front of the notebook. Not to be sad. It's so that I've got to turn past it, every time, before I write somebody's name.
+== The Offer :: Poppy could study in the city and isn't sure that she should. :: 8
+- They want me to try for the Academy. Miss Juniper wrote nine pages. NINE. There was a bit about charcoal that she'd crossed out, but you could still read it.
+- But who'll do it here? Who'll notice things? What if I go away, and somebody's sad, and nobody's written it down?
+? You taught us all to notice. > +50 > [surprised]...Did I? Oswin does it. He does, he looks at people's shoes now. And Pim asks questions. ...Oh. I've got a whole VILLAGE of deputies.
+? Go. Bring back what you learn. > +50 > That's it. That's what it's for, isn't it? I don't want to be a lawyer in the city. I want to be a lawyer HERE. So that nobody ever takes a name off a stone again.
+== The First Notebook :: Poppy gave you her very first notebook. :: 9
+- Here. It's all in there. Case one to case nine. The loaf's in there. There are actual crumbs.
+* On page forty, in careful round letters, it says: 'New person at farm. Goes home. Waters things. SUSPICIOUS.' Below, in fresher ink: 'Cleared.'
+? I'll keep it safe. > +50 > I know that you will. I ran a check on you. It took me nine years. You passed.
+? I'll miss you, Detective. > +50 > [love]You can't cry. If you cry, I'll have to write it down. ...I'm writing it down. 'Deputy: something in eye. Me: same.'
+== Question Thirty :: Ten years on, Poppy has one last question for you.
+- I've got a final question. It's for the file. You don't have to answer. But I've always wondered.
+- That first spring, you'd got nothing. A broken roof, and fifteen seeds. You could've sold it. Everybody thought that you would. Why did you stay?
+? Because somebody asked my name. > +50 > * She doesn't write it down. She just looks at you, for a while. // - That was me. I asked you. 'Name. Occupation. Favourite vegetable.' ...I was the REASON? I'm going to need a minute. And a different notebook.
+? I wanted to see what happened next. > +50 > * She doesn't write it down. She just grins, exactly the way she did when she was nine. // - [happy]That's the right answer. That's the only right answer that there is. Case closed.

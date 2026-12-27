@@ -12,6 +12,8 @@ pub const PH: i32 = 96;
 
 #[derive(Copy, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Pose { Walk(u8), Swing(u8), Hold, Sit, Blink,
+    /// Hands put somewhere, seated or not: left x, y and right x, y from the middle of the shoulders.
+    Reach(bool, i8, i8, i8, i8),
     /// Standing with a blank face and no ink: what `bust` enlarges and paints on.
     Bust }
 
@@ -126,7 +128,8 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let step = walking && f % 2 == 1;
     let bob = if step { -1 } else { 0 };
     let c = 16;
-    let sit = pose == Pose::Sit;
+    let sit = matches!(pose, Pose::Sit | Pose::Reach(true, ..));
+    let busy = matches!(pose, Pose::Swing(_) | Pose::Hold | Pose::Reach(..));
     // seated, the body comes down until the legs fold
     let drop = if sit { (CH - 3 - (h0 + 12 + if child { 1 } else { 2 } + th) - if child { 5 } else { 7 }).clamp(0, 7) } else { 0 };
     let hy = h0 + bob + drop; // crown of the skull
@@ -147,7 +150,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let cc = ramp(if child { 0xd84c48 } else if hs == "wild" { 0x5a5468 } else { 0x38405a });
     if has("wings") && !back { wings(&mut im, ty, side) }
     if cape && !back { let w = sh + 1; for y in ty..ty + th + 5 { let k = (y - ty) / 5; let (a, b) = if side { (c - 5 - k - step as i32, c) } else { (c - w - k, c + w + k) }; for x in a..b { im.set(x, y, if (x + k) % 4 == 0 { cc[0] } else { cc[1] }) } } }
-    if has("lute") && !back { { let w = ramp(0xb87840); let (x, y) = (c as f32 - 7.5, ty as f32 + 7.0); im.ell(x, y + 1.0, 3.6, 4.2, w[2]); im.ell(x + 1.0, y - 2.4, 2.4, 3.0, w[2]); im.ell(x - 0.8, y + 0.4, 1.2, 1.2, w[0]); im.rect(c - 11, ty + 9, 1, 3, w[3]); im.rect(c - 8, ty + 11, 4, 1, w[1]) } if !side { im.line(c + 6, ty - 1, c + 9, ty - 6, ramp(0x7a4a30)[2]); im.rect(c + 8, ty - 8, 3, 2, ramp(0x7a4a30)[1]) } }
+    if has("lute") && !back && !busy { { let w = ramp(0xb87840); let (x, y) = (c as f32 - 7.5, ty as f32 + 7.0); im.ell(x, y + 1.0, 3.6, 4.2, w[2]); im.ell(x + 1.0, y - 2.4, 2.4, 3.0, w[2]); im.ell(x - 0.8, y + 0.4, 1.2, 1.2, w[0]); im.rect(c - 11, ty + 9, 1, 3, w[3]); im.rect(c - 8, ty + 11, 4, 1, w[1]) } if !side { im.line(c + 6, ty - 1, c + 9, ty - 6, ramp(0x7a4a30)[2]); im.rect(c + 8, ty - 8, 3, 2, ramp(0x7a4a30)[1]) } }
     let blen = match hs { "long" | "flow" => 21, "wild" => 19, "wavy" => 14, "locs" => 16, "bob" => 12, "curly" => 11, _ => 0 };
     if !back && blen > 11 {
         let mut h = Img::new(CW, CH);
@@ -250,11 +253,12 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         Pose::Swing(0) if side => arm(&mut im, c as f32 - 2.0, ya, c as f32 - 10.0, ya - 7.0, false),
         Pose::Swing(k) => if side { let (x, y) = [(c as f32 - 5.0, -6.0), (c as f32 + 7.0, 0.0), (c as f32 + 6.0, 6.0)][k.min(2) as usize]; arm(&mut im, c as f32 - 1.0, ya, x, ya + y, false) }
             else { let y = [-8.0, 1.0, 6.0][k.min(2) as usize]; let i = if k == 0 { -3.0 } else { 3.0 }; arm(&mut im, xl, ya, xl + i, ya + y, false); arm(&mut im, xr, ya, xr - i, ya + y, true) },
+        Pose::Reach(_, lx, ly, rx, ry) => { let at = |x: i8, y: i8| (c as f32 + x as f32, ty as f32 + y as f32); let (l, r) = (at(lx, ly), at(rx, ry)); if side { arm(&mut im, c as f32 - 0.5, ya, l.0, l.1, true); arm(&mut im, c as f32 - 1.5, ya, r.0, r.1, false) } else { arm(&mut im, xl, ya, l.0 - 1.0, l.1, false); arm(&mut im, xr, ya, r.0 - 1.0, r.1, true) } }
         Pose::Hold => if side { arm(&mut im, c as f32 + 1.0, ya, c as f32 + 10.0, ya - 9.0, false); im.rect(c + 10, ty - 11, 2, 3, skin[2]) } else { arm(&mut im, xl, ya, c as f32 - 11.0, ya - 8.0, false); arm(&mut im, xr, ya, c as f32 + 9.0, ya - 8.0, true); for x in [c - 10, c + 8] { im.rect(x, ty - 11, 2, 4, skin[2]) } },
         _ => { let s = if walking { [0.0, 1.0, 0.0, -1.0][f as usize] } else { 0.0 }; if side { arm(&mut im, c as f32 - 1.5, ya, c as f32 - 1.5 - s * 3.5, ya + len - s.abs(), false) } else { arm(&mut im, xl, ya, xl, ya + len - s, false); arm(&mut im, xr, ya, xr, ya + len + s, true) } }
     }
-    if has("book") && !matches!(pose, Pose::Swing(_) | Pose::Hold) && !back { let x = if side { c } else { c - sh - 2 }; im.rect(x, ty + 5, 5, 5, rgb(0x4a78a8)); im.rect(x + 1, ty + 9, 4, 1, rgb(0xfff4e0)) }
-    if has("magnifier") && !matches!(pose, Pose::Swing(_) | Pose::Hold) && !back { let x = if side { c + 2 } else { c + sh }; let (x, y) = (x + 1, ty - 1); let g = rgb(0xe0b040); im.rect(x + 1, y, 3, 1, g); im.rect(x + 1, y + 4, 3, 1, g); im.rect(x, y + 1, 1, 3, g); im.rect(x + 4, y + 1, 1, 3, g); im.rect(x + 1, y + 1, 3, 3, rgb(0xb4dce8)); im.set(x + 1, y + 1, 0xffff_ffff); im.rect(x + 1, y + 5, 1, 3, rgb(0x7a4c2c)) }
+    if has("book") && !busy && !back { let x = if side { c } else { c - sh - 2 }; im.rect(x, ty + 5, 5, 5, rgb(0x4a78a8)); im.rect(x + 1, ty + 9, 4, 1, rgb(0xfff4e0)) }
+    if has("magnifier") && !busy && !back { let x = if side { c + 2 } else { c + sh }; let (x, y) = (x + 1, ty - 1); let g = rgb(0xe0b040); im.rect(x + 1, y, 3, 1, g); im.rect(x + 1, y + 4, 3, 1, g); im.rect(x, y + 1, 1, 3, g); im.rect(x + 4, y + 1, 1, 3, g); im.rect(x + 1, y + 1, 3, 3, rgb(0xb4dce8)); im.set(x + 1, y + 1, 0xffff_ffff); im.rect(x + 1, y + 5, 1, 3, rgb(0x7a4c2c)) }
 
     // ---- neck, collars ----
     let hx = c + lean * 2 + side as i32;
@@ -448,6 +452,13 @@ fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, blen: i32) ->
     };
     if has("hat_straw") { brimmed(&mut hd, 0xe4c064, 11, 5, 6, 0xb84c40); for x in (hx - 8..hx + 9).step_by(3) { hd.set(x, hy + 2, rgb(0xc09a48)) } }
     if has("hat_top") { brimmed(&mut hd, 0x443a54, 9, 9, 6, 0xb04450) }
+    if has("hat_flat") {
+        // a soft tweed cap with a short peak
+        let r = ramp(0x7a6a50);
+        for y in -4..3 { let i = match y { -4 => 4, -3 => 2, -2 => 1, _ => 0 }; for x in -8 + i..8 - i { let k = if x > 3 { 1 } else if x < -5 || y == -4 { 3 } else { 2 }; hd.set(hx + x, hy + y, if (x + y).rem_euclid(4) == 0 && (x - y).rem_euclid(3) == 0 { mix(r[k], r[0], 0.4) } else { r[k] }) } }
+        hd.rect(hx - 1, hy - 5, 2, 1, r[1]);
+        if side { hd.rect(hx + 3, hy + 2, 8, 1, r[1]); hd.rect(hx + 3, hy + 3, 7, 1, r[0]) } else if !back { hd.rect(hx - 6, hy + 2, 12, 1, r[3]); hd.rect(hx - 6, hy + 3, 12, 1, r[1]) }
+    }
     if has("hat_captain") { let r = ramp(0xf4f2ee); hd.rect(hx - 7, hy - 5, 14, 1, r[3]); hd.rect(hx - 9, hy - 4, 18, 3, r[2]); hd.rect(hx + 4, hy - 4, 5, 3, r[1]); hd.rect(hx - 8, hy - 1, 16, 1, r[1]); let n = ramp(0x2f4a6f); hd.rect(hx - 8, hy, 16, 2, n[2]); hd.rect(hx + 4, hy, 4, 2, n[1]); hd.rect(hx - 8, hy + 1, 16, 1, rgb(0xd8a840)); if !back { let o = if side { 3 } else { 0 }; hd.rect(hx - 6 + o, hy + 2, 12, 1, rgb(0x1e2438)); hd.rect(hx - 5 + o, hy + 3, 10, 1, rgb(0x2c3450)); hd.rect(hx - 1 + o, hy - 3, 2, 3, rgb(0xf0bc40)); hd.set(hx - 1 + o, hy - 1, rgb(0xa87820)) } }
     if has("hat_chef") { let r = ramp(0xf6f4f2); hd.ell(hx as f32 - 5.0, hy as f32 - 5.0, 4.0, 3.4, r[2]); hd.ell(hx as f32 + 4.0, hy as f32 - 5.0, 4.0, 3.4, r[1]); hd.ell(hx as f32 - 0.5, hy as f32 - 6.0, 4.6, 3.6, r[2]); hd.rect(hx - 6, hy - 4, 11, 4, r[2]); for x in [-3, 1] { hd.rect(hx + x, hy - 5, 1, 4, r[1]) } hd.rect(hx - 7, hy - 1, 14, 3, r[2]); hd.rect(hx + 4, hy - 1, 3, 3, r[1]); hd.rect(hx - 7, hy + 2, 14, 1, r[1]) }
     if has("hat_wizard") { let r = ramp(0x43347a); for y in 0..10 { let w = 1 + y * 7 / 10; let o = ((9 - y) * (9 - y)) / 14; for x in -w..w { hd.set(hx + x + if side { -o } else { o }, hy - 9 + y, if x > w - 2 - y / 5 { r[1] } else if x == -w { r[3] } else { r[2] }) } } let g = ramp(0xe0b040); hd.rect(hx - 7, hy + 1, 14, 1, g[2]); hd.rect(hx + 3, hy + 1, 4, 1, g[1]); for x in -11..11 { let e = !(-9..9).contains(&x); if !e { hd.set(hx + x, hy + 2, r[3]); hd.set(hx + x, hy + 3, r[2]); hd.set(hx + x, hy + 4, r[1]) } else { hd.set(hx + x, hy + 2, r[2]); hd.set(hx + x, hy + 3, r[1]) } } hd.set(hx - 3, hy - 1, rgb(0xffe8a0)); hd.set(hx + 2, hy - 3, rgb(0xffe8a0)); if !back { hd.rect(hx - 1, hy, 2, 2, rgb(0xffe8a0)) } }

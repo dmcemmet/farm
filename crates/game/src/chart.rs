@@ -12,7 +12,7 @@ pub fn place(kind: &str) -> Option<&'static str> {
     Some(match kind {
         "farmhouse" => "Your farmhouse", "inn" => "The Lantern Rest", "store" => "General store", "museum" => "Museum",
         "clinic" => "Clinic", "smithy" => "Emeric's smithy", "carpenter" => "Bram's workshop", "ranch" => "Hollis's ranch",
-        "manor" => "The manor", "beachhut" => "Fishing hut", "witchhut" => "Sable's cottage", "hermitage" => "The hermitage",
+        "manor" => "The Quills' house", "beachhut" => "Fishing hut", "witchhut" => "Sable's cottage", "hermitage" => "The hermitage",
         "lantern_tower" => "The Long Lantern", "flame_shrine" => "Shrine of the four flames", "vesper_shrine" => "Moth shrine",
         "mine_gate" => "The Underglow (mine)", "tearoom" => "The Dog-Eared Page, tea and books", "school" => "The schoolhouse", "harbour" => "Crane's Chandlery", "netloft" => "The Net Loft, home of the Rudds",
         "gablehouse" => "Gable House, home of the Linds", "lamphouse" => "The Lamp House", "bakery" => "Fennick & Fell, bakers", "bandstand" => "The bandstand", "fountain" => "The square", "ship" => "The 'Second Thoughts'", "telescope" => "Telescope", "board" => "Notice board", "stall" => "Saturday market", "shipbin" => "Shipping bin",

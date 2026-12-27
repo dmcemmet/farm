@@ -5,7 +5,14 @@ use MapId::*;
 
 pub type Scene = (&'static str, fn() -> Rig);
 fn fest(r: Rig) -> Rig { done(r.with(|w| w.pass_time(10.0))) }
+/// The inn, once everybody has had time to walk there.
+fn evening(day: u32, hour: f32, x: i32, y: i32) -> Rig {
+    let mut r = Rig::world(0, day, hour).at(Inn, x, y, Dir::Up).with(|w| w.npcs.iter_mut().for_each(|n| n.met = true));
+    r.run(20); r.g.w.min = hour * 60.0; done(r)
+}
+
 fn done(mut r: Rig) -> Rig { r.settle(); r }
+fn friends(w: &mut World) { for i in 0..w.npcs.len() { w.npcs[i].met = true; w.stats.insert(format!("tale_{i}"), 2); } }
 fn menu(m: Menu) -> Rig { let mut r = Rig::world(1, 9, 11.0).at(Farm, 40, 25, Dir::Right).with(lived_in); r.settle(); r.open(m); r }
 /// The village as it is found: nothing mended yet.
 fn ruins(w: &mut World) { w.works.clear(); w.flags.retain(|f| !f.starts_with("built_")); w.place_npcs_for_day(); w.ev.clear() }
@@ -39,6 +46,11 @@ pub const SCENES: &[Scene] = &[
     ("controls_playstation", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::PlayStation); r.settle(); r.open(Menu::Controls); r }),
     ("deck_controls", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Deck); r.i.screen = (1280, 800); r.settle(); r.open(Menu::Controls); r }),
     ("farm_ruins", || { let mut r = Rig::world(0, 2, 10.0).at(Farm, 62, 20, Dir::Up).with(ruins); r.settle(); r }),
+    ("shade_morning", || done(Rig::world(0, 9, 7.2).at(Town, 58, 44, Dir::Down))),
+    ("shade_noon", || done(Rig::world(0, 9, 13.0).at(Town, 58, 44, Dir::Down))),
+    ("shade_evening", || done(Rig::world(0, 9, 17.6).at(Town, 58, 44, Dir::Down))),
+    ("shade_farm", || done(Rig::world(2, 9, 16.5).at(Farm, 40, 24, Dir::Down))),
+    ("farm_first_day", || { let mut r = Rig::world(0, 2, 10.0).at(Farm, 40, 21, Dir::Up).with(ruins); r.settle(); r }),
     ("farm_ruin_house", || { let mut r = Rig::world(2, 2, 19.5).at(Farm, 40, 21, Dir::Up).with(ruins); r.settle(); r }),
     ("farm_raising", || { let mut r = Rig::world(0, 9, 11.0).at(Farm, 62, 20, Dir::Up).with(ruins).with(|w| { w.coop = 1; w.build_queue = Some(("coop".into(), 30)); raise(w, "barn") }); r.settle(); r }),
     ("ui_works_barn", || { let mut r = Rig::world(0, 9, 11.0).at(Farm, 66, 18, Dir::Up).with(ruins).with(|w| work(w, "barn", &[120, 100, 0, 800])); r.settle(); r.open(Menu::Of(Ui::Works("barn".into()))); r }),
@@ -71,6 +83,8 @@ pub const SCENES: &[Scene] = &[
     ("sample_winter", || done(Rig::world(3, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
     ("farm_orchard", || done(Rig::world(2, 9, 10.0).at(Farm, 29, 32, Dir::Down).with(sample_farm))),
     ("farm_pasture", || done(Rig::world(1, 9, 11.0).at(Farm, 58, 17, Dir::Down).with(lived_in))),
+    ("farmhouse_shabby", || { let mut r = Rig::world(0, 2, 7.0).at(FarmHouse, 7, 5, Dir::Right).with(ruins); r.settle(); r }),
+    ("farmhouse_mending", || { let mut r = Rig::world(0, 9, 9.0).at(FarmHouse, 7, 5, Dir::Right).with(|w| for k in ["floor", "windows", "hearth"] { w.flags.remove(&format!("built_{k}")); raise(w, k) }); r.settle(); r }),
     ("farmhouse", || done(Rig::world(0, 9, 7.0).at(FarmHouse, 5, 6, Dir::Down))),
     ("coop", || done(Rig::world(3, 9, 9.0).at(Coop, 6, 7, Dir::Up).with(lived_in).with(|w| w.place_animals()))),
     ("barn", || done(Rig::world(3, 9, 9.0).at(Barn, 7, 7, Dir::Up).with(lived_in).with(|w| w.place_animals()))),
@@ -104,7 +118,16 @@ pub const SCENES: &[Scene] = &[
     ("mountain", || done(Rig::world(2, 9, 15.0).at(Mountain, 31, 14, Dir::Up))),
     ("mountain_springs", || done(Rig::world(1, 9, 10.0).at(Mountain, 19, 24, Dir::Up))),
     ("mountain_hermitage", || done(Rig::world(3, 9, 10.0).at(Mountain, 9, 19, Dir::Up))),
-    ("inn", || done(Rig::world(0, 5, 19.0).at(Inn, 9, 8, Dir::Up))),
+    ("inn", || evening(2, 19.0, 14, 8)),
+    ("inn_upstairs", || done(Rig::world(0, 2, 22.8).at(InnUp, 12, 6, Dir::Up))),
+    ("inn_supper", || evening(3, 19.5, 27, 8)),
+    ("inn_friday", || { let mut r = evening(5, 20.0, 13, 8); r.g.w.cheer_in = 99.0; r.run(6); r }),
+    ("inn_toast", || { let mut r = evening(5, 20.0, 21, 8); r.g.w.cheer = 2.0; r.g.w.cheer_in = 99.0; r.run(12); r }),
+    ("carpenter", || done(Rig::world(0, 9, 11.0).at(Carpenter, 6, 11, Dir::Up))),
+    ("ranch", || done(Rig::world(0, 9, 11.0).at(Ranch, 6, 11, Dir::Up))),
+    ("beachhut", || done(Rig::world(0, 9, 11.0).at(BeachHut, 7, 10, Dir::Up))),
+    ("hermitage", || done(Rig::world(0, 9, 11.0).at(Hermitage, 5, 8, Dir::Up))),
+    ("inn_up", || done(Rig::world(0, 9, 11.0).at(InnUp, 14, 9, Dir::Up))),
     ("store", || done(Rig::world(0, 9, 11.0).at(Store, 6, 7, Dir::Up))),
     ("smithy", || done(Rig::world(0, 9, 11.0).at(Smithy, 6, 7, Dir::Up))),
     ("museum", || done(Rig::world(0, 9, 11.0).at(Museum, 7, 7, Dir::Up))),
@@ -150,6 +173,10 @@ pub const SCENES: &[Scene] = &[
     ("ui_shop", || ui(Ui::Shop("store".into()))),
     ("ui_cook", || ui(Ui::Cook)),
     ("ui_board", || ui(Ui::Board)),
+    ("ui_notices", || { let mut r = Rig::world(0, 20, 11.0).at(Inn, 17, 2, Dir::Up).with(friends); r.settle(); r.open(Menu::Of(Ui::Board)); r }),
+    ("ui_errands", || { let mut r = Rig::world(0, 20, 11.0).at(Inn, 17, 2, Dir::Up).with(friends).with(|w| { for e in ["neil", "jug", "quest"] { w.take_errand(e); } }); r.settle(); r.open(Menu::Bag(Tab::Journal)); r }),
+    ("board_harbour", || done(Rig::world(0, 20, 11.0).at(Town, 85, 49, Dir::Up))),
+    ("board_mine", || done(Rig::world(0, 20, 11.0).at(Mountain, 24, 15, Dir::Up))),
     ("ui_ship", || ui(Ui::Ship)),
     ("ui_museum", || ui(Ui::Museum)),
     ("ui_perks", || ui(Ui::Perks)),

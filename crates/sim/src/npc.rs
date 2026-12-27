@@ -1,7 +1,6 @@
 //! Villagers: schedules, pathfinding across maps, conversation, gifts, romance.
 use crate::data::*;
 use crate::map::*;
-use crate::rng::Rng;
 use crate::world::*;
 use serde::{Deserialize, Serialize};
 use std::collections::{BinaryHeap, HashMap, VecDeque};
@@ -25,13 +24,16 @@ pub struct Npc {
     #[serde(skip)] pub walk: f32,
     #[serde(skip)] pub pause: f32,
     #[serde(skip)] pub line_no: u32,
+    /// On a short wander about the place they were sent to.
+    #[serde(skip)] pub stroll: u8,
+    #[serde(skip)] pub wait: f32,
 }
 fn vmap() -> MapId { MapId::Void }
 
 pub fn spawn_all() -> Vec<Npc> {
     DATA.npcs.iter().map(|_| Npc {
         points: 0, met: false, talked: false, gifted: false, dating: false, gifts_known: vec![], map: MapId::Void, x: 24.0,
-        y: 24.0, dir: Dir::Down, path: VecDeque::new(), goal: String::new(), moving: false, walk: 0.0, pause: 0.0, line_no: 0,
+        y: 24.0, dir: Dir::Down, path: VecDeque::new(), goal: String::new(), moving: false, walk: 0.0, pause: 0.0, line_no: 0, stroll: 0, wait: 0.0,
     }).collect()
 }
 
@@ -165,20 +167,27 @@ impl World {
         }
     }
     /// Where the timetable wants them at `now`, passing over houses that are still ruins.
-    fn sched_goal(&self, i: usize, now: u32) -> Option<String> {
+    pub(crate) fn sched_goal(&self, i: usize, now: u32) -> Option<String> {
         // builders spend the working day on the site
         if (540..1020).contains(&now) && !self.raining() && self.weekday() < 5 && matches!(DATA.npcs[i].id.as_str(), "rowan" | "jory") {
             let (town, farm) = self.building_at();
             let rowan = DATA.npcs[i].id == "rowan";
             // with two jobs on, they take one each
             if let Some(s) = if rowan { farm.or(town) } else { town.or(farm) } {
-                return Some(format!("{}.work_{}_{}", s.map.key(), s.id, if rowan { "a" } else { "b" }));
+                // for jobs indoors they do their sawing out by the front wall
+                let (map, id) = if s.map == MapId::FarmHouse { ("farm", "roof") } else { (s.map.key(), s.id) };
+                return Some(format!("{map}.work_{id}_{}", if rowan { "a" } else { "b" }));
             }
         }
-        self.sched_for(i).iter().rev().filter(|e| e.0 <= now).map(|e| &e.1).find(|g| resolve_spot(g).is_none_or(|s| !self.shut(s.0))).cloned()
+        if let Some(g) = self.inn_goal(i, now) { return Some(g) }
+        if let Some((o, k)) = self.outing(i, now) { return Some(format!("{}+{k}", o.spot)) }
+        // once the evening winds down it is time for bed, not for another chair at the inn
+        let late = now >= 1200 && self.inn_goal(i, 1140).is_some();
+        self.sched_for(i).iter().rev().filter(|e| e.0 <= now).map(|e| &e.1).find(|g| !(late && g.starts_with("inn.") && !g.contains("bed_") && !g.contains("room_"))).or_else(|| late.then_some(&self.sched_for(i).last().unwrap().1)).filter(|g| resolve_spot(g).is_none_or(|s| !self.shut(s.0))).cloned()
     }
 
     pub fn place_npcs_for_day(&mut self) {
+        self.greeted.clear();
         for i in 0..self.npcs.len() {
             // Before their first entry of the day people are at home.
             let home = if self.p.spouse == Some(i) { "farmhouse.kitchen" } else if DATA.npcs[i].id == "isolde" { "lamphouse.table" } else if DATA.npcs[i].id == "toby" && !self.shut(MapId::Bakery) { "bakery.bed_toby" } else { &DATA.npcs[i].home };
@@ -204,7 +213,7 @@ impl World {
             if self.npc_hidden(i) { continue }
             let mut goal = self.sched_goal(i, now);
             if self.p.spouse == Some(i) {
-                goal = Some(if now < 540 { "farmhouse.kitchen" } else if self.raining() || now > 1080 { "farmhouse.kitchen" } else { "farm.porch" }.to_string());
+                goal = self.inn_goal(i, now).or(Some(if now < 540 { "farmhouse.kitchen" } else if self.raining() || now > 1080 { "farmhouse.kitchen" } else { "farm.porch" }.to_string()));
             }
             if let Some(f) = self.festival_today() {
                 if now + 90 >= f.from && now < f.to && DATA.npcs[i].id != "vesper" && DATA.npcs[i].id != "zephyrine" {
@@ -213,6 +222,7 @@ impl World {
             }
             let Some(goal) = goal else { continue };
             if self.npcs[i].goal == goal { continue }
+            self.npcs[i].stroll = 0;
             let to = resolve_spot(&goal).unwrap_or((MapId::Void, 1, 1));
             let n = &self.npcs[i];
             let t = n.tile();
@@ -231,11 +241,10 @@ impl World {
     }
 
     pub(crate) fn tick_npcs(&mut self, dt: f32) {
-        let (pm, px, py) = (self.p.map, self.p.x, self.p.y);
         for n in &mut self.npcs {
             n.moving = false;
             if n.pause > 0.0 { n.pause -= dt; continue }
-            let mut left = 46.0 * dt;
+            let mut left = if n.stroll > 0 { 34.0 } else { 46.0 } * dt;
             while left > 0.0 {
                 let Some(&(m, tx, ty)) = n.path.front() else { break };
                 let (gx, gy) = (tx as f32 * TILE + 8.0, ty as f32 * TILE + 13.0);
@@ -263,11 +272,6 @@ impl World {
                     n.walk += left;
                     left = 0.0;
                 }
-            }
-            // people look up when you walk by
-            if !n.moving && n.map == pm {
-                let (dx, dy) = (px - n.x, py - n.y);
-                if dx * dx + dy * dy < 900.0 { n.dir = Dir::of(dx, dy) }
             }
         }
     }
@@ -300,41 +304,6 @@ impl World {
 
     pub fn act(&self) -> u32 {
         ["flame_root", "flame_tide", "flame_ember", "flame_frost"].iter().filter(|f| self.flag(f)).count() as u32 + if self.flag("lantern_lit") { 1 } else { 0 }
-    }
-
-    /// Choose something for them to say.
-    pub fn pick_line(&mut self, i: usize) -> String {
-        let d = &DATA.npcs[i];
-        let n = &self.npcs[i];
-        let h = n.hearts();
-        let mut pool: Vec<(&str, usize)> = vec![];
-        for (tag, text) in &d.lines {
-            let w = match tag.as_str() {
-                "any" => 2,
-                t if t == SEASONS[self.season()].to_lowercase() => 3,
-                "rain" if self.raining() => 5,
-                "fri" if self.weekday() == 4 => 5,
-                "sat" if self.weekday() == 5 => 5,
-                "dating" if n.dating && self.p.spouse != Some(i) => 5,
-                "married" if self.p.spouse == Some(i) => 8,
-                t if t == "bakery" && !self.shut(MapId::Bakery) => 4,
-                "y2" if self.year() == 2 => 2,
-                "y3" if self.year() >= 3 => 2,
-                t if t.starts_with("act") => { let k: u32 = t[3..].parse().unwrap_or(9); let a = self.act(); if a >= k && (k < 5 || self.flag("lantern_lit")) && !(k < 5 && self.flag("lantern_lit")) { 5 } else { 0 } }
-                t if t.len() > 1 && t.starts_with('h') && t[1..].parse::<u32>().is_ok() => { let k: u32 = t[1..].parse().unwrap(); if h >= k && h < k + 3 { 5 } else { 0 } }
-                _ => 0,
-            };
-            if w > 0 { pool.push((text, w)) }
-        }
-        let mut r = Rng::mix(&[self.seed, self.day as u64, i as u64, n.line_no as u64]);
-        self.npcs[i].line_no += 1;
-        let tot: usize = pool.iter().map(|p| p.1).sum();
-        let mut k = r.below(tot.max(1));
-        for (t, w) in &pool {
-            if k < *w { return t.to_string() }
-            k -= w;
-        }
-        "...".into()
     }
 
     pub fn say(&mut self, i: usize, text: &str) {
@@ -370,8 +339,10 @@ impl World {
             self.add_points(i, if self.p.perk("charming") { 12 } else { 8 });
         }
         let fest = self.fest.is_some() && DATA.npcs[i].lines.iter().any(|l| l.0 == "fest");
-        let t = if fest && self.rng.chance(0.7) { DATA.npcs[i].lines.iter().find(|l| l.0 == "fest").unwrap().1.clone() } else { self.pick_line(i) };
-        self.say(i, &t);
+        if fest && self.rng.chance(0.7) { let t = DATA.npcs[i].lines.iter().find(|l| l.0 == "fest").unwrap().1.clone(); return self.say(i, &t) }
+        if let Some(id) = self.errand_with(i).map(str::to_string) { return self.start_leg_chat(&id) }
+        if let Some(k) = self.ready_tale(i) { return self.start_tale(i, k) }
+        if let Some(q) = self.quick(i) { self.start_quick(i, q) }
     }
 
     /// -2 hate .. 2 love

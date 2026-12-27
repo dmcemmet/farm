@@ -1,0 +1,127 @@
+a: You look half starved, love. Sit. That's not a question.
+a: Mind the floats. And the hooks. And the husband.
+a: I talk while I work. You needn't listen. The net doesn't.
+a: I had a clean floor, once. I remember it. It was a Thursday.
+a: Can you thread a needle? | I can. > +5 > Then you're hired. Do that one. My eyes have gone on strike until Monday. | Not to save my life. > +5 > Never mind, love. You can hold the other end, and tell me the gossip. That's the harder job.
+a: That smell's fish. It's always fish. You'll stop noticing by about the spring.
+a: If my lad's under your feet, just throw him a crust. He'll follow it.
+a+morn: I've been up since the tide. Kettle's on its third go.
+a+noon: There's soup. There's always soup. It's the same soup. I just keep putting things in it.
+a+eve: He'll be in soon. I don't need a clock. The floorboards sort of brace themselves.
+a+rain: I've washing on every chair in the house. We're having our tea standing up.
+b: Cass said eleven words at breakfast. I counted. I nearly wrote to his mother.
+b: Edda and me sit on a Wednesday. She weaves, and I knot, and we put the whole village right by four o'clock.
+b: You know what's funny about a net? You can undo every knot in it but one, and it'd still be a net. A bit daft, but still a net.
+b: Did your mum teach you anything useful? | A few things. > +8 > Mine taught me to knot, and to never go to bed cross. I've had some very late nights. | I'm still working it out. > +8 > Aren't we all, love? I was thirty before I found out that she'd been making it up.
+b: Finn's got a loose tooth. He wants to give it to a crab. He says that the crab's got more use for it.
+b: I found nine pebbles, a feather and half a sandwich in my lad's bed. I made the bed round them.
+b: Gus sends down the fish heads, and I send him up the crab. We've not had a cross word in ten years. We've hardly had a word.
+b: They'll tell you to follow your heart. I say that it's a big daft organ, and it's never once carried the shopping.
+b: Linnea had a net over her arm, the other day. She'd come to see how the knots were done. For stitches. We sat and compared. I've never felt so clever.
+b: Cass proposed to me with a fish. It was a very nice fish. I said, 'Is that a yes or a no question?' He said, 'It's a bass.'
+b: I'm loud because he's quiet. Somebody's got to use up the air.
+c: I've put an extra one on the line for you. Socks. Yours were a disgrace. I got them out of your boots while you were talking.
+c: I'd have liked a sister. I think that I'd have liked one with straw in her hair, or his, who lets themselves in and eats my bread.
+c: When you go by the window, Finn shouts, 'FLOCK!' I'm not to tell you that that's an honour. But it is.
+c: Can I be soft for a minute? | Go on. > +10 > I worry, love. When he's out there. I never say it. I bang the pots about. If you ever hear me banging the pots, that's what it is. | You're always soft. > +10 > [surprised]Me? I'm hard as nails! I made a grown sailor cry on Tuesday! ...He'd dropped his ice cream. I bought him another one.
+c: If you ever get in a tangle, bring it here. I don't care what sort. I've never met one that couldn't be sat down with.
+c: You don't knock any more. I noticed. I was that pleased, I burned the onions.
+c: There's a family sort of noise, and there's a visitor sort of noise. You've started to make the first one.
+spring+a: It's all going out on the line. If it's in the house, and it's not moving, it's getting washed.
+spring+b: First mackerel! Get a plate! Get two! No, don't sit down, there isn't time to sit down!
+spring+c: I caught Cass picking flowers. He said that he was 'moving them'. They're in a jug. He's moved them to the kitchen.
+summer+a: Everybody's on the beach, and I'm in here with a mile of string. I've got my feet in a bucket. It's nearly the same.
+summer+b: The lad's gone feral. I just leave the bread out, and check it's gone.
+summer+c: We had our supper on the quay last night, all three of us, with our feet hanging over. Nobody said anything for an hour. Even me.
+fall+a: I'll be done when I'm done. Pass me that twine. No, the brown. No, the other brown.
+fall+b: I make him say, 'Back by dark.' Every morning. I don't care if he thinks it's daft. He's never once gone without saying it.
+fall+c: There's one that I can't mend. It's his brother's. It's up on the wall. I take it down every fall, and I shake off the dust, and I put it back.
+winter+a: That's a draught, that is. Budge the lad's crabs in front of the door.
+winter+b: I knitted a hat for the scarecrow. I'd run out of heads.
+winter+c: Get that blanket round you. Cass has mended the chair again. There's nothing wrong with it. He's just glad you're stopping.
+wed: It's my day with Edda. I've got scones, twine, and something to tell her about Barnaby's trousers.
+sat: I sent Finn to the market with three coins. He's come back with a hat full of peas, and no hat.
+sun: Sunday's for lying in. I've read about it.
+fri: It's fish pie, and then it's the inn. I've put my best shawl on. It's got the fewest holes that I didn't mean.
+inn: Oh, it's good to sit down in somebody else's mess.
+inn+b: Look at my Cass. He's got a full glass, and a wall to lean on. That's him swinging from the rafters.
+inn+c: Do you know what this is? It's a net. The whole room. You could fall off anything in here, and somebody'd have you.
+party: Up you get, love! I've been sat down all day! My legs think that I've died!
+party+c: He's DANCING! Cass is! That's him dancing! ...No, that's it. That's the foot. That one foot. Oh, I do love him.
+dark: He goes out every morning, and he looks back at that tower. I don't think that he knows he does it.
+lit: He used to say it every day. 'Back by dark.' Now he says, 'Back by the light.' I had to turn round and shout at the kettle.
+y2: Forty nets ordered! FORTY! I've got Edda in, I've got Dot in, I've got a retired bishop doing the floats!
+y3: We were in the loft for the flood. All three of us, and the crabs. The water got to the sixth stair. Cass sat on the seventh, all night, with his hand in it, feeling if it was going up.
+y4: If there's a road, there'll be cheap nets on it from the city. Machine-made. I've seen one. All the knots are the same. There's nobody in it.
+y5: I've got four lasses working for me now. I'm a business. I told Cass, 'You're married to a business.' He said, 'Mm.' He's thrilled.
+y6: Finn's gone and grown four inches. I've let down everything he's got. He looks like a flag.
+y7: The fish have gone out deep, after the cold water. He's away for three days at a time. I've washed all the pots. I've washed them all AGAIN.
+y8: I put a gold knot in the net for Hesper's cake. I don't know if you can net a cake. I've done it, anyway.
+y9: He wants to go up north, my Finn. To see where the gulls go. He's fifteen, or he's sixteen, and he's all elbows. I said, 'What'll you eat?' And he said, 'Bread, Mum.'
+y10: Ten years, love! You came in that door, and I put a net in your hands, and I said, 'You're helping.' And you've never stopped.
+b: He never says that he loves me. He mends the step before it's broken. I worked it out in about the second year.
+a: That's a good strong back you've got. I'm not after anything. I've only got the one barrel that wants shifting.
+c: You've had a day. I can see it. Don't tell me. Just hold this wool, and it'll come out on its own.
+b: Tamsin came down out of her tower for a natter. I'd never heard her say so much. She stayed for four bowls. I think that she'd been saving it up.
+b: Greta told me that my knots were 'passable'. I went and I told Cass. We had a cake.
+b: Emeric comes for net twine. He doesn't need any. He likes to see the hooks being used. I give him a bun, and I show him the big ones.
+b: Dot sends her washing down, and I send up mine, when the wind's wrong. I've had Gus's apron on my line for a week. It's scaring the gulls.
+b: Percival's cuffs are all chalk. I had them off him, and in the tub, before he'd finished the word 'actually'.
+b: Hollis cried on my step. A calf had smiled at him. I gave him a tea towel. I keep one by for him.
+b: Wren told me that I'm 'a character'. I said, 'I'm a what?' She said that it was the best thing you could be. I've been insufferable.
+a: You want a bun? That wasn't a question, either.
+a: That's not a knot. That's a mistake that's holding on.
+c: Tamsin's too thin, and she's too quiet. I've started sending Finn up with a pan. He eats half of it on the stairs. So I send two pans.
+c: Linnea lost a patient, last winter. She came here. She didn't say. She just asked if she could do some knots. I sat next to her, and I did some, too.
+c: Maren's never had a mum to tell her that her coat's done up wrong. So I tell her. She rolls her eyes. She does it back up.
+fall+b: Mina and me are in a war. She overpays me, and I over-fish her. I sent up eleven mackerel on Tuesday. That'll teach her.
+winter+b: Sable knocked on the door, in the snow, with a jar for Finn's chest. She wouldn't stop. She said she was 'passing'. It's a mile and a half. In that HAT.
+y6+c: One of the new lasses said, 'How do you know everybody?' I said, 'I just did up their buttons, love.'
+== The Cup :: Bettany once packed to leave Wickmere and changed her mind.
+- See that cup? With the chip? That's the one. That's the cup that I told you about.
+- We were off. Up the coast. There was a job in the rope works. I'd got everything in boxes. I came down to get the last one. And there's Cass, sitting on the floor, with this cup in his hand. He'd unpacked it. He'd made me a tea.
+? And you stayed. > +25 > I had my coat on! I drank it with my coat on! And I looked at him, and I looked at the water. And I said, 'Well, there's no sense in washing it up now.' And that was eleven years ago.
+? Do you ever wonder about it? > +30 > Now and then. When the roof leaks. There's another me, up there, love, with a dry kitchen and a wage. I hope she's happy. I wonder if she's got a cup.
+== What He Doesn't Say :: Bettany is worried about her husband.
+- He's quiet, my Cass. You'll have spotted that. But there's quiet, and there's QUIET. There's one where he's just looking at the weather. And there's one where he's stopped.
+- It's always this time. He rows out. He's not even got a line in. He just sits there. It's where his brother went.
+? Go out with him. > +30 +cass:20 > I hate boats. I've never told him that! I'm a net-maker, and I'm sick as a cat! ...I'll do it. I'll take a bucket.
+? What does he need? > +30 +cass:15 > That's it, though. I don't know. I can mend anything if you show me the hole. He won't show me the hole. He just says, 'It's fine, Bet.' And he mends the ROOF.
+== Sick as a Cat :: Bettany rowed out with Cass to where his brother was lost.
+- I went out with him. I was sick four times. And he held my hair, and he said, 'Why'd you come?' And I said, 'Because you come out here on your OWN, you great lump!'
+? What did he do? > +35 +cass:20 > He told me about him. His brother. He talked for an HOUR, love. I've been married to him for thirteen years, and I'd never known that Davy could whistle through his nose. We were both laughing. We were both crying. I was still being sick.
+? You're a good wife, Bettany. > +35 +cass:20 > I'm a green one. But he rowed me back in, and he said, 'You don't have to come again.' And I said, 'I know I don't.' And he's put a cushion in the boat.
+== Machine-Made :: Somebody is selling cheap nets, and Bettany is losing work.
+- There's a man been round, off a ship, selling nets. Half my price. They come off a machine. I've lost three orders since Tuesday.
+- I got one, and I had a good look at it. It's neat. I'll give it that. I sat there with my hands in it, and I felt about a hundred years old.
+? What does yours have that theirs doesn't? > +40 > It's got ME in it! ...That's what I said to them. They said, 'Can you catch a fish with it?' And I'd got no answer. I've been thinking of answers ever since.
+? Put it to the test. > +40 +maren:10 > I DID. Maren had us tow one each. We hit a snag. Theirs unzipped, love. Top to bottom, like a cheap coat. Mine lost one knot. ONE. You see, I'd made the ones on either side of it to HOLD.
+== The Rudd Knot :: Bettany's knots are becoming famous.
+- There was a man here from the Fishers' Guild. He'd come about my knots. He sat in my kitchen, with his hat on his knees. He asked me what I call it.
+- I said, 'What do I call what?' He said, 'That KNOT, Mrs Rudd. The one that catches the others when they go.' I didn't know that it was a thing! I thought that was just how you did it!
+? What did you call it? > +40 +cass:10 > I looked round, and there's Cass in the door. And he said, 'It's a Bettany.' It's going in the BOOK. With a drawing. 'The Bettany.' I hit him with a tea towel.
+? You invented it! > +40 +cass:10 > I must've! I was only ever trying to stop the holes from getting bigger. That's all anybody's ever doing, isn't it?
+== Under the Bed :: Bettany found out that her son is being teased.
+- He's stopped being a gull. My Finn. He came home, and he said, 'I'm too old for it.' He went and sat under the bed. He's never sat UNDER anything in his life.
+- It was some lad off the boats. He called him simple.
+? What did you say to him? > +40 +finn:20 > I got under there with him. I'm not built for it. I got stuck. I said, 'I've met a lot of people, love, and most of them can only do the one thing. They can only do PEOPLE.' He had a think. And then I heard this tiny little 'scree'.
+? What did Cass say? > +40 +finn:15 +cass:10 > He came in, and he looked under the bed at the pair of us. He didn't say a word. He just went, 'SCREE.' At the top of his lungs. My CASS did. The windows shook. I laughed so hard that they had to pull me out by the legs.
+== Three Days Out :: Cass was late home from sea, and Bettany waited.
+- He's back. He's upstairs. He's asleep. I've been to look at him about nine times.
+- He was a day late, love. A whole day. I'd washed every pot. I'd scrubbed the step until there wasn't one. I stood on that quay, and I thought, 'This is it. This is the one.'
+? But he came home. > +45 +cass:15 > I looked up, and there's that light, going round. And I thought, 'Well, he can see that.' And I just held on to it. I counted it round. And on about the four-hundredth time, there was a boat in it.
+? What did you say to him? > +45 +cass:15 > I'd got such a lot to say. I'd got a whole day's worth of it. And he stood there, with his bucket. And he said, 'Back by the light, Bet.' And I couldn't say one word. ME.
+== The Other Kitchen :: Bettany visited the place where she nearly lived.
+- I went up the coast. For the Guild. And I thought, 'I'll just walk by.' The rope works. The house that we were going to have. It's got a green door.
+? What was it like? > +50 > It was nice. It was dry. There was a woman in the window, and she looked tired. I nearly knocked. I wanted to say, 'I was nearly you!' And I thought, 'She'll think that I'm mad.' So I put a jar of jam on the step, and I ran.
+? Did you regret it? > +50 > I stood there, and I waited to. I'd always thought that I might. And all that I could think was, 'There's no gulls.' I couldn't hear one. How does anybody get up in the morning?
+== An Empty Bed with Pebbles In :: Finn has gone north, and Bettany misses him. :: 9
+- I went in to change his sheets. There's nine pebbles in there. And a feather. And there's nobody going to be in it.
+- I made the bed round them. I always do.
+? He'll be back. > +50 +cass:10 > I know. They go north, and they come back. It's in the name. ...I'd just like to know who's checking that he eats something that isn't bread.
+? You let him go. That's love. > +50 +cass:10 > It's mostly holes, a net. I tell everybody that. You've got to leave the holes. If you don't, love, it isn't a net. It's just a bag.
+== The Gold Knot :: Ten years on, Bettany tells you where she hid the gold thread.
+- You never found it, did you? The gold one. I told you that I'd put one in your coat. You've been wearing it for years!
+? Where is it? > +50 > Give it here. There. It's right on the inside. Just where it sits on your heart. You'd never have seen it. [love]You weren't meant to see it, love. You were meant to be HELD by it.
+? I looked everywhere! > +50 > I KNOW you did! I saw you! You had that coat inside out on the fence! I nearly wet myself! ...It's here, love. Behind the pocket. It's the knot that catches the others when they go.
+- I do one for each of mine. Cass has got one. Finn's got one. And then there's you. That's all of them. That's the lot.

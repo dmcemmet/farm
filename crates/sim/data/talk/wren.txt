@@ -1,0 +1,124 @@
+a: That chair rocks, that one squeaks, and that one's been in a novel. Take your pick.
+a: Don't apologise for dripping. Half of the good ones were written by people who dripped.
+a: I judge books by their covers all the time. Somebody worked hard on that cover.
+a: You've got the look of a person who's between chapters.
+a: What'll you have? | Something strong. > +5 > This one will put hair on a teapot. If you start to see through time, have a biscuit. | Something gentle. > +5 > Camomile. It's like being read to by somebody who isn't worried about anything.
+a: There's no loud noise allowed in here, except for turning pages with emotion.
+a: Everybody comes in for the tea, and then their eyes wander. That's how it starts.
+a+morn: I don't really begin until ten. Until then I'm only a foreword.
+a+noon: The soup's leek. The book of the day's a ghost story. They go surprisingly well together.
+a+eve: This is the hour when the lamp's better than the window. I could live in it.
+a+rain: Listen to that on the glass. It's the best music there is for page forty.
+b: I keep a list of the last lines I'd have liked to write. Yours yesterday was on it. 'Anyway, that's when the cow sat down.'
+b: Percival says I dog-ear. I don't. I leave little stairs, so that you can climb back in.
+b: Somebody underlined a sentence in this, forty years ago. 'She stayed.' That's all. I've been wondering about them all week.
+b: Do you cry at books? | All the time. > +8 > Oh, thank heavens. I don't trust a dry-eyed reader. They're only counting the pages. | Never. > +8 > We'll see. I've got one about a dog. I'll leave it here. I'll say no more.
+b: Mina comes in for the coast paper. She says that it's for the prices. She turns to page six so fast that it makes a breeze.
+b: Caspian hums when he's stealing a line. I heard him do it over my shelf of sonnets. He bought a scone to cover it up.
+b: Tea's just a leaf with a good story. Most of us are, really.
+b: I had a whole life planned, in the city. A desk by a window, and a very sharp pencil. I'm glad that I missed that coach. I only think about it when it's raining.
+b: Alder borrowed a book of jokes. He brought it back a week later, looking very grave. He told me, 'I think I understood one of them.'
+b: There's a shelf in the back for books that are too sad to sell. I just keep them company.
+b: Jory came in out of the rain, and he sat with a book of maps for three hours. He never turned the page. He'd found the sea, and he was happy with it.
+c: I've read four thousand books, and I still didn't see you coming.
+c: You're a comfortable silence. I collect those. I've got three.
+c: I put your name in the front of a book today. I'd only wanted to see what it would look like, in a story. It looked as if it had always been there.
+c: What sort of book would you be? | An adventure. > +10 > With mud on the corners, and a pressed flower in the middle. I'd never lend you out. | A cookbook. > +10 > The best sort. Stained on all the pages that matter.
+c: I'm good at endings. I always know them by chapter three. I haven't got the least idea how this one goes. It's wonderful.
+c: Whenever I'm low, I go and I alphabetise. Yesterday I only got as far as C. You'd come in.
+c: I've been a little lonely, in between the shelves. I hadn't noticed. One doesn't, until somebody pulls out a book, and there's light on the other side.
+spring+a: The new stock's in. It smells of glue and optimism.
+spring+b: There's a blackbird who sits on my sign, and sings the same four bars. He needs an editor.
+spring+c: Let's take our tea to the bank. I'll bring something with a happy ending. You bring something to sit on.
+summer+a: Iced tea. It's a scandal. It's delicious. Don't tell the pot.
+summer+b: People want thin books, in summer. I tell them, 'Read a fat one slowly. It's the same amount of ink per ice cream.'
+summer+c: I shut the shop, and I read in the grass, and a beetle walked right across the climax. I waited for him.
+fall+a: The kettle's on, and the leaves are down. If anybody needs me, I'll be inside a blanket.
+fall+b: Hollow Night's the best night to sell a ghost story, and the worst to walk home after reading it. I do hot cocoa for the cowards. I'm the cowards.
+fall+c: It's my birthday this month. I only want what I always want. An afternoon, and somebody to be quiet at.
+winter+a: Take the chair by the stove. You'll have to negotiate with the cat.
+winter+b: This is when you find out who your real books are. The ones that you go back to, when it's dark at four.
+winter+c: I've got a mug that's only yours. I hide it from the customers. It's got a very small owl on it, and he looks as if he knows something.
+sun: I don't open on Sundays, officially. The door's just bad at being shut.
+sat: Everybody's at the market. I like it. I walk up and down the shop, and I pretend that I'm a customer. I'm very hard to please.
+fri: I've got a book in my pocket for the inn. I've had it in there for six Fridays. I keep on having conversations instead. It's infuriating.
+inn: I'm eavesdropping. It's not rude. It's research.
+inn+b: See how Mister Thorne counts the room when he comes in? He does it with his lips. I shouldn't have noticed that. I've noticed it every week.
+inn+c: If I had to put this on a page, I'd never get it right. I'd have to leave a gap, and just write, 'You had to be there.'
+party: I've put my book down. Mark the date.
+party+c: Somebody's trodden on my foot, somebody's spilled cider on my plot, and I haven't been so happy since chapter one.
+dark: It isn't mould, and it isn't damp. The words have just gone. Whole pages. As if the book had been told not to say.
+lit: They've ALL come back. Every blank page. I've been reading for three days. It's like meeting somebody who's been standing behind a curtain this whole time.
+y2: The sailors swap books with me. I've got one with salt in the spine, and one that's in a language I don't know. I read it anyway. I think somebody dies.
+y3: I got the bottom two shelves up the stairs before the water came in. Percival held the ladder. He'd left his own books behind to do it.
+y4: They're going to build a road, so that people can get here faster. I only got here because I was slow.
+y5: I voted for whoever had the best sentence. It was a short campaign speech. It just said, 'I'll fix the drains.' I was moved.
+y6: A woman came in, and she took down a book, and she said, 'This was mine. I was nine.' Her name was in the front. I'd been dusting her for years.
+y7: I've stopped serving tea until it rains. It's just a bookshop now. Nobody's stayed away.
+y8: Hesper came in and asked for something with a happy ending. I said, 'You're ninety, you could write one.' She said, 'I have, dear. I just want to see how other people do it.'
+y9: Poppy's taken eleven books to college. They're all overdue. I've never been so pleased to lose anything.
+y10: I came for one night. It's been seventeen years. I'm beginning to suspect that I live here.
+a: There's a book here that's been waiting for you. I don't know which one. It does.
+b: Someone's been leaving pressed flowers in the poetry. It's always at the good bits. I haven't tried to find out who. I've only started looking at people's buttonholes.
+c: I fold the corner over, on days like this one. So that I can find my way back.
+b: Linnea only reads medical journals. I slipped a love story in between two of them. She returned it with corrections to the fainting.
+b: Mina reads page six in the paper before she's even got her coat off. I leave the kettle to boil loudly, so that she can gasp.
+b: Emeric came in for a book on flowers. I gave him three. He held them as if they'd just hatched.
+b: Jory returned a book that had been in the sea. It's twice as thick now. I've shelved it under 'Adventure'.
+b: Nettie told me that my novels haven't got enough squid. I've started to wonder if she's right.
+b: Edda did me a bookmark. It's got a mistake in it. She told me where to look, and she told me why. I've not been able to put it in a book. It keeps being the best part.
+b: Alder and I write to each other in the margins. He underlined 'home' last week. That's all. I'm still composing my reply.
+a: There's a cat on the biographies. You're welcome to read round him.
+a: I can recommend a book to anybody. Barnaby only wants the ones about drains. He takes notes. I think it's rather sweet.
+c: Linnea sat in that chair from three until it was dark. I asked her what she thought of the book. She said, 'I haven't opened it. It's lovely.'
+c: Juniper and I found a love letter in an old atlas. We ought to have catalogued it. We read it aloud instead, very badly, by candle. And then we put it back where he'd hidden it.
+spring+b: Tamsin borrows the thick ones. One a month. She reads them on the stairs. She told me that she's up to step sixty in the one about the whale.
+fall+b: Caspian and I had a duel. In couplets. Over the last scone. He won. I'd already eaten it.
+winter+b: Poppy says that she can tell what's going to happen by page ten. I gave her one that's missing its last page. I'm not proud of it. She's been magnificent.
+y6+b: They're reading in the street. The new ones. I saw somebody walk into the fountain, with a book in front of her face. I've never felt so useful.
+== The Last Coach :: Wren came to Wickmere for one night and stayed.
+- I'll tell you a short one. A woman gets off a coach, in the rain, with one bag. She's on her way to a very good job. She's got a letter about it in her pocket.
+- And she goes into a cold little shop to wait for the next one. And there's a book, open on the floor. So she sits down. And she looks up, and it's dark, and the coach has gone.
+? Did she run after it? > +25 > She heard it go. She was on page two hundred. She turned over to page two hundred and one. That's the whole story. It's very short, but I've always liked the heroine.
+? What was the book? > +25 > I can't tell you. That's the odd thing. It had no title. It was one of those that had gone blank. I sat there all day, and read an empty book, and I'd have sworn that it was the best one I'd ever read.
+== Flowers in the Poetry :: Somebody is leaving pressed flowers in Wren's books.
+- There was another one today. A violet. On page sixty, by 'I would walk a slow mile to be late with you.' They've got very good taste. It's getting harder to concentrate.
+? Who could it be? > +30 > It's somebody neat. The stems are cut on a slant. Somebody who returns things early. ...I'm not going to say. If you guess the ending out loud, it sometimes doesn't happen.
+? It's Percival. > +30 +percival:15 > Sssh! Don't SAY it! I've known for weeks. He goes scarlet if I so much as look towards the poetry. But he hasn't told me. And I find I'm enjoying the chapter.
+== An Answer in the Margin :: Wren wrote back to her secret admirer.
+- I've done something very reckless. I wrote in a book. In PENCIL. Under his last violet, I put, 'Page ninety-one.'
+- And there's nothing on page ninety-one. It's just a poem about a kettle. I panicked. I'd thought that it was page NINETEEN.
+? What happened? > +35 +percival:15 > He came in the next day. With a kettle. He put it down on the counter, and he said, 'I thought that you might need one.' And he walked into the door. I've got four kettles. I've never loved an object so much.
+? Go and tell him! > +35 +percival:15 > I can't. I'm a very brave reader. I'm an awful coward in person. I've got as far as the school gate twice. I've pretended that I was reading the noticeboard. I know the lost property off by heart.
+== Overdue :: Wren and Percival have run out of excuses.
+- He returned a book late. LATE, @. By nine days. He's never been late in his life. He stood there with it in his hands, and he said, 'I'm afraid that I'll have to pay the fine.'
+? And what was the fine? > +40 +percival:20 > I said, 'It's a walk. It's a slow mile.' And he went white, and then red. And he said, 'With you?' I told him, 'I should hope so. It's my poem.' We walked for three hours. We didn't get anywhere at all.
+? At last! > +40 +percival:20 > I know! It's taken us a hundred and ninety pages! If I'd been the editor, I'd have cut the whole of the autumn!
+== The Letter in the Pocket :: The city job came looking for Wren again.
+- They've written to me. The same people. From the city. They want me back. A desk by the window. More money than I've seen in my life.
+- I used to dream about a letter like this. I read it standing up. I read it as if it was addressed to somebody who used to live here.
+? What did you write back? > +40 +percival:10 > 'Thank you. I've already started something.' That's all. I put it in the post, and then I had to sit down on the step for a while. It's a bit like finding out that the coach was never coming for you in the first place.
+? Were you tempted? > +40 +percival:10 > For the length of one cup of tea. And then Finn came in, dripping wet, and he asked if I'd got any books that were written by gulls. And I realised that I was already reaching for the shelf.
+== The Book of Nothing :: Wren found out what the blank book was.
+- I found it. The one with no title. The one that I read on that first day, when it was empty. It's filled in. I've been afraid to open it.
+{lantern_lit}- It came back with the rest, when the lantern was lit. I've had it on the top shelf. I've been walking round it.
+? Open it with me. > +40 > * It's a ship's log, a cookbook, a family tree. Every household in Wickmere has written a page. The last entry is a hundred years old, and it says: 'To whoever reads this next: please add a page. The kettle's on.' // - ...I sat on that floor, and I felt as if somebody was asking me to stay. They WERE.
+? What do you think it is? > +40 > * She opens it. It's full of handwriting, all of it different. Recipes, births, bad jokes, a drawing of a cat. On the last page it says: 'To whoever reads this next: please add a page. The kettle's on.' // - It's the village. It was the whole village. I'd read the one book that was ABOUT us, and I couldn't see a word of it. And I'd stayed anyway.
+== A Page Each :: Wren is asking everybody to write a page.
+- I'm going round with the book. Everybody's got to do a page. It's been a hundred years. We're badly behind.
+- Hollis has pressed a cow's eyelash. Greta wrote, 'I was here. It was cold.' Cass has just drawn a line. It's the horizon. I had to take my glasses off.
+? What did Percival write? > +45 +percival:15 > A sum. 'One, and one.' And he's left the answer blank. He said that he'd rather not say in front of the children.
+? What should I write? > +45 > Whatever you like. No, don't let me see. I'll read it when I get there. ...You've been a long time over that. You've had to turn over. Oh, now I'm going to be up all night.
+== One, and One :: Percival asked Wren a question, and it was a sum.
+- He asked me. Properly. He used a blackboard. He'd written 'One, and one.' And he held out the chalk to me. And his hand was shaking so much that it squeaked.
+? What did you write? > +50 +percival:25 > I wrote, 'See page ninety-one.' And he had to go and FIND it! He'd got the book in his desk! He's had it there the whole time! And he came back, and he said, 'It's a poem about a kettle.' And I said, 'Yes. It's about sharing one.'
+? I'm so happy for you both. > +50 +percival:20 > We're to be married in the library. Quietly. There'll be a cake, and then forty minutes of silent reading, and then dancing. I've never looked forward to anything so much in my life.
+== The Slow Mile :: Wren has written something of her own.
+- I've done a foolish thing. I've written a book. It's only small. I've spent all my life telling people what's wrong with chapter four, and now I've got a chapter four.
+? What's it about? > +50 > A woman who misses a coach. Nothing happens. She just makes tea, and people come in. Somebody falls in love very slowly over some overdue books. A farmer turns up in chapter nine, with mud on their boots, and it's the best thing in it. I didn't plan that. They just walked in.
+? How does it end? > +50 > That's what's wrong with it. It doesn't. I kept on trying to write the last line, and every time, somebody'd come in and want a scone. ...Oh. Oh, that's IT. That's the last line. Quick, hand me that napkin!
+== The Window Table :: Ten years on, Wren shows you what's under the sign.
+- You've never once moved the sign on your table. Ten years. Everybody else would've looked underneath.
+? What's underneath it? > +50 > * You lift the little card that says 'Farm'. Carved into the wood beneath, worn smooth by ten years of your elbows, are two words: 'She stayed.' And below it, in newer letters: 'So did you.' // - [love]I did the first line the week that I came. I did the second on the day that you did your first harvest. I wanted to see how long it would take you. It was worth every single day.
+? I thought it might be private. > +50 > * She laughs, and she lifts it for you. Two lines are carved into the wood. 'She stayed.' And below it: 'So did you.' // - [love]I ought to have known that you'd be too polite. I had such a good joke ready. I've been holding it for ten YEARS. I'm just going to have to be sincere.
+- Now, sit down. I've got a mug here with your owl on it. And I believe that we were in the middle of something.

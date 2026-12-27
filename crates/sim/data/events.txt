@@ -276,7 +276,7 @@ place hesper 30 13 right
 narrate The bowl roars with orange fire. Every bird in the Whisperwood goes quiet.
 sfx flame
 flash 0.8
-narrate You see the headland, and the Long Lantern blazing above the sea. A young man with a chain of office begs Odile to put it out.
+narrate You see the headland, and the Long Lantern blazing above the sea. The young mayor stands in the wind without a coat, and begs Odile to put it out.
 say hesper [surprised]Barnaby. That's you.
 say barnaby [sad]...Yes. Yes. I'd half convinced myself it was a dream.
 say barnaby We thought the light had called the flood. I asked her to put it out. Then the forgetting came, and I was *grateful* for it.
@@ -466,8 +466,8 @@ label c
 end
 [toby_2]
 when=map inn|hearts toby:2|hour 6-20
-scene inn 16 4
-place toby 18 3 down
+scene inn 21 4
+place toby 25 3 down
 sfx clang
 say toby [surprised]Don't look in the oven! It's fine! It's a *char* loaf! It's rustic!
 choice toby |Eat a slice, heroically.=a|Open a window.=b
@@ -482,9 +482,9 @@ label c
 end
 [toby_6]
 when=map inn|hearts toby:6|hour 14-24
-scene inn 17 7
-place toby 15 7 right
-place dot 18 6 down
+scene inn 8 7
+place toby 6 6 right
+place dot 9 5 left
 say toby [sad]Mum. The city letter. I should've told you.
 say dot I steamed it open in spring, love. I've been practising being proud and not crying. How'm I doing?
 say toby [sad]You're crying.
@@ -526,8 +526,8 @@ label c
 end
 [caspian_2]
 when=map inn|hearts caspian:2|hour 17-24
-scene inn 18 8
-place caspian 20 10 up
+scene inn 4 6
+place caspian 4 4 down
 say caspian Requests! Anything! A ballad? A jig? A stern look set to music?
 choice caspian |Something true.=a|The baron song!=b
 label a
@@ -634,7 +634,7 @@ place gus 53 45 right
 place greta 63 45 left
 fade in
 music wedding
-say barnaby [happy]Friends! We are gathered because these two have been insufferable for months, and at last we may do something about it.
+say barnaby [happy]Hello, everyone! We're all here because these two have been staring at each other for months, and at last we can do something about it.
 say spouse [love]I had a whole speech. It's gone. You looked at me and it just went.
 say barnaby Then by the river, the ridge and the lamp between: be married!
 sfx fanfare

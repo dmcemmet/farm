@@ -1,0 +1,127 @@
+a: Mm.
+a: Tide's out. It'll be back.
+a: You're standing on my line. ...No rush.
+a: I had something to say. It's gone. It wasn't much.
+a: You fish? | Yes. > +5 > Good. We'll not need to talk, then. | No. > +5 > Fair. More for me. ...You can still sit there.
+a: Weather's turning. My elbow said.
+a: That's a good bucket. Where'd you get that bucket?
+a+morn: Morning. ...That's about all I've got until nine.
+a+noon: Cheese. Want half? It's just cheese.
+a+eve: Light's going. That's me done.
+a+rain: It's only wet on the outside.
+b: Bettany says I should smile more. I am. This is it.
+b: Sat with Hollis. He talked about a goat. I liked it. I don't know why.
+b: You don't scare the fish. Most folk do. They stand like they want something.
+b: What do you think about, out here? | Nothing much. > +8 > Same. It's hard to do. People think that it's easy. | All sorts. > +8 > Mm. The water'll take it. Give it a bit. It takes most things.
+b: Finn asked me why I'm quiet. I said I'm listening. He said, 'What to?' ...I'd never thought.
+b: Maren's got a good eye for a hull. I told her once. She's not stopped mentioning it.
+b: Nettie shouts at the waves. I just nod at them. We both get home.
+b: I mended your gate. It was going to squeak.
+b: I read a book. It had a whale in it. They got the whale wrong.
+b: Best sound there is? Bettany, shouting for tea. Means that I'm near enough to hear it.
+b: Bram gave me an offcut. Good bit of oak. I've not used it. I've just got it.
+c: I'm glad it's you. I heard steps, and I thought, 'Hope it's them.' ...Anyway.
+c: You could say anything to me, you know. It'd not go any further. I'd not know how to start.
+c: I made you a float. It's got a face on. It wasn't meant to. The knot was there already.
+c: Do you know how you tell a good mate? | How? > +10 > You've had a rotten day, and they turn up, and you budge over. That's it. That's the whole of it. ...I've budged over. | You just know. > +10 > Aye. That. You just did it, too.
+c: I told Bettany that you're good company. She had to sit down. I don't say things like that about people. I don't say it about fish.
+c: That's your spot. I moved the crate, so you'd have something to lean on.
+c: I'm not good with words. There's too many of them. But if you went in the water, I'd go in after you. That's all.
+spring+a: Mackerel. They're in a hurry. They always are.
+spring+b: Seals had pups. I went the long way round.
+spring+c: I picked Bettany some flowers. She said they were lovely. Then she put them in with the crab. I think that she was a bit flustered.
+summer+a: Too bright. The fish go deep. I go home.
+summer+b: Stayed out until ten. The sea was like glass. I didn't put a line in. Don't tell the others.
+summer+c: Took Finn out in the boat. He leaned over and told a jellyfish a secret. He wouldn't say what it was. I told him that's right. You don't break a confidence.
+fall+a: Wind's got teeth.
+fall+b: This is the time of year that it was. I don't say much. You'll have noticed. I say even less.
+fall+c: I said his name today. Davy. Out loud, to nobody. It wasn't so bad.
+winter+a: Can't fish. I've mended everything. If you've got anything broken, I'd take it as a kindness.
+winter+b: Frost on the ropes. Looks like somebody's been round and iced it all. ...That was a bit fancy. Forget that.
+winter+c: Come in by the stove. There's room. We've got Finn doing gulls and Bettany doing carols. You get used to it. I'd not swap it.
+sun: Day of rest. I'm resting. This is just where I rest.
+sat: Too many folk. I'm behind the fish.
+fri+b: I like Fridays. I like the noise. I just like it from here.
+inn: Wall's free. It's a good wall.
+inn+b: Bettany's telling the bass story. It gets better. It was only four pounds.
+inn+c: I got you one in. It's there. Been there for a bit. I wasn't sure when you'd come.
+party: Mm. Loud. ...It's all right.
+party+c: I'm dancing. You're looking right at it.
+dark: The boat went out, and there was a light. Then there wasn't one. That's all anybody saw.
+lit: I don't look at the water for him now. I look at the light. I think, 'If you're about, Davy, that's where we are.'
+y2: Harbour's full. I've had to say 'morning' nineteen times. I'm all in.
+y3: I roped the boats together. The river couldn't shift that many. It could've had any one of them.
+y4: They want me to say about the road. I said, 'It'll not smell right.' That's my whole speech.
+y5: I put my cross on the paper. I folded it. Nobody made me say anything. Best system there is.
+y6: There's a lad come back whose dad was on the second boat. We went out to the place. He's a talker. I let him.
+y7: Fish have gone deep. So we go deep. You get used to not seeing the land. No. You don't.
+y8: Ninety. That's a lot of tides. I gave her a herring.
+y9: He's taller than me. Finn. He put his arm round me. He patted me on the back like I was the lad.
+y10: You've been here ten years. ...Good. That's good, that.
+a: Sorry about the bait.
+b: There's a heron. Every day, same stone. We've not been introduced.
+c: Ottilie wrote his boat down in the log. 'Berth kept.' I read it. Tidy.
+b: Percival asked me to talk to the class. I stood there. After a bit, I showed them a knot. They said it was the best one they'd had.
+c: If I ever talk too much, you just tell me.
+a: That's not a cloud. That's Thursday.
+b: Sunniva paints me sometimes. From the back. She said that it's my most talkative side.
+b: Bettany's mended my jumper so often that there's none of the old one left. I still say it's my first one.
+b: Emeric made me a hook. I've not lost a fish on it. I told him. He went red. I went red. We talked about the weather.
+b: Percival's teaching me commas. I like them. You can, stop.
+b: Dot puts the pie down and she doesn't ask. That's a good inn.
+b: Oswin came out in the boat. He whispered to the bait. We caught nothing. Good day.
+b: Ottilie says that my berth's the tidiest. I've not told Bettany. She'd have it on a plate.
+c: Rowan gave me a gull, carved. I put it on the prow. Finn says good night to it.
+c: Linnea told me it's all right to be sad and not know why. I said I do know why. She said, 'That's all right, too.' She's good, that one.
+c: Gus fed me. He never said a word. I've never heard a man be so quiet so loudly.
+winter+b: Alder's up on that hill on his own. I take him a fish. He can't have anybody at his door every day. But he can have a fish.
+y6+c: Jory's dad came home. He stood on the quay, and he didn't know how to walk up it. So I walked up it with him. It's not far.
+== The Second Oar :: Cass rows a boat with one oar that nobody uses.
+- There's two oars. I only need the one pair of hands. You'll have seen the other one. It's got a D on it.
+? Who's D? > +25 > Davy. My brother. He rowed bow. He was rubbish. He'd stop to look at things. ...I still leave a gap, for when he'd stop.
+? I can row. > +30 > * He looks at you for a long time. Then he hands you the oar with the D on it. You row out, and you row back, and neither of you says a thing. // - Mm. ...You stop to look at things.
+== What Happened to Davy :: Cass tells you about the last time he saw his brother.
+- I'd a cold. That night. I was meant to be on that boat. Ingrid's boat. Maren's mum. Davy said, 'Stop in bed, you're dripping.' And he took my place.
+- That's it. That's all of it. A cold.
+? It wasn't your fault. > +30 > People'd say that. If I told them. I don't tell them. ...I told you. Huh.
+? He was looking after you. > +35 > He was. He'd put a blanket on me. I pretended to be asleep, so I'd not have to say ta. I think about that. I'd only to open my eyes.
+== A Cushion :: Bettany came out in the boat with Cass.
+- She came out with me. Bettany. She's sick on boats. I never knew. Thirteen years. She's been waving me off from the quay with a smile on, and I thought she just didn't fancy it.
+- She said, 'Tell me about him.' And I opened my mouth, and it just kept coming. I don't know where it'd been.
+? How do you feel now? > +35 +bettany:15 > Hungry. Isn't that daft? I ate three bowls. It's like when you've had something heavy in the boat, and you didn't know, and you'd been bailing and bailing.
+? What did you tell her? > +35 +bettany:15 > That he could whistle through his nose. That he'd cheat at cards, and then tell you. That he'd have been a terrible uncle. The best sort. ...Finn's got his ears.
+== Davy's Whistle :: Finn asked his father about his uncle.
+- Finn asked me about the net on the wall. I've always said, 'It's just a net.' I looked at him. And I said, 'That's your Uncle Davy's.'
+? What did he say? > +40 +finn:20 > He said, 'Is he a gull now?' ...I had to go and look at the sea for a bit. And I came back, and I said, 'Aye. I reckon he might be.' And he said, 'I thought so. There's one that always waves.'
+? That was brave of you. > +40 +finn:20 > We got the net down. The three of us. There was a bit of paper in it, all balled up. It said, 'I.O.U. one cold. D.' He must've left it that night. It'd been on my wall for thirty years.
+== In the Dark :: Cass was caught out at night, and the light brought him in.
+- Fog came down. I couldn't see my hands. I've been doing it for thirty-five years, and I didn't know which way was up.
+{lantern_lit}- And there it was. Going round. It wasn't bright. It was just there. I pointed the boat at it, and I rowed.
+{!lantern_lit}- And there was somebody on the head. With a lamp. Swinging it. It was Tamsin. She'd been stood there for four hours. I pointed the boat at her, and I rowed.
+? You must have been frightened. > +40 +tamsin:10 > No. That's what was odd. I thought, 'This is what he'd have seen. If it'd been lit.' And I thought, 'I'll do it for him, then.' I rowed it for the both of us. I came in, and I shipped both oars.
+? I'm glad you're home. > +40 +tamsin:10 > So was I. I stood in the door. They were having their tea. I just stood there and looked at them. Bettany said, 'You're letting the cold in.' ...I've never heard anything so nice.
+== The Lad with the Net :: Cass has taken on a boy to help on the boat.
+- I've got a lad on the boat. He's from the new houses. He doesn't know anything. He asked me if fish sleep.
+- He's scared of getting it wrong. He keeps saying sorry. He said sorry to a cod.
+? What did you tell him? > +40 > I said, 'You'll drop one. Everybody drops one. I'll be cross for about a minute, and then we'll have a sandwich.' He dropped one. I was cross for about a minute. He'd brought the sandwiches.
+? Do fish sleep? > +40 > ...Aye. With their eyes open. I told him. He said, 'How do you know, then?' I've been thinking about it ever since. He's going to be good, that lad.
+== The Medal :: The Coast Council gave Cass a medal, and he hid.
+- They want to give me a medal. For the flood. And the fog. I hauled some folk out. There's a man coming with a ribbon.
+- I'm in the shed. I've told Bettany that I've gone to sea. She can see my feet.
+? You earned it, Cass. > +45 +bettany:10 > I only did what was in front of me. You don't get a ribbon for shutting a gate. ...Davy'd have worn it on his hat. He'd have worn it in the bath.
+? I'll stay in here with you. > +45 +bettany:10 > * You sit in the shed. He passes you half of a cheese sandwich. After a while Finn finds you, and he pins the medal on a crab. All three of you agree that it suits him.
+== Words :: Cass has written something down for Bettany.
+- It's our anniversary. Twenty years, or thereabouts. I've bought her a hat. But I thought that I'd... I've written something. Will you look at it? Don't laugh.
+* It's on the back of a tide table. 'Bet. When I come in and you're there it is like the engine stops. I didnt know it was so loud. Cass.'
+? Don't change a word. > +50 +bettany:25 > There's a bit in it I spelled wrong. ...Leave it? All right. I'll put it in with the hat. No. I'll put it in with the crab. She'll find it in the crab.
+? She'll cry. > +50 +bettany:25 > She's got four sorts. I know all of them. I'm hoping for the third one.
+== Letting Him Take the Boat :: Finn took the boat out by himself. :: 7
+- He took her out. By himself. Finn did. Round the head and back. I said, 'Back by the light.' He said, 'I KNOW, Dad.'
+- I sat on the end of the jetty. I didn't move. So this is what it's like. For Bet. All those years. I never knew. I'd come in and say, 'What's for tea?'
+? Did he manage it? > +50 +finn:15 +bettany:10 > He came in lovely. He'd got both of the oars going. He'd got a feather in his hat. And he stopped, halfway in, right in the middle of the channel. To LOOK at something. ...I laughed out loud. I scared the heron.
+? You should tell Bettany that. > +50 +finn:10 +bettany:20 > I did. I went in, and I washed all the pots. Every one. She stood and watched me do it. She didn't say a word. She just picked up a towel, and she dried.
+== The Gap :: Ten years on, Cass gives you Davy's oar.
+- Here. Get in. We're going out. No reason.
+* The sea is flat, and the sky's going pink. He gives you the oar with the D on it. Beneath the D, there's a second letter, freshly cut. It's yours.
+? Are you sure? > +50 > Davy'd not mind. He never used it properly. ...I left that gap in the stroke for thirty years. For somebody to stop and look. And then you got in the boat. It's not been a gap for a long while. I thought I'd say.
+? You say nothing. You just row. > +50 > * You pull out past the head, stroke for stroke. Near the place, without a word, you both stop, and look. A gull goes over. It waves. // - ...Mm. [love]That's good, that.

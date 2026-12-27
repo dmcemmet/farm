@@ -31,7 +31,7 @@ Eight villagers can be courted, each with their own scenes at two and six hearts
 
 Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle, the market and quay lie east of it, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
 
-Homes: the manor, the inn (four lodgers and staff), the store, Gable House (a clockmaker and a painter), the schoolhouse, the tea room, the chandlery (harbourmaster and nephew), the Net Loft (a fishing family), the clinic, the smithy, the Lamp House, and the carpenter and ranch across the river.
+Homes: the Quills' house, the inn (four lodgers and staff), the store, Gable House (a clockmaker and a painter), the schoolhouse, the tea room, the chandlery (harbourmaster and nephew), the Net Loft (a fishing family), the clinic, the smithy, the Lamp House, and the carpenter and ranch across the river.
 
 New villagers go at the end of `data/npcs3.txt`, since saves refer to them by position. Saves from before the town grew are fitted to the new map when loaded (`settle_into_new_maps`): belongings left in the village move to open ground nearby.
 

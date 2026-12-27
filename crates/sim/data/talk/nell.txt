@@ -1,0 +1,126 @@
+a: Budge over, I've got a sack coming through. ...Ta.
+a: You're a farmer, I'm a miller. That makes us half a loaf each.
+a: Don't stand under that. It's fine. It's just never been fine for very long.
+a: My hands are always warm. It's the flour. Go on, feel. See?
+a: You a crust or a middle? | Crust. > +5 > Good. It means you're not afraid of a bit of work. | Middle. > +5 > Soft lad, or soft lass, or soft whatever. We need those, too. Somebody's got to soak up the gravy.
+a: I don't do small loaves. I don't see what they're for.
+a: If it's not nailed down, I've probably lifted it. It's not a boast. It's just a nervous habit.
+a+morn: First batch is out. That smell's free. I'd charge for it if I could get it in a bag.
+a+noon: Half the bread's gone, and it's only noon. Whole village must have hollow legs.
+a+eve: I'll bank the ovens, and then I'll sit down. If I sit down first, there's no ovens.
+a+rain: Keep the door shut! That's my flour you're letting the weather into!
+b: Toby does the pretty ones, and I do the ones you could stand on.
+b: Pim asked if he could be ground. I said, 'Into what?' He said, 'I don't know. Finer.'
+b: I miss my old stone, some days. She'd a chip in her. You could hear it come round, every turn. Like a heartbeat with a limp.
+b: What do you do when you're homesick? | Cook something from home. > +8 > Aye. That's it. My mam's barley loaf. It never comes out right. That's how I know it's the right one. | I don't get homesick. > +8 > Lucky. Or you're home. It could be that.
+b: That lad from the harbour's been in again. He wanted bread. He had some under his arm. He looked at me like I'd asked him the capital of the moon.
+b: Hollis sells me oats, and he throws in the gossip. I've had to widen the door.
+b: Your wheat's got a bit of a swagger to it this year. I don't mind. It rises better.
+b: I arm-wrestled Greta. I let her win. That's what I'm telling folk. She was seventy-nine and she nearly had my shoulder out.
+b: I'm not sweet. That's sugar. It's on everything in here.
+b: Bram did us a new hopper. He said, 'It's square.' I said, 'It's a funnel.' We looked at it for a bit. It works lovely.
+b: Folk come in sad, and they go out with a bun. I don't say anything. It's a good system.
+c: I had a bad dream about the water. I got up and I made rolls. I thought, 'I'll take six round to theirs.' And then it was all right.
+c: You always bring your own sack back. Folded. I noticed that. My dad used to say that you can tell everything about somebody from their sacks.
+c: I don't let people help me carry things. You just pick up the other end. I've never worked out how to stop you.
+c: Do you think you can belong to a place you weren't born in? | I do. > +10 > Aye. You'd know. You turned up with a bag and a daft hat, and look at you. I'll go with what you said. | It takes time. > +10 > That's all right. So does bread. You can't shout at it. You just keep it warm, and leave it be.
+c: I said 'home', the other day. I said, 'I'm off home.' And I'd gone two streets before I noticed which one I meant.
+c: You're like yeast. ...That's a compliment. Nothing would've got off the ground.
+c: I kept you the end of the barley loaf. It's the best bit. I've never given it to anybody. I had to have a word with myself.
+spring+a: Water's high, so the wheel's flying. I've had to sit on the lid.
+spring+b: I don't like the river in spring. I know it's daft. I look at it out of the corner of my eye.
+spring+c: I walked up through your green wheat. I put my hands out flat, and let it run under them. I hope you don't mind. I stood there for ages.
+summer+a: It's too hot to bake. I'm baking.
+summer+b: First new flour of the year. You can taste the sun in it. I know that everybody says that. Taste it.
+summer+c: We had the door open all night. There were moths in the dough, and there was somebody singing down on the quay. I thought, 'I'd not swap it.' And I mean I would NOT.
+fall+a: Pumpkin bread, corn bread, oat bread. I'll put anything in bread. Mind your hat.
+fall+b: I like the fall. Everything's in. You can stand there and count it.
+fall+c: It'll be five years, this fall, or six. Since our mill went. I don't mark the day. I just bake a bit more than we need.
+winter+a: You're blue. Go and stand with your back on that wall. That's the oven. Everybody does it. There's a dent.
+winter+b: I take the leftovers round, after dark. I leave them on the step, and I knock, and I run. I'm not built for running. They all know that it's me.
+winter+c: You, me, the last of the soup, and a hot brick each. That's my idea of a palace.
+sun: I walk up to the clearing on a Sunday. I sit on a stump. There's not a thing in it that needs lifting.
+sat: I've brought six dozen to the market. I'll be going home with crumbs, and with somebody's goat, if last week's anything to go by.
+fri: I've got my other apron on. It's got a flower on it. That's me dressed up.
+inn: Dot's tried to pay me for the bread again. I tried to pay her for the ale. We've agreed to both be cross.
+inn+b: He's over there. The lad. He's trying to balance a spoon on his nose. He thinks I'm not looking. ...He's quite good at it.
+inn+c: This bench'd take eleven. It's got nine on it, and there's two of them just been budged up for. I like that. I like a bench with budge in it.
+party: Move the tables! No, I'll do it! I've GOT it!
+party+c: I picked Jory up, in the dance. I didn't mean to. He just sort of came with me. He says it's the best thing that's ever happened to him.
+dark: I set my dough by a candle, and I look out, and there's that great tall thing with nothing in it. Seems a waste of a good window.
+lit: I came down at four to do the first batch. And there it goes. Over the flour, over the wall, over my hands. I stood there like a lemon. I burned the lot. I didn't even mind.
+y2: Ships' biscuit! Four hundred dozen! I've got shoulders like a bullock! I've never been so happy in my LIFE!
+y3: I heard the water in the night, and I was up before I knew it. I'd got Toby under one arm, and the starter under the other. I said, 'Not this time.' I said it out loud. To a RIVER.
+y4: If there's a road, there's cheap flour coming down it. I've seen what it does. Our village had a road. It's a very good road. There's nobody on it.
+y5: I got asked to be on the council. ME. I said, 'What do I do?' Mina said, 'Say when a thing's daft.' I've been twice. I've been very busy.
+y6: There's a family back that I knew. From MY village. They'd heard there was a mill going. She put her face in the flour bin, and she just breathed.
+y7: There's no water for the wheel. I'm turning the stone by hand. Two hours for a loaf. So it's a good job that it's me.
+y8: Ninety rolls, for Hesper. She said, 'I can't eat all that.' I told her, 'You're not meant to. You're meant to hand them out.' She's been doing it all day. She's a terror with a bread roll.
+y9: I packed them a loaf each, the young ones. The heavy sort. It'll last them a month. If they get in any trouble, they can hit somebody with it.
+y10: There's no room left on the door frame. We've gone right up to the lintel. I've had to start on the other side.
+a: Is that flour on me? It's always flour on me. If I ever turn up clean, send for the doctor.
+b: Linnea says I lift with my back. I said, 'What else would I lift with?' She got a diagram out.
+c: You ever need anything moving, you come to me. A cow, a piano, or a bad mood.
+b: I had an idea for a biscuit. Toby had to sit down. He said, 'With SALT?' It's in the window. It's sold out.
+b: Sunniva's done my arms. She's painted them. On their own. Six foot wide. It's over the counter. I don't know where to look.
+a: You can't hurry the stone. I've tried. She just looks at you.
+b: Emeric trued my stone. He put his ear on it. He said, 'She's all right. She's just telling you something.' I've had good tradesmen before. I've never had one introduce himself.
+b: Sable bought a loaf, and she looked at it for ages. She said, 'It's very sure of itself.' I'm having that on the sign.
+b: Edda did me an apron with proper shoulders in it. I hadn't said. She'd just seen me hitching the other one.
+b: Percival brought the class to see the mill. Finn got in the hopper. We got him back out. He's finer.
+b: Mina buys two loaves and tells me that it's one. I tell her that it's two. She pays for three. I don't know what's going on in that shop.
+b: Cass comes for his bread at five. We say, 'Morning.' That's it. If he ever said 'Good morning', I'd think that somebody'd died.
+a: Pim's not allowed in the flour. If you see a white one, that's him.
+a: Watch the step. It's been worn down by hungry people.
+c: Bettany sat with me, the night that it rained hard. I'd not told anybody about me and water. She'd just looked at my face. She brought her knitting, and she talked until it was light.
+c: Tamsin came in for a roll, and she said, 'I can smell your ovens from the top.' She said that it gets her up the last twenty steps. I put an extra tray in now. By the window.
+fall+b: Hollis says that my mill sounds like a cow who's had good news.
+winter+b: Greta comes in to put her hands on the oven wall. She says that she's checking the bricks. I put a chair there. She said, 'What's that for?' I said, 'The bricks.'
+== Forty Miles for Flour :: Nell explains why she followed a flour cart to Wickmere.
+- You've never asked me why. Everybody else has. 'Why'd you walk forty miles after a flour cart?'
+- I was working in a bread factory. Up in Saltreach. It's all grey. I put my hand in a sack, one morning. And it was WARM. It smelled of somewhere. It had 'Wickmere' on the label.
+? So you just left? > +25 > I took my apron off. I left it on the hook. I said, 'I'm just going to see where that came from.' I've still not told them. They probably think that I'm in the toilet.
+? That was my wheat? > +25 > It was YOUR wheat, you daft thing! I'd not smelled a field in four years! I stood in that factory, and I cried in a sack. And then I followed it.
+== The Lad and the Loaf :: Jory from the harbour buys a great deal of bread. :: 2
+- Can I ask you something? You know that Jory. Is he all right? He's bought forty loaves. There's only him and his aunt.
+? I don't think it's about the bread. > +30 +jory:15 > ...What d'you mean? He comes in, and he goes red, and he says, 'Bread,' and he walks into the door. ...Oh. Oh, you're joking. For ME? But I've got flour in my EARS.
+? He's very fond of your... bread. > +30 +jory:15 > Is he? He dropped one on Tuesday, and he said sorry to it. ...You've got a face on you. What's that face? What do you KNOW?
+- I'm not saying anything to him. I'm going to see how high he can count.
+== The Water :: Nell tells you about the flood that took her mill.
+- You asked about the mill. I'll tell you. I'd rather do it while I'm working. I'm all right as long as I'm lifting something.
+- It came up in the night. We'd four generations in that mill. I got my mam out. I got my dad as far as the door. He'd gone back in to lift the stone. As if you COULD. As if the water'd be polite.
+? I'm so sorry, Nell. > +35 > He was a big strong daft man. He could lift anything. He'd never met one that he couldn't. ...That's why I do it. I pick things up. All day. I think that I'm still trying to get him to put it down.
+? You carried your mam. > +35 > On my back. Two miles. I was twenty. I'd never known that I was strong. She said, 'Put me down, you'll do yourself an injury.' She said it the whole way.
+== Not an Anchor :: Jory asked Nell what he should do about the big ship.
+- He's been offered a ship. Jory. Two years. He came in here, and he stood on my foot, and he told me. He's got a look, like a dog that's been told to stay and to fetch.
+? What did you tell him? > +40 +jory:15 > I said, 'I won't be your anchor, and I won't be your excuse.' I was dead calm. And then he went, and I kneaded that dough for an hour. You could've built with it.
+? What do you want? > +40 +jory:15 > I want him to go, and see the lot, and come back and tell me about it. All wrong. With his arms. ...I had somebody who wouldn't leave a thing, and it killed him. I'm not going to be a thing that somebody won't leave.
+== My Mother's Loaf :: Nell's mother came to visit Wickmere.
+- She's here. My mam. She's upstairs. She got the coach. I've not seen her in five years. She's tiny. When did she get tiny?
+- I made her the barley loaf. I've been trying to get it right since I left. She had one bite, and she put it down. And I thought, 'Here it comes.'
+? What did she say? > +40 +toby:10 > She said, 'It wants a pinch more salt. And you've got a customer.' And she got UP, and she tied on an apron, and she went and SERVED him. She's been doing it ever since. I think that she lives here now.
+? Was it right? > +40 +toby:10 > She said that it's better than hers. She said it to Toby. She didn't say it to me. She'd never say it to ME. I was behind the flour. I heard the whole thing.
+== The Stone :: Nell's old millstone was found in the river.
+- I've had a letter. Somebody's found our stone. The river's gone down, and there she is. She's sitting in the mud. They asked me, do I want it?
+? Go and get it. > +40 +hollis:10 +bram:10 > It's forty miles, and she weighs a ton! ...Hollis lent me the bulls. Bram made a sledge. And eleven people turned up at six in the morning, with ropes. I hadn't ASKED anybody. I'd have carried it myself. They wouldn't let me touch it!
+? Do you want it? > +40 > It's what killed him. He went back for it. ...And it's what fed us, for a hundred years. It's both. I went, and I put my hand on it. She's still got the chip.
+- She's in. She's turning. You can hear it. Listen. ...There. Like a heartbeat with a limp.
+== 'You' :: Jory came back from sea.
+- Two years. I'd not counted. It was seven hundred and nine days. I'd just put a tray in, and the door went. And somebody fell over the mat.
+- And I didn't turn round. I couldn't. I said, 'What'll it be?' And he said, 'You.'
+? And what did you do? > +45 +jory:20 > I burned the tray. That's twice in my life. And he'd got a beard. It was AWFUL. And I picked him up, and I put him on the counter, and I had a good look at him. He'd not lost any bits. He'd got me a spoon from every port.
+? He learned a new word! > +45 +jory:20 > It took him long enough! He'd got as far as 'bread', and then 'walk', and it took him two years to get round to 'you'! ...I'm not crying. It's onions. There's no onions in here. SHUT up.
+== Four O'Clock :: Jory proposed to Nell in the bakery.
+- He asked me. I'd cut his height into the door frame. He'd gone all quiet. And he just blurted it out. I'd got rolls in. I said, 'Ask me again at four.'
+? Why four? > +50 +jory:15 > Because I wanted to see if he'd come back. That's all I've ever wanted to know about anybody. And I watched that clock. And at one minute to, there he was. He'd got his good shirt on, and it was on inside out. I said yes before he'd got through the door.
+? I'm so happy for you! > +50 +jory:15 > His aunt made us fill out a form. 'Purpose of voyage?' I put, 'Company.' 'Expected duration?' ...Well. I left that one blank. She stamped it anyway. She stamped it so hard that the inkwell jumped.
+== Rising Water :: Nell faced the river again.
+- We had another scare, last week. The river came up at the back. It wasn't like the big one. But it was dark, and I could hear it. And I'd got the stone in there. HIS stone.
+- And I stood in that doorway, and I thought, 'I could lift it. If I got under it.' And I heard myself think it.
+? What did you do? > +50 +jory:15 > I shut the door. I walked up the hill. I left it all in there, the stone, and the flour, and my best tins. I sat on the wall with my mam and Toby, and I watched. And I said, 'It's only a stone, Dad.' And it stopped. An inch below the step.
+? You let it go. > +50 +jory:15 > I put it DOWN. I've been carrying that daft lump since I was twenty. I never even knew that I'd got hold of it. My arms feel ever so light. I don't know what to do with them. I picked up a sheep.
+== Room on the Door :: Ten years on, Nell wants you to stand up straight.
+- Come here. Back against the door frame. Boots off. Stand up straight.
+* She lays a rolling pin flat on your head and cuts a notch in the wood. Then she steps back to look. There are ten lines there with your name beside them, one for every year. They're all at exactly the same height.
+? I haven't grown at all. > +50 > You daft thing. That's not what it's FOR. It isn't to see if you've got taller. It's to see if you're still HERE. Look. That's ten. That's ten years that you stood there, and let me do it. [love]I moved house nine times when I was working. There wasn't one of them with a mark on the door.
+? You did one every year? > +50 > You never noticed? I always got you when you were getting your boots off. I just ran my thumbnail along. ...That top bit there's empty. Do you see it? I had Bram leave it. That's for the little one. [love]...Aye. In the spring. Jory's fainted twice. You're the first that I've told.

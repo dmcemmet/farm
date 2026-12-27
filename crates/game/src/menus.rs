@@ -38,7 +38,7 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
             Ui::Shop(s) => shop(cx, w, s, mem),
             Ui::Chest(m, x, y) => chest(cx, w, (*m, *x, *y)),
             Ui::Cook => recipes(cx, w, true, mem, None),
-            Ui::Board => board(cx, w),
+            Ui::Board => board(cx, w, mem),
             Ui::Works(s) => works(cx, w, s),
             Ui::Ship => ship(cx, w),
             Ui::Museum => museum(cx, w),
@@ -250,9 +250,9 @@ fn skills(cx: &mut Cx, w: &mut World, b: R) -> Out {
 }
 
 // ---------------------------------------------------------------- people
-fn face(cx: &mut Cx, i: usize, x: i32, y: i32) {
+fn face(cx: &mut Cx, w: &World, i: usize, x: i32, y: i32) {
     // the head from the walking sprite
-    let l = &DATA.npcs[i].look;
+    let l = &w.look(i);
     let s = cx.sprite("head", &[i as u32], || art::chars::face(l));
     cx.put(s, x, y);
 }
@@ -267,7 +267,7 @@ fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         let q = cx.row(key("ppl", &[(s + k) as u32]), a);
         if q.hot || q.click { mem.sel = s + k }
         if w.npcs[i].met {
-            face(cx, i, a.x + 2, a.y + 1);
+            face(cx, w, i, a.x + 2, a.y + 1);
             cx.text(a.x + 27, a.y + 2, &DATA.npcs[i].first, INK);
             cx.hearts(a.x + 27, a.y + 13, w.npcs[i].hearts(), 10);
             if w.npcs[i].gifted { cx.icon(it("bouquet"), a.x2() - 40, a.y + 3) }
@@ -279,7 +279,7 @@ fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let d = &DATA.npcs[i];
     cx.well(r(x, b.y + 2, b.x2() - x - 1, b.h - 4));
     if !w.npcs[i].met { cx.para(x + 8, b.y + 10, 150, "You haven't met yet. Say hello when you see them around the village.", SOFT); return Out::Stay }
-    let l = &d.look;
+    let l = &w.look(i);
     crate::hud::bust(cx, l, "", x + 3, b.y + 5);
     let tx = x + 104;
     let tw = b.x2() - tx - 5;
@@ -304,6 +304,7 @@ fn journal(cx: &mut Cx, w: &mut World, b: R) -> Out {
     let mut rows: Vec<(String, String, Option<(u32, u32)>, bool)> = vec![];
     for q in &w.quests { if let Some(d) = DATA.quests.iter().find(|d| d.id == *q) { rows.push((d.title.clone(), d.desc.clone(), Some(w.quest_progress(d)), d.story)) } }
     rows.sort_by_key(|r| !r.3);
+    for (id, (k, _)) in &w.errands { let e = sim::errand::errand(id); let l = &e.legs[*k as usize]; rows.insert(0, (format!("{}: {}", DATA.npcs[e.giver].first, e.title), l.journal.clone(), matches!(l.step, sim::errand::Step::Bring(..) | sim::errand::Step::Count(..)).then(|| w.leg_progress(id)), false)) }
     for q in &w.requests { rows.push((format!("{} for {}", q.item.def().name, DATA.npcs[q.npc].first), format!("Bring {} {}. {} Pays {}g. Until {}.", q.n, q.item.def().name, q.text, q.gold, date(q.until)), Some((w.p.count(q.item).min(q.n), q.n)), false)) }
     if let Some((what, d)) = &w.build_queue { rows.push((format!("Bram is building: {what}"), format!("Ready on {}.", date(*d)), None, false)) }
     if let Some(f) = next_fest(w) { rows.push((format!("Coming up: {}", f.0), f.1, None, false)) }
@@ -416,7 +417,7 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         let n = art::font::text_w(t);
         match side { 0 => note(cx, ax + 5 + n / 2, ay - 4, t, c), 1 => note(cx, ax - 5 - n / 2, ay - 4, t, c), 2 => note(cx, ax + 8 + n / 2, ay - 4, t, c), _ => note(cx, ax + 8 + n / 2, ay - 4, t, c) }
     } }
-    for (i, n) in w.npcs.iter().enumerate() { if n.map == id && n.met && !w.npc_hidden(i) { let (x, y) = (ox + q(n.x / 16.0), oy + q(n.y / 16.0)); let l = &DATA.npcs[i].look; cx.fill(r(x - 2, y - 2, 5, 5), 0xff30202c); cx.fill(r(x - 1, y - 1, 3, 1), l.haircol); cx.fill(r(x - 1, y, 3, 2), l.skin); let q = cx.ptr.is_some_and(|p| cx.focus.mouse && r(x - 3, y - 3, 7, 7).has(p)); if q { cx.tip = Some((DATA.npcs[i].first.clone(), String::new())) } } }
+    for (i, n) in w.npcs.iter().enumerate() { if n.map == id && n.met && !w.npc_hidden(i) { let (x, y) = (ox + q(n.x / 16.0), oy + q(n.y / 16.0)); let l = &w.look(i); cx.fill(r(x - 2, y - 2, 5, 5), 0xff30202c); cx.fill(r(x - 1, y - 1, 3, 1), l.haircol); cx.fill(r(x - 1, y, 3, 2), l.skin); let q = cx.ptr.is_some_and(|p| cx.focus.mouse && r(x - 3, y - 3, 7, 7).has(p)); if q { cx.tip = Some((DATA.npcs[i].first.clone(), String::new())) } } }
     if here == Some(mem.area) {
         let (x, y) = (ox + q(w.p.x / 16.0), oy + q(w.p.y / 16.0));
         let up = (cx.t * 2.0) as i32 % 2;
@@ -428,7 +429,7 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     cx.text(b.x + 4, y, if about.is_empty() { "Nobody you know is here" } else { "Out and about" }, SOFT); y += 11;
     for (row, i) in about.iter().enumerate() {
         if row == 5 && about.len() > 6 { cx.text(b.x + 14, y, &format!("and {} more", about.len() - 5), SOFT); break }
-        let l = &DATA.npcs[*i].look; cx.fill(r(b.x + 4, y + 1, 7, 7), 0xff30202c); cx.fill(r(b.x + 5, y + 2, 5, 2), l.haircol); cx.fill(r(b.x + 5, y + 4, 5, 3), l.skin);
+        let l = &w.look(*i); cx.fill(r(b.x + 4, y + 1, 7, 7), 0xff30202c); cx.fill(r(b.x + 5, y + 2, 5, 2), l.haircol); cx.fill(r(b.x + 5, y + 4, 5, 3), l.skin);
         cx.text(b.x + 14, y, &DATA.npcs[*i].first, INK); y += 11;
     }
     Out::Stay
@@ -611,7 +612,32 @@ fn ship(cx: &mut Cx, w: &mut World) -> Out {
     Out::Stay
 }
 
-fn board(cx: &mut Cx, w: &mut World) -> Out {
+fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
+    use sim::errand::*;
+    let here = w.board_here();
+    let cards = w.pinned(here);
+    let mine: Vec<&'static Errand> = w.errands.keys().map(|k| errand(k)).filter(|e| e.board == here).collect();
+    if here != "town" || mem.sub == 1 {
+        let a = mid(cx, 372, 200);
+        cx.window(a, BOARDS.iter().find(|b| b.0 == here).unwrap().1);
+        let b = a.inset(10);
+        if here == "town" && cx.button("jobs", r(b.x2() - 98, b.y + 4, 94, 15), "Odd jobs") { mem.sub = 0; return Out::Stay }
+        cx.text(b.x + 4, b.y + 6, if cards.is_empty() && mine.is_empty() { "Nothing pinned up here just now." } else { "From your neighbours. There's never any hurry." }, SOFT);
+        if cards.is_empty() && mine.is_empty() { cx.para(b.x + 30, b.y + 70, b.w - 60, "People pin things up once they know you. Stop and talk to them, listen to what's on their minds, and look here again.", SOFT); }
+        for (i, e) in cards.iter().chain(&mine).enumerate().take(3) {
+            let taken = i >= cards.len();
+            let c = r(b.x + 4, b.y + 23 + i as i32 * 47, b.w - 8, 45);
+            cx.well(c);
+            for x in [c.x + 5, c.x2() - 9] { cx.fill(r(x, c.y - 2, 4, 5), 0xff7a4a28); cx.fill(r(x + 1, c.y - 1, 2, 3), 0xffd8bc84) }
+            face(cx, w, e.giver, c.x + 6, c.y + 9);
+            cx.text(c.x + 36, c.y + 4, &e.title, INK);
+            for (k, l) in font::wrap(&e.notice, c.w - 118).iter().take(4).enumerate() { cx.text(c.x + 36, c.y + 14 + k as i32 * 8, l, SOFT); }
+            if cx.button_on(&format!("er{i}"), r(c.x2() - 74, c.y + 14, 68, 16), if taken { "In hand" } else { "I'll help" }, !taken, !taken) { w.take_errand(&e.id); break }
+        }
+        cx.prompts(b.x + 4, b.y2() - 9, &[(Act::Back, "Leave")]);
+        if close_x(cx, a) { return Out::Close }
+        return Out::Stay;
+    }
     let a = mid(cx, 372, 200);
     cx.window(a, "Notice Board");
     let b = a.inset(10);
@@ -620,6 +646,7 @@ fn board(cx: &mut Cx, w: &mut World) -> Out {
     cx.text(b.x + 4, b.y + 6, &format!("Wickmere, Rank {rk}: {}", RANKS[rk as usize - 1].0), INK);
     if let Some(h) = hi { cx.bar(r(b.x + 200, b.y + 6, 90, 8), (w.renown - lo) as f32 / (h - lo) as f32, 0xf0b030); cx.text(b.x + 294, b.y + 6, &format!("{}/{}", w.renown, h), SOFT); }
     if let Some(n) = RANKS.get(rk as usize) { cx.text_fit(b.x + 4, b.y + 18, b.w - 8, &format!("Next, {}: {}", n.0, n.2), SOFT) }
+    if cx.button_on("folk", r(b.x2() - 98, b.y2() - 34, 94, 15), &if cards.is_empty() { "Neighbours".to_string() } else { format!("Neighbours ({})", cards.len()) }, !cards.is_empty(), true) { mem.sub = 1; return Out::Stay }
     if w.rank() > w.rank_claimed { if cx.button("claim", r(b.x2() - 110, b.y2() - 16, 106, 16), "Claim reward!") { w.claim_rank() } }
     let rq = w.requests.clone();
     if rq.is_empty() { cx.text_mid(b.x + b.w / 2, b.y + 80, "Nothing pinned up today. Look again tomorrow.", SOFT) }
@@ -628,7 +655,7 @@ fn board(cx: &mut Cx, w: &mut World) -> Out {
         let c = r(x, y, (b.w - 14) / 2, 60);
         cx.well(c);
         cx.fill(r(x + c.w / 2 - 2, y - 2, 4, 5), 0xff7a4a28); cx.fill(r(x + c.w / 2 - 1, y - 1, 2, 3), 0xffd8bc84);
-        face(cx, q.npc, x + 3, y + 5);
+        face(cx, w, q.npc, x + 3, y + 5);
         cx.icon(q.item, x + 27, y + 4);
         cx.text(x + 45, y + 4, &format!("{} x{}", q.item.def().name, q.n), INK);
         cx.gold(x + 45, y + 15, q.gold, GOLD);
@@ -665,7 +692,7 @@ fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
         cx.text_mid(pw.x + pw.w / 2, pw.y2() - 45, "Waiting to move in", SOFT);
         let folk: Vec<&str> = if s.id == "bakery" { vec!["toby", "nell"] } else { s.folk.to_vec() };
         let n = folk.len() as i32;
-        for (i, f) in folk.iter().enumerate() { face(cx, npc_ix(f).unwrap(), pw.x + pw.w / 2 - n * 15 + i as i32 * 30 + 3, pw.y2() - 31) }
+        for (i, f) in folk.iter().enumerate() { face(cx, w, npc_ix(f).unwrap(), pw.x + pw.w / 2 - n * 15 + i as i32 * 30 + 3, pw.y2() - 31) }
     }
     let (x, wd) = (pw.x2() + 10, b.x2() - pw.x2() - 14);
     let mut y = cx.para(x, b.y + 8, wd, s.plea, SOFT) + 5;
@@ -919,7 +946,7 @@ fn pick(cx: &mut Cx, w: &mut World, p: &Pick) -> Out {
             for (k, i) in v.iter().enumerate() {
                 let c = r(b.x + 12 + (k % 2) as i32 * 148, b.y + 6 + (k / 2) as i32 * 25, 138, 24);
                 let q = cx.row(key("dn", &[*i as u32]), c);
-                face(cx, *i, c.x + 2, c.y + 1); cx.text(c.x + 28, c.y + 2, &DATA.npcs[*i].first, INK); cx.hearts(c.x + 28, c.y + 13, w.npcs[*i].hearts(), 10);
+                face(cx, w, *i, c.x + 2, c.y + 1); cx.text(c.x + 28, c.y + 2, &DATA.npcs[*i].first, INK); cx.hearts(c.x + 28, c.y + 13, w.npcs[*i].hearts(), 10);
                 if q.click { w.fest_start(Some(*i)); return Out::Close }
             }
         }

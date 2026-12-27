@@ -27,6 +27,7 @@ fn main() {
         "gpu" => bad += card(&want),
         "bot" => bad += bots(opt("--seeds", 8), opt("--frames", 6000)),
         "power" => power(),
+        "furniture" => { std::fs::create_dir_all("out").unwrap(); furniture().save_png("out/furniture.png".as_ref(), 3).unwrap(); println!("out/furniture.png") }
         "docs" => almanac::write().unwrap(),
         "all" => { bad += list(scenarios::ALL, &want) + list(checks::ALL, &want) + goldens(&want, false) + card(&want) + bots(8, 4000); power() }
         _ => { println!("{HELP}"); return }
@@ -62,4 +63,19 @@ fn bots(seeds: usize, frames: usize) -> usize {
 fn power() {
     println!("\n| Situation | Updates/s | Pictures drawn/s | CPU per update | CPU load (one core) |\n|---|--:|--:|--:|--:|");
     for c in power::report() { println!("| {} | {:.0} | {:.0} | {:.2} ms | {:.1}% |", c.name, c.updates, c.shown, c.ms, c.updates * c.ms / 10.0) }
+}
+
+/// Every piece of indoor furniture side by side, wall things on a wall and the rest on boards.
+fn furniture() -> art::canvas::Img {
+    use art::{canvas::{rgb, tone, Img}, room};
+    let mut kinds: Vec<(&str, u32, i32)> = vec![];
+    for k in room::KINDS { let n = match *k { "bed" | "plant" => 5, "armchair" | "drawers" => 3, "portrait" => 7, "kitchen" | "pedestal" => 4, "basket" | "sidetable" | "desk" => 3, "crates" => 5, "table" => 4, _ => 1 }; for v in 0..n { kinds.push((k, match *k { "table" => [202, 302, 201, 101][v as usize] + v * 10000, "counter" => 4, "doorway" => 2, _ => v }, 0)) } }
+    let (cw, ch, per) = (72, 74, 9); let rows = (kinds.len() as i32 + per - 1) / per;
+    let mut im = Img::new(cw * per, ch * rows);
+    for (n, (k, v, _)) in kinds.iter().enumerate() {
+        let (x0, y0) = (n as i32 % per * cw, n as i32 / per * ch); let hung = room::hung(k);
+        for y in 0..ch { for x in 0..cw { im.set(x0 + x, y0 + y, if x == 0 || y == 0 { rgb(0x3a2c28) } else if hung { rgb(0xe8d8b0) } else { tone(rgb(0xb88a58), if y % 7 == 0 { -0.9 } else { 0.0 }) }) } }
+        if let Some(s) = room::piece(k, *v, 0, 0, false, "cottage") { im.blit(&s, x0 + cw / 2 - s.w / 2, y0 + ch - 6 - s.h) }
+    }
+    im
 }

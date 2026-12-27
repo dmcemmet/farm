@@ -44,6 +44,7 @@ fn data_is_consistent() {
 #[test]
 fn every_scheduled_spot_exists_and_is_reachable() {
     let w = world();
+    let mut lost = vec![];
     for n in &DATA.npcs {
         if n.id == "vesper" || n.id == "zephyrine" || n.id == "isolde" { continue }
         let home = resolve_spot(&n.home).unwrap_or_else(|| panic!("{} home {}", n.id, n.home));
@@ -51,11 +52,12 @@ fn every_scheduled_spot_exists_and_is_reachable() {
             let mut at = home;
             for (_, spot) in s {
                 let to = resolve_spot(spot).unwrap_or_else(|| panic!("{} [{tag}] {spot}", n.id));
-                assert!(w.find_path(at, to).is_some(), "{} can't walk {at:?} -> {spot} {to:?}", n.id);
+                if w.find_path(at, to).is_none() { lost.push(format!("{} can't walk {at:?} -> {spot} {to:?}", n.id)) }
                 at = to;
             }
         }
     }
+    assert!(lost.is_empty(), "{lost:#?}");
     for f in &DATA.fests {
         for i in 0..map::RING { assert!(resolve_spot(&format!("{}.f{i}", f.map)).is_some()) }
     }
@@ -556,15 +558,15 @@ fn the_farm_is_put_back_together_by_hand() {
     let top = w.p.max_stamina;
     assert!(!w.order_build("coop") && !w.buy_animal("chicken") && w.tile_blocked(MapId::Farm, COOP_DOOR.0, COOP_DOOR.1, false));
     for s in &FARM {
-        let at = match s.id { "coop" => COOP_DOOR, "barn" => BARN_DOOR, _ => (42, 18) };
-        let found = w.work_at(MapId::Farm, at.0, at.1).unwrap();
+        let at = match s.id { "coop" => COOP_DOOR, "barn" => BARN_DOOR, "roof" => (42, 18), _ => s.sign };
+        let found = w.work_at(s.map, at.0, at.1).unwrap();
         assert_eq!(found.id, s.id);
         w.look_at_work(found);
         assert!(w.quests.contains(&format!("work_{}", s.id)));
         w.p.gold = s.gold as i64;
         w.p.inv.iter_mut().for_each(|s| *s = None);
         for (i, (k, n)) in s.needs.iter().enumerate() { w.p.inv[20 + i] = Some(Stack::new(it(k), *n)) }
-        assert!(w.give_to_work(s.id) && w.prop_stage(MapId::Farm, s.prop) == Stage::Raising);
+        assert!(w.give_to_work(s.id) && w.prop_stage(s.map, s.prop) == Stage::Raising);
         w.day = w.day / 7 * 7;
         w.works.get_mut(s.id).unwrap().ready = Some(w.day + 2);
         w.weather = Weather::Sun;
@@ -576,7 +578,7 @@ fn the_farm_is_put_back_together_by_hand() {
         assert_eq!(w.stage(s.id), Stage::Done);
         assert!(w.quests_done.contains(&format!("work_{}", s.id)));
     }
-    assert!(w.coop == 1 && w.barn == 1 && w.p.max_stamina == top + 10.0);
+    assert!(w.coop == 1 && w.barn == 1 && w.p.max_stamina == top + 30.0);
     assert!(!w.tile_blocked(MapId::Farm, COOP_DOOR.0, COOP_DOOR.1, false) && !w.tile_blocked(MapId::Farm, BARN_DOOR.0, BARN_DOOR.1, false));
     w.p.gold = 90_000;
     assert!(w.buy_animal("chicken") && build_cost_known(&w));
@@ -607,5 +609,93 @@ fn the_square_is_square_and_open_on_every_side() {
     let w = world();
     for to in [(3, 43), (58, 86), (70, 3), (90, 50), (45, 52), (78, 58)] {
         assert!(w.find_path((MapId::Town, 58, 46), (MapId::Town, to.0, to.1)).is_some(), "no way from the square to {to:?}");
+    }
+}
+
+/// Follow every villager through whole weeks, step by step, and check that they really go where their day says.
+#[test]
+fn everyone_keeps_to_their_day_for_weeks_on_end() {
+    let mut trouble: Vec<String> = vec![];
+    for (year, season, dom, mended) in [(1, 0, 8, false), (1, 1, 15, true), (2, 2, 8, true), (3, 3, 15, true), (5, 0, 22, true)] {
+        let mut w = world();
+        for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+        for f in ["arrived", "vesper_met", "works_begun"] { w.flags.insert(f.into()); }
+        if mended { w.finish_works(&[]); w.flags.insert("lantern_lit".into()); }
+        w.set_date(year, season, dom);
+        // nobody to stop and chat to: the player stays in bed
+        w.p.map = MapId::FarmHouse;
+        let n = w.npcs.len();
+        let mut walked = vec![0.0f32; n]; let mut seen: Vec<HashSet<String>> = vec![HashSet::new(); n];
+        for _ in 0..7 {
+            w.place_npcs_for_day();
+            let day = w.day;
+            let (mut goal, mut since, mut got): (Vec<String>, Vec<f32>, Vec<bool>) = (w.npcs.iter().map(|n| n.goal.clone()).collect(), vec![w.min; n], vec![false; n]);
+            while w.day == day && w.min < 1545.0 {
+                let before: Vec<_> = w.npcs.iter().map(|n| (n.map, n.x, n.y, n.walk)).collect();
+                w.tick(0.1, &Control::default());
+                w.ev.clear(); w.chat = None; w.scene = None;
+                for i in 0..n {
+                    if w.npc_hidden(i) || w.npcs[i].map == MapId::Void { continue }
+                    let (p, id) = (&w.npcs[i], DATA.npcs[i].id.as_str());
+                    walked[i] += p.walk - before[i].3;
+                    let when = format!("{id} y{year} {} {:02}:{:02}", sim::data::DAYS[w.weekday()], w.min as u32 / 60, w.min as u32 % 60);
+                    if p.goal != goal[i] {
+                        if !got[i] && w.min - since[i] > 150.0 { trouble.push(format!("{when}: had {} minutes and never reached {}", w.min - since[i], goal[i])) }
+                        (goal[i], since[i], got[i]) = (p.goal.clone(), w.min, false);
+                    } else if p.map == before[i].0 && (p.x - before[i].1).abs() + (p.y - before[i].2).abs() > 18.0 { trouble.push(format!("{when}: jumped across {:?}", p.map)) }
+                    if let Some(t) = resolve_spot(&p.goal) { let q = p.tile(); if p.path.is_empty() && (p.map, q.0, q.1) == t { got[i] = true; seen[i].insert(p.goal.clone()); } }
+                    let q = p.tile();
+                    if static_map(p.map).is_solid(q.0, q.1) && w.seat_at(p.map, q.0, q.1).is_none() && !p.goal.contains("bed_") && !p.goal.contains("room_") && !p.moving && p.path.is_empty() { let t = format!("{id}: standing in something at {:?} {q:?} for {}", p.map, p.goal); if !trouble.contains(&t) { trouble.push(t) } }
+                }
+                if trouble.len() > 40 { panic!("{trouble:#?}") }
+            }
+            for i in 0..n { if !w.npc_hidden(i) && !w.asleep(i) && !matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde") { trouble.push(format!("{} y{year} {} is still up at quarter to two, at {:?} bound for {}", DATA.npcs[i].id, sim::data::DAYS[w.weekday()], w.npcs[i].map, w.npcs[i].goal)) } }
+            if w.day == day { w.end_day(false); }
+        }
+        for i in 0..n {
+            if w.npc_hidden(i) || matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde") { continue }
+            if walked[i] < 1500.0 || seen[i].len() < 4 { trouble.push(format!("{} y{year}: walked {} and saw {:?}", DATA.npcs[i].id, walked[i], seen[i])) }
+        }
+    }
+    assert!(trouble.is_empty(), "{trouble:#?}");
+}
+
+/// Every card can be taken and seen through to the end, and leaving them all alone costs nothing.
+#[test]
+fn neighbours_jobs_can_all_be_finished() {
+    use sim::errand::*;
+    let mut w = world();
+    for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+    w.p.map = MapId::FarmHouse;
+    let before: Vec<i32> = w.npcs.iter().map(|n| n.points).collect();
+    assert!(ERRANDS.iter().all(|e| !w.errand_open(e)), "a card is up before anyone knows you");
+    for _ in 0..12 { next_day(&mut w) }
+    assert_eq!(before, w.npcs.iter().map(|n| n.points).collect::<Vec<_>>());
+    for f in ["arrived", "vesper_met", "works_begun", "lantern_lit"] { w.flags.insert(f.into()); }
+    w.finish_works(&[]);
+    w.day = 30;
+    for i in 0..w.npcs.len() { w.stats.insert(format!("tale_{i}"), 1); }
+    assert_eq!(ERRANDS.len(), DATA.npcs.len());
+    for i in 0..DATA.npcs.len() { assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id) }
+    for (b, _) in BOARDS { assert!(!w.pinned(b).is_empty() && w.pinned(b).len() <= PINS) }
+    for e in ERRANDS.iter() {
+        assert!(!e.notice.is_empty() && e.legs.len() >= 2 && e.title.len() <= 40, "{}", e.id);
+        for (k, _) in &e.reward { if k != "g" { it(k); } }
+        assert!(w.take_errand(&e.id), "{} isn't up", e.id);
+        for k in 0..e.legs.len() {
+            assert_eq!(w.errands[&e.id].0 as usize, k);
+            w.p.inv = vec![None; 36];
+            match &e.legs[k].step {
+                Step::Bring(i, n, who) => { assert!(w.errand_with(*who).is_none()); w.p.give(Stack::new(*i, *n)); }
+                Step::Count(s, n) => { assert!(w.errand_with(e.giver).is_none()); *w.stats.entry(s.clone()).or_default() += n; }
+                Step::Go(s) => { let (m, x, y) = resolve_spot(s).unwrap(); w.p.map = m; w.p.x = x as f32 * 16.0 + 8.0; w.p.y = y as f32 * 16.0 + 12.0; }
+                Step::Talk(_) => {}
+            }
+            if let Some(i) = e.with(k) { w.min = 700.0; w.place_npcs_for_day(); w.npcs[i].met = true; w.talk(i); } else { w.tick(0.05, &Control::default()); }
+            assert!(w.chat.as_ref().is_some_and(|c| c.errand.as_deref() == Some(&e.id)), "{} step {k}", e.id);
+            for _ in 0..20 { if w.chat.is_some() { w.chat_advance(0) } }
+            w.p.map = MapId::FarmHouse;
+        }
+        assert!(w.errand_done(&e.id) && !w.errand_open(e));
     }
 }

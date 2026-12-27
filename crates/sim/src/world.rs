@@ -247,6 +247,10 @@ pub struct Player {
     #[serde(skip)] pub hurt: f32,
     #[serde(skip)] pub cool: f32,
     #[serde(skip)] pub armed: bool,
+    /// Sitting down; where they stood before.
+    #[serde(skip)] pub seat: Option<(f32, f32)>,
+    #[serde(skip)] pub rest: f32,
+    #[serde(skip)] pub dance: f32,
 }
 
 pub const XP_TABLE: [u32; 10] = [100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000];
@@ -444,6 +448,19 @@ pub struct World {
     #[serde(skip)] pub fishing: Option<crate::fishing::Fishing>,
     #[serde(skip)] pub scene: Option<crate::event::Scene>,
     #[serde(skip)] pub fest: Option<crate::festival::Fest>,
+    /// Which lines have been said, and on what day.
+    #[serde(default)] pub heard: BTreeMap<u32, u32>,
+    /// Neighbours' jobs in hand: which step, and the count it started from.
+    #[serde(default)] pub errands: BTreeMap<String, (u32, u32)>,
+    #[serde(skip)] pub chat: Option<crate::tale::Chat>,
+    #[serde(skip)] pub bubbles: Vec<crate::tale::Bubble>,
+    /// A conversation being overheard: which, who, the next line, and how long until it.
+    #[serde(skip)] pub banter: Option<(usize, Vec<usize>, usize, f32)>,
+    #[serde(skip)] pub chatter: f32,
+    #[serde(skip)] pub greeted: BTreeSet<(usize, usize)>,
+    /// Seconds left of a toast at the inn, and until the next.
+    #[serde(skip)] pub cheer: f32,
+    #[serde(skip)] pub cheer_in: f32,
     #[serde(skip)] pub shadows: Vec<crate::fishing::Shadow>,
     #[serde(skip)] pub shadow_map: Option<MapId>,
     #[serde(skip)] pub acc_min: f32,
@@ -460,21 +477,21 @@ impl World {
         inv[7] = Some(Stack::new(it("turnip_seeds"), 15));
         inv[8] = Some(Stack::new(it("bread"), 3));
         let mut w = World {
-            version: 4, seed, rng: Rng::new(seed), min: DAY_START, day: 0, weather: Weather::Sun,
+            version: 6, seed, rng: Rng::new(seed), min: DAY_START, day: 0, weather: Weather::Sun,
             tomorrow: Weather::Sun,
             p: Player {
                 name: name.into(), farm: farm.into(), avatar, map: MapId::FarmHouse, x: 4.5 * TILE, y: 5.8 * TILE,
                 dir: Dir::Down, stamina: 100.0, max_stamina: 100.0, health: 100.0, max_health: 100.0, mana: 4.0,
                 max_mana: 4.0, essence: 0, gold: 500, inv, sel: 0, xp: [0; 9], perks: BTreeSet::new(), spells: vec![],
                 tiers: BTreeMap::new(), upgrading: None, buffs: vec![], house: 0, spouse: None, z: 0.0, vz: 0.0,
-                moving: false, swim: false, walk: 0.0, act: None, charge: 0.0, hurt: 0.0, cool: 0.0, armed: false,
+                moving: false, swim: false, walk: 0.0, act: None, charge: 0.0, hurt: 0.0, cool: 0.0, seat: None, rest: 0.0, dance: 0.0, armed: false,
             },
             soil: BTreeMap::new(), objs: BTreeMap::new(), npcs: crate::npc::spawn_all(), animals: vec![], coop: 0,
             barn: 0, hay: 0, ship: vec![], renown: 0, rank_claimed: 1, requests: vec![], flags: BTreeSet::new(),
             stats: BTreeMap::new(), quests: vec![], quests_done: BTreeSet::new(), seen_events: BTreeSet::new(),
             museum: BTreeSet::new(), collection: BTreeMap::new(), deepest: 0, fest_done: None, works: BTreeMap::new(), build_queue: None,
             last_summary: Summary::default(), ev: vec![], mine: None, fishing: None, scene: None, fest: None,
-            shadows: vec![], shadow_map: None, acc_min: 0.0, freeze_time: false, warp_cool: 0.0,
+            heard: BTreeMap::new(), errands: BTreeMap::new(), chat: None, bubbles: vec![], banter: None, chatter: 4.0, greeted: BTreeSet::new(), cheer: 0.0, cheer_in: 9.0, shadows: vec![], shadow_map: None, acc_min: 0.0, freeze_time: false, warp_cool: 0.0,
         };
         w.populate();
         for q in ["start_till", "start_plant", "start_talk", "start_board"] {
@@ -614,6 +631,9 @@ impl World {
         self.tick_player(dt, c);
         self.tick_fishing(dt, c);
         self.tick_npcs(dt);
+        self.tick_life(dt);
+        self.tick_banter(dt);
+        self.tick_errands();
         self.tick_animals(dt);
         self.tick_mine(dt);
         self.tick_fest(dt);
@@ -643,6 +663,9 @@ impl World {
             // it may open, or wind down, while you stand there; never mid-contest
             if self.fest.as_ref().is_none_or(|f| f.active.is_none()) { self.check_festival_entry() }
             self.check_events();
+            if (self.min as u32) / 10 == 1090 / 10 && self.inn_party() && self.p.map != MapId::Inn {
+                self.toast("It's Friday. The whole village is off to the inn.");
+            }
             if (self.min as u32) / 10 == 1440 / 10 {
                 self.toast("It's midnight. You should get some sleep soon.");
             }
@@ -656,6 +679,9 @@ impl World {
         self.p.x = tx as f32 * TILE + 8.0;
         self.p.y = ty as f32 * TILE + 13.0;
         self.p.act = None;
+        (self.p.seat, self.p.dance, self.cheer_in) = (None, 0.0, 9.0);
+        self.bubbles.clear();
+        self.banter = None;
         self.p.z = 0.0;
         self.p.vz = 0.0;
         self.fishing = None;
@@ -685,7 +711,10 @@ impl World {
         // Villages that never fell down: only the two new plots are still to come.
         if w.version < 4 { w.settle_into_new_maps() }
         if w.version < 3 { w.finish_works(&["bakery", "bandstand"]) }
-        w.version = 4;
+        // The inside of the farmhouse was never out of order in older saves.
+        if w.version < 5 { w.finish_home() }
+        if w.version < 6 { w.settle_farm() }
+        w.version = 6;
         if w.p.map == MapId::Mine {
             w.p.map = MapId::FarmHouse;
             w.p.x = 4.5 * TILE;

@@ -1,0 +1,131 @@
+a: Measure twice. If you've measured once, you've measured nothing.
+a: That's a bad fence you've got. I'm not selling. I'm just saying what I see.
+a: Don't lean on that. It's glued. It'll be glued to you.
+a: You want it cheap, fast or good? I only do good. I just ask, to be polite.
+a: Ever used a plane? | No. > +5 > Then don't start on my oak. There's some pine out the back that's done nothing to be proud of. | Yes. > +5 > Show me your thumbs. ...Hm. All there. You were either careful or you're lying.
+a: Wood moves. Folk forget that. You've got to leave it a bit of room.
+a: I don't do fancy. I do straight.
+a+morn: Been up two hours. You've missed the best light.
+a+noon: Bread, cheese, onion. Same as yesterday. It worked yesterday.
+a+eve: Tools down. You finish on time, or you finish with nine fingers.
+a+rain: Good day to find leaves. Not the tree kind. Go home and look at your ceiling.
+b: I looked over your barn when I went by. Didn't touch it. I touched it a bit. The door shuts now.
+b: You asked how the job was done. Most folk only ask how much.
+b: The boy's hung a sign on the door. It says 'Open'. There's an owl on it. We've had more trade. I don't understand it.
+b: What makes a good house? | A dry roof. > +8 > Aye. Everything else is only opinion. | Good people. > +8 > ...Aye. I'd have said the roof. But I've had a dry roof and an empty table. You're not wrong.
+b: I can tell who built what, just walking down the street. That one's my dad's. That one's mine. That one was a Tuesday.
+b: Never trust a man who says 'that'll do'. It won't.
+b: Greta's nails, my beams. Been that way for thirty years. We've never once said a kind word about it.
+b: I talk to the wood, when nobody's in. Don't make anything of it.
+b: A drawer that sticks is just asking for a bit of candle wax. A lot of folk are like that.
+b: You held that ladder for an hour, and you didn't once look at your watch. I noticed.
+b: Barnaby came to ask for a new gate at the school. He stayed all day, and he held things. He's a better mayor with a plank under his arm.
+c: You're all right. I don't say that. I'm saying it, and then I'm going back to work.
+c: There's a stool here that's about your height. I didn't make it for you. It just came out that way.
+c: House is too quiet without the hammering. Then you come in, and it's not so bad quiet.
+c: Want to know what I've learned, in fifty-five years? | Go on. > +10 > Say it while they can hear you. That's it. That's all of it. The rest is just joints. | Is it about wood? > +10 > [happy]It's ALWAYS about wood. ...It's never about wood.
+c: I told the boy that he'd done well, today. In actual words. It was like lifting a piano. He nearly dropped his.
+c: You've got sawdust in your hair. Leave it. It's good luck. It isn't, but leave it.
+c: I used to eat standing up. It was quicker. I sat down tonight. I put a cloth on the table. Don't tell Greta.
+c+eve: Sit for a bit. I'll do the lamp. You don't have to talk. You're good at that.
+spring+a: Doors swell, windows stick, and everyone's surprised. Every single year.
+spring+b: I do the bench this week. Ilse's bench. I sand it back, and I oil it. It takes a morning. I don't rush.
+spring+c: Foxgloves are out, at the edge of the wood. She used to say that they looked like they were listening. I went and looked. They do.
+summer+a: I work in the shade, and I move when it moves. My dad taught me that. It's most of what he taught me.
+summer+b: I built the boy a tree house once. He was six. He never came down until he was ten.
+summer+c: We ate outside. The boy and me. He told me the names of the birds. I built this village, and I didn't know what was living on it.
+fall+a: Get your timber under cover. And yourself.
+fall+b: It was the fall she went. Took ill on the Monday. ...Anyway. Mind that board. It's loose.
+fall+c: I'll tell you, because it's you. I still set the second cup out. I pour it away after. I don't think there's any harm in it.
+winter+a: Snow load. That's what I think of when I see snow. You go on and enjoy it. I'll be looking at the roofs.
+winter+b: I make toys, this time of year. For Starfeast. If anybody asks, they came from a shop.
+winter+c: Your porch light was on last night. I could see it from my bed. I slept well. I'm only mentioning it.
+sun: I don't work on Sundays. I walk about, and I look at what I'd fix.
+sat: Woman with the cart's got a wheel that's going. I've offered. She said, 'It's been going for a hundred years, dear.'
+fri: Pie night. No gravy.
+inn: I'm not stopping. I'm just having the one. ...I built this chair. I'm just checking it.
+inn+b: That beam's mine. That one there. Thirty years, and it's not shifted. Best company in the room.
+inn+c: The boy's laughing, over there. He's got her laugh. I'd forgotten. I didn't know that you could forget that and then get it back.
+party: I built this floor to take forty. There's more than forty. I'm just going to stand here and listen to it.
+party+c: She used to make me dance. I was terrible. ...Go on, then. One. If anybody laughs, I'm taking the chairs home.
+dark: Somebody built that tower who knew what they were doing. Eleven courses, and not a crack. Shame that nobody uses it.
+lit: I stood under it and I looked up. It's only a lamp in a box. I don't know what's wrong with my face.
+y2: Every roof in this town's got a light under it. I've waited thirty years to be this tired.
+y3: The new footings held, in the flood. All of them. I went round in a boat, and I patted each one.
+y4: A road's just a floor that goes on too long. I could build it. I don't know that I should.
+y5: I don't hold with politics. I hung the new sign on Mina's door. I made sure that it was level.
+y6: Twelve houses ordered. TWELVE. I had to sit on a bucket.
+y7: Dry timber cracks. Dry folk do, too. I've put a bench in the shade by the well, so they can queue sitting down.
+y8: I made Hesper a cradle for her knitting. She put a cat in it.
+y9: That little Finn can swing a hammer. He can't hit a nail. But he can swing it. We'll work on the second bit.
+y10: I walked down the whole street today. I couldn't find one thing to fix. I didn't know what to do. I went and I had an ice cream.
+b: You've put that shelf up crooked. I know, because I looked in your window. I've been awake since.
+c: You're good for the boy. You're good for me. That's two. I'm not going to say three.
+a: You a good climber? No? Then stay down there, and pass me things.
+b: Ottilie on the harbour counts her own rope. Every inch. I like that in a person.
+c: If you ever want anything built, you come to me. If you ever want anything pulled down, you come to me, too. I'm good at both.
+b: My knees tell me the weather. My back tells me the day. My hands don't tell me anything, they just get on with it.
+b: You can't rush glue. I've told Jory. I've told Jory while he was glued to the table.
+b: Emeric's a good lad. He brings me nails, and he stays to watch them go in. That's how you know.
+b: Nell asked for a hopper. She knew what she wanted, and she knew what it was for. I nearly proposed.
+b: Ambrose wants everything to a hair. I want everything to hold. We did a clock case together. It took us a month. It's the best thing that either of us has ever had an argument about.
+b: Percival asked me to talk to the children about angles. I brought a plank. I sat on it, and I said, 'That's wrong.' They got it.
+b: Hollis's barn. That's my favourite. It's got nothing clever in it. You go in, and it's just big and kind. Like him.
+b: Sable's roof leaks. I've told her. She says that she likes the tune. I went up there when she was out.
+a: If you see a man up a ladder who shouldn't be, that's the mayor. Hold the bottom for him.
+c: Edda put a bit of Ilse's blue in my hat. I found it on Tuesday. I put the hat back on. I've not taken it off much.
+c: Tamsin's kept that tower like it was a baby. I don't say a lot to her. I do the hinges, and I leave them so that they don't squeak. She knows.
+c: Cass gave me a hand with the jetty. We didn't talk for two days. At the end he said, 'Straight.' I'd have paid him for that.
+winter+b: Gus came round, when I was laid up. He cooked. He sang. He broke a chair. I mended it from my bed. I felt a lot better.
+y6+b: The Marlows' house. I built it back on the same footings. She walked in, and she put her hand out for the light, without looking. It was there. I'd remembered which side.
+y3+c: Barnaby held the ladder for me through the whole of that week, after the flood. In the rain. Without a coat. We were boys together, you know. He was always the one who held the ladder.
+== The Bench :: Bram keeps his late wife's bench ready for work.
+- Don't put that down there. Not on that one. Use the other bench.
+- [sad]...It's all right. You weren't to know. It was my wife's. It's just that nobody's put anything on it for eleven years.
+? What did she make? > +30 > Fiddles. She made fiddles. She could make a bit of spruce cry. I make things that stop the rain getting in. We were a good pair.
+? I'll be careful around it. > +25 > You don't have to be careful. It's only wood. ...No. You're right. Be careful around it. Thank you.
+== Good Base :: Bram knows that he said the wrong thing to Rowan.
+- The boy showed me an owl. I'd got it in my hand. And I wanted to say... I don't know what I wanted to say. It had her way of doing feathers.
+- And I said, 'Good base.' That's what came out. I saw his face. It just shut. Like a door.
+? Tell him about the feathers. > +35 +rowan:20 > I'd have to say her name to do that. We don't. It's like a hole in the floor. We both know where it is. We just walk round.
+? He might need you to go first. > +35 +rowan:15 > Aye. That's what a father's for, I suppose. Going first on the ice, to see if it holds.
+== The Harbourmaster's Shelves :: Bram is building shelves for Ottilie, very slowly.
+- I'm doing some shelves, for the harbour. For Miss Crane. It's a two-day job. I've been at it for nine.
+- She keeps finding something that's not quite right. A quarter-inch here. A bracket there. I don't mind. She's got a good eye.
+? Maybe she likes the company. > +35 +ottilie:10 !bram_hint > ...She made me tea. In the good cups. I thought that she'd run out of the others. ...I'm going to need to sit down. I haven't got a chair that's ready for this.
+? Maybe you like the company. > +35 +ottilie:10 !bram_hint > She laughs at my jokes. I've only got two. I've had to think of another one. It's keeping me up at night.
+== What Ilse Would Say :: Bram feels guilty for being happy.
+- I whistled. This morning. I was planing a door, and I heard somebody whistling. I looked round. It was me.
+- And then I looked at the bench, and I felt like a thief.
+? What would Ilse say? > +40 > [happy]'About time. And you're flat.' She'd say that I was flat. ...She'd say it from the doorway, with her arms folded, and she'd be smiling. I know just how she'd stand.
+? You can miss her and still whistle. > +40 > Can you? ...I never thought of building it like that. Side by side. I'd thought that you had to knock one down to put up the other.
+== The Third Joke :: Bram asked Ottilie to supper.
+- I did it. I asked Miss Crane to supper. I'd planned it. I'd got it all measured out. I said, 'The shelves are done.' And she looked so sad, that I said, 'Would you like some more?'
+? More shelves? > +40 +ottilie:20 > MORE SHELVES. That's what I said! And she said, 'Bram, I've got forty feet of shelves. I own nine things. Just ask me to supper.' So I did. What was left of me.
+? And the third joke? > +40 +ottilie:20 > 'What do you call a carpenter who can't take a hint? Bram.' ...That was hers. She made that up. I laughed so much that I hit my head on a shelf.
+== Ilse's Fiddle :: Bram finished a fiddle that his wife had left half made.
+- She left one half done. A fiddle. The front was on. The scroll was only roughed out. It's been in the cupboard for all these years.
+- I don't make fiddles. I make barns. But the boy said, 'We could do it together. I can do the scroll. You can do the bits that have to be straight.'
+? How does it sound? > +45 +rowan:20 > We gave it to Caspian. He put his bow on it. And, @, it was like somebody had walked in. The boy took hold of my sleeve. He's a grown man. He's not done that since he was seven.
+? What's on the scroll? > +45 +rowan:20 > It's an owl. What do you think's on it? ...I told him, 'She'd have liked the feathers.' I got it out. Years late. But I got it out.
+== Slow Hands :: Bram can't do the fine work any more.
+- They're stiff, of a morning. My hands. It takes a kettle and half an hour. I've not said anything. I don't need anybody fussing.
+- The boy's started asking me to do all the measuring. He says that he can't manage it. He's lying. He's got a better eye than I have. He thinks that I don't know.
+? Will you tell him that you know? > +45 +rowan:15 > No. Let him have it. It's a good piece of work, that lie. The joints are tight. I'm proud of it.
+? He loves you, Bram. > +45 +rowan:10 > I know. He's built it so well, I can't find where he put the nails in.
+== Two Chairs :: Bram and Ottilie have their own way of being together.
+- People keep asking us when's the wedding. She's got her harbour. I've got my shed. She likes the window open. I like it shut.
+- We've sorted it out. I go down there of an evening, and we sit. Two chairs. She does her ledger, and I do my pipe. And at ten I walk home.
+? That sounds perfect. > +50 +ottilie:20 > It is. I had one great blaze. I was lucky. I didn't think that you got a second fire. This one's not a blaze. It's just warm. It's warm every single time.
+? Do you ever stay past ten? > +50 +ottilie:20 > [happy]That's between me, her, and the tide table.
+== A Bench for Two :: Rowan asked his father to do something difficult.
+- The boy came in. He had his good shirt on. He said, 'Dad, I'd like to use Mum's bench. Properly. For my pupils.' There'd be children on it. With chisels.
+- I looked at that bench. There's not a scratch on it. I've kept it that way for nearly twenty years.
+? What did you say? > +50 +rowan:20 > I took a chisel, and I put a dent in it. Right in the middle. I said, 'There. That's the first one. Now they won't be scared of it.' And then I went and I had a look at the woodpile, for a while.
+? It's what she'd want. > +50 +rowan:20 > She'd have hated it clean. I always knew that. It wasn't clean for her. It was clean for me. ...It's got glue all over it now. It's never looked better.
+== Level :: Ten years on, Bram walks round your house.
+- Hold this end. No, just hold it. I want to check something.
+* He lays his old brass level on your front step. The bubble slides about, and then it settles, exactly in the middle.
+- I put that step in, ten years ago. I've been past it every week. I wanted to see if it'd moved.
+? Has it? > +50 > Not a hair. House has settled. That's what they do, if you've got the footings right. They creak, and they shift about, and you lie there thinking that it's all coming down. And then one day, it's just stopped. And it's home.
+? You could have asked me. > +50 > I'm asking you now. Are you level? ...Aye. You look it. [happy]That's good work, that is. That's very good work. I'd put my name to it.
