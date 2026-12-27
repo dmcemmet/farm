@@ -59,7 +59,7 @@ pub fn write() -> std::io::Result<()> {
     // the cast
     let n = DATA.npcs.len() as i32; let (c, s) = (9, 192);
     let mut im = Img::new(c * (s + 6) + 6, (n + c - 1) / c * (s + 6) + 6); im.px.fill(0xff2a2622);
-    for (i, p) in DATA.npcs.iter().enumerate() { let i = i as i32; let (x, y) = (6 + i % c * (s + 6), 6 + i / c * (s + 6)); im.rect(x, y, s, s, [0xff8f9c86, 0xffb8a27c, 0xff8c949c, 0xffb0917f][(i % 4) as usize]); let q = art::portrait::portrait(&p.look, if i % 3 == 1 { "happy" } else { "" }, 2); lay(&mut im, &q, x, y, 1) }
+    for (i, p) in DATA.npcs.iter().enumerate() { let i = i as i32; let (x, y) = (6 + i % c * (s + 6), 6 + i / c * (s + 6)); im.rect(x, y, s, s, [0xff8f9c86, 0xffb8a27c, 0xff8c949c, 0xffb0917f][(i % 4) as usize]); let q = art::bust::portrait(&p.look, if i % 3 == 1 { "happy" } else { "" }, 2); lay(&mut im, &q, x, y, 1) }
     im.save_png(&dir.join("cast.png"), 1)?;
     // the cupboard
     let v: Vec<_> = DATA.items.iter().collect(); let c = 32; let s = 38;

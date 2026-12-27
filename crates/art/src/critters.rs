@@ -139,7 +139,7 @@ pub fn monster(id: &str, f: u8) -> Img {
             im.set(14, 19, white); im.set(17, 19, white);
         }
         "clod" | "deepclod" => {
-            if f == 9 { return crate::props::rock(if id == "clod" { 1 } else { 3 }, if id == "clod" { 0 } else { 2 }, true) }
+            if f == 9 { return crate::props::rock(if id == "clod" { 1 } else { 3 }, if id == "clod" { 0 } else { 2 }, 0) }
             let o = [0.0, -1.0, 0.0, -1.0][f as usize % 4];
             im.rect(10, 26, 4, 3, ra[1]); im.rect(18, 26, 4, 3, ra[1]);
             im.poly(&[(6.0, 24.0 + o), (8.0, 13.0 + o), (15.0, 9.0 + o), (23.0, 12.0 + o), (26.0, 22.0 + o), (22.0, 28.0 + o), (10.0, 28.0 + o)], ra[2]);

@@ -105,7 +105,7 @@ impl<'a> Cx<'a> {
     pub fn face(&mut self, look: &sim::data::Look, mood: &str, x: i32, y: i32, arch: bool) {
         let d = density(self.f.scale);
         let k = key("face", &[key(&format!("{look:?}"), &[]) as u32, key(mood, &[]) as u32, d as u32, arch as u32]);
-        let s = self.atlas.get(k, || { let mut m = art::portrait::portrait(look, mood, d); if arch { crate::hud::arch(&mut m) } m });
+        let s = self.atlas.get(k, || { let mut m = art::bust::portrait(look, mood, d); if arch { crate::hud::arch(&mut m) } m });
         self.f.ui.push(quad(s, x, y).size(art::portrait::SIZE, art::portrait::SIZE));
     }
     pub fn put(&mut self, s: Sp, x: i32, y: i32) { self.f.ui.push(quad(s, x, y)) }

@@ -166,17 +166,25 @@ pub fn raster_at(f: &Frame, atlas: &Img, ground: &Img, k: i32) -> Img {
     for q in &f.world { put(&mut out, q, &pages) }
     if f.lit() {
         let amb = [(f.ambient >> 16 & 255) as f32 / 255.0, (f.ambient >> 8 & 255) as f32 / 255.0, (f.ambient & 255) as f32 / 255.0];
-        let mut l = vec![amb; (f.w * f.h) as usize];
+        let mut l = vec![[0f32; 3]; (f.w * f.h) as usize];
         for q in &f.lights {
             let r = q.r as i32; if r <= 0 { continue }
             let c = [(q.color >> 16 & 255) as f32 / 255.0, (q.color >> 8 & 255) as f32 / 255.0, (q.color & 255) as f32 / 255.0];
             for y in (q.y as i32 - r).max(0)..(q.y as i32 + r).min(f.h) { for x in (q.x as i32 - r).max(0)..(q.x as i32 + r).min(f.w) {
                 let (dx, dy) = ((x as f32 + 0.5 - q.x as f32) / r as f32, (y as f32 + 0.5 - q.y as f32) / r as f32);
                 let k = (1.0 - dx * dx - dy * dy).max(0.0); let k = k * k * q.power as f32 / 256.0;
-                let p = &mut l[(y * f.w + x) as usize]; for i in 0..3 { p[i] = (p[i] + c[i] * k).min(1.0) }
+                let p = &mut l[(y * f.w + x) as usize]; for i in 0..3 { p[i] += c[i] * k }
             } }
         }
-        for (d, l) in out.px.iter_mut().zip(&l) { let m = |k: u32, v: f32| ((((*d >> k & 255) as f32) * ((v * LIGHT_STEPS + 0.5).floor() / LIGHT_STEPS)).round() as u32) << k; *d = 0xff00_0000 | m(16, l[0]) | m(8, l[1]) | m(0, l[2]) }
+        for (d, l) in out.px.iter_mut().zip(&l) {
+            // lamplight lifts the ambient without clipping. One step is taken for all three channels:
+            // stepping them apart leaves a red rim on every ring, since red fades last.
+            let l: [f32; 3] = std::array::from_fn(|i| 1.0 - (1.0 - l[i].min(1.0)) * (1.0 - amb[i]));
+            let top = l[0].max(l[1]).max(l[2]).max(0.001);
+            let q = (top * LIGHT_STEPS + 0.5).floor() / LIGHT_STEPS / top;
+            let m = |k: u32, v: f32| (((*d >> k & 255) as f32 * v * q).round() as u32).min(255) << k;
+            *d = 0xff00_0000 | m(16, l[0]) | m(8, l[1]) | m(0, l[2])
+        }
     }
     if k > 1 { let mut big = Img::new(f.w * k, f.h * k); for (y, row) in big.px.chunks_mut((f.w * k) as usize).enumerate() { let s = &out.px[(y as i32 / k * f.w) as usize..][..f.w as usize]; for (d, c) in row.chunks_mut(k as usize).zip(s) { d.fill(*c) } } out = big }
     for q in &f.ui { put(&mut out, &Quad { x: q.x * k as i16, y: q.y * k as i16, w: q.w * k as i16, h: q.h * k as i16, ..*q }, &pages) }

@@ -61,8 +61,10 @@ struct Lamp { @builtin(position) pos: vec4f, @location(0) d: vec2f, @location(1)
   let p = vec2i(pos.xy) / i32(view.scale);
   var c = textureLoad(world, p, 0).rgb;
   if view.lit != 0u {
-    let l = min(textureLoad(lamps, p, 0).rgb + view.ambient.rgb, vec3f(1.0));
-    c *= floor(l * view.steps + 0.5) / view.steps;
+    // lamplight lifts the ambient without clipping, and one step is taken for all three channels
+    let l = 1.0 - (1.0 - min(textureLoad(lamps, p, 0).rgb, vec3f(1.0))) * (1.0 - view.ambient.rgb);
+    let m = max(max(l.r, l.g), max(l.b, 0.001));
+    c *= l * (floor(m * view.steps + 0.5) / view.steps / m);
   }
   return vec4f(out(c), 1.0);
 }

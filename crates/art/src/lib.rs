@@ -6,6 +6,7 @@ pub mod critters;
 pub mod draw;
 pub mod font;
 pub mod paint;
+pub mod bust;
 pub mod portrait;
 pub mod items;
 pub mod props;

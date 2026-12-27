@@ -68,7 +68,7 @@ fn wall_prop(k: &str) -> bool { matches!(k, "window" | "painting" | "wallshelf" 
 
 /// Colour of daylight at an hour, 0xRRGGBB.
 pub fn daylight(h: f32, w: Weather, season: usize) -> u32 {
-    let keys: [(f32, u32); 8] = [(5.0, 0xb0b0d8), (6.0, 0xffe8d8), (7.5, 0xffffff), (16.5, 0xffffff), (18.0, 0xffd8a8), (19.2, 0xc890a8), (20.5, 0x6870b0), (26.0, 0x4a5298)];
+    let keys: [(f32, u32); 8] = [(5.0, 0xb0b0d8), (6.0, 0xffe8d8), (7.5, 0xffffff), (16.5, 0xffffff), (18.0, 0xffd8a8), (19.2, 0xb8a0a8), (20.5, 0x6870b0), (26.0, 0x4a5298)];
     let shift = if season == 3 { 1.0 } else if season == 1 { -0.7 } else { 0.0 };
     let h = if h > 12.0 { h + shift } else { h };
     let mut c = keys[7].1;
@@ -434,6 +434,19 @@ impl View {
         let biome = w.map(id).biome;
         let fr = (t * 5.0) as u32 % 2;
         let slow = (t * 1.6) as u32 % 8;
+        // the mine floor is strewn with rubble, bones, pools and lost tools
+        if id == MapId::Mine {
+            let m = w.map(id);
+            for y in c.cy / 16 - 1..(c.cy + c.h) / 16 + 2 { for x in c.cx / 16 - 1..(c.cx + c.w) / 16 + 2 {
+                let v = hash(x, y, 91 + m.biome);
+                if v % 7 != 0 || m.is_solid(x, y) || m.at(x, y) == sim::map::G::Water || objs.contains_key(&(x, y)) { continue }
+                let k = [0, 1, 2, 0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 2][(v / 7 % 14) as usize];
+                let sp = c.get("litter", &[m.biome, k], || art::props::litter(m.biome, k));
+                let (px, py) = (x * 16 - 2 + (v / 101 % 5) as i32 - 2, y * 16 - 3);
+                c.push(if k == 6 { -30001 } else { y * 16 + 8 }, quad(sp, px, py).flip(v / 997 % 2 == 0));
+                if matches!(k, 4 | 8) { c.light(px + 10, py + 8, 20, [0xffc870, 0x80e8f8, 0xb8f088, 0xff9058, 0xc4b0ff][m.biome.min(4) as usize], 70) }
+            } }
+        }
         for (&(x, y), o) in objs {
             if !c.seen(x * 16 - 32, y * 16 - 72, 80, 100) { continue }
             let z = y * 16 + 12;
@@ -445,7 +458,7 @@ impl View {
                 Obj::Tree { kind, stage, .. } => { let sp = c.get("sap", &[*kind as u32, *stage as u32, season as u32], || art::props::sapling(*kind, *stage, season)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) }
                 Obj::Stump { .. } => go(c, "stump", false),
                 Obj::BigStump { .. } => go(c, "bigstump", false),
-                Obj::Rock { kind, .. } => { let v = hash(x, y, 77); let sp = c.get("rock", &[*kind as u32, biome, v % 2], || art::props::rock(*kind, biome, v % 2 == 0)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff); if let Some(q) = c.items.last_mut() { if v / 2 % 2 == 0 { q.1.flags |= 2 } q.1.x += hit as i16 } if *kind == 6 { c.light(mx, my - 8, 26, 0xb0c8ff, 80) } }
+                Obj::Rock { kind, .. } => { let v = hash(x, y, 77); let sp = c.get("rock", &[*kind as u32, biome, v % 8], || art::props::rock(*kind, biome, v % 8)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff); if let Some(q) = c.items.last_mut() { if v / 8 % 2 == 0 { q.1.flags |= 2 } q.1.x += hit as i16 } if *kind == 6 { c.light(mx, my - 8, 26, [0xff90b0, 0x90c0ff, 0x90f0a8, 0xd0a8ff][v as usize % 4], 80) } if *kind == 5 { c.light(mx, my - 8, 24, 0x70ffe8, 70) } }
                 Obj::Weed(v) => { let sp = c.get("weed", &[*v as u32 % 4, season as u32], || art::props::weed(*v % 4, season)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) }
                 Obj::Grass(v) => { let sp = c.get("grass", &[*v as u32 % 4, season as u32], || art::props::grass(*v % 4, season)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff); if (slow + x as u32) % 6 == 0 { if let Some(q) = c.items.last_mut() { q.1.x += 1 } } }
                 Obj::Twig => go(c, "twig", false),
@@ -534,7 +547,7 @@ impl View {
     fn person(c: &mut Dc, l: &Look, lh: u32, x: f32, y: f32, z: f32, dir: Dir, pose: Pose, swim: bool, tint: Option<u32>) {
         let (xi, yi) = (x.round() as i32, y.round() as i32);
         if !c.seen(xi - 16, yi - 52, 32, 56) { return }
-        let pk = match pose { Pose::Walk(f) => f as u32, Pose::Swing(f) => 10 + f as u32, Pose::Hold => 20, Pose::Sit => 21, Pose::Blink => 22 };
+        let pk = match pose { Pose::Walk(f) => f as u32, Pose::Swing(f) => 10 + f as u32, Pose::Hold => 20, Pose::Sit => 21, Pose::Blink | Pose::Bust => 22 };
         let sp = c.get("char", &[lh, dir as u32, pk], || art::chars::sprite(l, dir, pose));
         let mut q = quad(sp, xi - 16, yi - 45 - z as i32);
         if swim { q.sh = 33; q.h = 33; q.y += 11 } else { c.shadow(xi, yi - 1, 16) }

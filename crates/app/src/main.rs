@@ -189,7 +189,7 @@ impl ApplicationHandler<pads::Event> for App {
 
 fn icon() -> Option<Icon> {
     let l = sim::data::DATA.npcs.first()?.look.clone();
-    let m = art::portrait::portrait(&l, "happy", 1).crop(14, 4, 64, 64);
+    let m = art::bust::portrait(&l, "happy", 1).crop(14, 4, 64, 64);
     Icon::from_rgba(m.px.iter().flat_map(|c| [(c >> 16) as u8, (c >> 8) as u8, *c as u8, (c >> 24) as u8]).collect(), 64, 64).ok()
 }
 
