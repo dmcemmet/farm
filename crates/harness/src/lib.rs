@@ -1,5 +1,6 @@
 //! Drives the real game with synthetic input and looks at what comes out.
 //! No window, GPU, sound card or clock is involved, so runs are exactly repeatable.
+pub mod almanac;
 pub mod bot;
 pub mod checks;
 pub mod golden;

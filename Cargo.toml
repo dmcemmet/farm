@@ -5,7 +5,6 @@ members = ["crates/sim", "crates/art", "crates/game", "crates/gpu", "crates/app"
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-license = "MIT"
 
 [workspace.dependencies]
 sim = { path = "crates/sim" }

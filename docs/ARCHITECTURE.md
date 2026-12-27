@@ -1,0 +1,64 @@
+# Architecture
+
+```
+ app ──▶ game ──▶ art ──▶ sim
+  │        ▲       ▲
+  └──▶ gpu─┼───────┘
+ harness ──┘
+```
+
+**`sim`** holds the rules. `World::tick(dt, &Control)` moves everything on and pushes events (`Ev`) for anyone who wants to show or play them. It has its own random generator, reads no clock and touches no files, so the same seed and inputs always give the same farm. Content is plain text in `crates/sim/data`, parsed once at start; a typo there fails a test, not a player.
+
+**`art`** draws. Every sprite is a function returning an `Img`. Sprites are drawn the first time they are asked for and packed into one 2048² atlas. World art is pixel art in one three-quarter projection; `paint.rs` is a small vector painter used for portraits, which are illustrated and drawn at the screen's own density.
+
+**`game`** turns a `World` and an `Input` into a `Frame`: two lists of quads (world and interface), a list of lights and an ambient colour. It knows nothing about windows or devices.
+
+**`gpu`** and **`art::draw::raster_at`** both turn a `Frame` into pixels, and must agree.
+
+**`app`** owns the window, controllers and speakers.
+
+## A frame
+
+1. The shell gathers `Input`, calls `Game::update`, and gets sounds, rumble and a `Frame`.
+2. The simulation runs in fixed 1/60 s steps. Presses that fall between steps wait for the next.
+3. The frame is hashed. Same hash, same picture: nothing is drawn or presented.
+4. Otherwise three passes: world at game resolution, lamps at game resolution (light in 24 visible steps, like older hardware), then both enlarged by a whole number and the interface drawn over them at full density.
+
+The scale is always a whole number of pixels, chosen to show about 270 lines, and adjustable by two steps either way.
+
+The atlas records which parts changed and only those are uploaded. The ground of the current map is one baked picture on a second texture, replaced when its id changes. Ids are unique for the life of the program; when they weren't, a new game showed the title screen's grass indoors.
+
+If no graphics adapter works, the reference renderer draws to the window through shared memory.
+
+## Power
+
+| Measure | Where |
+|---|---|
+| Identical frames are never drawn | `Frame::hash`, `App::tick` |
+| Animation moves in 1/16 s steps, so most frames *are* identical | `Game::play` |
+| The world stands still behind a menu | `world_t` |
+| Update rate follows what's happening | `Game::set_pace` |
+| The loop sleeps until the next update or input | `App::about_to_wait` |
+| The low-power adapter is preferred, with vsync and one frame queued | `Gpu::new`, `surface_config` |
+| Hidden windows draw nothing; unfocused ones drop to 8 updates/s or stop | `App::step` |
+| Sound pauses when silent or unfocused | `speaker.rs` |
+| The controller thread blocks in the operating system | `pads.rs` |
+
+Settings → Power use: *Automatic* (60/30/15), *Full*, *Balanced* (40), *Saver* (30/10).
+
+## Sound
+
+`game::audio` is a synthesiser. Effects are short recipes of tones and filtered noise, rendered once and kept. The fourteen pieces of music are written as scale degrees and played by a sequencer; a four-note figure, the lantern theme, runs through most of them. The audio callback receives messages over a channel and takes no locks.
+
+## Saves
+
+RON text, written to a temporary file and then renamed, with the previous save kept as `.bak`. If a save can't be read, the game loads the spare.
+
+## Adding things
+
+| To add | Edit | Then |
+|---|---|---|
+| a crop, fish, item, recipe | `crates/sim/data/*.txt` | `harness docs`; icons come from the item's shape and colours |
+| a villager | `npcs2.txt`: look, tastes, routine, lines | add them to the end, since saves go by position |
+| a scene with dialogue | `events.txt` | commands are listed at its top |
+| a place | `crates/sim/src/map.rs`, or `interiors.txt` for rooms | `harness shots` with a new scene |

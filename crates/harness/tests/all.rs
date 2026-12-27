@@ -7,3 +7,5 @@ fn scripted_play() { pass(run_all(scenarios::ALL, &|_| true)) }
 fn pictures() { pass(run_all(checks::ALL, &|_| true)) }
 #[test]
 fn random_input() { for s in 0..4 { bot::mash(s, 600).unwrap(); } }
+#[test]
+fn almanac_is_current() { assert!(std::fs::read_to_string(almanac::path()).is_ok_and(|t| t.replace("\r\n", "\n") == almanac::text()), "run `cargo run --release -p harness -- docs`"); }

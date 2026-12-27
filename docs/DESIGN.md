@@ -1,0 +1,59 @@
+# Design
+
+**Spoilers for the whole story below.**
+
+## What it is
+
+A gentle farming game with a mystery in the middle. Days are fourteen minutes long. Nothing is missed for good: festivals return, people wait, and the story keeps your pace.
+
+## The story
+
+Odile and Isolde Vane kept the Long Lantern together. Thirty years ago the mine flooded and the **Gloam**, a dark made of everything the village couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, then turned back to hold the door shut.
+
+The village thought the lantern's light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting: nobody remembered that Isolde had ever lived. Only Odile and Vesper the moth knew, and Odile kept the farm alone until she left it to you.
+
+Each flame you bring back returns a piece of that night.
+
+| Act | Flame | Asks for |
+|---|---|---|
+| 1 | Root | the first season's harvest and the woods |
+| 2 | Tide | the sea |
+| 3 | Ember | the mine and autumn |
+| 4 | Frost | winter |
+| 5 | | the hundredth floor, where Isolde is still holding the door |
+| Finale | | the whole village, one lamp each, relights the lantern |
+
+The Gloam is grief that nobody would share, and the ending turns on that: *share the dark, and it's small.* Isolde afterwards lives in the village, with thirty years of gossip to catch up on. Events continue into the second and third years.
+
+Eight villagers can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding three days later.
+
+## How it works, and where it came from
+
+The two games' wikis were read for how their systems fit together. Names, text, art, music, maps and characters here are original.
+
+| System | In Wickmere | Closer to |
+|---|---|---|
+| Moving | jump over low things, swim off any shore, dive | Mistria |
+| Town | renown from shipping and requests, ten ranks | Mistria |
+| Friendship | ten hearts; a small gift every day (+20 liked, +40 loved, ×4 on birthdays) | Mistria |
+| Skills | nine, each with perks bought with Essence | Mistria |
+| Magic | four spells on a small pool of mana | Mistria |
+| Mine | a hundred floors, five regions, a lift every five, a seal every twenty | both |
+| Passing out | wake at home a quarter short | Mistria |
+| Fishing | shadows show where to cast, then a bar to hold over the fish | both |
+| Crops, quality, shipping | seasons of 28 days, three grades above plain | Stardew |
+| Goods | kegs, jars, looms, furnaces | Stardew |
+| Animals | feeding, petting, moods, rarer coats | both |
+
+Sources: Fields of Mistria wiki: [The Player](https://fieldsofmistria.wiki.gg/wiki/The_Player), [Skills](https://fieldsofmistria.wiki.gg/wiki/Skills), [The Mines](https://fieldsofmistria.wiki.gg/wiki/The_Mines), [Friendship](https://fieldsofmistria.wiki.gg/wiki/Friendship), [Town improvement](https://fieldsofmistria.wiki.gg/wiki/Town_improvement). Stardew Valley wiki: [The Mines](https://stardewvalleywiki.com/The_Mines), [Friendship](https://stardewvalleywiki.com/Friendship), [Fishing](https://stardewvalleywiki.com/Fishing), [Animals](https://stardewvalleywiki.com/Animals), [Skills](https://stardewvalleywiki.com/Skills).
+
+Exact numbers are in the [Almanac](ALMANAC.md).
+
+## The look
+
+- **World:** pixel art in the spirit of 16-bit consoles. One projection, a three-quarter view from the south, for everything from houses to parasols. Terrain edges are organic, never square, and dressed with grass, stones, flowers and leaves by season.
+- **People:** small sprites with distinct silhouettes; large illustrated portraits with smooth ink lines and flat colour. Three values per material, cool shadows, warm lights, coloured lines, never black. Light always falls from the upper left.
+- **Interface:** smoked oak and aged brass, cream text, a round clock with hands. No bright blues. The pointer's companion is a small moth.
+- **Light:** lamps, windows, fires and glow-worms light the night in visible steps.
+
+Reading that shaped the art: Slynyrd on [projection](https://www.slynyrd.com/blog/2018/3/14/pixelblog-3-graphical-projections-1) and [top-down objects](https://www.slynyrd.com/blog/2019/9/18/pixelblog-21-top-down-objects), Lospec on [coloured outlines](https://lospec.com/articles/pixel-art-outlines-part-2-using-color).

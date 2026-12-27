@@ -1,0 +1,77 @@
+# Controls
+
+The game never asks which key was pressed. Every device is turned into the same short list of intentions (`Act` in `crates/game/src/input.rs`), and on-screen prompts follow whatever was touched last. Prompts can be fixed in Settings.
+
+## Keyboard
+
+Keys go by position, so WASD is a cross on any layout.
+
+| Key | In the world | In menus |
+|---|---|---|
+| WASD, arrows | walk | move the highlight |
+| Shift | walk slowly | |
+| E, F, Enter | talk, open, pick up, harvest | choose |
+| C | use what you're holding | |
+| Space | jump; dive while swimming | |
+| 1 to 0, `[` `]` | hotbar | |
+| Tab, I | bag | close the bag |
+| M, J | map, journal | |
+| R | cast; Shift+R changes spell | next tab |
+| Q | | previous tab |
+| X | | half a stack, five at a time |
+| Z | | sort the bag |
+| Esc | pause | back |
+| + and − | zoom | zoom |
+| F11, Alt+Enter | full screen | full screen |
+
+## Mouse
+
+Left click uses the held item on the tile under the pointer, within reach. If that tile plainly wants something else (a villager, a ripe crop, a door), the click does that instead. Holding a gift, it gives it. Right click always talks or opens; in menus it takes half. The wheel turns the hotbar and scrolls lists. Hold left to charge an upgraded tool.
+
+## Trackpads, and Macs in particular
+
+- **Click to walk.** Click anywhere and the farmer finds the way, then does the obvious thing on arrival. On by default on macOS, optional elsewhere.
+- **Two-finger scroll** turns the hotbar and scrolls lists. Distance adds up, so slow scrolling is precise.
+- **Pinch** zooms by whole steps, so pixels stay square.
+- **Two-finger tap** is the right button. **Two-finger double tap** opens the map.
+- Everything can be reached with one-finger clicks alone.
+
+Pinch and double tap come from macOS. Windows and Linux report trackpad scrolling but not always gestures; `+` and `−` do the same job.
+
+## Controllers
+
+Xbox names; PlayStation pads show their own.
+
+| Button | In the world | In menus |
+|---|---|---|
+| Left stick, D-pad | walk | move the highlight |
+| A | talk, open, pick up | choose |
+| X, right trigger | use | half a stack, five at a time |
+| B | jump, dive | back |
+| Y | bag | close |
+| LB, RB | hotbar | tabs |
+| Right stick, flick | hotbar | |
+| LT | cast | |
+| View, Menu | map, pause | , back |
+| L3, R3 | walk slowly on or off, journal | |
+
+Rumble marks hits, bites and falling trees, and can be turned off.
+
+## Steam Deck
+
+The interface is laid out for 1280×800 and shows Deck prompts when it finds itself on one.
+
+**Game Mode.** Steam reads the hardware and hands the game a gamepad and a mouse. Start from the *Gamepad with Mouse Trackpad* template and set:
+
+| Control | Set to | Gives you |
+|---|---|---|
+| Right trackpad | As mouse; click = left mouse | point at the exact tile to till, plant or water; drag things about the bag |
+| Left trackpad | Scroll wheel; click = right mouse | hotbar and lists; click to talk or halve a stack |
+| L4 / R4 | Tab / M | bag / map under your fingers |
+| L5 / R5 | Shift / R | walk slowly / cast |
+
+Everything works from sticks and buttons alone too. Moving the pointer aims at the tile under it; touching the stick goes back to the tile in front of you.
+
+**Desktop Mode without Steam.** The game reads both pads itself through the kernel's `hid-steam` driver: right pad moves the pointer and clicks, left pad scrolls. This needs read access to the input device under `/dev/input`.
+
+The conversion from finger to gesture is covered by tests. **None of this has been tried on a real Deck yet.**

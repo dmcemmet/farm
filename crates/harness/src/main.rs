@@ -9,6 +9,7 @@ const HELP: &str = "harness <command> [name..]
   gpu       compare the graphics card with the reference renderer
   bot       random input; --seeds N --frames N
   power     what the game costs to run
+  docs      rewrite docs/ALMANAC.md and docs/img from the game
   all       everything except shots";
 
 fn main() {
@@ -26,6 +27,7 @@ fn main() {
         "gpu" => bad += card(&want),
         "bot" => bad += bots(opt("--seeds", 8), opt("--frames", 6000)),
         "power" => power(),
+        "docs" => almanac::write().unwrap(),
         "all" => { bad += list(scenarios::ALL, &want) + list(checks::ALL, &want) + goldens(&want, false) + card(&want) + bots(8, 4000); power() }
         _ => { println!("{HELP}"); return }
     }
