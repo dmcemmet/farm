@@ -19,8 +19,8 @@ act5|story|The Hundredth Floor|Carry the four flames to the bottom of the Underg
 finale|story|Rekindling|Go into Wickmere after six in the evening. Everyone is heading for the lighthouse.|flag lantern_lit|g:10000
 work_lamps|town|Lamps in the Lanes|New posts and wicks for the street lamps. The notice is west of the inn.|work lamps|g:200
 work_fountain|town|The Dry Fountain|Stone and clay to mend the basin in the square.|work fountain|g:300
-work_tearoom|town|The Dog-Eared Page|Mend the roof of the old bookshop east of the square, and Wren Halloway will open it.|work tearoom|berry_tea:2
-work_school|town|The Schoolhouse|New slates and a stove for the school on the north street. There's a teacher waiting to come.|work school|geode:3
+work_tearoom|town|The Dog-Eared Page|Mend the roof of the old bookshop east of the square, and Wren Halloway will come back to it.|work tearoom|berry_tea:2
+work_school|town|The Schoolhouse|New slates and a stove for the school on the north street. There's a teacher waiting to come back.|work school|geode:3
 work_netloft|town|The Net Loft|A floor and a roof for the loft on the south street, so the Rudds can come home.|work netloft|bait:50
 work_museum|town|The Museum Roof|Juniper is running out of buckets. The notice is by the museum steps.|work museum|quartz:5
 work_harbour|town|The Chandlery|Put the harbour's shop to rights, and more ships will call.|work harbour|glass_float:1

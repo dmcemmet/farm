@@ -23,7 +23,7 @@ b: Barnaby came to ask for a new gate at the school. He stayed all day, and he h
 c: You're all right. I don't say that. I'm saying it, and then I'm going back to work.
 c: There's a stool here that's about your height. I didn't make it for you. It just came out that way.
 c: House is too quiet without the hammering. Then you come in, and it's not so bad quiet.
-c: Want to know what I've learned, in fifty-five years? | Go on. > +10 > Say it while they can hear you. That's it. That's all of it. The rest is just joints. | Is it about wood? > +10 > [happy]It's ALWAYS about wood. ...It's never about wood.
+c: Want to know what I've learned, in all these years? | Go on. > +10 > Say it while they can hear you. That's it. That's all of it. The rest is just joints. | Is it about wood? > +10 > [happy]It's ALWAYS about wood. ...It's never about wood.
 c: I told the boy that he'd done well, today. In actual words. It was like lifting a piano. He nearly dropped his.
 c: You've got sawdust in your hair. Leave it. It's good luck. It isn't, but leave it.
 c: I used to eat standing up. It was quicker. I sat down tonight. I put a cloth on the table. Don't tell Greta.

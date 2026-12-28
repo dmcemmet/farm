@@ -77,7 +77,7 @@ notice: SEEKING: a word that rhymes with 'Wickmere'. Reward: undying fame, or a 
 > talk hesper :: Ask Hesper. She knows every old song in the valley.
 - A rhyme for Wickmere? Oh, we never bothered, dear. We always put it in the middle of the line, where nobody would trip on it.
 > talk caspian :: Tell Caspian what they said.
-- In the middle of the line. In the MIDDLE. Eleven months I've been trying to end on it!
+- In the middle of the line. In the MIDDLE. Two years I've been trying to end on it!
 - [happy]You can't end on Wickmere. Of course you can't. That's not a problem with the song, that IS the song. Give me that pencil. Give me your back to lean on.
 
 [stock] linnea town | ch:1 day:5 | The Bottom Shelf | berry_tea:3,honey:2
@@ -170,7 +170,7 @@ notice: Fresh produce wanted for the window. Straight carrots, if you have them.
 - Take this packet to Nettie, would you? She'll say that she didn't order it. She didn't. Just leave it on the step, and be hard of hearing.
 > talk nettie :: Leave Mina's packet with Nettie, and be hard of hearing.
 - I didn't order that. That's tea. That's the good tea. What's she playing at?
-- ...Are ye deaf? Aye. She told ye to be. Tell her that I've not noticed. I've not noticed since the autumn.
+- ...Are ye deaf? Aye. She told ye to be. Tell her that I've not noticed. I've not noticed since last winter.
 > talk mina :: Tell Mina that Nettie hasn't noticed.
 - Good. I shouldn't like her to.
 - [happy]It goes in the book as 'breakages', dear. I'm terribly clumsy, on paper.
@@ -412,7 +412,7 @@ notice: Wanted: one iron bar, to be made into something the thickness of a hair.
 [blue] sunniva town | w.gablehouse ch:1 | Blue! | g:700,sweet_pea:3
 notice: I'm out of BLUE. This is an emergency. An aquamarine will do it. I shall grind it up. Don't tell Juniper. - Sunniva
 > bring aquamarine:1 sunniva :: Bring Sunniva 1 aquamarine.
-- Oh! Oh, look at it! That's not a stone, that's a bit of the third of July!
+- Oh! Oh, look at it! That's not a stone, that's a bit of the third of Summer!
 - Now, I need to be told what the sea's doing. I've a picture half done, and I don't trust my own eyes with the edge of it. Go and stand on the headland for me. Just look. Look the way that you'd listen.
 > go town.headland :: Look at the sea from the headland.
 * It's darker than you expected, further out, and nearly green where it's shallow. There's a line between them, as thin as a thread. It moves when you look at it.

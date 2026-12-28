@@ -101,7 +101,7 @@ fn wall_prop(k: &str) -> bool { art::room::hung(k) || matches!(k, "window" | "pa
 /// `day` is when the sun rises and sets.
 pub fn daylight(h: f32, w: Weather, day: (f32, f32)) -> u32 {
     // night, first light, sunrise, morning gold, noon, afternoon, golden hour, sunset, dusk, night
-    let keys: [(f32, u32); 12] = [(4.6, 0x5c6890), (5.6, 0xa8a8bc), (6.2, 0xf4cdb0), (7.2, 0xffe6c4), (9.0, 0xfff8ea), (11.5, 0xffffff), (14.5, 0xfffefa), (16.8, 0xfff0d0), (18.0, 0xffd098), (19.0, 0xe0a088), (20.2, 0x7880a0), (26.0, 0x4c5a80)];
+    let keys: [(f32, u32); 12] = [(4.6, 0x5c6c84), (5.6, 0xa8acb8), (6.2, 0xf4cdb0), (7.2, 0xffe6c4), (9.0, 0xfff8ea), (11.5, 0xffffff), (14.5, 0xfffefa), (16.8, 0xfff0d0), (18.0, 0xffd098), (19.0, 0xe0a088), (20.2, 0x78869a), (26.0, 0x4c5e74)];
     // the table is for an even day, 6 till 7; stretch the real one over it
     let (up, down) = day;
     let h = if h < up { 6.0 - (up - h) } else if h < 13.0 { 6.0 + (h - up) / (13.0 - up) * 7.0 } else if h < down { 13.0 + (h - 13.0) / (down - 13.0) * 6.0 } else { 19.0 + (h - down) };

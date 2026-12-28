@@ -52,7 +52,7 @@ pub fn text() -> String {
 pub fn path() -> std::path::PathBuf { std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/ALMANAC.md") }
 
 /// Scenes the README and docs show.
-pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_square", "town_quay", "town_headland", "tearoom", "school", "ruin_tearoom", "farm_ruins", "raise_bakery", "town_bakery", "town_bandstand", "ui_works", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "controls_keys", "controls_xbox", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
+pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_square", "town_quay", "town_headland", "tearoom", "school", "ruin_tearoom", "farm_ruins", "raise_bakery", "town_bakery", "town_bandstand", "ui_works", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "dusk_summer", "dusk_winter", "cut_flood", "inn", "inn_friday", "ui_notices", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "controls_keys", "controls_xbox", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
 pub fn write() -> std::io::Result<()> {
     std::fs::write(path(), text())?;
     let dir = path().parent().unwrap().join("img");

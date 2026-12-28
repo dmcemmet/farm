@@ -29,7 +29,7 @@ c: I laughed so loudly at what you said last week that a stone fell off the ridg
 c: There's room on this rock for two. There always was. I'd been sitting in the middle.
 spring+a: The snowdrops have come. I've apologised to every one that I trod on.
 spring+b: The thaw's singing in the gullies. Come and hear it. It knows three notes, and it's very proud of them.
-spring+c: I picked foxgloves. I'm seventy-nine years old, and I went pink at a flower.
+spring+c: I picked foxgloves. I'm a very old man, and I went pink at a flower.
 summer+a: You're warm. The springs are over there. I'll look at the other mountain.
 summer+b: I slept out on the ridge. There were so many stars that I felt I ought to tidy up.
 summer+c: I can see your farm from here. I can see you, very small, chasing something. I cheered.

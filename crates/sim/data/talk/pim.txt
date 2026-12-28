@@ -1,5 +1,5 @@
 a: Is that mud? Is it farm mud? Can I have some?
-a: I'm nine. Well, I'm eight. But I'm nearly nine, and I round up. Mister Thorne taught us rounding.
+a+young: I'm nine. Well, I'm eight. But I'm nearly nine, and I round up. Mister Thorne taught us rounding.
 a: What's the biggest thing you've ever hit with a sword?
 a: I can hold my breath until I go purple. Do you want to see? | Go on, then. > +5 > * He goes pink, then red, then a sort of plum. // - [happy]HAH! That was a RECORD! | Please don't. > +5 > That's what Mum says. That's what EVERYBODY says. Nobody loves science.
 a: I'm not allowed in the mine. I'm allowed NEAR the mine. I've measured. It's this near.

@@ -4,7 +4,7 @@ a: You've got straw on you. So you've been in a barn. Or a scarecrow fight. I'll
 a: Where were you at half past ten this morning? | On my farm. > +5 > Can anybody confirm that? Can the cow? ...I'll be speaking to the cow. | That's private. > +5 > Interesting. Very interesting. I'm underlining it.
 a: I've got a magnifying glass, a notebook, and a biscuit. The biscuit isn't evidence. It's lunch.
 a: Everybody's hiding something. Usually it's sweets.
-a: I'm ten in the summer. My handwriting's already eleven.
+a+young: I'm ten in the summer. My handwriting's already eleven.
 a+morn: Good morning. If it IS a good morning. I've not finished checking.
 a+noon: I'm on my lunch break. Crimes will have to wait until one.
 a+eve: I'm doing my rounds. I check all of the doors. The bakery's never locked. I've told him.
@@ -63,7 +63,7 @@ y10+b: The professors asked me where I'd learned to question a witness. I said, 
 a: There are eleven cats in Wickmere, and only four of them belong to anyone. Think about that.
 b: I asked Alder if he'd ever done a crime. He thought about it for ten minutes. He said, 'Not enough of the right ones.'
 c: If you were a mystery, I wouldn't solve you. I'd just keep turning the pages.
-b: Juniper says I can be her assistant when I'm twelve. I've put it in my diary. I've put it in HER diary.
+b+young: Juniper says I can be her assistant when I'm twelve. I've put it in my diary. I've put it in HER diary.
 a: Don't move. You're standing on a clue. ...No. It's just a leaf. You can go.
 b: Pim's given up lying to me. He just says, 'Yes, all right, it was me.' It's taken all of the sport out of it.
 c: Mum smiled at you today before you'd even said anything. She doesn't do that. I've made a note.

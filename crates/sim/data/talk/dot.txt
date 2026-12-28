@@ -71,7 +71,7 @@ b: Percival and Wren sit at two different tables, and they look at each other ov
 b: Barnaby drops his voice when he asks for seconds. He's the mayor, love. He could just have seconds.
 a: The big one's Bram. The loud one's Nettie. The quiet one stacking the chairs is the mayor. You'd never know it, would you?
 a: There's a spoon missing. There's always a spoon missing. One day I'll find out who's got them, and they'll be able to open a shop.
-c: Bettany and me had our boys the same winter that the pipes froze. Her Finn and my Pim shared a drawer for a week. They've shared everything since. Mostly nits.
+c: Bettany had her Finn the winter that the pipes froze. They all came here to keep warm. He shared a drawer with my Pim for a week. They've shared everything since. Mostly nits.
 c: Cass never says much. But he came in, the night that Gus had his fever, and he did all the glasses, and he went home. I found him out by the way that he stacks.
 spring+b: Oswin asked if he could have his birthday in the cupboard. We had it in the snug. Four people. He told me that it was 'a riot'.
 fall+b: Greta sends back the soup. Every time. I send her out the very same soup. She says, 'That's better.' It's been thirty years. I'd miss it.
@@ -111,7 +111,7 @@ y5+b: Mina's got a chair in here with 'MAYOR' on it. She won't sit in it. She's 
 ? Is he in any pain? > +40 > Doctor Frost says not. She says he's just old, and warm, and very well fed. I thought, 'Well. Put that on MY stone.'
 == The New Barmaid :: Dot hired somebody new and let her do things her own way.
 - I've taken on a girl. Off the boats. She stacks the cups upside down, @. UPSIDE DOWN. I went out and stood in the yard.
-? There might be a reason. > +45 > I asked. She said that it keeps out the dust. Twenty-six years, I've been wiping the dust out of those cups. TWENTY-SIX YEARS.
+? There might be a reason. > +45 > I asked. She said that it keeps out the dust. Over thirty years, I've been wiping the dust out of those cups. THIRTY YEARS.
 ? You didn't say anything? > +45 > I bit my tongue. My mum never let me move so much as a spoon. I'll not do that to somebody. ...I moved them back at midnight. And then I moved them all back again. She's right, blast her.
 == The Whale :: Dot went to sea at last.
 - [happy]I saw one. I SAW one, love! I saw a whale!

@@ -741,3 +741,71 @@ fn the_mine_is_worth_searching() {
     w.p.give(Stack::new(it("cinder_bead"), 1));
     assert_eq!(w.blade_damage("ember_brand"), bare + 6);
 }
+
+#[test]
+fn days_are_long_in_summer_and_short_in_winter() {
+    let mut w = world();
+    let len = |w: &mut World, day: u32| { w.day = day; let (up, down) = w.sun(); down - up };
+    let v: Vec<f32> = (0..112).map(|d| len(&mut w, d)).collect();
+    let (long, short) = ((0..112).max_by(|a, b| v[*a].total_cmp(&v[*b])).unwrap(), (0..112).min_by(|a, b| v[*a].total_cmp(&v[*b])).unwrap());
+    assert!((28..56).contains(&long) && short >= 84, "longest {long}, shortest {short}");
+    assert!(v[long] - v[short] > 4.0 && v[short] > 9.0);
+    for d in 0..112 { assert!((v[d] - v[(d + 1) % 112]).abs() < 0.2, "a jump on day {d}") }
+    w.min = 19.0 * 60.0;
+    w.day = 40; assert!(!w.is_dark(), "a summer evening is light");
+    w.day = 98; assert!(w.is_dark(), "a winter one is not");
+}
+
+#[test]
+fn every_sprinkler_waters_what_it_says() {
+    for (k, n) in [("sprinkler", 4), ("sprinkler_row", 6), ("sprinkler2", 8), ("sprinkler_feed", 8), ("sprinkler_spin", 12), ("sprinkler3", 24), ("sprinkler_tower", 60)] {
+        let mut w = world();
+        let (cx, cy) = (40, 26);
+        for x in cx - 6..=cx + 6 { for y in cy - 6..=cy + 6 { w.remove(MapId::Farm, x, y); w.soil.insert((x, y), Default::default()); } }
+        w.put(MapId::Farm, cx, cy, Obj::Machine { id: it(k), input: None, out: None, left: 0.0 });
+        w.weather = Weather::Sun; w.tomorrow = Weather::Sun;
+        assert_eq!(sim::farm::sprinkled(k, (cx, cy)).len(), n, "{k}");
+        next_day(&mut w);
+        if w.raining() { panic!("rain spoils the test") }
+        for t in sim::farm::sprinkled(k, (cx, cy)) { if let Some(s) = w.soil.get(&t) { assert!(s.water, "{k} missed {t:?}"); if k == "sprinkler_feed" { assert!(s.fert.is_some()) } } }
+        assert!(!w.soil.get(&(cx + 6, cy + 6)).is_some_and(|s| s.water));
+        assert!(DATA.recipes.iter().any(|r| r.out == it(k)), "nobody can make {k}");
+    }
+}
+
+/// Going away for a year costs you nothing with anybody.
+#[test]
+fn silence_never_costs_a_friendship() {
+    let mut w = world();
+    for n in &mut w.npcs { n.points = 600 }
+    let before: Vec<_> = w.npcs.iter().map(|n| n.points).collect();
+    for _ in 0..120 { next_day(&mut w) }
+    for (i, n) in w.npcs.iter().enumerate() { assert!(n.points >= before[i], "{} cooled", DATA.npcs[i].id) }
+}
+
+/// The town's own story comes in order and never two scenes on one day, even for somebody who stayed away.
+#[test]
+fn the_long_story_keeps_its_order() {
+    let arc: Vec<&str> = DATA.events.iter().filter(|e| e.conds.iter().any(|c| c[0] == "after")).map(|e| e.id.as_str()).collect();
+    assert!(arc.len() >= 14, "{arc:?}");
+    let mut w = world();
+    w.day = 1200; w.flags.insert("lantern_lit".into()); w.flags.insert("vesper_met".into());
+    let mut got = vec![];
+    for _ in 0..260 {
+        let was = got.len();
+        for h in [9.5f32, 16.5, 19.0, 21.0] { for m in [MapId::Town, MapId::Inn] {
+            w.min = h * 60.0; w.p.map = m; let (x, y) = if m == MapId::Town { (56.5, 60.5) } else { (12.5, 12.5) }; (w.p.x, w.p.y) = (x * 16.0, y * 16.0);
+            w.check_events();
+            if let Some(s) = &w.scene { if arc.contains(&s.id.as_str()) { got.push(s.id.clone()) } finish_scene(&mut w) }
+        } }
+        assert!(got.len() - was <= 1, "two on one day: {got:?}");
+        if got.len() == arc.len() { break }
+        next_day(&mut w);
+    }
+    let missed: Vec<_> = arc.iter().filter(|a| !got.iter().any(|g| g == *a)).collect();
+    assert!(missed.is_empty(), "never seen: {missed:?}; got {got:?}");
+    for (a, b) in [("election", "barnaby_steps_down"), ("rain_comes", "drought"), ("road_bends", "the_road")] { let at = |k: &str| got.iter().position(|g| g == k).unwrap(); assert!(at(a) > at(b)) }
+    // the children board at school in the week, and come home for good at the end
+    let pim = sim::data::npc_ix("pim").unwrap();
+    w.day = 1200 / 7 * 7 + 1; assert!(!w.npc_hidden(pim), "Pim should be home again");
+}

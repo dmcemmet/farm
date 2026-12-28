@@ -16,7 +16,7 @@ b: What's the best hour of the day? | First thing. > +8 > When it's still in its
 b: I had an apprentice, long ago. He was very gifted. He went off to the city, and he makes cannon now. I think of him whenever something ticks.
 b: People ask me to make time go faster, or go slower. I tell them that it's a matter of who you're sitting with.
 b: Percival's school clock was eleven minutes fast. The children had been fixing it. I showed them how to do it properly.
-b: I'm eighty next year, or the one after. I've been counting everything else.
+b: I'm eighty next year, or the one after that, or the last one. I've been counting everything else.
 b: I once dropped a mainspring, and it went through a window, over a wall, and into a christening. They named the boy Spring.
 b: Sunniva says that I hum when I'm working. I don't. I tick.
 b: Greta built the mine lift, and I did its governor. She said that it was fussy. It's never once dropped anyone. She sent me a bun.
@@ -35,7 +35,7 @@ summer+b: The sundial's right for once. He's insufferable about it.
 summer+c: We sat out until the stars came. I told her which one was next. She told me what colour it'd be. We were both right, all night.
 fall+a: It's thirty days hath this, and twenty-eight hath that. Who DID that? I'd like a word with him.
 fall+b: They all stopped in the fall. All fifty-one. I'm still looking for that hour. I've checked under most things.
-fall+c: We've been married for fifty-two years this week. I made her a clock. She painted on it. It's of no use at all now. It's the best I've ever made.
+fall+c: It's our anniversary this week. Fifty-odd years. I made her a clock. She painted on it. It's of no use at all now. It's the best I've ever made.
 winter+a: Oil goes thick in the cold. So do my fingers. We all run a little slow until the spring.
 winter+b: I turn the hall clock to the wall at Starfeast. Nobody ought to know how late it is.
 winter+c: You've got snow on your eyelashes. No, leave it. It'll be gone in eleven seconds. ...There. Wasn't that lovely?
@@ -54,7 +54,7 @@ y2: A ship's captain brought me his chronometer. He'd come from the other side o
 y3: The flood stopped the hall clock at ten to four. I've not mended it. I think that some hours ought to be allowed to stay where they are.
 y4: With a road, they'd be here in half the time. I asked them, 'And what'll you do with the other half?' Nobody knew. They'd not planned for it.
 y5: I built Mina a clock for her office. It chimes when a meeting's gone on for long enough. Barnaby asked me why I'd never made HIM one. I told him that I had. He'd thought that it was broken.
-y6: I've six commissions, and I'm eighty-two. I've told them that they'll have to wait. They said, 'How long?' I said, 'Exactly.'
+y6: I've six commissions, and I'm past eighty. I've told them that they'll have to wait. They said, 'How long?' I said, 'Exactly.'
 y7: The old water clock's stopped. There's nothing to run it on. It's a queer thing to see the time run dry.
 y8: Hesper and I compared notes, at her party. She's forgotten most of it, and I've measured most of it. We decided that hers sounded like more fun.
 y9: I gave the children a watch each. They're set to Wickmere. I told them, 'It'll be wrong everywhere you go.' Poppy understood it straight away.
@@ -107,11 +107,10 @@ y5+c: Poppy asked me how I know that a clock isn't lying. I said, 'You ask anoth
 - He came back. Leopold. My apprentice. He's sixty. He has a very fine coat. He stood there, among the clocks, and he couldn't look at me.
 ? What did he want? > +40 > He said, 'I've stopped, sir. I don't make them any more. I heard one tick, before it went off. It was my own work. It was beautifully regular.' And he put his face in his hands.
 ? What did you say to him? > +40 > I gave him a clock. A broken one. I said, 'That one's been waiting for you.' And he sat at his old bench. He was there until it got dark. And there was a click. And then there was another one. I'd forgotten that he hums.
-== The Hour, Found :: Ambrose finally understands the hour that all the clocks lost.
+== The Hour, Found :: Ambrose finally understands the hour that all the clocks lost. :: lit
 - I've found it! The hour! I've FOUND it, @! I've been looking for it for thirty-odd years, and it was in the wrong BOOK!
 - I was talking to Isolde. I said, 'What time was it, when you shut that door?' And she said, 'Four minutes past eleven. I looked at my watch. And I thought, Odile's going to be ages.'
-{lantern_lit}- And I asked her when Odile let go of the lamp. She'd had it in the letters. 'I held on for an hour, Izzy. I couldn't do any more.'
-{!lantern_lit}- And Odile's letters say, 'I held on to the lamp for an hour, Izzy. I couldn't do any more.'
+- And I asked her when Odile let go of the lamp. She'd had it in the letters. 'I held on for an hour, Izzy. I couldn't do any more.'
 ? They waited with her. > +45 +isolde:10 > All nineteen. For the whole hour that she was holding on. They stopped, and they waited. And when she let go, they went on. ...I've changed the entry. It says, 'No fault.' I crossed out 'found'.
 ? You solved it. > +45 +isolde:10 > It wasn't a mechanism at all. It was MANNERS.
 == Slow on Purpose :: Ambrose has been ill, and Sunniva has been winding the clocks.

@@ -96,7 +96,7 @@ y6+b: One of the old families left a drawing on the hundredth step. It was their
 {!lantern_lit}- I had a dream. She came in. She stood on the mat, dripping. And she looked up at the hook, and she took off her coat. I never saw her face.
 ? And did she hang it up neatly? > +40 > She THREW it. Right across the hall. And it caught. It just... went on. It was as if it had never been off. I had to go and look at Gerald for a while.
 ? What did you say? > +40 > I had ten years of things to say. I said, 'I've put the kettle on.' And there were already two cups out.
-== The Same Step :: Tamsin isn't sure how to look after somebody who has bad nights.
+== The Same Step :: Tamsin isn't sure how to look after somebody who has bad nights. :: lit
 - She has bad nights. I hear her on the stairs. She sits down, about thirty steps up. I don't know what to say to her. I'm no good at it.
 - So I go and sweep. Just near her. I sweep the step that she's on. I do it for as long as she's there.
 ? That's exactly right. > +40 +isolde:20 > Is it? I thought that she must think I was mad. It's the only thing I know how to do. I make it clean, and I don't go away.

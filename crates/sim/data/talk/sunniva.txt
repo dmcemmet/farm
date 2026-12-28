@@ -37,7 +37,7 @@ fall+a: Look at that tree! It's got no shame at ALL!
 fall+b: Leaves in my hair. Leaves in my tea. I'm becoming a hedge. I'd always hoped that I would.
 fall+c: It's the best time for it, when it's all going. You love it better when it's got its coat on.
 winter+a: They tell me that it's bleak. It's got forty different whites in it! It's a RIOT!
-winter+b: I'm sixty-nine on the sixteenth. I'd like a cake with no candles on it. I want to be surprised.
+winter+b: I'm another year older on the sixteenth. I'd like a cake with no candles on it. I want to be surprised.
 winter+c: I've been painting by the fire. It's all come out warm. Even the snow. Sit there. You're helping it.
 sun: I did a church window on Sunday. In chalk, on the street. It lasted until the rain. It's the holiest that I've ever felt.
 sat: My stall's the one with nobody at it. They all stop, and they go, 'Ooh.' And then they buy a cabbage. I like an 'ooh'. You can't eat a cabbage twice.
@@ -91,7 +91,7 @@ winter+b: Edda and I put our whites side by side. We'd got nineteen between us. 
 ? What's next on the list? > +35 > That's you. Come here. Stand there. Don't pose. Oh, there it is. That bit, there, when you think that nobody's asked you anything. ...There. Got it. You're in. You can go.
 ? I'll help you find things. > +40 > * You walk until dusk. A snail on a gatepost. The inside of a tulip. The exact green of the third wave. She doesn't paint any of it. She just looks, and squeezes your arm. // - More. MORE. What else have you got?
 == What Finn Sees :: Finn has become Sunniva's eyes for small things.
-- I've got a new pair of eyes. They're seven years old, and they've got jam on them. Finn! He tells me what the birds are doing. I can't see anything smaller than a cow.
+- I've got a new pair of eyes. They're very small, and they've got jam on them. Finn! He tells me what the birds are doing. I can't see anything smaller than a cow.
 - He said, 'It's sort of white, but it's cross.' CROSS! I've been at this for fifty years, and I've never once thought of white as CROSS!
 ? He's a natural. > +40 +finn:20 > I've given him a book. I told him, 'Draw what's there.' He said, 'What if what's there's silly?' I said, 'Then you're a realist.' He's drawn a gull that looks exactly like Barnaby.
 ? You're teaching each other. > +40 +finn:20 > He gives me the edges, and I give him the middle. We make about one good painter between us. She's five foot two, and she never washes.

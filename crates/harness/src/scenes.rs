@@ -47,6 +47,10 @@ pub const SCENES: &[Scene] = &[
     ("deck_controls", || { let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Deck); r.i.screen = (1280, 800); r.settle(); r.open(Menu::Controls); r }),
     ("farm_ruins", || { let mut r = Rig::world(0, 2, 10.0).at(Farm, 62, 20, Dir::Up).with(ruins); r.settle(); r }),
     ("shade_morning", || done(Rig::world(0, 9, 7.2).at(Town, 58, 44, Dir::Down))),
+    ("dusk_summer", || done(Rig::world(1, 12, 18.8).at(Town, 58, 44, Dir::Down))),
+    ("dusk_autumn", || done(Rig::world(2, 12, 18.8).at(Town, 58, 44, Dir::Down))),
+    ("dusk_winter", || done(Rig::world(3, 12, 18.8).at(Town, 58, 44, Dir::Down))),
+    ("dawn_winter", || done(Rig::world(3, 12, 7.0).at(Town, 58, 44, Dir::Down))),
     ("shade_noon", || done(Rig::world(0, 9, 13.0).at(Town, 58, 44, Dir::Down))),
     ("shade_evening", || done(Rig::world(0, 9, 17.6).at(Town, 58, 44, Dir::Down))),
     ("shade_farm", || done(Rig::world(2, 9, 16.5).at(Farm, 40, 24, Dir::Down))),
@@ -153,6 +157,13 @@ pub const SCENES: &[Scene] = &[
         for _ in 0..3000 { if r.g.w.fishing.as_ref().is_some_and(|f| f.phase == sim::fishing::Phase::Bite) { r.tap(Act::Use); break } if r.g.w.fishing.is_none() { r.hold(Act::Use, 40) } r.step() }
         r.run(50);
         r
+    }),
+    ("cut_flood", || {
+        let mut r = Rig::world(1, 9, 19.0);
+        r.g.w.day = 2 * 112 + 70; r.g.w.start_event("the_flood");
+        // on until the water is up and there is a boat on it
+        for _ in 0..2400 { if r.g.w.scene.is_none() || r.g.talk.as_ref().is_some_and(|t| t.text.starts_with("Ye can't row")) { break } if r.g.talk.is_some() { r.tap(Act::Interact) } r.step(); }
+        r.run(90); r
     }),
     ("talk", || {
         let mut r = Rig::world(0, 9, 11.0).at(Town, 60, 45, Dir::Down);

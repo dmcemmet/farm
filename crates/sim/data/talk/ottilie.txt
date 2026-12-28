@@ -100,7 +100,7 @@ y2+b: Nettie wept on a captain. I've entered it as 'light rain'.
 ? That's beautiful, Ottilie. > +40 +maren:10 +cass:10 > It's bookkeeping. You can't leave a column open. ...Maren came in, and she read it. And Cass did. He put his hand flat on the page. He said, 'Tidy.' I had to go and count the hooks.
 ? She'd be proud of you. > +40 +maren:10 +cass:10 > She'd say that the ink was too thick. And then she'd stand there, and she'd not say anything for a while. That was how you could tell.
 == Low Water :: Ottilie and Jory had an argument.
-- Jory and I have had words. He's had another offer. A deep-water ship. Two years. I said that he wasn't ready. I said it in front of the crew.
+- Jory and I have had words. He's had another offer. A deep-water ship. Every port on the chart. I said that he wasn't ready. I said it in front of the crew.
 - He's never raised his voice to me before. He said, 'You don't want me to be ready.' And he dropped the bucket. He didn't even drop it by accident.
 ? Is he right? > +40 +jory:20 > Three ships didn't come back. I've got that boy's height marked on the door frame, every birthday since he was six. Yes. He's right. I don't want him to be ready. I'd like it noted that I know that that's wrong.
 ? Tell him that you're afraid. > +40 +jory:25 > He thinks that I'm not afraid of anything. I worked hard at that. He was six, and his mother had died, and his father was up the coast. Somebody had to be the wall. ...I suppose a wall can say something. Once.
@@ -109,7 +109,7 @@ y2+b: Nettie wept on a captain. I've entered it as 'light rain'.
 - So I stamped his book. 'Fit for sea.' I've got a stamp for it. I pressed so hard that it went through to the next page.
 ? What did he say? > +45 +jory:20 > He didn't. He picked me up. Off the GROUND. In my own harbour. Three captains saw it. I'm going to have to be unpleasant to them for a month.
 ? That can't have been easy. > +45 +jory:15 > A ship isn't built to stay in the harbour. I've told people that. I've got it on a mug. I'd never noticed before that it's a dreadful thing to say to a harbour.
-== The Song at the Desk :: Ottilie found out that her mother used to sing.
+== The Song at the Desk :: Ottilie found out that her mother used to sing. :: 6
 - They said that she sang. At this desk. My mother. I never heard it. She must've stopped, the night that it all stopped.
 - An old man off the packet taught me the tune. He sang it through, right there, by the bait. I wrote it down. It's got four flats. I had to look up what they were.
 ? Sing it for me. > +50 > * She checks that the door is shut. She stands to attention. She has a low, plain, true voice, and she sings it from start to finish without moving her hands. // - There. That's been logged.
@@ -117,7 +117,7 @@ y2+b: Nettie wept on a captain. I've entered it as 'light rain'.
 == Relief :: Ottilie's mother always said that somebody should share the watch.
 - I had a fever. Four days. I've not had a day off sick since I was nineteen. I lay there, and I listened for the harbour to fall into the sea.
 - And I came down on the fifth day. It was all done. The ropes, the log, the berths. Swept. All eleven. I thought, 'Well. They don't need me.'
-? Who did it? > +50 +jory:10 +nettie:10 +cass:10 > That's what the log said. I read it. 'Berths 1 to 3, Cass. Berth 4, the farm. 5 to 7, Nettie, under protest.' Eleven names. I'd thought that I was the only one who knew how to do it. They'd been WATCHING me. All of those years.
+? Who did it? > +50 +jory:10 +nettie:10 +cass:10 > That's what the log said. I read it. 'Berths 1 to 3, Cass. Berth 4, the farm. 5 to 7, Nettie, under protest.' A whole page of names. I'd thought that I was the only one who knew how to do it. They'd been WATCHING me. All of those years.
 ? They need you. They also love you. > +50 +bram:10 > I found that out. In the margin. In Nettie's writing. 'Get well soon, you old bollard.' I've had it framed. It's number one. I've moved all of the other numbers along.
 == Berth Number Four :: Ten years on, Ottilie shows you what's in your berth.
 - Come with me. No questions. It's a harbour matter.

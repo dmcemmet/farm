@@ -338,10 +338,9 @@ impl World {
             let npc = *r.pick(&npcs);
             let mut gold = (item.def().price.max(4) as i64 * n as i64 * 5 / 2).max(80) + 40;
             if self.rank() >= 7 { gold = gold * 5 / 4 }
-            let text = match r.below(5) {
-                0 => "It's for a surprise. Please don't ask.", 1 => "I'd get it myself, but my knees have resigned.",
-                2 => "Dinner depends on it. No pressure. Some pressure.", 3 => "You'd be doing me a real kindness.", _ => "Good coin, and my undying gratitude.",
-            };
+            let said = ["It's for a surprise. Please don't ask.", "I'd get it myself, but my knees have resigned.", "Dinner depends on it. No pressure. Some pressure.", "You'd be doing me a real kindness.", "Good coin, and my undying gratitude."];
+            let fresh: Vec<&str> = said.into_iter().filter(|s| !self.requests.iter().any(|q| q.text == *s)).collect();
+            let text = *r.pick(if fresh.is_empty() { &said[..] } else { &fresh });
             self.requests.push(Request { npc, item, n, gold, renown: 20, until: day + 3 + r.below(3) as u32, text: text.into() });
         }
     }

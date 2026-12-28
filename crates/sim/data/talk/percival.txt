@@ -23,7 +23,7 @@ b: I've a terrible fear that somebody will find out that I don't know very much.
 c: I told the children that a friend's somebody who makes your day longer. In a good way. And they all wrote down your name. I'd only asked for an example.
 c: I find that I save things up to tell you. I've got a little list. I'm on 'newt, further developments'.
 c: You're patient. It's the only real qualification. The rest is chalk.
-c: Do you think that a person can be brave, and not feel it? | It's the only way to be. > +10 > ...Is it? Then the reason that I'm shaking may be quite a good sign. I'll have to mark myself up. | You are, every day. > +10 > I stand in front of eleven opinions and one frog. I suppose you've a point. I'd never thought of it as COURAGE. I thought that it was a timetable.
+c: Do you think that a person can be brave, and not feel it? | It's the only way to be. > +10 > ...Is it? Then the reason that I'm shaking may be quite a good sign. I'll have to mark myself up. | You are, every day. > +10 > I stand in front of all of those opinions, and one frog. I suppose you've a point. I'd never thought of it as COURAGE. I thought that it was a timetable.
 c: I read out the old names today. And then I read out the new ones. It took longer. It took nearly a whole minute longer. I had to look out of the window.
 c: If I'd a gold star left, I'd put it on your door. You'd only take it off to put on somebody else's.
 c: I've been meaning to say thank you. I had it all written out, and then I corrected it, and then I'd no room left for it.
@@ -105,7 +105,7 @@ y6+c: The new teacher asked me how I keep order. I told her that I don't. I only
 - And eight of them wrote about me. ME. One of them has put, 'Mister Thorne is scared of everything and he does it anyway.'
 ? They're right. > +40 > I've not been able to mark them. How do you put a tick on that? I've just been sitting there. With the red pen. Being scared of a pile of paper.
 ? How did it feel? > +40 > Do you know when you've looked for your spectacles for an hour, and then somebody says, 'They're on your face'? It felt like that.
-== An Empty Chair :: Percival is reading the names out again, and somebody answers.
+== An Empty Chair :: Percival is reading the names out again, and somebody answers. :: 6
 - It was the day for the roll. I did it as I always do. The door was open, as it was warm. I got as far as 'Thomas Marlow'. I left the gap.
 - And a voice said, 'Here, sir.'
 ? Who was it? > +45 > He was fifty, if he was a day. He had a beard, and a little girl by the hand. He'd only come to put her name down. He'd been standing in the doorway, listening. He told me, 'I didn't know that anybody was still calling it.' I marked him present. I'm afraid that I got ink all over my nose.

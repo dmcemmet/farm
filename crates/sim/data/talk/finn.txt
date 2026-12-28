@@ -1,7 +1,7 @@
 a: SCREE! ...That one means 'who are you?' It's the same as hello, but with a different face.
 a: Have you got any chips? Not to be rude. It's just the first thing that a gull asks.
 a: I can stand on one leg. Look. Look! LOOK! ...You looked too late.
-a: I'm seven. In gull, that's a grandad.
+a+young: I'm seven. In gull, that's a grandad.
 a: Do you want to see my best crab? | Yes, please. > +5 > This is Admiral Steve. He's in charge of the bucket. You've got to salute. He'll know if you don't. | Does it pinch? > +5 > Only people. He's never once pinched a crab.
 a: I ate a bit of paper. It was the bit with my sums on. It's not a trick. I was just hungry.
 a: Grown-ups never look up. I've been on this wall for an HOUR.

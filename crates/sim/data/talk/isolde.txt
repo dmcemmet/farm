@@ -3,7 +3,7 @@ a: I keep saying 'excuse me' to doors. I leaned on one for a long time. We got c
 a: Is that a new kind of hat, or did something land on you?
 a: You don't need to whisper round me. I've had whispering. Shout. Shout about onions.
 a: What did I miss, in thirty years? Just the main bits. | Not much. > +5 > [happy]LIAR! There's a kind of bun with JAM in it! | Quite a lot. > +5 > Start with the jokes. I'm thirty years behind on jokes. I laughed at a wheelbarrow this morning, and I think it was only a wheelbarrow.
-a: I look thirty, I know. The lantern doesn't let its keepers get old. I'm seventy-one. I'm planning to be extremely annoying about it.
+a: I look thirty, I know. The lantern doesn't let its keepers get old. I'm seventy-something. I'm planning to be extremely annoying about it.
 a: I've got a coat, a cup and a hook. I keep checking the hook.
 a+morn: MORNING! There's one every DAY! Did you know about this?
 a+noon: The sun's right on top of me. I'm standing here like a cat.
@@ -28,7 +28,7 @@ c: You're the nearest thing that I've got to family. It's you and a moth.
 c: I've been trying to be angry. I thought I should. I've got it all ready. And then somebody comes up to me with a bun.
 c: Come and stand next to me for a minute. No reason. I'm just out of practice at having somebody there.
 spring+a: Everything's so GREEN! It's showing off! Look at it!
-spring+b: I rolled down the bank. I'm seventy-one! I went right through a nettle! I LOVED it!
+spring+b: I rolled down the bank. I'm seventy-something! I went right through a nettle! I LOVED it!
 spring+c: I planted something. All by myself. I've been out to look at it nine times today. How do you ever sit down?
 summer+a: I'm burning. I've gone pink. I'm so happy.
 summer+b: I went in the sea in my nightdress. Tamsin held my shoes. She said that the whole beach had stopped. I should hope so.

@@ -12,8 +12,8 @@ b: If I've got to stand up and say something, I try it out on the ducks first. I
 b: My daughter cleverly explained to me that a 'committee' is a way of being late together.
 b: I do worry, you know. People hear 'mayor', and they suppose that I've got a plan.
 b: May I ask your honest opinion of my speeches? | They're heartfelt. > +8 > You're very kind. That's what one says of a bad singer. But you're kind. | They're quite long. > +8 > [happy]Ha! Mina said the very same, and she charged me for the time!
-b: I found my first letter of office today. I'd promised 'a new roof on every house within the year'. That was thirty-one years ago.
-b: Mother still straightens my collar before meetings. I'm fifty-eight. I hope that she never stops.
+b: I found my first letter of office today. I'd promised 'a new roof on every house within the year'. That was more than thirty years ago.
+b: Mother still straightens my collar before meetings. At my age. I hope that she never stops.
 b: Bram and I haven't agreed on one thing since we were boys. I'd trust him with my life. Not with my drains.
 b: One learns to smile in this job. One has to be careful not to forget how to do the other things.
 b: When I was a boy I wanted to be a pirate. Captain Crabbe says I'd have been a dreadful one. I'd have apologised to the ships.
@@ -27,7 +27,7 @@ c: Juniper laughed at breakfast. At something I'd said! On purpose! I've written
 c: You've mud on your boots, you're late, and you've brought a chicken. I can't tell you how it cheers me up.
 c: I had such a clear, light sort of feeling today. I looked for the word. I believe it's 'forgiven'. One doesn't get much practice with it.
 c+eve: Come in and sit by the fire. I shan't make a speech. I might make cocoa.
-spring+a: The daffodils are out along the wall! I put the bulbs in last autumn. I'd forgotten where. It's been a lovely surprise.
+spring+a: The daffodils are out along the wall! I put the bulbs in last fall. I'd forgotten where. It's been a lovely surprise.
 spring+b: I plant a row of beans every spring. They never come up. I believe the ducks have an arrangement.
 spring+c: A new year on the farm, and a new leaf in my notebook. I've written 'Be braver' at the top. I've underlined it.
 summer+a: Do drink something. I fainted at the Feast one year. I'd been carrying tables since six. I woke up under one.
@@ -72,7 +72,7 @@ b: I asked Caspian for an anthem, and I asked for it to be 'dignified'. We compr
 a: Do forgive Greta. She writes to me weekly. She's never yet begun a letter with 'Dear'.
 c: Linnea told me to take a deep breath. I hadn't noticed that I'd stopped. I think that it may have been in about my third year of office.
 c: Sunniva painted me as a turnip. I've hung it in the hall. It's the only portrait that's ever looked like how I feel.
-c: Percival lets me be the dunce in his history lesson. I sit there in the paper hat, and nine children explain to me where I went wrong. I can't tell you how it clears the head.
+c: Percival lets me be the dunce in his history lesson. I sit there in the paper hat, and the children explain to me where I went wrong. I can't tell you how it clears the head.
 winter+b: Gus lets me stir. I'm only allowed to go clockwise. It's a great responsibility.
 spring+b: Hollis's goat got into the council chamber. She ate the agenda. It was the shortest meeting on record, and I believe we all felt that she'd made a good point.
 y6+b: I walk past Bram's new houses. He lets me hold the end of the tape. Sixty-three years old, and I've been promoted.
@@ -125,7 +125,7 @@ y7+b: Alder and I carry water together. He does the left, and I do the right. We
 - She thought about it for a good long time. She put down her knitting. She never puts down her knitting.
 ? What did she say? > +45 +hesper:20 > 'I was, dear. One spring.' That's all! ONE SPRING! She'd been cross with me for a month, and she'd got over it, and she'd never mentioned it!
 ? How do you feel? > +45 > Light. And rather foolish. I've been punishing the man for thirty-odd years, and it turns out that the sentence was one month.
-== The First Name :: Ten years on, Barnaby reads out the roll.
+== The First Name :: Ten years on, Barnaby reads out the roll. :: lit
 - I've done it. I read the roll. All of it, from the bandstand. I didn't lose my place. I didn't add a joke.
 - I read hers first. 'Isolde Vane.' And there wasn't a sound. And then somebody at the back said, 'Here.' It was only her. She was just answering. As if it were school.
 ? You put it right. > +50 > [love]We did. I only held the paper. ...You know, I used to think that a mayor was someone who had the answers. I believe it's just someone who reads out the names, and waits to hear who's there.

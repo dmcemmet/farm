@@ -8,15 +8,17 @@ cargo run --release -p harness -- <command> [part of a name]
 
 | Command | What it does | In `cargo test` | In CI |
 |---|---|---|---|
-| `play` | 22 scripted sessions. Grow a turnip by keyboard, till with a stick, click to walk, pinch, catch a fish, fight, save and load. Input goes in as presses; results are read from the world. | yes | yes |
+| `play` | 23 scripted sessions. Grow a turnip by keyboard, till with a stick, click to walk, pinch, catch a fish, fight, save and load. Input goes in as presses; results are read from the world. | yes | yes |
 | `checks` | Every item, face, mood and sprite is distinct and not empty. The interface stays on screen. The atlas has room. | yes | yes |
-| `golden` | Compares 123 scenes with `crates/harness/goldens`. Fails if over 0.5% of pixels change noticeably, and writes a picture of the difference to `out/golden`. | | Linux |
+| `golden` | Compares 150 scenes with `crates/harness/goldens`. Fails if over 0.5% of pixels change noticeably, and writes a picture of the difference to `out/golden`. | | Linux |
 | `gpu` | Draws every scene, and one long session, on the graphics card and compares with the reference renderer. | | Linux, software Vulkan |
 | `bot` | Random input on every device at changing window sizes, checking that the farmer stays possible and that saves survive a round trip. | short | longer |
 | `power` | Plays scenes at the pace the game asks for; counts updates, pictures and CPU time. | | reported |
 | `shots` | Saves scenes to `out/shots`. | | |
+| `film` | Plays any story scene and lays its shots out on one sheet in `out/film`: `film the_flood`. | | |
+| `furniture`, `crops`, `doors` | Sheets for checking the art: every piece of furniture on a floor, every crop at every stage, and every door with somebody standing in it. | | |
 | `docs` | Rewrites `docs/ALMANAC.md` and `docs/img`. | checked | checked |
-| `all` | Everything except `shots` and `docs`. | | |
+| `all` | Everything except `shots`, `docs` and the sheets. | | |
 
 The CI column is what `.github/workflows/ci.yml` asks for; see [Status](STATUS.md) for whether it has run.
 
@@ -44,6 +46,7 @@ A session returns `Ok(())` or says what went wrong:
 - A new game showed the title screen's grass on the farmhouse floor.
 - Saving and reloading let you give someone a second present in a day.
 - Typing on the new farm page did nothing until a box was clicked.
+- What villagers said in passing was cream on cream.
 
 ## Looking at the people
 

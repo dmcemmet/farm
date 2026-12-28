@@ -35,7 +35,7 @@ summer+b: First new flour of the year. You can taste the sun in it. I know that 
 summer+c: We had the door open all night. There were moths in the dough, and there was somebody singing down on the quay. I thought, 'I'd not swap it.' And I mean I would NOT.
 fall+a: Pumpkin bread, corn bread, oat bread. I'll put anything in bread. Mind your hat.
 fall+b: I like the fall. Everything's in. You can stand there and count it.
-fall+c: It'll be five years, this fall, or six. Since our mill went. I don't mark the day. I just bake a bit more than we need.
+fall+c: It was in the fall that our mill went. I don't mark the day. I just bake a bit more than we need.
 winter+a: You're blue. Go and stand with your back on that wall. That's the oven. Everybody does it. There's a dent.
 winter+b: I take the leftovers round, after dark. I leave them on the step, and I knock, and I run. I'm not built for running. They all know that it's me.
 winter+c: You, me, the last of the soup, and a hot brick each. That's my idea of a palace.
@@ -92,7 +92,7 @@ winter+b: Greta comes in to put her hands on the oven wall. She says that she's 
 ? I'm so sorry, Nell. > +35 > He was a big strong daft man. He could lift anything. He'd never met one that he couldn't. ...That's why I do it. I pick things up. All day. I think that I'm still trying to get him to put it down.
 ? You carried your mam. > +35 > On my back. Two miles. I was twenty. I'd never known that I was strong. She said, 'Put me down, you'll do yourself an injury.' She said it the whole way.
 == Not an Anchor :: Jory asked Nell what he should do about the big ship.
-- He's been offered a ship. Jory. Two years. He came in here, and he stood on my foot, and he told me. He's got a look, like a dog that's been told to stay and to fetch.
+- He's been offered a ship. Jory. A week out, a week home, and every port on the chart. He came in here, and he stood on my foot, and he told me. He's got a look, like a dog that's been told to stay and to fetch.
 ? What did you tell him? > +40 +jory:15 > I said, 'I won't be your anchor, and I won't be your excuse.' I was dead calm. And then he went, and I kneaded that dough for an hour. You could've built with it.
 ? What do you want? > +40 +jory:15 > I want him to go, and see the lot, and come back and tell me about it. All wrong. With his arms. ...I had somebody who wouldn't leave a thing, and it killed him. I'm not going to be a thing that somebody won't leave.
 == My Mother's Loaf :: Nell's mother came to visit Wickmere.
@@ -106,10 +106,10 @@ winter+b: Greta comes in to put her hands on the oven wall. She says that she's 
 ? Do you want it? > +40 > It's what killed him. He went back for it. ...And it's what fed us, for a hundred years. It's both. I went, and I put my hand on it. She's still got the chip.
 - She's in. She's turning. You can hear it. Listen. ...There. Like a heartbeat with a limp.
 == 'You' :: Jory came back from sea.
-- Two years. I'd not counted. It was seven hundred and nine days. I'd just put a tray in, and the door went. And somebody fell over the mat.
+- That was the last leg. I'd not been counting. It was fourteen ports, and ninety-one days of him not being here. I'd just put a tray in, and the door went. And somebody fell over the mat.
 - And I didn't turn round. I couldn't. I said, 'What'll it be?' And he said, 'You.'
 ? And what did you do? > +45 +jory:20 > I burned the tray. That's twice in my life. And he'd got a beard. It was AWFUL. And I picked him up, and I put him on the counter, and I had a good look at him. He'd not lost any bits. He'd got me a spoon from every port.
-? He learned a new word! > +45 +jory:20 > It took him long enough! He'd got as far as 'bread', and then 'walk', and it took him two years to get round to 'you'! ...I'm not crying. It's onions. There's no onions in here. SHUT up.
+? He learned a new word! > +45 +jory:20 > It took him long enough! He'd got as far as 'bread', and then 'walk', and it took him fourteen ports to get round to 'you'! ...I'm not crying. It's onions. There's no onions in here. SHUT up.
 == Four O'Clock :: Jory proposed to Nell in the bakery.
 - He asked me. I'd cut his height into the door frame. He'd gone all quiet. And he just blurted it out. I'd got rolls in. I said, 'Ask me again at four.'
 ? Why four? > +50 +jory:15 > Because I wanted to see if he'd come back. That's all I've ever wanted to know about anybody. And I watched that clock. And at one minute to, there he was. He'd got his good shirt on, and it was on inside out. I said yes before he'd got through the door.

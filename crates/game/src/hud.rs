@@ -235,7 +235,7 @@ pub fn bubble(cx: &mut Cx, x: i32, y: i32, s: &str) {
     cx.fill(r(bx + 1, by, w - 2, h), paper); cx.fill(r(bx, by + 1, w, h - 2), paper);
     let tx = x.clamp(bx + 5, bx + w - 6);
     for k in 0..4 { cx.fill(r(tx - 4 + k, by + h + k, 9 - k * 2, 1), ink); if k < 3 { cx.fill(r(tx - 3 + k, by + h + k, 7 - k * 2, 1), paper) } }
-    for (i, l) in ls.iter().enumerate() { cx.text(bx + 5, by + 4 + i as i32 * 10, l, INK); }
+    for (i, l) in ls.iter().enumerate() { cx.text(bx + 5, by + 4 + i as i32 * 10, l, 0xff382a28); }
 }
 
 /// Dialogue box. Returns Some(choice) once dismissed (usize::MAX for plain text).

@@ -12,7 +12,7 @@ say barnaby [happy]There you are! Mind the thistles, mind the rake, mind the... 
 move barnaby 40 24
 say barnaby Your great-aunt Odile ran this place alone for thirty years. She left it to you. She was very exact about it.
 say barnaby [sad]It has run a little wild since. The storms had the roof off the barn, and the coop, and a bit of the house. The village is much the same, if I'm honest.
-say barnaby Walk up to any of them when you've some timber to spare. Bram's people will do the climbing.
+say barnaby Walk up to any of the ruins when you've some timber to spare. Bram's people will do the climbing.
 narrate He presses a cold iron key and a folded letter into your hand.
 say barnaby There are tools in the chest and fifteen turnip seeds from Mina at the general store. Till, plant, water. Nature does the difficult part.
 say barnaby [happy]The village is just east. Come and meet everyone! And, ah... get to bed before two in the morning. Things get strange in the dark, these days.
@@ -119,9 +119,9 @@ scene town 76 41
 place player 76 41 up
 place wren 76 39 down
 place barnaby 74 40 right
-say wren You're the one with the timber. I had a letter about you. It was mostly timber.
-say wren I haven't got a sign up, half my books are damp and the kettle's singing flat. We're open.
-say barnaby [happy]A new face, @! Do you know how long it's been since I had to order another chair for the village meeting?
+say wren You're the one who mended my roof. I had a letter about you. It was mostly timber.
+say wren I haven't got the sign back up, half my books are damp and the kettle's singing flat. We're open.
+say barnaby [happy]She's home, @! Do you know how long it's been since I had to put OUT a chair for the village meeting, and not away?
 give berry_tea 1
 heart wren 80
 heart barnaby 20
@@ -134,9 +134,9 @@ place percival 63 18 down
 place poppy 61 19 right
 place pim 65 19 left
 sfx bell
-say percival [happy]It rings! I'm told it hasn't since before either of these two was born. I may have rung it more than was strictly necessary.
-say poppy He knows what a palimpsest is. I've checked him. He's genuine.
-say pim [sad]You BUILT a SCHOOL? On PURPOSE?
+say percival [happy]It rings! It hasn't since before either of these two was born. I may have rung it more than was strictly necessary.
+say poppy He remembered where we'd got to. Page forty. I'd kept my finger in it.
+say pim [sad]You MENDED the SCHOOL? On PURPOSE?
 heart percival 80
 heart poppy 30
 end
@@ -559,7 +559,7 @@ end
 when=map clinic|hearts linnea:2|hour 8-18
 scene clinic 5 5
 place linnea 7 5 left
-say linnea Sit. You've been limping since Tuesday and thought I wouldn't notice from across the square.
+say linnea Sit. You've been limping since Sunday and thought I wouldn't notice from across the square.
 choice linnea |It's just a splinter.=a|You were watching me walk?=b
 label a
 heart linnea 40
@@ -639,7 +639,7 @@ say spouse [love]I had a whole speech. It's gone. You looked at me and it just w
 say barnaby Then by the river, the ridge and the lamp between: be married!
 sfx fanfare
 petals
-say hesper [happy]Kiss, already! I'm ninety!
+say hesper [happy]Kiss, already! I'm not getting any younger!
 fade out
 scene farm 40 24
 fade in
@@ -1152,13 +1152,13 @@ wait 0.8
 say hesper You had a sister, dear. With plaits.
 say ada [love]That was me, Mrs Quill. You used to give me toffee, over the wall.
 narrate Hesper looks at the small girl behind her. She has plaits as well. Hesper finds a toffee. It takes her a moment. It isn't the pocket that's the trouble.
-say elsie Is this the place with the big light? Gran says you could see it from everywhere.
+say elsie Is this the place with the big light? Mum says you could see it from everywhere.
 choice elsie Is it still here?|It's still here.=a|Come on, I'll show you.=b
 label a
 say elsie [happy]I KNEW it. I told the whole coach.
 goto on
 label b
-say elsie [happy]Can we run? Gran, can we run? I'm going to run.
+say elsie [happy]Can we run? Mum, can we run? I'm going to run.
 label on
 say bram I kept the footings. Your house. I thought that somebody might want them.
 narrate There are lights in four new windows that night.
@@ -1315,7 +1315,7 @@ place ottilie 95 49 left
 extra boat 101 46
 fade in
 look 93 48
-narrate The Second Helping only does the coast. She's three days out and four days home. This morning she has three passengers.
+narrate The Second Helping goes up the coast on a Monday and comes home on a Friday. This morning she has three passengers.
 say jory ALL ABOARD! I've always wanted to say that! I've said it four times!
 say gus I've put a pie in your bag. And a pie for the pie.
 say pim [sad]Dad. It's only until Friday.

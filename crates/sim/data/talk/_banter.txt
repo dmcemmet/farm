@@ -92,7 +92,7 @@ b: I think we used them. I don't think we wasted many.
 # --- the inn: along the bar
 [greta emeric] inn
 greta: Sit up straight.
-emeric: I'm thirty-one, Gran.
+emeric: I'm a grown man, Gran.
 greta: Then you've had plenty of practice.
 [greta emeric] inn
 greta: That farmer's looking at you.
@@ -407,7 +407,7 @@ alder: I'll put the kettle on.
 juniper: Gran, who planted that yew?
 hesper: Nobody, dear. It was just there one day, looking cross.
 [hollis alder]
-hollis: You were a terror at school, you know.
+hollis: Granddaddy always said you were a terror.
 alder: So you keep telling me.
 hollis: You put a hen in the teacher's desk.
 alder: ...What sort of hen?
@@ -593,7 +593,7 @@ nell: Just a pinch.
 alder: It tastes like being asked in.
 [barnaby hesper]
 hesper: Come here. Your collar.
-barnaby: Mother, I'm fifty-eight.
+barnaby: Mother, I've got grey hair.
 hesper: And still crooked, dear.
 [edda bettany] wed
 edda: So what did he SAY?

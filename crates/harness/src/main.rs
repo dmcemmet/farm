@@ -10,7 +10,9 @@ const HELP: &str = "harness <command> [name..]
   bot       random input; --seeds N --frames N
   power     what the game costs to run
   docs      rewrite docs/ALMANAC.md and docs/img from the game
-  all       everything except shots";
+  film      lay the shots of a story scene out on a sheet in out/film
+  furniture, crops, doors    sheets for checking the art
+  all       everything except shots, docs and the sheets";
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();

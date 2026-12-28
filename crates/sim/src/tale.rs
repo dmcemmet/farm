@@ -20,9 +20,9 @@ pub struct Reply { pub label: String, pub effects: Vec<Effect>, pub lines: Vec<B
 #[derive(Clone, Debug)]
 pub enum Beat { Say { cond: Option<String>, who: Option<usize>, text: String }, Ask(Vec<Reply>) }
 #[derive(Clone, Debug)]
-pub struct Quick { pub tags: Vec<String>, pub text: String, pub replies: Vec<Reply>, pub id: u32 }
+pub struct Quick { pub tags: Vec<String>, pub text: String, pub replies: Vec<Reply>, pub id: u32, /** Everybody it mentions. */ pub about: Vec<usize> }
 #[derive(Clone, Debug)]
-pub struct Tale { pub title: String, pub note: String, /** Never told before this year. */ pub year: u32, pub beats: Vec<Beat> }
+pub struct Tale { pub title: String, pub note: String, /** Never told before this year. */ pub year: u32, /** Never told before the lantern is lit. */ pub lit: bool, /** Everybody it mentions. */ pub about: Vec<usize>, pub beats: Vec<Beat> }
 #[derive(Clone, Debug, Default)]
 pub struct Voice { pub quick: Vec<Quick>, pub tales: Vec<Tale> }
 #[derive(Clone, Debug)]
@@ -66,14 +66,22 @@ fn reply(s: &str, me: usize) -> Reply {
     Reply { label: p[0].trim().into(), effects: effects(p[1], me), lines: p[2].split(" // ").flat_map(said).collect() }
 }
 
+/// Who a line talks about, by the names people use for them.
+fn about(me: usize, s: &str) -> Vec<usize> {
+    let words: Vec<&str> = s.split(|c: char| !c.is_alphabetic()).collect();
+    DATA.npcs.iter().enumerate().filter(|(i, n)| *i != me && (words.contains(&n.first.as_str()) || n.id == "percival" && words.contains(&"Thorne") || n.id == "isolde" && words.contains(&"Izzy"))).map(|n| n.0).collect()
+}
+
 fn voice(me: usize, src: &str) -> Voice {
     let mut v = Voice::default();
     for l in src.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
         if let Some(t) = l.strip_prefix("== ") {
             let (a, b) = t.split_once(" :: ").unwrap_or_else(|| panic!("talk: a chapter needs a note: {l}"));
-            let (b, y) = b.split_once(" :: ").map_or((b, 1), |(b, y)| (b, y.trim().parse().unwrap()));
-            v.tales.push(Tale { title: a.into(), note: b.into(), year: y, beats: vec![] });
+            let (b, when) = b.split_once(" :: ").unwrap_or((b, ""));
+            let year = when.split_whitespace().filter(|t| *t != "lit").map(|y| y.parse().unwrap()).next().unwrap_or(1);
+            v.tales.push(Tale { title: a.into(), note: b.into(), year, lit: when.contains("lit"), about: vec![], beats: vec![] });
         } else if let Some(t) = v.tales.last_mut() {
+            t.about.extend(about(me, l));
             if let Some(r) = l.strip_prefix("? ") {
                 let r = reply(r, me);
                 if let Some(Beat::Ask(a)) = t.beats.last_mut() { a.push(r) } else { t.beats.push(Beat::Ask(vec![r])) }
@@ -86,7 +94,7 @@ fn voice(me: usize, src: &str) -> Voice {
             let (tags, rest) = l.split_once(": ").unwrap_or_else(|| panic!("talk: {l}"));
             let mut p = rest.split(" | ");
             let text = p.next().unwrap().to_string();
-            v.quick.push(Quick { tags: tags.split('+').map(|s| s.to_string()).collect(), id: hash(&text), text, replies: p.map(|r| reply(r, me)).collect() });
+            v.quick.push(Quick { tags: tags.split('+').map(|s| s.to_string()).collect(), id: hash(&text), text, replies: p.map(|r| reply(r, me)).collect(), about: about(me, rest) });
         }
     }
     v
@@ -138,6 +146,7 @@ impl World {
             "inn" => inn(self) && !self.inn_party(), "party" => inn(self) && self.inn_party(),
             "lit" => self.flag("lantern_lit"), "dark" => !self.flag("lantern_lit"),
             "y10" => self.year() >= 10,
+            "young" => self.year() <= 2,
             "dating" => i.is_some_and(|i| self.npcs[i].dating && self.p.spouse != Some(i)),
             "married" => i.is_some_and(|i| self.p.spouse == Some(i)),
             t if t.starts_with("f.") => self.flag(&t[2..]),
@@ -155,7 +164,8 @@ impl World {
     pub fn ready_tale(&self, i: usize) -> Option<usize> {
         if !self.npcs[i].met || self.npc_hidden(i) { return None }
         let k = self.tales_heard(i);
-        if VOICES[i].tales.get(k)?.year > self.year() { return None }
+        let t = VOICES[i].tales.get(k)?;
+        if t.year > self.year() || t.lit && !self.flag("lantern_lit") || t.about.iter().any(|j| self.not_arrived(&DATA.npcs[*j].id)) { return None }
         let last = self.stat(&format!("tale_day_{i}"));
         (self.day >= AFTER[k] && self.npcs[i].hearts() >= CLOSE[k] && (last == 0 || self.day + 1 >= last + 4) && self.scene.is_none() && self.fest.is_none()).then_some(k)
     }
@@ -163,8 +173,8 @@ impl World {
 
     /// Something to say that they haven't said lately, chosen for the day, the place and the two of you.
     pub(crate) fn quick(&mut self, i: usize) -> Option<Quick> {
-        let old = DATA.npcs[i].lines.iter().filter(|l| !matches!(l.0.as_str(), "intro" | "love" | "like" | "neutral" | "dislike" | "fest")).map(|(t, x)| Quick { tags: vec![t.clone()], id: hash(x), text: x.clone(), replies: vec![] });
-        let mut pool: Vec<(Quick, usize)> = old.chain(VOICES[i].quick.iter().cloned()).filter(|q| q.tags.iter().all(|t| self.tag(Some(i), t))).map(|q| {
+        let old = DATA.npcs[i].lines.iter().filter(|l| !matches!(l.0.as_str(), "intro" | "love" | "like" | "neutral" | "dislike" | "fest")).map(|(t, x)| Quick { tags: vec![t.clone()], id: hash(x), text: x.clone(), replies: vec![], about: about(i, x) });
+        let mut pool: Vec<(Quick, usize)> = old.chain(VOICES[i].quick.iter().cloned()).filter(|q| q.tags.iter().all(|t| self.tag(Some(i), t)) && (q.about.iter().all(|j| !self.npc_hidden(*j)) || q.tags.iter().any(|t| t == "dark" || t == "y9" || t == "y10" || t.starts_with("act")))).map(|q| {
             let w: usize = q.tags.iter().map(|t| match t.as_str() { "any" | "a" | "b" => 2, "c" => 4, "inn" => 14, "party" => 30, "married" => 9, "rain" | "fri" | "sat" | "sun" | "dating" => 5, t if t.starts_with('y') => 6, _ => 3 }).sum();
             (q, w)
         }).collect();
