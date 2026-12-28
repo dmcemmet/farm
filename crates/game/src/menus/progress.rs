@@ -127,13 +127,17 @@ pub(super) fn next_fest(w: &World) -> Option<(String, String)> {
         (
             f.name.clone(),
             format!(
-                "{} {}, {} to {}, at the {}.{}",
+                "{} {}, {} to {}, {}.{}",
                 SEASONS[f.season],
                 f.day,
-                sim::farm::fmt_min(f.from as f32),
-                sim::farm::fmt_min(f.to as f32),
-                MapId::from_key(&f.map).map(|m| m.title()).unwrap_or(""),
-                if n == 0 { " That's today!".into() } else { format!(" In {n} days.") }
+                time(f.from),
+                time(f.to),
+                MapId::from_key(&f.map).map(|m| m.whereabouts()).unwrap_or_default(),
+                match n {
+                    0 => " That's today!".into(),
+                    1 => " That's tomorrow.".into(),
+                    n => format!(" In {n} days."),
+                }
             ),
         )
     })

@@ -318,6 +318,12 @@ pub struct World {
     pub warp_cool: f32,
 }
 
+/// Minutes since midnight as a clock shows them.
+pub fn time(m: u32) -> String {
+    let h = m / 60 % 24;
+    format!("{}:{:02} {}", (h + 11) % 12 + 1, m % 60, if h < 12 { "am" } else { "pm" })
+}
+
 impl World {
     pub fn new(seed: u64, name: &str, farm: &str, avatar: Avatar) -> World {
         let mut inv: Vec<Option<Stack>> = vec![None; INV_SIZE];
@@ -467,10 +473,7 @@ impl World {
     }
 
     pub fn clock(&self) -> String {
-        let m = (self.min as u32 / 10) * 10;
-        let h = m / 60 % 24;
-        let (h12, ap) = (if h % 12 == 0 { 12 } else { h % 12 }, if h < 12 { "am" } else { "pm" });
-        format!("{}:{:02} {}", h12, m % 60, ap)
+        time((self.min as u32 / 10) * 10)
     }
 
     pub fn luck(&self) -> f32 {

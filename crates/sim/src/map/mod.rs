@@ -125,6 +125,15 @@ impl MapId {
             Bakery => "Fennick & Fell, Bakers",
         }
     }
+    /// Where something happens: `in the Whisperwood`.
+    pub fn whereabouts(self) -> String {
+        match self {
+            Forest => "in the Whisperwood".into(),
+            Beach => "on Lampwater Beach".into(),
+            Mountain => "on Hollow Ridge".into(),
+            m => format!("in {}", m.title()),
+        }
+    }
     pub fn outdoor(self) -> bool {
         matches!(self, Farm | Town | Forest | Beach | Mountain)
     }

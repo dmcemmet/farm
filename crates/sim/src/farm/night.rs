@@ -372,7 +372,7 @@ impl World {
         self.place_animals();
         self.roll_requests();
         if let Some(f) = self.festival_today() {
-            self.last_summary.notes.push(format!("Today: the {} at {}!", f.name, MapId::from_key(&f.map).unwrap().title()));
+            self.last_summary.notes.push(format!("Today: the {}, {}!", f.name, MapId::from_key(&f.map).unwrap().whereabouts()));
         }
         let today = (self.season(), self.dom());
         for n in &DATA.npcs {
