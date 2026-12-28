@@ -2,7 +2,7 @@ a: You walked up here. On purpose. Forgive me. I'm only getting used to it.
 a: Sit, if you like. The rock is very patient.
 a: I have a spoon, a bowl, and a view. Some days that seems a lot.
 a: A jackdaw stole my hat. I think that it looks better on her.
-a: What are you carrying? | Nothing. > +5 > Then you've come the right way. Most people don't notice how heavy it is until they put it down. | A pickaxe. > +5 > Ah. I had one. You can lean it there. It won't mind waiting.
+a: What are you carrying? | Nothing at all. > +5 > Then you've come the right way. Most people don't notice how heavy it is until they put it down. | A pickaxe. > +5 > Ah. I had one. You can lean it there. It won't mind waiting.
 a: I speak slowly because I've had nobody to interrupt me.
 a: The mountain isn't tall. We're only a long way down.
 a+morn: The mist is still lying in the valley. It looks like a bowl of milk that somebody's left out for us.
@@ -88,7 +88,7 @@ y5+b: Barnaby came up here, after he'd stopped being mayor. We sat. He said, 'Wh
 - I don't remember putting it there. But my hand went up, just now, to take the hat off. As if I were standing at somebody's gate.
 ? Whose gate? > +30 > I can see the latch. It's got a bit of blue wool on it. And I'm happy. I can feel that I'm happy. And there's nobody's face. ...Who has blue wool, in the village?
 ? Hesper knits in blue. > +35 +hesper:10 > ...Hesper. Hesper. Oh. Say it again. No. Don't. I think that if you say it again, I'll have to do something about it.
-== The Gate :: Alder has remembered Hesper and is afraid to go down to her.
+== Hesper's Gate :: Alder has remembered Hesper and is afraid to go down to her.
 - I remember. All of it. I walked her home on Saturdays. I was going to ask her. I'd bought a ring, and I kept it in my boot, because I was frightened that I'd lose it.
 - And then I came up out of that mine, and I couldn't look at anybody. I thought that it was shame. It was. But I didn't know that I was leaving HER. I'd forgotten that there was anyone to leave.
 ? Be brave. Go and tell her. > +35 +hesper:20 !alder_brave > I went down seventeen hundred feet into the dark, every day, for nine years. I never once thought twice. It's forty steps from the lane to her gate. ...Would you tell me to do it again? In that same voice?
