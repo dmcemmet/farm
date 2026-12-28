@@ -117,7 +117,7 @@ y4+b: Captain Nettie's taught me nine flags. I sent one to Mum, off the roof. It
 == Admiral Steve :: Finn has asked you to look after someone. :: 9
 - I'm off tomorrow. Mister Thorne cried. Mum's washed everything I've got. Some of it wasn't even mine.
 - I need you to do something. It's really important. You've got to say yes before I tell you.
-? Yes. > +50 > * He holds out a bucket, with great ceremony. In it is a very old, very large crab. // - He's the ninth Admiral Steve. They've all been Admiral Steve. He likes the shade, and he likes to be told the news. You don't have to salute. But he'll know.
+? All right. Yes. > +50 > * He holds out a bucket, with great ceremony. In it is a very old, very large crab. // - He's the ninth Admiral Steve. They've all been Admiral Steve. He likes the shade, and he likes to be told the news. You don't have to salute. But he'll know.
 ? What is it, Finn? > +50 > It's the Admiral. He can't come. It's too cold for him. ...And there's one more thing. In the mornings, at about six, can you do a shout? Just one. It doesn't have to be good. It's just so that they know which house.
 == What It Points To :: Ten years on, Finn has finished his book about gulls.
 - It's done! It's a real book! They've printed it! 'Gulls of the Northern Coast, by F. Rudd.' There's a map, and there's ninety drawings, and a chapter just about shouting!

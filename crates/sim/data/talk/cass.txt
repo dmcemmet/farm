@@ -12,7 +12,7 @@ a+rain: It's only wet on the outside.
 b: Bettany says I should smile more. I am. This is it.
 b: Sat with Hollis. He talked about a goat. I liked it. I don't know why.
 b: You don't scare the fish. Most folk do. They stand like they want something.
-b: What do you think about, out here? | Nothing much. > +8 > Same. It's hard to do. People think that it's easy. | All sorts. > +8 > Mm. The water'll take it. Give it a bit. It takes most things.
+b: What do you think about, out here? | Not a lot. > +8 > Same. It's hard to do. People think that it's easy. | All sorts. > +8 > Mm. The water'll take it. Give it a bit. It takes most things.
 b: Finn asked me why I'm quiet. I said I'm listening. He said, 'What to?' ...I'd never thought.
 b: Maren's got a good eye for a hull. I told her once. She's not stopped mentioning it.
 b: Nettie shouts at the waves. I just nod at them. We both get home.

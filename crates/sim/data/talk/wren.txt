@@ -115,7 +115,7 @@ y6+b: They're reading in the street. The new ones. I saw somebody walk into the 
 ? I'm so happy for you both. > +50 +percival:20 > We're to be married in the library. Quietly. There'll be a cake, and then forty minutes of silent reading, and then dancing. I've never looked forward to anything so much in my life.
 == The Slow Mile :: Wren has written something of her own.
 - I've done a foolish thing. I've written a book. It's only small. I've spent all my life telling people what's wrong with chapter four, and now I've got a chapter four.
-? What's it about? > +50 > A woman who misses a coach. Nothing happens. She just makes tea, and people come in. Somebody falls in love very slowly over some overdue books. A farmer turns up in chapter nine, with mud on their boots, and it's the best thing in it. I didn't plan that. They just walked in.
+? What's your book about? > +50 > A woman who misses a coach. Nothing happens. She just makes tea, and people come in. Somebody falls in love very slowly over some overdue books. A farmer turns up in chapter nine, with mud on their boots, and it's the best thing in it. I didn't plan that. They just walked in.
 ? How does it end? > +50 > That's what's wrong with it. It doesn't. I kept on trying to write the last line, and every time, somebody'd come in and want a scone. ...Oh. Oh, that's IT. That's the last line. Quick, hand me that napkin!
 == The Window Table :: Ten years on, Wren shows you what's under the sign.
 - You've never once moved the sign on your table. Ten years. Everybody else would've looked underneath.

@@ -1,7 +1,7 @@
 a: Do come in! Mind the volcano. It's only vinegar. It's MOSTLY vinegar.
 a: I'm so sorry about the chalk. It's on you now. It gets on everybody. I think of it as a sort of weather.
 a: I've lost my spectacles. ...Ah. Thank you. They're on my face. That's a very advanced hiding place.
-a: Are you any good at spelling? | I am. > +5 > Splendid! Would you mind having a look at the sign outside? I've been afraid to say anything. I painted it. | Not really. > +5 > Nor was the man who invented it, if you look at 'Wednesday'.
+a: Are you any good at spelling? | Quite good. > +5 > Splendid! Would you mind having a look at the sign outside? I've been afraid to say anything. I painted it. | Not really. > +5 > Nor was the man who invented it, if you look at 'Wednesday'.
 a: There are no stupid questions. Pim's tested that quite thoroughly.
 a: Every day I learn something new. Today it was that a frog fits in a teapot.
 a: I'm told that I explain too much. I should clarify that by 'too much', they mean...
