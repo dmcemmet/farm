@@ -362,6 +362,7 @@ Silver Axe = Srebrna siekiera
 Gold Axe = Złota siekiera
 Glimmerite Axe = Migotytowa siekiera
 Worn Pickaxe = Zużyty kilof
+Worn Scythe = Zużyta kosa
 Copper Pickaxe = Miedziany kilof
 Iron Pickaxe = Żelazny kilof
 Silver Pickaxe = Srebrny kilof

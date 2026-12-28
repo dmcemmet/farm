@@ -152,7 +152,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
             r.step();
             let (cx, cy) = r.g.view.world_to_screen(&r.g.frame, 0.0, 0.0);
             for q in r.g.frame.world.iter().filter(|q| q.w > 8 && q.w < 24 && q.h < 24) {
-                let at = (q.sx, q.sy, q.w, q.h, q.x as i32 - cx as i32, q.y as i32 - cy as i32);
+                let at = (q.sx, q.sy, q.w, q.h, q.x as i32 - cx, q.y as i32 - cy);
                 let left = q.flags & 2 != 0;
                 if *way.entry(at).or_insert(left) != left {
                     return Err(format!("the thing at {},{} was mirrored, {}x{} in frame {i}", at.4, at.5, at.2, at.3));
@@ -198,7 +198,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
             r.g.view.reset();
             r.step();
             let (cx, _) = r.g.view.world_to_screen(&r.g.frame, 0.0, 0.0);
-            let tree = 45 * 16 + 8 + cx as i32;
+            let tree = 45 * 16 + 8 + cx;
             // what is dark, flat and leaning is a shadow
             let shade = r.g.frame.world.iter().any(|q| {
                 let top = q.x as i32 + (q.flags as i32 >> 16);

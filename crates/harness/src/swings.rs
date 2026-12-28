@@ -43,7 +43,7 @@ pub fn swing(key: &'static str, tier: u8, dir: Dir, blow: usize, at: usize) -> R
 pub fn sheet() -> Img {
     let (w, h) = (80, 84);
     let ats = [4, 9, 12, 14, 18, 23];
-    let rows = [("axe", 1, 0), ("axe", 3, 2), ("pick", 3, 4), ("hoe", 1, 1), ("scythe", 1, 3), ("can", 1, 0)];
+    let rows = [("axe", 1, 0), ("axe", 3, 2), ("pick", 3, 4), ("hoe", 1, 1), ("scythe", 1, 0), ("can", 1, 0)];
     let mut o = Img::new(w * 18, h * rows.len() as i32);
     for (j, (key, blow, tier)) in rows.into_iter().enumerate() {
         for (d, dir) in [Dir::Right, Dir::Down, Dir::Up].into_iter().enumerate() {
