@@ -26,7 +26,9 @@ curl -fsSL https://raw.githubusercontent.com/dmcemmet/farm/main/install.sh | bas
 
 It installs into your home folder without a password, adds a menu entry, and offers to add the game to Steam. Run it again to update. Add `-s -- --rollback` after `bash` to go back a version, or `-s -- --uninstall` to remove the game and keep your farms.
 
-**Windows and macOS.** Take the zip from the [latest release](https://github.com/dmcemmet/farm/releases/latest). The programs aren't signed, so both systems ask before the first start.
+**Windows.** Take the zip from the [latest release](https://github.com/dmcemmet/farm/releases/latest). The program isn't signed, so Windows asks before the first start.
+
+**macOS.** Version 0.2.0 has no Mac download. Until the next release, [build it from source](#from-source).
 
 Released versions look for a newer one once a day, fetch it while you play, and start it the next time. *Settings → Updates* can make it ask first or turn it off; the *Updates* page there checks on the spot, says what is new and restarts into it.
 

@@ -2,6 +2,8 @@ name: release
 # Raise `version` in Cargo.toml on main, then press "Run workflow" (or push a matching tag, such as v0.2.0).
 on:
   workflow_dispatch:
+    inputs:
+      macos: { description: Include macOS, type: boolean, default: true }
   push: { tags: ["v*"] }
 concurrency: { group: release, cancel-in-progress: false }
 permissions: { contents: read }
@@ -25,7 +27,7 @@ jobs:
     strategy:
       matrix:
         # the oldest supported Linux image, so the program also runs on SteamOS
-        os: [ubuntu-22.04, windows-latest, macos-latest]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && !inputs.macos && '["ubuntu-22.04", "windows-latest"]' || '["ubuntu-22.04", "windows-latest", "macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     defaults: { run: { shell: bash } }
     env:
@@ -47,6 +49,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ needs.version.outputs.version }}
+      MAC: ${{ (github.event_name != 'workflow_dispatch' || inputs.macos) && 'wickmere-macos-universal' || '' }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v8
@@ -55,5 +58,5 @@ jobs:
           ./dist/notes.sh "$VERSION" >notes.md && test -s notes.md
           cd files
           bash ../dist/manifest.sh "$VERSION" >../manifest.txt && mv ../manifest.txt . && cat manifest.txt
-          for f in wickmere-linux-x86_64 wickmere-windows-x86_64.exe wickmere-macos-universal wickmere.png; do test -s "$f"; done
+          for f in wickmere-linux-x86_64 wickmere-windows-x86_64.exe $MAC wickmere.png; do test -s "$f"; done
           gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Lanterns of Wickmere $VERSION" --notes-file ../notes.md ./*
