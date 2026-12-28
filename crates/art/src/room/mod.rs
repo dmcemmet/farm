@@ -122,6 +122,8 @@ pub fn hung(k: &str) -> bool {
         k,
         "window"
             | "wallclock"
+            | "calendar"
+            | "pigeonholes"
             | "hooks"
             | "pans"
             | "herbs"
@@ -728,6 +730,11 @@ pub const KINDS: &[&str] = &[
     "plant",
     "window",
     "wallclock",
+    "calendar",
+    "pigeonholes",
+    "postcards",
+    "scales",
+    "parcels",
     "hooks",
     "pans",
     "herbs",

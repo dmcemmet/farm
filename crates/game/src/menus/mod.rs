@@ -16,6 +16,7 @@ mod craft;
 mod days;
 mod map;
 mod people;
+mod post;
 mod progress;
 mod system;
 mod trade;
@@ -25,6 +26,7 @@ use craft::*;
 use days::*;
 use map::*;
 use people::*;
+use post::*;
 use progress::*;
 pub use system::{controls, system, updates};
 
@@ -122,6 +124,9 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
             Ui::Shop(s) => shop(cx, w, s, mem),
             Ui::Chest(m, x, y) => chest(cx, w, (*m, *x, *y)),
             Ui::Cook => recipes(cx, w, true, mem, None),
+            Ui::Mail => mail(cx, w, mem),
+            Ui::Cards => cards(cx, w, mem),
+            Ui::Calendar => calendar(cx, w, mem),
             Ui::Radio => radio(cx, w, mem),
             Ui::Board => board(cx, w, mem),
             Ui::Works(s) => works(cx, w, s),
@@ -154,7 +159,7 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
 }
 
 /// The radio: left and right turn the dial.
-fn radio(cx: &mut Cx, w: &World, mem: &mut Mem) -> Out {
+fn radio(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
     use sim::radio::STATIONS;
     let a = mid(cx, 340, 206);
     cx.window(a, "Radio");
@@ -187,11 +192,16 @@ fn radio(cx: &mut Cx, w: &World, mem: &mut Mem) -> Out {
     if mem.sub != was {
         cx.sfx.push("tune")
     }
+    if mem.sub == 1 {
+        if let Some(f) = w.coming_up() {
+            w.hear_of(&f.id)
+        }
+    }
     let p = r(b.x, g.y2() + 6, b.w, b.y2() - 14 - g.y2() - 6);
     cx.well(p);
     let mut y = p.y + 8;
     for s in w.programme(mem.sub) {
-        y = cx.para(p.x + 9, y, p.w - 18, &sim::lang::tr(&s), INK) + 6
+        y = cx.para(p.x + 9, y, p.w - 18, &s, INK) + 6
     }
     foot(cx, a, b, &[(Act::Back, "Switch Off")])
 }
@@ -252,6 +262,15 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings, u
     if cx.inp.hit(Act::TabPrev) {
         go = Some((ti + 7) % 8)
     }
+    // the map and the journal have buttons of their own, which also put them away
+    for (a, t) in [(Act::Map, Tab::Map), (Act::Journal, Tab::Journal)] {
+        if cx.inp.hit(a) {
+            if t == tab {
+                return Out::Close;
+            }
+            go = TABS.iter().position(|x| x.0 == t)
+        }
+    }
     // tabs along the top edge
     for i in 0..8 {
         let on = i == ti;
@@ -268,7 +287,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings, u
         }
     }
     cx.panel(a);
-    if cx.inp.device.pad() {
+    if cx.inp.device.pad() || !cx.focus.mouse {
         let k = (cx.inp.device.icon(Act::TabPrev), cx.inp.device.icon(Act::TabNext));
         cx.button_icon(a.x - 8, a.y - 14, k.0);
         cx.button_icon(a.x + 226, a.y - 14, k.1);

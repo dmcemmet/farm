@@ -207,6 +207,11 @@ pub enum Ui {
     Cook,
     Wardrobe,
     Radio,
+    /// The mailbox on the farm.
+    Mail,
+    /// The post office counter.
+    Cards,
+    Calendar,
     Board,
     /// A job in the village, by its id.
     Works(String),
@@ -259,6 +264,11 @@ pub struct World {
     pub day: u32,
     pub weather: Weather,
     pub tomorrow: Weather,
+    #[serde(default)]
+    pub post: crate::post::Post,
+    /// Recipes learned from somebody or off a card.
+    #[serde(default)]
+    pub known: BTreeSet<String>,
     pub p: Player,
     pub soil: BTreeMap<(i32, i32), Soil>,
     pub objs: BTreeMap<MapId, BTreeMap<(i32, i32), Obj>>,
@@ -356,6 +366,8 @@ impl World {
             day: 0,
             weather: Weather::Sun,
             tomorrow: Weather::Sun,
+            post: Default::default(),
+            known: BTreeSet::new(),
             p: Player {
                 name: name.into(),
                 farm: farm.into(),

@@ -3,17 +3,7 @@ use super::*;
 
 pub(super) fn shop(cx: &mut Cx, w: &mut World, id: &str, mem: &mut Mem) -> Out {
     let a = mid(cx, 372, 200);
-    let title = match id {
-        "store" => "Mina's General Store",
-        "inn" => "The Inn",
-        "clinic" => "Clinic",
-        "smith" => "Emeric's Smithy",
-        "ranch" => "Hollis's Ranch",
-        "tearoom" => "The Dog-Eared Page",
-        "harbour" => "Crane's Chandlery",
-        _ => "Zephyrine's Cart",
-    };
-    cx.window(a, title);
+    cx.window(a, sim::town::shop_name(id));
     let b = a.inset(10);
     let v = w.shop_stock(id);
     let la = r(b.x + 2, b.y + 4, 212, b.h - 22);
@@ -90,7 +80,7 @@ pub(super) fn smith(cx: &mut Cx, w: &mut World) -> Out {
                         "hoe" | "can" => "Hold the button to work a larger area.",
                         "axe" | "pick" => "Fewer swings, tougher targets.",
                         "sword" => "Hits harder.",
-                        _ => "A longer bar while reeling.",
+                        _ => "A stronger line.",
                     }
                     .into(),
                 ))

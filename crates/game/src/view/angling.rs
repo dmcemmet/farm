@@ -1,36 +1,80 @@
 //! The line, the float and the fish.
 use super::*;
 
+/// How the rod is held: the front hand and the back one, measured forward and down from the shoulders, and from the
+/// front hand to the tip.
+pub(super) fn grip(dir: Dir, phase: Phase) -> ((i8, i8), (i8, i8), (i32, i32)) {
+    let side = matches!(dir, Dir::Left | Dir::Right);
+    match (phase, side) {
+        (Phase::Charge, true) => ((-3, 1), (-1, 5), (-14, -24)),
+        (Phase::Charge, false) => ((5, 1), (3, 5), (10, -26)),
+        (_, true) => ((9, 4), (4, 8), (25, -21)),
+        _ if dir == Dir::Up => ((3, 3), (1, 7), (9, -28)),
+        _ => ((2, 5), (-2, 8), (16, -18)),
+    }
+}
+
 impl View {
     pub(super) fn fishing(&mut self, w: &World, f: &sim::fishing::Fishing, c: &mut Dc, t: f32) {
         self.busy = true;
-        let (dx, dy) = w.p.dir.v();
-        let tip = (w.p.x as i32 + dx * 14 + if dx == 0 { 7 } else { 0 }, w.p.y as i32 - 34 + dy * 6);
         // the harder the pull, the further over the rod goes
         let bend = if f.phase == Phase::Reel { (f.strain * 4.0) as i32 } else { 0 };
-        let sp = c.get("rodup", &[w.p.dir as u32, bend as u32], || {
-            let mut im = Img::new(34, 30);
-            let mut last = (6.0, 27.0);
-            for i in 1..=8 {
-                let k = i as f32 / 8.0;
-                let to = (6.0 + 22.0 * k, 27.0 - 24.0 * k + bend as f32 * 2.2 * k * k - bend as f32 * 1.6 * (k * PI).sin());
-                im.thick(last.0, last.1, to.0, to.1, if i < 4 { 1.0 } else { 0.6 }, rgb(if i < 3 { 0x7a5030 } else { 0xb07838 }));
-                last = to
-            }
-            im.outline();
-            if w.p.dir == Dir::Left {
-                im = im.flip()
-            }
-            im
-        });
-        let tip = (tip.0, tip.1 + bend * 2);
-        let q = match w.p.dir {
-            Dir::Left => (tip.0 - 5, tip.1 - 3 - bend * 2),
-            Dir::Right => (tip.0 - 28, tip.1 - 3 - bend * 2),
-            _ => (tip.0 - 27, tip.1 - 3 - bend * 2),
+        let look = w.p.avatar.look();
+        let (front, rear, (tx, ty)) = grip(w.p.dir, f.phase);
+        let flip = if w.p.dir == Dir::Left { -1 } else { 1 };
+        let shoulder = w.p.y.round() as i32 - 45 + art::chars::shoulder(&look);
+        let hand = |h: (i8, i8)| (w.p.x.round() as i32 + h.0 as i32 * flip - (flip < 0) as i32, shoulder + h.1 as i32);
+        let (hx, hy) = hand(front);
+        // where a bent rod's tip ends up: further forward, and lower
+        let at = |k: f32| {
+            let b = bend as f32;
+            (tx as f32 * k + b * 1.2 * k * k, ty as f32 * k + b * 2.4 * k * k * k)
         };
+        let (ex, ey) = at(1.0);
+        let tip = (hx + ex as i32 * flip, hy + ey as i32);
         if f.phase != Phase::Caught {
-            c.push(w.p.y as i32 + 1, quad(sp, q.0, q.1))
+            let sp = c.get("rodup", &[w.p.dir as u32, bend as u32, (f.phase == Phase::Charge) as u32], || {
+                let mut im = Img::new(80, 80);
+                let (ox, oy) = (40.0, 56.0);
+                let n = (tx as f32).hypot(ty as f32);
+                // the butt sticks out behind the hands
+                let butt = (ox - tx as f32 / n * 9.0, oy - ty as f32 / n * 9.0);
+                im.thick(butt.0, butt.1, ox + tx as f32 / n * 3.0, oy + ty as f32 / n * 3.0, 1.4, rgb(0xc89c68));
+                im.thick(butt.0, butt.1, butt.0, butt.1, 1.4, rgb(0x6c4428));
+                let mut last = (ox + tx as f32 / n * 3.0, oy + ty as f32 / n * 3.0);
+                for i in 2..=10 {
+                    let q = at(i as f32 / 10.0);
+                    let to = (ox + q.0, oy + q.1);
+                    im.thick(
+                        last.0,
+                        last.1,
+                        to.0,
+                        to.1,
+                        if i < 6 { 0.9 } else { 0.5 },
+                        rgb(if i < 6 { 0x8c5c34 } else { 0xb48048 }),
+                    );
+                    last = to
+                }
+                // the reel hangs under the grip
+                im.ball(ox + 2.0, oy + 2.6, 2.2, 2.2, 0x8c949c);
+                im.outline();
+                if flip < 0 {
+                    im = im.flip()
+                }
+                im
+            });
+            let z = if w.p.dir == Dir::Up { -1 } else { 1 };
+            c.push(w.p.y as i32 + z, quad(sp, if flip < 0 { hx - 39 } else { hx - 40 }, hy - 56));
+            if z > 0 {
+                // fingers over the cork
+                let skin = art::canvas::ramp(look.skin);
+                let wh = c.a.white;
+                for h in [rear, front] {
+                    let (x, y) = hand(h);
+                    c.push(w.p.y as i32 + 2, quad(wh, x - 1, y - 1).size(3, 2).flat(skin[3]));
+                    c.push(w.p.y as i32 + 2, quad(wh, x - 1, y + 1).size(3, 1).flat(skin[1]))
+                }
+            }
         }
         // out of the water and back
         let leap = if f.act == sim::fishing::Move::Leap { ((1.0 - f.left / 0.7).clamp(0.0, 1.0) * PI).sin() * 24.0 } else { 0.0 };

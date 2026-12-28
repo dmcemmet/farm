@@ -10,6 +10,10 @@ use crate::world::*;
 pub const CHARMS: [(&str, u32); 5] =
     [("canary_feather", 0), ("limpet_ring", 1), ("root_knot", 2), ("cinder_bead", 3), ("keepers_lens", 4)];
 
+/// Equipment to make at home, which works the same way.
+pub const KIT: [&str; 8] =
+    ["work_gloves", "walking_boots", "gather_basket", "cork_float", "silk_line", "whetstone", "iron_buckler", "carbide_lamp"];
+
 /// Kinds of thing to search.
 pub const PACK: u8 = 0;
 pub const BOX: u8 = 1;

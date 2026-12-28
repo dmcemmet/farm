@@ -165,6 +165,49 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.set(x + 1, 18, rgb(0xa07848))
             }
         }
+        "postcards" => {
+            // a turning rack of cards
+            im = Img::new(16, 38);
+            im.rect(7, 4, 2, 31, rgb(0x6a5a50));
+            im.ell(8.0, 35.0, 5.0, 1.8, rgb(0x54463e));
+            im.ell(8.0, 34.2, 4.0, 1.2, rgb(0x8a7868));
+            for j in 0..3 {
+                let y = 5 + j * 9;
+                for i in 0..2 {
+                    let x = 1 + i * 8;
+                    im.rect(x, y, 6, 7, rgb(0xfaf2e0));
+                    im.rect(
+                        x + 1,
+                        y + 1,
+                        4,
+                        4,
+                        rgb([0x8cb878u32, 0xe0a850, 0x78a8b8, 0xc86858, 0xb8a878, 0x9cc0a8][(i + j * 2) as usize]),
+                    );
+                    im.set(x + 2, y + 2, rgb(0xfff4c8));
+                    im.rect(x, y + 6, 6, 1, rgb(0xb8a488))
+                }
+            }
+            im.ell(8.0, 3.6, 2.0, 1.4, rgb(0xd0a858))
+        }
+        "scales" => {
+            im = Img::new(18, 30);
+            bx(&mut im, 1, 16, 16, 5, 8, DARK);
+            im.rect(4, 14, 10, 3, rgb(0x8c5434));
+            im.rect(8, 8, 2, 6, rgb(0xb88c48));
+            im.ell(9.0, 7.0, 6.4, 1.8, rgb(0xd0a858));
+            im.ell(9.0, 6.4, 5.0, 1.0, rgb(0xecd08c));
+            im.rect(6, 3, 6, 3, rgb(0xf4ecd8));
+            im.rect(6, 5, 6, 1, rgb(0xcbbd9c))
+        }
+        "parcels" => {
+            im = Img::new(18, 28);
+            for (x, y, w, h, c) in [(1, 12, 15, 7, 0xb88c58u32), (3, 3, 11, 6, 0xc8a070)] {
+                bx(&mut im, x, y, w, 4, h, c);
+                im.rect(x + w / 2, y, 1, h + 4, rgb(0xa04838));
+                im.rect(x, y + 4 + h / 2, w, 1, rgb(0xa04838));
+                im.rect(x + w / 2 - 1, y + 1, 3, 2, rgb(0xc86050))
+            }
+        }
         "nightstand" => {
             im = Img::new(16, 36);
             bx(&mut im, 1, 18, 14, 5, 12, if style == "manor" { DARK } else { OAK });

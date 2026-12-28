@@ -80,6 +80,7 @@ pub const PICTURES: &[&str] = &[
     "gablehouse",
     "lamphouse",
     "bakery",
+    "postoffice",
 ];
 
 const TWICE: i32 = 2;

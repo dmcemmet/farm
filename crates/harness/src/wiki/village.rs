@@ -226,7 +226,7 @@ pub(super) fn tools() -> String {
 }
 
 /// The buildings that can be seen from outside.
-pub(super) const HOUSES: [&str; 21] = [
+pub(super) const HOUSES: [&str; 22] = [
     "farmhouse",
     "coop",
     "barn",
@@ -248,6 +248,7 @@ pub(super) const HOUSES: [&str; 21] = [
     "gablehouse",
     "lamphouse",
     "bakery",
+    "postoffice",
 ];
 /// The scene that shows a place at its best.
 pub(super) fn view(key: &str) -> &str {

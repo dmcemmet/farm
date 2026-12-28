@@ -19,6 +19,13 @@ pub fn tonic(id: &str) -> &'static [(&'static str, i32)] {
         "starlit_supper" => &[("speed", 1), ("luck", 2), ("attack", 5), ("defence", 5)],
         "corn_chowder" => &[("farming", 2)],
         "honey" => &[("speed", 1)],
+        "rosehip_syrup" => &[("defence", 3)],
+        "fish_pie" => &[("fishing", 3)],
+        "hazelnut_loaf" => &[("mining", 2), ("speed", 1)],
+        "mulled_wine" => &[("defence", 3), ("luck", 1)],
+        "sloe_cordial" => &[("attack", 3)],
+        "dandelion_wine" => &[("luck", 2)],
+        "wild_tart" => &[("farming", 2)],
         _ => &[],
     }
 }

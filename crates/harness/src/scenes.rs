@@ -468,6 +468,9 @@ pub const SCENES: &[Scene] = &[
         r.run(50);
         r
     }),
+    ("fishing_run", || angler(Dir::Right, (36, 35))),
+    ("fishing_up", || angler(Dir::Up, (33, 32))),
+    ("fishing_left", || angler(Dir::Left, (29, 35))),
     ("cut_flood", || {
         let mut r = Rig::world(1, 9, 19.0);
         r.g.w.day = 2 * 112 + 70;
@@ -488,6 +491,15 @@ pub const SCENES: &[Scene] = &[
     ("talk", || {
         let mut r = Rig::world(0, 9, 11.0).at(Town, 60, 45, Dir::Down);
         let i = r.meet("mina");
+        r.g.w.talk(i);
+        r.run(200);
+        r
+    }),
+    ("talk_postman", || {
+        let mut r = Rig::world(1, 9, 11.0).at(PostOffice, 6, 5, Dir::Up);
+        let i = sim::data::npc_ix("rufus").unwrap();
+        r.g.w.npcs[i].met = true;
+        r.g.w.npcs[i].points = 400;
         r.g.w.talk(i);
         r.run(200);
         r
@@ -537,6 +549,32 @@ pub const SCENES: &[Scene] = &[
     ("menu_system", || tab(Tab::System)),
     ("ui_shop", || ui(Ui::Shop("store".into()))),
     ("ui_cook", || ui(Ui::Cook)),
+    ("ui_mail", || {
+        let mut r = ui(Ui::Radio).with(friends).with(letters);
+        r.open(Menu::Of(Ui::Mail));
+        r
+    }),
+    ("ui_post", || {
+        let mut r = ui(Ui::Radio).with(|w| w.day = 65).with(friends);
+        r.open(Menu::Of(Ui::Cards));
+        r
+    }),
+    ("ui_calendar", || {
+        let mut r = ui(Ui::Radio).with(friends).with(|w| w.post.heard.extend(DATA.fests.iter().map(|f| f.id.clone())));
+        r.open(Menu::Of(Ui::Calendar));
+        r
+    }),
+    ("postoffice", || done(Rig::world(1, 9, 11.0).at(PostOffice, 7, 7, Dir::Up))),
+    ("town_post", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 85, 71, Dir::Down).with(lived_in);
+        r.settle();
+        r
+    }),
+    ("farm_mailbox", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Farm, 43, 21, Dir::Left).with(lived_in).with(letters);
+        r.settle();
+        r
+    }),
     ("ui_radio", || ui(Ui::Radio)),
     ("ui_board", || ui(Ui::Board)),
     ("ui_notices", || {
@@ -627,3 +665,34 @@ pub const SCENES: &[Scene] = &[
         r
     }),
 ];
+
+/// Somebody on the pier with a fish on the line, pulling hard.
+fn angler(dir: Dir, at: (i32, i32)) -> Rig {
+    let mut r = Rig::world(1, 9, 17.0).at(MapId::Beach, at.0, at.1, dir).with(|w| w.p.sel = 6);
+    r.settle();
+    let w = &mut r.g.w;
+    w.begin_cast();
+    let (dx, dy) = dir.v();
+    let f = w.fishing.as_mut().unwrap();
+    (f.phase, f.t, f.strain, f.vigour, f.perfect) = (sim::fishing::Phase::Reel, 0.5, 0.7, 0.6, false);
+    f.cast = (f.from.0 + dx as f32 * 64.0, f.from.1 + dy as f32 * 64.0);
+    (f.act, f.left) = (sim::fishing::Move::Run(1), 1.2);
+    w.collection.extend(DATA.fish.iter().map(|f| (f.item.key().to_string(), 1)));
+    r.i.press(Act::Use);
+    r.run(8);
+    r
+}
+
+/// A few mornings' post, unopened.
+fn letters(w: &mut World) {
+    for id in ["toby", "nettie", "hesper", "oswin"] {
+        let i = sim::data::npc_ix(id).unwrap();
+        w.npcs[i].met = true;
+        w.npcs[i].points = 900;
+    }
+    let day = w.day;
+    for k in 0..4 {
+        w.day = day - 3 + k;
+        w.morning_post()
+    }
+}

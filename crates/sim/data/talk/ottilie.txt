@@ -2,7 +2,7 @@ a: State your business. If it's 'just looking', then look from over there. That'
 a: You're on time. I've made a note of it.
 a: I don't do small talk. I've got a small form that you can fill in instead.
 a: Everything in this harbour has a number. You're standing on forty-one.
-a: Can you tie a bowline? | Yes. > +5 > Show me. ...Hm. That'd hold a rowing boat. In a light breeze. With a prayer. It's a start. | No. > +5 > Honest. Good. I've pulled two men out of the water who said yes.
+a: Can you tie a bowline? | Yes. > +5 > Show me your knot. ...Hm. That would hold a rowing boat, in a light breeze, with a prayer. It's a start. | No. > +5 > Honest. Good. I've pulled two men out of the water who said yes.
 a: That's not a mess. It's a system. If you move that bucket, there'll be consequences.
 a: The gulls and I have an agreement. They break it daily.
 a+morn: High water was at six fourteen. You missed it. There'll be another.
@@ -23,45 +23,45 @@ b: Cass brings me the first mackerel. He puts it on the desk. He says, 'Fish.' I
 c: I counted eleven berths this morning, and I said good morning to number four. Out loud. I'd be obliged if you'd keep that to yourself.
 c: You may put your feet up on that crate. Nobody's allowed to do that. I've just decided it.
 c: Jory's got a cough. I've made him soup, and I've told him it's bilge water. If he knew that I was worried, he'd stop coughing at me, and then I'd not know.
-c: Do you ever feel that you've been at your post for so long that you've grown into it? | Sometimes. > +10 > It's not a complaint. A bollard's a very useful thing. It's only that nobody ever asks one to supper. | You could take a day off. > +10 > I did. In spring. I sat on the headland, and I watched the harbour. It was very well run.
+c: Do you ever feel that you've been at your post for so long that you've grown into it? | Sometimes. > +10 > It's not a complaint. A bollard's a very useful thing. It's only that nobody ever asks one to supper. | You could take a day off. > +10 > I did take one, in the spring. I sat on the headland all day, and I watched the harbour. It was very well run.
 c: I don't have a great many friends. I've got a complete list. I read it over last night. It didn't take long, and I was pleased with every item.
 c: You're a safe harbour. I don't use that phrase lightly. There's a form.
 c: I laughed today, in front of a sailor. He's told everybody. I'll never collect a fee again.
 spring+a: I'm repainting the depth marks. Don't lean on nine.
 spring+b: First of the spring tides. I let it come over my boots. It's a tradition. It's my only one.
-spring+c: I planted a geranium. In a bucket. It's been logged as 'cargo, perishable'. It has three leaves.
+spring+c: I planted a geranium in a bucket. I've logged it as 'cargo, perishable'. It has three leaves.
 summer+a: Boys jump off my jetty all day. It's forbidden. I put a ladder there, so that they can get out again.
 summer+b: I took my coat off on Tuesday. There were gasps.
 summer+c: Come down at nine, when it's cool. I bring two crates out, to sit on. I used to bring one.
 fall+a: Everything gets tied twice from now until the spring. So do you, if you stand still.
 fall+b: Gale warning. I've doubled the lines. I'll sit up. There's no need for it. There never is, until there is.
-fall+c: She stopped writing, my mother, in the fall. The last page only says, 'No sails.' I turned over to see if there was any more. I still do.
+fall+c: My mother stopped writing the log in the fall. Her last page only says, 'No sails.' I turned it over to see if there was any more. I still do.
 winter+a: Ice on the ladder. Three points of contact, or you'll have one, and it'll be your backside.
 winter+b: No ships until spring, so I've been sorting the hooks. By size. Then by age. Then by how I feel about them.
 winter+c: I've knitted you some gloves. They're regulation. They have your berth number on them.
 sun: I'm off duty. I'm only looking at the harbour. I'd do that anyway.
 sat: I inspect the market on Saturdays. Nobody asked me to. It's much straighter than it was.
-fri+b: One ale. Nineteen minutes. Last week I took twenty-six. I don't know what came over me.
+fri+b: I allow myself one ale, and nineteen minutes to drink it. Last week I took twenty-six. I don't know what came over me.
 inn: I've got my back to the wall and my eye on the door. I'm having a lovely time.
 inn+b: There's a carpenter over there who has looked at this table four times. It's a perfectly good table. It must be the table.
 inn+c: I've finished my ale, and I've not got up. I'd like you to witness that.
 party: I don't dance. I supervise.
 party+c: Somebody asked me to dance, and I said, 'Certainly not.' And then my foot tapped. I've given it a warning.
-dark: The chart says, 'Light, flashing, nine leagues.' I ought to have corrected that years ago. I've got the pen here. I don't seem to use it.
-lit: 'Light, flashing, nine leagues.' I never did correct it. And now it's right. I've been carrying a true chart all this time.
+dark: The chart still says, 'Light, flashing, nine leagues.' I ought to have corrected that years ago, when it went out. I've got the pen here. I don't seem to use it.
+lit: 'Light, flashing, nine leagues.' That's on the chart, and I never did correct it. And now it's right again. I've been carrying a true chart all this time.
 y2: Eleven berths, eleven ships. I walked up and down until midnight. I'd forgotten how much noise a full harbour makes when it's asleep.
-y3: The harbour went under, in the flood. I had the log in my shirt. I've still got it. It dried out a bit wavy.
-y4: A road brings carts. Carts don't need a harbourmaster. I've told them that I'm neutral. I've told them quite loudly.
+y3: When the harbour went under in the flood, I had the log inside my shirt. So I've still got it. It dried out a bit wavy.
+y4: If there's a road, there'll be carts, and carts don't need a harbourmaster. I've told them that I'm neutral about it. I've told them quite loudly.
 y5: I counted the votes. Twice. Then I counted the people who were counting.
 y6: There was an old couple, off the packet. They knew my mother. They told me that she used to sing at this desk. SING. I'd had no idea. I looked at the desk differently all day.
 y7: We're bringing water in by ship. Four hundred barrels a week. I've not slept, and nothing's been spilled.
 y8: I shut the harbour for Hesper's birthday. One hour. There were nine captains waiting. I told them why, and they all took off their hats.
 y9: Jory's got his own command. He dropped the anchor on his foot, and then he saluted me. I've never been so proud. It was a very bad salute.
 y10: I'm training somebody up. She's called Marta. She double-checked my ropes this morning. I was furious. Then I went into the store, and I smiled at the wall.
-b: That's a nasty splinter. Give it here. I've got tweezers. They're number nine.
+b: That's a nasty splinter. Give me your hand, I've got tweezers for that. They're number nine on the wall.
 a: Mind that step. It's been about to be mended since my mother's day.
 c: If you're ever late back from anywhere, I'll be the one on the quay with the lamp. I'll say that I was checking the bollards.
-b: Edda asked me what colour the sea was. I said, 'Deep.' She wrote it down. What did I say?
+b: Edda asked me what colour the sea was, and I told her, 'Deep.' She wrote it down as if it were a poem. What did I say?
 a: Fees are on the board. Excuses are extra.
 b: I read the shipping forecast aloud to the geranium. It's a good listener. It's braced for Thursday.
 b: Greta inspected my crane. She found a loose bolt. I'd found it already. She'd found that I'd found it. We shook hands.
@@ -77,19 +77,19 @@ y2+b: Nettie wept on a captain. I've entered it as 'light rain'.
 == Eleven Berths :: Ottilie keeps an empty harbour ready for ships.
 - You'll have noticed that I sweep all eleven. People have mentioned it. They think that it's sad.
 ? I think it's hopeful. > +25 > It's neither. It's MAINTENANCE. If one came in, and there was weed on the ladder, what would that say about us? ...You may have a point. I'll allow 'hopeful'. In pencil.
-? Why do you? > +25 > Because my mother did. In thirty years, she never missed one morning. I asked her why once. She said, 'You don't lay a table after they've arrived.'
+? Why do you? > +25 > Because my mother did, and in thirty years she never missed one morning. I asked her why, once, when there were no ships. She said, 'You don't lay a table after they've arrived.'
 == The Shelf That Wasn't Straight :: Ottilie keeps finding faults with the shelves that Bram is building.
-- There's a problem with the shelving. It's a sixteenth of an inch out. On the left. I've had to ask him to come back.
+- There's a problem with the shelving. It's a sixteenth of an inch out on the left, so I've had to ask him to come back.
 * You look at the shelves. They seem to be perfectly straight.
 ? They look straight to me. > +30 +bram:10 > ...Do they? You're not looking hard enough. There. By the... it's possible that it was the light. He's already coming, in any case. It'd be rude to cancel. I've got the good cups out.
 ? You enjoy his visits. > +35 +bram:15 > I enjoy good workmanship. He has a way of running his thumb down a joint. As if he were asking it a question. ...I'll thank you not to write that down.
 == Good Cups :: Ottilie has never been any good at telling people things.
-- He knows. Bram. He asked me to supper. Or rather, he asked me if I wanted more shelves, and I had to explain to him what he meant.
-- I'm fifty-four. I've run this harbour through six gales and a customs inspection. I had to go and hold on to the crane.
-? What are you worried about? > +35 +bram:15 > He had a wife. She was a wonder. Everybody says so. I'm a woman with a tide table. I don't sing, and I don't make fiddles. I've got one joke.
+- Bram knows about the shelves. And he asked me to supper. Or rather, he asked me if I wanted more shelves, and I had to explain to him what he meant.
+- I'm fifty-four, and I've run this harbour through six gales and a customs inspection. But when he asked me, I had to go and hold on to the crane.
+? What are you worried about? > +35 +bram:15 > He had a wife, and everybody says that she was a wonder. I'm a woman with a tide table. I don't sing, and I don't make fiddles, and I've only got one joke.
 ? He asked YOU. > +35 +bram:15 > ...He did. That's a matter of record. He had his good shirt on. It was buttoned wrong. I noticed that, and I didn't correct it. I thought that it was the nicest thing I'd ever seen.
 == My Mother's Hand :: Ottilie wants to know why her mother stopped writing.
-- You read things. Come and look at this. It's the old log. Here. The night that the light went out.
+- You're good at reading things, so come and look at this. It's the old harbour log. Here, this is the night that the light went out.
 * 'Eighteen vessels out. Fifteen in.' And then, for eleven pages, in smaller and smaller writing: 'No sails.'
 - She didn't get up from this desk for a month. She told me that it was just a headache. I was twenty-four. I brought her toast, and I believed her.
 ? She was waiting for the other three. > +40 > ...Yes. She was, wasn't she? I'd always read it as a report. It's not a report. It's somebody standing at a window. I've read this page a thousand times, and I never once heard it.
@@ -100,28 +100,28 @@ y2+b: Nettie wept on a captain. I've entered it as 'light rain'.
 ? That's beautiful, Ottilie. > +40 +maren:10 +cass:10 > It's bookkeeping. You can't leave a column open. ...Maren came in, and she read it. And Cass did. He put his hand flat on the page. He said, 'Tidy.' I had to go and count the hooks.
 ? She'd be proud of you. > +40 +maren:10 +cass:10 > She'd say that the ink was too thick. And then she'd stand there, and she'd not say anything for a while. That was how you could tell.
 == Low Water :: Ottilie and Jory had an argument.
-- Jory and I have had words. He's had another offer. A deep-water ship. Every port on the chart. I said that he wasn't ready. I said it in front of the crew.
+- Jory and I have had words. He's been offered a deep-water ship, with every port on the chart, and I said that he wasn't ready. I said it in front of the crew.
 - He's never raised his voice to me before. He said, 'You don't want me to be ready.' And he dropped the bucket. He didn't even drop it by accident.
 ? Is he right? > +40 +jory:20 > Three ships didn't come back. I've got that boy's height marked on the door frame, every birthday since he was six. Yes. He's right. I don't want him to be ready. I'd like it noted that I know that that's wrong.
-? Tell him that you're afraid. > +40 +jory:25 > He thinks that I'm not afraid of anything. I worked hard at that. He was six, and his mother had died, and his father was up the coast. Somebody had to be the wall. ...I suppose a wall can say something. Once.
+? Tell him that you're afraid. > +40 +jory:25 > He thinks that I'm not afraid of anything. I worked hard at that. When he was six, his mother had died, and his father was up the coast, so somebody had to be the wall. ...I suppose a wall can say something. Once.
 == Fit for Sea :: Ottilie gave Jory her blessing.
-- I tested him. Every knot. Every light. Every flag. It took eleven hours. He got one wrong. He knew that he'd got it wrong, and he told me before I could say it.
-- So I stamped his book. 'Fit for sea.' I've got a stamp for it. I pressed so hard that it went through to the next page.
-? What did he say? > +45 +jory:20 > He didn't. He picked me up. Off the GROUND. In my own harbour. Three captains saw it. I'm going to have to be unpleasant to them for a month.
+- I tested him on every knot, and every light, and every flag. It took eleven hours, and he only got one wrong. And he told me that it was wrong before I could say so.
+- So I stamped his book: 'Fit for sea.' I pressed so hard on the stamp that it went through to the next page.
+? What did he say? > +45 +jory:20 > He didn't say anything. He picked me up, off the GROUND, in my own harbour. And three captains saw it, so I'm going to have to be unpleasant to them for a month.
 ? That can't have been easy. > +45 +jory:15 > A ship isn't built to stay in the harbour. I've told people that. I've got it on a mug. I'd never noticed before that it's a dreadful thing to say to a harbour.
 == The Song at the Desk :: Ottilie found out that her mother used to sing. :: 6
-- They said that she sang. At this desk. My mother. I never heard it. She must've stopped, the night that it all stopped.
+- They told me that my mother used to sing at this desk. I never heard it. She must've stopped, the night that everything stopped.
 - An old man off the packet taught me the tune. He sang it through, right there, by the bait. I wrote it down. It's got four flats. I had to look up what they were.
 ? Sing it for me. > +50 > * She checks that the door is shut. She stands to attention. She has a low, plain, true voice, and she sings it from start to finish without moving her hands. // - There. That's been logged.
 ? Did you tell Bram? > +50 +bram:15 > I sang it to him. He was fixing the hinge. He didn't turn round. He just went on working. But he worked in TIME with it. All the way through, very quietly, with the hammer.
 == Relief :: Ottilie's mother always said that somebody should share the watch.
-- I had a fever. Four days. I've not had a day off sick since I was nineteen. I lay there, and I listened for the harbour to fall into the sea.
-- And I came down on the fifth day. It was all done. The ropes, the log, the berths. Swept. All eleven. I thought, 'Well. They don't need me.'
-? Who did it? > +50 +jory:10 +nettie:10 +cass:10 > That's what the log said. I read it. 'Berths 1 to 3, Cass. Berth 4, the farm. 5 to 7, Nettie, under protest.' A whole page of names. I'd thought that I was the only one who knew how to do it. They'd been WATCHING me. All of those years.
-? They need you. They also love you. > +50 +bram:10 > I found that out. In the margin. In Nettie's writing. 'Get well soon, you old bollard.' I've had it framed. It's number one. I've moved all of the other numbers along.
+- I've had a fever for four days. I'd not had a day off sick since I was nineteen. So I lay there, and I listened for the harbour to fall into the sea.
+- And when I came down on the fifth day, it was all done. The ropes, the log, the berths, all eleven of them swept. And I thought, 'Well. They don't need me, then.'
+? Who did it? > +50 +jory:10 +nettie:10 +cass:10 > I read it in the log. 'Berths 1 to 3, Cass. Berth 4, the farm. 5 to 7, Nettie, under protest.' There was a whole page of names. I'd thought that I was the only one who knew how to do it. But they'd been WATCHING me, all of those years.
+? They need you. They also love you. > +50 +bram:10 > So I found out. Nettie had written it in the margin. 'Get well soon, you old bollard.' I've had that page framed, and it's number one on the wall. I've moved all of the other numbers along.
 == Berth Number Four :: Ten years on, Ottilie shows you what's in your berth.
 - Come with me. No questions. It's a harbour matter.
 * In berth number four, there's a boat. It's small and sturdy, with a green stripe. Every knot on it is perfect.
-- Maren built the hull. Bram did the oars. Bettany did the net. There's a gold thread in it. Cass caulked it. Jory painted it, so mind your sleeves. I did the paperwork.
+- Maren built the hull, Bram did the oars, and Bettany did the net, so there's a gold thread in it. Cass caulked it. Jory painted it, so mind your sleeves. And I did the paperwork.
 ? It's for me? > +50 > You've had the berth for ten years. It was getting embarrassing. ...'You've no boat. That isn't the point.' That's what I said to you, once. Do you remember? I'd like to amend the record. You've got a boat. That still isn't the point.
 ? What's her name? > +50 > It's on the stern. Go and look. I chose it. [love]'Regular Traffic.' I laughed for a quarter of an hour. That's my second joke. I'd like you to know that I timed it.

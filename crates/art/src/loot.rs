@@ -496,6 +496,108 @@ pub fn charm(id: &str) -> Option<Img> {
             im.set(6, 9, rgb(0xf09048));
             im.rect(7, 12, 3, 1, rgb(0xf09048))
         }
+        "work_gloves" => {
+            let (c, d) = (ramp(0xb08050), ramp(0x8c5c38));
+            im.blob(&[(7.0, 5.0), (13.0, 3.0), (14.0, 9.0), (11.0, 13.0), (7.0, 11.0)], d[2]);
+            im.blob(&[(2.0, 4.0), (9.0, 3.0), (10.0, 10.0), (3.0, 11.0)], c[2]);
+            for x in [3, 5, 7] {
+                im.rect(x, 1, 2, 4, c[3]);
+                im.set(x, 1, c[4])
+            }
+            im.rect(9, 6, 3, 2, c[2]);
+            im.rect(3, 11, 7, 3, rgb(0xe0c8a0));
+            im.rect(3, 13, 7, 1, rgb(0xb09870))
+        }
+        "walking_boots" => {
+            let c = ramp(0x7c5438);
+            for (x, k) in [(6, 1usize), (1, 2)] {
+                im.rect(x + 1, 2, 5, 9, c[k]);
+                im.rect(x + 1, 9, 8, 4, c[k]);
+                im.rect(x + 1, 13, 8, 2, rgb(0x3c2c24));
+                im.rect(x + 1, 2, 5, 2, rgb(0xd8b888));
+                im.rect(x + 2, 4, 1, 5, c[k + 1]);
+                for y in [5, 7, 9] {
+                    im.set(x + 5, y, rgb(0xe8d0a0))
+                }
+            }
+        }
+        "gather_basket" => {
+            let c = ramp(0xb88c50);
+            for i in 0..=20 {
+                let a = i as f32 / 20.0 * std::f32::consts::PI;
+                im.set((8.0 - a.cos() * 5.5) as i32, (8.0 - a.sin() * 6.5) as i32, c[1])
+            }
+            im.poly(&[(1.0, 8.0), (15.0, 8.0), (13.0, 15.0), (3.0, 15.0)], c[2]);
+            for y in 9..15 {
+                for x in 2..14 {
+                    if im.on(x, y) && im.get(x, y) != 0 {
+                        im.set(x, y, c[if (x / 2 + y / 2) % 2 == 0 { 3 } else { 1 }])
+                    }
+                }
+            }
+            for (x, k) in [(4, 0xd84040), (7, 0x50609c), (10, 0xe8c040)] {
+                im.ball(x as f32 + 0.5, 7.0, 1.9, 1.7, k)
+            }
+        }
+        "cork_float" => {
+            im.line(8, 1, 8, 15, rgb(0x5c4030));
+            im.ell(8.0, 8.0, 3.6, 4.6, ramp(0xc89c68)[2]);
+            im.ell(7.0, 6.6, 1.8, 2.8, ramp(0xc89c68)[4]);
+            im.rect(5, 7, 7, 3, rgb(0xd04838));
+            im.rect(5, 7, 2, 3, rgb(0xf08070));
+            im.rect(7, 1, 3, 2, rgb(0xf0e8d8))
+        }
+        "silk_line" => {
+            let c = ramp(0x9c7448);
+            im.ell(8.0, 13.0, 6.0, 2.2, c[1]);
+            im.rect(4, 4, 9, 9, rgb(0xd0c8a4));
+            for y in 0..9 {
+                im.line(4, 4 + y, 12, 4 + (y + 1).min(8), rgb(if y % 2 == 0 { 0xece4c4 } else { 0xb4a880 }))
+            }
+            im.ell(8.0, 3.6, 6.0, 2.2, c[2]);
+            im.ell(8.0, 3.2, 5.0, 1.4, c[3]);
+            im.ell(8.0, 3.2, 1.6, 0.8, c[0]);
+            im.line(12, 9, 15, 14, rgb(0xece4c4))
+        }
+        "whetstone" => {
+            let c = ramp(0x8c949c);
+            im.poly(&[(1.0, 9.0), (10.0, 3.0), (15.0, 6.0), (6.0, 12.0)], c[3]);
+            im.poly(&[(1.0, 9.0), (6.0, 12.0), (6.0, 15.0), (1.0, 12.0)], c[2]);
+            im.poly(&[(6.0, 12.0), (15.0, 6.0), (15.0, 9.0), (6.0, 15.0)], c[1]);
+            im.line(4, 9, 11, 5, c[4]);
+            im.line(7, 9, 11, 7, rgb(0xa86848))
+        }
+        "iron_buckler" => {
+            let c = ramp(0x8c98a4);
+            im.ell(8.0, 8.0, 7.0, 7.0, c[1]);
+            im.ell(8.0, 8.0, 5.8, 5.8, ramp(0xa87848)[2]);
+            im.line(5, 3, 5, 13, ramp(0xa87848)[1]);
+            im.line(11, 3, 11, 13, ramp(0xa87848)[1]);
+            im.ball(8.0, 8.0, 2.8, 2.8, 0x9ca8b4);
+            for (x, y) in [(8, 1), (14, 8), (8, 14), (2, 8), (3, 4), (12, 4)] {
+                im.set(x, y, c[4])
+            }
+        }
+        "carbide_lamp" => {
+            let c = ramp(0xc08850);
+            im.ell(12.0, 6.0, 3.6, 3.6, rgb(0xffe8a0));
+            im.ell(10.0, 6.0, 3.4, 4.4, c[3]);
+            im.ell(10.6, 6.0, 2.0, 2.8, rgb(0xfff8e0));
+            im.rect(2, 7, 7, 8, c[2]);
+            im.rect(3, 7, 1, 7, c[4]);
+            im.rect(7, 7, 2, 8, c[1]);
+            im.rect(2, 10, 7, 1, c[0]);
+            im.rect(3, 4, 5, 3, c[3]);
+            im.line(3, 3, 5, 1, c[1])
+        }
+        "recipe_card" => {
+            im.poly(&[(2.0, 3.0), (12.0, 1.0), (14.0, 13.0), (4.0, 15.0)], rgb(0xf4e8c8));
+            im.line(4, 5, 11, 4, rgb(0xb05838));
+            for y in [7, 9, 11] {
+                im.line(5, y + 1, 11 - (y == 11) as i32 * 3, y, rgb(0xa89878))
+            }
+            im.line(12, 2, 14, 13, rgb(0xd0c09c))
+        }
         "keepers_lens" => {
             let g = ramp(0xd0a848);
             im.ell(8.0, 7.0, 6.0, 6.0, g[2]);

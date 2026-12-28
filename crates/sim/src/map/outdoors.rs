@@ -22,6 +22,7 @@ pub(super) fn farm() -> Map {
     m.building("farmhouse", 36, 14, 9, 5, 4, FarmHouse);
     m.prop("vesper_shrine", 23, 12, 3, 2, true);
     m.prop("shipbin", 46, 18, 2, 1, true);
+    m.prop("mailbox", 42, 21, 1, 1, true);
     m.prop("well", 32, 18, 2, 2, true);
     m.prop("flowerbed", 36, 19, 3, 1, false);
     m.prop("flowerbed", 42, 19, 3, 1, false);
@@ -34,6 +35,7 @@ pub(super) fn farm() -> Map {
     m.spot("shrine", 24, 15);
     m.spot("porch", 40, 20);
     m.spot("gate", 74, 27);
+    m.spot("mailbox", 43, 22);
     m.building_sites(crate::works::FARM.iter().filter(|s| s.map == Farm));
     for (k, x, y, w) in [
         ("woodpile", 46, 15, 2),
@@ -129,6 +131,7 @@ pub(super) fn town() -> Map {
         (65, 70, 74),
         (77, 70, 74),
         (98, 71, 74),
+        (85, 70, 74),
     ] {
         m.path(&[(x, y0), (x, y1)], 2, G::Cobble)
     }
@@ -159,6 +162,7 @@ pub(super) fn town() -> Map {
     m.building("carpenter", 12, 30, 9, 5, 4, Carpenter);
     m.building("ranch", 10, 50, 9, 5, 4, Ranch);
     m.building("bakery", 73, 26, 8, 4, 3, Bakery);
+    m.building("postoffice", 83, 66, 5, 4, 2, PostOffice);
     m.prop("bandstand", 51, 77, 5, 3, true);
     m.prop("lantern_tower", 104, 74, 5, 3, true);
     m.prop("fountain", 57, 49, 3, 2, true);
@@ -232,7 +236,7 @@ pub(super) fn town() -> Map {
         (92, 64),
         (54, 72),
         (70, 72),
-        (84, 72),
+        (87, 72),
         (92, 72),
         (100, 78),
         (112, 84),
@@ -477,7 +481,7 @@ pub(super) fn town() -> Map {
         ("bin", 73, 20, 1, 1, true),
         ("pump", 51, 29, 1, 1, true),
         ("bin", 60, 72, 1, 1, true),
-        ("postbox", 71, 72, 1, 1, true),
+        ("postbox", 83, 71, 1, 1, true),
         ("bin", 87, 63, 1, 1, true),
         ("bin", 45, 47, 1, 1, true),
         ("topiary", 64, 25, 1, 1, true),

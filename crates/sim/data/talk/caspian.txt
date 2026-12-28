@@ -21,10 +21,10 @@ b+noon: I'm never hungry before noon. After noon, I'm never anything else.
 c: I had a line about your eyes, but it scanned badly, and I was too busy looking at them.
 c: On the road, I used to describe places to no one. Now I walk about thinking, 'I must tell @.'
 c: You've heard all of my stories. And you're still here. So it can't have been the stories.
-c: Would you like to know my real name? | Tell me. > +10 > [love]It's Caspian. I've got nothing hidden there at all. I wanted to see if you'd ask kindly. You did. | Is it worse? > +10 > [happy]It's Caspian Eustace. If you ever sing that, I shall leave the county.
+c: Would you like to know my real name? | Tell me. > +10 > [love]You've found me out. I've got nothing hidden there at all. I only wanted to see if you'd ask kindly, and you did. | Is it worse? > +10 > [happy]It's Caspian Eustace. If you ever sing that, I shall leave the county.
 c: I used to pack every Sunday, just in case. I've not packed in months. The bag's got a mouse in it now.
 c: I'm quieter with you. Dot asked if I'd gone down with something. I said, 'Up, I think.'
-c: The trouble with happiness is that nothing rhymes with it. I've tried. 'Snappiness.' It's hopeless.
+c: The trouble with happiness is that nothing rhymes with it. The best I've managed is 'snappiness', and that's hopeless.
 c+eve: Walk with me to the bridge. I won't play a note. I only want to hear what you hear.
 spring+a: Everyone's in love. I'm in demand. I've sold the same serenade to three people.
 spring+b: I made a song for your turnips. It's got a very strong root note. I'm not sorry.
@@ -32,7 +32,7 @@ spring+c: I picked you a flower, and then I made up its life story, and now I ca
 summer+a: It's too hot for the cape. I'm wearing the cape. This is what's known as commitment.
 summer+b: Come down to the sand tonight. The waves keep better time than Jory does.
 summer+c: I slept under the stars. I could have slept in a bed. I thought that you might walk past.
-fall+a: A falling leaf! A minor chord! A small, tasteful sigh! This is my season.
+fall+a: A leaf falls, and I hear a minor chord and a small, tasteful sigh. This is my season.
 fall+b: The road calls, in fall. It used to shout. This year, it just sort of cleared its throat.
 fall+c: I looked at the road this morning, and it looked at me, and we agreed to see other people.
 winter+a: A bard in winter is a very decorative sort of draught excluder.
@@ -46,7 +46,7 @@ inn+c: I've played bigger rooms. I've never played one that I wanted to sit down
 party: [happy]Up! Up! On your feet! If I see a single toe that isn't tapping, I'll play the lament!
 party+c: [love]I wrote this one for you. I'm not going to say so. I'm going to look at the ceiling, and you're going to know.
 dark: I keep asking for the old lantern song, and they all remember the tune, and then their eyes slide off it like rain.
-lit: They sing it now! The lantern song! Hesper taught me the last verse. I've never had to work so hard to keep my voice level.
+lit: They sing it now, the lantern song! Hesper taught me the last verse, and I've never had to work so hard to keep my voice level.
 y2: Sailors know the filthiest songs in the world. I've made a hundred new friends, and I can't repeat a word of it.
 y3: You can't sing down a flood. I tried. But you can sing to forty people on an upstairs landing, until it's morning.
 y4: A road! And I, who've loved every road there is, stood up and argued against it. I was as surprised as you are.
@@ -69,10 +69,10 @@ c: I asked Alder what he'd do with a verse that won't come. He said, 'Nothing.' 
 c: I used to collect admirers. I've lost count of those. I've got a very short list of friends, and I know it by heart.
 c: Cass came up to me after a song, and he stood there. Then he said, 'Mm.' I've been reviewed in nine cities, and I've never been so flattered.
 spring+b: Percival's asked me to teach the children about rhyme. We've lost the word 'bucket'. I can't say any more than that.
-summer+b: Toby sent me out a bun on a string. From the window. I didn't have to stop playing. That man understands the arts.
+summer+b: Toby lowered me a bun on a string from the window, so that I didn't have to stop playing. That man understands the arts.
 fall+b: I write to my sister on the first of the month. I used to say, 'You won't know this place.' She knows all of you now. She asks after the goat.
 winter+b: Hesper falls asleep in the sad ones, and she wakes up for the applause. She's the ideal audience.
-y5+b: Mina's fixed the bandstand roof. It took her two days. I've been singing about that roof for years. I ought to have sent an invoice.
+y5+b: Mina's had the bandstand roof fixed, and it only took two days. I'd been singing about that roof for years. I ought to have just sent an invoice.
 y9+b: Pim's going off with my second lute. I told him it was my second-best. It wasn't.
 == The Verse That Won't Come :: Caspian has a song about Wickmere that he can't finish.
 - I'll confess something. I have a song about this village. It's got a first verse, a second verse, and a hole.
@@ -84,18 +84,18 @@ y9+b: Pim's going off with my second lute. I told him it was my second-best. It 
 - I asked Dot for my bill. The true one. I had a fine speech ready, and I had half the money.
 - She said, 'What bill, love?' Two years, @! She's been writing it off under 'Entertainment'!
 ? Pay her back in kind. > +30 +dot:20 > [happy]I've been up since dawn, scrubbing pots. I have never been so bad at anything. She says it's better than the lute.
-? She likes having you here. > +30 > ...People don't, as a rule. Not for two years. They like the first week. I'm marvellous for a week.
+? She likes having you here. > +30 > ...People don't like it, as a rule. Not after two years. They like the first week. I'm marvellous for a week.
 == The Packed Bag :: It is time for Caspian to leave, and he hasn't.
-- [sad]You've caught me. Yes, that's my bag. The coach goes at ten. I always leave before they get tired of me.
+- [sad]You've caught me. Yes, that's my bag, and I'm on the ten o'clock coach. I always leave before people get tired of me.
 - It's a rule. You go while they're still clapping. Then you never have to hear it stop.
-? Stay and hear it stop. > +35 !caspian_stay > And then what? ...And then it's just quiet, and I'm still here? What an appalling idea. Take hold of that bag. Before I change my mind.
-? Will you write to us? > +30 > I'd mean to. I always mean to. There's a sister of mine who could tell you all about it. ...Oh, blast. I've missed the coach.
-? I'm not clapping. I'm just here. > +40 !caspian_stay > [surprised]No. You're not, are you? You never have been. You just turn up. I don't have a rule for that.
+? Stay and hear it stop. > +35 !caspian_stay > And then what? ...You mean that it goes quiet, and I'm still here? What an appalling idea. Take hold of that bag, before I change my mind.
+? Will you write to us? > +30 > I'd mean to write. I always mean to. There's a sister of mine who could tell you all about that. ...Oh, blast. While we've been talking, I've missed the coach.
+? I'm not clapping. I'm just here. > +40 !caspian_stay > [surprised]No. You're not tired of me, are you? You never have been. You just keep turning up, and I haven't got a rule for that.
 == The Third Verse :: Caspian finished his song by taking something out of it.
 - [happy]It's done! The song! And do you know what was wrong with it? It was the end! It hasn't got one!
 {caspian_stay}- It just goes round. You sing the third verse, and it walks you back to the first. Like a person who takes hold of your bag and carries it back upstairs.
 - I'd been trying to write a goodbye. And it wasn't one. I've only ever known how to write goodbyes.
-? Sing it for everyone. > +35 > I did. On Friday. And they didn't clap. They just joined in. I've never been so happy to be ignored.
+? Sing it for everyone. > +35 > I did sing it, on Friday. And nobody clapped, because they'd all joined in. I've never been so happy to be ignored.
 ? What do you call it? > +35 > 'One Night in Wickmere.' It's my best joke. It'll take them years to notice.
 == His Sister's Visit :: Caspian's sister came to stay, and she told the true stories.
 - My sister came! She's been here for four days! She's told EVERYONE about the goat!
@@ -110,10 +110,10 @@ y9+b: Pim's going off with my second lute. I told him it was my second-best. It 
 == The Impostor :: Another bard is touring the coast under Caspian's name.
 - There's a man in Saltreach calling himself Caspian Rook! He's got my cape! He's doing my BARON!
 - And the worst of it, dear friend, is that they say he's good.
-? Challenge him! > +40 > I went. I heard him. He's nineteen, and he's terrified, and he does the baron better than me. I gave him the cape. It leaks. He'll learn.
-? Maybe he needs it more. > +40 > You know, I was nineteen. I was cold, and I borrowed a name, too. I've sent him my second-best songs. I'm not a saint. I kept the best ones.
+? Challenge him! > +40 > I went to hear him. He's nineteen, and he's terrified, and he does the baron better than me. So I gave him the cape. It leaks, but he'll learn.
+? Maybe he needs it more. > +40 > You know, I was nineteen once, and I was cold, and I borrowed a name, too. So I've sent him my second-best songs. I kept the best ones. I'm not a saint.
 == An Empty Stage :: Caspian gives his evening away to someone new.
-- I gave up a Friday. Me! I sat at a table! In a chair! With a drink! Facing the *wrong way*!
+- I gave up a whole Friday to somebody else. Me! I sat at a table, in a chair, with a drink, facing the *wrong way*!
 - There's a girl off the boats who plays the pipe. She shook so hard that the first song had an extra beat in it.
 ? How was it, sitting down? > +40 > I could see everybody's faces. I'd never once seen them from there. They look at the stage as if it's a fire. I'd had no idea.
 ? That was generous. > +40 > It was agony. I tapped my foot so hard, I've cracked a floorboard. ...I'm going to do it again next month.
@@ -121,9 +121,9 @@ y9+b: Pim's going off with my second lute. I told him it was my second-best. It 
 - They want to name the bandstand after me. After ME. I've spent my whole life trying to be adored, and now I'd like to hide in a barrel.
 - What if I'm awful tomorrow? They'd have to look at the sign!
 ? Then they'll love an awful bard. > +45 > You people are quite mad. ...You really would, wouldn't you? You'd just sit there and love me, off-key.
-? Ask for something else. > +45 > I did. I asked for a hook. By the inn door, next to the others. With no plaque. Just a hook, and my own wet cape on it.
+? Ask for something else. > +45 > I asked them for a hook, by the inn door, next to everybody else's. There's no plaque. It's just a hook, with my own wet cape on it.
 == One Night :: Ten years on, Caspian settles his bill.
 - I have a confession, and I have a purse. In that order.
-- Twelve years ago, I told Dot that I'd be staying for one night. Today I went down to the desk, and I paid for it. One night. In full.
+- Twelve years ago, I told Dot that I'd be staying for one night, and I never settled up. So today I went down to the desk and paid for it. One night, in full.
 ? What did she say? > +50 > 'Will you be wanting another, love?' And I said, 'Yes, please.' [love]And she wrote it down. So that's tomorrow arranged. That's how you do it. I had no idea it was so simple.
-? And the rest of the bill? > +50 > [happy]I asked her. She said the rest was never on the bill. I went out and I sat on the step, and I wrote nothing down. Not one word. I just had it.
+? And the rest of the bill? > +50 > [happy]I asked her for the rest, and she said that it was never on the bill. So I went out and I sat on the step, and I didn't write down one word of it. I just had it.

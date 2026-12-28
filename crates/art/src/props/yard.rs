@@ -16,6 +16,32 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             im.rect(15, 19, 5, 2, rgb(0xc85838));
             im.poly(&[(19.0, 17.0), (22.0, 20.0), (19.0, 23.0)], rgb(0xc85838))
         }
+        "mailbox" => {
+            // frame 1 has the flag up
+            im = Img::new(20, 32);
+            im.rect(8, 15, 4, 16, w[2]);
+            im.rect(8, 15, 1, 16, w[3]);
+            im.rect(11, 15, 1, 16, w[1]);
+            im.line(5, 20, 8, 17, w[1]);
+            let c = ramp(0x5c8478);
+            im.ell(9.0, 8.0, 7.0, 6.0, c[2]);
+            im.rect(2, 8, 15, 8, c[2]);
+            im.ell(8.0, 6.0, 5.4, 3.0, c[3]);
+            im.rect(4, 4, 7, 1, c[4]);
+            im.rect(2, 15, 15, 1, c[0]);
+            im.rect(14, 5, 3, 10, c[1]);
+            im.rect(4, 9, 8, 5, rgb(0xf0e4c8));
+            im.rect(5, 10, 6, 1, rgb(0x8a7a68));
+            im.rect(5, 12, 4, 1, rgb(0x8a7a68));
+            if frame == 1 {
+                im.rect(17, 1, 1, 9, rgb(0x7a3428));
+                im.rect(13, 1, 4, 4, rgb(0xd0483a));
+                im.rect(13, 1, 4, 1, rgb(0xf07c60))
+            } else {
+                im.rect(12, 9, 6, 1, rgb(0x7a3428));
+                im.rect(14, 9, 4, 3, rgb(0xb8402f))
+            }
+        }
         "well" => {
             im = Img::new(38, 50);
             for y in 0..15 {

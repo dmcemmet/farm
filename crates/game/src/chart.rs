@@ -36,6 +36,7 @@ pub fn place(kind: &str) -> Option<&'static str> {
         "gablehouse" => "Gable House, home of the Linds",
         "lamphouse" => "The Lamp House",
         "bakery" => "Fennick & Fell, bakers",
+        "postoffice" => "The post office",
         "bandstand" => "The bandstand",
         "fountain" => "The square",
         "ship" => "The 'Second Thoughts'",
@@ -576,6 +577,10 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
                 &[('#', INK), ('g', 0x6c9084), ('w', 0xe4dccc)],
             );
             im.blit(&t, cx - 5, base - 9)
+        }
+        "postoffice" => {
+            house(im, 10, 5, 4, 0x64746c, 0xc88468, false);
+            mark(im, &["wwwww", "wrwrw", "wwrww"], &[('w', 0xf8f0dc), ('r', 0x9c4434)], 9)
         }
         "lamphouse" => house(im, 12, 5, 4, 0x5a8078, 0xd8ccb8, false),
         "fountain" => {

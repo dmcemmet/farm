@@ -167,7 +167,7 @@ impl World {
             if matches!(self.obj(m, tx, ty), Some(Obj::Deco(i)) if i.key().ends_with("_path")) {
                 sp *= 1.15
             }
-            sp *= 1.0 + self.p.buff("speed") as f32 * 0.12;
+            sp *= 1.0 + self.p.buff("speed") as f32 * 0.12 + if self.charm("walking_boots") { 0.08 } else { 0.0 };
             if self.p.stamina <= 0.0 {
                 sp *= 0.6
             }

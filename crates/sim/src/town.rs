@@ -307,11 +307,22 @@ impl World {
             }
             _ => {}
         }
+        v.extend(self.cards(shop));
         v
     }
     pub fn buy(&mut self, s: &Stack, price: i64, n: u32) -> bool {
         let cost = price * n as i64;
         let st = Stack { n, ..s.clone() };
+        if let (Some(dish), "recipe_card") = (s.of, s.id.key()) {
+            if self.known.contains(dish.key()) || self.p.gold < price {
+                self.sfx("deny");
+                return false;
+            }
+            self.p.gold -= price;
+            self.learn(dish);
+            self.count("bought", 1);
+            return true;
+        }
         if self.p.gold < cost {
             self.toast("You can't afford that.");
             self.sfx("deny");
@@ -442,7 +453,7 @@ impl World {
         match r.unlock {
             Unlock::Start => true,
             Unlock::Skill(s, l) => self.p.level(s) >= l,
-            Unlock::Heart(n, h) => self.npcs[n].hearts() >= h,
+            Unlock::Heart(..) | Unlock::Card(..) => self.known.contains(r.out.key()),
             Unlock::Rank(k) => self.rank() >= k,
         }
     }
@@ -450,6 +461,8 @@ impl World {
         match r.unlock {
             Unlock::Start => String::new(),
             Unlock::Skill(s, l) => format!("{} level {}", SKILLS[s], l),
+            Unlock::Heart(n, h) if self.npcs[n].hearts() >= h => format!("a word with {}", DATA.npcs[n].first),
+            Unlock::Card(ref s, _) => format!("a recipe card from {}", shop_name(s)),
             Unlock::Heart(n, h) => format!("{} hearts with {}", h, DATA.npcs[n].first),
             Unlock::Rank(k) => format!("Town Rank {k}"),
         }
@@ -772,6 +785,20 @@ impl World {
     }
     pub fn near_market(&self) -> bool {
         self.p.map == MapId::Town && self.weekday() == 5
+    }
+}
+
+/// What's painted over the door.
+pub fn shop_name(id: &str) -> &'static str {
+    match id {
+        "store" => "Mina's General Store",
+        "inn" => "The Inn",
+        "clinic" => "Clinic",
+        "smith" => "Emeric's Smithy",
+        "ranch" => "Hollis's Ranch",
+        "tearoom" => "The Dog-Eared Page",
+        "harbour" => "Crane's Chandlery",
+        _ => "Zephyrine's Cart",
     }
 }
 

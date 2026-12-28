@@ -177,7 +177,8 @@ impl World {
         let def = self.p.buff("defence")
             + self.p.level(S_COMBAT) as i32 / 2
             + if self.p.perk("ironhide") { 4 } else { 0 }
-            + if self.charm("limpet_ring") { 3 } else { 0 };
+            + if self.charm("limpet_ring") { 3 } else { 0 }
+            + if self.charm("iron_buckler") { 4 } else { 0 };
         let d = (d - def).max(1);
         self.p.health -= d as f32;
         self.p.hurt = 0.9;

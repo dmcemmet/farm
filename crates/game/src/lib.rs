@@ -703,7 +703,11 @@ impl Game {
         c.use_held = inp.is(Act::Use) || self.held_use;
         if inp.hit(Act::Spell) && !self.w.p.spells.is_empty() {
             if inp.is(Act::Walk) {
-                self.spell = (self.spell + 1) % self.w.p.spells.len()
+                self.spell = (self.spell + 1) % self.w.p.spells.len();
+                // the stick was held down for this, not to change pace
+                if inp.device.pad() {
+                    self.walk_toggle ^= true
+                }
             } else {
                 c.spell = Some(self.spell.min(self.w.p.spells.len() - 1))
             }

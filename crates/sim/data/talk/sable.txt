@@ -18,7 +18,7 @@ b: I'm told I am 'a lot'. I've always suspected that the others are simply not e
 c: I made two cups of tea this morning without thinking. Then I was cross. Then I drank both.
 c: I had a clever remark prepared. Then you walked in, and it went out of the window like a bat.
 c: You are the only person I know who makes silence feel like a conversation.
-c: May I be sincere for a moment? It won't happen often. | Please. > +10 > [love]I came here to be alone. It was going very well. I'm so glad that you spoiled it. | Should I be worried? > +10 > [happy]Only slightly. I like you enormously. There. I've gone quite pale, and I started pale.
+c: May I be sincere for a moment? It won't happen often. | Please. > +10 > [love]I came here to be alone. It was going very well. I'm so glad that you spoiled it. | Should I be worried? > +10 > [happy]Only slightly. The truth is that I like you enormously. ...There. Now I've gone quite pale, and I started pale.
 c: I pressed the first flower you gave me. It's in the star atlas, at the page with the gap.
 c: If I'm sharp with you, it's because I'm frightened. If I'm sharp with anybody else, they've usually earned it.
 c+eve: Stay until the third star. After that I shall pretend that I want you to go.
@@ -28,7 +28,7 @@ spring+b: I've planted moonflowers by the step. For no one in particular. You ta
 spring+c: I took my hat off in the sun this morning. Tell no one. It was lovely.
 summer+a: Too much daylight. I don't trust a season with nothing to hide.
 summer+b: The nights are so short that I've got to look at the stars rather quickly.
-summer+c: Lie down here. Look up. That one's yours. I filed the paperwork myself.
+summer+c: Lie down here, and look up. You see the faint one, next to the bright one? It's yours. I filed the paperwork myself.
 fall+a: The mist's back. I've missed it. We have the same taste in clothes.
 fall+b: I'm drying herbs from every beam. If you're tall, I do apologise.
 fall+c: I left a flower for someone on Hollow Night. I used to leave it for no one. This year I thought of names.
@@ -42,8 +42,8 @@ party: So much hopping. Is anybody hurt?
 party+c: [love]One dance. If the hat falls off, we'll never speak of it again.
 dark: There's a hole in the sky over Lantern Head. Every star near it leans in, as if it's listening.
 lit: The gap has closed. There's a star over the headland now. I'm not crying. It's extremely dusty up there.
-y2: There's a second pair of footprints on the path to my telescope. Visitors! I left out a biscuit. I despair of myself.
-y3: The flood took half my jars. Do you know who came with soup and a mop? Doctor Frost. I was speechless. I've since recovered.
+y2: There's a second pair of footprints on the path to my telescope. I'm having visitors! So I left out a biscuit for them. I despair of myself.
+y3: The flood took half my jars. And do you know who came round with soup and a mop? Doctor Frost! I was speechless. I've since recovered.
 y4: If they put a road past my door, people will drop in. DROP IN, @. Without a letter!
 y5: I was asked to stand for mayor. I laughed for so long that they withdrew the question.
 y6: One of the returned families had a bottle with my grandmother's label. I'd no idea she ever came here. I'd no idea about anything, it seems.
@@ -55,8 +55,8 @@ a: Don't touch that jar. Or that one. In fact, do put your hands in your pockets
 a: Someone has told you that I'm frightening. Good. I pay them.
 a: I'd offer you a seat, but the seat has seedlings.
 a+rain: Do come in. You're dripping on the wormwood, and it's proud.
-b: I've been told to say 'good morning'. I'm trialling it. Good morning. No. Awful.
-b: Your aura's a mess, by the way. That's a joke. I can't see auras. Nobody can. They're guessing.
+b: I've been told that I ought to say 'good morning' to people, so I'm trialling it. Good morning. ...No. Awful.
+b: Your aura's a mess, by the way. ...That's a joke. I can't see auras, and neither can anybody who tells you that they can. They're guessing.
 b: What do you see when you look up? | Possibilities. > +8 > How hopeful of you. I'd find it irritating in anyone else. | Weather. > +8 > [happy]Practical to the bone. I'll make you a chart with only clouds on it.
 b: I grew a very ugly root today. I've grown attached to it. We understand each other.
 b: The owl in the birches is a gossip. I know everything about everyone. Your fence is crooked, by the way.
@@ -76,8 +76,8 @@ c: Bettany called me 'love'. In the street. I was halfway home before I noticed 
 winter+b: I walked down to the Rudds' with a jar for the boy's chest. I was simply passing. It was snowing, and it was a mile and a half. One passes things.
 y6+b: Hesper and I take tea on Tuesdays. She calls me 'that clever girl'. I'm quite old enough to be somebody's clever aunt. I've not corrected her.
 == The Letters :: Sable is keeping a pile of unopened letters from the Observatory.
-- You've seen the letters. On the shelf, behind the newts. Don't pretend. You've a very readable face.
-- They're from the Observatory. I was something there once. I told them a star was missing. They told me that I was mistaken.
+- You've seen the letters on my shelf, behind the newts. Don't pretend that you haven't. You've a very readable face.
+- They're from the Observatory. I was something there once, until I told them that a star was missing. They told me that I was mistaken.
 ? Were you? > +25 > No. That's the difficulty. It'd be so much easier to go back if I had been wrong.
 ? Why don't you open them? > +30 > Because while they're shut, they might be an apology. Do you see? It's a very comfortable sort of cowardice.
 - You may put the kettle on. I'm not upset. It's this newt. It has a sad expression.
@@ -89,15 +89,15 @@ y6+b: Hesper and I take tea on Tuesdays. She calls me 'that clever girl'. I'm qu
 ? She's the doctor, Sable. > +10 +linnea:20 > ...Hm. A brave thing to say to a woman with this many jars. I shall consider it.
 == Opened :: Sable opened the letters. They weren't what she expected.
 - I opened them. All nineteen. I'd put it off for four years, and then I did it standing up, in my nightgown, with a toast fork.
-- The first eleven are awful. The next seven are from my old teacher. He believed me. He's been asking me to write back. All this time.
+- The first eleven letters are awful. But the next seven are from my old teacher, and he believed me. All this time, he's been asking me to write back.
 ? Write to him tonight. > +30 > I've begun. It says 'Dear Professor' and then there's a blot. It's an honest blot.
 ? How do you feel? > +35 > [sad]Loved, and very stupid. It's a horrid combination. Would you stay while I'm both?
 {sable_peace}- Linnea has offered to post it for me. We've discovered that we both hate the same marmalade. It's a beginning.
 == The Paper :: Sable's paper on the missing star was printed.
-- [happy]It's in print. 'On an Absence Over Wickmere.' My name. Spelled correctly! I checked it eleven times.
+- [happy]My paper's in print. 'On an Absence Over Wickmere.' It has my name on it, and it's spelled correctly! I checked it eleven times.
 - They've asked me to come back. There's a room, a salary, and a telescope the size of your barn.
 ? Will you go? > +30 > I looked at it for a whole evening. Then I noticed I'd been wondering who would feed the cat that isn't mine.
-? They don't deserve you. > +35 > No. But it's delicious that they know it now. I've written back. I said no. I used a very good pen.
+? They don't deserve you. > +35 > No, I'm not going back. But it's delicious that they want me now. So I've written to say no, and I used a very good pen.
 - I came here to prove something was missing. I didn't expect to stop missing it.
 == The Hat :: Sable tells you where the hat came from.
 - You've never once asked about the hat. Everybody asks. I've been waiting for years, and I find I can't bear it any longer.
@@ -105,12 +105,12 @@ y6+b: Hesper and I take tea on Tuesdays. She calls me 'that clever girl'. I'm qu
 ? Are you scared now? > +35 > Now? No. It's odd. I put it on this morning purely because it's a good hat.
 ? It suits you. > +35 > [love]She'd have liked you. She'd have said something dreadful first, and then she'd have fed you.
 == An Apprentice, Regrettably :: Linnea and Sable are teaching the village first aid together.
-- Linnea has had an idea. A joint class. Her bandages, my herbs. I said I'd sooner eat the hat.
-- Nineteen people came. NINETEEN. One of them asked a good question. I felt something in my chest. I believe it was joy. Ghastly.
+- Linnea wants us to teach a joint class, with her bandages and my herbs. I told her that I'd sooner eat the hat. ...It's on Thursday.
+- Nineteen people came to the class. NINETEEN! And one of them asked a good question. I felt something in my chest, and I believe it was joy. Ghastly.
 ? You're a good teacher. > +35 +linnea:20 > I'm frightening, and I'm accurate. It turns out that's most of teaching.
-? What was the question? > +30 > 'How do you know when to stop worrying?' I said I'd let them know. Linnea laughed. She's got quite a nice laugh. Don't repeat that.
+? What was the question? > +30 > 'How do you know when to stop worrying?' I said that I'd let them know when I found out, and Linnea laughed. She's got quite a nice laugh. Don't repeat that.
 == The Professor :: Sable's old teacher came to visit.
-- He's coming. The Professor. On Thursday. He's eighty-one. I've cleaned the house twice, and I've insulted it once.
+- The Professor's coming on Thursday. He's eighty-one, and he's coming all this way to see my house. I've cleaned it twice, and I've insulted it once.
 - What if he looks at all this and sees a waste? A clever girl, in a bog, with newts.
 ? He'll see you happy. > +40 > * On Friday you find them both asleep in the garden, in their chairs, with their faces turned to the sky. // - He said, 'So this is where you found it.' He didn't mean the star.
 ? Show him the telescope first. > +35 > I did. He wept. Then he told me the lens was dirty. He hasn't changed a bit. I'm so very happy.
@@ -118,14 +118,14 @@ y6+b: Hesper and I take tea on Tuesdays. She calls me 'that clever girl'. I'm qu
 - I couldn't sleep. I went up to look at the sky, and for the first time it only seemed large.
 - One gets so used to being clever. It's no help at all at four in the morning.
 ? You could have woken me. > +40 > I got as far as your gate. I stood there like a fence post. Then I saw your chimney, and I went home and slept.
-? What did help? > +35 > The baker's window. It was lit. Someone was already up and making bread. I hate bread. I've never been so glad to see it.
+? What did help? > +35 > It was the baker's window. Someone was already up and making bread, so there was a light on. I hate bread. But I've never been so glad to see it.
 == The Comet Fund :: Sable is planning for a comet she may not live to see.
 - My comet returns in fifty-two years. I've done the sum, and I will be extremely old, or extremely dead.
 - So I've started a fund. For whoever's here. They're to have a party, a good telescope, and no speeches.
 ? I'll write it on the calendar. > +40 > [happy]It's a very long calendar. Put it down for a Tuesday. I do hope that it's a Tuesday.
 ? They'll know your name. > +40 > They will know the comet's name. I should tell you, I suppose. It's named after your farm.
 == Fixed Points :: Ten years on, Sable has redrawn her star chart.
-- I've redrawn my chart. I found an error. Everything on it was measured from the Observatory. As if that were the middle of anything.
+- I've had to redraw my star chart, because I found an error. Everything on it was measured from the Observatory, as if that were the middle of anything.
 * She unrolls it. At the very centre is a small ink drawing of a farm, a lantern and an inn.
 ? It's beautiful. > +50 > It's accurate. One should measure from where one is standing. I took my time to notice where that was.
 ? You've put us in the sky. > +50 > [love]No, my dear. I've put the sky around you. It seemed the correct way round.

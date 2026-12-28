@@ -117,3 +117,34 @@ raspberry_fool: Krem malinowy | Śmietana i maliny, wymieszane dwa razy i ani ra
 roast_roots: Pieczone korzenie | Lepkie na brzegach, słodkie w środku.
 broccoli_bake: Zapiekanka z brokułów | Jedyna postać, w jakiej Pim zjadł je do końca.
 winter_hash: Zimowa zasmażka | Wczorajsza kolacja, tylko lepsza.
+rosehip_syrup: Syrop z dzikiej róży | Łyżeczka i zima cofa się o krok.
+bilberry_jam: Konfitura z borówek | Barwi na niebiesko tosty, palce i jeden dobry obrus.
+crab_jelly: Galaretka z dzikich jabłek | Podnieś pod światło. Ten kolor!
+pickled_radish: Marynowane rzodkiewki | Odgryzają się, ale tylko trochę.
+medlar_cheese: Ser z nieszpułek | Sera w nim nie ma. Nikt nie wie, skąd nazwa.
+elder_cordial: Syrop z czarnego bzu | Ma dwieście lat i powstał dziś rano.
+sloe_cordial: Nalewka z tarniny | Ciemna, ostra i nigdzie się nie spieszy.
+dandelion_wine: Wino z mniszka | Cały trawnik w jednym kieliszku.
+pressed_apple: Tłoczony sok jabłkowy | Mętny, zimny i już go nie ma.
+grape_juice: Sok z lisich winogron | Lisy chętnie by trochę odzyskały.
+mulled_wine: Grzane wino | Pachnie powrotem do domu ze śniegu.
+spiced_cider: Korzenny cydr | Grzeje aż po uszy.
+berry_crumble: Kruszonka z żywopłotu | Co dał żywopłot, pod złotą skorupką.
+hazelnut_loaf: Chleb orzechowy | Najlepsza pomyłka Toby'ego.
+wild_tart: Tarta z poziomkami | Dzień zbierania, minuta jedzenia.
+cherry_compote: Kompot z dzikich czereśni | Zawiera dowody.
+fish_pie: Zapiekanka z rybą | Niespodzianka!
+candied_violets: Kandyzowane fiołki | Kwiaty dla niecierpliwych.
+hedgerow_salad: Sałatka z miedzy | Zebrana po drodze, zjedzona na stojąco.
+rowan_relish: Konfitura z jarzębiny | Chroni wędliny przed pechem.
+frost_sorbet: Sorbet z mroźnych jagód | Jedz powoli, bo czoło się dowie.
+lavender_shortbread: Kruche ciastka z lawendą | Z rozdziału dziewiątego.
+work_gloves: Rękawice robocze | Gdy masz je w torbie, narzędzia mniej męczą.
+walking_boots: Porządne buty | Gdy masz je w torbie, chodzisz trochę szybciej.
+gather_basket: Kosz zbieracza | Gdy masz go w torbie, czasem zbierasz po dwie sztuki.
+cork_float: Korkowy spławik | Gdy masz go w torbie, ryby podpływają z dalszych miejsc i szybciej.
+silk_line: Pleciona żyłka | Gdy masz ją w torbie, żyłka wytrzymuje dużo więcej.
+whetstone: Osełka | Gdy masz ją w torbie, każda broń bije mocniej.
+iron_buckler: Żelazny puklerz | Gdy masz go w torbie, ciosy bolą znacznie mniej.
+carbide_lamp: Karbidówka | Gdy masz ją w torbie, widzisz w kopalni dalej.
+recipe_card: Przepis | Przepisany starannie. Kupujesz raz, umiesz na zawsze.

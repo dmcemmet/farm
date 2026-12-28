@@ -74,6 +74,10 @@ pub(crate) fn body(b: &str) -> (i32, i32, i32, i32, i32) {
 }
 
 /// One character frame. `Dir::Left` is produced by mirroring `Dir::Right`.
+/// The row of a sprite the shoulders are on; the arms of `Pose::Reach` are measured from it.
+pub fn shoulder(l: &Look) -> i32 {
+    body(&l.build).0 + 12 + if l.build == "child" { 1 } else { 2 }
+}
 pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     if dir == Dir::Left {
         return sprite(l, Dir::Right, pose).flip();

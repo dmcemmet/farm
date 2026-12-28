@@ -1,18 +1,18 @@
-a: Your elbows have gone. Both of them. Come here. It'll only take a moment.
-a: That's a lovely green. It isn't dye, is it? It's grass. You've been kneeling.
+a: Your elbows have gone, both of them. Come here and let me see to it. It'll only take a moment.
+a: That's a lovely green on your knees. It isn't dye, though, is it? It's grass. You've been kneeling.
 a: I can't look at a person until I've looked at their seams.
-a: Would you hold out your arms? | Like this? > +5 > Perfect. You're a forty, with one long arm. Don't worry. Everybody's got one long arm. | What for? > +5 > For science, dear. And a cardigan. It's mostly the cardigan.
+a: Would you hold out your arms? | Like this? > +5 > Perfect. You're a forty, with one arm longer than the other. Don't worry about it. Everybody's got one long arm. | What for? > +5 > For science, dear. And a cardigan. It's mostly the cardigan.
 a: Hollis'll talk your ear off. Just nod, and keep backing towards the gate.
 a: The loom's up in the light, there. She's called Agnes. She doesn't like to be rushed.
 a: Wool's very forgiving. That's why I like it. You can always undo it.
-a+morn: Good morning! Mind the dye pots. The blue one doesn't come off. Ask Hollis to show you his foot.
-a+noon: I've stopped for a sandwich. My hands haven't. Look at them. They're knitting the crust.
+a+morn: Good morning! Do mind the dye pots, because the blue one doesn't come off. If you don't believe me, ask Hollis to show you his foot.
+a+noon: I've stopped for a sandwich, but my hands haven't. Look at them, they're knitting the crust.
 a+eve: I do my thinking in the evenings, and my undoing in the mornings.
 a+rain: It's a good day for indoors. I've put a lamp by the loom, and a cat on the finished pile. I didn't put the cat there.
 b: I put a pocket on the inside of your coat. It's a secret one. I don't know what your secret is. I thought that you might want somewhere to keep it.
 b: There's always one thread that wants to go its own way. I don't cut it. I make it part of the pattern.
 b: I dyed a whole fleece yesterday, and it came out the colour of a sigh. I'm not sure who I'd sell that to.
-b: Do you mend things, or do you throw them away? | I mend them. > +8 > Then we'll get on. I always think that a darn's the proudest part of a sock. It says, 'Somebody thought I was worth it.' | I throw them away. > +8 > [surprised]Oh! Well. Bring them here first. Just bring them here. I'll not say a word. I'll only look at you.
+b: Do you mend things, or do you throw them away? | I mend them. > +8 > Then we'll get on. I always think that a darn's the proudest part of a sock. It says, 'Somebody thought I was worth it.' | I throw them away. > +8 > [surprised]Oh! Well. Just bring them here to me first. I'll not say a word about them. I'll only look at you.
 b: People say that I never sit still. I sit still all day. It's just that bits of me are moving.
 b: Hollis has worn the same jumper since the day that I met him. I've replaced it four times. He's never noticed.
 b: Caspian's cape is held up by a hat pin and a prayer. I lie awake over it.
@@ -29,7 +29,7 @@ c: I always leave one small mistake in, on purpose. My mother did. It's so that 
 c+eve: Stay and wind for me. I'll tell you all the gossip. It goes better with something in your hands.
 spring+a: Shearing week. If you see something pink and cross, that's a sheep. Be kind. She feels silly.
 spring+b: I wash the curtains, in spring. All of them. Even in the rooms that we don't use.
-spring+c: I've got a yellow! From gorse! I have been trying to get that yellow for nine years! Look at it! It's like somebody laughing!
+spring+c: I've got a yellow, and I got it from gorse! I've been trying to make that yellow for nine years! Look at it! It's like somebody laughing!
 summer+a: Nobody wants wool in summer. I knit anyway. Winter always comes, and they always look surprised.
 summer+b: I do my dyeing in the yard, with my skirts tied up. I've got one green leg. I'm quite pleased with it.
 summer+c: I made you a sun hat. It's got a lining, with little turnips on it. Nobody'll see them. But you'll know.
@@ -48,8 +48,8 @@ inn+c: Isn't it nice, when you can't tell whose elbow's whose?
 party: Spin me again! I want to see what the skirt does! I cut it on the bias!
 party+c: I've loved that man since he stood on my foot at one of these. He's doing it now. He's doing it to Greta.
 dark: In the old patterns, there's a gold thread that goes right round the edge. Nobody could tell me what it stood for. 'It's just the border,' they said.
-lit: It's THAT. It's that gold. I ran out with my shoes in my hand, and I held up my drawer full of nearly. And I matched it.
-y2: Sailcloth! They want sailcloth! I've never made anything so big. I had to open the barn doors. A ship is going to go across the SEA in it.
+lit: It's THAT gold! It's the one that I could never get right! I ran out with my shoes in my hand, and I held up my drawer full of nearly. And I matched it.
+y2: They've ordered sailcloth from me! I've never made anything so big, and I had to open the barn doors to fit it in. Just think, a ship is going to go across the SEA in it.
 y3: Every blanket that I've ever made came out, in that flood. I'd see one go by, and there'd be a child in it.
 y4: Do you know what grows on that orchard bank? Madder. It's the only red I've got. They'd put gravel on my only red.
 y5: Mina asked me for something 'mayoral'. I made her a shawl. I put a ledger pattern in it. She worked out the repeat before I'd finished pinning.
@@ -57,15 +57,15 @@ y6: One of the families who came back had a blanket. It was so worn that you cou
 y7: You can't dye without water. So it's all been cream, and brown, and grey. It's rather beautiful. It's like the whole village is being quiet together.
 y8: I made Hesper's birthday shawl. It's got ninety rows. She counted them. She told me that there were ninety-one. There were. I'd wanted her to have a spare.
 y9: They're all growing up at once. I've got no hems left to let down.
-y10: I've finished the big one. The one with everybody in it. It's hanging in the inn. I found you in it, today. I found you eleven times.
+y10: I've finished the big tapestry, the one with everybody in it, and it's hanging in the inn. I went to look for you in it today, and I found you eleven times.
 b: I had a good cry this morning, and then I dyed something. I got a lovely clear blue. I don't think that it was a coincidence.
-c: Your buttons don't match. I did that. That one's off my mother's coat. You'll never lose it.
+c: Your buttons don't match, and that's my doing. The odd one's off my mother's coat. She never lost it, so you won't either.
 a: Don't throw away that bit of string. That's a perfectly good bit of string.
 b: I asked Ottilie what colour the sea was. She said, 'Deep.' I've been trying to dye 'deep' for a month.
 c: When you go home, just turn round at the gate and wave. I like to see you do it. It ties the day off.
 a: If you've got a loose thread, don't pull it. Just come and find me. That goes for all sorts of things.
 b: I measured Emeric for a shirt. He held his breath for the whole of it. I thought that he'd burst.
-b: Bettany comes on a Wednesday. We don't half laugh. She did her impression of Ottilie finding a comma. I had to put the shuttle down.
+b: Bettany comes on a Wednesday, and we don't half laugh. This week she did Ottilie finding a comma in the wrong place, and I had to put the shuttle down.
 b: Sable asked me for black. Just black. I gave her eleven of them. She sat with them on her lap, and she stroked each one. She said, 'Finally.'
 b: Emeric's burned through another apron. I've started weaving a bit of his name into every one. He thinks it's just the pattern.
 b: Oswin and I had a long chat about yellow. He knows it from the inside.
@@ -73,28 +73,28 @@ b: Poppy wanted to know if I could tell who'd made a scarf from the stitches. I 
 b: Caspian's cape is a disaster, but the lining! He's sewn a scrap of cloth in it from every town he's ever been to. I found one of mine. He went ever so pink.
 a: That's one of Hesper's, that scarf. You can tell. It's got a sleeve in it.
 a: If you see a sheep in a cardigan, that's Gladys. She felt the cold.
-c: Linnea sat down on that stool, and she shut her eyes, and she put both her hands in the wool. For ten minutes. I didn't say a word. I moved the lamp.
-c: Greta gave me her Tom's old waistcoat. To mend. There was nothing the matter with it. I think that she just wanted somebody else to have held it.
+c: Linnea sat down on that stool, and shut her eyes, and put both her hands in the wool. She stayed like that for ten minutes. I didn't say a word. I only moved the lamp, so that it wasn't in her face.
+c: Greta gave me her Tom's old waistcoat to mend, and there was nothing the matter with it. I think that she just wanted somebody else to have held it.
 c: Bram brought me one of Ilse's dresses. He said, 'Can it be something?' I made a cushion for Rowan's chair, and I made a lining for his own hat. He's not told Rowan about the hat.
 fall+b: Rowan brings me bark. For dyeing. Then he stands there, until I tell him what colour it came out. He nods as if I'd told him how the tree was.
 winter+b: Jory can't keep a hat. So I've knitted him one with a string on it that goes right through his coat, and round his ankle. We'll see.
 y6+b: Tilly, that new girl who's always with Zephyrine, wants to buy my mistakes. She says people will pay more for them. The cheek! She's right!
 y2+b: Ottilie took one look at my first sail, and she said, 'That'll hold.' And then she turned it over, and she saw that I'd embroidered a very small duck.
 == Sleeves :: Edda made you a jumper and has a question about it.
-- It's done! It's got sleeves, as I promised. Put it on. Let me see. Turn round. ...Oh.
+- It's done, and it's got sleeves, as I promised! Put it on, and turn round, so that I can see the back. ...Oh.
 ? Is something wrong? > +30 > No. No, dear. It fits you. It's only that I made it without measuring. I just thought about you, and my hands did it. I haven't done that for a long time.
-? It's wonderful. > +30 > [happy]Is it itchy? Tell me the truth. It isn't? Lift your arms up! Now pretend that you're chasing a hen! PERFECT!
+? It's wonderful. > +30 > [happy]It isn't itchy, is it? Tell me the truth. Now lift your arms up, and pretend that you're chasing a hen! PERFECT!
 - I used to make very small ones, once. I'd just make them. And put them in a drawer. It's nice to do one with somebody in it.
 == The Drawer :: Edda shows you the clothes she made for a child who never came.
-- I'd like to show you a drawer. I don't show people. Hollis thinks that I don't know he knows.
+- I'd like to show you a drawer. I don't show it to people. Even Hollis thinks that I don't know he knows about it.
 * It is full of tiny jumpers. Yellow, mostly. Each one is folded in tissue paper.
 - [sad]I'm not unhappy. I want you to know that. It's just that I made them, and they were made with love. And I don't know where you put that, afterwards.
-? They won't go to waste. > +35 > Do you think so? ...The lambs, perhaps. There was a frost last night. I might just... yes. Hand me the little one with the ducks.
+? They won't go to waste. > +35 > Do you think so? ...I could do something for the lambs, perhaps. There was a frost last night, and they do shiver. Yes. Hand me the little one with the ducks.
 ? They're beautiful. > +35 > They are, aren't they? I'd never said it. I've been looking at them for so long like they were something that had gone wrong. But look at that collar. That's a very good collar.
 == In the Middle of the Night :: Edda wants to fill the yellow room.
 - I sat up in bed. I'd had a thought. It was so big that it woke me up.
 - I'd always thought of it as MY room, that was empty. And I thought, what about all of the children who haven't got one? It's the same hole. It's just the other side of it.
-? That's a wonderful thought. > +40 +hollis:20 > I've written to them. In Saltreach. I put in a swatch of the curtains. I don't know why. I wanted them to know that it was yellow.
+? That's a wonderful thought. > +40 +hollis:20 > I've written to them, in Saltreach, and I put in a swatch of the curtains from her room. I just wanted them to know that it's yellow.
 ? Are you ready? > +40 +hollis:15 > No! Not one bit! I've been getting ready for nineteen years, and I'm not ready at ALL! Isn't it marvellous?
 == Little Jumpers :: The summer children wore the clothes from the drawer.
 - They got off the coach in the thinnest little coats. In the SUMMER, and they were shivering. They were only nervous. And I went to the drawer.
@@ -102,32 +102,32 @@ y2+b: Ottilie took one look at my first sail, and she said, 'That'll hold.' And 
 ? You made them for these children. > +45 +hollis:15 > I did, didn't I? I just didn't have the address.
 ? How did it feel? > +45 +hollis:15 > You know when you've got a knot that you've been picking at for years? And then one day, it just falls open in your hand? And you look at it, and you can't even see where it was.
 == The Red-Haired Girl :: Edda finished mending the old tapestry.
-- I've finished it. The tapestry from the Quills' house. I've put her back. Thread by thread. It's taken me the best part of three years.
-{lantern_lit}- I asked her to come and look. Isolde. I was so nervous that I'd had to do my buttons up twice.
+- I've finished mending the tapestry from the Quills' house. I've put her back in it, thread by thread. It's taken me the best part of three years.
+{lantern_lit}- I asked Isolde to come and look at it. I was so nervous that I'd had to do my buttons up twice.
 - Whoever picked her out was careful. They'd never broken a single one of the other threads. I don't think that they wanted to do it.
-? It was done with sorrow, not hate. > +45 +barnaby:15 > Yes. You can feel it, from the back. You can always tell, from the back. ...I left one of his little holes in it. I thought that he should be in there, too.
+? It was done with sorrow, not hate. > +45 +barnaby:15 > Yes. You can feel where the mend is, from the back. ...I left one of his little burn holes in it, though. I thought that he should be in there, too.
 ? You gave her back. > +45 +isolde:15 > She was only ever missing from the front, dear. The shape of her was still there, in everybody round her. I just followed the shape.
 == Can I Just Come Back? :: Edda is waiting for the coach.
-- It's Tuesday. The coach gets in at four. I've been stood at this gate since breakfast. I know that it's silly.
-- She's really coming. Wynn. Not for the summer. I've made her a coat. It's got room in it. I've left so much room in the hems.
+- The coach gets in at four today, and I've been stood at this gate since breakfast. I know that it's silly.
+- It's because Wynn's really coming, and not just for the summer. I've made her a coat, but I don't know how big she is, so I've left ever so much room in the hems.
 ? I'll wait with you. > +45 +hollis:20 > * You wait. At four, there's dust on the road. The coach has hardly stopped before the door flies open. // - Oh. Oh, look at her. She's grown right out of her sleeves.
-? What will you say to her? > +45 +hollis:15 > I've practised. I had a whole speech. I think that I'm just going to say, 'Your elbows have gone.' She'll know what I mean.
+? What will you say to her? > +45 +hollis:15 > I'd practised a whole speech for it. But I think that I'm just going to say, 'Your elbows have gone.' She'll know what I mean.
 == The First Row :: Edda is teaching Wynn to weave.
 - She's on the loom. She's got a face like thunder. It's gone wrong four times. She wants to cut the whole lot off.
-? Did you let her? > +50 > I gave her the scissors. I said, 'You can. Nobody will mind.' And she held them for ever such a long time. And then she put them down, and she started picking it out. One thread at a time. I went into the pantry, and I did a little dance.
+? Did you let her? > +50 > I gave her the scissors, and I told her that nobody would mind. She held them for ever such a long time. And then she put them down, and she started picking it out, one thread at a time. So I went into the pantry, and I did a little dance.
 ? What's she making? > +50 > It's a blanket for the cow. It's going to be eleven feet long, and it's got a hole in the middle. That's a mistake. She says that it's for the tail.
 == What Agnes Knows :: The old loom broke, and Edda found something inside it.
-- Agnes broke. The big beam just went. I heard it from the yard. I sat on the floor, and I howled. She was my mother's. She was HER mother's.
-- Bram took her apart. And there were names on the inside. Cut into the beam, where you'd never see. All of the women who'd ever had her. Nine of them. My mother never told me.
-? Is your name there? > +50 +bram:10 > It is now. Bram lent me the chisel. And then I looked at Wynn. I didn't say anything. I just left the chisel on the stool. When I came back, there were eleven.
-? Can she be mended? > +50 +bram:15 > Of course she can. I've never met anything that couldn't. She's got a new beam. It's lighter than the rest. You can see just where it's been done. I wouldn't have it any other way.
+- My loom broke. Agnes. I heard the big beam go from out in the yard, and I sat down on the floor and howled. She was my mother's, you see, and HER mother's before that.
+- When Bram took her apart, there were names on the inside, cut into the beam, where you'd never see. They're the women who'd had her before me, all nine of them. My mother never told me.
+? Is your name there? > +50 +bram:10 > It is now, because Bram lent me the chisel. And then I looked at Wynn. I didn't say anything, I just left the chisel on the stool. When I came back, there were eleven names.
+? Can she be mended? > +50 +bram:15 > Of course she can, I've never met anything that couldn't be mended. She's got a new beam, and it's lighter than the rest, so you can see just where it's been done. I wouldn't have it any other way.
 == Letting Down the Hem :: Wynn wants to go to the city for a while.
-- She wants to go back to Saltreach. Only for the winter. To help out at the home. With the little ones who don't talk.
+- Wynn wants to go back to Saltreach, but only for the winter. She'd like to help out at the home, with the little ones who don't talk.
 - I said, 'Of course you should.' And I went and I got her coat, and I let down the last of the hem. There's no more in it. I'd used it all up.
 ? She'll come back. > +50 +hollis:15 > I know. And if she didn't, that'd be all right, too. ...It wouldn't. But I'd let her. You don't weave a thing so that you can keep it on the loom.
 ? You did that. You made her brave. > +50 +hollis:15 > She came to us with nothing in her hands. And she's going back there with hers full. Oh, dear. Pass me something to cry on. No, not that. That's silk.
 == The Mistake :: Ten years on, Edda tells you where to find the mistake.
-- You've seen the big one, in the inn. With everybody in it. Did you find the mistake? I always leave one in.
+- You've seen the big tapestry, in the inn, with everybody in it. Did you ever find the mistake? I always leave one in.
 ? I couldn't find one. > +50 > It's right in the middle. There's a thread of brown that goes over when it should have gone under. It should have run off the edge, and it didn't. It turned round, and came back in, and it went through everybody. [love]I nearly picked it out. And then I saw it was you.
 ? Is it me? > +50 > [surprised]How did you KNOW? ...You weren't in the pattern, dear. I'd got it all planned out, ten years ago. It was a small, sad, tidy little piece. And then somebody new turned up at the farm. I've never been so glad to get a thing wrong.
 - Now turn round at the gate. And wave.

@@ -87,6 +87,20 @@ pub(super) fn wear(hd: &mut Img, l: &Look, dir: Dir, hx: i32, hy: i32) {
             hd.rect(hx - 6, hy + 3, 12, 1, r[1])
         }
     }
+    if has("hat_post") {
+        let r = ramp(0x3f5a6a);
+        hd.rect(hx - 6, hy - 4, 12, 1, r[3]);
+        hd.rect(hx - 7, hy - 3, 14, 3, r[2]);
+        hd.rect(hx + 4, hy - 3, 3, 3, r[1]);
+        hd.rect(hx - 7, hy, 14, 2, rgb(0x9a4034));
+        hd.rect(hx + 4, hy, 3, 2, rgb(0x7a3028));
+        if !back {
+            let o = if side { 3 } else { 0 };
+            hd.rect(hx - 6 + o, hy + 2, 12, 1, rgb(0x2a2c30));
+            hd.rect(hx - 5 + o, hy + 3, 10, 1, rgb(0x43464c));
+            hd.rect(hx - 1 + o, hy - 2, 2, 3, rgb(0xf0bc40))
+        }
+    }
     if has("hat_captain") {
         let r = ramp(0xf4f2ee);
         hd.rect(hx - 7, hy - 5, 14, 1, r[3]);

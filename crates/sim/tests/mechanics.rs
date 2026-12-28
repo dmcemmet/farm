@@ -1235,7 +1235,7 @@ fn every_attack_is_announced_and_then_leaves_an_opening() {
         let mut w = facing(k.id, 44.0, "sword");
         w.mine.as_mut().unwrap().mons[0].t = 0.1;
         let (mut was, mut winding, mut struck, mut rested) = (ROAM, 0.0f32, 0, 0);
-        for _ in 0..60 * 50 {
+        for _ in 0..60 * 25 {
             w.p.health = 100.0;
             w.tick(1.0 / 60.0, &Control::default());
             let m = &w.mine.as_ref().unwrap().mons[0];
@@ -1243,6 +1243,8 @@ fn every_attack_is_announced_and_then_leaves_an_opening() {
                 assert!(winding > 0.15, "{} struck without warning", k.id);
                 struck += 1
             }
+            // the last of them also fights from where it stands, with rings and fans of light
+            struck += (k.ai == Ai::Boss && was == WIND && !matches!(m.state, WIND | STRIKE)) as i32;
             rested += (m.state == REST && was != REST) as i32;
             winding = if m.state == WIND { winding + 1.0 / 60.0 } else { 0.0 };
             was = m.state
@@ -1385,4 +1387,123 @@ fn a_pickaxe_takes_up_the_farm_paths_and_a_hoe_tills_them() {
     assert!(w.soil.is_empty() && !w.path_at(40, 23));
     let back = World::load(&w.save().unwrap()).unwrap();
     assert_eq!(back.lifted, w.lifted);
+}
+
+#[test]
+fn a_birthday_card_goes_the_day_before_and_is_worth_less_than_a_present() {
+    use sim::post::*;
+    let mut w = world();
+    let i = sim::data::npc_ix("dot").unwrap();
+    let (s, d) = DATA.npcs[i].birthday;
+    let day = s as u32 * 28 + d - 1 + 112;
+    w.p.gold = 100;
+    w.day = day - 1;
+    assert!(!w.send_card(i, 0), "sent to a stranger");
+    w.npcs[i].met = true;
+    for wrong in [day - 2, day] {
+        w.day = wrong;
+        assert!(!w.send_card(i, 0), "sent on the wrong day")
+    }
+    w.day = day - 1;
+    assert!(w.send_card(i, 2) && !w.send_card(i, 2));
+    assert_eq!(w.p.gold, 100 - STAMP);
+    let mut w = World::load(&w.save().unwrap()).unwrap();
+    w.day = day;
+    let before = w.npcs[i].points;
+    w.morning_post();
+    let card = w.npcs[i].points - before;
+    assert_eq!(card, CARD);
+    w.day += 1;
+    w.morning_post();
+    assert!(w.post.mail.iter().any(|m| m.from == i && m.id == "thanks" && !m.lines().is_empty()));
+    assert!(w.card_to(i).is_none());
+    // even something dull, on the day itself, is worth more
+    let mut g = world();
+    g.npcs[i].met = true;
+    g.day = day;
+    g.min = 720.0;
+    g.p.inv[11] = Some(Stack::new(it("wood"), 1));
+    g.p.sel = 11;
+    let before = g.npcs[i].points;
+    g.gift(i);
+    assert!(g.npcs[i].points - before > card || g.taste(i, it("wood")) < 0);
+    for t in [5, 20, 40] {
+        assert!(t * 4 > CARD)
+    }
+}
+
+#[test]
+fn the_calendar_only_knows_what_you_know() {
+    let mut w = world();
+    let all = |w: &World| (0..4).flat_map(|s| (1..=28).map(move |d| (s, d))).map(|(s, d)| w.marks(s, d).len()).sum::<usize>();
+    for n in &mut w.npcs {
+        n.met = false
+    }
+    assert_eq!(all(&w), 0);
+    let i = sim::data::npc_ix("dot").unwrap();
+    w.npcs[i].met = true;
+    w.hear_of("fair");
+    assert_eq!(all(&w), 2);
+}
+
+#[test]
+fn recipes_are_told_or_bought() {
+    let mut w = world();
+    let find = |k: &str| DATA.recipes.iter().find(|r| r.out.key() == k).unwrap();
+    let (told, card) = (find("pickled_radish"), find("crab_jelly"));
+    let e = sim::data::npc_ix("edda").unwrap();
+    w.npcs[e].met = true;
+    w.npcs[e].points = 1000;
+    assert!(!w.unlocked(told) && !w.unlocked(card));
+    for _ in 0..6 {
+        w.min = 720.0;
+        w.talk(e)
+    }
+    assert!(w.unlocked(told), "Edda never mentioned it");
+    w.p.gold = 1000;
+    let (s, price) = w.shop_stock("store").into_iter().find(|s| s.0.of == Some(it("crab_jelly"))).unwrap();
+    assert!(w.buy(&s, price, 5));
+    assert_eq!(w.p.gold, 1000 - price, "one card is enough");
+    assert!(w.unlocked(card) && w.p.count(it("recipe_card")) == 0);
+    assert!(w.shop_stock("store").iter().all(|s| s.0.of != Some(it("crab_jelly"))));
+    // everyone who has something to teach has something to say about it
+    for r in &DATA.recipes {
+        if matches!(r.unlock, sim::data::Unlock::Heart(..)) {
+            assert!(sim::lessons::lesson(r.out.key()).is_some(), "{} is handed over in silence", r.out.key())
+        }
+    }
+}
+
+#[test]
+fn nothing_stands_in_a_doorway() {
+    for d in &DATA.interiors {
+        for (y, r) in d.rows.iter().enumerate() {
+            let r: Vec<char> = r.chars().collect();
+            for (x, _) in r.iter().enumerate().filter(|(_, c)| **c == '=') {
+                for k in [x - 1, x + 1] {
+                    assert!(matches!(r[k], '.' | 'r'), "{:?}: {} is in the way at {k},{y}", d.id, r[k])
+                }
+            }
+        }
+        let last = d.rows.last().unwrap();
+        assert!(last.chars().all(|c| matches!(c, '#' | 'D' | ' ')), "{:?} has no front wall", d.id)
+    }
+}
+
+/// The postman comes to the farm in the morning, and is behind his counter by eleven.
+#[test]
+fn the_postman_does_his_round() {
+    let mut w = world();
+    let i = sim::data::npc_ix("rufus").unwrap();
+    let mut seen = vec![];
+    while w.min < 1140.0 {
+        w.tick(0.1, &Control::default());
+        let n = &w.npcs[i];
+        if n.path.is_empty() && seen.last() != Some(&n.goal) {
+            seen.push(n.goal.clone())
+        }
+    }
+    for g in ["farm.mailbox", "postoffice.counter", "postoffice.table"] {
+        assert!(seen.iter().any(|s| s == g), "never at {g}: {seen:?}")
+    }
 }

@@ -1134,6 +1134,23 @@ fn flat(m: &Map, x: i32, y: i32) -> u32 {
         _ => plank(0xc08c58, 7),
     }
 }
+/// How far up the face of a wall this is, from the skirting board; -1 where there is no face, only the top.
+fn face(m: &Map, tx: i32, ty: i32, py: i32) -> i32 {
+    let solid = |a: i32, b: i32| matches!(m.at(a, b), G::Wall | G::Void);
+    let open = |a: i32, b: i32| m.inside(a, b) && !solid(a, b);
+    if open(tx, ty + 1) {
+        15 - py
+    } else if open(tx, ty + 2) && m.at(tx, ty + 1) == G::Wall && (ty <= 1 || solid(tx - 1, ty + 1) || solid(tx + 1, ty + 1)) {
+        31 - py
+    } else {
+        -1
+    }
+}
+/// Whether the top of a wall shows at this pixel of an indoor map, rather than its face or the room.
+pub fn wall_top(m: &Map, x: i32, y: i32) -> bool {
+    let (tx, ty) = (x.div_euclid(16), y.div_euclid(16));
+    m.at(tx, ty) == G::Wall && !(0..=28).contains(&face(m, tx, ty, y.rem_euclid(16)))
+}
 fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
     let solid = |a: i32, b: i32| matches!(m.at(a, b), G::Wall | G::Void);
     let cap = rgb(match m.style.as_str() {
@@ -1180,31 +1197,18 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
             };
         }
     }
-    let mut k = -1;
-    if open(tx, ty + 1) {
-        k = 15 - py
-    } else if ty > 1 && solid(tx, ty + 1) && open(tx, ty + 2) && (solid(tx - 1, ty + 1) || solid(tx + 1, ty + 1)) {
-        k = 31 - py
-    } else if ty == 0 && open(tx, ty + 2) || ty > 0 && open(tx, ty + 2) && m.at(tx, ty + 1) == G::Wall && ty <= 1 {
-        k = 31 - py
-    } else if ty == 0 && m.at(tx, 1) == G::Wall && (open(tx, 2)) {
-        k = 31 - py
-    }
-    if k < 0 || k > 28 {
-        let d = [(open(tx - 1, ty), px), (open(tx + 1, ty), 15 - px), (open(tx, ty - 1), py)]
-            .iter()
-            .filter(|q| q.0)
-            .map(|q| q.1)
-            .min()
-            .unwrap_or(9);
-        return if d == 0 {
-            tone(cap, -1.6)
-        } else if d < 3 {
-            tone(cap, 1.3)
-        } else if k > 28 {
-            tone(cap, if k == 29 { -1.0 } else { 1.0 })
-        } else {
-            cap
+    let k = face(m, tx, ty, py);
+    if !(0..=28).contains(&k) {
+        // seen from above, with one unbroken edge wherever the top of the wall stops
+        let near = (1..=3).find(|r| {
+            [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)]
+                .iter()
+                .any(|(a, b)| !wall_top(m, x + a * r, y + b * r))
+        });
+        return match near {
+            Some(1) => tone(cap, -1.6),
+            Some(_) => tone(cap, 1.3),
+            None => cap,
         };
     }
     // wallpaper above, wainscot below
@@ -1300,21 +1304,56 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
     }
 }
 
-/// Tileable 32x32 animated liquid. `f` in 0..8.
+/// Tileable 64x64 animated liquid. `f` in 0..8.
 pub fn liquid(kind: u8, f: u8) -> Img {
-    let mut im = Img::new(32, 32);
-    let t = f as f32 / 8.0 * TAU;
-    // 0 river/lake, 1 sea, 2 cave, 3 lava, 4 winter
-    let (a, b, c) = [
-        (0x4a9ad8u32, 0x62b0e4, 0xb8ecff),
-        (0x3488c8, 0x48a4d8, 0xb0f0f8),
-        (0x2e6480, 0x3a7890, 0x80d0d8),
-        (0xd84820, 0xf07828, 0xffe070),
-        (0x70a8d0, 0x88bcdc, 0xe0f8ff),
+    if kind == 3 {
+        return lava(f);
+    }
+    // 0 river/lake, 1 sea, 2 cave, 4 winter: the water, its darker patches, and the light on a wave
+    let (a, deep, c) = [
+        (0x4c93c4u32, 0x468bbc, 0x9cd0e4),
+        (0x3a82b4, 0x347aac, 0x8cc8dc),
+        (0x2e6076, 0x29586e, 0x6cacb4),
+        (0, 0, 0),
+        (0x74a4c0, 0x6c9cba, 0xc4e0ec),
     ][kind as usize];
+    let mut im = Img::new(64, 64);
+    let k = TAU / 64.0;
+    for y in 0..64 {
+        for x in 0..64 {
+            let (fx, fy) = (x as f32 * k, y as f32 * k);
+            let v = (fx + (fy * 2.0).sin() * 0.9).sin() + (fy * 2.0 + (fx + 1.0).sin() * 1.2).sin();
+            im.set(x, y, rgb(if v > 0.55 { deep } else { a }))
+        }
+    }
+    // a few small waves, well apart, each rising and sinking in its own time
+    let (lit, dark) = (mix(rgb(a), rgb(c), 0.62), tone(rgb(deep), -0.35));
+    for (i, (x, y, w)) in [(8, 6, 7), (39, 11, 9), (21, 20, 5), (54, 27, 7), (5, 34, 6), (32, 38, 8), (17, 49, 8), (49, 53, 6)]
+        .into_iter()
+        .enumerate()
+    {
+        let age = (f as i32 + i as i32 * 3) % 8;
+        let w = [2, w - 3, w - 1, w, w, w - 2, 2, 0][age as usize];
+        let x = x + age / 3;
+        for d in 0..w {
+            // the ends of a crest hang a little lower than its middle
+            let end = (d == 0 || d == w - 1) as i32;
+            let (px, py) = ((x - w / 2 + d) & 63, (y + end) & 63);
+            im.set(px, py, lit);
+            if end == 0 && w > 3 {
+                im.set(px, (py + 1) & 63, dark)
+            }
+        }
+    }
+    im
+}
+fn lava(f: u8) -> Img {
+    let mut im = Img::new(64, 64);
+    let t = f as f32 / 8.0 * TAU;
+    let (a, b, c) = (0xd84820u32, 0xf07828, 0xffe070);
     let k = TAU / 32.0;
-    for y in 0..32 {
-        for x in 0..32 {
+    for y in 0..64 {
+        for x in 0..64 {
             let (fx, fy) = (x as f32 * k, y as f32 * k);
             let v = (fx * 2.0 + (fy * 1.0 + t).sin() * 1.3).sin()
                 + (fy * 3.0 + (fx * 2.0 - t).sin() * 1.1).sin() * 0.9

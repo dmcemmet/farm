@@ -1,0 +1,71 @@
+# Post that comes to the farm. `[id] who | when | what's in it`, then `English = Polish`, one line to a paragraph.
+# when: day:n (the nth morning) / hearts:n / fest:id (the day before) / thanks (after a birthday card) / said (in person, on the birthday)
+[welcome] barnaby | day:2 | -
+This is your mailbox. I had it painted. Post comes in the morning, and the flag goes up when there is some. = To twoja skrzynka na listy. Kazałem ją pomalować. Poczta przychodzi rano, a gdy coś w niej jest, chorągiewka idzie w górę.
+The post office is on the south street, beside the smithy. Rufus Lark keeps it, when he isn't walking. If you know somebody with a birthday tomorrow, send them a card. = Poczta stoi przy południowej ulicy, obok kuźni. Prowadzi ją Rufus Lark, kiedy akurat nie chodzi. Jeśli ktoś znajomy ma jutro urodziny, wyślij mu kartkę.
+[hesper] hesper | hearts:3 | honey:1
+I found this at the back of the cupboard, behind a jar that I think is older than Barnaby. Honey never goes off. I can't say the same of the jar. = Znalazłam to w głębi szafki, za słoikiem chyba starszym od Barnaby'ego. Miód nigdy się nie psuje. O słoiku tego nie powiem.
+Come and see me when your hands are clean, or when they aren't. = Wpadnij, gdy będziesz mieć czyste ręce. Albo brudne.
+[toby] toby | hearts:3 | bread:2
+These are the ones that came out LEFT-HANDED. You'll see what I mean. They taste the same from either side. = To te, które wyszły LEWORĘCZNE. Zobaczysz, o co mi chodzi. Z obu stron smakują tak samo.
+[hollis] hollis | hearts:3 | milk:1
+Buttercup gave a bit extra this morning and looked out toward your place while she did it. I'm only the messenger. = Buttercup dała dziś rano trochę więcej mleka i patrzyła przy tym w stronę twojej farmy. Ja tylko przekazuję.
+[emeric] emeric | hearts:3 | copper_bar:2
+Spare. Don't fuss. = Zbędne. Bez ceregieli.
+[greta] greta | hearts:4 | geode:2
+Found these. They rattle. I like a thing that keeps its business to itself, but you go ahead. = Znalazłam. Grzechoczą. Lubię, kiedy coś trzyma swoje sprawy dla siebie, ale proszę bardzo, rozbijaj.
+[maren] maren | hearts:3 | bait:10
+Dug these this morning. The gulls watched me the whole time and learned nothing. = Wykopałam je dziś rano. Mewy gapiły się cały czas i niczego się nie nauczyły.
+[edda] edda | hearts:4 | cloth:1
+This is the end of a bolt. It was too good to be a duster and too short to be a shirt. You'll find what it's for. = To końcówka beli. Za dobra na ściereczkę, za krótka na koszulę. Sama ci powie, do czego jest.
+[oswin] oswin | hearts:4 | honey:2
+The west hive wanted you to have some. They didn't say so. It was, um, in the tone of the hum. = Zachodni ul chciał cię poczęstować. Nie powiedziały tego wprost. To było, hm, w tonie brzęczenia.
+[linnea] linnea | hearts:3 | berry_tea:1
+Drink this. Then sit down for a quarter of an hour. I'll know if you didn't. = Wypij to. Potem posiedź kwadrans. Będę wiedzieć, jeśli tego nie zrobisz.
+[juniper] juniper | hearts:4 | -
+I have catalogued my correspondence, and there's a drawer with nothing in it but your name. Do write something. Anything. A shopping list would do. It'd be the best thing in there. = Skatalogowałam swoją korespondencję i jest szuflada, w której leży tylko karteczka z twoim imieniem. Napisz coś. Cokolwiek. Może być lista zakupów. I tak będzie tam najlepsza.
+[nettie] nettie | hearts:4 | glass_float:1
+This washed up under me window. It's come further than most folk ever do. Hang it where it can see out. = Morze wyrzuciło to pod moje okno. Przypłynęło z dalej, niż większość ludzi kiedykolwiek dotrze. Powieś, żeby miało widok.
+[poppy] poppy | hearts:4 | -
+BURN THIS AFTER READING. Or keep it, it's quite good paper. I've been watching your scarecrow for a week, and it hasn't moved ONCE. It's either innocent or very, very patient. = SPAL PO PRZECZYTANIU. Albo zachowaj, to całkiem dobry papier. Od tygodnia obserwuję twojego stracha na wróble i nie poruszył się ANI RAZU. Albo jest niewinny, albo bardzo, bardzo cierpliwy.
+[sable] sable | hearts:5 | lavender:3
+Under the pillow, for sleep. If you dream of a door, don't open it. If you dream of a goose, that's just a goose. = Pod poduszkę, na sen. Jeśli przyśnią ci się drzwi, nie otwieraj. Jeśli przyśni ci się gęś, to po prostu gęś.
+[gus] gus | hearts:5 | chowder:1
+IT'S SOUP! IN THE POST! Finn carried it the WHOLE way and only spilled the part he drank! = ZUPA! POCZTĄ! Finn niósł ją CAŁĄ drogę i rozlał tylko tę część, którą wypił!
+[mina] mina | hearts:5 | sugar:2
+No charge. I've written 'no charge' in the ledger as well, and I had to look up how to spell it. = Gratis. W księdze też wpisałam „gratis”. Musiałam sprawdzić, jak to się pisze.
+[dot] dot | hearts:4 | apple_pie:1
+There was a slice too many, love, and then there was a whole pie too many. You know how it is. = Został o kawałek za dużo, kochanie, a potem o cały placek za dużo. Wiesz, jak to bywa.
+[rufus] rufus | hearts:4 | blackberry:5
+You had nothing today, and it didn't seem right to walk all that way with nothing. These were by the bridge. = Nic dziś dla ciebie nie było, a głupio tak iść taki kawał z niczym. Rosły przy moście.
+R. Lark, Post Office. (I've paid for the stamp.) = R. Lark, Poczta. (Znaczek opłaciłem.)
+[sprig] barnaby | fest:sprig | -
+Tomorrow is the Sprig Festival, in the village, from nine until three. There are nine straw dolls to find. I hid them myself, and I have already forgotten two. = Jutro Święto Pędów, w miasteczku, od dziewiątej do piętnastej. Trzeba znaleźć dziewięć słomianych lalek. Chowałem je osobiście i już zapomniałem, gdzie są dwie.
+[blossom] mina | fest:blossom | -
+The Blossom Dance is tomorrow, in the Whisperwood, from nine until three. Wear shoes that you can bear to have stepped on. = Jutro Taniec Kwiatów w Szeptoborze, od dziewiątej do piętnastej. Załóż buty, których nie będzie żal, gdy ktoś na nie nadepnie.
+[tideglow] gus | fest:tideglow | -
+TIDEGLOW FEAST! Tomorrow, on the beach, from nine! Bring something for the pot! Something GOOD! Last year somebody put in a shoe! = UCZTA BLASKU! Jutro, na plaży, od dziewiątej! Przynieś coś do garnka! Coś DOBREGO! W zeszłym roku ktoś wrzucił but!
+[lanterns] nettie | fest:lanterns | -
+We float the lamps tomorrow night, on the beach, from seven. Ye don't need to bring anythin'. Just whoever ye're thinkin' of. = Jutro wieczorem puszczamy lampy na wodę, na plaży, od dziewiętnastej. Nic nie trzeba brać. Tylko tego, o kim myślisz.
+[fair] barnaby | fest:fair | -
+The Harvest Fair is tomorrow, in the village, from nine until four. Bring your nine best things. I am judging, and I cannot be bribed with cheese. I mention it because people try. = Jutro Dożynki, w miasteczku, od dziewiątej do szesnastej. Przynieś dziewięć najlepszych rzeczy. Sędziuję ja i nie da się mnie przekupić serem. Wspominam, bo ludzie próbują.
+[hollow] sable | fest:hollow | -
+Hollow Night is tomorrow, in the village, from seven. Come after dark. Bring a flower if you've somebody to leave it for. Mind the maze. It minds you. = Jutro Głucha Noc, w miasteczku, od dziewiętnastej. Przyjdź po zmroku. Weź kwiat, jeśli masz go dla kogo zostawić. Uważaj na labirynt. On na ciebie uważa.
+[derby] maren | fest:derby | -
+Frostfin Derby tomorrow, on the ice in the Whisperwood, from nine. Bring a rod and two pairs of socks. I'm going to win. Come anyway. = Jutro Derby Mroźnej Płetwy, na lodzie w Szeptoborze, od dziewiątej. Weź wędkę i dwie pary skarpet. I tak wygram. Ale przyjdź.
+[starfeast] hesper | fest:starfeast | -
+It's the Starfeast tomorrow, dear, in the village, from nine until four. One table, and there's a chair at it for you. There always was, you know. = Jutro Gwiezdna Uczta, skarbie, w miasteczku, od dziewiątej do szesnastej. Jeden stół, a przy nim krzesło dla ciebie. Wiesz, ono zawsze tam było.
+[thanks] - | thanks | -
+Your card came. It's on the shelf, where I can see it from the chair. Thank you for remembering. = Twoja kartka dotarła. Stoi na półce, widać ją z fotela. Dziękuję za pamięć.
+[thanks] - | thanks | -
+I've read your card three times. It's a short card, but I did it properly. Thank you. = Twoją kartkę mam już przeczytaną trzy razy. Jest krótka, ale porządnie się do tego zabieram. Dziękuję.
+[thanks] - | thanks | -
+Somebody remembered, and it was you. Thank you for the card. It made the morning. = Ktoś pamiętał i to była twoja kartka. Dziękuję. Od razu lepszy poranek.
+[thanks] - | thanks | -
+Thank you for the card. It arrived slightly chewed. I've decided that makes it more personal. = Dziękuję za kartkę. Przyszła lekko nadgryziona. Uznajmy, że to taki osobisty akcent.
+[said] - | said | -
+[happy]Your card came this morning! I didn't think anybody had the date. = [happy]Dziś rano przyszła twoja kartka! Kto by pomyślał, że ktoś zna datę.
+[said] - | said | -
+[happy]There was a card in my post, with your name in it. Thank you. I've stood it by the window. = [happy]W mojej poczcie była kartka z twoim imieniem. Dziękuję. Stoi przy oknie.
+[said] - | said | -
+[happy]A card! A real one, with a stamp and everything. You are kind. = [happy]Kartka! Prawdziwa, ze znaczkiem i w ogóle. Bardzo to miłe.

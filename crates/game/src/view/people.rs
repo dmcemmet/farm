@@ -240,7 +240,7 @@ impl View {
         }
         if let Some((y, _)) = s.flood {
             self.stir = true;
-            let wf = (t * 5.0) as u32 % 8;
+            let wf = (t * 2.6) as u32 % 8;
             let m = w.map(w.p.map);
             for tx in (c.cx.div_euclid(16)).max(0)..=((c.cx + c.w) / 16).min(m.w - 1) {
                 let edge = y + (tx as f32 * 0.9).sin() * 5.0 + (tx as f32 * 0.37 + t * 0.9).sin() * 3.0;
@@ -250,8 +250,8 @@ impl View {
                 while yy < c.cy + c.h {
                     let h = 16 - yy.rem_euclid(16);
                     let part = Sp {
-                        x: sp.x + (tx % 2) as i16 * 16,
-                        y: sp.y + (yy.div_euclid(16) % 2) as i16 * 16 + yy.rem_euclid(16) as i16,
+                        x: sp.x + (tx % 4) as i16 * 16,
+                        y: sp.y + (yy.div_euclid(16) % 4) as i16 * 16 + yy.rem_euclid(16) as i16,
                         w: 16,
                         h: h as u16 as _,
                     };
@@ -507,12 +507,11 @@ impl View {
                 ActKind::Sleep => pose = Pose::Blink,
             }
         } else if let Some(fi) = &w.fishing {
-            pose = if fi.phase == Phase::Charge {
-                Pose::Swing(0)
-            } else if fi.phase == Phase::Caught {
+            pose = if fi.phase == Phase::Caught {
                 Pose::Hold
             } else {
-                Pose::Swing(2)
+                let (a, b, _) = super::angling::grip(p.dir, fi.phase);
+                Pose::Reach(false, a.0, a.1, b.0, b.1)
             };
             if let (Phase::Caught, Some(s)) = (&fi.phase, &fi.got) {
                 let sp = c.get("item", &[s.id.0 as u32], || art::items::icon(s.id));

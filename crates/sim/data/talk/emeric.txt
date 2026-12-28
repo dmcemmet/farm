@@ -7,8 +7,8 @@ a: The scar? A bucket. ...I tell people it was a bear.
 a: I'm not angry. It's just my face. It's from the squinting.
 a+morn: Fire's not up yet. Give it an hour. Same goes for me.
 a+eve: Iron's done for the day. So am I. Same colour, too.
-a+rain: Stay in out of the wet. You'll rust. That's a joke. People don't rust. Slowly, maybe.
-b: Made you a hook. For your lantern. It was just a bit of scrap. ...It was not scrap.
+a+rain: Stay in out of the wet, or you'll rust. ...That was a joke. People don't rust. Well, maybe slowly.
+b: I made you a hook, for your lantern. It was just a bit of scrap that I had. ...It was not scrap.
 b: Gran says I talk to you more than I talk to her. I said you interrupt less.
 b: Know what I like about you? You bring it back clean.
 b: If you could fix one thing in the world, what would it be? | Something big. > +8 > Hm. Start with the hinges. Most big things hang on small ones. | My roof. > +8 > [happy]Good. Honest. I'll bring a ladder.
@@ -16,64 +16,65 @@ b: Maren broke my best chisel. She cried more than I did. I made her a new one. 
 b: I don't sing. I hum when I'm filing. If you've heard it, you haven't.
 b: Rowan gave me an owl. It's on the shelf, over the anvil. It's seen some things.
 b: Horseshoes are the friendliest thing that I make. Nobody ever hurt anybody with one. Except Jory.
-b: Folk think smiths like fire. You don't like it. You respect it. It's like Gran.
-b+noon: Got two pies. Gran packs me two. She says that one's for 'company'. She never used to.
+b: Folk think that smiths like fire. You don't like it, you respect it. It's the same with Gran.
+b+noon: Gran always packs me two pies, now. She says that the other one's for 'company'. She never used to do that.
 c: I'd have finished an hour ago. I kept looking at the door.
 c: I'm no good with words. I made you a trowel. Read the trowel.
 c: You came in, and I hit my thumb. That's four times this week. I'm running out of thumbs.
-c: You want to know what I'm thinking? | Yes. > +10 > [love]That it's quieter when you're here. In my head. It's loud, normally. That's all. | You're thinking about iron. > +10 > [happy]...I was, a bit. And about you. About equal. That's a lot, for iron.
+c: You want to know what I'm thinking? | Yes. > +10 > [love]That it's quieter in my head when you're here. It's loud in there, normally. That's all. | You're thinking about iron. > +10 > [happy]...I was thinking about the iron, a bit. And about you, about the same amount. That's a lot, next to iron.
 c: Gran told me to 'get on with it'. I said, 'With what?' She threw a glove at me.
-c: You've got soot on your face. No, there. Hold still. ...I've made it worse. Sorry. It suits you.
+c: You've got soot on your face. No, there. Hold still, and I'll get it. ...I've made it worse. Sorry. It suits you, though.
 c: I'd walk down that mine with you. I'd complain the whole way. But I'd walk down it.
 c+eve: Sit by the forge. It stays warm till midnight. I do, too, if you're about.
-spring+a: Ploughs. Hoes. Hinges. Everyone's winter breaks at the same time.
-spring+b: There's a bird's nest in the chimney. So the small forge is off. I'm behind on orders. I don't care.
-spring+c: I walked up the ridge to see the flowers. On purpose. Don't tell anyone. You could come, next time.
+spring+a: It's all ploughs and hoes and hinges this month. Everyone finds out what the winter broke at the same time.
+spring+b: There's a bird's nest in the chimney, so I've let the small forge go out. It's put me behind on orders, but I don't care.
+spring+c: I walked up the ridge just to see the flowers. Don't tell anyone. ...You could come with me, next time.
 summer+a: Hot. ...That's it. That's all I've got.
 summer+b: I stick my head in the horse trough at noon. The horse has got used to it.
 summer+c: The springs are quiet at night, in summer. I go up. There's room.
-fall+a: Good air for working. Bring me anything dull. Not you. You're not dull.
+fall+a: It's good air for working, so bring me anything that's dull. That doesn't mean you. You're not dull.
 fall+b: I made the pumpkin knives. I think about that every Hollow Night. All those little faces.
 fall+c: I've made you a boot scraper, shaped like a cat. It's got a stupid expression. I got it from Pim.
 winter+a: You can stay by the fire. You don't have to buy anything. Nobody else does.
 winter+b: I shoe the horses for ice. I've made some for Barnaby, too. He won't wear them. He fell over on Tuesday.
-winter+c: You're cold. I'm warm. I'm not saying anything. I'm just listing the facts.
+winter+c: You're cold, and I'm warm. I'm not suggesting anything. I'm just listing the facts.
 sun: Forge is off on Sundays. I sit next to it anyway.
 sat: I sold a rose at the market. An iron one. I told her that it was a gate part.
 inn: I'm here for the pie.
-inn+b: You're in my seat. ...It's all right. I'll get another seat. Stay there.
-inn+c: I like this. You on that side. Gran arguing with someone. Nobody's asking me to talk.
+inn+b: You're in my seat. ...It's all right, don't get up. I'll find another one.
+inn+c: I like it like this, with you on that side, and Gran arguing with someone. And nobody's asking me to talk.
 party: One, two, three. One, two... don't talk to me, I'm counting.
-party+c: [love]I practised. With an anvil. You're a lot lighter. One, two, three.
+party+c: [love]I've been practising my dancing, with an anvil. You're a lot lighter. Ready? One, two, three.
 dark: There's a pattern on the wall, behind Gran's chair. It's for a cage. It's bigger than a man. She says it's 'just a shape'.
-lit: That's my rivet, up there. Third from the left. I can see it from the bed. It's holding.
-y2: Ship work. Chain. Miles of chain. My arms are as thick as my legs. I walk funny.
+lit: That's my rivet, up there on the lantern, the third from the left. I can see it from my bed. It's holding.
+y2: The ships all want chain, miles of it. My arms have got as thick as my legs, and now I walk funny.
 y3: I kept the forge lit, all through the flood. It was the only dry fire in town. There were thirty people in here. Nobody made a mess.
 y4: A road means iron comes in cheap. And means my nails go out. And means that the orchard goes. I hate it when it isn't simple.
-y5: I don't care who's mayor. Gran does. She's made a list. I'm on it. I said no. She underlined it.
+y5: I don't care who's mayor, but Gran does. She's made a list of who ought to stand, and I'm on it. I told her no. She underlined it.
 y6: A man brought in a hinge. He said that it was from his mum's old door. It was one of Grandad's. Forty years old. It didn't even squeak.
-y7: I've made pump handles. Nineteen. No charge. You can't charge for water.
+y7: I've made nineteen pump handles for this drought, and I'm not charging. You can't charge for water.
 y8: I made Hesper a chair for her ninetieth. It's got a rose on the back. I said it was a rose. I said it out loud.
 y9: Poppy asked me to make her a lock that no one can pick. Then she picked it. I'm making another. She's going to do all right.
-y10: Ten years. Your first hoe's still on that nail. I never melted it down. It's a terrible hoe.
-b: Ambrose comes in on Thursdays. He sits by the vice. Doesn't say much. He made a wheel the size of a lentil. I forgot to breathe.
-b: Barnaby's railings. Hesper wanted lions on them. I can't do lions. I did him some quite serious cats.
-b: Bettany's hooks. She checks them on her thumb. She said, 'That'll do, love.' I was pleased all day.
+y10: It's been ten years, and your first hoe's still hanging on that nail. It's a terrible hoe. I could never melt it down, though.
+b: Ambrose comes in on Thursdays and sits by the vice. He doesn't say much, but last week he made a wheel the size of a lentil. I forgot to breathe.
+b: I'm making Barnaby's railings. Hesper wanted lions on them, but I can't do lions, so I did some quite serious cats.
+b: Bettany checks my hooks on her thumb. This time she said, 'That'll do, love.' I was pleased all day.
 b: Pim wanted a sword. I gave him a rake. He's killed a lot of leaves.
 b: Sable had me make her a gate that 'looks as if it's thinking'. I put a kink in it. She stood there for an hour. She paid me double.
 b: Oswin came in for a hive tool. He told me all about bees. I didn't understand it. I just liked how happy he was.
 b: Dot's oven door. It's the hinge. I do it once a year. She pays me in pie, and she thinks that she's getting away with it.
 a: Gran's outside. She's telling the postman how to walk.
 a: That's a horseshoe. That's a horseshoe. That one's a mistake.
-c: Hollis hugged me. For a gate. I didn't know where to put my arms. I sort of held on to his hat.
+c: I made Hollis a gate, and he hugged me for it. I didn't know where to put my arms, so I sort of held on to his hat.
 c: Linnea put cream on my hands. She said that they're 'remarkable instruments'. Nobody's ever called me an instrument before.
 c: Caspian asked if he could write a song about the forge. I said no. He's written it. It's good. It's got the hammer in it.
 spring+b: Wren sold me a book about flowers. For the shapes. She put it in a plain bag. She winked at me.
-summer+b: Cass brought me an anchor. It was older than the pair of us. We looked at it for an hour. Best afternoon I've had in ages.
-fall+b: Juniper brings me old iron. She says, 'What was it?' I like that. I turn it over, and I think about whoever dropped it.
+summer+b: Cass brought me an anchor that was older than the pair of us. We just looked at it for an hour. It's the best afternoon that I've had in ages.
+fall+b: Juniper brings me old iron, and she asks me what it was. I like that. I turn it over, and I think about whoever dropped it.
 winter+b: Poppy sits in here when it's cold. She doesn't talk. She writes down how many times I sigh. It's eleven.
 y6+b: That girl with the new forge asked me how I get the edge. I showed her. Gran says I shouldn't give it away. She'd already shown her the anvil.
 y4+c: Ambrose left me his tools. In his way. He just moved the box a bit closer to my side of the bench, every week, until it was mine.
+b: Rufus tied his bag up with string for eight years. I couldn't watch it any more. It's only a buckle.
 == The Bottom Drawer :: Emeric makes delicate things in secret.
 - Don't open that. That's... you've opened it.
 * The drawer is full of iron flowers. They're as thin as paper. There's a bee on one of them.
@@ -84,12 +85,12 @@ y4+c: Ambrose left me his tools. In his way. He just moved the box a bit closer 
 == Gran Knows :: Greta found her grandson's flowers.
 - Gran found the drawer. She took everything out. She lined them all up on the anvil. She didn't speak for an hour.
 - Then she said, 'The stems are too thick.' And she went to bed.
-? She was helping. > +30 +greta:15 > I made one with a thin stem. I left it by her cup. It was gone in the morning. I haven't asked.
+? She was helping. > +30 +greta:15 > I made one with a thin stem, and I left it by her cup. It was gone in the morning. I haven't asked her about it.
 ? Are the stems too thick? > +30 > [happy]...Yeah. They were. She's right. She's always flaming right. They look much better now.
 == The Gate :: Emeric wants to make something for the memorial.
 - The memorial by the north road. It's got no gate. You just sort of walk into it by accident. That's not right.
-- I'd like to make one. A proper one. With everybody's flower on it. I'd have to ask people what flower.
-? Then ask them. > +35 !emeric_asked > I'd have to TALK to people. All of them. ...You could stand next to me. You could just stand there and look normal.
+- I'd like to make a gate. A proper one, with everybody's flower on it. But I'd have to go round and ask people what their flower is.
+? Then ask them. > +35 !emeric_asked > But I'd have to TALK to people, all of them. ...You could come with me. You could just stand next to me and look normal.
 ? I'll ask them for you. > +30 > That's kind. No. I think I've got to do it myself. If I can't ask about it, I shouldn't be making it.
 - Bram's first. I'm scared of Bram. He'll say Ilse's flower, and I'll have to stand there while he says it.
 == Everyone's Flower :: The gate is finished. It took Emeric all winter.
@@ -97,34 +98,34 @@ y4+c: Ambrose left me his tools. In his way. He just moved the box a bit closer 
 - It's done. Bram came to see it. He held the foxglove for a bit. He said, 'Good work, son.' He's never called me that.
 {emeric_asked}- You stood next to me for eleven of those. I'd not have got past the second.
 ? Who's the rose for? > +40 > I don't know. There was a space, so I filled it. It felt like there was somebody missing. I left it so that you could add a name.
-? You did this. > +40 > We did it. They told me the flowers. I only bent them. ...Yeah. All right. I did it. I'm allowed one.
+? You did this. > +40 > It was all of us. They told me the flowers, and I only bent them. ...Yeah. All right. It was me. I'm allowed one.
 == The Order :: A rich customer wants a hundred of Emeric's roses.
-- A lady in Saltreach wants a hundred roses. A hundred! For a staircase! She sent a drawing, and a lot of money.
-- They're all the same rose. A hundred times. I made six. By the sixth one it wasn't a rose any more. It was just Tuesday.
-? Turn it down. > +35 > I'll lose the money. ...I'd rather have the roses. Right. You write the letter. I'll put 'no' and 'thanks'.
+- There's a lady in Saltreach who wants a hundred iron roses for a staircase. A hundred! She sent a drawing, and a lot of money.
+- The trouble is that they're all the same rose, a hundred times. I made six, and by the sixth one it wasn't a rose any more. It was just Tuesday.
+? Turn it down. > +35 > I'll lose the money. ...But I'd rather have the roses. Right. You write the letter, and I'll put 'no' and 'thanks'.
 ? Make each one different. > +40 > [surprised]She'd never notice. ...I'D notice. A hundred different roses, on one staircase. That's good. That's really good. Give me that hammer.
 == Greta's Gloves :: Greta can no longer work, and Emeric doesn't know what to say.
 - Gran can't close her left hand any more. She was making a nail. Just one nail. It took her the entire morning.
-- I pretended that I hadn't seen. She knew that I had. I'm no good at this, @. What do you do with it?
+- I pretended that I hadn't seen her crying, but she knew that I had. I'm no good at this, @. What do you do with it?
 ? Ask her to teach you something. > +40 +greta:30 > I asked her about the old way of folding steel. She talked for three hours. I only moved my hands when she said. It was like she'd got hers back.
 ? Just say you saw. > +40 > I said, 'I saw.' She said, 'I know.' And then she put her bad hand on my arm, and we watched the fire for a while. That was all right. That was enough.
 == Bad Iron :: One of Emeric's hinges broke, and someone was nearly hurt.
-- [sad]A hinge went. On Hollis's barn. The door came down right next to him. It's my hinge. I MADE it.
-- I've taken down every hinge I did that year. I've checked forty. They're all good. It was just that one.
-? You checked them all? > +40 > Took me nine days. I've not slept much. Hollis says it's fine. He says it was 'just a door'. It wasn't.
+- [sad]A hinge went on Hollis's barn, and the door came down right next to him. It's my hinge. I MADE it.
+- I've taken down every hinge that I did that year, forty of them, and I've checked them all. They're all good. It was just that one.
+? You checked them all? > +40 > I've made him a new one. It took me nine days, and I've not slept much. Hollis says it's fine, it was 'just a door'. But it wasn't.
 ? One bad hinge in ten years. > +40 > That's what Gran said. She's got one, too. She's never told me. A cart axle, before I was born. She still knows the date. So that's two of us.
 == The Name on the Work :: Emeric started signing what he makes.
-- I've always left it blank. Under the handle. That's where you put your mark. I'd just leave it smooth.
+- There's a place under the handle where a smith puts his mark. I've always left mine blank. I'd just leave it smooth.
 - Gran asked me why. I said, 'If it breaks, they'll know it was me.' She said, 'And if it doesn't?'
 ? What's your mark? > +45 > * It's a very small bee. // - Don't laugh. ...All right. You can laugh a bit. I like it. It's on your watering can.
 ? You should be proud. > +45 > I'm getting there. It's slow. It's like tempering. If you rush it, you get a man who cracks.
 == The Exhibition :: Emeric's flowers went on show in the city.
-- They put my flowers in a room. In the city. With lights on them. People walked round very slowly, with their hands behind their backs.
-- There was a man there who cried. At the bee. I didn't know what to do. I gave him my pie.
-? How did it feel? > +45 > Loud. Good, but loud. I wanted to be back here. I wanted to tell you about it. So I'm telling you about it.
+- They put my flowers in a room in the city, with lights on them. And people walked round them very slowly, with their hands behind their backs.
+- There was a man there who looked at the bee, and he cried. I didn't know what to do, so I gave him my pie.
+? How did it feel? > +45 > It was loud. Good, but loud. I kept wanting to be back here, telling you about it. So I'm telling you about it.
 ? Did Greta go? > +45 +greta:20 > She wore a HAT. She told everyone that the stems were too thick. She stood next to my name for two hours, so that people had to walk round her.
 == The Terrible Hoe :: Ten years on, Emeric gives something back to you.
-- Sit down. I've got something of yours. Had it for ten years.
+- Sit down. I've got something of yours, and I've had it for ten years.
 * He takes your first hoe down from its nail. He's never fixed the handle. But all along the blade, in fine bright lines, he's drawn every field on your farm.
 ? Emeric. It's beautiful. > +50 > [love]It's a terrible hoe. Always was. But I could never melt it. It was the first thing that you ever trusted me with.
-? How long did this take? > +50 > One line a week. When it got late. When I was thinking about things that lasted. ...You're on there, too. That dot. By the gate. You're nearly home.
+? How long did this take? > +50 > I cut one line a week, when it got late, and I was thinking about things that last. ...You're on there, too. You're that dot by the gate. You're nearly home.

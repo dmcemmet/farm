@@ -1,7 +1,7 @@
 a: Sit down before you fall down, love. What are you having?
 a: House rules. Wipe your feet, mind your manners, and nobody goes to bed hungry. That's the lot.
 a: I've been on my feet since five. If I stop, I'll take root.
-a: You look like a pie person. | I am. > +5 > I knew it! Twenty-six years behind this bar. I can tell a pie person from the door. | More of a soup person. > +5 > [surprised]Soup? I'd have put money on pie. I'm losing my touch. Soup it is, love.
+a: You look like a pie person. | I am. > +5 > I knew it! After twenty-six years behind this bar, I can tell a pie person from the door. | More of a soup person. > +5 > [surprised]Soup? I'd have put money on you being a pie person. I must be losing my touch. Well, soup it is, love.
 a: That bell by the bar's for buying a round. Don't lean on it unless you mean it. The mayor leaned on it once.
 a: If you can't find somebody, ask me. If you don't want to be found, tip me.
 a: The beds upstairs are clean, the walls are thin, and Caspian hums. You've been warned.
@@ -17,11 +17,11 @@ b: Toby's bread's better than my mum's was. I'll never tell him. He'd cry, and I
 b: I hear everything in here. I've a head like a post office. The trick's knowing what not to deliver.
 b: Pim asked me how babies are made. I told him to ask the Doctor. The Doctor told him to ask me. He's been back and forth all day.
 b: When you've had a rotten day, you come in by the kitchen door. That's not for customers. That's for family.
-b+noon: Lunch rush. Hold that. And that. Now follow me and look like you work here. Lovely.
+b+noon: It's the lunch rush, so hold that for me. And that. Now follow me, and look as if you work here. Lovely.
 c: There you are. I'd started to look at the door.
 c: I've got a houseful of boys, and none of them ever notices a new apron. You did. Before you'd even sat down.
 c: You're allowed to be tired in here, love. You don't have to be good company. Just be company.
-c: Can I ask you something daft? | Ask away. > +10 > Do you think that people'd still come, if I weren't here? ...Don't answer. I saw your face. All right. All right, love. That'll do me for a year. | It won't be daft. > +10 > It's just... would you tell me if I got old? Gus won't. He says I look like the day he met me. He was half drowned at the time.
+c: Can I ask you something daft? | Ask away. > +10 > Do you think that people would still come, if I weren't here? ...No, don't answer that, I saw your face. All right, love. That'll do me for a year. | It won't be daft. > +10 > It's just... would you tell me if I got old? Gus won't. He says I look like the day he met me. He was half drowned at the time.
 c: I set too many plates again. I always count you in. I've given up fighting it.
 c: If you ever need somebody to be cross on your behalf, I've got it all saved up. I never get to use it.
 c: My mum used to say that you can't pour from an empty jug. And then you come in, and I find there was a bit left at the bottom.
@@ -33,11 +33,11 @@ summer+a: Cold cider's in the cellar. Cold everything's in the cellar. I'm think
 summer+b: I took a chair out to the front step at midnight. I'd never done it before. It's lovely out there. Nobody'd told me.
 summer+c: Come for a paddle with me before opening. I've not had my feet in the sea for nine years, and I live in a harbour town.
 fall+a: That's the first fire of the year. I do like a first fire. It makes the whole room sit up.
-fall+b: Hollow Night. We always leave one chair empty. My gran did it, and her gran. I used to think it was for dusting.
+fall+b: On Hollow Night we always leave one chair empty. My gran did it, and so did her gran. When I was little I used to think it was to save on dusting.
 fall+c: The nights are drawing in. You see that you're not out in those fields until all hours. I'll send Gus. He'll sing.
 winter+a: In you come! There's soup, there's fire, and there's a dog under table four. We don't know whose.
 winter+b: Nobody eats alone in winter. That's not kindness, that's policy.
-winter+c: I knitted you some socks. Hesper taught me. One's bigger. I expect that you've got a bigger foot, somewhere.
+winter+c: Hesper's taught me to knit, so I've made you some socks. One's come out bigger than the other, but I expect that you've got a bigger foot, somewhere.
 sun: Sunday's slow. I do the brass, and I talk to it.
 sat: Market day. They sell all morning, and they drink it all by two. It's a beautiful system.
 fri: Friday, love! I've got four pies in, two pies out, and a barrel that's looking at me funny.
@@ -49,14 +49,14 @@ party+c: [love]Gus is going to make me dance. He does it every Friday. I say no 
 dark: My gran used to talk about 'lantern nights'. I asked her what they were. She said, 'Oh, you know.' And then she looked so puzzled.
 lit: I put the shutters up last night, and then I went and took them down again. Why would you shut THAT out?
 lit+c: That girl Isolde ate four bowls of stew, and fell asleep in the chair by the fire. I put a coat on her. I didn't move her until morning.
-y2: We're full! All the rooms! I've got a bosun in the linen cupboard! I haven't been so happy since I don't know when!
+y2: We're full! Every room's taken, and I've had to put a bosun in the linen cupboard! I haven't been so happy since I don't know when!
 y3: We had sixty people upstairs in the flood. SIXTY. And they all wiped their feet.
 y4: A road would fill this place, and I'd never have to count pennies again. So why do I keep looking at that orchard, love?
 y5: They wanted me to stand for mayor. I said, 'Who do you think's been running it?'
 y6: An old boy came in, and he sat in the corner, and he said, 'You've changed the curtains.' He'd been gone for thirty-five years. He had his first kiss at table six.
 y7: Half cups of water, and I don't want to hear a word about it. I've put the good glasses away. It makes it look like more.
 y8: I've buried nobody and I've married four this year. That's a good year, for an innkeeper.
-y9: Pim's packed his bag. I packed it again after. I put a pie in. He's going to find it at about Saltreach, and I'm going to be crying at about the same time.
+y9: Pim packed his bag, and I packed it again after him, with a pie in it. He's going to find it at about Saltreach, and I'm going to be crying at about the same time.
 y10: Ten years I've been filling that cup with the chip. Do you know, I dropped it on Monday? It landed on its feet. It just bounced. That's you all over, that is.
 b: You've not eaten. I can hear it from here. Sit.
 a: I don't do credit. ...Except for Caspian. And Nettie. And that dog.
@@ -65,26 +65,27 @@ b: My mum ran this place, and hers before that. There's a dip in the step where 
 c: You remembered how I take my tea. Twenty-eight years married, and Gus still asks. You're both very sweet, in your own ways.
 b: Hollis comes in on a Tuesday, and he orders for the cow. I give him a carrot in a napkin. He takes it back to her.
 b: Linnea's got her own corner. She thinks that nobody's noticed she's here every night. I've started saving her the crossword.
-b: Emeric sits where he can see the door. Don't ask me who he's looking for, love. I've got eyes. I've also got manners.
+b: Emeric always sits where he can see the door. Don't ask me who he's looking for, love. I've got eyes, but I've also got manners.
 b: That Sable pretends she's here for the 'atmosphere'. She had three helpings of atmosphere last night. With custard.
 b: Percival and Wren sit at two different tables, and they look at each other over two different books. I've half a mind to take one of the tables away.
 b: Barnaby drops his voice when he asks for seconds. He's the mayor, love. He could just have seconds.
-a: The big one's Bram. The loud one's Nettie. The quiet one stacking the chairs is the mayor. You'd never know it, would you?
+a: The big one's Bram, and the loud one's Nettie. And the quiet one who's stacking the chairs is the mayor. You'd never know it, would you?
 a: There's a spoon missing. There's always a spoon missing. One day I'll find out who's got them, and they'll be able to open a shop.
 c: Bettany had her Finn the winter that the pipes froze. They all came here to keep warm. He shared a drawer with my Pim for a week. They've shared everything since. Mostly nits.
 c: Cass never says much. But he came in, the night that Gus had his fever, and he did all the glasses, and he went home. I found him out by the way that he stacks.
-spring+b: Oswin asked if he could have his birthday in the cupboard. We had it in the snug. Four people. He told me that it was 'a riot'.
+spring+b: Oswin wanted to have his birthday in the cupboard, where it's quiet. So we had it in the snug, with only four people. He told me that it was 'a riot'.
 fall+b: Greta sends back the soup. Every time. I send her out the very same soup. She says, 'That's better.' It's been thirty years. I'd miss it.
 winter+b: Tamsin came down in the snow. She'd not spoken to a soul for four days. I just kept filling her cup, until the words started coming. They always do. It's like priming a pump.
-y7+b: Alder brings me two buckets every morning, from the springs. At his age! I gave him a key, so that he doesn't have to wait on the step. He looked at it as if I'd knighted him.
+y7+b: Alder brings me two buckets from the springs every morning, at his age! So I gave him a key, to save him waiting on the step. He looked at it as if I'd knighted him.
 y5+b: Mina's got a chair in here with 'MAYOR' on it. She won't sit in it. She's put her handbag there.
+b: Rufus has his supper by the door. He says it's the draught he likes. It's so that he can see if anybody's lamp goes out.
 == The Empty Jug :: Dot is more tired than she lets anyone see.
 - Don't mind me, love. I'm only sitting down because the chair was there.
 - Do you know that I've not been further than the bridge in six years? I worked it out. I was doing the glasses.
-? When did you last have a day off? > +25 > I had half of one when Pim was born. ...That's not a joke. I wish it was. I heard it come out of my mouth just then, and it wasn't funny at all.
+? When did you last have a day off? > +25 > I had half of one off when Pim was born. ...That was meant to be a joke, and then I heard it come out of my mouth, and it wasn't funny at all.
 ? Let me do the glasses. > +30 > * You wash. She dries. After a while, she stops drying, and just stands there with the warm cloth in her hands. // - You're a good one. I'd forgotten that somebody else could reach the shelf.
 == The Letter She Steamed Open :: Dot knows about Toby's letter and doesn't know what to say.
-- You know about the city letter. Don't pull that face. I know that you know. I know that he doesn't know that I know.
+- You know about the city letter. Don't pull that face, I know that you know. And I know that Toby doesn't know that I know.
 - I steamed it open. It's a terrible thing to do. I put it back so neatly. And I've been walking about for weeks with a smile on like a dinner plate.
 ? Tell him that you'd let him go. > +30 +toby:15 > I would. I'd do it with a cheer and a packed lunch. And then I'd go and stand in the cold store until I'd finished. ...I'll tell him the first half.
 ? Wait. He'll tell you. > +30 +toby:15 > He'll come to me with a cake. He always does. When he broke the window, it was eclairs. I'll just keep an eye out for icing.
@@ -92,26 +93,26 @@ y5+b: Mina's got a chair in here with 'MAYOR' on it. She won't sit in it. She's 
 - I'll tell you something, and it doesn't go past this bar. Nobody ever asked me if I wanted this place.
 - Mum handed me an apron. That's all. I wanted to go on the ships. I'd have been a cook. I'd have seen whales. And I've been so careful never to say it, in case the boys felt they'd been left the bill.
 ? Do you wish you'd gone? > +35 > ...No. That's the thing. I'd choose it, love. I'd choose it every time. I'd just have liked to be the one who did the choosing.
-? Then choose it now. > +40 > [surprised]Can you do that? After? ...Well. Give me that apron. 'Dorothea Fennick, do you want to keep this inn?' ...Yes. I do. [happy]Oh, that's better! That's a LOT better!
+? Then choose it now. > +40 > [surprised]Can you ask yourself that, after the event? ...Well. Hand me that apron, then. 'Dorothea Fennick, do you want to keep this inn?' ...Yes. I do. [happy]Oh, that's better! That's a LOT better!
 == Dot's Day Off :: Dot finally took a day off.
-- [happy]I did it! A whole day! Toby cooked, Gus poured, and Caspian did the beds, God help us!
-- I got as far as the other side of the bay. There's an inn there. I sat down. A girl brought me a pie.
-? How was the pie? > +40 > Dreadful, love! It was DREADFUL! I had the time of my life! I left her a huge tip, and I wrote my pastry recipe on the back of the bill.
+- [happy]I did it, I took a whole day off! Toby cooked, Gus poured, and Caspian did the beds, God help us!
+- I got as far as the other side of the bay, and there's an inn there. So I sat down like a customer, and a girl brought me a pie.
+? How was the pie? > +40 > It was DREADFUL, love! I had the time of my life! I left her a huge tip, and I wrote my pastry recipe on the back of the bill.
 ? Did the place survive? > +40 > They burned the soup, flooded the cellar, and lost the dog. And they'd put a banner up. 'WELCOME HOME'. I'd been gone for nine hours.
 == The Ring in the Soup :: Gus found the ring he lost before he met Dot.
 - Look at this. Go on, look at it. It was in my SOUP.
 * It's a thin gold ring, set with a small, rather crooked pearl.
 - Gus says that he had it in his pocket when I found him on the beach. He'd bought it for somebody. He's never known who. He lost that whole year.
 ? How do you feel about it? > +40 +gus:20 > I thought I'd mind. And then he said, 'I must have known that I was going to need it.' He's never said anything clever before in his life. I had to go and count spoons.
-? It looks right on you. > +40 +gus:20 > It does, doesn't it? Twenty-eight years, I've been married with a curtain ring. I'd got quite attached to it. I'm wearing both.
+? It looks right on you. > +40 +gus:20 > It does, doesn't it? But I've been married with a curtain ring for twenty-eight years, and I've got quite attached to it. So I'm wearing both.
 == The Dog Under Table Four :: The inn's stray dog is getting old.
-- You know that dog? The one that's nobody's? He's been under table four for eight winters. He's getting slow, bless him.
+- You know that dog that's nobody's? He's been under table four for eight winters now. He's getting slow, bless him.
 - I've always said that he's not ours. I never named him. If you don't name them, it doesn't count, does it?
 ? I think that it counts. > +40 > ...Yes. So do I. He's been answering to 'Oi' since the first day. So he's got a name, hasn't he? He's Oi Fennick. He can have the good blanket.
-? Is he in any pain? > +40 > Doctor Frost says not. She says he's just old, and warm, and very well fed. I thought, 'Well. Put that on MY stone.'
+? Is he in any pain? > +40 > Doctor Frost says that the dog isn't ill. She says he's just old, and warm, and very well fed. And I thought, 'Well, you can put that on MY stone.'
 == The New Barmaid :: Dot hired somebody new and let her do things her own way.
-- I've taken on a girl. Off the boats. She stacks the cups upside down, @. UPSIDE DOWN. I went out and stood in the yard.
-? There might be a reason. > +45 > I asked. She said that it keeps out the dust. Over thirty years, I've been wiping the dust out of those cups. THIRTY YEARS.
+- I've taken on a girl, off the boats, to help me. But she stacks the cups upside down, @. UPSIDE DOWN. I had to go out and stand in the yard.
+? There might be a reason. > +45 > So I asked her why, and she said that it keeps out the dust. I've been wiping the dust out of those cups for over thirty years. THIRTY YEARS.
 ? You didn't say anything? > +45 > I bit my tongue. My mum never let me move so much as a spoon. I'll not do that to somebody. ...I moved them back at midnight. And then I moved them all back again. She's right, blast her.
 == The Whale :: Dot went to sea at last.
 - [happy]I saw one. I SAW one, love! I saw a whale!
@@ -119,12 +120,12 @@ y5+b: Mina's got a chair in here with 'MAYOR' on it. She won't sit in it. She's 
 ? What did you do? > +50 +maren:20 > I said, 'There you are.' It's what I say to everybody! I didn't know what else to say! And it blew a great spout at me, and I was soaked, and I laughed the whole way home.
 ? You finally went. > +50 +maren:20 > I did. I was fifty-eight, and I went. And d'you know what I thought, coming back in? I saw the inn, with its lights on. And I thought, 'Oh, doesn't that look nice? I wonder who lives there.'
 == The Apron :: Dot is thinking about who comes next. :: 7
-- I've an apron in this drawer. My gran's. I've been thinking about who to give it to.
+- I've an apron in this drawer that was my gran's. I've been thinking about who to give it to.
 - Mum just handed it to me. I told you that. So I'm not going to do it. I'm going to put it on the hook, and I'm going to say that it's there. And that's ALL I'm going to say.
-? Has anybody looked at it? > +50 > Pim walked past it nine times yesterday. He never said a thing. He straightened it. I was behind the door. I bit clean through a tea towel.
+? Has anybody looked at it? > +50 > I hung it up, and Pim walked past it nine times yesterday. He never said a thing about it. He just straightened it. I was behind the door, and I bit clean through a tea towel.
 ? You're a good mum, Dot. > +50 > [love]Oh, get away with you. ...Say it again when they're listening.
 == The Hook With Your Name :: Ten years on, Dot takes down your coat hook.
-- I've taken your hook down, love. Don't look like that. Come here. Look.
+- I've taken your hook down, love. No, don't look like that. Come over here, and see what I've put up instead.
 * The old hook with your name over it is gone. In its place is a long rail with twenty hooks. Yours is the first.
 - You started something. I put one up for you, and then somebody else wanted one. I ran out of wall.
 ? They all have names. > +50 > Every one of them. That's what an inn is, when it's all said and done. It's a place where they've kept your hook.

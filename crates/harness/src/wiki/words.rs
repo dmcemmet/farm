@@ -5,7 +5,7 @@ pub fn find(v: &[(&'static str, &'static str)], id: &str) -> &'static str {
     v.iter().find(|k| k.0 == id).unwrap_or_else(|| panic!("wiki: nothing written about {id}")).1
 }
 
-pub const PEOPLE: [(&str, &str); 36] = [
+pub const PEOPLE: [(&str, &str); 37] = [
     ("maren", "Builds boats on Lampwater Beach that nobody has ordered yet. Her mother sailed out the year the Lantern went dark and couldn't find her way back. Shares a hut, and an unfinished argument, with Nettie."),
     ("rowan", "Bram's son, who carves owls and hides them. His mother Ilse made fiddles, and neither he nor his father has said her name in years."),
     ("sable", "Lives alone in the Whisperwood with herbs, a telescope and very little patience. She once found that a star was missing, and nobody would print it."),
@@ -42,9 +42,10 @@ pub const PEOPLE: [(&str, &str); 36] = [
     ("sunniva", "Paints the sea, over and over. She is losing her sight, and is trying to look at everything first. Ambrose's wife."),
     ("tamsin", "Sweeps a lighthouse that has had no light for thirty years, because somebody ought to be there when it's wanted. There are two coat hooks in it, and she'd like to know whose the other one was."),
     ("nell", "A miller whose mill was taken by a flood. She followed a flour cart forty miles to see who was buying, and stayed to bake with Toby."),
+    ("rufus", "The postman, born over the post office. He was the telegram boy on the night the lantern went out, and came home thirty years later to finish the round. One letter is left, and nobody can read the name on it."),
 ];
 
-pub const PLACES: [(&str, &str); 28] = [
+pub const PLACES: [(&str, &str); 29] = [
     ("farm", "Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the village leaves from the east side and the path to the Whisperwood from the south."),
     ("farmhouse", "A kitchen, a bedroom and a hole in the roof. It has four repairs of its own, and Bram can make it bigger twice."),
     ("coop", "Chickens, ducks and rabbits sleep here, once you've mended it."),
@@ -73,6 +74,7 @@ pub const PLACES: [(&str, &str); 28] = [
     ("gablehouse", "Fifty-one clocks on one side and four hundred paintings of the sea on the other. Shut until somebody opens the shutters."),
     ("lamphouse", "The keepers' cottage below the tower. Two beds, two hooks by the door."),
     ("bakery", "The first new house in thirty years. Toby bakes, Nell mills, and there's a different pie each day."),
+    ("postoffice", "Rufus Lark's counter and, behind it, his room. A rack of cards, a tin for the money and a hole for everybody's letters. Send a card the day before a birthday."),
 ];
 
 /// (event, what to call it, what happens)

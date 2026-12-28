@@ -57,6 +57,14 @@ impl World {
         }
     }
 
+    /// The festival the calendar will know about once you have heard this.
+    pub fn coming_up(&self) -> Option<&'static FestDef> {
+        (0..8).find_map(|k| {
+            let on = ((((self.day + k) / 28) % 4) as usize, (self.day + k) % 28 + 1);
+            DATA.fests.iter().find(|f| (f.season, f.day) == on)
+        })
+    }
+
     /// The next festival, birthdays, and whatever the day of the week brings.
     fn whats_on(&self) -> Vec<String> {
         let day = self.day as usize;

@@ -542,6 +542,29 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(r.g.menu == Some(Menu::Bag(Tab::System)), "Back from the controls went to {:?}", r.g.menu);
         Ok(())
     }),
+    ("keys and mouse both work in a shop", || {
+        let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 6, Dir::Down).with(|w| w.p.gold = 9000);
+        r.settle();
+        r.open(Menu::Of(Ui::Shop("store".into())));
+        let left = |r: &Rig| r.g.w.shop_stock("store")[0].1.max(1) as i64;
+        let one = left(&r);
+        // the keyboard alone
+        r.tap(Act::Down);
+        r.tap(Act::Up);
+        r.tap(Act::Interact);
+        want!(r.g.w.p.gold == 9000 - one, "E bought {}g worth", 9000 - r.g.w.p.gold);
+        r.tap(Act::Alt);
+        want!(r.g.w.p.gold == 9000 - one * 6, "X bought {}g worth", 9000 - r.g.w.p.gold);
+        // a screen with a button of its own opens from another, and shuts again
+        r.g.menu = None;
+        r.open(Menu::Bag(Tab::Items));
+        r.tap(Act::Map);
+        want!(r.g.menu == Some(Menu::Bag(Tab::Map)), "M went to {:?}", r.g.menu);
+        r.tap(Act::Map);
+        r.run(3);
+        want!(r.g.menu.is_none(), "M left {:?} open", r.g.menu);
+        Ok(())
+    }),
     ("nothing moves, nothing is redrawn", || {
         let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 6, Dir::Down);
         r.settle();

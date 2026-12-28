@@ -91,8 +91,11 @@ pub(super) fn journal(cx: &mut Cx, w: &mut World, b: R) -> Out {
     if let Some(f) = next_fest(w) {
         rows.push((said(&format!("Coming up: {}", f.0)), f.1, None, false))
     }
+    if cx.button("jrcal", r(b.x2() - 74, b.y2() - 14, 72, 14), "Calendar") {
+        return Out::Go(Menu::Of(Ui::Calendar));
+    }
     let done = w.quests_done.len();
-    let la = r(b.x + 2, b.y + 2, b.w - 4, b.h - 14);
+    let la = r(b.x + 2, b.y + 2, b.w - 4, b.h - 17);
     let vis = (la.h / 38).max(1) as usize;
     let s = cx.list("jr", la, rows.len(), vis);
     for k in 0..vis.min(rows.len()) {

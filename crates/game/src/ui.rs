@@ -553,7 +553,7 @@ impl<'a> Cx<'a> {
         self.focus.now.push((id, a));
         let hot = self.focus.cur == Some(id);
         let over = self.focus.mouse && self.ptr.is_some_and(|p| a.has(p));
-        let click = over && self.inp.left_pressed || hot && !self.focus.mouse && self.inp.hit(Act::Interact);
+        let click = over && self.inp.left_pressed || hot && self.inp.hit(Act::Interact);
         let alt = over && self.inp.right_pressed || hot && self.inp.hit(Act::Alt);
         if click {
             self.focus.cur = Some(id)
@@ -845,9 +845,21 @@ impl<'a> Cx<'a> {
         }
     }
     pub fn prompt(&mut self, x: i32, y: i32, a: Act, t: &str) -> i32 {
-        let k = self.inp.device.icon(a);
+        let k = self.button_for(a);
         let e = self.button_icon(x, y - 2, k);
         self.text(e + 3, y, t, SOFT)
+    }
+    /// The button that does this in a menu. With a keyboard it is a key or a mouse button, whichever is in use, never one of
+    /// each.
+    fn button_for(&self, a: Act) -> &'static str {
+        match (self.inp.device, self.focus.mouse, a) {
+            (Device::Keys, true, Act::Interact) => "lmb",
+            (Device::Keys, false, Act::Alt) => "X",
+            (Device::Touchpad, true, Act::Interact) => "tap",
+            (Device::Touchpad, false, Act::Interact) => "E",
+            (Device::Touchpad, false, Act::Alt) => "X",
+            (d, ..) => d.icon(a),
+        }
     }
     /// A button's picture with its top at `y`. Returns where it ends.
     pub fn button_icon(&mut self, x: i32, y: i32, name: &str) -> i32 {

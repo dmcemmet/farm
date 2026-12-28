@@ -253,7 +253,9 @@ impl World {
 
     /// How much the line will take: skill, a better rod, and something good to eat.
     pub fn line_strength(&self) -> f32 {
-        1.0 + 0.07 * (self.p.level(S_FISH) as f32 + self.p.buff("fishing") as f32) + 0.22 * self.p.tier("rod") as f32
+        1.0 + 0.07 * (self.p.level(S_FISH) as f32 + self.p.buff("fishing") as f32)
+            + 0.22 * self.p.tier("rod") as f32
+            + if self.charm("silk_line") { 0.4 } else { 0.0 }
     }
     /// What a fish does next.
     fn next_move(&mut self, f: &mut Fishing) {
@@ -399,12 +401,13 @@ impl World {
                     self.sfx("plop");
                     f.phase = Phase::Wait;
                     let bait = self.p.take(it("bait"), 1);
+                    let cork = self.charm("cork_float");
                     let near = self
                         .shadows
                         .iter()
                         .enumerate()
                         .map(|(i, s)| (i, ((s.x - f.bob.0).powi(2) + (s.y - f.bob.1).powi(2)).sqrt()))
-                        .filter(|s| s.1 < 58.0)
+                        .filter(|s| s.1 < if cork { 92.0 } else { 58.0 })
                         .min_by(|a, b| a.1.total_cmp(&b.1));
                     let mut wait = 1.5 + self.rng.f() * 7.0 - self.p.level(S_FISH) as f32 * 0.25;
                     if let Some((i, d)) = near {
@@ -420,6 +423,9 @@ impl World {
                     }
                     if bait {
                         wait *= 0.5
+                    }
+                    if cork {
+                        wait *= 0.75
                     }
                     f.t = -wait.max(0.5);
                 }

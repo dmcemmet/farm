@@ -8,7 +8,7 @@ impl View {
         let (cx, cy) = (c.cx, c.cy);
         let (x0, y0) = (cx.div_euclid(16).max(0), cy.div_euclid(16).max(0));
         let (x1, y1) = (((cx + f.w) / 16).min(m.w - 1), ((cy + f.h) / 16).min(m.h - 1));
-        let wf = (t * 5.0) as u32 % 8;
+        let wf = (t * 2.6) as u32 % 8;
         for y in y0..=y1 {
             for x in x0..=x1 {
                 // shorelines wander off the grid, so the bake says where water shows
@@ -29,7 +29,7 @@ impl View {
                     0
                 };
                 let s = c.get("liq", &[kind, wf], || art::terrain::liquid(kind as u8, wf as u8));
-                let s = Sp { x: s.x + (x % 2) as i16 * 16, y: s.y + (y % 2) as i16 * 16, w: 16, h: 16 };
+                let s = Sp { x: s.x + (x % 4) as i16 * 16, y: s.y + (y % 4) as i16 * 16, w: 16, h: 16 };
                 f.world.push(quad(s, x * 16 - cx, y * 16 - cy));
                 if g == G::Lava && (x + y) % 3 == 0 {
                     c.light(x * 16 + 8, y * 16 + 8, 40, 0xff7030, 120)

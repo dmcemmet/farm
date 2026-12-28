@@ -24,6 +24,8 @@ pub fn acts(k: KeyCode, typing: bool) -> &'static [Act] {
         KeyI => &[Menu],
         KeyM => &[Map],
         KeyJ => &[Journal],
+        PageUp => &[TabPrev],
+        PageDown => &[TabNext],
         KeyQ => &[TabPrev],
         KeyR => &[Spell, TabNext],
         KeyZ => &[Sort],

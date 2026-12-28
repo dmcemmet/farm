@@ -20,9 +20,9 @@ b: I've been to the city that sinks, and the village that hums. People ask which
 b: There's a drawer on this cart that I can't open. It's not locked. It's just not time.
 b: Hollis tried to give my horse a carrot. She took it. She's never done that. She walked backwards all the way to the pass, so that she could look at him.
 c: I don't stay anywhere. You know that. But I've begun to say 'Saturday' to myself on the road. As if it were a place.
-c: That one's a gift. Don't make a face. I'm allowed one a year. I've been saving mine since before the bridge was built.
+c: That one's a gift. Don't make a face, I'm allowed to give one a year. And I've been saving mine up since before the bridge was built.
 c: Everybody asks me where I'm from. You asked me if I'd eaten.
-c: Shall I tell your fortune? | Go on. > +10 > You'll be tired tonight. You'll be missed, if you go. And you'll find a coin in your left pocket. ...I put it there. But the first two are all yours. | I make my own. > +10 > That's what the cards said that you'd say! I've got no cards. I've never had any cards. I just look at people.
+c: Shall I tell your fortune? | Go on. > +10 > You'll be tired tonight. You'll be missed, if you go. And you'll find a coin in your left pocket. ...I put it there. But the first two are all yours. | I make my own. > +10 > That's just what the cards said that you'd say! ...All right, I've got no cards. I've never had any cards. I just look at people.
 c: You've stopped haggling with me. I'm devastated. ...No, I'm not. It's what people do when they trust you. It's terribly bad for business.
 c: I've known kings. They never helped me with the wheel.
 c: Sit on the step, and watch the square with me. We needn't sell a thing. We'll just look as if we might.
@@ -35,15 +35,15 @@ summer+c: I slept on your side of the river last night. I could hear your frogs.
 fall+a: Fall stock! Everything's either orange or cursed!
 fall+b: It's my birthday this month. I'm not going to tell you which one. I'd have to work it out in a dead language.
 fall+c: The geese went over, and I felt the old tug in my feet. Then I thought, 'But it's Saturday tomorrow.' And it stopped.
-winter+a: Furs? No. They're all still using them. I've got wool.
-winter+b: There was a light in the snow on the pass. I followed it. It was only my own lantern, on the cart in front of me. I've been thinking about that ever since.
+winter+a: Furs? No, darling, they're all still in use, by the foxes. But I've got wool.
+winter+b: I saw a light in the snow up on the pass, and I followed it. And it was only my own lantern, on the cart in front of me. I've been thinking about that ever since.
 winter+c: It's a cold road. I put your scarf on the horse. She's asked if there's another.
-sat: Saturday! The very best of the seven! I've tried all the others. There's something wrong with every one of them.
-sat+b: Good crowd today. That one wants a hat. That one wants forgiveness. I've only got the hat.
+sat: It's Saturday, the very best of the seven! I've tried all the other days, and there's something wrong with every one of them.
+sat+b: There's a good crowd today. That one over there wants a hat, and the one behind him wants forgiveness. I've only got the hat.
 sat+c: You came straight to me. You didn't even look at the cheese. I'm very moved.
 dark: I used to steer the cart by a light. It's a lazy habit. When it went, I found out how much of the dark I'd been leaning on it to do.
-lit: I came over the pass in the night, and it went right across my hands. I pulled up the horse. I sat there, for an hour, being LOOKED at.
-y2: There are traders on the quay! Rivals! Oh, I'm so happy. I've been winning against nobody for thirty years.
+lit: I came over the pass in the night, and the light went right across my hands. So I pulled up the horse, and I sat there for an hour, being LOOKED at.
+y2: There are other traders on the quay! Rivals! Oh, I'm so happy. I've been winning against nobody for thirty years.
 y3: The bridge was out, so I floated the cart across. She didn't care for it. She's a land cart. She's told all the other carts.
 y4: You're asking a travelling merchant if she's in favour of a road? My dear. If anybody could use it, what would I be FOR?
 y5: Your new mayor has given me a permit. It's got a number on it. I've never had a number. I've hung it above the bed.
@@ -57,7 +57,7 @@ b: People think a thing's worth what you pay for it. It's worth what you'd pay t
 b: Never buy a map from a man who's lost. Buy his boots. They know where they've been.
 c: I counted my friends, on the road. I used one hand. Then I got to this village, and I had to put down the reins.
 b: Juniper offered me a fair price for a very old book. I told her what was in it. She offered me more. I told her what was REALLY in it, and she had to sit down on the cheese.
-a: Mind the hen. She's stock. I've sold her nine times. She likes the walk.
+a: Mind the hen, she's stock. I've sold her nine times, but she always comes back. She likes the walk.
 b: Greta told me that my steel was soft. I told her that hers was too. It's the nicest talk that I've had in years.
 c: The cart's slower on the way out than it is on the way in. It's the same road. I've had the wheels checked.
 b: I met a man who'd sold his shadow. He was terribly cheerful, but he never knew what time it was. I've bought it for him. It was only going to waste.
@@ -71,14 +71,14 @@ b: Finn paid me with a secret. It was about a crab. It was worth twice what he b
 b: Bettany haggles like a pirate. I've been undressed by experts, darling, and I've never felt so robbed. I adore her.
 b: Alder bought nothing for thirty years, and then he bought a comb. I didn't say one word. I wrapped it in the good paper.
 b: Sable and I pretend to be mysterious at each other. It's exhausting. Last Saturday, we both gave up, and we talked about knees.
-a: You're the farm! I sold that farm a wheelbarrow once. It was a different century. How's the wheel?
+a: You're from the farm! I sold that farm a wheelbarrow once, though it was a different century. How's the wheel?
 a: Do you want to buy a door? It doesn't go anywhere. That's what's so restful about it.
 c: Tamsin buys one candle every week. She thinks I don't know what it's for. I've been giving her the ones that burn the longest.
 c: The Doctor asked for a cure, and I sold her some hope. She came back, and she asked if I'd got any in a larger size.
 c: That little Poppy looks at me as if I were a locked box. It's the loveliest thing. I've been a great many things to a great many people, and it's years since I was a PUZZLE.
 spring+c: Oswin gave the horse some honey. He asked her name first. She doesn't have one. He was so distressed that I let him choose. She's called Doris.
 summer+b: Barnaby bought back a key from me. He'd sold it to me himself, thirty years ago, to be rid of it. I'd have given it to him. But he needed to pay.
-fall+c: Ottilie logs my cart as a ship. 'Arrived, Saturday. Departed, dusk.' It's the only proof there is that I was ever anywhere.
+fall+c: Ottilie logs my cart as if it were a ship. 'Arrived, Saturday. Departed, dusk.' It's the only proof there is that I was ever anywhere.
 winter+c: Dot's put a brick in the oven for my feet. For the road. She's got a drawer for me. It has a spoon in it, and it has my NAME on it.
 y8+b: The little girl, Tilly, sold Greta a thimble. GRETA. I have to go and lie down in the cart.
 == The Hat :: Zephyrine will tell you one true thing about herself each time.
@@ -86,42 +86,42 @@ y8+b: The little girl, Tilly, sold Greta a thimble. GRETA. I have to go and lie 
 ? What's the first one? > +25 > The first one is that I'm tired. ...You see? You'd expected dragons. They're never what you'd expect. That's how you can tell.
 ? What do you want in return? > +30 > Clever! Always ask. I want you to say, 'See you on Saturday.' And to mean it. That's all. You'd be amazed by what people try to pay me with instead.
 == A True Thing About the Drawer :: Zephyrine shows you a drawer that won't open.
-- Here's the second. That drawer. The one that won't open. I've had this cart for longer than I'd like to say, and I've never seen inside it.
+- Here's the second truth. It's that drawer, the one that won't open. I've had this cart for longer than I'd like to say, and I've never seen inside it.
 - My mother drove it before me. She told me, 'It'll open when you stop.' I said, 'When I stop what?' She just laughed. She was a very annoying woman.
 ? What do you hope is in it? > +30 > When I was young, I hoped that it was jewels. Later, I hoped it was a map. Now I rather hope it's a pair of slippers.
 ? Try it now. > +30 > * She gives it a tug. It rattles. Something inside it slides, and settles. // - ...It's never done THAT before.
 == A True Thing About the Light :: Zephyrine was here on the night the lantern went out.
-- The third one's heavier. You'd better sit down. I was here. On the night. I was up on the pass, coming down to you. I saw it go out.
+- The third truth's heavier, so you'd better sit down. I was here on the night that the lantern went out. I was up on the pass, coming down to you, and I saw it go.
 - And I turned the cart round. I didn't come down to see if anybody needed help. I thought, 'Well, that's one that's finished,' and I turned the horse round, and I went to another town.
-? You came back, though. > +35 > Every Saturday. For thirty years. I told people that it was for the trade. Darling, there WAS no trade. Mina's mother bought one button in the first year, and I think that it was out of pity.
+? You came back, though. > +35 > I came every Saturday for thirty years, and I told people that it was for the trade. Darling, there WAS no trade! Mina's mother bought one button in the first year, and I think that it was out of pity.
 ? Why are you telling me? > +35 > Because you've never turned your cart round. I've watched for it. I've seen you look at that mine, and I've seen you look at that roof. And you just roll your sleeves up. It's very hard to stand next to.
 == A True Thing About Kings :: Zephyrine explains why she never stays anywhere.
-- The fourth. I've been asked to stay eleven times. Once by a king. He offered me a tower, and a garden with a tame stag in it.
+- Here's the fourth. I've been asked to stay in a place eleven times, and once it was by a king. He offered me a tower, and a garden with a tame stag in it.
 - I said, 'What would I do on a Tuesday?' He'd no idea. He'd never thought about Tuesdays. That's how I knew.
-? What do you do on Tuesdays? > +40 > I drive. I sing to the horse. I tell her what you all said on Saturday, and I do the voices. My Barnaby's very good.
+? What do you do on Tuesdays? > +40 > I drive, and I sing to the horse. I tell her everything that you all said on Saturday, and I do the voices. My Barnaby's very good.
 ? What would make you stay? > +40 > ...Nobody's ever asked it that way round. They always tell me what THEY'VE got. I'll have to look in the ledger. I may have it under 'Pending'.
 == A True Thing About the Horse :: Zephyrine's horse is getting old.
-- The fifth. She's slowing down. The horse. She's not supposed to. I was told that she was guaranteed.
+- The fifth is about the horse. She's slowing down, and she's not supposed to. I was told that she was guaranteed.
 - I found her lying down, on the pass. In the sun. She wasn't ill. She just looked at me as if to say, 'What's the hurry?' And I didn't have an answer. I've ALWAYS had an answer.
 ? Talk to Hollis. > +40 +hollis:20 > He put his ear on her side, and he listened for ever so long. He said, 'Ain't nothing wrong with her, ma'am. She just found out that there's grass.' And he didn't charge me. I didn't know what to do with my hands.
 ? Rest here for a few days. > +40 +hollis:10 > A few DAYS? In a ROW? I'd have to see the same moon from the same side twice! ...Is there a kettle, at the ranch?
 == Tuesday :: Zephyrine spent her first Tuesday in Wickmere.
-- So. I've had a Tuesday. In your village. I stood in the middle of the square, and there was no market. I didn't know that there was a square UNDERNEATH.
+- So, I've had a Tuesday in your village. I stood in the middle of the square, and there was no market in it. All these years, and I didn't know that there was a square UNDERNEATH.
 - And nobody wanted to buy anything! They just said, 'Good morning, Zephyrine.' They said it for FREE.
-? How was it? > +40 +dot:10 > I went into the inn. I sat down. Dot put a pie in front of me. I hadn't asked for it. I said, 'What do I owe you?' And she said, 'Nothing, love. You looked like a pie.' I've been wondering about it ever since. How does one look like a pie?
-? Did you hate it? > +40 +dot:10 > I was in agony. I counted cobbles. I rearranged a stranger's hedge. And then about four o'clock, there was a sort of... it got quiet. In here. I'd thought that that was only what the road sounded like. I think it was me, all along. RUMBLING.
+? How was it? > +40 +dot:10 > I went and sat down in the inn, and Dot put a pie in front of me that I hadn't asked for. So I said, 'What do I owe you?' And she told me, 'Nothing, love. You looked like a pie.' I've been wondering about it ever since. How does one look like a pie?
+? Did you hate it? > +40 +dot:10 > I was in agony. I counted cobbles, and I rearranged a stranger's hedge. And then, about four o'clock, it got quiet in here. I'd always thought that the rumbling was only what the road sounded like. I think that it was me, all along.
 == The Next Stall :: Zephyrine has been teaching somebody to trade. :: 6
 - There's a girl. One of the new families. She comes and stands by the cart, and she watches. She asked me why I put the ugly vase at the front.
-? Why do you? > +45 > So that everything behind it looks beautiful! I've done it for a hundred years, and she's the first person who ever ASKED! I gave her the vase. She sold it in ten minutes, to Barnaby. For twice what I'd have dared.
-? You like her. > +45 > She's rude, she's greedy, and she lies like a carpet. I ADORE her. Her name's Tilly. I told her that she could mind the cart, while I had some soup. I've never let anybody mind the cart. I had TWO bowls.
+? Why do you? > +45 > It's so that everything behind it looks beautiful! I've done it for a hundred years, and she's the first person who ever ASKED! So I gave her the vase, and in ten minutes she sold it to Barnaby, for twice what I'd have dared.
+? You like her. > +45 > She's rude, she's greedy, and she lies like a carpet. I ADORE her! Her name's Tilly. I even let her mind the cart while I had some soup, and I've never let anybody mind the cart. I had TWO bowls.
 == A True Thing About Me :: Zephyrine tells you how old she is.
-- You've earned a big one. Poppy's shown me the drawing. In the museum. With the hat. She'd like to know. But she'd only like it if I don't tell her.
+- You've earned a big one. Poppy's shown me that old drawing in the museum, with the hat in it. She'd dearly like to know if it's me. But she'd only like it if I don't tell her.
 - The road doesn't count the days, as long as you're on it. That's all. It isn't magic. It's more of an oversight. I sat down for that drawing two hundred years ago, and I haven't sat down since.
 ? And if you stop? > +45 > Then it starts to count. I found a grey hair, after that first Tuesday. I screamed. And then I put it in an envelope. It's the first thing that I've ever really OWNED.
-? Isn't that lonely? > +45 > One gets so used to waving. You wave at somebody's grandmother. You wave at her. And it never once occurred to me that I was allowed to put my hand down.
+? Isn't that lonely? > +45 > One gets so used to waving goodbye. You wave to somebody's grandmother, and later on you wave to the granddaughter. And it never once occurred to me that I was allowed to put my hand down.
 == The Drawer Opens :: Zephyrine's mysterious drawer opened at last.
 - It opened! It OPENED, @! I'd stopped the cart by the river, for no reason. I took off my boots. And I heard it go *click*.
-? What was in it? > +50 > Slippers. [happy]SLIPPERS! With a note, in my mother's writing. 'For the last stop. Mind, they pinch a bit.' And under it, there's another note, from HER mother. And another one. Every one of them had found it, and worn them, and put them back.
+? What was in it? > +50 > Slippers. [happy]It was SLIPPERS! There was a note with them, in my mother's writing. 'For the last stop. Mind, they pinch a bit.' And under it, there was one from HER mother, and then another. Every one of them had found the slippers, and worn them, and put them back.
 ? Are you all right? > +50 > I sat on that riverbank, and I howled. I thought that it was going to be the secret of the road. And it IS. That's the worst of it. It's a joke that's three hundred years old, and I'm the only one alive who gets it.
 - They do pinch.
 == See You on Saturday :: Ten years on, Zephyrine makes you one last offer.
@@ -129,4 +129,4 @@ y8+b: The little girl, Tilly, sold Greta a thimble. GRETA. I have to go and lie 
 - I've given Tilly the cart. She's going over the pass tomorrow. I taught her about the wheel, and the vase, and the horse has decided to stay with Hollis. And I've bought a chair. A CHAIR. It doesn't go anywhere at all.
 ? What will you do on a Tuesday? > +50 > [love]Anything! I'll have a cup of tea, and I'll be bored! I'll hold a grudge! I'll plant something, and I'll be here when it comes UP! I'm going to get OLD, darling! I can hardly wait!
 ? So what's the last true thing? > +50 > It's what I was looking for. All of that way, on all of those roads. People used to ask me, and I'd make something up. [love]It was somebody who'd say, 'See you on Saturday.' And then it's Saturday. And there they are.
-- Now, off you go. I'll see you tomorrow. I've never said that before. Did you hear it? 'I'll see you TOMORROW.'
+- Now, off you go, and I'll see you tomorrow. ...Did you hear that? I've never said it before. 'I'll see you TOMORROW.'

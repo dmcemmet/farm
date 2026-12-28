@@ -2,6 +2,7 @@
 pub mod build;
 pub mod bust;
 pub mod canvas;
+pub mod cards;
 pub mod chars;
 pub mod coffer;
 pub mod critters;

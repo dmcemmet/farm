@@ -1,33 +1,33 @@
 [maren]
 Szkutniczka i rybaczka
-Nowe buty na pomoście! Ty od Odile, z rodziny. Jestem Maren. Buduję łodzie, których nikt jeszcze nie zamówił.
+Nowe buty na pomoście! Ty pewnie od Odile, z rodziny. Jestem Maren i buduję łodzie, których nikt jeszcze nie zamówił.
 Przypływ to lepszy zegar niż ta zakurzona wieża. Wypływasz na śniadanie, wracasz na plotki.
 Widzisz ciemne kształty w wodzie? To ryby. Rzucaj tuż przed nie, nie na nie.
 Każda łódź, którą kończę, dostaje imię po kimś, kto mówił, że mi się nie uda.
-Pływać można z każdego brzegu. Po prostu wskocz. Rzeka jest uprzejma. Morze jest... szczere.
+Pływać można z każdego brzegu, po prostu wskocz. Rzeka jest przy tym uprzejma. A morze jest... szczere.
 Rzeka wezbrała od roztopów. Najlepsze żeglowanie w roku, jeśli ktoś lubi się bać.
 Co za słońce! Mam więcej piegów niż pstrąg.
 Łososie czerwonopłetwe idą w górę rzeki. Prawie słychać, jak narzekają.
 Całą zimę uszczelniam kadłuby. Ręce pachną mi smołą aż do krokusów.
-Deszcz! Rzucaj żyłkę do rzeki. Stary Wąsacz budzi się tylko, gdy leje.
+Pada deszcz, więc rzucaj żyłkę do rzeki! Stary Wąsacz budzi się tylko, gdy leje.
 Piątek w gospodzie. Jeśli zacznę śpiewać, zabierz mi kufel.
 Ciągle tu wracasz. Większości ludzi wystarczy piasek w jednym bucie i już ich nie ma.
 Mama wypłynęła w roku, w którym zgasła Latarnia. Nie utonęła. Ona po prostu... nie mogła nas znaleźć.
 Zostawiłam na dziobie miejsce na imię. Nie patrz tak na mnie. Jeszcze się waha.
 Kiedy idziesz pomostem, słyszę twoje kroki i wiążę zły węzeł. Za każdym razem.
 Zbudowałam jedenaście łodzi, żeby stąd odpłynąć. Dwunasta ma dwa miejsca i chyba jest po to, żeby zostać.
-Dzień dobry, kochanie. Złowiłam ci wschód słońca. O, tam jest. Uważaj na haczyk.
-Przeniosłam narzędzia do szopy. I na ganek. I, no, do wanny. Dzień dobry, kochanie.
+Dzień dobry, kochanie. Wypłynęłam wcześnie i złowiłam ci wschód słońca. O, tam jest. Uważaj na haczyk.
+Dzień dobry, kochanie! Przeniosłam narzędzia do szopy. I na ganek. I, no, do wanny.
 Drugi rok! Mewy cię zaakceptowały. Powiedziały mi to, kradnąc ci kanapkę.
 Wysoka Latarnia... jeśli znów zapłonie, ktoś tam na morzu może ją zobaczyć. Staram się nie mieć nadziei zbyt głośno.
-Och, ty piękności! Nie ty. No. Ty też.
+Och, ty piękności! ...To było do prezentu, nie do ciebie. No. Do ciebie też.
 Porządny połów. Dzięki!
 Dzięki. Znajdę na to jakiś haczyk.
 Eee. Mogę tego... użyć jako przynęty?
 Ja nie tańczę, ja dryfuję. Chodź podryfować.
 [rowan]
 Snycerz
-Och. Dzień dobry. Stoisz na... nie, nic się nie stało, to tylko mech. Jestem Rowan. Witaj.
+Och. Dzień dobry. Stoisz na... nie, nic się nie stało, to tylko mech. Witaj w Wickmere. Jestem Rowan.
 Tata buduje domy. Ja głównie sowy. Na sowy jest mniejszy popyt.
 Jeśli zostawisz kilka drzew, same się rozsieją. Las dużo wybacza, jeśli mu pozwolić.
 Na duże pniaki trzeba przynajmniej miedzianej siekiery. Zużyta stal tylko się odbija i robi człowiekowi przykrość.
@@ -53,21 +53,21 @@ Och. Na pewno jest to bardzo udany egzemplarz.
 W tłumie mam ochotę być meblem. Zostaniesz blisko?
 [sable]
 Zielarka i badaczka gwiazd
-Masz ziemię na nosie i ćmę na ramieniu. Nie? Sprawdź za miesiąc. Jestem Sable.
-Nie wiedźma. Zielarka w dobrym kapeluszu. Ta różnica liczy się przy podatkach.
+Masz ziemię na nosie i ćmę na ramieniu. Nie? To sprawdź za miesiąc. Jestem Sable i zwykle mówię za wcześnie.
+Nie jestem wiedźmą. Jestem zielarką w dobrym kapeluszu. Ta różnica liczy się przy podatkach.
 Gwiazdy są dziś bardzo głośne. Zawsze są. Po prostu ludzie je zagadują.
 Esencja zbiera się w każdym, kto o coś dba. Vesper nauczy cię ją wydawać.
 Fiołki pod brzozami. Weź trzy, zostaw cztery. Nie pytaj, kto liczy.
 W pogodne letnie noce przy pomoście wypływa płaszczka, srebrna jak moneta. Widziałam ją dwa razy.
 Zbliża się Głucha Noc. Wszyscy się przebierają. Ja się rozbieram z przebrania.
-Niebo jest teraz najostrzejsze. Przyjdź do teleskopu. Weź coś gorącego.
+Niebo jest teraz najostrzejsze, więc przyjdź którejś nocy do teleskopu. Weź coś gorącego.
 Deszczówka z tej grani smakuje żelazem i dawnymi kłótniami.
 Większość ludzi przychodzi po maść. Ty przychodzisz porozmawiać. Na pewno dobrze się czujesz?
 Przyjechałam do Wickmere zbadać, czemu nad samym Cyplem Latarni nie widać żadnej gwiazdy. Jest tam dziura w kształcie światła.
 Nazwałam kometę. Wraca za sześćdziesiąt lat. Chcę, żebyś razem ze mną złości{ł|ła} się na to czekanie.
 Postawiłam sobie karty i na każdej jesteś ty. Wyjątkowo irytująca talia.
 Naniosłam na mapę tysiąc stałych punktów, a kieruję się światłem w twoim kuchennym oknie.
-Śniło mi się, że przynosisz mi herbatę. Budzę się, a tu herbata. Widzisz problem. Jestem szczęśliwa.
+Śniło mi się, że przynosisz mi herbatę. Budzę się, a tu herbata, i teraz nie wiem, co jest snem. Widzisz problem. Jestem szczęśliwa.
 Kapelusz ma teraz własne krzesło. Proszę to uszanować. Dzień dobry, moje serce.
 Świecisz jaśniej niż rok temu. To nie komplement, tylko pomiar. To także komplement.
 Pomrok nie jest zły, @. To żal, który nie ma gdzie usiąść.
@@ -78,10 +78,10 @@ Jakie to... solidne.
 Daję takim imprezom godzinę. Minęło pięćdziesiąt osiem minut. ...Mogłabym zostać dwie.
 [toby]
 Piekarz
-Ktoś nowy! Masz, potrzymaj. Gorące. Przepraszam! To bułka. Witaj w Wickmere! Jestem Toby!
+Ktoś nowy! Masz, potrzymaj. To bułka. ...Och, przepraszam, gorąca bułka! Witaj w Wickmere! Jestem Toby!
 Jestem na nogach od czwartej. Ciasta nie obchodzą twoje uczucia, ale punktualność owszem.
 Jeśli wyhodujesz pszenicę, młynek zrobi z niej mąkę. Wtedy możemy porozmawiać *poważnie*.
-Pim zjadł bochenek z wystawy. Ten polakierowany. Pimowi nic nie jest. Bochenek gorzej.
+Pim zjadł bochenek z naszej wystawy, ten polakierowany. Pimowi nic nie jest. Bochenek gorzej.
 Sezon na truskawki! Mam plan tortu. Z rysunkiem technicznym.
 W kuchni jest jak w piecu. No, jest w niej piec. Wiesz, o co chodzi.
 Dynia we wszystkim. Śnię na pomarańczowo.
@@ -96,7 +96,7 @@ Dzień dobry! Teraz masz mąkę na policzku. To było specjalnie.
 Ciasto wyrosło, zakwas nakarmiony i nazwany na twoją cześć. Strasznie bąbelkuje.
 Dwa piece. DWA. Przechodzę obok nich tylko po to, żeby powiedzieć dzień dobry.
 Mama wpada codziennie sprawdzić, czy nie jem surowego ciasta. Jem trochę surowego ciasta.
-Zima na moim chlebie żytnim i żyjesz. To już prawie rodzina. Żytnia rodzina. Już przestaję.
+Cała zima na moim chlebie żytnim i żyjesz, więc to już prawie rodzina. Żytnia rodzina! ...Już przestaję.
 Babcia mówiła, że gdy Latarnia płonęła, chleb rósł wyżej. Chciałbym to sprawdzić.
 Mówisz poważnie? CZY TY... zaraz popłaczę się w ciasto na bułki!
 Ooo! Już dokładnie wiem, co z tego upiekę.
@@ -105,7 +105,7 @@ Och, eee. To... dość daleko od ciasta, prawda?
 Zrobiłem czterdzieści placków. Jest nas trzydzieści jeden osób. Policzyłem i czuję się świetnie.
 [juniper]
 Kustoszka muzeum
-Ty jesteś... nie mów. Wickfield. Rodzina Odile, trzecie pokolenie w bok. Mam cię w księdze! Jestem Juniper.
+Ty jesteś... nie, nie mów. Wickfield! Rodzina Odile, trzecie pokolenie w bok! Wiedziałam, bo mam cię w księdze. Jestem Juniper.
 Muzeum płaci wdzięcznością, a czasem nagrodami. Przynoś mi wszystko, co stare i dziwne.
 Tam, gdzie ziemia w kopalni i na plaży wygląda jak ruszana przez robaki, leżą artefakty. Kop delikatnie. Albo w ogóle kop.
 W kronikach miasteczka jest dziura długości dokładnie jednej nocy. Sprzed trzydziestu lat. Nie daje mi spać.
@@ -120,17 +120,17 @@ Na marginesie księgi znalazłam pismo twojej ciotki. Jest tam: „Wybacz mi, Is
 Wszystko opisuję etykietami. Tego nie umiem opisać, a próbowałam kilku krojów pisma.
 Historia to to, co postanawiamy zatrzymać. Ciebie bardzo chciałabym zatrzymać.
 Nasz pierwszy piknik jest w archiwum. W dziale „Istotne”.
-Ułożyłam przyprawy alfabetycznie. Przywykniesz. Kocham cię. To jest pod K.
+Ułożyłam przyprawy alfabetycznie. Przyzwyczaisz się. I kocham cię. To jest pod K.
 Od teraz oficjalnie należysz do historii. Gratuluję. Wyprostuj się.
 Jeśli Latarnia znów zapłonie, chcę mieć krzesło, ołówek i niczym niezasłonięty widok.
-Czy ty wiesz, co to JEST? Oczywiście, że wiesz. Przynios{łeś|łaś} to mnie. Przynios{łeś|łaś} to MNIE.
+Czy ty wiesz, co to JEST? ...Oczywiście, że wiesz, dlatego to przynios{łeś|łaś}. Można to było sprzedać, a przynios{łeś|łaś} to MNIE.
 Och, to idzie prosto do gabloty!
 Dziękuję. Zapiszę, skąd pochodzi.
 Jest bardzo... niedawne.
 To święto jest starsze niż ratusz. Mam jedenaście ciekawostek. Mogę?
 [caspian]
 Wędrowny bard
-Ach, następca rzepowego tronu! Caspian Rook. Pieśni, opowieści i skromny niezapłacony rachunek w barze.
+Ach, następca rzepowego tronu! Jestem Caspian Rook. Do usług: pieśni, opowieści i skromny niezapłacony rachunek w barze.
 Zatrzymałem się tu tylko na jedną noc. Było to dość dawno temu. To bardzo długa noc.
 Każde miasteczko ma pieśń, której nie chce śpiewać. Wasze milknie przy słowie „latarnia”.
 Zapytaj, jak przechytrzyłem barona. Nie o zakończenie. Tylko o pierwszą połowę.
@@ -139,7 +139,7 @@ Rano występowałem przed mewami. Trudna publiczność. Rzuciły krabem.
 No, TO jest pora roku w tonacji molowej.
 Drogę zasypał śnieg. Co za szkoda. Będę musiał zostać i siedzieć w cieple.
 Deszcz trzyma publiczność w domu. Zawsze mówiłem, że pogoda to mój najlepszy impresario.
-Wysłuchał{eś|aś} całej ballady. Wszystkich dziewiętnastu zwrotek. Źle się czujesz czy wspierasz sztukę?
+Wysłuchał{eś|aś} całej ballady, wszystkich dziewiętnastu zwrotek! Źle się czujesz czy wspierasz sztukę?
 No to prawda. Nie było żadnego barona. Był chłopak, który wyszedł z domu i był zbyt dumny, żeby napisać.
 Napisałem list do siostry. Prawdziwy, bez rymów. Wyślesz go, zanim zacznę go poprawiać?
 Zrymowałem twoje imię ze wszystkim. Nic nie pasuje lepiej niż samo imię.
@@ -156,7 +156,7 @@ Zachowaj dla mnie taniec, kieliszek albo alibi.
 [linnea]
 Lekarka
 Doktor Frost. Po godzinach Linnea, a podobno kiedyś będę miała jakieś „po godzinach”. Czy ty porządnie jadasz?
-Kto padnie w kopalni, tego ktoś mi przynosi. Zwykle Emeric. Narzeka. Najpierw zjedz.
+Jak padniesz w kopalni, ktoś musi cię do mnie przynieść. Zwykle Emeric, i potem narzeka. Dlatego najpierw zjedz.
 Kładź się przed północą. To nie rada, to recepta.
 Przyjechałam na rok. Wieś wciąż miała kolana i łokcie, więc zostałam.
 Katar sienny, odciski i trzy osobne wypadki z latawcem. Czyli wiosna.
@@ -180,9 +180,9 @@ Udam, że nie widzę, co niesiesz.
 Mam bandaże. Zawsze mam bandaże. No już, baw się dobrze.
 [emeric]
 Kowal
-Emeric. Kowal. Noś rudę, noś sztabki, noś tępe narzędzia. Pogawędki płatne osobno. ...To był żart.
+Emeric, kowal. Noś rudę, sztabki albo tępe narzędzia. Pogawędki płatne osobno. ...To był żart.
 Pięć sztabek i trochę monet, a rano oddam narzędzie ostrzejsze.
-Miedź na górze. Żelazo za wodą. Srebro pod korzeniami. Złoto tam, gdzie płonie. O tym, co niżej, nie rozmawiam.
+Miedź jest na górze, a żelazo za wodą. Srebro leży pod korzeniami, a złoto tam, gdzie płonie. O tym, co niżej, nie rozmawiam.
 Skały, które na ciebie patrzą, to nie skały. Bij pierw{szy|sza}.
 Wszyscy chcą motyki. Zrobiłem dziewięć. Zamykam oczy i widzę motyki.
 Kuźnia latem. W osiemdziesięciu procentach jestem wodą i ona właśnie wychodzi.
@@ -192,10 +192,10 @@ Deszcz na gorącym łupku. Nie ma lepszego zapachu.
 Naostrzyłem ci kosę, kiedy mówi{łeś|łaś}. Nie chciałem przerywać.
 Mój dziadek był w ekipie, która zapieczętowała dolną kopalnię. Nigdy nie powiedział dlaczego.
 Babcia mówi, że wrócił tamtej nocy do domu i zapytał, kto to I.V. A pracował obok niej dziesięć lat.
-Zrobiłem to. Pierścień. Do furtki. Taki do furtki. ...Idę walnąć w coś młotem.
+Zrobiłem ci pierścień. To znaczy, do furtki. Taki pierścień do furtki. ...Idę walnąć w coś młotem.
 Metal pamięta ręce, które nad nim pracowały. Chciałbym, żebyś tak popracowa{ł|ła} nade mną.
 Mam dla ciebie drugie śniadanie. Zawinięte w tę dobrą skórę.
-Naprawiłem zawiasy, czajnik i łóżko. Siadaj. Jedz. Lubię patrzeć, jak tu jesteś.
+Naprawiłem ci zawiasy, czajnik i łóżko, więc nie ma już nic do roboty. Siadaj i jedz. Lubię patrzeć, jak tu jesteś.
 Machasz lepiej niż rok temu. Już mniej, jakby skała miała przyjąć przeprosiny.
 Klosz tej latarni odlano w tej kuźni. Znalazłem formę. Powiedz słowo i rozpalam piec.
 ...Hm. To. No. To jest naprawdę dobre.

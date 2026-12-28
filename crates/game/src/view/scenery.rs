@@ -170,6 +170,7 @@ impl View {
             let fr = if anim { fr % 2 } else { 0 };
             let fr = match k {
                 "hearth" | "bigforge" | "breadoven" | "bellows" | "cauldron" => (t * 6.0) as u32 % 4,
+                "mailbox" => (w.unread() > 0) as u32,
                 "wallclock" | "gclock" => (t * 2.0) as u32 % 4,
                 "stove" | "candles" | "frogtank" | "quench" => slow % 4,
                 "spinwheel" => 0,
@@ -226,22 +227,37 @@ impl View {
                         }
                         im
                     });
-                    c.push(
-                        -27000,
-                        quad(sp, p.x * 16 + 1 - n, (p.y + 1) * 16)
-                            .size(14, len)
-                            .flat(
-                                (s.dark * 3 / 4) << 24
-                                    | if hour < 9.0 {
-                                        0xffe0a8
-                                    } else if hour > 16.0 {
-                                        0xffc888
-                                    } else {
-                                        0xfff4d0
-                                    },
-                            )
-                            .lean(n),
-                    )
+                    let hue = if hour < 9.0 {
+                        0xffe0a8
+                    } else if hour > 16.0 {
+                        0xffc888
+                    } else {
+                        0xfff4d0
+                    };
+                    let hue = (s.dark * 3 / 4) << 24 | hue;
+                    // it lies on the boards, and stops where a wall begins
+                    let (from, top) = (p.x * 16 + 8, (p.y + 1) * 16);
+                    let wall = |x: i32, y: i32| m.at(x.div_euclid(16), y.div_euclid(16)) == G::Wall;
+                    let row = |r: i32| {
+                        let x = p.x * 16 + 1 - n + n * (len - r) / len;
+                        let hid = |x: i32| (x.min(from)..=x.max(from)).any(|x| wall(x, top + r));
+                        let a = (0..14).find(|k| !hid(x + k)).unwrap_or(14);
+                        let b = (a..14).find(|k| hid(x + k)).unwrap_or(14);
+                        (x, a, b - a)
+                    };
+                    if (0..len).all(|r| row(r).2 == 14) {
+                        c.push(-27000, quad(sp, p.x * 16 + 1 - n, top).size(14, len).flat(hue).lean(n))
+                    } else {
+                        for r in 0..len {
+                            let (x, a, wide) = row(r);
+                            if wide > 0 {
+                                let mut q = quad(sp, x + a, top + r).size(wide, 1).flat(hue);
+                                (q.sx, q.sy) = (q.sx + a as i16, q.sy + (r * 24 / len) as i16);
+                                (q.sw, q.sh) = (wide as i16, 1);
+                                c.push(-27000, q)
+                            }
+                        }
+                    }
                 }
             }
             if let Some(q) = c.items.last_mut() {

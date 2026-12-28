@@ -9,7 +9,7 @@ a+morn: The sun is very loud this morning.
 a+noon: It is noon. My shadow has gone home for lunch.
 a+eve: This is my favourite part. Everything is putting on its blue coat.
 a+rain: Each one of those is a very small, wet lamp going out. I try not to take it personally.
-b: I tried bread. I did not eat it. I sat beside it while it was warm. I think that is the best part.
+b: I have tried bread. I did not eat it, but I sat beside it while it was warm. I think that is the best part of it.
 b: You leave a light in the kitchen window. You say that it is so you do not trip. I say it is so I do not worry.
 b: I asked a moth what she wanted from the candle. She said, 'To be there.' I have thought about it all week.
 b: Tell me something that you did today. | I worked in the field. > +8 > You put your hands in the dark, and you came back with something orange. And you say that you know no magic! | I spoke to people. > +8 > All those faces! And each one with somebody inside it! How do you ever get anything done?
@@ -23,13 +23,13 @@ b: Little Finn waved at me through the hedge. He told me that I was 'a good shap
 c: When you come up the path at night, I turn myself up. Only a little. I do not think that you have noticed.
 c: I have kept company with lampkeepers for three hundred years. You are the only one who has asked if I was cold.
 c: I am learning to miss people before they go. Odile said that it was a waste of good company. But I think it makes the edges brighter.
-c: May I ask a large question? | Of course. > +10 > When you are gone, who should I tell about you? I should like to get it right. I have started a list. It begins with your boots. | Is it about string? > +10 > [happy]It is always, in some way, about string. But no. It was only this. Are you happy here? ...Good. I had bet the spider that you were.
+c: May I ask a large question? | Of course. > +10 > When you are gone, who should I tell about you? I should like to get it right, and so I have started a list. It begins with your boots. | Is it about string? > +10 > [happy]No, it is not about string, though in some way it always is. I only wanted to ask if you are happy here. ...Good. I had bet the spider that you were.
 c: I dreamed. I do not sleep, so I cannot say how. You were in it, and you had left the gate open, and everybody came in.
 c: There is a word for what this porch is, when you are on it. I looked it up. It is a very short word. It is 'home'.
 c: I used to think I guarded a flame. I believe that I only ever guarded the people looking at it.
 spring+a: Something has come up by the wall! It is green! Did you know about this?
 spring+b: The new moths are out. They have so many questions. I told them all to come to you.
-spring+c: A bud opened as you walked by. It had been waiting. I shall not tell you which one. You would only be embarrassed.
+spring+c: A bud opened as you walked by just now. I think that it had been waiting for you. I shall not tell you which one, for you would only be embarrassed.
 summer+a: The fireflies asked me to join them. I had to explain that I am not that sort of light.
 summer+b: The day goes on and on. I put a leaf over my head, and I think about candles.
 summer+c: You fell asleep on the step. I kept the gnats away. I told them that you were a very important turnip.
@@ -38,22 +38,22 @@ fall+b: I like Hollow Night. For one evening, everybody dresses like me.
 fall+c: It gets dark early now. I have noticed that you stay longer. I do not say that I arrange it.
 winter+a: It is so white! Somebody has rubbed the whole farm out! Shall we draw it in again?
 winter+b: Breath is wonderful. You are all little chimneys, in winter. You are all lit.
-winter+c: Come close. I am warmer than I look. Odile used to dry her socks on me. I was honoured. I was also rather damp.
+winter+c: Come close, for I am warmer than I look. Odile used to dry her socks on me. I was honoured. I was also rather damp.
 sun: Is it the day when nobody does anything? I am very good at it. I have been training.
 fri: I can hear music from the town. It comes over the hill in pieces. I have been putting them in order.
 dark: It is dim, still. But look. There are two of us holding it. That is twice as many as last year.
-lit: They are burning! All four! They keep telling each other jokes! I had forgotten what TERRIBLE jokes Ember tells!
+lit: All four flames are burning, and they keep telling each other jokes! I had forgotten what TERRIBLE jokes Ember tells!
 lit+c: She is home. She comes to sit with me, sometimes. She complains about her knees. Thirty years in the deep dark, and it is the knees that she minds.
 y2: Ships! I put on my best glow, and I waved with all of it. One of them waved back. It may have been a sail.
 y3: The water came over your low field, in the night. I stood in it, and I shone as hard as I could. It was not very useful. But you found the gate by me. You did. You found the gate.
 y4: A road goes to one place. A light goes to all of them. I do not wish to be rude about roads.
 y5: They chose a new mayor by putting paper in a box. Nobody fought a dragon. Are you sure that it counts?
-y6: Somebody came to the gate and wept because the farm was still here. I did not know them. I wept too. I did not want them to do it alone.
+y6: Somebody came to the gate, and they wept because the farm was still here. I did not know them, but I wept too. I did not want them to do it alone.
 y7: It has not rained for so long. I said that I was against rain. I wish to take it back. If anybody is keeping a list, I take it back.
 y8: Hesper came to see me. She looked right at me, and she said, 'Oh, there you are. I wondered where I'd put you.' She has always been able to see me, you know. On her bad days best of all.
 y9: The small loud one came to say goodbye. Pim. He could see me quite clearly. He said, 'I thought I made you up.' I said that I had often wondered that about him.
 y10: Ten years. It is a blink. I have had three hundred of them. This is the one that I would keep.
-a: What does this do? Oh. It is a button. I see. It does buttoning.
+a: What does this little round thing on your coat do? ...Oh, it is a button. I see. It does buttoning.
 b: Isolde says that I hum. I do not hum. I resonate.
 c: If you were a lamp, I would not trim your wick at all. I would only make sure that nobody stood in the draught.
 b: A beetle has moved into the shrine. He says that it is temporary. He has put up a shelf.
@@ -61,7 +61,7 @@ a: You smell of earth and work. It is a very honest smell. It is a very strong o
 b: I looked at myself in the pond. The pond said, 'More.' I was so touched that I stayed there until dawn.
 c: Do not tell the lantern. But yours was always the window that I liked best.
 y4+b: Tamsin talks to the lantern when she is polishing it. She tells it about her day. The flames have asked me to find out how it ends with the greengrocer.
-eve+b: I have been saving this. Look up. Not there. There. That one is new.
+eve+b: I have been saving something for you. Look up. No, not there. There. That star is new.
 morn+b: The dew is on. Every blade has its own small sun. I went round and wished each of them good luck.
 rain+b: Isn't it dreadful? Shall we stand under the eaves, and be dreadful together?
 b: The one called Greta came to the shrine. She said, 'I don't believe in you.' And then she gave me a bun. I have decided to like her very much.
@@ -77,7 +77,7 @@ c: Alder lights a wick on the ridge, at dusk. He thinks that it is for himself. 
 c: The clockmaker winds his clocks, and the painter looks for her colours, and I go and sit between them. It is very warm there.
 fall+b: The smith makes flowers, late, when he thinks that nobody can see. I give him a little more light. He believes it is the coals.
 winter+b: Cass looks for a light, when he rows home. For years there was not one. So I used to go and sit on the end of the jetty. I am not very big. I do hope that he saw.
-y2+b: The new sailors tell stories about a ghost on the headland. I went to look for her. I was so excited. I believe that it was me.
+y2+b: The new sailors tell stories about a ghost on the headland. I was so excited that I went to look for her. ...I believe that it was me.
 y6+b: So many windows. I used to know them all by name. I have had to begin a second list.
 == Seed Packets :: Vesper asks you to read to her, as Odile used to.
 - Would you do something for me? You may say no. It is only that I have a very great longing.
@@ -88,7 +88,7 @@ y6+b: So many windows. I used to know them all by name. I have had to begin a se
 - There were two coats, and two cups, and two voices on the stairs. When the light burned, they did not grow old. It was a gift, or it was a wage. I was never sure which.
 - One of them went down. And I have found that I am the only one who remembers her laugh. It is a great weight for something with no arms.
 ? What did it sound like? > +30 > Like somebody dropping a tray and being glad. ...There. Now there are two of us who know. It is already lighter. Isn't that strange? That is how it was always meant to work.
-? I'll help you carry it. > +35 > She used to say that. 'Share the dark, and it's small.' No. Odile said it to HER. Oh, you have the very same shape of mouth when you say it.
+? I'll help you carry it. > +35 > She used to say that. 'Share the dark, and it's small.' Or no, it was Odile who said it to HER. Oh, you have the very same shape of mouth when you say it.
 == What Odile Regretted :: Vesper tells you a secret about your great-aunt.
 - I want to tell you something about Odile. She never told anyone. She did not tell me. I was only in the curtains.
 - She went to the mine every winter, on the longest night. She sat by the gate, with a lamp and a flask. And she read the seed packets aloud. She read them down into the dark, in case anybody was listening.
@@ -96,9 +96,9 @@ y6+b: So many windows. I used to know them all by name. I have had to begin a se
 ? She never gave up on her. > +35 > No. She gave up on nearly everything else. But not on that. When she could not walk there any more, she opened the window, and she read louder.
 == A Moth's Idea of a Party :: Vesper would like to go to the inn but isn't sure how.
 - I have heard that there is a building where everybody goes. It is lit. It is warm. There is singing. I have been outside the window eleven times.
-- But I do not know how one goes IN. There is a door. Is there a word? Does one bring a leaf?
-? You just come in. > +40 > Just... in? Without being asked? And nobody says, 'What are you?' ...I sat in the rafters. By the big lamp. I stayed until the end. Gus said, 'Good light tonight,' and nobody knew why he was right.
-? I'm asking you. Come with me. > +45 > [love]You are ASKING me. I have been waiting for three hundred years to be asked to something. I shall need a moment. I seem to be shining on your boots.
+- But I do not know how one goes IN. There is a door, but is there a word to say to it? Does one bring a leaf?
+? You just come in. > +40 > Just... in? And nobody asks, 'What are you?' ...I did it. I sat in the rafters, by the big lamp, until the very end. Gus said, 'Good light tonight,' and nobody knew why he was right.
+? I'm asking you. Come with me. > +45 > [love]You are ASKING me. I have been waiting for three hundred years to be asked to something, so I shall need a moment. I seem to be shining on your boots.
 == The Jar :: Vesper has been keeping small lights in a jar.
 - I would like you to see my collection. I do not show it to people. I do not, as a rule, know any people.
 * It's an old jam jar. Inside are dozens of tiny sparks. When you lean close, each one is a sound. A laugh. A spoon in a cup. A door, and somebody saying, 'I'm home.'
@@ -106,27 +106,27 @@ y6+b: So many windows. I used to know them all by name. I have had to begin a se
 ? They're beautiful. > +40 > I was going to put them in the lantern. But it does not need them. So I thought that they might be yours. For the winter. For when there is one that does not have any in it.
 == Moulting :: Vesper is changing, and it worries her.
 - I am coming apart. Please do not be alarmed. I am very alarmed, so there is no need for two of us.
-- It is my wings. They have gone thin. There is dust on everything. I left some on your hat. I have never been this old before.
+- It is my wings. They have gone thin, and the dust is coming off them on to everything. I left some on your hat. I have never been this old before.
 ? Does it hurt? > +40 > No. It itches. It itches like a word that you cannot remember. ...Will you stay? I do not think that I can be looked at. But I should like to know that you are not looking from close by.
-? Do moths do this? > +40 > * You sit with your back to the shrine all night. Near dawn there is a sound like a page being turned. // - ...You may look now. Oh, please do look. They are GOLD, @. They have come in GOLD.
+? Do moths do this? > +40 > * You sit with your back to the shrine all night. Near dawn there is a sound like a page being turned. // - ...You may look at my wings now. Oh, please do look! They have grown back, @, and they have come in GOLD.
 == Number One Hundred :: Vesper has been thinking about all the keepers she has known.
 - I have been counting the keepers. There have been a hundred. I had thought that you were ninety-nine. I had forgotten to count one. She was only here for a week. She was afraid of heights.
-- I used to dread it. The new coat on the hook. I used to think, 'Oh, here is another one that I shall have to lose.'
+- I used to dread seeing a new coat on the hook. I would think, 'Oh, here is another one that I shall have to lose.'
 ? And now? > +45 > Now I think, 'Oh, here is another one that I get to MEET.' It is the same sentence. I have only been standing at the wrong end of it.
 ? What was number one like? > +45 > She was a fishwife. Her husband was late home. She lit a fire on the headland, and she stood by it all night, and she shouted his name. That was all. That is all the Long Lantern ever was. Somebody standing there, and shouting a name.
 == The Little One in the Hedge :: Vesper has found another moth-spirit.
-- I must show you something. You must breathe very quietly. You must not breathe on it.
+- I must show you something, but you must breathe very quietly. And you must not breathe on it.
 * In the hedge, under a leaf, is a spark about as large as a grain of rice. It wobbles. It is trying very hard.
-- It was not there yesterday. I think that it is NEW. I did not know that there could be new ones. I thought I was the last of us.
+- That little light was not there yesterday. I think that it is NEW. I did not know that there could be new ones. I thought that I was the last of us.
 ? Where did it come from? > +45 > I asked it. It said, 'The inn.' And then it said, 'The party.' And then it fell over. I think, @, that you have all been so happy that some of it woke up.
 ? You'll have company. > +45 > It asked me what I was. I opened my mouth to say 'a guardian of the flame'. And I heard myself say, 'I am your big sister.' I do not know where I got it. I believe that it was in the jar.
 == Lessons :: Vesper is teaching the little spark.
-- I am a teacher now. I have been doing it as Odile did. I gave it a name, a shelf, and a seed packet. It is called Pip.
+- I am a teacher now, and I have been doing it as Odile did. So I gave the little one a name, a shelf, and a seed packet. It is called Pip.
 - It wants to be ENORMOUS. It tries to be the sun. It lasts for a second, and then it lies on its back, and it says, 'Again.' I do not know how to tell it that it is enough.
 ? Tell it exactly that. > +50 > I did. I said, 'You are enough.' It asked, 'Enough for what?' I thought about it for a whole night. And I said, 'To find the gate by.' It was very quiet. And then it went and it sat on your gatepost. It has been there every night since.
-? Who told you? > +50 > ...You did. You never said it. You came in, and you put down your bag, and you said, 'Hello, Vesper,' as if I were a thing that ought to be there. Oh! I shall just say 'hello' to it. Every day. In that same voice.
+? Who told you? > +50 > ...You did, though you never said it in words. You came in, and you put down your bag, and you said, 'Hello, Vesper,' as if I were a thing that ought to be there. Oh! Then I shall just say 'hello' to it, every day, in that same voice.
 == The Lamp in the Kitchen Window :: Ten years on, Vesper tells you what she wrote down about you.
-- I have finished the list. About you. I said that I should like to get it right. It took ten years. May I read it?
+- I have finished the list that I was making about you. I said that I should like to get it right, and so it took ten years. May I read it to you?
 ? Please. > +50 > * 'Boots. Leaves the gate open. Says hello to the kettle. Sings when it rains. Plants a thing, and then goes and looks at it the next day, in case. Was asked to light a lantern, and lit everybody else first.' // - And then there is a line that I had to cross out, because I had shone on it, and it was smudged.
 ? What did the last line say? > +50 > It said, 'Be patient.' I had only written it to remind myself. ...But it said something underneath, too. It said, 'It was worth it.' I do not remember writing that. It is in Odile's hand. No. No, it is not. It is in mine. When did my hand become like hers?
-- [love]You will leave the light on? In the kitchen? I know that you say it is so you do not trip.
+- [love]You will leave the kitchen light on for me? I know that you say it is so you do not trip.

@@ -215,6 +215,7 @@ impl World {
             + self.p.buff("attack")
             + if self.p.perk("duelist") { 5 } else { 0 }
             + if self.charm("cinder_bead") { 6 } else { 0 }
+            + if self.charm("whetstone") { 4 } else { 0 }
     }
     pub fn sword_damage(&self, tier: u8) -> i32 {
         SWORD[tier.min(5) as usize] + self.might()

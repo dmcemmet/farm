@@ -250,6 +250,7 @@ pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
                 (vec![i(Act::Jump)], "Jump, dive, leap aside"),
                 (vec![i(Act::HotPrev), i(Act::HotNext), "rs"], "Choose from the hotbar"),
                 (vec![i(Act::Spell)], "Cast a spell"),
+                (vec![i(Act::Walk), i(Act::Spell)], "Change spell"),
                 (vec!["menu"], "Pause"),
             ],
             vec![

@@ -135,6 +135,36 @@ impl Dc<'_> {
     fn push(&mut self, z: i32, q: Quad) {
         self.items.push((z, Quad { x: q.x - self.cx as i16, y: q.y - self.cy as i16, ..q }))
     }
+    /// Indoors, the top of a wall is nearer than what stands beside or against it, so it hides whatever sticks out past it.
+    fn tuck(&mut self, m: &Map) {
+        let top = |x: i32, y: i32| art::terrain::wall_top(m, x, y);
+        for (z, q) in &mut self.items {
+            if q.w != q.sw || q.h != q.sh || *z > 16000 {
+                continue;
+            }
+            let (l, t) = (q.x as i32 + self.cx, q.y as i32 + self.cy);
+            let mid = l + q.w as i32 / 2;
+            // the line on the floor that it stands along
+            let foot = if *z > -20000 { *z } else { t + q.h as i32 / 2 };
+            if top(mid, foot) || m.at(mid.div_euclid(16), foot.div_euclid(16)) == G::Void {
+                continue;
+            }
+            let left = (l..mid).rev().find(|x| top(*x, foot)).map_or(0, |x| x + 1 - l) as i16;
+            let right = (mid..l + q.w as i32).find(|x| top(*x, foot)).map_or(0, |x| l + q.w as i32 - x) as i16;
+            q.sx += if q.flags & 2 == 0 { left } else { right };
+            q.x += left;
+            q.w -= left + right;
+            q.sw = q.w;
+            // chimney breasts and stove pipes go up through the ceiling, not over it
+            if *z > -20000 && (t < 3 || m.at(mid.div_euclid(16), foot.div_euclid(16)) == G::Wall) {
+                let up = (t..foot).rev().find(|y| top(mid, *y)).map_or(0, |y| y + 1 - t) as i16;
+                q.sy += up;
+                q.y += up;
+                q.h -= up;
+                q.sh = q.h
+            }
+        }
+    }
     /// Standing on a tile footprint: bottom-centre anchored.
     fn stand(&mut self, s: Sp, tx: i32, ty: i32, w: i32, h: i32, z: i32, tint: u32) {
         let x = tx * 16 + w * 8 - s.w as i32 / 2;
@@ -315,6 +345,9 @@ impl View {
         }
         self.specks(&mut c);
         self.marks(&mut c);
+        if !id.outdoor() && id != MapId::Mine {
+            c.tuck(w.map(id))
+        }
         c.items.sort_by_key(|i| i.0);
         f.world.extend(c.items.iter().map(|i| i.1));
 
@@ -327,7 +360,7 @@ impl View {
         if bright < 640 {
             let (px, py) = (w.p.x as i32, w.p.y as i32 - 12);
             if id == MapId::Mine {
-                c.light(px, py, 118, 0xffd8a0, 190)
+                c.light(px, py, if w.charm("carbide_lamp") { 158 } else { 118 }, 0xffd8a0, 190)
             } else if bright < 480 {
                 c.light(px, py, 54, 0xffd8a0, 90)
             }

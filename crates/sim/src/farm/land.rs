@@ -26,7 +26,7 @@ impl World {
         c[0] = Some(Stack::new(it("wood"), 20));
         c[1] = Some(Stack::new(it("cabbage_seeds"), 2));
         c[2] = Some(Stack::new(it("torch"), 4));
-        self.put(MapId::FarmHouse, 13, 6, Obj::Chest(c));
+        self.put(MapId::FarmHouse, 13, 8, Obj::Chest(c));
         for _ in 0..3 {
             self.spawn_forage()
         }

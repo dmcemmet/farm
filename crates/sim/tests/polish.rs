@@ -7,6 +7,14 @@ fn every_line_has_one_translation() {
 }
 
 #[test]
+fn everybody_speaks_polish() {
+    let known: std::collections::HashSet<&String> = POLISH.pairs().map(|p| p.0).collect();
+    for (n, v) in sim::data::DATA.npcs.iter().zip(sim::tale::VOICES.iter()) {
+        assert!(v.quick.iter().any(|q| known.contains(&q.text)), "{} has no page in the catalogue", n.id)
+    }
+}
+
+#[test]
 fn translations_keep_their_blanks() {
     let mut bad = vec![];
     for (en, pl) in POLISH.pairs() {
