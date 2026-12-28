@@ -99,10 +99,25 @@ The two games' wikis were read for how their systems fit together. Names, text, 
 | Crops, quality, shipping | seasons of 28 days, three grades above plain | Stardew |
 | Goods | kegs, jars, looms, furnaces | Stardew |
 | Sprinklers | seven, from a copper one that wets four squares to a tower that wets sixty | Stardew |
-| Mine finds | packs, urns and strongboxes to search; ten found weapons and five charms | both |
+| Fighting | attacks announced and followed by an opening; five kinds of weapon with rows of blows, charged blows and a knack each; a leap that nothing can touch | our own |
+| Mine finds | packs, urns and strongboxes to search; eighteen found weapons and five charms | both |
 | Animals | feeding, petting, moods, rarer coats | both |
 
 Sources: Fields of Mistria wiki: [The Player](https://fieldsofmistria.wiki.gg/wiki/The_Player), [Skills](https://fieldsofmistria.wiki.gg/wiki/Skills), [The Mines](https://fieldsofmistria.wiki.gg/wiki/The_Mines), [Friendship](https://fieldsofmistria.wiki.gg/wiki/Friendship), [Town improvement](https://fieldsofmistria.wiki.gg/wiki/Town_improvement). Stardew Valley wiki: [The Mines](https://stardewvalleywiki.com/The_Mines), [Friendship](https://stardewvalleywiki.com/Friendship), [Fishing](https://stardewvalleywiki.com/Fishing), [Animals](https://stardewvalleywiki.com/Animals), [Skills](https://stardewvalleywiki.com/Skills).
+
+### How hard the mine is
+
+`harness fight` plays the mine with a simulated player who notices an attack late and dodges three in five, carrying what somebody who keeps up would have. A test holds it to these figures.
+
+| Floors | Health a floor of four monsters costs | Seconds a monster |
+|---|---|---|
+| 1 to 20 | about 8 | 2 |
+| 21 to 40 | about 24 | 2.4 |
+| 41 to 60 | about 28 | 3 |
+| 61 to 80 | about 45 | 3.5 |
+| 81 to 99 | about 70 | 3 |
+
+At the start of a stretch the best weapons of the last one are slow going, and the ones found there put that right. In the middle of their stretch all of them fell monsters within a fifth as fast as a sword kept up to date. *First Light*, which comes after the end, is meant to be better than that.
 
 Exact numbers are in the [wiki](wiki/README.md).
 

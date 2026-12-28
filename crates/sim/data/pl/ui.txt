@@ -627,7 +627,7 @@ Collected overnight. Click to take back. = Odbiór nocą. Kliknij, by wyjąć.
 Ship stack = Oddaj wszystko
 Ship one = Oddaj jedno
 Holds 36 stacks. = Mieści 36 stosów.
-Buy ore and coal = Kup rudę i węgiel
+Ore, coal and arms = Ruda, węgiel, broń
 Crack geode, 25g ({n}) = Rozbij geodę, 25 zł ({0})
 Hold the button to work a larger area. = Przytrzymaj przycisk, by objąć większy obszar.
 Fewer swings, tougher targets. = Mniej uderzeń, twardsze cele.
@@ -832,7 +832,6 @@ Brisk = Żwawa
 Instant = Od razu
 Button prompts = Ikony przycisków
 Keyboard = Klawiatura
-Look for updates = Szukaj aktualizacji
 Language = Język
 The game saves by itself each time you sleep. = Gra zapisuje się sama za każdym razem, gdy idziesz spać.
 Controls = Sterowanie
@@ -926,7 +925,6 @@ New farm = Nowa farma
 About = O grze
 Get version {} = Pobierz wersję {0=}
 Fetching the new version: {n}% = Pobieranie nowej wersji: {0}%
-Restart to update = Uruchom ponownie
 Try again = Spróbuj ponownie
 Your farms = Twoje farmy
 Sure? = Na pewno?
@@ -1004,3 +1002,60 @@ Boarded up. Nobody has lived here for years. = Zabite deskami. Od lat nikt tu ni
 You've nothing with you that they need. = Nie masz przy sobie nic, czego im trzeba.
 That's everything! The builders start in the morning. = To już wszystko! Budowlańcy zaczynają rano.
 An hour of hammering. They'll be done a day sooner. = Godzina stukania młotkiem. Skończą o dzień wcześniej.
+
+# updates
+Updates = Aktualizacje
+Ask first = Najpierw pytaj
+What's new = Co nowego
+Restart to update = Uruchom nową wersję
+This is version {}. = To jest wersja {0=}.
+This copy was built from its source, so it can't update itself. = Ta kopia powstała z kodu źródłowego, więc sama się nie zaktualizuje.
+The game looks for a newer version once a day. = Gra raz dziennie sprawdza, czy jest nowsza wersja.
+Look now = Sprawdź teraz
+Looking... = Sprawdzam...
+There is nothing newer. = Nie ma nic nowszego.
+Look again = Sprawdź jeszcze raz
+Version {} is out. = Jest już wersja {0=}.
+Get it = Pobierz
+Fetching the new version: {n}% = Pobieranie nowej wersji: {0}%
+Version {} is ready. It starts the next time you play. = Wersja {0=} jest gotowa. Uruchomi się przy następnym włączeniu gry.
+What it brings = Co przynosi
+New in this version = Nowości w tej wersji
+The day so far is only kept once you sleep. = Dzisiejszy dzień zapisze się dopiero, gdy pójdziesz spać.
+Restart now = Uruchom ponownie
+Can't write here. Move the game to Applications, open it from there and try again = Nie mogę tu zapisywać. Przenieś grę do Aplikacji, otwórz ją stamtąd i spróbuj ponownie
+
+# what is new, from CHANGELOG.md
+Fighting is rebuilt. Monsters show when they are about to strike. = Nowa walka. Widać, kiedy potwór szykuje się do ataku.
+Every kind of weapon has its own way of fighting, and its own charged blow. = Każdy rodzaj broni walczy po swojemu i ma swój potężny cios.
+Twelve more weapons to find or buy, some of them magical. = Dwanaście nowych broni do znalezienia lub kupienia, w tym magiczne.
+The mine gets harder at a steadier pace. = Kopalnia robi się trudniejsza bardziej stopniowo.
+Jump while walking to leap clear of an attack. = Skocz w biegu, by uniknąć ciosu.
+The game keeps itself up to date. See Settings, then Updates. = Gra sama się aktualizuje. Zajrzyj do Ustawień, potem Aktualizacje.
+The whole game can be played in Polish. = W całą grę można zagrać po polsku.
+There is a wiki with everything in it. = Powstała wiki, w której jest wszystko.
+
+# fighting
+Use, plant, strike = Użyj, posadź, uderz
+Jump, dive, leap aside = Skok, nurkowanie, unik
+Hold the button, then let go, for a charged blow. = Przytrzymaj przycisk i puść, by uderzyć z całej siły.
+Jump as you walk to leap clear. = Skocz w biegu, by uniknąć ciosu.
+Hold: dash through them, untouched = Przytrzymaj: przebiegasz przez nich bez szwanku
+Hold: spin and hit all round = Przytrzymaj: obrót i cios dookoła
+Hold: slam the ground and stun = Przytrzymaj: cios w ziemię, który ogłusza
+Hold: run through a whole line = Przytrzymaj: przebijasz cały szereg
+Hold: its strongest spell = Przytrzymaj: najsilniejszy czar
+Always telling against a monster about to strike = Zawsze celny cios, gdy potwór szykuje się do ataku
+Leaves them reeling for longer = Oszałamia na dłużej
+Knocks shots back where they came from = Odbija pociski tam, skąd przyleciały
+A slam drags them in = Cios w ziemię przyciąga potwory
+Hits harder when they leap at you = Mocniej trafia tych, którzy na ciebie skaczą
+Roots catch at them and slow them = Korzenie chwytają ich i spowalniają
+The cold slows them = Zimno ich spowalnia
+Each blow gives you back a little health = Każdy cios przywraca trochę zdrowia
+Sets them alight = Podpala
+Leaves spores that go on hurting = Zostawia zarodniki, które dalej ranią
+A spark jumps to the next one = Iskra przeskakuje na następnego
+Gloamlings can't bear its light = Pomroczniki nie znoszą jego światła
+A slam hushes every shot in the air = Cios w ziemię ucisza wszystkie pociski
+Its stars find their own way = Jego gwiazdy same trafiają do celu

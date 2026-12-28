@@ -44,6 +44,8 @@ pub const PICTURES: &[&str] = &[
     "mine_3",
     "mine_4",
     "mine_5",
+    "fight_fire",
+    "fight_wand",
     "fishing",
     "talk",
     "festival",

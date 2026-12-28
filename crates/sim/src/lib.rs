@@ -13,6 +13,7 @@ macro_rules! named { ($(#[$doc:meta])* $e:ident: $($v:ident),* $(,)?) => {
 } }
 pub(crate) use named;
 
+pub mod arms;
 pub mod data;
 pub mod errand;
 pub mod event;

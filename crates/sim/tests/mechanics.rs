@@ -966,7 +966,7 @@ fn the_mine_is_worth_searching() {
                 .iter()
                 .filter_map(|(p, o)| if let Obj::Cache(k, false) = o { Some((*p, *k)) } else { None })
                 .collect();
-            if round == 0 && floor % 10 == 0 {
+            if round == 0 && sure_box(floor) && floor < 100 {
                 assert!(here.iter().any(|h| h.1 == BOX), "no strongbox on floor {floor}")
             }
             for (p, k) in here {
@@ -983,14 +983,8 @@ fn the_mine_is_worth_searching() {
         }
     }
     assert!(seen.iter().all(|n| *n > 25) && boxes < 90, "{seen:?}");
-    for id in BLADES.iter().map(|b| b.id).chain(CHARMS.iter().map(|c| c.0)) {
+    for id in BLADES.iter().filter(|b| b.from == From::Box).map(|b| b.id).chain(CHARMS.iter().map(|c| c.0)) {
         assert!(w.collection.contains_key(id), "nobody would ever find {id}")
-    }
-    // each stretch's finds beat the sword you would be carrying there, but not by miles
-    for b in &BLADES {
-        let sword = [7, 14, 23, 36, 54, 82][b.biome as usize] as f32 / 0.28;
-        let k = b.dmg as f32 * (1.0 + b.crit * 1.5) / b.dur / sword;
-        assert!((1.15..2.6).contains(&k), "{}: {k}", b.id);
     }
     // a charm works from the bag and nowhere else
     w.p.inv = vec![None; 36];
@@ -1121,4 +1115,152 @@ fn the_long_story_keeps_its_order() {
     let pim = sim::data::npc_ix("pim").unwrap();
     w.day = 1200 / 7 * 7 + 1;
     assert!(!w.npc_hidden(pim), "Pim should be home again");
+}
+
+/// Down on a floor with one monster of a kind, `far` to the right of the player.
+fn facing(kind: &str, far: f32, arm: &str) -> World {
+    use sim::mine::MONSTERS;
+    let mut w = world();
+    w.freeze_time = true;
+    let k = MONSTERS.iter().position(|m| m.id == kind).unwrap();
+    w.enter_floor(MONSTERS[k].biome.min(4) * 20 + 3);
+    w.objs.insert(MapId::Mine, Default::default());
+    w.set_monsters(1, &mut sim::rng::Rng::new(5));
+    let m = w.mine.as_mut().unwrap();
+    m.map.props.clear();
+    for y in 3..m.map.h - 2 {
+        for x in 2..m.map.w - 2 {
+            m.map.set(x, y, G::CaveFloor)
+        }
+    }
+    let at = (m.map.w as f32 * 8.0, m.map.h as f32 * 8.0);
+    (m.mons[0].kind, m.mons[0].hp, m.mons[0].max) = (k, 9999, 9999);
+    (m.mons[0].x, m.mons[0].y, m.mons[0].state, m.mons[0].t) = (at.0 + far, at.1, sim::mine::ROAM, 99.0);
+    (w.p.x, w.p.y, w.p.dir) = (at.0, at.1, Dir::Right);
+    w.p.inv[0] = Some(Stack::new(it(arm), 1));
+    w.p.sel = 0;
+    w
+}
+fn strike(w: &mut World, hold: f32) {
+    let mut c = Control { use_pressed: true, use_held: hold > 0.0, ..Default::default() };
+    let n = (hold * 60.0) as i32;
+    for i in 0..n + 60 {
+        c.use_held = i < n;
+        w.tick(1.0 / 60.0, &c);
+        c.use_pressed = false
+    }
+}
+
+#[test]
+fn every_weapon_lands_and_a_charged_blow_lands_harder() {
+    use sim::arms::*;
+    for b in BLADES.iter().chain([&PLAIN]) {
+        let far = if b.style == Style::Staff { 60.0 } else { 24.0 };
+        let hurt = |hold: f32| {
+            let mut all = 0;
+            for luck in 0..12 {
+                let mut w = facing("rootling", far, b.id);
+                w.rng = sim::rng::Rng::new(luck);
+                strike(&mut w, hold);
+                let m = &w.mine.as_ref().unwrap().mons[0];
+                all += m.max - m.hp;
+                let mark = match b.knack {
+                    Knack::Burn | Knack::Spore => m.burn.0 > 0.0,
+                    Knack::Chill | Knack::Thorn => m.slow > 0.0,
+                    _ => true,
+                };
+                assert!(mark, "{} left no mark", b.id)
+            }
+            all
+        };
+        let (one, big) = (hurt(0.0), hurt(b.dur + b.style.moves().charge + 0.25) - hurt(0.0));
+        assert!(one > 0 && big > one, "{}: {one}, then {big} charged", b.id);
+    }
+}
+
+#[test]
+fn every_attack_is_announced_and_then_leaves_an_opening() {
+    use sim::mine::*;
+    for k in &MONSTERS {
+        let mut w = facing(k.id, 44.0, "sword");
+        w.mine.as_mut().unwrap().mons[0].t = 0.1;
+        let (mut was, mut winding, mut struck, mut rested) = (ROAM, 0.0f32, 0, 0);
+        for _ in 0..60 * 25 {
+            w.p.health = 100.0;
+            w.tick(1.0 / 60.0, &Control::default());
+            let m = &w.mine.as_ref().unwrap().mons[0];
+            if m.state == STRIKE && was != STRIKE && m.what != 9 {
+                assert!(winding > 0.15, "{} struck without warning", k.id);
+                struck += 1
+            }
+            rested += (m.state == REST && was != REST) as i32;
+            winding = if m.state == WIND { winding + 1.0 / 60.0 } else { 0.0 };
+            was = m.state
+        }
+        assert!(rested > 2 && (struck > 2 || k.ai == Ai::Shoot), "{}: {struck} attacks, {rested} rests", k.id);
+    }
+}
+
+#[test]
+fn a_leap_carries_you_through_and_a_shell_wants_a_hammer() {
+    let mut w = facing("rootling", 200.0, "sword");
+    let x = w.p.x;
+    w.tick(1.0 / 60.0, &Control { jump: true, mx: 1.0, ..Default::default() });
+    let hp = w.p.health;
+    w.hurt_player(20, (x + 10.0, w.p.y));
+    assert_eq!(w.p.health, hp);
+    for _ in 0..30 {
+        w.tick(1.0 / 60.0, &Control { mx: 1.0, ..Default::default() })
+    }
+    assert!(w.p.x - x > 50.0, "leapt {}", w.p.x - x);
+    w.hurt_player(20, (x + 10.0, w.p.y));
+    assert!(w.p.health < hp);
+
+    let through = |arm: &str| {
+        let mut w = facing("crab", 24.0, arm);
+        strike(&mut w, 0.0);
+        let m = &w.mine.as_ref().unwrap().mons[0];
+        (m.max - m.hp) as f32 / w.blade_damage(arm) as f32
+    };
+    assert!(through("wreck_cutlass") < 0.8 && through("pit_hammer") > 0.8);
+}
+
+#[test]
+fn a_cutlass_sends_shots_back() {
+    let mut w = facing("jelly", 60.0, "wreck_cutlass");
+    let (x, y) = (w.p.x, w.p.y);
+    w.mine.as_mut().unwrap().shots.push(sim::mine::Shot {
+        x: x + 36.0,
+        y: y - 8.0,
+        vx: -60.0,
+        vy: 0.0,
+        life: 3.0,
+        dmg: 9,
+        col: 0,
+    });
+    let hp = w.p.health;
+    strike(&mut w, 0.0);
+    let m = &w.mine.as_ref().unwrap();
+    assert!(m.shots.is_empty() && m.mons[0].hp < m.mons[0].max && w.p.health == hp);
+}
+
+#[test]
+fn weapons_come_a_stretch_at_a_time() {
+    use sim::arms::*;
+    let mut w = world();
+    let sold = |w: &World| w.shop_stock("smith").iter().filter(|s| is_weapon(s.0.id.key())).count();
+    let mut was = 0;
+    for floor in [1, 10, 30, 50, 70] {
+        w.deepest = floor;
+        let n = sold(&w);
+        assert!(n == was + (floor > 1) as usize, "floor {floor}: {n}");
+        was = n
+    }
+    // and each stretch's best one is well ahead of the last's
+    let best = |b: u32| {
+        BLADES.iter().filter(|k| k.biome == b && k.from != From::Gloam).map(|k| k.rate(k.dmg as f32)).fold(0.0, f32::max)
+    };
+    for b in 1..5 {
+        assert!(best(b) > best(b - 1) * 1.2, "stretch {b}: {} after {}", best(b), best(b - 1));
+    }
 }

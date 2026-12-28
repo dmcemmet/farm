@@ -28,7 +28,7 @@ It installs into your home folder without a password, adds a menu entry, and off
 
 **Windows and macOS.** Take the zip from the [latest release](https://github.com/dmcemmet/farm/releases/latest). The programs aren't signed, so both systems ask before the first start.
 
-Released versions look for a newer one once a day and offer it in the corner of the title screen. Nothing is downloaded until you press the button, and *Look for updates* in Settings turns it off.
+Released versions look for a newer one once a day, fetch it while you play, and start it the next time. *Settings → Updates* can make it ask first or turn it off; the *Updates* page there checks on the spot, says what is new and restarts into it.
 
 ### From source
 
@@ -170,7 +170,13 @@ Ten kinds of tree grow wild, in stands: willows by water, spruce and pine on the
 | **Cinderways** | **Lantern Ruins** |
 | ![](docs/img/mine_4.png) | ![](docs/img/mine_5.png) |
 
-A hundred floors in five regions, laid out afresh each visit. Break rock to find the way down; a lift stops every fifth floor; a seal every twentieth wants an offering. Ore, gems, relics and **sixteen monsters** that hop, stalk, shoot, hide or fade. Old packs, urns and strongboxes are worth a search: ten weapons and five charms are down there, and letters from the people who worked it. Pass out and you wake at home, somewhat the worse for it.
+A hundred floors in five regions, laid out afresh each visit. Break rock to find the way down; a lift stops every fifth floor; a seal every twentieth wants an offering. Ore, gems, relics and **sixteen monsters** that hop, stalk, shoot, hide or fade. Old packs, urns and strongboxes are worth a search: eighteen weapons and five charms are down there, and letters from the people who worked it. Pass out and you wake at home, somewhat the worse for it.
+
+| A spin with the Ember Brand | The Tide Caller |
+|---|---|
+| ![](docs/img/fight_fire.png) | ![](docs/img/fight_wand.png) |
+
+**Fighting** is about watching. Every monster shows what it is about to do, and has to catch its breath afterwards. Knives, swords, hammers, spears and staffs each have their own row of blows and a charged one, twenty-three weapons in all; some burn, freeze, throw sparks, send shots back or find their own way. Each stretch of the mine has weapons that match it: strongboxes hold them, Emeric makes a few, and one waits at the very end.
 
 Doing things well leaves **Essence**, which buys 27 perks and fuels four spells.
 

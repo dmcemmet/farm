@@ -495,6 +495,7 @@ impl View {
                     let sp = c.get("item", &[i.0 as u32], || art::items::icon(*i));
                     held = Some((sp, -8, if k < 0.5 { -54 } else { -34 }, false, 2))
                 }
+                ActKind::Strike(..) => {}
                 ActKind::Spell => pose = Pose::Hold,
                 ActKind::Pet => pose = Pose::Swing(2),
                 ActKind::Sleep => pose = Pose::Blink,
@@ -525,6 +526,11 @@ impl View {
                 }
             }
         }
+        if w.scene.is_none() && !p.swim {
+            if let Some(q) = fight::wield(c, w, &l, t) {
+                pose = q
+            }
+        }
         let hurt = p.hurt > 0.0 && (p.hurt * 12.0) as i32 % 2 == 0;
         let (px, py) = (p.x.round() as i32, p.y.round() as i32);
         if let Some((sp, dx, dy, fl, z)) = held {
@@ -538,9 +544,8 @@ impl View {
                 c.push(py + 1, quad(sp, px + dx, py + dy - p.z as i32).flip(fl))
             }
         }
-        // sword arc
         if let Some(Action { kind: ActKind::Swing(tool), t: at, dur, .. }) = &p.act {
-            if (sim::loot::is_weapon(tool.key()) || tool.key() == "scythe") && at / dur > 0.33 && at / dur < 0.8 {
+            if tool.key() == "scythe" && at / dur > 0.33 && at / dur < 0.8 {
                 let d = p.dir as u32;
                 let sp = c.get("arc", &[d], || arc(p.dir));
                 let (vx, vy) = p.dir.v();

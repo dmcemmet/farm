@@ -1,6 +1,6 @@
 # The Wickmere wiki
 
-Everything in *Lanterns of Wickmere*: 36 villagers, 51 crops, 25 fish, 337 items, 67 recipes, 36 notices and 62 scenes.
+Everything in *Lanterns of Wickmere*: 36 villagers, 51 crops, 25 fish, 349 items, 67 recipes, 36 notices and 62 scenes.
 
 > **Spoilers.** This wiki gives everything away. If you haven't lit the Long Lantern yet, [Getting started](start.md) and [Crops](crops.md) are safe.
 

@@ -81,14 +81,26 @@ rod: Wędka | Przytrzymaj, by zarzucić, naciśnij, gdy spławik zanurkuje.
 scythe: Kosa | Z chwastów i trawy robi włókno i siano.
 canary_knife: Kanarkowy nóż | Mały, jasny i bardzo szybki.
 pit_hammer: Młot dołowy | Powolny. Nikt nie spiera się z nim dwa razy.
+glow_wand: Różdżka z łuną | Świecący grzyb na patyku. Sam wie, w którą stronę.
+tally_pike: Karbowana pika | Jedno nacięcie za każdą zmianę, która wróciła do domu.
 wreck_cutlass: Kordelas z wraku | Wciąż ostry po stu latach w soli.
 kedge_anchor: Kotwica zawoźna | Formalnie to część łodzi.
+tide_caller: Muszla przypływu | Przyłóż ją do ucha, a wstrzyma oddech.
+eel_spear: Węgorzowa włócznia | Nikt jej nie powiedział, że węgorza już nie ma.
 thornblade: Cierniowe ostrze | Kiedyś było korzeniem. Trochę nim zostało.
 root_maul: Korzenny obuch | Sęk starego dębu na końcu drąga.
+spore_sickle: Zarodnikowy sierp | Coś rośnie wzdłuż ostrza. Chyba mu tam dobrze.
+briar_staff: Kostur z głogu | Kwitnie, kiedy nikt nie patrzy.
+antler_lance: Lanca z poroża | Zrzucone, nie zabrane. Jeleń chętnie się go pozbył.
 ember_brand: Żarowa głownia | Ciepła w dłoni nawet zimą.
 slag_cleaver: Żużlowy tasak | Odlany, nie kuty. Ciężki jak kłótnia.
+kiln_rod: Pręt z pieca | Nigdy całkiem nie gaśnie. Trzymaj z dala od zasłon.
+cinder_fork: Żarowy widelec | Do grzanek, gdyby grzanka była bardzo daleko.
 night_glass: Nocne szkło | Krawędź widać tylko w ruchu.
 keepers_glaive: Glewia latarnika | Szczypce do knota, tyle że od bardzo dużej lampy.
+hush_bell: Dzwon ciszy | Nie ma serca, a i tak go słychać.
+star_sextant: Gwiezdny sekstans | Znajduje gwiazdy, nawet gdy zasłania je góra.
+first_light: Pierwsze światło | To, co zostało, gdy ciemność puściła.
 canary_feather: Kanarkowe pióro | Gdy leży w plecaku, łatwiej znaleźć drabinę.
 limpet_ring: Pierścień z czareczki | Gdy leży w plecaku, ciosy mniej bolą.
 root_knot: Korzenny węzeł | Gdy leży w plecaku, rany w kopalni powoli się goją.

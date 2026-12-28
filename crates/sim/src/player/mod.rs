@@ -5,6 +5,7 @@ use crate::world::*;
 
 mod hands;
 mod interact;
+mod strike;
 mod tools;
 pub use hands::{spell_info, tonic, DIVES};
 pub use interact::prop_hint;
@@ -37,11 +38,19 @@ impl World {
     pub(crate) fn tick_player(&mut self, dt: f32, c: &Control) {
         self.p.hurt = (self.p.hurt - dt).max(0.0);
         self.p.cool = (self.p.cool - dt).max(0.0);
+        self.p.safe = (self.p.safe - dt).max(0.0);
+        self.p.follow = (self.p.follow - dt).max(0.0);
+        self.tick_kick(dt);
+        let c = &Control { jump: c.jump || std::mem::take(&mut self.p.leap), ..*c };
         self.p.moving = false;
         let mut fire = None;
         if let Some(a) = &mut self.p.act {
             a.t += dt;
-            if a.t >= a.dur * 0.45 && !a.done {
+            let lands = match &a.kind {
+                ActKind::Strike(id, ..) => crate::arms::arm(id.key()).map_or(0.45, |b| b.style.moves().lands),
+                _ => 0.45,
+            };
+            if a.t >= a.dur * lands && !a.done {
                 a.done = true;
                 fire = Some(a.clone());
             }
@@ -52,6 +61,7 @@ impl World {
         if let Some(a) = fire {
             match &a.kind {
                 ActKind::Swing(tool) => self.perform(*tool, a.target, a.charge),
+                ActKind::Strike(..) => self.strike_lands(&a),
                 ActKind::Eat(id) => self.finish_eating(*id),
                 _ => {}
             }
@@ -71,8 +81,16 @@ impl World {
         if self.fishing.is_some() {
             return;
         }
+        let fighting = matches!(self.p.act, Some(Action { kind: ActKind::Strike(..), .. }));
+        if fighting && c.use_pressed {
+            self.p.queued = true
+        }
+        // a leap cuts the end of a blow short
+        if fighting && c.jump && self.p.act.as_ref().is_some_and(|a| a.done) {
+            self.p.act = None
+        }
         let busy = self.p.act.is_some();
-        if !busy {
+        if !busy || fighting {
             self.move_player(dt, c)
         }
         if self.scene.is_some() {
@@ -83,6 +101,7 @@ impl World {
             self.p.vz = 138.0;
             self.p.z = 0.01;
             self.sfx("jump");
+            self.leap(c)
         }
         if busy || self.p.swim && self.p.z == 0.0 {
             if c.interact && self.p.swim {
@@ -136,11 +155,14 @@ impl World {
             if self.p.stamina <= 0.0 {
                 sp *= 0.6
             }
-            if self.p.charge > 0.0 {
+            let fighting = self.p.act.is_some();
+            if self.p.charge > 0.0 || fighting {
                 sp *= 0.35
+            } else if self.p.power > 0.15 {
+                sp *= 0.6
             }
             let (dx, dy) = (c.mx * k * sp * dt, c.my * k * sp * dt);
-            if self.p.charge <= 0.0 || c.aim.is_none() {
+            if !fighting && (self.p.charge <= 0.0 && self.p.power <= 0.15 || c.aim.is_none()) {
                 self.p.dir = Dir::of(c.mx, c.my)
             }
             let air = self.p.z > 0.0;
@@ -259,6 +281,13 @@ impl World {
             return;
         };
         let key = s.id.key();
+        if let Some(b) = crate::arms::arm(key) {
+            self.p.charge = 0.0;
+            let queued = std::mem::take(&mut self.p.queued);
+            let c = Control { use_pressed: c.use_pressed || queued, ..*c };
+            return self.tick_weapon(dt, &c, s.id, b);
+        }
+        self.p.power = 0.0;
         let chargeable = matches!(key, "hoe" | "can") && self.p.tier(key) > 0;
         if chargeable {
             if c.use_pressed {

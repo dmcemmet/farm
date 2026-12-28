@@ -184,7 +184,7 @@ impl World {
             return;
         }
         self.p.take_held(1);
-        self.p.act = Some(Action { kind: ActKind::Eat(s.id), t: 0.0, dur: 0.7, done: false, target: (0, 0), charge: s.q });
+        self.p.act = Some(Action { charge: s.q, ..Action::new(ActKind::Eat(s.id), 0.7) });
         self.sfx("eat");
         self.count("ate", 1);
     }
@@ -280,7 +280,7 @@ impl World {
             _ => return,
         }
         self.p.mana -= cost;
-        self.p.act = Some(Action { kind: ActKind::Spell, t: 0.0, dur: 0.6, done: true, target: (0, 0), charge: 0 });
+        self.p.act = Some(Action { done: true, ..Action::new(ActKind::Spell, 0.6) });
         self.ev.push(Ev::Fx("magic", self.p.map, self.p.x, self.p.y - 10.0));
         self.sfx("magic");
         self.count("spells", 1);

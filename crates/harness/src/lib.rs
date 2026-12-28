@@ -2,6 +2,7 @@
 //! No window, GPU, sound card or clock is involved, so runs are exactly repeatable.
 pub mod bot;
 pub mod checks;
+pub mod fight;
 pub mod golden;
 pub mod parity;
 pub mod power;

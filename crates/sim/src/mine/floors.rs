@@ -188,10 +188,16 @@ impl World {
         if kind == FloorKind::Boss && !self.flag("isolde_free") {
             mons.push(spawn(15, (13, 7), floor, &mut r));
         }
-        self.mine = Some(Box::new(Mine { floor, map, mons, shots: vec![], kind, ladder, start }));
+        self.mine =
+            Some(Box::new(Mine { floor, map, mons, shots: vec![], bolts: vec![], count: 0, stop: 0.0, kind, ladder, start }));
         self.warp(MapId::Mine, start.0, start.1);
         self.warp_cool = 0.8;
         self.p.dir = Dir::Down;
+        let company = self.mine.as_ref().is_some_and(|m| !m.mons.is_empty());
+        if company && self.flags.insert("fighting".into()) {
+            self.toast("Hold the button, then let go, for a charged blow.");
+            self.toast("Jump as you walk to leap clear.")
+        }
         if floor > self.deepest {
             self.deepest = floor;
             if floor % 5 == 0 {
@@ -482,6 +488,22 @@ pub(super) fn generate(seed: u64, floor: u32) -> (Map, (i32, i32)) {
     (m, (12, 4))
 }
 
+impl World {
+    /// Harness helper: `n` monsters of the place, a little way off.
+    pub fn set_monsters(&mut self, n: usize, r: &mut Rng) {
+        let (x, y) = self.p.tile();
+        let Some(m) = &mut self.mine else { return };
+        let pool: Vec<usize> = (0..MONSTERS.len()).filter(|i| MONSTERS[*i].biome == biome(m.floor)).collect();
+        m.mons.clear();
+        for i in 0..n {
+            let k = *r.pick(&pool);
+            let a = (i as f32 + r.f()) / n as f32 * std::f32::consts::TAU;
+            let p = ((x as f32 + a.cos() * 7.0) as i32, (y as f32 + a.sin() * 5.0) as i32);
+            m.mons.push(spawn(k, p, m.floor, r))
+        }
+    }
+}
+
 pub(super) fn spawn(kind: usize, p: (i32, i32), floor: u32, r: &mut Rng) -> Mon {
     let k = &MONSTERS[kind];
     let hp = if k.ai == Ai::Boss { k.hp } else { k.hp + k.hp * ((floor - 1) % 20) as i32 / 30 };
@@ -494,10 +516,18 @@ pub(super) fn spawn(kind: usize, p: (i32, i32), floor: u32, r: &mut Rng) -> Mon 
         hp,
         max: hp,
         t: 0.5 + r.f() * 1.5,
-        state: 0,
+        state: if k.ai == Ai::Ambush { HID } else { ROAM },
         flash: 0.0,
         z: 0.0,
         anim: r.f() * 5.0,
         dead: false,
+        len: 1.0,
+        what: 0,
+        kick: (0.0, 0.0),
+        reel: 0.0,
+        slow: 0.0,
+        cold: false,
+        burn: (0.0, 0, false),
+        by: 0,
     }
 }

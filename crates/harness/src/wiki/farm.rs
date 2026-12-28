@@ -1,5 +1,6 @@
 //! Growing, gathering, keeping, catching and digging.
 use super::*;
+use game::ui::commas;
 use sim::farm::*;
 use sim::loot::*;
 use sim::mine::*;
@@ -215,7 +216,8 @@ pub(super) fn mine() -> String {
         pic(it("geode")),
         needs(&TREASURE)
     );
-    o.push_str("## Monsters\n\n");
+    o.push_str(words::FIGHTING);
+    o.push_str("## Monsters\n\nEach one hits harder towards the bottom of its stretch.\n\n");
     table(
         &mut o,
         "| Monster | Floors | Health | Hits for | Leaves | ",
@@ -229,33 +231,38 @@ pub(super) fn mine() -> String {
                 img(&format!("monsters/{}", m.id), "", 64),
                 m.name,
                 m.hp,
-                m.dmg,
+                bites(m),
                 pic(it(m.loot)),
                 words::find(&words::MONSTERS, m.id)
             )
         }),
     );
-    o.push_str("## Things left behind\n\nPacks, urns and strongboxes stand against the walls. Packs hold ore, coal, food and scraps of writing from the people who worked here, ten in all. Urns hold gems, coins and relics, or a beetle. Strongboxes hold a weapon or charm you haven't got, or gold, bars and a gem. There's always one the first time you reach every tenth floor.\n\n![Packs, urns and strongboxes](../img/mine_loot.png)\n\n### Weapons\n\nOnly the plain sword can be [upgraded](@/tools.md). These are as they were made: a quick one and a heavy one for each stretch.\n\n");
-    table(
-        &mut o,
-        "Weapon | Found from floor | Damage | Swings a second | Critical hits | Reach",
-        BLADES.iter().map(|b| {
-            format!(
-                "{}<br>*{}* | {} | {} | {:.1} | {:.0}% | {}",
-                pic(it(b.id)),
-                it(b.id).def().desc,
-                b.biome * 20 + 1,
-                b.dmg,
-                1.0 / b.dur,
-                b.crit * 100.0,
-                match b.reach {
-                    r if r < 19.0 => "short",
-                    r if r < 23.0 => "middling",
-                    _ => "long",
-                }
-            )
-        }),
-    );
+    o.push_str("## Things left behind\n\nPacks, urns and strongboxes stand against the walls. Packs hold ore, coal, food and scraps of writing from the people who worked here, ten in all. Urns hold gems, coins and relics, or a beetle. Strongboxes hold a weapon or charm you haven't got, or gold, bars and a gem. There's always one the first time you reach every tenth floor, and floors 5, 85 and 95. On those floors it holds a weapon while there is one from that stretch still to find.\n\n![Packs, urns and strongboxes](../img/mine_loot.png)\n\n### Weapons\n\nOnly the plain sword can be [upgraded](@/tools.md); the others are as they were made. Skill, food, perks and charms add to all of them alike.\n\n");
+    for s in [Style::Knife, Style::Sword, Style::Heavy, Style::Spear, Style::Staff] {
+        let _ = writeln!(o, "#### {}\n\n{}\n", words::style(s).0, words::style(s).1);
+        table(
+            &mut o,
+            "Weapon | From | Damage | Blows a second | Telling blows | What else it does",
+            std::iter::once(&PLAIN).chain(&BLADES).filter(|b| b.style == s).map(|b| {
+                let plain = b.id == "sword";
+                format!(
+                    "{}<br>*{}* | {} | {} | {:.1} | {:.0}% | {}",
+                    pic(it(b.id)),
+                    it(b.id).def().desc,
+                    match b.from {
+                        From::Start => "the first day".into(),
+                        From::Box => format!("strongboxes, floors {} to {}", b.biome * 20 + 1, (b.biome * 20 + 20).min(99)),
+                        From::Smith(g, f) => format!("Emeric, {}g, once you\'ve been to floor {f}", commas(g)),
+                        From::Gloam => "the end of the mine".into(),
+                    },
+                    if plain { SWORD.map(|d| d.to_string()).join(", ") } else { b.dmg.to_string() },
+                    1.0 / b.dur,
+                    b.crit * 100.0,
+                    if plain { "gets better with every metal" } else { b.knack.about() }
+                )
+            }),
+        );
+    }
     o.push_str("### Charms\n\nThey work for as long as they're in your bag.\n\n");
     table(
         &mut o,
@@ -267,4 +274,14 @@ pub(super) fn mine() -> String {
         let _ = writeln!(o, "- {}", n.replace("\n\n", " "));
     }
     o
+}
+
+/// What a hit takes, at the top and the bottom of where it lives.
+fn bites(m: &MonKind) -> String {
+    let (a, b) = (m.bite(m.biome * 20 + 1), m.bite(m.biome * 20 + 20));
+    if a == b {
+        a.to_string()
+    } else {
+        format!("{a} to {b}")
+    }
 }

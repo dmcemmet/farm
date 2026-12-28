@@ -8,6 +8,7 @@ pub mod menus;
 pub mod settings;
 pub mod title;
 pub mod ui;
+pub mod update;
 pub mod view;
 
 use art::draw::*;
@@ -18,6 +19,7 @@ use settings::*;
 use sim::*;
 use std::collections::VecDeque;
 use ui::*;
+pub use update::{Ask, Update, Updates};
 
 /// Fixed simulation step.
 pub const STEP: f32 = 1.0 / 60.0;
@@ -36,21 +38,8 @@ pub enum Pace {
     Idle,
 }
 
-/// Where a newer version of the game has got to. The window looks after the fetching.
-#[derive(Clone, Debug, Default, PartialEq)]
-pub enum Update {
-    #[default]
-    None,
-    Offered(String),
-    Loading(u8),
-    Ready(String),
-    Failed(String),
-}
-
 pub struct Game {
-    pub update_state: Update,
-    /// The player asked for the offered version.
-    pub update_wanted: bool,
+    pub updates: Updates,
     /// Quit, then start again.
     pub restart: bool,
     pub screen: Screen,
@@ -99,8 +88,7 @@ impl Game {
     pub fn new(store: Box<dyn Store>) -> Game {
         let settings: Settings = store.read("settings").and_then(|s| ron::from_str(&s).ok()).unwrap_or_default();
         let mut g = Game {
-            update_state: Update::None,
-            update_wanted: false,
+            updates: Updates::default(),
             restart: false,
             screen: Screen::Title(title::Page::Main),
             w: title::backdrop(),
@@ -495,7 +483,7 @@ impl Game {
                 if !matches!(m, Menu::Note(_)) {
                     cx.fill(r(0, 0, vw, vh), 0x60140c20)
                 }
-                out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings)
+                out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings, &mut self.updates)
             } else if let Some(k) = &mut talk {
                 done = hud::talk(&mut cx, &self.w, k, self.settings.text)
             }
@@ -526,6 +514,10 @@ impl Game {
                 self.show_title()
             }
             Out::Quit => self.quit = true,
+            Out::Restart => {
+                self.restart = true;
+                self.quit = true
+            }
         }
         if let Some(c) = done {
             let (scene, chat) = talk.as_ref().map_or((false, false), |t| (t.scene, t.chat));
@@ -829,6 +821,8 @@ impl Game {
                         self.view.fx(k, x, y, season)
                     }
                 }
+                Ev::Bits(x, y, c, n) => self.view.crumbs(x, y, c, n),
+                Ev::Arc(a, b) => self.view.arcs.push((a, b, 0.0)),
                 Ev::Num(m, x, y, n, crit) => {
                     if m == self.w.p.map {
                         self.view.nums.push(view::Num {

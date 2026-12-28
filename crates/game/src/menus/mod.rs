@@ -26,7 +26,7 @@ use days::*;
 use map::*;
 use people::*;
 use progress::*;
-pub use system::{controls, system};
+pub use system::{controls, system, updates};
 
 use trade::*;
 use village::*;
@@ -61,6 +61,7 @@ pub enum Menu {
     Note(String),
     Pick(Pick),
     Controls,
+    Updates,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -87,6 +88,7 @@ pub enum Out {
     Title,
     Quit,
     Save,
+    Restart,
 }
 
 fn mid(cx: &Cx, w: i32, h: i32) -> R {
@@ -95,10 +97,10 @@ fn mid(cx: &Cx, w: i32, h: i32) -> R {
     r((cx.w() - w) / 2, (cx.h() - h) / 2 + 5, w, h)
 }
 
-pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Settings) -> Out {
+pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Settings, up: &mut crate::Updates) -> Out {
     let back = cx.inp.hit(Act::Back) || matches!(m, Menu::Bag(_)) && cx.inp.hit(Act::Menu);
     let o = match m {
-        Menu::Bag(t) => bag(cx, w, *t, mem, st),
+        Menu::Bag(t) => bag(cx, w, *t, mem, st, up),
         Menu::Note(s) => note(cx, s),
         Menu::Controls => {
             let a = mid(cx, 404, 218);
@@ -106,6 +108,13 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
                 return Out::Go(Menu::Bag(Tab::System));
             }
             Out::Stay
+        }
+        Menu::Updates => {
+            let a = mid(cx, 380, 206);
+            match updates(cx, a, up, true) {
+                Out::Close => return Out::Go(Menu::Bag(Tab::System)),
+                o => o,
+            }
         }
         Menu::Pick(p) => pick(cx, w, p),
         Menu::Of(u) => match u {
@@ -167,7 +176,7 @@ fn foot(cx: &mut Cx, a: R, b: R, keys: &[(Act, &str)]) -> Out {
     }
 }
 
-fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings) -> Out {
+fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings, up: &crate::Updates) -> Out {
     let a = mid(cx, 404, 218);
     let ti = TABS.iter().position(|t| t.0 == tab).unwrap();
     let mut go = None;
@@ -208,7 +217,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings) -
         Tab::Journal => journal(cx, w, b),
         Tab::Finds => finds(cx, w, b, mem),
         Tab::Map => map(cx, w, b, mem),
-        Tab::System => system(cx, b, st, true),
+        Tab::System => system(cx, b, st, up, true),
     };
     if let Some(i) = go {
         cx.sfx.push("ui_move");

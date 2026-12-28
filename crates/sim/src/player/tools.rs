@@ -19,22 +19,21 @@ impl World {
         if self.p.act.is_some() {
             return;
         }
-        if self.p.stamina <= 0.0 && !crate::loot::is_weapon(tool.key()) {
+        if self.p.stamina <= 0.0 {
             self.toast("You're exhausted. Eat something or get some rest.");
             self.sfx("deny");
             return;
         }
         let dur = match tool.key() {
-            "sword" => 0.28,
             "scythe" => 0.30,
             "can" => 0.40,
-            k => crate::loot::blade(k).map_or(0.38, |b| b.dur),
+            _ => 0.38,
         };
         self.sfx(match tool.key() {
             "can" => "pour",
             _ => "swing",
         });
-        self.p.act = Some(Action { kind: ActKind::Swing(tool), t: 0.0, dur, done: false, target, charge });
+        self.p.act = Some(Action { target, charge, ..Action::new(ActKind::Swing(tool), dur) });
     }
 
     pub(super) fn tire(&mut self, base: f32, skill: usize) {
@@ -94,13 +93,6 @@ impl World {
                 }
                 if hit {
                     self.sfx("cut")
-                }
-            }
-            k if crate::loot::is_weapon(k) => {
-                self.sword_hit(k);
-                let (x, y) = t;
-                if matches!(self.obj(m, x, y), Some(Obj::Weed(_) | Obj::Crate(_))) {
-                    self.cut(x, y);
                 }
             }
             "axe" => self.chop(t.0, t.1, tier),

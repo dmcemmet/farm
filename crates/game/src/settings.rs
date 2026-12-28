@@ -20,6 +20,10 @@ pub struct Settings {
     pub prompts: u8,
     /// Look for a newer version once a day.
     pub updates: bool,
+    /// Fetch it too, without asking.
+    pub fetch: bool,
+    /// The version that last ran here.
+    pub version: String,
     /// 0 whatever the computer speaks, 1 English, 2 Polish
     pub lang: u8,
     /// Spoken to as a woman, in languages where that changes the words.
@@ -37,6 +41,8 @@ impl Default for Settings {
             shake: true,
             rumble: true,
             updates: true,
+            fetch: true,
+            version: String::new(),
             text: 1,
             prompts: 0,
             lang: 0,

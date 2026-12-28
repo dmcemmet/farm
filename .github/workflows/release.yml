@@ -52,7 +52,8 @@ jobs:
       - uses: actions/download-artifact@v8
         with: { pattern: "release-*", merge-multiple: true, path: files }
       - run: |
+          ./dist/notes.sh "$VERSION" >notes.md && test -s notes.md
           cd files
           bash ../dist/manifest.sh "$VERSION" >../manifest.txt && mv ../manifest.txt . && cat manifest.txt
           for f in wickmere-linux-x86_64 wickmere-windows-x86_64.exe wickmere-macos-universal wickmere.png; do test -s "$f"; done
-          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Lanterns of Wickmere $VERSION" --generate-notes ./*
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Lanterns of Wickmere $VERSION" --notes-file ../notes.md ./*

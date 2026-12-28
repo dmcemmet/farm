@@ -58,7 +58,7 @@ pub(super) fn smith(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 372, 204);
     cx.window(a, "Emeric's Smithy");
     let b = a.inset(10);
-    if cx.button("smshop", r(b.x + 4, b.y + 4, 100, 16), "Buy ore and coal") {
+    if cx.button("smshop", r(b.x + 4, b.y + 4, 100, 16), "Ore, coal and arms") {
         return Out::Go(Menu::Of(Ui::Shop("smith".into())));
     }
     let g = w.p.count(it("geode"));

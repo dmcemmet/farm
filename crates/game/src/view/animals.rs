@@ -42,59 +42,6 @@ impl View {
             }
         }
     }
-    pub(super) fn monsters(&mut self, m: &sim::mine::Mine, c: &mut Dc, t: f32) {
-        for q in &m.mons {
-            let (x, y) = (q.x as i32, q.y as i32);
-            if !c.seen(x - 40, y - 76, 80, 80) {
-                continue;
-            }
-            self.busy = true;
-            let k = q.k();
-            let boss = k.ai == Ai::Boss;
-            let f = if k.ai == Ai::Ambush && q.state == 0 { 9 } else { ((t * 6.0 + q.anim) as u32) % 4 };
-            let sp = c.get("mon", &[q.kind as u32, f], || art::critters::monster(k.id, f as u8));
-            let (w, h) = (sp.w as i32, sp.h as i32);
-            if f != 9 {
-                c.shadow(x, y, if boss { 44 } else { 16 })
-            }
-            let fly = if matches!(k.ai, Ai::Fly) || matches!(k.ai, Ai::Shade) { 8 } else { 0 };
-            let base = quad(sp, x - w / 2, y - h + 3 - q.z as i32 - fly).flip(q.vx < -1.0 && !boss);
-            if q.dead {
-                let a = (q.flash * 500.0).clamp(0.0, 200.0) as u32;
-                c.push(y, base.flat(a << 24 | 0xffffff))
-            } else {
-                c.push(y, base);
-                if q.flash > 0.0 {
-                    c.push(y, base.flat(0xe0ffffff))
-                }
-                if q.hp < q.max && !boss {
-                    let wh = c.a.white;
-                    c.push(y + 60, quad(wh, x - 9, y + 3).size(18, 3).flat(0xff201028));
-                    c.push(y + 60, quad(wh, x - 8, y + 4).size((16 * q.hp / q.max).max(1), 1).flat(0xfff05858))
-                }
-            }
-            if matches!(k.id, "ember" | "magslime" | "cinderbat") {
-                c.light(x, y - 10, 36, 0xff8040, 150)
-            }
-            if matches!(k.id, "crab" | "bonelamp" | "jelly") {
-                c.light(x, y - 12, 34, k.col.1, 130)
-            }
-        }
-        for s in &m.shots {
-            self.busy = true;
-            let (x, y) = (s.x as i32, s.y as i32);
-            let sp = c.get("shot", &[s.col, (t * 8.0) as u32 % 2], || {
-                let mut im = Img::new(10, 10);
-                let r = if (t * 8.0) as u32 % 2 == 0 { 4.0 } else { 3.4 };
-                im.ell(4.5, 4.5, r, r, rgb(s.col));
-                im.ell(4.0, 4.0, 2.0, 2.0, rgb(0xffffff));
-                im.outline();
-                im
-            });
-            c.push(y + 10, quad(sp, x - 5, y - 5));
-            c.light(x, y, 28, s.col, 170);
-        }
-    }
     pub(super) fn critters(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, dusk: bool) {
         let id = w.p.map;
         if !id.outdoor() || w.raining() {

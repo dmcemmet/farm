@@ -1,64 +1,95 @@
-//! Blows given and taken, and how the monsters move.
+//! Blows given and taken.
 use super::*;
+use crate::arms::Knack;
 
 impl World {
-    pub fn sword_damage(&self, tier: u8) -> i32 {
-        [7, 14, 23, 36, 54, 82][tier.min(5) as usize]
-            + self.p.level(S_COMBAT) as i32
-            + self.p.buff("attack")
-            + if self.p.perk("duelist") { 5 } else { 0 }
-            + if self.charm("cinder_bead") { 6 } else { 0 }
-    }
-
-    /// What a held weapon does before luck comes into it.
-    pub fn blade_damage(&self, id: &str) -> i32 {
-        let sword = self.sword_damage(self.p.tier("sword"));
-        match crate::loot::blade(id) {
-            Some(b) => b.dmg + sword - [7, 14, 23, 36, 54, 82][self.p.tier("sword").min(5) as usize],
-            None => sword,
-        }
-    }
-
-    pub(crate) fn sword_hit(&mut self, id: &str) {
-        if self.p.map != MapId::Mine {
-            return;
-        }
-        let (dx, dy) = self.p.dir.v();
-        let (cr, reach, push) = crate::loot::blade(id).map_or((0.05, 19.0, 1.0), |b| (b.crit, b.reach, b.push));
-        let step = 15.0 + (reach - 19.0) * 0.4;
-        let (cx, cy) = (self.p.x + dx as f32 * step, self.p.y - 6.0 + dy as f32 * step);
-        let base = self.blade_damage(id);
-        let crit = cr * if self.p.perk("keen") { 3.0 } else { 1.0 } + if self.charm("keepers_lens") { 0.08 } else { 0.0 };
-        for i in 0..self.mine.as_ref().map_or(0, |m| m.mons.len()) {
-            let m = &self.mine.as_ref().unwrap().mons[i];
-            let r = if m.k().ai == Ai::Boss { reach + 11.0 } else { reach };
-            if m.dead || ((m.x - cx).powi(2) + (m.y - 6.0 - cy).powi(2)).sqrt() > r {
-                continue;
-            }
-            let mut d = self.rng.range(base * 85 / 100, base * 115 / 100).max(1);
-            let c = self.rng.chance(crit);
-            if c {
-                d = d * 5 / 2
-            }
-            self.hurt_mon(i, d, c, (dx as f32 * push, dy as f32 * push));
-        }
-        // swat projectiles
-        if let Some(m) = &mut self.mine {
-            m.shots.retain(|s| (s.x - cx).powi(2) + (s.y - cy).powi(2) > 256.0)
-        }
-    }
-
     pub(crate) fn lamp_burst(&mut self) {
         self.ev.push(Ev::Flash(0.35));
         let (px, py) = (self.p.x, self.p.y);
-        let d = 40 + self.p.level(S_COMBAT) as i32 * 8;
+        let d = 40 + self.p.level(S_COMBAT) as i32 * 20;
         for i in 0..self.mine.as_ref().map_or(0, |m| m.mons.len()) {
             let m = &self.mine.as_ref().unwrap().mons[i];
             let (dx, dy) = (m.x - px, m.y - py);
             let l = (dx * dx + dy * dy).sqrt().max(1.0);
-            if !m.dead && l < 80.0 {
+            if m.there() && l < 80.0 {
                 let k = if matches!(m.k().ai, Ai::Shade | Ai::Boss) { 2 } else { 1 };
                 self.hurt_mon(i, d * k, false, (dx / l, dy / l));
+            }
+        }
+    }
+
+    /// A blow lands on one monster, with luck, armour and whatever else the weapon does.
+    pub(crate) fn blow(&mut self, i: usize, b: Blow) {
+        let Some(m) = self.mine.as_ref().and_then(|m| m.mons.get(i)).filter(|m| m.there()) else { return };
+        let (x, y, kind) = (m.x, m.y - 6.0, m.k());
+        let (state, reeling, guarded) = (m.state, m.reel > 0.0, m.guarded());
+        let mut d = b.dmg * (0.85 + self.rng.f() * 0.3);
+        let sure = b.knack == Knack::Keen && (state == WIND || reeling);
+        let crit = sure || self.rng.chance(b.crit);
+        if crit {
+            d *= 2.5
+        }
+        if reeling {
+            d *= 1.25
+        }
+        if b.knack == Knack::Brace && state == STRIKE {
+            d *= 1.5
+        }
+        if b.knack == Knack::Light && kind.ai == Ai::Shade {
+            d *= 2.0
+        }
+        if guarded && !b.breaks {
+            // most of it goes into the shell
+            self.sfx("clank");
+            self.ev.push(Ev::Fx("spark", MapId::Mine, x, y));
+            return self.hurt_mon(i, (d * 0.25).round().max(1.0) as i32, false, (b.push.0 * 0.4, b.push.1 * 0.4));
+        }
+        let d = d.round().max(1.0) as i32;
+        self.sfx(if crit { "crit" } else { "hit" });
+        self.ev.push(Ev::Bits(x, y, kind.col.0, if crit { 7 } else { 3 }));
+        self.ev.push(Ev::Fx(if crit { "crit" } else { "hit" }, MapId::Mine, x, y));
+        self.hurt_mon(i, d, crit, b.push);
+        let Some(m) = self.mine.as_mut().and_then(|m| m.mons.get_mut(i)).filter(|m| m.there()) else { return };
+        if b.reel > 0.0 {
+            let boss = kind.ai == Ai::Boss;
+            m.reel = m.reel.max(if boss { b.reel * 0.2 } else { b.reel });
+            // it loses its place
+            if m.state == WIND && !boss {
+                m.go(REST, 0.3)
+            }
+        }
+        if b.quiet {
+            return;
+        }
+        match b.knack {
+            Knack::Burn => m.burn = (3.0, (b.dmg * 0.12).ceil() as i32, false),
+            Knack::Spore => m.burn = (4.0, (b.dmg * 0.4).ceil() as i32, true),
+            Knack::Chill | Knack::Thorn => (m.slow, m.cold) = (2.2, b.knack == Knack::Chill),
+            Knack::Spark => {
+                let from = (m.x, m.y);
+                let next = self.mine.as_ref().and_then(|m| {
+                    let far = |o: &Mon| (o.x - from.0).powi(2) + (o.y - from.1).powi(2);
+                    let near = m.mons.iter().enumerate().filter(|(j, o)| *j != i && o.there() && far(o) < 70.0 * 70.0);
+                    near.min_by(|a, b| far(a.1).total_cmp(&far(b.1))).map(|(j, o)| (j, (o.x, o.y - 6.0)))
+                });
+                if let Some((j, to)) = next {
+                    self.ev.push(Ev::Arc((x, y), to));
+                    self.sfx("zap");
+                    self.blow(j, Blow { dmg: b.dmg * 0.5, push: (0.0, 0.0), reel: 0.0, crit: 0.0, quiet: true, ..b })
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// Everyone within `r`.
+    pub(crate) fn burst(&mut self, at: (f32, f32), r: f32, b: Blow, push: f32) {
+        for i in 0..self.mine.as_ref().map_or(0, |m| m.mons.len()) {
+            let Some(m) = self.mine.as_ref().and_then(|m| m.mons.get(i)) else { return };
+            let (dx, dy) = (m.x - at.0, m.y - 6.0 - at.1);
+            let l = (dx * dx + dy * dy).sqrt().max(0.1);
+            if l < r + m.girth() {
+                self.blow(i, Blow { push: (dx / l * push, dy / l * push), ..b })
             }
         }
     }
@@ -70,24 +101,29 @@ impl World {
         if m.dead {
             return;
         }
-        if m.k().ai == Ai::Ambush && m.state == 0 {
-            m.state = 1;
-            m.t = 0.5
+        if m.state == HID {
+            m.go(ROAM, 0.5)
         }
         m.hp -= d;
         m.flash = 0.18;
-        let kb = if m.k().ai == Ai::Boss { 10.0 } else { 150.0 };
-        m.vx = push.0 * kb;
-        m.vy = push.1 * kb;
+        let kb = match m.k().ai {
+            Ai::Boss => 16.0,
+            Ai::Ambush | Ai::Chase => 120.0,
+            Ai::Fly => 210.0,
+            _ => 170.0,
+        };
+        if push != (0.0, 0.0) {
+            m.kick = (push.0 * kb, push.1 * kb)
+        }
         let (x, y, k) = (m.x, m.y, m.k());
         self.ev.push(Ev::Num(MapId::Mine, x, y - 18.0, d, crit));
-        self.ev.push(Ev::Sfx("hit"));
         let m = &mut self.mine.as_mut().unwrap().mons[i];
         if m.hp > 0 {
             return;
         }
         m.dead = true;
         self.ev.push(Ev::Fx("poof", MapId::Mine, x, y - 6.0));
+        self.ev.push(Ev::Bits(x, y - 6.0, k.col.0, 12));
         self.sfx("monsterdie");
         self.xp(S_COMBAT, k.xp);
         self.count("slain", 1);
@@ -114,9 +150,11 @@ impl World {
             self.ev.push(Ev::Flash(1.0));
             if let Some(m) = &mut self.mine {
                 m.mons.clear();
-                m.shots.clear()
+                m.shots.clear();
+                m.bolts.clear()
             }
             if self.flag("flame_frost") {
+                self.give(Stack::new(it("first_light"), 1));
                 self.start_event("isolde")
             } else {
                 self.toast("The dark gathers itself again. You need the four flames to end this.")
@@ -133,7 +171,7 @@ impl World {
     }
 
     pub fn hurt_player(&mut self, d: i32, from: (f32, f32)) {
-        if self.p.hurt > 0.0 {
+        if self.p.hurt > 0.0 || self.p.safe > 0.0 {
             return;
         }
         let def = self.p.buff("defence")
@@ -144,269 +182,89 @@ impl World {
         self.p.health -= d as f32;
         self.p.hurt = 0.9;
         self.p.act = None;
+        (self.p.power, self.p.follow, self.p.queued) = (0.0, 0.0, false);
         self.ev.push(Ev::Num(self.p.map, self.p.x, self.p.y - 24.0, -d, false));
         self.ev.push(Ev::Shake(0.25));
         self.sfx("hurt");
         let (dx, dy) = (self.p.x - from.0, self.p.y - from.1);
         let l = (dx * dx + dy * dy).sqrt().max(1.0);
-        for _ in 0..8 {
-            let (nx, ny) = (self.p.x + dx / l * 1.8, self.p.y + dy / l * 1.8);
-            if !self.box_blocked(self.p.map, nx, ny, false) {
-                self.p.x = nx;
-                self.p.y = ny
-            }
-        }
+        self.p.kick = (dx / l * 150.0, dy / l * 150.0)
     }
 
-    pub(crate) fn tick_mine(&mut self, dt: f32) {
-        if self.p.map != MapId::Mine {
-            return;
+    /// What the player has thrown, and what is still burning.
+    pub(super) fn tick_bolts(&mut self, dt: f32) {
+        let Some(mine) = &mut self.mine else { return };
+        let mut sting = vec![];
+        for (i, m) in mine.mons.iter_mut().enumerate() {
+            if m.burn.0 > 0.0 && !m.dead {
+                let a = (m.burn.0 * 2.0).ceil();
+                m.burn.0 -= dt;
+                if (m.burn.0 * 2.0).ceil() < a {
+                    sting.push((i, m.burn.1))
+                }
+            }
         }
-        let Some(mut mine) = self.mine.take() else { return };
-        let (px, py, pz) = (self.p.x, self.p.y, self.p.z);
-        let mut hits: Vec<(i32, (f32, f32))> = vec![];
-        let mut spawns = vec![];
-        let floor = mine.floor;
-        let block = |w: &World, map: &Map, x: f32, y: f32| -> bool {
-            [(-4.0, -5.0), (4.0, -5.0), (-4.0, 0.0), (4.0, 0.0)].iter().any(|(a, b)| {
-                let (tx, ty) = tile_at(x + a, y + b);
-                map.is_solid(tx, ty)
-                    || map.at(tx, ty) == G::Water
-                    || map.warp_at(tx, ty).is_some()
-                    || w.obj(MapId::Mine, tx, ty).is_some_and(|o| o.solid())
-            })
-        };
-        for m in &mut mine.mons {
-            if m.dead {
-                continue;
+        let mut bolts = std::mem::take(&mut mine.bolts);
+        for (i, d) in sting {
+            if self.mine.as_ref().is_some_and(|m| i < m.mons.len()) {
+                self.hurt_mon(i, d, false, (0.0, 0.0))
             }
-            let k = m.k();
-            m.anim += dt;
-            m.flash = (m.flash - dt).max(0.0);
-            m.t -= dt;
-            let (dx, dy) = (px - m.x, py - m.y);
-            let dist = (dx * dx + dy * dy).sqrt().max(0.1);
-            let (ux, uy) = (dx / dist, dy / dist);
-            let mut mv = (0.0, 0.0);
-            let mut fly = false;
-            match k.ai {
-                Ai::Hop => {
-                    if m.state == 0 && m.t <= 0.0 {
-                        m.state = 1;
-                        m.t = 0.45;
-                        if dist < 120.0 {
-                            m.vx = ux * k.speed;
-                            m.vy = uy * k.speed
-                        } else {
-                            let a = self.rng.f() * TAU;
-                            m.vx = a.cos() * 30.0;
-                            m.vy = a.sin() * 30.0
-                        }
-                    } else if m.state == 1 {
-                        m.z = (m.t / 0.45 * PI).sin().max(0.0) * 9.0;
-                        mv = (m.vx, m.vy);
-                        if m.t <= 0.0 {
-                            m.state = 0;
-                            m.t = 0.5 + self.rng.f() * 0.8;
-                            m.z = 0.0;
-                            m.vx = 0.0;
-                            m.vy = 0.0
-                        }
-                    }
+        }
+        for b in &mut bolts {
+            b.life -= dt;
+            let Some(mine) = &mut self.mine else { return };
+            if b.blow.knack == Knack::Seek {
+                let far = |m: &&Mon| (m.x - b.x).powi(2) + (m.y - 6.0 - b.y).powi(2);
+                let near = mine.mons.iter().filter(|m| m.there() && m.state != HID).min_by(|a, c| far(a).total_cmp(&far(c)));
+                if let Some(m) = near.filter(|m| far(m) < 110.0 * 110.0) {
+                    let (dx, dy) = (m.x - b.x, m.y - 6.0 - b.y);
+                    let l = (dx * dx + dy * dy).sqrt().max(0.1);
+                    let v = (b.vx * b.vx + b.vy * b.vy).sqrt();
+                    let k = (dt * 7.0).min(1.0);
+                    let (vx, vy) = (b.vx + (dx / l * v - b.vx) * k, b.vy + (dy / l * v - b.vy) * k);
+                    let n = (vx * vx + vy * vy).sqrt().max(0.1);
+                    (b.vx, b.vy) = (vx / n * v, vy / n * v)
                 }
-                Ai::Fly => {
-                    fly = true;
-                    m.z = 14.0 + (m.anim * 5.0).sin() * 3.0;
-                    if m.t <= 0.0 && dist < 150.0 {
-                        m.state = 1 - m.state.min(1);
-                        m.t = if m.state == 1 { 1.6 } else { 0.9 }
-                    }
-                    let s = k.speed;
-                    let (tx, ty) = if dist > 150.0 {
-                        (0.0, 0.0)
-                    } else if m.state == 1 {
-                        (ux * s, uy * s)
-                    } else {
-                        (-uy * s * 0.7 - ux * 12.0, ux * s * 0.7 - uy * 12.0)
-                    };
-                    m.vx += (tx - m.vx) * (dt * 4.0).min(1.0);
-                    m.vy += (ty - m.vy) * (dt * 4.0).min(1.0);
-                    mv = (m.vx, m.vy);
-                }
-                Ai::Ambush => {
-                    if m.state == 0 {
-                        if dist < 30.0 {
-                            m.state = 1;
-                            m.t = 0.35
-                        }
-                    } else if m.t <= 0.0 {
-                        m.z = ((m.anim * 9.0).sin().abs()) * 3.0;
-                        if dist < 150.0 {
-                            mv = (ux * k.speed, uy * k.speed)
-                        } else {
-                            m.state = 0;
-                            m.z = 0.0
-                        }
-                    }
-                }
-                Ai::Shoot => {
-                    fly = k.id != "sporeling";
-                    if fly {
-                        m.z = 8.0 + (m.anim * 3.0).sin() * 3.0
-                    }
-                    let s = k.speed;
-                    if dist < 56.0 {
-                        mv = (-ux * s, -uy * s)
-                    } else if dist > 95.0 && dist < 170.0 {
-                        mv = (ux * s, uy * s)
-                    }
-                    if m.t <= 0.0 && dist < 150.0 {
-                        m.t = 2.0 + self.rng.f();
-                        m.state = 1;
-                        mine.shots.push(Shot {
-                            x: m.x,
-                            y: m.y - 8.0,
-                            vx: ux * 80.0,
-                            vy: uy * 80.0,
-                            life: 2.6,
-                            dmg: k.dmg,
-                            col: k.col.1,
-                        });
-                        self.ev.push(Ev::Sfx("shoot"));
-                    }
-                }
-                Ai::Chase => {
-                    if dist < 150.0 {
-                        let pulse = if k.id == "crab" && (m.anim % 1.6) > 1.0 { 0.0 } else { 1.0 };
-                        mv = (ux * k.speed * pulse, uy * k.speed * pulse);
-                    }
-                }
-                Ai::Shade => {
-                    fly = true;
-                    if m.state == 0 {
-                        mv = (ux * 22.0, uy * 22.0);
-                        if dist < 90.0 && m.t <= 0.0 {
-                            m.state = 1;
-                            m.t = 0.5;
-                            m.vx = ux * k.speed * 1.8;
-                            m.vy = uy * k.speed * 1.8
-                        }
-                    } else {
-                        mv = (m.vx, m.vy);
-                        if m.t <= 0.0 {
-                            m.state = 0;
-                            m.t = 1.6
-                        }
-                    }
-                }
-                Ai::Boss => {
-                    fly = true;
-                    m.z = 6.0 + (m.anim * 2.0).sin() * 3.0;
-                    let rage = m.hp * 2 < m.max;
-                    match m.state {
-                        1 => {
-                            mv = (m.vx, m.vy);
-                            if m.t <= 0.0 {
-                                m.state = 0;
-                                m.t = if rage { 0.9 } else { 1.6 }
-                            }
-                        }
-                        _ => {
-                            mv = (ux * 20.0, uy * 20.0);
-                            if m.t <= 0.0 {
-                                match self.rng.below(4) {
-                                    0 | 1 => {
-                                        let n = if rage { 16 } else { 10 };
-                                        let o = self.rng.f();
-                                        for j in 0..n {
-                                            let a = (j as f32 + o) / n as f32 * TAU;
-                                            mine.shots.push(Shot {
-                                                x: m.x,
-                                                y: m.y - 14.0,
-                                                vx: a.cos() * 62.0,
-                                                vy: a.sin() * 62.0,
-                                                life: 3.2,
-                                                dmg: 22,
-                                                col: 0xf0b868,
-                                            });
-                                        }
-                                        self.ev.push(Ev::Sfx("shoot"));
-                                        m.t = if rage { 1.3 } else { 2.0 };
-                                    }
-                                    2 => {
-                                        m.state = 1;
-                                        m.t = 0.7;
-                                        m.vx = ux * 150.0;
-                                        m.vy = uy * 150.0
-                                    }
-                                    _ => {
-                                        spawns.push((m.x, m.y));
-                                        m.t = 2.4
-                                    }
-                                }
-                            }
-                        }
+            }
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            let wall = mine.map.is_solid((b.x / TILE).floor() as i32, ((b.y + 6.0) / TILE).floor() as i32);
+            let r = if b.big { 11.0 } else { 6.0 };
+            let mut hit = vec![];
+            for (i, m) in mine.mons.iter_mut().enumerate() {
+                let g = r + m.girth();
+                if m.there() && m.by != b.id && (m.x - b.x).powi(2) + (m.y - 6.0 - b.y).powi(2) < g * g {
+                    hit.push(i);
+                    m.by = b.id;
+                    if !b.through {
+                        break;
                     }
                 }
             }
-            if m.flash > 0.0 && k.ai != Ai::Boss {
-                mv = (m.vx, m.vy)
-            }
-            let (nx, ny) = (m.x + mv.0 * dt, m.y + mv.1 * dt);
-            if fly {
-                m.x = nx.clamp(20.0, mine.map.w as f32 * TILE - 20.0);
-                m.y = ny.clamp(30.0, mine.map.h as f32 * TILE - 20.0);
+            let spent = wall || !b.through && !hit.is_empty();
+            if spent && b.burst > 0.0 {
+                self.sfx("flame");
+                self.ev.push(Ev::Fx(if b.big { "blast" } else { "puff" }, MapId::Mine, b.x, b.y));
+                self.burst((b.x, b.y), b.burst, b.blow, 0.8)
             } else {
-                if !block(self, &mine.map, nx, m.y) {
-                    m.x = nx
-                } else {
-                    m.vx = -m.vx * 0.5
+                for i in hit {
+                    self.blow(i, b.blow)
                 }
-                if !block(self, &mine.map, m.x, ny) {
-                    m.y = ny
-                } else {
-                    m.vy = -m.vy * 0.5
+                if spent {
+                    self.ev.push(Ev::Fx("spark", MapId::Mine, b.x, b.y))
                 }
             }
-            let r = if k.ai == Ai::Boss { 20.0 } else { 11.0 };
-            let active = !(k.ai == Ai::Ambush && m.state == 0);
-            // hopping over a ground monster avoids the hit
-            if active && dist < r && (pz < 6.0 || fly) {
-                hits.push((k.dmg + biome(floor) as i32, (m.x, m.y)))
+            if spent {
+                b.life = 0.0
             }
         }
-        for s in &mut mine.shots {
-            s.life -= dt;
-            s.x += s.vx * dt;
-            s.y += s.vy * dt;
-            if mine.map.is_solid((s.x / TILE) as i32, (s.y / TILE) as i32) {
-                s.life = 0.0
+        bolts.retain(|b| b.life > 0.0);
+        if let Some(m) = &mut self.mine {
+            // the end of it all may have come in the middle of this
+            if !m.mons.is_empty() || m.kind != FloorKind::Boss {
+                bolts.append(&mut m.bolts);
+                m.bolts = bolts
             }
-            if (s.x - px).abs() < 7.0 && (s.y - (py - 9.0)).abs() < 10.0 && self.p.hurt <= 0.0 && pz < 8.0 {
-                hits.push((s.dmg, (s.x, s.y)));
-                s.life = 0.0;
-            }
-        }
-        mine.shots.retain(|s| s.life > 0.0);
-        mine.mons.retain(|m| !m.dead || m.flash > 0.0 || m.k().ai == Ai::Boss);
-        for m in &mut mine.mons {
-            if m.dead {
-                m.flash -= dt
-            }
-        }
-        for (x, y) in spawns {
-            if mine.mons.iter().filter(|m| !m.dead).count() < 5 {
-                let mut r = self.rng;
-                mine.mons.push(spawn(13, ((x / TILE) as i32, (y / TILE) as i32 + 1), 81, &mut r));
-                self.rng.next();
-            }
-        }
-        self.mine = Some(mine);
-        for (d, f) in hits {
-            self.hurt_player(d, f)
-        }
-        if self.charm("root_knot") {
-            self.p.health = (self.p.health + dt * 0.35).min(self.p.max_health)
         }
     }
 }

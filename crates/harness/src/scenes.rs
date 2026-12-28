@@ -90,7 +90,7 @@ pub const SCENES: &[Scene] = &[
     ("title", || title(Page::Main)),
     ("title_update", || {
         let mut r = title(Page::Main);
-        r.g.update_state = game::Update::Offered("0.2.0".into());
+        r.g.updates.state = game::Update::Offered("0.3.0".into());
         r.settle();
         r
     }),
@@ -249,6 +249,21 @@ pub const SCENES: &[Scene] = &[
         r
     }),
     ("title_options", || title(Page::Options)),
+    ("title_updates", || {
+        let mut r = title(Page::Updates(false));
+        r.g.updates.able = true;
+        r.g.updates.state = game::Update::Offered("0.3.0".into());
+        r.g.updates.notes = game::update::changes("0.2.0").iter().rev().map(|s| s.to_string()).collect();
+        r.settle();
+        r
+    }),
+    ("updates_ready", || {
+        let mut r = menu(Menu::Updates);
+        r.g.updates.able = true;
+        r.g.updates.state = game::Update::Ready("0.3.0".into());
+        r.settle();
+        r
+    }),
     ("title_credits", || title(Page::Credits)),
     ("arrival", || {
         let mut r = Rig::new(1440, 810);
@@ -496,6 +511,24 @@ pub const SCENES: &[Scene] = &[
         r.g.w.enter_floor(62);
         r.g.w.set_loot_for_show();
         r.settle();
+        r
+    }),
+    ("fight_sword", || fight::moment(8, "sword", false, 9, 2)),
+    ("fight_slam", || fight::moment(50, "root_maul", true, 30, 3)),
+    ("fight_wand", || fight::moment(30, "tide_caller", true, 26, 4)),
+    ("fight_fire", || fight::moment(70, "ember_brand", true, 22, 5)),
+    ("fight_light", || fight::moment(92, "first_light", true, 26, 6)),
+    ("fight_gloam", || fight::moment(100, "keepers_glaive", true, 22, 1)),
+    ("ui_arms", || {
+        let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
+            for (i, b) in sim::arms::BLADES.iter().enumerate() {
+                w.p.inv[i] = Some(Stack::new(it(b.id), 1))
+            }
+        });
+        r.settle();
+        r.open(Menu::Bag(Tab::Items));
+        r.tap(Act::Right);
+        r.tap(Act::Right);
         r
     }),
     ("board_mine", || done(Rig::world(0, 20, 11.0).at(Mountain, 24, 15, Dir::Up))),

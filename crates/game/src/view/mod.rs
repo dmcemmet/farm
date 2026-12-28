@@ -13,6 +13,7 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 mod angling;
 mod animals;
 mod bits;
+mod fight;
 mod ground;
 mod light;
 mod people;
@@ -52,6 +53,10 @@ pub struct View {
     pub cam: (f32, f32),
     pub bits: Vec<Bit>,
     pub nums: Vec<Num>,
+    /// What, where, for how long already, how big, and the colour.
+    pub marks: Vec<(fight::Mark, f32, f32, f32, f32, u32)>,
+    /// Sparks from one monster to another.
+    pub arcs: Vec<((f32, f32), (f32, f32), f32)>,
     pub shake: f32,
     pub flash: f32,
     pub emotes: Vec<(usize, char, f32)>,
@@ -76,6 +81,8 @@ impl Default for View {
             cam: (0.0, 0.0),
             bits: vec![],
             nums: vec![],
+            marks: vec![],
+            arcs: vec![],
             shake: 0.0,
             flash: 0.0,
             emotes: vec![],
@@ -132,7 +139,9 @@ impl View {
     pub fn reset(&mut self) {
         self.snap = true;
         self.bits.clear();
-        self.nums.clear()
+        self.nums.clear();
+        self.marks.clear();
+        self.arcs.clear()
     }
     fn rnd(&mut self) -> f32 {
         self.seed = self.seed.wrapping_mul(1664525).wrapping_add(1013904223);
@@ -272,6 +281,7 @@ impl View {
             self.fishing(w, fi, &mut c, t)
         }
         self.specks(&mut c);
+        self.marks(&mut c);
         c.items.sort_by_key(|i| i.0);
         f.world.extend(c.items.iter().map(|i| i.1));
 

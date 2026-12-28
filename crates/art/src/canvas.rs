@@ -248,12 +248,16 @@ impl Img {
         }
     }
     pub fn rotated(&self, a: f32, size: i32) -> Img {
+        self.turned(a, size, 1.0)
+    }
+    /// Rotated about the middle, and enlarged.
+    pub fn turned(&self, a: f32, size: i32, k: f32) -> Img {
         let mut o = Img::new(size, size);
         let (s, c) = a.sin_cos();
         let (hc, sc) = (size as f32 / 2.0, (self.w as f32 / 2.0, self.h as f32 / 2.0));
         for y in 0..size {
             for x in 0..size {
-                let (dx, dy) = (x as f32 + 0.5 - hc, y as f32 + 0.5 - hc);
+                let (dx, dy) = ((x as f32 + 0.5 - hc) / k, (y as f32 + 0.5 - hc) / k);
                 o.set(x, y, self.get((dx * c + dy * s + sc.0).floor() as i32, (-dx * s + dy * c + sc.1).floor() as i32));
             }
         }

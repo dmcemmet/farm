@@ -870,23 +870,21 @@ pub fn describe(s: &Stack, w: &World) -> (String, String) {
     if d.cat == Cat::Tool && w.p.tier(s.id.key()) > 0 {
         b = b.replace(" once upgraded", "")
     }
-    if let Some(k) = sim::loot::blade(s.id.key()) {
-        b += &format!(
-            "\n{} damage, {}, {}% telling blows",
-            w.blade_damage(s.id.key()),
-            if k.dur < 0.22 {
-                "very quick"
-            } else if k.dur < 0.3 {
-                "quick"
-            } else if k.dur < 0.4 {
-                "steady"
-            } else {
-                "slow"
-            },
-            (k.crit * 100.0) as i32
-        )
-    } else if s.id.key() == "sword" {
-        b += &format!("\n{} damage, quick", w.blade_damage("sword"))
+    if let Some(k) = sim::loot::arm(s.id.key()) {
+        let pace = match k.dur {
+            d if d < 0.25 => "very quick",
+            d if d < 0.35 => "quick",
+            d if d < 0.6 => "steady",
+            _ => "slow",
+        };
+        let crit = (w.blade_crit(k) * 100.0).round() as i32;
+        b += &format!("\n{} damage, {pace}, {crit}% telling blows", w.blade_damage(s.id.key()));
+        for l in [k.knack.about(), k.style.charged()] {
+            if !l.is_empty() {
+                b += "\n";
+                b += l
+            }
+        }
     }
     let e = s.energy();
     if e != 0 && !matches!(s.id.key(), "starlight_jelly" | "stamina_fruit") {

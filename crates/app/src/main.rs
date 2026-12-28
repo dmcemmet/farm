@@ -443,6 +443,9 @@ fn main() {
     if sys_locale::get_locales().next().is_some_and(|l| l.to_lowercase().starts_with("pl")) {
         g.speaks = sim::lang::Lang::Polish
     }
+    if smoke.is_none() {
+        g.note_version()
+    }
     let mut app = App {
         updater,
         g,

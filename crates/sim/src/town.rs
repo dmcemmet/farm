@@ -282,6 +282,14 @@ impl World {
                 if rank >= 5 {
                     add("silver_bar", 700)
                 }
+                // he has to have heard what is down there first
+                for b in &crate::arms::BLADES {
+                    if let crate::arms::From::Smith(g, floor) = b.from {
+                        if self.deepest >= floor {
+                            add(b.id, g)
+                        }
+                    }
+                }
             }
             "ranch" => {
                 add("hay", 30);

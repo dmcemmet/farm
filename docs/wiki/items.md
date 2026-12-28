@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-337 things. Prices are for plain quality; silver, gold and lucent fetch 1.25, 1.5 and 2 times as much.
+349 things. Prices are for plain quality; silver, gold and lucent fetch 1.25, 1.5 and 2 times as much.
 
 [Crops](#crops) · [Flowers](#flowers) · [Fruit](#fruit) · [Seeds and saplings](#seeds-and-saplings) · [Compost](#compost) · [Wild food and beach finds](#wild-food-and-beach-finds) · [Fish](#fish) · [From animals](#from-animals) · [Artisan goods](#artisan-goods) · [Dishes](#dishes) · [Materials](#materials) · [Ore, bars and gems](#ore-bars-and-gems) · [Relics](#relics) · [From monsters](#from-monsters) · [Machines and furniture](#machines-and-furniture) · [Tools, weapons and keepsakes](#tools-weapons-and-keepsakes)
 
@@ -409,14 +409,26 @@
 | <img src="img/items/scythe.png" alt="" width="48"> | <a id="scythe"></a>**Scythe**<br>*Cuts weeds and grass into fiber and hay.* | – |  | yours from the first day |  |
 | <img src="img/items/canary_knife.png" alt="" width="48"> | <a id="canary_knife"></a>**Canary Knife**<br>*Small, bright, and very quick.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/pit_hammer.png" alt="" width="48"> | <a id="pit_hammer"></a>**Pit Hammer**<br>*Slow to swing. Nothing argues with it twice.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/glow_wand.png" alt="" width="48"> | <a id="glow_wand"></a>**Glow Wand**<br>*Glowcap on a stick, and it knows which way you mean.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/tally_pike.png" alt="" width="48"> | <a id="tally_pike"></a>**Tally Pike**<br>*One notch for every shift that came home.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/wreck_cutlass.png" alt="" width="48"> | <a id="wreck_cutlass"></a>**Wrecker's Cutlass**<br>*Still sharp after a century of salt.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/kedge_anchor.png" alt="" width="48"> | <a id="kedge_anchor"></a>**Kedge Anchor**<br>*Technically a boat part.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/tide_caller.png" alt="" width="48"> | <a id="tide_caller"></a>**Tide Caller**<br>*Hold the shell to your ear and it holds its breath.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/eel_spear.png" alt="" width="48"> | <a id="eel_spear"></a>**Eel Spear**<br>*Nobody has told it that the eel is gone.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/thornblade.png" alt="" width="48"> | <a id="thornblade"></a>**Thornblade**<br>*It was a root once. It hasn't quite stopped.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/root_maul.png" alt="" width="48"> | <a id="root_maul"></a>**Root Maul**<br>*A knot of old oak on the end of a pole.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/spore_sickle.png" alt="" width="48"> | <a id="spore_sickle"></a>**Spore Sickle**<br>*Something is growing along the edge. It seems happy.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/briar_staff.png" alt="" width="48"> | <a id="briar_staff"></a>**Briar Staff**<br>*It flowers when nobody is looking.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/antler_lance.png" alt="" width="48"> | <a id="antler_lance"></a>**Antler Lance**<br>*Shed, not taken. The stag was glad to be rid of it.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/ember_brand.png" alt="" width="48"> | <a id="ember_brand"></a>**Ember Brand**<br>*Warm to hold, even in winter.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/slag_cleaver.png" alt="" width="48"> | <a id="slag_cleaver"></a>**Slag Cleaver**<br>*Poured, not forged. Heavy as an argument.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/kiln_rod.png" alt="" width="48"> | <a id="kiln_rod"></a>**Kiln Rod**<br>*Never quite goes out. Keep it away from the curtains.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/cinder_fork.png" alt="" width="48"> | <a id="cinder_fork"></a>**Cinder Fork**<br>*For toast, if the toast were very far away.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/night_glass.png" alt="" width="48"> | <a id="night_glass"></a>**Night Glass**<br>*You can see the edge only when it moves.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/keepers_glaive.png" alt="" width="48"> | <a id="keepers_glaive"></a>**Keeper's Glaive**<br>*A lampkeeper's wick trimmer, for a very large lamp.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/hush_bell.png" alt="" width="48"> | <a id="hush_bell"></a>**Hush Bell**<br>*It has no clapper. You hear it anyway.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/star_sextant.png" alt="" width="48"> | <a id="star_sextant"></a>**Star Sextant**<br>*It finds the stars even with a mountain in the way.* | – |  | [strongboxes](mine.md) in the mine |  |
+| <img src="img/items/first_light.png" alt="" width="48"> | <a id="first_light"></a>**First Light**<br>*What was left when the dark let go.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/canary_feather.png" alt="" width="48"> | <a id="canary_feather"></a>**Canary Feather**<br>*While it's in your bag, ladders are easier to find.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/limpet_ring.png" alt="" width="48"> | <a id="limpet_ring"></a>**Limpet Ring**<br>*While it's in your bag, blows hurt less.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/root_knot.png" alt="" width="48"> | <a id="root_knot"></a>**Root Knot**<br>*While it's in your bag, wounds close slowly in the mine.* | – |  | [strongboxes](mine.md) in the mine |  |

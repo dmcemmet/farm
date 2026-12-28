@@ -15,6 +15,8 @@ pub enum Page {
     Erase(usize),
     Credits,
     Controls,
+    /// Whether to go back to the settings afterwards.
+    Updates(bool),
 }
 
 #[derive(Default)]
@@ -177,13 +179,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 }
                 // a quiet word in the corner when there is something newer
                 let b = r(6, vh - 36, 132, 18);
-                match &g.update_state {
-                    Update::None => {}
-                    Update::Offered(v) => {
-                        if cx.button("upd", b, &format!("Get version {v}")) {
-                            g.update_wanted = true
-                        }
-                    }
+                match &g.updates.state {
                     Update::Loading(n) => {
                         cx.text_out(8, vh - 28, &format!("Fetching the new version: {n}%"), CREAM);
                     }
@@ -193,10 +189,15 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                             g.quit = true
                         }
                     }
-                    Update::Failed(why) => {
-                        cx.text_out(8, vh - 48, why, CREAM);
-                        if cx.button("upd", b, "Try again") {
-                            g.update_wanted = true
+                    s => {
+                        let label = match s {
+                            Update::Offered(v) => format!("Get version {v}"),
+                            Update::Failed(_) => "Updates".into(),
+                            _ if g.updates.fresh => "What's new".into(),
+                            _ => String::new(),
+                        };
+                        if !label.is_empty() && cx.button("upd", b, &label) {
+                            next = Page::Updates(false)
                         }
                     }
                 }
@@ -240,7 +241,8 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
             Page::Options => {
                 let a = r(vw / 2 - 190, vh / 2 - 102, 380, 206);
                 cx.window(a, "Settings");
-                match menus::system(cx, a.inset(10), &mut g.settings, false) {
+                match menus::system(cx, a.inset(10), &mut g.settings, &g.updates, false) {
+                    Out::Go(Menu::Updates) => next = Page::Updates(true),
                     Out::Go(_) => {
                         next = Page::Controls;
                         tm.straight = false
@@ -252,6 +254,17 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 }
                 if inp.hit(Act::Back) {
                     next = Page::Main
+                }
+            }
+            Page::Updates(deep) => {
+                let a = r(vw / 2 - 190, vh / 2 - 103, 380, 206);
+                match menus::updates(cx, a, &mut g.updates, false) {
+                    Out::Close => next = if *deep { Page::Options } else { Page::Main },
+                    Out::Restart => {
+                        g.restart = true;
+                        g.quit = true
+                    }
+                    _ => {}
                 }
             }
             Page::Controls => {

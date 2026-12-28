@@ -183,9 +183,17 @@ pub enum Ev {
     Level(usize, u32),
     Fx(&'static str, MapId, f32, f32),
     Num(MapId, f32, f32, i32, bool),
+    /// Bits of a monster, in its colour, and how many.
+    Bits(f32, f32, u32, u8),
+    /// A spark from one monster to another.
+    Arc((f32, f32), (f32, f32)),
     Shake(f32),
     Flash(f32),
-    Say { npc: usize, mood: String, text: String },
+    Say {
+        npc: usize,
+        mood: String,
+        text: String,
+    },
     Note(String),
     Open(Ui),
     Warp,
@@ -382,6 +390,13 @@ impl World {
                 rest: 0.0,
                 dance: 0.0,
                 armed: false,
+                power: 0.0,
+                row: 0,
+                follow: 0.0,
+                queued: false,
+                leap: false,
+                kick: (0.0, 0.0),
+                safe: 0.0,
             },
             soil: BTreeMap::new(),
             objs: BTreeMap::new(),
@@ -634,14 +649,26 @@ impl World {
                 return;
             }
         }
-        self.tick_player(dt, c);
+        // when a blow tells, the fight holds still for an instant; what you press meanwhile is kept
+        let held = self.mine.as_mut().is_some_and(|m| {
+            m.stop -= dt;
+            m.stop > 0.0
+        });
+        if held {
+            self.p.queued |= c.use_pressed;
+            self.p.leap |= c.jump
+        } else {
+            self.tick_player(dt, c);
+        }
         self.tick_fishing(dt, c);
         self.tick_npcs(dt);
         self.tick_life(dt);
         self.tick_banter(dt);
         self.tick_errands();
         self.tick_animals(dt);
-        self.tick_mine(dt);
+        if !held {
+            self.tick_mine(dt);
+        }
         self.tick_fest(dt);
         self.tick_shadows(dt);
         if self.p.health <= 0.0 || self.min >= DAY_END {
