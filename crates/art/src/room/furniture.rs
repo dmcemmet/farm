@@ -139,6 +139,32 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 }
             }
         }
+        "radio" => {
+            // a round-shouldered set on a low table: cloth over the speaker, a lit dial, two knobs
+            im = Img::new(18, 34);
+            for x in [2, 14] {
+                im.rect(x, 22, 2, 11, ramp(DARK)[2])
+            }
+            bx(&mut im, 0, 17, 18, 5, 4, OAK);
+            let w = ramp(0x8c5434);
+            im.ell(9.0, 7.0, 7.4, 6.4, w[2]);
+            im.rect(2, 7, 15, 13, w[2]);
+            im.ell(9.0, 5.8, 6.2, 4.4, w[3]);
+            im.rect(2, 7, 1, 12, w[4]);
+            im.rect(15, 7, 2, 13, w[1]);
+            im.ell(9.0, 7.6, 5.0, 4.0, rgb(0x5a3c28));
+            im.ell(9.0, 7.8, 4.4, 3.4, rgb(0xc8a868));
+            for x in [6, 9, 12] {
+                im.rect(x, 5, 1, 6, rgb(0x94703c))
+            }
+            im.rect(4, 13, 10, 3, rgb(0x5a3c28));
+            im.rect(5, 13, 8, 2, rgb(0xf8dc94));
+            im.rect(10, 13, 1, 2, rgb(0xc03c2c));
+            for x in [5, 12] {
+                im.rect(x, 17, 2, 2, rgb(0xe8d0a0));
+                im.set(x + 1, 18, rgb(0xa07848))
+            }
+        }
         "nightstand" => {
             im = Img::new(16, 36);
             bx(&mut im, 1, 18, 14, 5, 12, if style == "manor" { DARK } else { OAK });

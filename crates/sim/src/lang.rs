@@ -547,6 +547,12 @@ pub static POLISH: LazyLock<Catalogue> = LazyLock::new(|| {
             c.add("ui.txt", &e, &t)
         }
     }
+    for l in include_str!("../data/radio.txt").lines().filter(|l| !l.is_empty() && !l.starts_with(['#', '['])) {
+        match l.split_once(" = ") {
+            Some((e, t)) => c.add("radio.txt", e, t),
+            None => c.problems.push(format!("radio.txt: {l}")),
+        }
+    }
     c.patterns.sort_by_key(|p| std::cmp::Reverse(p.weight()));
     c.low = c
         .words

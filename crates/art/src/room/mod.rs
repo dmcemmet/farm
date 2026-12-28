@@ -750,6 +750,7 @@ pub const KINDS: &[&str] = &[
     "dresser",
     "drawers",
     "nightstand",
+    "radio",
     "wardrobe",
     "gclock",
     "sofa",

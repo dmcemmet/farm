@@ -329,6 +329,35 @@ pub const SCENES: &[Scene] = &[
     ("sample_fall", || done(Rig::world(2, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
     ("sample_winter", || done(Rig::world(3, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
     ("farm_orchard", || done(Rig::world(2, 9, 10.0).at(Farm, 29, 32, Dir::Down).with(sample_farm))),
+    // animals low in a tile of crops or long grass: the leaves close in front of them
+    ("farm_among", || {
+        done(Rig::world(1, 9, 11.0).at(Farm, 58, 17, Dir::Down).with(lived_in).with(|w| {
+            let mut spots: Vec<_> = w.soil.iter().filter(|s| s.1.crop.is_some()).map(|s| *s.0).collect();
+            spots.sort_unstable();
+            let (n, len) = (w.animals.len(), spots.len());
+            for (i, a) in w.animals.iter_mut().enumerate() {
+                let (x, y) = if i % 3 == 2 { (56 + i as i32 * 2, 14) } else { spots[i * len / n] };
+                (a.map, a.x, a.y) = (Some(Farm), x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 15.0);
+                if i % 3 == 2 {
+                    w.objs.entry(Farm).or_default().insert((x, y), Obj::Grass(i as u8 % 4));
+                }
+            }
+            let (x, y) = spots[len / 2];
+            (w.p.x, w.p.y) = (x as f32 * 16.0, y as f32 * 16.0 + 60.0)
+        }))
+    }),
+    ("farm_paths", || {
+        done(Rig::world(0, 9, 11.0).at(Farm, 52, 24, Dir::Down).with(sample_farm).with(|w| {
+            // part of the old lane has been taken up, and wild things grow about
+            for x in 46..56 {
+                w.lifted.insert((x, 27));
+                w.lifted.insert((x, 28));
+            }
+            for (i, k) in sim::farm::FORAGE[0].iter().enumerate() {
+                w.objs.entry(Farm).or_default().insert((46 + i as i32 * 2, 27), Obj::Forage(it(k)));
+            }
+        }))
+    }),
     ("farm_pasture", || done(Rig::world(1, 9, 11.0).at(Farm, 58, 17, Dir::Down).with(lived_in))),
     ("farmhouse_shabby", || {
         let mut r = Rig::world(0, 2, 7.0).at(FarmHouse, 7, 5, Dir::Right).with(ruins);
@@ -508,6 +537,7 @@ pub const SCENES: &[Scene] = &[
     ("menu_system", || tab(Tab::System)),
     ("ui_shop", || ui(Ui::Shop("store".into()))),
     ("ui_cook", || ui(Ui::Cook)),
+    ("ui_radio", || ui(Ui::Radio)),
     ("ui_board", || ui(Ui::Board)),
     ("ui_notices", || {
         let mut r = Rig::world(0, 20, 11.0).at(Inn, 17, 2, Dir::Up).with(friends);

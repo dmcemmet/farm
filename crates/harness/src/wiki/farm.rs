@@ -94,7 +94,7 @@ pub(super) fn trees() -> String {
     table(
         &mut o,
         "Season | What there is",
-        FORAGE.iter().enumerate().map(|(s, v)| format!("{} | {}", SEASONS[s], list(v, |k| pic(it(k))))),
+        FORAGE.iter().enumerate().map(|(s, v)| format!("{} | {}", SEASONS[s], list(*v, |k| pic(it(k))))),
     );
     let mut shore = SHORE.to_vec();
     shore.dedup();
@@ -152,7 +152,7 @@ const WATERS: [(&str, &str); 5] = [
 pub(super) fn fish() -> String {
     let d = &DATA.fish;
     let mut o = format!(
-        "{} kinds.\n\n![Fishing](../img/fishing.png)\n\nHold to cast further. Dark shapes in the water are fish: drop the float close to one and it'll come. Press when the float dips, then hold and let go to keep the bar over the fish until it's landed. Never letting it out of the bar makes for a better fish. {} halves the wait, and each level and each new rod makes the bar longer. Now and then something else comes up too: {}.\n\n",
+        "{} kinds.\n\n![Fishing](../img/fishing.png)\n\nHold to cast further. Dark shapes in the water are fish: drop the float close to one and it'll come. Press when the float dips, and it's on the line.\n\n- **While it rests**, hold to reel it in.\n- **When it runs**, let go, and lean the rod the other way: that tires it. The arrow shows which way.\n- **When it leaps**, let go at once.\n- The rod shows how hard it's pulling. If it turns red the line parts, and if the fish gets too far out it's gone.\n\nNever letting the rod reach red makes for a better fish. Each level and each new rod makes the line stronger, and {} halves the wait. Now and then something else comes up too: {}.\n\n",
         d.len(),
         pic(it("bait")),
         list(sim::fishing::SNAGS, |k| pic(it(k)))

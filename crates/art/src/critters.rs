@@ -725,3 +725,42 @@ pub fn ambient(kind: &str, f: u8) -> Img {
     }
     im
 }
+
+/// A songbird come to drink: 0 upright, 1 looking back, 2 dipping its beak, 3 and 4 flying. Drawn facing right.
+pub fn bather(coat: u32, f: u32) -> Img {
+    let mut im = Img::new(16, 14);
+    let (back, breast) = [(0x7a6450, 0xc8683c), (0x54707c, 0xd8b45c), (0x5c5850, 0xb8a88c)][coat as usize % 3];
+    let (b, r) = (rgb(back), rgb(breast));
+    let (hx, hy) = [(9.4, 3.8), (6.0, 3.8), (11.6, 8.2), (10.6, 5.0), (10.6, 5.0)][f as usize % 5];
+    // tail, body, breast
+    im.thick(4.0, 8.4, 0.8, if f == 2 { 6.4 } else { 10.0 }, 0.8, tone(b, -1.2));
+    im.ell(7.0, 7.6, 4.0, 3.2, b);
+    im.ell(6.4, 6.6, 2.8, 1.8, tone(b, 0.9));
+    im.ell(9.0, 8.4, 2.3, 2.3, r);
+    im.ell(8.2, 9.8, 1.8, 0.8, tone(rgb(0xe8dcc4), -0.3));
+    // head, eye and beak
+    let way = if f == 1 { -1.0 } else { 1.0 };
+    im.ell(hx, hy, 2.5, 2.4, b);
+    im.ell(hx - 0.4, hy - 0.8, 1.6, 1.0, tone(b, 1.1));
+    im.ell(hx + way * 0.8, hy + 1.2, 1.4, 1.0, r);
+    im.set((hx + way * 1.2).round() as i32, hy as i32, rgb(0x1c1618));
+    im.rect((hx + way * 3.0).round() as i32, hy as i32 + (f == 2) as i32, 1, 1, rgb(0xd8a040));
+    match f {
+        3 => {
+            im.poly(&[(4.0, 6.0), (9.0, 6.0), (4.0, 0.0), (2.0, 1.0)], tone(b, -0.6));
+            im.line(3, 1, 7, 5, tone(b, 0.8))
+        }
+        4 => {
+            im.poly(&[(4.0, 7.0), (9.0, 7.0), (5.0, 13.0), (3.0, 12.0)], tone(b, -0.8));
+            im.line(4, 7, 8, 7, tone(b, 0.8))
+        }
+        _ => {
+            im.ell(5.6, 7.8, 2.6, 1.6, tone(b, -0.9));
+            im.line(4, 7, 7, 7, tone(b, 0.3));
+            im.set(7, 11, rgb(0x7a5038));
+            im.set(9, 11, rgb(0x7a5038));
+        }
+    }
+    im.outline();
+    im
+}

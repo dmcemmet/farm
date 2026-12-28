@@ -95,7 +95,7 @@ The two games' wikis were read for how their systems fit together. Names, text, 
 | Magic | four spells on a small pool of mana | Mistria |
 | Mine | a hundred floors, five regions, a lift every five, a seal every twenty | both |
 | Passing out | wake at home a quarter short | Mistria |
-| Fishing | shadows show where to cast, then a bar to hold over the fish | both |
+| Fishing | shadows show where to cast; a hooked fish is played on the line: it runs or leaps, and you ease off, lean the rod against it, and reel while it rests | casting from Mistria, the fight is our own |
 | Crops, quality, shipping | seasons of 28 days, three grades above plain | Stardew |
 | Goods | kegs, jars, looms, furnaces | Stardew |
 | Sprinklers | seven, from a copper one that wets four squares to a tower that wets sixty | Stardew |
@@ -127,14 +127,14 @@ Exact numbers are in the [wiki](wiki/README.md).
 - **World:** pixel art in the spirit of 16-bit consoles. One projection, a three-quarter view from the south, for everything from houses to parasols. Terrain edges are organic, never square, and dressed with grass, stones, flowers and leaves by season.
 - **People:** small sprites with distinct silhouettes. A portrait is the same sprite, cropped to the bust and doubled, with the face, hair strands, cloth folds and mood painted in at the finer grid. Behind it is one flat, muted colour. Three values per material, cool shadows, warm lights, coloured lines, never black. Light always falls from the upper left.
 - **Faces at rest:** each `look` line in `crates/sim/data/npcs*.txt` names a head tilt (`tilt-3`) and an expression (`smirk`, `soft`, `calm`, `grin`, `shy`, `stern`, `wistful`). The portrait and the walking sprite both follow it. Sprites are 32×48.
-- **Interface:** smoked oak and aged brass, cream text, a round clock with hands. No bright blues. The pointer's companion is a small moth.
+- **Interface:** smoked oak and aged brass, cream text, a round clock with hands and no digits. No bright blues. The pointer's companion is a small moth.
 - **Light:** lamps, windows, fires and glow-worms light the night in visible steps. All three colour channels take the step together, so the edge of a pool of light keeps its hue.
 - **Sun:** shadows are long and lie to the west at dawn, shrink by noon and stretch east by evening, and the light runs from rose through white to amber. The sun is up for fifteen and a half hours at midsummer and ten and a half at midwinter; lamps, shop windows and lights in houses go by the sun, not the clock.
 - **Indoors:** every home has separate rooms and is furnished for whoever lives there. Furniture has a top, a front and a height.
 - **Crops** stand apart in their rows, in three shapes each.
 - **Doors** are as tall as the people who use them.
 - **Trees:** ten wild kinds in three shapes each, plus six fruit trees, each with its own crown. Fruit sits singly or in pairs in the shaded hollows, and a bearing tree keeps its leaves green so the fruit reads. `farm::wild_tree` decides what grows where.
-- **Season and weather** are a pair of small brass-rimmed medallions beside the clock. The weather one shows the moon after dark.
+- **Season, sky and weather** are small brass-rimmed medallions beside the clock. The sky one shows the sun, then the sun going down, then the moon. Rain, storm, snow and wind get one of their own next to the date; a clear day needs none.
 - **Roads:** on the farm and in the village they run straight, along the tile grid, so there are square plots to build on. Trails in the wilds bend.
 - **The map page** (`game::chart`) is drawn as an inked, colour-washed chart on old paper that changes with the season, your fields and your buildings. Buildings are small, each with its own mark; their names appear only when pointed at, and a red pennant flies where hands are wanted.
 - **Round things look round:** the foot of a well, barrel, pot or plinth curves like its rim.

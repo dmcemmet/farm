@@ -61,6 +61,23 @@ frost_berry: Mroźna jagoda | Zimne iskierki na języku.
 snow_truffle: Śnieżny ignam | Kop tam, gdzie śnieg leży krzywo.
 crocus: Krokus | Przebija się przez ostatni śnieg.
 holly: Ostrokrzew | Na drzwi, nie do jedzenia.
+primrose: Pierwiosnek | Miedza mówi, że najgorsze już za nami.
+bluebell: Dzwonek leśny | Gdzie jest jeden, tam jest tysiąc.
+wild_strawberry: Poziomka | Wielka jak koralik, a warta dziesięciu truskawek.
+honeyberry: Jagoda kamczacka | Pierwszy owoc w roku. Ptaki też o tym wiedzą.
+field_poppy: Mak polny | Gubi płatki, gdy tylko zaczniesz być z niego dumny.
+foxglove: Naparstnica | Naparstek dla lisa. Patrzeć, nie lizać.
+bilberry: Borówka czarna | Kto je zbiera, wypiera się z granatowymi ustami.
+wild_cherry: Dzika czereśnia | Więcej pestki niż owocu, a i tak warto się wspinać.
+heather: Wrzos | Gałązka w kieszeni na szczęście. Dwie dla pszczół.
+aster: Aster | Kwitnie jeszcze, gdy wszystko rozsądne już się schowało.
+crab_apple: Dzikie jabłko | Tak kwaśne, że prostuje włosy.
+rose_hip: Owoc dzikiej róży | To, co dzika róża robi po wakacjach.
+sloe: Tarnina | Poczekaj na pierwszy mróz, a potem jeszcze trochę.
+winter_aconite: Rannik zimowy | Żółty guzik na białym płaszczu.
+witch_hazel: Oczar | Kwitnie wstążkami w styczniu, z czystej przekory.
+rowan_berry: Jarzębina | Sadzona przy furtce, by zły los trzymał się z daleka.
+medlar: Nieszpułka | Dojrzała dopiero wtedy, gdy wygląda jak pomyłka.
 egg: Jajko | Jeszcze ciepłe.
 large_egg: Duże jajko | Kura prosi o odnotowanie, że było ciężko.
 golden_egg: Złote jajko | Od kury o rzadkim upierzeniu.

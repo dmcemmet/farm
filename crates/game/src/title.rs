@@ -310,7 +310,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
             let slot = g.title.saves.iter().position(|s| s.is_none()).unwrap_or(0);
             let nm = g.title.name.trim().to_string();
             let fm = g.title.farm.trim().to_string();
-            let seed = if g.title.seed != 0 { g.title.seed } else { key(&format!("{nm}{fm}{}", g.clock), &[]) };
+            let seed = if g.title.seed != 0 { g.title.seed } else { key(&format!("{nm}{fm}{}{}", g.clock, inp.luck), &[]) };
             let w = World::new(
                 seed,
                 if nm.is_empty() { "Robin" } else { &nm },

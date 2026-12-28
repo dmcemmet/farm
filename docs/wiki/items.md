@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-349 things. Prices are for plain quality; silver, gold and lucent fetch 1.25, 1.5 and 2 times as much.
+366 things. Prices are for plain quality; silver, gold and lucent fetch 1.25, 1.5 and 2 times as much.
 
 [Crops](#crops) · [Flowers](#flowers) · [Fruit](#fruit) · [Seeds and saplings](#seeds-and-saplings) · [Compost](#compost) · [Wild food and beach finds](#wild-food-and-beach-finds) · [Fish](#fish) · [From animals](#from-animals) · [Artisan goods](#artisan-goods) · [Dishes](#dishes) · [Materials](#materials) · [Ore, bars and gems](#ore-bars-and-gems) · [Relics](#relics) · [From monsters](#from-monsters) · [Machines and furniture](#machines-and-furniture) · [Tools, weapons and keepsakes](#tools-weapons-and-keepsakes)
 
@@ -158,7 +158,7 @@
 | <img src="img/items/wild_leek.png" alt="" width="48"> | <a id="wild_leek"></a>**Wild Leek**<br>*Smells of rain and onions.* | 45g | +20 | [wild in Spring](trees.md) | makes [Garden Salad](items.md#salad), [Sashimi](items.md#sashimi); an [offering](story.md) at the shrine |
 | <img src="img/items/dandelion.png" alt="" width="48"> | <a id="dandelion"></a>**Dandelion**<br>*Wish responsibly.* | 32g | +15 | [wild in Spring](trees.md) | makes [Garden Salad](items.md#salad); notices: [The Bottom Shelf](notices.md#stock) |
 | <img src="img/items/violet.png" alt="" width="48"> | <a id="violet"></a>**Wood Violet**<br>*Shy, purple, everywhere once you look.* | 38g | +8 | [wild in Spring](trees.md) | notices: [For the Bees, Please](notices.md#bees) |
-| <img src="img/items/fiddlehead.png" alt="" width="48"> | <a id="fiddlehead"></a>**Fiddlehead**<br>*A fern still thinking about it.* | 60g | +20 | [wild in Spring](trees.md); [wild in Summer](trees.md) |  |
+| <img src="img/items/fiddlehead.png" alt="" width="48"> | <a id="fiddlehead"></a>**Fiddlehead**<br>*A fern still thinking about it.* | 60g | +20 | [wild in Spring](trees.md) |  |
 | <img src="img/items/morel.png" alt="" width="48"> | <a id="morel"></a>**Morel**<br>*Never tell anyone where you found it.* | 110g | +18 | [wild in Spring](trees.md) | an [offering](story.md) at the shrine; notices: [Taste This](notices.md#taste); loved by [Rowan](villagers/rowan.md) |
 | <img src="img/items/wild_grape.png" alt="" width="48"> | <a id="wild_grape"></a>**Fox Grape**<br>*The foxes leave you a few.* | 58g | +20 | [wild in Summer](trees.md) |  |
 | <img src="img/items/sweet_pea.png" alt="" width="48"> | <a id="sweet_pea"></a>**Sweet Pea**<br>*Climbs any fence and perfumes the lane.* | 46g | +6 | [wild in Summer](trees.md); notices: [Blue!](notices.md#blue) | loved by [Hesper](villagers/hesper.md), [Oswin](villagers/oswin.md) |
@@ -176,6 +176,23 @@
 | <img src="img/items/snow_truffle.png" alt="" width="48"> | <a id="snow_truffle"></a>**Snow Yam**<br>*Dig where the snow lies crooked.* | 100g | +30 | [wild in Winter](trees.md) |  |
 | <img src="img/items/crocus.png" alt="" width="48"> | <a id="crocus"></a>**Crocus**<br>*It comes up through the last snow.* | 62g | +5 | [wild in Winter](trees.md) | notices: [A Notice, Written by a Moth](notices.md#seeds) |
 | <img src="img/items/holly.png" alt="" width="48"> | <a id="holly"></a>**Holly**<br>*For doors, not for eating.* | 60g | -30 | [wild in Winter](trees.md) |  |
+| <img src="img/items/primrose.png" alt="" width="48"> | <a id="primrose"></a>**Primrose**<br>*The hedge bank's way of saying the worst is over.* | 36g | +10 | [wild in Spring](trees.md) |  |
+| <img src="img/items/bluebell.png" alt="" width="48"> | <a id="bluebell"></a>**Bluebell**<br>*Where there's one there's a thousand.* | 42g |  | [wild in Spring](trees.md) |  |
+| <img src="img/items/wild_strawberry.png" alt="" width="48"> | <a id="wild_strawberry"></a>**Wild Strawberry**<br>*The size of a bead, and worth ten of the garden kind.* | 54g | +16 | [wild in Spring](trees.md) |  |
+| <img src="img/items/honeyberry.png" alt="" width="48"> | <a id="honeyberry"></a>**Honeyberry**<br>*The first fruit of the year. The birds know it too.* | 60g | +20 | [wild in Spring](trees.md) |  |
+| <img src="img/items/field_poppy.png" alt="" width="48"> | <a id="field_poppy"></a>**Field Poppy**<br>*Drops its petals the moment you're proud of it.* | 44g |  | [wild in Summer](trees.md) |  |
+| <img src="img/items/foxglove.png" alt="" width="48"> | <a id="foxglove"></a>**Foxglove**<br>*A thimble for a fox. Look, don't lick.* | 66g | -25 | [wild in Summer](trees.md) |  |
+| <img src="img/items/bilberry.png" alt="" width="48"> | <a id="bilberry"></a>**Bilberry**<br>*Everyone who picks them denies it with a blue mouth.* | 52g | +20 | [wild in Summer](trees.md) |  |
+| <img src="img/items/wild_cherry.png" alt="" width="48"> | <a id="wild_cherry"></a>**Wild Cherry**<br>*More stone than cherry, and still worth the climb.* | 64g | +18 | [wild in Summer](trees.md) |  |
+| <img src="img/items/heather.png" alt="" width="48"> | <a id="heather"></a>**Heather**<br>*A sprig in the pocket for luck. Two for bees.* | 48g |  | [wild in Fall](trees.md) |  |
+| <img src="img/items/aster.png" alt="" width="48"> | <a id="aster"></a>**Michaelmas Daisy**<br>*Still out when everything sensible has gone in.* | 46g | +4 | [wild in Fall](trees.md) |  |
+| <img src="img/items/crab_apple.png" alt="" width="48"> | <a id="crab_apple"></a>**Crab Apple**<br>*Sour enough to straighten your hair.* | 50g | +10 | [wild in Fall](trees.md) |  |
+| <img src="img/items/rose_hip.png" alt="" width="48"> | <a id="rose_hip"></a>**Rose Hip**<br>*What the wild rose does after its holidays.* | 56g | +18 | [wild in Fall](trees.md) |  |
+| <img src="img/items/sloe.png" alt="" width="48"> | <a id="sloe"></a>**Sloe**<br>*Wait for the first frost, then wait a bit more.* | 58g | +6 | [wild in Fall](trees.md) |  |
+| <img src="img/items/winter_aconite.png" alt="" width="48"> | <a id="winter_aconite"></a>**Winter Aconite**<br>*A yellow button on a white coat.* | 58g | -15 | [wild in Winter](trees.md) |  |
+| <img src="img/items/witch_hazel.png" alt="" width="48"> | <a id="witch_hazel"></a>**Witch Hazel**<br>*It flowers in ribbons, in January, to be awkward.* | 70g |  | [wild in Winter](trees.md) |  |
+| <img src="img/items/rowan_berry.png" alt="" width="48"> | <a id="rowan_berry"></a>**Rowan Berry**<br>*Planted by the gate to keep bad luck out.* | 54g | +12 | [wild in Winter](trees.md) |  |
+| <img src="img/items/medlar.png" alt="" width="48"> | <a id="medlar"></a>**Medlar**<br>*Not ripe until it looks like a mistake.* | 76g | +24 | [wild in Winter](trees.md) |  |
 
 ## Fish
 

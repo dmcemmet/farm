@@ -76,7 +76,7 @@ impl View {
                 } else {
                     0
                 };
-                c.push(y * 16 + 13, quad(sp, x * 16 - 2 + sway, y * 16 + 14 - 32));
+                c.push(y * 16 + 13, quad(sp, x * 16 - 2 + sway, y * 16 + 11 - 32));
             }
         }
     }

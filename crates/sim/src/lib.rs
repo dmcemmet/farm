@@ -27,6 +27,7 @@ pub mod map;
 pub mod mine;
 pub mod npc;
 pub mod player;
+pub mod radio;
 pub mod rng;
 pub mod tale;
 pub mod town;

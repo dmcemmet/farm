@@ -66,6 +66,13 @@ pub struct View {
     wet: Vec<u8>,
     seed: u32,
     ground_key: (Option<MapId>, usize, u32, u32),
+    /// How many tiles of path were up when the ground was drawn, and the next drawing of it if one is under way.
+    lifted: usize,
+    /// Counts arrivals, so that small things can differ from one to the next.
+    visit: i32,
+    /// Birds put up from a bath since then: which, and when.
+    flown: Vec<((i32, i32), f32)>,
+    redraw: Option<(usize, std::thread::JoinHandle<Img>)>,
     snap: bool,
     pub leaf_t: f32,
     pub hide_player: bool,
@@ -91,6 +98,10 @@ impl Default for View {
             wet: vec![],
             seed: 1,
             ground_key: (None, 9, 0, 0),
+            lifted: 0,
+            visit: 0,
+            flown: vec![],
+            redraw: None,
             snap: true,
             leaf_t: 0.0,
             hide_player: false,
@@ -175,11 +186,30 @@ impl View {
             w.mine.as_ref().map_or(0, |m| m.floor),
             w.day * (id == MapId::Mine) as u32,
         );
-        if k == self.ground_key {
+        let lifted = if id == MapId::Farm { w.lifted.len() } else { 0 };
+        let ground = if k != self.ground_key {
+            if k.0 != self.ground_key.0 {
+                self.visit = art::canvas::hash(self.visit + 1, w.day as i32, w.min as u32) as i32 & 0xffff;
+                self.flown.clear()
+            }
+            self.redraw = None;
+            self.lifted = lifted;
+            art::terrain::bake(&w.ground(id), k.1)
+        } else if let Some((n, job)) = self.redraw.take_if(|r| r.1.is_finished()) {
+            let Ok(im) = job.join() else { return };
+            self.lifted = n;
+            im
+        } else {
+            // drawing a whole map takes longer than a frame, so a path that's taken up fades out once it's ready
+            if self.redraw.is_none() && self.lifted != lifted {
+                let (m, season) = (w.ground(id).into_owned(), k.1);
+                self.redraw = Some((lifted, std::thread::spawn(move || art::terrain::bake(&m, season))))
+            }
+            self.busy |= self.redraw.is_some();
             return;
-        }
+        };
         self.ground_key = k;
-        self.ground = art::terrain::bake(m, k.1);
+        self.ground = ground;
         // unique for the life of the program: a new View must never look like an old one to the renderer
         static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
         self.ground_id = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);

@@ -26,7 +26,7 @@ pub const PERKS: [Perk; 27] = [
     pk!("rancher", 1, 5, 45, "Rancher", "Animal goods sell for 20% more"),
     pk!("artisan", 1, 8, 100, "Quick Hands", "Machines work 20% faster"),
     pk!("fisher", 2, 2, 15, "Fishmonger", "Fish sell for 25% more"),
-    pk!("steady", 2, 5, 45, "Steady Line", "Fish escape more slowly"),
+    pk!("steady", 2, 5, 45, "Steady Line", "Running fish take less line"),
     pk!("treasure", 2, 8, 100, "Lucky Hook", "More treasure while fishing"),
     pk!("prospector", 3, 2, 15, "Prospector", "+1 ore from every ore node"),
     pk!("spelunker", 3, 5, 45, "Spelunker", "Ladders appear more often"),
@@ -616,10 +616,10 @@ impl World {
                 pool.push((f.item, 1))
             }
             let forage: &[&str] = [
-                &["wild_leek", "dandelion", "violet"],
-                &["wild_grape", "sweet_pea", "spiceberry"],
-                &["hazelnut", "blackberry", "elderberry"],
-                &["winter_fern", "frost_berry", "crocus"],
+                &["wild_leek", "dandelion", "violet", "primrose", "wild_strawberry"],
+                &["wild_grape", "sweet_pea", "spiceberry", "bilberry", "field_poppy"],
+                &["hazelnut", "blackberry", "elderberry", "rose_hip", "crab_apple"],
+                &["winter_fern", "frost_berry", "crocus", "rowan_berry", "witch_hazel"],
             ][season];
             for f in forage {
                 pool.push((it(f), 2))

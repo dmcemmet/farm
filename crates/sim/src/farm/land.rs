@@ -2,11 +2,11 @@
 use super::*;
 
 /// What can be picked in the wild, season by season.
-pub const FORAGE: [[&str; 5]; 4] = [
-    ["wild_leek", "dandelion", "violet", "fiddlehead", "morel"],
-    ["wild_grape", "sweet_pea", "spiceberry", "chanterelle", "fiddlehead"],
-    ["hazelnut", "blackberry", "elderberry", "red_cap", "chanterelle"],
-    ["winter_fern", "frost_berry", "snow_truffle", "crocus", "holly"],
+pub const FORAGE: [&[&str]; 4] = [
+    &["wild_leek", "dandelion", "violet", "fiddlehead", "morel", "primrose", "bluebell", "wild_strawberry", "honeyberry"],
+    &["wild_grape", "sweet_pea", "spiceberry", "chanterelle", "field_poppy", "foxglove", "bilberry", "wild_cherry"],
+    &["hazelnut", "blackberry", "elderberry", "red_cap", "chanterelle", "heather", "aster", "crab_apple", "rose_hip", "sloe"],
+    &["winter_fern", "frost_berry", "snow_truffle", "crocus", "holly", "winter_aconite", "witch_hazel", "rowan_berry", "medlar"],
 ];
 /// What the tide leaves on the beach, all year.
 pub const SHORE: [&str; 5] = ["sea_shell", "coral", "sea_glass", "driftwood", "sea_shell"];
@@ -56,7 +56,7 @@ impl World {
                     if id == MapId::Farm && FIRST_PLOT.0.contains(&x) && FIRST_PLOT.1.contains(&y) {
                         f = 0.105 + f * 0.6
                     }
-                    let grassy = matches!(g, G::Grass | G::Meadow);
+                    let grassy = matches!(g, G::Grass | G::Meadow) && (id != MapId::Town || map.verdant(x, y));
                     let mut lim = 0.0;
                     let mut hit = |p: f32| {
                         lim += p;
@@ -111,6 +111,7 @@ impl World {
         if let Some(o) = self.objs.get_mut(&MapId::Farm) {
             o.retain(|p, o| {
                 farm.at(p.0, p.1) != G::Dirt
+                    || self.lifted.contains(p)
                     || !matches!(
                         o,
                         Obj::Tree { kind: 0..=9, .. }
@@ -203,7 +204,7 @@ impl World {
     pub(super) fn spawn_forage(&mut self) {
         let s = self.season();
         for (id, n, cap) in
-            [(MapId::Forest, 5, 14), (MapId::Town, 2, 5), (MapId::Mountain, 2, 6), (MapId::Beach, 3, 8), (MapId::Farm, 1, 3)]
+            [(MapId::Forest, 6, 18), (MapId::Town, 3, 7), (MapId::Mountain, 3, 9), (MapId::Beach, 3, 8), (MapId::Farm, 1, 4)]
         {
             let have =
                 self.objs.get(&id).map(|o| o.values().filter(|v| matches!(v, Obj::Forage(_) | Obj::Dig)).count()).unwrap_or(0);
@@ -218,12 +219,16 @@ impl World {
                     {
                         continue;
                     }
+                    // plants want soil, all round
+                    if id != MapId::Beach && !map.verdant(x, y) {
+                        continue;
+                    }
                     let o = if self.rng.chance(0.18) {
                         Obj::Dig
                     } else if id == MapId::Beach {
                         Obj::Forage(it(self.rng.pick(&SHORE)))
                     } else {
-                        Obj::Forage(it(self.rng.pick(&FORAGE[s])))
+                        Obj::Forage(it(self.rng.pick(FORAGE[s])))
                     };
                     self.put(id, x, y, o);
                     break;

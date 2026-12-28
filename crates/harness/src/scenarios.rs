@@ -431,10 +431,10 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
                     Some(Phase::Bite) => r.tap(Act::Use),
                     Some(Phase::Reel) => {
                         let f = r.g.w.fishing.as_ref().unwrap();
-                        if f.bar + r.g.w.fishing_bar() * 0.5 < f.fish_y {
-                            r.i.press(Act::Use)
-                        } else {
+                        if f.ease() {
                             r.i.release(Act::Use)
+                        } else {
+                            r.i.press(Act::Use)
                         }
                         r.step()
                     }

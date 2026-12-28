@@ -113,6 +113,9 @@ impl World {
         if static_map(MapId::Farm).props.iter().any(|p| !p.soft() && p.covers(x, y)) {
             return false;
         }
+        if self.path_at(x, y) {
+            self.lifted.insert((x, y));
+        }
         let wet = self.raining();
         self.soil.insert((x, y), Soil { water: wet, ..Default::default() });
         self.fx("dirt", x, y);
@@ -294,6 +297,17 @@ impl World {
                         self.fx("dirt", x, y);
                         self.sfx("till");
                     }
+                } else if self.path_at(x, y) {
+                    // a swing takes up a strip of path three wide
+                    let (dx, dy) = self.p.dir.v();
+                    for (x, y) in [(x, y), (x + dy, y + dx), (x - dy, y - dx)] {
+                        if self.path_at(x, y) && self.obj(m, x, y).is_none() && !self.soil.contains_key(&(x, y)) {
+                            self.lifted.insert((x, y));
+                            self.fx("dirt", x, y)
+                        }
+                    }
+                    self.tire(1.0, S_FARM);
+                    self.sfx("till")
                 }
             }
             _ => {}

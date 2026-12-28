@@ -277,6 +277,12 @@ impl Map {
         self.inside(x, y) && self.wild[(y * self.w + x) as usize] && !self.is_solid(x, y)
     }
 
+    /// Soil here and no rock, sand or water touching it: somewhere a plant would grow.
+    pub fn verdant(&self, x: i32, y: i32) -> bool {
+        matches!(self.at(x, y), G::Grass | G::Meadow)
+            && (-1..=1).all(|a| (-1..=1).all(|b| !matches!(self.at(x + a, y + b), G::Rock | G::Sand | G::Water | G::Cliff)))
+    }
+
     pub fn warp_at(&self, x: i32, y: i32) -> Option<&Warp> {
         self.warps.iter().find(|w| w.x == x && w.y == y)
     }

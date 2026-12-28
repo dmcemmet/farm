@@ -59,12 +59,26 @@ pub fn ground_obj(kind: &str, biome: u32, on: bool, frame: u8) -> Img {
     let mut im = Img::new(20, 24);
     match kind {
         "twig" => {
-            im.thick(3.0, 19.0, 16.0, 14.0, 1.6, w[2]);
-            im.line(3, 20, 16, 15, w[1]);
-            im.line(9, 17, 7, 12, w[2]);
-            im.line(12, 15, 15, 10, w[1]);
-            im.ell(3.5, 19.5, 1.6, 1.6, rgb(0xe8c890));
-            im.rect(14, 9, 2, 2, rgb(0x7ab850))
+            // lying flat, so its shadow is tucked in underneath and not thrown
+            im.thick(3.0, 20.0, 16.0, 18.0, 1.5, w[2]);
+            im.line(4, 18, 16, 16, w[3]);
+            im.line(4, 21, 16, 19, w[0]);
+            im.line(8, 18, 5, 15, w[2]);
+            im.line(8, 19, 6, 16, w[1]);
+            im.line(12, 19, 15, 21, w[1]);
+            im.ell(3.0, 20.0, 1.5, 1.8, rgb(0xe8c890));
+            im.set(3, 20, rgb(0xb88a58));
+            im.rect(4, 14, 2, 2, rgb(0x6c9c4c));
+            im.set(4, 14, rgb(0x90bc68));
+            im.outline();
+            for y in (3..24).rev() {
+                for x in 1..20 {
+                    if im.get(x, y) == 0 && [(0, 1), (1, 1), (1, 2)].iter().any(|(a, b)| im.get(x - a, y - b) >> 24 == 255) {
+                        im.set(x, y, 0x5a18_2018)
+                    }
+                }
+            }
+            return im;
         }
         "stump" => {
             cyl(&mut im, 4, 13, 12, 9, 0x8a6040);
@@ -359,6 +373,77 @@ pub fn fence(mask: u8, col: u32) -> Img {
             if y < 8 || y > 18 {
                 im.set(17, y, 0)
             }
+        }
+    }
+    im
+}
+
+/// A tile of cobbled path. The pattern repeats every four tiles, so `tx` and `ty` say which part this is; `open` has a bit for each side (north, east, south, west) where the paving ends.
+pub fn cobbles(open: u32, tx: i32, ty: i32) -> Img {
+    const CELLS: i32 = 11;
+    const SIZE: f32 = 64.0 / CELLS as f32;
+    let mut im = Img::new(16, 16);
+    let stone = |cx: i32, cy: i32| {
+        let (a, b) = (cx.rem_euclid(CELLS), cy.rem_euclid(CELLS));
+        let j = |k: u32| (hash(a, b, k) % 100) as f32 / 100.0 - 0.5;
+        // every other row is set half a stone along
+        let x = (cx as f32 + 0.5 + j(501) * 0.45 + (b & 1) as f32 * 0.5) * SIZE;
+        let y = (cy as f32 + 0.5 + j(502) * 0.4) * SIZE;
+        (x, y, hash(a, b, 503))
+    };
+    let edge = |x: f32, y: f32| {
+        // how far inside the paving a point is, counting only the sides where it ends
+        let (l, t) = (tx as f32 * 16.0, ty as f32 * 16.0);
+        let d = [y - t, l + 16.0 - x, t + 16.0 - y, x - l];
+        (0..4).filter(|k| open >> k & 1 == 1).map(|k| d[k]).fold(99.0, f32::min)
+    };
+    for py in 0..16 {
+        for px in 0..16 {
+            let (x, y) = ((tx * 16 + px) as f32 + 0.5, (ty * 16 + py) as f32 + 0.5);
+            let (gx, gy) = ((x / SIZE).floor() as i32, (y / SIZE).floor() as i32);
+            let (mut best, mut next) = ((99.0f32, (0.0, 0.0, 0u32)), 99.0f32);
+            for b in -1..=1 {
+                for a in -2..=1 {
+                    let s = stone(gx + a, gy + b);
+                    let d = ((x - s.0) * 0.92).hypot((y - s.1) * 1.12);
+                    if d < best.0 {
+                        next = best.0;
+                        best = (d, s)
+                    } else {
+                        next = next.min(d)
+                    }
+                }
+            }
+            let (d, (sx, sy, h)) = best;
+            // a stone goes in whole or not at all, so the border is as ragged as the stones
+            let inside = edge(sx, sy);
+            if inside < 1.6 || inside < 3.4 && h % 4 == 0 {
+                continue;
+            }
+            let c = if next - d < 1.15 || d > 3.7 {
+                // earth in the joints, moss in some of them
+                if d > 4.4 && inside < 5.0 {
+                    continue;
+                }
+                match hash(tx * 16 + px, ty * 16 + py, 504) % 7 {
+                    0 | 1 => rgb(0x6c7a4c),
+                    2 => rgb(0x7c8c54),
+                    _ => rgb(0x645c50),
+                }
+            } else {
+                let base = ramp([0xa8a294, 0x9a9890, 0xb0a48c, 0x8e9490, 0xa4988a, 0xb8b0a0][(h >> 4) as usize % 6]);
+                let lean = (x - sx) + (y - sy) * 1.3;
+                base[if lean < -2.2 {
+                    4
+                } else if lean < 0.6 {
+                    3
+                } else if lean < 2.6 {
+                    2
+                } else {
+                    1
+                }]
+            };
+            im.set(px, py, c)
         }
     }
     im

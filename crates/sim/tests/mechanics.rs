@@ -355,8 +355,12 @@ fn a_patient_angler_lands_fish() {
             match f.phase {
                 Phase::Charge => c.use_held = f.power < 0.7,
                 Phase::Bite => c.use_pressed = true,
-                // naive controller: hold while the fish is above the bar's middle
-                Phase::Reel => c.use_held = f.fish_y > f.bar + f.bar_h * 0.5 + f.bar_v * 0.18,
+                Phase::Reel => {
+                    // reel while it rests, and lean against it when it runs
+                    c.use_held = !f.ease();
+                    let (x, y) = f.across();
+                    (c.mx, c.my) = (x * f.against(), y * f.against())
+                }
                 _ => {}
             }
             w.tick(1.0 / 60.0, &c);
@@ -366,6 +370,52 @@ fn a_patient_angler_lands_fish() {
         landed = w.stat("catch");
     }
     assert!(landed >= 4, "only {landed} of 12");
+}
+
+#[test]
+fn a_fish_is_played_not_dragged() {
+    // how each way of going about it does against an easy fish and a hard one
+    let fight = |difficulty: u32, how: &dyn Fn(&sim::fishing::Fishing, &mut Control)| {
+        let fish = (0..DATA.fish.len()).min_by_key(|i| DATA.fish[*i].difficulty.abs_diff(difficulty)).unwrap();
+        let (mut won, mut time, mut perfect) = (0, 0, 0);
+        for seed in 0..40 {
+            let mut w = World::new(seed, "A", "B", Avatar::default());
+            w.scene = None;
+            w.freeze_time = true;
+            w.warp(MapId::Beach, 33, 34);
+            w.p.dir = Dir::Down;
+            w.begin_cast();
+            let f = w.fishing.as_mut().unwrap();
+            (f.phase, f.fish, f.t) = (Phase::Reel, fish, 0.0);
+            f.cast = (f.from.0, f.from.1 + 60.0);
+            for n in 0..6000 {
+                let Some(f) = w.fishing.clone() else { break };
+                if f.phase == Phase::Caught {
+                    won += 1;
+                    time += n;
+                    perfect += f.perfect as u32;
+                    break;
+                }
+                let mut c = Control::default();
+                how(&f, &mut c);
+                w.tick(1.0 / 60.0, &c)
+            }
+        }
+        (won, time as f32 / 60.0 / (won as f32).max(1.0), perfect)
+    };
+    let hold = |_: &sim::fishing::Fishing, c: &mut Control| c.use_held = true;
+    let ease = |f: &sim::fishing::Fishing, c: &mut Control| c.use_held = !f.ease();
+    let play = |f: &sim::fishing::Fishing, c: &mut Control| {
+        c.use_held = !f.ease();
+        c.mx = f.against()
+    };
+    let v: Vec<_> = [15, 50, 90].iter().map(|d| (fight(*d, &hold), fight(*d, &ease), fight(*d, &play))).collect();
+    println!("{v:?}");
+    assert!(v[2].0 .0 < 8, "just holding on shouldn't land a hard fish: {v:?}");
+    assert!(v[0].1 .0 > 36 && v[1].1 .0 > 28, "easing off is enough for most fish: {v:?}");
+    assert!(v[2].2 .0 > 34, "a beginner who does it all right can land anything: {v:?}");
+    assert!(v[2].2 .1 < v[2].1 .1 || v[2].1 .0 < v[2].2 .0, "leaning has to be worth it: {v:?}");
+    assert!((2.0..9.0).contains(&v[0].2 .1) && v[2].2 .1 < 22.0, "too quick or too slow: {v:?}");
 }
 
 #[test]
@@ -1185,7 +1235,7 @@ fn every_attack_is_announced_and_then_leaves_an_opening() {
         let mut w = facing(k.id, 44.0, "sword");
         w.mine.as_mut().unwrap().mons[0].t = 0.1;
         let (mut was, mut winding, mut struck, mut rested) = (ROAM, 0.0f32, 0, 0);
-        for _ in 0..60 * 25 {
+        for _ in 0..60 * 50 {
             w.p.health = 100.0;
             w.tick(1.0 / 60.0, &Control::default());
             let m = &w.mine.as_ref().unwrap().mons[0];
@@ -1313,4 +1363,26 @@ fn a_pointer_places_things_further_off_than_a_hand_uses_tools() {
     w.p.inv[0] = Some(Stack::new(it("hoe"), 1));
     assert!(!w.placing());
     assert_ne!(w.place_tile(at(3, 2)), t, "a hoe is only as long as it is");
+}
+
+#[test]
+fn a_pickaxe_takes_up_the_farm_paths_and_a_hoe_tills_them() {
+    let mut w = world();
+    w.warp(MapId::Farm, 40, 25);
+    w.p.dir = Dir::Up;
+    assert!(w.path_at(40, 24) && !w.path_at(41, 24));
+    w.perform(it("pick"), (40, 24), 0);
+    assert!(!w.path_at(40, 24) && w.path_at(40, 23));
+    assert_eq!(w.ground(MapId::Farm).at(40, 24), G::Grass);
+    // a wider road goes a strip at a time
+    w.p.dir = Dir::Right;
+    w.perform(it("pick"), (50, 27), 0);
+    assert!(!w.path_at(50, 27) && !w.path_at(50, 28) && w.path_at(51, 27));
+    // tilled path is a field from then on
+    w.objs.remove(&MapId::Farm);
+    assert!(w.till(40, 23));
+    w.perform(it("pick"), (40, 23), 0);
+    assert!(w.soil.is_empty() && !w.path_at(40, 23));
+    let back = World::load(&w.save().unwrap()).unwrap();
+    assert_eq!(back.lifted, w.lifted);
 }

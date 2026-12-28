@@ -13,6 +13,26 @@ pub struct Dressing {
     pub seed: u32,
     /// The wardrobe has been opened at the clothes.
     pub open: bool,
+    /// Names that came up lately, so they don't come straight back.
+    pub recent: Vec<&'static str>,
+}
+
+impl Dressing {
+    /// A number nobody could have guessed: the system's own chance, carried on.
+    fn roll(&mut self, luck: u64) -> u32 {
+        self.seed = self.seed.wrapping_add(1);
+        key(&format!("{luck}"), &[self.seed, self.seed ^ 0x5bd1]) as u32
+    }
+    fn name(&mut self, i: usize, she: Option<bool>, luck: u64) -> String {
+        let mut v = crate::names::pool(i, she);
+        v.retain(|n| !self.recent.contains(n));
+        let n = v[self.roll(luck) as usize % v.len()];
+        self.recent.push(n);
+        if self.recent.len() > 30 {
+            self.recent.remove(0);
+        }
+        n.into()
+    }
 }
 
 pub const W: i32 = 398;
@@ -20,11 +40,6 @@ pub const H: i32 = 214;
 /// Rows of choices start this far down a page.
 const TOP: i32 = 24;
 const ROW: i32 = 18;
-
-const NAMES: &[&str] =
-    &["Robin", "Wren", "Alder", "Marlow", "Juno", "Tamsin", "Cass", "Ida", "Bo", "Odessa", "Fern", "Rafi", "Nico", "Sunny"];
-const FARMS: &[&str] =
-    &["Wickfield", "Mossgate", "Thistledown", "Candlewick", "Bramble", "Larkrise", "Honeycomb", "Oxbow", "Hollow", "Firefly"];
 
 /// The names being typed on the first page: name, farm, which has the cursor, and whether it is still untouched.
 pub struct Naming<'a> {
@@ -34,7 +49,7 @@ pub struct Naming<'a> {
 }
 
 /// Everything but the buttons along the bottom, inside `b`. `she` is asked for only where it can't be told.
-pub fn pages(cx: &mut Cx, b: R, d: &mut Dressing, av: &mut Avatar, she: &mut bool, names: Option<Naming>) {
+pub fn pages(cx: &mut Cx, b: R, d: &mut Dressing, av: &mut Avatar, she: &mut bool, mut names: Option<Naming>) {
     let l = av.look();
     // the portrait, and the same person on foot
     hud::bust(cx, &l, "", b.x + 5, b.y + 2);
@@ -51,12 +66,14 @@ pub fn pages(cx: &mut Cx, b: R, d: &mut Dressing, av: &mut Avatar, she: &mut boo
         }
     }
     if cx.button("rnd", r(b.x, b.y + 158, 106, 16), "Surprise me") {
-        d.seed = d.seed.wrapping_add(1).wrapping_mul(0x9e37_79b1) ^ (cx.t * 1000.0) as u32;
-        let mut n = 0;
-        *av = Avatar::chance(|m| {
-            n += 1;
-            art::canvas::hash(d.seed as i32, n, 5) as usize % m
-        })
+        *av = Avatar::chance(|m| d.roll(cx.inp.luck) as usize % m);
+        // a name you typed yourself stays
+        if let Some(n) = &mut names {
+            if crate::names::ours(0, n.words[0]) {
+                *n.words[0] = d.name(0, av.she(), cx.inp.luck);
+                *n.dirty = true
+            }
+        }
     }
 
     let x = b.x + 116;
@@ -74,7 +91,7 @@ pub fn pages(cx: &mut Cx, b: R, d: &mut Dressing, av: &mut Avatar, she: &mut boo
     let mut y = b.y + TOP;
     if d.page == 0 {
         if let Some(n) = names {
-            typing(cx, x, y, w, n);
+            typing(cx, x, y, w, n, d, av.she());
             y += ROW * 2
         }
     }
@@ -142,7 +159,7 @@ pub fn pages(cx: &mut Cx, b: R, d: &mut Dressing, av: &mut Avatar, she: &mut boo
     }
 }
 
-fn typing(cx: &mut Cx, x: i32, y: i32, w: i32, n: Naming) {
+fn typing(cx: &mut Cx, x: i32, y: i32, w: i32, n: Naming, d: &mut Dressing, she: Option<bool>) {
     for (i, t) in n.words.into_iter().enumerate() {
         let f = r(x + 74, y + i as i32 * ROW, w - 74 - 50, 16);
         cx.text(x, f.y + 4, ["Name", "Farm"][i], INK);
@@ -150,6 +167,10 @@ fn typing(cx: &mut Cx, x: i32, y: i32, w: i32, n: Naming) {
         cx.well(f);
         if q.hot {
             cx.frame(f, 0xffe09030)
+        }
+        // pressing it asks for a keyboard, where the machine has to bring one up
+        if q.click {
+            cx.focus.keyboard = true
         }
         // walking onto a name is enough to type it
         if q.click || q.hot && !cx.focus.mouse && *n.field != i {
@@ -176,9 +197,9 @@ fn typing(cx: &mut Cx, x: i32, y: i32, w: i32, n: Naming) {
             cx.fill(r(e, f.y + 3, 1, 9), INK)
         }
         if cx.button(&format!("rn{i}"), r(f.x2() + 4, f.y, 46, 16), "Dice") {
-            let v = [NAMES, FARMS][i];
-            let k = v.iter().position(|n| *n == t.as_str()).map_or(0, |k| k + 1) % v.len();
-            *t = v[k].into();
+            *t = d.name(i, she, cx.inp.luck);
+            *n.field = i;
+            *n.dirty = true
         }
     }
 }

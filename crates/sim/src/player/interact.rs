@@ -97,6 +97,7 @@ impl World {
         match kind.as_str() {
             "shipbin" => self.ev.push(Ev::Open(Ui::Ship)),
             "wardrobe" if self.p.map == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Wardrobe)),
+            "radio" => self.ev.push(Ev::Open(Ui::Radio)),
             "board" => self.ev.push(Ev::Open(Ui::Board)),
             "innboard" => self.ev.push(Ev::Open(Ui::Board)),
             "board_chest" => self.claim_rank(),
@@ -301,6 +302,7 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "kitchen" | "stove" => "Cook",
         "bigbed" => "Sleep",
         "wardrobe" => "Get Changed",
+        "radio" => "Listen",
         "mine_gate" => "Enter Mine",
         "counter" => "Shop",
         "chair" | "bench" | "armchair" => "Sit",

@@ -244,6 +244,46 @@ pub(super) fn draw(d: &ItemDef, im: &mut Img) -> bool {
                     im.poly(&[(8.0, 1.0), (10.0, 4.0), (9.0, 9.0), (7.0, 9.0), (6.5, 4.0)], ra[3]);
                     im.line(11, 4, 11, 7, ra[1])
                 }
+                "bluebell" => {
+                    // bells hang along one side of a bowed stem
+                    im.line(8, 8, 9, 3, g[1]);
+                    im.line(9, 3, 12, 2, g[1]);
+                    for (x, y) in [(12, 3), (9, 5), (11, 7), (6, 7)] {
+                        im.rect(x - 1, y, 3, 2, ra[2]);
+                        im.rect(x - 1, y, 1, 2, ra[3]);
+                        im.set(x - 2, y + 2, ra[3]);
+                        im.set(x, y + 2, ra[2]);
+                        im.set(x + 2, y + 2, ra[1])
+                    }
+                }
+                "foxglove" | "heather" => {
+                    let (step, r) = if d.id == "heather" { (1.6, 1.3) } else { (2.3, 2.1) };
+                    let n = if d.id == "heather" { 6 } else { 4 };
+                    for k in 0..n {
+                        let (y, s) = (1.6 + k as f32 * step, 0.5 + k as f32 / n as f32);
+                        for x in [8.0 - 2.4 * s, 8.0 + 2.4 * s] {
+                            im.ball(x, y, r * s.max(0.7), r * 0.8, a);
+                            im.set(x as i32, y as i32 + 1, rb[2])
+                        }
+                    }
+                }
+                "field_poppy" => {
+                    im.ball(5.6, 5.0, 3.6, 3.4, a);
+                    im.ball(10.6, 5.2, 3.6, 3.4, a);
+                    im.ell(8.0, 7.0, 4.4, 2.6, ra[2]);
+                    im.ell(8.0, 7.6, 3.0, 1.4, ra[3]);
+                    im.ell(8.0, 5.0, 1.7, 1.5, rb[2]);
+                    im.set(7, 4, rgb(0x9ab068))
+                }
+                "witch_hazel" => {
+                    im.line(4, 14, 11, 3, rgb(0x7c5a40));
+                    for (x, y) in [(5, 10), (8, 6), (11, 3)] {
+                        for (dx, dy) in [(-3, -1), (-2, 2), (3, 1), (2, -2)] {
+                            im.line(x, y, x + dx, y + dy, ra[if dx < 0 { 3 } else { 2 }])
+                        }
+                        im.rect(x, y, 2, 2, rb[2])
+                    }
+                }
                 "lavender" => {
                     for k in 0..5 {
                         let y = 2.0 + k as f32 * 1.8;

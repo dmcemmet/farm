@@ -82,6 +82,8 @@ pub struct Focus {
     push: i32,
     /// Parts of a row that only a pointer can tell apart.
     spots: Vec<(u64, R)>,
+    /// A text box was just pressed: bring up a keyboard if the machine hasn't a real one.
+    pub keyboard: bool,
 }
 
 pub struct Cx<'a> {
@@ -257,6 +259,11 @@ impl<'a> Cx<'a> {
             self.raw(x + dx, y + dy, s, 0xff24182c);
         }
         self.raw(x, y, s, c);
+    }
+    /// The same, about a middle.
+    pub fn text_out_mid(&mut self, x: i32, y: i32, s: &str, c: u32) {
+        let w = font::raw_w(&tr(s));
+        self.text_out(x - w / 2, y, s, c)
     }
     pub fn text_fit(&mut self, x: i32, y: i32, w: i32, s: &str, c: u32) {
         let s = &*tr(s);

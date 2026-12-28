@@ -65,7 +65,7 @@ fn ink(im: &mut Img, x: i32, y: i32, a: f32) {
 }
 
 pub fn draw(w: &World, id: MapId) -> Img {
-    let m = static_map(id);
+    let m = w.ground(id);
     let (s, k) = (w.season(), scale(id));
     let (iw, ih) = ((m.w as f32 * k) as i32, (m.h as f32 * k) as i32);
     let mut im = Img::new(iw, ih);

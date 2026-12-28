@@ -240,16 +240,81 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             }
         }
         "birdbath" => {
-            im = Img::new(20, 30);
-            cyl(&mut im, 8, 12, 4, 13, 0xb8b4c4);
-            im.ell(10.0, 26.0, 6.0, 2.6, rgb(0x9894a8));
-            im.ell(10.0, 11.0, 8.5, 4.4, rgb(0x8a869c));
-            im.ell(10.0, 9.6, 8.5, 3.8, rgb(0xd0ccdc));
-            im.ell(10.0, 9.8, 6.6, 2.6, rgb(if snowy { 0xd8ecf8 } else { 0x60b8e8 }));
-            im.line(6, 9, 10, 9, rgb(0xd8f4ff));
-            if !snowy && var % 2 == 0 {
-                im.blit(&crate::critters::ambient("bird", 0), 11, 1)
+            // old stone, worn and chipped, with moss wherever the wet sits
+            im = Img::new(28, 34);
+            let s = rgb(0x9a958a);
+            let moss = [0x7a9a4c, 0x6c8c40, 0x8c8844, 0x74887a][season];
+            let rough = |x: i32, y: i32| (hash(x / 2, y / 2, 61 + var) % 7) as f32 * 0.13 - 0.4;
+            // the foot: two worn steps
+            for (cy, rx, ry, h) in [(29.0, 8.4, 3.4, 2), (26.4, 5.8, 2.4, 2)] {
+                for k in (0..=h).rev() {
+                    let top = k == 0;
+                    im.ell_with(13.5, cy + k as f32, rx, ry, |dx, _, x, y| {
+                        tone(s, if top { 1.0 } else { -0.9 } - dx * 0.8 + rough(x, y))
+                    })
+                }
             }
+            // the stem, narrow in the middle
+            for y in 14..27 {
+                let half = 2.4 + ((y as f32 - 20.0) / 6.5).powi(2) * 1.8;
+                for x in 0..28 {
+                    let u = (x as f32 - 13.5) / half;
+                    if u.abs() <= 1.0 {
+                        let ring = (y == 17 || y == 23) as i32 as f32;
+                        let deep = if y < 17 { 1.4 } else { 0.0 };
+                        im.set(x, y, tone(s, 0.6 - (u + 0.3).max(0.0) * 1.8 - ring - deep + rough(x, y)))
+                    }
+                }
+            }
+            // the bowl: a round belly, a broad rim, water down inside it
+            for y in 7..17 {
+                for x in 0..28 {
+                    let u = (x as f32 - 13.5) / 12.4;
+                    let drop = (1.0 - u * u).max(0.0).sqrt();
+                    if u.abs() <= 1.0 && (y as f32) < 7.6 + drop * 8.0 {
+                        let l = -0.1 - (u + 0.4).max(0.0) * 1.4 - (y - 9) as f32 * 0.16;
+                        im.set(x, y, tone(s, l + rough(x, y)))
+                    }
+                }
+            }
+            im.ell_with(13.5, 7.6, 12.6, 4.8, |dx, dy, x, y| tone(s, 1.5 - (dx + dy) * 0.6 + rough(x, y)));
+            im.ell(13.7, 8.0, 10.2, 3.5, tone(s, -1.9));
+            im.ell(13.7, 8.7, 9.6, 2.8, rgb(if snowy { 0xc4d8e0 } else { 0x4c8c9c }));
+            if snowy {
+                im.line(8, 8, 12, 10, rgb(0xe8f4f8));
+                im.line(12, 10, 18, 8, rgb(0xa4bcc8))
+            } else {
+                im.ell(12.0, 9.6, 6.0, 1.5, rgb(0x6cb0b8));
+                im.line(8, 9, 12, 9, rgb(0xb4dce0));
+                im.set(17, 10, rgb(0xb4dce0));
+                // a leaf afloat
+                im.rect(18, 8, 2, 1, rgb([0x8aac50, 0x8aac50, 0xc07838, 0x8a7848][season]))
+            }
+            // a chip out of the rim, and cracks
+            im.rect(20, 11, 3, 1, tone(s, -1.5));
+            im.set(21, 10, tone(s, -0.9));
+            for (x, y) in [(9, 13), (10, 14), (10, 15), (12, 19), (13, 20), (13, 21), (18, 28), (17, 29)] {
+                im.over(x, y, tone(s, -2.2))
+            }
+            // moss: over the rim, trailing down the belly, round the foot
+            let mut tuft = |x: i32, y: i32, n: i32, d: i32| {
+                for a in 0..n {
+                    let len = 1 + (hash(x + a, y, 62) % d as u32) as i32;
+                    for b in 0..len {
+                        let l = if b == 0 { 1.1 } else { -0.2 - b as f32 * 0.5 };
+                        im.over(x + a, y + b, tone(rgb(moss), l - (x > 15) as i32 as f32 * 0.5))
+                    }
+                }
+            };
+            tuft(2, 9, 6, 5);
+            tuft(9, 12, 4, 3);
+            tuft(17, 11, 3, 4);
+            tuft(22, 7, 3, 3);
+            tuft(5, 5, 4, 2);
+            tuft(11, 24, 4, 3);
+            tuft(5, 28, 7, 3);
+            tuft(16, 30, 6, 2);
+            tuft(12, 17, 2, 4);
         }
         "woodpile" => {
             im = Img::new(36, 26);

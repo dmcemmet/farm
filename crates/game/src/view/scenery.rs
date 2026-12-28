@@ -278,6 +278,7 @@ impl View {
                     c.light(x - if k == "breadoven" { 13 } else { 0 }, y - 20, 74 + f, 0xff8c3c, 215);
                     c.light(x, y + 16, 60 + f, 0xff8838, 110)
                 }
+                "radio" if dusk => c.light(x, y - 18, 22, 0xffd890, 110),
                 "nightstand" | "sconce" if dusk => c.light(x, y - 26, 48, 0xffd890, 180),
                 "candles" => c.light(x, y - 14, 34, 0xffc870, 150),
                 "greathearth" => {
@@ -584,8 +585,20 @@ impl View {
                         }
                     }
                 }
-                Obj::Twig => go(c, "twig", false),
+                Obj::Twig => {
+                    let sp = c.get("twig", &[], || art::props::ground_obj("twig", 0, false, 0));
+                    // some lie the other way round
+                    c.push(z - 8, quad(sp, x * 16 - 2, y * 16 - 8).flip(hash(x, y, 78) % 2 == 0))
+                }
                 Obj::Forage(i) => {
+                    let look = hash(x, y, 79) % 3;
+                    if art::props::grows(&i.def().shape) {
+                        let sp = c.get("gathered", &[i.0 as u32, look], || {
+                            art::props::gathered(i.def(), look).unwrap_or_else(|| art::items::icon(*i))
+                        });
+                        c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                        continue;
+                    }
                     c.shadow(mx, my - 3, 12);
                     let sp = c.get("item", &[i.0 as u32], || art::items::icon(*i));
                     c.push(z, quad(sp, x * 16, y * 16 - 2))
@@ -628,6 +641,16 @@ impl View {
                         let mask = f(x - 1) | f(x + 1) << 1;
                         let sp = c.get("fence", &[mask], || art::props::fence(mask as u8, 0xb8804c));
                         c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                        continue;
+                    }
+                    if k == "stone_path" {
+                        // cobbles run on from tile to tile, and thin out where the paving ends
+                        let on = |a: i32, b: i32| matches!(objs.get(&(x + a, y + b)), Some(Obj::Deco(j)) if j.key().ends_with("_path"));
+                        let open =
+                            [(0, -1), (1, 0), (0, 1), (-1, 0)].iter().enumerate().map(|(n, d)| (!on(d.0, d.1) as u32) << n).sum();
+                        let (tx, ty) = (x.rem_euclid(4), y.rem_euclid(4));
+                        let sp = c.get("cobbles", &[open, tx as u32, ty as u32], || art::props::cobbles(open, tx, ty));
+                        c.push(-30500, quad(sp, x * 16, y * 16));
                         continue;
                     }
                     let sp = c.get("mach", &[i.0 as u32, fr, lit as u32], || art::props::machine(k, fr as u8, lit));
@@ -776,7 +799,7 @@ impl View {
                 let sp = c.get("festitem", &[doll as u32], || {
                     if doll {
                         let mut im = art::props::machine("scarecrow", 0, false);
-                        im = im.crop(2, 2, 20, 28);
+                        im = im.crop(4, 0, 22, 30);
                         im
                     } else {
                         art::items::icon(it("moth_dust"))

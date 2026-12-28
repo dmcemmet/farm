@@ -6,6 +6,7 @@ pub mod dress;
 pub mod hud;
 pub mod input;
 pub mod menus;
+pub mod names;
 pub mod settings;
 pub mod title;
 pub mod ui;
@@ -435,6 +436,7 @@ impl Game {
             self.view.shake = 0.0
         }
         let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
+        let float = self.w.fishing.as_ref().map_or(at, |f| self.view.world_to_screen(&self.frame, f.bob.0, f.bob.1));
         self.title.ui_from = self.frame.ui.len();
 
         let words: Vec<((i32, i32), String)> = self
@@ -480,7 +482,7 @@ impl Game {
                 );
             }
             if let Some(f) = &self.w.fishing {
-                hud::fishing(&mut cx, &self.w, f, at)
+                hud::fishing(&mut cx, &self.w, f, at, float)
             }
             if let Some(m) = &menu {
                 if !matches!(m, Menu::Note(_)) {

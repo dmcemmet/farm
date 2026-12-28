@@ -5,7 +5,7 @@
 style=cottage
 ##########################
 ##w##o##Cw#kskk######w####
-#.L.........1..#.0.N.V.W.#
+#.L....J....1..#.0.N.V.W.#
 #..a....b......#.........#
 #...rrrr...cttc=.........#
 #...rrrr...cttc=...rrrr..#
@@ -13,7 +13,7 @@ style=cottage
 #..............#p.......B#
 #p............p###########
 #......DD......#
-use L=logs C=wallclock a=armchair:1 b=armchair:2 N=nightstand V=drawers:1 W=wardrobe:0 B=chestbox
+use L=logs J=radio C=wallclock a=armchair:1 b=armchair:2 N=nightstand V=drawers:1 W=wardrobe:0 B=chestbox
 spots 0=bed:B 1=kitchen
 [inn]
 style=inn

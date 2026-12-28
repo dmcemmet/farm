@@ -1,4 +1,6 @@
-//! Fishing: visible fish shadows and casting as in Mistria, a catch bar in the spirit of Stardew.
+//! Fishing. Fish show as shadows in the water; cast near one and it comes. Once hooked it is played out there on the line:
+//! it runs to one side or the other, or leaps, and the rod bends as you hold on. Ease off or lean the rod against a run,
+//! reel while it rests, and bring it in before the line is all gone.
 use crate::data::*;
 use crate::map::*;
 use crate::world::*;
@@ -28,6 +30,16 @@ pub enum Phase {
     Caught,
 }
 
+/// What a hooked fish is up to.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Move {
+    Rest,
+    /// About to run: to the left (-1) or the right (1) of the line, or (0) to leap.
+    Tell(i32),
+    Run(i32),
+    Leap,
+}
+
 #[derive(Clone, Debug)]
 pub struct Fishing {
     pub phase: Phase,
@@ -36,15 +48,50 @@ pub struct Fishing {
     pub bob: (f32, f32),
     pub from: (f32, f32),
     pub fish: usize,
-    /// Catch bar, all in 0..1
-    pub bar: f32,
-    pub bar_v: f32,
-    pub bar_h: f32,
-    pub fish_y: f32,
-    pub fish_to: f32,
-    pub progress: f32,
+    /// Where the float fell.
+    pub cast: (f32, f32),
+    pub act: Move,
+    /// How long it keeps that up.
+    pub left: f32,
+    /// Line still out: landed at 0, all gone at `SPOOL`.
+    pub line: f32,
+    /// How far to the side it has got.
+    pub side: f32,
+    /// How hard the rod is bent. The line parts at 1.
+    pub strain: f32,
+    /// What the fish has left in it.
+    pub vigour: f32,
+    /// Which way the rod is held over.
+    pub lean: f32,
+    /// The rod has never been bent too far.
     pub perfect: bool,
     pub got: Option<Stack>,
+}
+pub const SPOOL: f32 = 1.3;
+/// Past this the line sings, and the catch won't be perfect.
+pub const TAUT: f32 = 0.75;
+
+impl Fishing {
+    /// Across the cast: the way a fish runs when it runs to the right.
+    pub fn across(&self) -> (f32, f32) {
+        let (x, y) = (self.cast.0 - self.from.0, self.cast.1 - self.from.1);
+        if x.abs() > y.abs() {
+            (0.0, 1.0)
+        } else {
+            (1.0, 0.0)
+        }
+    }
+    /// The way to lean: against the run.
+    pub fn against(&self) -> f32 {
+        match self.act {
+            Move::Tell(d) | Move::Run(d) => -d as f32,
+            _ => 0.0,
+        }
+    }
+    /// Whether to let the button go just now.
+    pub fn ease(&self) -> bool {
+        self.act != Move::Rest
+    }
 }
 
 impl World {
@@ -136,20 +183,15 @@ impl World {
                         y: y as f32 * TILE + 8.0,
                         a: self.rng.f() * TAU,
                         t: self.rng.f() * 3.0,
-                        size: if d > 70 {
-                            2
-                        } else if d > 35 {
-                            1
-                        } else {
-                            0
-                        },
+                        size: size_of(d),
                         fish: f,
                         interested: false,
                     });
                 }
             }
         }
-        let bob = self.fishing.as_ref().filter(|f| f.phase == Phase::Wait).map(|f| f.bob);
+        let bob = self.fishing.as_ref().filter(|f| matches!(f.phase, Phase::Wait | Phase::Bite)).map(|f| f.bob);
+        let hooked = self.fishing.as_ref().filter(|f| f.phase == Phase::Reel).map(|f| (f.bob, f.from, f.act, f.across()));
         for i in 0..self.shadows.len() {
             let mut s = self.shadows[i].clone();
             s.t -= dt;
@@ -158,6 +200,14 @@ impl World {
                 s.t = 0.8 + self.rng.f() * 2.0
             }
             let mut sp = 9.0;
+            if let (true, Some((b, from, act, (ax, ay)))) = (s.interested, hooked) {
+                // on the line: it points where it's pulling
+                (s.x, s.y) = (b.0, b.1 + 5.0);
+                let away = (b.1 - from.1).atan2(b.0 - from.0);
+                s.a = if let Move::Run(d) = act { (ay * d as f32).atan2(ax * d as f32) } else { away };
+                self.shadows[i] = s;
+                continue;
+            }
             if s.interested {
                 if let Some(b) = bob {
                     s.a = (b.1 - s.y).atan2(b.0 - s.x);
@@ -188,22 +238,134 @@ impl World {
             bob: (0.0, 0.0),
             from: (self.p.x, self.p.y),
             fish: 0,
-            bar: 0.0,
-            bar_v: 0.0,
-            bar_h: 0.2,
-            fish_y: 0.3,
-            fish_to: 0.4,
-            progress: 0.35,
+            cast: (0.0, 0.0),
+            act: Move::Rest,
+            left: 0.8,
+            line: 0.7,
+            side: 0.0,
+            strain: 0.2,
+            vigour: 1.0,
+            lean: 0.0,
             perfect: true,
             got: None,
         });
     }
 
-    /// Bar length from the wiki: 96px + 8/level of a 568px track, widened slightly for a shorter fight.
-    pub fn fishing_bar(&self) -> f32 {
-        ((96.0 + 8.0 * (self.p.level(S_FISH) as f32 + self.p.buff("fishing") as f32) + 24.0 * self.p.tier("rod") as f32) / 568.0
-            * 1.35)
-            .min(0.55)
+    /// How much the line will take: skill, a better rod, and something good to eat.
+    pub fn line_strength(&self) -> f32 {
+        1.0 + 0.07 * (self.p.level(S_FISH) as f32 + self.p.buff("fishing") as f32) + 0.22 * self.p.tier("rod") as f32
+    }
+    /// What a fish does next.
+    fn next_move(&mut self, f: &mut Fishing) {
+        let d = &DATA.fish[f.fish];
+        let diff = d.difficulty as f32 / 100.0;
+        let r = self.rng.f();
+        (f.act, f.left) = match f.act {
+            Move::Rest => {
+                let leaps = d.style != FishStyle::Sinker && diff > 0.3 && self.rng.chance(0.2 + diff * 0.15);
+                let way = if leaps {
+                    0
+                } else if self.rng.chance(0.5) {
+                    1
+                } else {
+                    -1
+                };
+                (Move::Tell(way), 0.5 - diff * 0.2)
+            }
+            Move::Tell(0) => (Move::Leap, 0.7),
+            Move::Tell(way) => {
+                let long = match d.style {
+                    FishStyle::Dart => 0.45 + r * 0.4,
+                    FishStyle::Sinker => 1.2 + r * 0.8,
+                    _ => 0.7 + r * 0.6,
+                };
+                (Move::Run(way), long * (0.6 + diff * 0.7) * (0.5 + f.vigour * 0.5))
+            }
+            // a quick fish may turn straight round
+            Move::Run(way) if d.style == FishStyle::Dart && self.rng.chance(0.35 * f.vigour) => (Move::Tell(-way), 0.25),
+            _ => {
+                let rest = match d.style {
+                    FishStyle::Dart => 0.6 + r * 0.5,
+                    FishStyle::Smooth => 1.2 + r * 0.9,
+                    _ => 0.9 + r * 0.8,
+                };
+                (Move::Rest, rest + (1.0 - f.vigour) * 0.9)
+            }
+        };
+        if matches!(f.act, Move::Run(_) | Move::Leap) {
+            self.sfx(if f.act == Move::Leap { "splash" } else { "reel" });
+            self.ev.push(Ev::Fx("splash", self.p.map, f.bob.0, f.bob.1))
+        }
+    }
+
+    /// One moment of the fight. Returns whether the fish is still on.
+    fn play_fish(&mut self, f: &mut Fishing, dt: f32, c: &Control) -> bool {
+        let diff = DATA.fish[f.fish].difficulty as f32 / 100.0;
+        let strength = self.line_strength();
+        let hold = c.use_held || c.interact;
+        // the stick or the keys lean the rod; so does the pointer, to either side of the float
+        let (ax, ay) = f.across();
+        let mut lean = c.mx * ax + c.my * ay;
+        if let (true, Some(a)) = (lean == 0.0, c.aim) {
+            lean = ((a.0 - f.bob.0) * ax + (a.1 - f.bob.1) * ay) / 24.0
+        }
+        f.lean += (lean.clamp(-1.0, 1.0) - f.lean) * (dt * 12.0).min(1.0);
+        f.left -= dt;
+        if f.left <= 0.0 {
+            self.next_move(f)
+        }
+        match f.act {
+            Move::Rest | Move::Tell(_) => {
+                f.side += (0.0 - f.side) * dt * 1.5;
+                f.vigour = (f.vigour - 0.03 * dt).max(0.0);
+                if hold {
+                    f.line -= (0.34 - 0.1 * diff) * (1.25 - 0.45 * f.vigour) * dt;
+                    f.strain += (0.4 - f.strain) * dt * 2.0
+                }
+            }
+            Move::Run(way) => {
+                let with = f.lean * way as f32;
+                // leaning against it tires it and takes some of the pull; leaning along with it does the opposite
+                let pull = 1.0 - (-with).max(0.0) * 0.55 + with.max(0.0) * 0.4;
+                f.side = (f.side + way as f32 * dt * 1.4 * pull).clamp(-1.0, 1.0);
+                f.vigour = (f.vigour - (0.07 + (-with).max(0.0) * 0.32 / (0.6 + diff)) * dt).max(0.0);
+                let speed = (0.12 + 0.24 * diff) * (0.5 + 0.5 * f.vigour) * pull;
+                if hold {
+                    f.strain += (0.8 + 1.5 * diff) * pull / strength * dt;
+                    f.line += speed * 0.2 * dt
+                } else {
+                    f.line += speed * if self.p.perk("steady") { 0.6 } else { 1.0 } * dt
+                }
+            }
+            Move::Leap => {
+                f.vigour = (f.vigour - 0.12 * dt).max(0.0);
+                if hold {
+                    f.strain += 1.5 / strength * dt
+                }
+            }
+        }
+        if !hold {
+            f.strain = (f.strain - 1.4 * dt).max(0.0)
+        }
+        if f.strain > TAUT {
+            f.perfect = false
+        }
+        // the float goes where the fish does
+        let k = 0.3 + f.line * 0.75;
+        f.bob = (
+            f.from.0 + (f.cast.0 - f.from.0) * k + ax * f.side * 20.0,
+            f.from.1 + (f.cast.1 - f.from.1) * k + ay * f.side * 20.0,
+        );
+        let lost = if f.strain >= 1.0 {
+            "The line snapped!"
+        } else if f.line >= SPOOL {
+            "It took all the line and got away!"
+        } else {
+            return true;
+        };
+        self.toast(lost);
+        self.sfx("deny");
+        false
     }
 
     pub(crate) fn tick_fishing(&mut self, dt: f32, c: &Control) {
@@ -217,6 +379,8 @@ impl World {
                     let (dx, dy) = self.p.dir.v();
                     let d = 26.0 + f.power * 62.0;
                     f.bob = (self.p.x + dx as f32 * d, self.p.y - 4.0 + dy as f32 * d);
+                    f.cast = f.bob;
+                    f.line = 0.6 + f.power * 0.2;
                     f.phase = Phase::Fly;
                     f.t = 0.0;
                     self.sfx("cast");
@@ -267,6 +431,18 @@ impl World {
                 if f.t >= 0.0 {
                     f.phase = Phase::Bite;
                     f.t = 0.0;
+                    if !self.shadows.iter().any(|s| s.interested) {
+                        // it came up from too deep to be seen
+                        self.shadows.push(Shadow {
+                            x: f.bob.0,
+                            y: f.bob.1 + 5.0,
+                            a: 0.0,
+                            t: 1.0,
+                            size: size_of(DATA.fish[f.fish].difficulty),
+                            fish: f.fish,
+                            interested: true,
+                        })
+                    }
                     self.sfx("bite");
                     self.ev.push(Ev::Fx("splash", self.p.map, f.bob.0, f.bob.1));
                 }
@@ -275,9 +451,6 @@ impl World {
                 if press {
                     f.phase = Phase::Reel;
                     f.t = 0.0;
-                    f.bar_h = self.fishing_bar();
-                    f.bar = 0.2;
-                    f.fish_y = 0.3;
                     self.sfx("hook");
                 } else if f.t > 1.1 {
                     self.toast("It got away...");
@@ -285,52 +458,11 @@ impl World {
                 }
             }
             Phase::Reel => {
-                let d = &DATA.fish[f.fish];
-                let diff = d.difficulty as f32 / 100.0;
-                // hold to rise, release to sink, with momentum
-                f.bar_v += if c.use_held || c.interact { 2.3 } else { -2.0 } * dt;
-                f.bar_v *= 1.0 - 1.2 * dt;
-                f.bar += f.bar_v * dt;
-                if f.bar < 0.0 {
-                    f.bar = 0.0;
-                    f.bar_v = -f.bar_v * 0.35
-                }
-                if f.bar > 1.0 - f.bar_h {
-                    f.bar = 1.0 - f.bar_h;
-                    f.bar_v = -f.bar_v * 0.2
-                }
-                let turn = match d.style {
-                    FishStyle::Dart => 0.9 + diff * 2.4,
-                    FishStyle::Mixed => 0.6 + diff * 2.0,
-                    _ => 0.4 + diff * 1.5,
-                };
-                if self.rng.chance(turn * dt) {
-                    let reach = 0.18 + diff * 0.6;
-                    f.fish_to = (f.fish_y + (self.rng.f() * 2.0 - 1.0) * reach).clamp(0.04, 0.96);
-                    if d.style == FishStyle::Sinker {
-                        f.fish_to = (f.fish_to - 0.22).max(0.03)
-                    }
-                }
-                let sp = match d.style {
-                    FishStyle::Dart => 0.35 + diff * 1.0,
-                    _ => 0.25 + diff * 0.65,
-                };
-                f.fish_y += (f.fish_to - f.fish_y).clamp(-sp * dt, sp * dt);
-                let inside = f.fish_y >= f.bar && f.fish_y <= f.bar + f.bar_h;
-                if inside {
-                    f.progress += 0.36 * dt
-                } else {
-                    f.progress -= if self.p.perk("steady") { 0.16 } else { 0.24 } * dt;
-                    if f.t > 0.8 {
-                        f.perfect = false
-                    }
-                }
-                if f.progress <= 0.0 {
-                    self.toast("The line went slack. It got away!");
-                    self.sfx("deny");
+                if !self.play_fish(&mut f, dt, c) {
                     return self.lose_shadow(&f);
                 }
-                if f.progress >= 1.0 {
+                if f.line <= 0.0 {
+                    let d = &DATA.fish[f.fish];
                     let lv = self.p.level(S_FISH) as f32;
                     let mut q = if self.rng.chance(0.05 + lv * 0.03) {
                         2
@@ -383,6 +515,9 @@ impl World {
             self.shadows.remove(i);
         }
     }
+}
+fn size_of(difficulty: u32) -> u8 {
+    (difficulty > 35) as u8 + (difficulty > 70) as u8
 }
 fn biome_of(w: &World) -> u32 {
     w.mine.as_ref().map(|m| m.map.biome).unwrap_or(0)

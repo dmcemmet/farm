@@ -122,6 +122,7 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
             Ui::Shop(s) => shop(cx, w, s, mem),
             Ui::Chest(m, x, y) => chest(cx, w, (*m, *x, *y)),
             Ui::Cook => recipes(cx, w, true, mem, None),
+            Ui::Radio => radio(cx, w, mem),
             Ui::Board => board(cx, w, mem),
             Ui::Works(s) => works(cx, w, s),
             Ui::Ship => ship(cx, w),
@@ -150,6 +151,49 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
         }
     }
     o
+}
+
+/// The radio: left and right turn the dial.
+fn radio(cx: &mut Cx, w: &World, mem: &mut Mem) -> Out {
+    use sim::radio::STATIONS;
+    let a = mid(cx, 340, 206);
+    cx.window(a, "Radio");
+    let b = a.inset(11);
+    let n = STATIONS.len();
+    mem.sub = mem.sub.min(n - 1);
+    let was = mem.sub;
+    // the glass, with a station at each quarter and the needle on one of them
+    let g = r(b.x, b.y + 6, b.w, 30);
+    cx.dark(g);
+    cx.fill(r(g.x + 4, g.y + 4, g.w - 8, g.h - 8), 0xffe8c880);
+    let step = cx.dial("tune", g).1;
+    mem.sub = (mem.sub as i32 + step).rem_euclid(n as i32) as usize;
+    let quarter = (g.w - 8) / n as i32;
+    for (i, s) in STATIONS.iter().enumerate() {
+        let q = r(g.x + 4 + i as i32 * quarter, g.y, quarter, g.h);
+        if cx.spot(s, q).1 {
+            mem.sub = i
+        }
+        let mx = q.x + quarter / 2;
+        for k in -4i32..=4 {
+            let h = if k == 0 { 5 } else { 3 };
+            cx.fill(r(mx + k * 8, g.y + 5, 1, h), 0xff8a6a3c)
+        }
+        cx.text_mid(mx, g.y + 14, s, if i == mem.sub { 0xff9c3020 } else { 0xff5a4026 });
+    }
+    let nx = g.x + 4 + mem.sub as i32 * quarter + quarter / 2;
+    cx.fill(r(nx, g.y + 4, 1, 9), 0xffc03828);
+    cx.fill(r(nx, g.y + 23, 1, 3), 0xffc03828);
+    if mem.sub != was {
+        cx.sfx.push("tune")
+    }
+    let p = r(b.x, g.y2() + 6, b.w, b.y2() - 14 - g.y2() - 6);
+    cx.well(p);
+    let mut y = p.y + 8;
+    for s in w.programme(mem.sub) {
+        y = cx.para(p.x + 9, y, p.w - 18, &sim::lang::tr(&s), INK) + 6
+    }
+    foot(cx, a, b, &[(Act::Back, "Switch Off")])
 }
 
 /// A change of clothes, or of anything else about you.

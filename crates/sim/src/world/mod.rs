@@ -206,6 +206,7 @@ pub enum Ui {
     Chest(MapId, i32, i32),
     Cook,
     Wardrobe,
+    Radio,
     Board,
     /// A job in the village, by its id.
     Works(String),
@@ -296,6 +297,9 @@ pub struct World {
     /// Which lines have been said, and on what day.
     #[serde(default)]
     pub heard: BTreeMap<u32, u32>,
+    /// Where the farm's old paths have been taken up.
+    #[serde(default)]
+    pub lifted: BTreeSet<(i32, i32)>,
     /// Neighbours' jobs in hand: which step, and the count it started from.
     #[serde(default)]
     pub errands: BTreeMap<String, (u32, u32)>,
@@ -428,6 +432,7 @@ impl World {
             scene: None,
             fest: None,
             heard: BTreeMap::new(),
+            lifted: BTreeSet::new(),
             errands: BTreeMap::new(),
             chat: None,
             bubbles: vec![],
@@ -507,6 +512,24 @@ impl World {
             }
         }
         static_map(id)
+    }
+
+    /// The map as it looks now: the farm without the paths that have been taken up.
+    pub fn ground(&self, id: MapId) -> std::borrow::Cow<'_, Map> {
+        let m = self.map(id);
+        if id != MapId::Farm || self.lifted.is_empty() {
+            return std::borrow::Cow::Borrowed(m);
+        }
+        let mut m = m.clone();
+        for &(x, y) in &self.lifted {
+            m.set(x, y, G::Grass)
+        }
+        std::borrow::Cow::Owned(m)
+    }
+
+    /// One of the farm's own paths, still in place.
+    pub fn path_at(&self, x: i32, y: i32) -> bool {
+        matches!(static_map(MapId::Farm).at(x, y), G::Dirt | G::Cobble) && !self.lifted.contains(&(x, y))
     }
 
     pub fn obj(&self, m: MapId, x: i32, y: i32) -> Option<&Obj> {

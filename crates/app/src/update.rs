@@ -81,7 +81,7 @@ fn notes(t: &str) -> Vec<String> {
     v.take(8).map(|l| l.chars().filter(|c| !c.is_control()).take(110).collect()).collect()
 }
 
-fn quiet(program: &std::ffi::OsStr) -> Command {
+pub fn quiet(program: &std::ffi::OsStr) -> Command {
     let mut c = Command::new(program);
     c.stdin(Stdio::null()).stderr(Stdio::null());
     // Steam points these at its own libraries, which other programs may not get on with

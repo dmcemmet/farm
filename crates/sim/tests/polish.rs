@@ -48,3 +48,35 @@ fn numbers_and_words_change_together() {
     set(Lang::English, false);
     assert_eq!(tr("7:10 pm"), "7:10 pm");
 }
+
+#[test]
+fn the_radio_always_has_something_new() {
+    use sim::radio::*;
+    use sim::world::*;
+    let total: usize = SCRIPT.iter().map(|s| s.1.len()).sum();
+    assert!(total > 240, "{total}");
+    let mut w = World::new(7, "A", "B", Avatar::default());
+    let (mut last, mut heard) = (vec![vec![]; 4], std::collections::BTreeSet::new());
+    for day in 0..112 {
+        w.day = day;
+        for sky in [Weather::Sun, Weather::Rain, Weather::Storm, Weather::Snow, Weather::Wind] {
+            w.tomorrow = sky;
+            heard.extend(w.programme(0))
+        }
+        for (k, l) in last.iter_mut().enumerate() {
+            let p = w.programme(k);
+            assert!(!p.is_empty() && p.iter().all(|s| !s.is_empty()));
+            assert!(k == 1 || p != *l, "day {day} station {k} is a repeat");
+            set(Lang::Polish, true);
+            for s in &p {
+                assert_ne!(tr(s), s.as_str(), "no Polish");
+            }
+            set(Lang::English, true);
+            heard.extend(p.iter().cloned());
+            *l = p
+        }
+    }
+    // in one year nearly everything that was written gets read out
+    let spoken = SCRIPT.iter().flat_map(|s| &s.1).filter(|l| heard.contains(**l)).count();
+    assert!(spoken * 100 > total * 90, "{spoken} of {total}")
+}
