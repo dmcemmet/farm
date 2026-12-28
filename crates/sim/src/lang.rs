@@ -247,7 +247,7 @@ pub static POLISH: LazyLock<Catalogue> = LazyLock::new(|| {
             let y: Vec<_> = b.iter().filter(|r| r.0 == h).collect();
             if x.len() != y.len() { c.problems.push(format!("{name} {h}: {} lines, {} translated", x.len(), y.len())) }
             for (n, (p, q)) in x.iter().zip(&y).enumerate() {
-                if p.1.len() != q.1.len() { c.problems.push(format!("{name} {h} line {}: {:?} is not {:?}", n + 1, p.1, q.1)); break }
+                if p.1.len() != q.1.len() { c.problems.push(format!("{name} {h} line {}: {:?} is not {:?}", n + 1, p.1, q.1)); continue }
                 for (e, t) in p.1.iter().zip(&q.1) { c.add(name, e, t) }
             }
         }

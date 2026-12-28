@@ -10,6 +10,7 @@ const HELP: &str = "harness <command> [name..]
   bot       random input; --seeds N --frames N
   power     what the game costs to run
   docs      rewrite docs/ALMANAC.md and docs/img from the game
+  words     the English of a data file, laid out for translating: words talk/maren.txt
   polish    the scenes in Polish, to out/polish, and whatever is still in English
   film      lay the shots of a story scene out on a sheet in out/film
   furniture, crops, doors    sheets for checking the art
@@ -25,7 +26,7 @@ fn main() {
     match a.first().map(|s| s.as_str()).unwrap_or("") {
         "shots" => { std::fs::create_dir_all("out/shots").unwrap(); each(&want, |n, f| { let r = f(); r.picture().save_png(format!("out/shots/{n}.png").as_ref(), 1).unwrap(); println!("{n}: {} world + {} interface quads, atlas {:.0}%", r.g.frame.world.len(), r.g.frame.ui.len(), r.g.atlas.used() * 100.0) }) }
         "polish" => bad += polish(&want),
-        "words" => for n in &names { print!("{}", sim::lang::sheet(n)) },
+        "words" => for n in &pat { print!("{}", sim::lang::sheet(n)) },
         "golden" => bad += goldens(&want, bless),
         "play" => bad += list(scenarios::ALL, &want),
         "checks" => bad += list(checks::ALL, &want),
