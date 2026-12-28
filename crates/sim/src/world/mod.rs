@@ -318,6 +318,9 @@ pub struct World {
     pub warp_cool: f32,
 }
 
+/// What saves look like now. `World::load` brings older ones up to date.
+const VERSION: u32 = 6;
+
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
     let h = m / 60 % 24;
@@ -333,7 +336,7 @@ impl World {
         inv[7] = Some(Stack::new(it("turnip_seeds"), 15));
         inv[8] = Some(Stack::new(it("bread"), 3));
         let mut w = World {
-            version: 6,
+            version: VERSION,
             seed,
             rng: Rng::new(seed),
             min: DAY_START,
@@ -730,7 +733,7 @@ impl World {
         if w.version < 6 {
             w.settle_farm()
         }
-        w.version = 6;
+        w.version = w.version.max(VERSION);
         if w.p.map == MapId::Mine {
             w.p.map = MapId::FarmHouse;
             w.p.x = 4.5 * TILE;

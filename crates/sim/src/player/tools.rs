@@ -12,11 +12,10 @@ impl World {
             return;
         }
         let dur = match tool.key() {
-            k if crate::loot::blade(k).is_some() => crate::loot::blade(k).unwrap().dur,
             "sword" => 0.28,
             "scythe" => 0.30,
             "can" => 0.40,
-            _ => 0.38,
+            k => crate::loot::blade(k).map_or(0.38, |b| b.dur),
         };
         self.sfx(match tool.key() {
             "can" => "pour",
@@ -285,7 +284,7 @@ impl World {
             Some(Obj::Machine { .. } | Obj::Chest(_) | Obj::Deco(_)) => self.pick_up_object(x, y),
             None if m == MapId::Farm => {
                 if let Some(s) = self.soil.get(&(x, y)) {
-                    if s.crop.is_none() || s.crop.as_ref().unwrap().dead {
+                    if s.crop.as_ref().is_none_or(|c| c.dead) {
                         self.soil.remove(&(x, y));
                         self.fx("dirt", x, y);
                         self.sfx("till");
