@@ -388,6 +388,10 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                     im.ball(x as f32 + 4.0, y as f32 + 10.0, 4.0, 3.4, [0xa8d870, 0x90c860, 0xb07ac0, 0xd0e8e0][season])
                 }
             }
+            // room for the outline on either side
+            let mut wide = Img::new(50, 22);
+            wide.blit(&im, 1, 0);
+            im = wide
         }
         "scarecrow_prop" => return Some(machine("scarecrow", frame, false)),
         "hydrangea" => {
@@ -417,6 +421,7 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 }
             }
         }
+        // stands in a row with others, so its ends stay open
         "trough" => {
             im = Img::new(16, 20);
             beam(&mut im, 0, 5, 16, 14, 0x9a6c44);
