@@ -17,10 +17,11 @@ cargo run --release -p harness -- <command> [part of a name]
 | `shots` | Saves scenes to `out/shots`. | | |
 | `film` | Plays any story scene and lays its shots out on one sheet in `out/film`: `film the_flood`. | | |
 | `furniture`, `crops`, `doors` | Sheets for checking the art: every piece of furniture on a floor, every crop at every stage, and every door with somebody standing in it. | | |
+| `polish` | Draws the scenes in Polish into `out/polish`, and lists every string still in English and every slip in the catalogue. `polish -` checks the catalogue alone, `words talk/<id>.txt` prints the English in the layout the translation needs. | catalogue | yes |
 | `docs` | Rewrites `docs/ALMANAC.md` and `docs/img`. | checked | checked |
 | `all` | Everything except `shots`, `docs` and the sheets. | | |
 
-The CI column is what `.github/workflows/ci.yml` asks for; see [Status](STATUS.md) for whether it has run.
+The CI column is what `.github/workflows/ci.yml` asks for.
 
 After changing the look on purpose, run `golden`, look at the differences, then `golden --bless`.
 

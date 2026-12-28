@@ -54,6 +54,12 @@ Settings → Power use: *Automatic* (60/30/15), *Full*, *Balanced* (40), *Saver*
 
 RON text, written to a temporary file and then renamed, with the previous save kept as `.bak`. If a save can't be read, the game loads the spare.
 
+## Languages
+
+The game thinks in English. Rules, saves and scripts never see a translation; `sim::lang::tr` swaps words at the moment they are drawn. Whole strings are looked up in a catalogue, and strings with something filled in are matched against patterns such as `You need {n} {}.`
+
+`sim/data/pl` mirrors the English data files line for line, so new English text needs a new line there; `ui.txt` holds everything else as `English = Polish`. `{łeś|łaś}` picks by the player, `{*łem|łam}` by the speaker, and `{1?dzień|dni|dni}` by number. The settings page asks which form the player prefers.
+
 ## Adding things
 
 | To add | Edit | Then |

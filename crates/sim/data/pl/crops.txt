@@ -35,7 +35,7 @@ icemelon: Szklany melon | Widać w nim zawieszone pestki.
 lanternbloom: Latarnik | Lekko świeci. Przyjmuje się tylko tam, gdzie zgubiono światło.
 radish: Rzodkiewka | Trzy dni od torebki do talerza. Odgryza się.
 lettuce: Sałata masłowa | Ślimaki chciałyby porozmawiać o tym, czyja ona jest.
-asparagus: Szparag | Odwrócisz wzrok, a jest o stopę wyższy.
+asparagus: Szparag | Odwrócisz wzrok, a jest o głowę wyższy.
 anemone: Zawilec | Zamyka kramik o zmroku i przed deszczem.
 courgette: Cukinia | Zbieraj małe. Odwrócisz się i są z nich kajaki.
 cucumber: Ogórek | Chłodny na wskroś, nawet w południe.

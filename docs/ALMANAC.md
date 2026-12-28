@@ -23,7 +23,7 @@ Contents: [Villagers](#villagers) · [Festivals](#festivals) · [Quests](#quests
 | Barnaby Quill | Mayor of Wickmere | Summer 2 | Cheese Board, Wine, Truffle, Pumpkin Pie | Rusted Key |
 | Hesper Quill | Eldest of the village | Winter 20 | Silver Locket, Sweet Pea, Apple Pie, Wool | Coal |
 | Dot Fennick | Innkeeper of the Lantern Rest | Fall 11 | Wine, Strawberry Cake, Cheese, Large Egg | Slime Goo |
-| Gus Fennick | Cook | Summer 17 | Hot Pepper, Truffle, Harbour Octopus, Spicy Eel | Down Feather |
+| Gus Fennick | Cook at the inn | Summer 17 | Hot Pepper, Truffle, Harbour Octopus, Spicy Eel | Down Feather |
 | Pim Fennick | Professional nuisance | Spring 7 | Slime Goo, Strawberry Cake, Hazelnut, Miner's Lamp | Garden Salad |
 | Mina Penhallow | General store owner | Spring 3 | Diamond, Cloth, Sunflower, Fruit Tart | Sardine |
 | Oswin Penhallow | Beekeeper | Summer 28 | Honey, Lavender, Tulip, Sweet Pea | Ember Ash |

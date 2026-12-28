@@ -8,6 +8,8 @@ It takes after *Stardew Valley* and *Fields of Mistria*, and leans towards the s
 
 Written in Rust for **Windows, macOS, Linux and Steam Deck**. All artwork, music and sound is made by code in this repository; there are no image or audio assets to download.
 
+Playable in **English and Polish** (*po polsku!*). The game follows your system's language; Settings has a switch.
+
 > **State of play:** a playable prototype with its designs mostly settled. It has been run on Linux with a software graphics driver. It compiles for Windows and macOS but **has not been played on them, on a real graphics card, or on a Steam Deck**. See [what is and isn't tested](docs/STATUS.md).
 
 ## Contents

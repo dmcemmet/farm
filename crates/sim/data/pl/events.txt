@@ -88,7 +88,7 @@ Widzisz, jak woda zalewa starą kopalnię. Krzyczą mężczyźni. Rudowłosa dzi
 Widziałam to. WIDZIAŁAM! Zaginiona noc! Była powódź i ktoś zszedł na dół!
 Mam imię z marginesu księgi. Isolde. Siostra Odile. Dlaczego nie ma grobu? Dlaczego nie ma *żadnego zapisu*?
 Bo ciemność przyjęła jej kształt, a potem wszyscy ten kształt zapomnieliście.
-Wypełnia cię siła przypływu. Maksymalna wytrzymałość +15.
+Wypełnia cię siła przypływu. Maksymalna energia +15.
 [flame_ember]
 Misa ryczy pomarańczowym ogniem. W Szeptoborze milkną wszystkie ptaki.
 Widzisz cypel i Wysoką Latarnię płonącą nad morzem. Młody burmistrz stoi na wietrze bez płaszcza i błaga Odile, żeby ją zgasiła.

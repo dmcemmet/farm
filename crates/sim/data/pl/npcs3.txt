@@ -4,7 +4,7 @@ Imię, sprawa, długość jednostki. Nie ma jednostki? To znaczy, że to ty z fa
 Przynęta, liny, płótno i co tam rano zostawił przypływ. Wszystko leży na ladzie.
 Jedenaście miejsc do cumowania i jeden statek. I tak zamiatam wszystkie jedenaście.
 „Po Namyśle” wozi twoją rzepę na północ. Wraca ona jako pieniądze i plotki.
-Można łowić prosto z nabrzeża. Uważaj na pachołki. Były tu pierwsze.
+Można łowić prosto z nabrzeża. Uważaj na polery. Były tu pierwsze.
 Wiosenne pływy. Co nieprzywiązane, należy teraz do morza.
 Wczoraj dwa żagle! Nie zatrzymały się. Ale dwa!
 Jesienią sprawdzam każdą linę dwa razy. Trzeci raz to już dla towarzystwa.
@@ -215,7 +215,7 @@ Dziwnie patrzeć na wieżę z dołu. Wygląda, jakby czekała.
 [nell]
 Młynarka
 To twoja pszenica? Poznałam. Ma maniery. Nell Fell. Tak, rymuje się. Słyszałam już wszystkie żarty.
-Szłam za wozem z twoją mąką czterdzieści mil nadmorską drogą, tylko żeby zobaczyć, skąd się bierze.
+Szłam za wozem z twoją mąką sześćdziesiąt kilometrów nadmorską drogą, tylko żeby zobaczyć, skąd się bierze.
 Umiem podnieść Toby'ego. Odkryliśmy to przypadkiem. Prosił, żebym tego nie robiła przy klientach.
 Młyn to tylko zegar, który robi śniadanie.
 Nigdy nie mieszkałam w niczym nowym. Nie o nowy dom chodzi. O taki, w którym na framudze nie ma niczyich kresek. My już zaczęliśmy.
@@ -226,7 +226,7 @@ Nie wygaszam pieców na noc i cała ściana jest ciepła. Pim sypia pod nią z d
 Mokra mąka to tragedia w jednym akcie.
 Nie gadasz, kiedy kamień się obraca. To rzadsze, niż myślisz.
 W domu był młyn. Zalało go, więc odeszłam. Przychodzę tutaj, a wy też mieliście powódź i zostaliście.
-Wyrżnęłam na framudze nasz wzrost. Ja, Toby, Pim. Jest miejsce dla ciebie. Wyprostuj się.
+Wycięłam na framudze nasz wzrost. Ja, Toby, Pim. Jest miejsce dla ciebie. Wyprostuj się.
 Pierwsze bochenki kładę teraz przy świetle tamtej lampy. Dociera tu przed słońcem.
 Och, to jest porządne. PORZĄDNE to jest.
 Da się zemleć. Albo zjeść. Tak czy tak, dzięki.

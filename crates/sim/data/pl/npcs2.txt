@@ -259,7 +259,7 @@ Nocą kałamarnice. Ubierz się ciepło i nie śpiewaj. Nie znoszą śpiewu.
 To? To jest *mgiełka*. Jadałam bardziej mokre zupy.
 Możesz być, rzepo. Wzięłabym cię do załogi. Pod pokład. Na początek.
 Było na tym brzegu światło. Widać je było na dziewięć mil. A potem jednej nocy zgasło i razem z nim trzy dobre statki.
-Dziewięć mil, @! Samam liczyła! Na horyzoncie są żagle!
+Dziewięć mil, @! Sama liczyłam! Na horyzoncie są żagle!
 HAH! Chcesz, żeby stara kapitanka się rozbeczała! Udaje ci się!
 Ano, to się nada.
 Pełen porządek. Dziękuję.
@@ -303,7 +303,7 @@ Nawet ja bym tego nie sprzedała.
 Ceny świąteczne! Są wyższe!
 [isolde]
 Druga latarniczka
-To ty zesz{łeś|łaś} po mnie na samo dno. Nie było okazji powiedzieć tego porządnie. Dziękuję.
+To ty {zszedłeś|zeszłaś} po mnie na samo dno. Nie było okazji powiedzieć tego porządnie. Dziękuję.
 Trzydzieści lat! Zmienili *bułki*, @. Kto na to pozwolił?
 Wciąż budzę się, zapierając się o drzwi. Potem słyszę gospodę i opuszczam ramię.
 Tamsin zatrzymała mój haczyk na płaszcz. Nawet nie wiedziała, czyj jest. Po prostu go zatrzymała.
