@@ -163,4 +163,70 @@ impl View {
             }
         }
     }
+    /// Puffs, ripples, hearts and crumbs.
+    pub(super) fn specks(&self, c: &mut Dc) {
+        for b in &self.bits {
+            if b.t < 0.0 {
+                continue;
+            }
+            let k = b.t / b.life;
+            let (x, y) = (b.x as i32, (b.y - b.z) as i32);
+            match b.kind {
+                2 => {
+                    let n = (k * 4.0) as u32;
+                    let sp = c.get("ripple", &[n], || {
+                        let mut im = Img::new(26, 14);
+                        let r = 4.0 + n as f32 * 2.6;
+                        for i in 0..60 {
+                            let a = i as f32 * 0.105;
+                            im.set((13.0 + a.cos() * r) as i32, (7.0 + a.sin() * r * 0.45) as i32, 0xa0ffffff)
+                        }
+                        im
+                    });
+                    c.push(-28000, quad(sp, x - 13, y - 9))
+                }
+                3 => {
+                    let sp = c.get("fxheart", &[], || {
+                        let mut im = Img::new(9, 8);
+                        art::chars::heart(&mut im, 1, 1, 0xf05068);
+                        im
+                    });
+                    c.push(20000, quad(sp, x - 4, y))
+                }
+                5 => {
+                    let n = (k * 4.0) as u32;
+                    let sp = c.get("smoke", &[n], || {
+                        let mut im = Img::new(12, 12);
+                        im.ell(6.0, 6.0, 2.0 + n as f32, 1.8 + n as f32 * 0.9, (0xb0 - n * 0x24) << 24 | 0xf0ecf4);
+                        im
+                    });
+                    c.push(20000, quad(sp, x - 6, y - 6))
+                }
+                _ => {
+                    let w = c.a.white;
+                    let s = if k > 0.7 { (b.size - 1).max(1) } else { b.size };
+                    let z = b.y as i32 + 12;
+                    c.push(z, quad(w, x, y).size(s, s).flat(rgb(b.col)))
+                }
+            }
+        }
+    }
+    /// Damage and gains, floating up.
+    pub(super) fn numbers(&self, a: &mut Atlas, f: &mut Frame) {
+        for n in &self.nums {
+            let (sx, sy) = self.world_to_screen(f, n.x, n.y - 14.0 - n.t * 26.0);
+            let wd = art::font::text_w(&n.text);
+            let mut x = sx - wd / 2;
+            for ch in n.text.chars() {
+                if let Some(g) = art::font::GLYPHS.get(&ch) {
+                    let sp = a.get(key("g", &[ch as u32]), || g.clone());
+                    for (dx, dy) in [(-1, 0), (1, 0), (0, 1), (0, -1)] {
+                        f.ui.push(quad(sp, x + dx, sy + dy).flat(0xff201028))
+                    }
+                    f.ui.push(quad(sp, x, sy).flat(rgb(n.col)))
+                }
+                x += art::font::char_w(ch)
+            }
+        }
+    }
 }

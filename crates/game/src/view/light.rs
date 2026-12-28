@@ -119,3 +119,35 @@ pub fn daylight(h: f32, w: Weather, day: (f32, f32)) -> u32 {
     let f = |k: u32| ((c >> k & 255) * (m >> k & 255) / 255) << k;
     f(16) | f(8) | f(0)
 }
+
+/// The colour everything is seen in, before any lamps.
+pub(super) fn ambient(w: &World, hour: f32, night: bool) -> u32 {
+    let (id, (up, down)) = (w.p.map, w.sun());
+    let m = w.map(id);
+    let base = if night {
+        0x5058a0
+    } else if id.outdoor() {
+        daylight(hour, w.sky(), w.sun())
+    } else if id == MapId::Mine {
+        [0x8478a0, 0x6888a8, 0x7c8868, 0x986058, 0x74707a][m.biome.min(4) as usize]
+    } else if id == MapId::Void {
+        0x40386c
+    } else if id == MapId::Inn && (hour > down || hour < up + 0.2) {
+        0xd4b09c
+    } else if hour > down || hour < up + 0.2 {
+        0xb89890
+    } else if w.raining() {
+        0xd0d0e0
+    } else {
+        0xffffff
+    };
+    if w.scene.as_ref().is_some_and(|s| s.past) {
+        if night {
+            0x8a7a68
+        } else {
+            0xe0c498
+        }
+    } else {
+        base
+    }
+}

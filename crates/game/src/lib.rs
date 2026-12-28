@@ -395,27 +395,8 @@ impl Game {
     fn play(&mut self, inp: &Input, ptr: Option<(i32, i32)>) {
         let blocked = self.blocked();
         let (vw, vh) = (self.frame.w, self.frame.h);
-        // menus on demand
         if !blocked && self.w.scene.is_none() {
-            let open = if inp.hit(Act::Menu) {
-                Some(Tab::Items)
-            } else if inp.hit(Act::Map) {
-                Some(Tab::Map)
-            } else if inp.hit(Act::Journal) {
-                Some(Tab::Journal)
-            } else if inp.hit(Act::Back) && !inp.hit(Act::Jump) {
-                Some(Tab::System)
-            } else {
-                None
-            };
-            if let Some(t) = open {
-                if self.w.fishing.is_none() && self.w.p.act.is_none() {
-                    self.open(Menu::Bag(t));
-                    self.sounds.push("ui_ok")
-                }
-            } else {
-                self.hotbar(inp, ptr)
-            }
+            self.shortcuts(inp, ptr)
         }
         let mut aim = None;
         let mut hint = None;
@@ -424,29 +405,7 @@ impl Game {
                 aim = ptr.map(|p| self.view.screen_to_world(&self.frame, p.0, p.1))
             }
             let c = self.control(inp, ptr, aim);
-            self.acc = (self.acc + inp.dt).min(0.25);
-            let mut first = true;
-            while self.acc >= STEP - 1e-4 {
-                self.acc -= STEP;
-                let mut c2 = c;
-                if !first {
-                    c2.use_pressed = false;
-                    c2.interact = false;
-                    c2.jump = false;
-                    c2.spell = None
-                }
-                self.follow(&mut c2);
-                self.w.tick(STEP, &c2);
-                first = false;
-                self.events();
-                if self.blocked() {
-                    self.acc = 0.0;
-                    break;
-                }
-            }
-            if first {
-                self.carry(&c)
-            }
+            self.advance(inp.dt, c)
         }
         self.scene_line();
         // the press that opened a window must not also act inside it
@@ -459,23 +418,7 @@ impl Game {
         };
         let v = &mut self.view;
         v.tick(inp.dt, &self.w);
-        for t in &mut self.toasts {
-            t.t += inp.dt
-        }
-        self.toasts.retain(|t| t.t < 3.2 + t.text.len() as f32 * 0.03);
-        for t in &mut self.gots {
-            t.t += inp.dt
-        }
-        self.gots.retain(|t| t.t < 2.6);
-        if let Some(b) = &mut self.banner {
-            b.t += inp.dt;
-            if b.t > 3.0 {
-                self.banner = None
-            }
-        }
-        if self.banner.is_none() {
-            self.banner = self.banners.pop_front()
-        }
+        self.notices(inp.dt);
 
         // the world
         let show = !self.blocked() && self.w.scene.is_none() && self.w.fishing.is_none();
@@ -605,6 +548,74 @@ impl Game {
             } else if let Some(m) = self.later.pop_front() {
                 self.open(m)
             }
+        }
+    }
+    /// Buttons that open a screen, and the row of slots along the bottom.
+    fn shortcuts(&mut self, inp: &Input, ptr: Option<(i32, i32)>) {
+        let open = if inp.hit(Act::Menu) {
+            Some(Tab::Items)
+        } else if inp.hit(Act::Map) {
+            Some(Tab::Map)
+        } else if inp.hit(Act::Journal) {
+            Some(Tab::Journal)
+        } else if inp.hit(Act::Back) && !inp.hit(Act::Jump) {
+            Some(Tab::System)
+        } else {
+            None
+        };
+        if let Some(t) = open {
+            if self.w.fishing.is_none() && self.w.p.act.is_none() {
+                self.open(Menu::Bag(t));
+                self.sounds.push("ui_ok")
+            }
+        } else {
+            self.hotbar(inp, ptr)
+        }
+    }
+    /// Run the simulation up to now in fixed steps. A press counts in the first of them only.
+    fn advance(&mut self, dt: f32, c: Control) {
+        self.acc = (self.acc + dt).min(0.25);
+        let mut first = true;
+        while self.acc >= STEP - 1e-4 {
+            self.acc -= STEP;
+            let mut c2 = c;
+            if !first {
+                c2.use_pressed = false;
+                c2.interact = false;
+                c2.jump = false;
+                c2.spell = None
+            }
+            self.follow(&mut c2);
+            self.w.tick(STEP, &c2);
+            first = false;
+            self.events();
+            if self.blocked() {
+                self.acc = 0.0;
+                break;
+            }
+        }
+        if first {
+            self.carry(&c)
+        }
+    }
+    /// Age the messages along the edges of the screen.
+    fn notices(&mut self, dt: f32) {
+        for t in &mut self.toasts {
+            t.t += dt
+        }
+        self.toasts.retain(|t| t.t < 3.2 + t.text.len() as f32 * 0.03);
+        for t in &mut self.gots {
+            t.t += dt
+        }
+        self.gots.retain(|t| t.t < 2.6);
+        if let Some(b) = &mut self.banner {
+            b.t += dt;
+            if b.t > 3.0 {
+                self.banner = None
+            }
+        }
+        if self.banner.is_none() {
+            self.banner = self.banners.pop_front()
         }
     }
     fn show_title(&mut self) {
