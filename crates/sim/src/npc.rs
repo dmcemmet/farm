@@ -308,9 +308,11 @@ impl World {
         ["flame_root", "flame_tide", "flame_ember", "flame_frost"].iter().filter(|f| self.flag(f)).count() as u32 + if self.flag("lantern_lit") { 1 } else { 0 }
     }
 
+    /// Written words made ready to be read: in the player's language, with the player's name in them.
+    pub(crate) fn speak(&self, who: &str, s: &str) -> String { crate::lang::voiced(crate::lang::tr(s.trim()).into_owned(), who).replace('@', &self.p.name) }
     pub fn say(&mut self, i: usize, text: &str) {
         let (mood, body) = split_mood(text);
-        let body = body.replace('@', &self.p.name);
+        let body = self.speak(&DATA.npcs[i].id, body);
         self.ev.push(Ev::Say { npc: i, mood, text: body });
     }
 

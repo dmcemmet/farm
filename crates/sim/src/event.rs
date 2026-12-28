@@ -213,8 +213,8 @@ impl World {
                     let mut parts = text.split('|');
                     let (mood, body) = crate::npc::split_mood(parts.next().unwrap());
                     let body = if body.trim().is_empty() { "..." } else { body };
-                    let choices = parts.map(|p| { let (t, l) = p.rsplit_once('=').unwrap_or((p, "")); (t.replace('@', &self.p.name), l.to_string()) }).collect();
-                    s.line = Some(Line { who, mood, text: body.replace('@', &self.p.name), choices });
+                    let choices = parts.map(|p| { let (t, l) = p.rsplit_once('=').unwrap_or((p, "")); (self.speak("", t), l.to_string()) }).collect();
+                    s.line = Some(Line { text: self.speak(who.as_deref().unwrap_or(""), body), who, mood, choices });
                     self.sfx("talk");
                     break;
                 }

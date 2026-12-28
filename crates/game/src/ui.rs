@@ -4,6 +4,7 @@ use crate::input::*;
 use art::canvas::*;
 use art::draw::*;
 use art::font;
+use sim::lang::tr;
 use sim::*;
 
 #[derive(Copy, Clone, Debug, PartialEq, Default)]
@@ -111,28 +112,31 @@ impl<'a> Cx<'a> {
     pub fn put(&mut self, s: Sp, x: i32, y: i32) { self.f.ui.push(quad(s, x, y)) }
     pub fn fill(&mut self, a: R, c: u32) { let w = self.atlas.white; self.f.ui.push(quad(w, a.x, a.y).size(a.w, a.h).flat(if c >> 24 == 0 { c | 0xff00_0000 } else { c })) }
     pub fn frame(&mut self, a: R, c: u32) { self.fill(r(a.x, a.y, a.w, 1), c); self.fill(r(a.x, a.y2() - 1, a.w, 1), c); self.fill(r(a.x, a.y + 1, 1, a.h - 2), c); self.fill(r(a.x2() - 1, a.y + 1, 1, a.h - 2), c) }
-    pub fn text(&mut self, x: i32, y: i32, s: &str, c: u32) -> i32 {
+    pub fn text(&mut self, x: i32, y: i32, s: &str, c: u32) -> i32 { self.raw(x, y, &tr(s), c) }
+    /// Words that must be shown exactly as they are: names, and lines already translated.
+    pub fn raw(&mut self, x: i32, y: i32, s: &str, c: u32) -> i32 {
         let mut x = x;
         for ch in s.chars() {
             if ch != ' ' {
                 let ch = font::norm(ch);
-                if let Some(g) = font::GLYPHS.get(&ch) { let sp = self.atlas.get(key("g", &[ch as u32]), || g.clone()); self.f.ui.push(quad(sp, x, y).flat(c)) }
+                if let Some(g) = font::GLYPHS.get(&ch) { let sp = self.atlas.get(key("g", &[ch as u32]), || g.clone()); self.f.ui.push(quad(sp, x, y - font::lift(ch)).flat(c)) }
             }
             x += font::char_w(ch);
         }
         x
     }
-    pub fn text_mid(&mut self, x: i32, y: i32, s: &str, c: u32) { self.text(x - font::text_w(s) / 2, y, s, c); }
-    pub fn text_r(&mut self, x: i32, y: i32, s: &str, c: u32) { self.text(x - font::text_w(s), y, s, c); }
+    pub fn text_mid(&mut self, x: i32, y: i32, s: &str, c: u32) { let s = tr(s); self.raw(x - font::raw_w(&s) / 2, y, &s, c); }
+    pub fn text_r(&mut self, x: i32, y: i32, s: &str, c: u32) { let s = tr(s); self.raw(x - font::raw_w(&s), y, &s, c); }
     /// Text with a dark outline, for use straight on top of the world.
-    pub fn text_out(&mut self, x: i32, y: i32, s: &str, c: u32) { for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1), (1, 1)] { self.text(x + dx, y + dy, s, 0xff24182c); } self.text(x, y, s, c); }
+    pub fn text_out(&mut self, x: i32, y: i32, s: &str, c: u32) { let s = &*tr(s); for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1), (1, 1)] { self.raw(x + dx, y + dy, s, 0xff24182c); } self.raw(x, y, s, c); }
     pub fn text_fit(&mut self, x: i32, y: i32, w: i32, s: &str, c: u32) {
-        if font::text_w(s) <= w { self.text(x, y, s, c); return }
+        let s = &*tr(s);
+        if font::raw_w(s) <= w { self.raw(x, y, s, c); return }
         let mut t = String::new();
-        for ch in s.chars() { if font::text_w(&t) + font::char_w(ch) + 6 > w { break } t.push(ch) }
-        self.text(x, y, &format!("{}..", t.trim_end()), c);
+        for ch in s.chars() { if font::raw_w(&t) + font::char_w(ch) + 6 > w { break } t.push(ch) }
+        self.raw(x, y, &format!("{}..", t.trim_end()), c);
     }
-    pub fn para(&mut self, x: i32, y: i32, w: i32, s: &str, c: u32) -> i32 { let mut y = y; for l in font::wrap(s, w) { self.text(x, y, &l, c); y += font::LINE } y }
+    pub fn para(&mut self, x: i32, y: i32, w: i32, s: &str, c: u32) -> i32 { let mut y = y; for l in font::wrap(s, w) { self.raw(x, y, &l, c); y += font::LINE } y }
     fn nine(&mut self, s: Sp, a: R, b: i32) {
         let (xs, ws) = ([a.x, a.x + b, a.x2() - b], [b, a.w - b * 2, b]);
         let (ys, hs) = ([a.y, a.y + b, a.y2() - b], [b, a.h - b * 2, b]);
@@ -369,7 +373,7 @@ impl<'a> Cx<'a> {
     pub fn draw_tip(&mut self) {
         let Some((t, body)) = self.tip.take() else { return };
         let lines = if body.is_empty() { vec![] } else { font::wrap(&body, 150) };
-        let w = lines.iter().map(|l| font::text_w(l)).max().unwrap_or(0).max(font::text_w(&t)) + 16;
+        let w = lines.iter().map(|l| font::raw_w(l)).max().unwrap_or(0).max(font::text_w(&t)) + 16;
         let h = lines.len() as i32 * font::LINE + if body.is_empty() { 20 } else { 28 };
         let anchor = if self.focus.mouse { self.ptr.map(|p| (p.0 + 10, p.1 + 8)) } else { self.focus.cur.and_then(|c| self.focus.now.iter().find(|w| w.0 == c)).map(|w| (w.1.x2() + 4, w.1.y + 4)) };
         let Some((x, y)) = anchor else { return };
@@ -378,7 +382,7 @@ impl<'a> Cx<'a> {
         self.panel_small(r(x, y, w, h));
         self.text(x + 8, y + 6, &t, INK);
         let mut yy = y + 19;
-        for l in lines { self.text(x + 8, yy, &l, SOFT); yy += font::LINE }
+        for l in lines { self.raw(x + 8, yy, &l, SOFT); yy += font::LINE }
     }
     pub fn panel_small(&mut self, a: R) {
         self.fill(r(a.x + 2, a.y + 2, a.w, a.h), 0x600c0a08);

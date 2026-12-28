@@ -20,9 +20,13 @@ pub struct Settings {
     pub prompts: u8,
     /// Look for a newer version once a day.
     pub updates: bool,
+    /// 0 whatever the computer speaks, 1 English, 2 Polish
+    pub lang: u8,
+    /// Spoken to as a woman, in languages where that changes the words.
+    pub she: bool,
 }
 impl Default for Settings {
-    fn default() -> Self { Settings { music: 6, sound: 8, zoom: 0, power: 0, fullscreen: false, click_walk: cfg!(target_os = "macos"), shake: true, rumble: true, updates: true, text: 1, prompts: 0 } }
+    fn default() -> Self { Settings { music: 6, sound: 8, zoom: 0, power: 0, fullscreen: false, click_walk: cfg!(target_os = "macos"), shake: true, rumble: true, updates: true, text: 1, prompts: 0, lang: 0, she: false } }
 }
 
 /// Named text blobs: saves and settings.

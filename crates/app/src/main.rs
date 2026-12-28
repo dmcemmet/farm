@@ -208,7 +208,9 @@ fn main() {
     if pads::on_deck() { inp.device = Device::Deck }
     let now = Instant::now();
     let updater = if smoke.is_some() { update::Updater::none() } else { update::Updater::new(&data_dir()) };
-    let mut app = App { updater, g: Game::new(store), inp, win: None, screen: None, speaker: speaker::Speaker::new(), pads, last: now, poke: true, hash: 0, hidden: false, dirty: true, full: false, alt: false, cursor: true, swipe: 0.0,
+    let mut g = Game::new(store);
+    if sys_locale::get_locales().next().is_some_and(|l| l.to_lowercase().starts_with("pl")) { g.speaks = sim::lang::Lang::Polish }
+    let mut app = App { updater, g, inp, win: None, screen: None, speaker: speaker::Speaker::new(), pads, last: now, poke: true, hash: 0, hidden: false, dirty: true, full: false, alt: false, cursor: true, swipe: 0.0,
         smoke: smoke.map(|s| Smoke { until: now + Duration::from_secs_f32(s), start: now, ticks: 0, shown: 0, busy: Duration::ZERO }), cpu: a.iter().any(|s| s == "--cpu") || std::env::var_os("WICKMERE_CPU").is_some() };
     if let Err(e) = el.run_app(&mut app) { eprintln!("{e}"); std::process::exit(1) }
     if app.g.restart { app.updater.restart() }

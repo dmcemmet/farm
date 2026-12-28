@@ -206,7 +206,7 @@ fn recipes(cx: &mut Cx, w: &mut World, cooking: bool, mem: &mut Mem, at: Option<
     let known = w.unlocked(rc);
     if known {
         cx.icon(rc.out, x + 6, b.y + 7);
-        for (k, l) in font::wrap(&format!("{}{}", rc.out.def().name, if rc.n > 1 { format!(" x{}", rc.n) } else { String::new() }), iw - 20).iter().enumerate() { cx.text(x + 26, b.y + 6 + k as i32 * 10, l, INK); }
+        for (k, l) in font::wrap(&format!("{}{}", rc.out.def().name, if rc.n > 1 { format!(" x{}", rc.n) } else { String::new() }), iw - 20).iter().enumerate() { cx.raw(x + 26, b.y + 6 + k as i32 * 10, l, INK); }
         let mut y = cx.para(x + 7, b.y + 29, iw, &rc.out.def().desc, SOFT) + 3;
         if cooking { let s = Stack::new(rc.out, 1); cx.text(x + 7, y, &format!("+{} stamina, {}g", s.energy(), s.price()), GREEN); y += 13 }
         for n in &rc.needs {
@@ -284,7 +284,7 @@ fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let tx = x + 104;
     let tw = b.x2() - tx - 5;
     let mut y = b.y + 8;
-    for l in font::wrap(&d.name, tw) { cx.text(tx, y, &l, INK); y += 10 }
+    for l in font::wrap(&d.name, tw) { cx.raw(tx, y, &l, INK); y += 10 }
     y = cx.para(tx, y + 2, tw, &d.role, SOFT) + 3;
     cx.text(tx, y, &format!("{} {}", SEASONS[d.birthday.0], d.birthday.1), BLUE);
     let mut y = b.y + 104;
@@ -317,7 +317,7 @@ fn journal(cx: &mut Cx, w: &mut World, b: R) -> Out {
         let a = r(la.x, la.y + k as i32 * 38, la.w - 8, 36);
         cx.row(key("jr", &[(s + k) as u32]), a);
         cx.text(a.x + 4, a.y + 2, &if q.3 { format!("★ {}", q.0) } else { q.0.clone() }, if q.3 { GOLD } else { INK });
-        for (i, l) in font::wrap(&q.1, a.w - 90).iter().take(2).enumerate() { cx.text(a.x + 4, a.y + 13 + i as i32 * 10, l, SOFT); }
+        for (i, l) in font::wrap(&q.1, a.w - 90).iter().take(2).enumerate() { cx.raw(a.x + 4, a.y + 13 + i as i32 * 10, l, SOFT); }
         if let Some((h, n)) = q.2 { cx.bar(r(a.x2() - 78, a.y + 16, 70, 8), h as f32 / n.max(1) as f32, 0x68c050); cx.text_r(a.x2() - 8, a.y + 4, &format!("{}/{}", h.min(n), n), INK) }
     }
     cx.text(b.x + 4, b.y2() - 9, &format!("Finished: {done}    Town Rank {}: {} ({} renown)", w.rank(), RANKS[w.rank() as usize - 1].0, w.renown), SOFT);
@@ -443,7 +443,7 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings, playing: bool) -> Out {
     let vx = b.x + 112;
     let mut change = false;
     let mut opt = |cx: &mut Cx, name: &str, val: String, y: i32| -> i32 {
-        let a = r(x, y, 226, 16);
+        let a = r(x, y, 226, 15);
         let q = cx.area(key(name, &[]), a);
         if q.hot { cx.lit(a) }
         cx.text(x + 4, y + 3, name, INK);
@@ -454,23 +454,25 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings, playing: bool) -> Out {
         dir
     };
     let pct = |v: u8| format!("{}%", v as u32 * 10);
-    let d = opt(cx, "Music", pct(st.music), y); st.music = (st.music as i32 + d).rem_euclid(11) as u8; y += 16;
-    let d = opt(cx, "Sound", pct(st.sound), y); st.sound = (st.sound as i32 + d).rem_euclid(11) as u8; y += 16;
-    let d = opt(cx, "Zoom", if st.zoom == 0 { "Automatic".into() } else { format!("{:+}", st.zoom) }, y); st.zoom = (st.zoom as i32 + d + 2).rem_euclid(5) as i8 - 2; y += 16;
-    let d = opt(cx, "Power use", ["Automatic", "Full speed", "Balanced", "Saver"][st.power as usize].into(), y); st.power = (st.power as i32 + d).rem_euclid(4) as u8; y += 16;
-    let d = opt(cx, "Fullscreen", onoff(st.fullscreen), y); if d != 0 { st.fullscreen ^= true } y += 16;
-    let d = opt(cx, "Click to walk", onoff(st.click_walk), y); if d != 0 { st.click_walk ^= true } y += 16;
-    let d = opt(cx, "Screen shake", onoff(st.shake), y); if d != 0 { st.shake ^= true } y += 16;
-    let d = opt(cx, "Rumble", onoff(st.rumble), y); if d != 0 { st.rumble ^= true } y += 16;
-    let d = opt(cx, "Text speed", ["Gentle", "Brisk", "Instant"][st.text as usize].into(), y); st.text = (st.text as i32 + d).rem_euclid(3) as u8; y += 16;
-    let d = opt(cx, "Button prompts", ["Automatic", "Keyboard", "Xbox", "PlayStation", "Steam Deck"][st.prompts as usize].into(), y); st.prompts = (st.prompts as i32 + d).rem_euclid(5) as u8; y += 16;
-    let d = opt(cx, "Look for updates", onoff(st.updates), y); if d != 0 { st.updates ^= true }
+    let d = opt(cx, "Music", pct(st.music), y); st.music = (st.music as i32 + d).rem_euclid(11) as u8; y += 15;
+    let d = opt(cx, "Sound", pct(st.sound), y); st.sound = (st.sound as i32 + d).rem_euclid(11) as u8; y += 15;
+    let d = opt(cx, "Zoom", if st.zoom == 0 { "Automatic".into() } else { format!("{:+}", st.zoom) }, y); st.zoom = (st.zoom as i32 + d + 2).rem_euclid(5) as i8 - 2; y += 15;
+    let d = opt(cx, "Power use", ["Automatic", "Full speed", "Balanced", "Saver"][st.power as usize].into(), y); st.power = (st.power as i32 + d).rem_euclid(4) as u8; y += 15;
+    let d = opt(cx, "Fullscreen", onoff(st.fullscreen), y); if d != 0 { st.fullscreen ^= true } y += 15;
+    let d = opt(cx, "Click to walk", onoff(st.click_walk), y); if d != 0 { st.click_walk ^= true } y += 15;
+    let d = opt(cx, "Screen shake", onoff(st.shake), y); if d != 0 { st.shake ^= true } y += 15;
+    let d = opt(cx, "Rumble", onoff(st.rumble), y); if d != 0 { st.rumble ^= true } y += 15;
+    let d = opt(cx, "Text speed", ["Gentle", "Brisk", "Instant"][st.text as usize].into(), y); st.text = (st.text as i32 + d).rem_euclid(3) as u8; y += 15;
+    let d = opt(cx, "Button prompts", ["Automatic", "Keyboard", "Xbox", "PlayStation", "Steam Deck"][st.prompts as usize].into(), y); st.prompts = (st.prompts as i32 + d).rem_euclid(5) as u8; y += 15;
+    let d = opt(cx, "Look for updates", onoff(st.updates), y); if d != 0 { st.updates ^= true } y += 15;
+    let d = opt(cx, "Language", ["Automatic", "English", "Polski"][st.lang as usize].into(), y); st.lang = (st.lang as i32 + d).rem_euclid(3) as u8;
     let bx = b.x2() - 118;
     cx.para(bx, b.y + 4, 116, "The game saves by itself each time you sleep.", SOFT);
     let mut out = Out::Stay;
     if cx.button("Controls", r(bx, b.y + 40, 112, 18), "Controls") { out = Out::Go(Menu::Controls) }
     if cx.button("Title screen", r(bx, b.y + 62, 112, 18), if playing { "Title screen" } else { "Back" }) { out = Out::Title }
     if cx.button("Quit", r(bx, b.y + 84, 112, 18), "Quit to desktop") { out = Out::Quit }
+    if sim::lang::now() == sim::lang::Lang::Polish && cx.button("she", r(bx, b.y + 122, 112, 18), if st.she { "a farmer (she)" } else { "a farmer (he)" }) { st.she ^= true; change = true }
     if change && matches!(out, Out::Stay) { out = Out::Save }
     out
 }
@@ -559,7 +561,7 @@ fn shop(cx: &mut Cx, w: &mut World, id: &str, mem: &mut Mem) -> Out {
     if let Some((st, _)) = v.get(mem.sel) {
         let (n, d) = describe(st, w);
         cx.stack(w, st, x + 6, b.y + 10);
-        for (i, l) in font::wrap(&n, dw - 34).iter().enumerate() { cx.text(x + 26, b.y + 10 + i as i32 * 10, l, INK); }
+        for (i, l) in font::wrap(&n, dw - 34).iter().enumerate() { cx.raw(x + 26, b.y + 10 + i as i32 * 10, l, INK); }
         let y = cx.para(x + 7, b.y + 33, dw - 13, &d, SOFT);
         cx.text(x + 7, y + 4, &format!("You have {}", w.p.count(st.id)), BLUE);
     }
@@ -631,7 +633,7 @@ fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
             for x in [c.x + 5, c.x2() - 9] { cx.fill(r(x, c.y - 2, 4, 5), 0xff7a4a28); cx.fill(r(x + 1, c.y - 1, 2, 3), 0xffd8bc84) }
             face(cx, w, e.giver, c.x + 6, c.y + 9);
             cx.text(c.x + 36, c.y + 4, &e.title, INK);
-            for (k, l) in font::wrap(&e.notice, c.w - 118).iter().take(4).enumerate() { cx.text(c.x + 36, c.y + 14 + k as i32 * 8, l, SOFT); }
+            for (k, l) in font::wrap(&e.notice, c.w - 118).iter().take(4).enumerate() { cx.raw(c.x + 36, c.y + 14 + k as i32 * 8, l, SOFT); }
             if cx.button_on(&format!("er{i}"), r(c.x2() - 74, c.y + 14, 68, 16), if taken { "In hand" } else { "I'll help" }, !taken, !taken) { w.take_errand(&e.id); break }
         }
         cx.prompts(b.x + 4, b.y2() - 9, &[(Act::Back, "Leave")]);
@@ -660,7 +662,7 @@ fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
         cx.text(x + 45, y + 4, &format!("{} x{}", q.item.def().name, q.n), INK);
         cx.gold(x + 45, y + 15, q.gold, GOLD);
         cx.text(x + 90, y + 15, &format!("by {}", date(q.until)), SOFT);
-        for (k, l) in font::wrap(&q.text, c.w - 12).iter().take(2).enumerate() { cx.text(x + 6, y + 28 + k as i32 * 9, l, SOFT); }
+        for (k, l) in font::wrap(&q.text, c.w - 12).iter().take(2).enumerate() { cx.raw(x + 6, y + 28 + k as i32 * 9, l, SOFT); }
         let ok = w.p.count(q.item) >= q.n;
         if cx.button_on(&format!("rq{i}"), r(c.x2() - 58, y + 45, 55, 14), if ok { "Deliver" } else { "Need more" }, ok, ok) { w.fill_request(i); break }
     }
@@ -985,7 +987,7 @@ fn note(cx: &mut Cx, s: &str) -> Out {
     let lines = font::wrap(s, 236);
     let a = mid(cx, 270, lines.len() as i32 * 12 + 36);
     cx.panel(a);
-    for (i, l) in lines.iter().enumerate() { cx.text_mid(a.x + a.w / 2, a.y + 12 + i as i32 * 12, l, INK) }
+    for (i, l) in lines.iter().enumerate() { cx.raw(a.x + (a.w - font::raw_w(l)) / 2, a.y + 12 + i as i32 * 12, l, INK); }
     let k = cx.inp;
     cx.text_mid(a.x + a.w / 2, a.y2() - 17, "▼", SOFT);
     if k.left_pressed || k.hit(Act::Interact) || k.hit(Act::Use) || k.hit(Act::Jump) { return Out::Close }

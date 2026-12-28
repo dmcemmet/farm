@@ -1,0 +1,107 @@
+minnow: Strumykowa płotka | Mała, srebrna i wiecznie się śpieszy.
+sunny: Słoneczny okoń | Plama światła na płyciźnie.
+carp: Karp mułowy | Niewzruszony. Nawilżony. W stawie.
+trout: Pstrąg nakrapiany | Nakrapiany jak kamień z rzeki.
+salmon: Łosoś czerwonopłetwy | Jak zawsze wraca do domu pod górkę.
+pike: Szczupak trzcinowy | Same zęby, zero manier.
+catfish: Stary Wąsacz | Rusza się tylko w deszczu.
+eel: Węgorz lampowy | Rząd przygaszonych lampek wzdłuż boku.
+sturgeon: Jesiotr jeziorny | Starszy niż latarnia morska.
+bluegill: Bass błękitny | Podgryza palce u nóg, gdy pływasz.
+sardine: Sardynka | Najlepiej poznawać je w dużych grupach.
+flounder: Flądra | Patrzy na ciebie obojgiem oczu.
+tuna: Tuńczyk pasiasty | Same mięśnie i własne zdanie.
+seabream: Różowy leszcz morski | Podawany na każdym weselu w Wickmere.
+squid: Kałamarnica | Zostawia po sobie dobrą wymówkę.
+octopus: Ośmiornica portowa | Rozgryzła już trzy pułapki Maren.
+puffer: Rozdymka | Nie straszyć. Nie jeść.
+lobster: Błękitny homar | Jeden na dwa miliony, mówi Nettie, codziennie.
+icefish: Szklana ryba lodowa | Można przez nią czytać listy.
+snowtrout: Pstrąg śnieżny | Woli przeręble.
+cavefish: Ślepczyk jaskiniowy | Dokładnie wie, gdzie jesteś.
+lavaeel: Popielny węgorz | Żyłka dymi, gdy bierze.
+ghostfish: Pustopłetw | Najlepiej widać go kątem oka.
+moonray: Księżycowa płaszczka | Wypływa tylko w pogodne noce.
+anglerlight: Ostatnia lampryba | Przez cały ten czas nosiła tam światło.
+fried_egg: Jajko sadzone | Zawsze słoneczną stroną do góry.
+porridge: Poranna owsianka | Lekarstwo Dot na wszystko.
+turnip_soup: Zupa z rzepy | Pierwsza zupa wiosny.
+salad: Sałatka ogrodowa | Chrupie, ale uprzejmie.
+veg_medley: Warzywa z patelni | Cały ogród w jednym naczyniu.
+grilled_fish: Ryba z rusztu | Kropla czegoś kwaśnego i gotowe.
+chowder: Portowa zupa rybna | Nettie strzegła przepisu jak życia. Teraz masz go ty.
+sashimi: Sashimi | Całą robotę robi nóż.
+omelette: Wiejski omlet | Złożony jak list.
+bread: Chleb z pieca | Toby stuka w spód i słucha.
+strawberry_cake: Tort truskawkowy | Trzy warstwy i mała kłótnia o ostatni kawałek.
+rhubarb_pie: Placek z rabarbarem | Kwaśny, słodki, kwaśny, nie ma.
+apple_pie: Szarlotka | Celowo zostawiona na parapecie.
+pumpkin_pie: Placek z dyni | Pachnie ostatnim tygodniem jesieni.
+pumpkin_soup: Zupa z dyni | Podana w dyni, jeśli Gus akurat się popisuje.
+pepper_poppers: Pikantne papryczki | Na chwilę dodają szybkości. Uwaga, pieką.
+corn_chowder: Zupa kukurydziana | Późne lato w garnku.
+tomato_stew: Gulasz pomidorowy | Na drugi dzień lepszy. Nigdy nie dotrwa.
+fruit_tart: Tarta z owocami | Klejnoty na kremie.
+cheese_board: Deska serów | Dla przyjaciół, którym się nie śpieszy.
+mushroom_risotto: Risotto z grzybami | Mieszaj. Mieszaj dalej. Teraz mieszaj.
+miners_lunch: Obiad górnika | Górnictwo +2. Zawinięty w papier woskowany.
+spicy_eel: Węgorz na ostro | Szczęście +1 i duża szklanka wody.
+hot_cocoa: Gorące kakao | Kubek trzyma się oburącz.
+berry_tea: Herbata jagodowa | Przywraca trochę many.
+yam_roast: Ignamy w miodzie | Brzegi spalone na karmel, jak należy.
+starlit_supper: Gwiezdna wieczerza | Gotowana raz w roku, dla całego stołu.
+chest: Skrzynia | Mieści 36 stosów.
+furnace: Piec hutniczy | Zmienia 5 rudy i 1 węgiel w sztabkę.
+preserves: Garniec na przetwory | Zmienia owoce i warzywa w dżem.
+keg: Beczka | Z owoców robi wino, z warzyw sok.
+cheese_press: Prasa do sera | Zmienia mleko w ser.
+mayo_maker: Trzepaczka do majonezu | Zmienia jajka w majonez.
+loom: Krosno | Zmienia wełnę w płótno.
+mill: Młynek ręczny | Pszenica na mąkę, burak na cukier, nasiona na olej.
+bee_house: Ul | Daje miód co cztery dni, poza zimą.
+seed_maker: Siewnik | Zmienia plon z powrotem w nasiona.
+sprinkler: Miedziany zraszacz | Co rano podlewa 4 pola obok siebie.
+sprinkler2: Srebrny zraszacz | Co rano podlewa 8 pól wokół siebie.
+sprinkler3: Migotytowy zraszacz | Co rano podlewa 24 pola wokół siebie.
+scarecrow: Strach na wróble | Pilnuje wron w promieniu 8 pól.
+torch: Pochodnia | Odrobina światła, a ile daje.
+lamp_post: Latarnia uliczna | Wzór z Wickmere, żeliwo.
+fence: Drewniany płot | Przeskoczysz go. Owce nie. Zwykle.
+stone_path: Kamienna ścieżka | Chodzi się po niej trochę szybciej.
+wood_path: Ścieżka z desek | Chodzi się po niej trochę szybciej.
+flower_pot: Doniczka | Zmienia się z porami roku.
+garden_bench: Ławka ogrodowa | Usiądź na chwilę.
+moth_statue: Posąg ćmy | Vesper udaje, że jej się nie podoba.
+hoe: Motyka | Spulchnia ziemię. Po ulepszeniu przytrzymaj, by zebrać siły.
+can: Konewka | Podlewa ziemię. Po ulepszeniu przytrzymaj, by zebrać siły.
+axe: Siekiera | Ścina drzewa, pniaki i gałęzie.
+pick: Kilof | Rozbija skały i rudę.
+sword: Miecz | Na to, co czeka w Podblasku.
+rod: Wędka | Przytrzymaj, by zarzucić, naciśnij, gdy spławik zanurkuje.
+scythe: Kosa | Z chwastów i trawy robi włókno i siano.
+canary_knife: Kanarkowy nóż | Mały, jasny i bardzo szybki.
+pit_hammer: Młot dołowy | Powolny. Nikt nie spiera się z nim dwa razy.
+wreck_cutlass: Kordelas z wraku | Wciąż ostry po stu latach w soli.
+kedge_anchor: Kotwica zawoźna | Formalnie to część łodzi.
+thornblade: Cierniowe ostrze | Kiedyś było korzeniem. Trochę nim zostało.
+root_maul: Korzenny obuch | Sęk starego dębu na końcu drąga.
+ember_brand: Żarowa głownia | Ciepła w dłoni nawet zimą.
+slag_cleaver: Żużlowy tasak | Odlany, nie kuty. Ciężki jak kłótnia.
+night_glass: Nocne szkło | Krawędź widać tylko w ruchu.
+keepers_glaive: Glewia latarnika | Szczypce do knota, tyle że od bardzo dużej lampy.
+canary_feather: Kanarkowe pióro | Gdy leży w plecaku, łatwiej znaleźć drabinę.
+limpet_ring: Pierścień z czareczki | Gdy leży w plecaku, ciosy mniej bolą.
+root_knot: Korzenny węzeł | Gdy leży w plecaku, rany w kopalni powoli się goją.
+cinder_bead: Popielny koralik | Gdy leży w plecaku, uderzasz mocniej.
+keepers_lens: Soczewka latarnika | Gdy leży w plecaku, widzisz, gdzie uderzyć, i sięgasz dalej.
+sprinkler_row: Zraszacz rzędowy | Rura, która co rano podlewa 3 pola w lewo i 3 w prawo.
+sprinkler_spin: Zraszacz wirujący | Co rano wiruje i podlewa romb z 12 pól.
+sprinkler_feed: Zraszacz z kompostem | Podlewa 8 pól wokół siebie, a pustym dodaje żyznego kompostu.
+sprinkler_tower: Wieża deszczowa | Co rano podlewa wszystko w odległości 4 kroków. Trudno przeoczyć.
+garden_slaw: Surówka ogrodowa | Szybko się robi, jeszcze szybciej znika.
+asparagus_eggs: Jajka ze szparagami | Najlepsze śniadanie, na jakie stać wiosnę.
+cucumber_bites: Kanapeczki z ogórkiem | Mina odkrawa skórki. Toby po cichu je zjada.
+raspberry_fool: Krem malinowy | Śmietana i maliny, wymieszane dwa razy i ani razu więcej.
+roast_roots: Pieczone korzenie | Lepkie na brzegach, słodkie w środku.
+broccoli_bake: Zapiekanka z brokułów | Jedyna postać, w jakiej Pim zjadł je do końca.
+winter_hash: Zimowa zasmażka | Wczorajsza kolacja, tylko lepsza.

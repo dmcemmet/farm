@@ -8,6 +8,7 @@ pub mod event;
 pub mod farm;
 pub mod festival;
 pub mod fishing;
+pub mod lang;
 pub mod life;
 pub mod loot;
 pub mod map;

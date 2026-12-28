@@ -20,7 +20,7 @@ fn slab(im: &mut Img, x: i32, y: i32, w: i32, h: i32, cut: i32, f: impl Fn(i32) 
 }
 /// A worn ivory keycap: the face sits on a darker skirt.
 fn cap(t: &str) -> Img {
-    let tw = font::text_w(t); let w = (tw + 6).max(12);
+    let tw = font::raw_w(t); let w = (tw + 6).max(12);
     let mut im = Img::new(w, H); let r = ramp(IVORY);
     slab(&mut im, 0, 0, w, H, 1, |j| if j < 10 { r[2] } else { r[0] });
     im.rect(1, 1, w - 2, 1, r[4]); im.rect(1, 2, 1, 8, r[3]); im.rect(w - 2, 2, 1, 8, r[1]); im.rect(1, 10, w - 2, 1, r[1]);
@@ -73,13 +73,13 @@ fn face(c: u32, mark: &str) -> Img {
         "circle" => for (x, y) in [(5, 4), (6, 4), (7, 4), (4, 5), (4, 6), (4, 7), (8, 5), (8, 6), (8, 7), (5, 8), (6, 8), (7, 8)] { im.set(x, y, ink) },
         "square" => for i in 0..5 { im.set(4 + i, 4, ink); im.set(4 + i, 8, ink); im.set(4, 4 + i, ink); im.set(8, 4 + i, ink) },
         "triangle" => for (x, y) in [(6, 3), (5, 4), (7, 4), (5, 5), (7, 5), (4, 6), (8, 6), (3, 7), (4, 7), (5, 7), (6, 7), (7, 7), (8, 7), (9, 7)] { im.set(x, y, ink) },
-        t => write(&mut im, (13 - font::text_w(t) + 1) / 2, 2, t, 0xf6ead0),
+        t => write(&mut im, (13 - font::raw_w(t) + 1) / 2, 2, t, 0xf6ead0),
     }
     im
 }
 /// Bumpers are flat bars with one shoulder; triggers hang lower and curve.
 fn shoulder(t: &str, trigger: bool) -> Img {
-    let left = t.starts_with('L'); let w = font::text_w(t) + 9; let r = ramp(STEEL);
+    let left = t.starts_with('L'); let w = font::raw_w(t) + 9; let r = ramp(STEEL);
     let mut im = Img::new(w, H);
     for j in 0..H {
         let (a, b) = if trigger { ((3 - j / 2).max(0) + (j - 9).max(0) / 2, (j - 10).max(0)) } else { ((4 - j).max(0) + (j - 11).max(0), (1 - j).max(0) + (j - 11).max(0)) };
@@ -87,7 +87,7 @@ fn shoulder(t: &str, trigger: bool) -> Img {
         im.rect(x, j, wd, 1, rgb(LINE));
         if j > 0 && j < H - 1 { im.rect(x + 1, j, wd - 2, 1, if j == 1 { r[4] } else if j == 2 { r[3] } else if j > 9 { r[0] } else { r[1] }) }
     }
-    write(&mut im, (w - font::text_w(t) + 1) / 2, 2, t, 0xf6ead0);
+    write(&mut im, (w - font::raw_w(t) + 1) / 2, 2, t, 0xf6ead0);
     im
 }
 /// A thumbstick from above: `mark` is a letter, or empty for a plain one with arrows. `down` for pressing it in.

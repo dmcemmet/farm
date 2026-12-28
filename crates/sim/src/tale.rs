@@ -207,7 +207,7 @@ impl World {
             if cond.is_some_and(|f| match f.strip_prefix('!') { Some(f) => self.flag(f), None => !self.flag(&f) }) { continue }
             let (mood, body) = split_mood(&text);
             c.replies = if let Some(Beat::Ask(_)) = c.beats.front() { let Some(Beat::Ask(r)) = c.beats.pop_front() else { unreachable!() }; r } else { vec![] };
-            c.line = Some(Line { who: who.map(|_| DATA.npcs[c.npc].id.clone()), mood, text: body.replace('@', &self.p.name), choices: c.replies.iter().map(|r| (r.label.replace('@', &self.p.name), String::new())).collect() });
+            c.line = Some(Line { who: who.map(|_| DATA.npcs[c.npc].id.clone()), mood, text: self.speak(&DATA.npcs[c.npc].id, body), choices: c.replies.iter().map(|r| (self.speak("", &r.label), String::new())).collect() });
             self.sfx("talk");
             self.chat = Some(c);
             return;
@@ -261,7 +261,7 @@ impl World {
             let l = &BANTER[b].lines;
             if k >= l.len() { self.chatter = 9.0 + self.rng.f() * 9.0; return }
             let name = |n: usize| DATA.npcs[who[n]].first.clone();
-            let text = l[k].1.replace("{a}", &name(0)).replace("{b}", &name(1.min(who.len() - 1))).replace('@', &self.p.name);
+            let text = self.speak(&DATA.npcs[who[l[k].0]].id, &l[k].1).replace("{a}", &name(0)).replace("{b}", &name(1.min(who.len() - 1)));
             let d = long(&text);
             self.bubbles.clear();
             self.bubbles.push(Bubble { npc: who[l[k].0], text, t: d });

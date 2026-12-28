@@ -55,6 +55,8 @@ pub struct Game {
     pub banner: Option<Banner>,
     banners: VecDeque<Banner>,
     pub settings: Settings,
+    /// The language of the computer, as far as the shell can tell.
+    pub speaks: sim::lang::Lang,
     pub store: Box<dyn Store>,
     pub sounds: Vec<&'static str>,
     pub quit: bool,
@@ -85,7 +87,7 @@ impl Game {
         let mut g = Game {
             update_state: Update::None, update_wanted: false, restart: false,
             screen: Screen::Title(title::Page::Main), w: title::backdrop(), view: Default::default(), atlas: Atlas::new(), frame: Frame::default(), focus: Default::default(),
-            menu: None, mem: Mem::default(), talk: None, queue: VecDeque::new(), later: VecDeque::new(), toasts: vec![], gots: vec![], banner: None, banners: VecDeque::new(), settings, store,
+            menu: None, mem: Mem::default(), talk: None, queue: VecDeque::new(), later: VecDeque::new(), toasts: vec![], gots: vec![], banner: None, banners: VecDeque::new(), settings, speaks: sim::lang::now(), store,
             sounds: vec![], quit: false, slot: 0, spell: 0, rumble: 0.0, title: Default::default(), clock: 0.0, world_t: 0.0, acc: 0.0, idle: 9.0, fade: 1.0, bars: 0.0, path: vec![], path_hit: false,
             held_use: false, walking: false, walk_toggle: false, pace: Pace::Fps(60), scale: 3, last_map: None,
         };
@@ -148,6 +150,7 @@ impl Game {
 
     /// Advance and draw. The result stays available as `self.frame`.
     pub fn update(&mut self, inp: &Input) {
+        sim::lang::set(match self.settings.lang { 1 => sim::lang::Lang::English, 2 => sim::lang::Lang::Polish, _ => self.speaks }, self.settings.she);
         let mut inp = inp.clone();
         match self.settings.prompts { 1 => inp.device = Device::Keys, 2 => inp.device = Device::Xbox, 3 => inp.device = Device::PlayStation, 4 => inp.device = Device::Deck, _ => {} }
         let (sw, sh) = (inp.screen.0.max(320), inp.screen.1.max(180));

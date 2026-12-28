@@ -1,0 +1,128 @@
+wood: Drewno | Dobre, uczciwe drewno.
+hardwood: Twarde drewno | Zbite drewno ze starych pniaków.
+stone: Kamień | Z niego zbudowano pół Wickmere.
+fiber: Włókno | Mocne roślinne włókna na liny i płótno.
+sap: Żywica | Lepka. Bardzo lepka.
+clay: Glina | Chłodna, szaroczerwona glina z uprawnej ziemi.
+coal: Węgiel | Karmi piec.
+hay: Siano | Suszona trawa dla głodnych zwierząt.
+driftwood: Drewno z morza | Morze wygładziło je lepiej niż papier ścierny.
+moth_dust: Ćmi pył | Sypie się z Vesper. Mruczy, gdy go trzymać.
+copper_ore: Ruda miedzi | Skała w ciepłym kolorze z Górnych Pustek.
+iron_ore: Ruda żelaza | Ciężka szara ruda z Grot Przypływu.
+silver_ore: Ruda srebra | Jasne nitki srebra z Głębokorzenia.
+gold_ore: Ruda złota | Lśni nawet w mroku Popielnych Szlaków.
+glimmer_ore: Ruda migotytu | Uwięzione światło, które stężało.
+copper_bar: Sztabka miedzi | Wytopiona z rudy miedzi.
+iron_bar: Sztabka żelaza | Wytopiona z rudy żelaza.
+silver_bar: Sztabka srebra | Wytopiona z rudy srebra.
+gold_bar: Sztabka złota | Wytopiona z rudy złota.
+glimmer_bar: Sztabka migotytu | Metal, z którego odlano Wysoką Latarnię.
+quartz: Kwarc | Przejrzysty, pospolity kryształ.
+amethyst: Ametyst | Podobno pomaga zachować trzeźwą głowę.
+topaz: Topaz | Miód zmieniony w kamień.
+aquamarine: Akwamaryn | Kawałek spokojnego morza.
+jade: Nefryt | Gładki i zawsze chłodny.
+emerald: Szmaragd | Głęboki jak Szeptobór.
+ruby: Rubin | Żywy węgielek, który nigdy nie gaśnie.
+diamond: Diament | Twardy, jasny, pożądany.
+moonstone: Kamień księżycowy | Jaśnieje, gdy ktoś mówi prawdę.
+geode: Geoda | Emeric umie ją rozbić.
+old_coin: Moneta latarników | Z jednej strony latarnia, z drugiej ćma.
+clay_doll: Gliniana lalka | Ktoś mały bardzo ją kochał.
+bone_flute: Kościany flet | Dwie nuty jeszcze działają.
+rusted_key: Zardzewiały klucz | Nikt już nie pamięta, co otwiera.
+glass_float: Szklany pływak | Pływak od sieci z czasów, gdy port jeszcze działał.
+fossil_fern: Skamieniała paproć | Paproć, która nigdy nie spotkała człowieka.
+miners_lamp: Lampa górnicza | Na podstawie ktoś wydrapał inicjały I.V.
+carved_tablet: Rzeźbiona tabliczka | Pismo latarników: „Dzielimy się mrokiem, więc jest mały”.
+silver_locket: Srebrny medalion | Dwie uśmiechnięte siostry. Twarze się zatarły.
+moth_idol: Figurka ćmy | Vesper nie chce powiedzieć, czy jest podobna.
+ancient_seed: Pradawne nasiono | Ciepłe w dotyku. Może jeszcze by wyrosło?
+dragon_tooth: Smoczy ząb | Po czymś, co spało pod górą.
+wild_leek: Dziki por | Pachnie deszczem i cebulą.
+dandelion: Mniszek | Życzenia tylko z rozwagą.
+violet: Fiołek leśny | Nieśmiały, fioletowy, wszędzie, gdy się przyjrzeć.
+fiddlehead: Pastorał paproci | Paproć, która jeszcze się zastanawia.
+morel: Smardz | Nigdy nikomu nie mów, gdzie rósł.
+wild_grape: Lisie winogrona | Lisy zostawiają ci kilka.
+sweet_pea: Groszek pachnący | Wejdzie na każdy płot i uperfumuje całą ścieżkę.
+spiceberry: Korzenna jagoda | Rozgrzewa całe usta.
+chanterelle: Kurka | Złoto o zapachu moreli.
+sea_shell: Spiralna muszla | Gdy przyłożyć ucho, słychać tylko morze. Chyba.
+coral: Koral | Wyrzucony przez porządny sztorm.
+sea_glass: Morskie szkiełko | Rzeczy rozbite, którym dano czas.
+hazelnut: Orzech laskowy | Pim robi z nich zapasy.
+blackberry: Jeżyna | Weź długie rękawy.
+elderberry: Czarny bez | Najpierw ugotować, mówi Linnea. Dwa razy.
+red_cap: Czerwony kapelusz | Ładny. Nie wolno.
+winter_fern: Zimowa paproć | Rozwija się, gdy nikt nie patrzy.
+frost_berry: Mroźna jagoda | Zimne iskierki na języku.
+snow_truffle: Śnieżny ignam | Kop tam, gdzie śnieg leży krzywo.
+crocus: Krokus | Przebija się przez ostatni śnieg.
+holly: Ostrokrzew | Na drzwi, nie do jedzenia.
+egg: Jajko | Jeszcze ciepłe.
+large_egg: Duże jajko | Kura prosi o odnotowanie, że było ciężko.
+golden_egg: Złote jajko | Od kury o rzadkim upierzeniu.
+duck_egg: Kacze jajko | Tłuste i lekko zielonkawe.
+feather: Puchowe pióro | Miękkie jak wnętrze rękawa.
+rabbit_wool: Kłębek angory | Prawie go nie ma.
+milk: Mleko | Śmietankowe, od zadowolonej krowy.
+large_milk: Duże mleko | Od *bardzo* zadowolonej krowy.
+goat_milk: Kozie mleko | Trawiaste i trochę uparte.
+wool: Wełna | Runo pełne prądu i rzepów.
+alpaca_wool: Runo alpaki | Delikatniejsze niż wełna i dwa razy bardziej wyniosłe.
+truffle: Trufla | Tylko świnie naprawdę wiedzą, gdzie rosną.
+honey: Miód | Smakuje tym, co akurat kwitło.
+cheese: Ser | Dojrzewał w piwnicy w Wickmere.
+goat_cheese: Kozi ser | Kruchy, świeży i dumny.
+mayo: Majonez | Tak gęsty, że łyżka stoi.
+duck_mayo: Kaczy majonez | Tak tłusty, że trzeba usiąść.
+cloth: Płótno | Utkane na domowym krośnie.
+jam: Dżem | Lato pod pokrywką.
+wine: Wino | Daj mu czas, a odda go z nawiązką.
+juice: Sok | Wyciśnięty dziś rano.
+truffle_oil: Olej truflowy | Kropla w zupełności wystarczy.
+flour: Mąka | Zmielona z twojej własnej pszenicy.
+sugar: Cukier | Buraki go robią, piekarze zabierają.
+oil: Olej | Tłoczony ze słonecznika albo kukurydzy.
+slime_goo: Glut | Trzęsie się, gdy się śmiejesz.
+bat_wing: Skrzydło nietoperza | Skórzaste i wcale nie czyste.
+clod_core: Rdzeń bryły | Kamyk, którym myśli kamienna bryła.
+spore_cap: Zarodnikowy kapelusz | Nie wąchać.
+crab_shell: Pancerz kraba jaskiniowego | Twardszy niż większość hełmów.
+ember_ash: Żarowy popiół | Nie chce wystygnąć.
+bone_shard: Odłamek kości | Kłykieć jakiegoś rycerza.
+gloam_wisp: Strzęp Pomroku | Myśl, której nikt nie dokończył.
+fertilizer: Żyzny kompost | Wymieszaj z ziemią: lepsza jakość plonów.
+fertilizer2: Księżycowy kompost | Wymieszaj z ziemią: dużo lepsza jakość plonów.
+speed_gro: Szybkokorzeń | Wymieszaj z ziemią: plony rosną o 15% szybciej.
+retain_soil: Strażnik rosy | Wymieszaj z ziemią: często nie wysycha przez noc.
+bait: Przynęta | Ryby biorą dwa razy szybciej. Zużywa się sama.
+heart_treat: Przysmak od serca | Daj go zaprzyjaźnionemu zwierzęciu i czekaj na gości.
+bouquet: Bukiet | Mówi to za ciebie.
+moth_pendant: Wisiorek z ćmą | W Wickmere tak się oświadcza.
+heart_crystal: Kryształ serca | Użyj: maksymalne zdrowie +15.
+stamina_fruit: Żarowa śliwka | Użyj: maksymalna energia +15.
+mana_drop: Kropla many | Użyj: maksymalna mana +1.
+starlight_jelly: Gwiezdna galaretka | Przywraca wszystko. Pięknie się trzęsie.
+heat_scroll: Zwój latarników | Użyj: zyskaj 40 Esencji.
+odile_letter: List od Odile | „To światło nigdy nie było moje, skarbie. Ja je tylko niosłam”.
+root_flame: Płomień Korzeni | Ćwiartka Wysokiej Latarni.
+tide_flame: Płomień Przypływu | Ćwiartka Wysokiej Latarni.
+ember_flame: Płomień Żaru | Ćwiartka Wysokiej Latarni.
+frost_flame: Płomień Mrozu | Ćwiartka Wysokiej Latarni.
+apple_sapling: Sadzonka jabłoni | Dorosła (21 dni) owocuje codziennie jesienią.
+cherry_sapling: Sadzonka wiśni | Dorosła (21 dni) owocuje codziennie wiosną.
+peach_sapling: Sadzonka brzoskwini | Dorosła (21 dni) owocuje codziennie latem.
+orange_sapling: Sadzonka pomarańczy | Dorosła (21 dni) owocuje codziennie latem.
+plum_sapling: Sadzonka śliwy | Dorosła (21 dni) owocuje codziennie jesienią.
+pear_sapling: Sadzonka gruszy | Dorosła (21 dni) owocuje codziennie wiosną.
+acorn: Żołądź | Posadź i czekaj na dąb.
+pine_cone: Szyszka | Posadź i czekaj na sosnę.
+apple: Jabłko | Rześkie jak pogodny ranek.
+cherry: Wiśnia | Zawsze parami, jak dobre wieści.
+peach: Brzoskwinia | Z wierzchu włochata. Kto nie zna tego uczucia.
+orange: Pomarańcza | Słońce w cząstkach.
+plum: Śliwka | Z wierzchu fioletowy pyłek, w środku żółta.
+pear: Gruszka | Dojrzała przez dokładnie jedno popołudnie.

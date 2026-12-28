@@ -99,6 +99,25 @@ _ .... .... .... .... .... .... ####
 ▶ #... ##.. ###. #### ###. ##.. #...
 ★ ..... ..#.. ..#.. ##### .###. .#.#. .....
 ✓ ..... ....# ....# ...#. #..#. .##.. .....
+ć ..# .#. .## #.. #.. #.. .##
+ń ..#. .#.. ###. #..# #..# #..# #..#
+ó ..#. .#.. .##. #..# #..# #..# .##.
+ś ..# .#. .## #.. .#. ..# ##.
+ź ..#. .#.. #### ..#. .#.. #... ####
+ż .#.. .... #### ..#. .#.. #... ####
+ł .#. .#. .## ##. .#. .#. .#.
+ą .... .... .##. ...# .### #..# .### ..#. ..##
+ę .... .... .##. #..# #### #... .### ..#. ..##
+Ą .##. #..# #..# #### #..# #..# #..# ..#. ..##
+Ę #### #... #... ###. #... #... #### ..#. ..##
+Ł .#... .#... .#.#. .##.. ##... .#... .####
+Ć ..#. .#.. .##. #..# #... #... #... #..# .##.
+Ń ..#. .#.. #..# ##.# ##.# #.## #.## #..# #..#
+Ó ..#. .#.. .##. #..# #..# #..# #..# #..# .##.
+Ś ..#. .#.. .### #... #... .##. ...# ...# ###.
+Ź ..#. .#.. #### ...# ..#. .#.. #... #... ####
+Ż .#.. .... #### ...# ..#. .#.. #... #... ####
+„ ... ... ... ... ... ... #.# #.#
 • .. .. ## ## .. .. ..
 ";
 
@@ -117,19 +136,25 @@ pub static GLYPHS: LazyLock<HashMap<char, Img>> = LazyLock::new(|| {
     m
 });
 pub const LINE: i32 = 11;
+/// How far above the line a letter starts: capitals with an accent need the room.
+pub fn lift(c: char) -> i32 { if "ĆŃÓŚŹŻ".contains(c) { 2 } else { 0 } }
 
-pub fn norm(c: char) -> char { match c { '’' | '‘' => '\'', '“' | '”' => '"', '–' | '—' => '-', '…' => '.', c => c } }
+pub fn norm(c: char) -> char { match c { '’' | '‘' => '\'', '“' | '”' => '"', '–' | '—' => '-', '\u{a0}' => ' ', '…' => '.', c => c } }
 pub fn char_w(c: char) -> i32 { if c == ' ' { 3 } else { GLYPHS.get(&norm(c)).map(|g| g.w).unwrap_or(4) + 1 } }
-pub fn text_w(s: &str) -> i32 { s.chars().map(char_w).sum::<i32>() - if s.is_empty() { 0 } else { 1 } }
+/// How wide a string will be once it has been put into the language of the day.
+pub fn text_w(s: &str) -> i32 { raw_w(&sim::lang::tr(s)) }
+/// The same for words that have been translated already.
+pub fn raw_w(s: &str) -> i32 { s.chars().map(char_w).sum::<i32>() - if s.is_empty() { 0 } else { 1 } }
 
-/// Greedy word wrap. Honours explicit newlines.
+/// Greedy word wrap. Honours explicit newlines. What comes back is translated, so draw it with `Cx::raw`.
 pub fn wrap(s: &str, w: i32) -> Vec<String> {
+    let s: &str = &sim::lang::tr(s);
     let mut out = vec![];
     for para in s.split('\n') {
         let mut cur = String::new();
         for word in para.split(' ') {
             let t = if cur.is_empty() { word.to_string() } else { format!("{cur} {word}") };
-            if text_w(&t) > w && !cur.is_empty() {
+            if raw_w(&t) > w && !cur.is_empty() {
                 out.push(std::mem::replace(&mut cur, word.to_string()));
             } else { cur = t }
         }

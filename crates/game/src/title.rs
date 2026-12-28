@@ -125,7 +125,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 for (t, c) in [("Lanterns of Wickmere", INK), ("A small farm, a forgetful village, and a light that went out thirty years ago.", SOFT), ("Every picture, sound and note of music is drawn or played by the program as it runs. There are no asset files.", SOFT), ("With love for Stardew Valley, by ConcernedApe, and Fields of Mistria, by NPC Studio. This is an independent work and contains nothing of theirs.", SOFT), ("Your farms are kept on this computer and nowhere else.", SOFT)] { y = cx.para(a.x + 16, y, a.w - 32, t, c) + 7 }
                 if cx.button("bk", r(a.x + a.w / 2 - 40, a.y2() - 28, 80, 17), "Back") || inp.hit(Act::Back) { next = Page::Main }
             }
-            Page::Create => create(cx, tm, &mut next, &mut act),
+            Page::Create => create(cx, tm, &mut g.settings.she, &mut next, &mut act),
         }
         cx.draw_tip();
     }
@@ -146,7 +146,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
     if next != page { g.focus.reset(); g.screen = Screen::Title(next) }
 }
 
-fn create(cx: &mut Cx, tm: &mut TitleMem, next: &mut Page, act: &mut Option<(u8, usize)>) {
+fn create(cx: &mut Cx, tm: &mut TitleMem, she: &mut bool, next: &mut Page, act: &mut Option<(u8, usize)>) {
     let (vw, vh) = (cx.w(), cx.h());
     let a = r(vw / 2 - 190, vh / 2 - 98, 380, 206);
     cx.window(a, "Who's moving in?");
@@ -175,7 +175,7 @@ fn create(cx: &mut Cx, tm: &mut TitleMem, next: &mut Page, act: &mut Option<(u8,
             for c in cx.inp.text.chars() { if t.chars().count() < 12 && (font::GLYPHS.contains_key(&c) || c == ' ') { t.push(c); tm.dirty = false } }
             for _ in 0..cx.inp.backspace { t.pop(); tm.dirty = false }
         }
-        let e = cx.text(f.x + 5, f.y + 4, t, INK);
+        let e = cx.raw(f.x + 5, f.y + 4, t, INK);
         if tm.field == i && (cx.t * 2.0) as i32 % 2 == 0 { cx.fill(r(e, f.y + 3, 1, 9), INK) }
         if cx.button(&format!("rn{i}"), r(f.x2() + 4, f.y, 44, 16), "Dice") {
             let v: &[&str] = if i == 0 { &["Robin", "Wren", "Alder", "Marlow", "Juno", "Tamsin", "Cass", "Ida", "Bo", "Odessa", "Fern", "Rafi", "Nico", "Sunny"] } else { &["Wickfield", "Mossgate", "Thistledown", "Candlewick", "Bramble", "Larkrise", "Honeycomb", "Oxbow", "Hollow", "Firefly"] };
@@ -202,5 +202,6 @@ fn create(cx: &mut Cx, tm: &mut TitleMem, next: &mut Page, act: &mut Option<(u8,
         tm.seed = tm.seed.max(hash(av.skin as i32, av.hair as i32 * 13 + av.acc as i32, av.haircol as u32 + av.topcol as u32 * 31) as u64);
     }
     if cx.button("bk", r(b.x, b.y2() - 18, 80, 18), "Back") || cx.inp.hit(Act::Back) { *next = Page::Main }
+    if sim::lang::now() == sim::lang::Lang::Polish && cx.button("she", r(b.x + 86, b.y2() - 18, 148, 18), if *she { "a farmer (she)" } else { "a farmer (he)" }) { *she ^= true }
     if cx.button("go", r(b.x2() - 120, b.y2() - 18, 118, 18), "Move to Wickmere") { *act = Some((2, 0)) }
 }

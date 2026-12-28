@@ -181,9 +181,9 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
     let mut y = if w.p.map == MapId::Mine { 24 } else { 8 };
     for t in toasts.iter().rev().take(4) {
         let lines = font::wrap(&t.text, (vw - 230).min(230));
-        let wd = lines.iter().map(|l| font::text_w(l)).max().unwrap_or(0) + 14;
+        let wd = lines.iter().map(|l| font::raw_w(l)).max().unwrap_or(0) + 14;
         cx.dark(r(6, y, wd, lines.len() as i32 * 10 + 8));
-        for (i, l) in lines.iter().enumerate() { cx.text(13, y + 4 + i as i32 * 10, l, CREAM); }
+        for (i, l) in lines.iter().enumerate() { cx.raw(13, y + 4 + i as i32 * 10, l, CREAM); }
         y += lines.len() as i32 * 10 + 10;
     }
     if let Some(b) = banner {
@@ -226,7 +226,7 @@ pub fn bubble(cx: &mut Cx, x: i32, y: i32, s: &str) {
     let (vw, vh) = (cx.f.w, cx.f.h);
     if x < -20 || y < -10 || x > vw + 20 || y > vh + 20 { return }
     let ls = font::wrap(s, 118);
-    let w = ls.iter().map(|l| font::text_w(l)).max().unwrap_or(0) + 10;
+    let w = ls.iter().map(|l| font::raw_w(l)).max().unwrap_or(0) + 10;
     let h = ls.len() as i32 * 10 + 6;
     let bx = (x - w / 2).clamp(3, (vw - w - 3).max(3));
     let by = (y - h - 4).clamp(3, (vh - h - 34).max(3));
@@ -235,7 +235,7 @@ pub fn bubble(cx: &mut Cx, x: i32, y: i32, s: &str) {
     cx.fill(r(bx + 1, by, w - 2, h), paper); cx.fill(r(bx, by + 1, w, h - 2), paper);
     let tx = x.clamp(bx + 5, bx + w - 6);
     for k in 0..4 { cx.fill(r(tx - 4 + k, by + h + k, 9 - k * 2, 1), ink); if k < 3 { cx.fill(r(tx - 3 + k, by + h + k, 7 - k * 2, 1), paper) } }
-    for (i, l) in ls.iter().enumerate() { cx.text(bx + 5, by + 4 + i as i32 * 10, l, 0xff382a28); }
+    for (i, l) in ls.iter().enumerate() { cx.raw(bx + 5, by + 4 + i as i32 * 10, l, 0xff382a28); }
 }
 
 /// Dialogue box. Returns Some(choice) once dismissed (usize::MAX for plain text).
@@ -283,7 +283,7 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
     let mut left = t.shown as usize;
     let voice = (t.shown / 4.0) as i32 != ((t.shown - cx.inp.dt * 60.0) / 4.0) as i32 && left < total;
     if voice && portrait { cx.sfx.push("voice") }
-    for (i, l) in page.iter().enumerate() { let n = l.chars().count().min(left); left -= n; let s: String = l.chars().take(n).collect(); cx.text(tx, a.y + 13 + i as i32 * 11, &s, INK); }
+    for (i, l) in page.iter().enumerate() { let n = l.chars().count().min(left); left -= n; let s: String = l.chars().take(n).collect(); cx.raw(tx, a.y + 13 + i as i32 * 11, &s, INK); }
     let full = t.shown as usize >= total;
     let i = cx.inp;
     let last = t.page + 1 >= pages;

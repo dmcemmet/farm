@@ -10,6 +10,7 @@ const HELP: &str = "harness <command> [name..]
   bot       random input; --seeds N --frames N
   power     what the game costs to run
   docs      rewrite docs/ALMANAC.md and docs/img from the game
+  polish    the scenes in Polish, to out/polish, and whatever is still in English
   film      lay the shots of a story scene out on a sheet in out/film
   furniture, crops, doors    sheets for checking the art
   all       everything except shots, docs and the sheets";
@@ -23,6 +24,8 @@ fn main() {
     let mut bad = 0;
     match a.first().map(|s| s.as_str()).unwrap_or("") {
         "shots" => { std::fs::create_dir_all("out/shots").unwrap(); each(&want, |n, f| { let r = f(); r.picture().save_png(format!("out/shots/{n}.png").as_ref(), 1).unwrap(); println!("{n}: {} world + {} interface quads, atlas {:.0}%", r.g.frame.world.len(), r.g.frame.ui.len(), r.g.atlas.used() * 100.0) }) }
+        "polish" => bad += polish(&want),
+        "words" => for n in &names { print!("{}", sim::lang::sheet(n)) },
         "golden" => bad += goldens(&want, bless),
         "play" => bad += list(scenarios::ALL, &want),
         "checks" => bad += list(checks::ALL, &want),
@@ -43,6 +46,21 @@ fn list(v: &[(&'static str, fn() -> Result<(), String>)], want: &(dyn Fn(&str) -
     let r = run_all(v, want);
     for (n, r) in &r { match r { Ok(()) => println!("ok    {n}"), Err(e) => println!("FAIL  {n}: {e}") } }
     r.iter().filter(|r| r.1.is_err()).count()
+}
+fn polish(want: &(dyn Fn(&str) -> bool + Sync)) -> usize {
+    use sim::lang;
+    std::fs::create_dir_all("out/polish").unwrap();
+    let left = Mutex::new(std::collections::BTreeMap::new());
+    each(want, |n, f| {
+        lang::set(lang::Lang::Polish, n.len() % 2 == 1); lang::watch();
+        f().picture().save_png(format!("out/polish/{n}.png").as_ref(), 1).unwrap();
+        for m in lang::missing() { left.lock().unwrap().entry(m).or_insert(n); }
+    });
+    let left = left.into_inner().unwrap();
+    for (m, n) in &left { println!("{n}: {m:?}") }
+    for p in lang::POLISH.problems.iter().take(300) { println!("{p}") }
+    println!("{} words without Polish, {} slips in the catalogue", left.len(), lang::POLISH.problems.len());
+    left.len() + lang::POLISH.problems.len()
 }
 fn goldens(want: &(dyn Fn(&str) -> bool + Sync), bless: bool) -> usize {
     let bad = Mutex::new(vec![]);
