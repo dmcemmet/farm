@@ -632,7 +632,8 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
     Some(finish(im, season == 3))
 }
 
-/// The paving of the village square: seventeen tiles each way, pale flags inside a darker kerb, with a ring round the fountain.
+/// The village square: the street's own cobbles run right through it, with a round terrace of pale flags set into them
+/// about the fountain.
 fn plaza(season: usize) -> Img {
     let n = 17 * 16;
     let mut im = Img::new(n, n);
@@ -650,129 +651,56 @@ fn plaza(season: usize) -> Img {
         let speck = if hash(x + i * 31, y + j * 17, 72) % 41 == 0 { -0.45 } else { 0.0 };
         tone(rgb(c), v + l + speck)
     };
-    // where a road comes in there is no kerb: the flags thin out and the cobbles come up between them
-    let town = sim::map::static_map(sim::MapId::Town);
-    let at = town.props.iter().find(|p| p.kind == "plaza").map_or((0, 0), |p| (p.x, p.y));
-    let road = |side: i32, i: i32| {
-        let (x, y) = [(i, -1), (17, i), (i, 17), (-1, i)][side as usize];
-        (0..17).contains(&i) && town.at(at.0 + x, at.1 + y) == sim::map::G::Cobble
-    };
-    // how open the nearest side is just here, 0 to 1
-    let open = |x: i32, y: i32| {
-        let (e, side) = [(y, 0), (n - 1 - x, 1), (n - 1 - y, 2), (x, 3)].into_iter().min().unwrap_or_default();
-        let along = if side % 2 == 0 { x } else { y };
-        let k = (-12..=12).step_by(4).filter(|d| road(side, (along + d).div_euclid(16))).count();
-        (e, k as f32 / 7.0)
+    // a ring of `k` stones, `from` the middle outwards
+    let ring = |d: f32, a: f32, from: f32, k: i32, id: i32, c: u32| {
+        let long = (TAU * from / k as f32) as i32;
+        let u = ((a / TAU + 0.5) * (k * long) as f32) as i32;
+        slab(u % long, (d - from) as i32, long, 10, u / long, id, c)
     };
     for y in 0..n {
         for x in 0..n {
-            let edge = x.min(y).min(n - 1 - x).min(n - 1 - y);
-            let (_, way) = open(x, y);
-            let row = (y - 8).div_euclid(16);
-            let sx = x - 8 + row.rem_euclid(2) * 8;
-            let col = sx.div_euclid(16);
-            // judged by the flag, not the pixel, so that whole stones are there or not
-            let (deep, by) = open((col * 16 + 16 - row.rem_euclid(2) * 8).clamp(0, n - 1), (row * 16 + 16).clamp(0, n - 1));
-            if by > 0.3 && edge < 52 && hf(col, row, 81) < 1.15 - deep as f32 / (46.0 * by) {
-                continue;
-            }
             let (dx, dy) = (x as f32 + 0.5 - mid, y as f32 + 0.5 - mid - 8.0);
             let d = (dx * dx + dy * dy * 1.25).sqrt();
-            let c = if edge < 10 && way > 0.3 {
-                if by <= 0.3 {
-                    continue;
+            let a = dy.atan2(dx);
+            let c = if d >= TERRACE + 10.0 {
+                // the terrace stands a little proud of the street
+                if d < TERRACE + 12.5 && dy > 0.0 {
+                    im.set(x, y, 0x5030_2824)
                 }
-                let c = slab(sx.rem_euclid(16), (y - 8).rem_euclid(16), 16, 16, col, row, 0xb0a490);
-                mix(c, rgb(0xa09480), 0.45)
-            } else if edge < 10 {
-                // the border: worn stones of all lengths, each set a little differently, with the street showing between
-                let down = y.min(n - 1 - y) >= x.min(n - 1 - x);
-                let side = down as i32 + 2 * (if down { x > n / 2 } else { y > n / 2 }) as i32;
-                let along = if down { y } else { x };
-                let k = (along + (hash(along / 32, side, 76) % 9) as i32 - 4).clamp(0, n - 1) / 16;
-                let start = (0..n).find(|a| (a + (hash(a / 32, side, 76) % 9) as i32 - 4).clamp(0, n - 1) / 16 == k).unwrap_or(0);
-                let end =
-                    (start..n).find(|a| (a + (hash(a / 32, side, 76) % 9) as i32 - 4).clamp(0, n - 1) / 16 != k).unwrap_or(n);
-                let (u, len) = (along - start, end - start);
-                let inset = (hash(k, side, 77) % 4) as i32;
-                let v = edge - inset;
-                let corner = (u == 0 || u == len - 1) && (v <= 1 || edge == 9);
-                if v < 0 || u == len - 1 || corner || v == 0 && (u < 2 || u > len - 3) {
-                    continue;
-                }
-                let tint = [0xa89c8c, 0x9c9488, 0xb0a490, 0xa39080][hash(k, side, 78) as usize % 4];
-                slab(u, v, len - 1, 10 - inset, k, side, tint)
+                continue;
+            } else if d >= TERRACE {
+                ring(d, a, TERRACE, 44, 8, 0xa89a88)
             } else if (50.0..60.0).contains(&d) {
-                let a = ((dy.atan2(dx) / TAU + 0.5) * 28.0 * 8.0) as i32;
-                slab(a % 8, (d - 50.0) as i32, 8, 10, a / 8, 9, 0xa4968a)
+                ring(d, a, 50.0, 28, 9, 0xa4968a)
             } else {
-                let row = (y - 8) / 16;
-                let sx = x - 8 + (row % 2) * 8;
-                // paler towards the middle, where it's walked on most; some of the outer flags have been replaced
-                let out = 1.0 - (edge as f32 / 44.0).min(1.0);
-                let c = if hash(sx / 16, row, 79) % 5 == 0 { 0xb0a48f } else { 0xc2b49e };
-                mix(slab(sx % 16, (y - 8) % 16, 16, 16, sx / 16, row, c), rgb(0xa09480), out * 0.45)
+                let row = (y - 8).div_euclid(16);
+                let sx = x - 8 + row.rem_euclid(2) * 8;
+                let c = if hash(sx.div_euclid(16), row, 79) % 5 == 0 { 0xb0a48f } else { 0xbeb09a };
+                slab(sx.rem_euclid(16), (y - 8).rem_euclid(16), 16, 16, sx.div_euclid(16), row, c)
             };
             im.set(x, y, c);
         }
     }
-    if season != 3 {
-        // moss in the outer joints, and grass that has got a foot in between the stones
-        let g = ramp([0x6ea04c, 0x5e9444, 0xa08a44, 0][season]);
-        for k in 0..150 {
-            let along = (hf(k, 5, 80) * n as f32) as i32;
-            let deep = (hf(k, 6, 80).powi(2) * 26.0) as i32;
-            let (x, y) = match k % 4 {
-                0 => (along, deep),
-                1 => (along, n - 1 - deep),
-                2 => (deep, along),
-                _ => (n - 1 - deep, along),
-            };
-            if k % 3 == 0 && deep < 9 {
-                for (dx, h) in [(-2, 2), (-1, 4), (0, 3), (1, 5), (2, 2)] {
-                    im.line(x + dx, y, x + dx + dx.signum() * (h > 3) as i32, y - h, g[1 + (dx + 3) as usize % 3])
-                }
-            } else {
-                im.over(x, y, g[1]);
-                im.over(x + 1, y, g[2]);
-                im.over(x, y + 1, g[1])
-            }
-        }
-    }
-    let way = |x: i32, y: i32| open(x, y).1;
     if season == 3 {
-        // swept clear, with frost in the joints and a bank of snow along the kerb
+        // swept, but for what has blown back against the outer stones
         for y in 0..n {
             for x in 0..n {
-                let e = x.min(y).min(n - 1 - x).min(n - 1 - y) as f32;
                 let c = im.get(x, y);
-                let bank = (1.0 - way(x, y) * 1.6).max(-1.0) * 5.0
-                    + noise(x as f32 / 11.0, y as f32 / 11.0, 73) * 9.0 * (1.0 - way(x, y));
-                if c >> 24 == 0 && e >= bank {
+                if c >> 24 != 255 {
                     continue;
                 }
-                im.set(
-                    x,
-                    y,
-                    if e < bank - 1.0 {
-                        rgb(if hash(x, y, 75) % 23 == 0 { 0xd4dee8 } else { 0xe6ecf2 })
-                    } else if e < bank {
-                        rgb(0xb8c4d2)
-                    } else {
-                        mix(c, rgb(0xc4ccda), 0.48)
-                    },
-                );
+                let (dx, dy) = (x as f32 + 0.5 - mid, y as f32 + 0.5 - mid - 8.0);
+                let d = (dx * dx + dy * dy * 1.25).sqrt();
+                let deep = noise(x as f32 / 17.0, y as f32 / 13.0, 74) * 1.5 - 0.55 - (TERRACE + 10.0 - d) / 46.0;
+                let snow = deep > 0.12 || deep > 0.0 && (x + y) % 2 == 0;
+                im.set(x, y, if snow { tone(rgb(0xdce4ee), (deep - 0.3).min(0.4)) } else { mix(c, rgb(0xb4bcc8), 0.3) })
             }
-        }
-    } else if season == 2 {
-        for k in 0..70 {
-            let (x, y) = ((hf(k, 1, 74) * n as f32) as i32, (hf(k, 2, 74) * n as f32) as i32);
-            let c = [0xc07838u32, 0xb85c38, 0xd0a048][k as usize % 3];
-            im.rect(x, y, 2, 1, rgb(c))
         }
     }
     im
 }
+/// How far the flags reach from the middle of the square.
+const TERRACE: f32 = 96.0;
 
 /// A clipped hedge, one tile of it. `var`: 1 joined to the west, 2 east, 4 north, 8 south; the rest is variety.
 fn hedge(var: u32, season: usize) -> Img {
