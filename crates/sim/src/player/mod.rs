@@ -9,6 +9,7 @@ mod strike;
 mod tools;
 pub use hands::{spell_info, tonic, DIVES};
 pub use interact::prop_hint;
+pub use tools::CAN;
 pub use tools::{charge_area, AXE, COBBLE, GEMS, PICK, TRACK};
 
 pub const REACH: f32 = 30.0;
@@ -339,7 +340,8 @@ impl World {
             return;
         }
         if c.use_pressed
-            || c.use_held && s.id.def().cat == Cat::Tool
+            // holding on is no use with an empty can
+            || c.use_held && s.id.def().cat == Cat::Tool && !(key == "can" && self.p.water == 0)
             || c.use_held && matches!(s.id.def().cat, Cat::Seed | Cat::Fertilizer)
         {
             if let Some(a) = c.aim {

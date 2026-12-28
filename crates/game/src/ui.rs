@@ -76,6 +76,8 @@ pub struct Focus {
     pub scroll: std::collections::HashMap<u64, i32>,
     repeat: f32,
     last_dir: (i32, i32),
+    /// Up or down was just pressed, or is repeating.
+    pub step: i32,
     /// Rows where left and right change the value rather than move on: last frame's, and this one's.
     dials: (Vec<u64>, Vec<u64>),
     /// Which way the chosen row was just pushed.
@@ -97,6 +99,9 @@ pub struct Cx<'a> {
     /// Seconds on the quantised animation clock.
     pub t: f32,
     pub tip: Option<(String, String)>,
+    /// The blocks of slots drawn so far, and which of them the tip is about.
+    pub grids: Vec<R>,
+    pub tip_grid: Option<usize>,
 }
 
 impl Focus {
@@ -139,6 +144,7 @@ impl Focus {
             }
         }
         self.last_dir = d;
+        self.step = if step { d.1 } else { 0 };
         if step || inp.hit(Act::Interact) && !self.mouse {
             self.mouse = false
         }
@@ -665,6 +671,24 @@ impl<'a> Cx<'a> {
         }
         q
     }
+    /// Lines to read rather than choose from: up, down and the wheel move them. Returns the first in view.
+    pub fn reel(&mut self, name: &str, a: R, rows: usize, vis: usize) -> usize {
+        let id = key(name, &[]);
+        let max = rows.saturating_sub(vis) as i32;
+        let by = self.focus.step + self.inp.scroll.round() as i32;
+        let s = (self.focus.scroll.get(&id).unwrap_or(&0) + by).clamp(0, max);
+        self.focus.scroll.insert(id, s);
+        self.reel_bar(a, rows, vis, s, max);
+        s as usize
+    }
+    fn reel_bar(&mut self, a: R, rows: usize, vis: usize, s: i32, max: i32) {
+        if max > 0 {
+            let h = (a.h * vis as i32 / rows as i32).max(10);
+            let y = a.y + (a.h - h) * s / max;
+            self.fill(r(a.x2() - 4, a.y, 3, a.h), 0xff24201e);
+            self.fill(r(a.x2() - 4, y, 3, h), BRASS);
+        }
+    }
     /// Scrolling list bookkeeping: returns the first visible row. Focus drags the view along.
     pub fn list(&mut self, name: &str, a: R, rows: usize, vis: usize) -> usize {
         let id = key(name, &[]);
@@ -684,12 +708,7 @@ impl<'a> Cx<'a> {
         }
         s = s.clamp(0, max);
         self.focus.scroll.insert(id, s);
-        if max > 0 {
-            let h = (a.h * vis as i32 / rows as i32).max(10);
-            let y = a.y + (a.h - h) * s / max;
-            self.fill(r(a.x2() - 4, a.y, 3, a.h), 0xff24201e);
-            self.fill(r(a.x2() - 4, y, 3, h), BRASS);
-        }
+        self.reel_bar(a, rows, vis, s, max);
         // rows just outside stay reachable by pad
         if !self.focus.mouse {
             let rh = a.h / vis.max(1) as i32;
@@ -727,7 +746,16 @@ impl<'a> Cx<'a> {
     /// An item with its count and quality.
     pub fn stack(&mut self, w: &World, s: &Stack, x: i32, y: i32) {
         if s.id.def().cat == Cat::Tool {
-            self.tool_icon(s.id.key(), w.p.tier(s.id.key()), x, y)
+            self.tool_icon(s.id.key(), w.p.tier(s.id.key()), x, y);
+            if s.id.key() == "can" {
+                // how much is left in it
+                let (n, of) = (w.p.water as i32, w.can_holds() as i32);
+                let (long, low) = ((n * 14 + of - 1) / of, n * 4 <= of);
+                self.fill(r(x, y + 13, 16, 4), if n == 0 { 0xffb84838 } else { 0xff1d1a18 });
+                self.fill(r(x + 1, y + 14, 14, 2), 0xff3a4a54);
+                self.fill(r(x + 1, y + 14, long, 2), if low { 0xffe0a040 } else { 0xff68b4e0 });
+                self.fill(r(x + 1, y + 14, long, 1), if low { 0xfff4cc78 } else { 0xffa8dcf4 })
+            }
         } else {
             self.icon(s.id, x, y)
         }
@@ -785,11 +813,25 @@ impl<'a> Cx<'a> {
         });
         self.put(s, x, y);
     }
+    /// Count a slot into the block it belongs to, so that a tip about it can keep clear of its neighbours.
+    pub fn in_grid(&mut self, a: R, hot: bool) {
+        match self.grids.last_mut() {
+            Some(g) if a.y >= g.y && a.y <= g.y2() + 6 && a.x <= g.x2() + 6 => {
+                let (x, y) = (g.x.min(a.x), g.y.min(a.y));
+                *g = r(x, y, g.x2().max(a.x2()) - x, g.y2().max(a.y2()) - y)
+            }
+            _ => self.grids.push(a),
+        }
+        if hot {
+            self.tip_grid = Some(self.grids.len() - 1)
+        }
+    }
     /// Inventory slot widget, 20x20.
     pub fn slot(&mut self, w: &World, id: u64, x: i32, y: i32, s: Option<&Stack>, on: bool, dim: bool) -> Resp {
         let a = r(x, y, 20, 20);
         let q = self.area(id, a);
         self.slot_bg(x, y, on, q.hot);
+        self.in_grid(a, q.hot);
         if let Some(s) = s {
             self.stack(w, s, x + 2, y + 2);
             if q.hot {
@@ -892,7 +934,13 @@ impl<'a> Cx<'a> {
         } else {
             self.focus.cur.and_then(|c| self.focus.now.iter().find(|w| w.0 == c)).map(|w| (w.1.x2() + 4, w.1.y + 4))
         };
-        let Some((x, y)) = anchor else { return };
+        let Some((mut x, mut y)) = anchor else { return };
+        // going from slot to slot without a pointer, the ones around must stay in sight
+        if let (false, Some(g)) = (self.focus.mouse, self.tip_grid.map(|i| self.grids[i])) {
+            // low down there are button hints on the left
+            x = if g.y2() * 5 > self.h() * 3 { g.x2() - w } else { (x - 24).min(g.x2() - w).max(g.x) };
+            y = if g.y2() + 4 + h <= self.h() - 4 { g.y2() + 4 } else { g.y - 4 - h }
+        }
         let x = if x + w > self.w() - 4 { (x - w - 26).max(4) } else { x };
         let y = y.min(self.h() - h - 4).max(4);
         self.panel_small(r(x, y, w, h));
@@ -953,6 +1001,9 @@ pub fn describe(s: &Stack, w: &World) -> (String, String) {
     let mut b = d.desc.clone();
     if d.cat == Cat::Tool && w.p.tier(s.id.key()) > 0 {
         b = b.replace(" once upgraded", "")
+    }
+    if s.id.key() == "can" {
+        b += &format!("\nWater for {} tiles of {}", w.p.water, w.can_holds())
     }
     if let Some(k) = sim::loot::arm(s.id.key()) {
         let pace = match k.dur {

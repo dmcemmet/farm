@@ -180,6 +180,23 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(r.g.menu.is_none(), "the wardrobe wouldn't shut");
         Ok(())
     }),
+    ("long news can be read to the end", || {
+        let mut r = spring();
+        r.g.updates.able = true;
+        r.g.updates.notes = (0..40).map(|n| format!("Line {n}.")).collect();
+        r.g.updates.state = game::Update::Offered("9.0.0".into());
+        r.open(Menu::Updates);
+        let at = |r: &Rig| *r.g.focus.scroll.get(&art::draw::key("news", &[])).unwrap_or(&-1);
+        want!(at(&r) == 0, "it opens at line {}", at(&r));
+        for _ in 0..60 {
+            r.tap(Act::Down)
+        }
+        let end = at(&r);
+        want!(end > 20 && end < 40, "down stops at {end}");
+        r.tap(Act::Up);
+        want!(at(&r) == end - 1, "up goes to {}", at(&r));
+        Ok(())
+    }),
     ("grow a turnip, keyboard only", || {
         let mut r = spring();
         let t = (44, 24);
@@ -256,6 +273,25 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         let t = r.g.w.p.tile();
         want!((t.0 - 49).abs() <= 1 && (t.1 - 27).abs() <= 1, "ended at {t:?}");
         want!(r.g.w.soil.is_empty(), "walking shouldn't swing the hoe");
+        Ok(())
+    }),
+    ("the trackpad hint is the tap that works", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Farm, 33, 20, Dir::Up);
+        r.i.device = Device::Touchpad;
+        r.g.w.p.water = 5;
+        r.settle();
+        r.aim(33, 19);
+        r.run(5);
+        want!(r.g.w.hint((33, 19)).as_deref() == Some("Fill the Can"), "no well there");
+        want!(r.g.shown == Some("tap"), "shows {:?}", r.g.shown);
+        r.click();
+        r.run(10);
+        want!(r.g.w.p.water == r.g.w.can_holds(), "one tap left {} in it", r.g.w.p.water);
+        // a tree under an axe: one tap would chop
+        r.g.w.put(Farm, 33, 21, Obj::Tree { kind: 0, stage: 4, hp: 40, fruit: 0, age: 40 });
+        r.aim(33, 21);
+        r.run(5);
+        want!(r.g.shown == Some("tap2"), "for a tree it shows {:?}", r.g.shown);
         Ok(())
     }),
     ("walls stop you", || {

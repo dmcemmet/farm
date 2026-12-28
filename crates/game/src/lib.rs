@@ -42,6 +42,8 @@ pub enum Pace {
 
 pub struct Game {
     pub updates: Updates,
+    /// The button in the hint on screen.
+    pub shown: Option<&'static str>,
     /// Quit, then start again.
     pub restart: bool,
     pub screen: Screen,
@@ -76,6 +78,8 @@ pub struct Game {
     idle: f32,
     fade: f32,
     bars: f32,
+    /// How far the clock has slid out of the way of the player, 0 to 1.
+    tuck: f32,
     path: Vec<(i32, i32)>,
     path_hit: bool,
     held_use: bool,
@@ -91,6 +95,7 @@ impl Game {
         let settings: Settings = store.read("settings").and_then(|s| ron::from_str(&s).ok()).unwrap_or_default();
         let mut g = Game {
             updates: Updates::default(),
+            shown: None,
             restart: false,
             screen: Screen::Title(title::Page::Main),
             w: title::backdrop(),
@@ -122,6 +127,7 @@ impl Game {
             idle: 9.0,
             fade: 1.0,
             bars: 0.0,
+            tuck: 0.0,
             path: vec![],
             path_hit: false,
             held_use: false,
@@ -423,12 +429,13 @@ impl Game {
         let show = !self.blocked() && self.w.scene.is_none() && self.w.fishing.is_none();
         let target = if show {
             let t = self.w.target_tile(aim);
-            hint = self.w.hint(t);
+            hint = self.w.hint(t).map(|h| (h, self.hint_button(inp.device, aim, t)));
             // only what is about to be put down needs its place shown
             self.w.placing().then(|| (self.w.place_tile(aim), true))
         } else {
             None
         };
+        self.shown = hint.as_ref().map(|h| h.1);
         // animation time only advances in visible steps, which is what lets still frames be skipped
         let t = (self.clock * 16.0).floor() / 16.0;
         // behind a menu the world holds its breath, so an open bag costs next to nothing
@@ -440,6 +447,9 @@ impl Game {
             self.view.shake = 0.0
         }
         let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
+        // rooms are drawn right up to the corner, so the clock moves up when somebody walks under it
+        let under = self.menu.is_none() && at.0 > vw - 145 && at.1 < 84;
+        self.tuck = (self.tuck + if under { inp.dt } else { -inp.dt } * 5.0).clamp(0.0, 1.0);
         let float = self.w.fishing.as_ref().map_or(at, |f| self.view.world_to_screen(&self.frame, f.bob.0, f.bob.1));
         self.title.ui_from = self.frame.ui.len();
 
@@ -466,7 +476,10 @@ impl Game {
                 sfx: &mut self.sounds,
                 t,
                 tip: None,
+                grids: vec![],
+                tip_grid: None,
             };
+            let tabs = matches!(menu, Some(Menu::Bag(_)));
             if self.w.scene.is_none() && menu.is_none() {
                 for (at, s) in &words {
                     hud::bubble(&mut cx, at.0, at.1, s)
@@ -476,13 +489,13 @@ impl Game {
                 picked = hud::draw(
                     &mut cx,
                     &self.w,
-                    &self.toasts,
                     &self.gots,
                     self.banner.as_ref(),
-                    hint.as_deref(),
+                    hint.as_ref().map(|h| (h.0.as_str(), h.1)),
                     self.spell,
                     self.idle,
-                    !matches!(menu, Some(Menu::Bag(_))),
+                    if tabs { 120 } else { (self.tuck * 60.0) as i32 },
+                    talk.is_some(),
                 );
             }
             if let Some(f) = &self.w.fishing {
@@ -495,6 +508,10 @@ impl Game {
                 out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings, &mut self.updates)
             } else if let Some(k) = &mut talk {
                 done = hud::talk(&mut cx, &self.w, k, self.settings.text)
+            }
+            // above a counter or a chest; the pages of the bag need the room, and messages wait for them
+            if self.w.scene.is_none() && !tabs {
+                hud::toasts(&mut cx, &self.w, &self.toasts)
             }
             cx.draw_tip();
         }
@@ -601,8 +618,10 @@ impl Game {
     }
     /// Age the messages along the edges of the screen.
     fn notices(&mut self, dt: f32) {
-        for t in &mut self.toasts {
-            t.t += dt
+        if !matches!(self.menu, Some(Menu::Bag(_))) {
+            for t in &mut self.toasts {
+                t.t += dt
+            }
         }
         self.toasts.retain(|t| t.t < 3.2 + t.text.len() as f32 * 0.03);
         for t in &mut self.gots {
@@ -723,12 +742,10 @@ impl Game {
         if left && self.w.fishing.is_none() {
             if let Some(a) = aim {
                 let t = ((a.0 / 16.0).floor() as i32, (a.1 / 16.0).floor() as i32);
-                let me = self.w.p.tile();
-                let near = (t.0 - me.0).abs() <= 1 && (t.1 - me.1).abs() <= 1;
-                let gift = self.w.p.held().is_some_and(|s| s.giftable()) && self.w.npc_near(t).is_some();
+                let near = self.beside(t);
                 let fight = self.w.p.held().is_some_and(|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
                 let what = self.w.hint(t).filter(|h| h != "Shake" && h != "Dive");
-                if near && what.is_some() && !gift && !fight {
+                if self.plain(t) {
                     c.use_pressed = false;
                     self.held_use = false;
                     c.use_held = false;
@@ -750,6 +767,26 @@ impl Game {
         c.interact |= k.1;
         c.jump |= k.2;
         c
+    }
+    fn beside(&self, t: (i32, i32)) -> bool {
+        let me = self.w.p.tile();
+        (t.0 - me.0).abs() <= 1 && (t.1 - me.1).abs() <= 1
+    }
+    /// Would a plain click here talk, open or pick up, rather than use what is in hand?
+    fn plain(&self, t: (i32, i32)) -> bool {
+        let held = |f: &dyn Fn(&sim::Stack) -> bool| self.w.p.held().is_some_and(f);
+        let gift = held(&|s| s.giftable()) && self.w.npc_near(t).is_some();
+        let fight = held(&|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
+        self.beside(t) && !gift && !fight && self.w.hint(t).is_some_and(|h| h != "Shake" && h != "Dive")
+    }
+    /// The button that does what the hint says. On a trackpad that is the fewest fingers that will.
+    fn hint_button(&self, device: Device, aim: Option<(f32, f32)>, t: (i32, i32)) -> &'static str {
+        match aim {
+            _ if device != Device::Touchpad => device.icon(Act::Interact),
+            None => "E",
+            Some(a) if ((a.0 / 16.0).floor() as i32, (a.1 / 16.0).floor() as i32) == t && self.plain(t) => "tap",
+            _ => "tap2",
+        }
     }
     fn carry(&mut self, c: &Control) {
         self.title.carry = (c.use_pressed, c.interact, c.jump)

@@ -27,6 +27,8 @@ pub enum Pose {
     Blink,
     /// Hands put somewhere, seated or not: left x, y and right x, y from the middle of the shoulders.
     Reach(bool, i8, i8, i8, i8),
+    /// Hard at it, feet apart: how far bent, from -1 (drawn back) to 3 (right down), then hands as in `Reach`.
+    Work(i8, i8, i8, i8, i8),
     /// Standing with a blank face and no ink: what `bust` enlarges and paints on.
     Bust,
 }
@@ -73,6 +75,30 @@ pub(crate) fn body(b: &str) -> (i32, i32, i32, i32, i32) {
     }
 }
 
+/// What a bend of `Pose::Work` does: the shoulders go this far forward and down, and the hips back and down.
+pub fn bend(dir: Dir, n: i8) -> ((i32, i32), (i32, i32)) {
+    match (dir, n) {
+        (_, 0) => ((0, 0), (0, 0)),
+        (Dir::Left | Dir::Right, ..=-1) => ((-3, 0), (1, 0)),
+        (Dir::Left | Dir::Right, 1) => ((3, 1), (-1, 0)),
+        (Dir::Left | Dir::Right, 2) => ((6, 4), (-2, 2)),
+        (Dir::Left | Dir::Right, _) => ((8, 7), (-3, 4)),
+        (_, ..=-1) => ((0, -1), (0, 0)),
+        (_, 1) => ((0, 2), (0, 1)),
+        (_, 2) => ((0, 4), (0, 2)),
+        (_, _) => ((0, 7), (0, 4)),
+    }
+}
+
+/// Bent right over sideways, the figure is drawn this far back in its frame so that the head fits; put it that much forward.
+pub fn set_back(dir: Dir, pose: Pose) -> i32 {
+    match (dir, pose) {
+        (Dir::Right, Pose::Work(2.., ..)) => 5,
+        (Dir::Left, Pose::Work(2.., ..)) => -5,
+        _ => 0,
+    }
+}
+
 /// One character frame. `Dir::Left` is produced by mirroring `Dir::Right`.
 /// The row of a sprite the shoulders are on; the arms of `Pose::Reach` are measured from it.
 pub fn shoulder(l: &Look) -> i32 {
@@ -93,8 +119,9 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let bob = if step { -1 } else { 0 };
     let c = 16;
     let sit = matches!(pose, Pose::Sit | Pose::Reach(true, ..));
-    let busy = matches!(pose, Pose::Swing(_) | Pose::Hold | Pose::Reach(..));
-    // seated, the body comes down until the legs fold
+    let busy = matches!(pose, Pose::Swing(_) | Pose::Hold | Pose::Reach(..) | Pose::Work(..));
+    let set = matches!(pose, Pose::Work(..)); // feet planted apart
+                                              // seated, the body comes down until the legs fold
     let drop =
         if sit { (CH - 3 - (h0 + 12 + if child { 1 } else { 2 } + th) - if child { 5 } else { 7 }).clamp(0, 7) } else { 0 };
     let hy = h0 + bob + drop; // crown of the skull
@@ -242,14 +269,21 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             im.rect(c - 1, ly, 2, 3, bot[1])
         }
     } else if side {
-        let (a, b) = if walking { [(0, 0), (5, -5), (0, 0), (-5, 5)][f as usize] } else { (0, 0) };
-        leg(&mut im, c - 2, b, (b < 0) as i32, true, 4);
+        let (a, b) = if walking {
+            [(0, 0), (5, -5), (0, 0), (-5, 5)][f as usize]
+        } else if set {
+            (4, -4)
+        } else {
+            (0, 0)
+        };
+        leg(&mut im, c - 2, b, (b < 0 && !set) as i32, true, 4);
         leg(&mut im, c - 2, a, (a < 0) as i32, false, 4)
     } else {
         let w = if hip > 4 { 4 } else { 3 };
         let (a, b) = if walking { [(0, 0), (2, 0), (0, 0), (0, 2)][f as usize] } else { (0, 0) };
-        leg(&mut im, c - 1 - w, 0, a, false, w);
-        leg(&mut im, c + 1, 0, b, false, w);
+        let wide = 2 * set as i32;
+        leg(&mut im, c - 1 - w, -wide, a, false, w);
+        leg(&mut im, c + 1, wide, b, false, w);
         im.rect(c - 1, ly, 2, 2, bot[1])
     }
 
@@ -612,6 +646,43 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         wings(&mut im, ty, false)
     }
 
+    // ---- bending: everything so far folds at the waist and the knees, and the rest goes where the shoulders went ----
+    let (mut c, mut ty, mut ny, mut hy, mut fc) = (c, ty, ny, hy, fc);
+    if let Pose::Work(n, ..) = pose {
+        let ((sx, sy), (px, py)) = bend(dir, n);
+        let room = set_back(dir, pose);
+        let (s, h, g) = ((ty + sy) as f32, (ly + py) as f32, gy as f32);
+        let mut o = Img::new(CW, CH);
+        for y in 0..CH {
+            let v = y as f32;
+            let (from, off) = if v < s {
+                (v - sy as f32, sx as f32)
+            } else if v < h {
+                let k = (v - s) / (h - s);
+                (ty as f32 + k * th as f32, sx as f32 + k * (px - sx) as f32)
+            } else if v < g {
+                let k = (v - h) / (g - h);
+                (ly as f32 + k * (gy - ly) as f32, px as f32 * (1.0 - k))
+            } else {
+                (v, 0.0)
+            };
+            for x in 0..CW {
+                let p = im.get(x + room - off.round() as i32, from as i32);
+                if p >> 24 != 0 {
+                    o.set(x, y, p)
+                }
+            }
+        }
+        im = o;
+        // the head hangs a little further still
+        let nod = (n > 1) as i32;
+        c += sx - room;
+        fc += sx - room;
+        ty += sy;
+        ny += sy;
+        hy += sy + nod * if side { 1 } else { 2 };
+    }
+
     // ---- arms ----
     let bare = has("bareforearms");
     let cut = if bare {
@@ -656,7 +727,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
                 arm(&mut im, xr, ya, xr - i, ya + y, true)
             }
         }
-        Pose::Reach(_, lx, ly, rx, ry) => {
+        Pose::Reach(_, lx, ly, rx, ry) | Pose::Work(_, lx, ly, rx, ry) => {
             let at = |x: i8, y: i8| (c as f32 + x as f32, ty as f32 + y as f32);
             let (l, r) = (at(lx, ly), at(rx, ry));
             if side {

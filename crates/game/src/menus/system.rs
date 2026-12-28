@@ -138,12 +138,21 @@ pub fn updates(cx: &mut Cx, a: R, up: &mut Updates, playing: bool) -> Out {
         y += 4;
         cx.text(b.x + 4, y, if coming { "What it brings" } else { "New in this version" }, INK);
         y += 13;
-        for n in notes {
-            if y + 10 > foot - if playing { 12 } else { 0 } {
-                break;
+        // a line at a time: there may be more than fit
+        let lines: Vec<(bool, String)> = notes
+            .iter()
+            .flat_map(|n| font::wrap(n, b.w - 26).into_iter().enumerate().map(|(i, l)| (i == 0, l.to_string())))
+            .collect();
+        let short = playing && matches!(up.state, Update::Ready(_));
+        let tall = foot - if short { 12 } else { 2 } - y;
+        let vis = (tall / font::LINE).max(1) as usize;
+        let s = cx.reel("news", r(b.x, y, b.w - 2, vis as i32 * font::LINE), lines.len(), vis);
+        for (first, l) in lines.iter().skip(s).take(vis) {
+            if *first {
+                cx.fill(r(b.x + 6, y + 3, 2, 2), SOFT)
             }
-            cx.fill(r(b.x + 6, y + 3, 2, 2), SOFT);
-            y = cx.para(b.x + 12, y, b.w - 20, n, SOFT) + 1
+            cx.raw(b.x + 12, y, l, SOFT);
+            y += font::LINE
         }
     }
     if cx.button("upback", r(b.x + 2, foot + 2, 80, 17), "Back") || cx.inp.hit(Act::Back) {
@@ -226,8 +235,8 @@ pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
         ),
         1 => (
             vec![
-                (vec!["tap"], "Walk there, or use"),
-                (vec!["tap2"], "Talk, open, pick up"),
+                (vec!["tap"], "Walk, talk, open, use"),
+                (vec!["tap2"], "Talk, open, shake a tree"),
                 (vec!["slide"], "Choose from the hotbar"),
                 (vec!["pinch"], "Zoom"),
                 (vec!["tap22"], "Map"),

@@ -274,6 +274,9 @@ impl World {
             if self.day >= d {
                 *self.p.tiers.entry(t.clone()).or_default() += 1;
                 self.p.upgrading = None;
+                if t == "can" {
+                    self.p.water = self.can_holds()
+                }
                 self.count("upgrade", 1);
                 self.give(Stack::new(it(&t), 1));
                 sum.notes.push(format!("Emeric left your new {} by the door.", tool_name(&t, self.p.tier(&t))));

@@ -181,17 +181,17 @@ fn season_icon(s: usize) -> Img {
 pub fn draw(
     cx: &mut Cx,
     w: &World,
-    toasts: &[Toast],
     gots: &[Got],
     banner: Option<&Banner>,
-    hint: Option<&str>,
+    hint: Option<(&str, &str)>,
     spell: usize,
     idle: f32,
-    clock: bool,
+    up: i32,
+    quiet: bool,
 ) -> Option<usize> {
     let (vw, vh) = (cx.w(), cx.h());
     // date, time, purse, and a round clock face
-    let up = if clock { 0 } else { -120 };
+    let up = -up;
     let late = w.min >= 1440.0;
     let c = r(vw - 125, 8 + up, 90, 41);
     cx.panel_small(c);
@@ -263,98 +263,105 @@ pub fn draw(
         });
         cx.put(wi, c.x + 58, c.y + 4)
     }
-    // meters, bottom right
-    let mut y = vh - 9;
-    for (v, m, col, tag) in [
-        (w.p.stamina, w.p.max_stamina, 0x68c848u32, 0),
-        (w.p.health, w.p.max_health, 0xf05050, 1),
-        (w.p.mana, w.p.max_mana, 0x7890f0, 2),
-    ] {
-        if tag == 2 && w.p.spells.is_empty() {
-            continue;
-        }
-        let bw = (m * if tag == 2 { 5.0 } else { 0.62 }).min(110.0) as i32;
-        let low = v / m < 0.2 && (cx.t * 3.0) as i32 % 2 == 0;
-        let b = r(vw - 8 - bw, y - 8, bw, 8);
-        cx.bar(b, v / m, if low { 0xffffff } else { col });
-        if tag == 2 {
-            for i in 1..m as i32 {
-                cx.fill(r(b.x + i * bw / m as i32, b.y + 1, 1, 6), 0xff1d1a18)
-            }
-        }
-        let t = cx.sprite("mtr", &[tag as u32], || {
-            let mut im = Img::new(15, 14);
-            let br = ramp(0xa48c62);
-            im.poly(&[(7.0, 0.0), (14.0, 6.5), (7.0, 13.0), (0.0, 6.5)], br[2]);
-            im.poly(&[(7.0, 1.6), (12.0, 6.5), (7.0, 11.4), (2.0, 6.5)], rgb(0x282421));
-            let g = match tag {
-                0 => Img::text(&["...ww", "..ww.", ".wwww", "..ww.", ".ww..", ".w..."], &[('w', 0xb8f088)]),
-                1 => Img::text(&[".w.w.", "wwwww", "wwwww", ".www.", "..w.."], &[('w', 0xff7080)]),
-                _ => Img::text(&["..w..", ".www.", "wwwww", ".www.", "..w.."], &[('w', 0xa8b8ff)]),
-            };
-            im.blit(&g, 5, 4);
-            im.outline();
-            im
-        });
-        cx.put(t, b.x - 11, b.y - 3);
-        y -= 15;
-    }
-    // hotbar
-    let hw = 12 * 21 + 5;
-    let (hx, hy) = ((vw - hw) / 2, vh - 27);
-    let hx = hx.min(vw - 98 - hw).max(4);
-    // a brass rail with the panes hung along it
-    cx.fill(r(hx + 2, hy + 21, hw - 4, 4), 0xff1d1a18);
-    cx.fill(r(hx + 3, hy + 22, hw - 6, 2), BRASS);
-    cx.fill(r(hx + 3, hy + 22, hw - 6, 1), 0xfff0d088);
-    for e in [hx, hx + hw - 5] {
-        cx.fill(r(e, hy + 19, 5, 8), 0xff1d1a18);
-        cx.fill(r(e + 1, hy + 20, 3, 6), BRASS);
-        cx.fill(r(e + 1, hy + 20, 3, 1), 0xffffe8a8)
-    }
     let mut pick = None;
-    for i in 0..HOTBAR {
-        let (x, y) = (hx + 3 + i as i32 * 21, hy + 3 - (i == w.p.sel) as i32 * 2);
-        let hot = cx.focus.mouse && cx.ptr.is_some_and(|p| r(x, y, 20, 20).has(p));
-        cx.slot_bg(x, y, i == w.p.sel, hot);
-        if i == w.p.sel {
-            cx.fill(r(x + 6, y + 21, 8, 2), 0xffe4cc98)
+    // everything along the bottom gives way to whoever is talking
+    if !quiet {
+        // meters, bottom right
+        let mut y = vh - 9;
+        for (v, m, col, tag) in [
+            (w.p.stamina, w.p.max_stamina, 0x68c848u32, 0),
+            (w.p.health, w.p.max_health, 0xf05050, 1),
+            (w.p.mana, w.p.max_mana, 0x7890f0, 2),
+        ] {
+            if tag == 2 && w.p.spells.is_empty() {
+                continue;
+            }
+            let bw = (m * if tag == 2 { 5.0 } else { 0.62 }).min(110.0) as i32;
+            let low = v / m < 0.2 && (cx.t * 3.0) as i32 % 2 == 0;
+            let b = r(vw - 8 - bw, y - 8, bw, 8);
+            cx.bar(b, v / m, if low { 0xffffff } else { col });
+            if tag == 2 {
+                for i in 1..m as i32 {
+                    cx.fill(r(b.x + i * bw / m as i32, b.y + 1, 1, 6), 0xff1d1a18)
+                }
+            }
+            let t = cx.sprite("mtr", &[tag as u32], || {
+                let mut im = Img::new(15, 14);
+                let br = ramp(0xa48c62);
+                im.poly(&[(7.0, 0.0), (14.0, 6.5), (7.0, 13.0), (0.0, 6.5)], br[2]);
+                im.poly(&[(7.0, 1.6), (12.0, 6.5), (7.0, 11.4), (2.0, 6.5)], rgb(0x282421));
+                let g = match tag {
+                    0 => Img::text(&["...ww", "..ww.", ".wwww", "..ww.", ".ww..", ".w..."], &[('w', 0xb8f088)]),
+                    1 => Img::text(&[".w.w.", "wwwww", "wwwww", ".www.", "..w.."], &[('w', 0xff7080)]),
+                    _ => Img::text(&["..w..", ".www.", "wwwww", ".www.", "..w.."], &[('w', 0xa8b8ff)]),
+                };
+                im.blit(&g, 5, 4);
+                im.outline();
+                im
+            });
+            cx.put(t, b.x - 11, b.y - 3);
+            y -= 15;
         }
-        if let Some(s) = &w.p.inv[i] {
-            cx.stack(w, s, x + 2, y + 2);
-            if hot {
-                cx.tip = Some((describe(s, w).0, String::new()))
+        // hotbar
+        let hw = 12 * 21 + 5;
+        let (hx, hy) = ((vw - hw) / 2, vh - 27);
+        let hx = hx.min(vw - 98 - hw).max(4);
+        // a brass rail with the panes hung along it
+        cx.fill(r(hx + 2, hy + 21, hw - 4, 4), 0xff1d1a18);
+        cx.fill(r(hx + 3, hy + 22, hw - 6, 2), BRASS);
+        cx.fill(r(hx + 3, hy + 22, hw - 6, 1), 0xfff0d088);
+        for e in [hx, hx + hw - 5] {
+            cx.fill(r(e, hy + 19, 5, 8), 0xff1d1a18);
+            cx.fill(r(e + 1, hy + 20, 3, 6), BRASS);
+            cx.fill(r(e + 1, hy + 20, 3, 1), 0xffffe8a8)
+        }
+        for i in 0..HOTBAR {
+            let (x, y) = (hx + 3 + i as i32 * 21, hy + 3 - (i == w.p.sel) as i32 * 2);
+            let hot = cx.focus.mouse && cx.ptr.is_some_and(|p| r(x, y, 20, 20).has(p));
+            cx.slot_bg(x, y, i == w.p.sel, hot);
+            if i == w.p.sel {
+                cx.fill(r(x + 6, y + 21, 8, 2), 0xffe4cc98)
+            }
+            if let Some(s) = &w.p.inv[i] {
+                cx.stack(w, s, x + 2, y + 2);
+                if hot {
+                    cx.tip = Some((describe(s, w).0, String::new()))
+                }
+            }
+            if hot && cx.inp.left_pressed {
+                pick = Some(i)
             }
         }
-        if hot && cx.inp.left_pressed {
-            pick = Some(i)
+        if let Some(s) = w.p.held() {
+            let n = sim::farm::label(s, &w.p);
+            if idle < 2.5 {
+                cx.text_out(
+                    hx + 5 + w.p.sel as i32 * 21 - (font::text_w(&n) / 2 - 8).min(w.p.sel as i32 * 21),
+                    hy - 13,
+                    &n,
+                    CREAM,
+                )
+            }
         }
-    }
-    if let Some(s) = w.p.held() {
-        let n = sim::farm::label(s, &w.p);
-        if idle < 2.5 {
-            cx.text_out(hx + 5 + w.p.sel as i32 * 21 - (font::text_w(&n) / 2 - 8).min(w.p.sel as i32 * 21), hy - 13, &n, CREAM)
+        // spell
+        if let Some(sp) = w.p.spells.get(spell) {
+            let i = sim::player::spell_info(sp);
+            let k = cx.inp.device.icon(Act::Spell);
+            let e = cx.button_icon(6, vh - 17, k);
+            cx.text_out(e + 4, vh - 15, i.0, 0xffd8c8ff)
         }
-    }
-    // spell
-    if let Some(sp) = w.p.spells.get(spell) {
-        let i = sim::player::spell_info(sp);
-        let k = cx.inp.device.icon(Act::Spell);
-        let e = cx.button_icon(6, vh - 17, k);
-        cx.text_out(e + 4, vh - 15, i.0, 0xffd8c8ff)
-    }
-    for (i, b) in w.p.buffs.iter().enumerate() {
-        cx.text_out(6, vh - 28 - i as i32 * 11, &format!("+{} {} {}m", b.amount, b.kind, b.left as i32), 0xffb8f0a0)
-    }
-    // what a press would do
-    if let Some(h) = hint {
-        let k = cx.inp.device.icon(Act::Interact);
-        let kw = cx.sprite("btn", &[key(k, &[]) as u32], || art::keys::icon(k)).w as i32;
-        let wd = kw + font::text_w(h) + 13;
-        let (x, y) = ((hx + hw / 2) - wd / 2, hy - 28);
-        cx.dark(r(x, y - 1, wd, 17));
-        cx.button_icon(x + 4, y + 1, k);
-        cx.text(x + kw + 8, y + 3, h, CREAM);
+        for (i, b) in w.p.buffs.iter().enumerate() {
+            cx.text_out(6, vh - 28 - i as i32 * 11, &format!("+{} {} {}m", b.amount, b.kind, b.left as i32), 0xffb8f0a0)
+        }
+        // what a press would do
+        if let Some((h, k)) = hint {
+            let kw = cx.sprite("btn", &[key(k, &[]) as u32], || art::keys::icon(k)).w as i32;
+            let wd = kw + font::text_w(h) + 13;
+            let (x, y) = ((hx + hw / 2) - wd / 2, hy - 28);
+            cx.dark(r(x, y - 1, wd, 17));
+            cx.button_icon(x + 4, y + 1, k);
+            cx.text(x + kw + 8, y + 3, h, CREAM);
+        }
     }
     // place name and mine floor
     if let Some(m) = &w.mine {
@@ -394,17 +401,6 @@ pub fn draw(
         cx.text(28 - slide, y + 5, &n, CREAM);
         cx.text(28 - slide + font::text_w(&n) + 3, y + 5, &format!("x{}", g.s.n), 0xfff0c860);
     }
-    // toasts
-    let mut y = if w.p.map == MapId::Mine { 24 } else { 8 };
-    for t in toasts.iter().rev().take(4) {
-        let lines = font::wrap(&t.text, (vw - 230).min(230));
-        let wd = lines.iter().map(|l| font::raw_w(l)).max().unwrap_or(0) + 14;
-        cx.dark(r(6, y, wd, lines.len() as i32 * 10 + 8));
-        for (i, l) in lines.iter().enumerate() {
-            cx.raw(13, y + 4 + i as i32 * 10, l, CREAM);
-        }
-        y += lines.len() as i32 * 10 + 10;
-    }
     if let Some(b) = banner {
         let k = (b.t * 5.0).min(1.0).min((3.0 - b.t).max(0.0) * 4.0);
         let hh = (34.0 * k) as i32;
@@ -420,6 +416,31 @@ pub fn draw(
         }
     }
     pick
+}
+
+/// Messages down the left-hand side.
+pub fn toasts(cx: &mut Cx, w: &World, toasts: &[Toast]) {
+    let vw = cx.w();
+    // below the floor's number, and below the bar when something big is down there
+    let mut y = match &w.mine {
+        Some(m) if w.p.map == MapId::Mine => {
+            if m.mons.iter().any(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead) {
+                36
+            } else {
+                24
+            }
+        }
+        _ => 8,
+    };
+    for t in toasts.iter().rev().take(4) {
+        let lines = font::wrap(&t.text, (vw - 230).min(230));
+        let wd = lines.iter().map(|l| font::raw_w(l)).max().unwrap_or(0) + 14;
+        cx.dark(r(6, y, wd, lines.len() as i32 * 10 + 8));
+        for (i, l) in lines.iter().enumerate() {
+            cx.raw(13, y + 4 + i as i32 * 10, l, CREAM);
+        }
+        y += lines.len() as i32 * 10 + 10;
+    }
 }
 
 /// The spring gauge: a brass half-ring with an enamel scale, lit as far as `step` of `STEPS`, round a porthole.

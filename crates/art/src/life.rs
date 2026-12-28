@@ -65,6 +65,8 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
     };
     let item = |kind: &'static str, f: i32, x: i32, y: i32| Item { kind, f: f as u8, x, y, z: behind };
     let table = if side { hands(4, 5, 6, 5) } else { hands(-4, 5, 4, 5) };
+    // how far into it their back goes, for work done on the feet
+    let mut stoop: Option<i8> = None;
     match d {
         Idle | Chat | Stroll | Gaze => {
             // weight from foot to foot, a glance, a hand to talk with
@@ -90,7 +92,8 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         }
         Warm => {
             let r = beat(2.0, 2);
-            a.pose = if side { hands(8, 2, 8, 4 - r) } else { hands(-4, 2 + r, 4, 3 - r) }
+            a.pose = if side { hands(8, 2, 8, 4 - r) } else { hands(-4, 2 + r, 4, 3 - r) };
+            stoop = Some(1)
         }
         Eat => {
             a.pose = table;
@@ -135,6 +138,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
             // out in front and up, towards the others; never in front of anybody's head
             let r = beat(5.0, 2);
             a.lift = r;
+            stoop = Some(r as i8);
             if side {
                 a.pose = hands(6, 3, 10, -1 - r);
                 a.items.push(item("mug", 0, 14, -3 - r))
@@ -159,12 +163,21 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         Kite => {
             let sway = ((t * 0.9).sin() * 6.0) as i32;
             a.pose = hands(4, 0, 7, -4);
+            stoop = Some(if sway > 0 { -1 } else { 0 });
             a.dir = Dir::Right;
             a.items.push(Item { kind: "kite", f: 0, x: 30 + sway, y: -52 + ((t * 1.3).cos() * 5.0) as i32, z: 60 })
         }
         Catch => {
             let k = (t * 0.7) % 2.0;
             let mine = k < 1.0;
+            // a stretch to throw it, and a stretch to catch
+            stoop = Some(if k < 0.25 || k > 1.85 {
+                1
+            } else if k > 0.9 && mine {
+                -1
+            } else {
+                0
+            });
             a.pose = if !mine {
                 hands(8, 0, 9, 1)
             } else if k < 0.25 {
@@ -211,6 +224,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         Serve => {
             if round(3.6, 3.4).is_some() {
                 let r = [0, 2, 4, 2][beat(5.0, 4) as usize];
+                stoop = Some(1);
                 a.pose = hands(-5, 5, 1 + r, 5);
                 a.items.push(item("rag", 0, 1 + r, 7))
             } else if t % 21.0 > 17.0 {
@@ -232,7 +246,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
             if round(4.8, 2.4).is_some() {
                 let r = beat(4.0, 2);
                 a.pose = if side { hands(6 + r * 2, 4 + r, 6 + r * 2, 4 + r) } else { hands(-4, 3 + r * 2, 4, 3 + r * 2) };
-                a.lift = -r;
+                stoop = Some(r as i8 * if side { 1 } else { 2 });
                 if r == 1 {
                     a.puffs.push(Puff { kind: Bit::Dust, x: 7, y: 2, k: (t * 4.0) % 1.0 })
                 }
@@ -244,13 +258,16 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
             let r = beat(4.0, 4) as usize;
             let x = [-4, 0, 4, 0][r];
             let y = [2, 4, 2, 0][r];
+            stoop = Some((r < 3) as i8);
             a.pose = if side { hands(7, 2 + y / 2, 8, y) } else { hands(x - 2, y, x + 2, y) };
             a.items.push(item("ladle", 0, if side { 10 } else { 9 }, -2 + y / 2));
             a.puffs.push(Puff { kind: Bit::Steam, x: 0, y: -18, k: (t * 0.5) % 1.0 })
         }
         Hammer => {
             if round(5.4, 2.6).is_some() {
-                let r = [0, 0, 1, 2][beat(6.0, 4) as usize];
+                let k = beat(12.0, 8) as usize;
+                let r = [0, 0, 0, 0, 1, 2, 2, 2][k];
+                stoop = Some([0, -1, -1, -1, 0, 1, 1, 1][k]);
                 let (x, y) = [(5, -9), (8, -3), (8, 4)][r as usize];
                 a.pose = if side { hands(6, 5, x, y) } else { hands(-5, 4, x, y) };
                 a.items.push(item("hammer", r, x + [0, 4, 4][r as usize], y - [5, 3, 0][r as usize]));
@@ -266,6 +283,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         Saw => {
             if round(5.0, 2.5).is_some() {
                 let r = [0, 2, 4, 2][beat(6.0, 4) as usize];
+                stoop = Some(1 + (r == 4) as i8);
                 a.pose = if side { hands(8, 5, 4 + r, 4) } else { hands(-6, 4, 5, 1 + r) };
                 a.items.push(item("saw", 0, if side { 10 + r } else { 10 }, if side { 5 } else { r }));
                 a.puffs.push(Puff { kind: Bit::Chip, x: 9, y: 7, k: (t * 3.0) % 1.0 })
@@ -273,7 +291,9 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         }
         Chop => {
             if round(6.0, 3.0).is_some() {
-                let r = [0, 0, 0, 1, 2, 2][beat(5.0, 6) as usize];
+                let k = beat(10.0, 13) as usize;
+                let r = [0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 1][k];
+                stoop = Some([0, 0, -1, -1, -1, -1, 1, 2, 2, 2, 2, 1, 1][k]);
                 let (x, y) = [(3, -9), (9, -4), (9, 4)][r as usize];
                 a.pose = hands(x - 1, y + 1, x, y);
                 a.items.push(item("axe", r, x + [-3, 4, 5][r as usize], y - [4, 4, -1][r as usize]));
@@ -287,7 +307,9 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         }
         Dig => {
             if round(5.0, 3.0).is_some() {
-                let r = [0, 0, 1, 2][beat(5.0, 4) as usize];
+                let k = beat(10.0, 12) as usize;
+                let r = [0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 1][k];
+                stoop = Some([0, 0, -1, -1, -1, 1, 3, 3, 3, 2, 2, 1][k]);
                 let (x, y) = [(4, -8), (9, -3), (9, 5)][r as usize];
                 a.pose = if side { hands(x - 1, y + 1, x, y) } else { hands(-3, 0, x, y) };
                 a.items.push(item("pick", r, x + [-2, 4, 4][r as usize], y - [5, 4, -1][r as usize]));
@@ -300,6 +322,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         }
         Weave => {
             let r = beat(3.0, 4);
+            stoop = Some((r % 2) as i8);
             a.pose = hands([-7, -3, 1, -3][r as usize], 1, [-1, 3, 7, 3][r as usize], 1 + r % 2 * 2)
         }
         Write | Learn => {
@@ -341,6 +364,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         Dust => {
             if round(4.0, 2.4).is_some() {
                 let r = beat(6.0, 2);
+                stoop = Some(-1);
                 a.pose = if side { hands(3, 6, 8, -4 + r * 3) } else { hands(-5, 6, 5 + r * 3, -7) };
                 a.items.push(item("duster", r, if side { 11 } else { 7 + r * 3 }, if side { -7 + r * 3 } else { -12 }));
                 a.puffs.push(Puff { kind: Bit::Dust, x: 11, y: -10, k: (t * 2.0) % 1.0 })
@@ -349,6 +373,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         Sweep => {
             if round(5.0, 2.0).is_some() {
                 let r = [0, 2, 4, 2][beat(4.0, 4) as usize];
+                stoop = Some((r > 0) as i8);
                 a.pose = if side { hands(3 + r, 1, 5 + r, 5) } else { hands(r - 3, 1, r, 5) };
                 a.items.push(item("broom", 0, if side { 7 + r } else { r }, 7));
                 if r == 4 {
@@ -361,11 +386,13 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         }
         Coil => {
             let r = [0, 1, 2, 1][beat(3.0, 4) as usize];
+            stoop = Some((r > 0) as i8);
             a.pose = if side { hands(5, 4, 6, 1 + r * 2) } else { hands(-4, 4, 4, 1 + r * 2) };
             a.items.push(item("coil", r % 2, if side { 6 } else { 0 }, 6))
         }
         Net => {
             let r = beat(3.0, 4);
+            stoop = Some(1);
             a.pose = if side { hands(5, 4, 6 + r % 2, 1 + r) } else { hands(-4, 4, 3 + r % 2, 1 + r) };
             if dir != Dir::Up {
                 a.items.push(item("net", 0, if side { 7 } else { 0 }, 8))
@@ -378,6 +405,10 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         }
         Fish => {
             let r = if t % 13.0 > 11.2 { 1 + beat(5.0, 2) } else { 0 };
+            // something is on: heave
+            if r > 0 {
+                stoop = Some(1 - r as i8)
+            }
             a.pose = if side { hands(5, 4, 8, 2 - r * 2) } else { hands(1, 4, 5, 2 - r * 2) };
             a.items.push(item(
                 if side {
@@ -404,6 +435,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         Water => {
             if round(3.5, 2.0).is_some() {
                 a.pose = hands(6, 3, 8, 1);
+                stoop = Some(1);
                 a.items.push(item("can", 1, 13, 2));
                 for i in 0..3 {
                     a.puffs.push(Puff { kind: Bit::Drop, x: 19 + i, y: 4, k: (t * 2.2 + i as f32 * 0.33) % 1.0 })
@@ -414,7 +446,10 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
             }
         }
         Rake => {
-            let r = [0, 2, 4, 2][beat(3.0, 4) as usize];
+            // reach, and haul it back
+            let k = if round(6.0, 2.5).is_some() { beat(6.0, 8) as usize } else { 0 };
+            let r = [0, 2, 4, 4, 4, 2, 1, 0][k];
+            stoop = Some([0, 1, 2, 2, 1, 0, -1, -1][k]);
             a.pose = hands(3 + r, 2, 6 + r, 5);
             a.items.push(item("rake", 0, 9 + r, 8))
         }
@@ -424,12 +459,15 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
                 a.pose = Pose::Reach(true, 5, 7, 8, 7 + beat(3.0, 2) as i8);
                 a.items.push(item("basket", 0, -9, 14))
             } else {
+                // up, with a hand to the back
+                stoop = Some(if k < 4.6 { -1 } else { 0 });
                 a.pose = if side { hands(3, 6, 6, -2) } else { hands(-5, 6, 4, -2) };
                 a.items.push(item("basket", 0, -9, 14))
             }
         }
         Feed => {
             let r = beat(1.5, 4);
+            stoop = Some((r == 0) as i8);
             a.pose = if r == 0 { hands(3, 5, 9, 0) } else { hands(4, 4, 5, 4) };
             if r <= 1 {
                 for i in 0..3 {
@@ -459,6 +497,8 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
             let k = t % 6.0;
             let r = beat(4.0, 3);
             if side {
+                // in close, then back for a look
+                stoop = Some(if k < 4.0 { 1 } else { -1 });
                 a.pose = if k < 4.0 { hands(4, 5, 9, r - 2) } else { hands(4, 5, 5, -3) };
                 if k < 4.0 {
                     a.items.push(item("brush", 0, 11, r - 3))
@@ -481,6 +521,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
         }
         Skim => {
             let k = t % 5.0;
+            stoop = Some(if k < 0.7 { -1 } else { (k < 1.3) as i8 * 2 });
             a.pose = if k < 0.7 {
                 hands(4, 4, -6, 0)
             } else if k < 1.1 {
@@ -506,9 +547,13 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
                 a.pose
             }
         }
-        Pray => a.pose = if side { hands(5, 2, 5, 2) } else { hands(-1, 3, 1, 3) },
+        Pray => {
+            stoop = Some((t % 12.0 > 5.0) as i8);
+            a.pose = if side { hands(5, 2, 5, 2) } else { hands(-1, 3, 1, 3) }
+        }
         Spyglass => {
             if round(5.0, 3.0).is_some() {
+                stoop = Some(side as i8);
                 a.pose = if side { hands(8, -3, 6, -3) } else { hands(-2, -2, 3, -3) };
                 if dir != Dir::Up {
                     a.items.push(item("spyglass", 0, if side { 11 } else { 2 }, if side { -5 } else { -4 }))
@@ -516,6 +561,27 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
             } else {
                 a.pose = hands(3, 6, 5, 6)
             }
+        }
+    }
+    if let (Some(n), Pose::Reach(false, lx, ly, rx, ry)) = (stoop, a.pose) {
+        a.pose = Pose::Work(n, lx, ly, rx, ry);
+        // what's in the hands goes where the shoulders go; what stands on the ground stays
+        let ((x, y), _) = crate::chars::bend(a.dir, n);
+        for it in a.items.iter_mut().filter(|i| !matches!(i.kind, "basket" | "stump" | "easel" | "kite" | "blanket")) {
+            // raised, it goes over the shoulder rather than across the face
+            if matches!(it.kind, "axe" | "pick" | "hammer") && it.f == 0 {
+                if side {
+                    it.x -= 5
+                } else {
+                    it.y -= 4
+                }
+                it.z = -behind
+            }
+            it.x += x;
+            it.y += y
+        }
+        for p in a.puffs.iter_mut().filter(|p| p.kind != Bit::Steam) {
+            p.x += x
         }
     }
     a
@@ -580,7 +646,7 @@ pub fn tool(kind: &str, f: u8) -> Img {
             ),
             [-0.8, 0.6, 1.5][f.min(2) as usize],
         ),
-        "saw" => p(&["............###", "#############d#", "#ssssssssssg#d#", ".#s#s#s#s#s##d#", "............###"], &[]),
+        "saw" => p(&["###............", "#d#############", "#d#gssssssssss#", "#d##s#s#s#s#s#.", "###............"], &[]),
         "stump" => {
             let mut im = Img::new(16, 12);
             im.ell(8.0, 8.0, 7.0, 3.4, rgb(0x6a4630));

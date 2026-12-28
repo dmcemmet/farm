@@ -85,7 +85,14 @@ impl Img {
     /// Set only where something is already drawn (for shading inside a silhouette).
     pub fn over(&mut self, x: i32, y: i32, c: u32) {
         if self.on(x, y) {
-            self.set(x, y, c)
+            // a see-through colour tints what's there; it doesn't make a hole in it
+            let a = c >> 24;
+            let under = self.get(x, y);
+            self.set(
+                x,
+                y,
+                if (1..255).contains(&a) { mix(under, c, a as f32 / 255.0) & 0xffffff | under & 0xff000000 } else { c },
+            )
         }
     }
     pub fn rect(&mut self, x: i32, y: i32, w: i32, h: i32, c: u32) {

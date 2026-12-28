@@ -11,6 +11,11 @@ fn mix(a: f32, b: f32, k: f32) -> f32 {
     a + (b - a) * k
 }
 
+/// How near somebody working sideways is drawn: just ahead of whatever stands in the same row of tiles.
+pub(super) fn beside(y: f32) -> i32 {
+    (y as i32).div_euclid(16) * 16 + 17
+}
+
 /// How far something just struck is knocked aside, in pixels.
 pub(super) fn jolt(w: &World, at: (i32, i32)) -> i32 {
     let Some(a) = w.p.act.as_ref().filter(|a| a.done && a.target == at && a.bit != Bite::Miss) else { return 0 };
@@ -74,7 +79,7 @@ pub(super) fn work(c: &mut Dc, w: &World, l: &Look, t: f32) -> Option<(Pose, i32
     let top = p.y - art::life::shoulder(l, false) as f32 - p.z + 2.0;
     let sx = if p.dir == Dir::Left { -1.0 } else { 1.0 };
     let flank = matches!(p.dir, Dir::Left | Dir::Right);
-    let front = p.y as i32 + if p.dir == Dir::Up { -1 } else { 1 };
+    let front = if flank { beside(p.y) + 1 } else { p.y as i32 + if p.dir == Dir::Up { -1 } else { 1 } };
     // up and back, down fast, and a moment to come home
     let wind = smooth(k / (LANDS * 0.62));
     let go = ((k - LANDS * 0.62) / (LANDS * 0.38)).clamp(0.0, 1.0).powi(2);
@@ -82,10 +87,14 @@ pub(super) fn work(c: &mut Dc, w: &World, l: &Look, t: f32) -> Option<(Pose, i32
     let ready = if a.is_none() && p.charge >= 1.0 { ((t * 34.0).sin() > 0.0) as i32 as f32 } else { 0.0 };
     let steel = art::items::TIER_COL[tier.min(5) as usize];
     let half = |v: f32, m: f32| ((v / 2.0).round() * 2.0).clamp(-m, m) as i8;
-    let push = 2.0 * go * (1.0 - home) - wind * (1.0 - go);
     let (vx, vy) = p.dir.v();
-    let lean = ((vx as f32 * push).round() as i32, (vy as f32 * push).round() as i32);
-    let (lx0, ly0) = (lean.0 as f32, lean.1 as f32);
+    // drawn back, then right down into it, and slowly up again
+    let bent = |deep: f32| -> (i8, f32, f32) {
+        let up = if a.is_some() { home } else { 0.0 };
+        let n = (mix(-wind, deep, go) * (1.0 - up)).round() as i8;
+        let ((x, y), _) = art::chars::bend(p.dir, n);
+        (n, x as f32 * sx, y as f32)
+    };
 
     if key == "can" {
         // held out, tipped, and set level again
@@ -100,7 +109,9 @@ pub(super) fn work(c: &mut Dc, w: &World, l: &Look, t: f32) -> Option<(Pose, i32
             Dir::Down => (0.0, 5.0),
             _ => (sx * 11.0, 1.0),
         };
-        let (x, y) = (p.x + dx, top + dy + up - tip * 2.0);
+        let stoop = (tip * 1.4).round() as i8;
+        let (bx, by) = art::chars::bend(p.dir, stoop).0;
+        let (x, y) = (p.x + dx + bx as f32 * sx, top + dy + by as f32 + up - tip * 2.0);
         c.push(front, quad(sp, x as i32 - 16, y as i32 - 14).flip(p.dir == Dir::Left));
         if a.is_some() {
             let rose = if flank { (x + sx * 9.0, y + 3.0) } else { (x + 8.0, y + 3.0) };
@@ -108,7 +119,7 @@ pub(super) fn work(c: &mut Dc, w: &World, l: &Look, t: f32) -> Option<(Pose, i32
             pour(c, rose, front, &area, t, k)
         }
         let r = if flank { (half(8.0, 10.0), half(dy - 4.0, 10.0)) } else { (4, half(dy - 4.0, 10.0)) };
-        return Some((Pose::Reach(false, if flank { r.0 } else { -4 }, r.1, r.0, r.1), 0, 0));
+        return Some((Pose::Work(stoop, if flank { r.0 } else { -4 }, r.1, r.0, r.1), 0, 0));
     }
 
     if key == "scythe" {
@@ -119,18 +130,21 @@ pub(super) fn work(c: &mut Dc, w: &World, l: &Look, t: f32) -> Option<(Pose, i32
         let at = from + sx * 3.7 * go;
         let (s, q) = at.sin_cos();
         let (hx, hy) = (q * 8.0, s * 5.0 + 5.0);
-        let z = p.y as i32 + if s < -0.3 { -1 } else { 1 };
-        put(c, z, id, tier, p.x + hx, top + hy, at, 0.75 + 0.25 * q.abs(), sx, 0.8);
+        let stoop = (go * 6.0 * (1.0 - home)).min(1.0).round() as i8;
+        let (bx, by) = art::chars::bend(p.dir, stoop).0;
+        let (bx, by) = (bx as f32 * sx, by as f32);
+        let z = if flank { beside(p.y) } else { p.y as i32 } + if s < -0.3 { -1 } else { 1 };
+        put(c, z, id, tier, p.x + hx + bx, top + hy + by, at, 0.75 + 0.25 * q.abs(), sx, 0.8);
         let fade = 1.0 - smooth((k - LANDS * 1.5) / 0.25);
         if go > 0.04 {
-            slash(c, p.y as i32 + 2, p.x, top + 7.0, 30.0, 9.0, from, from + sx * 3.7 * go, 0xdce8dc, fade * 0.55)
+            slash(c, front + 1, p.x, top + 7.0, 30.0, 9.0, from, from + sx * 3.7 * go, 0xdce8dc, fade * 0.55)
         }
         let r = (half(hx * sx, 10.0), half(hy, 10.0));
         let b = (half(hx * sx - 3.0, 10.0), half(hy + 1.0, 10.0));
         return Some(if flank {
-            (Pose::Reach(false, r.0, r.1, b.0, b.1), 0, 0)
+            (Pose::Work(stoop, r.0, r.1, b.0, b.1), 0, 0)
         } else {
-            (Pose::Reach(false, b.0.min(r.0), b.1, r.0.max(b.0), r.1), 0, 0)
+            (Pose::Work(stoop, b.0.min(r.0), b.1, r.0.max(b.0), r.1), 0, 0)
         });
     }
 
@@ -160,7 +174,11 @@ pub(super) fn work(c: &mut Dc, w: &World, l: &Look, t: f32) -> Option<(Pose, i32
         let (x, tilt) = if p.dir == Dir::Up { (7.0, 0.5) } else { (2.0, 0.16) };
         ((x, y), if v < 0.0 { -PI / 2.0 + tilt } else { PI / 2.0 - tilt }, v.abs().max(0.3), 0.55)
     };
-    let (hx, hy) = (hand.0 + lx0, hand.1 + ly0);
+    let deep = if key == "axe" && !full { 2.0 } else { 3.0 };
+    let (stoop, bx, by) = bent(if bit == Bite::Off { mix(deep, 1.0, after) } else { deep });
+    // half a step back, to have room for it
+    let lean = (vx as f32 * -4.0 * wind * (1.0 - home)).round();
+    let (hx, hy) = (hand.0 + bx + lean, hand.1 + by);
     // on top of what it lands on, when that is nearer than you
     let over = front + if p.dir == Dir::Down && go > 0.3 { 20 } else { 0 };
     put(c, over, id, tier, p.x + hx, top + hy, at, long, if flank { sx } else { 1.0 }, flat);
@@ -169,7 +187,18 @@ pub(super) fn work(c: &mut Dc, w: &World, l: &Look, t: f32) -> Option<(Pose, i32
     if flank && go > 0.05 && fade > 0.0 {
         let from = -PI / 2.0 + sx * back;
         let (thick, col) = if full { (15.0, 0xffe6b0) } else { (9.0, steel) };
-        slash(c, front + 1, p.x + sx * 2.0, top + 4.0, 27.0, thick, from, from + sx * (end - back) * go, col, fade * 0.75)
+        slash(
+            c,
+            front + 1,
+            p.x + lean + sx * 2.0 + bx * 0.5,
+            top + 4.0 + by * 0.5,
+            27.0,
+            thick,
+            from,
+            from + sx * (end - back) * go,
+            col,
+            fade * 0.75,
+        )
     } else if full && go > 0.05 && fade > 0.0 {
         let wh = c.a.white;
         let far = if p.dir == Dir::Down { 24.0 } else { -14.0 } * go;
@@ -187,8 +216,8 @@ pub(super) fn work(c: &mut Dc, w: &World, l: &Look, t: f32) -> Option<(Pose, i32
     let r = (half(hand.0 * sx, 10.0), half(hand.1, 10.0));
     let b = (half((hand.0 + ax) * sx, 10.0), half(hand.1 + ay, 10.0));
     Some((
-        if flank { Pose::Reach(false, b.0, b.1, r.0, r.1) } else { Pose::Reach(false, -2, half(hand.1 + 1.0, 10.0), 4, r.1) },
-        lean.0,
-        lean.1,
+        if flank { Pose::Work(stoop, b.0, b.1, r.0, r.1) } else { Pose::Work(stoop, -2, half(hand.1 + 1.0, 10.0), 4, r.1) },
+        lean as i32,
+        0,
     ))
 }

@@ -123,6 +123,42 @@ fn turnips_grow_when_watered() {
     assert_eq!(w.p.count(it("turnip")), 1);
     assert!(w.p.xp[S_FARM_] > 0);
 }
+
+#[test]
+fn the_can_runs_dry_and_fills_at_water() {
+    let mut w = world();
+    w.weather = Weather::Sun;
+    w.p.map = MapId::Farm;
+    let (can, t) = (it("can"), (45, 24));
+    w.remove(MapId::Farm, t.0, t.1);
+    w.till(t.0, t.1);
+    w.soil.get_mut(&t).unwrap().water = false;
+    assert_eq!(w.p.water, w.can_holds());
+    w.p.water = 1;
+    w.perform(can, t, 0);
+    assert!(w.soil[&t].water && w.p.water == 0);
+    // watering what's already wet costs nothing, and an empty can does nothing
+    w.soil.get_mut(&t).unwrap().water = false;
+    w.swing(can, t, 0);
+    assert!(w.p.act.is_none(), "poured from an empty can");
+    w.perform(can, t, 0);
+    assert!(!w.soil[&t].water);
+    // the well fills it, whatever is in hand; the pond only with the can out
+    let (well, pond) = ((32, 19), (9, 47));
+    w.p.sel = 0;
+    assert_eq!(w.hint(well).as_deref(), Some("Fill the Can"));
+    assert_ne!(w.hint(pond).as_deref(), Some("Fill the Can"));
+    w.interact(well);
+    assert_eq!(w.p.water, w.can_holds());
+    assert_eq!(w.hint(well).as_deref(), Some("Look"));
+    w.p.water = 3;
+    w.swing(can, pond, 0);
+    assert_eq!(w.p.water, w.can_holds());
+    // better metal holds more, and it comes back from the smith full
+    w.p.upgrading = Some(("can".into(), w.day + 1));
+    w.end_day(false);
+    assert!(w.p.water == w.can_holds() && w.can_holds() > sim::player::CAN[0]);
+}
 const S_FARM_: usize = sim::data::S_FARM;
 
 #[test]

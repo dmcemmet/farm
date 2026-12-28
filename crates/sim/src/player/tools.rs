@@ -17,10 +17,39 @@ pub const GEMS: [[&str; 3]; 5] = [
     ["diamond", "moonstone", "ruby"],
 ];
 
+/// How many tiles a full can waters, by its metal.
+pub const CAN: [u8; 6] = [30, 40, 55, 70, 85, 100];
+
 impl World {
+    pub fn can_holds(&self) -> u8 {
+        CAN[self.p.tier("can").min(5) as usize]
+    }
+    /// Somewhere to fill the can: a well, a pump, or open water.
+    pub fn can_fill(&self, (x, y): (i32, i32)) -> bool {
+        self.map(self.p.map).at(x, y) == G::Water
+            || self.prop_at(self.p.map, x, y).is_some_and(|p| matches!(p.kind.as_str(), "well" | "pump"))
+    }
+    pub(super) fn fill_can(&mut self, t: (i32, i32)) {
+        if self.p.water < self.can_holds() {
+            self.p.water = self.can_holds();
+            self.sfx("splash");
+            self.fx("splash", t.0, t.1)
+        }
+    }
+
     pub fn swing(&mut self, tool: ItemId, target: (i32, i32), charge: u8) {
         if self.p.act.is_some() {
             return;
+        }
+        if tool.key() == "can" {
+            if self.can_fill(target) {
+                return self.fill_can(target);
+            }
+            if self.p.water == 0 {
+                self.toast("The can is empty. Fill it at the well, or at any water.");
+                self.sfx("deny");
+                return;
+            }
         }
         if self.p.stamina <= 0.0 {
             self.toast("You're exhausted. Eat something or get some rest.");
@@ -114,18 +143,22 @@ impl World {
             "can" => {
                 let mut n = 0;
                 for (x, y) in charge_area(charge.min(tier), t, self.p.dir) {
-                    if m != MapId::Farm {
+                    if m != MapId::Farm || self.p.water == 0 {
                         break;
                     }
                     if let Some(s) = self.soil.get_mut(&(x, y)) {
                         if !s.water {
                             s.water = true;
+                            self.p.water -= 1;
                             n += 1;
                         }
                         self.fx("water", x, y);
                     }
                 }
                 self.count("water", n);
+                if n > 0 && self.p.water == 0 {
+                    self.toast("That was the last of the water.")
+                }
                 if n > 0 {
                     self.tire(1.5 + charge as f32, S_FARM)
                 }

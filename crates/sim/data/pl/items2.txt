@@ -73,7 +73,7 @@ flower_pot: Doniczka | Zmienia się z porami roku.
 garden_bench: Ławka ogrodowa | Usiądź na chwilę.
 moth_statue: Posąg ćmy | Vesper udaje, że jej się nie podoba.
 hoe: Motyka | Spulchnia ziemię. Po ulepszeniu przytrzymaj, by zebrać siły.
-can: Konewka | Podlewa ziemię. Po ulepszeniu przytrzymaj, by zebrać siły.
+can: Konewka | Podlewa ziemię. Napełnisz ją przy studni lub nad wodą. Po ulepszeniu przytrzymaj, by zebrać siły.
 axe: Siekiera | Ścina drzewa, pniaki i gałęzie.
 pick: Kilof | Rozbija skały i rudę.
 sword: Miecz | Na to, co czeka w Podblasku.

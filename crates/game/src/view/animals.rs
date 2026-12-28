@@ -89,7 +89,8 @@ impl View {
             let (hx, hy) = (hf(i, 1, 91) * m.w as f32 * 16.0, hf(i, 2, 91) * m.h as f32 * 16.0);
             let a = wt * (0.3 + hf(i, 3, 91) * 0.4) + i as f32;
             let (x, y) = ((hx + a.sin() * 34.0 + (a * 2.3).sin() * 9.0) as i32, (hy + (a * 1.7).cos() * 18.0) as i32);
-            if !c.seen(x - 8, y - 8, 16, 16) {
+            // butterflies keep to the land
+            if !c.seen(x - 8, y - 8, 16, 16) || !dusk && m.at(hx as i32 / 16, hy as i32 / 16) == G::Water {
                 continue;
             }
             if dusk {
