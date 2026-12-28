@@ -23,15 +23,29 @@ use ui::*;
 pub const STEP: f32 = 1.0 / 60.0;
 
 #[derive(Clone, Debug, PartialEq)]
-pub enum Screen { Title(title::Page), Play }
+pub enum Screen {
+    Title(title::Page),
+    Play,
+}
 
 /// How soon the shell needs to come back.
 #[derive(Copy, Clone, Debug, PartialEq)]
-pub enum Pace { Fps(u32), /** Nothing changes until there is input. */ Idle }
+pub enum Pace {
+    Fps(u32),
+    /** Nothing changes until there is input. */
+    Idle,
+}
 
 /// Where a newer version of the game has got to. The window looks after the fetching.
 #[derive(Clone, Debug, Default, PartialEq)]
-pub enum Update { #[default] None, Offered(String), Loading(u8), Ready(String), Failed(String) }
+pub enum Update {
+    #[default]
+    None,
+    Offered(String),
+    Loading(u8),
+    Ready(String),
+    Failed(String),
+}
 
 pub struct Game {
     pub update_state: Update,
@@ -85,11 +99,47 @@ impl Game {
     pub fn new(store: Box<dyn Store>) -> Game {
         let settings: Settings = store.read("settings").and_then(|s| ron::from_str(&s).ok()).unwrap_or_default();
         let mut g = Game {
-            update_state: Update::None, update_wanted: false, restart: false,
-            screen: Screen::Title(title::Page::Main), w: title::backdrop(), view: Default::default(), atlas: Atlas::new(), frame: Frame::default(), focus: Default::default(),
-            menu: None, mem: Mem::default(), talk: None, queue: VecDeque::new(), later: VecDeque::new(), toasts: vec![], gots: vec![], banner: None, banners: VecDeque::new(), settings, speaks: sim::lang::now(), store,
-            sounds: vec![], quit: false, slot: 0, spell: 0, rumble: 0.0, title: Default::default(), clock: 0.0, world_t: 0.0, acc: 0.0, idle: 9.0, fade: 1.0, bars: 0.0, path: vec![], path_hit: false,
-            held_use: false, walking: false, walk_toggle: false, pace: Pace::Fps(60), scale: 3, last_map: None,
+            update_state: Update::None,
+            update_wanted: false,
+            restart: false,
+            screen: Screen::Title(title::Page::Main),
+            w: title::backdrop(),
+            view: Default::default(),
+            atlas: Atlas::new(),
+            frame: Frame::default(),
+            focus: Default::default(),
+            menu: None,
+            mem: Mem::default(),
+            talk: None,
+            queue: VecDeque::new(),
+            later: VecDeque::new(),
+            toasts: vec![],
+            gots: vec![],
+            banner: None,
+            banners: VecDeque::new(),
+            settings,
+            speaks: sim::lang::now(),
+            store,
+            sounds: vec![],
+            quit: false,
+            slot: 0,
+            spell: 0,
+            rumble: 0.0,
+            title: Default::default(),
+            clock: 0.0,
+            world_t: 0.0,
+            acc: 0.0,
+            idle: 9.0,
+            fade: 1.0,
+            bars: 0.0,
+            path: vec![],
+            path_hit: false,
+            held_use: false,
+            walking: false,
+            walk_toggle: false,
+            pace: Pace::Fps(60),
+            scale: 3,
+            last_map: None,
         };
         g.title.refresh(g.store.as_ref());
         g
@@ -100,29 +150,57 @@ impl Game {
         self.w = w;
         self.slot = slot;
         self.enter();
-        if !self.w.flag("arrived") { self.w.start_event("arrival") }
+        if !self.w.flag("arrived") {
+            self.w.start_event("arrival")
+        }
     }
     fn enter(&mut self) {
         self.screen = Screen::Play;
         self.view = Default::default();
-        self.menu = None; self.talk = None; self.queue.clear(); self.later.clear(); self.toasts.clear(); self.gots.clear(); self.banner = None; self.banners.clear();
+        self.menu = None;
+        self.talk = None;
+        self.queue.clear();
+        self.later.clear();
+        self.toasts.clear();
+        self.gots.clear();
+        self.banner = None;
+        self.banners.clear();
         self.focus.reset();
-        self.fade = 1.0; self.path.clear(); self.last_map = None;
+        self.fade = 1.0;
+        self.path.clear();
+        self.last_map = None;
         self.w.ev.clear();
     }
     pub fn load(&mut self, slot: usize) -> bool {
         let n = format!("save{slot}");
-        let w = self.store.read(&n).and_then(|s| World::load(&s).ok()).or_else(|| self.store.backup(&n).and_then(|s| World::load(&s).ok()));
+        let w = self
+            .store
+            .read(&n)
+            .and_then(|s| World::load(&s).ok())
+            .or_else(|| self.store.backup(&n).and_then(|s| World::load(&s).ok()));
         let Some(w) = w else { return false };
-        self.w = w; self.slot = slot; self.enter();
+        self.w = w;
+        self.slot = slot;
+        self.enter();
         true
     }
     pub fn save(&mut self) {
         let r = self.w.save().and_then(|s| self.store.write(&format!("save{}", self.slot), &s));
-        if let Err(e) = r { self.toast(format!("Couldn't save: {e}")) }
+        if let Err(e) = r {
+            self.toast(format!("Couldn't save: {e}"))
+        }
     }
-    pub fn save_settings(&mut self) { if let Ok(s) = ron::to_string(&self.settings) { let _ = self.store.write("settings", &s); } }
-    pub fn toast(&mut self, s: String) { if self.toasts.iter().any(|t| t.text == s && t.t < 2.0) { return } self.toasts.push(Toast { text: s, t: 0.0 }) }
+    pub fn save_settings(&mut self) {
+        if let Ok(s) = ron::to_string(&self.settings) {
+            let _ = self.store.write("settings", &s);
+        }
+    }
+    pub fn toast(&mut self, s: String) {
+        if self.toasts.iter().any(|t| t.text == s && t.t < 2.0) {
+            return;
+        }
+        self.toasts.push(Toast { text: s, t: 0.0 })
+    }
 
     /// Integer zoom that keeps roughly 270 lines visible and never fewer than 400x225.
     pub fn scale_for(&self, w: i32, h: i32) -> i32 {
@@ -132,31 +210,90 @@ impl Game {
     }
     /// Track to play, by name.
     pub fn track(&self) -> &'static str {
-        if let Screen::Title(_) = self.screen { return "title" }
+        if let Screen::Title(_) = self.screen {
+            return "title";
+        }
         let w = &self.w;
-        if let Some(s) = &w.scene { match s.music.as_deref() { Some("lantern") => return "lantern", Some("wedding") => return "wedding", _ => {} } if s.night { return "night" } }
-        if w.fest.is_some() { return "festival" }
-        if w.p.map == MapId::Mine { return if w.mine.as_ref().is_some_and(|m| m.mons.iter().any(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead)) { "boss" } else if w.mine.as_ref().is_some_and(|m| m.map.biome >= 3) { "deep" } else { "mine" } }
-        if w.p.map == MapId::Void { return "deep" }
-        if w.p.map == MapId::Inn { return if w.inn_party() { "party" } else { "inn" } }
-        if w.min > 1200.0 { return "night" }
-        if w.raining() { return "rain" }
+        if let Some(s) = &w.scene {
+            match s.music.as_deref() {
+                Some("lantern") => return "lantern",
+                Some("wedding") => return "wedding",
+                _ => {}
+            }
+            if s.night {
+                return "night";
+            }
+        }
+        if w.fest.is_some() {
+            return "festival";
+        }
+        if w.p.map == MapId::Mine {
+            return if w.mine.as_ref().is_some_and(|m| m.mons.iter().any(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead)) {
+                "boss"
+            } else if w.mine.as_ref().is_some_and(|m| m.map.biome >= 3) {
+                "deep"
+            } else {
+                "mine"
+            };
+        }
+        if w.p.map == MapId::Void {
+            return "deep";
+        }
+        if w.p.map == MapId::Inn {
+            return if w.inn_party() { "party" } else { "inn" };
+        }
+        if w.min > 1200.0 {
+            return "night";
+        }
+        if w.raining() {
+            return "rain";
+        }
         ["spring", "summer", "fall", "winter"][w.season()]
     }
     /// A name is being typed, so letters are letters.
-    pub fn typing(&self) -> bool { self.screen == Screen::Title(title::Page::Create) }
-    pub fn pace(&self) -> Pace { self.pace }
-    pub fn blocked(&self) -> bool { self.menu.is_some() || self.talk.is_some() }
+    pub fn typing(&self) -> bool {
+        self.screen == Screen::Title(title::Page::Create)
+    }
+    pub fn pace(&self) -> Pace {
+        self.pace
+    }
+    pub fn blocked(&self) -> bool {
+        self.menu.is_some() || self.talk.is_some()
+    }
 
     /// Advance and draw. The result stays available as `self.frame`.
     pub fn update(&mut self, inp: &Input) {
-        sim::lang::set(match self.settings.lang { 1 => sim::lang::Lang::English, 2 => sim::lang::Lang::Polish, _ => self.speaks }, self.settings.she);
+        sim::lang::set(
+            match self.settings.lang {
+                1 => sim::lang::Lang::English,
+                2 => sim::lang::Lang::Polish,
+                _ => self.speaks,
+            },
+            self.settings.she,
+        );
         let mut inp = inp.clone();
-        match self.settings.prompts { 1 => inp.device = Device::Keys, 2 => inp.device = Device::Xbox, 3 => inp.device = Device::PlayStation, 4 => inp.device = Device::Deck, _ => {} }
+        match self.settings.prompts {
+            1 => inp.device = Device::Keys,
+            2 => inp.device = Device::Xbox,
+            3 => inp.device = Device::PlayStation,
+            4 => inp.device = Device::Deck,
+            _ => {}
+        }
         let (sw, sh) = (inp.screen.0.max(320), inp.screen.1.max(180));
-        if inp.pinch.abs() > 0.0 { self.title.pinch += inp.pinch; if self.title.pinch.abs() > 0.35 { let d = self.title.pinch.signum() as i8; self.title.pinch = 0.0; self.zoom(d) } }
-        if inp.hit(Act::ZoomIn) { self.zoom(1) }
-        if inp.hit(Act::ZoomOut) { self.zoom(-1) }
+        if inp.pinch.abs() > 0.0 {
+            self.title.pinch += inp.pinch;
+            if self.title.pinch.abs() > 0.35 {
+                let d = self.title.pinch.signum() as i8;
+                self.title.pinch = 0.0;
+                self.zoom(d)
+            }
+        }
+        if inp.hit(Act::ZoomIn) {
+            self.zoom(1)
+        }
+        if inp.hit(Act::ZoomOut) {
+            self.zoom(-1)
+        }
         self.scale = self.scale_for(sw, sh);
         let (vw, vh) = ((sw + self.scale - 1) / self.scale, (sh + self.scale - 1) / self.scale);
         self.atlas.maintain();
@@ -165,34 +302,94 @@ impl Game {
         let ptr = inp.pointer.map(|p| ((p.0 / self.scale as f32) as i32, (p.1 / self.scale as f32) as i32));
         self.clock += inp.dt;
         self.rumble = 0.0;
-        self.idle = if inp.active() || inp.down != 0 || inp.stick.0.abs() + inp.stick.1.abs() > 0.2 { 0.0 } else { self.idle + inp.dt };
+        self.idle =
+            if inp.active() || inp.down != 0 || inp.stick.0.abs() + inp.stick.1.abs() > 0.2 { 0.0 } else { self.idle + inp.dt };
         self.focus.begin(&inp, ptr, &mut self.sounds);
-        if !self.blocked() && matches!(self.screen, Screen::Play) { self.sounds.retain(|s| *s != "ui_move") }
-        if matches!(self.screen, Screen::Title(_)) { title::run(self, &inp, ptr) } else { self.play(&inp, ptr) }
+        if !self.blocked() && matches!(self.screen, Screen::Play) {
+            self.sounds.retain(|s| *s != "ui_move")
+        }
+        if matches!(self.screen, Screen::Title(_)) {
+            title::run(self, &inp, ptr)
+        } else {
+            self.play(&inp, ptr)
+        }
         self.fade = (self.fade - inp.dt * 3.0).max(0.0);
         let scene_fade = if let Screen::Play = self.screen { self.w.scene.as_ref().map_or(0.0, |s| s.fade) } else { 0.0 };
         let f = ((self.fade.max(scene_fade) * 12.0).round() / 12.0).clamp(0.0, 1.0);
-        if f > 0.0 { let q = quad(self.atlas.white, 0, 0).size(vw, vh).flat(((f * 255.0) as u32) << 24 | 0x120c1c); if scene_fade > self.fade { let n = self.title.ui_from.min(self.frame.ui.len()); self.frame.ui.insert(n, q) } else { self.frame.ui.push(q) } }
+        if f > 0.0 {
+            let q = quad(self.atlas.white, 0, 0).size(vw, vh).flat(((f * 255.0) as u32) << 24 | 0x120c1c);
+            if scene_fade > self.fade {
+                let n = self.title.ui_from.min(self.frame.ui.len());
+                self.frame.ui.insert(n, q)
+            } else {
+                self.frame.ui.push(q)
+            }
+        }
         // story scenes are watched through a wider, lower window
         let on = matches!(self.screen, Screen::Play) && self.w.scene.is_some();
         self.bars = (self.bars + if on { inp.dt } else { -inp.dt } * 3.0).clamp(0.0, 1.0);
-        if self.bars > 0.0 { let h = (self.bars * vh as f32 * 0.07) as i32; for y in [0, vh - h] { self.frame.ui.insert(0, quad(self.atlas.white, 0, y).size(vw, h).flat(0xff14100e)) } }
+        if self.bars > 0.0 {
+            let h = (self.bars * vh as f32 * 0.07) as i32;
+            for y in [0, vh - h] {
+                self.frame.ui.insert(0, quad(self.atlas.white, 0, y).size(vw, h).flat(0xff14100e))
+            }
+        }
         self.set_pace(&inp);
     }
-    fn zoom(&mut self, d: i8) { self.settings.zoom = (self.settings.zoom + d).clamp(-2, 2); self.save_settings(); self.view.reset() }
+    fn zoom(&mut self, d: i8) {
+        self.settings.zoom = (self.settings.zoom + d).clamp(-2, 2);
+        self.save_settings();
+        self.view.reset()
+    }
 
     fn set_pace(&mut self, inp: &Input) {
         let play = matches!(self.screen, Screen::Play);
         let w = &self.w;
-        let fast = self.fade > 0.0 || play && !self.blocked() && (w.p.moving || w.p.act.is_some() || w.p.z > 0.0 || w.fishing.is_some() || self.view.busy || w.scene.is_some() || w.p.map == MapId::Mine || !self.path.is_empty() || self.banner.is_some()) || self.talk.as_ref().is_some_and(|t| t.shown < t.text.chars().count() as f32 && t.shown < 9000.0 && self.settings.text < 2) || inp.active() || inp.down != 0;
-        let full = match self.settings.power { 2 => 40, 3 => 30, _ => 60 };
-        let calm = match self.settings.power { 1 => 30, 3 => 10, _ => 15 };
-        self.pace = if !inp.focused { if play && !self.blocked() { Pace::Fps(8) } else { Pace::Idle } }
-            else if fast { Pace::Fps(full) }
-            else if self.menu.is_some() && self.focus.mouse { Pace::Fps(4) }
-            else if self.blocked() { Pace::Fps(6) }
-            else if self.view.stir { Pace::Fps(calm.max(30).min(full)) }
-            else { Pace::Fps(calm) };
+        let fast = self.fade > 0.0
+            || play
+                && !self.blocked()
+                && (w.p.moving
+                    || w.p.act.is_some()
+                    || w.p.z > 0.0
+                    || w.fishing.is_some()
+                    || self.view.busy
+                    || w.scene.is_some()
+                    || w.p.map == MapId::Mine
+                    || !self.path.is_empty()
+                    || self.banner.is_some())
+            || self
+                .talk
+                .as_ref()
+                .is_some_and(|t| t.shown < t.text.chars().count() as f32 && t.shown < 9000.0 && self.settings.text < 2)
+            || inp.active()
+            || inp.down != 0;
+        let full = match self.settings.power {
+            2 => 40,
+            3 => 30,
+            _ => 60,
+        };
+        let calm = match self.settings.power {
+            1 => 30,
+            3 => 10,
+            _ => 15,
+        };
+        self.pace = if !inp.focused {
+            if play && !self.blocked() {
+                Pace::Fps(8)
+            } else {
+                Pace::Idle
+            }
+        } else if fast {
+            Pace::Fps(full)
+        } else if self.menu.is_some() && self.focus.mouse {
+            Pace::Fps(4)
+        } else if self.blocked() {
+            Pace::Fps(6)
+        } else if self.view.stir {
+            Pace::Fps(calm.max(30).min(full))
+        } else {
+            Pace::Fps(calm)
+        };
     }
 
     fn play(&mut self, inp: &Input, ptr: Option<(i32, i32)>) {
@@ -200,127 +397,312 @@ impl Game {
         let (vw, vh) = (self.frame.w, self.frame.h);
         // menus on demand
         if !blocked && self.w.scene.is_none() {
-            let open = if inp.hit(Act::Menu) { Some(Tab::Items) } else if inp.hit(Act::Map) { Some(Tab::Map) } else if inp.hit(Act::Journal) { Some(Tab::Journal) } else if inp.hit(Act::Back) && !inp.hit(Act::Jump) { Some(Tab::System) } else { None };
-            if let Some(t) = open { if self.w.fishing.is_none() && self.w.p.act.is_none() { self.open(Menu::Bag(t)); self.sounds.push("ui_ok") } }
-            else { self.hotbar(inp, ptr) }
+            let open = if inp.hit(Act::Menu) {
+                Some(Tab::Items)
+            } else if inp.hit(Act::Map) {
+                Some(Tab::Map)
+            } else if inp.hit(Act::Journal) {
+                Some(Tab::Journal)
+            } else if inp.hit(Act::Back) && !inp.hit(Act::Jump) {
+                Some(Tab::System)
+            } else {
+                None
+            };
+            if let Some(t) = open {
+                if self.w.fishing.is_none() && self.w.p.act.is_none() {
+                    self.open(Menu::Bag(t));
+                    self.sounds.push("ui_ok")
+                }
+            } else {
+                self.hotbar(inp, ptr)
+            }
         }
         let mut aim = None;
         let mut hint = None;
         if !blocked && !self.blocked() {
-            if self.focus.mouse { aim = ptr.map(|p| self.view.screen_to_world(&self.frame, p.0, p.1)) }
+            if self.focus.mouse {
+                aim = ptr.map(|p| self.view.screen_to_world(&self.frame, p.0, p.1))
+            }
             let c = self.control(inp, ptr, aim);
             self.acc = (self.acc + inp.dt).min(0.25);
             let mut first = true;
             while self.acc >= STEP - 1e-4 {
                 self.acc -= STEP;
                 let mut c2 = c;
-                if !first { c2.use_pressed = false; c2.interact = false; c2.jump = false; c2.spell = None }
+                if !first {
+                    c2.use_pressed = false;
+                    c2.interact = false;
+                    c2.jump = false;
+                    c2.spell = None
+                }
                 self.follow(&mut c2);
                 self.w.tick(STEP, &c2);
                 first = false;
                 self.events();
-                if self.blocked() { self.acc = 0.0; break }
+                if self.blocked() {
+                    self.acc = 0.0;
+                    break;
+                }
             }
-            if first { self.carry(&c) }
+            if first {
+                self.carry(&c)
+            }
         }
         self.scene_line();
         // the press that opened a window must not also act inside it
         let spent;
-        let inp = if !blocked && self.blocked() { spent = Input { pressed: 0, left_pressed: false, right_pressed: false, ..inp.clone() }; &spent } else { inp };
+        let inp = if !blocked && self.blocked() {
+            spent = Input { pressed: 0, left_pressed: false, right_pressed: false, ..inp.clone() };
+            &spent
+        } else {
+            inp
+        };
         let v = &mut self.view;
         v.tick(inp.dt, &self.w);
-        for t in &mut self.toasts { t.t += inp.dt }
+        for t in &mut self.toasts {
+            t.t += inp.dt
+        }
         self.toasts.retain(|t| t.t < 3.2 + t.text.len() as f32 * 0.03);
-        for t in &mut self.gots { t.t += inp.dt }
+        for t in &mut self.gots {
+            t.t += inp.dt
+        }
         self.gots.retain(|t| t.t < 2.6);
-        if let Some(b) = &mut self.banner { b.t += inp.dt; if b.t > 3.0 { self.banner = None } }
-        if self.banner.is_none() { self.banner = self.banners.pop_front() }
+        if let Some(b) = &mut self.banner {
+            b.t += inp.dt;
+            if b.t > 3.0 {
+                self.banner = None
+            }
+        }
+        if self.banner.is_none() {
+            self.banner = self.banners.pop_front()
+        }
 
         // the world
         let show = !self.blocked() && self.w.scene.is_none() && self.w.fishing.is_none();
         let target = if show {
             let t = self.w.target_tile(aim);
             hint = self.w.hint(t);
-            let tool = self.w.p.held().is_some_and(|s| matches!(s.id.key(), "hoe" | "can" | "axe" | "pick") || matches!(s.id.def().cat, Cat::Seed | Cat::Sapling | Cat::Fertilizer | Cat::Machine | Cat::Decor));
+            let tool = self.w.p.held().is_some_and(|s| {
+                matches!(s.id.key(), "hoe" | "can" | "axe" | "pick")
+                    || matches!(s.id.def().cat, Cat::Seed | Cat::Sapling | Cat::Fertilizer | Cat::Machine | Cat::Decor)
+            });
             (tool || hint.is_some() && aim.is_some()).then_some((t, true))
-        } else { None };
+        } else {
+            None
+        };
         // animation time only advances in visible steps, which is what lets still frames be skipped
         let t = (self.clock * 16.0).floor() / 16.0;
         // behind a menu the world holds its breath, so an open bag costs next to nothing
-        if self.menu.is_none() { self.world_t = t }
+        if self.menu.is_none() {
+            self.world_t = t
+        }
         self.view.draw(&self.w, &mut self.atlas, &mut self.frame, self.world_t, inp.dt, target);
-        if !self.settings.shake { self.view.shake = 0.0 }
+        if !self.settings.shake {
+            self.view.shake = 0.0
+        }
         let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
         self.title.ui_from = self.frame.ui.len();
 
-        let words: Vec<((i32, i32), String)> = self.w.bubbles.iter().map(|b| { let n = &self.w.npcs[b.npc]; (self.view.world_to_screen(&self.frame, n.x, n.y - 50.0), b.text.clone()) }).collect();
+        let words: Vec<((i32, i32), String)> = self
+            .w
+            .bubbles
+            .iter()
+            .map(|b| {
+                let n = &self.w.npcs[b.npc];
+                (self.view.world_to_screen(&self.frame, n.x, n.y - 50.0), b.text.clone())
+            })
+            .collect();
         let mut picked = None;
         let (mut menu, mut talk) = (self.menu.take(), self.talk.take());
         let mut done = None;
         let mut out = Out::Stay;
         {
-            let mut cx = Cx { atlas: &mut self.atlas, f: &mut self.frame, inp, focus: &mut self.focus, ptr, sfx: &mut self.sounds, t, tip: None };
-            if self.w.scene.is_none() && menu.is_none() { for (at, s) in &words { hud::bubble(&mut cx, at.0, at.1, s) } }
-            if self.w.scene.is_none() { picked = hud::draw(&mut cx, &self.w, &self.toasts, &self.gots, self.banner.as_ref(), hint.as_deref(), self.spell, self.idle, !matches!(menu, Some(Menu::Bag(_)))); }
-            if let Some(f) = &self.w.fishing { hud::fishing(&mut cx, &self.w, f, at) }
-            if let Some(m) = &menu { if !matches!(m, Menu::Note(_)) { cx.fill(r(0, 0, vw, vh), 0x60140c20) } out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings) }
-            else if let Some(k) = &mut talk { done = hud::talk(&mut cx, &self.w, k, self.settings.text) }
+            let mut cx = Cx {
+                atlas: &mut self.atlas,
+                f: &mut self.frame,
+                inp,
+                focus: &mut self.focus,
+                ptr,
+                sfx: &mut self.sounds,
+                t,
+                tip: None,
+            };
+            if self.w.scene.is_none() && menu.is_none() {
+                for (at, s) in &words {
+                    hud::bubble(&mut cx, at.0, at.1, s)
+                }
+            }
+            if self.w.scene.is_none() {
+                picked = hud::draw(
+                    &mut cx,
+                    &self.w,
+                    &self.toasts,
+                    &self.gots,
+                    self.banner.as_ref(),
+                    hint.as_deref(),
+                    self.spell,
+                    self.idle,
+                    !matches!(menu, Some(Menu::Bag(_))),
+                );
+            }
+            if let Some(f) = &self.w.fishing {
+                hud::fishing(&mut cx, &self.w, f, at)
+            }
+            if let Some(m) = &menu {
+                if !matches!(m, Menu::Note(_)) {
+                    cx.fill(r(0, 0, vw, vh), 0x60140c20)
+                }
+                out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings)
+            } else if let Some(k) = &mut talk {
+                done = hud::talk(&mut cx, &self.w, k, self.settings.text)
+            }
             cx.draw_tip();
         }
-        if menu.is_none() && talk.is_none() { if let Some(i) = picked { self.w.p.sel = i } }
+        if menu.is_none() && talk.is_none() {
+            if let Some(i) = picked {
+                self.w.p.sel = i
+            }
+        }
         match out {
             Out::Stay => {}
-            Out::Close => { if menu == Some(Menu::Of(Ui::DaySummary)) { self.fade = 0.6 } menu = None; self.focus.reset(); self.sounds.push("ui_move") }
-            Out::Go(m) => { menu = Some(m); self.focus.reset() }
+            Out::Close => {
+                if menu == Some(Menu::Of(Ui::DaySummary)) {
+                    self.fade = 0.6
+                }
+                menu = None;
+                self.focus.reset();
+                self.sounds.push("ui_move")
+            }
+            Out::Go(m) => {
+                menu = Some(m);
+                self.focus.reset()
+            }
             Out::Save => self.save_settings(),
-            Out::Title => { menu = None; self.to_title() }
+            Out::Title => {
+                menu = None;
+                self.to_title()
+            }
             Out::Quit => self.quit = true,
         }
-        if let Some(c) = done { let (scene, chat) = talk.as_ref().map_or((false, false), |t| (t.scene, t.chat)); talk = None; self.focus.reset(); if chat { self.w.chat_advance(c) } if scene { self.w.scene_advance(if c == usize::MAX { 0 } else { c }) } }
+        if let Some(c) = done {
+            let (scene, chat) = talk.as_ref().map_or((false, false), |t| (t.scene, t.chat));
+            talk = None;
+            self.focus.reset();
+            if chat {
+                self.w.chat_advance(c)
+            }
+            if scene {
+                self.w.scene_advance(if c == usize::MAX { 0 } else { c })
+            }
+        }
         self.menu = menu;
         self.talk = talk;
         self.events();
         if self.menu.is_none() && self.talk.is_none() {
-            if let Some(t) = self.queue.pop_front() { self.talk = Some(t); self.focus.reset() } else if let Some(m) = self.later.pop_front() { self.open(m) }
+            if let Some(t) = self.queue.pop_front() {
+                self.talk = Some(t);
+                self.focus.reset()
+            } else if let Some(m) = self.later.pop_front() {
+                self.open(m)
+            }
         }
     }
-    fn to_title(&mut self) { self.screen = Screen::Title(title::Page::Main); self.w = title::backdrop(); self.view = Default::default(); self.fade = 1.0; self.title.refresh(self.store.as_ref()); self.focus.reset() }
-    pub fn open(&mut self, m: Menu) { self.menu = Some(m); self.mem = Mem::default(); self.focus.reset(); self.path.clear() }
+    fn to_title(&mut self) {
+        self.screen = Screen::Title(title::Page::Main);
+        self.w = title::backdrop();
+        self.view = Default::default();
+        self.fade = 1.0;
+        self.title.refresh(self.store.as_ref());
+        self.focus.reset()
+    }
+    pub fn open(&mut self, m: Menu) {
+        self.menu = Some(m);
+        self.mem = Mem::default();
+        self.focus.reset();
+        self.path.clear()
+    }
 
     fn scene_line(&mut self) {
-        if self.talk.is_some() { return }
+        if self.talk.is_some() {
+            return;
+        }
         let chat = self.w.chat.as_ref().and_then(|c| c.line.clone());
-        let (chat, l) = match (chat, self.w.scene.as_ref().and_then(|s| s.line.clone())) { (Some(l), _) => (true, l), (_, Some(l)) => (false, l), _ => return };
-        self.talk = Some(Talk { who: l.who, mood: l.mood, text: l.text, choices: l.choices.into_iter().map(|c| c.0).collect(), scene: !chat, chat, ..Default::default() });
+        let (chat, l) = match (chat, self.w.scene.as_ref().and_then(|s| s.line.clone())) {
+            (Some(l), _) => (true, l),
+            (_, Some(l)) => (false, l),
+            _ => return,
+        };
+        self.talk = Some(Talk {
+            who: l.who,
+            mood: l.mood,
+            text: l.text,
+            choices: l.choices.into_iter().map(|c| c.0).collect(),
+            scene: !chat,
+            chat,
+            ..Default::default()
+        });
         self.focus.reset();
     }
 
     fn hotbar(&mut self, inp: &Input, _ptr: Option<(i32, i32)>) {
-        if self.w.p.act.is_some() || self.w.fishing.is_some() { return }
+        if self.w.p.act.is_some() || self.w.fishing.is_some() {
+            return;
+        }
         let old = self.w.p.sel;
-        for i in 0..HOTBAR { if inp.hit(Act::slot(i)) { self.w.p.sel = i } }
+        for i in 0..HOTBAR {
+            if inp.hit(Act::slot(i)) {
+                self.w.p.sel = i
+            }
+        }
         let mut d = inp.hit(Act::HotNext) as i32 - inp.hit(Act::HotPrev) as i32;
         self.title.scroll += inp.scroll;
-        if self.title.scroll.abs() >= 1.0 { d += self.title.scroll.trunc() as i32; self.title.scroll = self.title.scroll.fract() }
+        if self.title.scroll.abs() >= 1.0 {
+            d += self.title.scroll.trunc() as i32;
+            self.title.scroll = self.title.scroll.fract()
+        }
         self.w.p.sel = (self.w.p.sel as i32 + d).rem_euclid(HOTBAR as i32) as usize;
-        if old != self.w.p.sel { self.sounds.push("ui_move"); self.w.p.charge = 0.0; self.w.p.armed = false }
+        if old != self.w.p.sel {
+            self.sounds.push("ui_move");
+            self.w.p.charge = 0.0;
+            self.w.p.armed = false
+        }
     }
 
     /// Translate this frame's input for the simulation.
     fn control(&mut self, inp: &Input, ptr: Option<(i32, i32)>, aim: Option<(f32, f32)>) -> Control {
         let v = inp.dir();
-        if inp.hit(Act::Walk) && inp.device.pad() { self.walk_toggle ^= true }
+        if inp.hit(Act::Walk) && inp.device.pad() {
+            self.walk_toggle ^= true
+        }
         let over_hotbar = ptr.is_some_and(|p| p.1 > self.frame.h - 28 && (p.0 - self.frame.w / 2).abs() < 140);
         let left = inp.left_pressed && !over_hotbar;
-        let mut c = Control { mx: v.0, my: v.1, walk: inp.is(Act::Walk) && !inp.device.pad() || self.walk_toggle, aim, ..Default::default() };
+        let mut c = Control {
+            mx: v.0,
+            my: v.1,
+            walk: inp.is(Act::Walk) && !inp.device.pad() || self.walk_toggle,
+            aim,
+            ..Default::default()
+        };
         c.interact = inp.hit(Act::Interact) || inp.right_pressed;
         c.jump = inp.hit(Act::Jump);
         c.use_pressed = inp.hit(Act::Use) || left;
-        if left { self.held_use = true }
-        if !inp.left_down { self.held_use = false }
+        if left {
+            self.held_use = true
+        }
+        if !inp.left_down {
+            self.held_use = false
+        }
         c.use_held = inp.is(Act::Use) || self.held_use;
-        if inp.hit(Act::Spell) && !self.w.p.spells.is_empty() { if inp.is(Act::Walk) { self.spell = (self.spell + 1) % self.w.p.spells.len() } else { c.spell = Some(self.spell.min(self.w.p.spells.len() - 1)) } }
-        if v != (0.0, 0.0) || c.interact || inp.hit(Act::Use) { self.path.clear() }
+        if inp.hit(Act::Spell) && !self.w.p.spells.is_empty() {
+            if inp.is(Act::Walk) {
+                self.spell = (self.spell + 1) % self.w.p.spells.len()
+            } else {
+                c.spell = Some(self.spell.min(self.w.p.spells.len() - 1))
+            }
+        }
+        if v != (0.0, 0.0) || c.interact || inp.hit(Act::Use) {
+            self.path.clear()
+        }
         // One-button play: a plain click talks, opens and picks up when that is clearly what is under it.
         if left && self.w.fishing.is_none() {
             if let Some(a) = aim {
@@ -330,20 +712,32 @@ impl Game {
                 let gift = self.w.p.held().is_some_and(|s| s.giftable()) && self.w.npc_near(t).is_some();
                 let fight = self.w.p.held().is_some_and(|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
                 let what = self.w.hint(t).filter(|h| h != "Shake" && h != "Dive");
-                if near && what.is_some() && !gift && !fight { c.use_pressed = false; self.held_use = false; c.use_held = false; c.interact = true }
-                else if !near && self.settings.click_walk && !fight {
+                if near && what.is_some() && !gift && !fight {
+                    c.use_pressed = false;
+                    self.held_use = false;
+                    c.use_held = false;
+                    c.interact = true
+                } else if !near && self.settings.click_walk && !fight {
                     self.route(t);
                     self.path_hit = what.is_some() || self.w.npc_near(t).is_some();
-                    if !self.path.is_empty() { c.use_pressed = false; self.held_use = false; c.use_held = false }
+                    if !self.path.is_empty() {
+                        c.use_pressed = false;
+                        self.held_use = false;
+                        c.use_held = false
+                    }
                 }
             }
         }
         // presses that arrive between simulation steps wait for the next one
         let k = std::mem::take(&mut self.title.carry);
-        c.use_pressed |= k.0; c.interact |= k.1; c.jump |= k.2;
+        c.use_pressed |= k.0;
+        c.interact |= k.1;
+        c.jump |= k.2;
         c
     }
-    fn carry(&mut self, c: &Control) { self.title.carry = (c.use_pressed, c.interact, c.jump) }
+    fn carry(&mut self, c: &Control) {
+        self.title.carry = (c.use_pressed, c.interact, c.jump)
+    }
 
     fn route(&mut self, t: (i32, i32)) {
         let m = self.w.map(self.w.p.map);
@@ -352,7 +746,9 @@ impl Game {
         let block = |x: i32, y: i32| w.tile_blocked(id, x, y, false) || m.at(x, y) == G::Water;
         self.path = sim::npc::astar(m, &block, w.p.tile(), t).unwrap_or_default();
         let solid = block(t.0, t.1);
-        if solid && !self.path.is_empty() && self.path.last() == Some(&t) { self.path.pop(); }
+        if solid && !self.path.is_empty() && self.path.last() == Some(&t) {
+            self.path.pop();
+        }
     }
     /// Steer along a clicked route.
     fn follow(&mut self, c: &mut Control) {
@@ -360,13 +756,24 @@ impl Game {
         let (dx, dy) = (x as f32 * 16.0 + 8.0 - self.w.p.x, y as f32 * 16.0 + 11.0 - self.w.p.y);
         if dx.abs() < 2.0 && dy.abs() < 2.5 {
             self.path.remove(0);
-            if self.path.is_empty() && self.path_hit { c.interact = true }
+            if self.path.is_empty() && self.path_hit {
+                c.interact = true
+            }
             return;
         }
         let l = (dx * dx + dy * dy).sqrt();
-        c.mx = dx / l; c.my = dy / l;
+        c.mx = dx / l;
+        c.my = dy / l;
         // stuck against something that wandered into the way
-        if self.walking && !self.w.p.moving { self.title.stuck += STEP; if self.title.stuck > 0.6 { self.path.clear(); self.title.stuck = 0.0 } } else { self.title.stuck = 0.0 }
+        if self.walking && !self.w.p.moving {
+            self.title.stuck += STEP;
+            if self.title.stuck > 0.6 {
+                self.path.clear();
+                self.title.stuck = 0.0
+            }
+        } else {
+            self.title.stuck = 0.0
+        }
         self.walking = true;
     }
 
@@ -374,18 +781,91 @@ impl Game {
         let season = self.w.season();
         for e in std::mem::take(&mut self.w.ev) {
             match e {
-                Ev::Sfx(s) => { self.sounds.push(s); if matches!(s, "hurt" | "rockbreak" | "treefall" | "hook" | "bite") && self.settings.rumble { self.rumble = self.rumble.max(if s == "treefall" { 0.3 } else { 0.12 }) } }
+                Ev::Sfx(s) => {
+                    self.sounds.push(s);
+                    if matches!(s, "hurt" | "rockbreak" | "treefall" | "hook" | "bite") && self.settings.rumble {
+                        self.rumble = self.rumble.max(if s == "treefall" { 0.3 } else { 0.12 })
+                    }
+                }
                 Ev::Toast(s) => self.toast(s),
-                Ev::Got(s) => if let Some(g) = self.gots.iter_mut().find(|g| g.s.same(&s) && g.t < 1.8) { g.s.n += s.n; g.t = 0.15 } else { self.gots.push(Got { s, t: 0.0 }) },
-                Ev::Level(s, l) => { let new: Vec<String> = DATA.recipes.iter().filter(|r| matches!(r.unlock, sim::data::Unlock::Skill(a, b) if a == s && b == l)).map(|r| r.out.def().name.clone()).collect(); self.banners.push_back(Banner { title: format!("{} level {l}!", sim::data::SKILLS[s]), sub: if new.is_empty() { "Your hands know a little more.".into() } else { format!("Learned: {}", new.join(", ")) }, t: 0.0 }) }
-                Ev::Fx(k, m, x, y) => if m == self.w.p.map { self.view.fx(k, x, y, season) },
-                Ev::Num(m, x, y, n, crit) => if m == self.w.p.map { self.view.nums.push(view::Num { x, y, t: 0.0, text: if crit { format!("{n}!") } else { n.to_string() }, col: if n < 0 { 0xff6060 } else if crit { 0xffd840 } else { 0xffffff } }) },
-                Ev::Shake(v) => if self.settings.shake { self.view.shake = v },
+                Ev::Got(s) => {
+                    if let Some(g) = self.gots.iter_mut().find(|g| g.s.same(&s) && g.t < 1.8) {
+                        g.s.n += s.n;
+                        g.t = 0.15
+                    } else {
+                        self.gots.push(Got { s, t: 0.0 })
+                    }
+                }
+                Ev::Level(s, l) => {
+                    let new: Vec<String> = DATA
+                        .recipes
+                        .iter()
+                        .filter(|r| matches!(r.unlock, sim::data::Unlock::Skill(a, b) if a == s && b == l))
+                        .map(|r| r.out.def().name.clone())
+                        .collect();
+                    self.banners.push_back(Banner {
+                        title: format!("{} level {l}!", sim::data::SKILLS[s]),
+                        sub: if new.is_empty() {
+                            "Your hands know a little more.".into()
+                        } else {
+                            format!("Learned: {}", new.join(", "))
+                        },
+                        t: 0.0,
+                    })
+                }
+                Ev::Fx(k, m, x, y) => {
+                    if m == self.w.p.map {
+                        self.view.fx(k, x, y, season)
+                    }
+                }
+                Ev::Num(m, x, y, n, crit) => {
+                    if m == self.w.p.map {
+                        self.view.nums.push(view::Num {
+                            x,
+                            y,
+                            t: 0.0,
+                            text: if crit { format!("{n}!") } else { n.to_string() },
+                            col: if n < 0 {
+                                0xff6060
+                            } else if crit {
+                                0xffd840
+                            } else {
+                                0xffffff
+                            },
+                        })
+                    }
+                }
+                Ev::Shake(v) => {
+                    if self.settings.shake {
+                        self.view.shake = v
+                    }
+                }
                 Ev::Flash(v) => self.view.flash = v,
-                Ev::Say { npc, mood, text } => self.queue.push_back(Talk { who: Some(DATA.npcs[npc].id.clone()), mood, text, ..Default::default() }),
+                Ev::Say { npc, mood, text } => {
+                    self.queue.push_back(Talk { who: Some(DATA.npcs[npc].id.clone()), mood, text, ..Default::default() })
+                }
                 Ev::Note(s) => self.later.push_back(Menu::Note(s)),
-                Ev::Open(u) => { if u == Ui::DaySummary { self.save(); self.fade = 1.0; self.view.reset() } self.later.push_back(Menu::Of(u)) }
-                Ev::Warp => { self.fade = 1.0; self.view.reset(); self.path.clear(); if self.last_map != Some(self.w.p.map) && self.w.scene.is_none() && self.w.p.map.outdoor() && self.last_map.is_some_and(|m| m.outdoor()) { self.toast(self.w.p.map.title().into()) } self.last_map = Some(self.w.p.map) }
+                Ev::Open(u) => {
+                    if u == Ui::DaySummary {
+                        self.save();
+                        self.fade = 1.0;
+                        self.view.reset()
+                    }
+                    self.later.push_back(Menu::Of(u))
+                }
+                Ev::Warp => {
+                    self.fade = 1.0;
+                    self.view.reset();
+                    self.path.clear();
+                    if self.last_map != Some(self.w.p.map)
+                        && self.w.scene.is_none()
+                        && self.w.p.map.outdoor()
+                        && self.last_map.is_some_and(|m| m.outdoor())
+                    {
+                        self.toast(self.w.p.map.title().into())
+                    }
+                    self.last_map = Some(self.w.p.map)
+                }
                 Ev::Emote(i, c) => self.view.emotes.push((i, c, 1.4)),
             }
         }

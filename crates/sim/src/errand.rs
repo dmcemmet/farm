@@ -8,36 +8,78 @@ use crate::world::*;
 use std::sync::LazyLock;
 
 #[derive(Clone, Debug, PartialEq)]
-pub enum Step { Bring(ItemId, u32, usize), Talk(usize), Go(String), Count(String, u32) }
-pub struct Leg { pub step: Step, pub journal: String, pub beats: Vec<Beat> }
-pub struct Errand { pub id: String, pub giver: usize, pub board: String, pub needs: Vec<String>, pub title: String, pub notice: String, pub reward: Vec<(String, u32)>, pub legs: Vec<Leg> }
+pub enum Step {
+    Bring(ItemId, u32, usize),
+    Talk(usize),
+    Go(String),
+    Count(String, u32),
+}
+pub struct Leg {
+    pub step: Step,
+    pub journal: String,
+    pub beats: Vec<Beat>,
+}
+pub struct Errand {
+    pub id: String,
+    pub giver: usize,
+    pub board: String,
+    pub needs: Vec<String>,
+    pub title: String,
+    pub notice: String,
+    pub reward: Vec<(String, u32)>,
+    pub legs: Vec<Leg>,
+}
 
-pub const BOARDS: [(&str, &str); 4] = [("town", "Village Notices"), ("harbour", "Harbour Notices"), ("inn", "Pinned Up at the Inn"), ("mine", "Notices at the Mine Gate")];
+pub const BOARDS: [(&str, &str); 4] = [
+    ("town", "Village Notices"),
+    ("harbour", "Harbour Notices"),
+    ("inn", "Pinned Up at the Inn"),
+    ("mine", "Notices at the Mine Gate"),
+];
 /// Cards on one board at a time.
 pub const PINS: usize = 3;
 
 pub static ERRANDS: LazyLock<Vec<Errand>> = LazyLock::new(|| {
     let mut v: Vec<Errand> = vec![];
     let who = |n: &str| npc_ix(n).unwrap_or_else(|| panic!("errands: nobody called {n}"));
-    let many = |s: &str| { let (a, b) = s.split_once(':').unwrap_or((s, "1")); (a.to_string(), b.parse::<u32>().unwrap_or_else(|_| panic!("errands: {s}"))) };
+    let many = |s: &str| {
+        let (a, b) = s.split_once(':').unwrap_or((s, "1"));
+        (a.to_string(), b.parse::<u32>().unwrap_or_else(|_| panic!("errands: {s}")))
+    };
     for l in crate::data::script(include_str!("../data/errands.txt")) {
         if let Some(h) = l.strip_prefix('[') {
             let (id, rest) = h.split_once("] ").unwrap();
             let p: Vec<&str> = rest.split(" | ").collect();
             let (g, b) = p[0].split_once(' ').unwrap();
             assert!(BOARDS.iter().any(|x| x.0 == b), "errands: no board {b}");
-            v.push(Errand { id: id.into(), giver: who(g), board: b.into(), needs: p[1].split_whitespace().map(|s| s.into()).collect(), title: p[2].into(), notice: String::new(), reward: p[3].split(',').map(many).collect(), legs: vec![] });
+            v.push(Errand {
+                id: id.into(),
+                giver: who(g),
+                board: b.into(),
+                needs: p[1].split_whitespace().map(|s| s.into()).collect(),
+                title: p[2].into(),
+                notice: String::new(),
+                reward: p[3].split(',').map(many).collect(),
+                legs: vec![],
+            });
             continue;
         }
         let e = v.last_mut().unwrap();
-        if let Some(t) = l.strip_prefix("notice: ") { e.notice = t.into() }
-        else if let Some(t) = l.strip_prefix("> ") {
+        if let Some(t) = l.strip_prefix("notice: ") {
+            e.notice = t.into()
+        } else if let Some(t) = l.strip_prefix("> ") {
             let (a, journal) = t.split_once(" :: ").unwrap_or_else(|| panic!("errands: {l}"));
             let w: Vec<&str> = a.split_whitespace().collect();
             let step = match w[0] {
-                "bring" => { let (i, n) = many(w[1]); Step::Bring(it(&i), n, who(w[2])) }
+                "bring" => {
+                    let (i, n) = many(w[1]);
+                    Step::Bring(it(&i), n, who(w[2]))
+                }
                 "talk" => Step::Talk(who(w[1])),
-                "go" => { assert!(resolve_spot(w[1]).is_some(), "errands: {l}"); Step::Go(w[1].into()) }
+                "go" => {
+                    assert!(resolve_spot(w[1]).is_some(), "errands: {l}");
+                    Step::Go(w[1].into())
+                }
                 "count" => Step::Count(w[1].into(), w[2].parse().unwrap()),
                 x => panic!("errands: unknown step {x}"),
             };
@@ -49,18 +91,29 @@ pub static ERRANDS: LazyLock<Vec<Errand>> = LazyLock::new(|| {
     }
     v
 });
-pub fn errand(id: &str) -> &'static Errand { ERRANDS.iter().find(|e| e.id == id).unwrap_or_else(|| panic!("errand {id}")) }
+pub fn errand(id: &str) -> &'static Errand {
+    ERRANDS.iter().find(|e| e.id == id).unwrap_or_else(|| panic!("errand {id}"))
+}
 
 impl Errand {
     /// Who this step is with.
-    pub fn with(&self, k: usize) -> Option<usize> { match self.legs.get(k)?.step { Step::Bring(_, _, n) | Step::Talk(n) => Some(n), Step::Count(..) => Some(self.giver), Step::Go(_) => None } }
+    pub fn with(&self, k: usize) -> Option<usize> {
+        match self.legs.get(k)?.step {
+            Step::Bring(_, _, n) | Step::Talk(n) => Some(n),
+            Step::Count(..) => Some(self.giver),
+            Step::Go(_) => None,
+        }
+    }
 }
 
 impl World {
-    pub fn errand_done(&self, id: &str) -> bool { self.quests_done.contains(&format!("errand_{id}")) }
+    pub fn errand_done(&self, id: &str) -> bool {
+        self.quests_done.contains(&format!("errand_{id}"))
+    }
     /// Could this card be on its board today?
     pub fn errand_open(&self, e: &Errand) -> bool {
-        !self.errand_done(&e.id) && !self.errands.contains_key(&e.id)
+        !self.errand_done(&e.id)
+            && !self.errands.contains_key(&e.id)
             && (0..e.legs.len()).filter_map(|k| e.with(k)).chain([e.giver]).all(|i| !self.npc_hidden(i))
             && e.needs.iter().all(|n| match n.split_once(':') {
                 Some(("ch", k)) => self.tales_heard(e.giver) >= k.parse().unwrap(),
@@ -69,20 +122,32 @@ impl World {
             })
     }
     /// What is pinned to a board: the oldest few that nobody has taken.
-    pub fn pinned(&self, board: &str) -> Vec<&'static Errand> { ERRANDS.iter().filter(|e| e.board == board && self.errand_open(e)).take(PINS).collect() }
+    pub fn pinned(&self, board: &str) -> Vec<&'static Errand> {
+        ERRANDS.iter().filter(|e| e.board == board && self.errand_open(e)).take(PINS).collect()
+    }
     /// The board the player is standing at.
     pub fn board_here(&self) -> &'static str {
-        match self.p.map { MapId::Inn => "inn", MapId::Mountain => "mine", MapId::Town if self.p.tile().0 > 76 => "harbour", _ => "town" }
+        match self.p.map {
+            MapId::Inn => "inn",
+            MapId::Mountain => "mine",
+            MapId::Town if self.p.tile().0 > 76 => "harbour",
+            _ => "town",
+        }
     }
     pub fn take_errand(&mut self, id: &str) -> bool {
-        if !self.errand_open(errand(id)) { return false }
+        if !self.errand_open(errand(id)) {
+            return false;
+        }
         self.begin_leg(id, 0);
         self.toast(format!("Taken down: {}", errand(id).title));
         self.sfx("quest");
         true
     }
     fn begin_leg(&mut self, id: &str, k: usize) {
-        let base = match &errand(id).legs[k].step { Step::Count(s, _) => self.stat(s), _ => 0 };
+        let base = match &errand(id).legs[k].step {
+            Step::Count(s, _) => self.stat(s),
+            _ => 0,
+        };
         self.errands.insert(id.into(), (k as u32, base));
     }
     /// How far along the step in hand is.
@@ -96,21 +161,43 @@ impl World {
     }
     /// A job that this villager is waiting to hear about, and that is ready to be told.
     pub fn errand_with(&self, i: usize) -> Option<&str> {
-        self.errands.iter().find(|(id, v)| {
-            let e = errand(id);
-            e.with(v.0 as usize) == Some(i) && match e.legs[v.0 as usize].step { Step::Talk(_) => true, _ => { let (h, n) = self.leg_progress(id); h >= n } }
-        }).map(|x| x.0.as_str())
+        self.errands
+            .iter()
+            .find(|(id, v)| {
+                let e = errand(id);
+                e.with(v.0 as usize) == Some(i)
+                    && match e.legs[v.0 as usize].step {
+                        Step::Talk(_) => true,
+                        _ => {
+                            let (h, n) = self.leg_progress(id);
+                            h >= n
+                        }
+                    }
+            })
+            .map(|x| x.0.as_str())
     }
     pub(crate) fn start_leg_chat(&mut self, id: &str) {
         let (e, k) = (errand(id), self.errands[id].0 as usize);
-        self.chat = Some(Chat { npc: e.with(k).unwrap_or(e.giver), tale: None, errand: Some(id.into()), beats: e.legs[k].beats.clone().into(), line: None, replies: vec![] });
+        self.chat = Some(Chat {
+            npc: e.with(k).unwrap_or(e.giver),
+            tale: None,
+            errand: Some(id.into()),
+            beats: e.legs[k].beats.clone().into(),
+            line: None,
+            replies: vec![],
+        });
         self.chat_on();
     }
     /// The step has been told to the end.
     pub(crate) fn finish_leg(&mut self, id: &str) {
         let (e, Some(&(k, _))) = (errand(id), self.errands.get(id)) else { return };
-        if let Step::Bring(i, n, _) = e.legs[k as usize].step { self.p.take(i, n); }
-        if let Some(i) = e.with(k as usize) { self.add_points(i, 15); self.npcs[i].met = true }
+        if let Step::Bring(i, n, _) = e.legs[k as usize].step {
+            self.p.take(i, n);
+        }
+        if let Some(i) = e.with(k as usize) {
+            self.add_points(i, 15);
+            self.npcs[i].met = true
+        }
         if k as usize + 1 < e.legs.len() {
             self.begin_leg(id, k as usize + 1);
             self.toast(e.legs[k as usize + 1].journal.clone());
@@ -123,13 +210,25 @@ impl World {
         self.count("errands", 1);
         self.toast(format!("Done: {}!", e.title));
         self.sfx("fanfare");
-        for (k, n) in &e.reward { if k == "g" { self.p.gold += *n as i64; self.toast(format!("+{n}g")) } else { self.give(Stack::new(it(k), *n)) } }
+        for (k, n) in &e.reward {
+            if k == "g" {
+                self.p.gold += *n as i64;
+                self.toast(format!("+{n}g"))
+            } else {
+                self.give(Stack::new(it(k), *n))
+            }
+        }
     }
     /// Places to be looked at count as soon as you are standing in them.
     pub(crate) fn tick_errands(&mut self) {
-        if self.errands.is_empty() || self.chat.is_some() || self.scene.is_some() || self.fest.is_some() || self.fishing.is_some() { return }
+        if self.errands.is_empty() || self.chat.is_some() || self.scene.is_some() || self.fest.is_some() || self.fishing.is_some()
+        {
+            return;
+        }
         let (m, t) = (self.p.map, self.p.tile());
         let here = self.errands.iter().find(|(id, v)| matches!(&errand(id).legs[v.0 as usize].step, Step::Go(s) if resolve_spot(s).is_some_and(|(a, x, y)| a == m && (x - t.0).abs() <= 2 && (y - t.1).abs() <= 2))).map(|x| x.0.clone());
-        if let Some(id) = here { self.start_leg_chat(&id) }
+        if let Some(id) = here {
+            self.start_leg_chat(&id)
+        }
     }
 }

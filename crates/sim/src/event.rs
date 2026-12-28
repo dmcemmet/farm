@@ -4,10 +4,28 @@ use crate::map::*;
 use crate::world::*;
 
 #[derive(Clone, Debug)]
-pub struct Actor { pub id: String, pub x: f32, pub y: f32, pub dir: Dir, pub to: Option<(f32, f32)>, pub walk: f32, pub moving: bool, pub emote: Option<(char, f32)>, pub speed: f32, /** What they are busy with, if anything. */ pub act: Option<(crate::life::Doing, Dir)> }
+pub struct Actor {
+    pub id: String,
+    pub x: f32,
+    pub y: f32,
+    pub dir: Dir,
+    pub to: Option<(f32, f32)>,
+    pub walk: f32,
+    pub moving: bool,
+    pub emote: Option<(char, f32)>,
+    pub speed: f32,
+    /** What they are busy with, if anything. */
+    pub act: Option<(crate::life::Doing, Dir)>,
+}
 /// Scenery that only exists for the length of a scene.
 #[derive(Clone, Debug)]
-pub struct Extra { pub kind: String, pub x: f32, pub y: f32, pub to: Option<(f32, f32)>, pub speed: f32 }
+pub struct Extra {
+    pub kind: String,
+    pub x: f32,
+    pub y: f32,
+    pub to: Option<(f32, f32)>,
+    pub speed: f32,
+}
 
 /// People who pass through a story without moving in.
 pub const STRANGERS: [(&str, &str, &str); 7] = [
@@ -19,10 +37,17 @@ pub const STRANGERS: [(&str, &str, &str); 7] = [
     ("marta", "Marta", "skin:8a5a3c hair:ponytail haircol:2e2420 eye:6a5a3a top:shirt topcol:b89048 under:f4ecd8 bottom:4a5a5a acc:neckerchief,badge,round,keen,tilt3,grin build:petite"),
     ("tom", "Tom Stone", "skin:d0a078 hair:crew haircol:5a4638 eye:5a5a4a top:vest topcol:7a5a40 under:e8dcc4 bottom:4a4440 acc:hat_flat,neckerchief,round,thickbrow,rosy,tilt-3,grin build:broad"),
 ];
-pub fn stranger(id: &str) -> Option<&'static (&'static str, &'static str, &'static str)> { STRANGERS.iter().find(|s| s.0 == id) }
+pub fn stranger(id: &str) -> Option<&'static (&'static str, &'static str, &'static str)> {
+    STRANGERS.iter().find(|s| s.0 == id)
+}
 
 #[derive(Clone, Debug, PartialEq)]
-pub struct Line { pub who: Option<String>, pub mood: String, pub text: String, pub choices: Vec<(String, String)> }
+pub struct Line {
+    pub who: Option<String>,
+    pub mood: String,
+    pub text: String,
+    pub choices: Vec<(String, String)>,
+}
 
 #[derive(Clone, Debug)]
 pub struct Scene {
@@ -38,19 +63,29 @@ pub struct Scene {
     pub petals: bool,
     pub music: Option<String>,
     pub extras: Vec<Extra>,
-    /** Where the camera has been told to look. */ pub look: Option<(f32, f32)>,
-    /** Where the player has been told to walk. */ pub walk: Option<(f32, f32)>,
+    /** Where the camera has been told to look. */
+    pub look: Option<(f32, f32)>,
+    /** Where the player has been told to walk. */
+    pub walk: Option<(f32, f32)>,
     pub sky: Option<Weather>,
     pub hour: Option<f32>,
-    /** Everything from this line of tiles down is under water. */ pub flood: Option<(f32, f32)>,
+    /** Everything from this line of tiles down is under water. */
+    pub flood: Option<(f32, f32)>,
     pub confetti: bool,
     pub fireworks: bool,
-    /** Long ago: the colours of an old photograph. */ pub past: bool,
-    /** The player is only watching. */ pub absent: bool,
+    /** Long ago: the colours of an old photograph. */
+    pub past: bool,
+    /** The player is only watching. */
+    pub absent: bool,
 }
 
 fn dir(s: Option<&str>) -> Dir {
-    match s { Some("up") => Dir::Up, Some("left") => Dir::Left, Some("right") => Dir::Right, _ => Dir::Down }
+    match s {
+        Some("up") => Dir::Up,
+        Some("left") => Dir::Left,
+        Some("right") => Dir::Right,
+        _ => Dir::Down,
+    }
 }
 
 impl World {
@@ -60,30 +95,57 @@ impl World {
             "map" => self.p.map.key() == a,
             "fri" => self.weekday() == 4,
             "after" => self.day >= a.parse().unwrap(),
-            "ch" => { let (n, k) = a.split_once(':').unwrap(); self.tales_heard(npc_ix(n).unwrap()) as u32 >= k.parse::<u32>().unwrap() }
+            "ch" => {
+                let (n, k) = a.split_once(':').unwrap();
+                self.tales_heard(npc_ix(n).unwrap()) as u32 >= k.parse::<u32>().unwrap()
+            }
             "seen" => self.seen_events.contains(a),
             "flag" => self.flag(a),
             "noflag" => !self.flag(a),
             "season" => SEASONS[self.season()].eq_ignore_ascii_case(a),
-            "day>=" => if self.day < 28 && a.parse::<u32>().unwrap_or(99) < 10 { self.dom() >= a.parse().unwrap_or(99) } else { self.dom() >= a.parse().unwrap_or(99) || self.day >= 28 && a.parse::<u32>().unwrap_or(99) < 10 },
+            "day>=" => {
+                if self.day < 28 && a.parse::<u32>().unwrap_or(99) < 10 {
+                    self.dom() >= a.parse().unwrap_or(99)
+                } else {
+                    self.dom() >= a.parse().unwrap_or(99) || self.day >= 28 && a.parse::<u32>().unwrap_or(99) < 10
+                }
+            }
             "year>=" => self.year() >= a.parse().unwrap_or(99),
             "rank" => self.rank() >= a.parse().unwrap_or(99),
-            "hour" => { let (x, y) = a.split_once('-').unwrap(); self.hour() >= x.parse().unwrap() && self.hour() < y.parse().unwrap() }
-            "hearts" => { let (n, h) = a.split_once(':').unwrap(); self.npcs[npc_ix(n).unwrap()].hearts() >= h.parse().unwrap() }
+            "hour" => {
+                let (x, y) = a.split_once('-').unwrap();
+                self.hour() >= x.parse().unwrap() && self.hour() < y.parse().unwrap()
+            }
+            "hearts" => {
+                let (n, h) = a.split_once(':').unwrap();
+                self.npcs[npc_ix(n).unwrap()].hearts() >= h.parse().unwrap()
+            }
             x => panic!("unknown event condition {x}"),
         }
     }
     pub fn check_events(&mut self) {
-        if self.scene.is_some() || self.fest.is_some() || self.fishing.is_some() { return }
+        if self.scene.is_some() || self.fest.is_some() || self.fishing.is_some() {
+            return;
+        }
         for e in &DATA.events {
             // the town's own story keeps to one scene a day, however long you have been away from it
-            if e.conds.iter().any(|c| c[0] == "after") && self.stat("arc_day") == self.day { continue }
-            if e.manual || self.seen_events.contains(&e.id) || !e.conds.iter().all(|c| self.cond(c)) { continue }
-            if e.conds.iter().any(|c| c[0] == "after") { self.stats.insert("arc_day".into(), self.day); }
+            if e.conds.iter().any(|c| c[0] == "after") && self.stat("arc_day") == self.day {
+                continue;
+            }
+            if e.manual || self.seen_events.contains(&e.id) || !e.conds.iter().all(|c| self.cond(c)) {
+                continue;
+            }
+            if e.conds.iter().any(|c| c[0] == "after") {
+                self.stats.insert("arc_day".into(), self.day);
+            }
             self.start_event(&e.id);
             return;
         }
-        if self.stat("wedding_day") > 0 && self.day >= self.stat("wedding_day") && self.stat("fiance") > 0 && self.p.spouse.is_none() {
+        if self.stat("wedding_day") > 0
+            && self.day >= self.stat("wedding_day")
+            && self.stat("fiance") > 0
+            && self.p.spouse.is_none()
+        {
             self.start_event("wedding");
         }
     }
@@ -92,17 +154,45 @@ impl World {
         self.seen_events.insert(id.into());
         self.p.act = None;
         self.fishing = None;
-        self.scene = Some(Scene { id: id.into(), script: e.script.clone(), pc: 0, wait: 0.0, actors: vec![], line: None, fade: 0.0, fade_to: 0.0, night: false, petals: false, music: None, extras: vec![], look: None, walk: None, sky: None, hour: None, flood: None, confetti: false, fireworks: false, past: false, absent: false });
+        self.scene = Some(Scene {
+            id: id.into(),
+            script: e.script.clone(),
+            pc: 0,
+            wait: 0.0,
+            actors: vec![],
+            line: None,
+            fade: 0.0,
+            fade_to: 0.0,
+            night: false,
+            petals: false,
+            music: None,
+            extras: vec![],
+            look: None,
+            walk: None,
+            sky: None,
+            hour: None,
+            flood: None,
+            confetti: false,
+            fireworks: false,
+            past: false,
+            absent: false,
+        });
     }
     fn who(&self, s: &str) -> String {
-        if s == "spouse" { DATA.npcs[(self.stat("fiance").max(1) - 1) as usize].id.clone() } else { s.into() }
+        if s == "spouse" {
+            DATA.npcs[(self.stat("fiance").max(1) - 1) as usize].id.clone()
+        } else {
+            s.into()
+        }
     }
 
     pub fn scene_advance(&mut self, choice: usize) {
         let Some(s) = &mut self.scene else { return };
         if let Some(l) = s.line.take() {
             if let Some((_, lab)) = l.choices.get(choice) {
-                if let Some(p) = s.script.iter().position(|x| x.strip_prefix("label ") == Some(lab)) { s.pc = p }
+                if let Some(p) = s.script.iter().position(|x| x.strip_prefix("label ") == Some(lab)) {
+                    s.pc = p
+                }
             }
         }
     }
@@ -112,13 +202,22 @@ impl World {
         s.fade += (s.fade_to - s.fade).clamp(-dt * 2.2, dt * 2.2);
         for a in &mut s.actors {
             a.moving = false;
-            if let Some((_, t)) = &mut a.emote { *t -= dt; if *t <= 0.0 { a.emote = None } }
+            if let Some((_, t)) = &mut a.emote {
+                *t -= dt;
+                if *t <= 0.0 {
+                    a.emote = None
+                }
+            }
             if let Some((tx, ty)) = a.to {
                 let (dx, dy) = (tx - a.x, ty - a.y);
                 let d = (dx * dx + dy * dy).sqrt();
                 let st = a.speed * dt;
                 a.moving = true;
-                if d <= st { a.x = tx; a.y = ty; a.to = None } else {
+                if d <= st {
+                    a.x = tx;
+                    a.y = ty;
+                    a.to = None
+                } else {
                     a.dir = Dir::of(dx, dy);
                     a.x += dx / d * st;
                     a.y += dy / d * st;
@@ -130,19 +229,42 @@ impl World {
             if let Some((tx, ty)) = e.to {
                 let (dx, dy) = (tx - e.x, ty - e.y);
                 let (d, st) = ((dx * dx + dy * dy).sqrt(), e.speed * dt);
-                if d <= st { (e.x, e.y, e.to) = (tx, ty, None) } else { e.x += dx / d * st; e.y += dy / d * st }
+                if d <= st {
+                    (e.x, e.y, e.to) = (tx, ty, None)
+                } else {
+                    e.x += dx / d * st;
+                    e.y += dy / d * st
+                }
             }
         }
         self.p.moving = false;
         if let Some((tx, ty)) = s.walk {
             let (dx, dy) = (tx - self.p.x, ty - self.p.y);
             let (d, st) = ((dx * dx + dy * dy).sqrt(), 54.0 * dt);
-            if d <= st { (self.p.x, self.p.y) = (tx, ty); s.walk = None } else { self.p.dir = Dir::of(dx, dy); self.p.x += dx / d * st; self.p.y += dy / d * st; self.p.walk += st; self.p.moving = true }
+            if d <= st {
+                (self.p.x, self.p.y) = (tx, ty);
+                s.walk = None
+            } else {
+                self.p.dir = Dir::of(dx, dy);
+                self.p.x += dx / d * st;
+                self.p.y += dy / d * st;
+                self.p.walk += st;
+                self.p.moving = true
+            }
         }
-        if let Some((y, to)) = &mut s.flood { *y += (*to - *y).clamp(-dt * 70.0, dt * 70.0) }
-        let busy = s.walk.is_some() || s.wait > 0.0 || s.line.is_some() || s.actors.iter().any(|a| a.to.is_some()) || (s.fade - s.fade_to).abs() > 0.01;
+        if let Some((y, to)) = &mut s.flood {
+            *y += (*to - *y).clamp(-dt * 70.0, dt * 70.0)
+        }
+        let busy = s.walk.is_some()
+            || s.wait > 0.0
+            || s.line.is_some()
+            || s.actors.iter().any(|a| a.to.is_some())
+            || (s.fade - s.fade_to).abs() > 0.01;
         s.wait -= dt;
-        if busy { self.scene = Some(s); return }
+        if busy {
+            self.scene = Some(s);
+            return;
+        }
         let mut steps = 0;
         while s.pc < s.script.len() && steps < 200 {
             steps += 1;
@@ -150,11 +272,18 @@ impl World {
             s.pc += 1;
             let (cmd, rest) = line.split_once(' ').unwrap_or((&line, ""));
             let w: Vec<&str> = rest.split_whitespace().collect();
-            let px = |a: &str| a.parse::<f32>().unwrap_or_else(|_| panic!("bad coordinate in event {}: {line}", s.id)) * TILE + 8.0;
+            let px =
+                |a: &str| a.parse::<f32>().unwrap_or_else(|_| panic!("bad coordinate in event {}: {line}", s.id)) * TILE + 8.0;
             let py = |a: &str| a.parse::<f32>().unwrap() * TILE + 13.0;
             match cmd {
-                "fade" => { s.fade_to = if w[0] == "out" { 1.0 } else { 0.0 }; break }
-                "wait" => { s.wait = w[0].parse().unwrap(); break }
+                "fade" => {
+                    s.fade_to = if w[0] == "out" { 1.0 } else { 0.0 };
+                    break;
+                }
+                "wait" => {
+                    s.wait = w[0].parse().unwrap();
+                    break;
+                }
                 "scene" => {
                     let m = MapId::from_key(w[0]).unwrap();
                     self.p.map = m;
@@ -168,103 +297,274 @@ impl World {
                 "place" => {
                     let id = self.who(w[0]);
                     let (x, y, d) = (px(w[1]), py(w[2]), dir(w.get(3).copied()));
-                    if id == "player" { self.p.x = x; self.p.y = y; self.p.dir = d } else {
+                    if id == "player" {
+                        self.p.x = x;
+                        self.p.y = y;
+                        self.p.dir = d
+                    } else {
                         s.actors.retain(|a| a.id != id);
-                        s.actors.push(Actor { id, x, y, dir: d, to: None, walk: 0.0, moving: false, emote: None, speed: 48.0, act: None });
+                        s.actors.push(Actor {
+                            id,
+                            x,
+                            y,
+                            dir: d,
+                            to: None,
+                            walk: 0.0,
+                            moving: false,
+                            emote: None,
+                            speed: 48.0,
+                            act: None,
+                        });
                     }
                 }
                 // `move` waits for them to arrive; `go` and `run` let the script carry on until something else waits
                 "move" | "go" | "run" => {
                     let t = (px(w[1]), py(w[2]));
                     let id = self.who(w[0]);
-                    if id == "player" { s.walk = Some(t) }
-                    else if let Some(a) = s.actors.iter_mut().find(|a| a.id == id) { a.to = Some(t); a.act = None; a.speed = if cmd == "run" { 92.0 } else { 48.0 } }
-                    if cmd == "move" { break }
+                    if id == "player" {
+                        s.walk = Some(t)
+                    } else if let Some(a) = s.actors.iter_mut().find(|a| a.id == id) {
+                        a.to = Some(t);
+                        a.act = None;
+                        a.speed = if cmd == "run" { 92.0 } else { 48.0 }
+                    }
+                    if cmd == "move" {
+                        break;
+                    }
                 }
-                "face" => { let d = dir(w.get(1).copied()); if w[0] == "player" { self.p.dir = d } else if let Some(a) = s.actors.iter_mut().find(|a| a.id == w[0]) { a.dir = d } }
+                "face" => {
+                    let d = dir(w.get(1).copied());
+                    if w[0] == "player" {
+                        self.p.dir = d
+                    } else if let Some(a) = s.actors.iter_mut().find(|a| a.id == w[0]) {
+                        a.dir = d
+                    }
+                }
                 "act" => {
-                    let d = if w[1] == "stop" { None } else { Some(crate::life::Doing::named(w[1]).unwrap_or_else(|| panic!("nobody knows how to {} in {}", w[1], s.id))) };
-                    for a in s.actors.iter_mut().filter(|a| w[0] == "all" || a.id == w[0]) { let to = w.get(2).map_or(a.dir, |x| dir(Some(x))); a.act = d.map(|d| (d, to)); a.dir = to }
+                    let d = if w[1] == "stop" {
+                        None
+                    } else {
+                        Some(
+                            crate::life::Doing::named(w[1]).unwrap_or_else(|| panic!("nobody knows how to {} in {}", w[1], s.id)),
+                        )
+                    };
+                    for a in s.actors.iter_mut().filter(|a| w[0] == "all" || a.id == w[0]) {
+                        let to = w.get(2).map_or(a.dir, |x| dir(Some(x)));
+                        a.act = d.map(|d| (d, to));
+                        a.dir = to
+                    }
                 }
                 "look" => s.look = if w[0] == "player" { None } else { Some((px(w[0]), py(w[1]))) },
                 "extra" => s.extras.push(Extra { kind: w[0].into(), x: px(w[1]), y: py(w[2]), to: None, speed: 0.0 }),
-                "sail" => { let t = (px(w[1]), py(w[2])); let v = w.get(3).map_or(30.0, |v| v.parse().unwrap()); if let Some(e) = s.extras.iter_mut().find(|e| e.kind == w[0]) { e.to = Some(t); e.speed = v } }
+                "sail" => {
+                    let t = (px(w[1]), py(w[2]));
+                    let v = w.get(3).map_or(30.0, |v| v.parse().unwrap());
+                    if let Some(e) = s.extras.iter_mut().find(|e| e.kind == w[0]) {
+                        e.to = Some(t);
+                        e.speed = v
+                    }
+                }
                 "clear" => s.extras.retain(|e| e.kind != w[0]),
-                "sky" => s.sky = Some(match w[0] { "rain" => Weather::Rain, "storm" => Weather::Storm, "snow" => Weather::Snow, "wind" => Weather::Wind, _ => Weather::Sun }),
-                "hour" => { s.hour = Some(w[0].parse().unwrap()); s.night = false }
-                "flood" => { let y = w[0].parse::<f32>().unwrap() * TILE; let from = s.flood.map_or(y, |f| f.0); s.flood = Some((from, y)) }
+                "sky" => {
+                    s.sky = Some(match w[0] {
+                        "rain" => Weather::Rain,
+                        "storm" => Weather::Storm,
+                        "snow" => Weather::Snow,
+                        "wind" => Weather::Wind,
+                        _ => Weather::Sun,
+                    })
+                }
+                "hour" => {
+                    s.hour = Some(w[0].parse().unwrap());
+                    s.night = false
+                }
+                "flood" => {
+                    let y = w[0].parse::<f32>().unwrap() * TILE;
+                    let from = s.flood.map_or(y, |f| f.0);
+                    s.flood = Some((from, y))
+                }
                 "dry" => s.flood = None,
                 "confetti" => s.confetti = true,
                 "fireworks" => s.fireworks = true,
-                "past" => { s.past = w[0] == "on"; if !s.past { s.absent = false } }
+                "past" => {
+                    s.past = w[0] == "on";
+                    if !s.past {
+                        s.absent = false
+                    }
+                }
                 "hide" if w[0] == "player" => s.absent = true,
                 "hide" => s.actors.retain(|a| a.id != w[0]),
                 "night" => s.night = true,
                 "petals" => s.petals = true,
-                "emote" => { if let Some(a) = s.actors.iter_mut().find(|a| a.id == w[0]) { a.emote = Some((w[1].chars().next().unwrap(), 1.2)) } self.sfx("emote"); s.wait = 0.6; break }
+                "emote" => {
+                    if let Some(a) = s.actors.iter_mut().find(|a| a.id == w[0]) {
+                        a.emote = Some((w[1].chars().next().unwrap(), 1.2))
+                    }
+                    self.sfx("emote");
+                    s.wait = 0.6;
+                    break;
+                }
                 "say" | "narrate" | "choice" => {
-                    let (who, text) = if cmd == "narrate" { (None, rest) } else { let (a, b) = rest.split_once(' ').unwrap(); (Some(self.who(a)), b) };
+                    let (who, text) = if cmd == "narrate" {
+                        (None, rest)
+                    } else {
+                        let (a, b) = rest.split_once(' ').unwrap();
+                        (Some(self.who(a)), b)
+                    };
                     let mut parts = text.split('|');
                     let (mood, body) = crate::npc::split_mood(parts.next().unwrap());
                     let body = if body.trim().is_empty() { "..." } else { body };
-                    let choices = parts.map(|p| { let (t, l) = p.rsplit_once('=').unwrap_or((p, "")); (self.speak("", t), l.to_string()) }).collect();
+                    let choices = parts
+                        .map(|p| {
+                            let (t, l) = p.rsplit_once('=').unwrap_or((p, ""));
+                            (self.speak("", t), l.to_string())
+                        })
+                        .collect();
                     s.line = Some(Line { text: self.speak(who.as_deref().unwrap_or(""), body), who, mood, choices });
                     self.sfx("talk");
                     break;
                 }
                 "label" => {}
-                "unless" => if !self.flag(w[0]) { let l = format!("label {}", w[1]); s.pc = s.script.iter().position(|x| *x == l).unwrap_or_else(|| panic!("no {l} in {}", s.id)) },
+                "unless" => {
+                    if !self.flag(w[0]) {
+                        let l = format!("label {}", w[1]);
+                        s.pc = s.script.iter().position(|x| *x == l).unwrap_or_else(|| panic!("no {l} in {}", s.id))
+                    }
+                }
                 // everybody who isn't on yet, each in their own chair at the inn
-                "company" => for (n, x, y) in crate::life::SEATS {
-                    let i = npc_ix(n).unwrap();
-                    if self.npc_hidden(i) || s.actors.iter().any(|a| a.id == n) { continue }
-                    let act = Some((if (x + y) % 3 == 0 { crate::life::Doing::Eat } else { crate::life::Doing::Drink }, if y < 7 { Dir::Up } else { Dir::Down }));
-                    s.actors.push(Actor { id: n.into(), x: x as f32 * TILE + 8.0, y: y as f32 * TILE + 13.0, dir: Dir::Down, to: None, walk: 0.0, moving: false, emote: None, speed: 48.0, act });
-                },
+                "company" => {
+                    for (n, x, y) in crate::life::SEATS {
+                        let i = npc_ix(n).unwrap();
+                        if self.npc_hidden(i) || s.actors.iter().any(|a| a.id == n) {
+                            continue;
+                        }
+                        let act = Some((
+                            if (x + y) % 3 == 0 { crate::life::Doing::Eat } else { crate::life::Doing::Drink },
+                            if y < 7 { Dir::Up } else { Dir::Down },
+                        ));
+                        s.actors.push(Actor {
+                            id: n.into(),
+                            x: x as f32 * TILE + 8.0,
+                            y: y as f32 * TILE + 13.0,
+                            dir: Dir::Down,
+                            to: None,
+                            walk: 0.0,
+                            moving: false,
+                            emote: None,
+                            speed: 48.0,
+                            act,
+                        });
+                    }
+                }
                 // everybody who isn't on yet, in rows round a spot, looking up at it
                 "gather" => {
                     let (cx, cy): (i32, i32) = (w[0].parse().unwrap(), w[1].parse().unwrap());
                     let mut k = 0i32;
                     for (i, n) in DATA.npcs.iter().enumerate() {
-                        if self.npc_hidden(i) || s.actors.iter().any(|a| a.id == n.id) { continue }
+                        if self.npc_hidden(i) || s.actors.iter().any(|a| a.id == n.id) {
+                            continue;
+                        }
                         while k < 200 {
                             let (row, col) = (k / 11, k % 11);
                             k += 1;
                             let (x, y) = (cx + (col - 5) * 2 + row % 2, cy + row * 2);
-                            let taken = s.actors.iter().any(|a| (a.x - x as f32 * TILE - 8.0).abs() < 12.0 && (a.y - y as f32 * TILE - 13.0).abs() < 12.0) || self.p.tile() == (x, y);
-                            if taken || self.map(self.p.map).is_solid(x, y) || self.map(self.p.map).at(x, y) == G::Water { continue }
-                            s.actors.push(Actor { id: n.id.clone(), x: x as f32 * TILE + 8.0, y: y as f32 * TILE + 13.0, dir: Dir::Up, to: None, walk: 0.0, moving: false, emote: None, speed: 48.0, act: None });
+                            let taken = s.actors.iter().any(|a| {
+                                (a.x - x as f32 * TILE - 8.0).abs() < 12.0 && (a.y - y as f32 * TILE - 13.0).abs() < 12.0
+                            }) || self.p.tile() == (x, y);
+                            if taken || self.map(self.p.map).is_solid(x, y) || self.map(self.p.map).at(x, y) == G::Water {
+                                continue;
+                            }
+                            s.actors.push(Actor {
+                                id: n.id.clone(),
+                                x: x as f32 * TILE + 8.0,
+                                y: y as f32 * TILE + 13.0,
+                                dir: Dir::Up,
+                                to: None,
+                                walk: 0.0,
+                                moving: false,
+                                emote: None,
+                                speed: 48.0,
+                                act: None,
+                            });
                             break;
                         }
                     }
                 }
-                "goto" => { let l = format!("label {}", w[0]); s.pc = s.script.iter().position(|x| *x == l).unwrap_or_else(|| panic!("no {l} in {}", s.id)) }
-                "sfx" => { let k = SFX.iter().find(|k| **k == w[0]).unwrap_or_else(|| panic!("unknown sfx {}", w[0])); self.sfx(k); s.wait = 0.25; break }
+                "goto" => {
+                    let l = format!("label {}", w[0]);
+                    s.pc = s.script.iter().position(|x| *x == l).unwrap_or_else(|| panic!("no {l} in {}", s.id))
+                }
+                "sfx" => {
+                    let k = SFX.iter().find(|k| **k == w[0]).unwrap_or_else(|| panic!("unknown sfx {}", w[0]));
+                    self.sfx(k);
+                    s.wait = 0.25;
+                    break;
+                }
                 "shake" => self.ev.push(Ev::Shake(w[0].parse().unwrap())),
-                "flash" => { self.ev.push(Ev::Flash(w[0].parse().unwrap())); s.wait = 0.5; break }
+                "flash" => {
+                    self.ev.push(Ev::Flash(w[0].parse().unwrap()));
+                    s.wait = 0.5;
+                    break;
+                }
                 "music" => s.music = Some(w[0].into()),
-                "give" => if w[1] != "0" { self.give(Stack::new(it(w[0]), w[1].parse().unwrap())) },
+                "give" => {
+                    if w[1] != "0" {
+                        self.give(Stack::new(it(w[0]), w[1].parse().unwrap()))
+                    }
+                }
                 "flag" => {
-                    if w[0] == "married" { self.p.spouse = Some(self.stat("fiance") as usize - 1) }
+                    if w[0] == "married" {
+                        self.p.spouse = Some(self.stat("fiance") as usize - 1)
+                    }
                     self.flags.insert(w[0].into());
                 }
-                "quest" => { if w[0] != "done" { self.add_quest(w[0]) } self.check_quests() }
+                "quest" => {
+                    if w[0] != "done" {
+                        self.add_quest(w[0])
+                    }
+                    self.check_quests()
+                }
                 "heart" => self.add_points(npc_ix(w[0]).unwrap(), w[1].parse().unwrap()),
-                "spell" => if !self.p.spells.iter().any(|x| x == w[0]) { self.p.spells.push(w[0].into()); self.sfx("magic") },
-                "max" => { let v: f32 = w[1].parse().unwrap(); if w[0] == "stamina" { self.p.max_stamina += v; self.p.stamina += v } else { self.p.max_health += v; self.p.health += v } }
+                "spell" => {
+                    if !self.p.spells.iter().any(|x| x == w[0]) {
+                        self.p.spells.push(w[0].into());
+                        self.sfx("magic")
+                    }
+                }
+                "max" => {
+                    let v: f32 = w[1].parse().unwrap();
+                    if w[0] == "stamina" {
+                        self.p.max_stamina += v;
+                        self.p.stamina += v
+                    } else {
+                        self.p.max_health += v;
+                        self.p.health += v
+                    }
+                }
                 "mana" => self.p.mana = (self.p.mana + w[0].parse::<f32>().unwrap()).min(self.p.max_mana),
                 "renown" => self.add_renown(w[0].parse().unwrap()),
                 "end" => {
                     self.check_quests();
-                    if self.p.map == MapId::Mine && self.mine.is_none() { self.p.map = MapId::FarmHouse }
-                    if matches!(s.id.as_str(), "rekindling" | "vesper_wakes" | "wedding") { self.place_npcs_for_day() }
+                    if self.p.map == MapId::Mine && self.mine.is_none() {
+                        self.p.map = MapId::FarmHouse
+                    }
+                    if matches!(s.id.as_str(), "rekindling" | "vesper_wakes" | "wedding") {
+                        self.place_npcs_for_day()
+                    }
                     // A tree may have grown where the script stood us: step to the nearest open tile.
                     if self.box_blocked(self.p.map, self.p.x, self.p.y, false) {
                         let (x, y) = self.p.tile();
-                        let near = (1..12i32).flat_map(|d| (-d..=d).flat_map(move |a| (-d..=d).map(move |b| (a, b))).filter(move |(a, b)| a.abs().max(b.abs()) == d))
+                        let near = (1..12i32)
+                            .flat_map(|d| {
+                                (-d..=d)
+                                    .flat_map(move |a| (-d..=d).map(move |b| (a, b)))
+                                    .filter(move |(a, b)| a.abs().max(b.abs()) == d)
+                            })
                             .map(|(a, b)| ((x + a) as f32 * TILE + 8.0, (y + b) as f32 * TILE + 12.0))
                             .find(|p| !self.box_blocked(self.p.map, p.0, p.1, false));
-                        if let Some(p) = near { (self.p.x, self.p.y) = p }
+                        if let Some(p) = near {
+                            (self.p.x, self.p.y) = p
+                        }
                     }
                     // Carry on after the big ones wherever the script left us.
                     return;
@@ -272,16 +572,80 @@ impl World {
                 x => panic!("unknown event command {x} in {}", s.id),
             }
         }
-        if s.pc >= s.script.len() && s.line.is_none() && s.wait <= 0.0 { return }
+        if s.pc >= s.script.len() && s.line.is_none() && s.wait <= 0.0 {
+            return;
+        }
         self.scene = Some(s);
     }
 }
 
 /// Every sound effect name used anywhere; the synthesiser must implement all of them.
 pub const SFX: [&str; 67] = [
-    "step_grass", "step_stone", "step_wood", "swim", "jump", "land", "splash", "door", "locked", "deny", "swing", "pour", "till", "plant", "harvest",
-    "pickup", "chop", "treefall", "clink", "rockbreak", "break", "cut", "rustle", "place", "furnace", "chest", "charge", "eat", "gulp", "magic",
-    "levelup", "fanfare", "quest", "coin", "ship", "craft", "sizzle", "donate", "talk", "heart", "emote", "clang", "flame", "bird", "whoosh", "bell",
-    "cast", "plop", "bite", "hook", "reel", "catch", "ladder", "descend", "hit", "monsterdie", "hurt", "shoot", "cluck", "quack", "moo", "baa", "oink", "squeak",
-    "ui_move", "ui_ok", "cheers",
+    "step_grass",
+    "step_stone",
+    "step_wood",
+    "swim",
+    "jump",
+    "land",
+    "splash",
+    "door",
+    "locked",
+    "deny",
+    "swing",
+    "pour",
+    "till",
+    "plant",
+    "harvest",
+    "pickup",
+    "chop",
+    "treefall",
+    "clink",
+    "rockbreak",
+    "break",
+    "cut",
+    "rustle",
+    "place",
+    "furnace",
+    "chest",
+    "charge",
+    "eat",
+    "gulp",
+    "magic",
+    "levelup",
+    "fanfare",
+    "quest",
+    "coin",
+    "ship",
+    "craft",
+    "sizzle",
+    "donate",
+    "talk",
+    "heart",
+    "emote",
+    "clang",
+    "flame",
+    "bird",
+    "whoosh",
+    "bell",
+    "cast",
+    "plop",
+    "bite",
+    "hook",
+    "reel",
+    "catch",
+    "ladder",
+    "descend",
+    "hit",
+    "monsterdie",
+    "hurt",
+    "shoot",
+    "cluck",
+    "quack",
+    "moo",
+    "baa",
+    "oink",
+    "squeak",
+    "ui_move",
+    "ui_ok",
+    "cheers",
 ];

@@ -72,7 +72,11 @@ pub const FARM: [Site; 6] = [
 pub const REST: u32 = 3;
 
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
-pub enum Stage { Broken, Raising, Done }
+pub enum Stage {
+    Broken,
+    Raising,
+    Done,
+}
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Work {
@@ -85,30 +89,51 @@ pub struct Work {
     pub done: bool,
 }
 
-pub fn all() -> impl Iterator<Item = &'static Site> { SITES.iter().chain(&FARM) }
-pub fn site(id: &str) -> Option<&'static Site> { all().find(|s| s.id == id) }
+pub fn all() -> impl Iterator<Item = &'static Site> {
+    SITES.iter().chain(&FARM)
+}
+pub fn site(id: &str) -> Option<&'static Site> {
+    all().find(|s| s.id == id)
+}
 /// The job that changes this part of a map's artwork.
-pub fn site_of(m: MapId, prop: &str) -> Option<&'static Site> { all().find(|s| s.map == m && s.prop == prop) }
+pub fn site_of(m: MapId, prop: &str) -> Option<&'static Site> {
+    all().find(|s| s.map == m && s.prop == prop)
+}
 
 impl Site {
     /// Stood empty for years, rather than lived in and leaking.
-    pub fn ruin(&self) -> bool { self.shut.is_some() || matches!(self.id, "coop" | "barn") }
+    pub fn ruin(&self) -> bool {
+        self.shut.is_some() || matches!(self.id, "coop" | "barn")
+    }
     /// The tiles it stands on.
     fn covers(&self, x: i32, y: i32) -> bool {
         let on = |a: (i32, i32, i32, i32)| x >= a.0 && x < a.0 + a.2 && y >= a.1 && y < a.1 + a.3;
-        match self.id { "floor" => on((9, 5, 2, 2)), "coop" => on(crate::player::COOP_PLOT), "barn" => on(crate::player::BARN_PLOT), _ => static_map(self.map).props.iter().any(|p| p.kind == self.prop && on((p.x, p.y, p.w, p.h))) }
+        match self.id {
+            "floor" => on((9, 5, 2, 2)),
+            "coop" => on(crate::player::COOP_PLOT),
+            "barn" => on(crate::player::BARN_PLOT),
+            _ => static_map(self.map).props.iter().any(|p| p.kind == self.prop && on((p.x, p.y, p.w, p.h))),
+        }
     }
 }
 
 impl World {
     pub fn stage(&self, id: &str) -> Stage {
-        if id == "coop" && self.coop > 0 || id == "barn" && self.barn > 0 { return Stage::Done }
-        match self.works.get(id) { Some(w) if w.done => Stage::Done, Some(w) if w.ready.is_some() => Stage::Raising, _ => Stage::Broken }
+        if id == "coop" && self.coop > 0 || id == "barn" && self.barn > 0 {
+            return Stage::Done;
+        }
+        match self.works.get(id) {
+            Some(w) if w.done => Stage::Done,
+            Some(w) if w.ready.is_some() => Stage::Raising,
+            _ => Stage::Broken,
+        }
     }
     /// How the thing drawn as this prop stands today. Anything that never needed mending is done.
     pub fn prop_stage(&self, m: MapId, prop: &str) -> Stage {
         // Bram's own jobs put up scaffolding too
-        if m == MapId::Farm && self.build_queue.as_ref().is_some_and(|q| q.0 == prop) { return Stage::Raising }
+        if m == MapId::Farm && self.build_queue.as_ref().is_some_and(|q| q.0 == prop) {
+            return Stage::Raising;
+        }
         site_of(m, prop).map_or(Stage::Done, |s| self.stage(s.id))
     }
     /// The house is still a ruin, or not there at all.
@@ -129,7 +154,9 @@ impl World {
     }
     /// The job whose notice, boarded door or broken thing is at this tile.
     pub fn work_at(&self, m: MapId, x: i32, y: i32) -> Option<&'static Site> {
-        if !matches!(m, MapId::Town | MapId::Farm | MapId::FarmHouse) { return None }
+        if !matches!(m, MapId::Town | MapId::Farm | MapId::FarmHouse) {
+            return None;
+        }
         all().filter(|s| s.map == m && self.stage(s.id) != Stage::Done).find(|s| {
             m == MapId::Town && self.works.contains_key(s.id) && s.sign == (x, y)
                 || (m != MapId::Town || s.shut.is_some() || matches!(s.id, "fountain" | "bandstand")) && s.covers(x, y)
@@ -141,10 +168,16 @@ impl World {
     /// Look over a site: the notice if there is one, otherwise what can be seen from outside.
     pub fn look_at_work(&mut self, s: &'static Site) {
         if s.map != MapId::Town {
-            if self.build_queue.as_ref().is_some_and(|q| q.0 == s.prop) { return self.toast("Bram's people are hard at it.") }
-            if !self.works.contains_key(s.id) { self.offer_work(s) }
+            if self.build_queue.as_ref().is_some_and(|q| q.0 == s.prop) {
+                return self.toast("Bram's people are hard at it.");
+            }
+            if !self.works.contains_key(s.id) {
+                self.offer_work(s)
+            }
         }
-        if self.works.contains_key(s.id) { return self.ev.push(Ev::Open(Ui::Works(s.id.into()))) }
+        if self.works.contains_key(s.id) {
+            return self.ev.push(Ev::Open(Ui::Works(s.id.into())));
+        }
         self.toast(match s.id {
             "fountain" => "Dry, and cracked right across. Pennies in the leaves.",
             "bakery" => "An empty plot. Somebody has paced it out with string, twice.",
@@ -155,21 +188,40 @@ impl World {
     /// (thing, how many are needed) with the gold as `None`, last.
     pub fn work_needs(s: &Site) -> Vec<(Option<ItemId>, u32)> {
         let mut v: Vec<_> = s.needs.iter().map(|(k, n)| (Some(it(k)), *n)).collect();
-        if s.gold > 0 { v.push((None, s.gold)) }
+        if s.gold > 0 {
+            v.push((None, s.gold))
+        }
         v
     }
-    pub fn work_given(&self, s: &Site, i: usize) -> u32 { self.works.get(s.id).and_then(|w| w.given.get(i)).copied().unwrap_or(0) }
+    pub fn work_given(&self, s: &Site, i: usize) -> u32 {
+        self.works.get(s.id).and_then(|w| w.given.get(i)).copied().unwrap_or(0)
+    }
 
     /// Hand over as much of everything needed as the player is carrying. True if anything changed hands.
     pub fn give_to_work(&mut self, id: &str) -> bool {
         let Some(s) = site(id) else { return false };
-        if self.stage(id) != Stage::Broken || !self.works.contains_key(id) { return false }
+        if self.stage(id) != Stage::Broken || !self.works.contains_key(id) {
+            return false;
+        }
         let needs = World::work_needs(s);
         let mut any = false;
         let mut given: Vec<u32> = (0..needs.len()).map(|i| self.work_given(s, i)).collect();
         for (i, (item, n)) in needs.iter().enumerate() {
             let short = n - given[i].min(*n);
-            let k = match item { Some(it) => { let k = short.min(self.p.count(*it)); if k > 0 { self.p.take(*it, k); } k } None => { let k = (short as i64).min(self.p.gold.max(0)); self.p.gold -= k; k as u32 } };
+            let k = match item {
+                Some(it) => {
+                    let k = short.min(self.p.count(*it));
+                    if k > 0 {
+                        self.p.take(*it, k);
+                    }
+                    k
+                }
+                None => {
+                    let k = (short as i64).min(self.p.gold.max(0));
+                    self.p.gold -= k;
+                    k as u32
+                }
+            };
             given[i] += k;
             any |= k > 0;
         }
@@ -177,8 +229,14 @@ impl World {
         let day = self.day;
         let w = self.works.get_mut(id).unwrap();
         w.given = given;
-        if full { w.ready = Some(day + s.days + 1) }
-        if !any { self.sfx("deny"); self.toast("You've nothing with you that they need."); return false }
+        if full {
+            w.ready = Some(day + s.days + 1)
+        }
+        if !any {
+            self.sfx("deny");
+            self.toast("You've nothing with you that they need.");
+            return false;
+        }
         self.sfx("place");
         if full {
             self.sfx("fanfare");
@@ -192,15 +250,27 @@ impl World {
         let (day, tired) = (self.day, self.p.stamina < 25.0);
         let Some(w) = self.works.get_mut(id) else { return false };
         let Some(ready) = w.ready.filter(|_| !w.done) else { return false };
-        if w.helped == Some(day) || ready <= day + 1 { return false }
-        if tired { self.sfx("deny"); self.toast("You're too tired to swing a hammer."); return false }
+        if w.helped == Some(day) || ready <= day + 1 {
+            return false;
+        }
+        if tired {
+            self.sfx("deny");
+            self.toast("You're too tired to swing a hammer.");
+            return false;
+        }
         w.helped = Some(day);
         w.ready = Some(ready - 1);
         self.p.stamina -= 25.0;
         self.pass_time(60.0);
         self.xp(S_WOOD, 25);
-        self.sfx("chop"); self.sfx("clang"); self.sfx("place");
-        for n in ["rowan", "jory", "bram"] { if let Some(i) = npc_ix(n) { self.add_points(i, 10) } }
+        self.sfx("chop");
+        self.sfx("clang");
+        self.sfx("place");
+        for n in ["rowan", "jory", "bram"] {
+            if let Some(i) = npc_ix(n) {
+                self.add_points(i, 10)
+            }
+        }
         self.count("raised", 1);
         self.toast("An hour of hammering. They'll be done a day sooner.");
         true
@@ -209,14 +279,24 @@ impl World {
     /// Morning: finish what is due, and pin up the next job when the village is ready for it.
     pub(crate) fn works_overnight(&mut self) {
         for s in &FARM {
-            if self.stage(s.id) != Stage::Raising || self.works[s.id].ready.is_none_or(|d| self.day < d) { continue }
+            if self.stage(s.id) != Stage::Raising || self.works[s.id].ready.is_none_or(|d| self.day < d) {
+                continue;
+            }
             self.finish_work(s.id);
-            if matches!(s.id, "roof" | "windows" | "hearth") { self.p.max_stamina += 10.0; self.p.stamina += 10.0 }
-            if matches!(s.id, "floor" | "hearth") { self.p.max_health += 10.0; self.p.health += 10.0 }
+            if matches!(s.id, "roof" | "windows" | "hearth") {
+                self.p.max_stamina += 10.0;
+                self.p.stamina += 10.0
+            }
+            if matches!(s.id, "floor" | "hearth") {
+                self.p.max_health += 10.0;
+                self.p.health += 10.0
+            }
             self.add_renown(s.renown);
             self.last_summary.notes.push(s.news.into());
         }
-        if !self.flag("works_begun") { return }
+        if !self.flag("works_begun") {
+            return;
+        }
         if let Some(s) = self.current_work() {
             if self.works[s.id].ready.is_some_and(|d| self.day >= d) {
                 self.finish_work(s.id);
@@ -226,9 +306,13 @@ impl World {
             }
             return;
         }
-        if self.day < self.stat("work_day") + REST { return }
+        if self.day < self.stat("work_day") + REST {
+            return;
+        }
         let Some(s) = SITES.iter().find(|s| self.stage(s.id) != Stage::Done) else { return };
-        if self.rank() < s.rank { return }
+        if self.rank() < s.rank {
+            return;
+        }
         self.offer_work(s);
         self.last_summary.notes.push(format!("A notice has gone up in the village: {}.", s.title));
     }
@@ -239,7 +323,11 @@ impl World {
     fn finish_work(&mut self, id: &str) {
         let w = self.works.entry(id.into()).or_default();
         w.done = true;
-        match id { "coop" => self.coop = self.coop.max(1), "barn" => self.barn = self.barn.max(1), _ => {} }
+        match id {
+            "coop" => self.coop = self.coop.max(1),
+            "barn" => self.barn = self.barn.max(1),
+            _ => {}
+        }
         self.flags.insert(format!("built_{id}"));
     }
     /// Everything in the village standing, everybody moved in and the farmhouse snug, for old saves, pictures and tests.
@@ -254,14 +342,20 @@ impl World {
         }
     }
     pub(crate) fn finish_home(&mut self) {
-        for id in ["floor", "windows", "hearth"] { self.finish_work(id); self.quests_done.insert(format!("work_{id}")); }
+        for id in ["floor", "windows", "hearth"] {
+            self.finish_work(id);
+            self.quests_done.insert(format!("work_{id}"));
+        }
     }
     /// (handed over, needed), counting the finished job as the last step.
     pub(crate) fn work_progress(&self, id: &str) -> (u32, u32) {
         let Some(s) = site(id) else { return (0, 1) };
         let needs = World::work_needs(s);
-        if self.stage(id) == Stage::Done { return (100, 100) }
-        let part: f32 = needs.iter().enumerate().map(|(i, n)| self.work_given(s, i).min(n.1) as f32 / n.1 as f32).sum::<f32>() / needs.len() as f32;
+        if self.stage(id) == Stage::Done {
+            return (100, 100);
+        }
+        let part: f32 = needs.iter().enumerate().map(|(i, n)| self.work_given(s, i).min(n.1) as f32 / n.1 as f32).sum::<f32>()
+            / needs.len() as f32;
         ((part * 99.0) as u32, 100)
     }
 }

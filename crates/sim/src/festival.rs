@@ -20,15 +20,33 @@ impl World {
         DATA.fests.iter().find(|f| f.season == self.season() && f.day == self.dom())
     }
     pub(crate) fn check_festival_entry(&mut self) {
-        let Some(f) = self.festival_today() else { self.fest = None; return };
+        let Some(f) = self.festival_today() else {
+            self.fest = None;
+            return;
+        };
         let m = MapId::from_key(&f.map).unwrap();
         let now = self.min as u32;
-        if self.p.map != m || now < f.from || now >= f.to { self.fest = None; return }
-        if self.fest.is_some() { return }
+        if self.p.map != m || now < f.from || now >= f.to {
+            self.fest = None;
+            return;
+        }
+        if self.fest.is_some() {
+            return;
+        }
         let def = DATA.fests.iter().position(|x| x.id == f.id).unwrap();
-        self.fest = Some(Fest { def, active: None, score: 0, done: self.fest_done.is_some(), items: vec![], partner: None, result: String::new() });
+        self.fest = Some(Fest {
+            def,
+            active: None,
+            score: 0,
+            done: self.fest_done.is_some(),
+            items: vec![],
+            partner: None,
+            result: String::new(),
+        });
         for i in 0..self.npcs.len() {
-            if matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine") || self.npc_hidden(i) { continue }
+            if matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine") || self.npc_hidden(i) {
+                continue;
+            }
             let g = format!("{}.f{}", f.map, i % RING);
             if let Some((mm, x, y)) = resolve_spot(&g) {
                 let n = &mut self.npcs[i];
@@ -78,12 +96,24 @@ impl World {
                 let m = static_map(map);
                 let mut items = vec![];
                 for _ in 0..5000 {
-                    if items.len() == n { break }
+                    if items.len() == n {
+                        break;
+                    }
                     let (x, y) = (self.rng.range(40, 87), self.rng.range(23, 66));
                     let near = (x - 58).abs() + (y - 45).abs();
-                    if m.is_solid(x, y) || m.at(x, y) == G::Water || self.obj(map, x, y).is_some() || near < 9 || m.warp_at(x, y).is_some() { continue }
-                    let ok = crate::npc::astar(m, &|a, b| self.obj(map, a, b).is_some_and(|o| o.solid()), (58, 45), (x, y)).is_some();
-                    if ok { items.push((x, y)) }
+                    if m.is_solid(x, y)
+                        || m.at(x, y) == G::Water
+                        || self.obj(map, x, y).is_some()
+                        || near < 9
+                        || m.warp_at(x, y).is_some()
+                    {
+                        continue;
+                    }
+                    let ok =
+                        crate::npc::astar(m, &|a, b| self.obj(map, a, b).is_some_and(|o| o.solid()), (58, 45), (x, y)).is_some();
+                    if ok {
+                        items.push((x, y))
+                    }
                 }
                 self.fest.as_mut().unwrap().items = items;
             }
@@ -101,7 +131,15 @@ impl World {
                 let Some(s) = choice.and_then(|c| self.p.inv[c].clone()) else { return };
                 self.p.take(s.id, 1);
                 let v = s.price() + s.energy() * 2;
-                let (t, p) = if s.energy() <= 0 { (0, -10) } else if v > 500 { (3, 40) } else if v > 220 { (2, 25) } else { (1, 10) };
+                let (t, p) = if s.energy() <= 0 {
+                    (0, -10)
+                } else if v > 500 {
+                    (3, 40)
+                } else if v > 220 {
+                    (2, 25)
+                } else {
+                    (1, 10)
+                };
                 let f = self.fest.as_mut().unwrap();
                 f.score = t;
                 f.result = [
@@ -109,8 +147,13 @@ impl World {
                     format!("Your {} vanishes into the pot. 'Hearty!' says everybody, kindly.", s.name()),
                     format!("Your {} turns the whole pot golden. There are second helpings. There are thirds.", s.name()),
                     format!("Your {}! Gus weeps openly. Nettie proposes marriage to the ladle.", s.name()),
-                ][t as usize].clone();
-                for i in 0..self.npcs.len() { if self.npcs[i].met { self.add_points(i, p) } }
+                ][t as usize]
+                    .clone();
+                for i in 0..self.npcs.len() {
+                    if self.npcs[i].met {
+                        self.add_points(i, p)
+                    }
+                }
                 time = 5.0;
             }
             "fair" => {
@@ -119,7 +162,8 @@ impl World {
                 v.sort_by_key(|s| -s.price());
                 v.truncate(9);
                 let cats: std::collections::HashSet<_> = v.iter().map(|s| format!("{:?}", s.id.def().cat)).collect();
-                let pts: i32 = v.iter().map(|s| (s.price() / 25).clamp(1, 8) + s.q as i32 * 2).sum::<i32>() + cats.len() as i32 * 5;
+                let pts: i32 =
+                    v.iter().map(|s| (s.price() / 25).clamp(1, 8) + s.q as i32 * 2).sum::<i32>() + cats.len() as i32 * 5;
                 self.fest.as_mut().unwrap().score = pts as u32;
                 time = 5.0;
             }
@@ -142,11 +186,17 @@ impl World {
     }
     pub fn secret_friend(&self) -> usize {
         let mut r = crate::rng::Rng::mix(&[self.seed, self.year() as u64, 61]);
-        let v: Vec<usize> = (0..self.npcs.len()).filter(|i| !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "zephyrine" | "isolde") && !self.not_arrived(&DATA.npcs[*i].id)).collect();
+        let v: Vec<usize> = (0..self.npcs.len())
+            .filter(|i| {
+                !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "zephyrine" | "isolde") && !self.not_arrived(&DATA.npcs[*i].id)
+            })
+            .collect();
         *r.pick(&v)
     }
     pub fn fest_score(&mut self, n: u32) {
-        if let Some(f) = &mut self.fest { f.score += n }
+        if let Some(f) = &mut self.fest {
+            f.score += n
+        }
     }
 
     pub(crate) fn tick_fest(&mut self, dt: f32) {
@@ -163,7 +213,9 @@ impl World {
         let Some(t) = &mut f.active else { return };
         *t -= dt;
         let kind = DATA.fests[f.def].kind.clone();
-        if *t > 0.0 && !(matches!(kind.as_str(), "hunt" | "maze") && f.items.is_empty()) { return }
+        if *t > 0.0 && !(matches!(kind.as_str(), "hunt" | "maze") && f.items.is_empty()) {
+            return;
+        }
         f.active = None;
         f.done = true;
         f.items.clear();
@@ -174,41 +226,83 @@ impl World {
         match kind.as_str() {
             "hunt" => {
                 text = format!("You found {score} of 9 sprig-dolls!");
-                if score >= 7 { text += " Pim demands a recount. The Sprig Crown is yours!"; self.give(Stack::new(it("strawberry_seeds"), 10)); self.p.gold += 1000; renown = 40 }
-                else if score >= 4 { text += " Respectable! Mina hands you a little packet."; self.give(Stack::new(it("strawberry_seeds"), 4)) }
-                else { text += " Pim found the rest. Pim always finds the rest." }
+                if score >= 7 {
+                    text += " Pim demands a recount. The Sprig Crown is yours!";
+                    self.give(Stack::new(it("strawberry_seeds"), 10));
+                    self.p.gold += 1000;
+                    renown = 40
+                } else if score >= 4 {
+                    text += " Respectable! Mina hands you a little packet.";
+                    self.give(Stack::new(it("strawberry_seeds"), 4))
+                } else {
+                    text += " Pim found the rest. Pim always finds the rest."
+                }
             }
             "maze" => {
                 text = format!("You followed {score} of 6 wisps through the dark.");
-                if score >= 5 { text += " The last one was holding something for you."; self.give(Stack::new(it("moonstone"), 1)); self.give(Stack::new(it("lanternbloom_seeds"), 2)); renown = 40 }
-                else if score >= 2 { self.give(Stack::new(it("moth_dust"), 3)) }
+                if score >= 5 {
+                    text += " The last one was holding something for you.";
+                    self.give(Stack::new(it("moonstone"), 1));
+                    self.give(Stack::new(it("lanternbloom_seeds"), 2));
+                    renown = 40
+                } else if score >= 2 {
+                    self.give(Stack::new(it("moth_dust"), 3))
+                }
                 text += " Out on Lantern Head, everybody has left one flower on the empty step.";
             }
             "derby" => {
                 text = format!("The horn sounds! You landed {score} fish.");
-                if score >= 3 { text += " Maren lifts your arm. Champion!"; self.give(Stack::new(it("stamina_fruit"), 1)); self.p.gold += 1500; renown = 40 }
-                else { text += " Nettie wins with nine. Nettie is not modest about it."; self.give(Stack::new(it("bait"), 20)) }
+                if score >= 3 {
+                    text += " Maren lifts your arm. Champion!";
+                    self.give(Stack::new(it("stamina_fruit"), 1));
+                    self.p.gold += 1500;
+                    renown = 40
+                } else {
+                    text += " Nettie wins with nine. Nettie is not modest about it.";
+                    self.give(Stack::new(it("bait"), 20))
+                }
             }
             "dance" => {
                 let p = partner.unwrap();
                 self.add_points(p, 100);
-                text = format!("Petals in your hair, {}'s hand in yours. For one whole song nobody in Wickmere is lonely.", DATA.npcs[p].first);
+                text = format!(
+                    "Petals in your hair, {}'s hand in yours. For one whole song nobody in Wickmere is lonely.",
+                    DATA.npcs[p].first
+                );
             }
             "fair" => {
-                let (pl, g) = if score >= 75 { ("First place", 2500) } else if score >= 50 { ("Second place", 1000) } else if score >= 30 { ("Third place", 500) } else { ("A participation ribbon", 100) };
+                let (pl, g) = if score >= 75 {
+                    ("First place", 2500)
+                } else if score >= 50 {
+                    ("Second place", 1000)
+                } else if score >= 30 {
+                    ("Third place", 500)
+                } else {
+                    ("A participation ribbon", 100)
+                };
                 self.p.gold += g;
-                if g == 2500 { renown = 60; self.give(Stack::new(it("heart_crystal"), 1)) }
+                if g == 2500 {
+                    renown = 60;
+                    self.give(Stack::new(it("heart_crystal"), 1))
+                }
                 text = format!("Your display scores {score} points. {pl}! (+{g}g)");
             }
             "gifts" => {
                 let p = partner.unwrap();
-                let r = ["Oh. How... memorable.", "Thank you. Truly.", "How thoughtful!", "It's lovely!", "It's PERFECT!"][score as usize];
-                text = format!("{} opens your gift. '{}' There's one for you, too, wrapped in blue paper.", DATA.npcs[p].first, r);
-                let g = *self.rng.pick(&["moonstone", "strawberry_cake", "cloth", "stamina_fruit", "starlight_jelly", "sprinkler2"]);
+                let r = ["Oh. How... memorable.", "Thank you. Truly.", "How thoughtful!", "It's lovely!", "It's PERFECT!"]
+                    [score as usize];
+                text =
+                    format!("{} opens your gift. '{}' There's one for you, too, wrapped in blue paper.", DATA.npcs[p].first, r);
+                let g =
+                    *self.rng.pick(&["moonstone", "strawberry_cake", "cloth", "stamina_fruit", "starlight_jelly", "sprinkler2"]);
                 self.give(Stack::new(it(g), 1));
             }
             "lights" => {
-                for i in 0..self.npcs.len() { if self.npcs[i].met { self.add_points(i, 12) } }
+                for i in 0..self.npcs.len() {
+                    if self.npcs[i].met {
+                        self.add_points(i, 12)
+                    }
+                }
                 text = "One by one the lamps go out past the breakers, small and gold. Nobody speaks. Everybody stays.".into();
                 self.give(Stack::new(it("moth_dust"), 2));
             }
@@ -216,7 +310,9 @@ impl World {
         }
         self.add_renown(renown);
         self.count("festivals", 1);
-        if let Some(f) = &mut self.fest { f.result = text.clone() }
+        if let Some(f) = &mut self.fest {
+            f.result = text.clone()
+        }
         self.sfx("fanfare");
         self.ev.push(Ev::Note(text));
         self.fishing = None;

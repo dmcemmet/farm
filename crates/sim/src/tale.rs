@@ -13,51 +13,132 @@ use std::collections::VecDeque;
 use std::sync::LazyLock;
 
 #[derive(Clone, Debug, PartialEq)]
-pub enum Effect { Points(Option<usize>, i32), Flag(String) }
+pub enum Effect {
+    Points(Option<usize>, i32),
+    Flag(String),
+}
 #[derive(Clone, Debug)]
-pub struct Reply { pub label: String, pub effects: Vec<Effect>, pub lines: Vec<Beat> }
+pub struct Reply {
+    pub label: String,
+    pub effects: Vec<Effect>,
+    pub lines: Vec<Beat>,
+}
 /// One line of a conversation, or a question put to the player.
 #[derive(Clone, Debug)]
-pub enum Beat { Say { cond: Option<String>, who: Option<usize>, text: String }, Ask(Vec<Reply>) }
+pub enum Beat {
+    Say { cond: Option<String>, who: Option<usize>, text: String },
+    Ask(Vec<Reply>),
+}
 #[derive(Clone, Debug)]
-pub struct Quick { pub tags: Vec<String>, pub text: String, pub replies: Vec<Reply>, pub id: u32, /** Everybody it mentions. */ pub about: Vec<usize> }
+pub struct Quick {
+    pub tags: Vec<String>,
+    pub text: String,
+    pub replies: Vec<Reply>,
+    pub id: u32,
+    /** Everybody it mentions. */
+    pub about: Vec<usize>,
+}
 #[derive(Clone, Debug)]
-pub struct Tale { pub title: String, pub note: String, /** Never told before this year. */ pub year: u32, /** Never told before the lantern is lit. */ pub lit: bool, /** Everybody it mentions. */ pub about: Vec<usize>, pub beats: Vec<Beat> }
+pub struct Tale {
+    pub title: String,
+    pub note: String,
+    /** Never told before this year. */
+    pub year: u32,
+    /** Never told before the lantern is lit. */
+    pub lit: bool,
+    /** Everybody it mentions. */
+    pub about: Vec<usize>,
+    pub beats: Vec<Beat>,
+}
 #[derive(Clone, Debug, Default)]
-pub struct Voice { pub quick: Vec<Quick>, pub tales: Vec<Tale> }
+pub struct Voice {
+    pub quick: Vec<Quick>,
+    pub tales: Vec<Tale>,
+}
 #[derive(Clone, Debug)]
-pub struct Banter { pub who: Vec<usize>, pub tags: Vec<String>, pub lines: Vec<(usize, String)>, pub id: u32 }
+pub struct Banter {
+    pub who: Vec<usize>,
+    pub tags: Vec<String>,
+    pub lines: Vec<(usize, String)>,
+    pub id: u32,
+}
 #[derive(Clone, Debug)]
-pub struct Outing { pub who: Vec<usize>, pub tags: Vec<String>, pub from: u32, pub to: u32, pub spot: String, pub doing: Doing }
+pub struct Outing {
+    pub who: Vec<usize>,
+    pub tags: Vec<String>,
+    pub from: u32,
+    pub to: u32,
+    pub spot: String,
+    pub doing: Doing,
+}
 
 /// A conversation under way with the player.
 #[derive(Clone, Debug)]
-pub struct Chat { pub npc: usize, pub tale: Option<usize>, /** A neighbour's job this belongs to. */ pub errand: Option<String>, pub beats: VecDeque<Beat>, pub line: Option<Line>, pub replies: Vec<Reply> }
+pub struct Chat {
+    pub npc: usize,
+    pub tale: Option<usize>,
+    /** A neighbour's job this belongs to. */
+    pub errand: Option<String>,
+    pub beats: VecDeque<Beat>,
+    pub line: Option<Line>,
+    pub replies: Vec<Reply>,
+}
 /// Words over somebody's head.
 #[derive(Clone, Debug)]
-pub struct Bubble { pub npc: usize, pub text: String, pub t: f32 }
+pub struct Bubble {
+    pub npc: usize,
+    pub text: String,
+    pub t: f32,
+}
 
 /// The day each chapter is ready to be told, and how close you need to be: a story for each season of the first year, and
 /// then one a year or so, up to the tenth.
 pub const AFTER: [u32; 10] = [3, 24, 56, 90, 150, 260, 390, 540, 760, 1008];
 pub const CLOSE: [u32; 10] = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7];
 
-fn hash(s: &str) -> u32 { s.bytes().fold(0x811c9dc5, |h, b| (h ^ b as u32).wrapping_mul(0x01000193)) }
+fn hash(s: &str) -> u32 {
+    s.bytes().fold(0x811c9dc5, |h, b| (h ^ b as u32).wrapping_mul(0x01000193))
+}
 fn effects(s: &str) -> Vec<Effect> {
-    s.split_whitespace().map(|e| if let Some(f) = e.strip_prefix('!') { Effect::Flag(f.into()) } else {
-        match e.rsplit_once(':') {
-            Some((n, p)) => { let n = n.trim_start_matches('+'); Effect::Points(Some(npc_ix(n).unwrap_or_else(|| panic!("talk: nobody called {n}"))), p.parse().unwrap_or_else(|_| panic!("talk: {e}"))) }
-            None => { Effect::Points(None, e.trim_start_matches('+').parse().unwrap_or_else(|_| panic!("talk: bad effect {e:?} in {s:?}"))) }
-        }
-    }).collect()
+    s.split_whitespace()
+        .map(|e| {
+            if let Some(f) = e.strip_prefix('!') {
+                Effect::Flag(f.into())
+            } else {
+                match e.rsplit_once(':') {
+                    Some((n, p)) => {
+                        let n = n.trim_start_matches('+');
+                        Effect::Points(
+                            Some(npc_ix(n).unwrap_or_else(|| panic!("talk: nobody called {n}"))),
+                            p.parse().unwrap_or_else(|_| panic!("talk: {e}")),
+                        )
+                    }
+                    None => Effect::Points(
+                        None,
+                        e.trim_start_matches('+').parse().unwrap_or_else(|_| panic!("talk: bad effect {e:?} in {s:?}")),
+                    ),
+                }
+            }
+        })
+        .collect()
 }
 /// A line, cut into separate boxes wherever the speaker's mood changes in the middle of it.
 pub(crate) fn said(s: &str) -> Vec<Beat> {
     let s = s.trim();
-    let (who, s) = match s.strip_prefix("* ") { Some(t) => (None, t), None => (Some(0), s.strip_prefix("- ").unwrap_or(s)) };
-    let mut out = vec![]; let mut from = 0;
-    let cuts = s.match_indices(" [").map(|m| m.0).filter(|k| ["happy]", "sad]", "surprised]", "love]", "neutral]", "angry]"].iter().any(|m| s[k + 2..].starts_with(m)));
-    for k in cuts.chain([s.len()]) { out.push(Beat::Say { cond: None, who, text: s[from..k].trim().into() }); from = k }
+    let (who, s) = match s.strip_prefix("* ") {
+        Some(t) => (None, t),
+        None => (Some(0), s.strip_prefix("- ").unwrap_or(s)),
+    };
+    let mut out = vec![];
+    let mut from = 0;
+    let cuts = s
+        .match_indices(" [")
+        .map(|m| m.0)
+        .filter(|k| ["happy]", "sad]", "surprised]", "love]", "neutral]", "angry]"].iter().any(|m| s[k + 2..].starts_with(m)));
+    for k in cuts.chain([s.len()]) {
+        out.push(Beat::Say { cond: None, who, text: s[from..k].trim().into() });
+        from = k
+    }
     out
 }
 fn reply(s: &str) -> Reply {
@@ -69,7 +150,17 @@ fn reply(s: &str) -> Reply {
 /// Who a line talks about, by the names people use for them.
 fn about(me: usize, s: &str) -> Vec<usize> {
     let words: Vec<&str> = s.split(|c: char| !c.is_alphabetic()).collect();
-    DATA.npcs.iter().enumerate().filter(|(i, n)| *i != me && (words.contains(&n.first.as_str()) || n.id == "percival" && words.contains(&"Thorne") || n.id == "isolde" && words.contains(&"Izzy"))).map(|n| n.0).collect()
+    DATA.npcs
+        .iter()
+        .enumerate()
+        .filter(|(i, n)| {
+            *i != me
+                && (words.contains(&n.first.as_str())
+                    || n.id == "percival" && words.contains(&"Thorne")
+                    || n.id == "isolde" && words.contains(&"Izzy"))
+        })
+        .map(|n| n.0)
+        .collect()
 }
 
 fn voice(me: usize, src: &str) -> Voice {
@@ -84,17 +175,37 @@ fn voice(me: usize, src: &str) -> Voice {
             t.about.extend(about(me, l));
             if let Some(r) = l.strip_prefix("? ") {
                 let r = reply(r);
-                if let Some(Beat::Ask(a)) = t.beats.last_mut() { a.push(r) } else { t.beats.push(Beat::Ask(vec![r])) }
+                if let Some(Beat::Ask(a)) = t.beats.last_mut() {
+                    a.push(r)
+                } else {
+                    t.beats.push(Beat::Ask(vec![r]))
+                }
             } else {
-                let (cond, rest) = match l.strip_prefix('{') { Some(r) => { let (c, r) = r.split_once('}').unwrap(); (Some(c.to_string()), r) } None => (None, l) };
+                let (cond, rest) = match l.strip_prefix('{') {
+                    Some(r) => {
+                        let (c, r) = r.split_once('}').unwrap();
+                        (Some(c.to_string()), r)
+                    }
+                    None => (None, l),
+                };
                 assert!(rest.starts_with("- ") || rest.starts_with("* "), "talk: {l}");
-                for b in said(rest) { if let Beat::Say { who, text, .. } = b { t.beats.push(Beat::Say { cond: cond.clone(), who, text }) } }
+                for b in said(rest) {
+                    if let Beat::Say { who, text, .. } = b {
+                        t.beats.push(Beat::Say { cond: cond.clone(), who, text })
+                    }
+                }
             }
         } else {
             let (tags, rest) = l.split_once(": ").unwrap_or_else(|| panic!("talk: {l}"));
             let mut p = rest.split(" | ");
             let text = p.next().unwrap().to_string();
-            v.quick.push(Quick { tags: tags.split('+').map(|s| s.to_string()).collect(), id: hash(&text), text, replies: p.map(|r| reply(r)).collect(), about: about(me, rest) });
+            v.quick.push(Quick {
+                tags: tags.split('+').map(|s| s.to_string()).collect(),
+                id: hash(&text),
+                text,
+                replies: p.map(|r| reply(r)).collect(),
+                about: about(me, rest),
+            });
         }
     }
     v
@@ -103,7 +214,13 @@ fn voice(me: usize, src: &str) -> Voice {
 macro_rules! voices { ($($id:literal)*) => { &[$(($id, include_str!(concat!("../data/talk/", $id, ".txt")))),*] } }
 const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell"];
 /// Everybody's words, in the order of `DATA.npcs`.
-pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| DATA.npcs.iter().enumerate().map(|(i, n)| SRC.iter().find(|s| s.0 == n.id).map(|s| voice(i, s.1)).unwrap_or_default()).collect());
+pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| {
+    DATA.npcs
+        .iter()
+        .enumerate()
+        .map(|(i, n)| SRC.iter().find(|s| s.0 == n.id).map(|s| voice(i, s.1)).unwrap_or_default())
+        .collect()
+});
 
 /// `[a b] tags` then `a: line`. `[* *]` is small talk between any two.
 pub static BANTER: LazyLock<Vec<Banter>> = LazyLock::new(|| {
@@ -113,22 +230,62 @@ pub static BANTER: LazyLock<Vec<Banter>> = LazyLock::new(|| {
         if let Some(h) = l.strip_prefix('[') {
             let (w, t) = h.split_once(']').unwrap();
             names = w.split_whitespace().map(|s| s.to_string()).collect();
-            v.push(Banter { who: names.iter().filter(|n| *n != "*").map(|n| npc_ix(n).unwrap_or_else(|| panic!("banter: {n}"))).collect(), tags: t.split_whitespace().map(|s| s.to_string()).collect(), lines: vec![], id: hash(h) });
+            v.push(Banter {
+                who: names.iter().filter(|n| *n != "*").map(|n| npc_ix(n).unwrap_or_else(|| panic!("banter: {n}"))).collect(),
+                tags: t.split_whitespace().map(|s| s.to_string()).collect(),
+                lines: vec![],
+                id: hash(h),
+            });
         } else {
             let (n, t) = l.split_once(": ").unwrap_or_else(|| panic!("banter: {l}"));
-            let k = match n { "a" => 0, "b" => 1, n => names.iter().position(|x| x == n).unwrap_or_else(|| panic!("banter: {l}")) };
-            let b = v.last_mut().unwrap(); b.id = hash(&format!("{}{t}", b.id)); b.lines.push((k, t.into()));
+            let k = match n {
+                "a" => 0,
+                "b" => 1,
+                n => names.iter().position(|x| x == n).unwrap_or_else(|| panic!("banter: {l}")),
+            };
+            let b = v.last_mut().unwrap();
+            b.id = hash(&format!("{}{t}", b.id));
+            b.lines.push((k, t.into()));
         }
     }
     v
 });
-pub static OUTINGS: LazyLock<Vec<Outing>> = LazyLock::new(|| crate::data::script(include_str!("../data/talk/_together.txt")).map(|l| {
-    let p: Vec<&str> = l.split('|').map(str::trim).collect();
-    let (a, b) = p[2].split_once('-').unwrap();
-    let hm = |s: &str| { let v: u32 = s.trim().parse().unwrap(); v / 100 * 60 + v % 100 };
-    Outing { who: p[0].split_whitespace().map(|n| npc_ix(n).unwrap_or_else(|| panic!("together: {n}"))).collect(), tags: p[1].split_whitespace().map(|s| s.to_string()).collect(), from: hm(a), to: hm(b), spot: p[3].into(),
-        doing: match p[4] { "fish" => Doing::Fish, "picnic" => Doing::Picnic, "kite" => Doing::Kite, "catch" => Doing::Catch, "music" => Doing::Strum, "paint" => Doing::Paint, "stars" => Doing::Spyglass, "garden" => Doing::Tend, "gather" => Doing::Gather, "chat" => Doing::Chat, "read" => Doing::Read, "dance" => Doing::Dance, "skim" => Doing::Skim, "hammer" => Doing::Hammer, x => panic!("together: {x}") } }
-}).collect());
+pub static OUTINGS: LazyLock<Vec<Outing>> = LazyLock::new(|| {
+    crate::data::script(include_str!("../data/talk/_together.txt"))
+        .map(|l| {
+            let p: Vec<&str> = l.split('|').map(str::trim).collect();
+            let (a, b) = p[2].split_once('-').unwrap();
+            let hm = |s: &str| {
+                let v: u32 = s.trim().parse().unwrap();
+                v / 100 * 60 + v % 100
+            };
+            Outing {
+                who: p[0].split_whitespace().map(|n| npc_ix(n).unwrap_or_else(|| panic!("together: {n}"))).collect(),
+                tags: p[1].split_whitespace().map(|s| s.to_string()).collect(),
+                from: hm(a),
+                to: hm(b),
+                spot: p[3].into(),
+                doing: match p[4] {
+                    "fish" => Doing::Fish,
+                    "picnic" => Doing::Picnic,
+                    "kite" => Doing::Kite,
+                    "catch" => Doing::Catch,
+                    "music" => Doing::Strum,
+                    "paint" => Doing::Paint,
+                    "stars" => Doing::Spyglass,
+                    "garden" => Doing::Tend,
+                    "gather" => Doing::Gather,
+                    "chat" => Doing::Chat,
+                    "read" => Doing::Read,
+                    "dance" => Doing::Dance,
+                    "skim" => Doing::Skim,
+                    "hammer" => Doing::Hammer,
+                    x => panic!("together: {x}"),
+                },
+            }
+        })
+        .collect()
+});
 
 impl World {
     /// Does a tag fit this moment, and this villager?
@@ -138,22 +295,43 @@ impl World {
         let hour = self.hour();
         match t {
             "any" => true,
-            "a" => h < 3, "b" => (3..6).contains(&h), "c" => h >= 6,
+            "a" => h < 3,
+            "b" => (3..6).contains(&h),
+            "c" => h >= 6,
             "spring" | "summer" | "fall" | "winter" => SEASONS[self.season()].eq_ignore_ascii_case(t),
-            "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun" => ["mon", "tue", "wed", "thu", "fri", "sat", "sun"][self.weekday()] == t,
-            "rain" => self.raining(), "dry" => !self.raining(),
-            "morn" => hour < 11.0, "noon" => (11.0..14.0).contains(&hour), "eve" => hour >= 17.0,
-            "inn" => inn(self) && !self.inn_party(), "party" => inn(self) && self.inn_party(),
-            "lit" => self.flag("lantern_lit"), "dark" => !self.flag("lantern_lit"),
+            "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun" => {
+                ["mon", "tue", "wed", "thu", "fri", "sat", "sun"][self.weekday()] == t
+            }
+            "rain" => self.raining(),
+            "dry" => !self.raining(),
+            "morn" => hour < 11.0,
+            "noon" => (11.0..14.0).contains(&hour),
+            "eve" => hour >= 17.0,
+            "inn" => inn(self) && !self.inn_party(),
+            "party" => inn(self) && self.inn_party(),
+            "lit" => self.flag("lantern_lit"),
+            "dark" => !self.flag("lantern_lit"),
             "y10" => self.year() >= 10,
             "young" => self.year() <= 2,
             "dating" => i.is_some_and(|i| self.npcs[i].dating && self.p.spouse != Some(i)),
             "married" => i.is_some_and(|i| self.p.spouse == Some(i)),
             t if t.starts_with("f.") => self.flag(&t[2..]),
             t if t.starts_with("!f.") => !self.flag(&t[3..]),
-            t if t.starts_with("act") => { let k: u32 = t[3..].parse().unwrap_or(9); if k >= 5 { self.flag("lantern_lit") } else { self.act() >= k && !self.flag("lantern_lit") } }
-            t if t.len() > 1 && t.starts_with('y') && t[1..].parse::<u32>().is_ok() => self.year() == t[1..].parse::<u32>().unwrap(),
-            t if t.len() > 1 && t.starts_with('h') && t[1..].parse::<u32>().is_ok() => { let k: u32 = t[1..].parse().unwrap(); h >= k && h < k + 3 }
+            t if t.starts_with("act") => {
+                let k: u32 = t[3..].parse().unwrap_or(9);
+                if k >= 5 {
+                    self.flag("lantern_lit")
+                } else {
+                    self.act() >= k && !self.flag("lantern_lit")
+                }
+            }
+            t if t.len() > 1 && t.starts_with('y') && t[1..].parse::<u32>().is_ok() => {
+                self.year() == t[1..].parse::<u32>().unwrap()
+            }
+            t if t.len() > 1 && t.starts_with('h') && t[1..].parse::<u32>().is_ok() => {
+                let k: u32 = t[1..].parse().unwrap();
+                h >= k && h < k + 3
+            }
             "bakery" => !self.shut(MapId::Bakery),
             t if t.starts_with("w.") => self.flag(&format!("built_{}", &t[2..])),
             t => panic!("talk: unknown tag {t:?}"),
@@ -162,22 +340,61 @@ impl World {
 
     /// The next chapter of somebody's story, once enough days have gone by and you know each other well enough.
     pub fn ready_tale(&self, i: usize) -> Option<usize> {
-        if !self.npcs[i].met || self.npc_hidden(i) { return None }
+        if !self.npcs[i].met || self.npc_hidden(i) {
+            return None;
+        }
         let k = self.tales_heard(i);
         let t = VOICES[i].tales.get(k)?;
-        if t.year > self.year() || t.lit && !self.flag("lantern_lit") || t.about.iter().any(|j| self.not_arrived(&DATA.npcs[*j].id)) { return None }
+        if t.year > self.year()
+            || t.lit && !self.flag("lantern_lit")
+            || t.about.iter().any(|j| self.not_arrived(&DATA.npcs[*j].id))
+        {
+            return None;
+        }
         let last = self.stat(&format!("tale_day_{i}"));
-        (self.day >= AFTER[k] && self.npcs[i].hearts() >= CLOSE[k] && (last == 0 || self.day + 1 >= last + 4) && self.scene.is_none() && self.fest.is_none()).then_some(k)
+        (self.day >= AFTER[k]
+            && self.npcs[i].hearts() >= CLOSE[k]
+            && (last == 0 || self.day + 1 >= last + 4)
+            && self.scene.is_none()
+            && self.fest.is_none())
+        .then_some(k)
     }
-    pub fn tales_heard(&self, i: usize) -> usize { self.stat(&format!("tale_{i}")) as usize }
+    pub fn tales_heard(&self, i: usize) -> usize {
+        self.stat(&format!("tale_{i}")) as usize
+    }
 
     /// Something to say that they haven't said lately, chosen for the day, the place and the two of you.
     pub(crate) fn quick(&mut self, i: usize) -> Option<Quick> {
-        let old = DATA.npcs[i].lines.iter().filter(|l| !matches!(l.0.as_str(), "intro" | "love" | "like" | "neutral" | "dislike" | "fest")).map(|(t, x)| Quick { tags: vec![t.clone()], id: hash(x), text: x.clone(), replies: vec![], about: about(i, x) });
-        let mut pool: Vec<(Quick, usize)> = old.chain(VOICES[i].quick.iter().cloned()).filter(|q| q.tags.iter().all(|t| self.tag(Some(i), t)) && (q.about.iter().all(|j| !self.npc_hidden(*j)) || q.tags.iter().any(|t| t == "dark" || t == "y9" || t == "y10" || t.starts_with("act")))).map(|q| {
-            let w: usize = q.tags.iter().map(|t| match t.as_str() { "any" | "a" | "b" => 2, "c" => 4, "inn" => 14, "party" => 30, "married" => 9, "rain" | "fri" | "sat" | "sun" | "dating" => 5, t if t.starts_with('y') => 6, _ => 3 }).sum();
-            (q, w)
-        }).collect();
+        let old = DATA.npcs[i]
+            .lines
+            .iter()
+            .filter(|l| !matches!(l.0.as_str(), "intro" | "love" | "like" | "neutral" | "dislike" | "fest"))
+            .map(|(t, x)| Quick { tags: vec![t.clone()], id: hash(x), text: x.clone(), replies: vec![], about: about(i, x) });
+        let mut pool: Vec<(Quick, usize)> = old
+            .chain(VOICES[i].quick.iter().cloned())
+            .filter(|q| {
+                q.tags.iter().all(|t| self.tag(Some(i), t))
+                    && (q.about.iter().all(|j| !self.npc_hidden(*j))
+                        || q.tags.iter().any(|t| t == "dark" || t == "y9" || t == "y10" || t.starts_with("act")))
+            })
+            .map(|q| {
+                let w: usize = q
+                    .tags
+                    .iter()
+                    .map(|t| match t.as_str() {
+                        "any" | "a" | "b" => 2,
+                        "c" => 4,
+                        "inn" => 14,
+                        "party" => 30,
+                        "married" => 9,
+                        "rain" | "fri" | "sat" | "sun" | "dating" => 5,
+                        t if t.starts_with('y') => 6,
+                        _ => 3,
+                    })
+                    .sum();
+                (q, w)
+            })
+            .collect();
         // anything new first; then whatever was said longest ago
         let day = |q: &Quick| self.heard.get(&q.id).copied().unwrap_or(0);
         let oldest = pool.iter().map(|q| day(&q.0)).min()?;
@@ -185,18 +402,37 @@ impl World {
         let mut r = Rng::mix(&[self.seed, self.day as u64, i as u64, self.npcs[i].line_no as u64]);
         self.npcs[i].line_no += 1;
         let mut k = r.below(pool.iter().map(|p| p.1).sum::<usize>().max(1));
-        let q = pool.into_iter().find(|(_, w)| { if k < *w { true } else { k -= w; false } })?.0;
+        let q = pool
+            .into_iter()
+            .find(|(_, w)| {
+                if k < *w {
+                    true
+                } else {
+                    k -= w;
+                    false
+                }
+            })?
+            .0;
         self.heard.insert(q.id, self.day + 1);
         Some(q)
     }
 
     pub(crate) fn start_tale(&mut self, i: usize, k: usize) {
-        self.chat = Some(Chat { npc: i, tale: Some(k), errand: None, beats: VOICES[i].tales[k].beats.clone().into(), line: None, replies: vec![] });
+        self.chat = Some(Chat {
+            npc: i,
+            tale: Some(k),
+            errand: None,
+            beats: VOICES[i].tales[k].beats.clone().into(),
+            line: None,
+            replies: vec![],
+        });
         self.chat_on();
     }
     pub(crate) fn start_quick(&mut self, i: usize, q: Quick) {
         let mut beats: VecDeque<Beat> = said(&q.text).into();
-        if !q.replies.is_empty() { beats.push_back(Beat::Ask(q.replies)) }
+        if !q.replies.is_empty() {
+            beats.push_back(Beat::Ask(q.replies))
+        }
         self.chat = Some(Chat { npc: i, tale: None, errand: None, beats, line: None, replies: vec![] });
         self.chat_on();
     }
@@ -204,16 +440,33 @@ impl World {
         let Some(mut c) = self.chat.take() else { return };
         while let Some(b) = c.beats.pop_front() {
             let Beat::Say { cond, who, text } = b else { continue };
-            if cond.is_some_and(|f| match f.strip_prefix('!') { Some(f) => self.flag(f), None => !self.flag(&f) }) { continue }
+            if cond.is_some_and(|f| match f.strip_prefix('!') {
+                Some(f) => self.flag(f),
+                None => !self.flag(&f),
+            }) {
+                continue;
+            }
             let (mood, body) = split_mood(&text);
-            c.replies = if let Some(Beat::Ask(_)) = c.beats.front() { let Some(Beat::Ask(r)) = c.beats.pop_front() else { unreachable!() }; r } else { vec![] };
-            c.line = Some(Line { who: who.map(|_| DATA.npcs[c.npc].id.clone()), mood, text: self.speak(&DATA.npcs[c.npc].id, body), choices: c.replies.iter().map(|r| (self.speak("", &r.label), String::new())).collect() });
+            c.replies = if let Some(Beat::Ask(_)) = c.beats.front() {
+                let Some(Beat::Ask(r)) = c.beats.pop_front() else { unreachable!() };
+                r
+            } else {
+                vec![]
+            };
+            c.line = Some(Line {
+                who: who.map(|_| DATA.npcs[c.npc].id.clone()),
+                mood,
+                text: self.speak(&DATA.npcs[c.npc].id, body),
+                choices: c.replies.iter().map(|r| (self.speak("", &r.label), String::new())).collect(),
+            });
             self.sfx("talk");
             self.chat = Some(c);
             return;
         }
         // all said
-        if let Some(id) = &c.errand { self.finish_leg(id) }
+        if let Some(id) = &c.errand {
+            self.finish_leg(id)
+        }
         if let Some(k) = c.tale {
             let i = c.npc;
             self.stats.insert(format!("tale_{i}"), k as u32 + 1);
@@ -230,9 +483,16 @@ impl World {
         let i = c.npc;
         let r = std::mem::take(&mut c.replies);
         if let Some(r) = r.get(choice) {
-            for l in r.lines.iter().rev() { c.beats.push_front(l.clone()) }
+            for l in r.lines.iter().rev() {
+                c.beats.push_front(l.clone())
+            }
             for e in r.effects.clone() {
-                match e { Effect::Points(n, p) => self.add_points(n.unwrap_or(i), p), Effect::Flag(f) => { self.flags.insert(f); } }
+                match e {
+                    Effect::Points(n, p) => self.add_points(n.unwrap_or(i), p),
+                    Effect::Flag(f) => {
+                        self.flags.insert(f);
+                    }
+                }
             }
         }
         self.chat_on();
@@ -242,26 +502,54 @@ impl World {
     pub(crate) fn outing(&self, i: usize, now: u32) -> Option<(&'static Outing, usize)> {
         OUTINGS.iter().find_map(|o| {
             let k = o.who.iter().position(|w| *w == i)?;
-            let dry = !self.raining() || o.spot.starts_with("inn") || !MapId::from_key(o.spot.split('.').next()?).is_some_and(|m| m.outdoor());
-            (now >= o.from && now < o.to && dry && self.festival_today().is_none() && o.who.iter().all(|w| !self.npc_hidden(*w) && self.p.spouse != Some(*w)) && o.tags.iter().all(|t| self.tag(None, t))).then_some((o, k))
+            let dry = !self.raining()
+                || o.spot.starts_with("inn")
+                || !MapId::from_key(o.spot.split('.').next()?).is_some_and(|m| m.outdoor());
+            (now >= o.from
+                && now < o.to
+                && dry
+                && self.festival_today().is_none()
+                && o.who.iter().all(|w| !self.npc_hidden(*w) && self.p.spouse != Some(*w))
+                && o.tags.iter().all(|t| self.tag(None, t)))
+            .then_some((o, k))
         })
     }
 
     /// Greetings in the street, and conversations you happen to be near enough to hear.
     pub(crate) fn tick_banter(&mut self, dt: f32) {
-        for b in &mut self.bubbles { b.t -= dt }
+        for b in &mut self.bubbles {
+            b.t -= dt
+        }
         self.bubbles.retain(|b| b.t > 0.0);
-        if self.scene.is_some() || self.fest.is_some() { self.banter = None; self.bubbles.clear(); return }
+        if self.scene.is_some() || self.fest.is_some() {
+            self.banter = None;
+            self.bubbles.clear();
+            return;
+        }
         let long = |s: &str| 1.3 + s.chars().count() as f32 * 0.05;
         if let Some((b, who, k, t)) = self.banter.take() {
             // everybody in it stays put, and looks at whoever is speaking
-            if who.iter().any(|i| self.npcs[*i].map != self.p.map) || self.p.map != self.npcs[who[0]].map { self.bubbles.clear(); return }
-            for i in &who { self.npcs[*i].wait = 3.0 }
-            if t > 0.0 { self.banter = Some((b, who, k, t - dt)); return }
+            if who.iter().any(|i| self.npcs[*i].map != self.p.map) || self.p.map != self.npcs[who[0]].map {
+                self.bubbles.clear();
+                return;
+            }
+            for i in &who {
+                self.npcs[*i].wait = 3.0
+            }
+            if t > 0.0 {
+                self.banter = Some((b, who, k, t - dt));
+                return;
+            }
             let l = &BANTER[b].lines;
-            if k >= l.len() { self.chatter = 9.0 + self.rng.f() * 9.0; return }
+            if k >= l.len() {
+                self.chatter = 9.0 + self.rng.f() * 9.0;
+                return;
+            }
             let name = |n: usize| DATA.npcs[who[n]].first.clone();
-            let text = self.speak(&DATA.npcs[who[l[k].0]].id, &l[k].1).replace("{a}", &name(0)).replace("{b}", &name(1.min(who.len() - 1)));
+            let text = self
+                .speak(&DATA.npcs[who[l[k].0]].id, &l[k].1)
+                .replace("{a}", &name(0))
+                .replace("{b}", &name(1.min(who.len() - 1)));
             let d = long(&text);
             self.bubbles.clear();
             self.bubbles.push(Bubble { npc: who[l[k].0], text, t: d });
@@ -270,41 +558,110 @@ impl World {
         }
         // a word in passing
         if self.p.map.outdoor() {
-            let here: Vec<usize> = (0..self.npcs.len()).filter(|i| self.npcs[*i].map == self.p.map && !self.npc_hidden(*i) && !self.asleep(*i)).collect();
-            for (n, i) in here.iter().enumerate() { for j in &here[n + 1..] {
-                let (a, b) = (&self.npcs[*i], &self.npcs[*j]);
-                if !(a.moving || b.moving) || (a.x - b.x).abs() > 30.0 || (a.y - b.y).abs() > 20.0 || a.pause > 0.0 || b.pause > 0.0 { continue }
-                if !self.greeted.insert((*i, *j)) { continue }
-                let mut r = Rng::mix(&[self.seed, self.day as u64, *i as u64, *j as u64]);
-                let h = self.hour();
-                let first = |k: usize| DATA.npcs[k].first.clone();
-                let hello = match r.below(5) { 0 => format!("{}, {}.", if h < 12.0 { "Morning" } else if h < 17.0 { "Afternoon" } else { "Evening" }, first(*j)), 1 => format!("Hello, {}!", first(*j)), 2 if self.raining() => "Lovely weather. For ducks.".into(), 2 => "Nice day for it.".into(), 3 => format!("All right, {}?", first(*j)), _ => format!("There you are, {}!", first(*j)) };
-                let back = match r.below(5) { 0 => format!("{}. Can't stop!", first(*i)), 1 => "Mustn't grumble.".into(), 2 => format!("Hello, {}!", first(*i)), 3 => "See you at the inn?".into(), _ => "And to you!".into() };
-                let (ax, ay, bx, by) = (a.x, a.y, b.x, b.y);
-                self.npcs[*i].dir = Dir::of(bx - ax, by - ay); self.npcs[*j].dir = Dir::of(ax - bx, ay - by);
-                for k in [*i, *j] { self.npcs[k].pause = 2.2 }
-                self.bubbles.push(Bubble { npc: *i, text: hello, t: 1.8 });
-                self.bubbles.push(Bubble { npc: *j, text: back, t: 2.6 });
-                return;
-            } }
+            let here: Vec<usize> = (0..self.npcs.len())
+                .filter(|i| self.npcs[*i].map == self.p.map && !self.npc_hidden(*i) && !self.asleep(*i))
+                .collect();
+            for (n, i) in here.iter().enumerate() {
+                for j in &here[n + 1..] {
+                    let (a, b) = (&self.npcs[*i], &self.npcs[*j]);
+                    if !(a.moving || b.moving)
+                        || (a.x - b.x).abs() > 30.0
+                        || (a.y - b.y).abs() > 20.0
+                        || a.pause > 0.0
+                        || b.pause > 0.0
+                    {
+                        continue;
+                    }
+                    if !self.greeted.insert((*i, *j)) {
+                        continue;
+                    }
+                    let mut r = Rng::mix(&[self.seed, self.day as u64, *i as u64, *j as u64]);
+                    let h = self.hour();
+                    let first = |k: usize| DATA.npcs[k].first.clone();
+                    let hello = match r.below(5) {
+                        0 => format!(
+                            "{}, {}.",
+                            if h < 12.0 {
+                                "Morning"
+                            } else if h < 17.0 {
+                                "Afternoon"
+                            } else {
+                                "Evening"
+                            },
+                            first(*j)
+                        ),
+                        1 => format!("Hello, {}!", first(*j)),
+                        2 if self.raining() => "Lovely weather. For ducks.".into(),
+                        2 => "Nice day for it.".into(),
+                        3 => format!("All right, {}?", first(*j)),
+                        _ => format!("There you are, {}!", first(*j)),
+                    };
+                    let back = match r.below(5) {
+                        0 => format!("{}. Can't stop!", first(*i)),
+                        1 => "Mustn't grumble.".into(),
+                        2 => format!("Hello, {}!", first(*i)),
+                        3 => "See you at the inn?".into(),
+                        _ => "And to you!".into(),
+                    };
+                    let (ax, ay, bx, by) = (a.x, a.y, b.x, b.y);
+                    self.npcs[*i].dir = Dir::of(bx - ax, by - ay);
+                    self.npcs[*j].dir = Dir::of(ax - bx, ay - by);
+                    for k in [*i, *j] {
+                        self.npcs[k].pause = 2.2
+                    }
+                    self.bubbles.push(Bubble { npc: *i, text: hello, t: 1.8 });
+                    self.bubbles.push(Bubble { npc: *j, text: back, t: 2.6 });
+                    return;
+                }
+            }
         }
         self.chatter -= dt;
-        if self.chatter > 0.0 { return }
+        if self.chatter > 0.0 {
+            return;
+        }
         self.chatter = 3.0;
-        let ok = |i: usize| { let n = &self.npcs[i]; n.map == self.p.map && !n.moving && (n.path.is_empty()) && n.pause <= 0.0 && !self.npc_hidden(i) && !self.asleep(i) && (n.x - self.p.x).abs() < 190.0 && (n.y - self.p.y).abs() < 120.0 };
-        let near = |i: usize, j: usize| (self.npcs[i].x - self.npcs[j].x).abs() < 84.0 && (self.npcs[i].y - self.npcs[j].y).abs() < 52.0;
+        let ok = |i: usize| {
+            let n = &self.npcs[i];
+            n.map == self.p.map
+                && !n.moving
+                && (n.path.is_empty())
+                && n.pause <= 0.0
+                && !self.npc_hidden(i)
+                && !self.asleep(i)
+                && (n.x - self.p.x).abs() < 190.0
+                && (n.y - self.p.y).abs() < 120.0
+        };
+        let near =
+            |i: usize, j: usize| (self.npcs[i].x - self.npcs[j].x).abs() < 84.0 && (self.npcs[i].y - self.npcs[j].y).abs() < 52.0;
         let fresh = |b: &Banter| self.heard.get(&b.id).is_none_or(|d| self.day + 1 >= d + 14);
         let fits = |b: &Banter| fresh(b) && b.tags.iter().all(|t| self.tag(None, t));
         let mut r = Rng::mix(&[self.seed, self.day as u64, (self.min * 6.0) as u64, 77]);
-        let known: Vec<usize> = BANTER.iter().enumerate().filter(|(_, b)| !b.who.is_empty() && fits(b) && b.who.iter().all(|i| ok(*i)) && b.who.windows(2).all(|w| near(w[0], w[1]))).map(|b| b.0).collect();
-        let pick = if !known.is_empty() { let k = known[r.below(known.len())]; Some((k, BANTER[k].who.clone())) } else {
+        let known: Vec<usize> = BANTER
+            .iter()
+            .enumerate()
+            .filter(|(_, b)| {
+                !b.who.is_empty() && fits(b) && b.who.iter().all(|i| ok(*i)) && b.who.windows(2).all(|w| near(w[0], w[1]))
+            })
+            .map(|b| b.0)
+            .collect();
+        let pick = if !known.is_empty() {
+            let k = known[r.below(known.len())];
+            Some((k, BANTER[k].who.clone()))
+        } else {
             let any: Vec<usize> = BANTER.iter().enumerate().filter(|(_, b)| b.who.is_empty() && fits(b)).map(|b| b.0).collect();
             let grown = |i: usize| !matches!(DATA.npcs[i].id.as_str(), "pim" | "poppy" | "finn" | "vesper");
             let here: Vec<usize> = (0..self.npcs.len()).filter(|i| ok(*i) && grown(*i)).collect();
-            let pairs: Vec<(usize, usize)> = here.iter().flat_map(|i| here.iter().map(move |j| (*i, *j))).filter(|(i, j)| i != j && near(*i, *j)).collect();
-            (!any.is_empty() && !pairs.is_empty()).then(|| { let p = pairs[r.below(pairs.len())]; (any[r.below(any.len())], vec![p.0, p.1]) })
+            let pairs: Vec<(usize, usize)> =
+                here.iter().flat_map(|i| here.iter().map(move |j| (*i, *j))).filter(|(i, j)| i != j && near(*i, *j)).collect();
+            (!any.is_empty() && !pairs.is_empty()).then(|| {
+                let p = pairs[r.below(pairs.len())];
+                (any[r.below(any.len())], vec![p.0, p.1])
+            })
         };
-        if let Some((k, who)) = pick { self.heard.insert(BANTER[k].id, self.day + 1); self.banter = Some((k, who, 0, 0.0)) }
+        if let Some((k, who)) = pick {
+            self.heard.insert(BANTER[k].id, self.day + 1);
+            self.banter = Some((k, who, 0, 0.0))
+        }
     }
 
     /// The children do not stay small for ten years.
@@ -313,11 +670,22 @@ impl World {
         let mut l = n.look.clone();
         // thirty years ago
         if self.scene.as_ref().is_some_and(|s| s.past) && n.id != "isolde" {
-            if matches!(l.hair.as_str(), "bald" | "balding") { l.hair = "swept".into() }
+            if matches!(l.hair.as_str(), "bald" | "balding") {
+                l.hair = "swept".into()
+            }
             l.haircol = if n.id == "alder" { 0x6a4630 } else { 0x7a5a3c };
             l.acc.retain(|a| !matches!(a.as_str(), "longbeard" | "beard" | "mustache" | "wrinkles" | "droop" | "hat_flat"));
         }
-        if l.build == "child" { l.build = match (n.id.as_str(), self.year()) { (_, ..=3) => "child", (_, 4..=6) => "petite", ("poppy", _) => "adult", ("pim", _) => "tall", _ => "lanky" }.into() }
+        if l.build == "child" {
+            l.build = match (n.id.as_str(), self.year()) {
+                (_, ..=3) => "child",
+                (_, 4..=6) => "petite",
+                ("poppy", _) => "adult",
+                ("pim", _) => "tall",
+                _ => "lanky",
+            }
+            .into()
+        }
         l
     }
 }

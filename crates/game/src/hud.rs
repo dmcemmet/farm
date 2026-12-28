@@ -1,5 +1,4 @@
 //! Overlay while walking around: clock, meters, hotbar, toasts, fishing, dialogue.
-use std::f32::consts::TAU;
 use crate::input::*;
 use crate::ui::*;
 use art::canvas::*;
@@ -8,41 +7,129 @@ use art::font;
 use sim::data::*;
 use sim::fishing::*;
 use sim::*;
+use std::f32::consts::TAU;
 
 #[derive(Clone, Debug)]
-pub struct Toast { pub text: String, pub t: f32 }
+pub struct Toast {
+    pub text: String,
+    pub t: f32,
+}
 #[derive(Clone, Debug)]
-pub struct Got { pub s: Stack, pub t: f32 }
+pub struct Got {
+    pub s: Stack,
+    pub t: f32,
+}
 #[derive(Clone, Debug)]
-pub struct Banner { pub title: String, pub sub: String, pub t: f32 }
+pub struct Banner {
+    pub title: String,
+    pub sub: String,
+    pub t: f32,
+}
 
 /// Something being said.
 #[derive(Clone, Debug, Default)]
-pub struct Talk { pub who: Option<String>, pub mood: String, pub text: String, pub choices: Vec<String>, pub shown: f32, pub page: usize, pub scene: bool, pub chat: bool }
+pub struct Talk {
+    pub who: Option<String>,
+    pub mood: String,
+    pub text: String,
+    pub choices: Vec<String>,
+    pub shown: f32,
+    pub page: usize,
+    pub scene: bool,
+    pub chat: bool,
+}
 
 pub const TALK_LINES: usize = 5;
 
 /// A little brass-rimmed disc of enamel, shaded from `top` to `foot`.
 fn medal(top: u32, foot: u32, draw: impl Fn(&mut Img)) -> Img {
     let mut m = Img::new(17, 17);
-    for y in 0..17 { for x in 0..17 { m.set(x, y, mix(rgb(top), rgb(foot), ((y as f32 - 2.0) / 12.0 + (bayer(x, y) - 0.5) * 0.12).clamp(0.0, 1.0))) } }
+    for y in 0..17 {
+        for x in 0..17 {
+            m.set(x, y, mix(rgb(top), rgb(foot), ((y as f32 - 2.0) / 12.0 + (bayer(x, y) - 0.5) * 0.12).clamp(0.0, 1.0)))
+        }
+    }
     draw(&mut m);
     let b = ramp(0xa48c62);
-    for y in 0..17 { for x in 0..17 { let (dx, dy) = (x as f32 - 8.0, y as f32 - 8.0); let d = (dx * dx + dy * dy).sqrt(); if d > 8.4 { m.set(x, y, 0) } else if d > 7.4 { m.set(x, y, rgb(0x1d1a18)) } else if d > 6.4 { m.set(x, y, b[(2.0 - (dx + dy) / 7.0).round().clamp(1.0, 4.0) as usize]) } } }
+    for y in 0..17 {
+        for x in 0..17 {
+            let (dx, dy) = (x as f32 - 8.0, y as f32 - 8.0);
+            let d = (dx * dx + dy * dy).sqrt();
+            if d > 8.4 {
+                m.set(x, y, 0)
+            } else if d > 7.4 {
+                m.set(x, y, rgb(0x1d1a18))
+            } else if d > 6.4 {
+                m.set(x, y, b[(2.0 - (dx + dy) / 7.0).round().clamp(1.0, 4.0) as usize])
+            }
+        }
+    }
     m
 }
 /// The sky as it is now, seen through a porthole.
 pub fn weather_icon(w: Weather, night: bool) -> Img {
-    let (top, foot) = match (w, night) { (Weather::Sun | Weather::Wind, false) => (0x5c9cc8, 0xb8dce0), (Weather::Rain, false) => (0x56687c, 0x8a9ca8), (Weather::Storm, false) => (0x3c4454, 0x6c7480), (Weather::Snow, false) => (0x8498ac, 0xc4d0d8), _ => (0x202c40, 0x46566c) };
+    let (top, foot) = match (w, night) {
+        (Weather::Sun | Weather::Wind, false) => (0x5c9cc8, 0xb8dce0),
+        (Weather::Rain, false) => (0x56687c, 0x8a9ca8),
+        (Weather::Storm, false) => (0x3c4454, 0x6c7480),
+        (Weather::Snow, false) => (0x8498ac, 0xc4d0d8),
+        _ => (0x202c40, 0x46566c),
+    };
     medal(top, foot, |m| {
-        let cloud = |m: &mut Img, x: i32, y: i32, c: u32| for (dx, dy, n) in [(2, 0, 3), (1, 1, 6), (0, 2, 8), (0, 3, 9)] { m.rect(x + dx, y + dy, n, 1, tone(rgb(c), [1.2, 0.6, 0.0, -1.0][dy as usize])) };
-        let orb = |m: &mut Img, x: f32, y: f32| if night { m.ell(x, y, 3.4, 3.4, rgb(0xf4ecc8)); m.ell(x + 1.8, y - 1.0, 2.8, 2.8, rgb(top)); for (a, b) in [(4, 5), (12, 10), (11, 4)] { m.set(a, b, rgb(0xe8e4d0)) } } else { m.ell(x, y, 4.6, 4.6, mix(rgb(0xffe9a0), rgb(foot), 0.45)); m.ell(x, y, 3.2, 3.2, rgb(0xf8c848)); m.ell(x - 0.6, y - 0.6, 1.8, 1.8, rgb(0xfff0b0)) };
+        let cloud = |m: &mut Img, x: i32, y: i32, c: u32| {
+            for (dx, dy, n) in [(2, 0, 3), (1, 1, 6), (0, 2, 8), (0, 3, 9)] {
+                m.rect(x + dx, y + dy, n, 1, tone(rgb(c), [1.2, 0.6, 0.0, -1.0][dy as usize]))
+            }
+        };
+        let orb = |m: &mut Img, x: f32, y: f32| {
+            if night {
+                m.ell(x, y, 3.4, 3.4, rgb(0xf4ecc8));
+                m.ell(x + 1.8, y - 1.0, 2.8, 2.8, rgb(top));
+                for (a, b) in [(4, 5), (12, 10), (11, 4)] {
+                    m.set(a, b, rgb(0xe8e4d0))
+                }
+            } else {
+                m.ell(x, y, 4.6, 4.6, mix(rgb(0xffe9a0), rgb(foot), 0.45));
+                m.ell(x, y, 3.2, 3.2, rgb(0xf8c848));
+                m.ell(x - 0.6, y - 0.6, 1.8, 1.8, rgb(0xfff0b0))
+            }
+        };
         match w {
-            Weather::Sun => { orb(m, 8.5, 7.5); if !night { m.rect(3, 12, 11, 3, rgb(0x6c9c5c)); m.rect(3, 12, 11, 1, rgb(0x94bc70)) } }
-            Weather::Rain => { cloud(m, 4, 4, 0xc0ccd4); for (x, y) in [(5, 9), (8, 10), (11, 9), (6, 12), (9, 13)] { m.set(x + 1, y, rgb(0xb8e0f4)); m.set(x, y + 1, rgb(0x7cbce0)) } }
-            Weather::Storm => { cloud(m, 4, 4, 0x8c94a4); for (x, y, n) in [(8, 8, 2), (7, 9, 2), (7, 10, 3), (8, 11, 1), (7, 12, 1)] { m.rect(x, y, n, 1, rgb(0xffdc68)) } }
-            Weather::Snow => { cloud(m, 4, 4, 0xe8eef2); for (x, y) in [(5, 9), (8, 10), (11, 9), (6, 12), (10, 12), (8, 13)] { m.set(x, y, 0xffff_ffff) } }
-            Weather::Wind => { orb(m, 6.0, 5.5); for (x, y, n) in [(3, 8, 8), (5, 10, 9), (3, 12, 6)] { m.rect(x, y, n, 1, rgb(0xf4f8f8)) } m.set(11, 7, rgb(0xf4f8f8)); m.set(14, 9, rgb(0xf4f8f8)); m.rect(10, 12, 2, 1, rgb(0xd88840)) }
+            Weather::Sun => {
+                orb(m, 8.5, 7.5);
+                if !night {
+                    m.rect(3, 12, 11, 3, rgb(0x6c9c5c));
+                    m.rect(3, 12, 11, 1, rgb(0x94bc70))
+                }
+            }
+            Weather::Rain => {
+                cloud(m, 4, 4, 0xc0ccd4);
+                for (x, y) in [(5, 9), (8, 10), (11, 9), (6, 12), (9, 13)] {
+                    m.set(x + 1, y, rgb(0xb8e0f4));
+                    m.set(x, y + 1, rgb(0x7cbce0))
+                }
+            }
+            Weather::Storm => {
+                cloud(m, 4, 4, 0x8c94a4);
+                for (x, y, n) in [(8, 8, 2), (7, 9, 2), (7, 10, 3), (8, 11, 1), (7, 12, 1)] {
+                    m.rect(x, y, n, 1, rgb(0xffdc68))
+                }
+            }
+            Weather::Snow => {
+                cloud(m, 4, 4, 0xe8eef2);
+                for (x, y) in [(5, 9), (8, 10), (11, 9), (6, 12), (10, 12), (8, 13)] {
+                    m.set(x, y, 0xffff_ffff)
+                }
+            }
+            Weather::Wind => {
+                orb(m, 6.0, 5.5);
+                for (x, y, n) in [(3, 8, 8), (5, 10, 9), (3, 12, 6)] {
+                    m.rect(x, y, n, 1, rgb(0xf4f8f8))
+                }
+                m.set(11, 7, rgb(0xf4f8f8));
+                m.set(14, 9, rgb(0xf4f8f8));
+                m.rect(10, 12, 2, 1, rgb(0xd88840))
+            }
         }
     })
 }
@@ -56,13 +143,43 @@ fn season_icon(s: usize) -> Img {
         &["...w.w...", ".w..w..w.", "..w.w.w..", "w..www..w", ".wwwwwww.", "w..www..w", "..w.w.w..", ".w..w..w.", "...w.w..."],
     ];
     medal(top, foot, |m| {
-        let im = Img::text(rows[s], &[('a', 0xf8c4d0), ('b', if s == 0 { 0xfff4f4 } else { 0xc89060 }), ('y', 0xf4cc58), ('g', 0x4c8c44), ('h', 0x84bc5c), ('e', 0xd8e89c), ('d', if s == 1 { 0x2f6438 } else { 0xb84c28 }), ('r', 0xe87c38), ('o', 0xf8c060), ('w', 0xf0f8fc)]);
-        let mut dark = im.clone(); for p in dark.px.iter_mut() { if *p != 0 { *p = tone(rgb(foot), -1.3) } }
-        m.blit(&dark, 4, 5); m.blit(&im, 4, 4);
+        let im = Img::text(
+            rows[s],
+            &[
+                ('a', 0xf8c4d0),
+                ('b', if s == 0 { 0xfff4f4 } else { 0xc89060 }),
+                ('y', 0xf4cc58),
+                ('g', 0x4c8c44),
+                ('h', 0x84bc5c),
+                ('e', 0xd8e89c),
+                ('d', if s == 1 { 0x2f6438 } else { 0xb84c28 }),
+                ('r', 0xe87c38),
+                ('o', 0xf8c060),
+                ('w', 0xf0f8fc),
+            ],
+        );
+        let mut dark = im.clone();
+        for p in dark.px.iter_mut() {
+            if *p != 0 {
+                *p = tone(rgb(foot), -1.3)
+            }
+        }
+        m.blit(&dark, 4, 5);
+        m.blit(&im, 4, 4);
     })
 }
 
-pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Option<&Banner>, hint: Option<&str>, spell: usize, idle: f32, clock: bool) -> Option<usize> {
+pub fn draw(
+    cx: &mut Cx,
+    w: &World,
+    toasts: &[Toast],
+    gots: &[Got],
+    banner: Option<&Banner>,
+    hint: Option<&str>,
+    spell: usize,
+    idle: f32,
+    clock: bool,
+) -> Option<usize> {
     let (vw, vh) = (cx.w(), cx.h());
     // date, time, purse, and a round clock face
     let up = if clock { 0 } else { -120 };
@@ -73,17 +190,39 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
     cx.put(s, c.x + 3, c.y + 4);
     cx.text(c.x + 23, c.y + 5, &format!("{} {}", DAYS[w.weekday()], w.dom()), INK);
     cx.text(c.x + 23, c.y + 15, &w.clock(), if late { RED } else { SOFT });
-        cx.gold_r(c.x2() - 15, c.y + 28, w.p.gold, GOLD);
+    cx.gold_r(c.x2() - 15, c.y + 28, w.p.gold, GOLD);
     let face = cx.sprite("clockface", &[], || {
         let mut m = Img::new(44, 44);
         let b = ramp(0xa48c62);
-        for y in 0..44 { for x in 0..44 {
-            let (dx, dy) = (x as f32 - 21.5, y as f32 - 21.5); let d = (dx * dx + dy * dy).sqrt();
-            let lit = (-dx - dy) / 30.0;
-            let c = if d < 16.8 { let k = 0.25 - d / 60.0 + (bayer(x, y) - 0.5) * 0.12; tone(rgb(0xe9dfc8), k) } else if d < 17.8 { rgb(0x4a4036) } else if d < 20.6 { b[(2.0 + lit * 1.8).round().clamp(0.0, 4.0) as usize] } else if d < 21.6 { rgb(0x1d1a18) } else { continue };
-            m.set(x, y, c);
-        } }
-        for h in 0..12 { let a = h as f32 * TAU / 12.0; let (s, c) = a.sin_cos(); if h % 3 == 0 { m.thick(21.5 + s * 12.6, 21.5 - c * 12.6, 21.5 + s * 14.8, 21.5 - c * 14.8, 0.8, rgb(0x4a4036)) } else { m.set((21.5 + s * 14.6).round() as i32, (21.5 - c * 14.6).round() as i32, rgb(0x7a6c5a)) } }
+        for y in 0..44 {
+            for x in 0..44 {
+                let (dx, dy) = (x as f32 - 21.5, y as f32 - 21.5);
+                let d = (dx * dx + dy * dy).sqrt();
+                let lit = (-dx - dy) / 30.0;
+                let c = if d < 16.8 {
+                    let k = 0.25 - d / 60.0 + (bayer(x, y) - 0.5) * 0.12;
+                    tone(rgb(0xe9dfc8), k)
+                } else if d < 17.8 {
+                    rgb(0x4a4036)
+                } else if d < 20.6 {
+                    b[(2.0 + lit * 1.8).round().clamp(0.0, 4.0) as usize]
+                } else if d < 21.6 {
+                    rgb(0x1d1a18)
+                } else {
+                    continue;
+                };
+                m.set(x, y, c);
+            }
+        }
+        for h in 0..12 {
+            let a = h as f32 * TAU / 12.0;
+            let (s, c) = a.sin_cos();
+            if h % 3 == 0 {
+                m.thick(21.5 + s * 12.6, 21.5 - c * 12.6, 21.5 + s * 14.8, 21.5 - c * 14.8, 0.8, rgb(0x4a4036))
+            } else {
+                m.set((21.5 + s * 14.6).round() as i32, (21.5 - c * 14.6).round() as i32, rgb(0x7a6c5a))
+            }
+        }
         m
     });
     let (fx, fy) = (vw - 49, 7 + up);
@@ -93,8 +232,13 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
     let hands = cx.sprite("hands", &[tick as u32, late as u32], || {
         let mut m = Img::new(44, 44);
         let ink = rgb(if late { 0xa84838 } else { 0x35302b });
-        for (turn, len, wd) in [(tick as f32 / 72.0, 7.5, 1.1), ((tick % 6) as f32 / 6.0, 12.0, 0.5)] { let (s, c) = (turn * TAU).sin_cos(); m.thick(21.5 - s * 2.0, 21.5 + c * 2.0, 21.5 + s * len, 21.5 - c * len, wd, ink) }
-        m.rect(20, 20, 3, 3, rgb(0xa48c62)); m.set(21, 21, rgb(0xf0e0b8)); m
+        for (turn, len, wd) in [(tick as f32 / 72.0, 7.5, 1.1), ((tick % 6) as f32 / 6.0, 12.0, 0.5)] {
+            let (s, c) = (turn * TAU).sin_cos();
+            m.thick(21.5 - s * 2.0, 21.5 + c * 2.0, 21.5 + s * len, 21.5 - c * len, wd, ink)
+        }
+        m.rect(20, 20, 3, 3, rgb(0xa48c62));
+        m.set(21, 21, rgb(0xf0e0b8));
+        m
     });
     cx.put(hands, fx, fy);
     let night = !(360.0..1185.0).contains(&w.min);
@@ -102,19 +246,39 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
     cx.put(wi, c.x + 3, c.y + 21);
     // meters, bottom right
     let mut y = vh - 9;
-    for (v, m, col, tag) in [(w.p.stamina, w.p.max_stamina, 0x68c848u32, 0), (w.p.health, w.p.max_health, 0xf05050, 1), (w.p.mana, w.p.max_mana, 0x7890f0, 2)] {
-        if tag == 1 && v >= m && w.p.map != MapId::Mine && idle > 0.0 { continue }
-        if tag == 2 && w.p.spells.is_empty() { continue }
+    for (v, m, col, tag) in [
+        (w.p.stamina, w.p.max_stamina, 0x68c848u32, 0),
+        (w.p.health, w.p.max_health, 0xf05050, 1),
+        (w.p.mana, w.p.max_mana, 0x7890f0, 2),
+    ] {
+        if tag == 1 && v >= m && w.p.map != MapId::Mine && idle > 0.0 {
+            continue;
+        }
+        if tag == 2 && w.p.spells.is_empty() {
+            continue;
+        }
         let bw = (m * if tag == 2 { 5.0 } else { 0.62 }).min(110.0) as i32;
         let low = v / m < 0.2 && (cx.t * 3.0) as i32 % 2 == 0;
         let b = r(vw - 8 - bw, y - 8, bw, 8);
         cx.bar(b, v / m, if low { 0xffffff } else { col });
-        if tag == 2 { for i in 1..m as i32 { cx.fill(r(b.x + i * bw / m as i32, b.y + 1, 1, 6), 0xff1d1a18) } }
+        if tag == 2 {
+            for i in 1..m as i32 {
+                cx.fill(r(b.x + i * bw / m as i32, b.y + 1, 1, 6), 0xff1d1a18)
+            }
+        }
         let t = cx.sprite("mtr", &[tag as u32], || {
-            let mut im = Img::new(15, 14); let br = ramp(0xa48c62);
-            im.poly(&[(7.0, 0.0), (14.0, 6.5), (7.0, 13.0), (0.0, 6.5)], br[2]); im.poly(&[(7.0, 1.6), (12.0, 6.5), (7.0, 11.4), (2.0, 6.5)], rgb(0x282421));
-            let g = match tag { 0 => Img::text(&["...ww", "..ww.", ".wwww", "..ww.", ".ww..", ".w..."], &[('w', 0xb8f088)]), 1 => Img::text(&[".w.w.", "wwwww", "wwwww", ".www.", "..w.."], &[('w', 0xff7080)]), _ => Img::text(&["..w..", ".www.", "wwwww", ".www.", "..w.."], &[('w', 0xa8b8ff)]) };
-            im.blit(&g, 5, 4); im.outline(); im
+            let mut im = Img::new(15, 14);
+            let br = ramp(0xa48c62);
+            im.poly(&[(7.0, 0.0), (14.0, 6.5), (7.0, 13.0), (0.0, 6.5)], br[2]);
+            im.poly(&[(7.0, 1.6), (12.0, 6.5), (7.0, 11.4), (2.0, 6.5)], rgb(0x282421));
+            let g = match tag {
+                0 => Img::text(&["...ww", "..ww.", ".wwww", "..ww.", ".ww..", ".w..."], &[('w', 0xb8f088)]),
+                1 => Img::text(&[".w.w.", "wwwww", "wwwww", ".www.", "..w.."], &[('w', 0xff7080)]),
+                _ => Img::text(&["..w..", ".www.", "wwwww", ".www.", "..w.."], &[('w', 0xa8b8ff)]),
+            };
+            im.blit(&g, 5, 4);
+            im.outline();
+            im
         });
         cx.put(t, b.x - 11, b.y - 3);
         y -= 15;
@@ -124,24 +288,48 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
     let (hx, hy) = ((vw - hw) / 2, vh - 27);
     let hx = hx.min(vw - 98 - hw).max(4);
     // a brass rail with the panes hung along it
-    cx.fill(r(hx + 2, hy + 21, hw - 4, 4), 0xff1d1a18); cx.fill(r(hx + 3, hy + 22, hw - 6, 2), BRASS); cx.fill(r(hx + 3, hy + 22, hw - 6, 1), 0xfff0d088);
-    for e in [hx, hx + hw - 5] { cx.fill(r(e, hy + 19, 5, 8), 0xff1d1a18); cx.fill(r(e + 1, hy + 20, 3, 6), BRASS); cx.fill(r(e + 1, hy + 20, 3, 1), 0xffffe8a8) }
+    cx.fill(r(hx + 2, hy + 21, hw - 4, 4), 0xff1d1a18);
+    cx.fill(r(hx + 3, hy + 22, hw - 6, 2), BRASS);
+    cx.fill(r(hx + 3, hy + 22, hw - 6, 1), 0xfff0d088);
+    for e in [hx, hx + hw - 5] {
+        cx.fill(r(e, hy + 19, 5, 8), 0xff1d1a18);
+        cx.fill(r(e + 1, hy + 20, 3, 6), BRASS);
+        cx.fill(r(e + 1, hy + 20, 3, 1), 0xffffe8a8)
+    }
     let mut pick = None;
     for i in 0..HOTBAR {
         let (x, y) = (hx + 3 + i as i32 * 21, hy + 3 - (i == w.p.sel) as i32 * 2);
         let hot = cx.focus.mouse && cx.ptr.is_some_and(|p| r(x, y, 20, 20).has(p));
         cx.slot_bg(x, y, i == w.p.sel, hot);
-        if i == w.p.sel { cx.fill(r(x + 6, y + 21, 8, 2), 0xffe4cc98) }
-        if let Some(s) = &w.p.inv[i] { cx.stack(w, s, x + 2, y + 2); if hot { cx.tip = Some((describe(s, w).0, String::new())) } }
-        if hot && cx.inp.left_pressed { pick = Some(i) }
+        if i == w.p.sel {
+            cx.fill(r(x + 6, y + 21, 8, 2), 0xffe4cc98)
+        }
+        if let Some(s) = &w.p.inv[i] {
+            cx.stack(w, s, x + 2, y + 2);
+            if hot {
+                cx.tip = Some((describe(s, w).0, String::new()))
+            }
+        }
+        if hot && cx.inp.left_pressed {
+            pick = Some(i)
+        }
     }
     if let Some(s) = w.p.held() {
         let n = if s.id.def().cat == Cat::Tool { sim::farm::tool_name(s.id.key(), w.p.tier(s.id.key())) } else { s.name() };
-        if idle < 2.5 { cx.text_out(hx + 5 + w.p.sel as i32 * 21 - (font::text_w(&n) / 2 - 8).min(w.p.sel as i32 * 21), hy - 13, &n, CREAM) }
+        if idle < 2.5 {
+            cx.text_out(hx + 5 + w.p.sel as i32 * 21 - (font::text_w(&n) / 2 - 8).min(w.p.sel as i32 * 21), hy - 13, &n, CREAM)
+        }
     }
     // spell
-    if let Some(sp) = w.p.spells.get(spell) { let i = sim::player::spell_info(sp); let k = cx.inp.device.icon(Act::Spell); let e = cx.button_icon(6, vh - 17, k); cx.text_out(e + 4, vh - 15, i.0, 0xffd8c8ff) }
-    for (i, b) in w.p.buffs.iter().enumerate() { cx.text_out(6, vh - 28 - i as i32 * 11, &format!("+{} {} {}m", b.amount, b.kind, b.left as i32), 0xffb8f0a0) }
+    if let Some(sp) = w.p.spells.get(spell) {
+        let i = sim::player::spell_info(sp);
+        let k = cx.inp.device.icon(Act::Spell);
+        let e = cx.button_icon(6, vh - 17, k);
+        cx.text_out(e + 4, vh - 15, i.0, 0xffd8c8ff)
+    }
+    for (i, b) in w.p.buffs.iter().enumerate() {
+        cx.text_out(6, vh - 28 - i as i32 * 11, &format!("+{} {} {}m", b.amount, b.kind, b.left as i32), 0xffb8f0a0)
+    }
     // what a press would do
     if let Some(h) = hint {
         let k = cx.inp.device.icon(Act::Interact);
@@ -153,17 +341,32 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
         cx.text(x + kw + 8, y + 3, h, CREAM);
     }
     // place name and mine floor
-    if let Some(m) = &w.mine { if w.p.map == MapId::Mine {
-        cx.text_out(8, 8, &format!("Floor {}  {}", m.floor, sim::mine::BIOMES[sim::mine::biome(m.floor) as usize]), CREAM);
-        if let Some(b) = m.mons.iter().find(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead) { let bw = 190; cx.text_out((vw - 60) / 2, 10, "The Gloam", 0xffd0b8ff); let a = r((vw - bw) / 2, 22, bw, 9); cx.fill(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xff180c28); cx.bar(a, b.hp as f32 / b.max as f32, 0x9060e0) }
-    } }
+    if let Some(m) = &w.mine {
+        if w.p.map == MapId::Mine {
+            cx.text_out(8, 8, &format!("Floor {}  {}", m.floor, sim::mine::BIOMES[sim::mine::biome(m.floor) as usize]), CREAM);
+            if let Some(b) = m.mons.iter().find(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead) {
+                let bw = 190;
+                cx.text_out((vw - 60) / 2, 10, "The Gloam", 0xffd0b8ff);
+                let a = r((vw - bw) / 2, 22, bw, 9);
+                cx.fill(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xff180c28);
+                cx.bar(a, b.hp as f32 / b.max as f32, 0x9060e0)
+            }
+        }
+    }
     // festival
-    if let Some(f) = &w.fest { if let Some(t) = f.active {
-        let d = &DATA.fests[f.def];
-        let s = match d.kind.as_str() { "hunt" | "maze" => format!("Found {}  Left {}  {}s", f.score, f.items.len(), t.ceil()), "derby" => format!("Landed {}   {}s", f.score, t.ceil()), _ => format!("{}...", d.name) };
-        let wd = font::text_w(&s) + 20;
-        cx.panel_small(r((vw - wd) / 2, 6, wd, 21)); cx.text_mid(vw / 2, 12, &s, INK);
-    } }
+    if let Some(f) = &w.fest {
+        if let Some(t) = f.active {
+            let d = &DATA.fests[f.def];
+            let s = match d.kind.as_str() {
+                "hunt" | "maze" => format!("Found {}  Left {}  {}s", f.score, f.items.len(), t.ceil()),
+                "derby" => format!("Landed {}   {}s", f.score, t.ceil()),
+                _ => format!("{}...", d.name),
+            };
+            let wd = font::text_w(&s) + 20;
+            cx.panel_small(r((vw - wd) / 2, 6, wd, 21));
+            cx.text_mid(vw / 2, 12, &s, INK);
+        }
+    }
     // pickups
     for (i, g) in gots.iter().rev().take(5).enumerate() {
         let y = vh - 52 - i as i32 * 20;
@@ -181,32 +384,47 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
         let lines = font::wrap(&t.text, (vw - 230).min(230));
         let wd = lines.iter().map(|l| font::raw_w(l)).max().unwrap_or(0) + 14;
         cx.dark(r(6, y, wd, lines.len() as i32 * 10 + 8));
-        for (i, l) in lines.iter().enumerate() { cx.raw(13, y + 4 + i as i32 * 10, l, CREAM); }
+        for (i, l) in lines.iter().enumerate() {
+            cx.raw(13, y + 4 + i as i32 * 10, l, CREAM);
+        }
         y += lines.len() as i32 * 10 + 10;
     }
     if let Some(b) = banner {
         let k = (b.t * 5.0).min(1.0).min((3.0 - b.t).max(0.0) * 4.0);
         let hh = (34.0 * k) as i32;
         let y = vh / 4;
-        cx.fill(r(0, y - hh / 2, vw, hh), 0xd0282421); for (d, c) in [(0, BRASS), (2, 0xff5f564b)] { cx.fill(r(0, y - hh / 2 + d, vw, 1), c); cx.fill(r(0, y + hh / 2 - d, vw, 1), c) }
-        if k > 0.9 { cx.text_mid(vw / 2, y - 11, &b.title, 0xfff8d870); cx.text_mid(vw / 2, y + 3, &b.sub, CREAM) }
+        cx.fill(r(0, y - hh / 2, vw, hh), 0xd0282421);
+        for (d, c) in [(0, BRASS), (2, 0xff5f564b)] {
+            cx.fill(r(0, y - hh / 2 + d, vw, 1), c);
+            cx.fill(r(0, y + hh / 2 - d, vw, 1), c)
+        }
+        if k > 0.9 {
+            cx.text_mid(vw / 2, y - 11, &b.title, 0xfff8d870);
+            cx.text_mid(vw / 2, y + 3, &b.sub, CREAM)
+        }
     }
     pick
 }
 
 pub fn fishing(cx: &mut Cx, w: &World, f: &Fishing, at: (i32, i32)) {
-    if f.phase != Phase::Reel { return }
+    if f.phase != Phase::Reel {
+        return;
+    }
     let h = 116;
     let x = if at.0 > cx.w() / 2 { at.0 - 66 } else { at.0 + 34 };
     let y = (at.1 - 90).clamp(6, cx.h() - h - 14);
     cx.panel_small(r(x, y, 38, h + 8));
     let tr = r(x + 7, y + 6, 13, h - 4);
     cx.fill(tr, 0xff2c5478);
-    for i in 0..tr.h / 3 { let c = mix(0xff4a90c8, 0xff24446c, i as f32 * 3.0 / tr.h as f32); cx.fill(r(tr.x, tr.y + i * 3, tr.w, 3), c) }
+    for i in 0..tr.h / 3 {
+        let c = mix(0xff4a90c8, 0xff24446c, i as f32 * 3.0 / tr.h as f32);
+        cx.fill(r(tr.x, tr.y + i * 3, tr.w, 3), c)
+    }
     let py = |v: f32| tr.y2() - (v * tr.h as f32) as i32;
     let inside = f.fish_y >= f.bar && f.fish_y <= f.bar + f.bar_h;
     let b = r(tr.x, py(f.bar + f.bar_h), tr.w, (f.bar_h * tr.h as f32) as i32);
-    cx.fill(b, if inside { 0xff90e060 } else { 0xff5a9850 }); cx.frame(b, 0xffe8ffc0);
+    cx.fill(b, if inside { 0xff90e060 } else { 0xff5a9850 });
+    cx.frame(b, 0xffe8ffc0);
     let fi = &DATA.fish[f.fish];
     let known = w.collection.contains_key(fi.item.key());
     let s = cx.sprite("item", &[fi.item.0 as u32], || art::items::icon(fi.item));
@@ -215,25 +433,48 @@ pub fn fishing(cx: &mut Cx, w: &World, f: &Fishing, at: (i32, i32)) {
     let pr = r(x + 24, y + 6, 7, h - 4);
     cx.fill(pr, 0xff1d1a18);
     let ph = (f.progress.clamp(0.0, 1.0) * (pr.h - 2) as f32) as i32;
-    cx.fill(r(pr.x + 1, pr.y2() - 1 - ph, 5, ph), if f.progress > 0.6 { 0xff80d850 } else if f.progress > 0.3 { 0xfff0c840 } else { 0xffe86040 });
-    if f.perfect { cx.star(2, x + 24, y - 6) }
+    cx.fill(
+        r(pr.x + 1, pr.y2() - 1 - ph, 5, ph),
+        if f.progress > 0.6 {
+            0xff80d850
+        } else if f.progress > 0.3 {
+            0xfff0c840
+        } else {
+            0xffe86040
+        },
+    );
+    if f.perfect {
+        cx.star(2, x + 24, y - 6)
+    }
 }
 
 /// Words overheard: a small paper bubble with its tail over the speaker.
 pub fn bubble(cx: &mut Cx, x: i32, y: i32, s: &str) {
     let (vw, vh) = (cx.f.w, cx.f.h);
-    if x < -20 || y < -10 || x > vw + 20 || y > vh + 20 { return }
+    if x < -20 || y < -10 || x > vw + 20 || y > vh + 20 {
+        return;
+    }
     let ls = font::fold(s, 118);
     let w = ls.iter().map(|l| font::raw_w(l)).max().unwrap_or(0) + 10;
     let h = ls.len() as i32 * 10 + 6;
     let bx = (x - w / 2).clamp(3, (vw - w - 3).max(3));
     let by = (y - h - 4).clamp(3, (vh - h - 34).max(3));
     let (ink, paper) = (0xf0382a28, 0xf0f8f0dc);
-    cx.fill(r(bx + 1, by - 1, w - 2, h + 2), ink); cx.fill(r(bx - 1, by + 1, w + 2, h - 2), ink); cx.fill(r(bx, by, w, h), ink);
-    cx.fill(r(bx + 1, by, w - 2, h), paper); cx.fill(r(bx, by + 1, w, h - 2), paper);
+    cx.fill(r(bx + 1, by - 1, w - 2, h + 2), ink);
+    cx.fill(r(bx - 1, by + 1, w + 2, h - 2), ink);
+    cx.fill(r(bx, by, w, h), ink);
+    cx.fill(r(bx + 1, by, w - 2, h), paper);
+    cx.fill(r(bx, by + 1, w, h - 2), paper);
     let tx = x.clamp(bx + 5, bx + w - 6);
-    for k in 0..4 { cx.fill(r(tx - 4 + k, by + h + k, 9 - k * 2, 1), ink); if k < 3 { cx.fill(r(tx - 3 + k, by + h + k, 7 - k * 2, 1), paper) } }
-    for (i, l) in ls.iter().enumerate() { cx.raw(bx + 5, by + 4 + i as i32 * 10, l, 0xff382a28); }
+    for k in 0..4 {
+        cx.fill(r(tx - 4 + k, by + h + k, 9 - k * 2, 1), ink);
+        if k < 3 {
+            cx.fill(r(tx - 3 + k, by + h + k, 7 - k * 2, 1), paper)
+        }
+    }
+    for (i, l) in ls.iter().enumerate() {
+        cx.raw(bx + 5, by + 4 + i as i32 * 10, l, 0xff382a28);
+    }
 }
 
 /// Dialogue box. Returns Some(choice) once dismissed (usize::MAX for plain text).
@@ -247,42 +488,99 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
     let tw = a.x2() - tx - 14;
     cx.panel(a);
     if let Some(id) = &who {
-        let (look, name, ix) = if id == "player" { (w.p.avatar.look(), w.p.name.clone(), 900) } else if let Some((k, s)) = sim::event::STRANGERS.iter().enumerate().find(|(_, s)| s.0 == id) { (sim::data::parse_look(s.2), s.1.to_string(), 901 + k as u32) } else { let i = npc_ix(id).unwrap_or(0); (w.look(i), DATA.npcs[i].first.clone(), i as u32) };
+        let (look, name, ix) = if id == "player" {
+            (w.p.avatar.look(), w.p.name.clone(), 900)
+        } else if let Some((k, s)) = sim::event::STRANGERS.iter().enumerate().find(|(_, s)| s.0 == id) {
+            (sim::data::parse_look(s.2), s.1.to_string(), 901 + k as u32)
+        } else {
+            let i = npc_ix(id).unwrap_or(0);
+            (w.look(i), DATA.npcs[i].first.clone(), i as u32)
+        };
         let p = r(a.x + 5, a.y - 30, 102, 102);
         let back = key(&format!("{:?}", look.topcol), &[]) as u32 % 4;
-                // each speaker sits before one plain colour
+        // each speaker sits before one plain colour
         let bg = backdrop(cx, back);
         cx.put(bg, p.x + 3, p.y + 3);
         cx.face(&look, &t.mood, p.x + 3, p.y + 3, true);
         let fr = cx.sprite("pframe", &[], || {
-            let mut m = Img::new(102, 102); let br = ramp(0xa48c62);
+            let mut m = Img::new(102, 102);
+            let br = ramp(0xa48c62);
             // arched brass window
-            for y in 0..102 { for x in 0..102 {
-                let (fx, fy) = (x as f32 - 50.5, y as f32);
-                let edge = |r: f32, top: f32, side: f32, bot: f32| fx.abs() <= side && fy <= bot && (fy >= top + r || (fx / side).powi(2) + ((top + r - fy) / r).powi(2) <= 1.0);
-                let (a, b, c, d) = (edge(26.0, 0.0, 50.5, 101.0), edge(25.0, 1.0, 49.5, 100.0), edge(25.0, 3.0, 47.5, 98.0), edge(24.0, 4.0, 46.5, 97.0));
-                if !a { continue }
-                if !b { m.set(x, y, rgb(0x1d1a18)) } else if !c { m.set(x, y, if fx + fy < 20.0 { br[4] } else if fx > 30.0 || y > 96 { br[1] } else { br[2] }) } else if !d { m.set(x, y, rgb(0x1d1a18)) }
-            } }
-            for (x, y) in [(3, 26), (96, 26), (3, 92), (96, 92), (49, 0)] { m.rect(x - 1, y - 1, 5, 5, rgb(0x1d1a18)); m.rect(x, y, 3, 3, br[3]); m.set(x + 1, y + 1, rgb(0xffe8a0)) }
+            for y in 0..102 {
+                for x in 0..102 {
+                    let (fx, fy) = (x as f32 - 50.5, y as f32);
+                    let edge = |r: f32, top: f32, side: f32, bot: f32| {
+                        fx.abs() <= side
+                            && fy <= bot
+                            && (fy >= top + r || (fx / side).powi(2) + ((top + r - fy) / r).powi(2) <= 1.0)
+                    };
+                    let (a, b, c, d) = (
+                        edge(26.0, 0.0, 50.5, 101.0),
+                        edge(25.0, 1.0, 49.5, 100.0),
+                        edge(25.0, 3.0, 47.5, 98.0),
+                        edge(24.0, 4.0, 46.5, 97.0),
+                    );
+                    if !a {
+                        continue;
+                    }
+                    if !b {
+                        m.set(x, y, rgb(0x1d1a18))
+                    } else if !c {
+                        m.set(
+                            x,
+                            y,
+                            if fx + fy < 20.0 {
+                                br[4]
+                            } else if fx > 30.0 || y > 96 {
+                                br[1]
+                            } else {
+                                br[2]
+                            },
+                        )
+                    } else if !d {
+                        m.set(x, y, rgb(0x1d1a18))
+                    }
+                }
+            }
+            for (x, y) in [(3, 26), (96, 26), (3, 92), (96, 92), (49, 0)] {
+                m.rect(x - 1, y - 1, 5, 5, rgb(0x1d1a18));
+                m.rect(x, y, 3, 3, br[3]);
+                m.set(x + 1, y + 1, rgb(0xffe8a0))
+            }
             m
         });
         cx.put(fr, p.x, p.y);
         let name = if id == "player" { name } else { sim::lang::tr(&name).into_owned() };
         let nw = (font::raw_w(&name) + 22).max(60);
         let n = r(tx - 4, a.y - 11, nw, 17);
-        cx.panel_small(n); cx.raw(n.x + (nw - font::raw_w(&name)) / 2, n.y + 4, &name, INK);
-        if ix < 900 && w.npcs[ix as usize].met && !t.scene { let h = w.npcs[ix as usize].hearts(); cx.fill(r(n.x2() + 3, n.y + 4, 84, 11), 0xe0282421); cx.hearts(n.x2() + 6, n.y + 6, h, 10) }
+        cx.panel_small(n);
+        cx.raw(n.x + (nw - font::raw_w(&name)) / 2, n.y + 4, &name, INK);
+        if ix < 900 && w.npcs[ix as usize].met && !t.scene {
+            let h = w.npcs[ix as usize].hearts();
+            cx.fill(r(n.x2() + 3, n.y + 4, 84, 11), 0xe0282421);
+            cx.hearts(n.x2() + 6, n.y + 6, h, 10)
+        }
     }
     let lines = font::fold(&t.text, tw);
     let pages = lines.len().div_ceil(TALK_LINES).max(1);
     let page: Vec<&String> = lines.iter().skip(t.page * TALK_LINES).take(TALK_LINES).collect();
     let total: usize = page.iter().map(|l| l.chars().count()).sum();
-    if speed == 2 { t.shown = total as f32 } else { t.shown = (t.shown + cx.inp.dt * [38.0, 75.0][speed as usize]).min(total as f32) }
+    if speed == 2 {
+        t.shown = total as f32
+    } else {
+        t.shown = (t.shown + cx.inp.dt * [38.0, 75.0][speed as usize]).min(total as f32)
+    }
     let mut left = t.shown as usize;
     let voice = (t.shown / 4.0) as i32 != ((t.shown - cx.inp.dt * 60.0) / 4.0) as i32 && left < total;
-    if voice && portrait { cx.sfx.push("voice") }
-    for (i, l) in page.iter().enumerate() { let n = l.chars().count().min(left); left -= n; let s: String = l.chars().take(n).collect(); cx.raw(tx, a.y + 13 + i as i32 * 11, &s, INK); }
+    if voice && portrait {
+        cx.sfx.push("voice")
+    }
+    for (i, l) in page.iter().enumerate() {
+        let n = l.chars().count().min(left);
+        left -= n;
+        let s: String = l.chars().take(n).collect();
+        cx.raw(tx, a.y + 13 + i as i32 * 11, &s, INK);
+    }
     let full = t.shown as usize >= total;
     let i = cx.inp;
     let last = t.page + 1 >= pages;
@@ -292,24 +590,57 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
         let c = r(a.x2() - cw - 4, a.y - ch - 6, cw, ch);
         cx.panel_small(c);
         let mut out = None;
-        for (k, s) in t.choices.clone().iter().enumerate() { let q = cx.row(key("choice", &[k as u32]), r(c.x + 6, c.y + 5 + k as i32 * 17, cw - 12, 16)); cx.raw(c.x + 12, c.y + 9 + k as i32 * 17, s, INK); if q.click { out = Some(k) } }
+        for (k, s) in t.choices.clone().iter().enumerate() {
+            let q = cx.row(key("choice", &[k as u32]), r(c.x + 6, c.y + 5 + k as i32 * 17, cw - 12, 16));
+            cx.raw(c.x + 12, c.y + 9 + k as i32 * 17, s, INK);
+            if q.click {
+                out = Some(k)
+            }
+        }
         return out;
     }
-    if full { let b = (cx.t * 3.0) as i32 % 2; cx.text(a.x2() - 18, a.y2() - 17 + b, "▼", GOLD); }
+    if full {
+        let b = (cx.t * 3.0) as i32 % 2;
+        cx.text(a.x2() - 18, a.y2() - 17 + b, "▼", GOLD);
+    }
     if i.left_pressed || i.hit(Act::Interact) || i.hit(Act::Use) || i.hit(Act::Jump) || i.hit(Act::Back) {
-        if !full { t.shown = 9999.0; return None }
-        if !last { t.page += 1; t.shown = 0.0; return None }
-        if t.choices.is_empty() { return Some(usize::MAX) }
+        if !full {
+            t.shown = 9999.0;
+            return None;
+        }
+        if !last {
+            t.page += 1;
+            t.shown = 0.0;
+            return None;
+        }
+        if t.choices.is_empty() {
+            return Some(usize::MAX);
+        }
     }
     None
 }
 
 /// Trim a 96x96 picture to the shape of the portrait window.
-pub fn arch(m: &mut Img) { let k = m.w as f32 / 96.0; for y in 0..(26.0 * k) as i32 { for x in 0..m.w { let (fx, fy) = ((x as f32 + 0.5) / k - 48.0, (y as f32 + 0.5) / k + 2.5); if fy < 29.0 && (fx / 48.5).powi(2) + ((29.0 - fy) / 25.5).powi(2) > 1.0 { m.set(x, y, 0) } } } }
+pub fn arch(m: &mut Img) {
+    let k = m.w as f32 / 96.0;
+    for y in 0..(26.0 * k) as i32 {
+        for x in 0..m.w {
+            let (fx, fy) = ((x as f32 + 0.5) / k - 48.0, (y as f32 + 0.5) / k + 2.5);
+            if fy < 29.0 && (fx / 48.5).powi(2) + ((29.0 - fy) / 25.5).powi(2) > 1.0 {
+                m.set(x, y, 0)
+            }
+        }
+    }
+}
 
 /// The plain colour behind a portrait.
 pub fn backdrop(cx: &mut Cx, back: u32) -> Sp {
-    cx.sprite("pbg", &[back], || { let mut m = Img::new(96, 96); m.px.fill(rgb([0x94a69a, 0xb8a684, 0x98a2aa, 0xb29a88][back as usize])); arch(&mut m); m })
+    cx.sprite("pbg", &[back], || {
+        let mut m = Img::new(96, 96);
+        m.px.fill(rgb([0x94a69a, 0xb8a684, 0x98a2aa, 0xb29a88][back as usize]));
+        arch(&mut m);
+        m
+    })
 }
 /// Portrait on its backdrop, for menus.
 pub fn bust(cx: &mut Cx, look: &sim::data::Look, mood: &str, x: i32, y: i32) {
