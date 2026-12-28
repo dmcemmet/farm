@@ -1368,25 +1368,78 @@ fn a_pointer_places_things_further_off_than_a_hand_uses_tools() {
 }
 
 #[test]
-fn a_pickaxe_takes_up_the_farm_paths_and_a_hoe_tills_them() {
+fn the_farm_paths_take_a_pickaxe_and_several_blows() {
     let mut w = world();
     w.warp(MapId::Farm, 40, 25);
-    w.p.dir = Dir::Up;
-    assert!(w.path_at(40, 24) && !w.path_at(41, 24));
-    w.perform(it("pick"), (40, 24), 0);
-    assert!(!w.path_at(40, 24) && w.path_at(40, 23));
-    assert_eq!(w.ground(MapId::Farm).at(40, 24), G::Grass);
-    // a wider road goes a strip at a time
-    w.p.dir = Dir::Right;
-    w.perform(it("pick"), (50, 27), 0);
-    assert!(!w.path_at(50, 27) && !w.path_at(50, 28) && w.path_at(51, 27));
-    // tilled path is a field from then on
     w.objs.remove(&MapId::Farm);
-    assert!(w.till(40, 23));
-    w.perform(it("pick"), (40, 23), 0);
-    assert!(w.soil.is_empty() && !w.path_at(40, 23));
+    assert!(w.path_at(40, 24) && !w.path_at(41, 24));
+    // the hoe does nothing to it, charged or not
+    w.p.dir = Dir::Up;
+    w.perform(it("hoe"), (40, 24), 0);
+    w.perform(it("hoe"), (40, 24), 2);
+    assert!(w.path_at(40, 24) && w.soil.is_empty());
+    let blow = |w: &mut World, t| w.perform(it("pick"), t, 0);
+    for _ in 0..sim::player::TRACK - 1 {
+        blow(&mut w, (40, 24));
+        assert!(w.path_at(40, 24), "gone too soon");
+    }
+    // turning to another tile starts this one over
+    blow(&mut w, (40, 23));
+    blow(&mut w, (40, 24));
+    assert!(w.path_at(40, 24) && w.path_at(40, 23));
+    for _ in 1..sim::player::TRACK {
+        blow(&mut w, (40, 24))
+    }
+    assert!(!w.path_at(40, 24) && w.path_at(40, 23), "one tile at a time");
+    assert_eq!(w.ground(MapId::Farm).at(40, 24), G::Grass);
+    // from then on it is a field like any other
+    assert!(w.till(40, 24));
+    blow(&mut w, (40, 24));
+    assert!(w.soil.is_empty() && !w.path_at(40, 24));
     let back = World::load(&w.save().unwrap()).unwrap();
     assert_eq!(back.lifted, w.lifted);
+}
+
+#[test]
+fn everything_that_grows_on_the_farm_can_be_cleared_and_tilled() {
+    let mut w = world();
+    w.warp(MapId::Farm, 45, 30);
+    let farm = static_map(MapId::Farm);
+    for o in [Obj::Weed(1), Obj::Grass(0)] {
+        w.soil.clear();
+        w.put(MapId::Farm, 46, 30, o);
+        w.perform(it("hoe"), (46, 30), 0);
+        assert!(w.obj(MapId::Farm, 46, 30).is_none() && w.soil.contains_key(&(46, 30)));
+    }
+    // and so does everything planted there, garden shrubs and the hedge round the edge included
+    w.objs.remove(&MapId::Farm);
+    let plants: Vec<_> = farm.props.iter().filter(|p| p.plant() && !w.farm_building_blocks(p.x, p.y)).collect();
+    assert!(["bush", "hydrangea", "flowerbed", "wildflowers"].iter().all(|k| plants.iter().any(|p| p.kind == *k)));
+    for (i, p) in plants.iter().enumerate() {
+        let t = (p.x + p.w - 1, p.y);
+        if w.cleared.contains(&t) {
+            continue;
+        }
+        w.p.stamina = 100.0;
+        w.perform(it(["hoe", "scythe", "axe"][i % 3]), t, 0);
+        assert!(w.cleared.contains(&t) && !w.tile_blocked(MapId::Farm, t.0, t.1, false), "{} at {t:?}", p.kind);
+        if farm.at(t.0, t.1) == G::Grass {
+            assert!(w.soil.contains_key(&t) || w.till(t.0, t.1), "{} at {t:?} can't be tilled", p.kind)
+        }
+    }
+    let t = (34, 15);
+    let back = World::load(&w.save().unwrap()).unwrap();
+    assert!(back.cleared == w.cleared && back.soil.contains_key(&t));
+}
+
+#[test]
+fn barnaby_meets_you_on_clear_ground() {
+    for seed in 0..40 {
+        let w = World::new(seed, "Robin", "Wickfield", Default::default());
+        for x in 36..=51 {
+            assert!(!w.obj(MapId::Farm, x, 24).is_some_and(|o| o.solid()), "seed {seed}, {x}")
+        }
+    }
 }
 
 #[test]

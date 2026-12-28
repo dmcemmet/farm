@@ -57,7 +57,9 @@ pub fn bust(l: &Look, mood: &str) -> Img {
 
     // ---- finer grain on hair and cloth ----
     let src = im.clone();
-    let soft = matches!(hs, "curly" | "afro") || has("turban");
+    // a sunny face is a smiling one even at rest
+    let mood = if mood.is_empty() && has("sunny") { "happy" } else { mood };
+    let soft = matches!(hs, "curly" | "afro" | "curltop") || has("turban");
     for y in 0..N {
         for x in 0..N {
             let p = src.get(x, y);
@@ -77,7 +79,7 @@ pub fn bust(l: &Look, mood: &str) -> Img {
                 } else if (x % 3, y % 3) == (2, 2) {
                     q = mix(p, r[1], 0.7)
                 }
-            } else if hairy && !matches!(hs, "crew" | "bald") {
+            } else if hairy && !matches!(hs, "crew" | "bald" | "buzz") {
                 // strands fan out from the crown and then fall straight
                 let spread = ((y - t + 10) as f32 / 18.0).clamp(0.3, 1.0);
                 let u = ((x as f32 - c as f32 + 0.5) / spread + 60.0) as i32;
@@ -109,7 +111,7 @@ pub fn bust(l: &Look, mood: &str) -> Img {
         }
     }
     // the jaw throws a shadow on the neck and collar
-    for y in neck..shoulder + 1 {
+    for y in neck + if has("longface") { 2 } else { 0 }..shoulder + 1 {
         for x in c - 5..c + 5 {
             let p = im.get(x, y);
             if is_skin(p) {
@@ -235,7 +237,7 @@ pub fn bust(l: &Look, mood: &str) -> Img {
     let white = mix(0xffff_ffff, skin[3], 0.1);
     let patch = has("eyepatch");
     let rows: Vec<(i32, &str)> = match mood {
-        "happy" => vec![(2, "...KK.."), (3, "..KKKK."), (4, ".KK..KK"), (5, ".K....K")],
+        "happy" => vec![(0, "...KK.."), (1, "..KKKK."), (2, ".KK..KK"), (3, ".K....K")],
         "surprised" => vec![
             (-2, "..KKKK."),
             (-1, ".KWWWWK"),
@@ -347,6 +349,8 @@ pub fn bust(l: &Look, mood: &str) -> Img {
                 "surprised" => [2, 3, 3, 3, 3, 2, 2][i],
                 "happy" | "love" => [1, 1, 2, 2, 2, 1, 0][i],
                 _ if has("stern") => [-1, -1, 0, 0, 1, 1, 0][i],
+                _ if has("bold") => [-1, 0, 0, 1, 2, 2, 1][i],
+                _ if has("worried") => [2, 2, 1, 1, 0, 0, -1][i],
                 _ if has("smirk") && k > 0 => [1, 1, 2, 2, 2, 1, 1][i],
                 _ if has("wistful") || has("shy") => [1, 1, 1, 0, 0, 0, -1][i],
                 _ => [0, 0, 1, 1, 1, 0, 0][i],
@@ -407,6 +411,15 @@ pub fn bust(l: &Look, mood: &str) -> Img {
         _ if has("stern") => {
             dots(&[(-3, 0, 7), (-4, 1, 1), (4, 1, 1)], lip);
             dots(&[(-1, 2, 3)], skin[1])
+        }
+        _ if has("bold") => {
+            dots(&[(-4, -1, 1), (4, -2, 1), (-3, 0, 2), (3, -1, 1), (-1, 1, 4)], lip);
+            dots(&[(-1, 0, 4)], 0xffff_ffff);
+            dots(&[(-1, 2, 3)], skin[1])
+        }
+        _ if has("worried") => {
+            dots(&[(-2, 0, 4), (-3, 1, 1), (2, 1, 1)], lip);
+            dots(&[(-1, 2, 2)], skin[1])
         }
         _ if has("shy") => {
             dots(&[(-1, 0, 3)], lip);

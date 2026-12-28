@@ -22,6 +22,10 @@ impl World {
     /// First-day scatter of trees, stones, weeds and grass.
     pub fn populate(&mut self) {
         self.scatter(&[MapId::Farm, MapId::Forest, MapId::Town, MapId::Mountain]);
+        // where Barnaby is waiting on the first morning
+        if let Some(o) = self.objs.get_mut(&MapId::Farm) {
+            o.retain(|p, _| !((36..=51).contains(&p.0) && (22..=25).contains(&p.1)))
+        }
         let mut c: Vec<Option<Stack>> = vec![None; 36];
         c[0] = Some(Stack::new(it("wood"), 20));
         c[1] = Some(Stack::new(it("cabbage_seeds"), 2));
@@ -171,7 +175,12 @@ impl World {
     pub(crate) fn settle_farm(&mut self) {
         for id in [MapId::Farm, MapId::FarmHouse] {
             let map = static_map(id);
-            let bad = |x: i32, y: i32| !map.inside(x, y) || map.is_solid(x, y) || map.at(x, y) == G::Water;
+            let cleared = self.cleared.clone();
+            let bad = |x: i32, y: i32| {
+                !map.inside(x, y)
+                    || map.is_solid(x, y) && !(id == MapId::Farm && cleared.contains(&(x, y)))
+                    || map.at(x, y) == G::Water
+            };
             let mut stuck: Vec<_> = self.objs.get(&id).into_iter().flatten().map(|(p, _)| *p).filter(|p| bad(p.0, p.1)).collect();
             stuck.sort();
             for (x, y) in stuck {
@@ -188,8 +197,12 @@ impl World {
             }
         }
         let farm = static_map(MapId::Farm);
-        let mut lost: Vec<_> =
-            self.soil.keys().filter(|p| farm.is_solid(p.0, p.1) || farm.at(p.0, p.1) == G::Water).copied().collect();
+        let mut lost: Vec<_> = self
+            .soil
+            .keys()
+            .filter(|p| farm.is_solid(p.0, p.1) && !self.cleared.contains(p) || farm.at(p.0, p.1) == G::Water)
+            .copied()
+            .collect();
         lost.sort();
         for p in lost {
             if let Some(c) = self.soil.remove(&p).and_then(|s| s.crop) {

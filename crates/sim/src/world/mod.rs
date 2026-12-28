@@ -101,6 +101,10 @@ impl Obj {
     pub fn placed(&self) -> bool {
         matches!(self, Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_))
     }
+    /// Something that grew or fell there by itself and is in the way.
+    pub fn debris(&self) -> bool {
+        matches!(self, Obj::Tree { kind: 0..=9, .. } | Obj::Rock { .. } | Obj::Twig | Obj::Stump { .. } | Obj::BigStump { .. })
+    }
     pub fn solid(&self) -> bool {
         match self {
             Obj::Weed(_) | Obj::Grass(_) | Obj::Forage(_) | Obj::Dig | Obj::Ladder => false,
@@ -310,6 +314,12 @@ pub struct World {
     /// Where the farm's old paths have been taken up.
     #[serde(default)]
     pub lifted: BTreeSet<(i32, i32)>,
+    /// Where the farm's own flowers and shrubs have been cleared.
+    #[serde(default)]
+    pub cleared: BTreeSet<(i32, i32)>,
+    /// The piece of path being broken up, and the blows it has had.
+    #[serde(skip)]
+    pub breaking: ((i32, i32), i32),
     /// Neighbours' jobs in hand: which step, and the count it started from.
     #[serde(default)]
     pub errands: BTreeMap<String, (u32, u32)>,
@@ -445,6 +455,8 @@ impl World {
             fest: None,
             heard: BTreeMap::new(),
             lifted: BTreeSet::new(),
+            cleared: BTreeSet::new(),
+            breaking: ((0, 0), 0),
             errands: BTreeMap::new(),
             chat: None,
             bubbles: vec![],
@@ -638,7 +650,7 @@ impl World {
         if !map.inside(tx, ty) {
             return true;
         }
-        if map.is_solid(tx, ty) {
+        if map.is_solid(tx, ty) && !(m == MapId::Farm && self.cleared.contains(&(tx, ty))) {
             return !(air && map.low[(ty * map.w + tx) as usize]);
         }
         if m == MapId::Town && (self.work_sign(m, tx, ty) || map.warp_at(tx, ty).is_some_and(|w| self.shut(w.to))) {

@@ -3,7 +3,7 @@ use super::*;
 
 impl View {
     /// Where an animal sorts: at the back of its own row when it stands in anything that grows, so the leaves close in front of it.
-    fn among(w: &World, x: i32, y: i32) -> i32 {
+    pub(super) fn among(w: &World, x: i32, y: i32) -> i32 {
         let (id, ty) = (w.p.map, y.div_euclid(16));
         let leafy = |tx: i32| {
             matches!(w.obj(id, tx, ty), Some(Obj::Grass(_) | Obj::Weed(_) | Obj::Forage(_) | Obj::Tree { .. }))
@@ -14,7 +14,14 @@ impl View {
         };
         let (a, b) = ((x - 11).div_euclid(16), (x + 11).div_euclid(16));
         let grown = (a..=b).any(leafy)
-            || w.map(id).props.iter().any(|p| p.x <= b && p.x + p.w > a && p.y <= ty && p.y + p.h > ty && plant(&p.kind));
+            || w.map(id).props.iter().any(|p| {
+                p.x <= b
+                    && p.x + p.w > a
+                    && p.y <= ty
+                    && p.y + p.h > ty
+                    && plant(&p.kind)
+                    && !(id == MapId::Farm && w.cleared.contains(&(p.x, p.y)))
+            });
         if grown {
             ty * 16
         } else {
@@ -128,21 +135,7 @@ impl View {
             let side = if left { -1 } else { 1 };
             c.push(if gone >= 0.0 { 16000 } else { y + 1 }, quad(sp, x - 8 - side * 5 + side * dx, y - 35 - dy).flip(left));
         }
-        // sparrows that take off when approached
-        for i in 0..14 {
-            let (x, y) = ((hf(i, 5, 93 + w.day) * m.w as f32 * 16.0) as i32, (hf(i, 6, 93 + w.day) * m.h as f32 * 16.0) as i32);
-            if m.is_solid(x / 16, y / 16) || m.at(x / 16, y / 16) == G::Water || dusk {
-                continue;
-            }
-            let d = ((w.p.x - x as f32).powi(2) + (w.p.y - y as f32).powi(2)).sqrt();
-            if d < 44.0 || !c.seen(x - 8, y - 60, 16, 70) {
-                continue;
-            }
-            let hop = ((wt * 2.0) as u32 + i as u32) % 7 == 0;
-            let fly = if d < 74.0 { (74.0 - d) as i32 * 2 } else { 0 };
-            let f = if fly > 0 { (wt * 8.0) as u32 % 2 } else { (((wt * 1.5) as u32 + i as u32) % 3 == 0) as u32 };
-            let sp = c.get("amb", &[1, f], || art::critters::ambient("bird", f as u8));
-            c.push(if fly > 0 { 16000 } else { y }, quad(sp, x + fly, y - 8 - fly - hop as i32 * 2).flip(i % 2 == 0 && fly == 0));
-        }
+        self.beasts(w, c, t, season, dusk);
+        self.flocks(w, c, t, season, dusk)
     }
 }

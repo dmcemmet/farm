@@ -67,6 +67,24 @@ fn create(page: usize) -> Rig {
     r.settle();
     r
 }
+/// Where most wild things can be seen at once, after so many steps.
+fn wild(season: u32, hour: f32, map: sim::MapId, steps: usize) -> Rig {
+    let mut r = Rig::world(season, 9, hour).at(map, 30, 24, Dir::Down);
+    r.g.w.weather = sim::Weather::Sun;
+    r.run(2);
+    let all = r.g.view.fauna();
+    let round = |x: i32, y: i32| all.iter().filter(|b| (b.1 - x).abs() < 200 && (b.2 - y).abs() < 110).count();
+    let free = |r: &Rig, x: i32, y: i32| {
+        !r.g.w.tile_blocked(map, x, y, false) && all.iter().all(|b| (b.1 - x * 16).abs() > 70 || (b.2 - y * 16).abs() > 70)
+    };
+    let spots = (0..60).flat_map(|y| (0..90).map(move |x| (x, y))).filter(|&(x, y)| free(&r, x, y));
+    if let Some((x, y)) = spots.max_by_key(|&(x, y)| round(x * 16, y * 16)) {
+        (r.g.w.p.x, r.g.w.p.y) = (x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 12.0);
+    }
+    r.g.view.reset();
+    r.run(steps);
+    r
+}
 fn floor(n: u32) -> Rig {
     let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
         w.p.sel = 5;
@@ -298,7 +316,23 @@ pub const SCENES: &[Scene] = &[
         r
     }),
     ("farm_spring", || done(Rig::world(0, 9, 10.0).at(Farm, 44, 23, Dir::Down))),
+    ("farm_soil", || {
+        done(Rig::world(0, 9, 11.0).at(Farm, 50, 34, Dir::Down).with(|w| {
+            w.objs.remove(&Farm);
+            for (x, y) in (43..58).flat_map(|x| (30..40).map(move |y| (x, y))) {
+                let (dx, dy) = (x - 46, y - 34);
+                let plot = dx * dx + dy * dy < 9 || x > 51 && y > 31 && y < 37 || y == 34 || (x, y) == (50, 31);
+                if plot {
+                    w.soil.insert((x, y), sim::Soil { water: x > 53 || dx * dx + dy * dy < 4 || x == 49, ..Default::default() });
+                }
+            }
+        }))
+    }),
     ("farm_summer", || done(Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
+    ("wild_forest", || wild(0, 10.0, Forest, 30)),
+    ("wild_farm", || wild(2, 11.0, Farm, 900)),
+    ("wild_beach", || wild(1, 11.0, Beach, 900)),
+    ("wild_dusk", || wild(1, 20.5, Forest, 900)),
     ("farm_fall", || done(Rig::world(2, 17, 16.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
     ("farm_winter", || done(Rig::world(3, 6, 12.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
     ("sample_spring", || done(Rig::world(0, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),

@@ -141,7 +141,11 @@ impl Game {
         self.slot = slot;
         self.enter();
         if !self.w.flag("arrived") {
-            self.w.start_event("arrival")
+            self.w.start_event("arrival");
+            // it opens on the farm, out of the dark, and not with a glimpse of the house you start in
+            if let Some(s) = &mut self.w.scene {
+                (s.fade, s.fade_to) = (1.0, 1.0)
+            }
         }
     }
     fn enter(&mut self) {

@@ -5,6 +5,9 @@ use super::*;
 pub const AXE: [i32; 6] = [2, 3, 4, 6, 8, 12];
 /// What a blow takes off a rock, by the metal of the pickaxe.
 pub const PICK: [i32; 6] = [1, 2, 3, 4, 6, 9];
+/// What a tile of the farm's old dirt track stands, and one of its cobbles.
+pub const TRACK: i32 = 5;
+pub const COBBLE: i32 = 8;
 /// The gems in each stretch of the mine.
 pub const GEMS: [[&str; 3]; 5] = [
     ["quartz", "amethyst", "topaz"],
@@ -57,9 +60,19 @@ impl World {
                     if let Some(Obj::Dig) = self.obj(m, x, y) {
                         self.dig_up(x, y);
                         n += 1;
-                    } else if self.till(x, y) {
+                        continue;
+                    }
+                    // whatever is growing there comes up with the sod
+                    if m == MapId::Farm && matches!(self.obj(m, x, y), Some(Obj::Weed(_) | Obj::Grass(_))) {
+                        self.cut(x, y);
+                    }
+                    if self.till(x, y) {
                         n += 1;
                     }
+                }
+                if n == 0 && m == MapId::Farm && self.path_at(t.0, t.1) && self.obj(m, t.0, t.1).is_none() {
+                    self.toast("The path is packed too hard for a hoe. A pickaxe will break it, given time.");
+                    self.sfx("clink");
                 }
                 if n > 0 {
                     self.tire(2.0 + charge as f32, S_FARM);
@@ -105,23 +118,39 @@ impl World {
         if self.p.map != MapId::Farm || self.soil.contains_key(&(x, y)) || self.obj(MapId::Farm, x, y).is_some() {
             return false;
         }
-        if self.tile_blocked(MapId::Farm, x, y, false)
+        let shrub = static_map(MapId::Farm).props.iter().any(|p| p.plant() && p.covers(x, y));
+        if self.farm_building_blocks(x, y)
+            || !shrub && self.tile_blocked(MapId::Farm, x, y, false)
             || !matches!(static_map(MapId::Farm).at(x, y), G::Grass | G::Meadow | G::Dirt)
         {
             return false;
         }
-        if static_map(MapId::Farm).props.iter().any(|p| !p.soft() && p.covers(x, y)) {
+        if static_map(MapId::Farm).props.iter().any(|p| !p.plant() && p.covers(x, y)) {
             return false;
         }
         if self.path_at(x, y) {
-            self.lifted.insert((x, y));
+            return false;
         }
+        self.clear_plants(x, y);
         let wet = self.raining();
         self.soil.insert((x, y), Soil { water: wet, ..Default::default() });
         self.fx("dirt", x, y);
         self.count("till", 1);
         if self.rng.chance(0.06) {
             self.give(Stack::new(it("clay"), 1))
+        }
+        true
+    }
+
+    /// Clear one of the farm's own plants for good, whatever size it is.
+    fn clear_plants(&mut self, x: i32, y: i32) -> bool {
+        if self.p.map != MapId::Farm || self.cleared.contains(&(x, y)) || self.farm_building_blocks(x, y) {
+            return false;
+        }
+        let Some(p) = static_map(MapId::Farm).props.iter().find(|p| p.plant() && p.covers(x, y)) else { return false };
+        for (i, j) in (p.x..p.x + p.w).flat_map(|i| (p.y..p.y + p.h).map(move |j| (i, j))) {
+            self.cleared.insert((i, j));
+            self.fx("leaf", i, j);
         }
         true
     }
@@ -171,6 +200,12 @@ impl World {
                             }
                         }
                     }
+                    if !self.soil.contains_key(&(x, y)) && self.obj(m, x, y).is_none() && self.clear_plants(x, y) {
+                        if self.rng.chance(0.3) {
+                            self.give(Stack::new(it("fiber"), 1))
+                        }
+                        return true;
+                    }
                 }
                 false
             }
@@ -180,13 +215,19 @@ impl World {
     pub(super) fn chop(&mut self, x: i32, y: i32, tier: u8) {
         let m = self.p.map;
         let dmg = AXE[tier.min(5) as usize] + if self.p.perk("lumberjack") { 2 } else { 0 };
-        let Some(o) = self.obj(m, x, y).cloned() else { return };
+        let Some(o) = self.obj(m, x, y).cloned() else {
+            if self.clear_plants(x, y) {
+                self.sfx("cut");
+                self.give(Stack::new(it("fiber"), 1));
+            }
+            return;
+        };
         match o {
             Obj::Tree { kind, stage, hp, fruit, age } => {
                 self.tire(2.0, S_WOOD);
                 self.sfx("chop");
                 self.fx("wood", x, y);
-                let hp = hp - dmg;
+                let hp = hp - if stage < 3 { dmg * 3 } else { dmg };
                 if hp > 0 {
                     self.put(m, x, y, Obj::Tree { kind, stage, hp, fruit, age });
                     self.fx("treehit", x, y);
@@ -298,16 +339,18 @@ impl World {
                         self.sfx("till");
                     }
                 } else if self.path_at(x, y) {
-                    // a swing takes up a strip of path three wide
-                    let (dx, dy) = self.p.dir.v();
-                    for (x, y) in [(x, y), (x + dy, y + dx), (x - dy, y - dx)] {
-                        if self.path_at(x, y) && self.obj(m, x, y).is_none() && !self.soil.contains_key(&(x, y)) {
-                            self.lifted.insert((x, y));
-                            self.fx("dirt", x, y)
-                        }
+                    // trodden hard over the years: one tile at a time, and several blows to each
+                    let had = if self.breaking.0 == (x, y) { self.breaking.1 } else { 0 };
+                    let need = if static_map(m).at(x, y) == G::Cobble { COBBLE } else { TRACK };
+                    self.tire(2.0, S_MINE);
+                    self.fx("dirt", x, y);
+                    self.breaking = ((x, y), had + dmg);
+                    if had + dmg < need {
+                        self.sfx("clink")
+                    } else {
+                        self.lifted.insert((x, y));
+                        self.sfx("till")
                     }
-                    self.tire(1.0, S_FARM);
-                    self.sfx("till")
                 }
             }
             _ => {}

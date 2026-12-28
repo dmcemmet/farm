@@ -100,11 +100,17 @@ fn main() {
             for i in 0..c.range.len() {
                 let mut a = Avatar::fresh();
                 a.age = 1;
-                if c.name == "Beard" || page == 0 && i % 2 == 1 && c.name != "Gender" {
+                if matches!(c.name, "Beard" | "Face shape")
+                    || c.name == "Hair" && i > 21
+                    || page == 0 && i % 2 == 1 && c.name != "Gender"
+                {
                     (a.gender, a.hair, a.top) = (MAN, 0, 5)
                 }
                 if matches!(c.name, "Legs" | "Footwear" | "Extra") {
                     a.top = 5
+                }
+                if c.name == "Face shape" {
+                    a.hair = 22
                 }
                 *(c.at)(&mut a) = i;
                 let l = a.look();

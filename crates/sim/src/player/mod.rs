@@ -9,7 +9,7 @@ mod strike;
 mod tools;
 pub use hands::{spell_info, tonic, DIVES};
 pub use interact::prop_hint;
-pub use tools::{charge_area, AXE, GEMS, PICK};
+pub use tools::{charge_area, AXE, COBBLE, GEMS, PICK, TRACK};
 
 pub const REACH: f32 = 30.0;
 

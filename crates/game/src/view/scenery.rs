@@ -23,7 +23,10 @@ impl View {
                 c.stand(sp, p.x, p.y, p.w, p.h, -31000, 0xffff_ffff);
                 continue;
             }
-            if !c.seen(p.x * 16 - 40, (p.y + p.h) * 16 - 250, p.w * 16 + 80, 260) {
+            if !c.near(p.x * 16 - 40, (p.y + p.h) * 16 - 250, p.w * 16 + 80, 260) {
+                continue;
+            }
+            if id == MapId::Farm && w.cleared.contains(&(p.x, p.y)) {
                 continue;
             }
             let z = (p.y + p.h) * 16 - if p.h > 1 { 2 } else { 4 };
@@ -205,7 +208,7 @@ impl View {
             if c.deep {
                 c.pool(p.x * 16 + p.w * 8, (p.y + p.h) * 16, sp.w as i32)
             }
-            c.stand(sp, p.x, p.y, p.w, p.h, z, if behind { 0x90ff_ffff } else { 0xffff_ffff });
+            let drawn = c.stand(sp, p.x, p.y, p.w, p.h, z, if behind { 0x90ff_ffff } else { 0xffff_ffff });
             if !id.outdoor() && z > -20000 && !wall_prop(k) && k != "doorway" {
                 c.contact(p.x, p.y, p.w, p.h)
             }
@@ -260,10 +263,11 @@ impl View {
                     }
                 }
             }
-            if let Some(q) = c.items.last_mut() {
+            // what is just out of sight isn't drawn, and then the last thing in the list is somebody else
+            if let Some(q) = c.items.last_mut().filter(|_| drawn) {
                 q.1.y += bob as i16
             }
-            if matches!(k, "tallgrass" | "beachgrass" | "fern" | "wildflowers") {
+            if drawn && matches!(k, "tallgrass" | "beachgrass" | "fern" | "wildflowers") {
                 // brushing through it, and the odd breeze
                 let near = (w.p.x - p.x as f32 * 16.0 - 8.0).abs() < 13.0
                     && (w.p.y - p.y as f32 * 16.0 - 12.0).abs() < 9.0
@@ -276,7 +280,7 @@ impl View {
                     }
                 }
             }
-            if matches!(k, "bush" | "hydrangea" | "rocks" | "log" | "driftwood") && p.var % 2 == 0 {
+            if drawn && matches!(k, "bush" | "hydrangea" | "rocks" | "log" | "driftwood") && p.var % 2 == 0 {
                 if let Some(q) = c.items.last_mut() {
                     q.1.flags |= 2
                 }
@@ -436,7 +440,7 @@ impl View {
     }
     pub(super) fn tree(&mut self, w: &World, c: &mut Dc, tx: i32, ty: i32, kind: u8, fruit: u8, season: usize, slow: u32) {
         let (x, y) = (tx * 16 + 8, ty * 16 + 16);
-        if !c.seen(x - 40, y - 108, 80, 112) {
+        if !c.near(x - 40, y - 108, 80, 112) {
             return;
         }
         c.shadow(x, y - 3, 34);
@@ -539,7 +543,7 @@ impl View {
             }
         }
         for (&(x, y), o) in objs {
-            if !c.seen(x * 16 - 32, y * 16 - 72, 80, 100) {
+            if !c.near(x * 16 - 48, y * 16 - 110, 112, 138) {
                 continue;
             }
             let z = y * 16 + 12;
@@ -548,7 +552,7 @@ impl View {
             let go = |c: &mut Dc, k: &str, on: bool| {
                 let sp =
                     c.get("gobj", &[key(k, &[]) as u32, biome, on as u32, fr], || art::props::ground_obj(k, biome, on, fr as u8));
-                c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
+                c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
             };
             if w.p.map == MapId::Mine {
                 let wide = match o {
@@ -567,15 +571,15 @@ impl View {
                 Obj::Tree { kind, stage, .. } => {
                     let sp = c
                         .get("sap", &[*kind as u32, *stage as u32, season as u32], || art::props::sapling(*kind, *stage, season));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
+                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
                 }
                 Obj::Stump { .. } => go(c, "stump", false),
                 Obj::BigStump { .. } => go(c, "bigstump", false),
                 Obj::Rock { kind, .. } => {
                     let v = hash(x, y, 77);
                     let sp = c.get("rock", &[*kind as u32, biome, v % 8], || art::props::rock(*kind, biome, v % 8));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
-                    if let Some(q) = c.items.last_mut() {
+                    let drawn = c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                    if let Some(q) = c.items.last_mut().filter(|_| drawn) {
                         if v / 8 % 2 == 0 {
                             q.1.flags |= 2
                         }
@@ -590,12 +594,11 @@ impl View {
                 }
                 Obj::Weed(v) => {
                     let sp = c.get("weed", &[*v as u32 % 4, season as u32], || art::props::weed(*v % 4, season));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
+                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
                 }
                 Obj::Grass(v) => {
                     let sp = c.get("grass", &[*v as u32 % 4, season as u32], || art::props::grass(*v % 4, season));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
-                    if (slow + x as u32) % 6 == 0 {
+                    if c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) && (slow + x as u32) % 6 == 0 {
                         if let Some(q) = c.items.last_mut() {
                             q.1.x += 1
                         }
@@ -648,7 +651,7 @@ impl View {
                 }
                 Obj::Chest(_) => {
                     let sp = c.get("mach", &[it("chest").0 as u32, 0, 0], || art::props::machine("chest", 0, false));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
+                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
                 }
                 Obj::Deco(i) => {
                     let k = i.key();

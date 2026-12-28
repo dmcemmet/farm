@@ -19,6 +19,7 @@ pub struct Avatar {
     pub eye: u8,
     pub lens: u8,
     pub beard: u8,
+    pub shape: u8,
     pub mark: u8,
     pub top: u8,
     pub topcol: u8,
@@ -53,6 +54,7 @@ impl Default for Avatar {
             eye: 0,
             lens: 0,
             beard: 0,
+            shape: 0,
             mark: 0,
             top: 0,
             topcol: 1,
@@ -81,6 +83,9 @@ const MANNERS: Names = &[
     ("shy", "shy"),
     ("stern", "stern"),
     ("dreamy", "wistful"),
+    ("sunny", "sunny"),
+    ("bold", "bold"),
+    ("worried", "worried"),
 ];
 const HAIRS: Names = &[
     ("short", "short"),
@@ -105,11 +110,26 @@ const HAIRS: Names = &[
     ("crown braid", "crownbraid"),
     ("thinning", "balding"),
     ("bald", "bald"),
+    ("buzz cut", "buzz"),
+    ("side parting", "parted"),
+    ("quiff", "quiff"),
+    ("undercut", "undercut"),
+    ("flat top", "flattop"),
+    ("curtains", "curtains"),
+    ("shaggy", "shaggy"),
+    ("top knot", "topknot"),
+    ("slicked back", "slick"),
+    ("curls on top", "curltop"),
+    ("mohawk", "mohawk"),
 ];
+/// Cuts most often asked for by men, from short to swept back, and everything from the buzz cut on.
+const BARBER: [u8; 5] = [0, 5, 6, 7, 12];
 const EYES: Names = &[("plain", ""), ("round", "roundeyes"), ("sleepy", "sleepy"), ("keen", "keen")];
 const LENSES: Names = &[("none", ""), ("glasses", "glasses"), ("monocle", "monocle"), ("eyepatch", "eyepatch")];
 const BEARDS: Names =
     &[("none", ""), ("stubble", "stubble"), ("moustache", "mustache"), ("beard", "beard"), ("long beard", "longbeard")];
+const SHAPES: Names =
+    &[("oval", ""), ("round", "roundface"), ("square", "square"), ("heart-shaped", "heart"), ("long", "longface")];
 const MARKS: Names = &[
     ("none", ""),
     ("freckles", "freckles"),
@@ -199,19 +219,20 @@ pub struct Choice {
 /// The pages of the creator.
 pub const PAGES: [&str; 3] = ["You", "Head", "Clothes"];
 use Range::*;
-pub const CHOICES: [Choice; 20] = [
+pub const CHOICES: [Choice; 21] = [
     Choice { name: "Gender", page: 0, range: Names(GENDERS), at: |a| &mut a.gender },
     Choice { name: "Age", page: 0, range: Names(AGES), at: |a| &mut a.age },
     Choice { name: "Build", page: 0, range: Names(BUILDS), at: |a| &mut a.build },
     Choice { name: "Skin", page: 0, range: Colours(SKINS), at: |a| &mut a.skin },
-    Choice { name: "Manner", page: 0, range: Names(MANNERS), at: |a| &mut a.manner },
+    Choice { name: "Face shape", page: 1, range: Names(SHAPES), at: |a| &mut a.shape },
+    Choice { name: "Expression", page: 1, range: Names(MANNERS), at: |a| &mut a.manner },
     Choice { name: "Hair", page: 1, range: Names(HAIRS), at: |a| &mut a.hair },
     Choice { name: "Hair colour", page: 1, range: Colours(HAIRCOLS), at: |a| &mut a.haircol },
     Choice { name: "Eyes", page: 1, range: Names(EYES), at: |a| &mut a.eyes },
     Choice { name: "Eye colour", page: 1, range: Colours(EYECOLS), at: |a| &mut a.eye },
     Choice { name: "Eyewear", page: 1, range: Names(LENSES), at: |a| &mut a.lens },
     Choice { name: "Beard", page: 1, range: Names(BEARDS), at: |a| &mut a.beard },
-    Choice { name: "Face", page: 1, range: Names(MARKS), at: |a| &mut a.mark },
+    Choice { name: "Marks", page: 1, range: Names(MARKS), at: |a| &mut a.mark },
     Choice { name: "Outfit", page: 2, range: Names(TOPS), at: |a| &mut a.top },
     Choice { name: "Outfit colour", page: 2, range: Colours(CLOTHCOLS), at: |a| &mut a.topcol },
     Choice { name: "Under it", page: 2, range: Colours(UNDERCOLS), at: |a| &mut a.under },
@@ -275,7 +296,11 @@ impl Avatar {
         if a.lens > 1 && pick(4) > 0 {
             a.lens = 1
         }
-        if a.age < 3 && a.hair >= 20 {
+        if a.gender == MAN && pick(4) > 0 {
+            let k = pick(BARBER.len() + HAIRS.len() - 22);
+            a.hair = BARBER.get(k).copied().unwrap_or((k + 22 - BARBER.len()) as u8)
+        }
+        if a.age < 3 && matches!(a.hair, 20 | 21) {
             a.hair = pick(12) as u8
         }
         if a.haircol >= DYED && pick(3) > 0 {
@@ -304,6 +329,7 @@ impl Avatar {
             n(EYES, self.eyes),
             n(LENSES, self.lens),
             n(BEARDS, self.beard),
+            n(SHAPES, self.shape),
             n(MARKS, self.mark),
             n(LEGS, self.legs),
             n(SHOES, self.shoes),

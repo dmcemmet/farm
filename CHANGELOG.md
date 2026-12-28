@@ -2,6 +2,21 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.2.1
+
+- You can choose the shape of your face, three new expressions and eleven new haircuts.
+- Rabbits, squirrels, hedgehogs, frogs, ducks and crabs live around the valley, and keep their distance.
+- Birds pass overhead, different ones in each season, and bats and owls come out at night.
+- The hoe clears any shrub, flower, weed or tall grass as it tills.
+- The scythe and the axe clear every shrub and flower on the farm, too.
+- Saplings come down in fewer blows.
+- The farm's roads take a pickaxe and several blows a tile, so they can't go by accident.
+- Tilled and watered soil blends into the ground around it.
+- Long shadows no longer pop in when what throws them comes into sight.
+- People's eyes stay where they belong when they smile.
+- Shrubs and rocks no longer turn round for a moment as you walk past.
+- A new game opens straight on the farm, and nobody meets Barnaby standing on a rock.
+
 ## 0.2.0
 
 - Fighting is rebuilt. Monsters show when they are about to strike.

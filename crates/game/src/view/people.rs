@@ -15,7 +15,7 @@ impl View {
         tint: Option<u32>,
     ) {
         let (xi, yi) = (x.round() as i32, y.round() as i32);
-        if !c.seen(xi - 16, yi - 52, 32, 56) {
+        if !c.near(xi - 16, yi - 52, 32, 56) {
             return;
         }
         let pk = match pose {
@@ -361,7 +361,7 @@ impl View {
                     }
                     continue;
                 }
-                if !c.seen(n.x as i32 - 24, n.y as i32 - 60, 48, 70) {
+                if !c.near(n.x as i32 - 24, n.y as i32 - 60, 48, 70) {
                     continue;
                 }
                 let l = &w.look(i);

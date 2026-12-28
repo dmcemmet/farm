@@ -38,7 +38,7 @@ fn main() {
             }
         }
         show(&format!("trunk {a}"), || art::props::tree_trunk(a));
-        show(&format!("soil {a}"), || art::props::soil(a, a % 2 == 0, a % 3 == 0));
+        show(&format!("soil {a}"), || art::props::soil(a, a % 2 == 0, a % 5, a % 4, a % 3 == 0));
         show(&format!("fence {a}"), || art::props::fence(a, 0x8a6040));
     }
     for k in [
