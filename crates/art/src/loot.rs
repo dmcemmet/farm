@@ -245,10 +245,7 @@ pub fn blade(id: &str) -> Option<Img> {
         }
         _ => return None,
     }
-    let mut o = Img::new(18, 18);
-    o.blit(&im, 1, 1);
-    o.outline();
-    Some(o.crop(1, 1, 16, 16))
+    Some(crate::items::framed(&im))
 }
 
 pub fn charm(id: &str) -> Option<Img> {
@@ -310,8 +307,5 @@ pub fn charm(id: &str) -> Option<Img> {
         }
         _ => return None,
     }
-    let mut o = Img::new(18, 18);
-    o.blit(&im, 1, 1);
-    o.outline();
-    Some(o.crop(1, 1, 16, 16))
+    Some(crate::items::framed(&im))
 }
