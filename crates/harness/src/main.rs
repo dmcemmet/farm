@@ -89,6 +89,11 @@ fn main() {
             swings::sheet().save_png("out/swings.png".as_ref(), 2).unwrap();
             println!("out/swings.png")
         }
+        "works" => {
+            std::fs::create_dir_all("out").unwrap();
+            swings::works().save_png("out/works.png".as_ref(), 2).unwrap();
+            println!("out/works.png")
+        }
         "film" => {
             std::fs::create_dir_all("out/film").unwrap();
             std::thread::scope(|s| {

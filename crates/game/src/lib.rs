@@ -42,6 +42,8 @@ pub enum Pace {
 
 pub struct Game {
     pub updates: Updates,
+    /// The button in the hint on screen.
+    pub shown: Option<&'static str>,
     /// Quit, then start again.
     pub restart: bool,
     pub screen: Screen,
@@ -93,6 +95,7 @@ impl Game {
         let settings: Settings = store.read("settings").and_then(|s| ron::from_str(&s).ok()).unwrap_or_default();
         let mut g = Game {
             updates: Updates::default(),
+            shown: None,
             restart: false,
             screen: Screen::Title(title::Page::Main),
             w: title::backdrop(),
@@ -426,12 +429,13 @@ impl Game {
         let show = !self.blocked() && self.w.scene.is_none() && self.w.fishing.is_none();
         let target = if show {
             let t = self.w.target_tile(aim);
-            hint = self.w.hint(t);
+            hint = self.w.hint(t).map(|h| (h, self.hint_button(inp.device, aim, t)));
             // only what is about to be put down needs its place shown
             self.w.placing().then(|| (self.w.place_tile(aim), true))
         } else {
             None
         };
+        self.shown = hint.as_ref().map(|h| h.1);
         // animation time only advances in visible steps, which is what lets still frames be skipped
         let t = (self.clock * 16.0).floor() / 16.0;
         // behind a menu the world holds its breath, so an open bag costs next to nothing
@@ -487,7 +491,7 @@ impl Game {
                     &self.w,
                     &self.gots,
                     self.banner.as_ref(),
-                    hint.as_deref(),
+                    hint.as_ref().map(|h| (h.0.as_str(), h.1)),
                     self.spell,
                     self.idle,
                     if tabs { 120 } else { (self.tuck * 60.0) as i32 },
@@ -738,12 +742,10 @@ impl Game {
         if left && self.w.fishing.is_none() {
             if let Some(a) = aim {
                 let t = ((a.0 / 16.0).floor() as i32, (a.1 / 16.0).floor() as i32);
-                let me = self.w.p.tile();
-                let near = (t.0 - me.0).abs() <= 1 && (t.1 - me.1).abs() <= 1;
-                let gift = self.w.p.held().is_some_and(|s| s.giftable()) && self.w.npc_near(t).is_some();
+                let near = self.beside(t);
                 let fight = self.w.p.held().is_some_and(|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
                 let what = self.w.hint(t).filter(|h| h != "Shake" && h != "Dive");
-                if near && what.is_some() && !gift && !fight {
+                if self.plain(t) {
                     c.use_pressed = false;
                     self.held_use = false;
                     c.use_held = false;
@@ -765,6 +767,26 @@ impl Game {
         c.interact |= k.1;
         c.jump |= k.2;
         c
+    }
+    fn beside(&self, t: (i32, i32)) -> bool {
+        let me = self.w.p.tile();
+        (t.0 - me.0).abs() <= 1 && (t.1 - me.1).abs() <= 1
+    }
+    /// Would a plain click here talk, open or pick up, rather than use what is in hand?
+    fn plain(&self, t: (i32, i32)) -> bool {
+        let held = |f: &dyn Fn(&sim::Stack) -> bool| self.w.p.held().is_some_and(f);
+        let gift = held(&|s| s.giftable()) && self.w.npc_near(t).is_some();
+        let fight = held(&|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
+        self.beside(t) && !gift && !fight && self.w.hint(t).is_some_and(|h| h != "Shake" && h != "Dive")
+    }
+    /// The button that does what the hint says. On a trackpad that is the fewest fingers that will.
+    fn hint_button(&self, device: Device, aim: Option<(f32, f32)>, t: (i32, i32)) -> &'static str {
+        match aim {
+            _ if device != Device::Touchpad => device.icon(Act::Interact),
+            None => "E",
+            Some(a) if ((a.0 / 16.0).floor() as i32, (a.1 / 16.0).floor() as i32) == t && self.plain(t) => "tap",
+            _ => "tap2",
+        }
     }
     fn carry(&mut self, c: &Control) {
         self.title.carry = (c.use_pressed, c.interact, c.jump)

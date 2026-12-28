@@ -150,7 +150,7 @@ pub fn icon(id: &str, tier: u8) -> Img {
 
 /// The watering can, spout to the right.
 fn can(im: &mut Img, tier: u8) {
-    let m = ramp(if tier == 0 { 0x8c9ca0 } else { TIER_COL[tier.min(5) as usize] });
+    let m = ramp(TIER_COL[tier.min(5) as usize]);
     // handle over the top, and one behind
     im.line(3, 6, 4, 3, m[1]);
     im.line(4, 3, 8, 3, m[2]);

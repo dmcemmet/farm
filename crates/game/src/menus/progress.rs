@@ -4,14 +4,17 @@ use super::*;
 const SKILL_ICONS: [&str; 9] = ["turnip", "egg", "trout", "copper_ore", "slime_goo", "wood", "morel", "bread", "old_coin"];
 
 pub(super) fn skills(cx: &mut Cx, w: &mut World, b: R) -> Out {
+    // which one the lines at the foot are about: the last one pointed at
+    let about = key("skills", &[]);
     for i in 0..9 {
-        let y = b.y + 2 + i as i32 * 21;
-        let a = r(b.x + 2, y, b.w - 4, 19);
+        let y = b.y + 1 + i as i32 * 17;
+        let a = r(b.x + 2, y, b.w - 4, 17);
         let q = cx.area(key("skill", &[i as u32]), a);
         if q.hot {
-            cx.lit(a)
+            cx.lit(a);
+            cx.focus.scroll.insert(about, i as i32);
         }
-        cx.icon(it(SKILL_ICONS[i]), a.x + 2, y + 1);
+        cx.icon(it(SKILL_ICONS[i]), a.x + 2, y);
         let lv = w.p.level(i);
         cx.text(a.x + 22, y + 5, SKILLS[i], INK);
         for k in 0..10 {
@@ -42,15 +45,18 @@ pub(super) fn skills(cx: &mut Cx, w: &mut World, b: R) -> Out {
                 cx.fill(r(a.x + 318 + k as i32 * 10, y + 9, 3, 3), FAINT)
             }
         }
-        if q.hot {
-            cx.tip = Some((
-                format!("{} {}", SKILLS[i], lv),
-                ps.iter()
-                    .map(|p| format!("{} {}: {}", if w.p.perk(p.id) { "★" } else { "-" }, p.name, p.desc))
-                    .collect::<Vec<_>>()
-                    .join("\n"),
-            ))
+    }
+    let i = *cx.focus.scroll.get(&about).unwrap_or(&0) as usize;
+    let y = b.y + 9 * 17 + 5;
+    cx.fill(r(b.x + 6, y, b.w - 12, 1), 0xff5f564b);
+    for (k, p) in PERKS.iter().filter(|p| p.skill == i).enumerate() {
+        let (y, have) = (y + 5 + k as i32 * 11, w.p.perk(p.id));
+        cx.star(if have { 2 } else { 0 }, b.x + 8, y);
+        if !have {
+            cx.fill(r(b.x + 10, y + 3, 3, 3), FAINT)
         }
+        let x = cx.text(b.x + 20, y, p.name, INK);
+        cx.text(x.max(b.x + 116), y, p.desc, SOFT);
     }
     Out::Stay
 }

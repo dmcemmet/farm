@@ -183,7 +183,7 @@ pub fn draw(
     w: &World,
     gots: &[Got],
     banner: Option<&Banner>,
-    hint: Option<&str>,
+    hint: Option<(&str, &str)>,
     spell: usize,
     idle: f32,
     up: i32,
@@ -354,8 +354,7 @@ pub fn draw(
             cx.text_out(6, vh - 28 - i as i32 * 11, &format!("+{} {} {}m", b.amount, b.kind, b.left as i32), 0xffb8f0a0)
         }
         // what a press would do
-        if let Some(h) = hint {
-            let k = cx.inp.device.icon(Act::Interact);
+        if let Some((h, k)) = hint {
             let kw = cx.sprite("btn", &[key(k, &[]) as u32], || art::keys::icon(k)).w as i32;
             let wd = kw + font::text_w(h) + 13;
             let (x, y) = ((hx + hw / 2) - wd / 2, hy - 28);

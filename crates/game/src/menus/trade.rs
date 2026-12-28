@@ -77,7 +77,8 @@ pub(super) fn smith(cx: &mut Cx, w: &mut World) -> Out {
                 cx.tip = Some((
                     sim::farm::tool_name(t, tier + 1),
                     match *t {
-                        "hoe" | "can" => "Hold the button to work a larger area.",
+                        "can" => "Holds more water, and a larger area at a time.",
+                        "hoe" => "Hold the button to work a larger area.",
                         "axe" | "pick" => "Fewer swings, tougher targets.",
                         "sword" => "Hits harder.",
                         _ => "A stronger line.",

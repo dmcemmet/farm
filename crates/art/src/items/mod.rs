@@ -64,7 +64,7 @@ pub fn icon(id: ItemId) -> Img {
     framed(&im)
 }
 
-pub const TIER_COL: [u32; 6] = [0x98a0b0, 0xd0783c, 0xb8c0d0, 0xe4f0ff, 0xf4c838, 0x60e0d0];
+pub const TIER_COL: [u32; 6] = [0x9c8c7c, 0xd0783c, 0x7f90ac, 0xe4f0ff, 0xf4c838, 0x60e0d0];
 /// Tool icon for a given metal tier. The business end points up and to the right.
 pub fn tool(id: &str, tier: u8) -> Img {
     if let Some(b) = crate::loot::blade(id) {

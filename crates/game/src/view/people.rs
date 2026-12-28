@@ -13,6 +13,7 @@ impl View {
         pose: Pose,
         swim: bool,
         tint: Option<u32>,
+        near: Option<i32>,
     ) {
         let (xi, yi) = (x.round() as i32, y.round() as i32);
         if !c.near(xi - 16, yi - 52, 32, 56) {
@@ -46,8 +47,7 @@ impl View {
             }
             c.cast(sp, left, yi - 1, false)
         }
-        // chopping sideways, in front of the leaves rather than up among them
-        let yz = if matches!((pose, dir), (Pose::Work(..), Dir::Left | Dir::Right)) { tools::beside(y) } else { yi };
+        let yz = near.unwrap_or(yi);
         c.push(yz, q);
         if let Some(k) = tint {
             c.push(yz, q.flat(k))
@@ -65,7 +65,7 @@ impl View {
     pub(super) fn act(c: &mut Dc, l: &Look, x: f32, y: f32, a: &art::life::Act, dir: Dir) {
         use art::life::Bit;
         let (xi, yi) = (x.round() as i32, y.round() as i32);
-        Self::person(c, l, hash_look(l), x, y, a.lift as f32, a.dir, a.pose, false, None);
+        Self::person(c, l, hash_look(l), x, y, a.lift as f32, a.dir, a.pose, false, None, None);
         let sit = matches!(a.pose, Pose::Sit | Pose::Reach(true, ..));
         let (m, top) = (if dir == Dir::Left { -1 } else { 1 }, yi - art::life::shoulder(l, sit) - a.lift);
         for it in &a.items {
@@ -336,7 +336,7 @@ impl View {
                     let me = if matches!(d, sim::life::Doing::Dance | sim::life::Doing::Cheer) { t } else { t + i as f32 * 2.37 };
                     Self::act(c, &l, a.x, a.y, &art::life::act(d, to, sit, me), to);
                 } else {
-                    Self::person(c, &l, hash_look(&l), a.x, a.y, 0.0, a.dir, pose, false, None)
+                    Self::person(c, &l, hash_look(&l), a.x, a.y, 0.0, a.dir, pose, false, None, None)
                 }
                 if let Some((ch, _)) = a.emote {
                     emote(c, ch, a.x as i32, a.y as i32 - 52)
@@ -415,7 +415,7 @@ impl View {
                     } else {
                         Pose::Walk(0)
                     };
-                    Self::person(c, l, hash_look(l), n.x, n.y, 0.0, n.dir, pose, false, None);
+                    Self::person(c, l, hash_look(l), n.x, n.y, 0.0, n.dir, pose, false, None, None);
                     if wet {
                         Self::brolly(c, i, n.x, n.y, l)
                     }
@@ -554,6 +554,8 @@ impl View {
             pose,
             p.swim && p.z <= 0.0,
             if hurt { Some(0xa0ff6060) } else { None },
+            // chopping sideways, in front of the leaves rather than up among them
+            matches!((pose, p.dir), (Pose::Work(..), Dir::Left | Dir::Right)).then(|| tools::beside(p.y)),
         );
         if let Some((sp, dx, dy, fl, z)) = held {
             if z >= 0 {

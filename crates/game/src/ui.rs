@@ -76,6 +76,8 @@ pub struct Focus {
     pub scroll: std::collections::HashMap<u64, i32>,
     repeat: f32,
     last_dir: (i32, i32),
+    /// Up or down was just pressed, or is repeating.
+    pub step: i32,
     /// Rows where left and right change the value rather than move on: last frame's, and this one's.
     dials: (Vec<u64>, Vec<u64>),
     /// Which way the chosen row was just pushed.
@@ -142,6 +144,7 @@ impl Focus {
             }
         }
         self.last_dir = d;
+        self.step = if step { d.1 } else { 0 };
         if step || inp.hit(Act::Interact) && !self.mouse {
             self.mouse = false
         }
@@ -668,6 +671,24 @@ impl<'a> Cx<'a> {
         }
         q
     }
+    /// Lines to read rather than choose from: up, down and the wheel move them. Returns the first in view.
+    pub fn reel(&mut self, name: &str, a: R, rows: usize, vis: usize) -> usize {
+        let id = key(name, &[]);
+        let max = rows.saturating_sub(vis) as i32;
+        let by = self.focus.step + self.inp.scroll.round() as i32;
+        let s = (self.focus.scroll.get(&id).unwrap_or(&0) + by).clamp(0, max);
+        self.focus.scroll.insert(id, s);
+        self.reel_bar(a, rows, vis, s, max);
+        s as usize
+    }
+    fn reel_bar(&mut self, a: R, rows: usize, vis: usize, s: i32, max: i32) {
+        if max > 0 {
+            let h = (a.h * vis as i32 / rows as i32).max(10);
+            let y = a.y + (a.h - h) * s / max;
+            self.fill(r(a.x2() - 4, a.y, 3, a.h), 0xff24201e);
+            self.fill(r(a.x2() - 4, y, 3, h), BRASS);
+        }
+    }
     /// Scrolling list bookkeeping: returns the first visible row. Focus drags the view along.
     pub fn list(&mut self, name: &str, a: R, rows: usize, vis: usize) -> usize {
         let id = key(name, &[]);
@@ -687,12 +708,7 @@ impl<'a> Cx<'a> {
         }
         s = s.clamp(0, max);
         self.focus.scroll.insert(id, s);
-        if max > 0 {
-            let h = (a.h * vis as i32 / rows as i32).max(10);
-            let y = a.y + (a.h - h) * s / max;
-            self.fill(r(a.x2() - 4, a.y, 3, a.h), 0xff24201e);
-            self.fill(r(a.x2() - 4, y, 3, h), BRASS);
-        }
+        self.reel_bar(a, rows, vis, s, max);
         // rows just outside stay reachable by pad
         if !self.focus.mouse {
             let rh = a.h / vis.max(1) as i32;

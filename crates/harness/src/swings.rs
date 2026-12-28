@@ -58,3 +58,41 @@ pub fn sheet() -> Img {
     }
     o
 }
+
+/// Everything the villagers do on their feet: a second and a half of each, from the side and from the front.
+pub fn works() -> Img {
+    use art::{chars, life};
+    use sim::life::Doing::*;
+    let all = [
+        Hammer, Saw, Chop, Dig, Knead, Serve, Stir, Cook, Weave, Dust, Sweep, Coil, Net, Fish, Water, Rake, Gather, Feed, Paint,
+        Skim, Catch, Kite, Pray, Spyglass, Cheer, Warm,
+    ];
+    let (w, h, n) = (56, 66, 12);
+    let mut o = Img::new(w * n * 2, h * all.len() as i32);
+    o.px.fill(0xff88b060);
+    for (j, d) in all.into_iter().enumerate() {
+        let l = &sim::data::DATA.npcs[j % sim::data::DATA.npcs.len()].look;
+        for (f, dir) in [Dir::Right, Dir::Down].into_iter().enumerate() {
+            for i in 0..n {
+                let a = life::act(d, dir, false, 60.0 * 7.5 + i as f32 / 8.0);
+                let (x, y) = ((f as i32 * n + i) * w + 20, (j as i32 + 1) * h - 6);
+                let top = y - life::shoulder(l, false) - a.lift;
+                let mut bits: Vec<(i32, Img, i32, i32)> = a
+                    .items
+                    .iter()
+                    .map(|it| {
+                        let s = life::tool(it.kind, it.f);
+                        let at = (x + it.x - s.w / 2, top + it.y - s.h / 2);
+                        (it.z, s, at.0, at.1)
+                    })
+                    .collect();
+                bits.push((0, chars::sprite(l, a.dir, a.pose), x - 16 + chars::set_back(a.dir, a.pose), y - 45 - a.lift));
+                bits.sort_by_key(|b| b.0);
+                for (_, s, x, y) in bits {
+                    o.blit(&s, x, y)
+                }
+            }
+        }
+    }
+    o
+}
