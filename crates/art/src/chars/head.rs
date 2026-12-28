@@ -203,6 +203,8 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             rgb(0xe85a5c),
             if has("rosy") || has("sunburn") {
                 0.5
+            } else if has("fresh") && !fem {
+                0.26
             } else if fem || child {
                 0.34
             } else {
@@ -244,14 +246,14 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
                 hd.set(out, ey, w)
             }
         };
-        let brow = if hs == "bald" {
+        let brow = if hs == "bald" && !has("you") {
             rgb(0xb8b0ac)
-        } else if hs == "balding" {
+        } else if hs == "balding" && !has("you") {
             r[2]
         } else {
             r[1]
         };
-        let thick = has("thickbrow") || matches!(hs, "bald" | "balding");
+        let thick = has("thickbrow") || matches!(hs, "bald" | "balding") && !has("you");
         let plain = pose == Pose::Bust;
         if plain {
         } else if side {
@@ -448,7 +450,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             }
         }
         if !plain && has("mustache") {
-            let r = if hs == "balding" { ramp(0xf0f0f4) } else { r };
+            let r = if hs == "balding" && !has("you") { ramp(0xf0f0f4) } else { r };
             if side {
                 hd.rect(hx + 3, hy + 9, 4, 1, r[2]);
                 hd.set(hx + 2, hy + 8, r[2])
@@ -754,6 +756,17 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
                 h.set(x, y, c);
                 if dy < 5 && h.on(x + 1, y) {
                     h.set(x + 1, y, mix(c, r[2], 0.35))
+                }
+            }
+        }
+    }
+    // the first grey comes in over the ears, a strand at a time
+    if has("temples") {
+        for y in hy + 3..hy + 10 {
+            for x in hx - 8..hx + 8 {
+                let d = if side { (x - hx + 2).abs() + 5 } else { (x * 2 + 1 - hx * 2).abs() / 2 };
+                if h.on(x, y) && (5..8).contains(&d) && (x + y / 4) % 2 == 0 && y - hy > 9 - d {
+                    h.set(x, y, mix(h.get(x, y), rgb(0xe8e4e0), 0.5))
                 }
             }
         }

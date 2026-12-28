@@ -1,5 +1,6 @@
 //! What stands about a farmyard and in gardens.
 use super::*;
+use crate::coffer::Coffer;
 
 pub(super) fn draw(ask: &Ask) -> Option<Img> {
     let &Ask { kind, var, season, frame, .. } = ask;
@@ -9,17 +10,8 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
     match kind {
         "shipbin" => {
             im = Img::new(36, 30);
-            beam(&mut im, 2, 12, 32, 16, 0xb8804c);
-            for x in [10, 18, 26] {
-                im.rect(x, 13, 1, 14, w[1])
-            }
-            im.rect(1, 7, 34, 6, ramp(0xc89058)[2]);
-            im.rect(1, 7, 34, 1, ramp(0xc89058)[4]);
-            im.rect(1, 12, 34, 1, w[0]);
-            for x in [4, 29] {
-                im.rect(x, 7, 3, 21, rgb(0x6a6878));
-                im.rect(x, 7, 3, 1, rgb(0xa8a6b8))
-            }
+            let c = Coffer { w: 36, lid: 11, body: 15, wood: 0xb8804c, metal: 0x7a7c88, bands: &[4, 30], lock: None };
+            c.draw(&mut im, 0, 3);
             im.rect(13, 16, 10, 8, rgb(0xf4e4c0));
             im.rect(15, 19, 5, 2, rgb(0xc85838));
             im.poly(&[(19.0, 17.0), (22.0, 20.0), (19.0, 23.0)], rgb(0xc85838))

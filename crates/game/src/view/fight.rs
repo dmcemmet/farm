@@ -486,7 +486,7 @@ impl View {
                 continue;
             }
             if f != 9 {
-                c.shadow(x, y, if boss { 44 } else { 16 })
+                c.pool(x, y + 2, if boss { 40 } else { 12 })
             }
             // drawn together before it strikes, stretched out as it goes, squashed when it's hit
             let (mut sx, mut sy) = (0, 0);

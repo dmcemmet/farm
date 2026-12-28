@@ -313,7 +313,7 @@ fn think(m: &mut Mon, d: (f32, f32), free: bool, r: &mut Rng, out: &mut Out) -> 
                 }
                 _ => {
                     if done {
-                        m.what = *r.pick(&[0, 0, 1, 1, 2, 2, 4]);
+                        m.what = r.pick(&[0, 0, 1, 1, 2, 2, 4]);
                         m.go(WIND, if m.what == 2 { 0.8 } else { 0.7 });
                         out.sfx = Some("gather")
                     }

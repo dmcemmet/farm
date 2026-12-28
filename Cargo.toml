@@ -5,6 +5,8 @@ members = ["crates/sim", "crates/art", "crates/game", "crates/gpu", "crates/app"
 [workspace.package]
 version = "0.2.0"
 edition = "2021"
+# The oldest compiler it is checked with. The libraries need this much.
+rust-version = "1.90"
 
 [workspace.dependencies]
 sim = { path = "crates/sim" }

@@ -76,6 +76,12 @@ pub struct Focus {
     pub scroll: std::collections::HashMap<u64, i32>,
     repeat: f32,
     last_dir: (i32, i32),
+    /// Rows where left and right change the value rather than move on: last frame's, and this one's.
+    dials: (Vec<u64>, Vec<u64>),
+    /// Which way the chosen row was just pushed.
+    push: i32,
+    /// Parts of a row that only a pointer can tell apart.
+    spots: Vec<(u64, R)>,
 }
 
 pub struct Cx<'a> {
@@ -92,6 +98,11 @@ pub struct Cx<'a> {
 }
 
 impl Focus {
+    /// Where the widget called `name` was last drawn.
+    pub fn place(&self, name: &str) -> Option<R> {
+        let id = key(name, &[]);
+        self.now.iter().chain(&self.prev).chain(&self.spots).find(|w| w.0 == id).map(|w| w.1)
+    }
     pub fn reset(&mut self) {
         self.cur = None;
         self.prev.clear();
@@ -100,6 +111,9 @@ impl Focus {
     /// Resolve directional navigation against last frame's widgets.
     pub fn begin(&mut self, inp: &Input, ptr: Option<(i32, i32)>, sfx: &mut Vec<&'static str>) {
         self.prev = std::mem::take(&mut self.now);
+        self.dials = (std::mem::take(&mut self.dials.1), vec![]);
+        self.push = 0;
+        self.spots.clear();
         if inp.pointer_moved || inp.left_pressed || inp.right_pressed {
             self.mouse = true
         }
@@ -138,6 +152,10 @@ impl Focus {
             return;
         };
         if !step {
+            return;
+        }
+        if d.0 != 0 && self.dials.0.contains(&id) {
+            self.push = d.0;
             return;
         }
         let (ax, ay) = a.mid();
@@ -534,6 +552,41 @@ impl<'a> Cx<'a> {
             self.focus.cur = Some(id)
         }
         Resp { hot: hot || over, click, alt }
+    }
+    /// A row that is one stop on the way up or down, and whose value goes left and right.
+    /// Returns whether it's chosen, and -1 or 1 when it is turned.
+    pub fn dial(&mut self, name: &str, a: R) -> (bool, i32) {
+        let id = key(name, &[]);
+        self.focus.now.push((id, a));
+        self.focus.dials.1.push(id);
+        let keys = self.focus.cur == Some(id) && !self.focus.mouse;
+        if !keys {
+            return (false, 0);
+        }
+        self.lit(a);
+        self.hand(a);
+        let d = if self.inp.hit(Act::Interact) { 1 } else { self.focus.push };
+        if d != 0 {
+            self.sfx.push("ui_ok")
+        }
+        (true, d)
+    }
+    /// Part of a dial, for the pointer alone: whether it's over it, and whether it was clicked.
+    pub fn spot(&mut self, name: &str, a: R) -> (bool, bool) {
+        self.focus.spots.push((key(name, &[]), a));
+        let over = self.focus.mouse && self.ptr.is_some_and(|p| a.has(p));
+        let click = over && self.inp.left_pressed;
+        if click {
+            self.sfx.push("ui_ok")
+        }
+        (over, click)
+    }
+    /// A button that is part of a dial.
+    pub fn knob(&mut self, name: &str, a: R, label: &str, on: bool) -> bool {
+        let (over, click) = self.spot(name, a);
+        self.cap(a, over, on);
+        self.text_mid(a.x + a.w / 2, a.y + (a.h - 9) / 2, label, if over { DUSK } else { INK });
+        click
     }
     pub fn button(&mut self, name: &str, a: R, label: &str) -> bool {
         self.button_on(name, a, label, false, true)

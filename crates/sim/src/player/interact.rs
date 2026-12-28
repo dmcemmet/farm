@@ -54,7 +54,7 @@ impl World {
             return Some(format!("Buy a Round ({}g)", self.round_price()));
         }
         self.prop_at(m, t.0, t.1)
-            .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed"))
+            .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed" | "wardrobe"))
             .and_then(|p| prop_hint(&p.kind))
             .map(|s| s.into())
     }
@@ -96,6 +96,7 @@ impl World {
         };
         match kind.as_str() {
             "shipbin" => self.ev.push(Ev::Open(Ui::Ship)),
+            "wardrobe" if self.p.map == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Wardrobe)),
             "board" => self.ev.push(Ev::Open(Ui::Board)),
             "innboard" => self.ev.push(Ev::Open(Ui::Board)),
             "board_chest" => self.claim_rank(),
@@ -299,6 +300,7 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "flame_shrine" => "Make Offering",
         "kitchen" | "stove" => "Cook",
         "bigbed" => "Sleep",
+        "wardrobe" => "Get Changed",
         "mine_gate" => "Enter Mine",
         "counter" => "Shop",
         "chair" | "bench" | "armchair" => "Sit",

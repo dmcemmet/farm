@@ -134,7 +134,7 @@ impl World {
             }
             FloorKind::Lever => objs.push((far, Obj::Lever(false))),
             FloorKind::Treasure => {
-                let (i, n) = *r.pick(&TREASURE);
+                let (i, n) = r.pick(&TREASURE);
                 objs.push((far, Obj::Treasure(Stack::new(it(i), n))));
             }
             FloorKind::Fountain => objs.push((far, Obj::Fountain(false))),
@@ -180,7 +180,7 @@ impl World {
                 if (p.0 - start.0).abs() + (p.1 - start.1).abs() < 7 {
                     continue;
                 }
-                let k = *r.pick(&pool);
+                let k = r.pick(&pool);
                 mons.push(spawn(k, p, floor, &mut r));
                 break;
             }
@@ -496,7 +496,7 @@ impl World {
         let pool: Vec<usize> = (0..MONSTERS.len()).filter(|i| MONSTERS[*i].biome == biome(m.floor)).collect();
         m.mons.clear();
         for i in 0..n {
-            let k = *r.pick(&pool);
+            let k = r.pick(&pool);
             let a = (i as f32 + r.f()) / n as f32 * std::f32::consts::TAU;
             let p = ((x as f32 + a.cos() * 7.0) as i32, (y as f32 + a.sin() * 5.0) as i32);
             m.mons.push(spawn(k, p, m.floor, r))

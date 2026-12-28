@@ -201,6 +201,9 @@ impl View {
                 && (w.p.x - (p.x * 16 + p.w * 8) as f32).abs() < 36.0
                 && w.p.y < (p.y * 16 + 8) as f32
                 && w.p.y > (p.y * 16 - 170) as f32;
+            if c.deep {
+                c.pool(p.x * 16 + p.w * 8, (p.y + p.h) * 16, sp.w as i32)
+            }
             c.stand(sp, p.x, p.y, p.w, p.h, z, if behind { 0x90ff_ffff } else { 0xffff_ffff });
             if !id.outdoor() && z > -20000 && !wall_prop(k) && k != "doorway" {
                 c.contact(p.x, p.y, p.w, p.h)
@@ -506,6 +509,7 @@ impl View {
                     let (px, py) = (x * 16 - 2 + (v / 101 % 5) as i32 - 2, y * 16 - 3);
                     c.push(if k == 6 { -30001 } else { y * 16 + 8 }, quad(sp, px, py).flip(v / 997 % 2 == 0));
                     if matches!(k, 4 | 8) {
+                        c.pool(px + 10, py + 16, 11);
                         c.light(
                             px + 10,
                             py + 8,
@@ -529,6 +533,18 @@ impl View {
                     c.get("gobj", &[key(k, &[]) as u32, biome, on as u32, fr], || art::props::ground_obj(k, biome, on, fr as u8));
                 c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
             };
+            if w.p.map == MapId::Mine {
+                let wide = match o {
+                    Obj::Fountain(_) => 27,
+                    Obj::Cache(..) | Obj::Lift => 23,
+                    Obj::Rock { .. } | Obj::Treasure(_) | Obj::Machine { .. } => 20,
+                    Obj::Crate(_) | Obj::Chest(_) | Obj::Lever(_) => 18,
+                    _ => 0,
+                };
+                if wide > 0 {
+                    c.pool(mx, my, wide)
+                }
+            }
             match o {
                 Obj::Tree { kind, stage: 4, fruit, .. } => self.tree(w, c, x, y, *kind, *fruit, season, slow),
                 Obj::Tree { kind, stage, .. } => {

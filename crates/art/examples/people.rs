@@ -70,16 +70,11 @@ fn main() {
     let mut p = Img::new(w * 6, h * 2);
     p.px.fill(rgb(0xb8a88c));
     for i in 0..12usize {
-        let av = Avatar {
-            skin: (i % 7) as u8,
-            hair: i as u8,
-            haircol: (i * 5 % 12) as u8,
-            eye: (i % 6) as u8,
-            top: (i % 6) as u8,
-            topcol: (i * 3 % 10) as u8,
-            bottom: (i % 6) as u8,
-            acc: (i * 3 % 8) as u8,
-        };
+        let mut n = i as i32 * 100;
+        let av = Avatar::chance(|m| {
+            n += 1;
+            art::canvas::hash(7, n, 5) as usize % m
+        });
         let (l, x, y) = (av.look(), i as i32 % 6 * w, i as i32 / 6 * h);
         lay(&mut p, &portrait(&l, "", s), x, y);
         for (k, d) in [Dir::Down, Dir::Right, Dir::Up].iter().enumerate() {
@@ -95,6 +90,34 @@ fn main() {
         }
     }
     p.save_png(format!("{}/you.png", a[0]).as_ref(), 1).unwrap();
+    // and one row for everything that can be chosen, all else being equal
+    for page in 0..3 {
+        let cs: Vec<_> = CHOICES.iter().filter(|c| c.page == page && matches!(c.range, Range::Names(_))).collect();
+        let mut p = Img::new(11 * 98, cs.iter().map(|c| 1 + (c.range.len() as i32 - 1) / 11).sum::<i32>() * 148);
+        p.px.fill(rgb(0xb8a88c));
+        let mut y = 0;
+        for c in cs {
+            for i in 0..c.range.len() {
+                let mut a = Avatar::fresh();
+                a.age = 1;
+                if c.name == "Beard" || page == 0 && i % 2 == 1 && c.name != "Gender" {
+                    (a.gender, a.hair, a.top) = (MAN, 0, 5)
+                }
+                if matches!(c.name, "Legs" | "Footwear" | "Extra") {
+                    a.top = 5
+                }
+                *(c.at)(&mut a) = i;
+                let l = a.look();
+                let (x, y) = (i as i32 % 11 * 98, y + i as i32 / 11 * 148);
+                lay(&mut p, &portrait(&l, "", 1), x, y);
+                for (k, d) in [Dir::Down, Dir::Right, Dir::Up].iter().enumerate() {
+                    p.blit(&sprite(&l, *d, Pose::Walk(if k == 1 { 1 } else { 0 })), x + k as i32 * 32, y + 97)
+                }
+            }
+            y += (1 + (c.range.len() as i32 - 1) / 11) * 148
+        }
+        p.save_png(format!("{}/choices{page}.png", a[0]).as_ref(), 2).unwrap();
+    }
     // every frame of six builds
     let mut o = Img::new(CW * 15, 6 * (CH + 2));
     o.px.fill(rgb(0x7ab858));

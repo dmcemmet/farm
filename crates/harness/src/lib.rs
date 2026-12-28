@@ -124,6 +124,14 @@ impl Rig {
         self.i.pointer_moved = true;
         self.step()
     }
+    /// Click the button with this name, wherever it is.
+    pub fn click_on(&mut self, name: &str) {
+        let a = self.g.focus.place(name).unwrap_or_else(|| panic!("there is no button called {name}"));
+        let (x, y) = a.mid();
+        let s = self.g.scale as f32;
+        self.point((x as f32 + 0.5) * s, (y as f32 + 0.5) * s);
+        self.click()
+    }
     /// Point at the middle of a tile.
     pub fn aim(&mut self, x: i32, y: i32) {
         let p = self.g.view.world_to_screen(&self.g.frame, x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 8.0);

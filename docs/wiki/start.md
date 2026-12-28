@@ -6,6 +6,12 @@
 
 This page gives nothing away about the story.
 
+## Who you are
+
+Before you move in you choose a name, age, build, face, hair and clothes. Up and down go from one row to the next, and left and right change it. None of it makes the game easier or harder, and the wardrobe at home changes all of it but the names.
+
+![Choosing what to wear](../img/title_create_clothes.png)
+
 ## The first week
 
 1. **Clear a patch and plant.** You have the tools and fifteen turnip seeds. Hoe, plant, water. Turnips take four days.

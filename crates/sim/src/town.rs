@@ -267,7 +267,7 @@ impl World {
                     add(i, p)
                 }
                 // one pie a day, whichever Toby woke up thinking about
-                let pie = *Rng::mix(&[self.seed, self.day as u64, 67]).pick(&[
+                let pie = Rng::mix(&[self.seed, self.day as u64, 67]).pick(&[
                     "rhubarb_pie",
                     "apple_pie",
                     "pumpkin_pie",
@@ -631,7 +631,7 @@ impl World {
             if self.deepest > 22 {
                 pool.push((it("iron_bar"), 1))
             }
-            let (item, n) = *r.pick(&pool);
+            let (item, n) = r.pick(&pool);
             let npcs: Vec<usize> = (0..DATA.npcs.len())
                 .filter(|i| {
                     !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine")
@@ -639,7 +639,7 @@ impl World {
                 })
                 .filter(|i| !self.requests.iter().any(|q| q.npc == *i))
                 .collect();
-            let npc = *r.pick(&npcs);
+            let npc = r.pick(&npcs);
             let mut gold = (item.def().price.max(4) as i64 * n as i64 * 5 / 2).max(80) + 40;
             if self.rank() >= 7 {
                 gold = gold * 5 / 4
@@ -652,7 +652,7 @@ impl World {
                 "Good coin, and my undying gratitude.",
             ];
             let fresh: Vec<&str> = said.into_iter().filter(|s| !self.requests.iter().any(|q| q.text == *s)).collect();
-            let text = *r.pick(if fresh.is_empty() { &said[..] } else { &fresh });
+            let text = r.pick(if fresh.is_empty() { &said[..] } else { &fresh });
             self.requests.push(Request { npc, item, n, gold, renown: 20, until: day + 3 + r.below(3) as u32, text: text.into() });
         }
     }

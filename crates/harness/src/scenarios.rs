@@ -125,6 +125,58 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         r.i.backspace = 1;
         r.step();
         want!(r.g.title.name == "Tess", "typed name came out as {:?}", r.g.title.name);
+        // down to the row that asks, and across it
+        let mut seen = std::collections::HashSet::new();
+        for a in [Act::Down, Act::Down, Act::Down, Act::Right, Act::Right] {
+            r.tap(a);
+            seen.insert(r.g.title.avatar.gender);
+        }
+        want!(seen.len() == 3, "only got to these answers: {seen:?}");
+        r.tap(Act::Left);
+        want!(r.g.title.avatar.gender == 1, "left didn't go back one");
+        r.tap(Act::Down);
+        r.tap(Act::Right);
+        want!(r.g.title.avatar.age == 1, "down and right didn't add ten years");
+        for _ in 0..4 {
+            r.tap(Act::Up)
+        }
+        r.tap(Act::Right);
+        want!(r.g.title.dressing.page == 1, "right along the top didn't turn the page");
+        // and every row on it answers, down to the way out
+        let was = r.g.title.avatar.clone();
+        for _ in 0..7 {
+            r.tap(Act::Down);
+            r.tap(Act::Right)
+        }
+        let now = r.g.title.avatar.clone();
+        want!(
+            now.hair != was.hair && now.haircol != was.haircol && now.eyes != was.eyes && now.eye != was.eye,
+            "a row was missed: {now:?}"
+        );
+        want!(now.lens != was.lens && now.beard != was.beard && now.mark != was.mark, "a row was missed: {now:?}");
+        r.tap(Act::Down);
+        r.tap(Act::Left);
+        want!(r.g.title.avatar == now && r.g.typing(), "the buttons below can't be reached");
+        r.click_on("pg2");
+        want!(r.g.title.dressing.page == 2, "the clothes didn't open");
+        r.click_on("Hat>");
+        want!(r.g.title.avatar.hat == 1, "no hat");
+        let who = r.g.title.avatar.clone();
+        r.click_on("go");
+        r.run(30);
+        want!(r.g.w.p.avatar == who && r.g.w.p.name == "Tess", "somebody else moved in: {:?}", r.g.w.p.avatar);
+        // and again at home
+        r.g.w.scene = None;
+        r.g.talk = None;
+        r.g.menu = None;
+        r.g.w.p.map = FarmHouse;
+        let (x, y) = r.g.w.map(FarmHouse).props.iter().find(|p| p.kind == "wardrobe").map(|p| (p.x, p.y)).unwrap();
+        want!(r.g.w.hint((x, y)) == Some("Get Changed".into()), "the wardrobe says {:?}", r.g.w.hint((x, y)));
+        r.open(Menu::Of(Ui::Wardrobe));
+        r.click_on("Hat>");
+        want!(r.g.w.p.avatar.hat == 2, "couldn't change hats");
+        r.click_on("done");
+        want!(r.g.menu.is_none(), "the wardrobe wouldn't shut");
         Ok(())
     }),
     ("grow a turnip, keyboard only", || {

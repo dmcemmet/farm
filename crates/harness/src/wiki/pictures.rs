@@ -8,6 +8,7 @@ use std::path::Path;
 pub const PICTURES: &[&str] = &[
     "title",
     "title_create",
+    "title_create_clothes",
     "sample_spring",
     "sample_summer",
     "sample_fall",

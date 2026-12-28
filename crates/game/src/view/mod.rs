@@ -109,6 +109,8 @@ struct Dc<'a> {
     w: i32,
     h: i32,
     sun: Sun,
+    /// Down the mine, where lamplight throws the shadows.
+    deep: bool,
 }
 
 impl Dc<'_> {
@@ -239,6 +241,7 @@ impl View {
             w: f.w,
             h: f.h,
             sun: if out && !night { Sun::at(hour, w.sky(), w.sun()) } else { Sun::default() },
+            deep: id == MapId::Mine,
         };
 
         self.liquid(w, &mut c, f, season, t);

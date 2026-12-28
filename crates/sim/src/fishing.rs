@@ -354,7 +354,7 @@ impl World {
                         self.fest_score(1)
                     }
                     if self.rng.chance(0.08) || self.p.perk("treasure") && self.rng.chance(0.12) {
-                        let t = *self.rng.pick(&SNAGS);
+                        let t = self.rng.pick(&SNAGS);
                         self.give(Stack::new(it(t), 1));
                     }
                     self.sfx("catch");

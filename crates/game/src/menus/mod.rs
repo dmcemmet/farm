@@ -79,6 +79,7 @@ pub struct Mem {
     pub sub: usize,
     pub qty: u32,
     pub area: usize,
+    pub dressing: crate::dress::Dressing,
 }
 
 pub enum Out {
@@ -130,6 +131,7 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
             Ui::Lift => lift(cx, w),
             Ui::Sleep => sleep(cx, w),
             Ui::Festival => festival(cx, w),
+            Ui::Wardrobe => wardrobe(cx, w, mem, st),
             Ui::Smith => smith(cx, w),
             Ui::Build => build(cx, w),
             Ui::Ranch => ranch(cx, w),
@@ -148,6 +150,26 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
         }
     }
     o
+}
+
+/// A change of clothes, or of anything else about you.
+fn wardrobe(cx: &mut Cx, w: &mut World, mem: &mut Mem, st: &mut Settings) -> Out {
+    use crate::dress::*;
+    let a = mid(cx, W, H);
+    cx.window(a, "Wardrobe");
+    let b = a.inset(11);
+    if !mem.dressing.open {
+        mem.dressing = Dressing { page: 2, open: true, ..Default::default() }
+    }
+    let she = st.she;
+    pages(cx, b, &mut mem.dressing, &mut w.p.avatar, &mut st.she, None);
+    if cx.button("done", r(b.x, b.y2() - 17, 106, 18), "Done") {
+        return Out::Close;
+    }
+    if st.she != she {
+        return Out::Save;
+    }
+    Out::Stay
 }
 
 fn close_x(cx: &mut Cx, a: R) -> bool {

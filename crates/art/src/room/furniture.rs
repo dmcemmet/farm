@@ -1,5 +1,6 @@
 //! Furniture anybody might own.
 use super::*;
+use crate::coffer::Coffer;
 
 pub(super) fn draw(ask: &Ask) -> Option<Img> {
     let &Ask { kind, var, f, lit, style, .. } = ask;
@@ -285,16 +286,13 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.ball(15.0, 8.0, 3.0, 3.0, 0xc86848);
                 im.rect(12, 8, 6, 1, rgb(0xf0e4c8))
             }
-            bx(&mut im, 0, 9, 22, 5, 11, c);
-            for x in [3, 17] {
-                im.rect(x, 9, 2, 16, tone(rgb(c), -1.3));
-                im.rect(x, 9, 2, 1, tone(rgb(c), 0.6))
-            }
-            if kind == "chestbox" {
-                im.rect(9, 15, 4, 4, rgb(0xd0a850));
-                im.rect(10, 17, 2, 1, rgb(0x4a3428))
-            } else {
-                im.ell(11.0, 19.0, 2.2, 2.2, rgb(0xe8c868))
+            let lock = (kind == "chestbox").then_some(0xd0a850);
+            // the toys sit on a flatter lid
+            let lid = if lock.is_some() { 10 } else { 7 };
+            let q = Coffer { w: 22, lid, body: 26 - 6 - lid, wood: c, metal: 0x7c6a54, bands: &[3, 17], lock };
+            q.draw(&mut im, 0, 6);
+            if lock.is_none() {
+                im.ell(11.0, 20.0, 2.2, 2.2, rgb(0xe8c868))
             }
         }
         "crates" => {

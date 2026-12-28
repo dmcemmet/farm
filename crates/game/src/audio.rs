@@ -43,9 +43,7 @@ fn run(notes: &[f32], gap: f32, d: f32, v: f32) -> Vec<L> {
 /// The recipe book.
 fn recipe(name: &str) -> Vec<L> {
     match name {
-        "step_grass" => vec![(Hiss, 1800.0, 700.0, 0.0, 0.07, 0.22)],
-        "step_stone" => vec![(Hiss, 3200.0, 1400.0, 0.0, 0.035, 0.22), (Sin, 190.0, 120.0, 0.0, 0.03, 0.12)],
-        "step_wood" => vec![(Sin, 210.0, 130.0, 0.0, 0.06, 0.25), (Hiss, 900.0, 400.0, 0.0, 0.04, 0.12)],
+        "sit" => vec![(Sin, 210.0, 130.0, 0.0, 0.06, 0.18), (Hiss, 900.0, 400.0, 0.0, 0.04, 0.08)],
         "swim" => vec![(Hiss, 500.0, 1500.0, 0.0, 0.22, 0.22)],
         "jump" => vec![(Tri, 240.0, 460.0, 0.0, 0.12, 0.2)],
         "land" => vec![(Sin, 160.0, 80.0, 0.0, 0.08, 0.3), (Hiss, 900.0, 300.0, 0.0, 0.06, 0.15)],
@@ -611,31 +609,13 @@ impl Mixer {
         if s.is_empty() {
             return;
         }
-        // small variation keeps footsteps and chatter from sounding like a machine
+        // small variation keeps blows and chatter from sounding like a machine
         self.seed = self.seed.wrapping_mul(1664525).wrapping_add(1013904223);
         let k = (self.seed >> 16 & 255) as f32 / 255.0 - 0.5;
         let vary = match name {
             "voice" => 0.35,
-            n if n.starts_with("step")
-                || matches!(
-                    n,
-                    "rustle"
-                        | "chop"
-                        | "clink"
-                        | "till"
-                        | "hit"
-                        | "crit"
-                        | "swish"
-                        | "swing"
-                        | "clank"
-                        | "hop"
-                        | "cluck"
-                        | "moo"
-                        | "baa"
-                ) =>
-            {
-                0.16
-            }
+            "rustle" | "chop" | "clink" | "till" | "hit" | "crit" | "swish" | "swing" | "clank" | "hop" | "cluck" | "moo"
+            | "baa" => 0.16,
             _ => 0.0,
         };
         self.shots.push(Shot { s, at: 0, step: 1.0 + k * vary, frac: 0.0, v: 1.0 });

@@ -7,7 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::f32::consts::TAU;
 use std::sync::Arc;
 
-mod avatar;
+pub mod avatar;
 mod pack;
 mod player;
 pub use avatar::*;
@@ -205,6 +205,7 @@ pub enum Ui {
     Shop(String),
     Chest(MapId, i32, i32),
     Cook,
+    Wardrobe,
     Board,
     /// A job in the village, by its id.
     Works(String),
@@ -760,6 +761,7 @@ impl World {
         if w.version < 6 {
             w.settle_farm()
         }
+        w.p.avatar.settle();
         w.version = w.version.max(VERSION);
         if w.p.map == MapId::Mine {
             w.p.map = MapId::FarmHouse;

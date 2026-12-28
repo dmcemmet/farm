@@ -35,7 +35,11 @@ impl View {
             q.h = 33;
             q.y += 11
         } else {
-            c.shadow(xi, yi - 1, 16);
+            if c.deep {
+                c.pool(xi, yi + 1, 12)
+            } else {
+                c.shadow(xi, yi - 1, 16)
+            }
             c.cast(sp, xi - 16, yi - 1, false)
         }
         c.push(yi, q);
@@ -450,6 +454,8 @@ impl View {
         let p = &w.p;
         let l = p.avatar.look();
         let lh = hash_look(&l);
+        // tools and raised hands go with the shoulders
+        let high = art::life::shoulder(&l, false) - 20;
         let mut pose = if p.moving {
             Pose::Walk(step(p.walk))
         } else if blink(3) && p.dir == Dir::Down {
@@ -488,12 +494,12 @@ impl View {
                 ActKind::Swing(tool) => {
                     let f = (k * 3.0) as u8;
                     pose = Pose::Swing(f);
-                    held = Some(swing(c, w, *tool, f, p.dir))
+                    held = Some(swing(c, w, *tool, f, p.dir, high))
                 }
                 ActKind::Eat(i) | ActKind::Hold(i) => {
                     pose = if k < 0.5 || matches!(a.kind, ActKind::Hold(_)) { Pose::Hold } else { Pose::Blink };
                     let sp = c.get("item", &[i.0 as u32], || art::items::icon(*i));
-                    held = Some((sp, -8, if k < 0.5 { -54 } else { -34 }, false, 2))
+                    held = Some((sp, -8, if k < 0.5 { -54 - high } else { -34 - high }, false, 2))
                 }
                 ActKind::Strike(..) => {}
                 ActKind::Spell => pose = Pose::Hold,
@@ -515,14 +521,14 @@ impl View {
         } else if p.charge > 0.0 {
             pose = Pose::Swing(0);
             if let Some(h) = p.held() {
-                held = Some(swing(c, w, h.id, 0, p.dir))
+                held = Some(swing(c, w, h.id, 0, p.dir, high))
             }
         } else if let Some(h) = p.held() {
             if h.id.def().cat != Cat::Tool && !p.swim && w.scene.is_none() && !(p.z > 0.0) && h.giftable() {
                 let sp = c.get("item", &[h.id.0 as u32], || art::items::icon(h.id));
                 pose = if p.moving { pose } else { Pose::Hold };
                 if !p.moving {
-                    held = Some((sp, -8, -52, false, 1))
+                    held = Some((sp, -8, -52 - high, false, 1))
                 }
             }
         }
@@ -605,8 +611,8 @@ pub(super) fn emote(c: &mut Dc, ch: char, x: i32, y: i32) {
     }
 }
 
-/// Tool sprite, offset from the feet, mirrored?, layer (negative = behind).
-pub(super) fn swing(c: &mut Dc, w: &World, tool: ItemId, f: u8, dir: Dir) -> (Sp, i32, i32, bool, i32) {
+/// Tool sprite for somebody whose shoulders are `high` above the usual, offset from the feet, mirrored?, layer (negative = behind).
+pub(super) fn swing(c: &mut Dc, w: &World, tool: ItemId, f: u8, dir: Dir, high: i32) -> (Sp, i32, i32, bool, i32) {
     let tier = w.p.tier(tool.key()) as u32;
     let can = tool.key() == "can";
     // rotate a quarter turn at a time in the plane of the swing
@@ -621,7 +627,7 @@ pub(super) fn swing(c: &mut Dc, w: &World, tool: ItemId, f: u8, dir: Dir) -> (Sp
         Dir::Down => (-10, [-48, -36, -20][f as usize], false, 1),
         Dir::Up => (-10, [-46, -50, -44][f as usize], false, -1),
     };
-    (sp, dx, dy, fl, z)
+    (sp, dx, dy - high, fl, z)
 }
 
 pub(super) fn arc(d: Dir) -> Img {

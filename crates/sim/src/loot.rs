@@ -112,7 +112,7 @@ impl World {
                             BLADES.iter().any(|k| k.id == *n && k.biome == b) || CHARMS.iter().any(|k| k.0 == *n && k.1 == b)
                         })
                         .collect();
-                    let id = if here.is_empty() { *r.pick(&new) } else { *r.pick(&here) };
+                    let id = if here.is_empty() { r.pick(&new) } else { r.pick(&here) };
                     self.give(Stack::new(it(id), 1));
                     self.ev.push(Ev::Flash(0.25));
                     return self.toast(format!("{}! {}", it(id).def().name, it(id).def().desc));
@@ -133,7 +133,7 @@ impl World {
             }
             _ => {
                 self.sfx("rustle");
-                let (i, n) = *r.pick(&[
+                let (i, n) = r.pick(&[
                     (ore, 4u32),
                     ("coal", 5),
                     ("torch", 4),

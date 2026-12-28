@@ -22,6 +22,9 @@ pub const COOP_PLOT: (i32, i32, i32, i32) = (55, 13, 6, 4);
 
 pub const BARN_PLOT: (i32, i32, i32, i32) = (63, 12, 8, 5);
 
+/// How many tiles away things can be put down with a pointer.
+pub const PLACE_REACH: i32 = 4;
+
 impl World {
     pub fn target_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
         let (px, py) = self.p.tile();
@@ -33,6 +36,19 @@ impl World {
         }
         let (dx, dy) = self.p.dir.v();
         (px + dx, py + dy)
+    }
+
+    /// Whether what you hold is something to put down on the ground.
+    pub fn placing(&self) -> bool {
+        self.p
+            .held()
+            .is_some_and(|s| matches!(s.id.def().cat, Cat::Seed | Cat::Sapling | Cat::Fertilizer | Cat::Machine | Cat::Decor))
+    }
+    /// Where it would go: anywhere the pointer is within `PLACE_REACH` tiles, or the nearest tile that is.
+    pub fn place_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
+        let Some((ax, ay)) = aim.filter(|_| self.placing()) else { return self.target_tile(aim) };
+        let ((px, py), t) = (self.p.tile(), tile_at(ax, ay));
+        (px + (t.0 - px).clamp(-PLACE_REACH, PLACE_REACH), py + (t.1 - py).clamp(-PLACE_REACH, PLACE_REACH))
     }
 
     pub(crate) fn tick_player(&mut self, dt: f32, c: &Control) {
@@ -185,20 +201,9 @@ impl World {
             self.p.moving = d > 0.05;
             let before = (self.p.walk / 22.0) as i32;
             self.p.walk += d;
-            if (self.p.walk / 22.0) as i32 != before && !air {
-                let g = self.map(m).at(tx, ty);
-                self.sfx(if self.p.swim {
-                    "swim"
-                } else {
-                    match g {
-                        G::Cobble | G::Rock | G::CaveFloor => "step_stone",
-                        G::Plank | G::Floor => "step_wood",
-                        _ => "step_grass",
-                    }
-                });
-                if self.p.swim {
-                    self.ev.push(Ev::Fx("ripple", m, self.p.x, self.p.y))
-                }
+            if (self.p.walk / 22.0) as i32 != before && !air && self.p.swim {
+                self.sfx("swim");
+                self.ev.push(Ev::Fx("ripple", m, self.p.x, self.p.y))
             }
         }
         let (tx, ty) = self.p.tile();
@@ -329,7 +334,7 @@ impl World {
             if let Some(a) = c.aim {
                 self.face_towards(a)
             }
-            let t = self.target_tile(c.aim);
+            let t = self.place_tile(c.aim);
             if s.id.def().cat == Cat::Tool {
                 self.swing(s.id, t, 0);
             } else {

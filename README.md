@@ -32,7 +32,7 @@ Released versions look for a newer one once a day, fetch it while you play, and 
 
 ### From source
 
-You need [Rust](https://rustup.rs) (stable). On Debian, Ubuntu and relatives, also:
+You need [Rust](https://rustup.rs) 1.90 or newer (`rustup update stable`). On Debian, Ubuntu and relatives, also:
 
 ```sh
 sudo apt install libasound2-dev libudev-dev
@@ -53,6 +53,14 @@ cargo run --release -p wickmere
 The game saves when you sleep and keeps the save before that as a spare. `WICKMERE_DIR` puts saves elsewhere. `--cpu` draws without a graphics card.
 
 On a Steam Deck, follow the [controller setup](docs/CONTROLS.md#steam-deck).
+
+## You
+
+| Who you are | What you wear |
+|---|---|
+| ![](docs/img/title_create.png) | ![](docs/img/title_create_clothes.png) |
+
+Before you move in you choose a name, gender, age and build, then a face, hair and clothes: twenty choices in all, from ten skins and twenty-two haircuts to a tool belt. All of it shows both on the farmer you walk about and on the portrait. Age greys the hair, lines the face and in the end bends the back. The wardrobe at home changes any of it later.
 
 ## The story
 

@@ -1,5 +1,6 @@
 //! What grows on or is laid on a single tile.
 use super::*;
+use crate::coffer::Coffer;
 
 /// A growing crop, 20x36 (gourds and heads are wider at the base).
 pub fn weed(v: u8, season: usize) -> Img {
@@ -100,62 +101,129 @@ pub fn ground_obj(kind: &str, biome: u32, on: bool, frame: u8) -> Img {
         "crate" => {
             let c = [WOOD, 0x7a98a0, 0x8a7a50, 0x8a4a3c, 0x8a7c68][biome.min(4) as usize];
             let r = ramp(c);
-            im.rect(2, 7, 16, 15, r[2]);
-            for k in 0..3 {
-                im.rect(2, 7 + k * 5, 16, 1, r[3]);
-                im.rect(2, 11 + k * 5, 16, 1, r[1])
+            // the lid from above: three boards and a batten across each end
+            for y in 0..8 {
+                for x in 0..18 {
+                    let l = 1.5 - y as f32 * 0.09 - if y % 3 == 2 { 1.0 } else { 0.0 } - if x > 15 { 0.5 } else { 0.0 };
+                    let grain = hash(x / 4, y, biome + 3) % 5 == 0;
+                    im.set(1 + x, 4 + y, tone(r[2], l - grain as i32 as f32 * 0.4))
+                }
             }
-            im.line(4, 20, 15, 9, r[3]);
-            im.line(5, 20, 16, 9, r[1]);
-            beam(&mut im, 2, 7, 3, 15, c);
-            beam(&mut im, 15, 7, 3, 15, c);
-            im.rect(2, 5, 16, 2, r[4])
+            for x in [3, 15] {
+                im.rect(x, 4, 2, 8, tone(r[2], 2.2));
+                im.rect(x + 2, 5, 1, 7, tone(r[2], 0.1));
+                im.set(x, 5, r[0]);
+                im.set(x, 10, r[0])
+            }
+            // the front, set back under the lid and braced
+            for y in 0..11 {
+                for x in 0..16 {
+                    let l = if y == 0 { -2.6 } else { -0.4 - y as f32 * 0.06 } - if y % 4 == 3 { 0.9 } else { 0.0 };
+                    im.set(2 + x, 12 + y, tone(r[2], l))
+                }
+            }
+            for k in 0..9 {
+                im.rect(5 + k, 21 - k, 2, 1, tone(r[2], 0.7));
+                im.set(7 + k, 21 - k, tone(r[2], -1.8))
+            }
+            for (x, l) in [(2, 0.9), (15, -0.6)] {
+                im.rect(x, 13, 3, 10, tone(r[2], l));
+                im.rect(x + 2, 13, 1, 10, tone(r[2], l - 1.0));
+                im.set(x + 1, 14, r[0]);
+                im.set(x + 1, 21, r[0])
+            }
+            im.rect(2, 22, 16, 1, tone(r[2], -1.8))
         }
         "ladder" => {
-            im.rect(2, 6, 16, 16, rgb(0x120c1c));
-            im.rect(1, 5, 18, 2, rgb(0x6a6478));
-            im.rect(1, 21, 18, 2, rgb(0x4a4458));
-            beam(&mut im, 5, 3, 2, 19, 0xc89058);
-            beam(&mut im, 13, 3, 2, 19, 0xc89058);
-            for y in [6, 10, 14, 18] {
-                im.rect(7, y, 6, 1, w[4]);
-                im.rect(7, y + 1, 6, 1, w[1])
+            // a shaft in the floor: its rim, the far wall going down into the dark, and the ladder against it
+            im = Img::new(24, 28);
+            let s = ramp([0x8a7a70, 0x6a8088, 0x74785c, 0x80584c, 0x84848c][biome.min(4) as usize]);
+            for y in 8..27 {
+                for x in 1..23 {
+                    let (dx, dy) = ((x as f32 - 11.5) / 11.0, (y as f32 - 17.0) / 9.6);
+                    let d = dx.powi(4) + dy.powi(4);
+                    if d > 1.0 {
+                        continue;
+                    }
+                    let (ix, iy) = ((x as f32 - 11.5) / 8.2, (y as f32 - 17.0) / 6.8);
+                    let c = if ix.powi(4) + iy.powi(4) > 1.0 {
+                        // rim stones, the near ones showing their faces
+                        let joint = (x + (y / 4) * 3) % 5 == 0;
+                        let l = if y > 24 { -1.6 } else { 0.7 - (dx + dy) * 0.5 } - joint as i32 as f32 * 1.1;
+                        tone(s[2], l)
+                    } else {
+                        let deep = ((y - 10) as f32 / 9.0).clamp(0.0, 1.0);
+                        let joint = (y - 10) % 3 == 2 || (x + (y - 10) / 3 * 2) % 5 == 0;
+                        mix(tone(s[2], -1.2 - joint as i32 as f32 * 0.9), rgb(0x0c080c), deep)
+                    };
+                    im.set(x, y, c)
+                }
+            }
+            let sink = |c: u32, y: i32| mix(rgb(c), rgb(0x0c080c), ((y - 12) as f32 / 10.0).clamp(0.0, 0.92));
+            for y in 1..23 {
+                for x in [7, 15] {
+                    im.set(x, y, sink(0xe0a868, y));
+                    im.set(x + 1, y, sink(0x9a6438, y))
+                }
+                if y % 4 == 3 {
+                    for x in 9..15 {
+                        im.set(x, y, sink(0xd09858, y));
+                        im.set(x, y + 1, sink(0x744628, y + 1))
+                    }
+                }
             }
         }
         "lever" => {
-            im.rect(4, 17, 12, 5, rgb(0x7a7688));
-            im.rect(4, 17, 12, 1, rgb(0xb0acc0));
-            im.rect(8, 15, 4, 3, rgb(0x4a4658));
-            if on {
-                im.thick(10.0, 16.0, 15.0, 8.0, 1.0, rgb(0xc8c4d4));
-                im.ball(15.0, 7.0, 2.5, 2.5, 0x58d878)
-            } else {
-                im.thick(10.0, 16.0, 5.0, 8.0, 1.0, rgb(0xc8c4d4));
-                im.ball(5.0, 7.0, 2.5, 2.5, 0xe84848)
+            // an iron box with a slot in its top
+            let g = ramp(0x7a7688);
+            im.rect(3, 14, 14, 5, g[3]);
+            im.rect(3, 14, 14, 1, g[4]);
+            im.rect(15, 14, 2, 5, g[2]);
+            im.rect(3, 19, 14, 4, g[1]);
+            im.rect(3, 19, 1, 4, g[2]);
+            im.rect(3, 22, 14, 1, g[0]);
+            for x in [5, 14] {
+                im.set(x, 20, g[4])
             }
+            im.rect(5, 16, 10, 2, rgb(0x2a2630));
+            let (x, c) = if on { (15.0, 0x58b878) } else { (5.0, 0xd05848) };
+            im.thick(10.0, 16.5, x, 8.0, 1.2, rgb(0x8c8a96));
+            im.line(10, 16, x as i32, 8, rgb(0xd8d4e0));
+            im.ball(x, 6.5, 2.7, 2.7, c)
         }
         "treasure" => {
-            beam(&mut im, 2, 12, 16, 10, 0xa85c30);
-            im.ell_with(10.0, 12.0, 8.0, 6.0, |_, dy, _, y| if dy > 0.0 { 0 } else { ramp(0xc87840)[if y < 8 { 3 } else { 2 }] });
-            for x in [4, 14] {
-                im.rect(x, 7, 2, 15, rgb(0xf0c040));
-                im.rect(x + 1, 7, 1, 15, rgb(0xb88420))
-            }
-            im.rect(2, 12, 16, 1, rgb(0xf0c040));
-            im.rect(8, 11, 4, 5, rgb(0xffe080));
-            im.rect(9, 13, 2, 2, rgb(0x4a2c20))
+            let c = Coffer { w: 20, lid: 11, body: 10, wood: 0xa85c30, metal: 0xe8b83c, bands: &[3, 15], lock: Some(0xf4cc58) };
+            c.draw(&mut im, 0, 2)
         }
         "fountain" => {
             im = Img::new(28, 34);
-            im.ell(14.0, 26.0, 12.5, 6.0, rgb(0x8a88a0));
-            im.ell(14.0, 24.5, 12.5, 6.0, rgb(0xb8b4cc));
-            im.ell(14.0, 24.5, 10.0, 4.4, rgb(if on { 0x5a586a } else { 0x58c8e8 }));
-            if !on {
-                im.ell(12.0, 24.0, 5.0, 1.6, rgb(0xa8f0ff))
+            let g = ramp(0x9c98a4);
+            let water = if on { 0x4a4854 } else { 0x4cb0cc };
+            // the basin: a round kerb with a face in front, water sunk inside it
+            for y in 21..33 {
+                for x in 0..28 {
+                    let u = (x as f32 - 13.5) / 12.8;
+                    let drop = (1.0 - u * u).max(0.0).sqrt() * 5.4;
+                    if u.abs() <= 1.0 && (y as f32) < 27.0 + drop - 0.6 {
+                        let joint = (x + 2) % 6 == 0;
+                        im.set(x, y, tone(g[2], -0.2 - (u + 0.5).max(0.0) * 1.4 - joint as i32 as f32 * 0.9))
+                    }
+                }
             }
-            cyl(&mut im, 11, 12, 6, 13, 0xb8b4cc);
-            im.ell(14.0, 12.0, 6.5, 3.0, rgb(0xd0cce0));
-            im.ball(14.0, 7.0, 3.0, 3.6, 0xd8d4e8);
+            im.ell(14.0, 23.0, 13.0, 5.8, g[3]);
+            im.ell(13.4, 22.6, 12.0, 5.0, g[4]);
+            im.ell(14.0, 23.4, 10.6, 4.4, g[0]);
+            im.ell(14.0, 24.0, 10.0, 3.7, rgb(water));
+            if !on {
+                im.ell(14.0, 25.4, 7.0, 1.6, rgb(0x78cfe0));
+                im.ell(14.0, 24.4, 4.6, 1.6, rgb(0xb4ecf4))
+            }
+            // the stem, and the bowl it fills first
+            cyl(&mut im, 11, 12, 6, 13, 0x9c98a4);
+            im.ell(14.0, 13.6, 7.4, 3.2, g[1]);
+            im.ell(14.0, 12.0, 7.4, 3.0, g[4]);
+            im.ell(14.0, 12.2, 6.0, 2.1, rgb(if on { 0x4a4854 } else { 0x78cfe0 }));
+            im.ball(14.0, 8.2, 2.8, 3.6, 0xb8b4bc);
             if !on {
                 let o = (frame % 2) as i32;
                 for x in [7, 20] {
@@ -165,21 +233,51 @@ pub fn ground_obj(kind: &str, biome: u32, on: bool, frame: u8) -> Img {
             }
         }
         "lift" => {
-            im = Img::new(24, 38);
-            im.rect(2, 6, 20, 30, rgb(0x2a2434));
-            beam(&mut im, 2, 4, 3, 32, 0x8a6a4a);
-            beam(&mut im, 19, 4, 3, 32, 0x8a6a4a);
-            beam(&mut im, 0, 2, 24, 4, 0x9a7a54);
-            for x in [8, 12, 16] {
-                im.rect(x, 12, 1, 21, rgb(0x8a88a0))
+            im = Img::new(26, 42);
+            let (t, g) = (ramp(0x8a6a4a), ramp(0x8a8894));
+            // the cage inside: its back wall, and a floor coming forward
+            im.rect(4, 12, 18, 20, rgb(0x2a2430));
+            for x in [7, 12, 17] {
+                im.rect(x, 12, 1, 18, rgb(0x443c48))
             }
-            im.rect(5, 12, 14, 1, rgb(0xb0aec0));
-            im.rect(5, 22, 14, 1, rgb(0xb0aec0));
-            im.rect(5, 33, 14, 2, rgb(0x6a6878));
-            im.line(12, 6, 12, 12, rgb(0xd0c8b0));
-            im.rect(19, 18, 4, 6, rgb(0x5a586a));
-            im.set(20, 20, rgb(0x60f080));
-            im.set(20, 22, rgb(0xf06050))
+            for y in 0..7 {
+                im.rect(
+                    4 - (y > 3) as i32,
+                    30 + y,
+                    18 + 2 * (y > 3) as i32,
+                    1,
+                    tone(t[2], 0.6 - (y % 3 == 2) as i32 as f32 * 1.2),
+                )
+            }
+            im.rect(3, 37, 20, 3, g[1]);
+            im.rect(3, 37, 20, 1, g[3]);
+            // posts, and a roof seen from above
+            for x in [2, 21] {
+                beam(&mut im, x, 11, 3, 28, 0x8a6a4a)
+            }
+            im.rect(5, 12, 16, 2, rgb(0x16101a));
+            for y in 0..8 {
+                let l = 1.5 - y as f32 * 0.12 - (y % 3 == 2) as i32 as f32;
+                im.rect(1, 2 + y, 24, 1, tone(t[2], l));
+                im.rect(23, 2 + y, 2, 1, tone(t[2], l - 0.7))
+            }
+            im.rect(1, 10, 24, 2, t[1]);
+            im.rect(1, 11, 24, 1, t[0]);
+            // the wheel it hangs from
+            im.ell(13.0, 5.0, 4.6, 2.8, g[1]);
+            im.ell(13.0, 4.4, 4.6, 2.6, g[3]);
+            im.ell(13.0, 4.4, 2.4, 1.2, g[0]);
+            // a gate to the waist
+            for x in [6, 9, 13, 16, 19] {
+                im.rect(x, 24, 1, 13, g[2])
+            }
+            im.rect(5, 23, 16, 1, g[4]);
+            im.rect(5, 24, 16, 1, g[1]);
+            im.rect(5, 36, 16, 1, g[2]);
+            im.rect(21, 20, 4, 7, rgb(0x5a586a));
+            im.rect(21, 20, 4, 1, rgb(0x8a88a0));
+            im.set(22, 22, rgb(0x60d080));
+            im.set(22, 24, rgb(0xe06850))
         }
         _ => {}
     }

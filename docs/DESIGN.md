@@ -99,6 +99,7 @@ The two games' wikis were read for how their systems fit together. Names, text, 
 | Crops, quality, shipping | seasons of 28 days, three grades above plain | Stardew |
 | Goods | kegs, jars, looms, furnaces | Stardew |
 | Sprinklers | seven, from a copper one that wets four squares to a tower that wets sixty | Stardew |
+| The farmer | twenty choices on three pages, all of them seen on the sprite and the portrait; age greys, lines and bends; a wardrobe at home | our own |
 | Fighting | attacks announced and followed by an opening; five kinds of weapon with rows of blows, charged blows and a knack each; a leap that nothing can touch | our own |
 | Mine finds | packs, urns and strongboxes to search; eighteen found weapons and five charms | both |
 | Animals | feeding, petting, moods, rarer coats | both |

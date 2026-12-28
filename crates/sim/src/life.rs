@@ -549,6 +549,6 @@ impl World {
         self.p.x = x as f32 * TILE + 8.0;
         self.p.y = y as f32 * TILE + 13.0;
         self.p.dir = d;
-        self.sfx("step_wood");
+        self.sfx("sit");
     }
 }

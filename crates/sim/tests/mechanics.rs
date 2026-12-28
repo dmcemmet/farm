@@ -1264,3 +1264,53 @@ fn weapons_come_a_stretch_at_a_time() {
         assert!(best(b) > best(b - 1) * 1.2, "stretch {b}: {} after {}", best(b), best(b - 1));
     }
 }
+
+#[test]
+fn everything_about_you_shows_and_older_saves_keep_their_looks() {
+    use sim::world::avatar::*;
+    for c in &CHOICES {
+        let mut seen = std::collections::HashSet::new();
+        for i in 0..c.range.len() {
+            let mut a = Avatar::fresh();
+            *(c.at)(&mut a) = i;
+            seen.insert(format!("{:?}", a.look()));
+        }
+        assert_eq!(seen.len(), c.range.len() as usize, "two of {} look the same", c.name);
+    }
+    assert_eq!((Avatar::fresh().she(), Avatar::default().she()), (Some(true), None));
+    // an avatar as version 0.1 wrote it, glasses and all
+    let old = "(skin:4,hair:0,haircol:6,eye:2,top:3,topcol:8,bottom:5,acc:1)";
+    let s = world().save().unwrap();
+    let i = s.find("avatar:").unwrap() + 7;
+    let j = i + s[i..].find(')').unwrap() + 1;
+    let w = World::load(&format!("{}{old}{}", &s[..i], &s[j..])).unwrap();
+    let l = w.p.avatar.look();
+    assert!(l.has("glasses") && l.hair == "short" && l.top == "coat" && l.build == "adult", "{l:?}");
+    let again = World::load(&w.save().unwrap()).unwrap();
+    assert_eq!(again.p.avatar, w.p.avatar);
+    // chance never leaves the lists
+    let mut r = sim::rng::Rng::new(4);
+    for _ in 0..300 {
+        let mut a = Avatar::chance(|n| r.below(n));
+        assert!(CHOICES.iter().all(|c| *(c.at)(&mut a) < c.range.len()));
+    }
+}
+
+#[test]
+fn a_pointer_places_things_further_off_than_a_hand_uses_tools() {
+    let mut w = world();
+    (w.p.map, w.p.x, w.p.y) = (MapId::Farm, 44.5 * 16.0, 26.5 * 16.0);
+    let me = w.p.tile();
+    let at = |x: i32, y: i32| Some(((me.0 + x) as f32 * 16.0 + 8.0, (me.1 + y) as f32 * 16.0 + 8.0));
+    w.p.inv[0] = Some(Stack::new(it("turnip_seeds"), 5));
+    w.p.sel = 0;
+    let t = (me.0 + 3, me.1 + 2);
+    assert_eq!(w.place_tile(at(3, 2)), t);
+    assert_eq!(w.place_tile(at(9, 0)), (me.0 + 4, me.1), "no further than the arm goes");
+    w.soil.insert(t, Default::default());
+    w.tick(1.0 / 60.0, &Control { use_pressed: true, aim: at(3, 2), ..Default::default() });
+    assert!(w.soil[&t].crop.is_some(), "not planted three tiles off");
+    w.p.inv[0] = Some(Stack::new(it("hoe"), 1));
+    assert!(!w.placing());
+    assert_ne!(w.place_tile(at(3, 2)), t, "a hoe is only as long as it is");
+}

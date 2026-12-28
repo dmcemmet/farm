@@ -306,7 +306,7 @@ impl World {
         let (id, n, xp): (&str, u32, u32) = match kind {
             0 => ("stone", self.rng.range(1, 2) as u32, 2),
             1..=5 => (ROCKS[kind as usize], self.rng.range(1, 3) as u32 + bonus, [5, 8, 11, 15, 25][kind as usize - 1]),
-            6 => (*self.rng.pick(&GEMS[(deep / 20).min(4) as usize]), 1, 14),
+            6 => (self.rng.pick(&GEMS[(deep / 20).min(4) as usize]), 1, 14),
             7 => ("coal", self.rng.range(1, 2) as u32, 4),
             8 => ("geode", 1, 8),
             _ => ("stone", 12, 15),
@@ -337,9 +337,9 @@ impl World {
         let new: Vec<_> = arts.iter().copied().filter(|a| !self.collection.contains_key(a.key())).collect();
         let r = self.rng.f();
         let id = if r < 0.5 && !new.is_empty() {
-            *self.rng.pick(&new)
+            self.rng.pick(&new)
         } else if r < 0.65 {
-            *self.rng.pick(&arts)
+            self.rng.pick(&arts)
         } else if r < 0.8 {
             it("clay")
         } else if r < 0.9 {

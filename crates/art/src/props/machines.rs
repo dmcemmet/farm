@@ -1,5 +1,6 @@
 //! Everything the player can build and set down.
 use super::*;
+use crate::coffer::Coffer;
 
 /// Placeable machines and decor. `frame` animates while working.
 pub fn machine(id: &str, frame: u8, on: bool) -> Img {
@@ -8,16 +9,8 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
     let o = (frame % 2) as i32;
     match id {
         "chest" => {
-            beam(&mut im, 1, 17, 16, 11, 0xb07840);
-            im.rect(1, 12, 16, 6, ramp(0xc88c50)[2]);
-            im.rect(1, 12, 16, 1, ramp(0xc88c50)[4]);
-            im.rect(1, 17, 16, 1, rgb(0x5a3420));
-            for x in [3, 13] {
-                im.rect(x, 12, 2, 16, rgb(0x8a8898));
-                im.rect(x, 12, 2, 1, rgb(0xd0cede))
-            }
-            im.rect(7, 16, 4, 4, rgb(0xf0c848));
-            im.rect(8, 18, 2, 1, rgb(0x6a4420))
+            let c = Coffer { w: 18, lid: 10, body: 10, wood: 0xb07840, metal: 0x8a8e98, bands: &[3, 13], lock: Some(0xe4b844) };
+            c.draw(&mut im, 0, 9)
         }
         "furnace" => {
             for y in 0..18 {

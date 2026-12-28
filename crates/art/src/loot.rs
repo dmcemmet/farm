@@ -1,5 +1,6 @@
 //! Things to search in the mine, and the weapons and charms that come out of them.
 use crate::canvas::*;
+use crate::coffer::Coffer;
 use std::f32::consts::PI;
 
 const METAL: [u32; 5] = [0xb87848, 0x9098a4, 0x8ca070, 0xb05838, 0xd0b878];
@@ -10,42 +11,38 @@ pub fn cache(kind: u32, biome: u32, open: bool) -> Img {
     let mut im = Img::new(24, 26);
     let m = ramp(METAL[b]);
     match kind {
+        1 if !open => {
+            let wood = [0x7a5238, 0x5c6a6c, 0x5e6040, 0x4c3a38, 0x58606c][b];
+            let c = Coffer { w: 24, lid: 10, body: 11, wood, metal: METAL[b], bands: &[4, 18], lock: Some(METAL[b]) };
+            c.draw(&mut im, 0, 4)
+        }
         1 => {
-            // seen from a little above: the lid's top, its front lip, then the box
-            let w = ramp([0x7a5238, 0x5c6a6c, 0x5e6040, 0x4c3a38, 0x58606c][b]);
-            im.rect(1, 13, 22, 11, w[2]);
-            im.rect(1, 13, 22, 1, w[3]);
-            im.rect(1, 21, 22, 3, w[1]);
-            im.rect(21, 13, 2, 11, w[1]);
-            if open {
-                im.rect(1, 9, 22, 5, w[0]);
-                im.rect(3, 10, 18, 4, rgb(0x241a1c));
-                im.rect(1, 2, 22, 7, w[1]);
-                im.rect(2, 3, 20, 5, w[2]);
-                im.rect(1, 2, 22, 1, m[3]);
-                for (x, y, c) in [(6, 11, 0xe8c060u32), (10, 12, 0xf0d888), (14, 11, 0xe8c060), (17, 12, 0xc89838)] {
-                    im.rect(x, y, 2, 1, rgb(c))
-                }
-            } else {
-                im.rect(1, 5, 22, 8, w[3]);
-                im.rect(1, 5, 22, 1, w[4]);
-                im.rect(1, 10, 22, 3, w[2]);
-                im.rect(1, 12, 22, 1, w[0]);
-                im.rect(21, 6, 2, 6, w[1]);
+            // thrown open: the inside of the lid behind, the hollow with its lining, then the box
+            let wood = [0x7a5238, 0x5c6a6c, 0x5e6040, 0x4c3a38, 0x58606c][b];
+            let w = ramp(wood);
+            for y in 0..8 {
+                let inset = [2, 1, 0][(y as usize).min(2)];
+                let l = -0.2 - y as f32 * 0.22 - (y % 3 == 2) as i32 as f32 * 0.7;
+                im.rect(inset, 1 + y, 24 - inset * 2, 1, tone(w[2], l));
+                im.rect(inset, 1 + y, 1, 1, w[3])
             }
-            for x in [4, 17] {
-                if !open {
-                    im.rect(x, 5, 3, 8, m[3]);
-                    im.rect(x, 5, 3, 1, m[4]);
-                    im.rect(x + 2, 6, 1, 7, m[1])
-                }
-                im.rect(x, 13, 3, 11, m[2]);
-                im.rect(x + 2, 13, 1, 11, m[0])
+            im.rect(2, 1, 20, 1, m[3]);
+            for y in 0..6 {
+                im.rect(1, 9 + y, 22, 1, w[if y == 5 { 3 } else { 2 }]);
+                im.rect(3, 9 + y, 18, 1, mix(rgb(0x3a2826), rgb(0x140e10), y as f32 / 5.0))
             }
-            im.rect(10, 11, 4, 6, m[3]);
-            im.rect(10, 11, 4, 1, m[4]);
-            im.rect(13, 12, 1, 5, m[1]);
-            im.rect(11, 13, 2, 3, rgb(0x2a2022));
+            for (x, y, c) in [(6, 13, 0xe8c060u32), (9, 12, 0xc89838), (11, 13, 0xf0d888), (14, 12, 0xe8c060), (16, 13, 0xc89838)]
+            {
+                im.rect(x, y, 2, 1, rgb(c))
+            }
+            let c = Coffer { w: 24, lid: 2, body: 10, wood, metal: METAL[b], bands: &[4, 18], lock: None };
+            let mut front = Img::new(24, 26);
+            c.draw(&mut front, 0, 13);
+            im.blit(&front.crop(0, 14, 24, 12), 0, 14);
+            for x in [4, 18] {
+                im.rect(x, 1, 2, 8, m[2]);
+                im.rect(x + 1, 1, 1, 8, m[1])
+            }
         }
         2 => {
             let c = ramp([0xb07050, 0x5c8c90, 0x7c8458, 0x6a4840, 0xb8a888][b]);
@@ -69,58 +66,100 @@ pub fn cache(kind: u32, biome: u32, open: bool) -> Img {
                     )
                 }
             }
-            for x in 4..20 {
-                if im.get(x, 14) >> 24 != 0 {
-                    im.set(x, 14, g[2]);
-                    if x % 3 == 0 {
-                        im.set(x, 16, g[1])
+            // light from the upper left rolls round it, and the painted rings go round with it
+            for y in top..26 {
+                for x in 0..24 {
+                    let q = im.get(x, y);
+                    if q >> 24 == 0 {
+                        continue;
                     }
-                    if x % 3 != 1 {
-                        im.set(x, 18, g[2])
+                    let (dx, dy) = ((x as f32 - 9.0) / 9.0, (y as f32 - 10.0) / 12.0);
+                    im.set(x, y, tone(c[2], 1.7 - (dx * dx + dy * dy).sqrt() * 2.6));
+                    let u = (x as f32 - 12.0) / 9.0;
+                    let ring = y - ((1.0 - u * u).max(0.0).sqrt() * 2.6).round() as i32;
+                    let lit = if x > 15 { g[1] } else { g[2] };
+                    if ring == 13 || ring == 17 || ring == 15 && x % 3 != 1 {
+                        im.set(x, y, lit)
                     }
                 }
             }
             if open {
-                im.ell(12.0, 13.0, 7.0, 2.4, rgb(0x2a1e20));
-                for x in [6, 10, 11, 15, 17] {
-                    im.set(x, 11, c[3]);
-                    im.set(x, 12, c[2])
-                }
+                im.ell(12.0, 13.0, 8.6, 3.6, c[3]);
+                im.ell(12.0, 13.4, 7.2, 2.8, c[0]);
+                im.ell(12.0, 14.2, 6.0, 1.9, rgb(0x1c1214));
+                // a jagged bit of the far side still stands
+                im.poly(&[(5.0, 12.0), (7.0, 8.0), (9.0, 11.0), (12.0, 7.0), (14.0, 11.0), (16.0, 11.0)], c[1]);
+                im.line(7, 8, 9, 11, c[4]);
+                im.line(12, 7, 14, 11, c[4]);
                 im.poly(&[(1.0, 25.0), (3.0, 21.0), (6.0, 25.0)], c[2])
             } else {
-                im.rect(8, 3, 9, 2, c[3]);
-                im.rect(8, 5, 9, 1, c[0]);
-                im.ell(12.0, 3.0, 4.6, 1.6, c[4]);
-                im.ell(12.0, 3.0, 3.0, 0.9, c[0])
+                im.rect(9, 4, 7, 4, c[2]);
+                im.rect(14, 4, 2, 4, c[1]);
+                im.rect(9, 7, 7, 1, c[0]);
+                im.ell(12.0, 3.8, 5.6, 2.6, c[1]);
+                im.ell(12.0, 3.2, 5.6, 2.5, c[4]);
+                im.ell(12.0, 3.4, 3.9, 1.6, c[1]);
+                im.ell(12.0, 3.9, 3.2, 1.1, rgb(0x241819))
             }
         }
         _ => {
             // a canvas pack with a bedroll, a tin cup and a helmet left on top
             let c = ramp([0x8a7650, 0x5c7480, 0x66784c, 0x84584a, 0x7c7468][b]);
-            im.poly(&[(4.0, 11.0), (19.0, 11.0), (21.0, 24.0), (2.0, 24.0)], c[2]);
-            im.poly(&[(4.0, 11.0), (8.0, 11.0), (6.0, 24.0), (2.0, 24.0)], c[3]);
-            im.poly(&[(17.0, 11.0), (19.0, 11.0), (21.0, 24.0), (18.0, 24.0)], c[1]);
-            im.rect(7, 16, 9, 7, c[1]);
-            im.rect(7, 16, 9, 2, c[3]);
-            im.rect(11, 18, 1, 2, m[4]);
-            im.rect(3, 9, 17, 4, rgb(0xa0644c));
-            im.rect(3, 9, 17, 1, rgb(0xc88868));
-            im.rect(3, 12, 17, 1, rgb(0x6c4038));
-            for x in [6, 16] {
-                im.rect(x, 9, 1, 5, ramp(0x5a3c2c)[1])
+            for y in 9..25 {
+                for x in 0..24 {
+                    let (dx, dy) = ((x as f32 - 11.0) / 10.6, (y as f32 - 17.5) / 8.0);
+                    if dx.abs().powi(6) + dy.abs().powi(6) <= 1.0 {
+                        let l = 1.3 - (y - 9) as f32 * 0.14 - (dx + 0.35).max(0.0) * 1.3;
+                        im.set(x, y, tone(c[2], l))
+                    }
+                }
             }
-            im.rect(20, 17, 3, 4, rgb(0xb0b4b8));
-            im.rect(20, 17, 3, 1, rgb(0xe0e4e4));
+            // a buckled pocket on the front, its flap catching the light
+            im.rect(6, 17, 11, 7, c[1]);
+            im.rect(6, 23, 11, 1, c[0]);
+            im.rect(6, 16, 11, 3, c[3]);
+            im.rect(6, 19, 11, 1, c[0]);
+            im.rect(11, 18, 1, 3, m[4]);
+            // leather straps over it
+            for x in [3, 18] {
+                im.rect(x, 13, 2, 11, rgb(0x6a4632));
+                im.rect(x, 13, 1, 11, rgb(0x8c6248));
+                im.rect(x, 18, 2, 1, m[4])
+            }
             if open {
-                im.rect(6, 11, 11, 3, rgb(0x2a2022));
-                im.rect(5, 13, 13, 2, c[3])
+                // the mouth gapes and the flap hangs down behind
+                im.rect(2, 5, 19, 5, c[1]);
+                im.rect(2, 5, 19, 1, c[3]);
+                im.rect(3, 9, 17, 5, c[0]);
+                im.rect(4, 10, 15, 3, rgb(0x1c1416));
+                im.rect(2, 13, 19, 1, c[4]);
+                im.rect(6, 11, 4, 2, rgb(0xb8a888));
+                im.rect(12, 11, 5, 2, rgb(0x7c5a48));
+                for x in [3, 18] {
+                    im.rect(x, 5, 2, 4, rgb(0x6a4632))
+                }
             } else {
-                im.ell(11.5, 7.0, 6.0, 4.4, rgb(0xc89a3c));
-                im.rect(4, 7, 15, 2, rgb(0x9c7028));
-                im.rect(8, 3, 4, 1, rgb(0xf0d078));
-                im.rect(10, 4, 4, 3, rgb(0x5c5450));
-                im.rect(11, 5, 2, 1, rgb(0xfff0b0))
+                // the bedroll across the top, its rolled end towards you
+                for y in 0..5 {
+                    im.rect(3, 8 + y, 16, 1, tone(rgb(0xa0644c), 1.4 - y as f32 * 0.8))
+                }
+                im.ell(19.0, 10.5, 2.0, 2.6, rgb(0xc88868));
+                im.ell(19.0, 10.5, 1.0, 1.4, rgb(0x6c4038));
+                for x in [6, 14] {
+                    im.rect(x, 8, 1, 6, rgb(0x4a3024));
+                    im.rect(x, 8, 1, 1, rgb(0x8a6048))
+                }
+                // a helmet, brim and crown, seen from above
+                im.ell(10.5, 6.8, 7.2, 3.0, rgb(0x8c6424));
+                im.ell(10.5, 6.2, 7.0, 2.6, rgb(0xd0a040));
+                im.ball(10.5, 4.2, 5.0, 3.9, 0xc89a3c);
+                im.rect(9, 5, 4, 3, rgb(0x5c5450));
+                im.rect(10, 5, 2, 2, rgb(0xfff0b0))
             }
+            // a tin cup hangs off the side
+            im.rect(20, 17, 3, 4, rgb(0xa0a4a8));
+            im.rect(22, 17, 1, 4, rgb(0x787c84));
+            im.rect(20, 16, 3, 1, rgb(0xe0e4e4))
         }
     }
     let mut o = Img::new(26, 27);

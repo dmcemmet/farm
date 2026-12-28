@@ -3,6 +3,7 @@ name = "wickmere"
 description = "Lanterns of Wickmere, a farming game"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 
 [dependencies]
 sim.workspace = true

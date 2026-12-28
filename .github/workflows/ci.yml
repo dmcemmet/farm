@@ -32,6 +32,11 @@ jobs:
         run: |
           cargo fmt --all --check
           cargo clippy --release --locked --workspace --all-targets --target-dir target/clippy -- -D clippy::correctness -D clippy::suspicious
+      - name: The oldest compiler we promise
+        if: runner.os == 'Linux'
+        run: |
+          rustup toolchain install 1.90 --profile minimal
+          cargo +1.90 check --locked --workspace --all-targets --target-dir target/oldest
       - run: cargo build --release --locked --workspace
       - run: cargo test --release --locked --workspace
       - name: Installer

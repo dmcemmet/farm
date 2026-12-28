@@ -251,9 +251,6 @@ pub fn draw(
         (w.p.health, w.p.max_health, 0xf05050, 1),
         (w.p.mana, w.p.max_mana, 0x7890f0, 2),
     ] {
-        if tag == 1 && v >= m && w.p.map != MapId::Mine && idle > 0.0 {
-            continue;
-        }
         if tag == 2 && w.p.spells.is_empty() {
             continue;
         }

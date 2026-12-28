@@ -32,6 +32,10 @@ pub enum Pose {
 }
 
 pub(crate) fn feminine(l: &Look) -> bool {
+    // the player says; for a villager it goes by the hair and clothes
+    if l.has("fem") || l.has("masc") {
+        return l.has("fem");
+    }
     matches!(
         l.hair.as_str(),
         "ponytail"
@@ -63,6 +67,8 @@ pub(crate) fn body(b: &str) -> (i32, i32, i32, i32, i32) {
         "broad" => (10, 10, 7, 5, 5),
         "stout" => (12, 10, 6, 7, 6),
         "stocky" => (12, 9, 6, 5, 5),
+        "woman" => (11, 9, 5, 3, 4),
+        "man" => (10, 10, 6, 4, 4),
         _ => (11, 9, 5, 4, 4),
     }
 }
@@ -93,7 +99,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let ty = ny + if child { 1 } else { 2 }; // shoulders
     let gy = CH - 3;
     let ly = ty + th;
-    let lean = (l.build == "elder" && side) as i32;
+    let lean = ((l.build == "elder" || has("stoop")) && side) as i32;
     let (skin, top, bot, und) = (ramp(l.skin), ramp(l.topcol), ramp(l.bottom), ramp(l.under));
     let shoe = ramp(if has("tallboots") {
         0x7a4a2c
@@ -102,7 +108,9 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     } else {
         0x54382c
     });
-    let accent = ramp(0xd84c48);
+    // red, unless it would be lost on what you have on
+    let red = |c: u32| (c >> 16 & 255) > (c >> 8 & 255) * 2;
+    let accent = ramp(if has("you") && red(l.topcol) { 0xd8a040 } else { 0xd84c48 });
     let robe = l.top == "robe" || l.top == "dress";
     let hs = l.hair.as_str();
 
@@ -167,13 +175,23 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     }
 
     // ---- legs ----
+    let short = has("shorts") && !robe;
+    let skirt = has("skirt") && !robe;
+    let shin = if short || skirt { &skin } else { &bot };
     let boot = if has("tallboots") { 5 } else { 2 };
     let leg = |im: &mut Img, x: i32, off: i32, lift: i32, dark: bool, w: i32| {
         for y in ly..gy - lift {
             let t = (y - ly) as f32 / (gy - ly) as f32;
             let xx = x + (off as f32 * t).round() as i32;
             let sho = y >= gy - lift - boot;
-            let r = if sho { &shoe } else { &bot };
+            let bare = short && y > ly + 4 || skirt;
+            let r = if sho {
+                &shoe
+            } else if bare {
+                &skin
+            } else {
+                &bot
+            };
             let hem = y + 1 == gy - lift - boot;
             let w = if side && t > 0.35 && !sho { w - 1 } else { w };
             for k in 0..w {
@@ -206,14 +224,14 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             im.rect(c - 3, ly, 9, 4, bot[2]);
             im.rect(c - 3, ly, 9, 1, bot[3]);
             im.rect(c - 3, ly + 3, 5, 1, bot[1]);
-            im.rect(c + 3, ly + 4, 3, (gy - ly - 6).max(0), bot[1]);
+            im.rect(c + 3, ly + 4, 3, (gy - ly - 6).max(0), shin[1]);
             im.rect(c + 3, gy - 2, 4, 1, shoe[2]);
             im.rect(c + 3, gy - 1, 5, 1, shoe[0])
         } else {
             for x in [c - 1 - w, c + 1] {
                 im.rect(x, ly, w, 3, bot[3]);
                 im.rect(x + w - 1, ly, 1, 3, bot[2]);
-                im.rect(x, ly + 3, w, (gy - ly - 5).max(0), bot[1]);
+                im.rect(x, ly + 3, w, (gy - ly - 5).max(0), shin[1]);
                 im.rect(x, gy - 2, w, 1, shoe[2]);
                 im.rect(x, gy - 1, w, 1, shoe[0])
             }
@@ -309,6 +327,26 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
                         }
                     }
                 }
+            }
+        }
+    }
+    if skirt {
+        let hem = if sit { ly + 4 } else { gy - 6 };
+        for y in ly - 1..hem {
+            let k = (y - ly + 2) / 3;
+            let sw = if step && y > hem - 4 { 3 - 2 * f } else { 0 };
+            let (a, b) = (c - wl - k, c + wr + k + (sit && side) as i32 * 3);
+            for x in a..b {
+                let p = if y == hem - 1 || x > b - 3 {
+                    bot[1]
+                } else if x == a || y == ly - 1 {
+                    bot[3]
+                } else if (x - a) % 3 == 2 && y > ly + 1 {
+                    mix(bot[1], bot[2], 0.4)
+                } else {
+                    bot[2]
+                };
+                im.set(x + sw as i32, y, p)
             }
         }
     }

@@ -580,10 +580,8 @@ impl World {
 }
 
 /// Every sound effect name used anywhere; the synthesiser must implement all of them.
-pub const SFX: [&str; 67] = [
-    "step_grass",
-    "step_stone",
-    "step_wood",
+pub const SFX: [&str; 65] = [
+    "sit",
     "swim",
     "jump",
     "land",

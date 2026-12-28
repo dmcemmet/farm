@@ -59,6 +59,14 @@ fn title(p: Page) -> Rig {
     r.settle();
     r
 }
+fn create(page: usize) -> Rig {
+    let mut r = title(Page::Main);
+    r.g.title.begin();
+    r.g.screen = Screen::Title(Page::Create);
+    r.g.title.dressing.page = page;
+    r.settle();
+    r
+}
 fn floor(n: u32) -> Rig {
     let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
         w.p.sel = 5;
@@ -94,7 +102,19 @@ pub const SCENES: &[Scene] = &[
         r.settle();
         r
     }),
-    ("title_create", || title(Page::Create)),
+    ("title_create", || create(0)),
+    ("title_create_head", || create(1)),
+    ("title_create_clothes", || create(2)),
+    ("ui_wardrobe", || {
+        let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
+            let a = &mut w.p.avatar;
+            (a.gender, a.age, a.build, a.hair, a.beard, a.top, a.hat) = (1, 4, 4, 0, 3, 9, 2);
+            w.p.map = FarmHouse
+        });
+        r.settle();
+        r.open(Menu::Of(Ui::Wardrobe));
+        r
+    }),
     ("title_load", || title(Page::Load)),
     ("controls_keys", || menu(Menu::Controls)),
     ("controls_trackpad", || {

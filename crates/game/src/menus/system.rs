@@ -101,12 +101,6 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings, up: &Updates, playing: bool)
     if cx.button("Quit", r(bx, b.y + 106, 112, 18), "Quit to desktop") {
         out = Out::Quit
     }
-    if sim::lang::now() == sim::lang::Lang::Polish
-        && cx.button("she", r(bx, b.y + 138, 112, 18), if st.she { "a farmer (she)" } else { "a farmer (he)" })
-    {
-        st.she ^= true;
-        change = true
-    }
     if change && matches!(out, Out::Stay) {
         out = Out::Save
     }

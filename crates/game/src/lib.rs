@@ -2,6 +2,7 @@
 //! Feed it an [`input::Input`], get back a [`art::draw::Frame`] and a list of sounds.
 pub mod audio;
 pub mod chart;
+pub mod dress;
 pub mod hud;
 pub mod input;
 pub mod menus;
@@ -257,7 +258,12 @@ impl Game {
                 2 => sim::lang::Lang::Polish,
                 _ => self.speaks,
             },
-            self.settings.she,
+            // your own answer, or in older games what the settings say
+            match self.screen {
+                Screen::Title(_) => self.title.avatar.she(),
+                _ => self.w.p.avatar.she(),
+            }
+            .unwrap_or(self.settings.she),
         );
         let mut inp = inp.clone();
         match self.settings.prompts {
@@ -413,11 +419,8 @@ impl Game {
         let target = if show {
             let t = self.w.target_tile(aim);
             hint = self.w.hint(t);
-            let tool = self.w.p.held().is_some_and(|s| {
-                matches!(s.id.key(), "hoe" | "can" | "axe" | "pick")
-                    || matches!(s.id.def().cat, Cat::Seed | Cat::Sapling | Cat::Fertilizer | Cat::Machine | Cat::Decor)
-            });
-            (tool || hint.is_some() && aim.is_some()).then_some((t, true))
+            // only what is about to be put down needs its place shown
+            self.w.placing().then(|| (self.w.place_tile(aim), true))
         } else {
             None
         };
@@ -720,7 +723,7 @@ impl Game {
                     self.held_use = false;
                     c.use_held = false;
                     c.interact = true
-                } else if !near && self.settings.click_walk && !fight {
+                } else if !near && self.settings.click_walk && !fight && !(self.w.placing() && self.w.place_tile(aim) == t) {
                     self.route(t);
                     self.path_hit = what.is_some() || self.w.npc_near(t).is_some();
                     if !self.path.is_empty() {
