@@ -1,7 +1,7 @@
 //! 16x16 item icons, one drawing routine per shape, coloured per item.
 use crate::canvas::*;
 use sim::{data::ItemDef, ItemId};
-use std::f32::consts::{FRAC_PI_2, PI, TAU};
+use std::f32::consts::{FRAC_PI_2, TAU};
 
 mod food;
 mod goods;
@@ -70,39 +70,13 @@ pub fn tool(id: &str, tier: u8) -> Img {
     if let Some(b) = crate::loot::blade(id) {
         return b;
     }
+    if matches!(id, "hoe" | "axe" | "pick" | "scythe" | "can") {
+        return crate::tools::icon(id, tier);
+    }
     let mut im = Img::new(16, 16);
     let w = ramp(0xa8703c);
     let m = ramp(TIER_COL[tier.min(5) as usize]);
-    let shaft = |im: &mut Img| {
-        im.line(2, 14, 11, 5, w[2]);
-        im.line(3, 14, 12, 5, w[1]);
-        im.line(2, 13, 10, 5, w[3])
-    };
     match id {
-        "hoe" => {
-            shaft(&mut im);
-            im.poly(&[(8.0, 2.0), (12.0, 2.0), (15.0, 5.0), (15.0, 9.0), (12.0, 7.0), (10.0, 5.0)], m[2]);
-            im.line(9, 2, 12, 2, m[4]);
-            im.line(14, 5, 14, 8, m[1])
-        }
-        "axe" => {
-            shaft(&mut im);
-            im.blob(&[(7.0, 3.0), (11.0, 1.0), (15.0, 5.0), (14.0, 10.0), (11.0, 7.0), (9.0, 6.0)], m[2]);
-            im.line(12, 2, 15, 6, m[4]);
-            im.line(14, 7, 13, 9, m[1])
-        }
-        "pick" => {
-            shaft(&mut im);
-            for i in 0..14 {
-                let t = i as f32 / 13.0;
-                let (x, y) = (4.0 + t * 10.5, 2.0 + t * 9.5);
-                let b = (t - 0.5) * (t - 0.5) * 4.0;
-                im.ell(x + 2.4 * (1.0 - b), y - 2.4 * (1.0 - b), 1.2, 1.2, if i > 7 { m[1] } else { m[2] })
-            }
-            im.set(8, 1, m[4]);
-            im.set(9, 1, m[4]);
-            im.set(10, 2, m[4])
-        }
         "sword" => {
             im.line(6, 10, 14, 2, m[3]);
             im.line(5, 9, 13, 1, m[4]);
@@ -113,14 +87,6 @@ pub fn tool(id: &str, tier: u8) -> Img {
             im.line(1, 13, 3, 11, w[2]);
             im.rect(1, 14, 2, 2, rgb(0xd8a840))
         }
-        "scythe" => {
-            shaft(&mut im);
-            for i in 0..12 {
-                let t = i as f32 / 11.0;
-                im.ell(12.0 - t * 9.0, 4.0 - (t * PI).sin() * 2.5 + t * 1.5, 1.2, 1.0, if t > 0.6 { m[1] } else { m[3] })
-            }
-            im.set(2, 6, m[4])
-        }
         "rod" => {
             im.line(1, 15, 13, 3, w[2]);
             im.line(2, 15, 13, 4, w[1]);
@@ -129,18 +95,7 @@ pub fn tool(id: &str, tier: u8) -> Img {
             im.rect(13, 11, 3, 3, rgb(0xe84848));
             im.rect(13, 12, 3, 1, rgb(0xffffff))
         }
-        _ => {
-            im.ell(7.0, 10.0, 5.0, 4.5, m[2]);
-            im.rect(3, 7, 8, 7, m[2]);
-            im.rect(9, 7, 2, 7, m[1]);
-            im.ell(7.0, 7.0, 4.0, 1.6, m[0]);
-            im.line(11, 11, 14, 6, m[2]);
-            im.line(11, 12, 14, 7, m[1]);
-            im.rect(13, 4, 3, 3, m[3]);
-            im.line(3, 5, 7, 2, m[1]);
-            im.line(7, 2, 10, 5, m[1]);
-            im.rect(4, 8, 1, 5, m[4])
-        }
+        _ => {}
     }
     framed(&im)
 }

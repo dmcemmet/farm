@@ -20,6 +20,7 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let id = AREAS[mem.area];
     let m = static_map(id);
     let stamp = w.lifted.len() as u32 * 1000
+        + w.cleared.len() as u32 * 331
         + w.day * 8
         + w.objs.get(&id).map_or(0, |o| o.len() as u32)
         + w.soil.len() as u32 * 977

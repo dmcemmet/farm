@@ -343,13 +343,34 @@ fn leaves(im: &mut Img, clumps: &[(f32, f32, f32)], col: u32, seed: u32, bounds:
 const SHAPES: u32 = 8;
 
 fn blossom(im: &mut Img, x0: i32, y0: i32, w: i32, h: i32, season: usize, seed: u32) {
+    if season == 3 {
+        // bare earth under snow, last year's stalks and a tuft of something evergreen
+        let foot = y0 + h + 2;
+        for i in 0..w {
+            let k = (hash((x0 + i) / 3, 2, seed) % 3) as i32;
+            im.rect(x0 + i, foot - 1 - k, 1, 2 + k, rgb(if i % 4 == 3 { 0xd4e2f4 } else { 0xf4f8ff }))
+        }
+        for i in 0..w / 5 {
+            let (x, k) = (x0 + 1 + i * 5 + (hash(i, 3, seed) % 3) as i32, hash(i, 4, seed));
+            let tall = 3 + (k % 4) as i32;
+            if k % 3 == 0 {
+                let g = ramp(0x4a7a5c);
+                for j in 0..tall {
+                    im.rect(x - j / 2, foot - 1 - tall + j, 1 + j / 2 * 2, 1, g[1 + (j % 2) as usize])
+                }
+            } else {
+                im.line(x, foot - 2, x + (k / 4 % 3) as i32 - 1, foot - 2 - tall, rgb(0x8a7458));
+                im.set(x + (k / 4 % 3) as i32 - 1, foot - 3 - tall, rgb(0xa89070))
+            }
+        }
+        return;
+    }
     let pal = [
         [0xf07898u32, 0xffe070, 0xffffff, 0xb088f0],
         [0xf05048, 0xffb030, 0xffffff, 0x6090f0],
         [0xf09030, 0xc84878, 0xffd860, 0xa04838],
-        [0xf4f8ff, 0xd83848, 0xc0e0f0, 0xf4f8ff],
     ][season];
-    let g = ramp([0x5cb048, 0x489840, 0x8a9a40, 0x6a9080][season]);
+    let g = ramp([0x5cb048, 0x489840, 0x8a9a40][season]);
     for i in 0..w * h / 5 {
         let (x, y) = (x0 + (hash(i, 1, seed) % w as u32) as i32, y0 + (hash(i, 2, seed) % h as u32) as i32);
         im.line(x, y + 3, x + (i % 3) - 1, y, g[1 + (i % 3) as usize])

@@ -138,6 +138,101 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
             Err(b.join("; "))
         }
     }),
+    ("nothing turns round as the view moves", || {
+        let mut r = Rig::world(1, 9, 11.0).at(sim::MapId::Farm, 30, 24, sim::Dir::Down);
+        // the birds and beasts are at home when it rains
+        r.g.w.weather = sim::Weather::Rain;
+        r.run(2);
+        // which way round each thing stood when it was last seen, by its picture and its place in the world
+        let mut way: HashMap<(i16, i16, i16, i16, i32, i32), bool> = HashMap::new();
+        for i in 0..240 {
+            let k = i as f32;
+            (r.g.w.p.x, r.g.w.p.y) = (420.0 + k * 3.0, 330.0 + (k * 0.11).sin() * 90.0);
+            r.g.view.reset();
+            r.step();
+            let (cx, cy) = r.g.view.world_to_screen(&r.g.frame, 0.0, 0.0);
+            for q in r.g.frame.world.iter().filter(|q| q.w > 8 && q.w < 24 && q.h < 24) {
+                let at = (q.sx, q.sy, q.w, q.h, q.x as i32 - cx, q.y as i32 - cy);
+                let left = q.flags & 2 != 0;
+                if *way.entry(at).or_insert(left) != left {
+                    return Err(format!("the thing at {},{} was mirrored, {}x{} in frame {i}", at.4, at.5, at.2, at.3));
+                }
+            }
+        }
+        if way.len() < 200 {
+            return Err(format!("only {} things seen", way.len()));
+        }
+        Ok(())
+    }),
+    ("wild things live everywhere and run from you", || {
+        for (map, x, y, want) in [
+            (sim::MapId::Farm, 47, 23, "rabbit"),
+            (sim::MapId::Town, 40, 30, "squirrel"),
+            (sim::MapId::Forest, 40, 30, "frog"),
+            (sim::MapId::Beach, 30, 12, "crab"),
+            (sim::MapId::Mountain, 30, 30, "rabbit"),
+        ] {
+            let mut r = Rig::world(0, 9, 11.0).at(map, x, y, sim::Dir::Down);
+            r.g.w.weather = sim::Weather::Sun;
+            r.run(2);
+            let all = r.g.view.fauna();
+            let Some(b) = all.iter().find(|b| b.0 == want) else { return Err(format!("no {want} on the {map:?}")) };
+            (r.g.w.p.x, r.g.w.p.y) = (b.1 as f32 + 4.0, b.2 as f32 + 4.0);
+            r.g.view.reset();
+            r.run(3);
+            if !r.g.view.fauna().iter().any(|a| (a.0, a.1, a.2, a.3) == (want, b.1, b.2, true)) {
+                return Err(format!("the {want} on the {map:?} let itself be trodden on"));
+            }
+        }
+        Ok(())
+    }),
+    ("shadows reach in from what is out of sight", || {
+        // late on a winter's day a tree throws its shadow further than it is wide
+        let mut r = Rig::world(3, 9, 16.0).at(sim::MapId::Farm, 30, 40, sim::Dir::Down);
+        r.g.w.objs.remove(&sim::MapId::Farm);
+        r.g.w.weather = sim::Weather::Sun;
+        r.g.w.put(sim::MapId::Farm, 45, 38, sim::Obj::Tree { kind: 1, stage: 4, hp: 14, fruit: 0, age: 0 });
+        let (mut early, mut both) = (false, false);
+        for i in 0..400 {
+            (r.g.w.p.x, r.g.w.p.y) = (420.0 + i as f32 * 1.5, 650.0);
+            r.g.view.reset();
+            r.step();
+            let (cx, _) = r.g.view.world_to_screen(&r.g.frame, 0.0, 0.0);
+            let tree = 45 * 16 + 8 + cx;
+            // what is dark, flat and leaning is a shadow
+            let shade = r.g.frame.world.iter().any(|q| {
+                let top = q.x as i32 + (q.flags as i32 >> 16);
+                q.tint & 0xffffff == 0x1c2820 && q.h > 20 && (tree - 40..tree + 40).contains(&(q.x as i32 + q.w as i32 / 2)) && {
+                    let (a, b) = (top.min(q.x as i32), top.max(q.x as i32) + q.w as i32);
+                    b > 0 && a < r.g.frame.w
+                }
+            });
+            let shown = (-20..r.g.frame.w + 20).contains(&tree);
+            early |= shade && !shown;
+            both |= shade && shown;
+            if shown && !shade {
+                return Err(format!("the tree is at {tree} with no shadow"));
+            }
+        }
+        if !early || !both {
+            return Err(format!("its shadow comes only with the tree: {early} {both}"));
+        }
+        Ok(())
+    }),
+    ("a new game never shows the house before the farm", || {
+        let mut r = Rig::new(1440, 810);
+        r.g.start(sim::World::new(5, "Robin", "Wickfield", Default::default()), 0);
+        for i in 0..200 {
+            r.step();
+            if r.g.w.p.map == sim::MapId::Farm {
+                return Ok(());
+            }
+            if let Some(p) = r.picture().px.iter().find(|p| [16, 8, 0].iter().any(|s| *p >> s & 255 > 60)) {
+                return Err(format!("frame {i} shows {p:x}"));
+            }
+        }
+        Err("never got to the farm".into())
+    }),
     ("the atlas has room", || {
         let bad = std::sync::Mutex::new(vec![]);
         each(&|_| true, |n, f| {

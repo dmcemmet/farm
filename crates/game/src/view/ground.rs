@@ -54,10 +54,27 @@ impl View {
             if !c.seen(x * 16 - 16, y * 16 - 32, 48, 64) {
                 continue;
             }
-            let mask =
-                has(x, y - 1) as u32 | (has(x + 1, y) as u32) << 1 | (has(x, y + 1) as u32) << 2 | (has(x - 1, y) as u32) << 3;
-            let sp = c.get("soil", &[mask, s.water as u32, s.fert.is_some() as u32], || {
-                art::props::soil(mask as u8, s.water, s.fert.is_some())
+            const ROUND: [(i32, i32); 8] = [(0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1)];
+            let mut near = 0u32;
+            for (i, (dx, dy)) in ROUND.iter().enumerate() {
+                near |= (has(x + dx, y + dy) as u32) << i
+            }
+            // a corner only shows between two sides that are tilled
+            for i in [1, 3, 5, 7] {
+                if near >> (i - 1) & 1 == 0 || near >> ((i + 1) % 8) & 1 == 0 {
+                    near &= !(1 << i)
+                }
+            }
+            let mut dry = 0u32;
+            if s.water {
+                for i in 0..4 {
+                    let (dx, dy) = ROUND[i * 2];
+                    dry |= (w.soil.get(&(x + dx, y + dy)).is_some_and(|n| !n.water) as u32) << i
+                }
+            }
+            let cell = (x.rem_euclid(2) + y.rem_euclid(2) * 2) as u32;
+            let sp = c.get("soil", &[near, s.water as u32, dry, cell, s.fert.is_some() as u32], || {
+                art::props::soil(near as u8, s.water, dry as u8, cell as u8, s.fert.is_some())
             });
             c.push(-31000, quad(sp, x * 16, y * 16));
             if let Some(cr) = &s.crop {

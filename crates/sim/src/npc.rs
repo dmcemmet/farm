@@ -467,12 +467,16 @@ impl World {
             self.add_points(i, 20);
             let l = DATA.npcs[i].lines.iter().find(|l| l.0 == "intro").map(|l| l.1.clone()).unwrap_or_default();
             self.say(i, &l);
+            self.hand_back(i);
             self.check_quests();
             return;
         }
         if !self.npcs[i].talked {
             self.npcs[i].talked = true;
             self.add_points(i, if self.p.perk("charming") { 12 } else { 8 });
+        }
+        if self.hand_back(i) {
+            return;
         }
         let fest = self.fest.is_some() && DATA.npcs[i].lines.iter().any(|l| l.0 == "fest");
         if fest && self.rng.chance(0.7) {

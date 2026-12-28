@@ -11,19 +11,34 @@ fn cut(hs: &str, dir: Dir) -> (&'static str, &'static str) {
             match hs {
                 "crew" | "sidecut" => ".34555555555543.",
                 "spiky" => "3576976986976853",
+                "buzz" => ".23444444444432.",
+                "flattop" => ".67777777777776.",
+                "undercut" | "quiff" | "topknot" | "curltop" | "slick" => "1345666666665431",
+                "shaggy" => "3465767676675643",
                 "wild" => "3576776777677653",
                 _ => DOME,
             },
             match hs {
                 "crew" => ".79aaaaaaaaaa97.",
                 "sidecut" => "89aabbbbbbbbaa98",
-                "spiky" | "swept" | "short" => "8aabbabbbababba8",
+                "buzz" | "flattop" | "topknot" | "undercut" | "quiff" | "curltop" => ".79aaaaaaaaaa97.",
+                "slick" => "8aabbccccccbbaa8",
+                "spiky" | "swept" | "short" | "parted" | "curtains" => "8aabbabbbababba8",
                 _ => "9abbbbbbbbbbbba9",
             },
         ),
         Dir::Down => match hs {
             "crew" => (".34555555555543.", ".643222222222346"),
             "spiky" => ("3576976986976853", "8865453543545688"),
+            "buzz" => (".23444444444432.", ".632222222222236."),
+            "parted" => ("2456566777766542", "7763222334455678"),
+            "quiff" => ("1357888999998753", "7643332222223467"),
+            "undercut" => ("1345667778888741", "7632223344566787"),
+            "flattop" => (".67777777777776.", ".643222222222346"),
+            "curtains" => ("2456776556776542", "8876543223456788"),
+            "shaggy" => ("3465767676675643", "aa865645546568aa"),
+            "topknot" | "slick" => ("1245666666665421", "7632222222222367"),
+            "curltop" => ("1245666666665421", "7643333333333467"),
             "swept" => ("2456778889989742", "8855545443443578"),
             "wild" => ("3576776777677653", "dd965545455459dd"),
             "sidecut" => ("2456666666666531", "9976554433322355"),
@@ -43,6 +58,16 @@ fn cut(hs: &str, dir: Dir) -> (&'static str, &'static str) {
         _ => match hs {
             "crew" => (".3455555555542..", ".78875445322222."),
             "spiky" => ("365869768976852.", "8aaa98557454545."),
+            "buzz" => (".2344444444431..", ".78875445322222."),
+            "parted" => ("245666677777642.", "89aa97455332333."),
+            "quiff" => ("1245666789aa96..", ".78875444322222."),
+            "undercut" => ("124566677777642.", ".78875444323333."),
+            "flattop" => (".6777777777776..", ".78875445322222."),
+            "curtains" => ("245666677766542.", "8aaa97555455665."),
+            "shaggy" => ("346576767667564.", "abbba9767454545."),
+            "topknot" => ("124566666666531.", "8999875444222222"),
+            "slick" => ("234566666666531.", "bba9875444222222"),
+            "curltop" => ("124566666666642.", ".78875444333333."),
             "swept" => ("245666777889a8..", "8aaa98557454454."),
             "wild" => ("356767767776542.", "dddddcb97455455."),
             "sidecut" => ("245666666666542.", "8aa9866555545553"),
@@ -153,36 +178,31 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
     let r = ramp(l.haircol);
     let hair = rgb(l.haircol);
     let mut hd = Img::new(CW, CH);
-    let square = has("square");
+    // the jaw, from under the ears to the chin: how far each row is drawn in
+    let jaw: &[i32] = match () {
+        _ if has("square") && has("you") => &[0, 0, 1],
+        _ if has("square") => &[0, 1, 3],
+        _ if has("roundface") => &[0, 1, 3],
+        _ if has("heart") => &[1, 4, 5],
+        _ if has("longface") => &[1, 1, 2, 3],
+        _ => &[1, 2, 4],
+    };
+    let chin = 8 + jaw.len() as i32;
     // skull: rows from the crown, inset each side
-    for y in 0..12 {
+    for y in 0..=chin {
         let i = match y {
             0 => 4,
             1 => 2,
             2 => 1,
             3..=8 => 0,
-            9 => !square as i32,
-            10 => {
-                if square {
-                    1
-                } else {
-                    2
-                }
-            }
-            _ => {
-                if square {
-                    3
-                } else {
-                    4
-                }
-            }
+            _ => jaw[y as usize - 9],
         };
         let (a, b) = if side { (-7 + i, 7 - if y > 9 { i - 1 } else { i }) } else { (-7 + i, 7 - i) };
         for x in a..b {
             hd.set(
                 hx + x,
                 hy + y,
-                if x == b - 1 || y == 11 && x > 0 {
+                if x == b - 1 || y == chin && x > 0 {
                     skin[1]
                 } else if x <= a + 1 && (3..9).contains(&y) && !side {
                     skin[3]
@@ -265,13 +285,13 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             hd.rect(hx + 1, hy + 9, 2, 1, blush);
             eye(&mut hd, hx + 3, if fem { -1 } else { 1 });
             let lip = mix(skin[0], rgb(0xb04048), 0.45);
-            if has("grin") {
+            if has("grin") || has("sunny") {
                 hd.rect(hx + 3, hy + 10, 3, 1, 0xffff_ffff);
                 hd.set(hx + 2, hy + 9, lip);
                 hd.rect(hx + 3, hy + 11, 2, 1, lip)
             } else {
                 hd.rect(hx + 4, hy + 10, 2, 1, lip);
-                if has("smirk") || has("soft") {
+                if has("smirk") || has("soft") || has("bold") {
                     hd.set(hx + 3, hy + 9, mix(lip, skin[2], 0.35))
                 }
                 if has("stern") {
@@ -296,7 +316,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             // the mouth wears the same resting expression as the portrait
             let lip = mix(skin[0], rgb(0xb04048), if fem { 0.6 } else { 0.35 });
             let faint = mix(lip, skin[2], 0.45);
-            if has("grin") {
+            if has("grin") || has("sunny") {
                 hd.rect(hx - 2, hy + 10, 4, 1, lip);
                 hd.rect(hx - 1, hy + 10, 2, 1, 0xffff_ffff);
                 hd.rect(hx - 1, hy + 11, 2, 1, lip)
@@ -542,7 +562,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
     // ---- hair ----
     let mut h = Img::new(CW, CH);
     let hatted = l.acc.iter().any(|a| a.starts_with("hat_")) || has("turban") || has("kerchief");
-    let soft = matches!(hs, "curly" | "afro");
+    let soft = matches!(hs, "curly" | "afro" | "curltop");
     if !matches!(hs, "bald" | "balding" | "mohawk") {
         if back && blen > 11 {
             let mut t = Img::new(CW, CH);
@@ -565,6 +585,17 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
                 h.set(bx + 3, by - 3, hair)
             }
             "updo" => h.ell(bx as f32, by as f32 + 0.5, 4.8, 3.2, hair),
+            "topknot" => {
+                let (x, y) = if side { (hx - 4, hy - 3) } else { (hx, hy - 3) };
+                h.ell(x as f32 - 0.5, y as f32, 2.6, 2.4, hair)
+            }
+            "curltop" => {
+                for i in 0..7 {
+                    let a = PI * (1.1 + i as f32 / 6.0 * 0.8);
+                    let x = hx as f32 - 0.5 - side as i32 as f32;
+                    h.ell(x + a.cos() * 6.4, hy as f32 + 4.0 + a.sin() * 6.6, 2.0, 2.0, hair)
+                }
+            }
             "locs" => h.ell(bx as f32, by as f32 + 1.0, 4.4, 2.6, hair),
             "ponytail" => {
                 if side {
@@ -665,6 +696,22 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
         }
     }
     strands(&mut h, l.haircol, hx, hy, soft);
+    // clipped close at the sides, so that the skin shows through
+    if matches!(hs, "buzz" | "quiff" | "undercut" | "flattop" | "topknot" | "curltop") {
+        for y in 0..12 {
+            for x in -9..8 {
+                let near = match (side, back) {
+                    (true, _) => y > 3 + (hs == "undercut" || hs == "topknot") as i32 && x < 3,
+                    (_, true) => y > 5,
+                    _ => y > 1 && !(-6..6).contains(&x),
+                };
+                let p = h.get(hx + x, hy + y);
+                if p >> 24 != 0 && (near || hs == "buzz") {
+                    h.set(hx + x, hy + y, mix(p, skin[1], if near { 0.42 } else { 0.2 }))
+                }
+            }
+        }
+    }
     match hs {
         "ponytail" => {
             let g = rgb(0xe8b83c);

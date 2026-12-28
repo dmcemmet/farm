@@ -23,7 +23,10 @@ impl View {
                 c.stand(sp, p.x, p.y, p.w, p.h, -31000, 0xffff_ffff);
                 continue;
             }
-            if !c.seen(p.x * 16 - 40, (p.y + p.h) * 16 - 250, p.w * 16 + 80, 260) {
+            if !c.near(p.x * 16 - 40, (p.y + p.h) * 16 - 250, p.w * 16 + 80, 260) {
+                continue;
+            }
+            if id == MapId::Farm && w.cleared.contains(&(p.x, p.y)) {
                 continue;
             }
             let z = (p.y + p.h) * 16 - if p.h > 1 { 2 } else { 4 };
@@ -43,7 +46,7 @@ impl View {
                         "mapletree" => 3,
                         _ => sim::farm::wild_tree(m, p.x, p.y, p.var),
                     };
-                    self.tree(w, c, p.x + (p.w - 1) / 2, p.y + p.h - 1, kind, 0, season, slow);
+                    self.tree(w, c, p.x + (p.w - 1) / 2, p.y + p.h - 1, kind, 0, season, t);
                     continue;
                 }
                 "pasture_animal" => {
@@ -205,7 +208,7 @@ impl View {
             if c.deep {
                 c.pool(p.x * 16 + p.w * 8, (p.y + p.h) * 16, sp.w as i32)
             }
-            c.stand(sp, p.x, p.y, p.w, p.h, z, if behind { 0x90ff_ffff } else { 0xffff_ffff });
+            let drawn = c.stand(sp, p.x, p.y, p.w, p.h, z, if behind { 0x90ff_ffff } else { 0xffff_ffff });
             if !id.outdoor() && z > -20000 && !wall_prop(k) && k != "doorway" {
                 c.contact(p.x, p.y, p.w, p.h)
             }
@@ -260,10 +263,11 @@ impl View {
                     }
                 }
             }
-            if let Some(q) = c.items.last_mut() {
+            // what is just out of sight isn't drawn, and then the last thing in the list is somebody else
+            if let Some(q) = c.items.last_mut().filter(|_| drawn) {
                 q.1.y += bob as i16
             }
-            if matches!(k, "tallgrass" | "beachgrass" | "fern" | "wildflowers") {
+            if drawn && matches!(k, "tallgrass" | "beachgrass" | "fern" | "wildflowers") {
                 // brushing through it, and the odd breeze
                 let near = (w.p.x - p.x as f32 * 16.0 - 8.0).abs() < 13.0
                     && (w.p.y - p.y as f32 * 16.0 - 12.0).abs() < 9.0
@@ -276,7 +280,7 @@ impl View {
                     }
                 }
             }
-            if matches!(k, "bush" | "hydrangea" | "rocks" | "log" | "driftwood") && p.var % 2 == 0 {
+            if drawn && matches!(k, "bush" | "hydrangea" | "rocks" | "log" | "driftwood") && p.var % 2 == 0 {
                 if let Some(q) = c.items.last_mut() {
                     q.1.flags |= 2
                 }
@@ -434,9 +438,37 @@ impl View {
             }
         }
     }
-    pub(super) fn tree(&mut self, w: &World, c: &mut Dc, tx: i32, ty: i32, kind: u8, fruit: u8, season: usize, slow: u32) {
+    /// Leaves let go one at a time, rock their way down and lie for a while where they land.
+    fn shed(c: &mut Dc, x: i32, y: i32, (tx, ty): (i32, i32), t: f32) {
+        let t = (t * 15.0).floor() / 15.0;
+        for i in 0..3 {
+            let s = hash(tx, ty, 300 + i);
+            let long = 8.0 + hf(tx, ty, 310 + i) * 6.0;
+            let turn = t / long + hf(tx, ty, 320 + i);
+            let (k, u) = (turn.floor() as i32, turn.fract() * long);
+            let h = hash(k, s as i32 & 0xffff, 330);
+            // from somewhere in the crown to somewhere round the foot
+            let (from, to) = (30 + (h % 28) as i32, (h / 28 % 22) as i32 - 6);
+            let left = (h / 616 % 48) as i32 - 24;
+            let down = (from + to) as f32;
+            let fall = down / 17.0;
+            let go = (u / fall).min(1.0);
+            let swing = (u * 2.1).sin() * (1.0 - go * go);
+            let rest = u - fall;
+            let fade = if rest > 3.0 { ((4.0 - rest) * 255.0).clamp(0.0, 255.0) as u32 } else { 255 };
+            if fade == 0 {
+                continue;
+            }
+            let f = if rest > 0.0 { h % 2 * 2 } else { (swing * 1.99 + 2.0) as u32 % 4 };
+            let sp = weather::leaf(c.a, 0, h / 7 % 5, f);
+            let at = quad(sp, x + left + (swing * 9.0 + go * 6.0) as i32, y - from + (down * go - swing.abs() * 3.0) as i32);
+            c.push(if rest > 0.0 { -24000 } else { y + to.max(0) + 4 }, at.tint(fade << 24 | 0xffffff))
+        }
+    }
+    pub(super) fn tree(&mut self, w: &World, c: &mut Dc, tx: i32, ty: i32, kind: u8, fruit: u8, season: usize, t: f32) {
+        let slow = (t * 1.6) as u32 % 8;
         let (x, y) = (tx * 16 + 8, ty * 16 + 16);
-        if !c.seen(x - 40, y - 108, 80, 112) {
+        if !c.near(x - 40, y - 108, 80, 112) {
             return;
         }
         c.shadow(x, y - 3, 34);
@@ -461,7 +493,10 @@ impl View {
         } else {
             0
         };
-        let hit = w.p.act.as_ref().is_some_and(|a| a.done && a.target == (tx, ty) && a.t < a.dur * 0.8);
+        if season == 2 && !sim::farm::evergreen(kind) && !w.raining() {
+            Self::shed(c, x, y, (tx, ty), t)
+        }
+        let hit = tools::jolt(w, (tx, ty));
         if c.sun.dark > 0 {
             let up = if bare {
                 0
@@ -492,7 +527,7 @@ impl View {
             y - 3,
             quad(
                 sp,
-                x - sp.w as i32 / 2 + sway + hit as i32,
+                x - sp.w as i32 / 2 + sway + hit,
                 y - sp.h as i32
                     - if bare {
                         0
@@ -505,6 +540,12 @@ impl View {
             .flip(v / 5 % 2 == 0)
             .tint(if fade { 0x7800_0000 } else { 0xff00_0000 } | tint),
         );
+        if let Some(&n) = w.dents.get(&(w.p.map, tx, ty)) {
+            // the notch is on whichever side you stand
+            let left = w.p.x < x as f32;
+            let sp = c.get("notch", &[n.min(4) as u32], || art::tools::notch(n.min(4)));
+            c.push(y - 3, quad(sp, if left { x - 5 } else { x - 5 }, y - 13).flip(!left))
+        }
     }
     pub(super) fn objects(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, t: f32) {
         let id = w.p.map;
@@ -539,16 +580,17 @@ impl View {
             }
         }
         for (&(x, y), o) in objs {
-            if !c.seen(x * 16 - 32, y * 16 - 72, 80, 100) {
+            if !c.near(x * 16 - 48, y * 16 - 110, 112, 138) {
                 continue;
             }
             let z = y * 16 + 12;
             let (mx, my) = (x * 16 + 8, y * 16 + 16);
-            let hit = w.p.act.as_ref().is_some_and(|a| a.done && a.target == (x, y) && a.t < a.dur * 0.8) as i32;
+            let hit = tools::jolt(w, (x, y));
+            let dent = w.dents.get(&(w.p.map, x, y)).copied().unwrap_or(0);
             let go = |c: &mut Dc, k: &str, on: bool| {
                 let sp =
                     c.get("gobj", &[key(k, &[]) as u32, biome, on as u32, fr], || art::props::ground_obj(k, biome, on, fr as u8));
-                c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
+                c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
             };
             if w.p.map == MapId::Mine {
                 let wide = match o {
@@ -563,23 +605,28 @@ impl View {
                 }
             }
             match o {
-                Obj::Tree { kind, stage: 4, fruit, .. } => self.tree(w, c, x, y, *kind, *fruit, season, slow),
+                Obj::Tree { kind, stage: 4, fruit, .. } => self.tree(w, c, x, y, *kind, *fruit, season, t),
                 Obj::Tree { kind, stage, .. } => {
                     let sp = c
                         .get("sap", &[*kind as u32, *stage as u32, season as u32], || art::props::sapling(*kind, *stage, season));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
+                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
                 }
                 Obj::Stump { .. } => go(c, "stump", false),
                 Obj::BigStump { .. } => go(c, "bigstump", false),
                 Obj::Rock { kind, .. } => {
                     let v = hash(x, y, 77);
                     let sp = c.get("rock", &[*kind as u32, biome, v % 8], || art::props::rock(*kind, biome, v % 8));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
-                    if let Some(q) = c.items.last_mut() {
+                    let drawn = c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                    if let Some(q) = c.items.last_mut().filter(|_| drawn) {
                         if v / 8 % 2 == 0 {
                             q.1.flags |= 2
                         }
                         q.1.x += hit as i16
+                    }
+                    if dent > 0 && drawn {
+                        let n = dent.min(3);
+                        let sp = c.get("cracks", &[n as u32], || art::tools::cracks(n));
+                        c.push(z, quad(sp, x * 16 + hit, y * 16 - if *kind == 9 { 6 } else { 0 }))
                     }
                     if *kind == 6 {
                         c.light(mx, my - 8, 26, [0xff90b0, 0x90c0ff, 0x90f0a8, 0xd0a8ff][v as usize % 4], 80)
@@ -590,12 +637,11 @@ impl View {
                 }
                 Obj::Weed(v) => {
                     let sp = c.get("weed", &[*v as u32 % 4, season as u32], || art::props::weed(*v % 4, season));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
+                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
                 }
                 Obj::Grass(v) => {
                     let sp = c.get("grass", &[*v as u32 % 4, season as u32], || art::props::grass(*v % 4, season));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
-                    if (slow + x as u32) % 6 == 0 {
+                    if c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) && (slow + x as u32) % 6 == 0 {
                         if let Some(q) = c.items.last_mut() {
                             q.1.x += 1
                         }
@@ -648,7 +694,7 @@ impl View {
                 }
                 Obj::Chest(_) => {
                     let sp = c.get("mach", &[it("chest").0 as u32, 0, 0], || art::props::machine("chest", 0, false));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
+                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
                 }
                 Obj::Deco(i) => {
                     let k = i.key();

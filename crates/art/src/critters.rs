@@ -682,7 +682,7 @@ pub fn monster(id: &str, f: u8) -> Img {
     im
 }
 
-/// Lamp glow, butterflies, birds and friends. 8x8.
+/// Butterflies and moths. 8x8.
 pub fn ambient(kind: &str, f: u8) -> Img {
     let mut im = Img::new(8, 8);
     match kind {
@@ -699,16 +699,6 @@ pub fn ambient(kind: &str, f: u8) -> Img {
                 im.rect(4, 1, 1, 4, r[1])
             }
             im.rect(3, 1, 1, 5, rgb(0x2a1c30))
-        }
-        "bird" => {
-            let r = ramp(0x6a8ac0);
-            im.ell(4.0, 5.0, 2.8, 2.2, r[2]);
-            im.rect(5, 1 + (f % 2) as i32, 3, 3, r[2]);
-            im.set(6, 2 + (f % 2) as i32, rgb(0x201828));
-            im.set(7, 3 + (f % 2) as i32, rgb(0xf0a030));
-            im.rect(0, 3, 2, 2, r[1]);
-            im.rect(3, 6, 3, 1, rgb(0xf4e8d8));
-            im.set(4, 7, rgb(0x8a5a30))
         }
         "moth" => {
             let r = ramp(0xd8c4f8);

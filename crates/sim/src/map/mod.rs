@@ -185,6 +185,10 @@ impl Prop {
     pub fn soft(&self) -> bool {
         matches!(self.kind.as_str(), "tallgrass" | "beachgrass" | "wildflowers" | "fern" | "shrooms")
     }
+    /// Greenery of any kind short of a tree: on the farm, any tool with an edge clears it.
+    pub fn plant(&self) -> bool {
+        self.soft() || matches!(self.kind.as_str(), "bush" | "hydrangea" | "flowerbed")
+    }
     pub fn covers(&self, x: i32, y: i32) -> bool {
         x >= self.x && x < self.x + self.w && y >= self.y && y < self.y + self.h
     }

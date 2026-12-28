@@ -264,7 +264,7 @@ pub fn draw(w: &World, id: MapId) -> Img {
         Prop(String, i32),
     }
     let mut marks: Vec<(i32, i32, Mark)> = vec![];
-    for p in &m.props {
+    for p in m.props.iter().filter(|p| id != MapId::Farm || !w.cleared.contains(&(p.x, p.y))) {
         match p.kind.as_str() {
             // the woods round the edge: every other tree is plenty
             "bigtree" => {

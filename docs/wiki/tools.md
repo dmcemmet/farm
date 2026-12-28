@@ -2,7 +2,9 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-You start with one of each. Emeric reworks them one at a time, overnight, and leaves them by your door. While he has one, you do without it.
+The farming tools are yours from the first day. Maren has Odile's fishing rod, and a sword is waiting at the mine gate. Better metal is stronger and quicker, and every third blow at the same tree or rock counts double.
+
+Emeric reworks them one at a time, overnight, and leaves them by your door. While he has one, you do without it.
 
 | Metal | Costs | Hoe and can reach | Axe: blows to fell a tree | Pickaxe: strength | Sword: damage | From town rank |
 |---|---|---|---|---|---|---|

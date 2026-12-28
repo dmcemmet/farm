@@ -297,6 +297,11 @@ impl World {
                 "place" => {
                     let id = self.who(w[0]);
                     let (x, y, d) = (px(w[1]), py(w[2]), dir(w.get(3).copied()));
+                    // nobody stands on a rock that has rolled there since
+                    let (m, t) = (self.p.map, tile_at(x, y));
+                    if self.obj(m, t.0, t.1).is_some_and(Obj::debris) {
+                        self.remove(m, t.0, t.1);
+                    }
                     if id == "player" {
                         self.p.x = x;
                         self.p.y = y;

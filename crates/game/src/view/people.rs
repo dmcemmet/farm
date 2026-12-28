@@ -15,7 +15,7 @@ impl View {
         tint: Option<u32>,
     ) {
         let (xi, yi) = (x.round() as i32, y.round() as i32);
-        if !c.seen(xi - 16, yi - 52, 32, 56) {
+        if !c.near(xi - 16, yi - 52, 32, 56) {
             return;
         }
         let pk = match pose {
@@ -361,7 +361,7 @@ impl View {
                     }
                     continue;
                 }
-                if !c.seen(n.x as i32 - 24, n.y as i32 - 60, 48, 70) {
+                if !c.near(n.x as i32 - 24, n.y as i32 - 60, 48, 70) {
                     continue;
                 }
                 let l = &w.look(i);
@@ -487,21 +487,17 @@ impl View {
             Self::act(c, &l, p.x, p.y, &art::life::act(sim::life::Doing::Dance, Dir::Right, false, t), Dir::Right);
             return self.pets(w, c, t);
         }
+        let mut lean = (0.0, 0.0);
         let mut held: Option<(Sp, i32, i32, bool, i32)> = None;
         if let Some(a) = &p.act {
             let k = (a.t / a.dur).clamp(0.0, 0.999);
             match &a.kind {
-                ActKind::Swing(tool) => {
-                    let f = (k * 3.0) as u8;
-                    pose = Pose::Swing(f);
-                    held = Some(swing(c, w, *tool, f, p.dir, high))
-                }
                 ActKind::Eat(i) | ActKind::Hold(i) => {
                     pose = if k < 0.5 || matches!(a.kind, ActKind::Hold(_)) { Pose::Hold } else { Pose::Blink };
                     let sp = c.get("item", &[i.0 as u32], || art::items::icon(*i));
                     held = Some((sp, -8, if k < 0.5 { -54 - high } else { -34 - high }, false, 2))
                 }
-                ActKind::Strike(..) => {}
+                ActKind::Strike(..) | ActKind::Swing(_) => {}
                 ActKind::Spell => pose = Pose::Hold,
                 ActKind::Pet => pose = Pose::Swing(2),
                 ActKind::Sleep => pose = Pose::Blink,
@@ -517,12 +513,7 @@ impl View {
                 let sp = c.get("item", &[s.id.0 as u32], || art::items::icon(s.id));
                 held = Some((sp, -8, -54, false, 2))
             }
-        } else if p.charge > 0.0 {
-            pose = Pose::Swing(0);
-            if let Some(h) = p.held() {
-                held = Some(swing(c, w, h.id, 0, p.dir, high))
-            }
-        } else if let Some(h) = p.held() {
+        } else if let Some(h) = p.held().filter(|_| p.charge <= 0.0) {
             if h.id.def().cat != Cat::Tool && !p.swim && w.scene.is_none() && !(p.z > 0.0) && h.giftable() {
                 let sp = c.get("item", &[h.id.0 as u32], || art::items::icon(h.id));
                 pose = if p.moving { pose } else { Pose::Hold };
@@ -535,6 +526,9 @@ impl View {
             if let Some(q) = fight::wield(c, w, &l, t) {
                 pose = q
             }
+            if let Some((q, x, y)) = tools::work(c, w, &l, t) {
+                (pose, lean) = (q, (x as f32, y as f32))
+            }
         }
         let hurt = p.hurt > 0.0 && (p.hurt * 12.0) as i32 % 2 == 0;
         let (px, py) = (p.x.round() as i32, p.y.round() as i32);
@@ -543,18 +537,21 @@ impl View {
                 c.push(py - 1, quad(sp, px + dx, py + dy - p.z as i32).flip(fl))
             }
         }
-        Self::person(c, &l, lh, p.x, p.y, p.z, p.dir, pose, p.swim && p.z <= 0.0, if hurt { Some(0xa0ff6060) } else { None });
+        Self::person(
+            c,
+            &l,
+            lh,
+            p.x + lean.0,
+            p.y + lean.1,
+            p.z,
+            p.dir,
+            pose,
+            p.swim && p.z <= 0.0,
+            if hurt { Some(0xa0ff6060) } else { None },
+        );
         if let Some((sp, dx, dy, fl, z)) = held {
             if z >= 0 {
                 c.push(py + 1, quad(sp, px + dx, py + dy - p.z as i32).flip(fl))
-            }
-        }
-        if let Some(Action { kind: ActKind::Swing(tool), t: at, dur, .. }) = &p.act {
-            if tool.key() == "scythe" && at / dur > 0.33 && at / dur < 0.8 {
-                let d = p.dir as u32;
-                let sp = c.get("arc", &[d], || arc(p.dir));
-                let (vx, vy) = p.dir.v();
-                c.push(py + 2, quad(sp, px - 24 + vx * 8, py - 36 + vy * 8));
             }
         }
         if p.charge >= 1.0 {
@@ -610,56 +607,6 @@ pub(super) fn emote(c: &mut Dc, ch: char, x: i32, y: i32) {
     }
 }
 
-/// Tool sprite for somebody whose shoulders are `high` above the usual, offset from the feet, mirrored?, layer (negative = behind).
-pub(super) fn swing(c: &mut Dc, w: &World, tool: ItemId, f: u8, dir: Dir, high: i32) -> (Sp, i32, i32, bool, i32) {
-    let tier = w.p.tier(tool.key()) as u32;
-    let can = tool.key() == "can";
-    // rotate a quarter turn at a time in the plane of the swing
-    let ang = if can { [0.0, 0.25, 0.45][f as usize] } else { [-1.4, -0.2, 0.9][f as usize] };
-    let sp = c.get("swing", &[tool.0 as u32, tier, f as u32], || {
-        let im = art::items::tool(tool.key(), tier as u8);
-        im.rotated(ang, 26)
-    });
-    let (dx, dy, fl, z) = match dir {
-        Dir::Right => ([-12, 2, 4][f as usize], [-46, -38, -24][f as usize], false, 1),
-        Dir::Left => ([-14, -28, -30][f as usize], [-46, -38, -24][f as usize], true, 1),
-        Dir::Down => (-10, [-48, -36, -20][f as usize], false, 1),
-        Dir::Up => (-10, [-46, -50, -44][f as usize], false, -1),
-    };
-    (sp, dx, dy - high, fl, z)
-}
-
-pub(super) fn arc(d: Dir) -> Img {
-    let mut im = Img::new(48, 48);
-    let a0 = match d {
-        Dir::Right => 0.0f32,
-        Dir::Down => FRAC_PI_2,
-        Dir::Left => PI,
-        Dir::Up => -FRAC_PI_2,
-    };
-    for y in 0..48 {
-        for x in 0..48 {
-            let (dx, dy) = (x as f32 - 23.5, y as f32 - 23.5);
-            let r = (dx * dx + dy * dy).sqrt();
-            let mut a = dy.atan2(dx) - a0;
-            while a > PI {
-                a -= TAU
-            }
-            while a < -PI {
-                a += TAU
-            }
-            let k = 1.0 - (a / 1.15).abs();
-            if k <= 0.0 {
-                continue;
-            }
-            let inner = 22.0 - 8.0 * k;
-            if r < 22.5 && r > inner {
-                im.set(x, y, if r > 20.5 { 0xe0ffffff } else { 0x90e8f4ff })
-            }
-        }
-    }
-    im
-}
 /// A small outlined picture that hovers over somebody's head.
 fn sign(rows: &[&str], cols: &[(char, u32)]) -> Img {
     let mut m = Img::text(rows, cols);

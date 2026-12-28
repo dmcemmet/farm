@@ -8,7 +8,7 @@ use sim::mine::Ai;
 use sim::world::Obj;
 use sim::*;
 use std::collections::HashMap;
-use std::f32::consts::{FRAC_PI_2, PI, TAU};
+use std::f32::consts::{PI, TAU};
 
 mod angling;
 mod animals;
@@ -18,7 +18,9 @@ mod ground;
 mod light;
 mod people;
 mod scenery;
+mod tools;
 mod weather;
+mod wild;
 use angling::*;
 pub use light::*;
 pub use people::look_of;
@@ -72,6 +74,7 @@ pub struct View {
     visit: i32,
     /// Birds put up from a bath since then: which, and when.
     flown: Vec<((i32, i32), f32)>,
+    wild: wild::Wild,
     redraw: Option<(usize, std::thread::JoinHandle<Img>)>,
     snap: bool,
     pub leaf_t: f32,
@@ -101,6 +104,7 @@ impl Default for View {
             lifted: 0,
             visit: 0,
             flown: vec![],
+            wild: Default::default(),
             redraw: None,
             snap: true,
             leaf_t: 0.0,
@@ -127,6 +131,11 @@ struct Dc<'a> {
 impl Dc<'_> {
     fn seen(&self, x: i32, y: i32, w: i32, h: i32) -> bool {
         x + w > self.cx && y + h > self.cy && x < self.cx + self.w && y < self.cy + self.h
+    }
+    /// In sight, or near enough for its shadow to be: low sun throws one a long way to the side.
+    fn near(&self, x: i32, y: i32, w: i32, h: i32) -> bool {
+        let far = if self.sun.dark > 0 { (h as f32 * self.sun.lean) as i32 } else { 0 };
+        self.seen(x + far.min(0), y, w + far.abs(), h)
     }
     fn get(&mut self, tag: &str, n: &[u32], f: impl FnOnce() -> Img) -> Sp {
         self.a.get(key(tag, n), f)
@@ -166,15 +175,18 @@ impl Dc<'_> {
         }
     }
     /// Standing on a tile footprint: bottom-centre anchored.
-    fn stand(&mut self, s: Sp, tx: i32, ty: i32, w: i32, h: i32, z: i32, tint: u32) {
+    /// Something standing on the ground there. False if it is out of sight and wasn't drawn.
+    fn stand(&mut self, s: Sp, tx: i32, ty: i32, w: i32, h: i32, z: i32, tint: u32) -> bool {
         let x = tx * 16 + w * 8 - s.w as i32 / 2;
         let y = (ty + h) * 16 - s.h as i32;
         if z > -20000 {
             self.cast(s, x, y + s.h as i32 - 1, false)
         }
-        if self.seen(x, y, s.w as i32, s.h as i32) {
+        let seen = self.seen(x, y, s.w as i32, s.h as i32);
+        if seen {
             self.push(z, quad(s, x, y).tint(tint))
         }
+        seen
     }
 }
 
@@ -352,7 +364,7 @@ impl View {
         f.world.extend(c.items.iter().map(|i| i.1));
 
         if out && (!night || w.scene.as_ref().is_some_and(|s| s.sky.is_some())) {
-            weather::draw(w, c.a.white, f, (cx, cy), season, t)
+            weather::draw(w, c.a, f, (cx, cy), season, t)
         }
         let amb = ambient(w, hour, night);
         f.ambient = amb & 0xffffff;

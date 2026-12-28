@@ -66,7 +66,8 @@ pub fn mash(seed: u64, frames: usize) -> Result<String, String> {
         if r.g.screen != Screen::Play || r.g.quit {
             r.g.quit = false;
             if !r.g.load(0) {
-                let w = World::new(seed, "M", "B", Avatar::default());
+                let mut w = World::new(seed, "M", "B", Avatar::default());
+                w.outfit();
                 r.g.start(w, 0)
             }
         }

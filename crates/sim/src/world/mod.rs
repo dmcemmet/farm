@@ -101,6 +101,10 @@ impl Obj {
     pub fn placed(&self) -> bool {
         matches!(self, Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_))
     }
+    /// Something that grew or fell there by itself and is in the way.
+    pub fn debris(&self) -> bool {
+        matches!(self, Obj::Tree { kind: 0..=9, .. } | Obj::Rock { .. } | Obj::Twig | Obj::Stump { .. } | Obj::BigStump { .. })
+    }
     pub fn solid(&self) -> bool {
         match self {
             Obj::Weed(_) | Obj::Grass(_) | Obj::Forage(_) | Obj::Dig | Obj::Ladder => false,
@@ -310,6 +314,18 @@ pub struct World {
     /// Where the farm's old paths have been taken up.
     #[serde(default)]
     pub lifted: BTreeSet<(i32, i32)>,
+    /// Where the farm's own flowers and shrubs have been cleared.
+    #[serde(default)]
+    pub cleared: BTreeSet<(i32, i32)>,
+    /// The piece of path being broken up, and the blows it has had.
+    #[serde(skip)]
+    pub breaking: ((i32, i32), i32),
+    /// Blows that have marked a tree or a rock without bringing it down.
+    #[serde(skip)]
+    pub dents: BTreeMap<(MapId, i32, i32), u8>,
+    /// The last thing you struck, and how many times running.
+    #[serde(skip)]
+    pub rhythm: ((i32, i32), u8),
     /// Neighbours' jobs in hand: which step, and the count it started from.
     #[serde(default)]
     pub errands: BTreeMap<String, (u32, u32)>,
@@ -342,7 +358,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 6;
+const VERSION: u32 = 7;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -353,11 +369,10 @@ pub fn time(m: u32) -> String {
 impl World {
     pub fn new(seed: u64, name: &str, farm: &str, avatar: Avatar) -> World {
         let mut inv: Vec<Option<Stack>> = vec![None; INV_SIZE];
-        for (i, t) in ["hoe", "can", "axe", "pick", "scythe", "sword", "rod"].iter().enumerate() {
+        for (i, t) in ["hoe", "can", "axe", "pick", "scythe"].iter().enumerate() {
             inv[i] = Some(Stack::new(it(t), 1));
         }
-        inv[7] = Some(Stack::new(it("turnip_seeds"), 15));
-        inv[8] = Some(Stack::new(it("bread"), 3));
+        inv[5] = Some(Stack::new(it("turnip_seeds"), 15));
         let mut w = World {
             version: VERSION,
             seed,
@@ -445,6 +460,10 @@ impl World {
             fest: None,
             heard: BTreeMap::new(),
             lifted: BTreeSet::new(),
+            cleared: BTreeSet::new(),
+            breaking: ((0, 0), 0),
+            dents: BTreeMap::new(),
+            rhythm: ((0, 0), 0),
             errands: BTreeMap::new(),
             chat: None,
             bubbles: vec![],
@@ -465,6 +484,17 @@ impl World {
         }
         w.start_day();
         w
+    }
+
+    /// Everything a week or two of asking about would bring: the kit most tests and pictures start from.
+    pub fn outfit(&mut self) {
+        self.p.inv = vec![None; INV_SIZE];
+        for (i, t) in ["hoe", "can", "axe", "pick", "scythe", "sword", "rod"].iter().enumerate() {
+            self.p.inv[i] = Some(Stack::new(it(t), 1));
+        }
+        self.p.inv[7] = Some(Stack::new(it("turnip_seeds"), 15));
+        self.p.inv[8] = Some(Stack::new(it("bread"), 3));
+        self.flags.extend(crate::lessons::LOANS.map(|l| l.2.to_string()))
     }
 
     pub fn season(&self) -> usize {
@@ -557,6 +587,7 @@ impl World {
     }
 
     pub fn remove(&mut self, m: MapId, x: i32, y: i32) -> Option<Obj> {
+        self.dents.remove(&(m, x, y));
         self.objs.get_mut(&m)?.remove(&(x, y))
     }
 
@@ -638,7 +669,7 @@ impl World {
         if !map.inside(tx, ty) {
             return true;
         }
-        if map.is_solid(tx, ty) {
+        if map.is_solid(tx, ty) && !(m == MapId::Farm && self.cleared.contains(&(tx, ty))) {
             return !(air && map.low[(ty * map.w + tx) as usize]);
         }
         if m == MapId::Town && (self.work_sign(m, tx, ty) || map.warp_at(tx, ty).is_some_and(|w| self.shut(w.to))) {
@@ -795,6 +826,10 @@ impl World {
         }
         if w.version < 6 {
             w.settle_farm()
+        }
+        // Everybody used to start with these.
+        if w.version < 7 {
+            w.flags.extend(crate::lessons::LOANS.map(|l| l.2.to_string()))
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

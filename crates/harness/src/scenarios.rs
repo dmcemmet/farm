@@ -10,7 +10,7 @@ type Res = Result<(), String>;
 macro_rules! want { ($c:expr, $($m:tt)*) => { if !$c { return Err(format!($($m)*)) } } }
 
 fn spring() -> Rig {
-    let mut r = Rig::world(0, 9, 10.0).at(Farm, 44, 26, Dir::Down);
+    let mut r = Rig::world(0, 9, 10.0).at(Farm, 44, 23, Dir::Down);
     for y in 20..34 {
         for x in 38..52 {
             r.g.w.remove(Farm, x, y);
@@ -144,7 +144,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(r.g.title.dressing.page == 1, "right along the top didn't turn the page");
         // and every row on it answers, down to the way out
         let was = r.g.title.avatar.clone();
-        for _ in 0..7 {
+        for _ in 0..9 {
             r.tap(Act::Down);
             r.tap(Act::Right)
         }
@@ -153,6 +153,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
             now.hair != was.hair && now.haircol != was.haircol && now.eyes != was.eyes && now.eye != was.eye,
             "a row was missed: {now:?}"
         );
+        want!(now.shape != was.shape && now.manner != was.manner, "a row was missed: {now:?}");
         want!(now.lens != was.lens && now.beard != was.beard && now.mark != was.mark, "a row was missed: {now:?}");
         r.tap(Act::Down);
         r.tap(Act::Left);
@@ -181,7 +182,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
     }),
     ("grow a turnip, keyboard only", || {
         let mut r = spring();
-        let t = (44, 27);
+        let t = (44, 24);
         pick(&mut r, "hoe");
         swing(&mut r);
         want!(r.g.w.soil.contains_key(&t), "hoe didn't till {t:?}");
@@ -193,7 +194,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
                 want!(d >= 3, "ripe too soon");
                 break;
             }
-            r = r.at(Farm, 44, 26, Dir::Down);
+            r = r.at(Farm, 44, 23, Dir::Down);
             r.settle();
             pick(&mut r, "can");
             swing(&mut r);
@@ -211,7 +212,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
             r.g.w.end_day(false);
             quiet(&mut r);
         }
-        r = r.at(Farm, 44, 26, Dir::Down);
+        r = r.at(Farm, 44, 23, Dir::Down);
         r.settle();
         quiet(&mut r);
         let had = r.g.w.p.count(sim::data::it("turnip"));
@@ -223,11 +224,11 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
     ("till where the mouse points", || {
         let mut r = spring();
         pick(&mut r, "hoe");
-        r.aim(45, 27);
+        r.aim(45, 24);
         r.click();
         r.run(60);
         want!(
-            r.g.w.soil.contains_key(&(45, 27)),
+            r.g.w.soil.contains_key(&(45, 24)),
             "diagonal click should till that tile, got {:?}",
             r.g.w.soil.keys().collect::<Vec<_>>()
         );
@@ -249,11 +250,11 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         let mut r = spring();
         r.g.settings.click_walk = true;
         r.i.device = Device::Touchpad;
-        r.aim(49, 30);
+        r.aim(49, 27);
         r.click();
         r.run(300);
         let t = r.g.w.p.tile();
-        want!((t.0 - 49).abs() <= 1 && (t.1 - 30).abs() <= 1, "ended at {t:?}");
+        want!((t.0 - 49).abs() <= 1 && (t.1 - 27).abs() <= 1, "ended at {t:?}");
         want!(r.g.w.soil.is_empty(), "walking shouldn't swing the hoe");
         Ok(())
     }),

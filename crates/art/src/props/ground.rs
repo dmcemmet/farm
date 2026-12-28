@@ -301,43 +301,75 @@ pub fn ground_obj(kind: &str, biome: u32, on: bool, frame: u8) -> Img {
     im
 }
 
-/// Tilled soil with neighbours joined up. mask bits: 1 up, 2 right, 4 down, 8 left.
-pub fn soil(mask: u8, wet: bool, fert: bool) -> Img {
+/// Tilled soil, run together with its neighbours and frayed into the grass where it ends. `near` has a bit for each
+/// neighbour that is tilled too, clockwise from the one above. `wet` says whether it is watered, and `dry` which of the
+/// tiles above, right, below and left are tilled but not watered: the damp fades out towards those. `cell` is one of
+/// four, so that edges don't repeat from tile to tile.
+pub fn soil(near: u8, wet: bool, dry: u8, cell: u8, fert: bool) -> Img {
     let mut im = Img::new(16, 16);
-    let r = ramp(if wet { 0x74492f } else { 0xb07c4c });
+    let (dull, damp) = (rgb(0xb07c4c), rgb(0x7e5136));
+    let has = |i: u8| near >> (i % 8) & 1 != 0;
+    let (cx, cy) = ((cell % 2) as i32 * 16, (cell / 2) as i32 * 16);
     for y in 0..16 {
         for x in 0..16 {
-            let edge = |on: bool, d: i32| on || d > (hash(x / 2 + y / 2, d, 3) % 2) as i32;
-            if !(edge(mask & 1 != 0, y) && edge(mask & 8 != 0, x) && edge(mask & 2 != 0, 15 - x) && edge(mask & 4 != 0, 15 - y)) {
+            let (wx, wy) = (x + cx, y + cy);
+            // how far in from each side
+            let side = [y, 15 - x, 15 - y, x].map(|d| d as f32);
+            let mut d = 99.0f32;
+            for i in 0..4u8 {
+                let (a, b) = (side[i as usize], side[(i as usize + 1) % 4]);
+                let (open_a, open_b) = (!has(i * 2), !has(i * 2 + 2));
+                if open_a {
+                    // blades of grass hang over it above and below, and it crumbles away at the sides
+                    let fray = if i % 2 == 0 { hash(wx / 2, i as i32, 51) % 3 } else { hash(wy / 3, i as i32, 52) % 2 };
+                    let along = if i % 2 == 0 { wx } else { wy } as f32 / 32.0 * std::f32::consts::TAU;
+                    let bow = 1.1 + (along + i as f32).sin() * 0.9 + (along * 3.0 + i as f32 * 2.0).sin() * 0.6;
+                    d = d.min(a - 0.3 - bow - fray as f32 * 0.6)
+                }
+                if open_a && open_b && a < 7.0 && b < 7.0 {
+                    d = d.min(5.6 - (7.0 - a).hypot(7.0 - b))
+                }
+                if !open_a && !open_b && !has(i * 2 + 1) {
+                    d = d.min(a.hypot(b) - 2.2)
+                }
+            }
+            if d < 0.0 {
+                // the grass is trodden and muddied where it meets it
+                if d >= -1.0 {
+                    im.set(x, y, 0x78243c14)
+                } else if d >= -2.0 && (wx + wy) % 2 == 0 {
+                    im.set(x, y, 0x38243c14)
+                }
                 continue;
             }
-            let k = (y + (hash(x / 4, 0, 6) % 2) as i32) % 5;
-            let l = match k {
-                0 => 1,
-                1 => 3,
-                2 => 2,
-                3 => 2,
-                _ => 1,
-            };
-            im.set(
-                x,
-                y,
-                if hash(x, y, 31) % 23 == 0 {
-                    r[3]
-                } else if hash(x, y, 37) % 19 == 0 {
-                    r[1]
-                } else {
-                    r[l]
-                },
-            );
-            if (mask & 1 == 0 && y < 3) || (mask & 8 == 0 && x < 3) {
-                im.set(x, y, r[0])
+            let mut w = if wet { 1.0f32 } else { 0.0 };
+            for i in 0..4 {
+                if wet && dry >> i & 1 != 0 {
+                    let edge = side[i] - (hash(if i % 2 == 0 { wx / 3 } else { wy / 3 }, i as i32, 53) % 3) as f32;
+                    w *= ((edge + (wx + wy).rem_euclid(2) as f32) / 5.0).clamp(0.0, 1.0)
+                }
             }
+            let base = mix(dull, damp, (w * 3.0).round() / 3.0);
+            // the furrows run out before the edge does
+            let row = (wy + (hash(wx / 4, 0, 6) % 2) as i32).rem_euclid(4);
+            let mut l = [-0.9, 0.5, 0.2, -0.3][row as usize] * if d < 3.0 { 0.35 } else { 1.0 };
+            match hash(wx, wy, 31) % 23 {
+                0 => l = 0.9,
+                1 => l = -1.0,
+                _ => {}
+            }
+            // in the shade of the turf along the top and the left, and lit along the bottom
+            let lip = !has(0) && y < 6 || !has(6) && x < 5;
+            if d < 1.5 {
+                l = if lip { -1.7 } else { -0.8 }
+            }
+            im.set(x, y, tone(base, l))
         }
     }
     if fert {
         for i in 0..7 {
-            im.over((hash(i, 1, 8) % 16) as i32, (hash(i, 2, 8) % 16) as i32, rgb(0xe8e0b0))
+            let (x, y) = ((hash(i, 1, 8) % 12) as i32 + 2, (hash(i, 2, 8) % 12) as i32 + 2);
+            im.over(x, y, rgb(0xe8e0b0))
         }
     }
     im

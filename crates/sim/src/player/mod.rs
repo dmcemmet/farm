@@ -9,7 +9,7 @@ mod strike;
 mod tools;
 pub use hands::{spell_info, tonic, DIVES};
 pub use interact::prop_hint;
-pub use tools::{charge_area, AXE, GEMS, PICK};
+pub use tools::{charge_area, AXE, COBBLE, GEMS, PICK, TRACK};
 
 pub const REACH: f32 = 30.0;
 
@@ -61,7 +61,10 @@ impl World {
         self.p.moving = false;
         let mut fire = None;
         if let Some(a) = &mut self.p.act {
-            a.t += dt;
+            // a blow that told stands a moment before the arm comes back
+            let held = a.hold.min(dt);
+            a.hold -= held;
+            a.t += dt - held;
             let lands = match &a.kind {
                 ActKind::Strike(id, ..) => crate::arms::arm(id.key()).map_or(0.45, |b| b.style.moves().lands),
                 _ => 0.45,
@@ -98,8 +101,13 @@ impl World {
             return;
         }
         let fighting = matches!(self.p.act, Some(Action { kind: ActKind::Strike(..), .. }));
-        if fighting && c.use_pressed {
+        let work = self.p.act.as_ref().is_some_and(|a| matches!(a.kind, ActKind::Swing(_)) && a.done);
+        if (fighting || work) && c.use_pressed {
             self.p.queued = true
+        }
+        // walking off cuts the end of a swing short
+        if work && self.p.act.as_ref().is_some_and(|a| a.t > a.dur * 0.75 && a.hold <= 0.0) && c.mx.hypot(c.my) > 0.3 {
+            self.p.act = None
         }
         // a leap cuts the end of a blow short
         if fighting && c.jump && self.p.act.as_ref().is_some_and(|a| a.done) {
@@ -292,6 +300,9 @@ impl World {
             let c = Control { use_pressed: c.use_pressed || queued, ..*c };
             return self.tick_weapon(dt, &c, s.id, b);
         }
+        // pressed again before the last swing was over
+        let queued = std::mem::take(&mut self.p.queued) && s.id.def().cat == Cat::Tool && key != "rod";
+        let c = &Control { use_pressed: c.use_pressed || queued, ..*c };
         self.p.power = 0.0;
         let chargeable = matches!(key, "hoe" | "can") && self.p.tier(key) > 0;
         if chargeable {

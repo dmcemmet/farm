@@ -652,6 +652,21 @@ impl B {
         self.im.rect(x, y, w, 4, rgb(0x8a5a3c));
         self.im.rect(x, y, w, 1, rgb(0xb8804c));
         self.im.rect(x, y + 3, w, 1, rgb(0x5a3a2c));
+        if self.season == 3 {
+            // nothing flowers now: snow in the box, and a sprig or two of fir
+            for i in 0..w {
+                let h = (hash(i / 3, x, 4) % 2) as i32;
+                self.im.rect(x + i, y - 1 - h, 1, 2 + h, rgb(if i % 5 == 4 { 0xd4e2f4 } else { 0xf4f8ff }))
+            }
+            for i in (3..w - 2).step_by(7) {
+                let g = ramp(0x3a7a58);
+                self.im.rect(x + i, y - 5, 1, 4, g[1]);
+                self.im.set(x + i - 1, y - 3, g[2]);
+                self.im.set(x + i + 1, y - 3, g[2]);
+                self.im.set(x + i, y - 6, g[3])
+            }
+            return;
+        }
         for i in 0..w {
             let h = (hash(i, x, 4) % 3) as i32;
             self.im.rect(x + i, y - h, 1, h + 1, ramp(0x4f9a48)[1 + (i % 3) as usize]);
@@ -899,7 +914,76 @@ impl B {
             self.im.over(px + 1, py + 1, r[1]);
         }
     }
+    /// What the season leaves lying on the bare roof: a blanket of snow with the odd tile showing, or a scatter of leaves.
+    fn weather(&mut self) {
+        let (w, h) = (self.im.w, self.im.h);
+        let bare = |b: &B, x: i32, y: i32| b.tiles.on(x, y) && b.tiles.get(x, y) == b.im.get(x, y);
+        let rows: Vec<i32> = (0..h).filter(|&y| (0..w).any(|x| bare(self, x, y))).collect();
+        let (Some(&top), Some(&end)) = (rows.first(), rows.last()) else { return };
+        if self.season == 2 {
+            for i in 0..w * (end - top) / 90 {
+                let (x, y) = ((hash(i, 1, 44) % w as u32) as i32, top + (hash(i, 2, 44) % (end - top).max(1) as u32) as i32);
+                // they gather towards the gutter
+                if !bare(self, x, y) || !bare(self, x + 2, y + 1) || hf(i, 3, 44) > 0.25 + (y - top) as f32 / (end - top) as f32 {
+                    continue;
+                }
+                let c = rgb([0xd86a28, 0xb83c28, 0xe8b038, 0xa8602c][hash(i, 4, 44) as usize % 4]);
+                self.im.set(x, y, c);
+                self.im.set(x + 1, y, tone(c, 0.9));
+                self.im.set(x + 1, y + 1, tone(c, -1.2));
+                if i % 2 == 0 {
+                    self.im.set(x + 2, y + 1, tone(c, -0.4))
+                }
+            }
+            return;
+        }
+        if self.season != 3 {
+            return;
+        }
+        let lies = |x: i32, y: i32| {
+            // it slides off the lower courses first, and never quite evenly
+            let down = (y - top) as f32 / (end - top).max(1) as f32;
+            let n = noise(x as f32 / 17.0, y as f32 / 8.0, 45) * 0.7 + noise(x as f32 / 5.0, y as f32 / 4.0, 46) * 0.3;
+            n > 0.17 + down * down * 0.42
+        };
+        let src: Vec<bool> = (0..w * h).map(|i| bare(self, i % w, i / w)).collect();
+        let on = |x: i32, y: i32| x >= 0 && y >= 0 && x < w && y < h && src[(y * w + x) as usize] && lies(x, y);
+        for y in top..=end {
+            for x in 0..w {
+                if !on(x, y) {
+                    // a line of shade where the blanket ends
+                    if on(x, y - 1) && src[(y * w + x) as usize] {
+                        self.im.set(x, y, mix(self.im.get(x, y), rgb(0x3c4c78), 0.35))
+                    }
+                    continue;
+                }
+                let under = self.im.get(x, y);
+                let c = if !on(x, y + 1) {
+                    rgb(0xb0c4e4)
+                } else if !on(x, y - 1) || !on(x - 1, y) {
+                    rgb(0xffffff)
+                } else if hash(x / 2, y, 47) % 23 == 0 {
+                    rgb(0xd4e2f4)
+                } else {
+                    rgb(0xecf3fc)
+                };
+                self.im.set(x, y, mix(c, under, 0.05))
+            }
+        }
+        // icicles along the eaves
+        for x in 1..w - 1 {
+            let Some(y) = (0..h).rev().find(|&y| src[(y * w + x) as usize]) else { continue };
+            let k = hash(x, 5, 48);
+            if y + 8 < end || k % 5 > 1 {
+                continue;
+            }
+            for i in 0..2 + (k / 5 % 4) as i32 {
+                self.im.over(x, y + 2 + i, rgb(if i == 0 { 0xf4faff } else { 0xc0daf0 }))
+            }
+        }
+    }
     fn finish(mut self) -> (Img, Vec<(i32, i32)>) {
+        self.weather();
         self.im.outline();
         if self.season == 3 {
             snow(&mut self.im, 5)

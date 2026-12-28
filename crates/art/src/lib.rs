@@ -17,3 +17,5 @@ pub mod props;
 pub mod room;
 pub mod ruin;
 pub mod terrain;
+pub mod tools;
+pub mod wild;

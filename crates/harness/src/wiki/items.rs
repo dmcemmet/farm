@@ -165,6 +165,8 @@ fn sources(i: ItemId) -> Vec<String> {
             "honey" => &["[a Bee House](@/crafting.md)"],
             "odile_letter" => &["Barnaby, on the first day"],
             "turnip_seeds" => &["fifteen on the first day"],
+            "rod" => &["Maren, who borrowed it"],
+            "sword" => &["waiting at the mine gate"],
             _ if d.cat == Cat::Tool && blade(k).is_none() => &["yours from the first day"],
             _ => &[],
         }

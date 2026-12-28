@@ -36,7 +36,7 @@ impl Dressing {
 }
 
 pub const W: i32 = 398;
-pub const H: i32 = 214;
+pub const H: i32 = 232;
 /// Rows of choices start this far down a page.
 const TOP: i32 = 24;
 const ROW: i32 = 18;
