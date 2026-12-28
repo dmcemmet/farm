@@ -363,7 +363,7 @@ impl View {
         f.world.extend(c.items.iter().map(|i| i.1));
 
         if out && (!night || w.scene.as_ref().is_some_and(|s| s.sky.is_some())) {
-            weather::draw(w, c.a.white, f, (cx, cy), season, t)
+            weather::draw(w, c.a, f, (cx, cy), season, t)
         }
         let amb = ambient(w, hour, night);
         f.ambient = amb & 0xffffff;

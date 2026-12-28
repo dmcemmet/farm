@@ -335,6 +335,11 @@ pub const SCENES: &[Scene] = &[
     ("wild_dusk", || wild(1, 20.5, Forest, 900)),
     ("farm_fall", || done(Rig::world(2, 17, 16.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
     ("farm_winter", || done(Rig::world(3, 6, 12.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
+    ("town_spring", || done(Rig::world(0, 9, 11.0).at(Town, 40, 34, Dir::Down))),
+    ("forest_fall", || done(Rig::world(2, 9, 14.0).at(Forest, 34, 26, Dir::Down))),
+    ("winter_sun", || done(Rig::world(3, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(|w| w.weather = sim::Weather::Sun))),
+    ("square_edge", || done(Rig::world(1, 9, 11.0).at(Town, 51, 52, Dir::Down))),
+    ("square_edge_snow", || done(Rig::world(3, 9, 11.0).at(Town, 51, 52, Dir::Down))),
     ("sample_spring", || done(Rig::world(0, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
     ("sprinklers", || {
         let mut r = Rig::world(1, 9, 6.6).at(Farm, 40, 26, Dir::Up).with(|w| {

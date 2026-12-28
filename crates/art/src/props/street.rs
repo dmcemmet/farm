@@ -650,12 +650,41 @@ fn plaza(season: usize) -> Img {
         let speck = if hash(x + i * 31, y + j * 17, 72) % 41 == 0 { -0.45 } else { 0.0 };
         tone(rgb(c), v + l + speck)
     };
+    // where a road comes in there is no kerb: the flags thin out and the cobbles come up between them
+    let town = sim::map::static_map(sim::MapId::Town);
+    let at = town.props.iter().find(|p| p.kind == "plaza").map_or((0, 0), |p| (p.x, p.y));
+    let road = |side: i32, i: i32| {
+        let (x, y) = [(i, -1), (17, i), (i, 17), (-1, i)][side as usize];
+        (0..17).contains(&i) && town.at(at.0 + x, at.1 + y) == sim::map::G::Cobble
+    };
+    // how open the nearest side is just here, 0 to 1
+    let open = |x: i32, y: i32| {
+        let (e, side) = [(y, 0), (n - 1 - x, 1), (n - 1 - y, 2), (x, 3)].into_iter().min().unwrap_or_default();
+        let along = if side % 2 == 0 { x } else { y };
+        let k = (-12..=12).step_by(4).filter(|d| road(side, (along + d).div_euclid(16))).count();
+        (e, k as f32 / 7.0)
+    };
     for y in 0..n {
         for x in 0..n {
             let edge = x.min(y).min(n - 1 - x).min(n - 1 - y);
+            let (_, way) = open(x, y);
+            let row = (y - 8).div_euclid(16);
+            let sx = x - 8 + row.rem_euclid(2) * 8;
+            let col = sx.div_euclid(16);
+            // judged by the flag, not the pixel, so that whole stones are there or not
+            let (deep, by) = open((col * 16 + 16 - row.rem_euclid(2) * 8).clamp(0, n - 1), (row * 16 + 16).clamp(0, n - 1));
+            if by > 0.3 && edge < 52 && hf(col, row, 81) < 1.15 - deep as f32 / (46.0 * by) {
+                continue;
+            }
             let (dx, dy) = (x as f32 + 0.5 - mid, y as f32 + 0.5 - mid - 8.0);
             let d = (dx * dx + dy * dy * 1.25).sqrt();
-            let c = if edge < 10 {
+            let c = if edge < 10 && way > 0.3 {
+                if by <= 0.3 {
+                    continue;
+                }
+                let c = slab(sx.rem_euclid(16), (y - 8).rem_euclid(16), 16, 16, col, row, 0xb0a490);
+                mix(c, rgb(0xa09480), 0.45)
+            } else if edge < 10 {
                 // the border: worn stones of all lengths, each set a little differently, with the street showing between
                 let down = y.min(n - 1 - y) >= x.min(n - 1 - x);
                 let side = down as i32 + 2 * (if down { x > n / 2 } else { y > n / 2 }) as i32;
@@ -710,13 +739,18 @@ fn plaza(season: usize) -> Img {
             }
         }
     }
+    let way = |x: i32, y: i32| open(x, y).1;
     if season == 3 {
         // swept clear, with frost in the joints and a bank of snow along the kerb
         for y in 0..n {
             for x in 0..n {
                 let e = x.min(y).min(n - 1 - x).min(n - 1 - y) as f32;
                 let c = im.get(x, y);
-                let bank = 5.0 + noise(x as f32 / 11.0, y as f32 / 11.0, 73) * 9.0;
+                let bank = (1.0 - way(x, y) * 1.6).max(-1.0) * 5.0
+                    + noise(x as f32 / 11.0, y as f32 / 11.0, 73) * 9.0 * (1.0 - way(x, y));
+                if c >> 24 == 0 && e >= bank {
+                    continue;
+                }
                 im.set(
                     x,
                     y,

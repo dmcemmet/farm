@@ -256,3 +256,66 @@ pub fn flier(kind: &str, f: u32) -> Img {
     im.outline();
     im
 }
+
+/// A leaf or a petal turning over as it falls: `kind` 0 autumn leaf, 1 green leaf, 2 petal. 9 by 9, four frames.
+pub fn leaf(kind: u32, col: u32, f: u32) -> Img {
+    let c = rgb(match kind {
+        0 => [0xe06a28, 0xc83c28, 0xf4c040, 0xa85c30, 0xf09030],
+        1 => [0x7ab048, 0x5c9438, 0x98c060, 0x6aa040, 0x88b850],
+        _ => [0xf8c0d4, 0xfce4ec, 0xf0a0bc, 0xfcd4e0, 0xffffff],
+    }[col as usize % 5]);
+    let (hi, lo) = (tone(c, 0.9), tone(c, -1.2));
+    let px: &[(i32, i32, u32)] = match (kind, f % 4) {
+        // a petal is a scrap
+        (2, 0) => &[(2, 3, 0), (3, 3, 1), (4, 3, 0), (3, 2, 1), (3, 4, 2)],
+        (2, 1 | 3) => &[(2, 3, 0), (3, 3, 1), (4, 4, 2)],
+        (2, _) => &[(3, 2, 1), (3, 3, 0), (2, 4, 0), (3, 4, 2)],
+        // a leaf has a point, a rib and a stalk
+        (_, 0) => &[
+            (3, 1, 1),
+            (2, 2, 1),
+            (3, 2, 0),
+            (4, 2, 0),
+            (1, 3, 1),
+            (2, 3, 0),
+            (3, 3, 2),
+            (4, 3, 0),
+            (5, 3, 2),
+            (2, 4, 0),
+            (3, 4, 2),
+            (4, 4, 2),
+            (3, 5, 2),
+            (4, 6, 2),
+        ],
+        (_, 1) => &[(1, 2, 1), (2, 3, 1), (3, 3, 0), (4, 3, 0), (3, 4, 2), (4, 4, 2), (5, 4, 2), (6, 5, 2)],
+        (_, 2) => &[
+            (5, 1, 1),
+            (3, 2, 1),
+            (4, 2, 0),
+            (5, 2, 0),
+            (2, 3, 1),
+            (3, 3, 2),
+            (4, 3, 0),
+            (5, 3, 2),
+            (2, 4, 2),
+            (3, 4, 0),
+            (4, 4, 2),
+            (1, 5, 2),
+        ],
+        _ => &[(5, 2, 1), (4, 3, 1), (3, 3, 0), (2, 4, 0), (3, 4, 2), (1, 5, 2)],
+    };
+    // leaves get a dark edge, or they are lost over gold grass
+    let mut im = Img::new(9, 9);
+    let mut lay = |dx: i32, dy: i32, flat: Option<u32>| {
+        for &(x, y, t) in px {
+            im.set(x + 1 + dx, y + 1 + dy, flat.unwrap_or([c, hi, lo][t as usize]))
+        }
+    };
+    if kind != 2 {
+        for (x, y) in [(0, 1), (1, 0), (-1, 0), (0, -1)] {
+            lay(x, y, Some(tone(c, -3.2)))
+        }
+    }
+    lay(0, 0, None);
+    im
+}

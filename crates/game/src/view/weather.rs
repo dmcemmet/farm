@@ -1,8 +1,9 @@
 //! Rain, snow, and whatever the wind carries.
 use super::*;
 
-pub(super) fn draw(w: &World, white: Sp, f: &mut Frame, (cx, cy): (i32, i32), season: usize, t: f32) {
+pub(super) fn draw(w: &World, a: &mut Atlas, f: &mut Frame, (cx, cy): (i32, i32), season: usize, t: f32) {
     let wt = (t * 15.0).floor() as i32;
+    let white = a.white;
     match w.sky() {
         Weather::Rain | Weather::Storm => {
             let n = if w.sky() == Weather::Storm { 150 } else { 90 };
@@ -22,45 +23,81 @@ pub(super) fn draw(w: &World, white: Sp, f: &mut Frame, (cx, cy): (i32, i32), se
                 f.world.push(quad(white, x - e, y).size(1 + e * 2, 1).flat(0x60e0f0ff))
             }
         }
-        Weather::Snow => {
-            for i in 0..110 {
-                let sp = 1 + (hash(i, 0, 7) % 3) as i32;
-                let x = ((hash(i, 1, 7) % 2000) as i32 - wt / 2 + ((wt + i * 7) as f32 / 9.0).sin().round() as i32 * 2 - cx)
-                    .rem_euclid(f.w + 8)
-                    - 4;
-                let y = ((hash(i, 2, 7) % 2000) as i32 + wt * sp - cy).rem_euclid(f.h + 8) - 4;
-                let s = 1 + (sp == 3) as i32;
-                f.world.push(quad(white, x, y).size(s, s).flat(0xe0ffffff));
-            }
-        }
+        Weather::Snow => flakes(f, white, (cx, cy), t, 260),
+        // even a bright winter's day has a few on the air
+        _ if season == 3 => flakes(f, white, (cx, cy), t, if w.sky() == Weather::Wind { 160 } else { 110 }),
         _ => {}
     }
     let petals = w.scene.as_ref().is_some_and(|s| s.petals) || w.fest.as_ref().is_some_and(|x| DATA.fests[x.def].id == "blossom");
-    let n = if petals {
-        70
-    } else if w.sky() == Weather::Wind {
-        40
-    } else if season == 2 {
-        8
-    } else if season == 0 && w.sky() == Weather::Sun {
-        6
-    } else {
-        0
-    };
-    let cols: [u32; 3] = if petals || season == 0 {
-        [0xffc0d8, 0xffe0ec, 0xf8a0c0]
-    } else if season == 2 {
-        [0xe88038, 0xc84830, 0xf0b840]
-    } else {
-        [0x88c858, 0x68a840, 0xb0e078]
+    let windy = w.sky() == Weather::Wind;
+    let wet = w.raining();
+    let (kind, n) = match season {
+        _ if petals => (2, 60),
+        0 => (
+            2,
+            if windy {
+                34
+            } else if wet {
+                0
+            } else {
+                14
+            },
+        ),
+        1 => (1, if windy { 24 } else { 0 }),
+        2 => (
+            0,
+            if windy {
+                46
+            } else if wet {
+                10
+            } else {
+                26
+            },
+        ),
+        _ => (1, 0),
     };
     for i in 0..n {
-        let sp = if w.sky() == Weather::Wind { 5 } else { 1 } + (hash(i, 0, 5) % 2) as i32;
-        let x = ((hash(i, 1, 5) % 2000) as i32 + wt * sp - cx).rem_euclid(f.w + 8) - 4;
-        let y = ((hash(i, 2, 5) % 2000) as i32 + wt * 2 / 3 + ((wt + i * 11) as f32 / 7.0).sin() as i32 * 3 - cy)
-            .rem_euclid(f.h + 8)
-            - 4;
-        let flip = (wt / 3 + i) % 2;
-        f.world.push(quad(white, x, y).size(2 + flip, 2 - flip).flat(rgb(cols[i as usize % 3])));
+        // they sway as they come down, and turn over at each end of the swing
+        let me = wt as f32 / 15.0 + hf(i, 3, 5) * 20.0;
+        let swing = (me * (1.1 + hf(i, 4, 5) * 0.7)).sin();
+        let drift = if windy { 78.0 } else { 9.0 } + hf(i, 5, 5) * 12.0;
+        let fall = if kind == 2 { 13.0 } else { 19.0 } + hf(i, 6, 5) * 9.0;
+        let x = ((hash(i, 1, 5) % 2000) as i32 + (me * drift + swing * 11.0) as i32 - cx).rem_euclid(f.w + 14) - 7;
+        let y = ((hash(i, 2, 5) % 2000) as i32 + (me * fall - swing.abs() * 5.0) as i32 - cy).rem_euclid(f.h + 14) - 7;
+        let turn = if windy { (me * 7.0) as u32 } else { (swing * 1.99 + 2.0) as u32 };
+        f.world.push(quad(leaf(a, kind, hash(i, 7, 5) % 5, turn % 4), x, y))
+    }
+}
+
+pub(super) fn leaf(a: &mut Atlas, kind: u32, col: u32, f: u32) -> Sp {
+    a.get(key("leaf", &[kind, col, f]), || art::wild::leaf(kind, col, f))
+}
+
+/// Snow in three depths: the near flakes are bigger and fall faster.
+fn flakes(f: &mut Frame, white: Sp, (cx, cy): (i32, i32), t: f32, n: i32) {
+    let t = (t * 15.0).floor() / 15.0;
+    for i in 0..n {
+        let near = [0, 0, 1, 1, 2, 2][hash(i, 0, 7) as usize % 6];
+        let sway = (t * (0.7 + hf(i, 3, 7) * 0.6) + i as f32).sin() * (3.0 + near as f32 * 2.0);
+        let fall = [16.0, 25.0, 36.0][near as usize] + hf(i, 4, 7) * 6.0;
+        let x = ((hash(i, 1, 7) % 2000) as i32 + (sway - t * (5.0 + near as f32 * 3.0)) as i32 - cx).rem_euclid(f.w + 12) - 6;
+        let y = ((hash(i, 2, 7) % 2000) as i32 + (t * fall) as i32 - cy).rem_euclid(f.h + 12) - 6;
+        // white on snow is lost without a little shade beneath it
+        let shade = 0x986c84b0;
+        match near {
+            0 => {
+                f.world.push(quad(white, x, y + 1).size(1, 1).flat(shade));
+                f.world.push(quad(white, x, y).size(1, 1).flat(0xe8ffffff))
+            }
+            1 => {
+                f.world.push(quad(white, x, y + 2).size(2, 1).flat(shade));
+                f.world.push(quad(white, x, y).size(2, 2).flat(0xf0ffffff))
+            }
+            _ => {
+                f.world.push(quad(white, x, y + 3).size(3, 1).flat(shade));
+                f.world.push(quad(white, x - 1, y + 1).size(4, 1).flat(0xf4ffffff));
+                f.world.push(quad(white, x, y).size(2, 3).flat(0xf4ffffff))
+            }
+        }
     }
 }

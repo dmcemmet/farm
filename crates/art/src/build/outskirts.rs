@@ -330,7 +330,8 @@ pub(super) fn witchhut(b: &mut B, lot: &Lot) {
             if (x + j / 6 % 2 * 4) % 8 == 0 {
                 l -= 0.6
             }
-            b.im.set(x, j + 1, tone(c[2], l))
+            b.im.set(x, j + 1, tone(c[2], l));
+            b.tiles.set(x, j + 1, tone(c[2], l))
         }
     }
     for i in 0..w - 6 {

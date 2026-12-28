@@ -643,10 +643,67 @@ pub fn bake(m: &Map, season: usize) -> Img {
             }
         }
     }
+    if outdoor && season == 3 {
+        // snow drifts over the paving and the tracks, and is trodden thin where people walk
+        for y in 0..im.h {
+            for x in 0..im.w {
+                let g = tg(x, y);
+                let bare = match g {
+                    G::Cobble => 0.47,
+                    G::Dirt => 0.56,
+                    G::Plank => 0.6,
+                    _ => continue,
+                };
+                let n = noise(x as f32 / 38.0, y as f32 / 26.0, 221) * 0.7 + noise(x as f32 / 9.0, y as f32 / 7.0, 222) * 0.3;
+                let p = im.get(x, y);
+                let c = if (n - bare) * 7.0 > bayer(x, y) {
+                    mix(rgb(if n > bare + 0.16 { 0xf0f6fc } else { 0xe0eaf6 }), p, 0.12)
+                } else {
+                    mix(p, rgb(0xd8e4f4), 0.14)
+                };
+                im.set(x, y, c)
+            }
+        }
+    }
     if outdoor {
         scatter(m, season, &mut im, &|x, y| tg(x, y))
     }
     im
+}
+
+/// A spring bulb in flower, its foot at `x`, `y`: tulip, daffodil, crocus or bluebell.
+fn bulb(im: &mut Img, x: i32, y: i32, kind: usize, leaf: u32) {
+    let c = rgb([[0xe85a50u32, 0xf4a0b0, 0xf4c848][(x + y).rem_euclid(3) as usize], 0xf8dc58, 0xa888d8, 0x6c88d0][kind]);
+    let (hi, lo) = (tone(c, 0.9), tone(c, -1.0));
+    let h = [6, 6, 3, 6][kind];
+    im.line(x, y, x, y - h, tone(leaf, -0.4));
+    im.line(x - 1, y, x - 2, y - h / 2, tone(leaf, 0.8));
+    im.line(x + 1, y, x + 2, y - h / 2 + 1, leaf);
+    let t = y - h;
+    match kind {
+        0 => {
+            im.rect(x - 1, t - 2, 3, 3, c);
+            im.set(x, t - 2, lo);
+            im.set(x - 1, t - 1, hi);
+            im.set(x + 1, t, lo)
+        }
+        1 => {
+            im.rect(x - 1, t - 1, 3, 1, hi);
+            im.rect(x, t - 2, 1, 3, hi);
+            im.set(x, t - 1, rgb(0xe88c30))
+        }
+        2 => {
+            im.rect(x - 1, t - 1, 3, 2, c);
+            im.set(x - 1, t - 2, hi);
+            im.set(x + 1, t - 2, lo);
+            im.set(x, t - 1, rgb(0xf8c850))
+        }
+        _ => {
+            for (a, b, p) in [(0, -1, c), (1, 0, hi), (2, 1, lo), (-1, 1, c), (1, 2, c)] {
+                im.set(x + a, t + b, p)
+            }
+        }
+    }
 }
 
 /// Small sprites pressed into the ground: flowers in drifts, clover, leaves, mushrooms, pebbles, reeds.
@@ -671,7 +728,15 @@ fn scatter(m: &Map, season: usize, im: &mut Img, tg: &dyn Fn(i32, i32) -> G) {
             let shady = trees.iter().any(|t| (t.0 - x).abs() < 34 && (t.1 - y).abs() < 22);
             match season {
                 0 | 1 => {
-                    if drift > 0.58 && k % 10 < 7 {
+                    // spring is the time for flowers: the drifts reach further, and bulbs come up among them
+                    let spring = season == 0;
+                    if spring && k % 23 < 2 + 3 * (drift > 0.5) as u32 {
+                        let sp = (noise(x as f32 / 70.0, y as f32 / 70.0, 209) * 9.0) as usize;
+                        for i in 0..2 + (k % 3) as i32 {
+                            let (a, b) = (i * 4 - 4 + (hash(i, k as i32, 11) % 2) as i32, (hash(i, k as i32, 12) % 5) as i32 - 2);
+                            bulb(im, x + a, y + b, sp % 4, bl)
+                        }
+                    } else if drift > if spring { 0.47 } else { 0.58 } && k % 10 < 7 {
                         // one species to a drift
                         let sp = (noise(x as f32 / 90.0, y as f32 / 90.0, 205) * 7.0) as usize % 6;
                         let (c, heart) = [
@@ -753,6 +818,28 @@ fn scatter(m: &Map, season: usize, im: &mut Img, tg: &dyn Fn(i32, i32) -> G) {
                     im.rect(x, y - 3, 2, 1, tone(rgb(c), 1.0));
                     im.set(x, y - 2, rgb(0xfff4e8));
                     im.set(x + 1, y + 2, rgb(0xc8b8a0))
+                }
+            }
+        }
+        if matches!(g, G::Cobble | G::Dirt | G::Plank) && all(&|q| q != G::Water) {
+            // blown in from the trees: leaves in autumn, a few petals in spring
+            let n = match season {
+                2 if k % 10 < 3 => 2 + (k % 3) as i32,
+                0 if k % 14 == 5 => 2,
+                _ => 0,
+            };
+            for i in 0..n {
+                let (a, b) = ((hash(i, k as i32, 15) % 13) as i32 - 6, (hash(i, k as i32, 16) % 9) as i32 - 4);
+                let c = rgb(if season == 2 {
+                    p.leaf[(hash(i, k as i32, 17) % 3) as usize]
+                } else {
+                    [0xf8c0d4, 0xfce4ec][i as usize % 2]
+                });
+                im.set(x + a, y + b, c);
+                im.set(x + a + 1, y + b, tone(c, 0.9));
+                if season == 2 {
+                    im.set(x + a, y + b + 1, tone(c, -1.2));
+                    im.set(x + a + 1, y + b + 1, tone(c, -0.5))
                 }
             }
         }

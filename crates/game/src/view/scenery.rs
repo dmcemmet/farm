@@ -46,7 +46,7 @@ impl View {
                         "mapletree" => 3,
                         _ => sim::farm::wild_tree(m, p.x, p.y, p.var),
                     };
-                    self.tree(w, c, p.x + (p.w - 1) / 2, p.y + p.h - 1, kind, 0, season, slow);
+                    self.tree(w, c, p.x + (p.w - 1) / 2, p.y + p.h - 1, kind, 0, season, t);
                     continue;
                 }
                 "pasture_animal" => {
@@ -438,7 +438,35 @@ impl View {
             }
         }
     }
-    pub(super) fn tree(&mut self, w: &World, c: &mut Dc, tx: i32, ty: i32, kind: u8, fruit: u8, season: usize, slow: u32) {
+    /// Leaves let go one at a time, rock their way down and lie for a while where they land.
+    fn shed(c: &mut Dc, x: i32, y: i32, (tx, ty): (i32, i32), t: f32) {
+        let t = (t * 15.0).floor() / 15.0;
+        for i in 0..3 {
+            let s = hash(tx, ty, 300 + i);
+            let long = 8.0 + hf(tx, ty, 310 + i) * 6.0;
+            let turn = t / long + hf(tx, ty, 320 + i);
+            let (k, u) = (turn.floor() as i32, turn.fract() * long);
+            let h = hash(k, s as i32 & 0xffff, 330);
+            // from somewhere in the crown to somewhere round the foot
+            let (from, to) = (30 + (h % 28) as i32, (h / 28 % 22) as i32 - 6);
+            let left = (h / 616 % 48) as i32 - 24;
+            let down = (from + to) as f32;
+            let fall = down / 17.0;
+            let go = (u / fall).min(1.0);
+            let swing = (u * 2.1).sin() * (1.0 - go * go);
+            let rest = u - fall;
+            let fade = if rest > 3.0 { ((4.0 - rest) * 255.0).clamp(0.0, 255.0) as u32 } else { 255 };
+            if fade == 0 {
+                continue;
+            }
+            let f = if rest > 0.0 { h % 2 * 2 } else { (swing * 1.99 + 2.0) as u32 % 4 };
+            let sp = weather::leaf(c.a, 0, h / 7 % 5, f);
+            let at = quad(sp, x + left + (swing * 9.0 + go * 6.0) as i32, y - from + (down * go - swing.abs() * 3.0) as i32);
+            c.push(if rest > 0.0 { -24000 } else { y + to.max(0) + 4 }, at.tint(fade << 24 | 0xffffff))
+        }
+    }
+    pub(super) fn tree(&mut self, w: &World, c: &mut Dc, tx: i32, ty: i32, kind: u8, fruit: u8, season: usize, t: f32) {
+        let slow = (t * 1.6) as u32 % 8;
         let (x, y) = (tx * 16 + 8, ty * 16 + 16);
         if !c.near(x - 40, y - 108, 80, 112) {
             return;
@@ -465,6 +493,9 @@ impl View {
         } else {
             0
         };
+        if season == 2 && !sim::farm::evergreen(kind) && !w.raining() {
+            Self::shed(c, x, y, (tx, ty), t)
+        }
         let hit = w.p.act.as_ref().is_some_and(|a| a.done && a.target == (tx, ty) && a.t < a.dur * 0.8);
         if c.sun.dark > 0 {
             let up = if bare {
@@ -567,7 +598,7 @@ impl View {
                 }
             }
             match o {
-                Obj::Tree { kind, stage: 4, fruit, .. } => self.tree(w, c, x, y, *kind, *fruit, season, slow),
+                Obj::Tree { kind, stage: 4, fruit, .. } => self.tree(w, c, x, y, *kind, *fruit, season, t),
                 Obj::Tree { kind, stage, .. } => {
                     let sp = c
                         .get("sap", &[*kind as u32, *stage as u32, season as u32], || art::props::sapling(*kind, *stage, season));

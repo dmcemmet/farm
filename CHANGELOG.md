@@ -7,6 +7,9 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - You can choose the shape of your face, three new expressions and eleven new haircuts.
 - Rabbits, squirrels, hedgehogs, frogs, ducks and crabs live around the valley, and keep their distance.
 - Birds pass overhead, different ones in each season, and bats and owls come out at night.
+- Leaves fall from the trees in autumn, spring brings far more flowers, and snow drifts down all winter.
+- Snow lies on roofs, paths and paving in winter, and nothing flowers outside the houses.
+- The village square runs into the roads that meet it, stone by stone.
 - The hoe clears any shrub, flower, weed or tall grass as it tills.
 - The scythe and the axe clear every shrub and flower on the farm, too.
 - Saplings come down in fewer blows.
