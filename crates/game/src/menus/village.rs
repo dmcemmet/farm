@@ -203,7 +203,7 @@ pub(super) fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
                 }
             }
             cx.text_r(
-                x + wd - 58,
+                x + wd - 66,
                 y + 1,
                 &if got >= n { "Done".to_string() } else { format!("{}/{}", commas(got.into()), commas(n.into())) },
                 if got >= n { GREEN } else { INK },

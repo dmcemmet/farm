@@ -108,7 +108,7 @@ checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 
 [[package]]
 name = "art"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "png",
  "sim",
@@ -694,7 +694,7 @@ dependencies = [
 
 [[package]]
 name = "game"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "art",
  "ron",
@@ -793,7 +793,7 @@ dependencies = [
 
 [[package]]
 name = "gpu"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "art",
  "pollster",
@@ -848,7 +848,7 @@ dependencies = [
 
 [[package]]
 name = "harness"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "art",
  "game",
@@ -2030,7 +2030,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "sim"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "ron",
  "serde",
@@ -2744,7 +2744,7 @@ dependencies = [
 
 [[package]]
 name = "wickmere"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "art",
  "cpal",

@@ -139,7 +139,8 @@ pub fn updates(cx: &mut Cx, a: R, up: &mut Updates, playing: bool) -> Out {
         cx.text(b.x + 4, y, if coming { "What it brings" } else { "New in this version" }, INK);
         y += 13;
         for n in notes {
-            if y + 10 > foot - if playing { 12 } else { 0 } {
+            let tall = font::wrap(n, b.w - 20).len() as i32 * font::LINE;
+            if y + tall > foot - if playing { 12 } else { 0 } {
                 break;
             }
             cx.fill(r(b.x + 6, y + 3, 2, 2), SOFT);

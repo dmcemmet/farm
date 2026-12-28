@@ -170,6 +170,7 @@ pub(super) fn finds(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         }
         let q = cx.area(key("cf", &[i.0 as u32]), r(x, y, 20, 20));
         cx.slot_bg(x, y, false, q.hot);
+        cx.in_grid(r(x, y, 20, 20), q.hot);
         let s = cx.sprite("item", &[i.0 as u32], || art::items::icon(*i));
         let n = w.collection.get(i.key()).copied();
         if n.is_some() {
@@ -214,17 +215,17 @@ pub(super) fn perks(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
     let b = a.inset(10);
     for (i, p) in PERKS.iter().enumerate() {
         let (sk, k) = (p.skill, i % 3);
-        let (x, y) = (b.x + 78 + k as i32 * 26, b.y + 4 + sk as i32 * 19);
+        let (x, y) = (b.x + 78 + k as i32 * 26, b.y + 4 + sk as i32 * 18);
         if k == 0 {
             cx.icon(it(SKILL_ICONS[sk]), b.x, y);
             cx.text(b.x + 18, y + 5, SKILLS[sk], INK);
         }
-        let q = cx.area(key("pk", &[i as u32]), r(x, y, 24, 18));
+        let q = cx.area(key("pk", &[i as u32]), r(x, y, 24, 17));
         let own = w.p.perk(p.id);
         let can = w.p.level(sk) >= p.level;
-        cx.fill(r(x, y, 24, 18), if q.hot { 0xffd8bc84 } else { 0xff5f564b });
+        cx.fill(r(x, y, 24, 17), if q.hot { 0xffd8bc84 } else { 0xff5f564b });
         cx.fill(
-            r(x + 1, y + 1, 22, 16),
+            r(x + 1, y + 1, 22, 15),
             if own {
                 0xffc88838
             } else if can && w.p.essence >= p.cost {

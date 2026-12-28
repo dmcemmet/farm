@@ -459,7 +459,8 @@ pub const SCENES: &[Scene] = &[
     ("mountain_springs", || done(Rig::world(1, 9, 10.0).at(Mountain, 19, 24, Dir::Up))),
     ("mountain_hermitage", || done(Rig::world(3, 9, 10.0).at(Mountain, 9, 19, Dir::Up))),
     ("inn", || evening(2, 19.0, 14, 8)),
-    ("inn_upstairs", || done(Rig::world(0, 2, 22.8).at(InnUp, 12, 6, Dir::Up))),
+    ("clock_aside", || done(Rig::world(0, 9, 11.0).at(Bakery, 24, 4, Dir::Down))),
+    ("inn_upstairs", || done(Rig::world(0, 2, 22.8).at(InnUp, 12, 10, Dir::Up))),
     ("inn_supper", || evening(3, 19.5, 27, 8)),
     ("inn_friday", || {
         let mut r = evening(5, 20.0, 13, 8);
@@ -508,7 +509,7 @@ pub const SCENES: &[Scene] = &[
         r
     }),
     ("fishing_run", || angler(Dir::Right, (36, 35))),
-    ("fishing_up", || angler(Dir::Up, (33, 32))),
+    ("fishing_up", || angler(Dir::Up, (30, 34))),
     ("fishing_left", || angler(Dir::Left, (29, 35))),
     ("cut_flood", || {
         let mut r = Rig::world(1, 9, 19.0);

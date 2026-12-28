@@ -97,6 +97,9 @@ pub struct Cx<'a> {
     /// Seconds on the quantised animation clock.
     pub t: f32,
     pub tip: Option<(String, String)>,
+    /// The blocks of slots drawn so far, and which of them the tip is about.
+    pub grids: Vec<R>,
+    pub tip_grid: Option<usize>,
 }
 
 impl Focus {
@@ -785,11 +788,25 @@ impl<'a> Cx<'a> {
         });
         self.put(s, x, y);
     }
+    /// Count a slot into the block it belongs to, so that a tip about it can keep clear of its neighbours.
+    pub fn in_grid(&mut self, a: R, hot: bool) {
+        match self.grids.last_mut() {
+            Some(g) if a.y >= g.y && a.y <= g.y2() + 6 && a.x <= g.x2() + 6 => {
+                let (x, y) = (g.x.min(a.x), g.y.min(a.y));
+                *g = r(x, y, g.x2().max(a.x2()) - x, g.y2().max(a.y2()) - y)
+            }
+            _ => self.grids.push(a),
+        }
+        if hot {
+            self.tip_grid = Some(self.grids.len() - 1)
+        }
+    }
     /// Inventory slot widget, 20x20.
     pub fn slot(&mut self, w: &World, id: u64, x: i32, y: i32, s: Option<&Stack>, on: bool, dim: bool) -> Resp {
         let a = r(x, y, 20, 20);
         let q = self.area(id, a);
         self.slot_bg(x, y, on, q.hot);
+        self.in_grid(a, q.hot);
         if let Some(s) = s {
             self.stack(w, s, x + 2, y + 2);
             if q.hot {
@@ -892,7 +909,13 @@ impl<'a> Cx<'a> {
         } else {
             self.focus.cur.and_then(|c| self.focus.now.iter().find(|w| w.0 == c)).map(|w| (w.1.x2() + 4, w.1.y + 4))
         };
-        let Some((x, y)) = anchor else { return };
+        let Some((mut x, mut y)) = anchor else { return };
+        // going from slot to slot without a pointer, the ones around must stay in sight
+        if let (false, Some(g)) = (self.focus.mouse, self.tip_grid.map(|i| self.grids[i])) {
+            // low down there are button hints on the left
+            x = if g.y2() * 5 > self.h() * 3 { g.x2() - w } else { (x - 24).min(g.x2() - w).max(g.x) };
+            y = if g.y2() + 4 + h <= self.h() - 4 { g.y2() + 4 } else { g.y - 4 - h }
+        }
         let x = if x + w > self.w() - 4 { (x - w - 26).max(4) } else { x };
         let y = y.min(self.h() - h - 4).max(4);
         self.panel_small(r(x, y, w, h));

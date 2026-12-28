@@ -2,6 +2,13 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.2.3
+
+- What an item is no longer covers the items beside it when you use keys or a controller.
+- The clock slides away when you walk under it, and the tools do while somebody is talking.
+- Messages wait until the bag is closed, and never cover the health of whatever you're fighting.
+- Butterflies stay off the open sea.
+
 ## 0.2.2
 
 - Walking into another part of the valley no longer makes the game pause.

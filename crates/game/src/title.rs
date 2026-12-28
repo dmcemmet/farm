@@ -148,7 +148,18 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
     let tm = &mut g.title;
     let mut save_set = false;
     {
-        let mut c = Cx { atlas: &mut g.atlas, f: &mut g.frame, inp, focus: &mut g.focus, ptr, sfx: &mut g.sounds, t, tip: None };
+        let mut c = Cx {
+            atlas: &mut g.atlas,
+            f: &mut g.frame,
+            inp,
+            focus: &mut g.focus,
+            ptr,
+            sfx: &mut g.sounds,
+            t,
+            tip: None,
+            grids: vec![],
+            tip_grid: None,
+        };
         let cx = &mut c;
         cx.fill(r(0, 0, vw, vh), 0x38140c28);
         let x = vw / 2 - 60;

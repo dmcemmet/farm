@@ -76,6 +76,8 @@ pub struct Game {
     idle: f32,
     fade: f32,
     bars: f32,
+    /// How far the clock has slid out of the way of the player, 0 to 1.
+    tuck: f32,
     path: Vec<(i32, i32)>,
     path_hit: bool,
     held_use: bool,
@@ -122,6 +124,7 @@ impl Game {
             idle: 9.0,
             fade: 1.0,
             bars: 0.0,
+            tuck: 0.0,
             path: vec![],
             path_hit: false,
             held_use: false,
@@ -440,6 +443,9 @@ impl Game {
             self.view.shake = 0.0
         }
         let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
+        // rooms are drawn right up to the corner, so the clock moves up when somebody walks under it
+        let under = self.menu.is_none() && at.0 > vw - 145 && at.1 < 84;
+        self.tuck = (self.tuck + if under { inp.dt } else { -inp.dt } * 5.0).clamp(0.0, 1.0);
         let float = self.w.fishing.as_ref().map_or(at, |f| self.view.world_to_screen(&self.frame, f.bob.0, f.bob.1));
         self.title.ui_from = self.frame.ui.len();
 
@@ -466,7 +472,10 @@ impl Game {
                 sfx: &mut self.sounds,
                 t,
                 tip: None,
+                grids: vec![],
+                tip_grid: None,
             };
+            let tabs = matches!(menu, Some(Menu::Bag(_)));
             if self.w.scene.is_none() && menu.is_none() {
                 for (at, s) in &words {
                     hud::bubble(&mut cx, at.0, at.1, s)
@@ -476,13 +485,13 @@ impl Game {
                 picked = hud::draw(
                     &mut cx,
                     &self.w,
-                    &self.toasts,
                     &self.gots,
                     self.banner.as_ref(),
                     hint.as_deref(),
                     self.spell,
                     self.idle,
-                    !matches!(menu, Some(Menu::Bag(_))),
+                    if tabs { 120 } else { (self.tuck * 60.0) as i32 },
+                    talk.is_some(),
                 );
             }
             if let Some(f) = &self.w.fishing {
@@ -495,6 +504,10 @@ impl Game {
                 out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings, &mut self.updates)
             } else if let Some(k) = &mut talk {
                 done = hud::talk(&mut cx, &self.w, k, self.settings.text)
+            }
+            // above a counter or a chest; the pages of the bag need the room, and messages wait for them
+            if self.w.scene.is_none() && !tabs {
+                hud::toasts(&mut cx, &self.w, &self.toasts)
             }
             cx.draw_tip();
         }
@@ -601,8 +614,10 @@ impl Game {
     }
     /// Age the messages along the edges of the screen.
     fn notices(&mut self, dt: f32) {
-        for t in &mut self.toasts {
-            t.t += dt
+        if !matches!(self.menu, Some(Menu::Bag(_))) {
+            for t in &mut self.toasts {
+                t.t += dt
+            }
         }
         self.toasts.retain(|t| t.t < 3.2 + t.text.len() as f32 * 0.03);
         for t in &mut self.gots {
