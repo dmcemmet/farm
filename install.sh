@@ -48,7 +48,7 @@ main() {
             return ;;
     esac
 
-    [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ] || die "This is for 64-bit Linux. Other systems: $base"
+    [ "$(uname -s) $(uname -m)" = "Linux x86_64" ] || die "This is for 64-bit Linux. Other systems: $base"
     local c; for c in curl sha256sum; do command -v "$c" >/dev/null || die "Please install $c first."; done
 
     local list version sha
@@ -56,7 +56,7 @@ main() {
     list=$(get "$base/latest/download/manifest.txt") || die "Couldn't reach $base. Is there a release yet?"
     version=$(sed -n '1s/^version \([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$/\1/p' <<<"$list")
     sha=$(awk -v f="$file" '$3 == f { print $1 }' <<<"$list")
-    [ -n "$version" ] && [ ${#sha} = 64 ] || die "The release list doesn't make sense. Nothing was changed."
+    if [ -z "$version" ] || [ ${#sha} != 64 ]; then die "The release list doesn't make sense. Nothing was changed."; fi
 
     mkdir -p "$dir" "${bin%/*}" "${entry%/*}" "${icon%/*}"
     if [ -f "$dir/wickmere" ] && [ "$(sha256sum <"$dir/wickmere" | cut -d' ' -f1)" = "$sha" ]; then
