@@ -81,7 +81,38 @@ fn dt(c: u32, l: f32, x: i32, y: i32) -> u32 {
     tone(c, (l * 2.0 + bayer(x, y) - 0.5).round() / 2.0)
 }
 
+/// Go over a picture a row at a time, on as many threads as asked. `f` gets the row's number and its pixels.
+fn rows<T: Send>(v: &mut [T], w: i32, threads: usize, f: impl Fn(i32, &mut [T]) + Sync) {
+    const BAND: usize = 16;
+    let w = w as usize;
+    let work = std::sync::Mutex::new(v.chunks_mut(w * BAND).enumerate());
+    let go = || loop {
+        let next = work.lock().unwrap().next();
+        let Some((i, band)) = next else { break };
+        for (j, row) in band.chunks_mut(w).enumerate() {
+            f((i * BAND + j) as i32, row)
+        }
+    };
+    if threads < 2 {
+        return go();
+    }
+    std::thread::scope(|s| {
+        for _ in 1..threads {
+            s.spawn(go);
+        }
+        go()
+    })
+}
+
+/// The ground of a whole map, as fast as the machine can.
 pub fn bake(m: &Map, season: usize) -> Img {
+    bake_on(m, season, std::thread::available_parallelism().map_or(1, |n| n.get()).min(8))
+}
+/// The same without getting in anybody's way.
+pub fn bake_quietly(m: &Map, season: usize) -> Img {
+    bake_on(m, season, 1)
+}
+fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
     let (w, h) = (m.w * 16, m.h * 16);
     let n = (w * h) as usize;
     let at = |x: i32, y: i32| m.at(x.clamp(0, m.w - 1), y.clamp(0, m.h - 1));
@@ -96,10 +127,10 @@ pub fn bake(m: &Map, season: usize) -> Img {
             plain[(ty * m.w + tx) as usize] = hard(c) || (-2..=2).all(|a| (-2..=2).all(|b| at(tx + a, ty + b) == c))
         }
     }
-    for y in 0..h {
+    rows(&mut t, w, threads, |y, t| {
         for x in 0..w {
             let c = at(x / 16, y / 16);
-            let i = (y * w + x) as usize;
+            let i = x as usize;
             if plain[((y / 16) * m.w + x / 16) as usize] {
                 t[i] = c;
                 continue;
@@ -153,7 +184,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
                 .map(|v| v.0)
                 .unwrap_or(c);
         }
-    }
+    });
     // cobbles are laid whole: a stone belongs to the road or it doesn't
     let stone = |x: i32, y: i32| -> (i32, i32, i32, i32) {
         let row = y.div_euclid(7);
@@ -164,10 +195,10 @@ pub fn bake(m: &Map, season: usize) -> Img {
     };
     if t.contains(&G::Cobble) {
         let old = t.clone();
-        for y in 0..h {
+        rows(&mut t, w, threads, |y, t| {
             for x in 0..w {
-                let i = (y * w + x) as usize;
-                let c = old[i];
+                let i = x as usize;
+                let c = old[(y * w + x) as usize];
                 if hard(c) || is_wet(c) {
                     continue;
                 }
@@ -180,7 +211,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
                     t[i] = G::Dirt
                 }
             }
-        }
+        });
     }
     let tg = |x: i32, y: i32| t[(y.clamp(0, h - 1) * w + x.clamp(0, w - 1)) as usize];
     let p = pal(season);
@@ -274,7 +305,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
     }
     // centre of a plaza gets a laid pattern
     let hub = m.props.iter().find(|q| q.kind == "fountain").map(|q| ((q.x * 16 + q.w * 8) as f32, ((q.y + q.h) * 16 - 2) as f32));
-    for y in 0..h {
+    rows(&mut im.px, w, threads, |y, px_row| {
         for x in 0..w {
             let g = tg(x, y);
             let (tx, ty) = (x / 16, y / 16);
@@ -335,19 +366,15 @@ pub fn bake(m: &Map, season: usize) -> Img {
                     if let Some(d) = (1..=7).find(|d| is_wet(tg(x + d, y))) {
                         let r = ramp(if season == 3 { 0xc4c8d0 } else { 0xb8ac98 });
                         let k = y.rem_euclid(12);
-                        im.set(
-                            x,
-                            y,
-                            if d == 7 || k == 11 {
-                                r[0]
-                            } else if d == 1 {
-                                r[1]
-                            } else if k == 0 || d == 6 {
-                                r[4]
-                            } else {
-                                tone(r[3], (hf(y.div_euclid(12), 3, 61) - 0.5) * 0.8)
-                            },
-                        );
+                        px_row[x as usize] = if d == 7 || k == 11 {
+                            r[0]
+                        } else if d == 1 {
+                            r[1]
+                        } else if k == 0 || d == 6 {
+                            r[4]
+                        } else {
+                            tone(r[3], (hf(y.div_euclid(12), 3, 61) - 0.5) * 0.8)
+                        };
                         continue;
                     }
                     let (id, row, sx, sy) = stone(x, y);
@@ -459,16 +486,17 @@ pub fn bake(m: &Map, season: usize) -> Img {
                 }
                 G::CaveWall => cave_wall(m, x, y, drop[i], rise[i], &|a, b| matches!(tg(a, b), G::CaveWall)),
             };
-            im.px[i] = c;
+            px_row[x as usize] = c;
         }
-    }
+    });
     // 2. lips, banks and shadows where materials meet
     let src = im.clone();
     let gr = |g: G| matches!(g, G::Grass | G::Meadow);
-    for y in 0..h {
+    rows(&mut im.px, w, threads, |y, px| {
         for x in 0..w {
             let g = tg(x, y);
-            let i = (y * w + x) as usize;
+            let i = x as usize;
+            let under = src.px[(y * w + x) as usize];
             if hard(g) && g != G::Plank || matches!(g, G::Cliff | G::CaveWall) {
                 continue;
             }
@@ -500,7 +528,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
                         }
                     });
                     let v = hf(x / 4, y / 3, 43);
-                    im.px[i] = tone(
+                    px[i] = tone(
                         b,
                         if d == bank {
                             -2.2
@@ -512,7 +540,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
                     );
                     // grass hangs over the edge
                     if gr(above) && d <= (hash(x, 0, 44) % 4) as i32 {
-                        im.px[i] = tone(rgb(p.blade), if d == 1 { 0.3 } else { -0.4 })
+                        px[i] = tone(rgb(p.blade), if d == 1 { 0.3 } else { -0.4 })
                     }
                     continue;
                 }
@@ -527,7 +555,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
                 }
                 let near = near.min((d - bank).max(1) as f32) + (noise(x as f32 / 6.0, y as f32 / 6.0, 47) - 0.5) * 2.5;
                 let th = bayer(x, y) * 3.0;
-                im.px[i] = if g == G::Lava {
+                px[i] = if g == G::Lava {
                     if near < 2.0 {
                         rgb(0xffe070)
                     } else if near < 5.0 {
@@ -560,11 +588,11 @@ pub fn bake(m: &Map, season: usize) -> Img {
                     }
                 }
                 if e == 1 {
-                    im.px[i] = tone(rgb(p.blade), if gr(tg(x, y + 1)) { 0.2 } else { -1.2 })
+                    px[i] = tone(rgb(p.blade), if gr(tg(x, y + 1)) { 0.2 } else { -1.2 })
                 } else if e == 2 && hash(x, y, 45) % 3 != 0 {
-                    im.px[i] = mix(src.px[i], rgb(p.blade), 0.7)
+                    px[i] = mix(under, rgb(p.blade), 0.7)
                 } else if e == 3 && bayer(x, y) > 0.5 {
-                    im.px[i] = mix(src.px[i], rgb(p.blade), 0.4)
+                    px[i] = mix(under, rgb(p.blade), 0.4)
                 }
             } else if !hard(g) || g == G::Plank {
                 // fringe of blades leaning onto the path, longer from above
@@ -573,7 +601,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
                 if g != G::Plank {
                     for k in 1..=long {
                         if gr(tg(x, y - k)) {
-                            im.px[i] = tone(rgb(p.blade), if k == long { -1.3 } else { 0.1 });
+                            px[i] = tone(rgb(p.blade), if k == long { -1.3 } else { 0.1 });
                             done = true;
                             break;
                         }
@@ -582,7 +610,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
                         let s = (hash(x / 2, y, 48) % 4) as i32;
                         for k in 1..=s.min(2) {
                             if gr(tg(x - k, y)) || gr(tg(x + k, y)) || gr(tg(x, y + k)) {
-                                im.px[i] = tone(rgb(p.blade), -0.3);
+                                px[i] = tone(rgb(p.blade), -0.3);
                                 done = true;
                                 break;
                             }
@@ -594,7 +622,7 @@ pub fn bake(m: &Map, season: usize) -> Img {
                         if gr(tg(x, y - k)) || k < 5 && (gr(tg(x - k, y)) || gr(tg(x + k, y))) {
                             let q = 1.5 - k as f32 * 0.22 + bayer(x, y) * 0.6 - 0.3;
                             if q > 0.0 {
-                                im.px[i] = mix(tone(src.px[i], -q), rgb(p.blade), 0.12)
+                                px[i] = mix(tone(under, -q), rgb(p.blade), 0.12)
                             }
                             break;
                         }
@@ -611,42 +639,42 @@ pub fn bake(m: &Map, season: usize) -> Img {
                     }
                     if wet < 99 {
                         let q = wet as f32 + bayer(x, y) * 3.0;
-                        im.px[i] = if q < 6.0 {
-                            mix(tone(src.px[i], -1.3), rgb(0xb8a890), 0.2)
+                        px[i] = if q < 6.0 {
+                            mix(tone(under, -1.3), rgb(0xb8a890), 0.2)
                         } else if q < 9.5 {
-                            tone(src.px[i], -0.6)
+                            tone(under, -0.6)
                         } else {
-                            src.px[i]
+                            under
                         }
                     }
                 }
                 let (le, ri, dn) = (tg(x - 1, y), tg(x + 1, y), tg(x, y + 1));
                 if g == G::Plank && (is_wet(dn) || is_wet(tg(x, y + 2)) || is_wet(tg(x, y + 3))) {
-                    im.px[i] = tone(rgb(0x7a5434), if is_wet(dn) { -2.0 } else { 0.0 })
+                    px[i] = tone(rgb(0x7a5434), if is_wet(dn) { -2.0 } else { 0.0 })
                 } else if g == G::Plank && (is_wet(le) || is_wet(ri)) {
-                    im.px[i] = tone(src.px[i], -1.5)
+                    px[i] = tone(under, -1.5)
                 }
             }
-            let s = shade[i];
+            let s = shade[(y * w + x) as usize];
             if s > 0.0 {
-                im.px[i] = tone(im.px[i], -((s * 2.0 + bayer(x, y) - 0.5).round() / 2.0).max(0.0))
+                px[i] = tone(px[i], -((s * 2.0 + bayer(x, y) - 0.5).round() / 2.0).max(0.0))
             }
             for k in 1..=9 {
                 let q = tg(x, y - k);
                 if matches!(q, G::Cliff | G::CaveWall) || q == G::Wall && k <= 5 {
                     let v = 2.2 - k as f32 * 0.24 + bayer(x, y) * 0.5 - 0.25;
                     if v > 0.0 {
-                        im.px[i] = tone(im.px[i], -v)
+                        px[i] = tone(px[i], -v)
                     }
                     break;
                 }
             }
         }
-    }
+    });
     if outdoor && season == 3 {
         // snow drifts over the paving and the tracks, and is trodden thin where people walk
-        for y in 0..im.h {
-            for x in 0..im.w {
+        rows(&mut im.px, w, threads, |y, px| {
+            for x in 0..w {
                 let g = tg(x, y);
                 let bare = match g {
                     G::Cobble => 0.47,
@@ -655,15 +683,15 @@ pub fn bake(m: &Map, season: usize) -> Img {
                     _ => continue,
                 };
                 let n = noise(x as f32 / 38.0, y as f32 / 26.0, 221) * 0.7 + noise(x as f32 / 9.0, y as f32 / 7.0, 222) * 0.3;
-                let p = im.get(x, y);
+                let p = px[x as usize];
                 let c = if (n - bare) * 7.0 > bayer(x, y) {
                     mix(rgb(if n > bare + 0.16 { 0xf0f6fc } else { 0xe0eaf6 }), p, 0.12)
                 } else {
                     mix(p, rgb(0xd8e4f4), 0.14)
                 };
-                im.set(x, y, c)
+                px[x as usize] = c
             }
-        }
+        });
     }
     if outdoor {
         scatter(m, season, &mut im, &|x, y| tg(x, y))

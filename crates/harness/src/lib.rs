@@ -4,6 +4,7 @@ pub mod bot;
 pub mod checks;
 pub mod fight;
 pub mod golden;
+pub mod overdraw;
 pub mod parity;
 pub mod power;
 pub mod scenarios;

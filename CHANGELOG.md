@@ -2,6 +2,12 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.2.2
+
+- Walking into another part of the valley no longer makes the game pause.
+- The game does about half the work while you stand still in autumn and winter.
+- Menus are less work for the graphics card.
+
 ## 0.2.1
 
 - You can choose the shape of your face, three new expressions and eleven new haircuts.

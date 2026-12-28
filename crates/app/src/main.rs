@@ -461,6 +461,7 @@ fn main() {
     let now = Instant::now();
     let updater = if smoke.is_some() { update::Updater::none() } else { update::Updater::new(&data_dir()) };
     let mut g = Game::new(store);
+    g.view.ahead = true;
     if sys_locale::get_locales().next().is_some_and(|l| l.to_lowercase().starts_with("pl")) {
         g.speaks = sim::lang::Lang::Polish
     }

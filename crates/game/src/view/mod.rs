@@ -67,8 +67,8 @@ pub struct View {
     pub ground_id: u64,
     wet: Vec<u8>,
     seed: u32,
-    ground_key: (Option<MapId>, usize, u32, u32),
-    /// How many tiles of path were up when the ground was drawn, and the next drawing of it if one is under way.
+    ground_key: Ground,
+    /// Which tiles of path were up when the ground was drawn, and the next drawing of it if one is under way.
     lifted: usize,
     /// Counts arrivals, so that small things can differ from one to the next.
     visit: i32,
@@ -76,6 +76,11 @@ pub struct View {
     flown: Vec<((i32, i32), f32)>,
     wild: wild::Wild,
     redraw: Option<(usize, std::thread::JoinHandle<Img>)>,
+    /// Get the maps next door ready before they are walked into. The game does; tests and pictures don't need to.
+    pub ahead: bool,
+    /// Ground drawn already, most recent last, and the one being drawn ahead of time.
+    kept: Vec<(Ground, usize, Img)>,
+    next: Option<(Ground, usize, std::thread::JoinHandle<Img>)>,
     snap: bool,
     pub leaf_t: f32,
     pub hide_player: bool,
@@ -84,6 +89,11 @@ pub struct View {
     /// Only others are moving: half the frame rate is plenty.
     pub stir: bool,
 }
+
+/// Which drawing of the ground: map, season, and the floor and day in the mine.
+type Ground = (Option<MapId>, usize, u32, u32);
+/// How many maps' ground is kept. A big one takes ten megabytes.
+const KEEP: usize = 5;
 
 impl Default for View {
     fn default() -> Self {
@@ -106,6 +116,9 @@ impl Default for View {
             flown: vec![],
             wild: Default::default(),
             redraw: None,
+            ahead: false,
+            kept: vec![],
+            next: None,
             snap: true,
             leaf_t: 0.0,
             hide_player: false,
@@ -191,6 +204,10 @@ impl Dc<'_> {
 }
 
 impl View {
+    /// A new one for another world.
+    pub fn fresh(&self) -> View {
+        View { ahead: self.ahead, ..Default::default() }
+    }
     pub fn reset(&mut self) {
         self.snap = true;
         self.bits.clear();
@@ -219,24 +236,73 @@ impl View {
         }
         (f(px, vw as f32, mw), f(py, vh as f32, mh))
     }
+    fn which(w: &World, id: MapId) -> Ground {
+        (
+            Some(id),
+            if id.outdoor() { w.season() } else { 0 },
+            w.mine.as_ref().map_or(0, |m| m.floor) * (id == MapId::Mine) as u32,
+            w.day * (id == MapId::Mine) as u32,
+        )
+    }
+    fn lifted(w: &World, id: MapId) -> usize {
+        if id != MapId::Farm {
+            return 0;
+        }
+        w.lifted.iter().fold(0, |k, t| art::canvas::hash(t.0, t.1, k as u32) as usize + 1)
+    }
+    fn keep(&mut self, k: Ground, lifted: usize, im: Img) {
+        self.kept.retain(|g| g.0 .0 != k.0);
+        self.kept.push((k, lifted, im));
+        if self.kept.len() > KEEP {
+            self.kept.remove(0);
+        }
+    }
+    /// Whether the ground of a map is drawn already.
+    pub fn ready(&self, w: &World, m: MapId) -> bool {
+        self.kept.iter().any(|g| (g.0, g.1) == (Self::which(w, m), Self::lifted(w, m)))
+    }
+    /// Draw the ground of somewhere you could walk to from here, one at a time, on a thread of its own.
+    fn look_ahead(&mut self, w: &World) {
+        if let Some((k, l, job)) = self.next.take_if(|n| n.2.is_finished()) {
+            if let Ok(im) = job.join() {
+                self.keep(k, l, im)
+            }
+        }
+        if self.next.is_some() || self.redraw.is_some() {
+            return;
+        }
+        let want = w.map(w.p.map).warps.iter().map(|p| p.to).filter(|m| m.outdoor() && *m != w.p.map);
+        let todo = want.map(|m| (Self::which(w, m), Self::lifted(w, m), m));
+        let Some((k, l, m)) = todo.into_iter().find(|t| !self.kept.iter().any(|g| (g.0, g.1) == (t.0, t.1))) else { return };
+        let (map, season) = (w.ground(m).into_owned(), k.1);
+        self.next = Some((k, l, std::thread::spawn(move || art::terrain::bake_quietly(&map, season))))
+    }
     fn bake(&mut self, w: &World) {
         let id = w.p.map;
         let m = w.map(id);
-        let k = (
-            Some(id),
-            if id.outdoor() { w.season() } else { 0 },
-            w.mine.as_ref().map_or(0, |m| m.floor),
-            w.day * (id == MapId::Mine) as u32,
-        );
-        let lifted = if id == MapId::Farm { w.lifted.len() } else { 0 };
+        let k = Self::which(w, id);
+        let lifted = Self::lifted(w, id);
         let ground = if k != self.ground_key {
             if k.0 != self.ground_key.0 {
                 self.visit = art::canvas::hash(self.visit + 1, w.day as i32, w.min as u32) as i32 & 0xffff;
                 self.flown.clear()
             }
             self.redraw = None;
+            let old = std::mem::replace(&mut self.ground, Img::new(1, 1));
+            if self.ground_key.0.is_some_and(|m| m.outdoor()) {
+                self.keep(self.ground_key, self.lifted, old)
+            }
             self.lifted = lifted;
-            art::terrain::bake(&w.ground(id), k.1)
+            // drawn before, or being drawn now, or not at all yet
+            if let Some((key, l, job)) = self.next.take_if(|n| (n.0, n.1) == (k, lifted) || n.2.is_finished()) {
+                if let Ok(im) = job.join() {
+                    self.keep(key, l, im)
+                }
+            }
+            match self.kept.iter().position(|g| (g.0, g.1) == (k, lifted)) {
+                Some(i) => self.kept.remove(i).2,
+                None => art::terrain::bake(&w.ground(id), k.1),
+            }
         } else if let Some((n, job)) = self.redraw.take_if(|r| r.1.is_finished()) {
             let Ok(im) = job.join() else { return };
             self.lifted = n;
@@ -248,6 +314,9 @@ impl View {
                 self.redraw = Some((lifted, std::thread::spawn(move || art::terrain::bake(&m, season))))
             }
             self.busy |= self.redraw.is_some();
+            if self.ahead {
+                self.look_ahead(w)
+            }
             return;
         };
         self.ground_key = k;

@@ -220,6 +220,18 @@ impl<'a> Cx<'a> {
         let w = self.atlas.white;
         self.f.ui.push(quad(w, a.x, a.y).size(a.w, a.h).flat(if c >> 24 == 0 { c | 0xff00_0000 } else { c }))
     }
+    /// A shadow `a`, drawn only where `lid`, which will lie on top of it, leaves it showing.
+    pub fn under(&mut self, a: R, lid: R, c: u32) {
+        let (x, y) = (lid.x.clamp(a.x, a.x2()), lid.y.clamp(a.y, a.y2()));
+        let (x2, y2) = (lid.x2().clamp(x, a.x2()), lid.y2().clamp(y, a.y2()));
+        for part in
+            [r(a.x, a.y, a.w, y - a.y), r(a.x, y2, a.w, a.y2() - y2), r(a.x, y, x - a.x, y2 - y), r(x2, y, a.x2() - x2, y2 - y)]
+        {
+            if part.w > 0 && part.h > 0 {
+                self.fill(part, c)
+            }
+        }
+    }
     pub fn frame(&mut self, a: R, c: u32) {
         self.fill(r(a.x, a.y, a.w, 1), c);
         self.fill(r(a.x, a.y2() - 1, a.w, 1), c);
@@ -307,7 +319,7 @@ impl<'a> Cx<'a> {
     }
     // ---- skin ----
     pub fn panel(&mut self, a: R) {
-        self.fill(r(a.x + 4, a.y + 5, a.w - 4, a.h - 2), 0x600c0a08);
+        self.under(r(a.x + 4, a.y + 5, a.w - 4, a.h - 2), r(a.x, a.y + 9, a.w, a.h - 18), 0x600c0a08);
         let s = self.sprite("panel", &[], || {
             let mut im = Img::new(48, 48);
             let br = ramp(0xa48c62);
@@ -892,7 +904,7 @@ impl<'a> Cx<'a> {
         }
     }
     pub fn panel_small(&mut self, a: R) {
-        self.fill(r(a.x + 2, a.y + 2, a.w, a.h), 0x600c0a08);
+        self.under(r(a.x + 2, a.y + 2, a.w, a.h), r(a.x, a.y + 4, a.w, a.h - 8), 0x600c0a08);
         let s = self.sprite("psm", &[], || {
             let mut im = Img::new(20, 20);
             let br = ramp(0xa48c62);

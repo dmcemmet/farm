@@ -7,8 +7,8 @@ const PEN: u32 = 0xff4a3a2c;
 const FADED: u32 = 0xff8a7658;
 
 fn sheet(cx: &mut Cx, a: R) {
-    cx.fill(r(a.x + 2, a.y + 2, a.w, a.h), 0x60000000);
-    cx.fill(a, 0xffc8b48c);
+    cx.under(r(a.x + 2, a.y + 2, a.w, a.h), a, 0x60000000);
+    cx.under(a, r(a.x, a.y, a.w - 1, a.h - 1), 0xffc8b48c);
     cx.fill(r(a.x, a.y, a.w - 1, a.h - 1), PAPER)
 }
 
@@ -77,7 +77,8 @@ pub(super) fn mail(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
 /// The picture on the front of a card.
 fn front(cx: &mut Cx, k: usize, x: i32, y: i32) {
     let s = cx.sprite("front", &[k as u32], || art::cards::front(k));
-    cx.fill(r(x + 2, y + 2, s.w as i32, s.h as i32), 0x60000000);
+    let (sw, sh) = (s.w as i32, s.h as i32);
+    cx.under(r(x + 2, y + 2, sw, sh), r(x, y, sw, sh), 0x60000000);
     cx.put(s, x, y)
 }
 

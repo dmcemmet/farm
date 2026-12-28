@@ -55,6 +55,8 @@ If no graphics adapter works, the reference renderer draws to the window through
 | Animation moves in 1/16 s steps, so most frames *are* identical | `Game::play` |
 | The world stands still behind a menu | `world_t` |
 | Update rate follows what's happening | `Game::set_pace` |
+| Maps next door are drawn on a spare thread before you reach them | `View::look_ahead` |
+| Shadows are drawn only where they show | `Cx::under` |
 | The loop sleeps until the next update or input | `App::about_to_wait` |
 | The low-power adapter is preferred, with vsync and one frame queued | `Gpu::new`, `surface_config` |
 | Hidden windows draw nothing; unfocused ones drop to 8 updates/s or stop | `App::step` |
