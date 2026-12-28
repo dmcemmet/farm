@@ -29,6 +29,7 @@ pub struct Bout {
 
 fn arena(k: Kit, seed: u64) -> World {
     let mut w = World::new(seed, "F", "F", Avatar::default());
+    w.outfit();
     w.p.xp[S_COMBAT] = if k.level == 0 { 0 } else { XP_TABLE[k.level - 1] };
     w.p.tiers.insert("sword".into(), k.tier);
     w.deepest = 100;

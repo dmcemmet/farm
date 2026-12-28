@@ -24,11 +24,37 @@ pub struct Action {
     /// Where a blow goes, and which way you faced to give it.
     pub aim: (f32, f32),
     pub from: Dir,
+    /// Seconds a blow still stands where it struck, and what it struck.
+    pub hold: f32,
+    pub bit: Bite,
+}
+
+/// What a tool met.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Bite {
+    /// Air, or nothing it does anything to.
+    #[default]
+    Miss,
+    /// It went in.
+    In,
+    /// It sprang back: too hard for this metal.
+    Off,
 }
 
 impl Action {
     pub fn new(kind: ActKind, dur: f32) -> Action {
-        Action { kind, t: 0.0, dur, done: false, target: (0, 0), charge: 0, aim: (0.0, 1.0), from: Dir::Down }
+        Action {
+            kind,
+            t: 0.0,
+            dur,
+            done: false,
+            target: (0, 0),
+            charge: 0,
+            aim: (0.0, 1.0),
+            from: Dir::Down,
+            hold: 0.0,
+            bit: Bite::Miss,
+        }
     }
 }
 

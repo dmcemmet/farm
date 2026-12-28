@@ -176,7 +176,7 @@ pub(super) fn skills() -> String {
 }
 
 pub(super) fn tools() -> String {
-    let mut o = String::from("You start with one of each. Emeric reworks them one at a time, overnight, and leaves them by your door. While he has one, you do without it.\n\n");
+    let mut o = String::from("The farming tools are yours from the first day. Maren has Odile's fishing rod, and a sword is waiting at the mine gate. Better metal is stronger and quicker, and every third blow at the same tree or rock counts double.\n\nEmeric reworks them one at a time, overnight, and leaves them by your door. While he has one, you do without it.\n\n");
     let w = World::new(1, "", "", Avatar::default());
     let area = |t: u8| {
         let v = charge_area(t, (0, 0), sim::Dir::Right);

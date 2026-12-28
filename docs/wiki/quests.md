@@ -27,6 +27,7 @@ These come up over the first week, and once the mine is open.
 | **First Rows** | Plant and harvest five crops. | <img src="img/items/potato_seeds.png" alt="" width="24">&nbsp;[Potato Seeds](items.md#potato_seeds) ×5, 100g |
 | **Good Neighbours** | Introduce yourself to ten people in Wickmere. | 300g, <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×3 |
 | **Many Hands** | Reach Town Rank 2 by shipping goods and filling requests. | 500g |
+| **The Borrowed Rod** | Odile lent her fishing rod to Maren the boatbuilder, and it never came home. Ask her, down at the pier. | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×10 |
 | **Gone Fishing** | Catch three fish. The river in town is a good start. | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×20 |
 | **Hot Metal** | Smelt a copper bar in a furnace. | <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×10 |
 | **A Better Edge** | Have Emeric upgrade a tool. | 500g |

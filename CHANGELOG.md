@@ -10,6 +10,10 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - Leaves fall from the trees in autumn, spring brings far more flowers, and snow drifts down all winter.
 - Snow lies on roofs, paths and paving in winter, and nothing flowers outside the houses.
 - The streets run right through the village square, with a round terrace about the fountain.
+- Swings with every tool have been drawn afresh: they wind up, bite and spring back.
+- Every third blow at the same tree or rock hits twice as hard, and the damage shows.
+- Better metal makes a tool quicker as well as stronger.
+- You start with farming tools only: Maren has the fishing rod, and a sword waits at the mine.
 - The hoe clears any shrub, flower, weed or tall grass as it tills.
 - The scythe and the axe clear every shrub and flower on the farm, too.
 - Saplings come down in fewer blows.

@@ -17,7 +17,26 @@ pub fn lesson(recipe: &str) -> Option<&'static str> {
     })
 }
 
+/// Things of Odile's that somebody has been looking after: who, what, and the flag once you have it back.
+pub const LOANS: [(&str, &str, &str); 2] = [("maren", "rod", "got_rod"), ("greta", "sword", "got_sword")];
+
 impl World {
+    /// Give back what this person has of Odile's. True if they had something and you could carry it.
+    pub(crate) fn hand_back(&mut self, npc: usize) -> bool {
+        let Some((_, tool, flag)) = LOANS.iter().find(|l| l.0 == DATA.npcs[npc].id) else { return false };
+        let s = Stack::new(it(tool), 1);
+        // nobody needs a sword until the mine is open
+        if self.flag(flag) || *tool == "sword" && !self.flag("mine_open") || !self.p.has_room(&s) {
+            return false;
+        }
+        if let Some(l) = lesson(tool) {
+            self.say(npc, l)
+        }
+        self.flags.insert((*flag).into());
+        self.give(s);
+        self.check_quests();
+        true
+    }
     /// Something this person knows how to make and hasn't told you yet.
     pub(crate) fn untold(&self, npc: usize) -> Option<&'static Recipe> {
         DATA.recipes.iter().find(

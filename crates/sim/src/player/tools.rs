@@ -27,16 +27,47 @@ impl World {
             self.sfx("deny");
             return;
         }
+        // better metal is lighter in the hand as well as sharper
         let dur = match tool.key() {
-            "scythe" => 0.30,
-            "can" => 0.40,
-            _ => 0.38,
+            "scythe" => 0.34,
+            "can" => 0.50,
+            "hoe" => 0.42,
+            _ => 0.46,
+        } * (1.0 - 0.05 * self.p.tier(tool.key()) as f32);
+        // every third blow at the same thing is a full one
+        let solid = match (tool.key(), self.obj(self.p.map, target.0, target.1)) {
+            ("axe", Some(Obj::Tree { .. } | Obj::Stump { .. } | Obj::BigStump { .. })) | ("pick", Some(Obj::Rock { .. })) => true,
+            ("pick", None) => self.p.map == MapId::Farm && self.path_at(target.0, target.1),
+            _ => false,
+        };
+        let charge = if solid {
+            self.rhythm = (target, if self.rhythm.0 == target { self.rhythm.1 % 3 + 1 } else { 1 });
+            (self.rhythm.1 == 3) as u8
+        } else {
+            charge
         };
         self.sfx(match tool.key() {
             "can" => "pour",
             _ => "swing",
         });
         self.p.act = Some(Action { target, charge, ..Action::new(ActKind::Swing(tool), dur) });
+    }
+
+    /// The blow told: it stands a moment, and shakes a little if it was a full one.
+    fn bite(&mut self, bit: Bite, full: bool) {
+        if let Some(a) = &mut self.p.act {
+            a.bit = bit;
+            a.hold = if full { 0.09 } else { 0.045 }
+        }
+        if full && bit == Bite::In {
+            self.ev.push(Ev::Shake(0.12));
+            self.sfx("thud");
+            // not across your own back
+            if self.p.dir != Dir::Up {
+                let (x, y) = self.rhythm.0;
+                self.fx("hit", x, y)
+            }
+        }
     }
 
     pub(super) fn tire(&mut self, base: f32, skill: usize) {
@@ -77,6 +108,7 @@ impl World {
                 if n > 0 {
                     self.tire(2.0 + charge as f32, S_FARM);
                     self.sfx("till");
+                    self.bite(Bite::In, false)
                 }
             }
             "can" => {
@@ -105,13 +137,19 @@ impl World {
                     hit |= self.cut(x, y);
                 }
                 if hit {
-                    self.sfx("cut")
+                    self.sfx("cut");
+                    self.bite(Bite::In, false)
                 }
             }
-            "axe" => self.chop(t.0, t.1, tier),
-            "pick" => self.pick(t.0, t.1, tier),
+            "axe" => self.chop(t.0, t.1, tier, charge > 0),
+            "pick" => self.pick(t.0, t.1, tier, charge > 0),
             _ => {}
         }
+    }
+
+    fn dent(&mut self, x: i32, y: i32) {
+        let n = self.dents.entry((self.p.map, x, y)).or_default();
+        *n = n.saturating_add(1)
     }
 
     pub fn till(&mut self, x: i32, y: i32) -> bool {
@@ -212,9 +250,10 @@ impl World {
         }
     }
 
-    pub(super) fn chop(&mut self, x: i32, y: i32, tier: u8) {
+    pub(super) fn chop(&mut self, x: i32, y: i32, tier: u8, full: bool) {
         let m = self.p.map;
         let dmg = AXE[tier.min(5) as usize] + if self.p.perk("lumberjack") { 2 } else { 0 };
+        let dmg = dmg * (1 + full as i32);
         let Some(o) = self.obj(m, x, y).cloned() else {
             if self.clear_plants(x, y) {
                 self.sfx("cut");
@@ -227,6 +266,8 @@ impl World {
                 self.tire(2.0, S_WOOD);
                 self.sfx("chop");
                 self.fx("wood", x, y);
+                self.bite(Bite::In, full);
+                self.dent(x, y);
                 let hp = hp - if stage < 3 { dmg * 3 } else { dmg };
                 if hp > 0 {
                     self.put(m, x, y, Obj::Tree { kind, stage, hp, fruit, age });
@@ -261,6 +302,7 @@ impl World {
                 }
             }
             Obj::Stump { hp } => {
+                self.bite(Bite::In, full);
                 self.tire(2.0, S_WOOD);
                 self.sfx("chop");
                 self.fx("wood", x, y);
@@ -275,9 +317,11 @@ impl World {
             Obj::BigStump { hp } => {
                 if tier < 1 {
                     self.toast("The axe bounces off. You'll need a copper one.");
-                    self.sfx("deny");
+                    self.sfx("clang");
+                    self.bite(Bite::Off, full);
                     return;
                 }
+                self.bite(Bite::In, full);
                 self.tire(2.0, S_WOOD);
                 self.sfx("chop");
                 self.fx("wood", x, y);
@@ -306,16 +350,21 @@ impl World {
         }
     }
 
-    pub fn pick(&mut self, x: i32, y: i32, tier: u8) {
+    pub fn pick(&mut self, x: i32, y: i32, tier: u8, full: bool) {
         let m = self.p.map;
         let dmg = PICK[tier.min(5) as usize] + self.p.buff("mining").max(0) / 2;
+        let dmg = dmg * (1 + full as i32);
         match self.obj(m, x, y).cloned() {
             Some(Obj::Rock { kind, hp }) => {
                 if kind == 9 && tier < 2 {
                     self.toast("That boulder needs an iron pickaxe.");
-                    self.sfx("deny");
+                    self.sfx("clang");
+                    self.fx("spark", x, y);
+                    self.bite(Bite::Off, full);
                     return;
                 }
+                self.bite(Bite::In, full);
+                self.dent(x, y);
                 self.tire(2.0, S_MINE);
                 self.fx("rock", x, y);
                 if hp - dmg > 0 {
@@ -342,6 +391,7 @@ impl World {
                     // trodden hard over the years: one tile at a time, and several blows to each
                     let had = if self.breaking.0 == (x, y) { self.breaking.1 } else { 0 };
                     let need = if static_map(m).at(x, y) == G::Cobble { COBBLE } else { TRACK };
+                    self.bite(Bite::In, full);
                     self.tire(2.0, S_MINE);
                     self.fx("dirt", x, y);
                     self.breaking = ((x, y), had + dmg);

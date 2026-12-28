@@ -1,4 +1,8 @@
 # What people say as they pass on a recipe. [recipe] then `English = Polish`. Who and when is in recipes.txt.
+[rod]
+Hold on, this is yours. Odile lent me this rod the summer before last, and I kept meaning to walk it up the hill. Mind the reel. It sulks. = Czekaj, to należy do ciebie. Odile pożyczyła mi tę wędkę zeszłego lata i ciągle miałam ją odnieść na górę. Uważaj na kołowrotek. Miewa humory.
+[sword]
+You'll not go down there with bare hands. This was Odile's. She used it on brambles, mostly. Mostly. = Z gołymi rękami tam nie zejdziesz. Ten miecz był Odile. Używała go głównie na jeżyny. Głównie.
 [chowder]
 [wary]Come 'ere. Closer. Me chowder: potatoes first, THEN the fish. If ye tell Gus, I'll know. = [wary]Chodź no tu. Bliżej. Moja zupa: najpierw ziemniaki, POTEM ryba. Jak powiesz Gusowi, będę wiedzieć.
 [strawberry_cake]

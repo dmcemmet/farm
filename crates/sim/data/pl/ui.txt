@@ -255,6 +255,7 @@ Lantern Ruins = Ruiny Latarni
 Nobody at the counter. {} must be out. = Za ladą pusto. {0} musi być gdzieś na mieście.
 
 # the farm
+A sword is leaning by the gate, with a label: "Odile's. Take it. - Greta" = O bramę oparto miecz z kartką: „Po Odile. Bierz. - Greta”
 Your bag is full. = Plecak jest pełny.
 Bag full! The rest went to your shipping bin. = Pełny plecak! Reszta trafiła do skrzyni skupu.
 Still working... {} left. = Jeszcze pracuje... Zostało: {0}.
@@ -1065,6 +1066,10 @@ Birds pass overhead, different ones in each season, and bats and owls come out a
 Leaves fall from the trees in autumn, spring brings far more flowers, and snow drifts down all winter. = Jesienią z drzew spadają liście, wiosną kwitnie o wiele więcej kwiatów, a zimą prószy śnieg.
 Snow lies on roofs, paths and paving in winter, and nothing flowers outside the houses. = Zimą śnieg leży na dachach, ścieżkach i bruku, a przed domami nic nie kwitnie.
 The streets run right through the village square, with a round terrace about the fountain. = Ulice biegną przez cały rynek, a wokół fontanny leży okrągły taras.
+Swings with every tool have been drawn afresh: they wind up, bite and spring back. = Każdy zamach narzędziem jest narysowany od nowa: bierze rozmach, wgryza się i odskakuje.
+Every third blow at the same tree or rock hits twice as hard, and the damage shows. = Co trzecie uderzenie w to samo drzewo lub skałę jest dwa razy mocniejsze, a ślady widać.
+Better metal makes a tool quicker as well as stronger. = Lepszy metal sprawia, że narzędzie jest nie tylko mocniejsze, ale i szybsze.
+You start with farming tools only: Maren has the fishing rod, and a sword waits at the mine. = Na początku masz tylko narzędzia rolnicze: wędkę ma Maren, a miecz czeka przy kopalni.
 The hoe clears any shrub, flower, weed or tall grass as it tills. = Motyka przy oraniu usuwa każdy krzak, kwiat, chwast i wysoką trawę.
 Tilled and watered soil blends into the ground around it. = Zaorana i podlana ziemia łączy się płynnie z otoczeniem.
 Long shadows no longer pop in when what throws them comes into sight. = Długie cienie nie pojawiają się już nagle razem z tym, co je rzuca.

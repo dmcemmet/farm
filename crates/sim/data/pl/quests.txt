@@ -2,6 +2,7 @@ start_till: Pierwsza bruzda | Spulchnij motyką sześć pól ziemi.
 start_plant: Pierwsze rzędy | Posadź i zbierz pięć plonów.
 start_talk: Dobrzy sąsiedzi | Przedstaw się dziesięciu osobom w Wickmere.
 start_board: Wiele rąk | Osiągnij 2. rangę miasteczka: sprzedawaj towary i spełniaj prośby.
+start_rod: Pożyczona wędka | Odile pożyczyła wędkę Maren, szkutniczce, i wędka nigdy nie wróciła. Zapytaj o nią na molo.
 start_fish: Na ryby | Złów trzy ryby. Rzeka we wsi to dobry początek.
 start_smelt: Gorący metal | Wytop w piecu sztabkę miedzi.
 start_upgrade: Lepsze ostrze | Zleć Emericowi ulepszenie narzędzia.

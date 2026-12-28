@@ -727,8 +727,10 @@ impl World {
     }
     pub fn check_quests(&mut self) {
         // tutorials open up as the days go by
-        if self.day >= 1 {
+        if self.flag("got_rod") {
             self.quiet_quest("start_fish");
+        } else if self.day >= 1 {
+            self.quiet_quest("start_rod");
         }
         if self.day >= 3 {
             for q in ["start_museum", "start_cook", "start_friends"] {

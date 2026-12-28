@@ -8,6 +8,7 @@ pub mod parity;
 pub mod power;
 pub mod scenarios;
 pub mod scenes;
+pub mod swings;
 pub mod wiki;
 
 use art::canvas::Img;
@@ -44,6 +45,7 @@ impl Rig {
     pub fn world(season: u32, day: u32, hour: f32) -> Rig {
         let mut r = Rig::new(1440, 810);
         let mut w = World::new(5, "Robin", "Wickfield", Avatar::default());
+        w.outfit();
         w.flags.insert("arrived".into());
         for e in &DATA.events {
             w.seen_events.insert(e.id.clone());

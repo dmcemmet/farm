@@ -425,7 +425,7 @@
 
 | | Item | Sells for | Stamina | Comes from | Good for |
 |---|---|---|---|---|---|
-| <img src="img/items/bait.png" alt="" width="48"> | <a id="bait"></a>**Bait**<br>*Fish bite twice as fast. Used automatically.* | 2g |  | [crafted](crafting.md); now and then with a fish; [Penhallow's General](shops.md#store) 6g; [Crane's Chandlery](shops.md#harbour) 5g; [quests](quests.md): Gone Fishing, The Net Loft; notices: [A Proper Fish](notices.md#bait), [Fiber, and a Listening Ear](notices.md#knot) |  |
+| <img src="img/items/bait.png" alt="" width="48"> | <a id="bait"></a>**Bait**<br>*Fish bite twice as fast. Used automatically.* | 2g |  | [crafted](crafting.md); now and then with a fish; [Penhallow's General](shops.md#store) 6g; [Crane's Chandlery](shops.md#harbour) 5g; [quests](quests.md): The Borrowed Rod, Gone Fishing, The Net Loft; notices: [A Proper Fish](notices.md#bait), [Fiber, and a Listening Ear](notices.md#knot) |  |
 | <img src="img/items/heart_treat.png" alt="" width="48"> | <a id="heart_treat"></a>**Heart Treat**<br>*Feed one to a fond animal and expect company.* | 400g |  | [crafted](crafting.md); [Marsh Ranch](shops.md#ranch) 1200g |  |
 | <img src="img/items/bouquet.png" alt="" width="48"> | <a id="bouquet"></a>**Bouquet**<br>*Says it, so that you don't have to.* | 100g |  | [Penhallow's General](shops.md#store) 250g |  |
 | <img src="img/items/moth_pendant.png" alt="" width="48"> | <a id="moth_pendant"></a>**Moth Pendant**<br>*In Wickmere, this is how you propose.* | 2500g |  | [Zephyrine's cart](shops.md#market) |  |
@@ -443,8 +443,8 @@
 | <img src="img/items/can.png" alt="" width="48"> | <a id="can"></a>**Watering Can**<br>*Waters soil. Hold to charge once upgraded.* | – |  | yours from the first day |  |
 | <img src="img/items/axe.png" alt="" width="48"> | <a id="axe"></a>**Axe**<br>*Chops trees, stumps and branches.* | – |  | yours from the first day |  |
 | <img src="img/items/pick.png" alt="" width="48"> | <a id="pick"></a>**Pickaxe**<br>*Breaks rocks and ore.* | – |  | yours from the first day |  |
-| <img src="img/items/sword.png" alt="" width="48"> | <a id="sword"></a>**Sword**<br>*For what waits in the Underglow.* | – |  | yours from the first day |  |
-| <img src="img/items/rod.png" alt="" width="48"> | <a id="rod"></a>**Fishing Rod**<br>*Hold to cast, press when the float dips.* | – |  | yours from the first day |  |
+| <img src="img/items/sword.png" alt="" width="48"> | <a id="sword"></a>**Sword**<br>*For what waits in the Underglow.* | – |  | waiting at the mine gate |  |
+| <img src="img/items/rod.png" alt="" width="48"> | <a id="rod"></a>**Fishing Rod**<br>*Hold to cast, press when the float dips.* | – |  | Maren, who borrowed it |  |
 | <img src="img/items/scythe.png" alt="" width="48"> | <a id="scythe"></a>**Scythe**<br>*Cuts weeds and grass into fiber and hay.* | – |  | yours from the first day |  |
 | <img src="img/items/canary_knife.png" alt="" width="48"> | <a id="canary_knife"></a>**Canary Knife**<br>*Small, bright, and very quick.* | – |  | [strongboxes](mine.md) in the mine |  |
 | <img src="img/items/pit_hammer.png" alt="" width="48"> | <a id="pit_hammer"></a>**Pit Hammer**<br>*Slow to swing. Nothing argues with it twice.* | – |  | [strongboxes](mine.md) in the mine |  |

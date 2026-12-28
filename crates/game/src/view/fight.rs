@@ -68,7 +68,7 @@ fn raster(c: &mut Dc, z: i32, x0: i32, y0: i32, w: i32, h: i32, f: impl Fn(f32, 
 /// A crescent from angle `a` to angle `b` about a point, thin and faint where it began. Circles are seen from above at a
 /// slant, so they are a little flatter than they are wide.
 #[allow(clippy::too_many_arguments)]
-fn slash(c: &mut Dc, z: i32, x: f32, y: f32, r: f32, thick: f32, a: f32, b: f32, col: u32, fade: f32) {
+pub(super) fn slash(c: &mut Dc, z: i32, x: f32, y: f32, r: f32, thick: f32, a: f32, b: f32, col: u32, fade: f32) {
     let n = r as i32 + 2;
     let span = b - a;
     let tail = ((fade * 150.0) as u32) << 24 | col;
@@ -133,7 +133,7 @@ struct Move {
     out: f32,
     trail: Option<(f32, f32, f32)>,
 }
-fn smooth(k: f32) -> f32 {
+pub(super) fn smooth(k: f32) -> f32 {
     let k = k.clamp(0.0, 1.0);
     k * k * (3.0 - 2.0 * k)
 }

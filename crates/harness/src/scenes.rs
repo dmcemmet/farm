@@ -640,6 +640,11 @@ pub const SCENES: &[Scene] = &[
         r.settle();
         r
     }),
+    ("tool_axe", || swings::swing("axe", 2, Dir::Right, 3, 13)),
+    ("tool_pick", || swings::swing("pick", 4, Dir::Down, 3, 13)),
+    ("tool_hoe", || swings::swing("hoe", 1, Dir::Right, 1, 12)),
+    ("tool_scythe", || swings::swing("scythe", 3, Dir::Down, 1, 12)),
+    ("tool_can", || swings::swing("can", 2, Dir::Right, 1, 18)),
     ("fight_sword", || fight::moment(8, "sword", false, 9, 2)),
     ("fight_slam", || fight::moment(50, "root_maul", true, 30, 3)),
     ("fight_wand", || fight::moment(30, "tide_caller", true, 26, 4)),

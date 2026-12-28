@@ -496,7 +496,7 @@ impl View {
         if season == 2 && !sim::farm::evergreen(kind) && !w.raining() {
             Self::shed(c, x, y, (tx, ty), t)
         }
-        let hit = w.p.act.as_ref().is_some_and(|a| a.done && a.target == (tx, ty) && a.t < a.dur * 0.8);
+        let hit = tools::jolt(w, (tx, ty));
         if c.sun.dark > 0 {
             let up = if bare {
                 0
@@ -527,7 +527,7 @@ impl View {
             y - 3,
             quad(
                 sp,
-                x - sp.w as i32 / 2 + sway + hit as i32,
+                x - sp.w as i32 / 2 + sway + hit,
                 y - sp.h as i32
                     - if bare {
                         0
@@ -540,6 +540,12 @@ impl View {
             .flip(v / 5 % 2 == 0)
             .tint(if fade { 0x7800_0000 } else { 0xff00_0000 } | tint),
         );
+        if let Some(&n) = w.dents.get(&(w.p.map, tx, ty)) {
+            // the notch is on whichever side you stand
+            let left = w.p.x < x as f32;
+            let sp = c.get("notch", &[n.min(4) as u32], || art::tools::notch(n.min(4)));
+            c.push(y - 3, quad(sp, if left { x - 5 } else { x - 5 }, y - 13).flip(!left))
+        }
     }
     pub(super) fn objects(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, t: f32) {
         let id = w.p.map;
@@ -579,7 +585,8 @@ impl View {
             }
             let z = y * 16 + 12;
             let (mx, my) = (x * 16 + 8, y * 16 + 16);
-            let hit = w.p.act.as_ref().is_some_and(|a| a.done && a.target == (x, y) && a.t < a.dur * 0.8) as i32;
+            let hit = tools::jolt(w, (x, y));
+            let dent = w.dents.get(&(w.p.map, x, y)).copied().unwrap_or(0);
             let go = |c: &mut Dc, k: &str, on: bool| {
                 let sp =
                     c.get("gobj", &[key(k, &[]) as u32, biome, on as u32, fr], || art::props::ground_obj(k, biome, on, fr as u8));
@@ -615,6 +622,11 @@ impl View {
                             q.1.flags |= 2
                         }
                         q.1.x += hit as i16
+                    }
+                    if dent > 0 && drawn {
+                        let n = dent.min(3);
+                        let sp = c.get("cracks", &[n as u32], || art::tools::cracks(n));
+                        c.push(z, quad(sp, x * 16 + hit, y * 16 - if *kind == 9 { 6 } else { 0 }))
                     }
                     if *kind == 6 {
                         c.light(mx, my - 8, 26, [0xff90b0, 0x90c0ff, 0x90f0a8, 0xd0a8ff][v as usize % 4], 80)

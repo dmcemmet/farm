@@ -24,6 +24,16 @@ impl World {
                 "The gate is rusted shut. Perhaps Greta knows more."
             });
         }
+        if !self.flag("got_sword") {
+            let s = Stack::new(it("sword"), 1);
+            if !self.p.has_room(&s) {
+                return self.toast("Your bag is full.");
+            }
+            self.flags.insert("got_sword".into());
+            self.toast("A sword is leaning by the gate, with a label: \"Odile's. Take it. - Greta\"");
+            self.give(s);
+            return;
+        }
         if self.deepest >= 5 {
             self.ev.push(Ev::Open(Ui::Lift))
         } else {
@@ -36,6 +46,7 @@ impl World {
         let (map, start) = generate(self.seed ^ (self.day as u64) << 20, floor);
         let mut r = Rng::mix(&[self.seed, self.day as u64, floor as u64, 9]);
         self.objs.insert(MapId::Mine, Default::default());
+        self.dents.retain(|k, _| k.0 != MapId::Mine);
         let kind = if floor == 100 {
             FloorKind::Boss
         } else if floor % 5 == 0 {

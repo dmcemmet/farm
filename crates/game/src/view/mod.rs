@@ -8,7 +8,7 @@ use sim::mine::Ai;
 use sim::world::Obj;
 use sim::*;
 use std::collections::HashMap;
-use std::f32::consts::{FRAC_PI_2, PI, TAU};
+use std::f32::consts::{PI, TAU};
 
 mod angling;
 mod animals;
@@ -18,6 +18,7 @@ mod ground;
 mod light;
 mod people;
 mod scenery;
+mod tools;
 mod weather;
 mod wild;
 use angling::*;

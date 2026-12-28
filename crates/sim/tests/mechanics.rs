@@ -6,6 +6,7 @@ use std::collections::HashSet;
 
 fn world() -> World {
     let mut w = World::new(42, "Tess", "Wickfield", Avatar::default());
+    w.outfit();
     w.flags.insert("arrived".into());
     w.ev.clear();
     w
@@ -314,7 +315,7 @@ fn breaking_every_rock_reveals_a_ladder() {
     for (x, y) in rocks {
         for _ in 0..12 {
             w.p.stamina = 100.0;
-            w.pick(x, y, 5)
+            w.pick(x, y, 5, false)
         }
     }
     assert!(w.mine.as_ref().unwrap().ladder);
@@ -380,6 +381,7 @@ fn a_fish_is_played_not_dragged() {
         let (mut won, mut time, mut perfect) = (0, 0, 0);
         for seed in 0..40 {
             let mut w = World::new(seed, "A", "B", Avatar::default());
+            w.outfit();
             w.scene = None;
             w.freeze_time = true;
             w.warp(MapId::Beach, 33, 34);
@@ -1559,4 +1561,65 @@ fn the_postman_does_his_round() {
     for g in ["farm.mailbox", "postoffice.counter", "postoffice.table"] {
         assert!(seen.iter().any(|s| s == g), "never at {g}: {seen:?}")
     }
+}
+
+#[test]
+fn the_rod_and_the_sword_come_later() {
+    let mut w = World::new(3, "A", "B", Avatar::default());
+    let has = |w: &World, k: &str| w.p.count(it(k)) > 0;
+    assert!(["hoe", "can", "axe", "pick", "scythe"].iter().all(|k| has(&w, k)));
+    assert!(!has(&w, "rod") && !has(&w, "sword"));
+    let who = |id: &str| sim::data::npc_ix(id).unwrap();
+    w.day = 1;
+    w.min = 720.0;
+    w.check_quests();
+    assert!(w.quests.iter().any(|q| q == "start_rod") && !w.quests.iter().any(|q| q == "start_fish"));
+    for id in ["maren", "greta"] {
+        w.npcs[who(id)].map = MapId::Town;
+        w.talk(who(id));
+    }
+    assert!(has(&w, "rod") && !has(&w, "sword"), "a rod from the first word, and no sword before there's a use for it");
+    assert!(w.quests_done.contains("start_rod") && w.quests.iter().any(|q| q == "start_fish"));
+    w.flags.insert("mine_open".into());
+    w.enter_mine_gate();
+    assert!(has(&w, "sword") && w.p.map != MapId::Mine);
+    w.enter_mine_gate();
+    assert_eq!(w.p.map, MapId::Mine);
+    // a farm from before all this never hears of it
+    let mut old = World::new(3, "A", "B", Avatar::default());
+    old.version = 6;
+    let old = World::load(&old.save().unwrap()).unwrap();
+    assert!(old.flag("got_rod") && old.flag("got_sword"));
+}
+
+#[test]
+fn every_third_blow_is_a_full_one() {
+    let mut w = world();
+    w.warp(MapId::Farm, 44, 24);
+    w.p.dir = Dir::Right;
+    w.p.sel = w.p.inv.iter().position(|s| s.as_ref().is_some_and(|s| s.id == it("pick"))).unwrap();
+    w.put(MapId::Farm, 45, 24, Obj::Rock { kind: 0, hp: 40 });
+    let hp = |w: &World| match w.obj(MapId::Farm, 45, 24) {
+        Some(Obj::Rock { hp, .. }) => *hp,
+        _ => 0,
+    };
+    let mut took = vec![];
+    let mut time = vec![];
+    for tier in [0, 0, 0, 0, 5] {
+        w.p.tiers.insert("pick".into(), tier);
+        let was = hp(&w);
+        w.tick(1.0 / 60.0, &Control { use_pressed: true, use_held: true, ..Default::default() });
+        let mut n = 0;
+        while w.p.act.is_some() {
+            w.tick(1.0 / 60.0, &Control::default());
+            n += 1
+        }
+        took.push(was - hp(&w));
+        time.push(n)
+    }
+    assert_eq!(took, [1, 1, 2, 1, 9]);
+    assert!(time[4] < time[0], "good metal is quicker: {time:?}");
+    assert_eq!(w.dents[&(MapId::Farm, 45, 24)], 5);
+    w.remove(MapId::Farm, 45, 24);
+    assert!(w.dents.is_empty())
 }
