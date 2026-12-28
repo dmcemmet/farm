@@ -127,5 +127,5 @@ y5+c: Poppy asked me how I know that a clock isn't lying. I said, 'You ask anoth
 - I've finished it. This is the last. It's taken me ten years. I began it when you came up the lane, four minutes early.
 * It's very plain. It has a white face, with no numbers and no hands. When he winds it, it ticks once, warmly, and then it ticks again.
 ? How do you tell the time by it? > +50 > You don't. That's what took me ten years. You listen to it, and it says that there's some left. That's all that anybody ever wants to know. They only look at the hands because they're too polite to ask.
-? It's perfect. > +50 > It runs a little slow. I did it on purpose. ...You came up that lane, and I said, 'You're early,' and you said, 'For what?' Or I did. One of us did. [love]I've been thinking about it ever since. I believe that it was for this.
+? It's a perfect clock. > +50 > It runs a little slow. I did it on purpose. ...You came up that lane, and I said, 'You're early,' and you said, 'For what?' Or I did. One of us did. [love]I've been thinking about it ever since. I believe that it was for this.
 - Would you stay until it's wound down? It won't take long. It might take ages.

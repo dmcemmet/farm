@@ -20,7 +20,7 @@ Słyszysz mnie? | Wpół do dziewiątej! | Nie, ja mówię... nieważne. Wesołe
 Tańczysz? | Odpoczywam. Zaraz będę tańczyć. | Od wiosny tak odpoczywasz.
 Dalej co wieczór na nią patrzę. | Ja też. We wtorek skończyło się to na furtce.
 Noce są coraz ciemniejsze, nie sądzisz? | Zawsze tak mówią. ...Ale tak. Sądzę, że tak.
-Sucho już u ciebie w piwnicy? | Prawie. Była w niej ryba. | I co? | Porozmawialiśmy. Musiała iść.
+Sucho już u ciebie w piwnicy? | Prawie. Była w niej ryba. | I co potem? | Porozmawialiśmy. Musiała iść.
 Przydałaby ci się kąpiel. | Tobie też. | To może oboje staniemy trochę dalej?
 Dziesięć lat. Gdzie one się podziały? | Chyba je zużyliśmy. I chyba niewiele się zmarnowało.
 Siedź prosto. | Jestem dorosły, babciu. | To miałeś mnóstwo czasu na ćwiczenia.
@@ -28,7 +28,7 @@ Ktoś z farmy na ciebie patrzy. | Na placek. | Nikt tak nie patrzy na placek. No
 To prawda, że rozmawia pani z nietoperzami? | To one rozmawiają ze mną. Ja jestem tylko uprzejma. | Co mówią? | Głównie: „Gdzie to jest?” Nie są zbyt głębokie.
 Przestałaś patrzeć na drzwi. | Tak? | Siadałaś tam, skąd widać dwór. Teraz siadasz tam, skąd widać izbę. | ...Hm. Podaj chrupki.
 Twoja łódź dopłynie do końca mapy? | Tam się tylko kończy papier. | No o to właśnie PYTAM!
-Potrzebuję czterdziestu gwoździ. | Do czego? | Do łodzi. | A dokąd płynie? | Donikąd. Po prostu lubię ten hałas. | ...Pięćdziesiąt. Dziesięć zawsze gubisz.
+Potrzebuję czterdziestu gwoździ. | Po co? | Na łódź. | A dokąd płynie? | Donikąd. Po prostu lubię ten hałas. | ...Pięćdziesiąt. Dziesięć zawsze gubisz.
 Siedzi pani na dawnym miejscu Toma. | Przesiądę się. | Czy ja mówię, żeby się przesiąść? Polubiłby panią. Bał się wszystkiego.
 To prawda, że widzi pani przyszłość? | Tak. Zaraz to rozlejesz. | Wcale nie rozle... o. | To dar.
 Pamiętasz tego kapitana z papugą? | Pamiętam papugę, skarbie. Miała lepsze maniery.
