@@ -75,7 +75,7 @@ Naprawdę muszę to odradzić. Kopalnię zapieczętowano nie bez powodu. Nie ca�
 Strach to był powód, Barnaby. Mamy go od trzydziestu lat i nie wyrosła z niego ani jedna rzepa.
 Brama i tak przerdzewiała na wylot. Jedno porządne uderzenie.
 Brama do Podblasku otwiera się z jękiem.
-Winda staje co pięć pięter, jak już tam dotrzesz. Weź miecz. Skałom się coś poprzewracało w głowach.
+Winda staje co pięć poziomów, jak już tam dotrzesz. Weź miecz. Skałom się coś poprzewracało w głowach.
 [flame_root]
 Z misy kapliczki wspina się zielony ogień i wcale jej nie pali.
 Płomień Korzeni! Och, on wciąż pachnie deszczem!
@@ -101,7 +101,7 @@ Pod żebrami osiada ci ciepło. Maksymalne zdrowie +25.
 W misie staje biały ogień, cichy jak padający śnieg.
 Widzisz siedemnastu górników wytaczających się na śnieg. Dziewczyna z lampą liczy ich, uśmiecha się i wraca, by przytrzymać drzwi przed ciemnością.
 Siedemnastu. Byłem dziewiąty. Zawiązała mi własny szalik.
-Ona wciąż je trzyma. Na setnym piętrze. Znieś tam wszystkie cztery płomienie, @. Sprowadź ją *do domu*.
+Ona wciąż je trzyma. Na setnym poziomie. Znieś tam wszystkie cztery płomienie, @. Sprowadź ją *do domu*.
 Znasz już zaklęcie Płomień Lampy! Rozbłysk, który parzy Pomrok. (Mana: 3)
 [isolde]
 Ciemność składa się do środka, coraz mniejsza i mniejsza, aż zostaje z niej kobieta w starym płaszczu latarniczki, siedząca na ziemi, bardzo zmęczona.

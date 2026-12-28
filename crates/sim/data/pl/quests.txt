@@ -13,7 +13,7 @@ act1: Płomień Korzeni | Vesper potrzebuje daru w kapliczce w Szeptoborze: pię
 act2: Płomień Przypływu | Kapliczka prosi o morze: flądra, koral, melon i trzy sztabki żelaza.
 act3: Płomień Żaru | Kapliczka prosi o ciepło: dynia, trzy sztabki złota, rubin i słoik miodu.
 act4: Płomień Mrozu | Kapliczka prosi o ciszę: przebiśnieg, mroźny jarmuż, diament i płótno.
-act5: Setne piętro | Zanieś cztery płomienie na dno Podblasku. Ona wciąż trzyma drzwi.
+act5: Setny poziom | Zanieś cztery płomienie na dno Podblasku. Ona wciąż trzyma drzwi.
 finale: Rozniecenie | Przyjdź do Wickmere po szóstej wieczorem. Wszyscy idą do latarni morskiej.
 work_lamps: Lampy w uliczkach | Nowe słupy i knoty do latarni. Ogłoszenie wisi na zachód od gospody.
 work_fountain: Sucha fontanna | Kamień i glina na naprawę misy na rynku.

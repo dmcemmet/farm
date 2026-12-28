@@ -147,8 +147,9 @@ pub fn text_w(s: &str) -> i32 { raw_w(&sim::lang::tr(s)) }
 pub fn raw_w(s: &str) -> i32 { s.chars().map(char_w).sum::<i32>() - if s.is_empty() { 0 } else { 1 } }
 
 /// Greedy word wrap. Honours explicit newlines. What comes back is translated, so draw it with `Cx::raw`.
-pub fn wrap(s: &str, w: i32) -> Vec<String> {
-    let s: &str = &sim::lang::tr(s);
+pub fn wrap(s: &str, w: i32) -> Vec<String> { fold(&sim::lang::tr(s), w) }
+/// The same for words that have been translated already, such as anything a villager says.
+pub fn fold(s: &str, w: i32) -> Vec<String> {
     let mut out = vec![];
     for para in s.split('\n') {
         let mut cur = String::new();

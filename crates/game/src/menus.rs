@@ -301,13 +301,14 @@ fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
 
 // ---------------------------------------------------------------- journal
 fn journal(cx: &mut Cx, w: &mut World, b: R) -> Out {
+    let said = |s: &str| sim::lang::tr(s).into_owned();
     let mut rows: Vec<(String, String, Option<(u32, u32)>, bool)> = vec![];
-    for q in &w.quests { if let Some(d) = DATA.quests.iter().find(|d| d.id == *q) { rows.push((d.title.clone(), d.desc.clone(), Some(w.quest_progress(d)), d.story)) } }
+    for q in &w.quests { if let Some(d) = DATA.quests.iter().find(|d| d.id == *q) { rows.push((said(&d.title), d.desc.clone(), Some(w.quest_progress(d)), d.story)) } }
     rows.sort_by_key(|r| !r.3);
-    for (id, (k, _)) in &w.errands { let e = sim::errand::errand(id); let l = &e.legs[*k as usize]; rows.insert(0, (format!("{}: {}", DATA.npcs[e.giver].first, e.title), l.journal.clone(), matches!(l.step, sim::errand::Step::Bring(..) | sim::errand::Step::Count(..)).then(|| w.leg_progress(id)), false)) }
-    for q in &w.requests { rows.push((format!("{} for {}", q.item.def().name, DATA.npcs[q.npc].first), format!("Bring {} {}. {} Pays {}g. Until {}.", q.n, q.item.def().name, q.text, q.gold, date(q.until)), Some((w.p.count(q.item).min(q.n), q.n)), false)) }
-    if let Some((what, d)) = &w.build_queue { rows.push((format!("Bram is building: {what}"), format!("Ready on {}.", date(*d)), None, false)) }
-    if let Some(f) = next_fest(w) { rows.push((format!("Coming up: {}", f.0), f.1, None, false)) }
+    for (id, (k, _)) in &w.errands { let e = sim::errand::errand(id); let l = &e.legs[*k as usize]; rows.insert(0, (format!("{}: {}", sim::lang::tr(&DATA.npcs[e.giver].first), sim::lang::tr(&e.title)), l.journal.clone(), matches!(l.step, sim::errand::Step::Bring(..) | sim::errand::Step::Count(..)).then(|| w.leg_progress(id)), false)) }
+    for q in &w.requests { rows.push((said(&format!("{} for {}", q.item.def().name, DATA.npcs[q.npc].first)), format!("Bring {} {}. {} Pays {}g. Until {}.", q.n, q.item.def().name, q.text, q.gold, date(q.until)), Some((w.p.count(q.item).min(q.n), q.n)), false)) }
+    if let Some((what, d)) = &w.build_queue { rows.push((said(&format!("Bram is building: {what}")), format!("Ready on {}.", date(*d)), None, false)) }
+    if let Some(f) = next_fest(w) { rows.push((said(&format!("Coming up: {}", f.0)), f.1, None, false)) }
     let done = w.quests_done.len();
     let la = r(b.x + 2, b.y + 2, b.w - 4, b.h - 14);
     let vis = (la.h / 38).max(1) as usize;
@@ -316,7 +317,7 @@ fn journal(cx: &mut Cx, w: &mut World, b: R) -> Out {
         let q = &rows[s + k];
         let a = r(la.x, la.y + k as i32 * 38, la.w - 8, 36);
         cx.row(key("jr", &[(s + k) as u32]), a);
-        cx.text(a.x + 4, a.y + 2, &if q.3 { format!("★ {}", q.0) } else { q.0.clone() }, if q.3 { GOLD } else { INK });
+        cx.raw(a.x + 4, a.y + 2, &if q.3 { format!("★ {}", q.0) } else { q.0.clone() }, if q.3 { GOLD } else { INK });
         for (i, l) in font::wrap(&q.1, a.w - 90).iter().take(2).enumerate() { cx.raw(a.x + 4, a.y + 13 + i as i32 * 10, l, SOFT); }
         if let Some((h, n)) = q.2 { cx.bar(r(a.x2() - 78, a.y + 16, 70, 8), h as f32 / n.max(1) as f32, 0x68c050); cx.text_r(a.x2() - 8, a.y + 4, &format!("{}/{}", h.min(n), n), INK) }
     }
@@ -426,7 +427,7 @@ fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     // who is about, as far as you know them
     let mut y = b.y + 112;
     let about: Vec<usize> = (0..w.npcs.len()).filter(|i| w.npcs[*i].map == id && w.npcs[*i].met && !w.npc_hidden(*i)).collect();
-    cx.text(b.x + 4, y, if about.is_empty() { "Nobody you know is here" } else { "Out and about" }, SOFT); y += 11;
+    cx.text(b.x + 4, y, if about.is_empty() { "Nobody you know is here" } else { "Round here now" }, SOFT); y += 11;
     for (row, i) in about.iter().enumerate() {
         if row == 5 && about.len() > 6 { cx.text(b.x + 14, y, &format!("and {} more", about.len() - 5), SOFT); break }
         let l = &w.look(*i); cx.fill(r(b.x + 4, y + 1, 7, 7), 0xff30202c); cx.fill(r(b.x + 5, y + 2, 5, 2), l.haircol); cx.fill(r(b.x + 5, y + 4, 5, 3), l.skin);
@@ -633,7 +634,7 @@ fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
             for x in [c.x + 5, c.x2() - 9] { cx.fill(r(x, c.y - 2, 4, 5), 0xff7a4a28); cx.fill(r(x + 1, c.y - 1, 2, 3), 0xffd8bc84) }
             face(cx, w, e.giver, c.x + 6, c.y + 9);
             cx.text(c.x + 36, c.y + 4, &e.title, INK);
-            for (k, l) in font::wrap(&e.notice, c.w - 118).iter().take(4).enumerate() { cx.raw(c.x + 36, c.y + 14 + k as i32 * 8, l, SOFT); }
+            for (k, l) in font::wrap(&e.notice, c.w - 126).iter().take(4).enumerate() { cx.raw(c.x + 36, c.y + 14 + k as i32 * 8, l, SOFT); }
             if cx.button_on(&format!("er{i}"), r(c.x2() - 74, c.y + 14, 68, 16), if taken { "In hand" } else { "I'll help" }, !taken, !taken) { w.take_errand(&e.id); break }
         }
         cx.prompts(b.x + 4, b.y2() - 9, &[(Act::Back, "Leave")]);
@@ -716,7 +717,7 @@ fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
             any |= got < n && have > 0;
             match item { Some(k) => { cx.icon(k, x, y - 3); cx.text(x + 20, y + 1, &k.def().name, INK); } None => { cx.coin(x + 5, y + 2); cx.text(x + 20, y + 1, "Gold", INK); } }
             cx.text_r(x + wd - 58, y + 1, &if got >= n { "Done".to_string() } else { format!("{}/{}", commas(got), commas(n)) }, if got >= n { GREEN } else { INK });
-            if got < n { cx.text_r(x + wd - 4, y + 1, &if have > 99_999 { "plenty".into() } else { format!("have {}", have) }, if have > 0 { SOFT } else { FAINT }) }
+            if got < n { cx.text_r(x + wd - 4, y + 1, &if have > 99_999 { "plenty".into() } else { format!("have {}", commas(have)) }, if have > 0 { SOFT } else { FAINT }) }
             y += 17;
         }
         if cx.button_on("putin", r(x, b.y2() - 30, 130, 18), "Hand over what I have", any, any) { w.give_to_work(id); }

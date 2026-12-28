@@ -16,7 +16,7 @@ pub enum Lang { #[default] English, Polish }
 
 #[derive(Default)]
 struct State { lang: Lang, /** The player is spoken of as a woman. */ she: bool, seen: HashMap<String, Option<Rc<str>>>, missing: Option<Vec<String>> }
-thread_local! { static NOW: RefCell<State> = RefCell::default(); }
+thread_local! { static NOW: RefCell<State> = RefCell::default(); /** What was filled in as it stood: a name, or something nobody translated. */ static HOLES: RefCell<Vec<String>> = const { RefCell::new(vec![]) }; }
 
 /// Choose a language for this thread. Cheap when nothing changes, so it can be called every frame.
 pub fn set(lang: Lang, she: bool) {
@@ -34,6 +34,7 @@ pub fn tr(s: &str) -> Cow<'_, str> {
         if let Some(t) = st.seen.get(s) { return t.as_ref().map_or(Cow::Borrowed(s), |t| Cow::Owned(t.to_string())) }
         let found = POLISH.whole(s).map(|t| gendered(&t, st.she));
         if found.is_none() { if let Some(m) = &mut st.missing { if s.split(|c: char| !c.is_ascii_alphabetic()).any(|w| w.len() > 1) { m.push(s.into()) } } }
+        HOLES.with_borrow_mut(|h| if let Some(m) = &mut st.missing { m.append(h) } else { h.clear() });
         if st.seen.len() > 6000 { st.seen.clear() }
         st.seen.insert(s.into(), found.as_deref().map(Rc::from));
         found.map_or(Cow::Borrowed(s), Cow::Owned)
@@ -78,7 +79,7 @@ impl Pattern {
         lits.push(rest.into());
         Pattern { lits, holes, to: to.into() }
     }
-    fn weight(&self) -> usize { self.lits.iter().map(|l| l.len() * 4).sum::<usize>() + self.holes.iter().filter(|n| **n).count() }
+    fn weight(&self) -> usize { self.lits.iter().map(|l| l.len() * 4).sum::<usize>() + if self.lits[0].is_empty() { 0 } else { 8 } + self.holes.iter().filter(|n| **n).count() }
     fn fit<'a>(&self, s: &'a str) -> Option<Vec<&'a str>> {
         let mut got = vec![];
         self.step(0, s.strip_prefix(self.lits[0].as_str())?, &mut got).then_some(got)
@@ -86,7 +87,7 @@ impl Pattern {
     fn step<'a>(&self, k: usize, s: &'a str, got: &mut Vec<&'a str>) -> bool {
         if k == self.holes.len() { return s.is_empty() }
         // a short pattern must not swallow whole sentences
-        let good = |h: &str| !h.is_empty() && (h.len() < 44 || self.weight() > 60) && (!self.holes[k] || h.chars().all(|c| c.is_ascii_digit() || matches!(c, ',' | '+' | '-')));
+        let good = |h: &str| !h.is_empty() && !h.contains('\n') && (h.len() < 44 || self.weight() > 60) && (!self.holes[k] || h.chars().all(|c| c.is_ascii_digit() || matches!(c, ',' | '+' | '-')));
         let lit = self.lits[k + 1].as_str();
         if lit.is_empty() { if good(s) && k + 1 == self.holes.len() { got.push(s); return true } return false }
         for (at, _) in s.match_indices(lit) {
@@ -103,10 +104,12 @@ impl Pattern {
 pub struct Catalogue { words: HashMap<String, String>, /** Lower case, for names in the middle of a sentence. */ low: HashMap<String, String>, patterns: Vec<Pattern>, /** Names in every case: nominative, genitive, dative, accusative, instrumental, locative. */ names: HashMap<String, Vec<String>>, pub problems: Vec<String> }
 
 impl Catalogue {
+    /// Every English string with its translation.
+    pub fn pairs(&self) -> impl Iterator<Item = (&String, &String)> { self.words.iter() }
     fn exact(&self, s: &str) -> Option<String> { self.words.get(s).or_else(|| self.low.get(s)).cloned() }
     fn whole(&self, s: &str) -> Option<String> {
         if let Some(t) = self.exact(s) { return Some(t) }
-        if s.len() > 3 && s.chars().all(|c| c.is_ascii_digit() || c == ',') { return Some(s.replace(',', " ")) }
+        if s.len() > 3 && s.chars().all(|c| c.is_ascii_digit() || matches!(c, ',' | '/')) { return Some(s.replace(',', " ")) }
         if let Some(t) = clock(s) { return Some(t) }
         if let Some(p) = self.patterns.iter().find_map(|p| p.fit(s).map(|g| self.fill(p, &g))) { return Some(p) }
         if s.contains('\n') { return Some(s.split('\n').map(|l| self.whole(l).unwrap_or(l.into())).collect::<Vec<_>>().join("\n")) }
@@ -126,7 +129,7 @@ impl Catalogue {
                 Some(k) => {
                     let g = got[k];
                     match h[1..].chars().next() {
-                        None => out += &if p.holes[k] { g.replace(',', " ") } else { self.whole(g).unwrap_or(g.into()) },
+                        None => out += &if p.holes[k] { g.replace(',', " ") } else { self.whole(g).unwrap_or_else(|| { if g.contains(' ') { HOLES.with_borrow_mut(|h| h.push(g.into())) } g.into() }) },
                         Some('=') => out += g,
                         // {0?dzień|dni|dni}
                         Some('?') => { let f: Vec<&str> = h[2..].split('|').collect(); let n: i64 = g.replace([',', '+', '-'], "").parse().unwrap_or(0); out += f[plural(n)] }

@@ -36,6 +36,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           ./target/release/harness golden
+          ./target/release/harness polish
           ./target/release/harness gpu
           ./target/release/harness bot --seeds 8 --frames 6000
           ./target/release/harness power

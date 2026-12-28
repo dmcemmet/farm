@@ -225,7 +225,7 @@ pub fn fishing(cx: &mut Cx, w: &World, f: &Fishing, at: (i32, i32)) {
 pub fn bubble(cx: &mut Cx, x: i32, y: i32, s: &str) {
     let (vw, vh) = (cx.f.w, cx.f.h);
     if x < -20 || y < -10 || x > vw + 20 || y > vh + 20 { return }
-    let ls = font::wrap(s, 118);
+    let ls = font::fold(s, 118);
     let w = ls.iter().map(|l| font::raw_w(l)).max().unwrap_or(0) + 10;
     let h = ls.len() as i32 * 10 + 6;
     let bx = (x - w / 2).clamp(3, (vw - w - 3).max(3));
@@ -270,12 +270,13 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
             m
         });
         cx.put(fr, p.x, p.y);
-        let nw = (font::text_w(&name) + 22).max(60);
+        let name = if id == "player" { name } else { sim::lang::tr(&name).into_owned() };
+        let nw = (font::raw_w(&name) + 22).max(60);
         let n = r(tx - 4, a.y - 11, nw, 17);
-        cx.panel_small(n); cx.text_mid(n.x + nw / 2, n.y + 4, &name, INK);
+        cx.panel_small(n); cx.raw(n.x + (nw - font::raw_w(&name)) / 2, n.y + 4, &name, INK);
         if ix < 900 && w.npcs[ix as usize].met && !t.scene { let h = w.npcs[ix as usize].hearts(); cx.fill(r(n.x2() + 3, n.y + 4, 84, 11), 0xe0282421); cx.hearts(n.x2() + 6, n.y + 6, h, 10) }
     }
-    let lines = font::wrap(&t.text, tw);
+    let lines = font::fold(&t.text, tw);
     let pages = lines.len().div_ceil(TALK_LINES).max(1);
     let page: Vec<&String> = lines.iter().skip(t.page * TALK_LINES).take(TALK_LINES).collect();
     let total: usize = page.iter().map(|l| l.chars().count()).sum();
@@ -288,12 +289,12 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
     let i = cx.inp;
     let last = t.page + 1 >= pages;
     if full && last && !t.choices.is_empty() {
-        let cw = t.choices.iter().map(|c| font::text_w(c)).max().unwrap_or(0) + 26;
+        let cw = t.choices.iter().map(|c| font::raw_w(c)).max().unwrap_or(0) + 26;
         let ch = t.choices.len() as i32 * 17 + 10;
         let c = r(a.x2() - cw - 4, a.y - ch - 6, cw, ch);
         cx.panel_small(c);
         let mut out = None;
-        for (k, s) in t.choices.clone().iter().enumerate() { let q = cx.row(key("choice", &[k as u32]), r(c.x + 6, c.y + 5 + k as i32 * 17, cw - 12, 16)); cx.text(c.x + 12, c.y + 9 + k as i32 * 17, s, INK); if q.click { out = Some(k) } }
+        for (k, s) in t.choices.clone().iter().enumerate() { let q = cx.row(key("choice", &[k as u32]), r(c.x + 6, c.y + 5 + k as i32 * 17, cw - 12, 16)); cx.raw(c.x + 12, c.y + 9 + k as i32 * 17, s, INK); if q.click { out = Some(k) } }
         return out;
     }
     if full { let b = (cx.t * 3.0) as i32 % 2; cx.text(a.x2() - 18, a.y2() - 17 + b, "▼", GOLD); }
