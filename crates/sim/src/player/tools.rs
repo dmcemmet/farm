@@ -19,26 +19,25 @@ impl World {
         if self.p.act.is_some() {
             return;
         }
-        if self.p.stamina <= 0.0 && !crate::loot::is_weapon(tool.key()) {
+        if self.p.stamina <= 0.0 {
             self.toast("You're exhausted. Eat something or get some rest.");
             self.sfx("deny");
             return;
         }
         let dur = match tool.key() {
-            "sword" => 0.28,
             "scythe" => 0.30,
             "can" => 0.40,
-            k => crate::loot::blade(k).map_or(0.38, |b| b.dur),
+            _ => 0.38,
         };
         self.sfx(match tool.key() {
             "can" => "pour",
             _ => "swing",
         });
-        self.p.act = Some(Action { kind: ActKind::Swing(tool), t: 0.0, dur, done: false, target, charge });
+        self.p.act = Some(Action { target, charge, ..Action::new(ActKind::Swing(tool), dur) });
     }
 
     pub(super) fn tire(&mut self, base: f32, skill: usize) {
-        let c = (base - self.p.level(skill) as f32 * 0.1).max(0.5);
+        let c = (base - self.p.level(skill) as f32 * 0.1).max(0.5) * if self.charm("work_gloves") { 0.8 } else { 1.0 };
         self.p.stamina = (self.p.stamina - c).max(0.0);
         if self.p.stamina == 0.0 {
             self.toast("You're worn out...")
@@ -96,13 +95,6 @@ impl World {
                     self.sfx("cut")
                 }
             }
-            k if crate::loot::is_weapon(k) => {
-                self.sword_hit(k);
-                let (x, y) = t;
-                if matches!(self.obj(m, x, y), Some(Obj::Weed(_) | Obj::Crate(_))) {
-                    self.cut(x, y);
-                }
-            }
             "axe" => self.chop(t.0, t.1, tier),
             "pick" => self.pick(t.0, t.1, tier),
             _ => {}
@@ -120,6 +112,9 @@ impl World {
         }
         if static_map(MapId::Farm).props.iter().any(|p| !p.soft() && p.covers(x, y)) {
             return false;
+        }
+        if self.path_at(x, y) {
+            self.lifted.insert((x, y));
         }
         let wet = self.raining();
         self.soil.insert((x, y), Soil { water: wet, ..Default::default() });
@@ -302,6 +297,17 @@ impl World {
                         self.fx("dirt", x, y);
                         self.sfx("till");
                     }
+                } else if self.path_at(x, y) {
+                    // a swing takes up a strip of path three wide
+                    let (dx, dy) = self.p.dir.v();
+                    for (x, y) in [(x, y), (x + dy, y + dx), (x - dy, y - dx)] {
+                        if self.path_at(x, y) && self.obj(m, x, y).is_none() && !self.soil.contains_key(&(x, y)) {
+                            self.lifted.insert((x, y));
+                            self.fx("dirt", x, y)
+                        }
+                    }
+                    self.tire(1.0, S_FARM);
+                    self.sfx("till")
                 }
             }
             _ => {}
@@ -314,7 +320,7 @@ impl World {
         let (id, n, xp): (&str, u32, u32) = match kind {
             0 => ("stone", self.rng.range(1, 2) as u32, 2),
             1..=5 => (ROCKS[kind as usize], self.rng.range(1, 3) as u32 + bonus, [5, 8, 11, 15, 25][kind as usize - 1]),
-            6 => (*self.rng.pick(&GEMS[(deep / 20).min(4) as usize]), 1, 14),
+            6 => (self.rng.pick(&GEMS[(deep / 20).min(4) as usize]), 1, 14),
             7 => ("coal", self.rng.range(1, 2) as u32, 4),
             8 => ("geode", 1, 8),
             _ => ("stone", 12, 15),
@@ -345,9 +351,9 @@ impl World {
         let new: Vec<_> = arts.iter().copied().filter(|a| !self.collection.contains_key(a.key())).collect();
         let r = self.rng.f();
         let id = if r < 0.5 && !new.is_empty() {
-            *self.rng.pick(&new)
+            self.rng.pick(&new)
         } else if r < 0.65 {
-            *self.rng.pick(&arts)
+            self.rng.pick(&arts)
         } else if r < 0.8 {
             it("clay")
         } else if r < 0.9 {

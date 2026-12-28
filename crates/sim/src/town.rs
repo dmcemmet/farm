@@ -26,7 +26,7 @@ pub const PERKS: [Perk; 27] = [
     pk!("rancher", 1, 5, 45, "Rancher", "Animal goods sell for 20% more"),
     pk!("artisan", 1, 8, 100, "Quick Hands", "Machines work 20% faster"),
     pk!("fisher", 2, 2, 15, "Fishmonger", "Fish sell for 25% more"),
-    pk!("steady", 2, 5, 45, "Steady Line", "Fish escape more slowly"),
+    pk!("steady", 2, 5, 45, "Steady Line", "Running fish take less line"),
     pk!("treasure", 2, 8, 100, "Lucky Hook", "More treasure while fishing"),
     pk!("prospector", 3, 2, 15, "Prospector", "+1 ore from every ore node"),
     pk!("spelunker", 3, 5, 45, "Spelunker", "Ladders appear more often"),
@@ -267,7 +267,7 @@ impl World {
                     add(i, p)
                 }
                 // one pie a day, whichever Toby woke up thinking about
-                let pie = *Rng::mix(&[self.seed, self.day as u64, 67]).pick(&[
+                let pie = Rng::mix(&[self.seed, self.day as u64, 67]).pick(&[
                     "rhubarb_pie",
                     "apple_pie",
                     "pumpkin_pie",
@@ -281,6 +281,14 @@ impl World {
                 }
                 if rank >= 5 {
                     add("silver_bar", 700)
+                }
+                // he has to have heard what is down there first
+                for b in &crate::arms::BLADES {
+                    if let crate::arms::From::Smith(g, floor) = b.from {
+                        if self.deepest >= floor {
+                            add(b.id, g)
+                        }
+                    }
                 }
             }
             "ranch" => {
@@ -299,11 +307,22 @@ impl World {
             }
             _ => {}
         }
+        v.extend(self.cards(shop));
         v
     }
     pub fn buy(&mut self, s: &Stack, price: i64, n: u32) -> bool {
         let cost = price * n as i64;
         let st = Stack { n, ..s.clone() };
+        if let (Some(dish), "recipe_card") = (s.of, s.id.key()) {
+            if self.known.contains(dish.key()) || self.p.gold < price {
+                self.sfx("deny");
+                return false;
+            }
+            self.p.gold -= price;
+            self.learn(dish);
+            self.count("bought", 1);
+            return true;
+        }
         if self.p.gold < cost {
             self.toast("You can't afford that.");
             self.sfx("deny");
@@ -434,7 +453,7 @@ impl World {
         match r.unlock {
             Unlock::Start => true,
             Unlock::Skill(s, l) => self.p.level(s) >= l,
-            Unlock::Heart(n, h) => self.npcs[n].hearts() >= h,
+            Unlock::Heart(..) | Unlock::Card(..) => self.known.contains(r.out.key()),
             Unlock::Rank(k) => self.rank() >= k,
         }
     }
@@ -442,6 +461,8 @@ impl World {
         match r.unlock {
             Unlock::Start => String::new(),
             Unlock::Skill(s, l) => format!("{} level {}", SKILLS[s], l),
+            Unlock::Heart(n, h) if self.npcs[n].hearts() >= h => format!("a word with {}", DATA.npcs[n].first),
+            Unlock::Card(ref s, _) => format!("a recipe card from {}", shop_name(s)),
             Unlock::Heart(n, h) => format!("{} hearts with {}", h, DATA.npcs[n].first),
             Unlock::Rank(k) => format!("Town Rank {k}"),
         }
@@ -608,10 +629,10 @@ impl World {
                 pool.push((f.item, 1))
             }
             let forage: &[&str] = [
-                &["wild_leek", "dandelion", "violet"],
-                &["wild_grape", "sweet_pea", "spiceberry"],
-                &["hazelnut", "blackberry", "elderberry"],
-                &["winter_fern", "frost_berry", "crocus"],
+                &["wild_leek", "dandelion", "violet", "primrose", "wild_strawberry"],
+                &["wild_grape", "sweet_pea", "spiceberry", "bilberry", "field_poppy"],
+                &["hazelnut", "blackberry", "elderberry", "rose_hip", "crab_apple"],
+                &["winter_fern", "frost_berry", "crocus", "rowan_berry", "witch_hazel"],
             ][season];
             for f in forage {
                 pool.push((it(f), 2))
@@ -623,7 +644,7 @@ impl World {
             if self.deepest > 22 {
                 pool.push((it("iron_bar"), 1))
             }
-            let (item, n) = *r.pick(&pool);
+            let (item, n) = r.pick(&pool);
             let npcs: Vec<usize> = (0..DATA.npcs.len())
                 .filter(|i| {
                     !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine")
@@ -631,7 +652,7 @@ impl World {
                 })
                 .filter(|i| !self.requests.iter().any(|q| q.npc == *i))
                 .collect();
-            let npc = *r.pick(&npcs);
+            let npc = r.pick(&npcs);
             let mut gold = (item.def().price.max(4) as i64 * n as i64 * 5 / 2).max(80) + 40;
             if self.rank() >= 7 {
                 gold = gold * 5 / 4
@@ -644,7 +665,7 @@ impl World {
                 "Good coin, and my undying gratitude.",
             ];
             let fresh: Vec<&str> = said.into_iter().filter(|s| !self.requests.iter().any(|q| q.text == *s)).collect();
-            let text = *r.pick(if fresh.is_empty() { &said[..] } else { &fresh });
+            let text = r.pick(if fresh.is_empty() { &said[..] } else { &fresh });
             self.requests.push(Request { npc, item, n, gold, renown: 20, until: day + 3 + r.below(3) as u32, text: text.into() });
         }
     }
@@ -764,6 +785,20 @@ impl World {
     }
     pub fn near_market(&self) -> bool {
         self.p.map == MapId::Town && self.weekday() == 5
+    }
+}
+
+/// What's painted over the door.
+pub fn shop_name(id: &str) -> &'static str {
+    match id {
+        "store" => "Mina's General Store",
+        "inn" => "The Inn",
+        "clinic" => "Clinic",
+        "smith" => "Emeric's Smithy",
+        "ranch" => "Hollis's Ranch",
+        "tearoom" => "The Dog-Eared Page",
+        "harbour" => "Crane's Chandlery",
+        _ => "Zephyrine's Cart",
     }
 }
 

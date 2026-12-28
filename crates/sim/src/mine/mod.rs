@@ -7,6 +7,7 @@ use std::f32::consts::{PI, TAU};
 
 mod fight;
 mod floors;
+mod minds;
 use floors::spawn;
 pub use floors::TREASURE;
 
@@ -34,6 +35,14 @@ pub struct MonKind {
     pub col: (u32, u32),
 }
 
+impl MonKind {
+    /// What a hit from one takes off you. They bite harder towards the bottom of each stretch.
+    pub fn bite(&self, floor: u32) -> i32 {
+        let way = if self.ai == Ai::Boss { 0.5 } else { ((floor.max(1) - 1) % 20) as f32 / 19.0 };
+        (self.dmg as f32 * (0.85 + way * 0.3)).round() as i32
+    }
+}
+
 macro_rules! mk {
     ($id:expr,$n:expr,$ai:ident,$hp:expr,$d:expr,$s:expr,$xp:expr,$l:expr,$b:expr,$c:expr) => {
         MonKind { id: $id, name: $n, ai: Ai::$ai, hp: $hp, dmg: $d, speed: $s, xp: $xp, loot: $l, biome: $b, col: $c }
@@ -41,22 +50,22 @@ macro_rules! mk {
 }
 
 pub const MONSTERS: [MonKind; 16] = [
-    mk!("slime", "Moss Slime", Hop, 18, 6, 78.0, 4, "slime_goo", 0, (0x68c860, 0xc0ffb0)),
-    mk!("bat", "Cave Bat", Fly, 14, 7, 62.0, 5, "bat_wing", 0, (0x6e5860, 0xb89a98)),
-    mk!("clod", "Rock Clod", Ambush, 28, 8, 48.0, 7, "clod_core", 0, (0x9aa0ac, 0xf0a870)),
-    mk!("tideslime", "Tide Slime", Hop, 42, 11, 86.0, 8, "slime_goo", 1, (0x4898d8, 0xb0e8ff)),
-    mk!("crab", "Lantern Crab", Chase, 55, 13, 56.0, 10, "crab_shell", 1, (0xd06848, 0xffb090)),
-    mk!("jelly", "Drift Jelly", Shoot, 38, 12, 26.0, 10, "slime_goo", 1, (0xd888c8, 0xffe0f8)),
-    mk!("sporeling", "Sporeling", Shoot, 70, 15, 30.0, 13, "spore_cap", 2, (0xa04c5c, 0xf0dcc0)),
-    mk!("rootling", "Rootling", Chase, 95, 17, 62.0, 14, "fiber", 2, (0x8a6840, 0x90c858)),
-    mk!("deepclod", "Deep Clod", Ambush, 110, 19, 54.0, 15, "clod_core", 2, (0x7a7a90, 0xd0e0f8)),
-    mk!("ember", "Ember Wisp", Shoot, 110, 21, 42.0, 18, "ember_ash", 3, (0xf06828, 0xffe060)),
-    mk!("magslime", "Magma Slime", Hop, 150, 24, 96.0, 20, "slime_goo", 3, (0xd84020, 0xffb040)),
-    mk!("cinderbat", "Cinder Bat", Fly, 105, 22, 78.0, 18, "bat_wing", 3, (0x8a3028, 0xff9040)),
-    mk!("bonelamp", "Bonelamp", Chase, 190, 27, 66.0, 25, "bone_shard", 4, (0xece4d0, 0x58d8c8)),
-    mk!("shade", "Gloamling", Shade, 160, 29, 84.0, 28, "gloam_wisp", 4, (0x4c4250, 0xf0c070)),
-    mk!("ghostbat", "Pale Flit", Fly, 140, 26, 88.0, 24, "gloam_wisp", 4, (0xb8c0c8, 0xffffff)),
-    mk!("gloam", "The Gloam", Boss, 1400, 30, 40.0, 500, "gloam_wisp", 9, (0x443844, 0xf0b058)),
+    mk!("slime", "Moss Slime", Hop, 24, 8, 78.0, 4, "slime_goo", 0, (0x68c860, 0xc0ffb0)),
+    mk!("bat", "Cave Bat", Fly, 18, 9, 62.0, 5, "bat_wing", 0, (0x6e5860, 0xb89a98)),
+    mk!("clod", "Rock Clod", Ambush, 36, 10, 48.0, 7, "clod_core", 0, (0x9aa0ac, 0xf0a870)),
+    mk!("tideslime", "Tide Slime", Hop, 72, 10, 86.0, 8, "slime_goo", 1, (0x4898d8, 0xb0e8ff)),
+    mk!("crab", "Lantern Crab", Chase, 90, 12, 56.0, 10, "crab_shell", 1, (0xd06848, 0xffb090)),
+    mk!("jelly", "Drift Jelly", Shoot, 64, 11, 26.0, 10, "slime_goo", 1, (0xd888c8, 0xffe0f8)),
+    mk!("sporeling", "Sporeling", Shoot, 125, 13, 30.0, 13, "spore_cap", 2, (0xa04c5c, 0xf0dcc0)),
+    mk!("rootling", "Rootling", Chase, 165, 15, 62.0, 14, "fiber", 2, (0x8a6840, 0x90c858)),
+    mk!("deepclod", "Deep Clod", Ambush, 190, 16, 54.0, 15, "clod_core", 2, (0x7a7a90, 0xd0e0f8)),
+    mk!("ember", "Ember Wisp", Shoot, 230, 15, 42.0, 18, "ember_ash", 3, (0xf06828, 0xffe060)),
+    mk!("magslime", "Magma Slime", Hop, 290, 17, 96.0, 20, "slime_goo", 3, (0xd84020, 0xffb040)),
+    mk!("cinderbat", "Cinder Bat", Fly, 220, 16, 78.0, 18, "bat_wing", 3, (0x8a3028, 0xff9040)),
+    mk!("bonelamp", "Bonelamp", Chase, 400, 19, 66.0, 25, "bone_shard", 4, (0xece4d0, 0x58d8c8)),
+    mk!("shade", "Gloamling", Shade, 340, 20, 84.0, 28, "gloam_wisp", 4, (0x4c4250, 0xf0c070)),
+    mk!("ghostbat", "Pale Flit", Fly, 310, 18, 88.0, 24, "gloam_wisp", 4, (0xb8c0c8, 0xffffff)),
+    mk!("gloam", "The Gloam", Boss, 4500, 15, 40.0, 500, "gloam_wisp", 9, (0x443844, 0xf0b058)),
 ];
 
 #[derive(Clone, Debug)]
@@ -74,12 +83,91 @@ pub struct Mon {
     pub z: f32,
     pub anim: f32,
     pub dead: bool,
+    /// How long the present state lasts altogether; `t` is what is left of it.
+    pub len: f32,
+    /// Which attack is coming, or how many are left of it.
+    pub what: u8,
+    /// Being shoved, in pixels a second.
+    pub kick: (f32, f32),
+    /// Seconds of reeling left.
+    pub reel: f32,
+    pub slow: f32,
+    pub cold: bool,
+    /// Seconds left, damage each half second, and whether it is spores and not fire.
+    pub burn: (f32, i32, bool),
+    /// The last flying thing that went through it.
+    pub by: u32,
 }
+
+/// What a monster is doing.
+pub const ROAM: u8 = 0;
+/// About to strike. The time to hit it, or to get out of the way.
+pub const WIND: u8 = 1;
+pub const STRIKE: u8 = 2;
+/// Getting its breath back. It does no harm.
+pub const REST: u8 = 3;
+/// Pretending to be a rock.
+pub const HID: u8 = 4;
+/// Nowhere at all.
+pub const GONE: u8 = 5;
 
 impl Mon {
     pub fn k(&self) -> &'static MonKind {
         &MONSTERS[self.kind]
     }
+    /// It can be hit.
+    pub fn there(&self) -> bool {
+        !self.dead && self.state != GONE
+    }
+    /// How big it is, from the middle.
+    pub fn girth(&self) -> f32 {
+        if self.k().ai == Ai::Boss {
+            18.0
+        } else {
+            6.0
+        }
+    }
+    /// How far along it is with what it's doing, 0 to 1.
+    pub fn part(&self) -> f32 {
+        (1.0 - self.t / self.len.max(0.01)).clamp(0.0, 1.0)
+    }
+    /// Its shell is up, and only something heavy gets through.
+    pub fn guarded(&self) -> bool {
+        self.k().id == "crab" && self.state == ROAM && self.reel <= 0.0
+    }
+    fn go(&mut self, state: u8, t: f32) {
+        (self.state, self.t, self.len) = (state, t, t)
+    }
+}
+
+/// One blow, however it is delivered.
+#[derive(Clone, Copy, Debug)]
+pub struct Blow {
+    pub dmg: f32,
+    pub push: (f32, f32),
+    pub reel: f32,
+    pub knack: crate::arms::Knack,
+    pub crit: f32,
+    /// Gets through a shell.
+    pub breaks: bool,
+    /// It came of another blow, so it sets off nothing more.
+    pub quiet: bool,
+}
+/// Something of yours in the air.
+#[derive(Clone, Debug)]
+pub struct Bolt {
+    pub x: f32,
+    pub y: f32,
+    pub vx: f32,
+    pub vy: f32,
+    pub life: f32,
+    pub blow: Blow,
+    /// Goes through monsters.
+    pub through: bool,
+    pub big: bool,
+    /// How wide it bursts when it hits something.
+    pub burst: f32,
+    pub id: u32,
 }
 
 #[derive(Clone, Debug)]
@@ -109,6 +197,11 @@ pub struct Mine {
     pub map: Map,
     pub mons: Vec<Mon>,
     pub shots: Vec<Shot>,
+    pub bolts: Vec<Bolt>,
+    /// Bolts so far.
+    pub count: u32,
+    /// A held breath, when a blow tells.
+    pub stop: f32,
     pub kind: FloorKind,
     pub ladder: bool,
     pub start: (i32, i32),

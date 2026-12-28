@@ -5,7 +5,7 @@ pub fn find(v: &[(&'static str, &'static str)], id: &str) -> &'static str {
     v.iter().find(|k| k.0 == id).unwrap_or_else(|| panic!("wiki: nothing written about {id}")).1
 }
 
-pub const PEOPLE: [(&str, &str); 36] = [
+pub const PEOPLE: [(&str, &str); 37] = [
     ("maren", "Builds boats on Lampwater Beach that nobody has ordered yet. Her mother sailed out the year the Lantern went dark and couldn't find her way back. Shares a hut, and an unfinished argument, with Nettie."),
     ("rowan", "Bram's son, who carves owls and hides them. His mother Ilse made fiddles, and neither he nor his father has said her name in years."),
     ("sable", "Lives alone in the Whisperwood with herbs, a telescope and very little patience. She once found that a star was missing, and nobody would print it."),
@@ -42,9 +42,10 @@ pub const PEOPLE: [(&str, &str); 36] = [
     ("sunniva", "Paints the sea, over and over. She is losing her sight, and is trying to look at everything first. Ambrose's wife."),
     ("tamsin", "Sweeps a lighthouse that has had no light for thirty years, because somebody ought to be there when it's wanted. There are two coat hooks in it, and she'd like to know whose the other one was."),
     ("nell", "A miller whose mill was taken by a flood. She followed a flour cart forty miles to see who was buying, and stayed to bake with Toby."),
+    ("rufus", "The postman, born over the post office. He was the telegram boy on the night the lantern went out, and came home thirty years later to finish the round. One letter is left, and nobody can read the name on it."),
 ];
 
-pub const PLACES: [(&str, &str); 28] = [
+pub const PLACES: [(&str, &str); 29] = [
     ("farm", "Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the village leaves from the east side and the path to the Whisperwood from the south."),
     ("farmhouse", "A kitchen, a bedroom and a hole in the roof. It has four repairs of its own, and Bram can make it bigger twice."),
     ("coop", "Chickens, ducks and rabbits sleep here, once you've mended it."),
@@ -73,6 +74,7 @@ pub const PLACES: [(&str, &str); 28] = [
     ("gablehouse", "Fifty-one clocks on one side and four hundred paintings of the sea on the other. Shut until somebody opens the shutters."),
     ("lamphouse", "The keepers' cottage below the tower. Two beds, two hooks by the door."),
     ("bakery", "The first new house in thirty years. Toby bakes, Nell mills, and there's a different pie each day."),
+    ("postoffice", "Rufus Lark's counter and, behind it, his room. A rack of cards, a tin for the money and a hole for everybody's letters. Send a card the day before a birthday."),
 ];
 
 /// (event, what to call it, what happens)
@@ -157,23 +159,48 @@ pub const FESTIVALS: [(&str, &str); 8] = [
 ];
 
 pub const MONSTERS: [(&str, &str); 16] = [
-    ("slime", "Hops at you in short bursts. Step aside, then strike."),
-    ("bat", "Swoops in crooked lines."),
-    ("clod", "Looks exactly like a rock until you're close."),
-    ("tideslime", "A slime that has been drinking seawater. Jumps further."),
-    ("crab", "Comes straight for you with its lamp up."),
+    ("slime", "Crouches, then jumps at the spot where you're standing. Don't be there."),
+    ("bat", "Circles, rises, and dives in a straight line."),
+    ("clod", "Looks exactly like a rock until you're close. Then it charges."),
+    ("tideslime", "A slime that has been drinking seawater. Jumps twice."),
+    ("crab", "Its shell turns most blows until it draws back to charge. Heavy and charged blows go through."),
     ("jelly", "Drifts, and spits. The shots can be swatted out of the air."),
-    ("sporeling", "Stands its ground and puffs spores."),
+    ("sporeling", "Stands its ground and puffs three spores at a time."),
     ("rootling", "Quicker than a root should be."),
-    ("deepclod", "The same trick as its cousin upstairs, with more behind it."),
-    ("ember", "Throws sparks from a distance."),
-    ("magslime", "Jumps the furthest of all, and it's hot."),
-    ("cinderbat", "A bat that's on fire and seems to like it."),
-    ("bonelamp", "Somebody's last watch, still walking."),
-    ("shade", "Fades out and comes back somewhere else. Lampfire hurts it twice as much."),
-    ("ghostbat", "Very fast and very pale."),
-    ("gloam", "On the hundredth floor, once. It can't be ended without the four flames. Lampfire hurts it twice as much."),
+    ("deepclod", "The same trick as its cousin upstairs, and it throws stones all round when it lands."),
+    ("ember", "Throws sparks in quick pairs."),
+    ("magslime", "Jumps, and splashes when it comes down."),
+    ("cinderbat", "A bat that's on fire and seems to like it. Its dive leaves flames on the floor."),
+    ("bonelamp", "Somebody's last watch, still walking. Lunges twice, and throws lamplight from a distance."),
+    ("shade", "Fades out and comes back beside you. Lampfire and weapons of light hurt it twice as much."),
+    ("ghostbat", "Very pale, and dives twice."),
+    ("gloam", "On the hundredth floor, once. It can't be ended without the four flames. Watch the light in its chest: rings, fans of light, long charges, and Gloamlings. Below half its health it hurries. Lampfire hurts it twice as much."),
 ];
+
+pub const FIGHTING: &str = "## Fighting
+
+Every monster shows what it's about to do. It draws back and flashes, or gathers light, and has a mark over its head. Get out of the way, or hit it hard enough to spoil it. After an attack it has to catch its breath, and that's your chance.
+
+- **Press** for a blow. Press again in time and the next one follows on; the last in the row hits harder and leaves the monster reeling.
+- **Hold**, and let go when the weapon shines, for a charged blow. Each kind of weapon has its own.
+- **Jump as you walk** to leap clear. Nothing can touch you at the start of the leap, and it cuts the end of a swing short.
+- A **reeling** monster has stars round its head. It can't hurt you, and it takes a quarter more damage.
+- Shots can be knocked out of the air with anything but a staff.
+
+![A charged blow with the Ember Brand](../img/fight_fire.png)
+
+";
+
+pub fn style(s: sim::arms::Style) -> (&'static str, &'static str) {
+    use sim::arms::Style::*;
+    match s {
+        Knife => ("Knives", "Very quick and very short. Charged, you dash straight through whatever is in front of you, and nothing can touch you on the way."),
+        Sword => ("Swords", "A wide sweep each way, then a harder one. Charged, you spin and hit everything around you."),
+        Heavy => ("Heavy weapons", "Slow, and nothing shrugs them off. Charged, you bring it down on the floor and everything near you reels."),
+        Spear => ("Spears", "Long and narrow. Charged, it runs through a whole line of them."),
+        Staff => ("Staffs", "Magic, thrown from a distance. It costs no mana. Charged, each does something of its own."),
+    }
+}
 
 pub const BIOMES: [&str; 5] = [
     "Old workings, mossy timbers and the first ore.",

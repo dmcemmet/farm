@@ -4,7 +4,7 @@
 
 <img src="../img/people/toby.png" alt="Toby" width="192">
 
-> A neighbour! Here, hold this. It's hot. Sorry! It's a bun. Welcome to Wickmere! I'm Toby!
+> A new neighbour! Here, hold this for me. It's a bun. ...Oh, sorry, it's a hot bun! Welcome to Wickmere! I'm Toby!
 
 Dot and Gus's elder son, up at four every morning to bake. A grand bakery in the city wants him. He'd rather have an oven of his own here.
 
@@ -70,3 +70,4 @@ Talks most about [Nell](../villagers/nell.md), [Hesper](../villagers/hesper.md),
 ### Teaches you
 
 - <img src="../img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](../items.md#strawberry_cake) at 3 hearts
+- <img src="../img/items/hazelnut_loaf.png" alt="" width="24">&nbsp;[Hazelnut Loaf](../items.md#hazelnut_loaf) at 5 hearts

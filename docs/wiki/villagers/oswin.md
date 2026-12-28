@@ -4,7 +4,7 @@
 
 <img src="../img/people/oswin.png" alt="Oswin" width="192">
 
-> Oh! Mind the bees. They're just reading you. There. They approve. I'm Oswin.
+> Oh! Mind the bees. Stand still a moment, they're just reading you. There, they approve. I'm Oswin.
 
 Mina's husband. Keeps bees and speaks softly so as not to surprise them, or anyone else.
 
@@ -19,7 +19,7 @@ Mina's husband. Keeps bees and speaks softly so as not to surprise them, or anyo
 
 | Loves | Likes | Dislikes | Hates |
 |---|---|---|---|
-| <img src="../img/items/honey.png" alt="" width="24">&nbsp;[Honey](../items.md#honey)<br><img src="../img/items/lavender.png" alt="" width="24">&nbsp;[Lavender](../items.md#lavender)<br><img src="../img/items/tulip.png" alt="" width="24">&nbsp;[Tulip](../items.md#tulip)<br><img src="../img/items/sweet_pea.png" alt="" width="24">&nbsp;[Sweet Pea](../items.md#sweet_pea) | <img src="../img/items/dandelion.png" alt="" width="24">&nbsp;[Dandelion](../items.md#dandelion)<br><img src="../img/items/sunflower.png" alt="" width="24">&nbsp;[Sunflower](../items.md#sunflower)<br><img src="../img/items/crocus.png" alt="" width="24">&nbsp;[Crocus](../items.md#crocus)<br><img src="../img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](../items.md#berry_tea)<br><img src="../img/items/violet.png" alt="" width="24">&nbsp;[Wood Violet](../items.md#violet)<br><img src="../img/items/apple.png" alt="" width="24">&nbsp;[Apple](../items.md#apple) | <img src="../img/items/bat_wing.png" alt="" width="24">&nbsp;[Bat Wing](../items.md#bat_wing)<br><img src="../img/items/pepper.png" alt="" width="24">&nbsp;[Hot Pepper](../items.md#pepper) | <img src="../img/items/ember_ash.png" alt="" width="24">&nbsp;[Ember Ash](../items.md#ember_ash) |
+| <img src="../img/items/honey.png" alt="" width="24">&nbsp;[Honey](../items.md#honey)<br><img src="../img/items/lavender.png" alt="" width="24">&nbsp;[Lavender](../items.md#lavender)<br><img src="../img/items/tulip.png" alt="" width="24">&nbsp;[Tulip](../items.md#tulip)<br><img src="../img/items/sweet_pea.png" alt="" width="24">&nbsp;[Sweet Pea](../items.md#sweet_pea) | <img src="../img/items/primrose.png" alt="" width="24">&nbsp;[Primrose](../items.md#primrose)<br><img src="../img/items/dandelion.png" alt="" width="24">&nbsp;[Dandelion](../items.md#dandelion)<br><img src="../img/items/sunflower.png" alt="" width="24">&nbsp;[Sunflower](../items.md#sunflower)<br><img src="../img/items/crocus.png" alt="" width="24">&nbsp;[Crocus](../items.md#crocus)<br><img src="../img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](../items.md#berry_tea)<br><img src="../img/items/violet.png" alt="" width="24">&nbsp;[Wood Violet](../items.md#violet)<br><img src="../img/items/apple.png" alt="" width="24">&nbsp;[Apple](../items.md#apple) | <img src="../img/items/bat_wing.png" alt="" width="24">&nbsp;[Bat Wing](../items.md#bat_wing)<br><img src="../img/items/pepper.png" alt="" width="24">&nbsp;[Hot Pepper](../items.md#pepper) | <img src="../img/items/ember_ash.png" alt="" width="24">&nbsp;[Ember Ash](../items.md#ember_ash) |
 
 [How everyone else's tastes run](../friendship.md).
 
@@ -58,3 +58,7 @@ Talks most about [Mina](../villagers/mina.md), [Poppy](../villagers/poppy.md).
 ### Notices
 
 - [For the Bees, Please](../notices.md#bees): Bring Oswin 3 violets.
+
+### Teaches you
+
+- <img src="../img/items/dandelion_wine.png" alt="" width="24">&nbsp;[Dandelion Wine](../items.md#dandelion_wine) at 3 hearts

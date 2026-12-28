@@ -1,6 +1,6 @@
 # Status
 
-Version 0.1: a playable prototype. All systems, places and people are in, and the story can be finished.
+Version 0.2: a playable prototype. All systems, places and people are in, and the story can be finished.
 
 ## Tested, and how
 
@@ -28,10 +28,10 @@ These need hardware the project hasn't been near:
 ## Next
 
 1. A playtest on each system, starting with the Deck.
-2. Balance.
+2. Balance. The mine is measured with a simulated player (see [DESIGN](DESIGN.md)); real ones will differ.
 3. Signing for macOS and Windows, and a Flatpak. Until then both systems warn before the first start.
 4. Key rebinding. Today, remap through Steam Input or the operating system.
 
 ## Installing and updating
 
-The installer and the updater are tested on Linux against make-believe releases: good files, damaged ones, ones that won't start, rolling back and removing. One full update has been clicked through in a real window. The release workflow, the Windows and macOS packages, and "Add to Steam" on a real Deck **have not been run yet**.
+The installer and the updater are tested on Linux against make-believe releases: good files, damaged ones, ones that won't start, rolling back and removing. A full update has been run in a real window: found, fetched, put in place, restarted into, and its news read. **Nothing has been released yet, so there is nothing for a player's copy to find.** The release workflow, the Windows and macOS packages, and "Add to Steam" on a real Deck **have not been run yet**.

@@ -1,20 +1,20 @@
 [barnaby]
 Burmistrz Wickmere
-Dzień dobry! Jestem Barnaby. Mieszkam przy rynku. Aha, i jestem burmistrzem. Zawsze zapominam o tym wspomnieć. Twoja ciotka Odile była... no cóż. Bardzo się cieszymy, że jesteś.
+Dzień dobry! Jestem Barnaby i mieszkam przy rynku. Aha, i jestem burmistrzem. Zawsze zapominam o tym wspomnieć. Twoja cioteczna babka Odile była... no cóż. Bardzo się cieszymy, że jesteś.
 To dzięki tablicy na rynku miasteczko jakoś się kręci. Każda przysługa zwiększa naszą sławę!
 Sprzedaż towarów, pomoc sąsiadom, dary dla muzeum: wszystko liczy się do rangi miasteczka.
-Nasza latarnia? Teraz to ozdoba. Wyłącznie ozdoba. Piękna pogoda!
+Nasza latarnia? Och, teraz to wyłącznie ozdoba. Może porozmawiamy o czymś innym? Piękna pogoda!
 Święto Gałązki jest trzynastego! Włóż coś, w czym można się czołgać. Chowam laleczki, a potem zapominam gdzie.
 Jedenastego Uczta Przypływu. Każdy przynosi coś do kotła. Ja zmywam.
 Szesnastego Dożynki. Wybierz dziewięć najlepszych rzeczy. Stoły już rozstawiłem.
-Dwudziestego piątego Gwiezdna Uczta. Po jednym sekretnym prezencie. Uwielbiam sekrety. Te *miłe*.
+Dwudziestego piątego jest Gwiezdna Uczta i każdy daje jeden sekretny prezent. Uwielbiam sekrety. To znaczy te *miłe*.
 Znakomite dla upraw. Dla chorągiewek mniej.
 Dobrze robisz temu miejscu. Zapomniałem już, jak wygląda na tej farmie oświetlone okno.
 Czy masz czasem poczucie, że zgubiło ci się coś ogromnego? ...Nieważne. Uwaga na stopień.
 To ja wymazałem ją z księgi, @. Całą tę noc. Myślałem, że tak będzie łagodniej.
 Poprosiłem Odile, żeby ją zgasiła. Mrok zabrał nam dziewczynę, a ja powiedziałem Odile, że przyciągnęło go światło. Byłem przerażonym młodym człowiekiem.
 Popatrz, jak płonie! Zapomniałem, jaki to kolor. Jak mogłem zapomnieć, jaki to kolor?
-Twój drugi rok! Mamy dla ciebie krzesło na zebrania. Właściwie to taboret. Sam go wyszlifowałem.
+Twój drugi rok! Mamy dla ciebie własne krzesło na zebrania. No, właściwie to taboret, ale sam go wyszlifowałem.
 Dla mnie? Och, to moje ulubione. Pójdę do domu i usiądę z tym w fotelu.
 Och, jak miło. Będzie mi z tym dobrze.
 Jak miło, że o mnie myślisz. Dziękuję.
@@ -22,7 +22,7 @@ Ach. Cóż. Dziękuję za pamięć.
 Powiedz mi, kiedy możemy zaczynać!
 [hesper]
 Najstarsza we wsi
-Odile? Nie... nie, za wysoka z ciebie osoba. Podejdź bliżej, skarbie. Moje oczy pracują w złych godzinach.
+Odile? Nie... nie, za wysoka z ciebie osoba. Podejdź bliżej, skarbie, żebym cię zobaczyła. Moje oczy pracują w złych godzinach.
 Gdy byłam mała, cała dolina nocą była złota. Można było przy tym czytać, aż po farmę.
 Robię na drutach, żeby ręce pamiętały różne rzeczy za mnie.
 Przynieś mi coś słodkiego, a powiem ci coś prawdziwego. Taka tu zawsze była taryfa.
@@ -63,17 +63,17 @@ Wyniosę... to na tyły.
 Zjedz coś! Same łokcie z ciebie zostały!
 [gus]
 Kucharz w gospodzie
-To ty jesteś z farmy? Ty hodujesz, ja gotuję, wszyscy płaczą ze szczęścia. Gus. Miło mi.
+To ty jesteś z farmy? No to sprawa prosta! Ty hodujesz, ja gotuję, a wszyscy płaczą ze szczęścia. Jestem Gus!
 Pieprz to nie przyprawa. To pogląd na świat.
 Dobry posiłek przed kopalnią jest wart dwóch mieczy. Sprawdź, co danie daje, zanim je zjesz.
 Nigdy nie ufaj kucharzowi, który odmierza.
 Rabarbar! To wściekły seler. Szanuję go.
-Pomidory prosto z krzaka. Sól. Koniec. Jestem bezrobotny.
+Bierzesz pomidory prosto z krzaka, posypujesz solą i gotowe. Do jesieni jestem bezrobotny.
 Miesiące zup! Miesiące zup! Miesiące zup!
 Gulasz. Potem gulasz. Potem inny gulasz.
 Masz kucharskie spojrzenie. Patrzysz na tę rzepę, jakby była ci winna pieniądze.
 Dot znalazła mnie na plaży, wyrzuconego przez morze, z chochlą w ręku. Prawdziwa historia. Chochla wisi na ścianie.
-Przepadł mi cały rok młodości. Po prostu... nie ma. Ten sam co z latarnią. Ciekawe, nie?
+Cały jeden rok młodości po prostu... mi przepadł. Ani dnia nie pamiętam. To ten sam rok, w którym zgasła latarnia. Ciekawe, nie?
 HA! No, TO jest składnik! Dot! DOT! Popatrz na to!
 Da się z tym zrobić różne rzeczy. Głośne rzeczy.
 No to do gara.
@@ -81,7 +81,7 @@ Tego się nie da ugotować. Raz próbowałem.
 Nie najadaj się chlebem! Toby, przestań im dawać chleb!
 [pim]
 Zawodowe utrapienie
-To ty masz farmę? A masz miecz? A mogę zobaczyć ten miecz? Jestem Pim. A masz DWA miecze?
+To ty masz farmę? A masz miecz? A mogę go zobaczyć? A masz DWA miecze? ...Jestem Pim.
 Umiem przeskoczyć cały płot. Ty też możesz! Po prostu skacz! To nie jest zabronione, sprawdzałem.
 Poppy mówi, że śluzy nie mają uczuć. Mam śluza i on ma TRZY uczucia.
 Pani Juniper pozwala mi odkurzać szkielety. Tajemnica jest taka, że nawet nie są nawiedzone.
@@ -90,7 +90,7 @@ Wstrzymałem oddech na STO sekund. Poppy liczyła. Poppy liczy powoli.
 W Głuchą Noc będę śluzem. Tylko nie mów śluzowi.
 ŚNIEG. ŚNIEG ŚNIEG ŚNIEG.
 Nie wolno mi wychodzić. Patrzę na kałuże. One patrzą na mnie.
-Możesz być w naszym klubie. Hasło to „rzepa”. Nie mów dorosłym. Czekaj. A ty nie jesteś z dorosłych?
+Możesz być w naszym klubie. Hasło to „rzepa”, ale nie mów dorosłym. ...Czekaj. A ty nie jesteś z dorosłych?
 W nocy widziałem nad twoją farmą wielką ćmę ze światłem w środku! Nikt mi nie wierzy. TY mi wierzysz, prawda?
 JEST TAKA WIELKA I TAKA JASNA I JUŻ NIGDY NIE PÓJDĘ SPAĆ!
 CO!! Dla MNIE?! To najlepszy dzień w całym moim ŻYCIU!
@@ -100,17 +100,17 @@ Fuj. To znaczy dziękuję. To znaczy fuj.
 Zjadłem cztery bułki i SŁYSZĘ KOLORY!
 [mina]
 Właścicielka sklepu
-Sklep Penhallowów. Nasiona na każdą porę, zawsze świeże. Odile miała u nas rachunek. Tobie otwieram nowy, skarbie.
+Witaj w sklepie Penhallowów, skarbie. Mamy nasiona na każdą porę, zawsze świeże. Odile miała u nas rachunek, więc tobie otworzyłam nowy.
 W środy zamknięte. Jest napisane na tabliczce. Ludzie i tak szarpią za klamkę.
 Sadź to, na co jest pora. Pierwszego następnego miesiąca wszystko, co nie w porę, więdnie.
 Nasiona w spulchnioną ziemię i woda co dzień, aż wzejdą. To cała tajemnica. Sprzedałam o niej niejedną książkę.
 Rzepa daje grosz od razu, truskawki przez cały miesiąc. Tak wygląda porządna wiosna.
 Borówki, skarbie. Przy zbieraniu będziesz kląć, przy liczeniu błogosławić.
 Dyniom potrzebny jest każdy dzień. Sadź wcześnie!
-Ludzie myślą, że zimą nic nie rośnie. Śnieżny groszek. Mroźny jarmuż. Nie mów im, bo ceny skoczą.
+Ludzie myślą, że zimą nic nie rośnie, a jest śnieżny groszek i mroźny jarmuż. Nie mów im, bo będę musiała podnieść ceny.
 Przestałam liczyć twoje pieniądze dwa razy. Potraktuj to jako komplement, bo to komplement.
 Prowadzę też księgi miasteczka. Rachunki Barnaby'ego to rodzaj poezji.
-W księdze matki jest faktura: olej do lamp, czterdzieści beczek, nigdy nieodebrany. Podpis: „O. i I. Vane”. Dwa imiona.
+W księdze matki jest stara faktura na czterdzieści beczek oleju do lamp, których nikt nie odebrał. Podpis: „O. i I. Vane”. To dwa imiona, skarbie. A ja znam tylko jedno.
 No proszę! Zapytałabym, ile za to dano, ale staram się być wytworna.
 Och, to bardzo dobry towar.
 Dziękuję, skarbie.
@@ -118,7 +118,7 @@ Nie sprzedałabym tego za pół ceny.
 Mam wolne. ...Ale stoisko jest otwarte.
 [oswin]
 Pszczelarz
-Oj! Uwaga na pszczoły. Tylko cię czytają. No już. Podobasz im się. Jestem Oswin.
+Oj! Uwaga na pszczoły. Stój chwilę spokojnie, tylko cię czytają. No już, podobasz im się. Jestem Oswin.
 Postaw ul przy kwiatach, a miód się w nie wda. Pszczoły uczciwie podają źródła.
 Znam z imienia wszystkie ule. Ule. Nie pszczoły. To byłoby dziwne.
 Mina zajmuje się liczbami. Ja kwiatami. To bardzo trwały układ.
@@ -136,16 +136,16 @@ Będę to trzymał daleko od uli.
 Mam miodowe ciasteczka. Proszę, zjedz jedno. Przyniosłem dwieście.
 [poppy]
 Przyszła detektywka
-Imię. Zawód. Ulubione warzywo. Jestem Poppy. Prowadzę śledztwo.
-Sprawa numer dziewięć: kto zjadł polakierowany bochenek. Mam podejrzanego. Ma okruszki. Polakierowane.
+Jestem Poppy i prowadzę śledztwo. Dlatego proszę podać imię, zawód i ulubione warzywo.
+Pracuję nad sprawą numer dziewięć: kto zjadł polakierowany bochenek. Mam podejrzanego, bo ma na sobie okruszki. Polakierowane.
 Prowadzę notatki o wszystkich. Ty jesteś na stronie czterdziestej. Głównie „idzie do domu, coś podlewa”.
-Na pomniku przy północnej drodze jest puste miejsce. Wszyscy przechodzą. NIKT nie patrzy. Podejrzane.
+Na pomniku przy północnej drodze jest puste miejsce. Wszyscy przechodzą obok i NIKT nie patrzy. To podejrzane.
 Ślady stóp w całym błocie. Najlepszy miesiąc na śledztwa.
 Przesłuchuję ludzi nad rzeką. To praca. Z pływaniem.
 W Głuchą Noc przebieram się za szkło powiększające.
 Sprawa numer trzydzieści: kto jest moim sekretnym przyjacielem na Gwiezdną Ucztę. Dowiem się. Zawsze się dowiaduję.
 Oczyszczono cię ze wszystkich zarzutów. Proszę tu podpisać.
-Odrysowałam pomnik węglem. Puste miejsce WCALE nie jest puste. Jest tam I.V. Nie mów nikomu. To dowód.
+Odrysowałam pomnik węglem i puste miejsce WCALE nie jest puste. Jest tam I. V.! Nie mów nikomu. To dowód.
 Sprawa numer dziesięć: ZAMKNIĘTA. Oprawię ją w ramkę.
 To jest... to jest DOWÓD. Na to, że jesteś MIŁ{Y|A}.
 Odnotowane. Z gwiazdką.
@@ -154,7 +154,7 @@ Zapisuję to. Na czerwono.
 Działam pod przykrywką. Zachowuj się naturalnie.
 [bram]
 Cieśla
-Bram Ashby. Kurniki, stodoły, rozbudowa domów. Ty przynosisz drewno, ja poziomicę.
+Jestem Bram Ashby. Robię kurniki, stodoły i rozbudowy domów. Ty przynosisz drewno, a ja poziomicę.
 Najpierw kurnik, potem stodoła. Zwierzęta wolą dach niż czułości. W tej kolejności.
 Jak w domu brakuje kuchni, idzie się do mnie. Każdemu zawsze brakuje kuchni.
 Chłopak rzeźbi sowy. Dobre sowy. Powinienem mu to powiedzieć.
@@ -163,8 +163,8 @@ Dobra pogoda na budowę. Zła dla pleców, dobra dla rachunków.
 Jak ci cieknie dach, mów teraz. Nie w śniegu. TERAZ.
 Nie da się kopać fundamentów w zmarzniętej ziemi, ale i tak kopię. Uparty jestem.
 Porządnie układasz drewno. Aż dziw, jak mało ludzi to umie.
-Miała na imię Ilse. Moja żona. To jej warsztat. Co wiosnę go szlifuję, żeby był gotowy.
-Powiedziałem mu. O sowach. Płakał. Ja płakałem. Sowa trzymała się dobrze.
+To warsztat mojej żony. Miała na imię Ilse. Co wiosnę go szlifuję, żeby był gotowy.
+Powiedziałem mu o sowach. On płakał, potem ja płakałem. Sowa trzymała się dobrze.
 Sto razy odbudowałem w głowie rusztowanie tamtej latarni. Mam rysunki, gdyby były potrzebne.
 No proszę. To jest dobra robota. To jest bardzo dobra robota.
 Solidne. Podoba mi się. Dziękuję.
@@ -173,13 +173,13 @@ Hm.
 Scena to moja robota. Jeśli skrzypi, to dla ozdoby.
 [greta]
 Kowalka na emeryturze
-Pokaż ręce. Phi. Miękkie. Poczekamy do lata. Greta Stone. Połowa gwoździ w tym miasteczku jest moja.
-Poniżej dwudziestki jest woda. Poniżej czterdziestki korzenie. Poniżej sześćdziesiątki ogień. Poniżej osiemdziesiątki pilnuje się manier.
-Stara winda staje co pięć poziomów. Dotrzyj do któregoś, a cię zapamięta. Dobra maszyna. Moja robota.
+Greta Stone. Połowa gwoździ w tym miasteczku jest moja. A teraz pokaż ręce. Phi. Miękkie. No, poczekamy do lata.
+W kopalni poniżej dwudziestki jest woda, poniżej czterdziestki korzenie, a poniżej sześćdziesiątki ogień. Poniżej osiemdziesiątki pilnuje się manier.
+Stara winda staje co pięć poziomów, a jak już do któregoś dotrzesz, zapamięta cię. Dobra maszyna. Moja robota.
 Jeśli poziom nie chce pokazać drabiny, rozbij więcej skał albo wybij więcej zębów.
 Moje kolana mówią, że będzie padać. Moje kolana nigdy się nie pomyliły.
 Za gorąco. Idź zawracać głowę mojemu wnukowi.
-Głucha Noc. Nosiło się kiedyś lampy pod bramę kopalni. Nie pamiętam, czemuśmy przestali.
+W Głuchą Noc nosiło się kiedyś lampy pod bramę kopalni. Nie pamiętam, po co ani czemuśmy przestali.
 Zimno jest zdrowe. Dokręca nity.
 Machasz całkiem porządnie. Jak na kogoś wychowanego na łyżkach.
 Mój mąż zapieczętował głębokie drzwi, a do śniadania już tego nie pamiętał. Zatrzymałam jego rękawice. Jest na nich olej do lamp.
@@ -210,17 +210,17 @@ Może koza będzie chciała.
 O, tam stoi moja medalowa owca. Dobrze o tym wie.
 [edda]
 Tkaczka
-Dzień dobry. Jestem Edda. Czy ten sweter *gryzie*? Pokaż no. Oj, tak nie może być.
+Dzień dobry, jestem Edda. Ten twój sweter chyba *gryzie*. Pokaż no. Oj, tak nie może być.
 Wełna, krosno, płótno. Płacą za nie cztery razy tyle co za runo, a jest to milsze niż liczenie owiec.
 Farbuję tym, co da las. Czarny bez, łupiny cebuli, jedna niefortunna żaba.
 Hollis rozmawia z krowami. Ja rozmawiam z Hollisem. Wszystko się układa.
 Strzyżenie. W maśle są kłaczki.
 Tkam na ganku, a rąbki zostawiam wiatrowi.
 Nagle wszyscy naraz chcą szalików, jakby zimno było niespodzianką.
-Wejdź, wejdź. Przymierz to. Stój spokojnie. Och, od razu wyglądasz cieplej.
+Wejdź i przymierz to dla mnie. Stój spokojnie, poprawię kołnierz. Och, od razu wyglądasz cieplej.
 Zaczęłam coś dla ciebie. Ma rękawy. Więcej nie powiem.
 U Quillów wisi stary gobelin z ćmą i dwiema dziewczynkami. Jedną ktoś wypruł, nitka po nitce.
-Wplatam ją z powrotem. Rude włosy. Hesper mi powiedziała. Była zupełnie pewna.
+Wplatam ją z powrotem, z rudymi włosami. Hesper mi powiedziała, że były rude. Była zupełnie pewna.
 Och, dotknij! No dotknij! Czy świat nie ma cudownej faktury?
 Jakie to śliczne.
 Dziękuję, kotku.
@@ -248,8 +248,8 @@ Wyrzekłem się posiadania. Tego akurat wyrzekam się wyjątkowo łatwo.
 Tylu ludzi. Jaka głośna jest wasza radość. Nie, nie przestawajcie.
 [nettie]
 Kapitanka na emeryturze
-Stać! Jaki ładunek! ...Rzepa. Hah! Kapitan Crabbe, w spoczynku. Z morzem żeśmy się rozstali po przyjacielsku.
-Błękitny homar. Jeden na dwa miliony. Złapałam cztery. Policz sobie. Albo nie licz.
+Stać! Jaki ładunek? ...Rzepa? Hah! Jestem kapitan Crabbe, w spoczynku. Z morzem żeśmy się rozstali po przyjacielsku.
+Tylko jeden homar na dwa miliony jest błękitny, a ja złapałam cztery. Policz sobie. ...Albo nie licz.
 Jak bierze, trzymaj rybę w zielonym. Nie szarp. Wszyscy szarpią.
 Oko straciłam przez krakena. Albo przez korek. Zależy, kto stawia.
 Sardynki wróciły, niech im morze błogosławi te głupie pyszczki.
@@ -257,7 +257,7 @@ Rankami ośmiornica. Mądra jak adwokat i dwa razy przystojniejsza.
 Łosoś idzie, liść leci, kolano strzyka. Pełen zestaw.
 Nocą kałamarnice. Ubierz się ciepło i nie śpiewaj. Nie znoszą śpiewu.
 To? To jest *mgiełka*. Jadałam bardziej mokre zupy.
-Możesz być, rzepo. Wzięłabym cię do załogi. Pod pokład. Na początek.
+Możesz być, rzepo. Wzięłabym cię do załogi. Ino pod pokład. Na początek.
 Było na tym brzegu światło. Widać je było na dziewięć mil. A potem jednej nocy zgasło i razem z nim trzy dobre statki.
 Dziewięć mil, @! Sama liczyłam! Na horyzoncie są żagle!
 HAH! Chcesz, żeby stara kapitanka się rozbeczała! Udaje ci się!
@@ -267,7 +267,7 @@ Z kadłuba zeskrobywałam lepsze.
 Pierwsza kolejka na twój koszt! Taka tradycja! Właśnie ją zaczęłam!
 [vesper]
 Duch ćmy z latarni
-Widzisz mnie? Och... och, tak dawno nikt nie spojrzał w górę. Jestem Vesper. Strzegłam światła razem z Odile.
+Widzisz mnie? Och... och, tak dawno nikt nie spojrzał w górę. Jestem Vesper i strzegłam tu światła razem z Odile.
 Uprawiaj, naprawiaj, kop, twórz. Wszystko to zostawia Esencję. Przynoś ją tutaj, a nauczę twoje ręce nowych sztuczek.
 Nie jem zasłon. Ja je *doceniam*.
 W Wysokiej Latarni mieszkały kiedyś cztery płomienie: Korzeń, Przypływ, Żar i Mróz. Zatonęły, gdy zgasła.
@@ -276,7 +276,7 @@ Noce są krótkie, a ja mam o to tylko mały żal.
 Mrok przychodzi wcześniej. Nie bój się go. Jest tylko nieśmiały.
 Zimno nie daje gwiazdom zasnąć.
 Odile czytała mi na głos torebki z nasionami. Poczytasz mi? Ta o rzepie jest bardzo wzruszająca.
-Latarniczki były dwie. Jedna pilnowała światła. Druga dotrzymywała towarzystwa ciemności. Nie wolno mi o niej zapomnieć.
+Latarniczki były dwie. Jedna pilnowała światła, a druga dotrzymywała towarzystwa ciemności. O tej drugiej nie wolno mi zapomnieć.
 Ona wciąż tam jest, @. Zupełnie sama trzyma całą tamtą noc.
 Posłuchaj. Nie, posłuchaj. Tak brzmi dolina, która sobie przypomina.
 Dla mnie? Świeci! Zrobi{łeś|łaś} coś, co *świeci*!
@@ -286,7 +286,7 @@ To przedmiot z gatunku tych, co gaszą lampy.
 Będę patrzeć spod okapu.
 [zephyrine]
 Wędrowna handlarka
-Każda droga w końcu krzyżuje się sama ze sobą, i oto stoisz na skrzyżowaniu! Zephyrine. Sprzedaję to, o czym jeszcze nie wiesz, że ci zginęło.
+Każda droga w końcu krzyżuje się sama ze sobą, i oto stoisz na skrzyżowaniu! Jestem Zephyrine. Sprzedaję to, o czym jeszcze nie wiesz, że ci zginęło.
 Nowy towar w każdą sobotę. Nie przyjmuję zwrotów, urządzam *spotkania po latach*.
 Śpię w wozie. Wóz śpi na drodze. Droga nie śpi nigdy.
 Roztopy na przełęczy. Straciłam koło, a zyskałam bardzo dobrą opowieść.

@@ -4,6 +4,8 @@ use super::*;
 #[derive(Clone, Debug, PartialEq)]
 pub enum ActKind {
     Swing(ItemId),
+    /// A blow with a weapon: which in the row, and whether it was charged.
+    Strike(ItemId, u8, bool),
     Eat(ItemId),
     Hold(ItemId),
     Spell,
@@ -19,6 +21,15 @@ pub struct Action {
     pub done: bool,
     pub target: (i32, i32),
     pub charge: u8,
+    /// Where a blow goes, and which way you faced to give it.
+    pub aim: (f32, f32),
+    pub from: Dir,
+}
+
+impl Action {
+    pub fn new(kind: ActKind, dur: f32) -> Action {
+        Action { kind, t: 0.0, dur, done: false, target: (0, 0), charge: 0, aim: (0.0, 1.0), from: Dir::Down }
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -76,6 +87,25 @@ pub struct Player {
     pub cool: f32,
     #[serde(skip)]
     pub armed: bool,
+    /// Seconds a blow has been held back for.
+    #[serde(skip)]
+    pub power: f32,
+    /// The blow in the row, and the seconds left for the next to follow on.
+    #[serde(skip)]
+    pub row: u8,
+    #[serde(skip)]
+    pub follow: f32,
+    /// Pressed again before the last blow was over.
+    #[serde(skip)]
+    pub queued: bool,
+    #[serde(skip)]
+    pub leap: bool,
+    /// Being carried along, in pixels a second.
+    #[serde(skip)]
+    pub kick: (f32, f32),
+    /// Seconds for which nothing can touch you.
+    #[serde(skip)]
+    pub safe: f32,
     /// Sitting down; where they stood before.
     #[serde(skip)]
     pub seat: Option<(f32, f32)>,

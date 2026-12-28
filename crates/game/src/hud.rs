@@ -7,7 +7,7 @@ use art::font;
 use sim::data::*;
 use sim::fishing::*;
 use sim::*;
-use std::f32::consts::TAU;
+use std::f32::consts::{PI, TAU};
 
 #[derive(Clone, Debug)]
 pub struct Toast {
@@ -66,42 +66,51 @@ fn medal(top: u32, foot: u32, draw: impl Fn(&mut Img)) -> Img {
     }
     m
 }
-/// The sky as it is now, seen through a porthole.
-pub fn weather_icon(w: Weather, night: bool) -> Img {
+/// Where the sun is: 0 up by day, 1 going down, 2 gone and the moon out.
+fn sky_icon(phase: u32) -> Img {
+    let (top, foot) = [(0x5c9cc8, 0xb8dce0), (0xb87c68, 0xecb878), (0x202c40, 0x46566c)][phase as usize];
+    medal(top, foot, |m| match phase {
+        0 => {
+            for (x, y) in [(8, 3), (8, 13), (3, 8), (13, 8), (4, 4), (12, 4), (4, 12), (12, 12)] {
+                m.set(x, y, rgb(0xf0b840))
+            }
+            m.ell(8.0, 8.0, 3.5, 3.5, rgb(0xf4bc3c));
+            m.rect(6, 6, 3, 2, rgb(0xffeca0))
+        }
+        1 => {
+            m.ell(8.0, 10.0, 4.4, 4.4, mix(rgb(0xffb878), rgb(foot), 0.4));
+            m.ell(8.0, 10.0, 3.6, 3.6, rgb(0xe8783c));
+            m.rect(6, 7, 3, 1, rgb(0xffc478));
+            m.rect(1, 11, 15, 5, rgb(0x6c5848));
+            m.rect(1, 11, 15, 1, rgb(0x9c8064))
+        }
+        _ => {
+            m.ell(8.0, 8.0, 3.4, 3.4, rgb(0xf4ecc8));
+            m.ell(9.8, 7.0, 2.8, 2.8, rgb(top));
+            for (a, b) in [(4, 5), (12, 10), (11, 4)] {
+                m.set(a, b, rgb(0xe8e4d0))
+            }
+        }
+    })
+}
+/// What the sky is doing. Nothing at all on a clear day.
+fn weather_icon(w: Weather, night: bool) -> Option<Img> {
     let (top, foot) = match (w, night) {
-        (Weather::Sun | Weather::Wind, false) => (0x5c9cc8, 0xb8dce0),
-        (Weather::Rain, false) => (0x56687c, 0x8a9ca8),
-        (Weather::Storm, false) => (0x3c4454, 0x6c7480),
-        (Weather::Snow, false) => (0x8498ac, 0xc4d0d8),
-        _ => (0x202c40, 0x46566c),
+        (Weather::Sun, _) => return None,
+        (_, true) => (0x202c40, 0x46566c),
+        (Weather::Wind, _) => (0x5c8ca4, 0xa8c8c8),
+        (Weather::Rain, _) => (0x56687c, 0x8a9ca8),
+        (Weather::Storm, _) => (0x3c4454, 0x6c7480),
+        (Weather::Snow, _) => (0x8498ac, 0xc4d0d8),
     };
-    medal(top, foot, |m| {
+    Some(medal(top, foot, |m| {
         let cloud = |m: &mut Img, x: i32, y: i32, c: u32| {
             for (dx, dy, n) in [(2, 0, 3), (1, 1, 6), (0, 2, 8), (0, 3, 9)] {
                 m.rect(x + dx, y + dy, n, 1, tone(rgb(c), [1.2, 0.6, 0.0, -1.0][dy as usize]))
             }
         };
-        let orb = |m: &mut Img, x: f32, y: f32| {
-            if night {
-                m.ell(x, y, 3.4, 3.4, rgb(0xf4ecc8));
-                m.ell(x + 1.8, y - 1.0, 2.8, 2.8, rgb(top));
-                for (a, b) in [(4, 5), (12, 10), (11, 4)] {
-                    m.set(a, b, rgb(0xe8e4d0))
-                }
-            } else {
-                m.ell(x, y, 4.6, 4.6, mix(rgb(0xffe9a0), rgb(foot), 0.45));
-                m.ell(x, y, 3.2, 3.2, rgb(0xf8c848));
-                m.ell(x - 0.6, y - 0.6, 1.8, 1.8, rgb(0xfff0b0))
-            }
-        };
         match w {
-            Weather::Sun => {
-                orb(m, 8.5, 7.5);
-                if !night {
-                    m.rect(3, 12, 11, 3, rgb(0x6c9c5c));
-                    m.rect(3, 12, 11, 1, rgb(0x94bc70))
-                }
-            }
+            Weather::Sun => {}
             Weather::Rain => {
                 cloud(m, 4, 4, 0xc0ccd4);
                 for (x, y) in [(5, 9), (8, 10), (11, 9), (6, 12), (9, 13)] {
@@ -122,16 +131,16 @@ pub fn weather_icon(w: Weather, night: bool) -> Img {
                 }
             }
             Weather::Wind => {
-                orb(m, 6.0, 5.5);
-                for (x, y, n) in [(3, 8, 8), (5, 10, 9), (3, 12, 6)] {
+                for (x, y, n) in [(4, 5, 7), (3, 8, 9), (6, 11, 7)] {
                     m.rect(x, y, n, 1, rgb(0xf4f8f8))
                 }
-                m.set(11, 7, rgb(0xf4f8f8));
-                m.set(14, 9, rgb(0xf4f8f8));
-                m.rect(10, 12, 2, 1, rgb(0xd88840))
+                m.set(11, 4, rgb(0xf4f8f8));
+                m.set(12, 7, rgb(0xf4f8f8));
+                m.rect(4, 11, 2, 1, rgb(0xd88840));
+                m.set(5, 12, rgb(0xd88840))
             }
         }
-    })
+    }))
 }
 /// Blossom, leaf, maple, snowflake.
 fn season_icon(s: usize) -> Img {
@@ -188,9 +197,8 @@ pub fn draw(
     cx.panel_small(c);
     let s = cx.sprite("season", &[w.season() as u32], || season_icon(w.season()));
     cx.put(s, c.x + 3, c.y + 4);
-    cx.text(c.x + 23, c.y + 5, &format!("{} {}", DAYS[w.weekday()], w.dom()), INK);
-    cx.text(c.x + 23, c.y + 15, &w.clock(), if late { RED } else { SOFT });
-    cx.gold_r(c.x2() - 15, c.y + 28, w.p.gold, GOLD);
+    cx.text(c.x + 23, c.y + 8, &format!("{} {}", DAYS[w.weekday()], w.dom()), INK);
+    cx.gold_r(c.x2() - 15, c.y + 25, w.p.gold, GOLD);
     let face = cx.sprite("clockface", &[], || {
         let mut m = Img::new(44, 44);
         let b = ramp(0xa48c62);
@@ -227,7 +235,12 @@ pub fn draw(
     });
     let (fx, fy) = (vw - 49, 7 + up);
     cx.put(face, fx, fy);
-    // hands move every ten minutes, like the time beside them
+    // the sun, the sun going down, or the moon
+    let (up_at, down_at) = w.sun();
+    let hour = w.min / 60.0;
+    let night = hour < up_at || hour >= down_at;
+    let sky = if night { 2 } else { (hour > down_at - 2.0) as u32 };
+    // hands move every ten minutes
     let tick = (w.min as i32).rem_euclid(720) / 10;
     let hands = cx.sprite("hands", &[tick as u32, late as u32], || {
         let mut m = Img::new(44, 44);
@@ -241,9 +254,14 @@ pub fn draw(
         m
     });
     cx.put(hands, fx, fy);
-    let night = !(360.0..1185.0).contains(&w.min);
-    let wi = cx.sprite("weather", &[w.weather as u32, night as u32], || weather_icon(w.weather, night));
-    cx.put(wi, c.x + 3, c.y + 21);
+    let si = cx.sprite("sky", &[sky], || sky_icon(sky));
+    cx.put(si, c.x + 3, c.y + 21);
+    if w.weather != Weather::Sun {
+        let wi = cx.sprite("weather", &[w.weather as u32, night as u32], || {
+            weather_icon(w.weather, night).unwrap_or_else(|| Img::new(1, 1))
+        });
+        cx.put(wi, c.x + 58, c.y + 4)
+    }
     // meters, bottom right
     let mut y = vh - 9;
     for (v, m, col, tag) in [
@@ -251,9 +269,6 @@ pub fn draw(
         (w.p.health, w.p.max_health, 0xf05050, 1),
         (w.p.mana, w.p.max_mana, 0x7890f0, 2),
     ] {
-        if tag == 1 && v >= m && w.p.map != MapId::Mine && idle > 0.0 {
-            continue;
-        }
         if tag == 2 && w.p.spells.is_empty() {
             continue;
         }
@@ -346,10 +361,10 @@ pub fn draw(
             cx.text_out(8, 8, &format!("Floor {}  {}", m.floor, sim::mine::BIOMES[sim::mine::biome(m.floor) as usize]), CREAM);
             if let Some(b) = m.mons.iter().find(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead) {
                 let bw = 190;
-                cx.text_out((vw - 60) / 2, 10, "The Gloam", 0xffd0b8ff);
+                cx.text_out((vw - 60) / 2, 10, "The Gloam", 0xfff0d8b0);
                 let a = r((vw - bw) / 2, 22, bw, 9);
-                cx.fill(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xff180c28);
-                cx.bar(a, b.hp as f32 / b.max as f32, 0x9060e0)
+                cx.fill(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xff1c1414);
+                cx.bar(a, b.hp as f32 / b.max as f32, 0xc06838)
             }
         }
     }
@@ -406,46 +421,194 @@ pub fn draw(
     pick
 }
 
-pub fn fishing(cx: &mut Cx, w: &World, f: &Fishing, at: (i32, i32)) {
+/// The spring gauge: a brass half-ring with an enamel scale, lit as far as `step` of `STEPS`, round a porthole.
+const STEPS: u32 = 28;
+fn gauge(step: u32) -> Img {
+    let (gx, gy) = (41.5f32, 40.5f32);
+    let mut im = Img::new(84, 66);
+    let brass = ramp(0xb08a48);
+    let wood = ramp(0x5a3a26);
+    let shade = |dx: f32, dy: f32, r: f32| (-(dx + dy * 1.3) / r / 1.3).clamp(-1.0, 1.0);
+    for y in 0..66 {
+        for x in 0..84 {
+            let (dx, dy) = (x as f32 - gx, y as f32 - gy);
+            let d = dx.hypot(dy);
+            // 0 at the left end of the scale, 1 at the right
+            let turn = (dy.atan2(dx) + PI * 1.5).rem_euclid(TAU) - PI * 0.5;
+            let k = (turn + 0.32) / (PI + 0.64);
+            let on = (0.0..=1.0).contains(&k);
+            let l = shade(dx, dy, d.max(1.0));
+            let metal = |l: f32| brass[(2.0 + l * 1.9).round().clamp(0.0, 4.0) as usize];
+            let c = if d < 14.5 {
+                continue; // the porthole is drawn behind
+            } else if d < 17.5 {
+                metal(if d < 15.5 { -l } else { l })
+            } else if !on && d < 19.5 {
+                metal(l - 0.4)
+            } else if !on {
+                continue;
+            } else if d < 23.0 {
+                wood[if d < 22.0 { 2 } else { 1 }]
+            } else if d < 32.0 {
+                let zone = if k > TAUT {
+                    0xc8462f
+                } else if k > 0.45 {
+                    0xdba438
+                } else {
+                    0x7fae54
+                };
+                let v = ramp(zone);
+                let lit = k * STEPS as f32 <= step as f32;
+                let cell = (k * STEPS as f32).fract();
+                if !(0.12..0.94).contains(&cell) {
+                    wood[1]
+                } else if lit {
+                    v[if d > 30.0 {
+                        4
+                    } else if d > 25.0 {
+                        3
+                    } else {
+                        2
+                    }]
+                } else {
+                    mix(v[1], wood[1], 0.62)
+                }
+            } else if d < 33.0 {
+                wood[1]
+            } else if d < 37.0 {
+                metal(if d < 34.0 { -l } else { l })
+            } else {
+                continue;
+            };
+            im.set(x, y, c)
+        }
+    }
+    // the ends are capped with a stud
+    for s in [-1.0f32, 1.0] {
+        let a = 0.32f32 + 0.06;
+        let (x, y) = (gx + s * a.cos() * 27.5, gy + a.sin() * 27.5);
+        im.ell(x, y, 5.4, 4.0, brass[1]);
+        im.ell(x - 0.4, y - 0.6, 4.4, 3.0, brass[3]);
+        im.ell(x, y, 1.6, 1.3, wood[1]);
+        im.set(x as i32 - 2, y as i32 - 2, brass[4])
+    }
+    im.outline();
+    // the needle, over the outline
+    let a = PI + 0.32 - (step as f32 / STEPS as f32) * (PI + 0.64);
+    let (c, s) = (a.cos(), -a.sin());
+    im.thick(gx + c * 20.0, gy + s * 20.0, gx + c * 33.0, gy + s * 33.0, 1.5, rgb(0x2a1c14));
+    im.thick(gx + c * 20.5, gy + s * 20.5, gx + c * 32.5, gy + s * 32.5, 0.6, rgb(0xfff4d8));
+    im
+}
+
+/// Playing a fish: the gauge over the angler, and which way to lean, beside the float.
+pub fn fishing(cx: &mut Cx, w: &World, f: &Fishing, at: (i32, i32), float: (i32, i32)) {
     if f.phase != Phase::Reel {
         return;
     }
-    let h = 116;
-    let x = if at.0 > cx.w() / 2 { at.0 - 66 } else { at.0 + 34 };
-    let y = (at.1 - 90).clamp(6, cx.h() - h - 14);
-    cx.panel_small(r(x, y, 38, h + 8));
-    let tr = r(x + 7, y + 6, 13, h - 4);
-    cx.fill(tr, 0xff2c5478);
-    for i in 0..tr.h / 3 {
-        let c = mix(0xff4a90c8, 0xff24446c, i as f32 * 3.0 / tr.h as f32);
-        cx.fill(r(tr.x, tr.y + i * 3, tr.w, 3), c)
-    }
-    let py = |v: f32| tr.y2() - (v * tr.h as f32) as i32;
-    let inside = f.fish_y >= f.bar && f.fish_y <= f.bar + f.bar_h;
-    let b = r(tr.x, py(f.bar + f.bar_h), tr.w, (f.bar_h * tr.h as f32) as i32);
-    cx.fill(b, if inside { 0xff90e060 } else { 0xff5a9850 });
-    cx.frame(b, 0xffe8ffc0);
+    let up = f.cast.1 < f.from.1 - 20.0;
+    // it slides out as the hook goes in, and keeps clear of the float
+    let out = 1.0 - (1.0 - (f.t * 5.0).min(1.0)).powi(2);
+    let shake = if f.strain > TAUT { ((cx.t * 40.0).sin() * 1.5) as i32 } else { 0 };
+    let ox = if up { at.0 + if at.0 > cx.w() / 2 { -62 } else { 62 } } else { at.0 } + shake;
+    let oy = (if up { at.1 - 14 } else { at.1 - 58 } + ((1.0 - out) * 10.0) as i32).max(44);
+    // what's on the other end, as far as anybody knows
+    let glass = cx.sprite("porthole", &[], || {
+        let mut im = Img::new(32, 32);
+        for y in 0..32 {
+            for x in 0..32 {
+                if (x as f32 - 15.5).hypot(y as f32 - 15.5) < 16.0 {
+                    let k = y as f32 / 32.0;
+                    im.set(x, y, mix(rgb(0x5a9cbc), rgb(0x1f4a66), k + (((x + y) & 1) as f32 - 0.5) * 0.08))
+                }
+            }
+        }
+        // light coming down through the water
+        for i in 0..11 {
+            im.set(9 + i / 3, 4 + i, rgb(0x8cc4d4));
+            im.set(10 + i / 3, 4 + i, rgb(0x78b4c8))
+        }
+        im
+    });
+    cx.put(glass, ox - 16, oy - 16);
     let fi = &DATA.fish[f.fish];
     let known = w.collection.contains_key(fi.item.key());
     let s = cx.sprite("item", &[fi.item.0 as u32], || art::items::icon(fi.item));
-    let q = quad(s, tr.x - 2, py(f.fish_y) - 8);
-    cx.f.ui.push(if known { q } else { q.flat(0xff1c2c48) });
-    let pr = r(x + 24, y + 6, 7, h - 4);
-    cx.fill(pr, 0xff1d1a18);
-    let ph = (f.progress.clamp(0.0, 1.0) * (pr.h - 2) as f32) as i32;
-    cx.fill(
-        r(pr.x + 1, pr.y2() - 1 - ph, 5, ph),
-        if f.progress > 0.6 {
-            0xff80d850
-        } else if f.progress > 0.3 {
-            0xfff0c840
-        } else {
-            0xffe86040
-        },
-    );
-    if f.perfect {
-        cx.star(2, x + 24, y - 6)
+    // it swims about in there, and thrashes when it runs
+    let wild = !matches!(f.act, Move::Rest);
+    let bob = (cx.t * if wild { 14.0 } else { 2.5 }).sin();
+    let q = quad(s, ox - 8 + if wild { (bob * 2.0) as i32 } else { 0 }, oy - 8 + bob as i32);
+    cx.f.ui.push(if known { q } else { q.flat(0xff16303f) });
+    let step = (f.strain.clamp(0.0, 1.0) * STEPS as f32).round() as u32;
+    let g = cx.sprite("gauge", &[step], || gauge(step));
+    cx.put(g, ox - 42, oy - 41);
+    // how much fight it has left: beads along the bottom of the porthole
+    let left = (f.vigour * 5.0).ceil() as i32;
+    for i in 0..5 {
+        let a = PI * (0.5 + (2 - i) as f32 * 0.115);
+        let (x, y) = (ox as f32 + a.cos() * 24.0, oy as f32 + a.sin() * 24.0);
+        let b = cx.sprite("bead", &[(i < left) as u32], || {
+            let mut im = Img::new(7, 7);
+            let c = if i < left { 0xd8705c } else { 0x4a3a30 };
+            im.ball(3.0, 3.0, 2.4, 2.4, c);
+            im.outline();
+            im
+        });
+        cx.put(b, x as i32 - 3, y as i32 - 3)
     }
+    if f.perfect {
+        cx.star(2, ox - 5, oy - 53)
+    }
+    let (ax, ay) = f.across();
+    let (bx, by) = float;
+    let beat = (cx.t * 7.0).sin() * 2.0;
+    match f.act {
+        Move::Tell(0) | Move::Leap => cx.text_out_mid(bx, by - 34, "Ease off!", 0xffffe0a0),
+        Move::Tell(_) | Move::Run(_) => {
+            let way = f.against();
+            let right = f.lean * way > 0.4;
+            let n = if ax != 0.0 { (way > 0.0) as u32 } else { 2 + (way > 0.0) as u32 };
+            let s = cx.sprite("lean", &[n, right as u32], || lean_arrow(n, right));
+            let d = way * (27.0 + beat);
+            cx.put(s, bx + (ax * d) as i32 - 11, by + (ay * d) as i32 - 11)
+        }
+        Move::Rest if !cx.inp.is(Act::Use) => cx.text_out_mid(bx, by - 34, "Reel!", 0xffe8f0c8),
+        _ => {}
+    }
+}
+/// A brass arrow: `n` is left, right, up or down, and it shines while the rod is held over that way.
+fn lean_arrow(n: u32, right: bool) -> Img {
+    let mut im = Img::new(22, 22);
+    let v = ramp(if right { 0x8cc05c } else { 0xe0b450 });
+    for y in -7i32..=7 {
+        for x in -8i32..=8 {
+            // a broad head and a short feathered tail
+            let head = x >= 0 && y.abs() <= 7 - x;
+            let tail = x < 0 && y.abs() <= 3 && x >= -7 + (y.abs() == 0) as i32 * 2 && (x + 8) % 3 != 0;
+            if !head && !tail {
+                continue;
+            }
+            let (px, py) = match n {
+                0 => (10 - x, 10 + y),
+                1 => (11 + x, 10 + y),
+                2 => (10 + y, 10 - x),
+                _ => (10 + y, 11 + x),
+            };
+            im.set(
+                px,
+                py,
+                v[if y < -1 {
+                    4
+                } else if y < 2 {
+                    3
+                } else {
+                    2
+                }],
+            )
+        }
+    }
+    im.outline();
+    im
 }
 
 /// Words overheard: a small paper bubble with its tail over the speaker.

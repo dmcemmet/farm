@@ -1,5 +1,6 @@
 //! Furniture anybody might own.
 use super::*;
+use crate::coffer::Coffer;
 
 pub(super) fn draw(ask: &Ask) -> Option<Img> {
     let &Ask { kind, var, f, lit, style, .. } = ask;
@@ -136,6 +137,75 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                     im.rect(15, 6, 2, 6, rgb(0xf0e4c8));
                     im.set(15, 5, rgb(0xf8c050))
                 }
+            }
+        }
+        "radio" => {
+            // a round-shouldered set on a low table: cloth over the speaker, a lit dial, two knobs
+            im = Img::new(18, 34);
+            for x in [2, 14] {
+                im.rect(x, 22, 2, 11, ramp(DARK)[2])
+            }
+            bx(&mut im, 0, 17, 18, 5, 4, OAK);
+            let w = ramp(0x8c5434);
+            im.ell(9.0, 7.0, 7.4, 6.4, w[2]);
+            im.rect(2, 7, 15, 13, w[2]);
+            im.ell(9.0, 5.8, 6.2, 4.4, w[3]);
+            im.rect(2, 7, 1, 12, w[4]);
+            im.rect(15, 7, 2, 13, w[1]);
+            im.ell(9.0, 7.6, 5.0, 4.0, rgb(0x5a3c28));
+            im.ell(9.0, 7.8, 4.4, 3.4, rgb(0xc8a868));
+            for x in [6, 9, 12] {
+                im.rect(x, 5, 1, 6, rgb(0x94703c))
+            }
+            im.rect(4, 13, 10, 3, rgb(0x5a3c28));
+            im.rect(5, 13, 8, 2, rgb(0xf8dc94));
+            im.rect(10, 13, 1, 2, rgb(0xc03c2c));
+            for x in [5, 12] {
+                im.rect(x, 17, 2, 2, rgb(0xe8d0a0));
+                im.set(x + 1, 18, rgb(0xa07848))
+            }
+        }
+        "postcards" => {
+            // a turning rack of cards
+            im = Img::new(16, 38);
+            im.rect(7, 4, 2, 31, rgb(0x6a5a50));
+            im.ell(8.0, 35.0, 5.0, 1.8, rgb(0x54463e));
+            im.ell(8.0, 34.2, 4.0, 1.2, rgb(0x8a7868));
+            for j in 0..3 {
+                let y = 5 + j * 9;
+                for i in 0..2 {
+                    let x = 1 + i * 8;
+                    im.rect(x, y, 6, 7, rgb(0xfaf2e0));
+                    im.rect(
+                        x + 1,
+                        y + 1,
+                        4,
+                        4,
+                        rgb([0x8cb878u32, 0xe0a850, 0x78a8b8, 0xc86858, 0xb8a878, 0x9cc0a8][(i + j * 2) as usize]),
+                    );
+                    im.set(x + 2, y + 2, rgb(0xfff4c8));
+                    im.rect(x, y + 6, 6, 1, rgb(0xb8a488))
+                }
+            }
+            im.ell(8.0, 3.6, 2.0, 1.4, rgb(0xd0a858))
+        }
+        "scales" => {
+            im = Img::new(18, 30);
+            bx(&mut im, 1, 16, 16, 5, 8, DARK);
+            im.rect(4, 14, 10, 3, rgb(0x8c5434));
+            im.rect(8, 8, 2, 6, rgb(0xb88c48));
+            im.ell(9.0, 7.0, 6.4, 1.8, rgb(0xd0a858));
+            im.ell(9.0, 6.4, 5.0, 1.0, rgb(0xecd08c));
+            im.rect(6, 3, 6, 3, rgb(0xf4ecd8));
+            im.rect(6, 5, 6, 1, rgb(0xcbbd9c))
+        }
+        "parcels" => {
+            im = Img::new(18, 28);
+            for (x, y, w, h, c) in [(1, 12, 15, 7, 0xb88c58u32), (3, 3, 11, 6, 0xc8a070)] {
+                bx(&mut im, x, y, w, 4, h, c);
+                im.rect(x + w / 2, y, 1, h + 4, rgb(0xa04838));
+                im.rect(x, y + 4 + h / 2, w, 1, rgb(0xa04838));
+                im.rect(x + w / 2 - 1, y + 1, 3, 2, rgb(0xc86050))
             }
         }
         "nightstand" => {
@@ -285,16 +355,13 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.ball(15.0, 8.0, 3.0, 3.0, 0xc86848);
                 im.rect(12, 8, 6, 1, rgb(0xf0e4c8))
             }
-            bx(&mut im, 0, 9, 22, 5, 11, c);
-            for x in [3, 17] {
-                im.rect(x, 9, 2, 16, tone(rgb(c), -1.3));
-                im.rect(x, 9, 2, 1, tone(rgb(c), 0.6))
-            }
-            if kind == "chestbox" {
-                im.rect(9, 15, 4, 4, rgb(0xd0a850));
-                im.rect(10, 17, 2, 1, rgb(0x4a3428))
-            } else {
-                im.ell(11.0, 19.0, 2.2, 2.2, rgb(0xe8c868))
+            let lock = (kind == "chestbox").then_some(0xd0a850);
+            // the toys sit on a flatter lid
+            let lid = if lock.is_some() { 10 } else { 7 };
+            let q = Coffer { w: 22, lid, body: 26 - 6 - lid, wood: c, metal: 0x7c6a54, bands: &[3, 17], lock };
+            q.draw(&mut im, 0, 6);
+            if lock.is_none() {
+                im.ell(11.0, 20.0, 2.2, 2.2, rgb(0xe8c868))
             }
         }
         "crates" => {

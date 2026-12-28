@@ -4,6 +4,9 @@ use super::*;
 impl View {
     /// React to a particle event from the simulation.
     pub fn fx(&mut self, kind: &str, x: f32, y: f32, season: usize) {
+        if self.fight_fx(kind, x, y) {
+            return;
+        }
         let (n, cols, sp, up, g, life, size): (i32, &[u32], f32, f32, f32, f32, i32) = match kind {
             "splash" => (10, &[0xffffff, 0xb8ecff, 0x68b8f0], 46.0, 90.0, 300.0, 0.5, 2),
             "ripple" => {
@@ -96,6 +99,7 @@ impl View {
     pub fn tick(&mut self, dt: f32, w: &World) {
         self.stir = false;
         self.busy = !self.bits.is_empty() || !self.nums.is_empty() || self.shake > 0.0 || self.flash > 0.0;
+        self.tick_marks(dt);
         for b in &mut self.bits {
             b.t += dt;
             if b.t < 0.0 {

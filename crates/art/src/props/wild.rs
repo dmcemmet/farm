@@ -311,3 +311,98 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
     }
     Some(finish(im, snowy))
 }
+
+/// Shapes of find that are drawn as the plant they grow on.
+pub fn grows(shape: &str) -> bool {
+    matches!(shape, "flower" | "berries" | "cherry" | "fruit" | "holly")
+}
+/// Something to gather, growing where it stands: a clump of flowers, or a low bush in fruit. Nothing for things that just lie there.
+pub fn gathered(d: &sim::data::ItemDef, look: u32) -> Option<Img> {
+    let (ra, rb) = (ramp(d.a), ramp(d.b));
+    let g = ramp(0x5c8c48);
+    let mut im = Img::new(24, 26);
+    let h = |i: i32, k: u32| hash(i, look as i32, k + d.a % 97);
+    // witch hazel is a shrub in flower
+    match if d.id == "witch_hazel" { "berries" } else { d.shape.as_str() } {
+        "flower" => {
+            let tall = matches!(d.id.as_str(), "foxglove" | "heather" | "bluebell");
+            // leaves at the foot, then the stems from back to front
+            for i in 0..9 {
+                let x = 5 + i * 2 - (i > 6) as i32;
+                let lean = (x - 12) / 3;
+                im.line(12 + (x - 12) / 2, 24, x + lean, 18 + (h(i, 1) % 3) as i32, g[1 + (i % 3) as usize])
+            }
+            for i in 0..if tall { 4 } else { 5 } {
+                let x = [7, 16, 12, 4, 19][i as usize];
+                let top = [9, 7, 12, 14, 13][i as usize] + (h(i, 2) % 3) as i32 - tall as i32 * 3;
+                im.line(12 + (x - 12) / 2, 23, x, top, g[1]);
+                if tall {
+                    // bells either side of the stem, turn about, smallest at the tip
+                    for k in 0..if d.id == "bluebell" { 4 } else { 7 } {
+                        let y = top + k * if d.id == "heather" { 1 } else { 2 };
+                        let left = k % 2 == 0;
+                        let w = 1 + (k > 1 && d.id == "foxglove") as i32;
+                        im.rect(
+                            if left { x - w } else { x + 1 },
+                            y,
+                            w,
+                            if d.id == "heather" { 1 } else { 2 },
+                            ra[if left { 3 } else { 1 }],
+                        );
+                        im.set(x, y, ra[2]);
+                        if d.id == "foxglove" && k % 3 == 2 {
+                            im.set(if left { x - 1 } else { x + 1 }, y + 1, rb[3])
+                        }
+                    }
+                } else {
+                    let (x, y) = (x as f32, top as f32);
+                    im.ell(x, y + 0.6, 2.7, 2.2, ra[1]);
+                    im.ell(x - 0.2, y, 2.6, 2.0, ra[2]);
+                    im.set(x as i32 - 2, y as i32 - 1, ra[4]);
+                    im.set(x as i32 + 1, y as i32 - 1, ra[3]);
+                    im.rect(x as i32 - 1, y as i32, 2, 1, rb[2])
+                }
+            }
+        }
+        "berries" | "cherry" | "fruit" | "holly" => {
+            let bare = matches!(d.id.as_str(), "rose_hip" | "sloe" | "rowan_berry" | "medlar" | "frost_berry" | "witch_hazel");
+            let leaf = ramp(match d.id.as_str() {
+                "holly" => 0x3c7444,
+                "rose_hip" | "medlar" | "witch_hazel" => 0x8c7444,
+                "rowan_berry" | "sloe" => 0x6c7c4c,
+                "frost_berry" => 0x7c9c9c,
+                _ => 0x5c8c48,
+            });
+            for (a, b) in [(6, 14), (18, 13), (12, 9)] {
+                im.line(12, 24, a, b, rgb(0x6c4c38));
+                im.line(13, 24, a + 1, b, rgb(0x4c3428))
+            }
+            let clumps = [(7.0, 17.0, 5.4), (17.0, 17.0, 5.4), (12.0, 13.0, 6.6), (12.0, 19.0, 6.0)];
+            for (i, (x, y, r)) in clumps.into_iter().enumerate() {
+                let r = if bare { r - 1.2 } else { r };
+                im.ell_with(x, y, r, r * 0.78, |dx, dy, px, py| {
+                    let l = 0.6 - (dx + dy) * 1.0 + (hash(px / 2, py / 2, 71 + i as u32) % 5) as f32 * 0.35 - 0.7;
+                    tone(leaf[2], l)
+                })
+            }
+            let fruit = d.shape == "fruit";
+            for i in 0..if fruit { 5 } else { 9 } {
+                let (x, y) = [(6, 15), (17, 14), (11, 10), (13, 18), (19, 18), (8, 20), (15, 22), (4, 19), (14, 13)][i as usize];
+                let (x, y) = (x + (h(i, 3) % 2) as i32, y + (h(i, 4) % 2) as i32);
+                if fruit {
+                    im.ell(x as f32 + 0.5, y as f32 + 0.5, 2.2, 2.1, ra[1]);
+                    im.ell(x as f32 + 0.2, y as f32 + 0.2, 1.7, 1.6, ra[2]);
+                    im.set(x - 1, y - 1, ra[4])
+                } else {
+                    let (r, top) = if d.shape == "holly" { (rb[2], rb[4]) } else { (ra[2], rb[3]) };
+                    im.rect(x, y, 2, 2, r);
+                    im.set(x + 1, y + 1, tone(r, -1.2));
+                    im.set(x, y, top)
+                }
+            }
+        }
+        _ => return None,
+    }
+    im.outline();
+    Some(im)
+}

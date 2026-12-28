@@ -1,8 +1,9 @@
 //! Settings and the controls page.
 use super::*;
+use crate::update::{changes, Ask, Update, Updates, HERE};
 
 /// `playing`: opened from a farm, rather than from the title screen.
-pub fn system(cx: &mut Cx, b: R, st: &mut Settings, playing: bool) -> Out {
+pub fn system(cx: &mut Cx, b: R, st: &mut Settings, up: &Updates, playing: bool) -> Out {
     let mut y = b.y + 2;
     let x = b.x + 4;
     let vx = b.x + 112;
@@ -74,10 +75,11 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings, playing: bool) -> Out {
         opt(cx, "Button prompts", ["Automatic", "Keyboard", "Xbox", "PlayStation", "Steam Deck"][st.prompts as usize].into(), y);
     st.prompts = (st.prompts as i32 + d).rem_euclid(5) as u8;
     y += 15;
-    let d = opt(cx, "Look for updates", onoff(st.updates), y);
-    if d != 0 {
-        st.updates ^= true
-    }
+    // off, ask first, by itself
+    let at = st.updates as i32 * (1 + st.fetch as i32);
+    let d = opt(cx, "Updates", ["Off", "Ask first", "Automatic"][at as usize].into(), y);
+    let at = (at + d).rem_euclid(3);
+    (st.updates, st.fetch) = (at > 0, at != 1);
     y += 15;
     let d = opt(cx, "Language", ["Automatic", "English", "Polski"][st.lang as usize].into(), y);
     st.lang = (st.lang as i32 + d).rem_euclid(3) as u8;
@@ -87,20 +89,81 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings, playing: bool) -> Out {
     if cx.button("Controls", r(bx, b.y + 40, 112, 18), "Controls") {
         out = Out::Go(Menu::Controls)
     }
-    if cx.button("Title screen", r(bx, b.y + 62, 112, 18), if playing { "Title screen" } else { "Back" }) {
+    if cx.button("Updates", r(bx, b.y + 62, 112, 18), "Updates") {
+        out = Out::Go(Menu::Updates)
+    }
+    if matches!(up.state, Update::Offered(_) | Update::Ready(_)) {
+        cx.fill(r(bx + 101, b.y + 65, 5, 5), 0xffd06838)
+    }
+    if cx.button("Title screen", r(bx, b.y + 84, 112, 18), if playing { "Title screen" } else { "Back" }) {
         out = Out::Title
     }
-    if cx.button("Quit", r(bx, b.y + 84, 112, 18), "Quit to desktop") {
+    if cx.button("Quit", r(bx, b.y + 106, 112, 18), "Quit to desktop") {
         out = Out::Quit
-    }
-    if sim::lang::now() == sim::lang::Lang::Polish
-        && cx.button("she", r(bx, b.y + 122, 112, 18), if st.she { "a farmer (she)" } else { "a farmer (he)" })
-    {
-        st.she ^= true;
-        change = true
     }
     if change && matches!(out, Out::Stay) {
         out = Out::Save
+    }
+    out
+}
+
+/// Which version this is, what a newer one brings, and getting it. `Close` when done.
+pub fn updates(cx: &mut Cx, a: R, up: &mut Updates, playing: bool) -> Out {
+    cx.window(a, "Updates");
+    let b = a.inset(12);
+    let mut out = Out::Stay;
+    let mut y = b.y + 6;
+    cx.text(b.x + 4, y, &format!("This is version {HERE}."), INK);
+    y += 13;
+    let (status, act) = match &up.state {
+        _ if !up.able => ("This copy was built from its source, so it can't update itself.".into(), None),
+        Update::None => ("The game looks for a newer version once a day.".into(), Some(("Look now", Ask::Check))),
+        Update::Checking => ("Looking...".into(), None),
+        Update::Latest => ("There is nothing newer.".into(), Some(("Look again", Ask::Check))),
+        Update::Offered(v) => (format!("Version {v} is out."), Some(("Get it", Ask::Fetch))),
+        Update::Loading(n) => (format!("Fetching the new version: {n}%"), None),
+        Update::Ready(v) => (format!("Version {v} is ready. It starts the next time you play."), None),
+        Update::Failed(why) => (why.clone(), Some(("Try again", Ask::Fetch))),
+    };
+    y = cx.para(b.x + 4, y, b.w - 8, &status, BLUE) + 3;
+    if let Update::Loading(n) = up.state {
+        cx.bar(r(b.x + 4, y, b.w - 8, 7), n as f32 / 100.0, 0x7a9c58);
+        y += 11
+    }
+    // what is coming, or else what this version brought
+    let coming = !up.notes.is_empty() && matches!(up.state, Update::Offered(_) | Update::Loading(_) | Update::Ready(_));
+    let notes: Vec<&str> = if coming { up.notes.iter().map(|s| s.as_str()).collect() } else { changes(HERE) };
+    let foot = b.y2() - 20;
+    if !notes.is_empty() {
+        y += 4;
+        cx.text(b.x + 4, y, if coming { "What it brings" } else { "New in this version" }, INK);
+        y += 13;
+        for n in notes {
+            if y + 10 > foot - if playing { 12 } else { 0 } {
+                break;
+            }
+            cx.fill(r(b.x + 6, y + 3, 2, 2), SOFT);
+            y = cx.para(b.x + 12, y, b.w - 20, n, SOFT) + 1
+        }
+    }
+    if cx.button("upback", r(b.x + 2, foot + 2, 80, 17), "Back") || cx.inp.hit(Act::Back) {
+        out = Out::Close
+    }
+    let k = r(b.x2() - 134, foot + 2, 132, 17);
+    if let Some((label, ask)) = act {
+        if cx.button("upact", k, label) {
+            up.ask = Some(ask)
+        }
+    }
+    if matches!(up.state, Update::Ready(_)) {
+        if playing {
+            cx.text(b.x + 4, foot - 9, "The day so far is only kept once you sleep.", INK)
+        } else {
+            0
+        };
+        if cx.button("upact", k, "Restart now") {
+            out = Out::Restart
+        }
     }
     out
 }
@@ -141,9 +204,9 @@ pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
             vec![
                 (vec!["W", "A", "S", "D"], "Walk"),
                 (vec!["Shift"], "Walk slowly"),
-                (vec!["lmb", "C"], "Use, place, plant"),
+                (vec!["lmb", "C"], "Use, plant, strike"),
                 (vec!["rmb", "E"], "Talk, open, pick up"),
-                (vec!["Space"], "Jump, dive"),
+                (vec!["Space"], "Jump, dive, leap aside"),
                 (vec!["wheel", "1", "-", "0"], "Choose from the hotbar"),
                 (vec!["R"], "Cast a spell"),
                 (vec!["Shift", "R"], "Change spell"),
@@ -173,7 +236,7 @@ pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
                 (vec!["tap"], "Choose"),
                 (vec!["tap2"], "Half, or five at once"),
                 (vec!["slide"], "Scroll a list"),
-                (vec!["Space"], "Jump, dive"),
+                (vec!["Space"], "Jump, dive, leap aside"),
                 (vec!["Tab"], "Bag"),
                 (vec!["Esc"], "Pause, back"),
             ],
@@ -182,11 +245,12 @@ pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
             vec![
                 (vec!["ls", "dpad"], "Walk"),
                 (vec![i(Act::Walk)], "Walk slowly, on or off"),
-                (vec![i(Act::Use), rt], "Use, place, plant"),
+                (vec![i(Act::Use), rt], "Use, plant, strike"),
                 (vec![i(Act::Interact)], "Talk, open, pick up"),
-                (vec![i(Act::Jump)], "Jump, dive"),
+                (vec![i(Act::Jump)], "Jump, dive, leap aside"),
                 (vec![i(Act::HotPrev), i(Act::HotNext), "rs"], "Choose from the hotbar"),
                 (vec![i(Act::Spell)], "Cast a spell"),
+                (vec![i(Act::Walk), i(Act::Spell)], "Change spell"),
                 (vec!["menu"], "Pause"),
             ],
             vec![

@@ -170,6 +170,7 @@ impl View {
             let fr = if anim { fr % 2 } else { 0 };
             let fr = match k {
                 "hearth" | "bigforge" | "breadoven" | "bellows" | "cauldron" => (t * 6.0) as u32 % 4,
+                "mailbox" => (w.unread() > 0) as u32,
                 "wallclock" | "gclock" => (t * 2.0) as u32 % 4,
                 "stove" | "candles" | "frogtank" | "quench" => slow % 4,
                 "spinwheel" => 0,
@@ -201,6 +202,9 @@ impl View {
                 && (w.p.x - (p.x * 16 + p.w * 8) as f32).abs() < 36.0
                 && w.p.y < (p.y * 16 + 8) as f32
                 && w.p.y > (p.y * 16 - 170) as f32;
+            if c.deep {
+                c.pool(p.x * 16 + p.w * 8, (p.y + p.h) * 16, sp.w as i32)
+            }
             c.stand(sp, p.x, p.y, p.w, p.h, z, if behind { 0x90ff_ffff } else { 0xffff_ffff });
             if !id.outdoor() && z > -20000 && !wall_prop(k) && k != "doorway" {
                 c.contact(p.x, p.y, p.w, p.h)
@@ -223,22 +227,37 @@ impl View {
                         }
                         im
                     });
-                    c.push(
-                        -27000,
-                        quad(sp, p.x * 16 + 1 - n, (p.y + 1) * 16)
-                            .size(14, len)
-                            .flat(
-                                (s.dark * 3 / 4) << 24
-                                    | if hour < 9.0 {
-                                        0xffe0a8
-                                    } else if hour > 16.0 {
-                                        0xffc888
-                                    } else {
-                                        0xfff4d0
-                                    },
-                            )
-                            .lean(n),
-                    )
+                    let hue = if hour < 9.0 {
+                        0xffe0a8
+                    } else if hour > 16.0 {
+                        0xffc888
+                    } else {
+                        0xfff4d0
+                    };
+                    let hue = (s.dark * 3 / 4) << 24 | hue;
+                    // it lies on the boards, and stops where a wall begins
+                    let (from, top) = (p.x * 16 + 8, (p.y + 1) * 16);
+                    let wall = |x: i32, y: i32| m.at(x.div_euclid(16), y.div_euclid(16)) == G::Wall;
+                    let row = |r: i32| {
+                        let x = p.x * 16 + 1 - n + n * (len - r) / len;
+                        let hid = |x: i32| (x.min(from)..=x.max(from)).any(|x| wall(x, top + r));
+                        let a = (0..14).find(|k| !hid(x + k)).unwrap_or(14);
+                        let b = (a..14).find(|k| hid(x + k)).unwrap_or(14);
+                        (x, a, b - a)
+                    };
+                    if (0..len).all(|r| row(r).2 == 14) {
+                        c.push(-27000, quad(sp, p.x * 16 + 1 - n, top).size(14, len).flat(hue).lean(n))
+                    } else {
+                        for r in 0..len {
+                            let (x, a, wide) = row(r);
+                            if wide > 0 {
+                                let mut q = quad(sp, x + a, top + r).size(wide, 1).flat(hue);
+                                (q.sx, q.sy) = (q.sx + a as i16, q.sy + (r * 24 / len) as i16);
+                                (q.sw, q.sh) = (wide as i16, 1);
+                                c.push(-27000, q)
+                            }
+                        }
+                    }
                 }
             }
             if let Some(q) = c.items.last_mut() {
@@ -275,6 +294,7 @@ impl View {
                     c.light(x - if k == "breadoven" { 13 } else { 0 }, y - 20, 74 + f, 0xff8c3c, 215);
                     c.light(x, y + 16, 60 + f, 0xff8838, 110)
                 }
+                "radio" if dusk => c.light(x, y - 18, 22, 0xffd890, 110),
                 "nightstand" | "sconce" if dusk => c.light(x, y - 26, 48, 0xffd890, 180),
                 "candles" => c.light(x, y - 14, 34, 0xffc870, 150),
                 "greathearth" => {
@@ -506,6 +526,7 @@ impl View {
                     let (px, py) = (x * 16 - 2 + (v / 101 % 5) as i32 - 2, y * 16 - 3);
                     c.push(if k == 6 { -30001 } else { y * 16 + 8 }, quad(sp, px, py).flip(v / 997 % 2 == 0));
                     if matches!(k, 4 | 8) {
+                        c.pool(px + 10, py + 16, 11);
                         c.light(
                             px + 10,
                             py + 8,
@@ -529,6 +550,18 @@ impl View {
                     c.get("gobj", &[key(k, &[]) as u32, biome, on as u32, fr], || art::props::ground_obj(k, biome, on, fr as u8));
                 c.stand(sp, x, y, 1, 1, z, 0xffff_ffff)
             };
+            if w.p.map == MapId::Mine {
+                let wide = match o {
+                    Obj::Fountain(_) => 27,
+                    Obj::Cache(..) | Obj::Lift => 23,
+                    Obj::Rock { .. } | Obj::Treasure(_) | Obj::Machine { .. } => 20,
+                    Obj::Crate(_) | Obj::Chest(_) | Obj::Lever(_) => 18,
+                    _ => 0,
+                };
+                if wide > 0 {
+                    c.pool(mx, my, wide)
+                }
+            }
             match o {
                 Obj::Tree { kind, stage: 4, fruit, .. } => self.tree(w, c, x, y, *kind, *fruit, season, slow),
                 Obj::Tree { kind, stage, .. } => {
@@ -568,8 +601,20 @@ impl View {
                         }
                     }
                 }
-                Obj::Twig => go(c, "twig", false),
+                Obj::Twig => {
+                    let sp = c.get("twig", &[], || art::props::ground_obj("twig", 0, false, 0));
+                    // some lie the other way round
+                    c.push(z - 8, quad(sp, x * 16 - 2, y * 16 - 8).flip(hash(x, y, 78) % 2 == 0))
+                }
                 Obj::Forage(i) => {
+                    let look = hash(x, y, 79) % 3;
+                    if art::props::grows(&i.def().shape) {
+                        let sp = c.get("gathered", &[i.0 as u32, look], || {
+                            art::props::gathered(i.def(), look).unwrap_or_else(|| art::items::icon(*i))
+                        });
+                        c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                        continue;
+                    }
                     c.shadow(mx, my - 3, 12);
                     let sp = c.get("item", &[i.0 as u32], || art::items::icon(*i));
                     c.push(z, quad(sp, x * 16, y * 16 - 2))
@@ -612,6 +657,16 @@ impl View {
                         let mask = f(x - 1) | f(x + 1) << 1;
                         let sp = c.get("fence", &[mask], || art::props::fence(mask as u8, 0xb8804c));
                         c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                        continue;
+                    }
+                    if k == "stone_path" {
+                        // cobbles run on from tile to tile, and thin out where the paving ends
+                        let on = |a: i32, b: i32| matches!(objs.get(&(x + a, y + b)), Some(Obj::Deco(j)) if j.key().ends_with("_path"));
+                        let open =
+                            [(0, -1), (1, 0), (0, 1), (-1, 0)].iter().enumerate().map(|(n, d)| (!on(d.0, d.1) as u32) << n).sum();
+                        let (tx, ty) = (x.rem_euclid(4), y.rem_euclid(4));
+                        let sp = c.get("cobbles", &[open, tx as u32, ty as u32], || art::props::cobbles(open, tx, ty));
+                        c.push(-30500, quad(sp, x * 16, y * 16));
                         continue;
                     }
                     let sp = c.get("mach", &[i.0 as u32, fr, lit as u32], || art::props::machine(k, fr as u8, lit));
@@ -760,7 +815,7 @@ impl View {
                 let sp = c.get("festitem", &[doll as u32], || {
                     if doll {
                         let mut im = art::props::machine("scarecrow", 0, false);
-                        im = im.crop(2, 2, 20, 28);
+                        im = im.crop(4, 0, 22, 30);
                         im
                     } else {
                         art::items::icon(it("moth_dust"))

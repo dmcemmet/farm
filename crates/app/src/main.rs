@@ -38,6 +38,8 @@ struct App {
     screen: Option<screen::Screen>,
     speaker: speaker::Speaker,
     pads: pads::Pads,
+    /// Steam's on-screen keyboard was called up.
+    board: bool,
     last: Instant,
     /// Something happened that deserves a prompt answer.
     poke: bool,
@@ -100,6 +102,17 @@ impl App {
         }
         self.updater.tick(&mut self.g);
         self.g.update(&self.inp);
+        // the Deck has no keys of its own, so Steam's come up over the game. Enter puts them away, and mustn't call them back
+        let asked = std::mem::take(&mut self.g.focus.keyboard);
+        if pads::on_deck() {
+            if asked && self.inp.device != Device::Keys {
+                self.board = true;
+                pads::keyboard(true)
+            } else if self.board && !self.g.typing() {
+                self.board = false;
+                pads::keyboard(false)
+            }
+        }
         self.inp.next();
         for s in self.g.sounds.drain(..) {
             self.speaker.play(s)
@@ -280,9 +293,18 @@ impl ApplicationHandler<pads::Event> for App {
             }
             WindowEvent::ModifiersChanged(m) => self.alt = m.state().alt_key(),
             WindowEvent::KeyboardInput { event, .. } => {
-                let PhysicalKey::Code(k) = event.physical_key else { return };
                 let down = event.state.is_pressed();
                 let typing = self.g.typing();
+                // before anything else: on-screen keyboards send letters from keys that don't exist
+                if down && typing && !self.alt {
+                    if let Some(t) = &event.text {
+                        self.inp.text.extend(t.chars().filter(|c| !c.is_control()))
+                    }
+                }
+                let PhysicalKey::Code(k) = event.physical_key else {
+                    self.poke = true;
+                    return;
+                };
                 if down
                     && !event.repeat
                     && (k == winit::keyboard::KeyCode::F11 || k == winit::keyboard::KeyCode::Enter && self.alt)
@@ -290,13 +312,8 @@ impl ApplicationHandler<pads::Event> for App {
                     self.fullscreen();
                     return;
                 }
-                if down && typing {
-                    if k == winit::keyboard::KeyCode::Backspace {
-                        self.inp.backspace += 1
-                    }
-                    if let Some(t) = &event.text {
-                        self.inp.text.extend(t.chars().filter(|c| !c.is_control()))
-                    }
+                if down && typing && k == winit::keyboard::KeyCode::Backspace {
+                    self.inp.backspace += 1
                 }
                 for a in keys::acts(k, typing && down) {
                     if !down {
@@ -434,6 +451,10 @@ fn main() {
     let store: Box<dyn Store> = if smoke.is_some() { Box::new(MemStore::default()) } else { Box::new(DirStore(data_dir())) };
     let pads = pads::Pads::start(el.create_proxy());
     let mut inp = Input::new(1280, 720);
+    inp.luck = {
+        use std::hash::{BuildHasher, Hasher};
+        std::hash::RandomState::new().build_hasher().finish()
+    };
     if pads::on_deck() {
         inp.device = Device::Deck
     }
@@ -443,6 +464,9 @@ fn main() {
     if sys_locale::get_locales().next().is_some_and(|l| l.to_lowercase().starts_with("pl")) {
         g.speaks = sim::lang::Lang::Polish
     }
+    if smoke.is_none() {
+        g.note_version()
+    }
     let mut app = App {
         updater,
         g,
@@ -451,6 +475,7 @@ fn main() {
         screen: None,
         speaker: speaker::Speaker::new(),
         pads,
+        board: false,
         last: now,
         poke: true,
         hash: 0,

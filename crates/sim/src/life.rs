@@ -78,6 +78,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
     ("mina", ".table", Write),
     ("sunniva", ".table", Paint),
     ("ambrose", ".table", Tinker),
+    ("rufus", "postoffice.table", Write),
     ("isolde", ".table", Write),
     ("rowan", ".table", Carve),
     ("jory", ".table", Carve),
@@ -89,6 +90,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
     ("*", ".table", Read),
     ("*", "farmhouse.kitchen", Cook),
     ("*", "farm.porch", Sweep),
+    ("*", "farm.mailbox", Write),
     // out and about
     ("*", ".work_", Hammer),
     ("*", "beach.boat", Hammer),
@@ -164,7 +166,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
 
 // ---------------------------------------------------------------- evenings at the Lantern Rest
 /// Everybody's own chair.
-pub const SEATS: [(&str, i32, i32); 31] = [
+pub const SEATS: [(&str, i32, i32); 32] = [
     // along the bar, and either side of the fire
     ("greta", 22, 6),
     ("emeric", 23, 6),
@@ -199,6 +201,7 @@ pub const SEATS: [(&str, i32, i32); 31] = [
     ("bettany", 23, 14),
     ("cass", 26, 14),
     ("finn", 24, 13),
+    ("rufus", 25, 13),
 ];
 /// The card table's top left corner.
 pub const CARDS: (i32, i32) = (30, 10);
@@ -549,6 +552,6 @@ impl World {
         self.p.x = x as f32 * TILE + 8.0;
         self.p.y = y as f32 * TILE + 13.0;
         self.p.dir = d;
-        self.sfx("step_wood");
+        self.sfx("sit");
     }
 }

@@ -268,6 +268,16 @@ The first new house in thirty years. Toby bakes, Nell mills, and there's a diffe
 
 ![Fennick & Fell, Bakers](../img/bakery.png)
 
+### <a id="postoffice"></a>The Post Office
+
+Rufus Lark's counter and, behind it, his room. A rack of cards, a tin for the money and a hole for everybody's letters. Send a card the day before a birthday.
+
+**Lives here:** [Rufus](villagers/rufus.md)
+
+<img src="img/houses/postoffice.png" alt="The Post Office from outside" width="260">
+
+![The Post Office](../img/postoffice.png)
+
 ### <a id="mine"></a>The Underglow
 
 Under the ridge. It has [a page of its own](mine.md).

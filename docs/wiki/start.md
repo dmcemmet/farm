@@ -6,6 +6,12 @@
 
 This page gives nothing away about the story.
 
+## Who you are
+
+Before you move in you choose a name, age, build, face, hair and clothes. Up and down go from one row to the next, and left and right change it. None of it makes the game easier or harder, and the wardrobe at home changes all of it but the names.
+
+![Choosing what to wear](../img/title_create_clothes.png)
+
 ## The first week
 
 1. **Clear a patch and plant.** You have the tools and fifteen turnip seeds. Hoe, plant, water. Turnips take four days.
@@ -16,7 +22,9 @@ This page gives nothing away about the story.
 6. **Read the notice boards.** Neighbours want small things and pay well for them.
 7. **Get the village to rank 2** and the mine can be opened. Fish while you wait: the river in town is a good start.
 
-The journal keeps track of all of this.
+The journal keeps track of all of this. The radio by the hearth has four programmes, new every morning: tomorrow's weather, what's on, tips, and letters with a story that goes on from day to day.
+
+![The radio](../img/ui_radio.png)
 
 ## A day
 

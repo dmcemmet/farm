@@ -3,7 +3,7 @@ a: I wash my hands forty times a day. You should try for four.
 a: No, I don't shake hands. It's not personal. It's microbial.
 a: How did you sleep? | Very well. > +5 > Good. You're the first person to say so this week. I'm noting it down. | Badly. > +5 > Less coffee, no letters in bed, and open the window a finger's width. Come back on Friday if it hasn't helped.
 a: People apologise to me for being ill. It's very odd. You don't apologise to a roofer for the rain.
-a: That cut wants cleaning. Not later. I've met 'later'. It turns green.
+a: That cut wants cleaning, and I mean now, not later. I've met 'later'. It turns green.
 a: My bedside manner's said to be brisk. I prefer 'punctual'.
 a+morn: The clinic's open. If you're here for the biscuits, they are for brave children. How brave were you?
 a+eve: I'm off duty. I say that so I can hear how it sounds.
@@ -21,38 +21,38 @@ b+noon: I've eleven minutes for lunch. I'm giving you six of them. Don't let it 
 c: I don't take my work home. I live above it. So I've started taking walks past your farm instead.
 c: You notice when I'm tired before I do. It's unsettling. Please don't stop.
 c: I'm trained to hear what people don't say. You've been not saying something very loudly.
-c: May I listen to your heart? | Of course. > +10 > [love]...It's perfectly healthy. It's rather quick. I'd have to compare it with mine. Hm. How inconclusive. | Is this medical? > +10 > [happy]No. I'm afraid it isn't, even slightly.
-c: I laughed so much yesterday that I had to sit down. I wrote it in my diary. Under 'symptoms'.
+c: May I listen to your heart? | Of course. > +10 > [love]...Your pulse is perfectly healthy, if rather quick. I'd have to compare it with mine. Hm. Mine's quick, too. How inconclusive. | Is this medical? > +10 > [happy]No. I'm afraid it isn't, even slightly.
+c: I laughed so much yesterday that I had to sit down. So I wrote it in my diary, under 'symptoms'.
 c: I always thought I'd have a life later on, when it was quieter. I seem to be having it now, in the middle of the noise.
 c: If you're ever ill, I'll be calm, efficient, and no use to anyone for a week afterwards.
 c+eve: Stay a while. You needn't talk. I've been talked at since eight.
-spring+a: Kites. Bees. Ladders. I dread this month, and I love it, and I've ordered more splints.
-spring+b: The crocuses are up outside the clinic. I planted them for the patients. All right. I planted them for me.
+spring+a: This month it's all kites, bees and ladders, and people falling off every one of them. I dread it, and I love it, and I've ordered more splints.
+spring+b: The crocuses are up outside the clinic. I planted them for the patients. ...Oh, all right. I planted them for me.
 spring+c: Come out and be warm with me. Doctor's orders. The doctor's very keen.
 summer+a: Hats, water, shade. If I have to shout it from the roof once more, I'll need to lie down in all three.
 summer+b: Pim jumped off the quay eleven times. I timed each one. I've decided that it counts as exercise.
 summer+c: I took my shoes off in the grass. I'd forgotten that I had feet for anything but standing.
 fall+a: Everyone has 'just a little cough'. I've heard forty of them. That's one very large cough.
 fall+b: This was when I arrived. I had one suitcase, and I was planning to be brilliant and leave.
-fall+c: I keep your scarf at the clinic. It's for emergencies. I had one on Tuesday. I missed you.
+fall+c: I keep your scarf at the clinic, for emergencies. There was one on Tuesday. I missed you.
 winter+a: Walk like a duck on ice. I'm serious. Ducks have never once needed me.
 winter+b: The clinic's full of people who aren't ill. They're only cold, and lonely. I've put the big kettle on.
-winter+c: You're warm. You're always so warm. I could write a paper on it. I'd need a lot more evidence.
+winter+c: You're always so warm. I could write a paper on it, but I'd need a lot more evidence. Stay where you are.
 sun: I sleep until seven on Sundays. It's practically a scandal.
-sat: Zephyrine tried to sell me a cure for everything. I asked for the ingredients. She said, 'Hope, chiefly.' I bought two.
+sat: Zephyrine tried to sell me a cure for everything, so I asked her what was in it. She said, 'Hope, chiefly.' I bought two.
 inn: I'm here strictly to observe Gus's use of pepper.
 inn+b: I've put my bag under the table. It's only a precaution. It's ALWAYS only a precaution.
 inn+c: I forgot about the bag. I've been here for two hours, and I forgot about it completely.
 party: I've treated three toes already. Two of them were Barnaby's fault.
-party+c: [love]I'm told it's good for the circulation. Dance with me. I'll lead. I've read about it.
+party+c: [love]Dance with me. I'm told that it's good for the circulation. And I'll lead, because I've read about it.
 dark: Memory doesn't normally have edges. Theirs does. It's as though someone had closed a door on that night, and held it.
 lit: Hesper knew the date this morning. And then she knew what she'd had for breakfast. I went into the store cupboard and I cried for four minutes.
-y2: I've got patients who come by ship now. One of them had scurvy. SCURVY, @. I was delighted. I was appropriate about it.
+y2: I've got patients who come by ship now, and one of them had scurvy. SCURVY, @! I'd only ever read about it. I was delighted, but I was appropriate about it.
 y3: We lost nobody in the flood. Not one person. I've checked the list every night since. It's still true.
 y4: A road would cut the time to the city hospital in half. I know what the orchard means to people. I also know what an hour means.
 y5: They asked if I'd be mayor. I said that I already tell everybody what to do, and nobody listens.
-y6: I've delivered my first baby in Wickmere. The first in eleven years. She's got a dreadful temper. She's perfect.
-y7: Boil the water. All of it. I don't care how clear it looks. I've made a poster. I've drawn a very unhappy stomach on it.
+y6: I've delivered a baby, and it's the first one born in Wickmere in eleven years. She's got a dreadful temper. She's perfect.
+y7: You must boil all of your water, however clear it looks. I've made a poster about it. I've drawn a very unhappy stomach on it.
 y8: At ninety, Hesper has the heart of a woman of sixty. She said she'd like it noted that she'd given it to Alder.
 y9: Finn climbed the lantern tower to 'see what gulls see'. I said that gulls don't usually need nine stitches.
 y10: My one-year posting is now more than ten years long. I've written to ask if they'd like the paperwork. I'm not sending them the doctor.
@@ -66,19 +66,19 @@ b: I play chess with Barnaby on alternate Mondays. He apologises to the pieces.
 a: The mayor visits everyone who's ill. He brings soup, and he does the washing-up. I've stopped trying to prevent it.
 a: Nettie has told me nine different stories about that eye. I've only ever treated her for one cork.
 c: I sat with Cass. He'd come about his back. After half an hour he said, 'It isn't my back.' I said, 'I know.' And I put the kettle on.
-c: Edda has darned my cuffs. I never asked. I took my coat off for ten minutes. She'd put a small green cross on the inside, where only I'd know.
+c: I took my coat off for ten minutes, and Edda darned the cuffs without being asked. She even put a small green cross on the inside, where only I'd know about it.
 c: Pim gave me a drawing. I'm eleven feet tall, and I'm fighting a germ. It's up in the examination room. It's very reassuring to the patients.
 spring+b: Emeric walked past the clinic three times before he came in. I'd counted. He wanted to know if a person can be allergic to talking.
-summer+b: Tamsin's got the strongest heart in Wickmere. A hundred and nine steps, four times a day. I've been recommending lighthouses.
-fall+b: Hollis brought me a calf with a cough. I told him that I'm not a vet. We both looked at her. She had such long eyelashes. I treated the calf.
+summer+b: Tamsin's got the strongest heart in Wickmere. It's from doing a hundred and nine steps, four times a day. I've started to prescribe lighthouses.
+fall+b: Hollis brought me a calf with a cough. I told him that I'm not a vet, and then we both looked at her. She had such long eyelashes. So I treated the calf.
 winter+b: Ambrose sleeps badly, and Sunniva sleeps badly, and each of them has asked me not to tell the other. I'm a drawer full of other people's kindness.
 y5+b: Mina's put a railing on the clinic steps. I'd asked Barnaby for one every spring for years. It took her until lunchtime.
-y9+b: Poppy wants to know how one reads a bruise. For the law. I taught her. I wish that she didn't need to know. I'm very glad that it'll be her.
+y9+b: Poppy wants to know how to read a bruise, for the law, so I taught her. I wish that nobody needed to know it. But if somebody must, I'm very glad that it'll be her.
 == The Case Notes :: Linnea writes about a patient she couldn't save.
-- You saw the notebook. The grey one. I don't usually leave it out.
-- It's got one patient in it. A boy, in the city. Before I came here. I did everything correctly. It wasn't enough.
+- So you saw the grey notebook. I don't usually leave it out.
+- There's only one patient in it. He was a boy in the city, before I came here. I did everything correctly, and it wasn't enough.
 ? It wasn't your fault. > +25 > I know. I've proved it, on paper, eleven different ways. I'm still waiting for it to work.
-? What was his name? > +35 > [surprised]...Tomas. Nobody ever asks that. They say, 'I'm sorry,' and then they ask about the weather. Tomas. He liked frogs.
+? What was his name? > +35 > [surprised]...Tomas. His name was Tomas. Nobody ever asks me that. They say that they're sorry, and then they ask about the weather. ...He liked frogs.
 - Thank you. I'd better get on. There's a knee in the waiting room.
 == The Honey Tonic :: Linnea is annoyed that Sable's tonic works.
 - I had Sable's tonic analysed. It's honey, thyme, and nothing else at all. Oswin's been sleeping like a child.
@@ -86,11 +86,11 @@ y9+b: Poppy wants to know how one reads a bruise. For the law. I taught her. I w
 ? Go and apologise. > +25 +sable:25 !sable_peace > I don't like this at all. ...I'll take a cake. Is that how it's done? I'll take the cake, and I'll be extremely precise about the sorry.
 ? Why does it bother you? > +30 > Because she sat with him for an hour. I gave him ten minutes, and a leaflet. That's what worked. It wasn't the thyme.
 == The City Hospital :: Linnea has been offered an important post in the city.
-- They've offered me the fever ward. Sixty beds. A staff. My name painted on a door.
-- I could help so many more people. That isn't vanity. It's just division. Sixty is more than here.
+- The city hospital has offered me the fever ward. I'd have sixty beds, and a staff, and my name painted on a door.
+- I could help so many more people there. That isn't vanity, it's just division. Sixty beds is more than I'll ever fill here.
 ? What does your heart say? > +30 > It says 'ba-dum'. It's a muscle. ...It's also been rather heavy ever since the letter came, if you'd like that noted.
 ? We'd miss you terribly. > +30 > I believe that you would. It's a strange thing to put on the scales. It weighs more than it ought to.
-? Would you be happy? > +35 > Useful. I'd be useful. ...You asked me a different question, didn't you? I noticed. I'm just not going to answer it today.
+? Would you be happy? > +35 > Useful. I'd be useful there. ...But that isn't what you asked me, is it? I noticed. I'm just not going to answer it today.
 == The Answer :: Linnea turned the city down and explained why.
 - I've replied to the hospital. It took me nine drafts. The last one was four words long.
 * She shows you the copy. It says: 'I am needed here.'
@@ -98,33 +98,33 @@ y9+b: Poppy wants to know how one reads a bruise. For the law. I taught her. I w
 ? I'm glad. > +35 > So am I. It's a peculiar sensation. It's a bit like when the anaesthetic wears off, only nice.
 ? What about the sixty beds? > +35 > I've sent them my best student from the old days. She'll be better than me. She remembers people's birthdays.
 == Tomas's Frogs :: Linnea did something to remember her patient.
-- Come round the back. I've had Bram dig me a pond. It's very small. I've filled in the correct forms.
+- Come round the back, and I'll show you something. I've had Bram dig me a pond, for frogs. It's very small, but I've filled in the correct forms.
 * There are three frogs in it. One of them is sitting on a little wooden sign that says 'Tomas'.
-? He'd love it. > +35 > He'd have climbed in. He'd have been in there with his shoes on. ...I've closed the notebook. I haven't put it away. I've just closed it.
+? He'd love it. > +35 > Tomas would have climbed straight in, with his shoes on. ...I've closed the notebook. I haven't put it away, you understand. I've just closed it.
 ? They look very healthy. > +35 > [happy]They're in peak condition. I examine them weekly. The big one doesn't care for me at all.
 == The Night School :: Linnea is training the village to look after one another.
 - I've done the sums. There's one of me, and there are more of you every year. If I break a leg, you're all doomed.
 - So I'm teaching. Sable's helping. She says 'gruesome' far too often, and with far too much relish.
 ? Who's your best pupil? > +35 > Dot. She's got steady hands, and she doesn't faint. And Hollis can calm anyone down. He just talks to them as though they were calves.
-? You're letting go a little. > +40 > I am. I slept through the night on Monday. Someone had a nosebleed, and nobody woke me. I was furious. And then I was so grateful.
+? You're letting go a little. > +40 > I am. On Monday I slept right through the night. Someone had a nosebleed, and nobody woke me for it. I was furious, and then I was so grateful.
 == Doctor, Heal Thyself :: Linnea fell ill and had to let herself be looked after.
 - [sad]I've a temperature of thirty-nine. I'd like it recorded that I'm perfectly fine. Why are there two of you?
-? Back to bed. Now. > +40 > You can't order me about. I'm the... oh. Oh, that's a very nice pillow. Did you bring soup? You're quite good at this.
-? I've cancelled your patients. > +40 +sable:20 > You can't cancel... who's got the knees? Sable? SABLE'S got the knees? ...All right. She's ready. Don't tell her that I said so.
+? Back to bed. Now. > +40 > You can't order me about, when I'm the... oh. Oh, that's a very nice pillow. And you've brought soup? You're quite good at this.
+? I've cancelled your patients. > +40 +sable:20 > You can't cancel my patients! Who's going to do the knees? SABLE'S doing the knees? ...All right. She's ready for it. But don't tell her that I said so.
 * She's asleep before you've closed the curtain. On the desk are nine cards from the village, and a jar of honey tonic.
 == Her Mother's Bag :: Linnea's mother came to visit the clinic.
-- My mother's here. She's inspected the clinic. She ran a finger along the top of the door, @. The TOP.
+- My mother's here, and she's inspected the clinic. She even ran a finger along the top of the door, @. The TOP.
 - She's a legend, in the city. I always thought that she'd be disappointed. One village. One pond.
 ? What did she say? > +45 > She said, 'You know all their names.' That's all. Then she gave me her bag. The leather one. She's had it for forty years. I can't put it down.
-? Show her the frogs. > +45 > I did. She sat with them for an hour. She said, 'I had a Tomas, too.' She never told me. In all those years. We both cried, very hygienically.
+? Show her the frogs. > +45 > I did show her the frogs. She sat with them for an hour, and then she said, 'I had a Tomas, too.' In all those years, she'd never told me. We both cried, very hygienically.
 == The Second Doctor :: A new doctor came to work alongside Linnea.
-- There's a second doctor starting. In the spring. A young man, straight from the city. He's got a very clean coat, and a plan to stay for a year.
+- There's a second doctor starting in the spring, a young man straight from the city. He's got a very clean coat, and he's only planning to stay for a year. So was I.
 - I gave him the room with the good light. I told him about the knees. I didn't say a word about the year.
 ? He'll never leave. > +45 > No. They'll have him by the ankles before the summer. Dot's already put up a hook.
 ? What advice did you give him? > +45 > 'Be very kind.' I left out the first half. He'll find it out by himself. And then I'll be next door, with the kettle on.
 == In Ink :: Ten years on, Linnea has a full day off.
-- I've something to show you. It's my diary. Look at Tuesday. Go on.
+- I've something to show you. This is my diary for the week. Now, look at Tuesday. Go on.
 * The page for Tuesday is completely blank. She's drawn a small frog in the corner.
-? What will you do with it? > +50 > I haven't the faintest idea. I'm so excited. I might walk about. I might lie on the ground. I could be *idle*, @. I've read about it.
+? What will you do with it? > +50 > I haven't the faintest idea what I'll do with it, and I'm so excited. I might walk about, or lie on the ground. I could be *idle*, @. I've read about it.
 ? You've earned it. > +50 > [love]I used to think that rest was something you'd earn. I've had ten years of patients, and I'd have told every one of them that it's nonsense. You taught me to take my own advice.
 - Would you care to join me? I've a blanket, and I've no plans whatsoever. The prognosis is excellent.

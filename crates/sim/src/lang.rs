@@ -331,7 +331,7 @@ const FILES: &[(&str, Kind, &str, &str)] = files![
     "talk/pim.txt" Kind::Talk, "talk/mina.txt" Kind::Talk, "talk/oswin.txt" Kind::Talk, "talk/poppy.txt" Kind::Talk, "talk/bram.txt" Kind::Talk, "talk/greta.txt" Kind::Talk,
     "talk/hollis.txt" Kind::Talk, "talk/edda.txt" Kind::Talk, "talk/alder.txt" Kind::Talk, "talk/nettie.txt" Kind::Talk, "talk/vesper.txt" Kind::Talk, "talk/zephyrine.txt" Kind::Talk,
     "talk/isolde.txt" Kind::Talk, "talk/ottilie.txt" Kind::Talk, "talk/jory.txt" Kind::Talk, "talk/wren.txt" Kind::Talk, "talk/percival.txt" Kind::Talk, "talk/bettany.txt" Kind::Talk,
-    "talk/cass.txt" Kind::Talk, "talk/finn.txt" Kind::Talk, "talk/ambrose.txt" Kind::Talk, "talk/sunniva.txt" Kind::Talk, "talk/tamsin.txt" Kind::Talk, "talk/nell.txt" Kind::Talk,
+    "talk/cass.txt" Kind::Talk, "talk/finn.txt" Kind::Talk, "talk/ambrose.txt" Kind::Talk, "talk/sunniva.txt" Kind::Talk, "talk/tamsin.txt" Kind::Talk, "talk/nell.txt" Kind::Talk, "talk/rufus.txt" Kind::Talk,
 ];
 
 /// A line of speech, cut the way the game cuts it, without its moods.
@@ -546,6 +546,19 @@ pub static POLISH: LazyLock<Catalogue> = LazyLock::new(|| {
         } else {
             c.add("ui.txt", &e, &t)
         }
+    }
+    let pairs = [("radio.txt", include_str!("../data/radio.txt")), ("lessons.txt", include_str!("../data/lessons.txt"))];
+    for (file, l) in pairs.iter().flat_map(|(f, s)| s.lines().map(move |l| (*f, l))) {
+        if l.is_empty() || l.starts_with('#') || l.starts_with('[') && l.ends_with(']') {
+            continue;
+        }
+        match l.split_once(" = ") {
+            Some((e, t)) => c.add(file, crate::npc::split_mood(e).1, crate::npc::split_mood(t).1),
+            None => c.problems.push(format!("{file}: {l}")),
+        }
+    }
+    for (e, t) in crate::post::pairs() {
+        c.add("letters.txt", e, t)
     }
     c.patterns.sort_by_key(|p| std::cmp::Reverse(p.weight()));
     c.low = c

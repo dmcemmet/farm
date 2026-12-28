@@ -37,28 +37,28 @@ fall+b: This is the best season for being buried. For objects, I mean. I'm perfe
 fall+c: You remembered my birthday. You brought me something old and filthy. I've never been so happy.
 winter+a: I wear four cardigans to work. The fifth is an exhibit.
 winter+b: The ink freezes, so I write in pencil. All of our winters are in pencil. Isn't that lovely?
-winter+c: Come and share this blanket. It's three hundred years old. It smells like it. I don't care.
+winter+c: Come and share this blanket. It's three hundred years old, and it smells like it, but it's warm.
 sun: I dig on Sundays. It's church for people who like mud.
 sat: Zephyrine sold me a 'genuine antique' this morning. It's from last year. It's a very nice spoon, though.
 inn: This table is older than the inn. They built the inn round it. Nobody ever believes me.
 inn+b: I'm having ONE drink, and then I'm going to be interesting about roof tiles.
-inn+c: I like watching you with everyone. I keep thinking, 'This will be history. Somebody should write this down.' So I am.
+inn+c: When I watch you with everyone, I keep thinking, 'This will be history one day. Somebody should write it down.' So I am.
 party: Traditional dances often began as ways to stay warm. Or to keep an eye on your neighbours. Both still apply!
-party+c: [love]I've studied the steps. I've got a diagram. Hold my diagram. No, hold my hand.
+party+c: [love]I've studied the steps, and I've even got a diagram. Here, hold it for me. ...No, never mind the diagram. Hold my hand.
 dark: There's a pale patch on the museum wall where a picture used to hang. The inventory says 'Lamp, large'. Somebody has crossed it out.
 lit: I've had to change every label that says 'purpose unknown'. We knew, all along. It was all for the lantern.
-lit+c: [love]I was there. I saw it lit. I was going to take notes, and then I just held on to your sleeve.
-y2: The sailors keep bringing me things. I've two anchors. Nobody needs two anchors. I'm thrilled.
+lit+c: [love]I was there when it was lit. I'd meant to take notes, but in the end I just held on to your sleeve.
+y2: The sailors keep bringing me things for the museum, and now I've got two anchors. Nobody needs two anchors. I'm thrilled.
 y3: The flood reached the third shelf. Everybody came. They formed a line and passed our whole history up the stairs, hand to hand.
 y4: The road surveyors dug a trench and I found a wall in it. A thousand-year-old wall! They were so annoyed. It was glorious.
 y5: Father's stepping down. He asked me to help him pack his office. We found all my school reports. He'd kept them in the safe.
 y6: People come in now and point at things. 'That's Grandad's.' I've had to buy a second visitors' book.
 y7: The river's so low that the old bridge has come up. I've been standing in the mud with a notebook. I'm so happy, and so worried.
 y8: I'm writing down everything that Hesper says. We're on volume six. Volume four is entirely about hats.
-y9: Poppy has asked me for a letter of recommendation. I wrote nine pages. I had to cut the bit about the charcoal.
-y10: I finished it, @. The history of Wickmere. The last chapter's the shortest. It says, 'And then they stayed.'
+y9: Poppy asked me for a letter of recommendation, and I wrote nine pages. I'd have written ten, but I had to cut the bit about the charcoal.
+y10: I've finished my history of Wickmere, @. The last chapter is the shortest. All it says is, 'And then they stayed.'
 b: Wren and I are at war about shelving. She does it by mood. BY MOOD. I found a book on drainage next to the love poems. She said, 'Have you read it?'
-b: Nettie donated a harpoon. She told me it was used on a sea serpent. The label just says, 'Harpoon. (See Nettie.)'
+b: Nettie's donated a harpoon, and she swears that it was used on a sea serpent. I can't prove it, so the label just says, 'Harpoon. (See Nettie.)'
 b: Ottilie's logs are my favourite reading. She's never once used an adjective. It's thrilling.
 b: Oswin whispered to me that there's something carved in the old oak. It was a heart. It's a hundred and forty years old. We both stood there and we grinned.
 b: Dot remembers everything that anybody's ever said over that bar. I've asked if I could archive her. She said, 'After the lunch rush.'
@@ -72,61 +72,61 @@ c: Caspian swears that there was a baron. I looked him up. I haven't got the hea
 spring+b: Bram let me look under a floor. There was a shoe, a coin, and a note that said, 'Cold today.' It was his great-grandfather. He read it twice, and then he put it back.
 summer+b: Finn asked me if gulls are in the museum. I said no. He was so shocked that I've opened a gull section. It's a feather. He's the curator.
 fall+b: Hesper told me who really started the Great Turnip Fire. I've sealed the document for fifty years. It was her.
-winter+b: Edda lent me a blanket for the good chair. I found a scrap of the old lantern border in it. She'd no idea. I've not stopped shaking.
+winter+b: Edda lent me a blanket for the good chair, and I found a scrap of the old lantern border in it. She'd no idea that it was there! I've not stopped shaking since.
 y7+b: Alder walks down with the water, and then he stops in. He tells me one thing about the old days, and he drinks one cup of tea. I live for ten o'clock.
 == A Night Without a Page :: Juniper is looking for a night that's missing from the records.
-- May I show you something? This is the town ledger. Every day for two hundred years. Weather, births, lost pigs.
+- May I show you something? This is the town ledger. It's got every day for two hundred years in it, with the weather, the births and the lost pigs.
 * She turns to a page. The stub of another page sticks up beside it, cut very cleanly.
-- One page. Thirty years ago. It wasn't torn. It was cut, with care. By somebody who was good with a ruler.
+- There's one page gone, from thirty years ago. And it wasn't torn out. It was cut, with care, by somebody who was good with a ruler.
 ? Who kept the ledger then? > +25 > The mayor's office. ...Which was Father. He says he doesn't remember. He says it very quickly.
-? Maybe it was a mistake. > +20 > People tear out mistakes. They cut out secrets. Oh, that sounded good. I'll write that down.
+? Maybe it was a mistake. > +20 > People tear out their mistakes, but they cut out their secrets. ...Oh, that sounded good. I'm going to write that down.
 == The Junior Detective :: Poppy has joined Juniper's investigation.
 - I've acquired a colleague. She's nine. She arrived with a notebook, a magnifying glass, and a list of suspects.
 - I'm on it. You're on it. The only one she's cleared is a cow.
-? Take her seriously. > +30 +poppy:20 > I do! She noticed the ink. The pages either side are in a different hand. I've had that book for six years, and I never saw it.
+? Take her seriously. > +30 +poppy:20 > I do take her seriously! She noticed that the pages on either side of the gap are in a different hand. I've had that book for six years, and I never saw it.
 ? Isn't she a bit young? > +20 > For the truth? I thought about that. Then she asked me who decides, and I hadn't got an answer.
 - We've got a corkboard now. There's string on it. I've never felt so professional.
 == The Ruler :: Juniper found out who cut the page.
 - [sad]I found the ruler. It was in Father's desk. There's a nick in the edge, and there's the same nick in the cut.
 - I've been looking for a villain, @. All this time. He makes me cocoa. He cries at weddings.
 ? Let him tell you himself. > +30 +barnaby:20 !juniper_waits > Yes. I'll put the ruler on the table and I'll say nothing. He'll know. I owe him the chance to be brave.
-? He lied to you. > +30 !juniper_asks > He did. Every time I asked. I'm going to walk in there and ask one more time, and I'm not going to look away.
+? He lied to you. > +30 !juniper_asks > He did lie, every time that I asked. So I'm going to walk in there and ask him one more time, and I'm not going to look away.
 ? What do you need? > +35 > I need it to be yesterday. ...Failing that, a walk. And could you do the talking for a bit?
 == What Father Said :: Barnaby told his daughter the truth about the missing page.
 {juniper_waits}- I put the ruler by his plate. He looked at it all through the soup. Then he said, 'I was hoping you'd find it. I was too cowardly to hope out loud.'
 {juniper_asks}- I asked him. He started to say that he didn't remember. Then he stopped. He said, 'No. I'm so tired of saying that.'
 - He told me everything. He'd thought that if nobody knew, nobody would hurt.
 - He still has the page. He couldn't burn it. It's been in his coat for thirty years, over his heart, like a love letter.
-? What's on it? > +35 +barnaby:15 > One line. 'Isolde Vane went down tonight and did not come up.' He's asked me to put it back. We're going to do it together.
-? Can you forgive him? > +35 +barnaby:20 > I'm a historian. I don't forgive people. I find out what happened, and then I love them anyway. I think that might be the same.
+? What's on it? > +35 +barnaby:15 > It's only one line. 'Isolde Vane went down tonight and did not come up.' He's asked me to put the page back, and we're going to do it together.
+? Can you forgive him? > +35 +barnaby:20 > I'm a historian, so I don't forgive people. I find out what happened, and then I love them anyway. ...I think that might be the same thing.
 == The Book :: Juniper is writing the history of Wickmere and has a hard choice to make.
 - I'm writing the book. The whole history. And I've reached the chapter with Father in it.
 - I can write what he did. Or I can write what he did and why. Or I can write that a page was 'lost'.
-? Write what he did, and why. > +40 +barnaby:20 !book_whole > That's the longest version. And the hardest. ...And the only one I'd want to read. All right.
-? Ask him to write it. > +40 +barnaby:30 !book_father > [surprised]In his own words? In my book? Oh, that's... he'll be terrible at it. He'll use so many commas. It's perfect.
+? Write what he did, and why. > +40 +barnaby:20 !book_whole > That's the longest version, and the hardest. ...And it's the only one that I'd want to read. All right.
+? Ask him to write it. > +40 +barnaby:30 !book_father > [surprised]Father, in his own words, in my book? Oh, that's... he'll be terrible at it. He'll use so many commas. ...It's perfect.
 == The Rival Curator :: A grand museum wants to take the best things in Juniper's collection.
 - The National Museum has written. They would like the moth idol, the tablets, and the skeleton. 'For safekeeping.'
 - They've got marble floors. They've got a man whose only job is doors. I have a bucket.
-? They belong here. > +35 > They do. They were dug up by people I have supper with. I've written back. I used the word 'regrettably', and I didn't mean it.
+? They belong here. > +35 > They do belong here, because they were dug up by people I have supper with. So I've written back. I used the word 'regrettably', and I didn't mean it.
 ? Could you lend them, for a while? > +35 > A loan! With my name on the label! And they'd have to give them back! Oh, you're very good at this.
 == An Anonymous Letter :: Someone wrote to Juniper to say that her book was wrong.
 - I've had a letter about the book. It says page two hundred is wrong. It says that the miners came up at eleven, and not at midnight. It isn't signed.
-- I was so offended. Then I checked. They're right. I've been wrong in print, @. In PRINT.
+- I was so offended that I went and checked. And they're right. I've been wrong in print, @. In PRINT.
 ? Then it's a better book now. > +40 > [happy]It is. I've written the correction in the margin, in my own hand. In a hundred years, somebody will adore that.
 ? Who wrote it? > +35 > I knew the handwriting. It's Alder's. He was in the mine. He'd have known what time it was. He could've just come in.
 == Father's Coat :: Juniper and her father go through his old things.
 - Father gave me his old work coat. He wore it every day that he was mayor. It's for the collection. I went through the pockets. One does.
 - Two toffees, a list of names, and a drawing I did when I was five. It's of him. He's got nine fingers on each hand.
-? Will you put it on show? > +40 +barnaby:20 > The coat, yes. The toffees, no. The drawing's going on my wall. I've labelled it 'Mayor, with excellent hands'.
-? He's proud of you. > +40 > He said so. In front of people. He used eleven commas. I counted, because otherwise I'd have wept into the display case.
+? Will you put it on show? > +40 +barnaby:20 > He can have the coat, but not the toffees. And the drawing's going on my own wall. I've labelled it 'Mayor, with excellent hands'.
+? He's proud of you. > +40 > He said so in front of everybody, and he used eleven commas to do it. I counted them, because otherwise I'd have wept into the display case.
 == The Blank Case :: Juniper has kept one case empty for years.
 - You've noticed the empty case. You've been very polite about it for years.
 - I kept it for something important. I thought that I'd find it in the ground, one day.
-? What will you put in it? > +40 > I've decided to leave it empty. I've written a label. It says, 'This is for whatever you do next.' The children stand in front of it for ages.
+? What will you put in it? > +40 > I've decided to leave the last case empty. The label just says, 'This is for whatever you do next.' The children stand in front of it for ages.
 ? What did you hope to find? > +40 > Proof that we mattered. Isn't that silly? I had a whole village of it, and it kept coming in and asking me where the toilets were.
 == Volume Two :: Ten years on, Juniper starts a new book.
 - It's done. It's printed. It's got a spine! And I went home, and I had a cup of tea, and I was utterly miserable for an entire day.
-{book_father}- Everybody's favourite is chapter nine. Father's. He used two hundred and six commas. I didn't cut a single one.
+{book_father}- Everybody's favourite is chapter nine, and that's Father's. He used two hundred and six commas in it. I didn't cut a single one.
 {book_whole}- Father read chapter nine with his hat off. He said, 'That's a fair man you've written. I'd like to have been him sooner.'
 - And then I bought a new notebook.
 ? What's the first line? > +50 > 'Somebody new came to the farm in spring, with mud on their boots and no idea.' [love]I thought I'd start with the interesting part.

@@ -28,11 +28,11 @@ It installs into your home folder without a password, adds a menu entry, and off
 
 **Windows and macOS.** Take the zip from the [latest release](https://github.com/dmcemmet/farm/releases/latest). The programs aren't signed, so both systems ask before the first start.
 
-Released versions look for a newer one once a day and offer it in the corner of the title screen. Nothing is downloaded until you press the button, and *Look for updates* in Settings turns it off.
+Released versions look for a newer one once a day, fetch it while you play, and start it the next time. *Settings → Updates* can make it ask first or turn it off; the *Updates* page there checks on the spot, says what is new and restarts into it.
 
 ### From source
 
-You need [Rust](https://rustup.rs) (stable). On Debian, Ubuntu and relatives, also:
+You need [Rust](https://rustup.rs) 1.90 or newer (`rustup update stable`). On Debian, Ubuntu and relatives, also:
 
 ```sh
 sudo apt install libasound2-dev libudev-dev
@@ -54,6 +54,14 @@ The game saves when you sleep and keeps the save before that as a spare. `WICKME
 
 On a Steam Deck, follow the [controller setup](docs/CONTROLS.md#steam-deck).
 
+## You
+
+| Who you are | What you wear |
+|---|---|
+| ![](docs/img/title_create.png) | ![](docs/img/title_create_clothes.png) |
+
+Before you move in you choose a name, gender, age and build, then a face, hair and clothes: twenty choices in all, from ten skins and twenty-two haircuts to a tool belt. All of it shows both on the farmer you walk about and on the portrait. Age greys the hair, lines the face and in the end bends the back. The wardrobe at home changes any of it later.
+
 ## The story
 
 ![Barnaby welcoming you to the farm](docs/img/talk.png)
@@ -66,9 +74,9 @@ It unfolds over five acts and a finale at whatever pace you farm. Then the villa
 
 ![The night of the flood](docs/img/cut_flood.png)
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-six villagers" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all thirty-seven villagers" width="100%">
 
-**Thirty-six people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+**Thirty-seven people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
 
 **A hundred conversations each, and more.** Everybody has their own way of speaking and their own ten-chapter story, told a little at a time as you grow close: somebody is grieving, somebody is secretly in love, somebody is thinking of leaving. Your answers matter to them and to each other, there are no wrong ones, and nothing is ever missed by being busy. They gossip among themselves, go fishing together on their days off, and pin up small jobs that grow out of their own lives.
 
@@ -104,7 +112,7 @@ A farm a few good years in, through the seasons:
 
 ![The Long Lantern lit again, out on the headland](docs/img/town_lantern.png)
 
-Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are fifteen buildings to walk into, among them a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
+Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are sixteen buildings to walk into, among them a post office that sends birthday cards, a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
 
 | The square | The quay |
 |---|---|
@@ -160,7 +168,7 @@ The museum wants one of everything you dig up. The smith improves tools, the car
 
 ![Willows round the witch's pond in autumn](docs/img/forest_pond.png)
 
-Ten kinds of tree grow wild, in stands: willows by water, spruce and pine on the heights, hawthorn that flowers in spring and carries berries through the snow. Forage changes with the season. Fish show as shadows in the water, so cast just ahead of them, then keep the bar over the fish. Any shore is a place to swim, and there are things to dive for.
+Ten kinds of tree grow wild, in stands: willows by water, spruce and pine on the heights, hawthorn that flowers in spring and carries berries through the snow. Forage changes with the season. Fish show as shadows in the water, so cast just ahead of them, then play it on the line: let it run, lean the rod against it, and reel while it rests. Wild flowers and fruit turn into cordials, jams and wines, once a friend has told you how. Any shore is a place to swim, and there are things to dive for.
 
 ## The mine
 
@@ -170,7 +178,13 @@ Ten kinds of tree grow wild, in stands: willows by water, spruce and pine on the
 | **Cinderways** | **Lantern Ruins** |
 | ![](docs/img/mine_4.png) | ![](docs/img/mine_5.png) |
 
-A hundred floors in five regions, laid out afresh each visit. Break rock to find the way down; a lift stops every fifth floor; a seal every twentieth wants an offering. Ore, gems, relics and **sixteen monsters** that hop, stalk, shoot, hide or fade. Old packs, urns and strongboxes are worth a search: ten weapons and five charms are down there, and letters from the people who worked it. Pass out and you wake at home, somewhat the worse for it.
+A hundred floors in five regions, laid out afresh each visit. Break rock to find the way down; a lift stops every fifth floor; a seal every twentieth wants an offering. Ore, gems, relics and **sixteen monsters** that hop, stalk, shoot, hide or fade. Old packs, urns and strongboxes are worth a search: eighteen weapons and five charms are down there, and letters from the people who worked it. Pass out and you wake at home, somewhat the worse for it.
+
+| A spin with the Ember Brand | The Tide Caller |
+|---|---|
+| ![](docs/img/fight_fire.png) | ![](docs/img/fight_wand.png) |
+
+**Fighting** is about watching. Every monster shows what it is about to do, and has to catch its breath afterwards. Knives, swords, hammers, spears and staffs each have their own row of blows and a charged one, twenty-three weapons in all; some burn, freeze, throw sparks, send shots back or find their own way. Each stretch of the mine has weapons that match it: strongboxes hold them, Emeric makes a few, and one waits at the very end.
 
 Doing things well leaves **Essence**, which buys 27 perks and fuels four spells.
 

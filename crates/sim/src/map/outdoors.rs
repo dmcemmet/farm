@@ -6,16 +6,23 @@ pub(super) fn farm() -> Map {
     // the ponds keep to the corners, so that the ground on both sides of the lane is one open field
     m.blob(9, 47, 6, 5, G::Water);
     m.blob(72, 49, 4, 3, G::Water);
-    m.path(&[(40, 19), (40, 27), (79, 27)], 3, G::Dirt);
-    m.path(&[(39, 27), (39, 55)], 3, G::Dirt);
-    m.path(&[(40, 22), (13, 22)], 2, G::Dirt);
-    m.path(&[(13, 23), (13, 0)], 3, G::Dirt);
-    m.path(&[(24, 22), (24, 15)], 2, G::Cobble);
-    m.path(&[(57, 27), (57, 17)], 2, G::Dirt);
-    m.path(&[(66, 27), (66, 17)], 2, G::Dirt);
+    // a cart track to the town and one to the woods; the rest are footpaths. The player can lift any of them
+    m.path(&[(40, 19), (40, 27)], 1, G::Dirt);
+    m.path(&[(39, 27), (79, 27)], 2, G::Dirt);
+    m.path(&[(39, 27), (39, 55)], 2, G::Dirt);
+    // as wide as the gates where they leave
+    for v in [[(76, 27), (79, 27)], [(39, 53), (39, 55)], [(13, 2), (13, 0)]] {
+        m.path(&v, 3, G::Dirt)
+    }
+    m.path(&[(40, 22), (13, 22)], 1, G::Dirt);
+    m.path(&[(13, 23), (13, 0)], 2, G::Dirt);
+    m.path(&[(24, 22), (24, 15)], 1, G::Cobble);
+    m.path(&[(57, 27), (57, 17)], 1, G::Dirt);
+    m.path(&[(66, 27), (66, 17)], 1, G::Dirt);
     m.building("farmhouse", 36, 14, 9, 5, 4, FarmHouse);
     m.prop("vesper_shrine", 23, 12, 3, 2, true);
     m.prop("shipbin", 46, 18, 2, 1, true);
+    m.prop("mailbox", 42, 21, 1, 1, true);
     m.prop("well", 32, 18, 2, 2, true);
     m.prop("flowerbed", 36, 19, 3, 1, false);
     m.prop("flowerbed", 42, 19, 3, 1, false);
@@ -28,6 +35,7 @@ pub(super) fn farm() -> Map {
     m.spot("shrine", 24, 15);
     m.spot("porch", 40, 20);
     m.spot("gate", 74, 27);
+    m.spot("mailbox", 43, 22);
     m.building_sites(crate::works::FARM.iter().filter(|s| s.map == Farm));
     for (k, x, y, w) in [
         ("woodpile", 46, 15, 2),
@@ -123,6 +131,7 @@ pub(super) fn town() -> Map {
         (65, 70, 74),
         (77, 70, 74),
         (98, 71, 74),
+        (85, 70, 74),
     ] {
         m.path(&[(x, y0), (x, y1)], 2, G::Cobble)
     }
@@ -153,6 +162,7 @@ pub(super) fn town() -> Map {
     m.building("carpenter", 12, 30, 9, 5, 4, Carpenter);
     m.building("ranch", 10, 50, 9, 5, 4, Ranch);
     m.building("bakery", 73, 26, 8, 4, 3, Bakery);
+    m.building("postoffice", 83, 66, 5, 4, 2, PostOffice);
     m.prop("bandstand", 51, 77, 5, 3, true);
     m.prop("lantern_tower", 104, 74, 5, 3, true);
     m.prop("fountain", 57, 49, 3, 2, true);
@@ -226,7 +236,7 @@ pub(super) fn town() -> Map {
         (92, 64),
         (54, 72),
         (70, 72),
-        (84, 72),
+        (87, 72),
         (92, 72),
         (100, 78),
         (112, 84),
@@ -471,7 +481,7 @@ pub(super) fn town() -> Map {
         ("bin", 73, 20, 1, 1, true),
         ("pump", 51, 29, 1, 1, true),
         ("bin", 60, 72, 1, 1, true),
-        ("postbox", 71, 72, 1, 1, true),
+        ("postbox", 83, 71, 1, 1, true),
         ("bin", 87, 63, 1, 1, true),
         ("bin", 45, 47, 1, 1, true),
         ("topiary", 64, 25, 1, 1, true),

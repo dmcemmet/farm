@@ -4,7 +4,7 @@
 
 <img src="../img/people/juniper.png" alt="Juniper" width="192">
 
-> You must be... don't tell me. Wickfield. Odile's great-niece-or-nephew. I have you in a ledger! I'm Juniper.
+> You must be... no, don't tell me. A Wickfield! Odile's great-niece-or-nephew! I knew it, because I've got you in a ledger. I'm Juniper.
 
 Runs the museum, and is looking for one night that has been cut out of the town ledger. Barnaby's daughter, which turns out to matter.
 
@@ -62,3 +62,7 @@ Time off with friends:
 ### Notices
 
 - [Lost Property](../notices.md#pages): Bring Juniper an old coin. They turn up when you dig, and in geodes.
+
+### Teaches you
+
+- <img src="../img/items/elder_cordial.png" alt="" width="24">&nbsp;[Elderberry Cordial](../items.md#elder_cordial) at 2 hearts

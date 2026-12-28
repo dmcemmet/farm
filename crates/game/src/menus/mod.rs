@@ -16,6 +16,7 @@ mod craft;
 mod days;
 mod map;
 mod people;
+mod post;
 mod progress;
 mod system;
 mod trade;
@@ -25,8 +26,9 @@ use craft::*;
 use days::*;
 use map::*;
 use people::*;
+use post::*;
 use progress::*;
-pub use system::{controls, system};
+pub use system::{controls, system, updates};
 
 use trade::*;
 use village::*;
@@ -61,6 +63,7 @@ pub enum Menu {
     Note(String),
     Pick(Pick),
     Controls,
+    Updates,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -78,6 +81,7 @@ pub struct Mem {
     pub sub: usize,
     pub qty: u32,
     pub area: usize,
+    pub dressing: crate::dress::Dressing,
 }
 
 pub enum Out {
@@ -87,6 +91,7 @@ pub enum Out {
     Title,
     Quit,
     Save,
+    Restart,
 }
 
 fn mid(cx: &Cx, w: i32, h: i32) -> R {
@@ -95,10 +100,10 @@ fn mid(cx: &Cx, w: i32, h: i32) -> R {
     r((cx.w() - w) / 2, (cx.h() - h) / 2 + 5, w, h)
 }
 
-pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Settings) -> Out {
+pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Settings, up: &mut crate::Updates) -> Out {
     let back = cx.inp.hit(Act::Back) || matches!(m, Menu::Bag(_)) && cx.inp.hit(Act::Menu);
     let o = match m {
-        Menu::Bag(t) => bag(cx, w, *t, mem, st),
+        Menu::Bag(t) => bag(cx, w, *t, mem, st, up),
         Menu::Note(s) => note(cx, s),
         Menu::Controls => {
             let a = mid(cx, 404, 218);
@@ -107,11 +112,22 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
             }
             Out::Stay
         }
+        Menu::Updates => {
+            let a = mid(cx, 380, 206);
+            match updates(cx, a, up, true) {
+                Out::Close => return Out::Go(Menu::Bag(Tab::System)),
+                o => o,
+            }
+        }
         Menu::Pick(p) => pick(cx, w, p),
         Menu::Of(u) => match u {
             Ui::Shop(s) => shop(cx, w, s, mem),
             Ui::Chest(m, x, y) => chest(cx, w, (*m, *x, *y)),
             Ui::Cook => recipes(cx, w, true, mem, None),
+            Ui::Mail => mail(cx, w, mem),
+            Ui::Cards => cards(cx, w, mem),
+            Ui::Calendar => calendar(cx, w, mem),
+            Ui::Radio => radio(cx, w, mem),
             Ui::Board => board(cx, w, mem),
             Ui::Works(s) => works(cx, w, s),
             Ui::Ship => ship(cx, w),
@@ -121,6 +137,7 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
             Ui::Lift => lift(cx, w),
             Ui::Sleep => sleep(cx, w),
             Ui::Festival => festival(cx, w),
+            Ui::Wardrobe => wardrobe(cx, w, mem, st),
             Ui::Smith => smith(cx, w),
             Ui::Build => build(cx, w),
             Ui::Ranch => ranch(cx, w),
@@ -139,6 +156,74 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
         }
     }
     o
+}
+
+/// The radio: left and right turn the dial.
+fn radio(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
+    use sim::radio::STATIONS;
+    let a = mid(cx, 340, 206);
+    cx.window(a, "Radio");
+    let b = a.inset(11);
+    let n = STATIONS.len();
+    mem.sub = mem.sub.min(n - 1);
+    let was = mem.sub;
+    // the glass, with a station at each quarter and the needle on one of them
+    let g = r(b.x, b.y + 6, b.w, 30);
+    cx.dark(g);
+    cx.fill(r(g.x + 4, g.y + 4, g.w - 8, g.h - 8), 0xffe8c880);
+    let step = cx.dial("tune", g).1;
+    mem.sub = (mem.sub as i32 + step).rem_euclid(n as i32) as usize;
+    let quarter = (g.w - 8) / n as i32;
+    for (i, s) in STATIONS.iter().enumerate() {
+        let q = r(g.x + 4 + i as i32 * quarter, g.y, quarter, g.h);
+        if cx.spot(s, q).1 {
+            mem.sub = i
+        }
+        let mx = q.x + quarter / 2;
+        for k in -4i32..=4 {
+            let h = if k == 0 { 5 } else { 3 };
+            cx.fill(r(mx + k * 8, g.y + 5, 1, h), 0xff8a6a3c)
+        }
+        cx.text_mid(mx, g.y + 14, s, if i == mem.sub { 0xff9c3020 } else { 0xff5a4026 });
+    }
+    let nx = g.x + 4 + mem.sub as i32 * quarter + quarter / 2;
+    cx.fill(r(nx, g.y + 4, 1, 9), 0xffc03828);
+    cx.fill(r(nx, g.y + 23, 1, 3), 0xffc03828);
+    if mem.sub != was {
+        cx.sfx.push("tune")
+    }
+    if mem.sub == 1 {
+        if let Some(f) = w.coming_up() {
+            w.hear_of(&f.id)
+        }
+    }
+    let p = r(b.x, g.y2() + 6, b.w, b.y2() - 14 - g.y2() - 6);
+    cx.well(p);
+    let mut y = p.y + 8;
+    for s in w.programme(mem.sub) {
+        y = cx.para(p.x + 9, y, p.w - 18, &s, INK) + 6
+    }
+    foot(cx, a, b, &[(Act::Back, "Switch Off")])
+}
+
+/// A change of clothes, or of anything else about you.
+fn wardrobe(cx: &mut Cx, w: &mut World, mem: &mut Mem, st: &mut Settings) -> Out {
+    use crate::dress::*;
+    let a = mid(cx, W, H);
+    cx.window(a, "Wardrobe");
+    let b = a.inset(11);
+    if !mem.dressing.open {
+        mem.dressing = Dressing { page: 2, open: true, ..Default::default() }
+    }
+    let she = st.she;
+    pages(cx, b, &mut mem.dressing, &mut w.p.avatar, &mut st.she, None);
+    if cx.button("done", r(b.x, b.y2() - 17, 106, 18), "Done") {
+        return Out::Close;
+    }
+    if st.she != she {
+        return Out::Save;
+    }
+    Out::Stay
 }
 
 fn close_x(cx: &mut Cx, a: R) -> bool {
@@ -167,7 +252,7 @@ fn foot(cx: &mut Cx, a: R, b: R, keys: &[(Act, &str)]) -> Out {
     }
 }
 
-fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings) -> Out {
+fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings, up: &crate::Updates) -> Out {
     let a = mid(cx, 404, 218);
     let ti = TABS.iter().position(|t| t.0 == tab).unwrap();
     let mut go = None;
@@ -176,6 +261,15 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings) -
     }
     if cx.inp.hit(Act::TabPrev) {
         go = Some((ti + 7) % 8)
+    }
+    // the map and the journal have buttons of their own, which also put them away
+    for (a, t) in [(Act::Map, Tab::Map), (Act::Journal, Tab::Journal)] {
+        if cx.inp.hit(a) {
+            if t == tab {
+                return Out::Close;
+            }
+            go = TABS.iter().position(|x| x.0 == t)
+        }
     }
     // tabs along the top edge
     for i in 0..8 {
@@ -193,7 +287,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings) -
         }
     }
     cx.panel(a);
-    if cx.inp.device.pad() {
+    if cx.inp.device.pad() || !cx.focus.mouse {
         let k = (cx.inp.device.icon(Act::TabPrev), cx.inp.device.icon(Act::TabNext));
         cx.button_icon(a.x - 8, a.y - 14, k.0);
         cx.button_icon(a.x + 226, a.y - 14, k.1);
@@ -208,7 +302,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings) -
         Tab::Journal => journal(cx, w, b),
         Tab::Finds => finds(cx, w, b, mem),
         Tab::Map => map(cx, w, b, mem),
-        Tab::System => system(cx, b, st, true),
+        Tab::System => system(cx, b, st, up, true),
     };
     if let Some(i) = go {
         cx.sfx.push("ui_move");

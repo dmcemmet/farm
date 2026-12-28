@@ -2,6 +2,25 @@
 use super::*;
 
 impl View {
+    /// Where an animal sorts: at the back of its own row when it stands in anything that grows, so the leaves close in front of it.
+    fn among(w: &World, x: i32, y: i32) -> i32 {
+        let (id, ty) = (w.p.map, y.div_euclid(16));
+        let leafy = |tx: i32| {
+            matches!(w.obj(id, tx, ty), Some(Obj::Grass(_) | Obj::Weed(_) | Obj::Forage(_) | Obj::Tree { .. }))
+                || id == MapId::Farm && w.soil.get(&(tx, ty)).is_some_and(|s| s.crop.is_some())
+        };
+        let plant = |k: &str| {
+            matches!(k, "tallgrass" | "beachgrass" | "fern" | "wildflowers" | "bush" | "hydrangea" | "flowerbed" | "reeds")
+        };
+        let (a, b) = ((x - 11).div_euclid(16), (x + 11).div_euclid(16));
+        let grown = (a..=b).any(leafy)
+            || w.map(id).props.iter().any(|p| p.x <= b && p.x + p.w > a && p.y <= ty && p.y + p.h > ty && plant(&p.kind));
+        if grown {
+            ty * 16
+        } else {
+            y
+        }
+    }
     pub(super) fn pets(&mut self, w: &World, c: &mut Dc, t: f32) {
         let id = w.p.map;
         for (i, a) in w.animals.iter().enumerate() {
@@ -29,7 +48,7 @@ impl View {
                 art::critters::animal(&a.kind, a.coat, !a.adult(), d, f as u8)
             });
             c.shadow(x, y, if a.k().barn { 22 } else { 12 });
-            c.push(y, quad(sp, x - 16, y - 26).flip(left));
+            c.push(Self::among(w, x, y), quad(sp, x - 16, y - 26).flip(left));
             if a.ready && a.adult() && a.k().barn {
                 let b = c.get("item", &[it(a.k().product).0 as u32], || art::items::icon(it(a.k().product)));
                 let bb = c.get("bubble", &[], || bubble(20, 22));
@@ -40,59 +59,6 @@ impl View {
             if let Some(e) = self.emotes.iter().find(|e| e.0 == 1000 + i) {
                 emote(c, e.1, x, y - 42)
             }
-        }
-    }
-    pub(super) fn monsters(&mut self, m: &sim::mine::Mine, c: &mut Dc, t: f32) {
-        for q in &m.mons {
-            let (x, y) = (q.x as i32, q.y as i32);
-            if !c.seen(x - 40, y - 76, 80, 80) {
-                continue;
-            }
-            self.busy = true;
-            let k = q.k();
-            let boss = k.ai == Ai::Boss;
-            let f = if k.ai == Ai::Ambush && q.state == 0 { 9 } else { ((t * 6.0 + q.anim) as u32) % 4 };
-            let sp = c.get("mon", &[q.kind as u32, f], || art::critters::monster(k.id, f as u8));
-            let (w, h) = (sp.w as i32, sp.h as i32);
-            if f != 9 {
-                c.shadow(x, y, if boss { 44 } else { 16 })
-            }
-            let fly = if matches!(k.ai, Ai::Fly) || matches!(k.ai, Ai::Shade) { 8 } else { 0 };
-            let base = quad(sp, x - w / 2, y - h + 3 - q.z as i32 - fly).flip(q.vx < -1.0 && !boss);
-            if q.dead {
-                let a = (q.flash * 500.0).clamp(0.0, 200.0) as u32;
-                c.push(y, base.flat(a << 24 | 0xffffff))
-            } else {
-                c.push(y, base);
-                if q.flash > 0.0 {
-                    c.push(y, base.flat(0xe0ffffff))
-                }
-                if q.hp < q.max && !boss {
-                    let wh = c.a.white;
-                    c.push(y + 60, quad(wh, x - 9, y + 3).size(18, 3).flat(0xff201028));
-                    c.push(y + 60, quad(wh, x - 8, y + 4).size((16 * q.hp / q.max).max(1), 1).flat(0xfff05858))
-                }
-            }
-            if matches!(k.id, "ember" | "magslime" | "cinderbat") {
-                c.light(x, y - 10, 36, 0xff8040, 150)
-            }
-            if matches!(k.id, "crab" | "bonelamp" | "jelly") {
-                c.light(x, y - 12, 34, k.col.1, 130)
-            }
-        }
-        for s in &m.shots {
-            self.busy = true;
-            let (x, y) = (s.x as i32, s.y as i32);
-            let sp = c.get("shot", &[s.col, (t * 8.0) as u32 % 2], || {
-                let mut im = Img::new(10, 10);
-                let r = if (t * 8.0) as u32 % 2 == 0 { 4.0 } else { 3.4 };
-                im.ell(4.5, 4.5, r, r, rgb(s.col));
-                im.ell(4.0, 4.0, 2.0, 2.0, rgb(0xffffff));
-                im.outline();
-                im
-            });
-            c.push(y + 10, quad(sp, x - 5, y - 5));
-            c.light(x, y, 28, s.col, 170);
         }
     }
     pub(super) fn critters(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, dusk: bool) {
@@ -130,6 +96,37 @@ impl View {
                 let sp = c.get("amb", &[0, f], || art::critters::ambient("butterfly", f as u8));
                 c.push(15000, quad(sp, x, y));
             }
+        }
+        // now and then somebody is at the birdbath when you arrive
+        for p in m.props.iter().filter(|p| p.kind == "birdbath" && !dusk) {
+            let h = hash(p.x, p.y, 97 + self.visit as u32);
+            let (x, y) = (p.x * 16 + p.w * 8, (p.y + p.h) * 16);
+            if h % 5 > 1 || !c.seen(x - 60, y - 120, 200, 130) {
+                continue;
+            }
+            let near = (w.p.x - x as f32).powi(2) + (w.p.y - y as f32).powi(2) < 46.0f32.powi(2);
+            let gone = match self.flown.iter().find(|f| f.0 == (p.x, p.y)) {
+                Some(f) => t - f.1,
+                None if near => {
+                    self.flown.push(((p.x, p.y), t));
+                    0.0
+                }
+                None => -1.0,
+            };
+            if gone > 1.8 {
+                continue;
+            }
+            let left = h / 5 % 2 == 0;
+            let (f, dx, dy) = if gone >= 0.0 {
+                self.busy = true;
+                (3 + (t * 12.0) as u32 % 2, (gone * 70.0) as i32, (gone * 26.0 + gone * gone * 22.0) as i32)
+            } else {
+                let beat = (wt * 1.4) as u32 + h % 9;
+                ([0, 0, 1, 0, 2, 2, 0, 1, 2][beat as usize % 9], 0, 0)
+            };
+            let sp = c.get("bather", &[h / 10 % 3, f], || art::critters::bather(h / 10 % 3, f));
+            let side = if left { -1 } else { 1 };
+            c.push(if gone >= 0.0 { 16000 } else { y + 1 }, quad(sp, x - 8 - side * 5 + side * dx, y - 35 - dy).flip(left));
         }
         // sparrows that take off when approached
         for i in 0..14 {

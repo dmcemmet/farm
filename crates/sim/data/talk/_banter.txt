@@ -608,3 +608,20 @@ percival: You get Pim.
 nettie: Ye've swept me sand off the steps.
 barnaby: I'm sorry. Would you like it back?
 nettie: Aye. That was GOOD sand.
+# --- the post
+[rufus bettany]
+bettany: Anything for us?
+rufus: A bill, and a gull feather. No stamp on the feather.
+bettany: That'll be Finn. Bring it in.
+[rufus greta]
+greta: Heel first.
+rufus: Yes, Mrs Stone.
+greta: I heard toe.
+[rufus isolde] lit
+isolde: Any post?
+rufus: Nothing today, miss.
+isolde: Oh, good. Come in and don't deliver it, then.
+[rufus dot]
+dot: Who's Wren had a letter from?
+rufus: Somebody who can write.
+dot: That narrows it down.

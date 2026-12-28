@@ -655,19 +655,59 @@ fn plaza(season: usize) -> Img {
             let edge = x.min(y).min(n - 1 - x).min(n - 1 - y);
             let (dx, dy) = (x as f32 + 0.5 - mid, y as f32 + 0.5 - mid - 8.0);
             let d = (dx * dx + dy * dy * 1.25).sqrt();
-            let c = if edge < 8 {
-                // kerb: long stones laid along each side
-                let along = if y.min(n - 1 - y) < x.min(n - 1 - x) { x } else { y };
-                slab(along % 16, edge, 16, 8, along / 16, (x > y) as i32 + 2 * (x + y > n) as i32, 0x9a8e86)
+            let c = if edge < 10 {
+                // the border: worn stones of all lengths, each set a little differently, with the street showing between
+                let down = y.min(n - 1 - y) >= x.min(n - 1 - x);
+                let side = down as i32 + 2 * (if down { x > n / 2 } else { y > n / 2 }) as i32;
+                let along = if down { y } else { x };
+                let k = (along + (hash(along / 32, side, 76) % 9) as i32 - 4).clamp(0, n - 1) / 16;
+                let start = (0..n).find(|a| (a + (hash(a / 32, side, 76) % 9) as i32 - 4).clamp(0, n - 1) / 16 == k).unwrap_or(0);
+                let end =
+                    (start..n).find(|a| (a + (hash(a / 32, side, 76) % 9) as i32 - 4).clamp(0, n - 1) / 16 != k).unwrap_or(n);
+                let (u, len) = (along - start, end - start);
+                let inset = (hash(k, side, 77) % 4) as i32;
+                let v = edge - inset;
+                let corner = (u == 0 || u == len - 1) && (v <= 1 || edge == 9);
+                if v < 0 || u == len - 1 || corner || v == 0 && (u < 2 || u > len - 3) {
+                    continue;
+                }
+                let tint = [0xa89c8c, 0x9c9488, 0xb0a490, 0xa39080][hash(k, side, 78) as usize % 4];
+                slab(u, v, len - 1, 10 - inset, k, side, tint)
             } else if (50.0..60.0).contains(&d) {
                 let a = ((dy.atan2(dx) / TAU + 0.5) * 28.0 * 8.0) as i32;
                 slab(a % 8, (d - 50.0) as i32, 8, 10, a / 8, 9, 0xa4968a)
             } else {
                 let row = (y - 8) / 16;
                 let sx = x - 8 + (row % 2) * 8;
-                slab(sx % 16, (y - 8) % 16, 16, 16, sx / 16, row, 0xc2b49e)
+                // paler towards the middle, where it's walked on most; some of the outer flags have been replaced
+                let out = 1.0 - (edge as f32 / 44.0).min(1.0);
+                let c = if hash(sx / 16, row, 79) % 5 == 0 { 0xb0a48f } else { 0xc2b49e };
+                mix(slab(sx % 16, (y - 8) % 16, 16, 16, sx / 16, row, c), rgb(0xa09480), out * 0.45)
             };
             im.set(x, y, c);
+        }
+    }
+    if season != 3 {
+        // moss in the outer joints, and grass that has got a foot in between the stones
+        let g = ramp([0x6ea04c, 0x5e9444, 0xa08a44, 0][season]);
+        for k in 0..150 {
+            let along = (hf(k, 5, 80) * n as f32) as i32;
+            let deep = (hf(k, 6, 80).powi(2) * 26.0) as i32;
+            let (x, y) = match k % 4 {
+                0 => (along, deep),
+                1 => (along, n - 1 - deep),
+                2 => (deep, along),
+                _ => (n - 1 - deep, along),
+            };
+            if k % 3 == 0 && deep < 9 {
+                for (dx, h) in [(-2, 2), (-1, 4), (0, 3), (1, 5), (2, 2)] {
+                    im.line(x + dx, y, x + dx + dx.signum() * (h > 3) as i32, y - h, g[1 + (dx + 3) as usize % 3])
+                }
+            } else {
+                im.over(x, y, g[1]);
+                im.over(x + 1, y, g[2]);
+                im.over(x, y + 1, g[1])
+            }
         }
     }
     if season == 3 {

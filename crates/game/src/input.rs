@@ -248,6 +248,8 @@ pub struct Input {
     pub text: String,
     pub backspace: u32,
     pub focused: bool,
+    /// Chance from outside, different every time the game is started. Nought in tests, which must repeat.
+    pub luck: u64,
 }
 impl Input {
     pub fn new(w: i32, h: i32) -> Input {

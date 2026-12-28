@@ -1,0 +1,47 @@
+# What people say as they pass on a recipe. [recipe] then `English = Polish`. Who and when is in recipes.txt.
+[chowder]
+[wary]Come 'ere. Closer. Me chowder: potatoes first, THEN the fish. If ye tell Gus, I'll know. = [wary]Chodź no tu. Bliżej. Moja zupa: najpierw ziemniaki, POTEM ryba. Jak powiesz Gusowi, będę wiedzieć.
+[strawberry_cake]
+[happy]I've written the strawberry cake down for you! Ignore the drawing. That's me dropping one. = [happy]Mam dla ciebie przepis na tort truskawkowy! Nie patrz na rysunek. To ja, jak jeden upuszczam.
+[apple_pie]
+[happy]You're having my apple pie, love. On paper, I mean. Leave it on the sill to cool, and count the windows. = [happy]Dostaniesz moją szarlotkę, kochanie. Na papierze, rzecz jasna. Niech stygnie na parapecie, i licz okna.
+[pepper_poppers]
+[happy]Peppers! Cheese! INSIDE the peppers! I thought of it in the bath! Write it down, write it down! = [happy]Papryka! Ser! W ŚRODKU papryki! Wpadłem na to w wannie! Pisz, pisz!
+[mushroom_risotto]
+Risotto. Stir it until you've forgiven somebody. I've never finished one early. = Risotto. Mieszaj, aż komuś wybaczysz. Mnie nigdy nie wyszło przed czasem.
+[miners_lunch]
+Bread. Potato. Carrot. That's a miner's lunch. It'll keep you on your feet. Don't make it fancy. = Chleb. Ziemniak. Marchew. To jest obiad górnika. Utrzyma cię na nogach. Bez udziwnień.
+[spicy_eel]
+Eel, pepper, hot pan. If the gulls start shouting, it's done. = Węgorz, papryka, gorąca patelnia. Gdy mewy zaczną się drzeć, gotowe.
+[berry_tea]
+You look worn out. Blueberries and lavender, steeped for ten minutes. That's a prescription. = Wyglądasz na wyczerpanie w dwóch nogach. Borówki i lawenda, dziesięć minut pod przykryciem. To recepta.
+[yam_roast]
+[happy]Yams and honey, slow. I cried the first time I had them. Mind you, I cried at the oven, too. = [happy]Bataty z miodem, powoli. Płakałem, gdy jadłem je pierwszy raz. Co prawda, nad piekarnikiem też.
+[rosehip_syrup]
+Rose hips and sugar. A spoonful a day, all winter. I'd like to see less of you in the clinic and more of you outside it. = Owoce róży i cukier. Łyżka dziennie, całą zimę. Wolę widywać cię poza przychodnią niż w niej.
+[bilberry_jam]
+[happy]This is my mother's bilberry jam, dear. She wrote 'boil until it sounds right', and do you know, she was right. = [happy]To borówkowa konfitura mojej mamy, skarbie. Napisała: „gotować, aż zabrzmi jak trzeba”. I wiesz, miała rację.
+[pickled_radish]
+You've radishes coming out of your ears. Put them in a jar with garlic. They'll wait for you. Most things will. = Rzodkiewki rosną ci już uszami. Włóż je do słoika z czosnkiem. Poczekają. Większość rzeczy poczeka.
+[medlar_cheese]
+The medlar has to rot a little before it's any good. I find that a comfort. Here's how to make a cheese of it. = Nieszpułka musi się trochę zepsuć, zanim będzie coś warta. Pociesza mnie to. Oto, jak zrobić z niej ser owocowy.
+[elder_cordial]
+I found a cordial in a ledger from two hundred years ago, between a debt and a drawing of a goose. Elderberries and honey. Do try it, and take notes. = Między długiem a rysunkiem gęsi, w księdze sprzed dwustu lat, był przepis na syrop. Czarny bez i miód. Spróbuj, i rób notatki.
+[sloe_cordial]
+Sloes and sugar, and a dark cupboard. Me crew swore by it. They swore by most things. = Tarnina, cukier i ciemna szafka. Moja załoga na to przysięgała. Na wszystko inne też klęła.
+[dandelion_wine]
+The bees leave me the dandelions they've finished with. It makes a wine. It's, um. It's rather good, I think. = Pszczoły zostawiają mi mniszki, z którymi skończyły. Wychodzi z nich wino. Jest, hm. Chyba całkiem dobre.
+[mulled_wine]
+[happy]Wine and honey, love, warm, never boiled. I make it for anyone who comes in with snow on them. = [happy]Wino i miód, kochanie, ciepłe, nigdy wrzące. Robię je każdemu, kto wchodzi ze śniegiem na ramionach.
+[hazelnut_loaf]
+[happy]So the hazelnut loaf was a mistake! I knocked the jar in! It's the best mistake I've ever made. Have it. = [happy]Chleb orzechowy to był wypadek! Strąciłem słoik do ciasta! Najlepsza pomyłka w moim życiu. Weź przepis.
+[cherry_compote]
+I've solved the compote. Cherries and sugar. The stones are evidence. Don't swallow the evidence. = Rozgryzłam sprawę kompotu. Czereśnie i cukier. Pestki to dowody. Nie połykaj dowodów.
+[fish_pie]
+[happy]Fish pie! You put a fish in a pie, and it's STILL a surprise! Twenty years, and I still shout when I cut it! = [happy]Zapiekanka z rybą! Wkładasz rybę do ciasta i to NADAL niespodzianka! Dwadzieścia lat, a ja wciąż krzyczę przy krojeniu!
+[candied_violets]
+Violets, dipped in sugar. They cost nothing, and people pay for them. I tell you this as a friend. = Fiołki maczane w cukrze. Nic nie kosztują, a ludzie za nie płacą. Mówię ci to po przyjacielsku.
+[lavender_shortbread]
+There's a shortbread in chapter nine of a very sad novel. I left the novel. I kept the shortbread. = W rozdziale dziewiątym bardzo smutnej powieści jest przepis na kruche ciastka. Powieść odłożyłam. Ciastka zostały.
+[rowan_relish]
+Rowan and garlic. My gran hung the one over the door and fed us the other. We never did have bad luck, or company. = Jarzębina i czosnek. Jedno babcia wieszała nad drzwiami, drugim nas karmiła. Pecha nie mieliśmy nigdy. Gości też nie.

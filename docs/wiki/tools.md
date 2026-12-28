@@ -13,7 +13,7 @@ You start with one of each. Emeric reworks them one at a time, overnight, and le
 | **Gold** | <img src="img/items/gold_bar.png" alt="" width="24">&nbsp;[Gold Bar](items.md#gold_bar) ×5, 16000g | 6 by 3 | 2 | 6 | 54 | 5 |
 | **Glimmerite** | <img src="img/items/glimmer_bar.png" alt="" width="24">&nbsp;[Glimmerite Bar](items.md#glimmer_bar) ×5, 30000g | 5 by 5 | 2 | 9 | 82 | 8 |
 
-Hold the button to charge the hoe or the can up to its reach. Old stumps need a copper axe, and boulders an iron pickaxe. A better rod makes the bar longer when you fish. There are also [ten weapons to find](mine.md) in the mine.
+Hold the button to charge the hoe or the can up to its reach. Old stumps need a copper axe, and boulders an iron pickaxe. A better rod has a stronger line. There are also [ten weapons to find](mine.md) in the mine.
 
 | Tool | What it's for |
 |---|---|

@@ -16,6 +16,8 @@ cargo run --release -p harness -- <command> [part of a name]
 | `power` | Plays scenes at the pace the game asks for; counts updates, pictures and CPU time. | | reported |
 | `shots` | Saves scenes to `out/shots`. | | |
 | `film` | Plays any story scene and lays its shots out on one sheet in `out/film`: `film the_flood`. | | |
+| `fight` | How hard the mine is with a middling player, floor by floor and weapon by weapon. | | reported, and tested |
+| `blows` | Frames of fighting for the weapons and monsters named: `blows sword bat`. | | |
 | `furniture`, `crops`, `doors` | Sheets for checking the art: every piece of furniture on a floor, every crop at every stage, and every door with somebody standing in it. | | |
 | `polish` | Draws the scenes in Polish into `out/polish`, and lists every string still in English and every slip in the catalogue. `polish -` checks the catalogue alone, `words talk/<id>.txt` prints the English in the layout the translation needs. | catalogue | yes |
 | `docs` | Rewrites `docs/wiki` and `docs/img`. | checked | checked |

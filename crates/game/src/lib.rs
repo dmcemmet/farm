@@ -2,12 +2,15 @@
 //! Feed it an [`input::Input`], get back a [`art::draw::Frame`] and a list of sounds.
 pub mod audio;
 pub mod chart;
+pub mod dress;
 pub mod hud;
 pub mod input;
 pub mod menus;
+pub mod names;
 pub mod settings;
 pub mod title;
 pub mod ui;
+pub mod update;
 pub mod view;
 
 use art::draw::*;
@@ -18,6 +21,7 @@ use settings::*;
 use sim::*;
 use std::collections::VecDeque;
 use ui::*;
+pub use update::{Ask, Update, Updates};
 
 /// Fixed simulation step.
 pub const STEP: f32 = 1.0 / 60.0;
@@ -36,21 +40,8 @@ pub enum Pace {
     Idle,
 }
 
-/// Where a newer version of the game has got to. The window looks after the fetching.
-#[derive(Clone, Debug, Default, PartialEq)]
-pub enum Update {
-    #[default]
-    None,
-    Offered(String),
-    Loading(u8),
-    Ready(String),
-    Failed(String),
-}
-
 pub struct Game {
-    pub update_state: Update,
-    /// The player asked for the offered version.
-    pub update_wanted: bool,
+    pub updates: Updates,
     /// Quit, then start again.
     pub restart: bool,
     pub screen: Screen,
@@ -99,8 +90,7 @@ impl Game {
     pub fn new(store: Box<dyn Store>) -> Game {
         let settings: Settings = store.read("settings").and_then(|s| ron::from_str(&s).ok()).unwrap_or_default();
         let mut g = Game {
-            update_state: Update::None,
-            update_wanted: false,
+            updates: Updates::default(),
             restart: false,
             screen: Screen::Title(title::Page::Main),
             w: title::backdrop(),
@@ -269,7 +259,12 @@ impl Game {
                 2 => sim::lang::Lang::Polish,
                 _ => self.speaks,
             },
-            self.settings.she,
+            // your own answer, or in older games what the settings say
+            match self.screen {
+                Screen::Title(_) => self.title.avatar.she(),
+                _ => self.w.p.avatar.she(),
+            }
+            .unwrap_or(self.settings.she),
         );
         let mut inp = inp.clone();
         match self.settings.prompts {
@@ -425,11 +420,8 @@ impl Game {
         let target = if show {
             let t = self.w.target_tile(aim);
             hint = self.w.hint(t);
-            let tool = self.w.p.held().is_some_and(|s| {
-                matches!(s.id.key(), "hoe" | "can" | "axe" | "pick")
-                    || matches!(s.id.def().cat, Cat::Seed | Cat::Sapling | Cat::Fertilizer | Cat::Machine | Cat::Decor)
-            });
-            (tool || hint.is_some() && aim.is_some()).then_some((t, true))
+            // only what is about to be put down needs its place shown
+            self.w.placing().then(|| (self.w.place_tile(aim), true))
         } else {
             None
         };
@@ -444,6 +436,7 @@ impl Game {
             self.view.shake = 0.0
         }
         let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
+        let float = self.w.fishing.as_ref().map_or(at, |f| self.view.world_to_screen(&self.frame, f.bob.0, f.bob.1));
         self.title.ui_from = self.frame.ui.len();
 
         let words: Vec<((i32, i32), String)> = self
@@ -489,13 +482,13 @@ impl Game {
                 );
             }
             if let Some(f) = &self.w.fishing {
-                hud::fishing(&mut cx, &self.w, f, at)
+                hud::fishing(&mut cx, &self.w, f, at, float)
             }
             if let Some(m) = &menu {
                 if !matches!(m, Menu::Note(_)) {
                     cx.fill(r(0, 0, vw, vh), 0x60140c20)
                 }
-                out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings)
+                out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings, &mut self.updates)
             } else if let Some(k) = &mut talk {
                 done = hud::talk(&mut cx, &self.w, k, self.settings.text)
             }
@@ -526,6 +519,10 @@ impl Game {
                 self.show_title()
             }
             Out::Quit => self.quit = true,
+            Out::Restart => {
+                self.restart = true;
+                self.quit = true
+            }
         }
         if let Some(c) = done {
             let (scene, chat) = talk.as_ref().map_or((false, false), |t| (t.scene, t.chat));
@@ -706,7 +703,11 @@ impl Game {
         c.use_held = inp.is(Act::Use) || self.held_use;
         if inp.hit(Act::Spell) && !self.w.p.spells.is_empty() {
             if inp.is(Act::Walk) {
-                self.spell = (self.spell + 1) % self.w.p.spells.len()
+                self.spell = (self.spell + 1) % self.w.p.spells.len();
+                // the stick was held down for this, not to change pace
+                if inp.device.pad() {
+                    self.walk_toggle ^= true
+                }
             } else {
                 c.spell = Some(self.spell.min(self.w.p.spells.len() - 1))
             }
@@ -728,7 +729,7 @@ impl Game {
                     self.held_use = false;
                     c.use_held = false;
                     c.interact = true
-                } else if !near && self.settings.click_walk && !fight {
+                } else if !near && self.settings.click_walk && !fight && !(self.w.placing() && self.w.place_tile(aim) == t) {
                     self.route(t);
                     self.path_hit = what.is_some() || self.w.npc_near(t).is_some();
                     if !self.path.is_empty() {
@@ -829,6 +830,8 @@ impl Game {
                         self.view.fx(k, x, y, season)
                     }
                 }
+                Ev::Bits(x, y, c, n) => self.view.crumbs(x, y, c, n),
+                Ev::Arc(a, b) => self.view.arcs.push((a, b, 0.0)),
                 Ev::Num(m, x, y, n, crit) => {
                     if m == self.w.p.map {
                         self.view.nums.push(view::Num {

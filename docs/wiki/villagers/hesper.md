@@ -4,7 +4,7 @@
 
 <img src="../img/people/hesper.png" alt="Hesper" width="192">
 
-> Odile? No... no, you're too tall. Come closer, dear. My eyes keep the wrong hours.
+> Odile? No... no, you're too tall. Come closer, dear, so that I can see you. My eyes keep the wrong hours.
 
 The oldest person in Wickmere, Barnaby's mother and Juniper's grandmother. Some days she knows everybody, and some days she knows only the past, which is how she remembers what the rest forgot.
 
@@ -57,3 +57,7 @@ Talks most about [Barnaby](../villagers/barnaby.md), [Juniper](../villagers/juni
 ### Notices
 
 - [Red, If You Have It](../notices.md#wool): Bring Hesper 2 wool.
+
+### Teaches you
+
+- <img src="../img/items/bilberry_jam.png" alt="" width="24">&nbsp;[Bilberry Jam](../items.md#bilberry_jam) at 2 hearts

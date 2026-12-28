@@ -62,6 +62,23 @@ frost_berry|Frost Berry|Forage|68|20|berries|80b8f0|e8f8ff|Tiny cold sparks on t
 snow_truffle|Snow Yam|Forage|100|30|lump|d0c8e0|f4f0ff|Dig where the snow lies crooked.
 crocus|Crocus|Forage|62|5|flower|b080f0|ffc040|It comes up through the last snow.
 holly|Holly|Forage|60|-30|holly|30803c|e03040|For doors, not for eating.
+primrose|Primrose|Forage|36|10|flower|f4e68c|f0b840|The hedge bank's way of saying the worst is over.
+bluebell|Bluebell|Forage|42|0|flower|6f84c8|b4c4ec|Where there's one there's a thousand.
+wild_strawberry|Wild Strawberry|Forage|54|16|berries|d83c3c|ffb0a0|The size of a bead, and worth ten of the garden kind.
+honeyberry|Honeyberry|Forage|60|20|berries|54689c|a8bce0|The first fruit of the year. The birds know it too.
+field_poppy|Field Poppy|Forage|44|0|flower|dc4634|3a2c2c|Drops its petals the moment you're proud of it.
+foxglove|Foxglove|Forage|66|-25|flower|cc6c94|f8e0e4|A thimble for a fox. Look, don't lick.
+bilberry|Bilberry|Forage|52|20|berries|46587c|94a8cc|Everyone who picks them denies it with a blue mouth.
+wild_cherry|Wild Cherry|Forage|64|18|cherry|b02c38|5c9444|More stone than cherry, and still worth the climb.
+heather|Heather|Forage|48|0|flower|b06c8c|e4b8c8|A sprig in the pocket for luck. Two for bees.
+aster|Michaelmas Daisy|Forage|46|4|flower|98a0cc|f0c850|Still out when everything sensible has gone in.
+crab_apple|Crab Apple|Forage|50|10|fruit|d8a43c|7a9c48|Sour enough to straighten your hair.
+rose_hip|Rose Hip|Forage|56|18|berries|d84c30|f4a878|What the wild rose does after its holidays.
+sloe|Sloe|Forage|58|6|berries|3c4460|8490b0|Wait for the first frost, then wait a bit more.
+winter_aconite|Winter Aconite|Forage|58|-15|flower|f4cc3c|8cb050|A yellow button on a white coat.
+witch_hazel|Witch Hazel|Forage|70|0|flower|e8b43c|a04c34|It flowers in ribbons, in January, to be awkward.
+rowan_berry|Rowan Berry|Forage|54|12|berries|e0542c|f8b080|Planted by the gate to keep bad luck out.
+medlar|Medlar|Forage|76|24|fruit|a8743c|6c5030|Not ripe until it looks like a mistake.
 egg|Egg|Animal|50|20|egg|fff4e4|e8d0b0|Still warm.
 large_egg|Large Egg|Animal|95|30|egg|f0c8a0|d09868|The hen would like it noted that this was difficult.
 golden_egg|Golden Egg|Animal|400|60|egg|ffd84a|fff4a0|Laid by a hen of rare plumage.

@@ -4,7 +4,7 @@
 
 <img src="../img/people/pim.png" alt="Pim" width="192">
 
-> Are you the farmer? Do you have a sword? Can I see the sword? I'm Pim. Do you have TWO swords?
+> Are you the farmer? Have you got a sword? Can I see it? Have you got TWO swords? ...I'm Pim.
 
 Dot and Gus's younger boy. Collects slimes, dares and trouble. Braver than he should be, about everything but the dark.
 

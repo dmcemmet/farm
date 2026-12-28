@@ -1,4 +1,4 @@
-# kind|output|count|ingredients|unlock (skill level, 'start', or heart:npc:n / rank:n)
+# kind|output|count|ingredients|unlock (skill level, 'start', or heart:npc:n (told in conversation) / card:shop:price / rank:n)
 craft|chest|1|wood:40|start
 craft|torch|2|wood:1,sap:2|start
 craft|fence|2|wood:2|start
@@ -32,6 +32,14 @@ craft|garden_bench|1|wood:30,hardwood:2|woodcraft:3
 craft|moth_statue|1|stone:100,moonstone:1,moth_dust:5|rank:5
 craft|heart_treat|1|honey:1,wheat:5,sugar:1|ranching:6
 craft|starlight_jelly|1|gloam_wisp:2,frost_berry:3,sugar:1|combat:6
+craft|work_gloves|1|cloth:1,sap:3|woodcraft:2
+craft|walking_boots|1|cloth:1,fiber:20,sap:5|foraging:3
+craft|gather_basket|1|fiber:30,wood:15|foraging:2
+craft|cork_float|1|wood:5,sap:2,clay:1|fishing:2
+craft|silk_line|1|fiber:25,slime_goo:5,sap:3|fishing:4
+craft|whetstone|1|stone:30,quartz:2|combat:2
+craft|iron_buckler|1|iron_bar:3,wood:20,sap:4|combat:3
+craft|carbide_lamp|1|copper_bar:2,quartz:1,coal:5|mining:2
 cook|fried_egg|1|egg:1|start
 cook|porridge|1|wheat:2,milk:1|start
 cook|turnip_soup|1|turnip:2|start
@@ -66,6 +74,28 @@ cook|roast_roots|1|parsnip:2,carrot:1,oil:1|cooking:6
 cook|broccoli_bake|1|broccoli:1,cheese:1,flour:1|cooking:6
 cook|winter_hash|1|sprouts:3,potato:1|cooking:4
 cook|starlit_supper|1|pumpkin:1,cheese:1,any_fish:1,lanternbloom:1|cooking:9
+cook|rosehip_syrup|1|rose_hip:3,sugar:1|heart:linnea:3
+cook|bilberry_jam|1|bilberry:3,sugar:1|heart:hesper:2
+cook|crab_jelly|1|crab_apple:3,sugar:1|card:store:400
+cook|pickled_radish|1|radish:2,garlic:1|heart:edda:2
+cook|medlar_cheese|1|medlar:2,sugar:1|heart:alder:3
+cook|elder_cordial|1|elderberry:3,honey:1|heart:juniper:2
+cook|sloe_cordial|1|sloe:4,sugar:1|heart:nettie:5
+cook|dandelion_wine|1|dandelion:5,sugar:1,honey:1|heart:oswin:3
+cook|pressed_apple|1|apple:2|cooking:2
+cook|grape_juice|1|wild_grape:3|card:inn:300
+cook|mulled_wine|1|wine:1,honey:1|heart:dot:5
+cook|spiced_cider|1|apple:2,spiceberry:1|card:market:700
+cook|berry_crumble|1|blackberry:3,flour:1,sugar:1|card:store:500
+cook|hazelnut_loaf|1|hazelnut:2,flour:1,honey:1|heart:toby:5
+cook|wild_tart|1|wild_strawberry:3,flour:1,egg:1|card:tearoom:600
+cook|cherry_compote|1|wild_cherry:3,sugar:1|heart:poppy:2
+cook|fish_pie|1|any_fish:2,potato:1,flour:1|heart:gus:4
+cook|candied_violets|1|violet:3,sugar:1|heart:mina:3
+cook|hedgerow_salad|1|primrose:1,dandelion:1,wild_leek:1|foraging:2
+cook|rowan_relish|1|rowan_berry:3,garlic:1|heart:hollis:5
+cook|frost_sorbet|1|frost_berry:3,sugar:1,milk:1|card:market:900
+cook|lavender_shortbread|1|lavender:1,flour:1,sugar:1|heart:wren:2
 # process: machine|output|count|input|minutes
 furnace|copper_bar|1|copper_ore:5,coal:1|30
 furnace|iron_bar|1|iron_ore:5,coal:1|90

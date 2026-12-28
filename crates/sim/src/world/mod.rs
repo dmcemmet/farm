@@ -7,7 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::f32::consts::TAU;
 use std::sync::Arc;
 
-mod avatar;
+pub mod avatar;
 mod pack;
 mod player;
 pub use avatar::*;
@@ -183,9 +183,17 @@ pub enum Ev {
     Level(usize, u32),
     Fx(&'static str, MapId, f32, f32),
     Num(MapId, f32, f32, i32, bool),
+    /// Bits of a monster, in its colour, and how many.
+    Bits(f32, f32, u32, u8),
+    /// A spark from one monster to another.
+    Arc((f32, f32), (f32, f32)),
     Shake(f32),
     Flash(f32),
-    Say { npc: usize, mood: String, text: String },
+    Say {
+        npc: usize,
+        mood: String,
+        text: String,
+    },
     Note(String),
     Open(Ui),
     Warp,
@@ -197,6 +205,13 @@ pub enum Ui {
     Shop(String),
     Chest(MapId, i32, i32),
     Cook,
+    Wardrobe,
+    Radio,
+    /// The mailbox on the farm.
+    Mail,
+    /// The post office counter.
+    Cards,
+    Calendar,
     Board,
     /// A job in the village, by its id.
     Works(String),
@@ -249,6 +264,11 @@ pub struct World {
     pub day: u32,
     pub weather: Weather,
     pub tomorrow: Weather,
+    #[serde(default)]
+    pub post: crate::post::Post,
+    /// Recipes learned from somebody or off a card.
+    #[serde(default)]
+    pub known: BTreeSet<String>,
     pub p: Player,
     pub soil: BTreeMap<(i32, i32), Soil>,
     pub objs: BTreeMap<MapId, BTreeMap<(i32, i32), Obj>>,
@@ -287,6 +307,9 @@ pub struct World {
     /// Which lines have been said, and on what day.
     #[serde(default)]
     pub heard: BTreeMap<u32, u32>,
+    /// Where the farm's old paths have been taken up.
+    #[serde(default)]
+    pub lifted: BTreeSet<(i32, i32)>,
     /// Neighbours' jobs in hand: which step, and the count it started from.
     #[serde(default)]
     pub errands: BTreeMap<String, (u32, u32)>,
@@ -343,6 +366,8 @@ impl World {
             day: 0,
             weather: Weather::Sun,
             tomorrow: Weather::Sun,
+            post: Default::default(),
+            known: BTreeSet::new(),
             p: Player {
                 name: name.into(),
                 farm: farm.into(),
@@ -382,6 +407,13 @@ impl World {
                 rest: 0.0,
                 dance: 0.0,
                 armed: false,
+                power: 0.0,
+                row: 0,
+                follow: 0.0,
+                queued: false,
+                leap: false,
+                kick: (0.0, 0.0),
+                safe: 0.0,
             },
             soil: BTreeMap::new(),
             objs: BTreeMap::new(),
@@ -412,6 +444,7 @@ impl World {
             scene: None,
             fest: None,
             heard: BTreeMap::new(),
+            lifted: BTreeSet::new(),
             errands: BTreeMap::new(),
             chat: None,
             bubbles: vec![],
@@ -491,6 +524,24 @@ impl World {
             }
         }
         static_map(id)
+    }
+
+    /// The map as it looks now: the farm without the paths that have been taken up.
+    pub fn ground(&self, id: MapId) -> std::borrow::Cow<'_, Map> {
+        let m = self.map(id);
+        if id != MapId::Farm || self.lifted.is_empty() {
+            return std::borrow::Cow::Borrowed(m);
+        }
+        let mut m = m.clone();
+        for &(x, y) in &self.lifted {
+            m.set(x, y, G::Grass)
+        }
+        std::borrow::Cow::Owned(m)
+    }
+
+    /// One of the farm's own paths, still in place.
+    pub fn path_at(&self, x: i32, y: i32) -> bool {
+        matches!(static_map(MapId::Farm).at(x, y), G::Dirt | G::Cobble) && !self.lifted.contains(&(x, y))
     }
 
     pub fn obj(&self, m: MapId, x: i32, y: i32) -> Option<&Obj> {
@@ -634,14 +685,26 @@ impl World {
                 return;
             }
         }
-        self.tick_player(dt, c);
+        // when a blow tells, the fight holds still for an instant; what you press meanwhile is kept
+        let held = self.mine.as_mut().is_some_and(|m| {
+            m.stop -= dt;
+            m.stop > 0.0
+        });
+        if held {
+            self.p.queued |= c.use_pressed;
+            self.p.leap |= c.jump
+        } else {
+            self.tick_player(dt, c);
+        }
         self.tick_fishing(dt, c);
         self.tick_npcs(dt);
         self.tick_life(dt);
         self.tick_banter(dt);
         self.tick_errands();
         self.tick_animals(dt);
-        self.tick_mine(dt);
+        if !held {
+            self.tick_mine(dt);
+        }
         self.tick_fest(dt);
         self.tick_shadows(dt);
         if self.p.health <= 0.0 || self.min >= DAY_END {
@@ -733,6 +796,7 @@ impl World {
         if w.version < 6 {
             w.settle_farm()
         }
+        w.p.avatar.settle();
         w.version = w.version.max(VERSION);
         if w.p.map == MapId::Mine {
             w.p.map = MapId::FarmHouse;

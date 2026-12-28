@@ -129,6 +129,13 @@ impl Map {
 
     /// Place set dressing, but only where it blocks neither a road, a door nor a meeting place.
     pub(super) fn dress(&mut self, kind: &str, x: i32, y: i32, w: i32, h: i32, solid: bool) -> bool {
+        // only shore things grow out of sand and stone
+        let leafy = matches!(kind, "wildflowers" | "flowers" | "tallgrass" | "fern" | "bush" | "hydrangea");
+        let bare = leafy && !self.verdant(x, y);
+        if bare && !solid {
+            return false;
+        }
+        let (kind, w) = if bare { ("rocks", 1) } else { (kind, w) };
         let gap = solid as i32;
         for ty in y - gap..y + h + gap {
             for tx in x - gap..x + w + gap {

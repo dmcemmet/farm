@@ -153,6 +153,8 @@ pub fn bust(l: &Look, mood: &str) -> Img {
             0.5
         } else if fem || child {
             0.34
+        } else if has("fresh") {
+            0.28
         } else {
             0.18
         },
@@ -198,11 +200,28 @@ pub fn bust(l: &Look, mood: &str) -> Img {
             im.set(c + x, t + y, mix(skin[1], rgb(0xa8503c), 0.35))
         }
     }
-    if matches!(l.build.as_str(), "elder") || has("wrinkles") || hs == "balding" {
+    if matches!(l.build.as_str(), "elder") || has("wrinkles") || hs == "balding" && !has("you") {
         for k in [-1, 1] {
             let m = if k < 0 { c - 1 } else { c };
             im.line(m + k * 6, t + 19, m + k * 7, t + 21, mix(skin[1], skin[2], 0.25));
             im.rect(m + k * 7 - 1, t + 18, 3, 1, mix(skin[1], skin[2], 0.4))
+        }
+    }
+
+    // forty is a crease or two, sixty is all of them
+    if has("lines") || has("you") && has("wrinkles") {
+        let p = mix(skin[1], skin[2], if has("wrinkles") { 0.1 } else { 0.45 });
+        for k in [-1, 1] {
+            let m = if k < 0 { c - 1 } else { c };
+            im.line(m + k * 6, t + 19, m + k * 7, t + 21, p);
+            for y in [t + 14, t + 16] {
+                if is_skin(im.get(m + k * 12, y)) {
+                    im.set(m + k * 12, y, p)
+                }
+            }
+        }
+        if has("wrinkles") {
+            im.rect(c - 4, t + 6, 8, 1, mix(p, skin[2], 0.3))
         }
     }
 
@@ -308,14 +327,14 @@ pub fn bust(l: &Look, mood: &str) -> Img {
     }
 
     // brows show through the fringe
-    let bc = if hs == "bald" || hs == "balding" && !has("beard") {
+    let bc = if !has("you") && (hs == "bald" || hs == "balding" && !has("beard")) {
         rgb(0xc4bcc0)
     } else if dark && l.haircol != 0xe8e4f0 {
         mix(r[1], ink, 0.35)
     } else {
         r[1]
     };
-    let thick = has("thickbrow") || matches!(hs, "bald" | "balding");
+    let thick = has("thickbrow") || matches!(hs, "bald" | "balding") && !has("you");
     for k in [-1, 1] {
         if patch && k > 0 {
             continue;
@@ -411,7 +430,7 @@ pub fn bust(l: &Look, mood: &str) -> Img {
         }
     }
     if has("mustache") || beard {
-        let g = if hs == "balding" && !beard { ramp(0xf0f0f4) } else { r };
+        let g = if hs == "balding" && !beard && !has("you") { ramp(0xf0f0f4) } else { r };
         let w = if beard { 6 } else { 8 };
         for k in [-1, 1] {
             for i in 0..w {

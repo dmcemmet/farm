@@ -63,6 +63,46 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             im.ell(6.0 + [0.0, 1.0, 0.0, -1.0][f as usize % 4], 19.5, 1.4, 1.4, rgb(0xe8c468));
             return Some(edged(im));
         }
+        "calendar" => {
+            im = Img::new(14, 24);
+            im.rect(6, 0, 2, 2, rgb(0x5a4a40));
+            im.rect(1, 2, 12, 18, rgb(0xf4ecd8));
+            im.rect(12, 3, 1, 17, rgb(0xcbbd9c));
+            im.rect(1, 19, 12, 1, rgb(0xcbbd9c));
+            // the season's picture above, the days below
+            im.rect(2, 3, 10, 6, rgb([0x9cc890u32, 0x8cc4d8, 0xd8a058, 0xc8d8e4][season]));
+            im.rect(2, 7, 10, 2, rgb([0x68a058u32, 0xe0c880, 0xa86838, 0xf4f8fc][season]));
+            im.ell(9.5, 5.0, 1.4, 1.4, rgb(0xf8e8a0));
+            for y in 0..4 {
+                for x in 0..5 {
+                    im.set(2 + x * 2, 11 + y * 2, rgb(if (x, y) == (3, 1) { 0xc04838 } else { 0x9a8c78 }))
+                }
+            }
+            return Some(edged(im));
+        }
+        "pigeonholes" => {
+            im = Img::new(46, 27);
+            post(&mut im, 0, 1, 46, 23, OAK);
+            for j in 0..3 {
+                for i in 0..6 {
+                    let (x, y) = (3 + i * 7, 3 + j * 7);
+                    im.rect(x, y, 6, 6, rgb(0x3c2a20));
+                    let h = hash(i, j, 41 + var) % 5;
+                    if h < 4 {
+                        for k in 0..=h as i32 / 2 {
+                            im.rect(
+                                x + k,
+                                y + 2 + k,
+                                5 - k,
+                                4 - k,
+                                rgb([0xf4ecd8u32, 0xe4d4b0, 0xd8e0dc, 0xecc8b0][(h + k as u32) as usize % 4]),
+                            );
+                        }
+                        im.set(x + 4, y + 3, rgb(0xb4503c))
+                    }
+                }
+            }
+        }
         "hooks" => {
             im = Img::new(28, 27);
             post(&mut im, 1, 5, 26, 3, OAK);

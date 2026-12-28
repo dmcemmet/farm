@@ -4,7 +4,7 @@
 
 <img src="../img/people/poppy.png" alt="Poppy" width="192">
 
-> Name. Occupation. Favourite vegetable. I'm Poppy. I'm investigating.
+> I'm Poppy, and I'm investigating. So I need your name, your occupation, and your favourite vegetable.
 
 Mina and Oswin's daughter, a detective who isn't quite ten. Nobody told her that the big case would be real.
 
@@ -57,3 +57,7 @@ Talks most about [Juniper](../villagers/juniper.md), [Pim](../villagers/pim.md),
 ### Notices
 
 - [Case Number Twelve](../notices.md#case): Look at the memorial for clues.
+
+### Teaches you
+
+- <img src="../img/items/cherry_compote.png" alt="" width="24">&nbsp;[Cherry Compote](../items.md#cherry_compote) at 2 hearts

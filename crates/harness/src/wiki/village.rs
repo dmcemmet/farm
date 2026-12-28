@@ -68,7 +68,7 @@ pub(super) fn start() -> String {
         format!("{} to {}", clock((a * 6.0).round() as u32 * 10), clock((b * 6.0).round() as u32 * 10))
     };
     let mut o = format!(
-        "![The farm as you find it](../img/farm_ruins.png)\n\nThis page gives nothing away about the story.\n\n## The first week\n\n1. **Clear a patch and plant.** You have the tools and fifteen turnip seeds. Hoe, plant, water. Turnips take four days.\n2. **Meet people.** The village is east along the road. Everybody you greet counts.\n3. **Ship things.** The box by the farmhouse sells whatever is in it overnight, and every 60g of it also earns the village a point of [renown](@/rebuilding.md), up to 40 a day.\n4. **Pick wild food** on the way about. It sells, it's good to eat, and most people like it.\n5. **Mend the roof** of the farmhouse. It wants no gold, only timber, stone and fiber, and you'll sleep better.\n6. **Read the notice boards.** Neighbours want small things and pay well for them.\n7. **Get the village to rank 2** and the mine can be opened. Fish while you wait: the river in town is a good start.\n\nThe journal keeps track of all of this.\n\n## A day\n\nThe day runs from 6 am to 2 am and takes fourteen minutes. The clock stops while a menu is open. The game saves when you sleep.\n\n- **Midnight** is late. Go to bed after it and you wake with nine tenths of your strength.\n- **At 2 am**, or if your health runs out, you're carried home. It costs a tenth of your gold, 1000g at most, and you wake a quarter short.\n- The sun is up from {} at midsummer and {} at midwinter.\n\nA week is seven days, a season is 28, and a year is four seasons. Nothing is missed for good: festivals come round again, and people wait.\n\n",
+        "![The farm as you find it](../img/farm_ruins.png)\n\nThis page gives nothing away about the story.\n\n## Who you are\n\nBefore you move in you choose a name, age, build, face, hair and clothes. Up and down go from one row to the next, and left and right change it. None of it makes the game easier or harder, and the wardrobe at home changes all of it but the names.\n\n![Choosing what to wear](../img/title_create_clothes.png)\n\n## The first week\n\n1. **Clear a patch and plant.** You have the tools and fifteen turnip seeds. Hoe, plant, water. Turnips take four days.\n2. **Meet people.** The village is east along the road. Everybody you greet counts.\n3. **Ship things.** The box by the farmhouse sells whatever is in it overnight, and every 60g of it also earns the village a point of [renown](@/rebuilding.md), up to 40 a day.\n4. **Pick wild food** on the way about. It sells, it's good to eat, and most people like it.\n5. **Mend the roof** of the farmhouse. It wants no gold, only timber, stone and fiber, and you'll sleep better.\n6. **Read the notice boards.** Neighbours want small things and pay well for them.\n7. **Get the village to rank 2** and the mine can be opened. Fish while you wait: the river in town is a good start.\n\nThe journal keeps track of all of this. The radio by the hearth has four programmes, new every morning: tomorrow's weather, what's on, tips, and letters with a story that goes on from day to day.\n\n![The radio](../img/ui_radio.png)\n\n## A day\n\nThe day runs from 6 am to 2 am and takes fourteen minutes. The clock stops while a menu is open. The game saves when you sleep.\n\n- **Midnight** is late. Go to bed after it and you wake with nine tenths of your strength.\n- **At 2 am**, or if your health runs out, you're carried home. It costs a tenth of your gold, 1000g at most, and you wake a quarter short.\n- The sun is up from {} at midsummer and {} at midwinter.\n\nA week is seven days, a season is 28, and a year is four seasons. Nothing is missed for good: festivals come round again, and people wait.\n\n",
         sun(41),
         sun(97)
     );
@@ -213,7 +213,7 @@ pub(super) fn tools() -> String {
             )
         }),
     );
-    o.push_str("Hold the button to charge the hoe or the can up to its reach. Old stumps need a copper axe, and boulders an iron pickaxe. A better rod makes the bar longer when you fish. There are also [ten weapons to find](@/mine.md) in the mine.\n\n");
+    o.push_str("Hold the button to charge the hoe or the can up to its reach. Old stumps need a copper axe, and boulders an iron pickaxe. A better rod has a stronger line. There are also [ten weapons to find](@/mine.md) in the mine.\n\n");
     table(
         &mut o,
         "Tool | What it's for",
@@ -226,7 +226,7 @@ pub(super) fn tools() -> String {
 }
 
 /// The buildings that can be seen from outside.
-pub(super) const HOUSES: [&str; 21] = [
+pub(super) const HOUSES: [&str; 22] = [
     "farmhouse",
     "coop",
     "barn",
@@ -248,6 +248,7 @@ pub(super) const HOUSES: [&str; 21] = [
     "gablehouse",
     "lamphouse",
     "bakery",
+    "postoffice",
 ];
 /// The scene that shows a place at its best.
 pub(super) fn view(key: &str) -> &str {

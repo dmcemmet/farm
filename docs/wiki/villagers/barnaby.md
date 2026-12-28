@@ -4,7 +4,7 @@
 
 <img src="../img/people/barnaby.png" alt="Barnaby" width="192">
 
-> Hello! I'm Barnaby. I live by the square. Oh, and I'm the mayor. I always forget to say that. Your great-aunt Odile was... well. We're very glad you've come.
+> Hello! I'm Barnaby, and I live by the square. Oh, and I'm the mayor. I always forget to say that. Your great-aunt Odile was... well. We're very glad you've come.
 
 Mayor for longer than anyone wanted the job, and kinder than he is brave. He was the one who asked for the Lantern to be put out, and he has a locked drawer to prove it.
 

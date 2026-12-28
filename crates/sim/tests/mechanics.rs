@@ -355,8 +355,12 @@ fn a_patient_angler_lands_fish() {
             match f.phase {
                 Phase::Charge => c.use_held = f.power < 0.7,
                 Phase::Bite => c.use_pressed = true,
-                // naive controller: hold while the fish is above the bar's middle
-                Phase::Reel => c.use_held = f.fish_y > f.bar + f.bar_h * 0.5 + f.bar_v * 0.18,
+                Phase::Reel => {
+                    // reel while it rests, and lean against it when it runs
+                    c.use_held = !f.ease();
+                    let (x, y) = f.across();
+                    (c.mx, c.my) = (x * f.against(), y * f.against())
+                }
                 _ => {}
             }
             w.tick(1.0 / 60.0, &c);
@@ -366,6 +370,52 @@ fn a_patient_angler_lands_fish() {
         landed = w.stat("catch");
     }
     assert!(landed >= 4, "only {landed} of 12");
+}
+
+#[test]
+fn a_fish_is_played_not_dragged() {
+    // how each way of going about it does against an easy fish and a hard one
+    let fight = |difficulty: u32, how: &dyn Fn(&sim::fishing::Fishing, &mut Control)| {
+        let fish = (0..DATA.fish.len()).min_by_key(|i| DATA.fish[*i].difficulty.abs_diff(difficulty)).unwrap();
+        let (mut won, mut time, mut perfect) = (0, 0, 0);
+        for seed in 0..40 {
+            let mut w = World::new(seed, "A", "B", Avatar::default());
+            w.scene = None;
+            w.freeze_time = true;
+            w.warp(MapId::Beach, 33, 34);
+            w.p.dir = Dir::Down;
+            w.begin_cast();
+            let f = w.fishing.as_mut().unwrap();
+            (f.phase, f.fish, f.t) = (Phase::Reel, fish, 0.0);
+            f.cast = (f.from.0, f.from.1 + 60.0);
+            for n in 0..6000 {
+                let Some(f) = w.fishing.clone() else { break };
+                if f.phase == Phase::Caught {
+                    won += 1;
+                    time += n;
+                    perfect += f.perfect as u32;
+                    break;
+                }
+                let mut c = Control::default();
+                how(&f, &mut c);
+                w.tick(1.0 / 60.0, &c)
+            }
+        }
+        (won, time as f32 / 60.0 / (won as f32).max(1.0), perfect)
+    };
+    let hold = |_: &sim::fishing::Fishing, c: &mut Control| c.use_held = true;
+    let ease = |f: &sim::fishing::Fishing, c: &mut Control| c.use_held = !f.ease();
+    let play = |f: &sim::fishing::Fishing, c: &mut Control| {
+        c.use_held = !f.ease();
+        c.mx = f.against()
+    };
+    let v: Vec<_> = [15, 50, 90].iter().map(|d| (fight(*d, &hold), fight(*d, &ease), fight(*d, &play))).collect();
+    println!("{v:?}");
+    assert!(v[2].0 .0 < 8, "just holding on shouldn't land a hard fish: {v:?}");
+    assert!(v[0].1 .0 > 36 && v[1].1 .0 > 28, "easing off is enough for most fish: {v:?}");
+    assert!(v[2].2 .0 > 34, "a beginner who does it all right can land anything: {v:?}");
+    assert!(v[2].2 .1 < v[2].1 .1 || v[2].1 .0 < v[2].2 .0, "leaning has to be worth it: {v:?}");
+    assert!((2.0..9.0).contains(&v[0].2 .1) && v[2].2 .1 < 22.0, "too quick or too slow: {v:?}");
 }
 
 #[test]
@@ -966,7 +1016,7 @@ fn the_mine_is_worth_searching() {
                 .iter()
                 .filter_map(|(p, o)| if let Obj::Cache(k, false) = o { Some((*p, *k)) } else { None })
                 .collect();
-            if round == 0 && floor % 10 == 0 {
+            if round == 0 && sure_box(floor) && floor < 100 {
                 assert!(here.iter().any(|h| h.1 == BOX), "no strongbox on floor {floor}")
             }
             for (p, k) in here {
@@ -983,14 +1033,8 @@ fn the_mine_is_worth_searching() {
         }
     }
     assert!(seen.iter().all(|n| *n > 25) && boxes < 90, "{seen:?}");
-    for id in BLADES.iter().map(|b| b.id).chain(CHARMS.iter().map(|c| c.0)) {
+    for id in BLADES.iter().filter(|b| b.from == From::Box).map(|b| b.id).chain(CHARMS.iter().map(|c| c.0)) {
         assert!(w.collection.contains_key(id), "nobody would ever find {id}")
-    }
-    // each stretch's finds beat the sword you would be carrying there, but not by miles
-    for b in &BLADES {
-        let sword = [7, 14, 23, 36, 54, 82][b.biome as usize] as f32 / 0.28;
-        let k = b.dmg as f32 * (1.0 + b.crit * 1.5) / b.dur / sword;
-        assert!((1.15..2.6).contains(&k), "{}: {k}", b.id);
     }
     // a charm works from the bag and nowhere else
     w.p.inv = vec![None; 36];
@@ -1121,4 +1165,345 @@ fn the_long_story_keeps_its_order() {
     let pim = sim::data::npc_ix("pim").unwrap();
     w.day = 1200 / 7 * 7 + 1;
     assert!(!w.npc_hidden(pim), "Pim should be home again");
+}
+
+/// Down on a floor with one monster of a kind, `far` to the right of the player.
+fn facing(kind: &str, far: f32, arm: &str) -> World {
+    use sim::mine::MONSTERS;
+    let mut w = world();
+    w.freeze_time = true;
+    let k = MONSTERS.iter().position(|m| m.id == kind).unwrap();
+    w.enter_floor(MONSTERS[k].biome.min(4) * 20 + 3);
+    w.objs.insert(MapId::Mine, Default::default());
+    w.set_monsters(1, &mut sim::rng::Rng::new(5));
+    let m = w.mine.as_mut().unwrap();
+    m.map.props.clear();
+    for y in 3..m.map.h - 2 {
+        for x in 2..m.map.w - 2 {
+            m.map.set(x, y, G::CaveFloor)
+        }
+    }
+    let at = (m.map.w as f32 * 8.0, m.map.h as f32 * 8.0);
+    (m.mons[0].kind, m.mons[0].hp, m.mons[0].max) = (k, 9999, 9999);
+    (m.mons[0].x, m.mons[0].y, m.mons[0].state, m.mons[0].t) = (at.0 + far, at.1, sim::mine::ROAM, 99.0);
+    (w.p.x, w.p.y, w.p.dir) = (at.0, at.1, Dir::Right);
+    w.p.inv[0] = Some(Stack::new(it(arm), 1));
+    w.p.sel = 0;
+    w
+}
+fn strike(w: &mut World, hold: f32) {
+    let mut c = Control { use_pressed: true, use_held: hold > 0.0, ..Default::default() };
+    let n = (hold * 60.0) as i32;
+    for i in 0..n + 60 {
+        c.use_held = i < n;
+        w.tick(1.0 / 60.0, &c);
+        c.use_pressed = false
+    }
+}
+
+#[test]
+fn every_weapon_lands_and_a_charged_blow_lands_harder() {
+    use sim::arms::*;
+    for b in BLADES.iter().chain([&PLAIN]) {
+        let far = if b.style == Style::Staff { 60.0 } else { 24.0 };
+        let hurt = |hold: f32| {
+            let mut all = 0;
+            for luck in 0..12 {
+                let mut w = facing("rootling", far, b.id);
+                w.rng = sim::rng::Rng::new(luck);
+                strike(&mut w, hold);
+                let m = &w.mine.as_ref().unwrap().mons[0];
+                all += m.max - m.hp;
+                let mark = match b.knack {
+                    Knack::Burn | Knack::Spore => m.burn.0 > 0.0,
+                    Knack::Chill | Knack::Thorn => m.slow > 0.0,
+                    _ => true,
+                };
+                assert!(mark, "{} left no mark", b.id)
+            }
+            all
+        };
+        let (one, big) = (hurt(0.0), hurt(b.dur + b.style.moves().charge + 0.25) - hurt(0.0));
+        assert!(one > 0 && big > one, "{}: {one}, then {big} charged", b.id);
+    }
+}
+
+#[test]
+fn every_attack_is_announced_and_then_leaves_an_opening() {
+    use sim::mine::*;
+    for k in &MONSTERS {
+        let mut w = facing(k.id, 44.0, "sword");
+        w.mine.as_mut().unwrap().mons[0].t = 0.1;
+        let (mut was, mut winding, mut struck, mut rested) = (ROAM, 0.0f32, 0, 0);
+        for _ in 0..60 * 25 {
+            w.p.health = 100.0;
+            w.tick(1.0 / 60.0, &Control::default());
+            let m = &w.mine.as_ref().unwrap().mons[0];
+            if m.state == STRIKE && was != STRIKE && m.what != 9 {
+                assert!(winding > 0.15, "{} struck without warning", k.id);
+                struck += 1
+            }
+            // the last of them also fights from where it stands, with rings and fans of light
+            struck += (k.ai == Ai::Boss && was == WIND && !matches!(m.state, WIND | STRIKE)) as i32;
+            rested += (m.state == REST && was != REST) as i32;
+            winding = if m.state == WIND { winding + 1.0 / 60.0 } else { 0.0 };
+            was = m.state
+        }
+        assert!(rested > 2 && (struck > 2 || k.ai == Ai::Shoot), "{}: {struck} attacks, {rested} rests", k.id);
+    }
+}
+
+#[test]
+fn a_leap_carries_you_through_and_a_shell_wants_a_hammer() {
+    let mut w = facing("rootling", 200.0, "sword");
+    let x = w.p.x;
+    w.tick(1.0 / 60.0, &Control { jump: true, mx: 1.0, ..Default::default() });
+    let hp = w.p.health;
+    w.hurt_player(20, (x + 10.0, w.p.y));
+    assert_eq!(w.p.health, hp);
+    for _ in 0..30 {
+        w.tick(1.0 / 60.0, &Control { mx: 1.0, ..Default::default() })
+    }
+    assert!(w.p.x - x > 50.0, "leapt {}", w.p.x - x);
+    w.hurt_player(20, (x + 10.0, w.p.y));
+    assert!(w.p.health < hp);
+
+    let through = |arm: &str| {
+        let mut w = facing("crab", 24.0, arm);
+        strike(&mut w, 0.0);
+        let m = &w.mine.as_ref().unwrap().mons[0];
+        (m.max - m.hp) as f32 / w.blade_damage(arm) as f32
+    };
+    assert!(through("wreck_cutlass") < 0.8 && through("pit_hammer") > 0.8);
+}
+
+#[test]
+fn a_cutlass_sends_shots_back() {
+    let mut w = facing("jelly", 60.0, "wreck_cutlass");
+    let (x, y) = (w.p.x, w.p.y);
+    w.mine.as_mut().unwrap().shots.push(sim::mine::Shot {
+        x: x + 36.0,
+        y: y - 8.0,
+        vx: -60.0,
+        vy: 0.0,
+        life: 3.0,
+        dmg: 9,
+        col: 0,
+    });
+    let hp = w.p.health;
+    strike(&mut w, 0.0);
+    let m = &w.mine.as_ref().unwrap();
+    assert!(m.shots.is_empty() && m.mons[0].hp < m.mons[0].max && w.p.health == hp);
+}
+
+#[test]
+fn weapons_come_a_stretch_at_a_time() {
+    use sim::arms::*;
+    let mut w = world();
+    let sold = |w: &World| w.shop_stock("smith").iter().filter(|s| is_weapon(s.0.id.key())).count();
+    let mut was = 0;
+    for floor in [1, 10, 30, 50, 70] {
+        w.deepest = floor;
+        let n = sold(&w);
+        assert!(n == was + (floor > 1) as usize, "floor {floor}: {n}");
+        was = n
+    }
+    // and each stretch's best one is well ahead of the last's
+    let best = |b: u32| {
+        BLADES.iter().filter(|k| k.biome == b && k.from != From::Gloam).map(|k| k.rate(k.dmg as f32)).fold(0.0, f32::max)
+    };
+    for b in 1..5 {
+        assert!(best(b) > best(b - 1) * 1.2, "stretch {b}: {} after {}", best(b), best(b - 1));
+    }
+}
+
+#[test]
+fn everything_about_you_shows_and_older_saves_keep_their_looks() {
+    use sim::world::avatar::*;
+    for c in &CHOICES {
+        let mut seen = std::collections::HashSet::new();
+        for i in 0..c.range.len() {
+            let mut a = Avatar::fresh();
+            *(c.at)(&mut a) = i;
+            seen.insert(format!("{:?}", a.look()));
+        }
+        assert_eq!(seen.len(), c.range.len() as usize, "two of {} look the same", c.name);
+    }
+    assert_eq!((Avatar::fresh().she(), Avatar::default().she()), (Some(true), None));
+    // an avatar as version 0.1 wrote it, glasses and all
+    let old = "(skin:4,hair:0,haircol:6,eye:2,top:3,topcol:8,bottom:5,acc:1)";
+    let s = world().save().unwrap();
+    let i = s.find("avatar:").unwrap() + 7;
+    let j = i + s[i..].find(')').unwrap() + 1;
+    let w = World::load(&format!("{}{old}{}", &s[..i], &s[j..])).unwrap();
+    let l = w.p.avatar.look();
+    assert!(l.has("glasses") && l.hair == "short" && l.top == "coat" && l.build == "adult", "{l:?}");
+    let again = World::load(&w.save().unwrap()).unwrap();
+    assert_eq!(again.p.avatar, w.p.avatar);
+    // chance never leaves the lists
+    let mut r = sim::rng::Rng::new(4);
+    for _ in 0..300 {
+        let mut a = Avatar::chance(|n| r.below(n));
+        assert!(CHOICES.iter().all(|c| *(c.at)(&mut a) < c.range.len()));
+    }
+}
+
+#[test]
+fn a_pointer_places_things_further_off_than_a_hand_uses_tools() {
+    let mut w = world();
+    (w.p.map, w.p.x, w.p.y) = (MapId::Farm, 44.5 * 16.0, 26.5 * 16.0);
+    let me = w.p.tile();
+    let at = |x: i32, y: i32| Some(((me.0 + x) as f32 * 16.0 + 8.0, (me.1 + y) as f32 * 16.0 + 8.0));
+    w.p.inv[0] = Some(Stack::new(it("turnip_seeds"), 5));
+    w.p.sel = 0;
+    let t = (me.0 + 3, me.1 + 2);
+    assert_eq!(w.place_tile(at(3, 2)), t);
+    assert_eq!(w.place_tile(at(9, 0)), (me.0 + 4, me.1), "no further than the arm goes");
+    w.soil.insert(t, Default::default());
+    w.tick(1.0 / 60.0, &Control { use_pressed: true, aim: at(3, 2), ..Default::default() });
+    assert!(w.soil[&t].crop.is_some(), "not planted three tiles off");
+    w.p.inv[0] = Some(Stack::new(it("hoe"), 1));
+    assert!(!w.placing());
+    assert_ne!(w.place_tile(at(3, 2)), t, "a hoe is only as long as it is");
+}
+
+#[test]
+fn a_pickaxe_takes_up_the_farm_paths_and_a_hoe_tills_them() {
+    let mut w = world();
+    w.warp(MapId::Farm, 40, 25);
+    w.p.dir = Dir::Up;
+    assert!(w.path_at(40, 24) && !w.path_at(41, 24));
+    w.perform(it("pick"), (40, 24), 0);
+    assert!(!w.path_at(40, 24) && w.path_at(40, 23));
+    assert_eq!(w.ground(MapId::Farm).at(40, 24), G::Grass);
+    // a wider road goes a strip at a time
+    w.p.dir = Dir::Right;
+    w.perform(it("pick"), (50, 27), 0);
+    assert!(!w.path_at(50, 27) && !w.path_at(50, 28) && w.path_at(51, 27));
+    // tilled path is a field from then on
+    w.objs.remove(&MapId::Farm);
+    assert!(w.till(40, 23));
+    w.perform(it("pick"), (40, 23), 0);
+    assert!(w.soil.is_empty() && !w.path_at(40, 23));
+    let back = World::load(&w.save().unwrap()).unwrap();
+    assert_eq!(back.lifted, w.lifted);
+}
+
+#[test]
+fn a_birthday_card_goes_the_day_before_and_is_worth_less_than_a_present() {
+    use sim::post::*;
+    let mut w = world();
+    let i = sim::data::npc_ix("dot").unwrap();
+    let (s, d) = DATA.npcs[i].birthday;
+    let day = s as u32 * 28 + d - 1 + 112;
+    w.p.gold = 100;
+    w.day = day - 1;
+    assert!(!w.send_card(i, 0), "sent to a stranger");
+    w.npcs[i].met = true;
+    for wrong in [day - 2, day] {
+        w.day = wrong;
+        assert!(!w.send_card(i, 0), "sent on the wrong day")
+    }
+    w.day = day - 1;
+    assert!(w.send_card(i, 2) && !w.send_card(i, 2));
+    assert_eq!(w.p.gold, 100 - STAMP);
+    let mut w = World::load(&w.save().unwrap()).unwrap();
+    w.day = day;
+    let before = w.npcs[i].points;
+    w.morning_post();
+    let card = w.npcs[i].points - before;
+    assert_eq!(card, CARD);
+    w.day += 1;
+    w.morning_post();
+    assert!(w.post.mail.iter().any(|m| m.from == i && m.id == "thanks" && !m.lines().is_empty()));
+    assert!(w.card_to(i).is_none());
+    // even something dull, on the day itself, is worth more
+    let mut g = world();
+    g.npcs[i].met = true;
+    g.day = day;
+    g.min = 720.0;
+    g.p.inv[11] = Some(Stack::new(it("wood"), 1));
+    g.p.sel = 11;
+    let before = g.npcs[i].points;
+    g.gift(i);
+    assert!(g.npcs[i].points - before > card || g.taste(i, it("wood")) < 0);
+    for t in [5, 20, 40] {
+        assert!(t * 4 > CARD)
+    }
+}
+
+#[test]
+fn the_calendar_only_knows_what_you_know() {
+    let mut w = world();
+    let all = |w: &World| (0..4).flat_map(|s| (1..=28).map(move |d| (s, d))).map(|(s, d)| w.marks(s, d).len()).sum::<usize>();
+    for n in &mut w.npcs {
+        n.met = false
+    }
+    assert_eq!(all(&w), 0);
+    let i = sim::data::npc_ix("dot").unwrap();
+    w.npcs[i].met = true;
+    w.hear_of("fair");
+    assert_eq!(all(&w), 2);
+}
+
+#[test]
+fn recipes_are_told_or_bought() {
+    let mut w = world();
+    let find = |k: &str| DATA.recipes.iter().find(|r| r.out.key() == k).unwrap();
+    let (told, card) = (find("pickled_radish"), find("crab_jelly"));
+    let e = sim::data::npc_ix("edda").unwrap();
+    w.npcs[e].met = true;
+    w.npcs[e].points = 1000;
+    assert!(!w.unlocked(told) && !w.unlocked(card));
+    for _ in 0..6 {
+        w.min = 720.0;
+        w.talk(e)
+    }
+    assert!(w.unlocked(told), "Edda never mentioned it");
+    w.p.gold = 1000;
+    let (s, price) = w.shop_stock("store").into_iter().find(|s| s.0.of == Some(it("crab_jelly"))).unwrap();
+    assert!(w.buy(&s, price, 5));
+    assert_eq!(w.p.gold, 1000 - price, "one card is enough");
+    assert!(w.unlocked(card) && w.p.count(it("recipe_card")) == 0);
+    assert!(w.shop_stock("store").iter().all(|s| s.0.of != Some(it("crab_jelly"))));
+    // everyone who has something to teach has something to say about it
+    for r in &DATA.recipes {
+        if matches!(r.unlock, sim::data::Unlock::Heart(..)) {
+            assert!(sim::lessons::lesson(r.out.key()).is_some(), "{} is handed over in silence", r.out.key())
+        }
+    }
+}
+
+#[test]
+fn nothing_stands_in_a_doorway() {
+    for d in &DATA.interiors {
+        for (y, r) in d.rows.iter().enumerate() {
+            let r: Vec<char> = r.chars().collect();
+            for (x, _) in r.iter().enumerate().filter(|(_, c)| **c == '=') {
+                for k in [x - 1, x + 1] {
+                    assert!(matches!(r[k], '.' | 'r'), "{:?}: {} is in the way at {k},{y}", d.id, r[k])
+                }
+            }
+        }
+        let last = d.rows.last().unwrap();
+        assert!(last.chars().all(|c| matches!(c, '#' | 'D' | ' ')), "{:?} has no front wall", d.id)
+    }
+}
+
+/// The postman comes to the farm in the morning, and is behind his counter by eleven.
+#[test]
+fn the_postman_does_his_round() {
+    let mut w = world();
+    let i = sim::data::npc_ix("rufus").unwrap();
+    let mut seen = vec![];
+    while w.min < 1140.0 {
+        w.tick(0.1, &Control::default());
+        let n = &w.npcs[i];
+        if n.path.is_empty() && seen.last() != Some(&n.goal) {
+            seen.push(n.goal.clone())
+        }
+    }
+    for g in ["farm.mailbox", "postoffice.counter", "postoffice.table"] {
+        assert!(seen.iter().any(|s| s == g), "never at {g}: {seen:?}")
+    }
 }

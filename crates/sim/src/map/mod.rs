@@ -38,6 +38,7 @@ pub enum MapId {
     GableHouse,
     LampHouse,
     Bakery,
+    PostOffice,
 }
 
 use MapId::*;
@@ -50,9 +51,9 @@ use interior::*;
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 28] = [
+pub const STATIC_MAPS: [MapId; 29] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
-    Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery,
+    Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
 ];
 
 impl MapId {
@@ -87,6 +88,7 @@ impl MapId {
             GableHouse => "gablehouse",
             LampHouse => "lamphouse",
             Bakery => "bakery",
+            PostOffice => "postoffice",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -123,6 +125,7 @@ impl MapId {
             GableHouse => "Gable House",
             LampHouse => "The Lamp House",
             Bakery => "Fennick & Fell, Bakers",
+            PostOffice => "The Post Office",
         }
     }
     /// Where something happens: `in the Whisperwood`.
@@ -275,6 +278,12 @@ impl Map {
 
     pub fn is_wild(&self, x: i32, y: i32) -> bool {
         self.inside(x, y) && self.wild[(y * self.w + x) as usize] && !self.is_solid(x, y)
+    }
+
+    /// Soil here and no rock, sand or water touching it: somewhere a plant would grow.
+    pub fn verdant(&self, x: i32, y: i32) -> bool {
+        matches!(self.at(x, y), G::Grass | G::Meadow)
+            && (-1..=1).all(|a| (-1..=1).all(|b| !matches!(self.at(x + a, y + b), G::Rock | G::Sand | G::Water | G::Cliff)))
     }
 
     pub fn warp_at(&self, x: i32, y: i32) -> Option<&Warp> {

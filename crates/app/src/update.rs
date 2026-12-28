@@ -1,18 +1,20 @@
 //! Updates. Only builds made by the release workflow have an address to ask; anything built from source never does.
-//! Once a day the game reads a short list of the newest files. Nothing is fetched until the player says so, and the
-//! new program has to match its checksum and start before it takes the old one's place, which is kept beside it.
+//! Once a day the game reads a short list of the newest files. It fetches a newer program by itself, or when the player
+//! says so, whichever is set. The new program has to match its checksum and start before it takes the old one's place, which is kept beside it.
 //! `curl` does the talking: Windows, macOS and SteamOS all ship it, with the system's own certificates and proxy.
-use game::Update;
+use game::{Ask, Update};
 use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::mpsc::{channel, Receiver, Sender};
+use std::sync::mpsc::{channel, Receiver, Sender, TryRecvError};
 use std::time::{Duration, Instant, SystemTime};
 
 /// Such as `https://github.com/owner/repo/releases`.
 const BASE: Option<&str> = option_env!("WICKMERE_UPDATES");
 const HERE: &str = env!("CARGO_PKG_VERSION");
 const DAY: u64 = 86400;
+/// Seconds between tries when there was no answer.
+const AGAIN: u64 = 3600;
 
 /// The name of this system's program in a release.
 fn asset() -> Option<&'static str> {
@@ -26,6 +28,14 @@ fn asset() -> Option<&'static str> {
         None
     }
 }
+
+const NO_ANSWER: &str = "Can't reach the download page";
+/// A program opened straight from the downloads folder on a Mac runs from a sealed copy.
+const NO_ROOM: &str = if cfg!(target_os = "macos") {
+    "Can't write here. Move the game to Applications, open it from there and try again"
+} else {
+    "Can't write to the game's folder"
+};
 
 type Version = (u32, u32, u32);
 /// Exactly three plain numbers. Anything else is refused, since it goes into an address.
@@ -49,8 +59,9 @@ struct Offer {
     version: String,
     sha: String,
     size: u64,
+    notes: Vec<String>,
 }
-/// `version 1.2.3`, then a line per file: checksum, size, name.
+/// `version 1.2.3`, then what's new as `note ...`, and a line per file: checksum, size, name.
 fn manifest(t: &str, file: &str) -> Option<Offer> {
     let mut l = t.lines();
     let v = l.next()?.strip_prefix("version ")?.trim();
@@ -61,11 +72,16 @@ fn manifest(t: &str, file: &str) -> Option<Offer> {
         (name == file && sha.len() == 64 && sha.bytes().all(|b| b.is_ascii_hexdigit()))
             .then(|| size.parse().ok())
             .flatten()
-            .map(|size| Offer { version: v.into(), sha: sha.to_lowercase(), size })
+            .map(|size| Offer { version: v.into(), sha: sha.to_lowercase(), size, notes: notes(t) })
     })
 }
+/// A few short plain lines, whatever the list says.
+fn notes(t: &str) -> Vec<String> {
+    let v = t.lines().filter_map(|l| l.strip_prefix("note "));
+    v.take(8).map(|l| l.chars().filter(|c| !c.is_control()).take(110).collect()).collect()
+}
 
-fn quiet(program: &std::ffi::OsStr) -> Command {
+pub fn quiet(program: &std::ffi::OsStr) -> Command {
     let mut c = Command::new(program);
     c.stdin(Stdio::null()).stderr(Stdio::null());
     // Steam points these at its own libraries, which other programs may not get on with
@@ -132,10 +148,10 @@ fn install(base: &str, file: &str, o: &Offer, exe: &Path, tell: &dyn Fn(Update))
     let r = fetch(base, file, o, &new, tell).and_then(|_| {
         let old = beside(exe, "-old");
         let _ = std::fs::remove_file(&old);
-        std::fs::rename(exe, &old).map_err(|_| "Can't write to the game's folder")?;
+        std::fs::rename(exe, &old).map_err(|_| NO_ROOM)?;
         std::fs::rename(&new, exe).map_err(|_| {
             let _ = std::fs::rename(&old, exe);
-            "Can't write to the game's folder"
+            NO_ROOM
         })
     });
     if r.is_err() {
@@ -144,7 +160,7 @@ fn install(base: &str, file: &str, o: &Offer, exe: &Path, tell: &dyn Fn(Update))
     r
 }
 fn fetch(base: &str, file: &str, o: &Offer, new: &Path, tell: &dyn Fn(Update)) -> Result<(), &'static str> {
-    std::fs::write(new, b"").map_err(|_| "Can't write to the game's folder")?;
+    std::fs::write(new, b"").map_err(|_| NO_ROOM)?;
     tell(Update::Loading(0));
     let mut c = curl(base)
         .arg("--max-filesize")
@@ -174,7 +190,7 @@ fn fetch(base: &str, file: &str, o: &Offer, new: &Path, tell: &dyn Fn(Update)) -
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(new, std::fs::Permissions::from_mode(0o755)).map_err(|_| "Can't write to the game's folder")?;
+        std::fs::set_permissions(new, std::fs::Permissions::from_mode(0o755)).map_err(|_| NO_ROOM)?;
     }
     if !starts(new, &o.version) {
         return Err("The new version won't run here");
@@ -182,68 +198,130 @@ fn fetch(base: &str, file: &str, o: &Offer, new: &Path, tell: &dyn Fn(Update)) -
     Ok(())
 }
 
+enum News {
+    State(Update),
+    Notes(Vec<String>),
+}
 pub struct Updater {
-    on: Option<(&'static str, &'static str, PathBuf)>,
+    on: Option<(String, &'static str, PathBuf)>,
     note: PathBuf,
-    rx: Option<Receiver<Update>>,
-    checked: bool,
+    rx: Option<Receiver<News>>,
+    /// Told what the last answer was, on starting.
+    told: bool,
+    /// When it is time to ask again.
+    next: u64,
+    /// A version that wouldn't install by itself. It isn't tried again until the player asks.
+    stuck: String,
 }
 impl Updater {
     pub fn new(dir: &Path) -> Updater {
-        let on = BASE.filter(|b| !b.is_empty()).zip(asset()).and_then(|(b, a)| Some((b, a, std::env::current_exe().ok()?)));
-        Updater { on, note: dir.join("updates.txt"), rx: None, checked: false }
+        let on =
+            BASE.filter(|b| !b.is_empty()).zip(asset()).and_then(|(b, a)| Some((b.into(), a, std::env::current_exe().ok()?)));
+        Updater { on, note: dir.join("updates.txt"), rx: None, told: false, next: 0, stuck: String::new() }
     }
     pub fn none() -> Updater {
-        Updater { on: None, note: PathBuf::new(), rx: None, checked: true }
+        Updater { on: None, note: PathBuf::new(), rx: None, told: true, next: 0, stuck: String::new() }
     }
-    fn go(&mut self, f: impl FnOnce(Sender<Update>) + Send + 'static) {
-        let (tx, rx) = channel();
+    fn go(&mut self, f: impl FnOnce(&dyn Fn(News)) + Send + 'static) {
+        let (tx, rx): (Sender<News>, _) = channel();
         self.rx = Some(rx);
-        std::thread::spawn(move || f(tx));
+        std::thread::spawn(move || {
+            f(&|n| {
+                let _ = tx.send(n);
+            })
+        });
     }
     /// Called with every update of the game.
     pub fn tick(&mut self, g: &mut game::Game) {
         let Some((base, file, exe)) = self.on.clone() else { return };
+        g.updates.able = true;
         if let Some(rx) = &self.rx {
-            while let Ok(u) = rx.try_recv() {
-                g.update_state = u
-            }
-        }
-        if !self.checked && g.settings.updates {
-            self.checked = true;
-            // when we last asked, and what the answer was
-            let t = std::fs::read_to_string(&self.note).unwrap_or_default();
-            let (when, seen) = t.trim().split_once(' ').unwrap_or(("0", ""));
-            let now = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).map_or(0, |d| d.as_secs());
-            if newer(seen) {
-                g.update_state = Update::Offered(seen.into())
-            }
-            if now.abs_diff(when.parse().unwrap_or(0)) > DAY {
-                let note = self.note.clone();
-                self.go(move |tx| {
-                    if let Some(o) = ask(base, file) {
-                        if let Some(d) = note.parent() {
-                            let _ = std::fs::create_dir_all(d);
-                        }
-                        let _ = std::fs::write(&note, format!("{now} {}\n", o.version));
-                        let _ = tx.send(if newer(&o.version) { Update::Offered(o.version) } else { Update::None });
+            loop {
+                match rx.try_recv() {
+                    Ok(News::State(u)) => g.update_news(u),
+                    Ok(News::Notes(n)) => g.updates.notes = n,
+                    Err(TryRecvError::Empty) => break,
+                    Err(TryRecvError::Disconnected) => {
+                        self.rx = None;
+                        break;
                     }
-                });
+                }
             }
         }
-        if std::mem::take(&mut g.update_wanted) {
-            g.update_state = Update::Loading(0);
-            self.go(move |tx| {
-                let tell = |u| {
-                    let _ = tx.send(u);
+        let now = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+        if !self.told {
+            self.told = true;
+            // when we last asked, what the answer was, and what was new in it
+            let t = std::fs::read_to_string(&self.note).unwrap_or_default();
+            let (when, seen) = t.lines().next().and_then(|l| l.trim().split_once(' ')).unwrap_or(("0", ""));
+            let when = when.parse().unwrap_or(0);
+            // a clock that has been put back mustn't stop us asking
+            self.next = if when > now { 0 } else { when + DAY };
+            if g.settings.updates && newer(seen) {
+                g.updates.notes = notes(&t);
+                g.update_news(Update::Offered(seen.into()))
+            }
+        }
+        // one thing at a time, and nothing more once the new version is in place
+        if self.rx.is_some() || matches!(g.updates.state, Update::Ready(_)) {
+            g.updates.ask = None;
+            return;
+        }
+        let asked = g.updates.ask.take();
+        if asked == Some(Ask::Check) || asked.is_none() && g.settings.updates && now >= self.next {
+            self.next = now + AGAIN;
+            let (note, aloud) = (self.note.clone(), asked.is_some());
+            if aloud {
+                g.update_news(Update::Checking)
+            }
+            return self.go(move |tell| match ask(&base, file) {
+                Some(o) => {
+                    if let Some(d) = note.parent() {
+                        let _ = std::fs::create_dir_all(d);
+                    }
+                    let lines: String = o.notes.iter().map(|n| format!("note {n}\n")).collect();
+                    let _ = std::fs::write(&note, format!("{now} {}\n{lines}", o.version));
+                    let new = newer(&o.version);
+                    tell(News::Notes(o.notes));
+                    if new {
+                        tell(News::State(Update::Offered(o.version)))
+                    } else {
+                        tell(News::State(if aloud { Update::Latest } else { Update::None }))
+                    }
+                }
+                None if aloud => tell(News::State(Update::Failed(NO_ANSWER.into()))),
+                None => {}
+            });
+        }
+        let by_itself = match &g.updates.state {
+            Update::Offered(v) if g.settings.updates && g.settings.fetch && *v != self.stuck => Some(v.clone()),
+            _ => None,
+        };
+        if asked == Some(Ask::Fetch) || by_itself.is_some() {
+            let quietly = asked.is_none();
+            if let Some(v) = by_itself {
+                self.stuck = v
+            }
+            g.update_news(Update::Loading(0));
+            self.go(move |tell| {
+                let fail = |v: Option<String>, why: &str| {
+                    // nobody asked, so nobody needs to hear; the offer stands
+                    tell(News::State(match v {
+                        Some(v) if quietly => Update::Offered(v),
+                        _ if quietly => Update::None,
+                        _ => Update::Failed(why.into()),
+                    }))
                 };
-                match ask(base, file) {
-                    Some(o) if newer(&o.version) => match install(base, file, &o, &exe, &tell) {
-                        Ok(()) => tell(Update::Ready(o.version)),
-                        Err(e) => tell(Update::Failed(e.into())),
-                    },
-                    Some(_) => tell(Update::None),
-                    None => tell(Update::Failed("Can't reach the download page".into())),
+                match ask(&base, file) {
+                    Some(o) if newer(&o.version) => {
+                        tell(News::Notes(o.notes.clone()));
+                        match install(&base, file, &o, &exe, &|u| tell(News::State(u))) {
+                            Ok(()) => tell(News::State(Update::Ready(o.version))),
+                            Err(e) => fail(Some(o.version), e),
+                        }
+                    }
+                    Some(_) => tell(News::State(Update::Latest)),
+                    None => fail(None, NO_ANSWER),
                 }
             });
         }
@@ -277,8 +355,11 @@ mod tests {
         }
         assert!(version("0.10.0") > version("0.9.9"));
         let sha = "ab".repeat(32);
-        let t = format!("version 1.2.3\n{sha} 10 other\n{sha} 42 mine\n");
-        assert_eq!(manifest(&t, "mine"), Some(Offer { version: "1.2.3".into(), sha: sha.clone(), size: 42 }));
+        let t = format!("version 1.2.3\nnote Better hats\n{sha} 10 other\n{sha} 42 mine\n");
+        assert_eq!(
+            manifest(&t, "mine"),
+            Some(Offer { version: "1.2.3".into(), sha: sha.clone(), size: 42, notes: vec!["Better hats".into()] })
+        );
         for (t, f) in
             [(t.as_str(), "missing"), ("<html>", "mine"), ("version ../..\n", "mine"), ("version 1.2.3\nabc 42 mine\n", "mine")]
         {

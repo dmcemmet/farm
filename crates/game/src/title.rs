@@ -15,12 +15,15 @@ pub enum Page {
     Erase(usize),
     Credits,
     Controls,
+    /// Whether to go back to the settings afterwards.
+    Updates(bool),
 }
 
 #[derive(Default)]
 pub struct TitleMem {
     pub saves: Vec<Option<(String, String)>>,
     pub avatar: Avatar,
+    pub dressing: crate::dress::Dressing,
     pub name: String,
     pub farm: String,
     pub field: usize,
@@ -37,6 +40,14 @@ pub struct TitleMem {
     pub straight: bool,
 }
 impl TitleMem {
+    /// A blank page for somebody new.
+    pub fn begin(&mut self) {
+        self.avatar = Avatar::fresh();
+        self.dressing = Default::default();
+        (self.name, self.farm) = ("Robin".into(), "Wickfield".into());
+        self.field = 0;
+        self.dirty = true
+    }
     pub fn refresh(&mut self, s: &dyn Store) {
         self.saves = (0..3)
             .map(|i| {
@@ -154,11 +165,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 }
                 if cx.button("new", r(x, y, 120, 19), "New farm") {
                     next = Page::Create;
-                    tm.avatar = Avatar::default();
-                    tm.name = "Robin".into();
-                    tm.farm = "Wickfield".into();
-                    tm.field = 0;
-                    tm.dirty = true
+                    tm.begin()
                 }
                 y += 23;
                 if cx.button("opt", r(x, y, 58, 19), "Settings") {
@@ -177,13 +184,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 }
                 // a quiet word in the corner when there is something newer
                 let b = r(6, vh - 36, 132, 18);
-                match &g.update_state {
-                    Update::None => {}
-                    Update::Offered(v) => {
-                        if cx.button("upd", b, &format!("Get version {v}")) {
-                            g.update_wanted = true
-                        }
-                    }
+                match &g.updates.state {
                     Update::Loading(n) => {
                         cx.text_out(8, vh - 28, &format!("Fetching the new version: {n}%"), CREAM);
                     }
@@ -193,10 +194,15 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                             g.quit = true
                         }
                     }
-                    Update::Failed(why) => {
-                        cx.text_out(8, vh - 48, why, CREAM);
-                        if cx.button("upd", b, "Try again") {
-                            g.update_wanted = true
+                    s => {
+                        let label = match s {
+                            Update::Offered(v) => format!("Get version {v}"),
+                            Update::Failed(_) => "Updates".into(),
+                            _ if g.updates.fresh => "What's new".into(),
+                            _ => String::new(),
+                        };
+                        if !label.is_empty() && cx.button("upd", b, &label) {
+                            next = Page::Updates(false)
                         }
                     }
                 }
@@ -240,7 +246,8 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
             Page::Options => {
                 let a = r(vw / 2 - 190, vh / 2 - 102, 380, 206);
                 cx.window(a, "Settings");
-                match menus::system(cx, a.inset(10), &mut g.settings, false) {
+                match menus::system(cx, a.inset(10), &mut g.settings, &g.updates, false) {
+                    Out::Go(Menu::Updates) => next = Page::Updates(true),
                     Out::Go(_) => {
                         next = Page::Controls;
                         tm.straight = false
@@ -252,6 +259,17 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 }
                 if inp.hit(Act::Back) {
                     next = Page::Main
+                }
+            }
+            Page::Updates(deep) => {
+                let a = r(vw / 2 - 190, vh / 2 - 103, 380, 206);
+                match menus::updates(cx, a, &mut g.updates, false) {
+                    Out::Close => next = if *deep { Page::Options } else { Page::Main },
+                    Out::Restart => {
+                        g.restart = true;
+                        g.quit = true
+                    }
+                    _ => {}
                 }
             }
             Page::Controls => {
@@ -292,7 +310,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
             let slot = g.title.saves.iter().position(|s| s.is_none()).unwrap_or(0);
             let nm = g.title.name.trim().to_string();
             let fm = g.title.farm.trim().to_string();
-            let seed = if g.title.seed != 0 { g.title.seed } else { key(&format!("{nm}{fm}{}", g.clock), &[]) };
+            let seed = if g.title.seed != 0 { g.title.seed } else { key(&format!("{nm}{fm}{}{}", g.clock, inp.luck), &[]) };
             let w = World::new(
                 seed,
                 if nm.is_empty() { "Robin" } else { &nm },
@@ -311,145 +329,16 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
 }
 
 fn create(cx: &mut Cx, tm: &mut TitleMem, she: &mut bool, next: &mut Page, act: &mut Option<(u8, usize)>) {
-    let (vw, vh) = (cx.w(), cx.h());
-    let a = r(vw / 2 - 190, vh / 2 - 98, 380, 206);
+    use crate::dress::*;
+    let a = r((cx.w() - W) / 2, (cx.h() - H) / 2 + 4, W, H);
     cx.window(a, "Who's moving in?");
     let b = a.inset(11);
-    // preview
-    cx.well(r(b.x, b.y + 4, 106, 138));
-    let l = tm.avatar.look();
-    let k = key(&format!("{l:?}"), &[]);
-    cx.face(&l, "happy", b.x + 5, b.y + 6, true);
-    let d = [Dir::Down, Dir::Right, Dir::Up, Dir::Left][((cx.t * 0.7) as usize) % 4];
-    let f = (cx.t * 6.0) as u8 % 4;
-    let s = cx.sprite("cc", &[k as u32, d as u32, f as u32], || art::chars::sprite(&l, d, art::chars::Pose::Walk(f)));
-    cx.put(s, b.x + 37, b.y + 94);
-    // names
-    let x = b.x + 114;
-    for (i, lab) in ["Name", "Farm"].iter().enumerate() {
-        let f = r(x + 40, b.y + 4 + i as i32 * 19, 118, 16);
-        cx.text(x, f.y + 4, lab, INK);
-        let q = cx.area(key("fld", &[i as u32]), f);
-        cx.well(f);
-        if q.hot {
-            cx.frame(f, 0xffe09030)
-        }
-        if q.click {
-            tm.field = i;
-            tm.dirty = true
-        }
-        let t = if i == 0 { &mut tm.name } else { &mut tm.farm };
-        if tm.field == i {
-            if tm.dirty && !cx.inp.text.is_empty() {
-                t.clear()
-            }
-            for c in cx.inp.text.chars() {
-                if t.chars().count() < 12 && (font::GLYPHS.contains_key(&c) || c == ' ') {
-                    t.push(c);
-                    tm.dirty = false
-                }
-            }
-            for _ in 0..cx.inp.backspace {
-                t.pop();
-                tm.dirty = false
-            }
-        }
-        let e = cx.raw(f.x + 5, f.y + 4, t, INK);
-        if tm.field == i && (cx.t * 2.0) as i32 % 2 == 0 {
-            cx.fill(r(e, f.y + 3, 1, 9), INK)
-        }
-        if cx.button(&format!("rn{i}"), r(f.x2() + 4, f.y, 44, 16), "Dice") {
-            let v: &[&str] = if i == 0 {
-                &[
-                    "Robin", "Wren", "Alder", "Marlow", "Juno", "Tamsin", "Cass", "Ida", "Bo", "Odessa", "Fern", "Rafi", "Nico",
-                    "Sunny",
-                ]
-            } else {
-                &[
-                    "Wickfield",
-                    "Mossgate",
-                    "Thistledown",
-                    "Candlewick",
-                    "Bramble",
-                    "Larkrise",
-                    "Honeycomb",
-                    "Oxbow",
-                    "Hollow",
-                    "Firefly",
-                ]
-            };
-            let k = v.iter().position(|n| *n == t.as_str()).map_or(0, |k| k + 1) % v.len();
-            *t = v[k].into();
-        }
-    }
-    let av = &mut tm.avatar;
-    let rows: [(&str, &mut u8, u8); 8] = [
-        ("Skin", &mut av.skin, SKINS.len() as u8),
-        ("Hair", &mut av.hair, HAIRS.len() as u8),
-        ("Hair colour", &mut av.haircol, HAIRCOLS.len() as u8),
-        ("Eyes", &mut av.eye, EYECOLS.len() as u8),
-        ("Outfit", &mut av.top, TOPS.len() as u8),
-        ("Outfit colour", &mut av.topcol, CLOTHCOLS.len() as u8),
-        ("Trousers", &mut av.bottom, BOTTOMCOLS.len() as u8),
-        ("Extra", &mut av.acc, ACCS.len() as u8),
-    ];
-    for (i, (n, v, m)) in rows.into_iter().enumerate() {
-        let y = b.y + 45 + i as i32 * 15;
-        cx.text(x, y + 3, n, INK);
-        if cx.button(&format!("l{i}"), r(x + 82, y, 22, 14), "<") {
-            *v = (*v + m - 1) % m
-        }
-        let val = match i {
-            1 => HAIRS[*v as usize].to_string(),
-            4 => TOPS[*v as usize].into(),
-            7 => ACCS[*v as usize].trim_start_matches("hat_").into(),
-            _ => String::new(),
-        };
-        let col = match i {
-            0 => SKINS[*v as usize],
-            2 => HAIRCOLS[*v as usize],
-            3 => EYECOLS[*v as usize],
-            5 => CLOTHCOLS[*v as usize],
-            6 => BOTTOMCOLS[*v as usize],
-            _ => 0,
-        };
-        if val.is_empty() {
-            cx.fill(r(x + 116, y + 1, 48, 12), INK);
-            cx.fill(r(x + 117, y + 2, 46, 10), rgb(col))
-        } else {
-            cx.text_mid(x + 140, y + 3, &val, SOFT)
-        }
-        if cx.button(&format!("r{i}"), r(x + 176, y, 22, 14), ">") {
-            *v = (*v + 1) % m
-        }
-    }
-    if cx.button("rnd", r(b.x, b.y + 146, 106, 16), "Surprise me") {
-        tm.seed = tm.seed.wrapping_add(1);
-        let h = |k: u32, m: usize| (hash(tm.seed as i32, k as i32, 5) % m as u32) as u8;
-        *av = Avatar {
-            skin: h(1, 6),
-            hair: h(2, HAIRS.len()),
-            haircol: h(3, HAIRCOLS.len()),
-            eye: h(4, EYECOLS.len()),
-            top: h(5, TOPS.len()),
-            topcol: h(6, CLOTHCOLS.len()),
-            bottom: h(7, BOTTOMCOLS.len()),
-            acc: h(8, ACCS.len()),
-        };
-        tm.seed = 0;
-        tm.seed = tm
-            .seed
-            .max(hash(av.skin as i32, av.hair as i32 * 13 + av.acc as i32, av.haircol as u32 + av.topcol as u32 * 31) as u64);
-    }
-    if cx.button("bk", r(b.x, b.y2() - 18, 80, 18), "Back") || cx.inp.hit(Act::Back) {
+    let names = Naming { words: [&mut tm.name, &mut tm.farm], field: &mut tm.field, dirty: &mut tm.dirty };
+    pages(cx, b, &mut tm.dressing, &mut tm.avatar, she, Some(names));
+    if cx.button("bk", r(b.x, b.y2() - 17, 106, 18), "Back") || cx.inp.hit(Act::Back) {
         *next = Page::Main
     }
-    if sim::lang::now() == sim::lang::Lang::Polish
-        && cx.button("she", r(b.x + 86, b.y2() - 18, 148, 18), if *she { "a farmer (she)" } else { "a farmer (he)" })
-    {
-        *she ^= true
-    }
-    if cx.button("go", r(b.x2() - 120, b.y2() - 18, 118, 18), "Move to Wickmere") {
+    if cx.button("go", r(b.x2() - 130, b.y2() - 17, 130, 18), "Move to Wickmere") {
         *act = Some((2, 0))
     }
 }

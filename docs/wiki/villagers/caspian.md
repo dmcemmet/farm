@@ -4,7 +4,7 @@
 
 <img src="../img/people/caspian.png" alt="Caspian" width="192">
 
-> Ah, the heir to the turnips! Caspian Rook. Songs, stories, and a modest unpaid bar tab.
+> Ah, the heir to the turnips! I'm Caspian Rook. I deal in songs, stories, and a modest unpaid bar tab.
 
 A bard who stopped for a night at the inn two years ago and hasn't paid for it since. He has a song about Wickmere with a verse missing.
 

@@ -1,61 +1,61 @@
-a: Oh! Hello. Sorry. I was talking to the lavender. It's a private matter.
+a: Oh! Hello. Sorry, I didn't see you. I was talking to the lavender. It's a private matter.
 a: If a bee lands on you, just stand still. She's reading the label.
 a: I get muddled with people. I'm better with things that hum.
-a: Do you like honey? | I love it. > +5 > [happy]Oh, good. Then the bees will want to meet you. They like to know where it goes. | Not much. > +5 > That's all right. More for the bears. ...There aren't any bears. I like to keep some by, just in case.
+a: Do you like honey? | I love it. > +5 > [happy]Oh, good. Then the bees will want to meet you. They like to know where it goes. | Not much. > +5 > That's all right, it leaves more for the bears. ...There aren't any bears. I just like to keep some by, in case.
 a: That hive's in a mood. I wouldn't say anything to it about the weather.
 a: I'm Mina's husband. People remember me better if I start with that.
 a: You've a dandelion on your sleeve. I'd leave it. It suits you.
 a+morn: They're just waking up. Listen. It's like a very small choir, clearing its throat.
 a+noon: I've brought my lunch out here. The bees don't mind. They're very good about crumbs.
-a+eve: All home. I count them in. Well. I count the hives, and I trust them on the rest.
+a+eve: The bees are all home. I count them in every night. Well, I count the hives, and I trust them on the rest.
 a+rain: Bees don't fly in the rain. They stay in, and fan each other. I think that's lovely.
 b: I say good morning to each hive. If I miss one out, I have to go back. They'd never say. But I'd know.
 b: I'm not very good at talking. But I'm quite good at standing next to someone. I hope that counts.
-b: Bees tell each other where the flowers are by dancing. Imagine that. 'I had a lovely day. Watch my bottom.'
-b: What makes you feel brave? | Having somebody with me. > +8 > Yes. Me, too. One bee's just worried. But ten thousand of them... | I just do it. > +8 > Do you? Without a list? Without a biscuit? ...Goodness.
-b: You have to tell the bees when something happens. A birth, or a wedding. I told them about you. They were very interested.
-b: I made a joke once. It was in the spring, eight years ago. Mina laughed. I've been polishing it ever since, but I don't like to push my luck.
-b: Poppy interviewed me yesterday. She said that I looked 'guilty of something'. I was. I'd had the last bun.
+b: Did you know that bees dance to tell each other where the flowers are? Just imagine it. 'I had a lovely day. Watch my bottom, and I'll show you where.'
+b: What makes you feel brave? | Having somebody with me. > +8 > Yes, me too. One bee on its own is just worried. But when there are ten thousand of them... | I just do it. > +8 > Do you? You just walk up and talk to them? Without a list? Without a biscuit? ...Goodness.
+b: You have to tell the bees whenever something happens, like a birth, or a wedding. So I told them about you. They were very interested.
+b: I made a joke once, eight years ago, in the spring, and Mina laughed. I've been polishing it ever since. But I don't like to push my luck by telling it again.
+b: Poppy interviewed me yesterday, and she told me that I looked 'guilty of something'. I was. I'd had the last bun.
 b: I can't bear a straight line of flowers. It's like they're waiting to be told off.
 b: They only live for six weeks, in summer. And they spend the whole of it making something for the winter that they'll never see. I think about that when I'm cross.
-b: There's a wild swarm in the old oak. I don't tell people. I take off my hat when I go by.
-b: Mina's got ink on her sleeve again. I noticed. I notice everything that she does. I just don't always know what to do about it.
+b: There's a wild swarm in the old oak. I don't tell people about it. I only take off my hat to them when I go by.
+b: Mina's got ink on her sleeve again. I notice everything that she does, you see. I just don't always know what to do about it.
 c: I sat with the hives and told them about my day, and I realised that I'd rather tell you. They took it well.
 c: You know that feeling when a bee lands on your hand, and she's not afraid of you? That's how I felt when you first came round for tea.
-c: I got up in front of people today. At the shop meeting. I said four words. They were, 'I think so, too.' I had to sit down after.
-c: Could I tell you something silly? | It won't be silly. > +10 > I practise saying hello to people. In the mirror. I've got three kinds. I never have to do it with you. You just come round the corner, and it's already out. | Go on. > +10 > I named a queen after you. She's very hard-working, and she's a bit muddy, and everybody follows her about.
+c: I got up in front of people today, at the shop meeting, and I said five whole words. They were, 'I think so, too.' I had to sit down after.
+c: Could I tell you something silly? | It won't be silly. > +10 > I practise saying hello to people in the mirror, and I've got three kinds. But I never need them with you. You just come round the corner, and it's already out. | Go on. > +10 > I named a queen after you. She's very hard-working, and she's a bit muddy, and everybody follows her about.
 c: If you're ever sad, come and put your ear to the third hive. You don't have to do anything. It's just nice to hear somebody else getting on with it.
-c: You're a sort of flower, you know. Things come out better around you. ...Oh, dear. I said that out loud. I'll be in the shed.
+c: You're a sort of flower, you know, because things come out better when you're around. ...Oh, dear. I said that out loud. I'll be in the shed.
 c+eve: Sit on this bench a minute. It's still warm. The bees have been leaning on that wall all day.
 spring+a: Don't mow the clover! Please. It's breakfast.
-spring+b: The first flight! They come out all wobbly, and blinking. I bring a flask. I wouldn't miss it.
+spring+b: It's their first flight of the year! They come out all wobbly, and blinking. So I bring a flask and I sit with them. I wouldn't miss it.
 spring+c: I planted a patch of borage by your fence. It's not for you. It's for the bees who live by you. ...It's a bit for you.
 summer+a: They're so busy. I just try to keep out of the way, and look encouraging.
 summer+b: The honey's coming in dark this year. That's the elder. It tastes of being allowed to stay up late.
-summer+c: Mina fell asleep in the garden, and a bee went to sleep on her hat. I just stood there until they both woke up. Two hours. I've never been so happy.
+summer+c: Mina fell asleep in the garden, and a bee went to sleep on her hat. So I just stood there for two hours, until they both woke up. I've never been so happy.
 fall+a: I'm putting the hives to bed. There's a lot of tucking in.
-fall+b: They throw the drones out, in the fall. The boys. They just sit there on the step, looking confused. I leave a saucer out. I know that it makes no difference.
+fall+b: In the fall they throw the drones out, the boys, and they just sit there on the step, looking confused. So I leave a saucer out for them. I know that it makes no difference.
 fall+c: I made you a honey cake. I dropped it, and then I picked it up. I'm telling you because I couldn't look at you if I didn't.
-winter+a: They're all in there. In a ball. Taking turns in the middle. That's how they do it. Isn't that a good idea?
+winter+a: The bees are all in there, in a ball, to keep warm. And they take turns at being in the middle. Isn't that a good idea?
 winter+b: I knock on the hive, in the snow. Just gently. And they hum back. It's the best sound there is.
 winter+c: You looked cold, so I've brought you my other jumper. I've only got the two. So now we match.
 sun: Sundays are for scraping frames. It's sticky, and it's quiet, and there's nobody to be clever at.
-sat: I had a stall at the market. I sold nothing. I'd hidden the sign behind the honey. I didn't want to be a bother.
-fri: It's Friday. I've had a lie-down, and a talk with myself. I'm ready. I'm nearly ready.
+sat: I had a stall at the market, but I sold nothing. I think it's because I'd hidden the sign behind the honey. I didn't want to be a bother.
+fri: It's Friday, so I've had a lie-down, and a talk with myself, and now I'm ready to go to the inn. ...I'm nearly ready.
 inn: It's very loud. I've found that if I hum, it turns into a hive.
-inn+b: Mina's laughing. Look. No, don't look. ...Isn't she something?
+inn+b: Look, Mina's laughing. No, don't look, she'll stop. ...Isn't she something?
 inn+c: I said hello to six people. SIX. And one of them was Greta.
 party: I do like to dance. Nobody ever asks, so I've never had to explain it.
 party+c: Would you hold my hat? I'm going to ask my wife to dance. I've been doing it for eleven years, and my knees still go.
 dark: They won't cross the harbour after dusk. They get to the water, and they just turn round. It's like they're looking for something that somebody's moved.
-lit: They came home LATE! Last night! By the light! They were all furry with gorse, from right across the bay! I cried on them!
+lit: The bees came home LATE last night, because of the light! They'd been right across the bay, and they were all furry with gorse! I cried on them!
 y2: The sailors asked if my honey was for sale. I said, 'Oh, I shouldn't think so.' Mina had to come over and explain to me what I do for a living.
-y3: I carried the hives upstairs in the flood. Six of them. Into the bedroom. We slept with them for four days. Nobody was stung. I think that they knew.
+y3: I carried six hives upstairs in the flood, into the bedroom, and we slept with them for four days. Nobody was stung. I think they knew that we were all in it together.
 y4: There's forty thousand bees in that orchard. I wrote it on my hand, and I stood up in the meeting. And I read out my hand.
-y5: Mina's the MAYOR! I told the bees. I told them three times. They danced. They might have been going to anyway.
-y6: There are children from other places, now, who've never seen a hive. I say, 'Would you like to put your ear to it?' I'm so good at it, @. I'm good at a thing with PEOPLE.
-y7: No flowers. I'm feeding them sugar water, with a spoon. I sit up. I don't think that you can do it with a spoon. But I'm doing it.
-y8: I made a candle for Hesper. From the first hive that I ever had. She said it smelled of her wedding. I had to go outside.
+y5: Mina's the MAYOR! I told the bees, three times over, and they danced! They might have been going to anyway.
+y6: There are children from other places, now, who've never seen a hive. So I ask them if they'd like to put an ear to it. I'm so good at it, @! I'm good at a thing with PEOPLE!
+y7: There aren't any flowers for them, so I sit up at night, and I feed them sugar water with a spoon. I don't think that you can feed a hive with a spoon. But I'm doing it.
+y8: I made Hesper a candle, with wax from the first hive that I ever had. She told me that it smelled of her wedding. I had to go outside.
 y9: I told the bees that Poppy was leaving. You've got to. They went so quiet. And then they hummed, all together, one long note. I hummed it back.
 y10: The great-great-great-great-granddaughter of your first bee came by today. I introduced myself. I used the second kind of hello.
 a: I'm sorry about my hat. There's a bee under it. She's resting.
@@ -71,14 +71,14 @@ b: Emeric made me a smoker for the hives. He'd put a tiny bee on the lid. He wen
 b: Sable gives me a tonic so that I can sleep. She told me it was 'moonlight and willpower'. I know that it's honey. It's MY honey. It still works.
 b: Bettany hugged me at the market. I'd not been ready. I think that I'm still a bit hugged.
 b: Finn asked if bees and gulls could be friends. We introduced them. It was very polite. It was quite short.
-a: That's borage. That's thyme. That's my foot. Sorry.
+a: Would you like to see what I've planted? That's borage, and that's thyme, and that's... my foot. Sorry.
 a: Do bees go to you? They go to me. I think it's because I don't make any sudden plans.
 c: Hollis told me I'm the best talker he knows. I had to go home and ask Mina what he meant.
 c: Bram doesn't say much, and I don't say much, and he came to mend the shed. When he left, he shook my hand. He said, 'Good talk.' I think he meant it.
 c: Hesper has me read to her. My voice goes wobbly when there's people. With Hesper it just goes along. She says I sound like a warm room.
 spring+b: Edda and I have been trying to say what colour a bee sounds like. We've got it down to three.
 fall+b: I took some honey to Tamsin, up all those steps. I'd counted them so that I'd not be nervous. She said, 'A hundred and nine.' I said, 'A hundred and nine!' We were so pleased.
-winter+b: Greta told me to speak up. So I did. I said, 'Good morning, Greta!' And she jumped. I made GRETA jump. I've told all the hives.
+winter+b: Greta told me to speak up, so I did. I said, 'Good morning, Greta!' And she jumped! I made GRETA jump! I've told all the hives.
 y6+c: The new lady who does the letters asked me if I was 'the' Oswin. I looked behind me.
 == Telling the Bees :: Oswin worries that his wife is keeping something from him.
 - You have to tell the bees things. I told you that. But I've got one that I can't tell them.
@@ -87,18 +87,18 @@ y6+c: The new lady who does the letters asked me if I was 'the' Oswin. I looked 
 ? It might be something nice. > +25 > Do you think so? Like a surprise? ...I hadn't got a list for that. I'd only made the one list. It was all sad ones.
 - I've started bringing her two flowers. I don't know what else you do.
 == The Honey Fair :: Oswin wants to enter his honey and can't bear to be looked at.
-- There's the Harvest Fair. I've got a honey, this year. I think that it might be... I don't want to say. I think that it might be good.
-- But they call your name. And you've got to walk up. Everybody LOOKS at you. I got as far as the rope, last year. I went home, and I lay on the floor.
+- The Harvest Fair's coming, and I've got a honey for it this year. I think that it might be... I don't want to say it. I think that it might be good.
+- But when they call your name, you've got to walk up, and everybody LOOKS at you. Last year I got as far as the rope. Then I went home, and I lay on the floor.
 ? I'll walk up with you. > +35 > Would you? You wouldn't have to say anything. You could just be on that side. I'd only have half as many people to be seen by.
 ? The honey deserves it. > +35 > ...Yes. It isn't fair on the bees, is it? They flew all the way to the heather. I only had to walk to a table.
 == Tall :: Oswin found out that he's the hero of a story.
-{mina_told}- I'm in a BOOK, @. I'm the beekeeper. I've got a cape. I wrestled a man off a CLIFF.
-{!mina_told}- Mina's told me. About the stories. I'm the beekeeper, @. I've got a cape. I wrestled a man off a CLIFF.
+{mina_told}- I'm in Mina's BOOK, @! I'm the beekeeper, and I've got a cape! I wrestled a man off a CLIFF!
+{!mina_told}- Mina's told me about the stories. I'm the beekeeper in them, @! I've got a cape! I wrestled a man off a CLIFF!
 - She said that she'd just written down what she saw. What she SAW. I went and I looked in the mirror for a very long time.
-? She sees you clearly. > +40 +mina:15 > I've been trying to stand like him. The one in the book. I got a cramp. But for a minute, in the garden, I think that I did it.
-? How do you feel? > +40 +mina:10 > Tall. I feel so tall. I walked under the washing line, and I DUCKED. I didn't need to.
+? She sees you clearly. > +40 +mina:15 > I've been trying to stand like the beekeeper in the book. It gave me a cramp. But for a minute, in the garden, I think that I did it.
+? How do you feel? > +40 +mina:10 > I feel so tall. When I walked under the washing line, I even DUCKED. I didn't need to. I just felt that I might.
 == The Swarm :: A swarm settled in the square, and only Oswin could help.
-- There was a swarm in the square. Thousands. They'd landed on the noticeboard. Everybody was shouting. And then somebody said, 'Get Oswin.'
+- There was a swarm in the square, thousands of them, all over the noticeboard. Everybody was shouting. And then somebody said, 'Get Oswin.'
 - And I went out there. And I wasn't frightened. I looked round, and they were ALL looking at me, and I thought, 'Oh. So this is the thing I'm for.'
 ? What did you do? > +40 > I walked up, and I put my hands in. They're gentle, when they've got no home to guard. I carried them down the street in my hat. And people took their own hats off, as I went by.
 ? I wish I'd seen it. > +40 > Mina did. She was in the doorway. She had her pencil out. She'd forgotten to write anything.
@@ -108,29 +108,29 @@ y6+c: The new lady who does the letters asked me if I was 'the' Oswin. I looked 
 ? That's exactly right. > +40 > On Tuesday, he was on this side of the hedge. He said, 'What's that one doing?' I said, 'She's worried, but she's going anyway.' He thought about it. He said, 'Me, too.'
 ? He's lucky to have you. > +40 > I only did what I'd have liked. I think that's most of it. You remember what you needed, and then you go and stand there.
 == Third Hive From the Left :: Oswin lost his oldest hive.
-- [sad]I lost the old hive. The third one. They just didn't hum back. I'd had them since before Poppy.
+- [sad]I lost the third hive, the old one. I hummed to them this morning, and they just didn't hum back. I'd had them since before Poppy.
 - I know that they're only bees. That's what people say. They say it so kindly.
-? They weren't only anything. > +45 > No. They weren't. Thank you. ...I'm going to leave the box there. With the door open. I know it's empty. I'd just like it to be polite.
+? They weren't only anything. > +45 > No. They weren't alone. Thank you. ...I'm going to leave the box there, with the door open. I know that it's empty. I'd just like it to be polite, in case anybody comes.
 ? Tell the others. > +45 > * He goes along the row, and he bends down at each hive, and says it quietly. You wait by the gate. One by one, the hives go still. Then, very softly, the humming begins again.
 == Something Moved In :: The empty hive isn't empty any more.
-- Come and see. Walk slowly. Don't talk. Put your ear here.
+- Come and see, but walk slowly, and don't talk. Now put your ear here, on the empty box.
 * From the old hive, third from the left, comes a small, uncertain hum.
-- Wild ones. From the oak. They just moved IN. I left the door open. That's all I did, @. I left the door open.
+- They're wild ones, from the oak, and they just moved IN. All that I did was leave the door open, @. That's all it was. I left the door open.
 ? That's all anyone can do. > +45 > I told Mina that. She wrote it down. She says that it's the end of chapter ninety-two.
 ? Say hello to them. > +45 > I did all three kinds. They seemed to like the first one. The shy one.
 == The Speech :: Oswin was asked to speak at the harvest supper.
-- I've got to make a speech. A real one. With a beginning. They ASKED me. I said yes, before I could stop myself.
+- I've got to make a speech, a real one, with a beginning. They ASKED me to, and I said yes before I could stop myself.
 - I've written it on my arm. All of it. I ran out at the elbow.
 ? What does it say? > +50 > 'Thank you for having me. I used to think I was a quiet man in a loud place. But I believe that it's a hive, and I just happen to be one of the ones who hum.' ...And then there's a bit about varroa mites.
 ? You'll be wonderful. > +50 > I'm going to look at you. The whole time. If I go wrong, just nod. That's all that I need. One person, nodding.
 == The Pressed Flowers :: Oswin found the flowers he'd given Mina over the years.
-- I was looking for a stamp. In the old ledgers. And they're all there, @. Every flower. One for each day. With the date. All the way back.
-- I thought that she'd thrown them out. I never asked. I just kept bringing them. It was enough, to bring them.
+- I was looking for a stamp in Mina's old ledgers, and they're all in there, @. She's pressed every flower that I ever gave her. There's one for each day, with the date, all the way back.
+- I thought that she threw them out when they died, but I never asked. I just kept bringing her the next one. It was enough, to bring them.
 ? How many are there? > +50 +mina:20 > I got as far as four thousand. And then I found the two-flower days. She'd written something beside them. 'He's worried. Do better.' ...I had to put the book down.
-? What will you bring her today? > +50 +mina:20 > The first one again. A daisy. It's all I could afford, at the time. I'm going to put my good shirt on.
+? What will you bring her today? > +50 +mina:20 > I'll give her the first one again. It was a daisy, because it's all that I could afford at the time. And I'm going to put my good shirt on.
 == A Very Small Choir :: Ten years on, Oswin says what he's been meaning to say.
 - I've been practising something. It's for you. I did it in the mirror, and then I did it to the bees.
 * He takes off his hat. There isn't a bee under it, for once. He looks straight at you.
 - [love]You said good morning to me, the first day, and then you waited. People don't wait. They think it's empty. But you waited, and there was somebody in there. I just wanted to say thank you. From him.
-? Thank you, Oswin. > +50 > That went very well! I only shook a bit! ...I'm going to go and tell them. They were so nervous for me.
-? Which hello was that? > +50 > [happy]It was a new one! It's the fourth kind! I didn't know that I had it! I think you might have brought it with you!
+? Thank you, Oswin. > +50 > That went very well! I only shook a bit! ...I'm going to go and tell the bees. They were so nervous for me.
+? Which hello was that? > +50 > [happy]That was a new hello! It's a fourth kind, and I didn't know that I had it! I think you might have brought it with you!

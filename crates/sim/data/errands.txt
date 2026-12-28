@@ -444,3 +444,19 @@ notice: Something to grind. Corn, if anybody's got it. I like to keep the stone 
 > talk nell :: Tell Nell that the oats came home.
 - He said that? 'They came home'?
 - [happy]Aye. Well. That's what I like about flour. It goes all over the place, and then you're all sat round the one table with it.
+
+[parcel] rufus town | w.netloft ch:1 | No Known Address | apple_pie:1,g:500
+notice: Wanted: somebody with a cloth and a bit of patience. I've a parcel here that's lost its label. - R. Lark, Post Office
+> bring cloth:1 rufus :: Bring Rufus some cloth to wrap a parcel again.
+- That's the very thing. The paper's gone to lace. It's been round and round the coast for years, this one. It's got 'NOT HERE' on it in four different hands.
+- All that I can read is 'Wickmere', and 'the one with the cold'. Bettany knows who's poorly before they do. Would you ask her?
+> talk bettany :: Ask Bettany who 'the one with the cold' is.
+- That could be anybody. It could be everybody, in February. How old is it?
+- ...As old as that? Then I wouldn't know, love. I wasn't here. But Cass would. Take it to Cass. And go gently. He had a cold once, and he's never quite got over it.
+> talk cass :: Take the parcel to Cass.
+- 'The one with the cold.' ...That's my brother's writing. He must've posted it from Saltreach. The same day.
+* It's a handkerchief, with a note pinned to it. 'For the drip. Back by supper. D.'
+- He took my turn in the boat, because I was sneezing. ...I'll hang on to this. Thanks for walking it over.
+> talk rufus :: Tell Rufus that the parcel got there.
+- It was for Cass. From his brother. Oh, my word. And I'd had it on the shelf with the lost umbrellas.
+- [happy]Well. It's there now. I'll cross out the 'NOT HERE'. All four of them.

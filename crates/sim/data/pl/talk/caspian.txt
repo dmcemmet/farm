@@ -21,10 +21,10 @@ Przed południem nigdy nie jestem głodny. Po południu nigdy nie jestem nic inn
 Miałem gotowy wers o twoich oczach, ale kulał, a ja byłem zbyt zajęty patrzeniem w nie.
 W drodze opisywałem różne miejsca nikomu. Teraz chodzę i myślę: „@ musi o tym usłyszeć”.
 Znasz już wszystkie moje opowieści. I wciąż tu jesteś. Czyli to nie mogło chodzić o opowieści.
-Chcesz poznać moje prawdziwe imię? | Powiedz. | Caspian. Niczego tam nie ukrywam. Chciałem zobaczyć, czy zapytasz życzliwie. I tak było. | Jest gorsze? | Caspian Eustachy. Jeśli kiedykolwiek to zaśpiewasz, wyjeżdżam z hrabstwa.
+Chcesz poznać moje prawdziwe imię? | Powiedz. | Wydało się. Niczego tam nie ukrywam. Chciałem tylko zobaczyć, czy zapytasz życzliwie, i tak było. | Jest gorsze? | Caspian Eustachy. Jeśli kiedykolwiek to zaśpiewasz, wyjeżdżam z hrabstwa.
 Pakowałem się co niedzielę, na wszelki wypadek. Od miesięcy się nie pakuję. W torbie mieszka mysz.
 Przy tobie jestem cichszy. Dot zapytała, czy mnie coś nie bierze. A ja na to: „Chyba szczęście”.
-Kłopot ze szczęściem jest taki, że nic się z nim nie rymuje. Próbowałem. „Nieszczęście”. Beznadziejne.
+Kłopot ze szczęściem jest taki, że nic się z nim nie rymuje. Wyszło mi najwyżej „nieszczęście”, a to beznadziejne.
 Przejdź się ze mną do mostu. Nie zagram ani nuty. Chcę tylko usłyszeć to, co ty słyszysz.
 Wszyscy zakochani. Mam wzięcie. Tę samą serenadę sprzedałem trzem osobom.
 Napisałem piosenkę dla twojej rzepy. Ma bardzo głębokie korzenie. Nie przepraszam.
@@ -32,7 +32,7 @@ Zerwałem ci kwiat, a potem wymyśliłem mu życiorys i teraz nie mam serca go o
 Za gorąco na pelerynę. Mam na sobie pelerynę. To się nazywa poświęcenie.
 Zejdź wieczorem na piasek. Fale trzymają rytm lepiej niż Jory.
 Spałem pod gwiazdami. Mogłem spać w łóżku. Pomyślałem, że może będziesz tędy przechodzić.
-Spadający liść! Akord molowy! Drobne, gustowne westchnienie! To moja pora roku.
+Spada liść, a ja słyszę akord molowy i drobne, gustowne westchnienie. To moja pora roku.
 Jesienią woła mnie droga. Kiedyś krzyczała. W tym roku tak jakby tylko odchrząknęła.
 Rano popatrzyliśmy na siebie, droga i ja, i uzgodniliśmy, że spróbujemy żyć osobno.
 Zimą bard służy głównie do ozdobnego zatykania przeciągów.
@@ -46,7 +46,7 @@ Grywałem w większych salach. Nigdy w takiej, w której miałbym ochotę potem 
 Wstawać! Wstawać! Na nogi! Jeśli zobaczę choć jeden palec, który nie wybija rytmu, zagram lament!
 Tę napisałem dla ciebie. Nie powiem tego. Popatrzę w sufit, a ty będziesz wiedzieć.
 Pytam o dawną pieśń o latarni. Wszyscy pamiętają melodię, a potem wzrok ześlizguje im się z niej jak deszcz.
-Śpiewają ją! Pieśń o latarni! Hesper nauczyła mnie ostatniej zwrotki. Nigdy nie było mi tak trudno utrzymać równy głos.
+Śpiewają ją teraz, pieśń o latarni! Hesper nauczyła mnie ostatniej zwrotki i nigdy nie było mi tak trudno utrzymać równy głos.
 Marynarze znają najsprośniejsze piosenki świata. Mam stu nowych przyjaciół i nie mogę powtórzyć ani słowa.
 Powodzi nie da się zaśpiewać do snu. Próbowałem. Ale można śpiewać czterdziestu ludziom na piętrze, aż zrobi się ranek.
 Droga! A ja, który kocham każdą drogę na świecie, wstałem i mówiłem przeciwko niej. Zdziwiłem się nie mniej niż wszyscy.
@@ -69,10 +69,10 @@ Zapytałem Aldera, co robi ze zwrotką, która nie chce przyjść. „Nic” –
 Kiedyś zbierałem wielbicieli. Straciłem rachubę. Listę przyjaciół mam bardzo krótką i znam ją na pamięć.
 Cass podszedł do mnie po piosence i stał. A potem powiedział: „Mm”. Recenzowano mnie w dziewięciu miastach i nigdy tak mi to nie pochlebiło.
 Percival poprosił, żebym nauczył dzieci rymować. Słowo „zupa” jest już stracone. Więcej powiedzieć nie mogę.
-Toby spuścił mi z okna bułkę na sznurku. Nie musiałem przerywać grania. Ten człowiek rozumie sztukę.
+Toby spuścił mi z okna bułkę na sznurku, żebym nie musiał przerywać grania. Ten człowiek rozumie sztukę.
 Pierwszego każdego miesiąca piszę do siostry. Kiedyś pisałem: „I tak nie znasz tego miejsca”. Teraz zna was wszystkich. Pyta o kozę.
 Hesper przysypia na smutnych i budzi się na oklaski. To publiczność idealna.
-Mina naprawiła dach nad estradą. W dwa dni. Śpiewałem o tym dachu latami. Trzeba było wysłać rachunek.
+Mina kazała naprawić dach nad estradą i zeszły na to dwa dni. A ja śpiewałem o tym dachu latami. Trzeba było po prostu wysłać rachunek.
 Pim wyjeżdża z moją drugą lutnią. Powiedziałem mu, że to ta gorsza. Nieprawda.
 Zwrotka, która nie chce przyjść | Caspian ma piosenkę o Wickmere, której nie potrafi skończyć.
 Wyznam ci coś. Mam piosenkę o tej wsi. Ma pierwszą zwrotkę, drugą zwrotkę i dziurę.
@@ -84,18 +84,18 @@ Rachunek | Caspian jest winien gospodzie dwa lata czynszu, a Dot nigdy się o ni
 Poprosiłem Dot o rachunek. Prawdziwy. Miałem gotową piękną mowę i połowę pieniędzy.
 A ona: „Jaki rachunek, złotko?” Dwa lata, @! Odpisuje mnie w pozycji „Rozrywka”!
 Odpracuj to. | Od świtu szoruję garnki. W niczym jeszcze nie byłem taki kiepski. Mówi, że to lepsze niż lutnia.
-Lubi cię tu mieć. | ...Ludzie na ogół nie lubią. Nie przez dwa lata. Lubią przez pierwszy tydzień. Przez tydzień jestem wspaniały.
+Lubi cię tu mieć. | ...Ludzie na ogół tego nie lubią. Nie po dwóch latach. Lubią pierwszy tydzień. Przez tydzień jestem wspaniały.
 Spakowana torba | Caspian miał już wyjechać, a nie wyjechał.
-No i wydało się. Tak, to moja torba. Dyliżans jest o dziesiątej. Zawsze wyjeżdżam, zanim się mną zmęczą.
+No i wydało się. Tak, to moja torba, a ja jadę dyliżansem o dziesiątej. Zawsze wyjeżdżam, zanim się mną zmęczą.
 Taka zasada. Odchodzi się, póki klaszczą. Wtedy nigdy nie trzeba słuchać, jak przestają.
-Zostań i posłuchaj, jak przestają. | I co potem? ...I potem jest po prostu cicho, a ja dalej tu jestem? Co za potworny pomysł. Trzymaj tę torbę. Zanim zmienię zdanie.
-Będziesz do nas pisał? | Miałbym zamiar. Zawsze mam zamiar. Moja siostra mogłaby ci o tym opowiedzieć. ...Do licha. Uciekł mi dyliżans.
-Ja nie klaszczę. Ja tylko tu jestem. | Nie. Ty nie, prawda? Ty nigdy nie. Ty po prostu przychodzisz. Na to nie mam zasady.
+Zostań i posłuchaj, jak przestają. | I co potem? ...Czyli robi się cicho, a ja dalej tu jestem? Co za potworny pomysł. Trzymaj tę torbę, zanim zmienię zdanie.
+Będziesz do nas pisał? | Miałbym zamiar napisać. Zawsze mam zamiar. Moja siostra mogłaby ci o tym opowiedzieć. ...Do licha. Przez to gadanie uciekł mi dyliżans.
+Ja nie klaszczę. Ja tylko tu jestem. | Nie. Ty nie masz mnie dosyć, prawda? Nigdy tak nie było. Ty po prostu ciągle przychodzisz, a na to nie mam zasady.
 Trzecia zwrotka | Caspian skończył piosenkę, bo coś z niej wyjął.
 Jest! Piosenka! A wiesz, co było z nią nie tak? Zakończenie! Ona go nie ma!
 Po prostu idzie w koło. Śpiewasz trzecią zwrotkę, a ona odprowadza cię do pierwszej. Jak ktoś, kto chwyta twoją torbę i wnosi ją z powrotem na górę.
 Próbowałem napisać pożegnanie. A to nie było pożegnanie. Umiałem pisać tylko pożegnania.
-Zaśpiewaj ją wszystkim. | Zaśpiewałem. W piątek. I nie klaskali. Po prostu śpiewali ze mną. Nigdy tak mnie nie ucieszyło, że nikt mnie nie zauważa.
+Zaśpiewaj ją wszystkim. | Zaśpiewałem ją w piątek. I nikt nie klaskał, bo wszyscy śpiewali ze mną. Nigdy tak mnie nie ucieszyło, że nikt mnie nie zauważa.
 Jaki ma tytuł? | „Jedna noc w Wickmere”. To mój najlepszy żart. Lata im zajmie, zanim się połapią.
 Siostra z wizytą | Do Caspiana przyjechała siostra i opowiedziała, jak było naprawdę.
 Przyjechała moja siostra! Jest tu od czterech dni! Opowiedziała WSZYSTKIM o kozie!
@@ -110,10 +110,10 @@ Ucz. Głos ci został. | Nauczyłem Pima porządnej gamy. Zagrał ją. Moje palc
 Oszust | Po wybrzeżu jeździ inny bard i występuje jako Caspian.
 W Saltreach ktoś podaje się za Caspiana Rooka! Ma moją pelerynę! Opowiada mojego BARONA!
 A najgorsze, że podobno jest dobry.
-Wyzwij go! | Pojechałem. Posłuchałem. Ma dziewiętnaście lat, jest przerażony i barona robi lepiej ode mnie. Dałem mu pelerynę. Przecieka. Nauczy się.
-Może jemu bardziej jest to potrzebne. | Wiesz, ja też miałem dziewiętnaście lat. Było mi zimno i też pożyczyłem sobie imię. Wysłałem mu swoje drugie najlepsze piosenki. Święty nie jestem. Najlepsze zostawiłem sobie.
+Wyzwij go! | Pojechałem go posłuchać. Ma dziewiętnaście lat, jest przerażony i barona robi lepiej ode mnie. Więc dałem mu pelerynę. Przecieka, ale się nauczy.
+Może jemu bardziej jest to potrzebne. | Wiesz, ja też miałem kiedyś dziewiętnaście lat, było mi zimno i pożyczyłem sobie imię. Więc wysłałem mu swoje drugie najlepsze piosenki. Najlepsze zostawiłem sobie. Święty nie jestem.
 Pusta scena | Caspian oddaje swój wieczór komuś nowemu.
-Oddałem piątek. Ja! Siedziałem przy stoliku! Na krześle! Z kieliszkiem! Twarzą w *złą stronę*!
+Oddałem komuś cały piątek. Ja! Siedziałem przy stoliku, na krześle, z kieliszkiem, twarzą w *złą stronę*!
 Jest taka dziewczyna ze statków, gra na fujarce. Tak się trzęsła, że pierwsza piosenka miała jeden takt więcej.
 I jak się siedziało? | Widziałem wszystkie twarze. Nigdy ich stamtąd nie widziałem. Patrzą na scenę jak na ogień. Nie miałem pojęcia.
 To było szlachetne. | To była męka. Tak wybijałem rytm, że pękła deska w podłodze. ...Za miesiąc zrobię to znowu.
@@ -121,9 +121,9 @@ Estrada | Wieś chciała uczcić Caspiana, a on był przerażony.
 Chcą nazwać estradę moim imieniem. MOIM. Całe życie próbowałem być uwielbiany, a teraz chciałbym się schować w beczce.
 A jeśli jutro będę okropny? Musieliby patrzeć na tabliczkę!
 To będą kochać okropnego barda. | Wy wszyscy jesteście szaleni. ...Naprawdę byście kochali, co? Siedzielibyście tak i kochali mnie, fałszującego.
-Poproś o coś innego. | Poprosiłem. O haczyk. Przy drzwiach gospody, obok innych. Bez tabliczki. Sam haczyk, a na nim moja własna mokra peleryna.
+Poproś o coś innego. | Poprosiłem ich o haczyk przy drzwiach gospody, obok wszystkich innych. Bez tabliczki. Sam haczyk, a na nim moja własna mokra peleryna.
 Jedna noc | Po dziesięciu latach Caspian reguluje rachunek.
 Mam wyznanie i mam sakiewkę. W tej kolejności.
-Dwanaście lat temu powiedziałem Dot, że zostaję na jedną noc. Dziś podszedłem do lady i za nią zapłaciłem. Za jedną noc. W całości.
+Dwanaście lat temu powiedziałem Dot, że zostaję na jedną noc, i nigdy się nie rozliczyłem. Więc dziś podszedłem do lady i zapłaciłem. Za jedną noc, w całości.
 Co powiedziała? | „Chcesz jeszcze jedną, złotko?” A ja: „Tak, poproszę”. | I zapisała. Czyli jutro mam załatwione. Tak się to robi. Nie miałem pojęcia, że to takie proste.
-A reszta rachunku? | Zapytałem. Mówi, że reszty nigdy na rachunku nie było. Wyszedłem, usiadłem na schodku i niczego nie zapisałem. Ani słowa. Po prostu to miałem.
+A reszta rachunku? | Zapytałem o resztę, a ona mówi, że reszty nigdy na rachunku nie było. Więc wyszedłem, usiadłem na schodku i ani słowa z tego nie zapisałem. Po prostu to miałem.

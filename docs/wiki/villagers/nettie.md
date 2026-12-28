@@ -4,7 +4,7 @@
 
 <img src="../img/people/nettie.png" alt="Nettie" width="192">
 
-> Halt! State yer cargo! ...Turnips. Hah! Captain Crabbe, retired. The sea and I are seein' other people.
+> Halt! State yer cargo! ...Turnips? Hah! I'm Captain Crabbe, retired. The sea and I are seein' other people.
 
 A sea captain, retired to Maren's hut with a gull called Bernard. She hasn't taken a boat out in the dark since the Night, and says that it's her knees.
 
@@ -61,3 +61,4 @@ Talks most about [Maren](../villagers/maren.md), [Linnea](../villagers/linnea.md
 ### Teaches you
 
 - <img src="../img/items/chowder.png" alt="" width="24">&nbsp;[Harbour Chowder](../items.md#chowder) at 3 hearts
+- <img src="../img/items/sloe_cordial.png" alt="" width="24">&nbsp;[Sloe Cordial](../items.md#sloe_cordial) at 5 hearts

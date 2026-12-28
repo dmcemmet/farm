@@ -1,0 +1,298 @@
+# The radio. [section] then `English = Polish`, one line each. See radio.rs for when each section is read.
+# The announcer is Clemency Pike, at the Gannet Point station up the coast. Fergus does the tips.
+[hello]
+This is Gannet Point, and I'm Clemency Pike. Good day to you, wherever you've put the kettle. = Tu stacja Gannet Point, mówi Clemency Pike. Dzień dobry wszystkim, gdziekolwiek stoi wasz czajnik.
+Gannet Point here, with the forecast and a biscuit. = Tu Gannet Point, z prognozą i herbatnikiem.
+Clemency Pike at Gannet Point. I've been up on the roof so that you don't have to. = Clemency Pike, Gannet Point. Byłam na dachu, żeby nikt z was nie musiał.
+Good day. This is the forecast, read from a very windy window. = Dzień dobry. Oto prognoza, czytana przy bardzo nieszczelnym oknie.
+Gannet Point calling the whole coast, and one man on a raft who writes in. = Gannet Point nadaje dla całego wybrzeża i dla pana na tratwie, który do nas pisze.
+You've found us again. Clemency Pike, with tomorrow's sky. = Znowu nas złapaliście. Clemency Pike i jutrzejsze niebo.
+This is Gannet Point. The glass has been tapped, and it has tapped back. = Tu Gannet Point. Postukałam w barometr, a on odpowiedział.
+Clemency Pike here. The gulls and I have talked it over. = Mówi Clemency Pike. Omówiłam sprawę z mewami.
+Gannet Point, on the hour, more or less. Here's what's coming. = Gannet Point, o pełnej godzinie, mniej więcej. Oto, co nadchodzi.
+Hello from Gannet Point. If I sound far away, I am. = Gannet Point wita. Jeśli słychać mnie jak z daleka, to dlatego, że jestem daleko.
+This is Clemency Pike, looking west so that you can look busy. = Tu Clemency Pike. Patrzę na zachód, żebyście wy mogli wyglądać na zajętych.
+[sun]
+Tomorrow: clear, all day. Your crops will want the can. = Jutro pogodnie przez cały dzień. Uprawy będą czekać na konewkę.
+Tomorrow looks fine. I've looked twice, because nobody believes me. = Jutro ładnie. Sprawdziłam dwa razy, bo nikt mi nie wierzy.
+A dry day tomorrow. Good for washing, hay, and saying you'll paint the gate. = Jutro sucho. Dobry dzień na pranie, siano i obiecywanie, że się pomaluje furtkę.
+Tomorrow: sun, and not a cloud worth naming. = Jutro słońce i ani jednej chmury wartej wzmianki.
+Bright tomorrow. Nothing will water your field but you. = Jutro jasno. Pola nie podleje nikt poza wami.
+Fair skies tomorrow. If it rains, I was never here. = Jutro pogodnie. Jeśli spadnie deszcz, to mnie tu nie było.
+Tomorrow will be clear enough to see the mail boat being late. = Jutro będzie tak czysto, że zobaczycie, jak spóźnia się statek z pocztą.
+Dry and settled tomorrow, which is more than I can say for my chair. = Jutro sucho i stabilnie, czego nie mogę powiedzieć o moim krześle.
+[sun.spring]
+A mild, clear day tomorrow. The frogs are already at it. = Jutro łagodnie i pogodnie. Żaby już zaczęły.
+Spring sunshine tomorrow. Leave the big coat on its hook. = Jutro wiosenne słońce. Gruby płaszcz może zostać na wieszaku.
+Clear tomorrow, with that green smell in the air. You know the one. = Jutro czyste niebo i ten zielony zapach w powietrzu. Wiecie, który.
+[sun.summer]
+Hot and clear tomorrow. Water early, and wear a hat you don't mind. = Jutro gorąco i pogodnie. Podlewajcie wcześnie i weźcie kapelusz, którego nie szkoda.
+Tomorrow: blue from one end to the other. Find some shade after dinner. = Jutro błękit od końca do końca. Po obiedzie poszukajcie cienia.
+A long, bright day tomorrow. The sun is in no hurry this time of year. = Jutro długi, jasny dzień. O tej porze roku słońcu się nie spieszy.
+[sun.fall]
+Low gold sun tomorrow, and a nip in the morning. = Jutro niskie, złote słońce i szczypiący poranek.
+Clear tomorrow. You'll hear every leaf land. = Jutro pogodnie. Usłyszycie każdy spadający liść.
+Fine tomorrow. A day to get things in before the weather remembers what month it is. = Jutro ładnie. Pora pozbierać, co trzeba, zanim pogoda przypomni sobie, jaki mamy miesiąc.
+[sun.winter]
+Cold and very clear tomorrow. The light's thin, but it's there. = Jutro mroźno i bardzo czysto. Światło jest liche, ale jest.
+No snow tomorrow. Blue sky, white ground, red noses. = Jutro bez śniegu. Niebieskie niebo, biała ziemia, czerwone nosy.
+Bright tomorrow, for what there is of the day. Be home by lamplight. = Jutro jasno, przynajmniej dopóki trwa dzień. Wróćcie, nim zapalą lampy.
+[rain]
+Rain tomorrow, from breakfast on. Leave the can on its hook. = Jutro deszcz, od samego śniadania. Konewka może zostać na haku.
+Wet tomorrow. The sky will do your watering, free of charge. = Jutro mokro. Niebo podleje za was, bez opłat.
+Tomorrow: rain. The ducks have sent a note of thanks. = Jutro deszcz. Kaczki przysłały podziękowanie.
+Steady rain tomorrow. Animals would rather stay in, and so would I. = Jutro jednostajny deszcz. Zwierzęta wolałyby zostać w środku, i ja też.
+Expect rain tomorrow. If your roof has a hole in it, you'll know by seven. = Jutro spodziewajcie się deszczu. Jeśli dach ma dziurę, dowiecie się o siódmej.
+A grey, soft, wet day tomorrow. A good one for the mine, where it's always the same. = Jutro szaro, miękko i mokro. Dobry dzień na kopalnię, tam zawsze jest tak samo.
+Rain tomorrow, and plenty of it. The field gets a drink and you get a morning off. = Jutro deszcz, i to porządny. Pole się napije, a wy macie wolny poranek.
+Tomorrow it rains. My umbrella has given notice. = Jutro pada. Mój parasol złożył wypowiedzenie.
+Showers tomorrow that will meet up and become rain. = Jutro przelotne opady, które się spotkają i zostaną deszczem.
+Rain tomorrow. Puddles by noon, regrets by one. = Jutro deszcz. Kałuże do południa, żal po pierwszej.
+[storm]
+A storm tomorrow, with thunder in it. Everything will be watered, some of it sideways. = Jutro burza, z grzmotami. Podleje wszystko, miejscami w poprzek.
+Batten down. There's weather coming tomorrow with its sleeves rolled up. = Zabezpieczcie, co się da. Jutro idzie pogoda z podwiniętymi rękawami.
+Thunder tomorrow. Count the seconds, and don't stand under anything proud. = Jutro grzmoty. Liczcie sekundy i nie stójcie pod niczym wysokim.
+Storm warning for tomorrow. Small boats, stay in. Large boats, don't show off. = Na jutro ostrzeżenie przed burzą. Małe łodzie, zostańcie w porcie. Duże, nie popisujcie się.
+Heavy rain and lightning tomorrow. I'll be broadcasting from under the desk. = Jutro ulewa i błyskawice. Będę nadawać spod biurka.
+Tomorrow will be loud. The crops will like it, and the dog won't. = Jutro będzie głośno. Uprawom się spodoba, psu nie.
+A proper storm tomorrow. No watering, and hold on to your hat. = Jutro porządna burza. Podlewać nie trzeba, a kapelusz lepiej trzymać.
+[snow]
+Snow tomorrow. Big flakes, no hurry. = Jutro śnieg. Duże płatki, bez pośpiechu.
+Tomorrow: snow, then a pause to admire it, then snow. = Jutro śnieg, potem przerwa na podziwianie, potem śnieg.
+More snow tomorrow. If you've lost a wall, it's where you left it. = Jutro znowu śnieg. Jeśli zniknął wam mur, to stoi tam, gdzie stał.
+White tomorrow, inside and out if you leave the door open. = Jutro biało, a przy otwartych drzwiach także w domu.
+Snow on the way tomorrow. Animals in, soup on. = Na jutro zapowiada się śnieg. Zwierzęta do środka, zupa na ogień.
+It'll snow tomorrow. The hills have gone quiet, which is how they tell you. = Jutro spadnie śnieg. Wzgórza ucichły, tak właśnie dają znać.
+Snow tomorrow, deep enough to lose a boot in and find it in spring. = Jutro tyle śniegu, że można zgubić but i znaleźć go wiosną.
+Tomorrow: snow, soft and steady. Somebody will build a man. Somebody always does. = Jutro śnieg, miękki i równy. Ktoś ulepi bałwana. Zawsze ktoś lepi.
+Snowfall tomorrow. I can recommend a window and a chair. = Jutro opady śniegu. Polecam okno i krzesło.
+[wind]
+Windy tomorrow, but dry. Hats at your own risk. = Jutro wietrznie, ale sucho. Kapelusze na własną odpowiedzialność.
+A stiff wind tomorrow. You'll still need to water, and it will still blow in your face. = Jutro silny wiatr. Podlać i tak trzeba, a wiatr i tak będzie wiał w twarz.
+Tomorrow: wind. Anything not tied down will belong to a neighbour. = Jutro wiatr. Co nie jest przywiązane, będzie należało do sąsiada.
+Blowy tomorrow. The kites are ready, and so are the roof tiles. = Jutro dmucha. Latawce są gotowe, dachówki też.
+Wind tomorrow, off the sea, smelling of somewhere else. = Jutro wiatr od morza, pachnący jakimś innym miejscem.
+A gusty day tomorrow. Close the gate before the gate closes you. = Jutro porywisty dzień. Zamknijcie furtkę, zanim ona zamknie was.
+Strong breeze tomorrow. The washing will be dry by nine and gone by ten. = Jutro mocny wiatr. Pranie wyschnie do dziewiątej, a zniknie do dziesiątej.
+Dry and windy tomorrow. The leaves have places to be. = Jutro sucho i wietrznie. Liściom się dokądś spieszy.
+[plain]
+Nothing on the calendar just now. Enjoy it. It won't last. = W kalendarzu na razie pusto. Cieszcie się. To nie potrwa.
+No notices this week but one: somebody has found a glove. Left hand, very brave. = W tym tygodniu tylko jedno ogłoszenie: znaleziono rękawiczkę. Lewą, bardzo dzielną.
+A quiet spell. A fine time to visit somebody you've been meaning to. = Spokojny czas. Dobra pora, by odwiedzić kogoś, kogo dawno już miało się odwiedzić.
+Nothing planned. The best days hardly ever are. = Nic w planach. Najlepsze dni rzadko bywają planowane.
+No events to report, unless you count the goose. = Żadnych wydarzeń, chyba że liczyć gęś.
+The diary is empty and the pencil is sharp. More when there's more. = Terminarz pusty, ołówek zaostrzony. Damy znać, gdy coś się pojawi.
+No fairs, no feasts. There's always the notice board in the square. = Żadnych jarmarków ani uczt. Zawsze jest tablica ogłoszeń na rynku.
+[friday]
+It's Friday. The Lantern Rest will be full by seven, and the long table is free. = Dziś piątek. O siódmej w gospodzie „Pod Latarnią” nie będzie gdzie usiąść, a długi stół jest za darmo.
+Friday night at the Lantern Rest in Wickmere: fiddle, squeezebox, and no speeches. We asked. = Piątkowy wieczór w gospodzie „Pod Latarnią”: skrzypce, harmonia i żadnych przemówień. Pytaliśmy.
+Dancing tonight at the inn in Wickmere. Bring feet. = Dziś tańce w gospodzie w Wickmere. Prosimy zabrać nogi.
+Friday again. In Wickmere the whole village goes to the inn, and so should you. = Znowu piątek. W Wickmere cała wieś idzie do gospody, wy też powinniście.
+[thursday]
+Tomorrow is Friday, and Wickmere dances. Go to bed early tonight to make up for it. = Jutro piątek i Wickmere tańczy. Połóżcie się dziś wcześniej, na zapas.
+Music at the Lantern Rest tomorrow evening, from six until half past eleven. = Jutro wieczorem muzyka w gospodzie „Pod Latarnią”, od szóstej do wpół do dwunastej.
+[saturday]
+Market day in Wickmere. The travelling cart is in until seven this evening. = Dzień targowy w Wickmere. Wędrowny wóz stoi do siódmej wieczorem.
+It's Saturday, so the cart's in the village. What's on it changes. So do the prices. = Sobota, więc wóz jest we wsi. Towar się zmienia. Ceny też.
+Saturday market today. Buy the odd thing. The odd things don't come back. = Dziś sobotni targ. Kupujcie rzeczy dziwne. Dziwne nie wracają.
+[sunday]
+Sunday. There's a fiddler on the bandstand in Wickmere, and nobody pretends to be busy. = Niedziela. Na estradzie w Wickmere gra skrzypek i nikt nie udaje, że jest zajęty.
+A Sunday, and a slow one. Sit on a bench. That's the notice. = Niedziela, i to leniwa. Usiądźcie na ławce. To całe ogłoszenie.
+[turn.spring]
+Spring is nearly done. Pick what's ripe: what can't stand the heat won't see the first of summer. = Wiosna się kończy. Zbierzcie, co dojrzałe: co nie znosi upału, nie doczeka pierwszego dnia lata.
+Last days of spring. Don't plant anything slow. = Ostatnie dni wiosny. Nie sadźcie niczego, co rośnie powoli.
+[turn.summer]
+Summer is packing up. Anything that needs the heat has to be out of the ground before fall. = Lato się pakuje. Wszystko, co potrzebuje ciepła, musi zejść z pola przed jesienią.
+Not much summer left. Spend it on melons. = Niewiele zostało z lata. Wydajcie je na melony.
+[turn.fall]
+Winter's at the door. Get the pumpkins in, and see that there's hay in the loft. = Zima stoi u drzwi. Zbierzcie dynie i sprawdźcie, czy na strychu jest siano.
+The last days of fall. Whatever is still out there on the first of winter is lost. = Ostatnie dni jesieni. Co zostanie na polu pierwszego dnia zimy, przepadnie.
+[turn.winter]
+Winter's nearly through. Buy your spring seeds while you can still feel sensible. = Zima prawie za nami. Kupcie nasiona na wiosnę, póki rozsądek dopisuje.
+A few more days of snow, then mud, then flowers. Hold on. = Jeszcze kilka dni śniegu, potem błoto, potem kwiaty. Wytrzymajcie.
+[fest.sprig]
+Straw dolls are being plaited all over Wickmere, and nobody will say where they'll be hidden. = W całym Wickmere plecie się słomiane laleczki i nikt nie chce zdradzić, gdzie będą schowane.
+Walk round the village before the Sprig Festival. It helps to know its corners. = Przed świętem przejdźcie się po wsi. Dobrze znać jej zakamarki.
+Whoever finds enough dolls goes home with strawberry seeds. That's all I'm allowed to say. = Kto znajdzie dość laleczek, wraca z nasionami truskawek. Tyle mi wolno powiedzieć.
+[eve.sprig]
+It starts at nine in the morning. Run for the dolls, and wear shoes that agree with you. = Zaczyna się o dziewiątej rano. Po laleczki trzeba biec, więc włóżcie wygodne buty.
+[fest.blossom]
+The petals are falling in the Whisperwood. If there's somebody you'd like to dance with, be kind to them this week. = W Szeptoborze opadają płatki. Jeśli chcecie z kimś zatańczyć, bądźcie dla tej osoby mili w tym tygodniu.
+They're tuning the band for the Blossom Dance. It takes them all week. = Orkiestra stroi się przed tańcami. Zajmuje jej to cały tydzień.
+You don't need to know the steps. You need somebody who'll laugh with you. = Nie trzeba znać kroków. Trzeba kogoś, kto się z wami pośmieje.
+[eve.blossom]
+Nine o'clock in the Whisperwood. People say yes more easily to somebody they know. = O dziewiątej w Szeptoborze. Ludzie chętniej się zgadzają, gdy kogoś znają.
+[fest.tideglow]
+One pot, the whole village. Start thinking about what you'll put in it. = Jeden garnek na całą wieś. Pomyślcie już, co do niego włożycie.
+For the feast, bring something rich. A pie, say, or a cheese board. Not a boot. We remember the boot. = Na ucztę przynieście coś sytego. Zapiekankę na przykład albo deskę serów. Nie but. Pamiętamy but.
+The better your dish, the better everybody likes you. It's not fair, but it is delicious. = Im lepsze danie, tym bardziej wszyscy was lubią. To niesprawiedliwe, ale smaczne.
+[eve.tideglow]
+On the beach from nine in the morning. Cook tonight. = Na plaży od dziewiątej rano. Gotujcie dziś wieczorem.
+[fest.lanterns]
+At the end of the week they float the lamps off Lampwater Beach. You can see it from here, if it's clear. = Niedługo z plaży Lamp popłyną lampiony. W pogodną noc widać je aż stąd.
+Nobody wins at the Drifting Lights. It's the one night nobody wants to. = Tej nocy nikt nie wygrywa. To jedyna noc, gdy nikt nie chce.
+Save an evening for the beach. Bring a shawl, and somebody's name to think of. = Zostawcie sobie wieczór na plażę. Weźcie chustę i czyjeś imię w pamięci.
+[eve.lanterns]
+From seven in the evening, on the beach. We'll put our own lamp in the window here. = Od siódmej wieczorem na plaży. My też postawimy lampę w oknie.
+[fest.fair]
+The Harvest Fair is coming. Put by your nine best things, and make them different from each other. = Nadchodzą Dożynki. Odłóżcie dziewięć najlepszych rzeczy, każdą inną.
+The judges like quality, price, and variety. They don't like being fed. I've tried. = Jurorzy cenią jakość, cenę i różnorodność. Nie lubią być dokarmiani. Próbowałam.
+First prize at the fair is two and a half thousand in gold. The marrow of the year gets nothing but respect. = Pierwsza nagroda na Dożynkach to dwa i pół tysiąca w złocie. Kabaczek roku dostaje tylko szacunek.
+[eve.fair]
+Nine in the morning, in the square. Take your best out of the chest before you leave. = O dziewiątej rano na rynku. Przed wyjściem wyjmijcie z kufra to, co najlepsze.
+[fest.hollow]
+Hollow Night is close. Leave a flower for whoever you've forgotten. = Zbliża się Głucha Noc. Zostawcie kwiat dla kogoś, o kim zapomnieliście.
+On Hollow Night, follow the wisps. They know the way. They just won't say where to. = W Głuchą Noc idźcie za ognikami. Znają drogę. Tylko nie mówią, dokąd.
+Clemency isn't afraid of Hollow Night. Clemency has simply brought four candles. = Clemency nie boi się Głuchej Nocy. Clemency po prostu przyniosła cztery świece.
+[eve.hollow]
+From seven in the evening. It's dark in the maze, and that's the point of it. = Od siódmej wieczorem. W labiryncie jest ciemno i o to chodzi.
+[fest.derby]
+The ice in the Whisperwood is thick enough to stand on. Three grown men have checked, separately. = Lód w Szeptoborze jest dość gruby, by na nim stać. Sprawdziło to trzech dorosłych mężczyzn, osobno.
+Practise your casting before the derby. Three fish take the cup. = Poćwiczcie zarzucanie przed zawodami. Trzy ryby wystarczą na puchar.
+Bring gloves to the Frostfin Derby. Bring spare gloves. Bring them for me, too. = Na zawody weźcie rękawice. Weźcie zapasowe. Dla mnie też.
+[eve.derby]
+Lines in the ice from nine in the morning. Breakfast first. = Od dziewiątej rano wędki w lodzie. Najpierw śniadanie.
+[fest.starfeast]
+Starfeast is coming, and everybody has a secret friend. Find out what yours likes. Quietly. = Nadchodzi Gwiezdna Uczta i każdy ma sekretnego przyjaciela. Dowiedzcie się, co lubi. Po cichu.
+A gift somebody loves is worth almost four ordinary ones at the Starfeast. = Na Gwiezdnej Uczcie ukochany prezent wart jest prawie czterech zwykłych.
+We've had a parcel at the station marked 'Do not shake'. Fergus has shaken it. = Do stacji przyszła paczka z napisem „Nie potrząsać”. Fergus potrząsnął.
+[eve.starfeast]
+At nine, in the square. Wrap it tonight. Badly is fine. = O dziewiątej na rynku. Zapakujcie dziś wieczorem. Może być krzywo.
+[today]
+It's today. Why are you indoors? = To dziś. Czemu siedzicie w domu?
+That's today, so switch me off and go. = To dziś, więc wyłączcie mnie i idźcie.
+That's today. The shops will be empty, because everybody will be there. = To dziś. W sklepach pustki, bo wszyscy będą tam.
+[tips]
+Rain waters a field as well as you do. Check tomorrow's sky before you wear yourself out. = Deszcz podlewa pole nie gorzej niż wy. Sprawdźcie jutrzejsze niebo, zanim się zmęczycie.
+A crop you forget to water doesn't die. It just doesn't grow that day, and it remembers. = Niepodlana roślina nie umiera. Po prostu tego dnia nie rośnie, i to pamięta.
+A scarecrow minds everything within eight paces. Crows only come once there are more than fifteen crops. = Strach na wróble pilnuje wszystkiego na osiem kroków. Wrony zjawiają się dopiero, gdy roślin jest ponad piętnaście.
+Compost goes down once to a square, before the seed or after. The soil doesn't mind which. = Kompost daje się raz na pole, przed siewem albo po nim. Ziemi wszystko jedno.
+Hold the hoe or the can back before you let go. A better tool reaches further. = Przytrzymajcie motykę albo konewkę, zanim puścicie. Lepsze narzędzie sięga dalej.
+Sprinklers work at dawn, every day, and never ask for breakfast. = Zraszacze pracują o świcie, codziennie, i nigdy nie proszą o śniadanie.
+A seed maker turns one good crop into two seeds. Do it with the ones that cost most to buy. = Wytwornica nasion zamienia jeden plon w dwa nasiona. Najlepiej z tych, które drogo kupić.
+Silver, gold and lucent crops sell for more. Skill and compost are what make them. = Plony srebrne, złote i świetliste sprzedają się drożej. Biorą się z wprawy i kompostu.
+Fruit trees need no water. Plant them in the open, wait three weeks, and then shake them. = Drzewa owocowe nie potrzebują podlewania. Posadźcie je na otwartej trawie, poczekajcie trzy tygodnie i potrząśnijcie.
+An old fruit tree gives better fruit than a young one. It's the only thing here that improves with age. = Stare drzewo daje lepsze owoce niż młode. Tylko ono z wiekiem zyskuje.
+Leave space between your beds. You'll want to walk there, and so will your sprinklers. = Zostawcie miejsce między grządkami. Przyda się na przejście i na zraszacze.
+Old paths in the way? A pickaxe lifts them, and a hoe goes straight through. = Stare ścieżki przeszkadzają? Kilof je zdejmie, a motyka przejdzie na wylot.
+A bed before midnight is worth two breakfasts. Stay up later and you'll wake up tired. = Łóżko przed północą jest warte dwóch śniadań. Kto siedzi dłużej, budzi się zmęczony.
+At two in the morning somebody will carry you home, and they'll take their fee from your purse. = O drugiej w nocy ktoś zaniesie was do domu i sam sobie zapłaci z waszej sakiewki.
+Food gives back strength and health. Keep a loaf in your bag, even if you aren't hungry. Especially then. = Jedzenie przywraca siły i zdrowie. Noście w torbie bochenek, nawet bez głodu. Zwłaszcza bez głodu.
+Paving is quicker underfoot than grass. Lay a path to wherever you go most. = Po bruku chodzi się szybciej niż po trawie. Ułóżcie ścieżkę tam, dokąd chodzicie najczęściej.
+Whatever you put in the box by the house is paid for in the morning. No haggling, no queue. = Za wszystko ze skrzyni przy domu płacą rano. Bez targowania, bez kolejki.
+Shipping goods helps the village as well as you. Somebody has to keep a harbour open. = Wysyłka towarów pomaga i wam, i wsi. Ktoś musi utrzymać port.
+A gift a day for each friend, and no more. After that it's a bribe. = Jeden prezent dziennie dla każdego. Więcej to już łapówka.
+Most people are glad of a flower, a jewel or a cooked dinner. Hardly anybody wants a rock. = Prawie każdego ucieszy kwiat, klejnot albo ciepły obiad. Prawie nikogo nie ucieszy kamień.
+Read the notice board. The jobs are small, the pay is good, and somebody will be pleased. = Czytajcie tablicę ogłoszeń. Prace drobne, zapłata dobra i ktoś się ucieszy.
+When a building's going up, lend a hand once a day. It'll be done a day sooner. = Gdy coś się buduje, pomóżcie raz dziennie. Skończą dzień wcześniej.
+On a festival day there's nobody behind any counter. Buy your seeds the day before. = W dzień świąteczny za żadną ladą nikogo nie ma. Nasiona kupcie dzień wcześniej.
+The smith keeps a tool overnight, so hand over the can when rain is due. = Kowal zatrzymuje narzędzie na noc, więc konewkę oddajcie, gdy zapowiadają deszcz.
+A big old stump wants a copper axe. A boulder wants an iron pickaxe. Swearing helps neither. = Na wielki stary pień trzeba miedzianej siekiery. Na głaz żelaznego kilofa. Przeklinanie nie pomaga na żadne.
+Cut long grass with the scythe and the hay goes up in the loft by itself. Nearly. = Skoście wysoką trawę, a siano samo trafi na strych. Prawie.
+On a dry day outside, animals find their own dinner. In the rain it comes out of your loft. = W suchy dzień na dworze zwierzęta same znajdą obiad. Gdy pada, jedzą z waszego strychu.
+Stroke every animal once a day. It's the cheapest way there is to get a bigger egg. = Pogłaszczcie każde zwierzę raz dziennie. To najtańszy sposób na większe jajka.
+A pig doesn't give you truffles. It finds them. You have to go and look at the grass. = Świnia nie daje trufli. Świnia je znajduje. Trzeba iść i popatrzeć w trawę.
+Dark shapes in the water are fish. Drop the float close, but not on its head. = Ciemne kształty w wodzie to ryby. Rzućcie spławik blisko, ale nie na głowę.
+Bait halves the wait. So does talking to somebody, but the fish don't like it. = Przynęta skraca czekanie o połowę. Rozmowa też, ale ryby tego nie lubią.
+When a fish runs, let it have some line, and lean the rod the other way. Reel while it's resting. = Gdy ryba ucieka, dajcie jej trochę żyłki i przechylcie wędkę w drugą stronę. Kręćcie, gdy odpoczywa.
+If a fish leaps, ease off at once. It's trying to throw the hook, and it's had practice. = Gdy ryba wyskoczy, od razu poluzujcie. Próbuje wypluć haczyk i ma w tym wprawę.
+Jump in the water and then jump again, and you'll dive. There's something down there once a day. = Wskoczcie do wody i skoczcie jeszcze raz, a zanurkujecie. Raz dziennie coś tam czeka.
+A cracked patch of ground is hiding something. Give it one stroke of the hoe. = Popękana ziemia coś skrywa. Wystarczy raz uderzyć motyką.
+The museum would like one of everything. Give it the first and sell the second. = Muzeum chce po jednej sztuce wszystkiego. Pierwszą oddajcie, drugą sprzedajcie.
+The mine lift stops at every fifth floor you've reached. Try to end the day on one. = Winda w kopalni staje na co piątym piętrze, do którego się doszło. Tam najlepiej kończyć dzień.
+The more rocks you break on a floor, the sooner you'll find the ladder. = Im więcej skał rozbijecie na piętrze, tym prędzej trafi się drabina.
+A creature that draws back is about to strike. Step aside, then hit it while it's catching its breath. = Stwór, który się cofa, zaraz uderzy. Odsuńcie się i bijcie, gdy łapie oddech.
+Hold your weapon back until it shines. Every kind does something different when you let go. = Przytrzymajcie broń, aż zalśni. Każdy rodzaj robi co innego, gdy ją puścicie.
+Jump while you're walking and nothing can touch you for a moment. Do it before the teeth, not after. = Skok w biegu sprawia, że przez chwilę nic was nie dosięgnie. Skaczcie przed zębami, nie po.
+Stars round a monster's head mean that it can't hurt you. Don't stand there counting them. = Gwiazdki nad głową potwora znaczą, że nic wam nie zrobi. Nie stójcie i nie liczcie ich.
+Geodes are only stones until somebody opens them. The smith does it for twenty-five. = Geody to tylko kamienie, dopóki ktoś ich nie otworzy. Kowal robi to za dwadzieścia pięć.
+Carry food into a mine, not gold. If they carry you out, gold's what goes missing. = Do kopalni nieście jedzenie, nie złoto. Gdy was stamtąd wynoszą, ginie właśnie złoto.
+Ringing the bell at an inn buys everyone a drink. Fifteen a head, and they'll remember it. = Dzwonek w gospodzie stawia wszystkim kolejkę. Piętnaście od osoby, a będą pamiętać.
+Red caps, foxgloves and holly are for looking at, not for supper. = Czerwone kapelusze, naparstnice i ostrokrzew są do oglądania, nie na kolację.
+When the season turns, everything wild that you haven't picked is gone. Go for a walk on the last day. = Gdy zmienia się pora roku, dzikie rośliny znikają. Ostatniego dnia idźcie na spacer.
+A chest by the field saves more walking than a horse. It eats less, too. = Kufer przy polu oszczędza więcej chodzenia niż koń. I mniej je.
+You can go back to anyone you've neglected. Nobody on this coast holds a grudge past supper. = Do każdego można wrócić, choćby po długim czasie. Na tym wybrzeżu nikt nie gniewa się dłużej niż do kolacji.
+Mend the farmhouse roof first. You'll sleep better, and I mean that exactly. = Najpierw naprawcie dach domu. Będzie się wam lepiej spało, i mówię to dosłownie.
+[tips.spring]
+Turnips take four days. If you're short of money, that's your crop. = Rzepa rośnie cztery dni. Gdy brakuje pieniędzy, to roślina dla was.
+Wild leeks and dandelions are about. So are primroses, along the edges of things. = Pojawiły się dzikie pory i mniszki. I pierwiosnki, na wszelkich obrzeżach.
+Look for bluebells and wild strawberries in the Whisperwood. Mind the bluebells. They're not for eating. = Szukajcie w Szeptoborze dzwonków i poziomek. Dzwonków nie jemy.
+Honeyberries come first of all the fruit, and they're gone before you've told anybody. = Jagoda kamczacka dojrzewa pierwsza i znika, zanim zdążycie komuś powiedzieć.
+Spring rain is half your watering. Plant enough to deserve it. = Wiosenny deszcz to połowa podlewania. Posadźcie tyle, żeby na niego zasłużyć.
+[tips.summer]
+The bilberries are ripe. Everybody will know you've had some. = Dojrzały borówki. Wszyscy poznają, że je jedliście.
+Foxgloves are out. Look at them, sell them, but never eat them. = Kwitną naparstnice. Można je oglądać i sprzedawać, ale nie wolno ich jeść.
+The days are long. Get the field done early and you've the whole evening to fish. = Dni są długie. Kto rano obrobi pole, ma cały wieczór na ryby.
+Poppies in the grass, cherries in the hedge. A walk pays for itself this month. = Maki w trawie, czereśnie w żywopłocie. W tym miesiącu spacer sam się opłaca.
+Plenty of summer crops go on giving. Plant those early and pick them all season. = Wiele letnich roślin owocuje wciąż od nowa. Posadźcie je wcześnie i zbierajcie całe lato.
+[tips.fall]
+Blackberries, hazelnuts, rose hips. Fall does half the farming for you. = Jeżyny, orzechy, owoce dzikiej róży. Jesień odwala połowę roboty za was.
+Sloes and crab apples are better sold than eaten off the branch. You should see Fergus's face. = Tarninę i dzikie jabłka lepiej sprzedać, niż jeść prosto z gałęzi. Szkoda, że nie widzicie miny Fergusa.
+Heather's in flower. It's a good thing to have in your hand when you go visiting. = Kwitną wrzosy. Dobrze mieć je w ręce, gdy idzie się w gości.
+Fill the hayloft now. The grass won't feed anybody once it snows. = Napełnijcie teraz strych sianem. Gdy spadnie śnieg, trawa nikogo nie wyżywi.
+Red caps look like something out of a story. It's the kind of story with a doctor in it. = Czerwone kapelusze wyglądają jak z bajki. Z takiej, w której występuje lekarz.
+[tips.winter]
+Some things grow right through the snow. Ask for winter seeds at the shop. = Niektóre rośliny rosną nawet w śniegu. Zapytajcie w sklepie o zimowe nasiona.
+It's dark by half past five. Take the long walks first. = O wpół do szóstej jest już ciemno. Dalekie spacery zostawcie na rano.
+Witch hazel and winter aconite are out in the snow, showing off. Pick a few. = W śniegu popisują się oczar i rannik. Zerwijcie kilka.
+Medlars and rowan berries are still hanging. Get them before the birds do. = Wiszą jeszcze nieszpułki i jarzębina. Zbierzcie je przed ptakami.
+Winter's the time for the mine. It's the same temperature all year, and the field can spare you. = Zima to pora na kopalnię. Temperatura jest tam zawsze ta sama, a pole da sobie radę bez was.
+[letters]
+A listener asks if fish sleep. Fergus says yes, but only the honest ones. = Słuchacz pyta, czy ryby śpią. Fergus mówi, że tak, ale tylko uczciwe.
+Lost: one ladder. The owner is on a roof and would like it back. = Zginęła drabina. Właściciel siedzi na dachu i prosi o zwrot.
+For sale: a boat. Slightly under water. = Na sprzedaż łódź. Lekko pod wodą.
+Mrs. Tansley of Saltcote thanks whoever returned her goose, and asks them to take it back. = Pani Tansley z Saltcote dziękuje za zwrot gęsi i prosi, żeby ją znowu zabrać.
+A listener writes that our clock is four minutes slow. We've checked. It's the listener. = Słuchacz pisze, że nasz zegar spóźnia się cztery minuty. Sprawdziliśmy. To słuchacz się spieszy.
+Dorrit's Boot Grease. Not for toast. Dorrit is very sorry. = Smar do butów Dorrit. Nie na grzanki. Dorrit bardzo przeprasza.
+A gentleman in Upper Fold would like to swap a trombone for quiet. His neighbours have offered to help. = Pan z Upper Fold wymieni puzon na ciszę. Sąsiedzi chętnie pomogą.
+A child of six asks who paints the lighthouse. The answer is Fergus, and he'd like to know who asked. = Sześcioletnie dziecko pyta, kto maluje latarnię. Odpowiedź brzmi: Fergus. Fergus chce wiedzieć, kto pytał.
+Found on the shingle: a bottle with a letter in it. It says 'Please ignore the last bottle.' = Na żwirze znaleziono butelkę z listem. Napisano w nim: „Proszę nie zważać na poprzednią butelkę”.
+The Saltcote choir is looking for a tenor. They had one. He was here a minute ago. = Chór z Saltcote szuka tenora. Mieli jednego. Jeszcze przed chwilą tu był.
+A listener has grown a carrot in the shape of her uncle. Her uncle has asked us not to describe it. = Słuchaczka wyhodowała marchew w kształcie wujka. Wujek prosił, by jej nie opisywać.
+Hobday's Umbrellas: guaranteed against sunshine. = Parasole Hobdaya: gwarancja na słoneczną pogodę.
+A correction. Yesterday we said the ferry had sunk. It had only sat down. = Sprostowanie. Wczoraj podaliśmy, że prom zatonął. On tylko usiadł.
+A listener asks how to stop a cat sitting on the newspaper. Buy two newspapers. Get two cats. = Słuchacz pyta, jak oduczyć kota siadania na gazecie. Kupić dwie gazety. Wziąć dwa koty.
+The bridge at Fold is closed for repairs. The river is open as usual. = Most w Fold zamknięty z powodu remontu. Rzeka czynna jak zwykle.
+A listener writes only 'Thank you for last Tuesday.' We've all been trying to remember last Tuesday. = Słuchacz napisał tylko: „Dziękuję za zeszły wtorek”. Wszyscy próbujemy sobie przypomnieć zeszły wtorek.
+The lady who keeps bees above the harbour wishes it known that they are also keeping her. = Pani, która hoduje pszczoły nad portem, prosi o podanie, że one hodują także ją.
+Wanted: a second oar. = Poszukiwane drugie wiosło.
+Listeners have sent us eleven recipes for eel. We thank them, and ask them to stop. = Słuchacze przysłali nam jedenaście przepisów na węgorza. Dziękujemy i prosimy przestać.
+A shepherd on the high fells counts to sleep by saying our names. It's an honour, and a slight insult. = Pasterz z wysokich hal zasypia, licząc nasze imiona. To zaszczyt i lekka obraza.
+If you've borrowed the station's kettle, we know, and we'd like it back before four. = Jeśli to wy macie czajnik naszej stacji, wiemy o tym i prosimy o zwrot przed czwartą.
+A listener asks if it's bad luck to whistle at sea. Only if the captain can hear you. = Słuchacz pyta, czy gwizdanie na morzu przynosi pecha. Tylko gdy słyszy kapitan.
+The Upper Fold flower show was won by a weed. The judges say it had confidence. = Wystawę kwiatów w Upper Fold wygrał chwast. Jurorzy chwalą jego pewność siebie.
+A lady of ninety writes that she has taken up swimming. The sea has been told. = Dziewięćdziesięcioletnia pani pisze, że zaczęła pływać. Morze zostało uprzedzone.
+Pickering's Pickles. The jar that opens in the end. = Pikle Pickeringa. Słoik, który w końcu się otworzy.
+A boy in Saltcote has taught his parrot to do me. I'm told it's better at the weather. = Chłopiec z Saltcote nauczył papugę mnie naśladować. Podobno lepiej radzi sobie z pogodą.
+Whoever is ringing our bell and running off: we have a telescope, and we liked your hat. = Kto dzwoni do naszych drzwi i ucieka: mamy lunetę, a kapelusz był ładny.
+A listener wonders what we look like. We've sent a drawing of Fergus. He says it's of me. = Słuchacz ciekaw jest, jak wyglądamy. Wysłaliśmy rysunek Fergusa. Fergus mówi, że to ja.
+The Coast Library wants its atlas back. The borrower is thought to be lost. = Biblioteka Nadmorska prosi o zwrot atlasu. Wypożyczający prawdopodobnie zabłądził.
+A listener asks for a quiet minute, for no reason. We're happy to. It starts now. = Słuchacz prosi o minutę ciszy, bez powodu. Bardzo chętnie. Zaczyna się teraz.
+A message for Ned: she said yes. She said it on Thursday, Ned. Do go home. = Wiadomość dla Neda: zgodziła się. Zgodziła się w czwartek, Ned. Idź już do domu.
+[serial]
+Tonight, a new story: 'The Cat Who Kept the Light'. One. The keeper went out for matches, and the cat was left in charge. = Dziś nowa opowieść: „Kot, który pilnował światła”. Część pierwsza. Latarnik wyszedł po zapałki i kot został sam na posterunku.
+Two. The cat read the instructions as far as 'every hour', and lay down on the rest. = Część druga. Kot przeczytał instrukcję do słów „co godzinę” i położył się na reszcie.
+Three. At dusk a ship called. The cat called back. This was thought to be the new signal. = Część trzecia. O zmierzchu odezwał się statek. Kot odpowiedział. Uznano to za nowy sygnał.
+Four. The keeper hadn't come back. The cat went down two hundred steps, and up again, to be certain. = Część czwarta. Latarnik nie wracał. Kot zszedł dwieście stopni w dół i wrócił na górę, dla pewności.
+Five. With no matches, the cat lit the lamp with a coal from the stove and a pair of tongs. Don't ask how. = Część piąta. Bez zapałek kot zapalił lampę węglem z pieca i szczypcami. Nie pytajcie jak.
+Six. A letter came for the keeper. The cat signed for it with a paw. = Część szósta. Do latarnika przyszedł list. Kot pokwitował łapą.
+Seven. The letter said an inspector would come on Friday to see that everything was in order. The cat washed. = Część siódma. W liście stało, że w piątek przyjdzie inspektor sprawdzić, czy wszystko gra. Kot się umył.
+Eight. The inspector asked for the keeper. The cat sat in the keeper's chair and looked at the inspector. = Część ósma. Inspektor zapytał o latarnika. Kot usiadł na krześle latarnika i popatrzył na inspektora.
+Nine. 'Everything in order,' wrote the inspector, after quite a long silence. = Część dziewiąta. „Wszystko w porządku”, zapisał inspektor po dość długiej ciszy.
+Ten. A fog came down, the thickest in forty years, and in it was a very small boat. = Część dziesiąta. Zapadła mgła, najgęstsza od czterdziestu lat, a w niej była bardzo mała łódka.
+Eleven. The lamp couldn't get through the fog. So the cat sat on the bell rope, let go, and sat on it again, all night. = Część jedenasta. Lampa nie przebijała się przez mgłę. Kot usiadł więc na sznurze dzwonu, puścił i usiadł znowu, i tak całą noc.
+Twelve. In the morning the boat came in. In it was the keeper, with one box of matches, quite wet. = Część dwunasta. Rano łódka przybiła. W środku siedział latarnik z jednym pudełkiem zapałek, zupełnie mokrym.
+Thirteen. 'You managed, then,' said the keeper. The cat allowed that it had. = Część trzynasta. „Czyli poradziłeś sobie”, powiedział latarnik. Kot przyznał, że owszem.
+Fourteen, and last. There are two names on the door now. One of them is a paw print. Good night. = Część czternasta i ostatnia. Na drzwiach są teraz dwa nazwiska. Jedno to odcisk łapy. Dobranoc.
+A new story tonight: 'The Tuesday Train'. One. A line was laid to a town that had not been built yet. = Dziś nowa opowieść: „Wtorkowy pociąg”. Część pierwsza. Położono tory do miasta, którego jeszcze nie zbudowano.
+Two. Every Tuesday the train went there all the same, and stopped, and a guard called out the name to an empty field. = Część druga. Pociąg i tak jeździł tam w każdy wtorek, stawał, a konduktor wywoływał nazwę stacji w puste pole.
+Three. One Tuesday a woman got off. She said she'd been asleep. She had a hen with her. = Część trzecia. Pewnego wtorku wysiadła kobieta. Powiedziała, że zasnęła. Miała ze sobą kurę.
+Four. By the next Tuesday there was a bench, a kettle, and a sign that said 'Teas'. = Część czwarta. Do następnego wtorku stała tam ławka, czajnik i szyld „Herbata”.
+Five. The driver got down for a cup. That was the first time the train was ever late, and nobody minded. = Część piąta. Maszynista wysiadł na filiżankę. Pociąg spóźnił się wtedy pierwszy raz i nikt nie miał pretensji.
+Six. A man came to complain about the lateness. He stayed to mend the bench. = Część szósta. Przyjechał pan ze skargą na spóźnienie. Został, żeby naprawić ławkę.
+Seven. Then a baker, who had taken the wrong train, and a schoolteacher, who had taken the right one and wouldn't say why. = Część siódma. Potem piekarz, który pomylił pociągi, i nauczycielka, która się nie pomyliła i nie chciała powiedzieć dlaczego.
+Eight. The hen, by now, had views on where the high street should go. = Część ósma. Kura miała już zdanie, którędy ma biec główna ulica.
+Nine. In the winter the line was closed. The guard walked it with a lamp, eleven miles, and called out the name. = Część dziewiąta. Zimą linię zamknięto. Konduktor przeszedł ją z lampą, jedenaście mil, i wywołał nazwę stacji.
+Ten. Forty people answered him. = Część dziesiąta. Odpowiedziało mu czterdzieści osób.
+Eleven. The railway sent a letter to ask if there was any demand. It was signed for by the whole town and a hen. = Część jedenasta. Kolej przysłała list z pytaniem, czy jest zapotrzebowanie. Pokwitowało go całe miasto i kura.
+Twelve, and last. The train goes daily now. But they still call it the Tuesday, and it still waits while the driver has his tea. = Część dwunasta i ostatnia. Pociąg jeździ teraz codziennie. Ale wciąż mówią na niego „wtorkowy” i wciąż czeka, aż maszynista dopije herbatę.

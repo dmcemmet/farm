@@ -13,6 +13,8 @@ const HELP: &str = "harness <command> [name..]
   words     the English of a data file, laid out for translating: words talk/maren.txt
   polish    the scenes in Polish, to out/polish, and whatever is still in English
   film      lay the shots of a story scene out on a sheet in out/film
+  fight     how hard the mine is, floor by floor and weapon by weapon
+  blows     frames of fighting to out/blows, for the weapons and monsters named
   furniture, crops, doors    sheets for checking the art
   all       everything except shots, docs and the sheets";
 
@@ -66,6 +68,13 @@ fn main() {
             std::fs::create_dir_all("out").unwrap();
             crops().save_png("out/crops.png".as_ref(), 2).unwrap();
             println!("out/crops.png")
+        }
+        "fight" => fight::report(),
+        "blows" => {
+            std::fs::create_dir_all("out/blows").unwrap();
+            for n in &pat {
+                fight::frames(n).save_png(format!("out/blows/{n}.png").as_ref(), 1).unwrap()
+            }
         }
         "doors" => {
             std::fs::create_dir_all("out").unwrap();
@@ -346,6 +355,7 @@ fn doors() -> art::canvas::Img {
         "gablehouse",
         "bakery",
         "lamphouse",
+        "postoffice",
         "beachhut",
         "witchhut",
         "hermitage",
@@ -363,7 +373,7 @@ fn doors() -> art::canvas::Img {
             + match *kind {
                 "inn" => 5,
                 "manor" => 6,
-                "coop" => 2,
+                "coop" | "postoffice" => 2,
                 "clinic" | "tearoom" | "netloft" | "gablehouse" | "lamphouse" | "bakery" | "witchhut" | "hermitage" | "barn" => 3,
                 _ => 4,
             } * 16

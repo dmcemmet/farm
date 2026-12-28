@@ -482,6 +482,12 @@ impl World {
         if let Some(id) = self.errand_with(i).map(str::to_string) {
             return self.start_leg_chat(&id);
         }
+        if let Some(l) = self.thanks_for_card(i) {
+            return self.say(i, l);
+        }
+        if let Some(r) = self.untold(i) {
+            return self.tell(i, r);
+        }
         if let Some(k) = self.ready_tale(i) {
             return self.start_tale(i, k);
         }

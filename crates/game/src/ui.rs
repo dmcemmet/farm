@@ -76,6 +76,14 @@ pub struct Focus {
     pub scroll: std::collections::HashMap<u64, i32>,
     repeat: f32,
     last_dir: (i32, i32),
+    /// Rows where left and right change the value rather than move on: last frame's, and this one's.
+    dials: (Vec<u64>, Vec<u64>),
+    /// Which way the chosen row was just pushed.
+    push: i32,
+    /// Parts of a row that only a pointer can tell apart.
+    spots: Vec<(u64, R)>,
+    /// A text box was just pressed: bring up a keyboard if the machine hasn't a real one.
+    pub keyboard: bool,
 }
 
 pub struct Cx<'a> {
@@ -92,6 +100,11 @@ pub struct Cx<'a> {
 }
 
 impl Focus {
+    /// Where the widget called `name` was last drawn.
+    pub fn place(&self, name: &str) -> Option<R> {
+        let id = key(name, &[]);
+        self.now.iter().chain(&self.prev).chain(&self.spots).find(|w| w.0 == id).map(|w| w.1)
+    }
     pub fn reset(&mut self) {
         self.cur = None;
         self.prev.clear();
@@ -100,6 +113,9 @@ impl Focus {
     /// Resolve directional navigation against last frame's widgets.
     pub fn begin(&mut self, inp: &Input, ptr: Option<(i32, i32)>, sfx: &mut Vec<&'static str>) {
         self.prev = std::mem::take(&mut self.now);
+        self.dials = (std::mem::take(&mut self.dials.1), vec![]);
+        self.push = 0;
+        self.spots.clear();
         if inp.pointer_moved || inp.left_pressed || inp.right_pressed {
             self.mouse = true
         }
@@ -138,6 +154,10 @@ impl Focus {
             return;
         };
         if !step {
+            return;
+        }
+        if d.0 != 0 && self.dials.0.contains(&id) {
+            self.push = d.0;
             return;
         }
         let (ax, ay) = a.mid();
@@ -239,6 +259,11 @@ impl<'a> Cx<'a> {
             self.raw(x + dx, y + dy, s, 0xff24182c);
         }
         self.raw(x, y, s, c);
+    }
+    /// The same, about a middle.
+    pub fn text_out_mid(&mut self, x: i32, y: i32, s: &str, c: u32) {
+        let w = font::raw_w(&tr(s));
+        self.text_out(x - w / 2, y, s, c)
     }
     pub fn text_fit(&mut self, x: i32, y: i32, w: i32, s: &str, c: u32) {
         let s = &*tr(s);
@@ -528,12 +553,47 @@ impl<'a> Cx<'a> {
         self.focus.now.push((id, a));
         let hot = self.focus.cur == Some(id);
         let over = self.focus.mouse && self.ptr.is_some_and(|p| a.has(p));
-        let click = over && self.inp.left_pressed || hot && !self.focus.mouse && self.inp.hit(Act::Interact);
+        let click = over && self.inp.left_pressed || hot && self.inp.hit(Act::Interact);
         let alt = over && self.inp.right_pressed || hot && self.inp.hit(Act::Alt);
         if click {
             self.focus.cur = Some(id)
         }
         Resp { hot: hot || over, click, alt }
+    }
+    /// A row that is one stop on the way up or down, and whose value goes left and right.
+    /// Returns whether it's chosen, and -1 or 1 when it is turned.
+    pub fn dial(&mut self, name: &str, a: R) -> (bool, i32) {
+        let id = key(name, &[]);
+        self.focus.now.push((id, a));
+        self.focus.dials.1.push(id);
+        let keys = self.focus.cur == Some(id) && !self.focus.mouse;
+        if !keys {
+            return (false, 0);
+        }
+        self.lit(a);
+        self.hand(a);
+        let d = if self.inp.hit(Act::Interact) { 1 } else { self.focus.push };
+        if d != 0 {
+            self.sfx.push("ui_ok")
+        }
+        (true, d)
+    }
+    /// Part of a dial, for the pointer alone: whether it's over it, and whether it was clicked.
+    pub fn spot(&mut self, name: &str, a: R) -> (bool, bool) {
+        self.focus.spots.push((key(name, &[]), a));
+        let over = self.focus.mouse && self.ptr.is_some_and(|p| a.has(p));
+        let click = over && self.inp.left_pressed;
+        if click {
+            self.sfx.push("ui_ok")
+        }
+        (over, click)
+    }
+    /// A button that is part of a dial.
+    pub fn knob(&mut self, name: &str, a: R, label: &str, on: bool) -> bool {
+        let (over, click) = self.spot(name, a);
+        self.cap(a, over, on);
+        self.text_mid(a.x + a.w / 2, a.y + (a.h - 9) / 2, label, if over { DUSK } else { INK });
+        click
     }
     pub fn button(&mut self, name: &str, a: R, label: &str) -> bool {
         self.button_on(name, a, label, false, true)
@@ -785,9 +845,21 @@ impl<'a> Cx<'a> {
         }
     }
     pub fn prompt(&mut self, x: i32, y: i32, a: Act, t: &str) -> i32 {
-        let k = self.inp.device.icon(a);
+        let k = self.button_for(a);
         let e = self.button_icon(x, y - 2, k);
         self.text(e + 3, y, t, SOFT)
+    }
+    /// The button that does this in a menu. With a keyboard it is a key or a mouse button, whichever is in use, never one of
+    /// each.
+    fn button_for(&self, a: Act) -> &'static str {
+        match (self.inp.device, self.focus.mouse, a) {
+            (Device::Keys, true, Act::Interact) => "lmb",
+            (Device::Keys, false, Act::Alt) => "X",
+            (Device::Touchpad, true, Act::Interact) => "tap",
+            (Device::Touchpad, false, Act::Interact) => "E",
+            (Device::Touchpad, false, Act::Alt) => "X",
+            (d, ..) => d.icon(a),
+        }
     }
     /// A button's picture with its top at `y`. Returns where it ends.
     pub fn button_icon(&mut self, x: i32, y: i32, name: &str) -> i32 {
@@ -870,23 +942,21 @@ pub fn describe(s: &Stack, w: &World) -> (String, String) {
     if d.cat == Cat::Tool && w.p.tier(s.id.key()) > 0 {
         b = b.replace(" once upgraded", "")
     }
-    if let Some(k) = sim::loot::blade(s.id.key()) {
-        b += &format!(
-            "\n{} damage, {}, {}% telling blows",
-            w.blade_damage(s.id.key()),
-            if k.dur < 0.22 {
-                "very quick"
-            } else if k.dur < 0.3 {
-                "quick"
-            } else if k.dur < 0.4 {
-                "steady"
-            } else {
-                "slow"
-            },
-            (k.crit * 100.0) as i32
-        )
-    } else if s.id.key() == "sword" {
-        b += &format!("\n{} damage, quick", w.blade_damage("sword"))
+    if let Some(k) = sim::loot::arm(s.id.key()) {
+        let pace = match k.dur {
+            d if d < 0.25 => "very quick",
+            d if d < 0.35 => "quick",
+            d if d < 0.6 => "steady",
+            _ => "slow",
+        };
+        let crit = (w.blade_crit(k) * 100.0).round() as i32;
+        b += &format!("\n{} damage, {pace}, {crit}% telling blows", w.blade_damage(s.id.key()));
+        for l in [k.knack.about(), k.style.charged()] {
+            if !l.is_empty() {
+                b += "\n";
+                b += l
+            }
+        }
     }
     let e = s.energy();
     if e != 0 && !matches!(s.id.key(), "starlight_jelly" | "stamina_fruit") {

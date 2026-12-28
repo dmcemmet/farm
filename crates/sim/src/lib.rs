@@ -13,6 +13,7 @@ macro_rules! named { ($(#[$doc:meta])* $e:ident: $($v:ident),* $(,)?) => {
 } }
 pub(crate) use named;
 
+pub mod arms;
 pub mod data;
 pub mod errand;
 pub mod event;
@@ -20,12 +21,15 @@ pub mod farm;
 pub mod festival;
 pub mod fishing;
 pub mod lang;
+pub mod lessons;
 pub mod life;
 pub mod loot;
 pub mod map;
 pub mod mine;
 pub mod npc;
 pub mod player;
+pub mod post;
+pub mod radio;
 pub mod rng;
 pub mod tale;
 pub mod town;

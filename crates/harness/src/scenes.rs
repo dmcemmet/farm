@@ -59,6 +59,14 @@ fn title(p: Page) -> Rig {
     r.settle();
     r
 }
+fn create(page: usize) -> Rig {
+    let mut r = title(Page::Main);
+    r.g.title.begin();
+    r.g.screen = Screen::Title(Page::Create);
+    r.g.title.dressing.page = page;
+    r.settle();
+    r
+}
 fn floor(n: u32) -> Rig {
     let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
         w.p.sel = 5;
@@ -90,11 +98,23 @@ pub const SCENES: &[Scene] = &[
     ("title", || title(Page::Main)),
     ("title_update", || {
         let mut r = title(Page::Main);
-        r.g.update_state = game::Update::Offered("0.2.0".into());
+        r.g.updates.state = game::Update::Offered("0.3.0".into());
         r.settle();
         r
     }),
-    ("title_create", || title(Page::Create)),
+    ("title_create", || create(0)),
+    ("title_create_head", || create(1)),
+    ("title_create_clothes", || create(2)),
+    ("ui_wardrobe", || {
+        let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
+            let a = &mut w.p.avatar;
+            (a.gender, a.age, a.build, a.hair, a.beard, a.top, a.hat) = (1, 4, 4, 0, 3, 9, 2);
+            w.p.map = FarmHouse
+        });
+        r.settle();
+        r.open(Menu::Of(Ui::Wardrobe));
+        r
+    }),
     ("title_load", || title(Page::Load)),
     ("controls_keys", || menu(Menu::Controls)),
     ("controls_trackpad", || {
@@ -249,6 +269,21 @@ pub const SCENES: &[Scene] = &[
         r
     }),
     ("title_options", || title(Page::Options)),
+    ("title_updates", || {
+        let mut r = title(Page::Updates(false));
+        r.g.updates.able = true;
+        r.g.updates.state = game::Update::Offered("0.3.0".into());
+        r.g.updates.notes = game::update::changes("0.2.0").iter().rev().map(|s| s.to_string()).collect();
+        r.settle();
+        r
+    }),
+    ("updates_ready", || {
+        let mut r = menu(Menu::Updates);
+        r.g.updates.able = true;
+        r.g.updates.state = game::Update::Ready("0.3.0".into());
+        r.settle();
+        r
+    }),
     ("title_credits", || title(Page::Credits)),
     ("arrival", || {
         let mut r = Rig::new(1440, 810);
@@ -294,6 +329,35 @@ pub const SCENES: &[Scene] = &[
     ("sample_fall", || done(Rig::world(2, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
     ("sample_winter", || done(Rig::world(3, 9, 11.0).at(Farm, 50, 27, Dir::Down).with(sample_farm))),
     ("farm_orchard", || done(Rig::world(2, 9, 10.0).at(Farm, 29, 32, Dir::Down).with(sample_farm))),
+    // animals low in a tile of crops or long grass: the leaves close in front of them
+    ("farm_among", || {
+        done(Rig::world(1, 9, 11.0).at(Farm, 58, 17, Dir::Down).with(lived_in).with(|w| {
+            let mut spots: Vec<_> = w.soil.iter().filter(|s| s.1.crop.is_some()).map(|s| *s.0).collect();
+            spots.sort_unstable();
+            let (n, len) = (w.animals.len(), spots.len());
+            for (i, a) in w.animals.iter_mut().enumerate() {
+                let (x, y) = if i % 3 == 2 { (56 + i as i32 * 2, 14) } else { spots[i * len / n] };
+                (a.map, a.x, a.y) = (Some(Farm), x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 15.0);
+                if i % 3 == 2 {
+                    w.objs.entry(Farm).or_default().insert((x, y), Obj::Grass(i as u8 % 4));
+                }
+            }
+            let (x, y) = spots[len / 2];
+            (w.p.x, w.p.y) = (x as f32 * 16.0, y as f32 * 16.0 + 60.0)
+        }))
+    }),
+    ("farm_paths", || {
+        done(Rig::world(0, 9, 11.0).at(Farm, 52, 24, Dir::Down).with(sample_farm).with(|w| {
+            // part of the old lane has been taken up, and wild things grow about
+            for x in 46..56 {
+                w.lifted.insert((x, 27));
+                w.lifted.insert((x, 28));
+            }
+            for (i, k) in sim::farm::FORAGE[0].iter().enumerate() {
+                w.objs.entry(Farm).or_default().insert((46 + i as i32 * 2, 27), Obj::Forage(it(k)));
+            }
+        }))
+    }),
     ("farm_pasture", || done(Rig::world(1, 9, 11.0).at(Farm, 58, 17, Dir::Down).with(lived_in))),
     ("farmhouse_shabby", || {
         let mut r = Rig::world(0, 2, 7.0).at(FarmHouse, 7, 5, Dir::Right).with(ruins);
@@ -404,6 +468,9 @@ pub const SCENES: &[Scene] = &[
         r.run(50);
         r
     }),
+    ("fishing_run", || angler(Dir::Right, (36, 35))),
+    ("fishing_up", || angler(Dir::Up, (33, 32))),
+    ("fishing_left", || angler(Dir::Left, (29, 35))),
     ("cut_flood", || {
         let mut r = Rig::world(1, 9, 19.0);
         r.g.w.day = 2 * 112 + 70;
@@ -424,6 +491,15 @@ pub const SCENES: &[Scene] = &[
     ("talk", || {
         let mut r = Rig::world(0, 9, 11.0).at(Town, 60, 45, Dir::Down);
         let i = r.meet("mina");
+        r.g.w.talk(i);
+        r.run(200);
+        r
+    }),
+    ("talk_postman", || {
+        let mut r = Rig::world(1, 9, 11.0).at(PostOffice, 6, 5, Dir::Up);
+        let i = sim::data::npc_ix("rufus").unwrap();
+        r.g.w.npcs[i].met = true;
+        r.g.w.npcs[i].points = 400;
         r.g.w.talk(i);
         r.run(200);
         r
@@ -473,6 +549,33 @@ pub const SCENES: &[Scene] = &[
     ("menu_system", || tab(Tab::System)),
     ("ui_shop", || ui(Ui::Shop("store".into()))),
     ("ui_cook", || ui(Ui::Cook)),
+    ("ui_mail", || {
+        let mut r = ui(Ui::Radio).with(friends).with(letters);
+        r.open(Menu::Of(Ui::Mail));
+        r
+    }),
+    ("ui_post", || {
+        let mut r = ui(Ui::Radio).with(|w| w.day = 65).with(friends);
+        r.open(Menu::Of(Ui::Cards));
+        r
+    }),
+    ("ui_calendar", || {
+        let mut r = ui(Ui::Radio).with(friends).with(|w| w.post.heard.extend(DATA.fests.iter().map(|f| f.id.clone())));
+        r.open(Menu::Of(Ui::Calendar));
+        r
+    }),
+    ("postoffice", || done(Rig::world(1, 9, 11.0).at(PostOffice, 7, 7, Dir::Up))),
+    ("town_post", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 85, 71, Dir::Down).with(lived_in);
+        r.settle();
+        r
+    }),
+    ("farm_mailbox", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Farm, 43, 21, Dir::Left).with(lived_in).with(letters);
+        r.settle();
+        r
+    }),
+    ("ui_radio", || ui(Ui::Radio)),
     ("ui_board", || ui(Ui::Board)),
     ("ui_notices", || {
         let mut r = Rig::world(0, 20, 11.0).at(Inn, 17, 2, Dir::Up).with(friends);
@@ -496,6 +599,24 @@ pub const SCENES: &[Scene] = &[
         r.g.w.enter_floor(62);
         r.g.w.set_loot_for_show();
         r.settle();
+        r
+    }),
+    ("fight_sword", || fight::moment(8, "sword", false, 9, 2)),
+    ("fight_slam", || fight::moment(50, "root_maul", true, 30, 3)),
+    ("fight_wand", || fight::moment(30, "tide_caller", true, 26, 4)),
+    ("fight_fire", || fight::moment(70, "ember_brand", true, 22, 5)),
+    ("fight_light", || fight::moment(92, "first_light", true, 26, 6)),
+    ("fight_gloam", || fight::moment(100, "keepers_glaive", true, 22, 1)),
+    ("ui_arms", || {
+        let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
+            for (i, b) in sim::arms::BLADES.iter().enumerate() {
+                w.p.inv[i] = Some(Stack::new(it(b.id), 1))
+            }
+        });
+        r.settle();
+        r.open(Menu::Bag(Tab::Items));
+        r.tap(Act::Right);
+        r.tap(Act::Right);
         r
     }),
     ("board_mine", || done(Rig::world(0, 20, 11.0).at(Mountain, 24, 15, Dir::Up))),
@@ -544,3 +665,34 @@ pub const SCENES: &[Scene] = &[
         r
     }),
 ];
+
+/// Somebody on the pier with a fish on the line, pulling hard.
+fn angler(dir: Dir, at: (i32, i32)) -> Rig {
+    let mut r = Rig::world(1, 9, 17.0).at(MapId::Beach, at.0, at.1, dir).with(|w| w.p.sel = 6);
+    r.settle();
+    let w = &mut r.g.w;
+    w.begin_cast();
+    let (dx, dy) = dir.v();
+    let f = w.fishing.as_mut().unwrap();
+    (f.phase, f.t, f.strain, f.vigour, f.perfect) = (sim::fishing::Phase::Reel, 0.5, 0.7, 0.6, false);
+    f.cast = (f.from.0 + dx as f32 * 64.0, f.from.1 + dy as f32 * 64.0);
+    (f.act, f.left) = (sim::fishing::Move::Run(1), 1.2);
+    w.collection.extend(DATA.fish.iter().map(|f| (f.item.key().to_string(), 1)));
+    r.i.press(Act::Use);
+    r.run(8);
+    r
+}
+
+/// A few mornings' post, unopened.
+fn letters(w: &mut World) {
+    for id in ["toby", "nettie", "hesper", "oswin"] {
+        let i = sim::data::npc_ix(id).unwrap();
+        w.npcs[i].met = true;
+        w.npcs[i].points = 900;
+    }
+    let day = w.day;
+    for k in 0..4 {
+        w.day = day - 3 + k;
+        w.morning_post()
+    }
+}

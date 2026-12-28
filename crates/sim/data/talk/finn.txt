@@ -12,12 +12,12 @@ a+rain: Gulls don't get wet. It just rolls off. ...My vest's wet. That's 'cause 
 b: I told the crabs about you. They want to know if you've got a shell. I said, 'On the inside.'
 b: Poppy says that I've got to pick what I'm going to be. I've picked. She says that it's got to be a JOB.
 b: If you run really fast with your arms out, there's a bit where you're not touching. I've felt it. It's only little.
-b: What would you be, if you weren't a person? | Something that flies. > +8 > YES! What sort? You'd be a duck. You've got a duck's sort of a face. That's good. Ducks are NICE. | A tree. > +8 > Ooh. A tree's good. I'd sit on you. I'd tell you what's happening in the other trees.
+b: What would you be, if you weren't a person? | Something that flies. > +8 > YES! What sort of bird would you be, though? I think a duck. You've got a duck's sort of a face. That's good, because ducks are NICE. | A tree. > +8 > Ooh. A tree's good. I'd sit on you. I'd tell you what's happening in the other trees.
 b: Pim can burp the whole alphabet. I can only do it up to G. G's a really hard one.
 b: Mister Alder's got a jackdaw. She's called Hat. She isn't, but that's what he shouts at her.
 b: Ottilie says there's no running on the jetty. So I hop. She's looking it up.
 b: I found a glass thing on the beach, with a bit of sea stuck in it. I gave it to Mum. She put it where the sun is.
-b: There's a one-legged gull called Mister Hopkins. He's the boss. I bring him the crusts. We've got an understanding. That's what Dad says.
+b: There's a one-legged gull called Mister Hopkins, and he's the boss of them all. So I bring him the crusts. Dad says we've got an understanding.
 b: I'm not scared of high up. I'm scared of long numbers.
 b: Miss Sunniva painted me with wings. She said, 'That's just what I saw.' I KNEW it.
 c: I had a dream where we were both gulls, and you didn't know how, and I said, 'You just lean.' And you leaned.
@@ -27,9 +27,9 @@ c: Do you think I'm really a gull? | I think you're a really good one. > +10 > [
 c: You're my third best. It goes Mum and Dad, and then Admiral Steve, and then you. Mum and Dad are only one.
 c: I put a feather in your letter box. It's so that you can come home if you ever get blown out to sea. You just follow which way it points.
 c: I like it when you don't say anything, and I don't say anything, and we just both look at the same boat.
-spring+a: The chicks are going to hatch! I've been sitting NEAR them. Not ON them. Mum said.
+spring+a: The chicks are going to hatch! I've been sitting NEAR the eggs, to help. Not ON them, because Mum said.
 spring+b: I counted eleven nests, on the tower! Tamsin lets me go up if I hold the rail with BOTH my hands.
-spring+c: One of the chicks looked at me, and it opened its mouth. It thinks I'm its MUM. What do I DO? Have you got any fish?
+spring+c: One of the chicks looked at me, and it opened its mouth! It thinks that I'm its MUM! So now I've got to feed it. Have you got any fish?
 summer+a: I live in the sea now. I only come in for my tea.
 summer+b: You've got sand in your ears. I put it there, when you were asleep. It's camouflage.
 summer+c: I can swim all the way out to the buoy! Dad swims next to me. He says he isn't. He says he's 'just going that way'.
@@ -38,7 +38,7 @@ fall+b: I'm going to be a gull for Hollow Night. Mum said, 'You're always a gull
 fall+c: What if you fly off, and the place that you come back to's not there? The swallows don't think about that. I asked them.
 winter+a: I've fluffed up. This is me, fluffed. It's four jumpers.
 winter+b: The gulls all stand the same way, when it's windy. They look like they're all waiting for the same shop to open.
-winter+c: I left my bread out on the sill for the little birds. All of it. I had soup. I don't even like soup. It's a secret.
+winter+c: I left all my bread out on the sill for the little birds, because it's cold. So I just had soup, and I don't even like soup. It's a secret.
 sun: Rock pools! There's a whole TOWN in there! There's one who's definitely the mayor!
 sat: Jory's letting me mind the fish stall! I've got to not eat any! I've been doing it for a whole MINUTE!
 fri: Mum says that we can go to the inn until eight. That's when the best crumbs are.
@@ -49,15 +49,15 @@ party+b: My dad's dancing! He IS! Look at his foot! I've never SEEN it go like t
 dark: The gulls don't sit on that tower at night. They told me. They said it's like a chair that somebody's still using.
 lit: You can see all of the gulls at NIGHT now! They go round and round the light! They're HAVING A PARTY!
 lit+b: Miss Isolde asked me what being a gull's like. I said that it's mostly shouting and looking at things. She said, 'I'll be one, then.' She's REALLY loud.
-y2: A big ship came in, and there was a bird on it that can TALK. It said a word. I said it to Mum. I've got to stay in until Thursday.
+y2: A big ship came in, and there was a bird on it that can TALK! It taught me a word, so I said it to Mum. Now I've got to stay in until Thursday.
 y3: I sat on the roof, in the flood! I shouted when I saw a boat! I shouted for HOURS! Dad said that I was the loudest thing in the bay. He said it like it was a prize.
-y4: If they cut the trees down for the road, where will everybody sit? I made a sign. It says 'WHERE WILL EVRYBODY SIT.' I meant the birds.
+y4: If they cut the trees down for the road, where will all the birds sit? I made a sign about it. It says 'WHERE WILL EVRYBODY SIT.'
 y5: I'm eleven. Poppy says that I'm 'in a transitional phase'. I've got one gull foot and one people foot.
-y5+c: Some days now, I forget to be one. I get right to teatime. And then I hear them, and I think, 'Oh. I'm sorry. I'm still here.'
-y6: I've grown. Everything's further down than it was. I can reach the rafters. There's a lot of dust up there, and a sock.
-y7: I row the water out to the far houses. On my own. Dad lets me take the little boat. The gulls come with me. It's a good flock.
+y5+c: Some days now, I forget to be a gull. I get right to teatime. And then I hear them outside, and I think, 'Oh. I'm sorry. I'm still here.'
+y6: I've grown so much that everything's further down than it was. I can reach the rafters now. There's a lot of dust up there, and a sock.
+y7: Dad lets me take the little boat on my own now, so I row the water out to the far houses. The gulls come with me. We're a good flock.
 y8: I'm learning the stars, off Miss Sunniva and Mister Ambrose. She says what colour they are, and he says what time they're due. You need both of them.
-y9: I'm going to follow them north. To where they nest. Nobody's ever written it down properly. I'm going to draw every single one.
+y9: I'm going to follow the gulls north, to where they nest. Nobody's ever written it down properly, so I'm going to draw every single one.
 y9+c: I know that I'm not a gull. I've known for ages. I just think that somebody ought to be on their side, who can hold a pencil.
 y10: I found it! I found where they go! It's all white, and it's the loudest place in the world! There were ten THOUSAND of them, @! And one of them had only got one leg!
 y10+c: I got back, and I climbed up on the wall, and I did my morning shout. And there was a window open, and Mum did it back.
@@ -71,13 +71,13 @@ c: I'm not going to migrate this year. I've got too many people to shout at.
 b: Miss Greta said I'd catch my death. I said, 'Which one's mine?' She laughed. She's got a really small laugh. It's like a hinge.
 b: Mister Emeric's really strong. I hung off his arm, and he forgot I was there. He went to the SHOP.
 b: Doctor Frost sewed up my leg. She said that I was 'very brave, for a seabird'.
-b: Mister Bram made me a perch. A real one. It's by the workshop door. I just sit there, and he just hammers. We're colleagues.
-b: Miss Sable's got a bat. She says she hasn't. It's in her hat. I SAW it.
+b: Mister Bram made me a real perch, by the workshop door. I just sit there on it while he hammers. We're colleagues.
+b: Miss Sable says that she hasn't got a bat, but she HAS. It lives in her hat. I SAW it.
 c: Miss Hesper always asks me who I am. I say something new each time. Last week, I was the King. She curtsied. She's the best grown-up at it.
 c: Mister Hollis lets me sleep in the henhouse. They all budge up. They talk in the night. They mostly say, 'What was that?'
 y4+b: Captain Nettie's taught me nine flags. I sent one to Mum, off the roof. It said, 'WE HAVE CHOLERA.' I wanted, 'I'M HUNGRY.' It's the next one along.
 == The Flock Test :: Finn is deciding whether you can be in his flock.
-- All right. You've done the noise. Now it's the big question. Every gull gets asked it. There's a chip. And there's another gull. And the other gull's littler than you. What do you do?
+- All right, you've done the noise. Now it's the big question that every gull gets asked. You find a chip. But there's another gull there, and it's littler than you. What do you do?
 ? Give them the chip. > +25 > ...That's WRONG. That's not what a gull does at ALL. A gull'd eat the chip, and then the little gull's hat. ...I'm letting you in anyway. We could do with one like that.
 ? Share it. > +25 > Half and half? With SHARING? I never even thought of that one! ...I'll have to ask Admiral Steve. ...He says that it's against the law, but he likes your face.
 == More Eyes :: Finn helps his father look for something, but doesn't know what.
@@ -86,17 +86,17 @@ y4+b: Captain Nettie's taught me nine flags. I sent one to Mum, off the roof. It
 ? You could ask him. > +30 +cass:15 > What if it makes him do the sad back? ...I suppose he's doing it anyway. It might be better if there's two of us who know what it looks like.
 ? He's glad that you're there. > +30 +cass:10 > He put his hand on my head, once. He just left it there. It was heavy. It was like having a really good hat.
 == The Highest Place :: Finn climbed the lantern tower to see what gulls see.
-- I've been right up to the top! Tamsin came with me. She held the back of my jumper. You can see EVERYTHING! You can see my mum's washing!
+- I've been right up to the top of the tower! Tamsin came with me, and she held the back of my jumper. You can see EVERYTHING from up there! You can even see my mum's washing!
 - And it's all so little. And I thought it'd make me feel big. But I just thought, 'I could look after that.'
-? That's what a lookout does. > +35 +tamsin:10 > Is it a JOB? Is it a real job? You just look at everybody, and you shout if there's something wrong? I'd be SO good at that! I already do it for FREE!
-? What did you see? > +35 +tamsin:10 > I saw you. You were on your own, in your field. You stopped, and you looked up. I shouted. You didn't hear me. I just wanted to say that somebody'd seen you.
+? That's what a lookout does. > +35 +tamsin:10 > Is that a real JOB? You just look out for everybody, and you shout if there's something wrong? I'd be SO good at that! I already do it for FREE!
+? What did you see? > +35 +tamsin:10 > I saw you. You were on your own in your field, and you stopped, and you looked up. So I shouted, but you didn't hear me. I just wanted you to know that somebody'd seen you.
 == Uncle Davy :: Finn has worked out who one of the gulls is.
 - Do you want to know a real thing? It's not a pretend thing. Dad had a brother. He was called Davy. He went in the sea, and he didn't come out.
-- There's a gull who comes every day. He's got a wonky wing. When he goes past our window, he does this. Like a wave. I think that it's him. Do you think it's stupid?
+- There's a gull with a wonky wing who comes every day. When he goes past our window, he does this, like a wave. I think that it's him, saying hello. Do you think it's stupid?
 ? Not even a bit. > +40 +cass:10 > Dad doesn't, either. I thought he'd say so. He just went and he opened the window. It's been open ever since. There's an awful lot of gull in our kitchen.
 ? What does your dad say? > +40 +cass:15 > He said, 'I reckon he might be.' And then he said, 'He always did stop to look at things.' And he did a laugh, and his eyes went wet, and I got the hat thing again. On my head.
 == Simple :: Finn was teased by an older boy and has stopped being a gull.
-- Hello. ...I'm not doing the noise. I don't do that any more. It's for babies.
+- Hello. ...No, I'm not going to do the noise. I don't do that any more. It's for babies.
 - A boy said that I was simple. He said that everybody just pretends. And I thought about it. And I thought, 'Do they?'
 ? I never pretended. > +40 +bettany:10 > But you said... oh. You never DID say, did you? You said that I was a good one. That's not pretending. That's just... true. ...Can I do a little one? Just to see if it still works? ...*scree*. It does!
 ? What do you want to be? > +40 +bettany:10 > I want to be the one who goes 'SCREE' and doesn't mind. I don't mind when I'm up HERE. It's only when I look at myself from down there that I mind. ...So I just shouldn't look from down there. Should I?
@@ -104,18 +104,18 @@ y4+b: Captain Nettie's taught me nine flags. I sent one to Mum, off the roof. It
 - Look! It's a real one. It's got proper paper. Miss Sunniva gave it to me. She says that I've got to draw what's there, and not what I think's there.
 * Every page is gulls. At first they're blobs with legs. By the last page, one of them is looking right at you.
 ? They're wonderful, Finn. > +40 +sunniva:15 > That one's Mister Hopkins. He didn't keep still. Miss Sunniva said, 'Good. Then you've drawn him not keeping still.' She can't see the little ones any more. So I tell her about them, and she tells me what colour they'd be.
-? You've written notes. > +40 +sunniva:15 > It's so I don't forget. 'Wind from there. Ate a hat.' Mister Ambrose says I've got to put the time on. So I do. He says that otherwise it isn't science, it's gossip.
+? You've written notes. > +40 +sunniva:15 > I write it down so I don't forget. 'Wind from there. Ate a hat.' And Mister Ambrose says I've got to put the time on, or else it isn't science, it's gossip. So I do.
 == The Oil on the Water :: Finn found some gulls in trouble.
 - Something's wrong. There's black stuff. It came off a ship. They're all stuck together. They can't... they don't know what it IS. They're just looking at me.
-? Get everybody. Now. > +45 +linnea:10 > * It takes the whole village two days, with warm water, soap, and every towel in the inn. Finn doesn't sleep. He holds every gull himself, and he talks to them the whole time, in gull. // - A hundred and nine. We got a hundred and nine. I've written them all down.
+? Get everybody. Now. > +45 +linnea:10 > * It takes the whole village two days, with warm water, soap, and every towel in the inn. Finn doesn't sleep. He holds every gull himself, and he talks to them the whole time, in gull. // - We got a hundred and nine of them out. I've written them all down.
 ? I'll help. Show me how to hold them. > +45 +linnea:10 > * You wash birds until your hands are raw. At dawn, Finn opens his arms and a clean white gull walks off along the sand, stops, and looks back at him. // - It said thank you. It DID. It's a really short word, and it's got a lot of spit in it.
 == Going the Other Way :: Finn wants to go where the gulls go. :: 8
-- They go north. In the summer. I looked it up, and it just says 'north'. Nobody knows WHERE. Mister Thorne says that nobody's ever gone to see.
+- They go north in the summer. But I looked it up, and it just says 'north', and nobody knows WHERE. Mister Thorne says that nobody's ever gone to see.
 - I'm going to tell Mum and Dad. I've got it all worked out. But when I get to the kitchen, she's always giving me bread.
-? They'll understand. > +50 +bettany:10 +cass:10 > Dad already knows. I went to tell him. He was on the jetty. He said, 'You've been looking the other way.' I said, 'What?' He said, 'Everybody else looks out. You've been looking UP.' And then he gave me half of his sandwich.
+? They'll understand. > +50 +bettany:10 +cass:10 > I went to tell Dad on the jetty, but he already knew. He said, 'Everybody else looks out to sea. You've been looking UP.' And then he gave me half of his sandwich.
 ? Tell them that you'll come back. > +50 +bettany:15 > That's the BEST thing about them! They always come back! It's not that they don't like it here. It's just that they've got two. I'll tell Mum that. I've got two, and she's the one with the bread.
 == Admiral Steve :: Finn has asked you to look after someone. :: 9
-- I'm off tomorrow. Mister Thorne cried. Mum's washed everything I've got. Some of it wasn't even mine.
+- I'm off tomorrow. Mister Thorne cried when I told him. And Mum's washed everything I've got to take. Some of it wasn't even mine.
 - I need you to do something. It's really important. You've got to say yes before I tell you.
 ? All right. Yes. > +50 > * He holds out a bucket, with great ceremony. In it is a very old, very large crab. // - He's the ninth Admiral Steve. They've all been Admiral Steve. He likes the shade, and he likes to be told the news. You don't have to salute. But he'll know.
 ? What is it, Finn? > +50 > It's the Admiral. He can't come. It's too cold for him. ...And there's one more thing. In the mornings, at about six, can you do a shout? Just one. It doesn't have to be good. It's just so that they know which house.

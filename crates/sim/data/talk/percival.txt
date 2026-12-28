@@ -1,7 +1,7 @@
-a: Do come in! Mind the volcano. It's only vinegar. It's MOSTLY vinegar.
+a: Do come in, but mind the volcano! It's quite safe, it's only vinegar. ...It's MOSTLY vinegar.
 a: I'm so sorry about the chalk. It's on you now. It gets on everybody. I think of it as a sort of weather.
-a: I've lost my spectacles. ...Ah. Thank you. They're on my face. That's a very advanced hiding place.
-a: Are you any good at spelling? | Quite good. > +5 > Splendid! Would you mind having a look at the sign outside? I've been afraid to say anything. I painted it. | Not really. > +5 > Nor was the man who invented it, if you look at 'Wednesday'.
+a: Have you seen my spectacles? I've lost them. ...Ah. On my face. Thank you. That's a very advanced hiding place.
+a: Are you any good at spelling? | Quite good. > +5 > Splendid! Then would you mind having a look at the spelling on the school sign? I've been afraid to say anything about it. I painted it. | Not really. > +5 > Nor was the man who invented it, if you look at 'Wednesday'.
 a: There are no stupid questions. Pim's tested that quite thoroughly.
 a: Every day I learn something new. Today it was that a frog fits in a teapot.
 a: I'm told that I explain too much. I should clarify that by 'too much', they mean...
@@ -12,11 +12,11 @@ a+rain: Wet break. If you've a wish for quiet, I suggest the mine.
 b: I count them. I count them in, and I count them out. It's the only sum I've ever truly cared about.
 b: Pim asked me why we learn history. I said, 'So that we don't do it again.' He said, 'But some of it was brilliant.'
 b: I went to the tea room for a book. I came home with a scone, three opinions, and no book. I'll have to go back tomorrow.
-b: What did you like best at school? | Going home. > +8 > [happy]Ha! And yet you learned to walk there and back, and to wait for it. That's two lessons. I'll take it. | Stories. > +8 > Everybody does. I've started to do fractions as stories. A third of a pie met a quarter of a pie. It ended badly.
-b: I'm a coward about a great many things. Spiders. Heights. Poetry. ...I'm not afraid of the poems. I'm only afraid of what might be IN them.
+b: What did you like best at school? | Going home. > +8 > [happy]Ha! And yet you learned to walk there and back, and to wait for it. That's two lessons. I'll take it. | Stories. > +8 > Everybody does. So I've started to do fractions as stories. A third of a pie met a quarter of a pie, and they fell in love. It ended badly.
+b: I'm a coward about a great many things, such as spiders, and heights. And poetry. ...Though I'm not afraid of the poems themselves. I'm only afraid of what might be IN them.
 b: Poppy handed in her homework with footnotes. One of them just said, 'Ask me about this in private.'
 b: Ambrose came to speak to the class about time. He finished at exactly the minute he'd said he would. They were speechless. So was I.
-b: I found an old register. In the front row, by the window, 'I. Vane. Talks.' That's all it said about her. I thought that it was rather a good report.
+b: I found an old school register. Somebody had written, 'Front row, by the window: I. Vane. Talks.' That's all it said about her. I thought that it was rather a good report.
 b: The village is the real classroom. I merely keep the coats.
 b: I had a dream that I was teaching, and I'd no trousers on. The children were very kind about it. Finn lent me a towel.
 b: I've a terrible fear that somebody will find out that I don't know very much. I only know where it's kept.
@@ -27,44 +27,44 @@ c: Do you think that a person can be brave, and not feel it? | It's the only way
 c: I read out the old names today. And then I read out the new ones. It took longer. It took nearly a whole minute longer. I had to look out of the window.
 c: If I'd a gold star left, I'd put it on your door. You'd only take it off to put on somebody else's.
 c: I've been meaning to say thank you. I had it all written out, and then I corrected it, and then I'd no room left for it.
-spring+a: We've got tadpoles! We had forty. We now have thirty-nine, and Finn says that he feels 'jumpy'.
+spring+a: We've got tadpoles! We had forty of them. Now we've got thirty-nine, and Finn says that he feels 'jumpy'.
 spring+b: The children have planted beans in the inkwells. My letters home have been a little green.
 spring+c: I walked back by the river. I'd no reason to. I just thought, 'Somebody ought to be looking at this.'
 summer+a: We're doing 'outdoor mathematics'. It's rounders.
 summer+b: It's the holidays. It's awfully quiet. I've taught the stove its nine times table.
 summer+c: I've had such a lovely idle day that I feel I ought to write myself a note.
-fall+a: A new term! New pencils! I sharpened every one of them, and then I just stood there and smelled them.
+fall+a: It's a new term, so there are new pencils! I sharpened every one of them, and then I just stood there and smelled them.
 fall+b: The children made me a crown of leaves. I forgot that I had it on. I went to a council meeting.
-fall+c: I love it when the lamps have to be lit by the last lesson. Everybody pulls their chairs in. They think that I don't notice. I put the interesting part there on purpose.
-winter+a: Every child brings a log. Finn brought driftwood. It burned green. We abandoned grammar.
-winter+b: On Starfeast they gave me an apple each. I've had apple everything. I'm not allowed to say that I'm tired of apples. I'm a teacher.
-winter+c: The snow was so deep that nobody could get here. And at nine, the door opened, and there they all were. With SPADES. I've never been so moved by lateness.
+fall+c: I love it when the lamps have to be lit by the last lesson, and everybody pulls their chairs in. They think that I don't notice. But I put the most interesting part there on purpose.
+winter+a: Every child brings a log for the stove. Finn brought driftwood, which burns green. We had to abandon grammar and watch it.
+winter+b: On Starfeast every child gave me an apple, so I've been eating apple everything ever since. I'm not allowed to say that I'm tired of them. I'm a teacher.
+winter+c: The snow was so deep that nobody could get here. But at half past nine the door opened, and there they all were, with SPADES. I've never been so moved by lateness.
 sat: I help in the garden on Saturdays. I'm not good at it. The weeds and I have reached a compromise.
 sun: Sundays I go and look at the pond. Then I read about ponds. In that order. It's very important that it's in that order.
 fri: I've promised that I'll go to the inn, and that I shan't mention apostrophes. The sign on the pie counter's going to test me.
 inn: I've sat by the door. It's so that I can count. Everybody's here. That's such a restful number.
-inn+b: She's got her book with her again. She hasn't opened it. ...Who? Nobody. I was speaking generally, of someone.
+inn+b: She's got her book with her again, but she hasn't opened it. ...Who? Nobody. I was speaking generally, of someone.
 inn+c: I had a second cider, and I conjugated something. I don't think that anybody minded.
 party: I danced! With a person! I counted the steps out loud, but I DANCED!
-party+c: Do you see them? They're all here. The whole register. Everybody who's in this village, in one room, making a frightful noise. I'd not mark down a single one.
+party+c: Do you see them? The whole register's here, everybody in the village, in one room, making a frightful noise. I'd not mark down a single one.
 dark: I teach them the coast by the old map. It's got a lighthouse on it with rays coming out. They always ask me when it's going to be switched on. I say, 'After break.'
-lit: Pim put up his hand. He said, 'Sir, is it after break now?' And I couldn't answer him. I just nodded. I nodded for quite some time.
-y2: I've got nine pupils! NINE! I had to borrow a bench from the bandstand! I've a waiting list for the ink!
-y3: We held lessons on the ridge, after the flood. In a cow shed. Hollis's herd sat in. Bessamy has a remarkable grasp of the past tense.
+lit: Pim put up his hand, and he said, 'Sir, is it after break now?' I couldn't answer him, so I just nodded. I nodded for quite some time.
+y2: I've got nine pupils now! NINE! I had to borrow a bench from the bandstand, and there's a waiting list for the ink!
+y3: After the flood, we held lessons in a cow shed up on the ridge, so Hollis's herd sat in on them. Bessamy has a remarkable grasp of the past tense.
 y4: The class held a debate on the road. It was meant to last an hour. It's Thursday, and they're still going. I'm so proud. I've lost my voice.
-y5: The children had their own election. Finn won. He's promised everybody chips. I've had to explain to him about promises.
+y5: The children had an election of their own, and Finn won it by promising everybody chips. I've had to explain to him about promises.
 y6: Twenty-two! And a second teacher! She's very good. She found my spectacles on her first day.
-y7: Every slate has a tally on it. How much water, whose turn, how many days. I've never seen them do arithmetic so carefully. I wish that they didn't have to.
+y7: Every slate in the class has a tally on it: how much water, and whose turn, and how many days. I've never seen them do arithmetic so carefully. I wish that they didn't have to.
 y8: Hesper came to talk to the class about being ninety. A little girl asked, 'Is it hard?' She said, 'No, dear. It's just like being nine, but you can't find your shoes.'
-y9: They've grown up. The first three. I had them for ten years, and I've just stood on the quay and waved a handkerchief. I counted them out. I've no idea what to do with my hands.
+y9: My first three have grown up. I had them for ten years, and I've just waved them off from the quay with a handkerchief. I counted them out. And now I've no idea what to do with my hands.
 y10: There are forty-one names on the roll. I read them out this morning. I didn't hurry. It took me four whole minutes.
-a: Is that a beetle? May I? Oh, look at that. He's got a better waistcoat than I have.
+a: Is that a beetle on your sleeve? May I? Oh, just look at him. He's got a better waistcoat than I have.
 b: Wren told me that a book's never finished. It's only put down. I've been thinking about it in the bath.
 b: Alder took the class for silence. He managed four breaths. I've been trying for years, and I've never got past two.
 b: Ottilie gave the class a talk on punctuality. She arrived on the second. The children applauded the clock.
 b: Emeric came in to mend the bell, and he stayed for the spelling. He got nine out of ten. He's asked if I'd keep the paper.
 b: Greta says I'm too soft with them. She then gave each of them a toffee, and told them not to tell me.
-b: Hollis brought a lamb to the school. For 'biology'. Nobody learned any biology. It was the best lesson of the year.
+b: Hollis brought a lamb to the school, for 'biology'. Nobody learned any biology, because they were all too busy stroking it. It was the best lesson of the year.
 b: Juniper and I found the same footnote funny. We laughed until we had to hold on to the shelves. I don't believe that anybody else ever has.
 b: Toby sent a cake shaped like a fraction. It was meant to be two thirds. By the time it had got past Pim, it was a quarter.
 b: Mina helps me with the school accounts. I've learned that 'miscellaneous newt' isn't a category.
@@ -79,49 +79,49 @@ winter+b: Wren's lent me her own copy of something. It's got her pencil in the m
 y6+c: The new teacher asked me how I keep order. I told her that I don't. I only keep the biscuits.
 == The Roll :: Percival reads out the names of children who left long ago.
 - I do something odd, once a year. I should like to tell somebody. When I took over the school, there was a roll. It'd forty names on it, once. Then twenty. Then three.
-- And I read them out. All of them. To the empty chairs. I leave a little gap after each one. In case.
+- So I read them all out, to the empty chairs. And I leave a little gap after each name, just in case.
 ? That's a kind thing to do. > +25 > It's rather foolish. They're all grown up now. They've got moustaches. But you can't just close a register, can you? Somebody ought to have said, 'You're missed.'
 ? Does anybody ever answer? > +25 > Only the stove. ...One year, a bird got in. I'd said, 'Thomas Marlow,' and it said, 'Tweet.' I marked him present. I hadn't the heart not to.
 == Page Sixty :: Percival has been hiding flowers in library books.
 - May I ask you something in confidence? If a person were to put a flower in a book. In the poetry section. As a sort of an observation. Would that be strange?
-? Is it for Wren? > +30 +wren:10 > [surprised]I didn't say WHO! I said, 'a person'! ...Is it so very obvious? It's the violets, isn't it? I should have gone with something less eager.
-? It's very romantic. > +30 +wren:10 > It's cowardly, is what it is. I pick a line that says it better than I could. And I put the flower there. And then I run away. I'm thirty-six. I actually RAN.
+? Is it for Wren? > +30 +wren:10 > [surprised]But I didn't say WHO! I only said 'a person'! ...Is it so very obvious? It's the violets, isn't it? I should have chosen something less eager.
+? It's very romantic. > +30 +wren:10 > It's cowardly, is what it is. I pick a line that says it better than I could, and I put the flower there, and then I run away. I'm thirty-six, and I actually RAN.
 == The Kettle :: Percival misread a clue and bought Wren a kettle.
-- She wrote to me. In the margin. 'Page ninety-one.' I looked it up. It's a poem about a kettle. So I thought, 'She needs a kettle!' And I walked eleven miles to get a good one!
-- She's got FOUR, @. They were on the shelf. Behind her head. I saw them as I put it down. And then I walked into the door.
-? She kept it, though. > +35 +wren:15 > ...She did. She uses it. It isn't on the shelf with the others. It's on the stove. I looked in through the window. I was reading the menu. For twenty minutes.
+- She wrote to me, in the margin! 'Page ninety-one.' So I looked it up, and it's a poem about a kettle. And I thought, 'She needs a kettle!' So I walked eleven miles to get a good one!
+- She's got FOUR kettles, @. They were on the shelf behind her head, and I only saw them as I put mine down. And then I walked into the door.
+? She kept it, though. > +35 +wren:15 > ...She did keep it. And it isn't on the shelf with the others, it's on the stove! I saw it through the window. I'd been pretending to read the menu, for twenty minutes.
 ? Just talk to her, Percival. > +35 +wren:15 > I talk ALL day! I can explain the water cycle! And then she says, 'Lovely morning,' and the only word I can think of is 'evaporation'!
 == The Boy at the Back :: One of the children reminds Percival of himself.
-- There's a new boy. Off the boats. He won't speak. He's got a stammer, and he's waiting for me to call on him, and he's terrified.
-- I had one. A stammer. Until I was fifteen. I had a teacher who used to finish my words for me. He thought that he was being kind.
+- There's a new boy, off the boats, and he won't speak. He's got a stammer, and he's terrified that I'm going to call on him.
+- I had a stammer, too, until I was fifteen. I had a teacher who used to finish my words for me. He thought that he was being kind.
 ? What helped you? > +40 > Somebody who waited. An old librarian. I'd be on a word for a full minute, and she'd just look interested. As if it was bound to be worth it. ...Oh. That's all it is, isn't it? I've just got to look interested.
 ? What will you do? > +40 > I've told him that I'll never call on him. But that there's a gap, after every question, and it's his, if he wants it. It's a long gap. The others are getting used to it. Yesterday, he put 'newt' in it.
 == The Sum :: Percival wants to ask Wren to marry him and is frightened of the words. :: 3
-- I want to ask her. You know. THE question. And I'm afraid that it'll come back. The stammer. It does, when it matters. I'd get stuck on the 'w' for an hour. It's the first letter of everything! 'Will'! 'Wren'! 'WIFE'!
+- I want to ask her THE question. But I'm afraid that the stammer will come back, because it does when it matters. I'd get stuck on the 'w' for an hour, and it's the first letter of everything! 'Will'! 'Wren'! 'WIFE'!
 ? Then don't say it. Write it. > +40 +wren:15 > On the board. As a sum. ...Oh, that's rather good. That's RATHER good. 'One, and one.' And I'd hold out the chalk. I shouldn't have to say a word.
-? She'd wait for you. > +45 +wren:15 > ...She would. Wouldn't she? She'd just look interested. Good heavens. I've been in love with that woman for years, and I've only this second found out why.
+? She'd wait for you. > +45 +wren:15 > ...She would wait, wouldn't she? She'd just look interested. Good heavens. I've been in love with that woman for years, and I've only this second found out why.
 == What the Children Know :: Percival found out what his pupils think of him.
-- I set them an essay. 'A person who's brave.' I was expecting pirates. I'd braced myself for forty pages on you and the mine.
+- I set the class an essay about a person who's brave. I was expecting pirates, and I'd braced myself for forty pages on you and the mine.
 - And eight of them wrote about me. ME. One of them has put, 'Mister Thorne is scared of everything and he does it anyway.'
-? They're right. > +40 > I've not been able to mark them. How do you put a tick on that? I've just been sitting there. With the red pen. Being scared of a pile of paper.
+? They're right. > +40 > I've not been able to mark them. How do you put a tick on that? So I've just been sitting there, with the red pen, being scared of a pile of paper.
 ? How did it feel? > +40 > Do you know when you've looked for your spectacles for an hour, and then somebody says, 'They're on your face'? It felt like that.
 == An Empty Chair :: Percival is reading the names out again, and somebody answers. :: 6
-- It was the day for the roll. I did it as I always do. The door was open, as it was warm. I got as far as 'Thomas Marlow'. I left the gap.
+- It was the day for the roll, and I read it as I always do. Only it was warm, so the door was open. I got as far as 'Thomas Marlow', and I left the gap.
 - And a voice said, 'Here, sir.'
 ? Who was it? > +45 > He was fifty, if he was a day. He had a beard, and a little girl by the hand. He'd only come to put her name down. He'd been standing in the doorway, listening. He told me, 'I didn't know that anybody was still calling it.' I marked him present. I'm afraid that I got ink all over my nose.
 ? Percival! > +45 > I know! I KNOW! Forty names, for all those years, and the stove! And there he WAS! I said, 'You're thirty-five years late, Marlow.' And he said, 'Sorry, sir. There was a queue.'
 == The New School :: Percival is offered a grand school in the city.
-- I've been offered a headship. In Saltreach. Six hundred pupils. It has marble stairs. The letter's got a crest on it.
+- I've been offered a headship in Saltreach. It's a school with six hundred pupils, and marble stairs. Even the letter's got a crest on it.
 - I wouldn't be able to count them. That's all that I could think. I'd stand there in the morning, and I wouldn't KNOW.
-? You've already answered it. > +50 +wren:10 > I have, haven't I? I wrote back, and I said, 'I'm afraid that I've not finished here.' I corrected their grammar while I was at it. It was a split infinitive. On marble!
+? You've already answered it. > +50 +wren:10 > I have, haven't I? So I wrote back, and I said, 'I'm afraid that I've not finished here.' And I corrected their grammar while I was at it. They'd split an infinitive, on marble!
 ? What does Wren say? > +50 +wren:15 > She said, 'Would there be a gap after the questions?' And I read it through again. And there wouldn't. There's a bell, every forty minutes. She just nodded, and she went and put on the kettle. THE kettle.
 == Counting Out :: Percival's first three pupils are leaving Wickmere. :: 9
-- They're off, tomorrow. Poppy, and Pim, and Finn. I've got their first slates. I kept them. This one says, 'I AM A GUL.' I never corrected it. It didn't seem to be a mistake.
-? You taught them well. > +50 > I taught them that seven eights are fifty-six. I'm not sure that it'll come up. Everything that matters, they just caught. Like a cold. From everybody. I only kept the windows shut.
-? What did you say to them? > +50 > I'd prepared a speech, and I couldn't get past the 'w'. 'W-well.' I was stuck on it. And they waited, @. All three of them. They just stood there, and they looked interested.
+- Poppy, and Pim, and Finn are off tomorrow. I kept their first slates, you know. This one says, 'I AM A GUL.' I never corrected it, because it didn't seem to be a mistake.
+? You taught them well. > +50 > I taught them that seven eights are fifty-six, and I'm not sure that it'll come up. Everything that matters, they just caught from everybody, like a cold. I only kept the windows shut.
+? What did you say to them? > +50 > I'd prepared a speech, but I couldn't get past the first 'w'. 'W-well.' I was completely stuck. And all three of them waited for me, @. They just stood there, and they looked interested.
 == The Answer :: Ten years on, Percival has a question for the class.
-- I'd like you to come and be asked a question. The whole class is ready. It's a tradition now. Everybody gets asked it, once.
+- I'd like you to come and be asked a question. It's a tradition now that everybody gets asked it, once. The whole class is ready for you.
 * Forty-one children turn round in their seats. On the board, in careful chalk, it says: 'What is the most important thing you've learned?'
 - There's a gap. It's yours. Take as long as you like.
-? 'To stay and see what comes up.' > +50 > * Nobody laughs. A small girl in the front row writes it down very slowly, with her tongue out. // - [love]Yes. Yes, that's... I'm so sorry. It's the chalk. It gets in one's eyes. Full marks. Full marks, and the star. I've been saving it. Hold still. ...There.
+? 'To stay and see what comes up.' > +50 > * Nobody laughs. A small girl in the front row writes it down very slowly, with her tongue out. // - [love]Yes. Yes, that's... I'm so sorry, it's the chalk. It gets in one's eyes. Full marks, and the gold star, too. I've been saving it. Hold still. ...There.
 ? You say nothing, and just smile at them. > +50 > * The silence goes on. And one by one, all along the rows, forty-one children start to smile back. // - [love]...You let it finish. That's what I told you, on the very first day that I liked you. You let the silence finish. Full marks. I'd give you the star, but I see that you've already got it on.

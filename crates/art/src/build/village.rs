@@ -285,6 +285,26 @@ pub(super) fn school(b: &mut B, lot: &Lot) {
     }
 }
 
+pub(super) fn postoffice(b: &mut B, lot: &Lot) {
+    let &Lot { w, h, dx, x0, iw, .. } = lot;
+    let wall_h = 58;
+    let wy = h - wall_h;
+    b.chimney(14, 14, 22);
+    b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Brick, 0xb06a54);
+    b.corners(x0 + 2, wy, iw - 4, wall_h, 0xf0e4c8, true);
+    b.roof(1, 24, w - 2, wy - 22, 9, 0x50605c, 0);
+    b.gable(dx + 8, 14, 32, 40, Wall::Plaster, 0xf0e4c8, 0x50605c);
+    b.sign(dx - 2, 36, 20, 14, 0x9c4434, "letter");
+    b.beam(x0 + 2, wy + 5, iw - 4, 3, 0xf0e4c8);
+    for x in [16, 62] {
+        b.window(x, wy + 14, 17, 17, 0xf4ecdc, None);
+        b.planter(x - 1, wy + 36, 19)
+    }
+    b.door(dx, h, 0x9c4434, true);
+    b.lantern(dx + 19, h - 39);
+    b.seasonal(dx, h);
+}
+
 pub(super) fn bakery(b: &mut B, lot: &Lot) {
     let &Lot { w, h, dx, x0, iw, .. } = lot;
     let wall_h = 58;

@@ -4,7 +4,7 @@
 
 <img src="../img/people/ottilie.png" alt="Ottilie" width="192">
 
-> Name, business, length of vessel. No vessel? Then you're the farm. Crane. I run the harbour, such as it is.
+> Your name, your business, and the length of your vessel. ...You've no vessel? Then you must be from the farm. My name's Crane. I run the harbour, such as it is.
 
 Harbourmaster of a harbour with no ships in it. Keeps the log anyway, as her mother did, to the quarter-hour. Jory's aunt.
 

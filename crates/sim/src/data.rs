@@ -98,7 +98,10 @@ pub enum Ingr {
 pub enum Unlock {
     Start,
     Skill(usize, u32),
+    /// Told by somebody, once they're fond enough of you.
     Heart(usize, u32),
+    /// On a card, from this shop, at this price.
+    Card(String, u32),
     Rank(u32),
 }
 
@@ -391,6 +394,7 @@ fn load() -> Data {
             let unlock = match u[0] {
                 "start" => Unlock::Start,
                 "heart" => Unlock::Heart(nix(u[1]), num(u[2])),
+                "card" => Unlock::Card(u[1].into(), num(u[2])),
                 "rank" => Unlock::Rank(num(u[1])),
                 s => Unlock::Skill(
                     SKILLS.iter().position(|k| k.eq_ignore_ascii_case(s)).unwrap_or_else(|| panic!("bad skill {s}")),
@@ -463,6 +467,23 @@ fn load() -> Data {
     }
 
     let mut interiors: Vec<InteriorDef> = vec![];
+    // every room has a front wall, with the door in it, even where the plan stops at the boards
+    let front = |rows: &mut Vec<String>| {
+        let last: Vec<char> = rows.last().unwrap().chars().collect();
+        if !last.contains(&'D') || last.iter().all(|c| matches!(c, '#' | 'D' | ' ')) {
+            return;
+        }
+        let room = |i: usize| last.get(i).is_some_and(|c| !matches!(c, '#' | ' '));
+        let wall = (0..last.len())
+            .map(|i| match last[i] {
+                'D' => 'D',
+                _ if room(i) || room(i + 1) || i > 0 && room(i - 1) => '#',
+                _ => ' ',
+            })
+            .collect();
+        *rows.last_mut().unwrap() = last.iter().map(|c| if *c == 'D' { '.' } else { *c }).collect();
+        rows.push(wall)
+    };
     for l in include_str!("../data/interiors.txt").lines() {
         let l = l.trim_end();
         if l.starts_with("# ") || l.starts_with("#'") {
@@ -503,6 +524,7 @@ fn load() -> Data {
         }
     }
 
+    interiors.iter_mut().for_each(|i| front(&mut i.rows));
     Data { items, by_id, crops, fish, recipes, processes, npcs, fests, quests, events, interiors }
 }
 

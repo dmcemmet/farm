@@ -17,6 +17,7 @@ pub use ground::*;
 pub use machines::*;
 pub use rocks::*;
 pub use trees::*;
+pub use wild::{gathered, grows};
 
 /// Which prop, and how it should look just now.
 struct Ask<'a> {

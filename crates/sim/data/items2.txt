@@ -81,14 +81,26 @@ rod|Fishing Rod|Tool|0|0|rod|a87040|e8e8f0|Hold to cast, press when the float di
 scythe|Scythe|Tool|0|0|scythe|a87040|c8d0e0|Cuts weeds and grass into fiber and hay.
 canary_knife|Canary Knife|Tool|0|0|canary_knife|b8c0c8|e8c048|Small, bright, and very quick.
 pit_hammer|Pit Hammer|Tool|0|0|pit_hammer|808890|8a5a38|Slow to swing. Nothing argues with it twice.
+glow_wand|Glow Wand|Tool|0|0|glow_wand|7a6048|f0c860|Glowcap on a stick, and it knows which way you mean.
+tally_pike|Tally Pike|Tool|0|0|tally_pike|8a6844|a8b0b8|One notch for every shift that came home.
 wreck_cutlass|Wrecker's Cutlass|Tool|0|0|wreck_cutlass|9cb4b4|c89a48|Still sharp after a century of salt.
 kedge_anchor|Kedge Anchor|Tool|0|0|kedge_anchor|687880|b8864c|Technically a boat part.
+tide_caller|Tide Caller|Tool|0|0|tide_caller|6c8488|b8e0d8|Hold the shell to your ear and it holds its breath.
+eel_spear|Eel Spear|Tool|0|0|eel_spear|587078|e8dc88|Nobody has told it that the eel is gone.
 thornblade|Thornblade|Tool|0|0|thornblade|78a058|6a4830|It was a root once. It hasn't quite stopped.
 root_maul|Root Maul|Tool|0|0|root_maul|8a6844|9cb860|A knot of old oak on the end of a pole.
+spore_sickle|Spore Sickle|Tool|0|0|spore_sickle|94a088|c8845c|Something is growing along the edge. It seems happy.
+briar_staff|Briar Staff|Tool|0|0|briar_staff|6a5038|c05850|It flowers when nobody is looking.
+antler_lance|Antler Lance|Tool|0|0|antler_lance|d8c8a0|7a5a40|Shed, not taken. The stag was glad to be rid of it.
 ember_brand|Ember Brand|Tool|0|0|ember_brand|d06838|ffe08c|Warm to hold, even in winter.
 slag_cleaver|Slag Cleaver|Tool|0|0|slag_cleaver|6c6064|f0a050|Poured, not forged. Heavy as an argument.
+kiln_rod|Kiln Rod|Tool|0|0|kiln_rod|8c5844|ffb050|Never quite goes out. Keep it away from the curtains.
+cinder_fork|Cinder Fork|Tool|0|0|cinder_fork|5c5250|f08840|For toast, if the toast were very far away.
 night_glass|Night Glass|Tool|0|0|night_glass|40565c|9cd8d0|You can see the edge only when it moves.
 keepers_glaive|Keeper's Glaive|Tool|0|0|keepers_glaive|e0c070|5c8c88|A lampkeeper's wick trimmer, for a very large lamp.
+hush_bell|Hush Bell|Tool|0|0|hush_bell|a88c50|6c7c78|It has no clapper. You hear it anyway.
+star_sextant|Star Sextant|Tool|0|0|star_sextant|c0a058|b8d8e0|It finds the stars even with a mountain in the way.
+first_light|First Light|Tool|0|0|first_light|f0e0b0|e8a850|What was left when the dark let go.
 canary_feather|Canary Feather|Quest|0|0|canary_feather|e8c040|7a5a40|While it's in your bag, ladders are easier to find.
 limpet_ring|Limpet Ring|Quest|0|0|limpet_ring|d0b898|88a8a4|While it's in your bag, blows hurt less.
 root_knot|Root Knot|Quest|0|0|root_knot|8a6844|90b458|While it's in your bag, wounds close slowly in the mine.
@@ -105,3 +117,34 @@ raspberry_fool|Raspberry Fool|Dish|290|100|bowl|f0b0b8|cc3456|Cream and berries,
 roast_roots|Roast Roots|Dish|280|120|plate|d8a058|e8d8a0|Sticky at the edges, sweet all through.
 broccoli_bake|Broccoli Bake|Dish|360|125|bowl|e8b848|5e9a4c|The one way Pim has ever finished it.
 winter_hash|Winter Hash|Dish|260|120|plate|8cc060|d8b070|Yesterday's supper, only better.
+rosehip_syrup|Rosehip Syrup|Dish|290|85|bottle|d8582c|f8b888|A spoonful, and winter takes a step back.
+bilberry_jam|Bilberry Jam|Dish|270|80|jar|465890|94a8dc|Turns toast, fingers and one good tablecloth blue.
+crab_jelly|Crab Apple Jelly|Dish|265|75|jar|e09038|ffd080|Hold it up to the window. That colour.
+pickled_radish|Pickled Radishes|Dish|150|60|jar|e06078|f8d8dc|They bite back, but only a little.
+medlar_cheese|Medlar Cheese|Dish|280|95|cheese|9c6034|c88c54|There is no cheese in it. Nobody can say why.
+elder_cordial|Elderberry Cordial|Dish|330|90|bottle|582868|a878b0|Two hundred years old, and made this morning.
+sloe_cordial|Sloe Cordial|Dish|350|80|bottle|343c60|7c88b8|Dark, sharp, and in no hurry.
+dandelion_wine|Dandelion Wine|Dish|390|70|bottle|e8c840|fff0a0|A whole lawn, in a glass.
+pressed_apple|Pressed Apple Juice|Dish|240|90|bottle|d8a040|f8e0a0|Cloudy, cold and gone.
+grape_juice|Fox Grape Juice|Dish|230|75|bottle|6c4890|b090d0|The foxes would like some back.
+mulled_wine|Mulled Wine|Dish|360|90|mug|8c2c40|e07870|Smells like coming in from the snow.
+spiced_cider|Spiced Cider|Dish|350|100|mug|c87830|f8d088|Warm all the way to the ears.
+berry_crumble|Hedgerow Crumble|Dish|310|115|pie|e0b068|6c3c68|Whatever the hedge gave you, under a crust.
+hazelnut_loaf|Hazelnut Loaf|Dish|430|120|loaf|b07838|e8c890|Toby's best mistake.
+wild_tart|Wild Strawberry Tart|Dish|400|115|pie|f0c880|d83c3c|A day's picking, a minute's eating.
+cherry_compote|Cherry Compote|Dish|300|85|jar|a82838|f07070|Contains evidence.
+fish_pie|Fish Pie|Dish|260|130|pie|e0b870|a8c0c8|Surprise!
+candied_violets|Candied Violets|Dish|220|40|plate|8c78c0|f4ecff|Flowers for people who can't wait.
+hedgerow_salad|Hedgerow Salad|Dish|150|75|bowl|78b050|f4e080|Picked on the way home, eaten standing up.
+rowan_relish|Rowan Relish|Dish|250|70|jar|d85028|f8a868|Keeps bad luck off the cold meat.
+frost_sorbet|Frost Berry Sorbet|Dish|470|105|bowl|90c4ec|f4fcff|Eat slowly, or your forehead will know.
+lavender_shortbread|Lavender Shortbread|Dish|240|80|plate|e8c888|a48cc8|From chapter nine.
+work_gloves|Work Gloves|Quest|0|0|work_gloves|a87c50|e0c090|While they're in your bag, tools tire you less.
+walking_boots|Walking Boots|Quest|0|0|walking_boots|7c5438|c89868|While they're in your bag, you walk a little faster.
+gather_basket|Gathering Basket|Quest|0|0|gather_basket|b88c50|e8d0a0|While it's in your bag, you sometimes pick two instead of one.
+cork_float|Cork Float|Quest|0|0|cork_float|c89c68|d84c3c|While it's in your bag, fish come from further off, and sooner.
+silk_line|Braided Line|Quest|0|0|silk_line|d8d0b0|8c7048|While it's in your bag, your line takes much more strain.
+whetstone|Whetstone|Quest|0|0|whetstone|8c949c|c4ccd0|While it's in your bag, every weapon hits harder.
+iron_buckler|Iron Buckler|Quest|0|0|iron_buckler|8c98a4|a87848|While it's in your bag, blows hurt a good deal less.
+carbide_lamp|Carbide Lamp|Quest|0|0|carbide_lamp|c08850|ffe090|While it's in your bag, you see further in the mine.
+recipe_card|Recipe|Quest|0|0|recipe_card|f4e8c8|b05838|Written out neatly. Buy it once and you'll know it for good.

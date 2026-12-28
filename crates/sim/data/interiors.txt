@@ -4,16 +4,16 @@
 [farmhouse]
 style=cottage
 ##########################
-##w##o##Cw#kskk######w####
-#.L.........1..#.0.N.V.W.#
+##wY#o##Cw#kskk######w####
+#.L....J....1..#.0.N.V.W.#
 #..a....b......#.........#
-#...rrrr...cttc=.........#
-#...rrrr...cttc=...rrrr..#
+#...rrrr.cttc..=.........#
+#...rrrr.cttc..=...rrrr..#
 #..............#...rrrr..#
 #..............#p.......B#
 #p............p###########
 #......DD......#
-use L=logs C=wallclock a=armchair:1 b=armchair:2 N=nightstand V=drawers:1 W=wardrobe:0 B=chestbox
+use Y=calendar L=logs J=radio C=wallclock a=armchair:1 b=armchair:2 N=nightstand V=drawers:1 W=wardrobe:0 B=chestbox
 spots 0=bed:B 1=kitchen
 [inn]
 style=inn
@@ -381,3 +381,16 @@ style=shop
 #....DD....################
 use O=breadoven*4 S=sacks K=breadrack*2 T=dough*2 M=wallmap*2 W=herbs*2 N=nightstand V=drawers:1 Y=sacks B=chestbox a=armchair:1 b=armchair:2 E=dresser*2
 spots 0=bed_toby:b 1=oven 2=bed_nell:b 3=table:c 4=counter 5=oven2
+[postoffice]
+style=shop
+##########################
+##w#G###Y#G###w###w#o##w##
+#S..............K#0....NW#
+#S....3.....T..KK#..4tt..#
+#...CCCCCCCCC....#...tt..#
+#..V.............=..rrra.#
+#.....rrrrrr.....=..rrr..#
+#p....rrrrrr....p#p......#
+#######DD#################
+use G=pigeonholes*3 Y=calendar V=postcards T=scales S=sacks K=parcels N=nightstand W=wardrobe:0 a=armchair:2
+spots 0=bed_rufus:b 3=counter 4=table:c

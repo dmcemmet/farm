@@ -54,7 +54,7 @@ impl World {
             return Some(format!("Buy a Round ({}g)", self.round_price()));
         }
         self.prop_at(m, t.0, t.1)
-            .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed"))
+            .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed" | "wardrobe"))
             .and_then(|p| prop_hint(&p.kind))
             .map(|s| s.into())
     }
@@ -96,6 +96,12 @@ impl World {
         };
         match kind.as_str() {
             "shipbin" => self.ev.push(Ev::Open(Ui::Ship)),
+            "wardrobe" if self.p.map == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Wardrobe)),
+            "mailbox" => self.ev.push(Ev::Open(Ui::Mail)),
+            "calendar" => self.ev.push(Ev::Open(Ui::Calendar)),
+            "postcards" => self.ev.push(Ev::Open(Ui::Cards)),
+            "pigeonholes" => self.toast("A hole for everybody in Wickmere. Finn's has a crab in it."),
+            "radio" => self.ev.push(Ev::Open(Ui::Radio)),
             "board" => self.ev.push(Ev::Open(Ui::Board)),
             "innboard" => self.ev.push(Ev::Open(Ui::Board)),
             "board_chest" => self.claim_rank(),
@@ -210,6 +216,9 @@ impl World {
     }
 
     pub(super) fn use_counter(&mut self, m: MapId) {
+        if m == MapId::PostOffice {
+            return self.ev.push(Ev::Open(Ui::Cards));
+        }
         let keeper = match m {
             MapId::Store => "mina",
             MapId::Inn => "dot",
@@ -255,7 +264,8 @@ impl World {
                 } else {
                     0
                 };
-                let n = if self.p.perk("gatherer") && self.rng.chance(0.25) { 2 } else { 1 };
+                let luck = if self.p.perk("gatherer") { 0.25 } else { 0.0 } + if self.charm("gather_basket") { 0.2 } else { 0.0 };
+                let n = 1 + self.rng.chance(luck) as u32;
                 self.give(Stack { id, n, q, of: None });
                 self.sfx("pickup");
                 self.xp(S_FORAGE, 7);
@@ -299,6 +309,12 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "flame_shrine" => "Make Offering",
         "kitchen" | "stove" => "Cook",
         "bigbed" => "Sleep",
+        "wardrobe" => "Get Changed",
+        "radio" => "Listen",
+        "mailbox" => "Check Post",
+        "calendar" => "Read",
+        "postcards" => "Send a Card",
+        "pigeonholes" => "Look",
         "mine_gate" => "Enter Mine",
         "counter" => "Shop",
         "chair" | "bench" | "armchair" => "Sit",

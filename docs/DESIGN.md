@@ -44,6 +44,8 @@ Eight villagers can be courted, each with their own scenes at two and six hearts
 
 Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle, the market and quay lie east of it, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
 
+Rufus Lark keeps the post office, and lives behind it. He was the telegram boy on the Night, and ran with nine letters still in his bag. He has delivered eight. The ninth is Isolde's, so nobody can read the name on it until the lantern is lit: it's a bill for a pair of gloves, ready on Thursday.
+
 Homes: the Quills' house, the inn (four lodgers and staff), the store, Gable House (a clockmaker and a painter), the schoolhouse, the tea room, the chandlery (harbourmaster and nephew), the Net Loft (a fishing family), the clinic, the smithy, the Lamp House, and the carpenter and ranch across the river.
 
 ### Evenings at the inn
@@ -95,14 +97,35 @@ The two games' wikis were read for how their systems fit together. Names, text, 
 | Magic | four spells on a small pool of mana | Mistria |
 | Mine | a hundred floors, five regions, a lift every five, a seal every twenty | both |
 | Passing out | wake at home a quarter short | Mistria |
-| Fishing | shadows show where to cast, then a bar to hold over the fish | both |
+| Fishing | shadows show where to cast; a hooked fish is played on the line: it runs or leaps, and you ease off, lean the rod against it, and reel while it rests | casting from Mistria, the fight is our own |
+| Recipes | some come with skill, others are told by a friend in conversation or bought on a card | both |
+| Equipment | eight pieces to craft, each of which works from the bag | our own |
+| Post | letters and small presents from friends, festival notices, and birthday cards: posted the day before, worth 10 points, less than any present on the day | our own |
+| Calendar | shows only the birthdays of people you have met and the festivals you have heard of | our own |
+| Radio | the weather, what's on, tips and a serial, from about 250 lines | our own |
 | Crops, quality, shipping | seasons of 28 days, three grades above plain | Stardew |
 | Goods | kegs, jars, looms, furnaces | Stardew |
 | Sprinklers | seven, from a copper one that wets four squares to a tower that wets sixty | Stardew |
-| Mine finds | packs, urns and strongboxes to search; ten found weapons and five charms | both |
+| The farmer | twenty choices on three pages, all of them seen on the sprite and the portrait; age greys, lines and bends; a wardrobe at home | our own |
+| Fighting | attacks announced and followed by an opening; five kinds of weapon with rows of blows, charged blows and a knack each; a leap that nothing can touch | our own |
+| Mine finds | packs, urns and strongboxes to search; eighteen found weapons and five charms | both |
 | Animals | feeding, petting, moods, rarer coats | both |
 
 Sources: Fields of Mistria wiki: [The Player](https://fieldsofmistria.wiki.gg/wiki/The_Player), [Skills](https://fieldsofmistria.wiki.gg/wiki/Skills), [The Mines](https://fieldsofmistria.wiki.gg/wiki/The_Mines), [Friendship](https://fieldsofmistria.wiki.gg/wiki/Friendship), [Town improvement](https://fieldsofmistria.wiki.gg/wiki/Town_improvement). Stardew Valley wiki: [The Mines](https://stardewvalleywiki.com/The_Mines), [Friendship](https://stardewvalleywiki.com/Friendship), [Fishing](https://stardewvalleywiki.com/Fishing), [Animals](https://stardewvalleywiki.com/Animals), [Skills](https://stardewvalleywiki.com/Skills).
+
+### How hard the mine is
+
+`harness fight` plays the mine with a simulated player who notices an attack late and dodges three in five, carrying what somebody who keeps up would have. A test holds it to these figures.
+
+| Floors | Health a floor of four monsters costs | Seconds a monster |
+|---|---|---|
+| 1 to 20 | about 8 | 2 |
+| 21 to 40 | about 24 | 2.4 |
+| 41 to 60 | about 28 | 3 |
+| 61 to 80 | about 45 | 3.5 |
+| 81 to 99 | about 70 | 3 |
+
+At the start of a stretch the best weapons of the last one are slow going, and the ones found there put that right. In the middle of their stretch all of them fell monsters within a fifth as fast as a sword kept up to date. *First Light*, which comes after the end, is meant to be better than that.
 
 Exact numbers are in the [wiki](wiki/README.md).
 
@@ -111,14 +134,14 @@ Exact numbers are in the [wiki](wiki/README.md).
 - **World:** pixel art in the spirit of 16-bit consoles. One projection, a three-quarter view from the south, for everything from houses to parasols. Terrain edges are organic, never square, and dressed with grass, stones, flowers and leaves by season.
 - **People:** small sprites with distinct silhouettes. A portrait is the same sprite, cropped to the bust and doubled, with the face, hair strands, cloth folds and mood painted in at the finer grid. Behind it is one flat, muted colour. Three values per material, cool shadows, warm lights, coloured lines, never black. Light always falls from the upper left.
 - **Faces at rest:** each `look` line in `crates/sim/data/npcs*.txt` names a head tilt (`tilt-3`) and an expression (`smirk`, `soft`, `calm`, `grin`, `shy`, `stern`, `wistful`). The portrait and the walking sprite both follow it. Sprites are 32×48.
-- **Interface:** smoked oak and aged brass, cream text, a round clock with hands. No bright blues. The pointer's companion is a small moth.
+- **Interface:** smoked oak and aged brass, cream text, a round clock with hands and no digits. No bright blues. The pointer's companion is a small moth.
 - **Light:** lamps, windows, fires and glow-worms light the night in visible steps. All three colour channels take the step together, so the edge of a pool of light keeps its hue.
 - **Sun:** shadows are long and lie to the west at dawn, shrink by noon and stretch east by evening, and the light runs from rose through white to amber. The sun is up for fifteen and a half hours at midsummer and ten and a half at midwinter; lamps, shop windows and lights in houses go by the sun, not the clock.
 - **Indoors:** every home has separate rooms and is furnished for whoever lives there. Furniture has a top, a front and a height.
 - **Crops** stand apart in their rows, in three shapes each.
 - **Doors** are as tall as the people who use them.
 - **Trees:** ten wild kinds in three shapes each, plus six fruit trees, each with its own crown. Fruit sits singly or in pairs in the shaded hollows, and a bearing tree keeps its leaves green so the fruit reads. `farm::wild_tree` decides what grows where.
-- **Season and weather** are a pair of small brass-rimmed medallions beside the clock. The weather one shows the moon after dark.
+- **Season, sky and weather** are small brass-rimmed medallions beside the clock. The sky one shows the sun, then the sun going down, then the moon. Rain, storm, snow and wind get one of their own next to the date; a clear day needs none.
 - **Roads:** on the farm and in the village they run straight, along the tile grid, so there are square plots to build on. Trails in the wilds bend.
 - **The map page** (`game::chart`) is drawn as an inked, colour-washed chart on old paper that changes with the season, your fields and your buildings. Buildings are small, each with its own mark; their names appear only when pointed at, and a red pennant flies where hands are wanted.
 - **Round things look round:** the foot of a well, barrel, pot or plinth curves like its rim.

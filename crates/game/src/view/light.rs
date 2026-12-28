@@ -37,6 +37,24 @@ impl Dc<'_> {
         }
         self.lights.push(Light { x: x as i16, y: y as i16, r: r as i16, power: power as i16, color });
     }
+    /// Underground there is no sun, but lamplight still leaves a soft dark pool at a thing's foot, thrown down and to the right.
+    pub(super) fn pool(&mut self, x: i32, y: i32, w: i32) {
+        let ww = w + 10;
+        let s = self.get("pool", &[ww as u32], || {
+            let mut im = Img::new(ww, 12);
+            for y in 0..12 {
+                for x in 0..ww {
+                    let (dx, dy) = ((x as f32 + 0.5) / ww as f32 * 2.0 - 1.0, (y as f32 + 0.5) / 6.0 - 1.0);
+                    let e = ((1.0 - dx * dx - dy * dy) * 2.2).clamp(0.0, 1.0);
+                    if e > 0.0 {
+                        im.set(x, y, ((e * 150.0) as u32) << 24 | 0x100a0e)
+                    }
+                }
+            }
+            im
+        });
+        self.push(-29000, quad(s, x - w / 2 - 3, y - 7));
+    }
     pub(super) fn shadow(&mut self, x: i32, y: i32, w: i32) {
         let s = self.get("shadow", &[w as u32], || {
             let mut im = Img::new(w, w / 2);

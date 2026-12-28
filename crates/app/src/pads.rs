@@ -32,6 +32,14 @@ pub fn on_deck() -> bool {
                 .is_ok_and(|s| matches!(s.trim(), "Jupiter" | "Galileo"))
     })
 }
+/// Show or hide Steam's on-screen keyboard, by the same link SDL uses. Its letters arrive as ordinary key presses.
+pub fn keyboard(up: bool) {
+    let link =
+        if up { "steam://open/keyboard?XPosition=0&YPosition=0&Width=0&Height=0&Mode=0" } else { "steam://close/keyboard" };
+    std::thread::spawn(move || {
+        let _ = crate::update::quiet("xdg-open".as_ref()).arg(link).stdout(std::process::Stdio::null()).status();
+    });
+}
 fn kind(name: &str, vendor: Option<u16>) -> Device {
     if on_deck() {
         return Device::Deck;

@@ -1,60 +1,35 @@
-//! What other people left in the Underglow: packs, strongboxes and urns, and the blades and charms inside them.
+//! What other people left in the Underglow: packs, strongboxes and urns, and the weapons and charms inside them.
+pub use crate::arms::*;
 use crate::data::*;
 use crate::map::*;
 use crate::mine::*;
 use crate::rng::Rng;
 use crate::world::*;
 
-/// A weapon found below. The plain sword is the only one Emeric can improve; these are as they were made.
-pub struct Blade {
-    pub id: &'static str,
-    pub dmg: i32,
-    /** Seconds a swing takes. */
-    pub dur: f32,
-    pub reach: f32,
-    pub crit: f32,
-    pub push: f32,
-    pub biome: u32,
-}
-macro_rules! bl {
-    ($i:expr,$d:expr,$t:expr,$r:expr,$c:expr,$p:expr,$b:expr) => {
-        Blade { id: $i, dmg: $d, dur: $t, reach: $r, crit: $c, push: $p, biome: $b }
-    };
-}
-/// One quick and one heavy for each stretch of the mine.
-pub const BLADES: [Blade; 10] = [
-    bl!("canary_knife", 9, 0.19, 16.0, 0.18, 0.6, 0),
-    bl!("pit_hammer", 19, 0.46, 22.0, 0.04, 1.9, 0),
-    bl!("wreck_cutlass", 20, 0.25, 20.0, 0.09, 1.0, 1),
-    bl!("kedge_anchor", 40, 0.52, 25.0, 0.04, 2.2, 1),
-    bl!("thornblade", 31, 0.24, 20.0, 0.10, 0.9, 2),
-    bl!("root_maul", 60, 0.50, 25.0, 0.05, 2.1, 2),
-    bl!("ember_brand", 48, 0.26, 21.0, 0.10, 1.0, 3),
-    bl!("slag_cleaver", 88, 0.50, 26.0, 0.06, 2.0, 3),
-    bl!("night_glass", 56, 0.17, 17.0, 0.24, 0.6, 4),
-    bl!("keepers_glaive", 96, 0.33, 28.0, 0.10, 1.4, 4),
-];
-pub fn blade(id: &str) -> Option<&'static Blade> {
-    BLADES.iter().find(|b| b.id == id)
-}
-pub fn is_weapon(id: &str) -> bool {
-    id == "sword" || blade(id).is_some()
-}
 /// Small things that help for as long as they are in the bag.
 pub const CHARMS: [(&str, u32); 5] =
     [("canary_feather", 0), ("limpet_ring", 1), ("root_knot", 2), ("cinder_bead", 3), ("keepers_lens", 4)];
+
+/// Equipment to make at home, which works the same way.
+pub const KIT: [&str; 8] =
+    ["work_gloves", "walking_boots", "gather_basket", "cork_float", "silk_line", "whetstone", "iron_buckler", "carbide_lamp"];
 
 /// Kinds of thing to search.
 pub const PACK: u8 = 0;
 pub const BOX: u8 = 1;
 pub const URN: u8 = 2;
 
+/// Floors with a strongbox the first time you get there: every tenth, one early on, and more towards the end.
+pub fn sure_box(floor: u32) -> bool {
+    floor.is_multiple_of(10) || matches!(floor, 5 | 85 | 95)
+}
+
 impl World {
     pub fn charm(&self, id: &str) -> bool {
         self.p.inv.iter().flatten().any(|s| s.id.key() == id)
     }
 
-    /// Where the floor's lootables go. One strongbox is certain the first time you reach every tenth floor.
+    /// Where the floor's lootables go. A strongbox is certain the first time on some: see `sure_box`.
     pub(crate) fn hide_loot(&self, r: &mut Rng, floor: u32, kind: FloorKind) -> Vec<u8> {
         if kind == FloorKind::Boss {
             return vec![];
@@ -66,7 +41,7 @@ impl World {
         if floor > 60 && r.chance(0.5) || r.chance(0.3) {
             v.push(URN)
         }
-        if floor > 2 && r.chance(0.13) || floor % 10 == 0 && !self.flag(&format!("box{floor}")) {
+        if floor > 2 && r.chance(0.13) || sure_box(floor) && !self.flag(&format!("box{floor}")) {
             v.push(BOX)
         }
         v
@@ -93,7 +68,7 @@ impl World {
         if let Some(m) = &mut self.mine {
             m.mons.clear()
         }
-        for (i, b) in BLADES.iter().enumerate() {
+        for (i, b) in BLADES.iter().step_by(2).take(10).enumerate() {
             self.p.inv[i + 1] = Some(Stack::new(it(b.id), 1))
         }
         self.p.inv[0] = Some(Stack::new(it("limpet_ring"), 1));
@@ -119,15 +94,19 @@ impl World {
         ][b as usize];
         match kind {
             BOX => {
-                let first = floor % 10 == 0 && self.flags.insert(format!("box{floor}"));
+                let first = sure_box(floor) && self.flags.insert(format!("box{floor}"));
                 // something nobody has found yet, from here or from the floors above
-                let new: Vec<&str> = BLADES
-                    .iter()
-                    .map(|k| (k.id, k.biome))
-                    .chain(CHARMS)
-                    .filter(|k| k.1 <= b && !self.found_before(k.0))
-                    .map(|k| k.0)
-                    .collect();
+                let blades = BLADES.iter().filter(|k| k.from == From::Box).map(|k| (k.id, k.biome));
+                let mut new: Vec<(&str, u32)> =
+                    blades.clone().chain(CHARMS).filter(|k| k.1 <= b && !self.found_before(k.0)).collect();
+                // the certain ones always hold a weapon while there is one from here still to find
+                if first {
+                    let sure: Vec<_> = blades.filter(|k| k.1 == b && !self.found_before(k.0)).collect();
+                    if !sure.is_empty() {
+                        new = sure
+                    }
+                }
+                let new: Vec<&str> = new.into_iter().map(|k| k.0).collect();
                 self.sfx("fanfare");
                 if !new.is_empty() && (first || r.chance(0.5)) {
                     let here: Vec<&str> = new
@@ -137,7 +116,7 @@ impl World {
                             BLADES.iter().any(|k| k.id == *n && k.biome == b) || CHARMS.iter().any(|k| k.0 == *n && k.1 == b)
                         })
                         .collect();
-                    let id = if here.is_empty() { *r.pick(&new) } else { *r.pick(&here) };
+                    let id = if here.is_empty() { r.pick(&new) } else { r.pick(&here) };
                     self.give(Stack::new(it(id), 1));
                     self.ev.push(Ev::Flash(0.25));
                     return self.toast(format!("{}! {}", it(id).def().name, it(id).def().desc));
@@ -158,7 +137,7 @@ impl World {
             }
             _ => {
                 self.sfx("rustle");
-                let (i, n) = *r.pick(&[
+                let (i, n) = r.pick(&[
                     (ore, 4u32),
                     ("coal", 5),
                     ("torch", 4),

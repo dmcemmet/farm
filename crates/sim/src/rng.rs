@@ -38,8 +38,8 @@ impl Rng {
     pub fn chance(&mut self, p: f32) -> bool {
         self.f() < p
     }
-    pub fn pick<'a, T>(&mut self, v: &'a [T]) -> &'a T {
-        &v[self.below(v.len())]
+    pub fn pick<T: Copy>(&mut self, v: &[T]) -> T {
+        v[self.below(v.len())]
     }
 }
 

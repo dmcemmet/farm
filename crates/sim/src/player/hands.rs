@@ -19,6 +19,13 @@ pub fn tonic(id: &str) -> &'static [(&'static str, i32)] {
         "starlit_supper" => &[("speed", 1), ("luck", 2), ("attack", 5), ("defence", 5)],
         "corn_chowder" => &[("farming", 2)],
         "honey" => &[("speed", 1)],
+        "rosehip_syrup" => &[("defence", 3)],
+        "fish_pie" => &[("fishing", 3)],
+        "hazelnut_loaf" => &[("mining", 2), ("speed", 1)],
+        "mulled_wine" => &[("defence", 3), ("luck", 1)],
+        "sloe_cordial" => &[("attack", 3)],
+        "dandelion_wine" => &[("luck", 2)],
+        "wild_tart" => &[("farming", 2)],
         _ => &[],
     }
 }
@@ -184,7 +191,7 @@ impl World {
             return;
         }
         self.p.take_held(1);
-        self.p.act = Some(Action { kind: ActKind::Eat(s.id), t: 0.0, dur: 0.7, done: false, target: (0, 0), charge: s.q });
+        self.p.act = Some(Action { charge: s.q, ..Action::new(ActKind::Eat(s.id), 0.7) });
         self.sfx("eat");
         self.count("ate", 1);
     }
@@ -280,7 +287,7 @@ impl World {
             _ => return,
         }
         self.p.mana -= cost;
-        self.p.act = Some(Action { kind: ActKind::Spell, t: 0.0, dur: 0.6, done: true, target: (0, 0), charge: 0 });
+        self.p.act = Some(Action { done: true, ..Action::new(ActKind::Spell, 0.6) });
         self.ev.push(Ev::Fx("magic", self.p.map, self.p.x, self.p.y - 10.0));
         self.sfx("magic");
         self.count("spells", 1);

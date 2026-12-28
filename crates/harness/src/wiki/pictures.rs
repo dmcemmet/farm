@@ -8,6 +8,7 @@ use std::path::Path;
 pub const PICTURES: &[&str] = &[
     "title",
     "title_create",
+    "title_create_clothes",
     "sample_spring",
     "sample_summer",
     "sample_fall",
@@ -25,6 +26,7 @@ pub const PICTURES: &[&str] = &[
     "raise_bakery",
     "town_bakery",
     "town_bandstand",
+    "ui_radio",
     "ui_works",
     "town_market",
     "town_lantern",
@@ -44,6 +46,8 @@ pub const PICTURES: &[&str] = &[
     "mine_3",
     "mine_4",
     "mine_5",
+    "fight_fire",
+    "fight_wand",
     "fishing",
     "talk",
     "festival",
@@ -77,6 +81,7 @@ pub const PICTURES: &[&str] = &[
     "gablehouse",
     "lamphouse",
     "bakery",
+    "postoffice",
 ];
 
 const TWICE: i32 = 2;

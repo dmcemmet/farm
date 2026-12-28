@@ -191,7 +191,7 @@ impl World {
                 !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "zephyrine" | "isolde") && !self.not_arrived(&DATA.npcs[*i].id)
             })
             .collect();
-        *r.pick(&v)
+        r.pick(&v)
     }
     pub fn fest_score(&mut self, n: u32) {
         if let Some(f) = &mut self.fest {
@@ -294,7 +294,7 @@ impl World {
                 text =
                     format!("{} opens your gift. '{}' There's one for you, too, wrapped in blue paper.", DATA.npcs[p].first, r);
                 let g =
-                    *self.rng.pick(&["moonstone", "strawberry_cake", "cloth", "stamina_fruit", "starlight_jelly", "sprinkler2"]);
+                    self.rng.pick(&["moonstone", "strawberry_cake", "cloth", "stamina_fruit", "starlight_jelly", "sprinkler2"]);
                 self.give(Stack::new(it(g), 1));
             }
             "lights" => {

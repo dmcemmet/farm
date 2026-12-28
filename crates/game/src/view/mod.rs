@@ -13,6 +13,7 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 mod angling;
 mod animals;
 mod bits;
+mod fight;
 mod ground;
 mod light;
 mod people;
@@ -52,6 +53,10 @@ pub struct View {
     pub cam: (f32, f32),
     pub bits: Vec<Bit>,
     pub nums: Vec<Num>,
+    /// What, where, for how long already, how big, and the colour.
+    pub marks: Vec<(fight::Mark, f32, f32, f32, f32, u32)>,
+    /// Sparks from one monster to another.
+    pub arcs: Vec<((f32, f32), (f32, f32), f32)>,
     pub shake: f32,
     pub flash: f32,
     pub emotes: Vec<(usize, char, f32)>,
@@ -61,6 +66,13 @@ pub struct View {
     wet: Vec<u8>,
     seed: u32,
     ground_key: (Option<MapId>, usize, u32, u32),
+    /// How many tiles of path were up when the ground was drawn, and the next drawing of it if one is under way.
+    lifted: usize,
+    /// Counts arrivals, so that small things can differ from one to the next.
+    visit: i32,
+    /// Birds put up from a bath since then: which, and when.
+    flown: Vec<((i32, i32), f32)>,
+    redraw: Option<(usize, std::thread::JoinHandle<Img>)>,
     snap: bool,
     pub leaf_t: f32,
     pub hide_player: bool,
@@ -76,6 +88,8 @@ impl Default for View {
             cam: (0.0, 0.0),
             bits: vec![],
             nums: vec![],
+            marks: vec![],
+            arcs: vec![],
             shake: 0.0,
             flash: 0.0,
             emotes: vec![],
@@ -84,6 +98,10 @@ impl Default for View {
             wet: vec![],
             seed: 1,
             ground_key: (None, 9, 0, 0),
+            lifted: 0,
+            visit: 0,
+            flown: vec![],
+            redraw: None,
             snap: true,
             leaf_t: 0.0,
             hide_player: false,
@@ -102,6 +120,8 @@ struct Dc<'a> {
     w: i32,
     h: i32,
     sun: Sun,
+    /// Down the mine, where lamplight throws the shadows.
+    deep: bool,
 }
 
 impl Dc<'_> {
@@ -114,6 +134,36 @@ impl Dc<'_> {
     /// World-space quad with an explicit sort line.
     fn push(&mut self, z: i32, q: Quad) {
         self.items.push((z, Quad { x: q.x - self.cx as i16, y: q.y - self.cy as i16, ..q }))
+    }
+    /// Indoors, the top of a wall is nearer than what stands beside or against it, so it hides whatever sticks out past it.
+    fn tuck(&mut self, m: &Map) {
+        let top = |x: i32, y: i32| art::terrain::wall_top(m, x, y);
+        for (z, q) in &mut self.items {
+            if q.w != q.sw || q.h != q.sh || *z > 16000 {
+                continue;
+            }
+            let (l, t) = (q.x as i32 + self.cx, q.y as i32 + self.cy);
+            let mid = l + q.w as i32 / 2;
+            // the line on the floor that it stands along
+            let foot = if *z > -20000 { *z } else { t + q.h as i32 / 2 };
+            if top(mid, foot) || m.at(mid.div_euclid(16), foot.div_euclid(16)) == G::Void {
+                continue;
+            }
+            let left = (l..mid).rev().find(|x| top(*x, foot)).map_or(0, |x| x + 1 - l) as i16;
+            let right = (mid..l + q.w as i32).find(|x| top(*x, foot)).map_or(0, |x| l + q.w as i32 - x) as i16;
+            q.sx += if q.flags & 2 == 0 { left } else { right };
+            q.x += left;
+            q.w -= left + right;
+            q.sw = q.w;
+            // chimney breasts and stove pipes go up through the ceiling, not over it
+            if *z > -20000 && (t < 3 || m.at(mid.div_euclid(16), foot.div_euclid(16)) == G::Wall) {
+                let up = (t..foot).rev().find(|y| top(mid, *y)).map_or(0, |y| y + 1 - t) as i16;
+                q.sy += up;
+                q.y += up;
+                q.h -= up;
+                q.sh = q.h
+            }
+        }
     }
     /// Standing on a tile footprint: bottom-centre anchored.
     fn stand(&mut self, s: Sp, tx: i32, ty: i32, w: i32, h: i32, z: i32, tint: u32) {
@@ -132,7 +182,9 @@ impl View {
     pub fn reset(&mut self) {
         self.snap = true;
         self.bits.clear();
-        self.nums.clear()
+        self.nums.clear();
+        self.marks.clear();
+        self.arcs.clear()
     }
     fn rnd(&mut self) -> f32 {
         self.seed = self.seed.wrapping_mul(1664525).wrapping_add(1013904223);
@@ -164,11 +216,30 @@ impl View {
             w.mine.as_ref().map_or(0, |m| m.floor),
             w.day * (id == MapId::Mine) as u32,
         );
-        if k == self.ground_key {
+        let lifted = if id == MapId::Farm { w.lifted.len() } else { 0 };
+        let ground = if k != self.ground_key {
+            if k.0 != self.ground_key.0 {
+                self.visit = art::canvas::hash(self.visit + 1, w.day as i32, w.min as u32) as i32 & 0xffff;
+                self.flown.clear()
+            }
+            self.redraw = None;
+            self.lifted = lifted;
+            art::terrain::bake(&w.ground(id), k.1)
+        } else if let Some((n, job)) = self.redraw.take_if(|r| r.1.is_finished()) {
+            let Ok(im) = job.join() else { return };
+            self.lifted = n;
+            im
+        } else {
+            // drawing a whole map takes longer than a frame, so a path that's taken up fades out once it's ready
+            if self.redraw.is_none() && self.lifted != lifted {
+                let (m, season) = (w.ground(id).into_owned(), k.1);
+                self.redraw = Some((lifted, std::thread::spawn(move || art::terrain::bake(&m, season))))
+            }
+            self.busy |= self.redraw.is_some();
             return;
-        }
+        };
         self.ground_key = k;
-        self.ground = art::terrain::bake(m, k.1);
+        self.ground = ground;
         // unique for the life of the program: a new View must never look like an old one to the renderer
         static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
         self.ground_id = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -230,6 +301,7 @@ impl View {
             w: f.w,
             h: f.h,
             sun: if out && !night { Sun::at(hour, w.sky(), w.sun()) } else { Sun::default() },
+            deep: id == MapId::Mine,
         };
 
         self.liquid(w, &mut c, f, season, t);
@@ -272,6 +344,10 @@ impl View {
             self.fishing(w, fi, &mut c, t)
         }
         self.specks(&mut c);
+        self.marks(&mut c);
+        if !id.outdoor() && id != MapId::Mine {
+            c.tuck(w.map(id))
+        }
         c.items.sort_by_key(|i| i.0);
         f.world.extend(c.items.iter().map(|i| i.1));
 
@@ -284,7 +360,7 @@ impl View {
         if bright < 640 {
             let (px, py) = (w.p.x as i32, w.p.y as i32 - 12);
             if id == MapId::Mine {
-                c.light(px, py, 118, 0xffd8a0, 190)
+                c.light(px, py, if w.charm("carbide_lamp") { 158 } else { 118 }, 0xffd8a0, 190)
             } else if bright < 480 {
                 c.light(px, py, 54, 0xffd8a0, 90)
             }

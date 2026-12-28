@@ -1,0 +1,138 @@
+a: Morning. Or is it? I've been up since four. It all goes a bit flat after that.
+a: People ask me if I read them, and I never do. I only read the outsides. You'd be surprised how much there is on an outside.
+a: Yours is a good gate. It's got a proper latch. There are gates in this village that I've had words with.
+a: I put your post in before it's light, and I come back when it is, to see if the flag's down. I like to see a flag down.
+a: Do you get much post? | Hardly any. > +5 > It'll come. It's like birds. You have to put a box up, and then you have to not stare at it. | Mostly bills. > +5 > Ah. I bring those round last. I like people to have had their breakfast.
+a: It's twenty for the card and the stamp, and the money goes in that tin. I don't count the tin. I just lift it, and I can tell.
+a: There are three rules on a round. You shut the gate, and you mind the dog. And you never say what you saw through the window.
+a+morn: You've caught me on the walk. I do the farm first, while my legs are still talking to me.
+a+noon: I'm sorting. Don't mind the elbows. It's got a rhythm to it, and if I stop, I have to start again at Alder.
+a+eve: Last collection's gone. If it's urgent, tell me, and I'll walk it round in my slippers.
+a+rain: The post stays dry. That's the job. Nobody ever said anything about the postman.
+b: Did you ever get a letter that you were afraid to open? | Once. > +8 > It's never as bad as the envelope, is it? I've watched a lot of people stand on a lot of mats. It's nearly always a cousin. | I open everything. > +8 > Good for you. Percival keeps his on the mantelpiece until they've cooled down.
+b: I can tell you who wrote a thing from the way they do a seven. Mina does hers with a bar. Nettie does hers with a cutlass.
+b: I've a card for every hole on that rack. The one without a name on it isn't a mistake. I dust it, same as the rest.
+b: I've been back for eight years, and people tell me, 'You've settled in.' But I was BORN here! I was born over this shop. I just went out for a bit.
+b: Dogs don't hate the postman. They think that I come to the door every day, and that every day they see me off. They must be very proud.
+b: I walk nine miles before you've had your eggs. I worked it out once. I've been to the moon, and I'm on the way home.
+b: I don't mind a wrong address. It means that somebody's trying.
+b: Barnaby writes to himself. He puts a reminder in an envelope and he posts it. He says that he takes it more seriously if there's a stamp on.
+b: Do you want to know the heaviest thing I ever carried? | Go on. > +8 > An anvil, for Emeric. It had a stamp on it. One stamp. I've never forgiven whoever sold him that. | Was it a letter? > +8 > ...Well, now. I was going to say an anvil. But yes. It was.
+b: My mother ran this counter, and you could've set your watch by her. A lot of people did. Then she'd charge them for looking.
+b: Pim posted himself, last spring. He'd got the stamps on his forehead. I took him as far as the inn, and I made Dot sign for him.
+c: I look for your light, when I come up the farm road. It's only a window. But it's the first one of the day, and it does set me up.
+c: There's a moment, just after you've put a letter through, when nobody knows what's in it except whoever sent it. I always stand there for a second. I don't know why I'm telling you that.
+c: Can I ask you to look at something? It's a hand I can't place. | Let me see. > +10 > 'To the postman.' It's from Finn. It's a drawing of me, with wings. I've been carrying it about all week, looking for the postman. | Who's it to? > +10 > It says 'To the postman'. I sorted it. I had it in the bag, and I'd got as far as the bridge. [happy]I've never had one, you see.
+c: You're the only door where I knock when I've got nothing for you.
+c: I kept your first letter back a day. It had got wet at the corner, and I wanted it to look nice. I've never told anybody that. It's against the rules.
+c: If you ever move, tell me first. Not that you would. But I'd like to be the one who writes the new address on the card.
+spring+a: There are wrens nesting in two of the post boxes, so I've had to stop using them. I put a note on to say so. The wrens can't read it, but the people can.
+spring+b: Seed catalogues. Eleven of them, and nine are for Oswin. He says that he only wants to look at the pictures.
+spring+c: My mother used to press one flower in the daybook, on the first dry day of the year. So I've taken it up again, and page one's got a daisy. It isn't much of a daisy, but it's a start.
+summer+a: I'm allowed the short trousers from the first of the month. You needn't say anything.
+summer+b: They all write postcards in the summer. 'Wish you were here.' And they send them to people who ARE here. I love it. It's no distance at all.
+summer+c: I do the last mile on the sand, with my boots round my neck. If you tell the Post Office, I'll deny it.
+fall+a: Leaves in the letter boxes. I delivered one to Greta by mistake. She wrote back.
+fall+b: It gets dark on me before I'm round. I don't care for that. I've got a lamp, and I've got a spare lamp, and I sing a bit.
+fall+c: It was this time of year, the Night. A bit after. I still go round by the bridge, so as not to pass the mine with a bag on my shoulder.
+winter+a: Mind the step. I've put ash down. I've put rather a lot of ash down.
+winter+b: Feast cards. I've got eleven bags of feast cards, and four days, and two knees.
+winter+c: You leave a cup out for me on the wall. You think I don't know who it is. It's got your farm written on it.
+mon: Mondays are heavy. Everybody's had all Sunday to think of something to say.
+wed: Half the village posts on a Wednesday. I've never found out why. I'm frightened to ask, in case they stop.
+fri: The mail goes up on the Friday coach, at four. If you see me running, it's five past.
+sun: No post on a Sunday. I walk the round anyway. It's only a walk, if there's nothing in the bag.
+inn: Evening. I'm off duty. If you hand me an envelope in here, I'll put it under my hat, and it'll have to take its chance.
+inn+b: I know where every person in this room lives, and which of them oils their hinges.
+inn+c: Sit here. I've saved it. I told them that you'd registered it.
+party: I don't dance. My feet walk all week, and on Fridays I let them rest. ...Oh, go on, then. They're going without me.
+party+b: Bettany's asked me twice. I told her I'd got a bad knee. She said, 'Which one?' And I couldn't remember which one I'd said.
+dark: I've got a bag that I've never finished. It's from before. I'll show you, one of these days. When I've got the face for it.
+lit: I came over the ridge with the bag, and there was the light, in all four colours! I'd not seen it since I was twelve. So I sat down on the wall, and I was forty minutes late, and not one person complained.
+lit+c: I read envelopes by it now, on the way home. It comes round, and I get one line. And then I wait, and I get the next.
+y2: There's a ship in every week now, so I'm getting foreign stamps! I've had one with a giraffe on it. I've shown it to everybody. I even showed it to the horse.
+y3: The water came up as far as the third row of pigeonholes. I'd moved everybody up to the fourth. You're next to Sable, at the moment. She's asked me to tell you that she's a light sleeper.
+y4: That road would've gone past my door. Good for trade, they told me. I said, 'I've got a bend in my round just there, and there's a plum tree in it. I'll keep my bend.'
+y5: Mina's put the stamps up by nothing at all. That was her whole promise. I voted for it twice, and then I had to own up.
+y6: Thirty-five years, I've had 'Marlow, gone away' on that rack. I turned the card over this morning. I had to blow the dust off to find out what it said on the other side. It said 'Marlow'.
+y7: You can't wet a stamp in a drought. Everybody's licking. It's not dignified, but we're managing.
+y8: Ninety cards for Hesper. I counted. She had me read her every one, and then she had me start again at the beginning.
+y9: Three of them off in the world, and all three of them write home. Finn's come without any stamps on. I pay it. I'd pay it if they came in a boat.
+y10: I've been round this village more times than the clock has. And there's still one gate that I've never got the better of. I hope that I never do.
+a: That one's Caspian's. You can tell. It's got a wine ring on it, and it's scented, and he only lives upstairs.
+b: Greta gives me advice on how to walk. 'Heel first.' I've been doing it for forty years. And do you know, she's right?
+b: Emeric's made me a buckle for the bag. It's got a tiny lark on it. He said, 'It needed something there.' It held perfectly well with string.
+b: Your great-aunt never got a letter in all the time that I was on the round. But she was always at the gate. She'd say, 'Nothing?' And I'd say, 'Nothing today.' And she'd say, 'Well. Somebody has to ask.'
+b: There was a person in a grey hood at your gate once, before you came. She called me a word that I'd only heard from sailors. She said it so warmly that I raised my hat.
+b: Dot tells me who's about to write to who. She's usually out by about a day.
+b: Poppy has asked me for a list of everybody who gets letters. I told her that it's confidential. She wrote that down.
+b: Wren's parcels are all books, so they're all heavy, and it's a long hill. I've started to read the spines on the way up. You've got to have something.
+b: I take Tamsin's post up to her myself. It's a hundred and nine steps, even if it's only a seed packet. She tells me that I could leave it at the bottom. ...I could.
+b: Cass has never had a letter from me that he didn't thank me for as if I'd written it.
+c: Ambrose mended the clock over the counter. It'd been stopped for thirty years. It gave me a turn, hearing it. It's got my mother's tick.
+c: I asked Juniper how you'd go about finding out a name that nobody can remember. She said, 'Slowly.' And then she put her hand on my arm, and she'd never done that before.
+c: I carried the letter about you, you know. The one that Odile wrote, to say that you could have the farm. She put it in my hand herself. She said, 'Don't bend it. That's the rest of it, that is.'
+fall+b: Hollow Night, I leave a lamp in the post office window. I tell people it's so that I can find the keyhole.
+rain+b: My mother's rule was: the bag goes under the coat, and the boy goes under the bag. I was the boy.
+rain+c: Come in and drip. I've a line up behind the counter. You can hang next to the parish magazine.
+sun+b: I like a Sunday round. You see people's front doors without them expecting anything of you.
+y6+b: The families that went away used to send cards every feast, and every year there'd be one or two fewer. This year there are three more. I counted them twice. I thought that somebody was having a joke.
+== The Rack :: There is a pigeonhole in the post office with no name on it.
+- You're not supposed to, but come round this side, and have a look at the rack. There's a hole for everybody in Wickmere. My mother painted all those name cards. I've only touched them up.
+* Fifty little wooden holes, each with a name in neat black paint. Third row, on the end, there is one where the card is blank.
+- I thought that it had faded. But you can see the brush marks. There was a name there. It's just that when I look at it, I find I'm thinking about something else.
+? Whose was it? > +25 > That's what I'd like to know. It's between 'Tower' and 'Vicar'. She did them by the alphabet, my mother. So it's somebody who begins with a T, or a U, or a V. I've got that far. It's taken me eight years.
+? Why don't you give it to someone? > +25 > I nearly did. Percival could use a second one, for the catalogues. I got as far as picking up the brush. And I thought, 'What if they come in, and they ask if there's anything for them?'
+== The Boy with the Bag :: Rufus was the telegram boy on the night the lantern went out.
+- I'll tell you why I went away, if you like. It's not a long story. I was twelve. I'd got a cap that came down over my ears, and I was the fastest thing in this village.
+- It was the last round of the day. I'd nine letters in the bag. And I'd got as far as the bridge when the mine bell went.
+* He stops, and squares up a pile of envelopes that is already square.
+? What did you do? > +30 > I ran. Everybody was running, and I ran as well, up the hill, with the bag on my back. And in the morning we were all sitting on the wall, and I looked down, and I'd still got it. Nine letters. I'd never not finished a round before.
+? You were twelve. > +30 > That's what my mother said. She wasn't cross. She put the bag on a hook, and she shut up the shop, and we went on the next cart that had room. And all the way to Saltreach I kept thinking, 'It's only nine doors. I could have done nine doors.'
+== Thirty Years Late :: Rufus came back to Wickmere to finish a round.
+- I was at the big sorting office for twenty years. In Saltreach. It's got four hundred men, and a clock with a bell on. And one morning a crate came through from my mother's attic, and there it was. The bag.
+- So I handed in my cap, and I came home, and I took down the shutters. And then I delivered them. There were only eight, but it took me a week. I had to keep stopping.
+? What was in them? > +35 +ambrose:10 > I don't read them. But people will open a thing in front of you. Ambrose's was a bill for a clock spring. He paid it, on the spot, with the interest. And Hesper's was from her sister, about a hat. She laughed so much. And then she held on to my sleeve for a bit.
+? Were they angry? > +35 +barnaby:10 > I thought that they would be. Barnaby's was from himself. It was to the Council, asking for the money to mend the fountain. He'd put 'yours, in hope'. He read that bit twice. He shook my hand, and he said, 'The post must have been terrible that week.'
+? Eight? You said nine. > +35 > You've got a head for this. ...Yes, eight holes with no name on. And there's a ninth, but I need to work up to that one. Come and see me again.
+== The Ninth Letter :: Rufus has one letter that he has never been able to deliver.
+- Here, but hold it by the edges. It's quite safe. It's only that I've had it for a long time.
+* It's a small, plain envelope, gone the colour of tea. The address is clear. 'The Long Lantern, Lantern Head, Wickmere.' There is a name above it. You look straight at it.
+{lantern_lit}* 'Miss I. Vane.' It is perfectly easy to read.
+{lantern_lit}- You can see it, can't you? So can I. It came up the night that the lamp was lit. I looked over at the shelf, and it was as if somebody'd just finished writing it. I haven't slept properly since.
+{!lantern_lit}* The ink is there. You can see every stroke of it. And a moment later you're looking at your own thumb.
+{!lantern_lit}- It does that to everyone. I've held it up to the window, and I've traced over it on thin paper, and then I couldn't read the tracing. It was the last one in the bag that night. I was on my way to the tower with it when the bell went.
+? Have you ever thought of opening it? > +35 > Every night for eight years. I've had the kettle on. And then I think, 'It isn't mine.' If you start opening the ones that you can't deliver, you're not a postman any more. You're just a man with somebody else's letter.
+? You'll deliver it one day. > +35 > I think so, too, and I can't tell you why. I've got no name to go on, and no face. But whoever sent that knew who they meant, @. You don't write to nobody. So it belongs to somebody.
+== Any Post? :: The last letter in Rufus's bag was finally delivered. :: lit
+- I took her the letter this morning. I polished my badge for it, and I'd got it all worked out, what I was going to say. And then she opened the door, with jam on her chin, and she said, 'Any post?'
+- As if I'd been the day before. And I said, 'One, miss.' And that was all I could manage.
+? So what was it? > +40 +isolde:15 > It was a bill for gloves! 'One pair, brown, mended. Ready Thursday. Fourpence owing.' She read it out, and she went quite white. She said, 'They thought that I'd be in on Thursday.' And then she laughed until she had to sit down on the mat. So I sat down on it, too.
+? What did she say to you? > +40 +isolde:15 > I told her that I was sorry. I said that I'd run the wrong way. And she looked at me, and she said, 'You were the boy with the cap. I saw you from the mine road. I shouted at you to run.' [sad]So she'd SEEN me, @, all that time ago. I was one of the ones that she'd got out.
+== Fourpence :: Rufus's mother remembered something about the last night she kept the counter.
+- I wrote to my mother about it. Constance Lark. She's eighty-one. She lives over a hat shop. I write to her every Sunday, and she sends them back with the spelling put right.
+- This one came back with nothing on it. Not a mark. And there was a page out of the old daybook, folded up inside.
+* 'Shut at six. One parcel held back for Miss I. Vane, gloves, to call Thursday. Such a cold night. Left the lamp in the window, in case.'
+? She remembered. > +40 > It all came back to her, over the washing-up. She'd had somebody's gloves in her sideboard for thirty years, and she never could think why she didn't throw them out. She'd moved house with them. Twice. They came in the next post. I took them straight up.
+? Did Isolde get her gloves? > +40 +isolde:15 > She did. She put them on, and she wouldn't take them off to eat. And she paid. Fourpence. She'd been to Mina for the right money. I've put it in the tin, and I've written it in the book. 'Vane. Paid.' I don't think that I've ever liked writing a word so much.
+== The Bag and the Boy :: Rufus carried the post through the flood. :: 3
+- I should tell you, before Nettie does, because she puts a shark in it. It was the second night of the water. I'd got the bag. It had forty letters in it, and I was at the bridge.
+- And then the bell went over the door. It was the same bell, @, and I was in the very same place that I'd been in at nineteen. I could've drawn round my own feet.
+? Did you run? > +45 > I stood there. And I thought, 'Well, Rufus. Here it is again.' And there was a light on at the far side. It was Hollis, up on a roof, with a lantern and three calves. So I put the bag on my head, and I went across. Nettie fished us out. She says I was still trying to shut the gate.
+? And the letters? > +45 +nettie:10 > All forty came through it as dry as toast! So I did the round by boat, through the upstairs windows. Nettie rowed, and I leaned. Greta told me that I was late, and I said, 'Yes, Mrs Stone.' [happy]It was the best round of my whole life.
+== Return to Sender :: Someone in Saltreach wants to close the post office. :: 5
+- There's been a man, with a chart. He says that it takes five hundred letters a month to keep a post office open. And we're at two hundred and six. He was quite nice about it. He'd brought a biscuit.
+- I hadn't told anybody. I'd only told Dot.
+? You told DOT. > +45 +dot:15 > I know that I did. I think I must've done it on purpose. Because by the Thursday there was a queue out to the smithy! Emeric wrote to his gran, and she lives in the same house! Bram sent himself a plank! Gus posted a soup! It came to two thousand, @. I had to borrow a wheelbarrow.
+? We could all write more letters. > +45 +greta:15 > They have. Greta did thirty-nine in one night. She'd a list of people that she'd been meaning to have a word with. The man came back, and he counted. He got to nine hundred, and he asked if he could sit down. And then he asked for a card. He said that he hadn't written to his brother for years.
+== Constance :: Rufus's mother came home to see the counter again. :: 6
+- She's here! She came on the Friday coach! She got down, and she looked at the front of the shop, and she looked at my sign. And she said, 'There's only one F in Office, is there?' [happy]Thirteen years, that's been up there. Nobody'd said a word.
+- She's behind the counter now. I can't get her out. She's moved the stamps.
+? Is she staying? > +50 > For a month, she says. But she's brought the good kettle. ...I found her in front of the rack last night. She'd got the little brush. She'd done the third row, on the end. 'I. Vane.' You could tell which one was new. It was the only one that was wet.
+? What did she say to you? > +50 > She said, 'I ought to have let you finish the round.' And I said, 'You were trying to get me out of the dark, Mum.' And she did my top button up. I'm nearly fifty. [love]I let her.
+== The Bottom of the Bag :: Ten years on, Rufus has one more letter to deliver.
+- Don't go in yet, I've got one for you. It's by hand, so there isn't a stamp on it. You'll have to let me off.
+* He takes the old bag off his shoulder and holds it open for you to reach in. There is one envelope, right down at the bottom. It has your name on it, in the best handwriting he has.
+- I've been round everybody. I thought about it, coming up the road. There's a whole village here that I've had a letter for, one time or another. From somebody who was thinking about them. And I'd never once written to the person who left the light on.
+? What does it say? > +50 > * You open it there, at the gate. It is only one line. // * 'Dear @. There's nothing for you today. I only came to see if the flag was down. Yours, in all weathers, R. Lark.' // - [love]There. That's it delivered. And that's the bag empty. Look at that. I've never seen the bottom of it before. It's got my name in it. She must've sewn it in when I was twelve.
+? I've got one for you, too. > +50 > * You had it in your pocket. You've had it there for a week, wondering when to give it to him. // - For ME? It's... that's my name. That's my address. You've put 'The Post Office, Home.' [love]Hang on, let me just stand here for a second before I open it. This is the good bit, when nobody knows what's in it yet. Except for you.

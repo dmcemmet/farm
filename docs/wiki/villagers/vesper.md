@@ -4,7 +4,7 @@
 
 <img src="../img/people/vesper.png" alt="Vesper" width="192">
 
-> You can see me? Oh... oh, it has been so long since anyone looked up. I am Vesper. I kept the light with Odile.
+> You can see me? Oh... oh, it has been so long since anyone looked up. I am Vesper, and I kept the light here with Odile.
 
 A lantern-moth, which is a kind of spirit. She kept the light with Odile, lives at the shrine on your farm, and teaches you what your great-aunt knew.
 
@@ -19,7 +19,7 @@ A lantern-moth, which is a kind of spirit. She kept the light with Odile, lives 
 
 | Loves | Likes | Dislikes | Hates |
 |---|---|---|---|
-| <img src="../img/items/lanternbloom.png" alt="" width="24">&nbsp;[Lanternbloom](../items.md#lanternbloom)<br><img src="../img/items/moth_dust.png" alt="" width="24">&nbsp;[Moth Dust](../items.md#moth_dust)<br><img src="../img/items/honey.png" alt="" width="24">&nbsp;[Honey](../items.md#honey)<br><img src="../img/items/moonstone.png" alt="" width="24">&nbsp;[Moonstone](../items.md#moonstone) | <img src="../img/items/lavender.png" alt="" width="24">&nbsp;[Lavender](../items.md#lavender)<br><img src="../img/items/snowdrop.png" alt="" width="24">&nbsp;[Snowdrop](../items.md#snowdrop)<br><img src="../img/items/moth_idol.png" alt="" width="24">&nbsp;[Moth Idol](../items.md#moth_idol)<br><img src="../img/items/crocus.png" alt="" width="24">&nbsp;[Crocus](../items.md#crocus)<br><img src="../img/items/violet.png" alt="" width="24">&nbsp;[Wood Violet](../items.md#violet)<br><img src="../img/items/starfruit.png" alt="" width="24">&nbsp;[Starpetal Fruit](../items.md#starfruit) | <img src="../img/items/coal.png" alt="" width="24">&nbsp;[Coal](../items.md#coal)<br><img src="../img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](../items.md#cloth) | <img src="../img/items/wool.png" alt="" width="24">&nbsp;[Wool](../items.md#wool) |
+| <img src="../img/items/lanternbloom.png" alt="" width="24">&nbsp;[Lanternbloom](../items.md#lanternbloom)<br><img src="../img/items/moth_dust.png" alt="" width="24">&nbsp;[Moth Dust](../items.md#moth_dust)<br><img src="../img/items/honey.png" alt="" width="24">&nbsp;[Honey](../items.md#honey)<br><img src="../img/items/moonstone.png" alt="" width="24">&nbsp;[Moonstone](../items.md#moonstone) | <img src="../img/items/heather.png" alt="" width="24">&nbsp;[Heather](../items.md#heather)<br><img src="../img/items/lavender.png" alt="" width="24">&nbsp;[Lavender](../items.md#lavender)<br><img src="../img/items/snowdrop.png" alt="" width="24">&nbsp;[Snowdrop](../items.md#snowdrop)<br><img src="../img/items/moth_idol.png" alt="" width="24">&nbsp;[Moth Idol](../items.md#moth_idol)<br><img src="../img/items/crocus.png" alt="" width="24">&nbsp;[Crocus](../items.md#crocus)<br><img src="../img/items/violet.png" alt="" width="24">&nbsp;[Wood Violet](../items.md#violet)<br><img src="../img/items/starfruit.png" alt="" width="24">&nbsp;[Starpetal Fruit](../items.md#starfruit) | <img src="../img/items/coal.png" alt="" width="24">&nbsp;[Coal](../items.md#coal)<br><img src="../img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](../items.md#cloth) | <img src="../img/items/wool.png" alt="" width="24">&nbsp;[Wool](../items.md#wool) |
 
 [How everyone else's tastes run](../friendship.md).
 

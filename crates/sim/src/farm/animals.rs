@@ -98,7 +98,7 @@ impl World {
             self.sfx(v);
             self.xp(S_RANCH, 5);
             self.count("pets", 1);
-            self.p.act = Some(Action { kind: ActKind::Pet, t: 0.0, dur: 0.35, done: true, target: (0, 0), charge: 0 });
+            self.p.act = Some(Action { done: true, ..Action::new(ActKind::Pet, 0.35) });
         } else {
             let s = format!(
                 "{} the {}  {}",

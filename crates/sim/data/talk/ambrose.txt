@@ -1,16 +1,16 @@
-a: Good day. You're two minutes behind yourself. Don't hurry. It's very becoming.
+a: Good day. You're running two minutes behind yourself, but please don't hurry on my account. It's very becoming.
 a: Do mind the springs. One of them's been missing since Tuesday, and it'll be under a great deal of tension.
 a: There are fifty-one clocks in this room. No two of them agree. I think of it as a debating society.
 a: I'm a simple man. I like a click, and then I like another click.
 a: Do you wind your clock at night or in the morning? | At night. > +5 > Ah, a planner. You like to know that tomorrow has been seen to. | I forget. > +5 > Then you've got a clock that is right twice a day. That's better than most politicians.
 a: Everybody thinks that a clock tells you the time. It doesn't. It only tells you where it's got to.
 a: That noise? It's a cuckoo. He's got a cold.
-a+morn: Seven fifty-nine. Wait. ...Wait. ...There! Did you hear that? Fifty-one of them. Sunniva calls it 'the assault'.
+a+morn: It's seven fifty-nine, so wait. ...Wait. ...There! Did you hear that? That's fifty-one clocks, all striking together. Sunniva calls it 'the assault'.
 a+noon: Noon. Both hands up. It's the only time of the day when a clock says 'hurrah'.
 a+eve: The light has gone off my bench. I've a lamp. But I prefer to think of it as a hint.
 a+rain: A drip's a fine timekeeper. That one in the hall loses four seconds a day. I've considered regulating it.
 b: I'm never late. I'm afraid that it's made me a bit of a bore at stations.
-b: Emeric made me a gear wheel yesterday. Forty teeth, all by eye. I put it under the glass, and I looked for the mistake. I had to go and lie down.
+b: Emeric made me a gear wheel yesterday, with forty teeth, all cut by eye. I put it under the glass to look for the mistake, and there wasn't one. I had to go and lie down.
 b: Barnaby comes round on Mondays, for chess. He plays very quickly, and he loses very slowly.
 b: What's the best hour of the day? | First thing. > +8 > When it's still in its wrapper. Yes. I can see that in you. | Last thing. > +8 > When you can put the day down, and look at what you've made of it. I like that one, too. I like it more, the fewer I've got.
 b: I had an apprentice, long ago. He was very gifted. He went off to the city, and he makes cannon now. I think of him whenever something ticks.
@@ -34,43 +34,43 @@ summer+a: I oil everything in the summer. I oiled the gate, I oiled the cat. The
 summer+b: The sundial's right for once. He's insufferable about it.
 summer+c: We sat out until the stars came. I told her which one was next. She told me what colour it'd be. We were both right, all night.
 fall+a: It's thirty days hath this, and twenty-eight hath that. Who DID that? I'd like a word with him.
-fall+b: They all stopped in the fall. All fifty-one. I'm still looking for that hour. I've checked under most things.
-fall+c: It's our anniversary this week. Fifty-odd years. I made her a clock. She painted on it. It's of no use at all now. It's the best I've ever made.
+fall+b: All fifty-one clocks stopped one fall, at the same moment, and I'm an hour short to this day. I've looked for it under most things.
+fall+c: It's our anniversary this week, so I made Sunniva a clock. Then she painted all over it, and now it's of no use at all. It's the best one I've ever made.
 winter+a: Oil goes thick in the cold. So do my fingers. We all run a little slow until the spring.
 winter+b: I turn the hall clock to the wall at Starfeast. Nobody ought to know how late it is.
 winter+c: You've got snow on your eyelashes. No, leave it. It'll be gone in eleven seconds. ...There. Wasn't that lovely?
 sun: I rest on Sundays. I only listen. That one's flat.
 thu: Thursdays, I go to the smithy. Emeric doesn't talk, and I don't talk. We've had some of the finest conversations of my life.
 sat: The market's meant to open at eight. It opens at eight, and a bit. I've made my peace with the bit.
-fri: We go to the inn at six. We leave at nine. Sunniva will say that it was ten minutes.
-inn: The clock over that bar's wrong. I know that it's wrong. Gus knows that I know. We've never discussed it.
-inn+b: Listen. Everybody is talking at once, and there's a sort of a beat to it. It's about seventy to the minute. It's a heart. How extraordinary.
+fri: We go to the inn at six, and we leave at nine. That's three hours, but Sunniva will tell you that it was ten minutes.
+inn: The clock over that bar is wrong. I know that it's wrong, and Gus knows that I know, but we've never discussed it.
+inn+b: Listen. Everybody is talking at once, and yet there's a sort of a beat to it, about seventy to the minute. It's a heart. How extraordinary.
 inn+c: I left my watch at home. I did it on purpose. I feel as if I've come out without my trousers.
 party: She's leading. She's always led. I only make sure that we get back to where we started.
 party+c: I was the first to stop dancing. I'll be the last to sit down. I want to see how it comes out.
-dark: The gear's still up there. In the lamp room. I go up on the first of the month, with an oil can. A hundred and nine steps. I tell Sunniva that I'm at the dentist.
+dark: The gear I made is still up there, in the lamp room. So on the first of every month I climb all hundred and nine steps with an oil can, and I tell Sunniva that I'm at the dentist.
 lit: It turns once every twelve seconds. I sit in the window, and I set everything by it. I've had to change all fifty-one of them. They were ALL wrong. I'd never been so glad.
 y2: A ship's captain brought me his chronometer. He'd come from the other side of the world. He was only four seconds out. I gave him a medal. It was a button. But I meant it.
 y3: The flood stopped the hall clock at ten to four. I've not mended it. I think that some hours ought to be allowed to stay where they are.
-y4: With a road, they'd be here in half the time. I asked them, 'And what'll you do with the other half?' Nobody knew. They'd not planned for it.
+y4: They say that with a road, they'd be here in half the time. So I asked them, 'And what will you do with the other half?' Nobody knew. They hadn't planned for it.
 y5: I built Mina a clock for her office. It chimes when a meeting's gone on for long enough. Barnaby asked me why I'd never made HIM one. I told him that I had. He'd thought that it was broken.
-y6: I've six commissions, and I'm past eighty. I've told them that they'll have to wait. They said, 'How long?' I said, 'Exactly.'
+y6: I've six commissions to finish, and I'm past eighty, so I've told them all that they'll have to wait. They asked me how long, exactly. I said, 'Exactly.'
 y7: The old water clock's stopped. There's nothing to run it on. It's a queer thing to see the time run dry.
 y8: Hesper and I compared notes, at her party. She's forgotten most of it, and I've measured most of it. We decided that hers sounded like more fun.
-y9: I gave the children a watch each. They're set to Wickmere. I told them, 'It'll be wrong everywhere you go.' Poppy understood it straight away.
+y9: I gave each of the children a watch, set to Wickmere time. I told them, 'It'll be wrong everywhere you go.' Poppy understood straight away what it was for.
 y10: I'm winding down, a little. It's all right. It's in the design. You'd be amazed at how long a well-made thing will go, once you've stopped winding it.
 a: Would you say that that was a tick, or a tock? It's important. I've had a complaint.
 b: Oswin asked me if a clock gets bored. I said that I shouldn't think so. It's never seen this second before.
 b: Pim's asked for a clock that goes backwards. He'd like to have his birthday again. I'm afraid that I've already begun.
 c: There's a place on the shelf that I've been dusting round. I'd not known what it was for. Then you brought me that apple.
 b: Tamsin lets me in at the tower, and she never asks what's in the can. She only says, 'Mind the third step.' There's a great deal in that.
-b: Emeric and I built a lock together. It took us nine Thursdays. Poppy opened it in four minutes. We've never been so happy.
-b: Ottilie is the only other person in Wickmere who's never late. We pass each other at noon. We nod. It's quite intimate.
+b: Emeric and I built a lock together, and it took us nine Thursdays. Then Poppy opened it in four minutes, and we've never been so happy.
+b: Ottilie is the only other person in Wickmere who's never late. We pass each other at noon, on the dot, and we nod. It's quite intimate.
 b: Hesper asked me to stop her clock. I asked, 'At what time?' She said, 'Teatime.' I thought that it was the most sensible request I'd ever had.
 b: I've been asked by Caspian to be his metronome. I sit in the second row, and I nod.
 b: Toby's oven clock runs hot. I told him that clocks don't. He said, 'This one does.' I put my hand on it. He's quite right.
 a: Your left boot's a fraction later than your right. I shouldn't mention it. It's charming.
-a: Do sit. That one's an armchair. It has no moving parts. I find it very soothing.
+a: Do sit down. That one's only an armchair. It has no moving parts at all, which I find very soothing.
 c: Greta came to ask me about her Tom's watch. It had stopped. I could've mended it in an hour. She said, 'I don't want it to go. I only wanted to know what time.' I told her. She nodded for a good while.
 c: Alder asked me what the date was. I told him. He said, 'Already?' And then he laughed. And I laughed. We're a pair of very old boys.
 c: Oswin has explained to me that bees keep time by the sun. I've been rather put in my place. I thought that we'd invented it.
@@ -79,23 +79,23 @@ fall+b: Jory wanted a watch that floats. I've made one. It tells the time perfec
 winter+b: Percival and I are marking the shadow on the school wall, once a week, for a year. The children think that it's science. It's really just two men who enjoy a line.
 y5+c: Poppy asked me how I know that a clock isn't lying. I said, 'You ask another clock.' She said, 'So it's a jury.' I've repeated that to everyone.
 == The Lost Hour :: Every clock in the village lost the same hour, once.
-- I should like to show you something. It's my worst failure. I keep a book. Every clock that I've ever mended, and what was wrong with it.
+- I should like to show you my worst failure. It's in this book, where I write down every clock that I've ever mended, and what was wrong with it.
 * He turns to a page thirty years old. There are nineteen clocks on it. Against each one he has written: 'Stopped 11.04. Restarted 12.04. No fault found.'
 - I took them all apart. I did it twice. There was nothing the matter with any of them. They'd simply stopped, and then they'd thought better of it.
-? As if they were holding their breath. > +25 > ...Good gracious. Yes. That's precisely what it's like. I've had it down as a mechanical fault. I've been asking 'how'. I ought to have been asking, 'What did they hear?'
+? As if they were holding their breath. > +25 > ...Good gracious. Yes, that's precisely what it's like. I'd had it down as a mechanical fault, so I've been asking how they stopped. I ought to have been asking what they heard.
 ? Someone must have stopped them. > +25 > Nineteen? In nineteen houses? At one stroke? He'd have to have been a remarkable man. ...Or it would have to have been a remarkable minute.
 == The Oil Can :: Ambrose has a secret appointment once a month.
-- You saw me. On the tower stairs. With the oil can. You'll not mention it to Sunniva. She thinks that I'm at the dentist. She thinks that I've got a hundred and nine teeth.
+- So you saw me on the tower stairs, with the oil can. You'll not mention it to Sunniva, will you? She thinks that I'm at the dentist. She must think that I've got a hundred and nine teeth.
 ? Why keep it a secret? > +30 +tamsin:10 > I'd feel foolish. It's a gear that turns nothing, for a lamp that isn't lit. But I made it. I was twenty-six. And there's a sound that metal makes when nobody's coming. I couldn't have that.
 ? It might be needed. > +35 +tamsin:10 > That's what Tamsin says. She's never said it out loud. She leaves the lamp-room door unlocked on the first of the month, and there's always a clean rag on the hook. We've never discussed it. We've been in it together for years.
 == What Sunniva Can't See :: Ambrose has noticed something about his wife's eyes.
 - May I speak to you about Sunniva? She'd be cross. She put salt in my tea on Tuesday. And on Wednesday, she painted a red boat, and she called it green.
-- She hasn't said anything. So I haven't. I drank the tea. I told her that it was delicious.
+- She hasn't said anything about it, so I haven't either. I just drank the tea, and I told her that it was delicious.
 ? She may be frightened. > +35 +sunniva:15 > Yes. So am I. That's fifty-two years of not saying it, both of us being kind, in the dark, on either side of a teapot. It's rather silly, isn't it? I shall say it at supper. At... no. I'll just say it.
 ? See Linnea about it. > +35 +linnea:10 > I've asked. She was very gentle. It isn't quick. But it doesn't go the other way. I'm a clockmaker. I ought to know that. It's only that I'd always thought there'd be a part that I could make.
 == A Clock by Touch :: Ambrose is building his wife a clock that she can read with her fingers.
-- Shut your eyes. Give me your hand. Now. What's the time?
-* Under your fingers there's a ring of raised shapes. A bird. A cup. A pair of spectacles. A moon. One small brass arrow points to the cup.
+- Shut your eyes, and give me your hand. I'm going to put something in it. Now, without looking, what's the time?
+* Under your fingers there's a ring of raised shapes: a bird, a cup, a pair of spectacles, a moon. One small brass arrow points to the cup.
 ? It's teatime. > +40 +sunniva:20 > [happy]It IS! It's four o'clock! Emeric did the moon! It took us nine Thursdays! It won't matter how dark it gets. She'll only have to reach out, and there it'll be. There I'll be.
 ? It's beautiful, Ambrose. > +40 +sunniva:20 > I'd spent my whole life on making things that you look at. It never once occurred to me that somebody might want to hold it. Emeric said, 'The bird's got a chipped wing.' I told him to leave it. She'd like to have something to find.
 == The Apprentice :: Ambrose has an idea about Emeric.
@@ -104,28 +104,28 @@ y5+c: Poppy asked me how I know that a clock isn't lying. I said, 'You ask anoth
 ? Have you asked him? > +40 +emeric:20 > I said, 'I'd like you to have these.' He looked at them for four minutes. And he said, 'I've got big hands.' I told him, 'So had I.' I held mine up. They'd shrunk, you see. He put his palm against mine. Neither of us said another word all day.
 ? He'd be honoured. > +40 +emeric:20 > He's a smith. I'd not take that away from him. I only told him that a horseshoe and an escapement are cousins. They both stop something from slipping. He wrote it down.
 == The Boy Who Makes Cannon :: Ambrose's old apprentice came to see him.
-- He came back. Leopold. My apprentice. He's sixty. He has a very fine coat. He stood there, among the clocks, and he couldn't look at me.
+- Leopold came back, my old apprentice. He's sixty now, and he has a very fine coat. He stood there, among the clocks, and he couldn't look at me.
 ? What did he want? > +40 > He said, 'I've stopped, sir. I don't make them any more. I heard one tick, before it went off. It was my own work. It was beautifully regular.' And he put his face in his hands.
 ? What did you say to him? > +40 > I gave him a clock. A broken one. I said, 'That one's been waiting for you.' And he sat at his old bench. He was there until it got dark. And there was a click. And then there was another one. I'd forgotten that he hums.
 == The Hour, Found :: Ambrose finally understands the hour that all the clocks lost. :: lit
 - I've found it! The hour! I've FOUND it, @! I've been looking for it for thirty-odd years, and it was in the wrong BOOK!
 - I was talking to Isolde. I said, 'What time was it, when you shut that door?' And she said, 'Four minutes past eleven. I looked at my watch. And I thought, Odile's going to be ages.'
 - And I asked her when Odile let go of the lamp. She'd had it in the letters. 'I held on for an hour, Izzy. I couldn't do any more.'
-? They waited with her. > +45 +isolde:10 > All nineteen. For the whole hour that she was holding on. They stopped, and they waited. And when she let go, they went on. ...I've changed the entry. It says, 'No fault.' I crossed out 'found'.
+? They waited with her. > +45 +isolde:10 > All nineteen of them stopped, for the whole hour that she was holding on. And when she let go, they went on. ...So I've changed the entry in the book. It says, 'No fault.' I crossed out 'found'.
 ? You solved it. > +45 +isolde:10 > It wasn't a mechanism at all. It was MANNERS.
 == Slow on Purpose :: Ambrose has been ill, and Sunniva has been winding the clocks.
-- I've been in bed. Three weeks. A chest. I'm quite well now. But I lay there, and I could hear them, one by one, running down. And I couldn't get up.
+- I've been in bed for three weeks, with my chest. I'm quite well now. But while I lay there, I could hear the clocks running down, one by one, and I couldn't get up to wind them.
 - And then I heard her. In the hall. She can't see the keyholes. She was finding each of them with her fingers, and winding it. All fifty-one. It took her until dawn. She swore at every one of them.
 ? She loves you very much. > +50 +sunniva:15 > She wound them all wrong. There's not one of them that's right. They all go off at different times now. It's bedlam. I've told her that nobody's to touch them.
 ? How are you now? > +50 +sunniva:15 > I've been thinking that I was the one looking after her. I'd got it down in the book that way. I do like it when I've made an error, and it's in my favour.
 == Fifty-One Clocks :: Ambrose is giving his clocks away.
-- I'm finding homes for them. One to each house. I've got to fifty. I don't want them all stopping on the same day, you see. I'd rather that they were spread about.
+- I'm finding homes for my clocks, one to each house, and I've got to fifty. I don't want them all stopping on the same day, you see. I'd rather that they were spread about.
 - Hollis's moos. Greta's has got one hand, and she says that it's plenty. Linnea's goes off five minutes early, so that she'll sit down.
 ? And the last one? > +50 > It's in your hall. I went in while you were milking. It hasn't got a chime. It just clears its throat, very softly, at about the time that you usually come home. In case nobody's told you that you're expected.
-? Won't your house be quiet? > +50 > That's what I was afraid of. I sat there, last night. No ticking. And I could hear Sunniva breathing. In and out. Seventy to the minute. ...I'd been drowning it out for fifty years.
+? Won't your house be quiet? > +50 > That's what I was afraid of. But I sat there last night, with no ticking, and I could hear Sunniva breathing. In and out, seventy to the minute. ...I'd been drowning it out for fifty years.
 == No Numbers :: Ten years on, Ambrose shows you the last clock he'll ever make.
 - I've finished it. This is the last. It's taken me ten years. I began it when you came up the lane, four minutes early.
 * It's very plain. It has a white face, with no numbers and no hands. When he winds it, it ticks once, warmly, and then it ticks again.
 ? How do you tell the time by it? > +50 > You don't. That's what took me ten years. You listen to it, and it says that there's some left. That's all that anybody ever wants to know. They only look at the hands because they're too polite to ask.
-? It's a perfect clock. > +50 > It runs a little slow. I did it on purpose. ...You came up that lane, and I said, 'You're early,' and you said, 'For what?' Or I did. One of us did. [love]I've been thinking about it ever since. I believe that it was for this.
+? It's a perfect clock. > +50 > It runs a little slow, and that's on purpose. ...It's for that first day, when you came up the lane, and I said, 'You're early,' and you said, 'For what?' Or perhaps I did. One of us did. [love]I've been thinking about it ever since. I believe that it was for this.
 - Would you stay until it's wound down? It won't take long. It might take ages.

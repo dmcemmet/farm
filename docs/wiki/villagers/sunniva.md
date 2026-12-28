@@ -4,7 +4,7 @@
 
 <img src="../img/people/sunniva.png" alt="Sunniva" width="192">
 
-> Don't move! ...No, you moved. Never mind, I've got your left half. Sunniva. Come and see the other half some time.
+> Don't move! ...No, it's too late, you moved. Never mind, I've got your left half. I'm Sunniva. Come and see the other half some time.
 
 Paints the sea, over and over. She is losing her sight, and is trying to look at everything first. Ambrose's wife.
 

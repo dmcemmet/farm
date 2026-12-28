@@ -1,7 +1,7 @@
 a: If you want a boat, get in line. There's no line. That's rather the trouble.
 a: That smell is tar. You get used to it. Then you go inland and nothing smells right.
 a: You hold a rope like it might bite. It might, to be fair.
-a: Ever been out past the breakers? | No, never. > +5 > Then you've got the best day of your life still to come. I'm jealous. | Once. I was sick. > +5 > [happy]Ha! Honest! Everyone's sick once. Liars are sick twice.
+a: Ever been out past the breakers? | No, never. > +5 > Then you've got the best day of your life still to come. I'm jealous. | Once. I was sick. > +5 > [happy]Ha! At least you're honest! Everyone's sick on their first trip. The ones who lie about it are sick twice.
 a: I share the hut with Captain Crabbe. She snores in nautical.
 a: Folk say I'm restless. I'm not. I just like to know where the exits are.
 a+morn: You're up early. Good. The sea keeps the best bits for before breakfast.
@@ -13,25 +13,25 @@ b: I'm not good at sitting still. But I can do it for ten minutes if you're here
 b: Nettie says a boat's like a friend. It's no good if you only polish it.
 b: Cass brings me the first fish of the week and never says why. I bring him rope and never ask.
 b+eve: I count the boats in before bed. There are only four. It still helps.
-b: Did you ever want to be somewhere else? | All the time, before. > +8 > And now you've got mud up to your knees and you're grinning. Interesting. | Not since I came here. > +8 > Huh. I'll have to think about that one. Out loud, probably. To a gull.
+b: Did you ever want to be somewhere else? | All the time, before. > +8 > And now you've got mud up to your knees and you're grinning. Interesting. | Not since I came here. > +8 > Huh. I'll have to think about that one. I do it best out loud, so I'll go and find a gull.
 b: I hit my thumb twice today. That's how you know I was thinking about something.
 c: I told the gulls about you. They think I could do worse.
 c: You know what scares me? Not storms. A flat sea and nobody to talk to.
 c: I keep a tin with the coach fare in it. I've not counted it for months. That's your fault, partly.
 c: If I ever do go somewhere, I'll tell you first. Mum didn't tell anyone. I'd never do that to you.
-c: Can I say something soft? | Go on. > +10 > [love]I'm glad it was your boots on my pier that day. There. Said it. Hand me that hammer. | Should I sit down first? > +10 > [happy]It isn't that soft! ...It's fairly soft. I like you a lot. That's it.
+c: Can I say something soft? | Go on. > +10 > [love]I'm glad that it was your boots on my pier that day. ...There, I've said it. Now hand me that hammer. | Should I sit down first? > +10 > [happy]It isn't that soft! ...All right, it's fairly soft. I like you a lot, that's all it is.
 c+eve: The lamp's low, the kettle's on, and you've turned up. That's three good things. I'm rich.
 c: You've got splinters. Give me your hand. I've been getting these out since I was six.
 c+rain: Come under the hull. It's the driest roof on the beach, and I built it myself.
 spring+a: The river throws all sorts at me in spring. Yesterday it was a chair.
 spring+b: I scrape the winter off the hulls today. Fancy an awful job with good company?
-spring+c: [happy]First warm morning! I ran straight in. I regretted it straight away. Your turn.
+spring+c: [happy]It's the first warm morning, so I ran straight into the sea! I regretted it straight away. Your turn.
 summer+a: Swim before noon. After noon the jellyfish hold a meeting.
 summer+b: I sleep on the deck in summer. You can hear the whole village breathing out.
 summer+c: Let's take the skiff out tonight. No reason. The best reason is no reason.
 fall+a: Storm season soon. If you hear a bell, that's me, telling everybody to get off the water.
-fall+b: This was the season she sailed. I'm all right. I just hammer a bit louder.
-fall+c: [sad]Sit with me a while? It's the day. You don't need to say anything. You're good at that.
+fall+b: It was this time of year that my mum sailed. I'm all right. I just hammer a bit louder.
+fall+c: [sad]It's the day that we lost him. Will you sit with me a while? You don't need to say anything. You're good at that.
 winter+a: Ice on the ropes. I've got gloves with no fingers and fingers with no feeling.
 winter+b: Everybody asks what I do all winter. I build the thing they'll admire in spring.
 winter+c: I made you a pair of oars. Yes, for the wall. They're good ones, though. In case.
@@ -41,13 +41,13 @@ inn+c: This is the only room in the world where I don't look for the door.
 party: [happy]Dance! You can't be worse than Emeric. He counts out loud!
 party+c: [love]One more song. I'll walk you to the bridge after. It's hardly any further round.
 dark: No light on the headland means I steer by the inn's kitchen. Gus burns something at eight, regular as a clock.
-lit: [happy]I came home by it last night. A LIGHT. I sat out there a full hour, just looking.
+lit: [happy]I came home by the light last night. A real LIGHT! I sat out there a full hour, just looking at it.
 lit+c: [love]You did that. You lit it. If she's out there anywhere at all, she can see it now.
-y2: Ships again! Real ones, with real sailors. One of them asked who built my skiff. I was unbearable all day.
+y2: We've got ships again! Real ones, with real sailors, and one of them asked who built my skiff. I was unbearable all day.
 y3: I took eleven people off roofs in that flood, and Bram's cat. Bram doesn't have a cat. I've got a cat now.
 y4: A road's all right. But nobody ever wrote a song about a road. Well. Caspian has. It's long.
 y5: Whoever's mayor, my pier still needs four new posts. I vote for posts.
-y6: All these folk coming home. I look at every face on the quay. I can't help it.
+y6: All these folk are coming home, and I look at every face on the quay. I know that she won't be there. I can't help it.
 y7: I've never seen the river that low. I found my first boat down there. She was exactly as bad as I remembered.
 y8: Hesper told me my mum used to dance on the tables. Nobody ever told me that! I've been grinning for a week.
 y9: Finn asked me to teach him the stars. I showed him the one I steer home by. He wrote it down.
@@ -63,17 +63,17 @@ b: Emeric's nails don't rust. I asked him his secret. He said, 'Good nails.'
 b: When I was ten I sailed a door across the harbour. It was somebody's front door. I still owe them an apology.
 b+noon: Half my bread's for the gulls. I don't give it to them. It's just how it works out.
 c: I talk about you to Nettie. She's started charging me a penny a mention. She's rich.
-c: I don't say 'goodbye', have you noticed? I say 'later'. It's a sailor's thing. Later, then.
+c: Have you noticed that I never say 'goodbye'? I say 'later'. It's a sailor's thing, it's so that you'll come back. Later, then.
 c: I had a dream I was lost in fog, and I wasn't bothered. I just listened for your cow.
 c: You make the ground feel less like something I'm waiting on.
 sun: Nobody works on a Sunday but the tide. So I sit and supervise it.
-sat: Market day. I sold a bucket. It was the wrong bucket. I need that bucket.
+sat: I sold a bucket at the market today, and it was the wrong bucket. I need that bucket. There's a leak.
 inn+a: Buy me a drink and I'll tell you about the whale. Buy me two and I'll tell you what really happened.
 party+a: Farmer! Get in here! Nobody sits down before nine on a Friday!
 winter: Snow on the sea's a funny thing. It never settles. I respect that.
-b: Bettany does my buttons up. In the street. I'm a grown woman, and I've got a boat. I stand there and I let her.
+b: Bettany still does my buttons up in the street. I'm a grown woman, and I've got my own boat, and I just stand there and let her.
 == The One to Leave In :: Maren is building a boat that could take her away for good.
-- This one's different. She's got a proper keel and a dry locker. You could go anywhere in her. A long way.
+- This boat's different from the others. She's got a proper keel and a dry locker, so you could take her anywhere. Even a long way.
 - I've not told people that part. They'd all get kind about it.
 ? Where would you go? > +25 > Wherever Mum was heading. I found her chart. There's a line drawn on it, and it just stops.
 ? I'd miss you. > +25 > [surprised]You've known me about a week! ...Say it again some time, though.
@@ -83,7 +83,7 @@ b: Bettany does my buttons up. In the street. I'm a grown woman, and I've got a 
 - I asked Nettie about the night Mum sailed. Straight out, over breakfast. She put her spoon down and went for a walk.
 - She still had her ship then. She must know something. Thirty years I've lived next to that silence.
 ? Give her time. > +20 +nettie:20 > You're right. You can't haul on a wet knot. You just make it tighter.
-? You deserve to know. > +25 > I do, don't I? I'm going to ask again. More quietly, maybe. With cake.
+? You deserve to know. > +25 > I do, don't I? Then I'm going to ask her again. Only more quietly this time, and with cake.
 - If it's bad, will you come and stand about nearby? You don't have to do anything. Just be there.
 == The Chart :: Nettie told Maren the truth: nobody went out to look.
 - [sad]She told me. Nettie. She had the only boat fit to go after Mum that night, and she kept it tied up.
@@ -94,11 +94,11 @@ b: Bettany does my buttons up. In the street. I'm a grown woman, and I've got a 
 ? What will you do now? > +25 > I'm going to finish the boat. I'll work out what she's for when she's done.
 - She gave me Mum's compass. She's kept it oiled all this time. You don't oil a thing you've stopped feeling bad about.
 == Launch Day :: Maren launched her boat, sailed out of sight, and came back.
-- [happy]She floats! I took her out past the point yesterday. Right to where the line on the chart stops.
+- [happy]She floats! I took her out past the point yesterday, right to where the line on the chart stops.
 - There was nothing there. Just water. Very blue. And I thought, well, I could keep going. There was nobody to stop me.
 ? What turned you round? > +35 > I was hungry, and I knew what day it was, and Dot does the pie. I turned round for PIE. Then I laughed till I cried.
 ? I'm glad you came back. > +40 > [love]Me too. It's a different thing, coming back. I'd only ever practised the leaving.
-- I've painted a name on her. The Pie Day. Nettie says it's undignified. Nettie's right.
+- I've painted a name on her: the Pie Day. Nettie says that's undignified. She's right, and I'm keeping it.
 == First Order :: A captain ordered a boat from Maren. A real, paid order.
 - Read this. No, read it out loud. I need to hear it in somebody else's voice.
 * It is an order for two fishing boats, half the money in advance.
@@ -107,13 +107,13 @@ b: Bettany does my buttons up. In the street. I'm a grown woman, and I've got a 
 ? Do you need another pair of hands? > +30 +jory:15 > Jory's already asked. I said he could sand. He's sanded the bench, the door and part of the step.
 == Someone Else's Daughter :: Maren took on her first apprentice.
 - There's a girl off one of the ships. Twelve or so. She keeps coming to watch me. She won't say hello, she just fixes things I've left crooked.
-- Her mum's a sailor. Away a lot. I know that look. I wore it for years.
+- Her mum's a sailor, so she's away a lot. That's why I know that look. I wore it myself for years.
 ? Teach her. > +35 > I gave her Mum's old mallet. She held it like it was glass. Then she hit her thumb and swore like Nettie.
-? Are you all right? > +35 > It's funny. I am. I thought it'd hurt to be the one who stays on the pier. It's actually rather nice up here.
+? Are you all right? > +35 > It's funny, but I am all right. I thought it'd hurt to be the one who stays on the pier. But it's actually rather nice up here.
 == The Letter in the Bottle :: Maren writes to her mother and lets it go.
-- I wrote Mum a letter. I told her about the boats and the cat and the flood. I told her about you.
+- I wrote Mum a letter. I put in the boats, and the cat, and the flood. And I told her about you.
 - I was going to put it in a bottle and throw it off the point. Then I thought, what if somebody else finds it?
-? Then they'll know about you both. > +35 > [love]Oh. That's better than my reason. All right. Come on. You can do the counting.
+? Then they'll know about you both. > +35 > [love]Oh. That's a better reason than mine. All right, come on, we'll do it together. You can do the counting.
 ? Read it to me first. > +40 > * She does. It takes a long time. The tide comes in and goes out a bit. // - There. Now somebody's heard it. Now I can throw it.
 == The Big Yard :: A shipyard up the coast offered Maren a job.
 - The yard at Saltreach wants me. Forty men, a dry dock, and a crane, @. They've got a CRANE.
@@ -128,6 +128,6 @@ b: Bettany does my buttons up. In the street. I'm a grown woman, and I've got a 
 == The Compass :: Ten years on, Maren knows which way her compass points.
 - Remember that tin with the coach fare? I found it behind the paint. I'd forgotten all about it.
 - So I counted it, finally. It's enough to get exactly as far as Saltreach. All those years, I couldn't even have afforded to go properly.
-? What will you spend it on? > +50 > [happy]A bench. For the end of the pier. With room for you, me, Nettie and one rude gull.
+? What will you spend it on? > +50 > [happy]It's for a bench, for the end of the pier. There'll be room on it for you, me, Nettie and one rude gull.
 ? You didn't need it. > +50 > [love]No. I thought I was saving up to leave. Turns out I was only waiting for somebody to stay for.
 - Come on. The tide's going out, and for once I'm quite happy to let it go without me.

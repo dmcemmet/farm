@@ -44,7 +44,7 @@ main() {
             mv "$dir/wickmere" "$dir/wickmere-swap"
             mv "$dir/wickmere-old" "$dir/wickmere"
             mv "$dir/wickmere-swap" "$dir/wickmere-old"
-            say "Back to $("$dir/wickmere" --version)."
+            say "Back to $("$dir/wickmere" --version). To stay on it, set Updates to 'Ask first' in the game's settings."
             return ;;
     esac
 

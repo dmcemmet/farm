@@ -5,6 +5,7 @@ use crate::world::*;
 
 mod hands;
 mod interact;
+mod strike;
 mod tools;
 pub use hands::{spell_info, tonic, DIVES};
 pub use interact::prop_hint;
@@ -21,6 +22,9 @@ pub const COOP_PLOT: (i32, i32, i32, i32) = (55, 13, 6, 4);
 
 pub const BARN_PLOT: (i32, i32, i32, i32) = (63, 12, 8, 5);
 
+/// How many tiles away things can be put down with a pointer.
+pub const PLACE_REACH: i32 = 4;
+
 impl World {
     pub fn target_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
         let (px, py) = self.p.tile();
@@ -34,14 +38,35 @@ impl World {
         (px + dx, py + dy)
     }
 
+    /// Whether what you hold is something to put down on the ground.
+    pub fn placing(&self) -> bool {
+        self.p
+            .held()
+            .is_some_and(|s| matches!(s.id.def().cat, Cat::Seed | Cat::Sapling | Cat::Fertilizer | Cat::Machine | Cat::Decor))
+    }
+    /// Where it would go: anywhere the pointer is within `PLACE_REACH` tiles, or the nearest tile that is.
+    pub fn place_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
+        let Some((ax, ay)) = aim.filter(|_| self.placing()) else { return self.target_tile(aim) };
+        let ((px, py), t) = (self.p.tile(), tile_at(ax, ay));
+        (px + (t.0 - px).clamp(-PLACE_REACH, PLACE_REACH), py + (t.1 - py).clamp(-PLACE_REACH, PLACE_REACH))
+    }
+
     pub(crate) fn tick_player(&mut self, dt: f32, c: &Control) {
         self.p.hurt = (self.p.hurt - dt).max(0.0);
         self.p.cool = (self.p.cool - dt).max(0.0);
+        self.p.safe = (self.p.safe - dt).max(0.0);
+        self.p.follow = (self.p.follow - dt).max(0.0);
+        self.tick_kick(dt);
+        let c = &Control { jump: c.jump || std::mem::take(&mut self.p.leap), ..*c };
         self.p.moving = false;
         let mut fire = None;
         if let Some(a) = &mut self.p.act {
             a.t += dt;
-            if a.t >= a.dur * 0.45 && !a.done {
+            let lands = match &a.kind {
+                ActKind::Strike(id, ..) => crate::arms::arm(id.key()).map_or(0.45, |b| b.style.moves().lands),
+                _ => 0.45,
+            };
+            if a.t >= a.dur * lands && !a.done {
                 a.done = true;
                 fire = Some(a.clone());
             }
@@ -52,6 +77,7 @@ impl World {
         if let Some(a) = fire {
             match &a.kind {
                 ActKind::Swing(tool) => self.perform(*tool, a.target, a.charge),
+                ActKind::Strike(..) => self.strike_lands(&a),
                 ActKind::Eat(id) => self.finish_eating(*id),
                 _ => {}
             }
@@ -71,8 +97,16 @@ impl World {
         if self.fishing.is_some() {
             return;
         }
+        let fighting = matches!(self.p.act, Some(Action { kind: ActKind::Strike(..), .. }));
+        if fighting && c.use_pressed {
+            self.p.queued = true
+        }
+        // a leap cuts the end of a blow short
+        if fighting && c.jump && self.p.act.as_ref().is_some_and(|a| a.done) {
+            self.p.act = None
+        }
         let busy = self.p.act.is_some();
-        if !busy {
+        if !busy || fighting {
             self.move_player(dt, c)
         }
         if self.scene.is_some() {
@@ -83,6 +117,7 @@ impl World {
             self.p.vz = 138.0;
             self.p.z = 0.01;
             self.sfx("jump");
+            self.leap(c)
         }
         if busy || self.p.swim && self.p.z == 0.0 {
             if c.interact && self.p.swim {
@@ -132,15 +167,18 @@ impl World {
             if matches!(self.obj(m, tx, ty), Some(Obj::Deco(i)) if i.key().ends_with("_path")) {
                 sp *= 1.15
             }
-            sp *= 1.0 + self.p.buff("speed") as f32 * 0.12;
+            sp *= 1.0 + self.p.buff("speed") as f32 * 0.12 + if self.charm("walking_boots") { 0.08 } else { 0.0 };
             if self.p.stamina <= 0.0 {
                 sp *= 0.6
             }
-            if self.p.charge > 0.0 {
+            let fighting = self.p.act.is_some();
+            if self.p.charge > 0.0 || fighting {
                 sp *= 0.35
+            } else if self.p.power > 0.15 {
+                sp *= 0.6
             }
             let (dx, dy) = (c.mx * k * sp * dt, c.my * k * sp * dt);
-            if self.p.charge <= 0.0 || c.aim.is_none() {
+            if !fighting && (self.p.charge <= 0.0 && self.p.power <= 0.15 || c.aim.is_none()) {
                 self.p.dir = Dir::of(c.mx, c.my)
             }
             let air = self.p.z > 0.0;
@@ -163,20 +201,9 @@ impl World {
             self.p.moving = d > 0.05;
             let before = (self.p.walk / 22.0) as i32;
             self.p.walk += d;
-            if (self.p.walk / 22.0) as i32 != before && !air {
-                let g = self.map(m).at(tx, ty);
-                self.sfx(if self.p.swim {
-                    "swim"
-                } else {
-                    match g {
-                        G::Cobble | G::Rock | G::CaveFloor => "step_stone",
-                        G::Plank | G::Floor => "step_wood",
-                        _ => "step_grass",
-                    }
-                });
-                if self.p.swim {
-                    self.ev.push(Ev::Fx("ripple", m, self.p.x, self.p.y))
-                }
+            if (self.p.walk / 22.0) as i32 != before && !air && self.p.swim {
+                self.sfx("swim");
+                self.ev.push(Ev::Fx("ripple", m, self.p.x, self.p.y))
             }
         }
         let (tx, ty) = self.p.tile();
@@ -259,6 +286,13 @@ impl World {
             return;
         };
         let key = s.id.key();
+        if let Some(b) = crate::arms::arm(key) {
+            self.p.charge = 0.0;
+            let queued = std::mem::take(&mut self.p.queued);
+            let c = Control { use_pressed: c.use_pressed || queued, ..*c };
+            return self.tick_weapon(dt, &c, s.id, b);
+        }
+        self.p.power = 0.0;
         let chargeable = matches!(key, "hoe" | "can") && self.p.tier(key) > 0;
         if chargeable {
             if c.use_pressed {
@@ -300,7 +334,7 @@ impl World {
             if let Some(a) = c.aim {
                 self.face_towards(a)
             }
-            let t = self.target_tile(c.aim);
+            let t = self.place_tile(c.aim);
             if s.id.def().cat == Cat::Tool {
                 self.swing(s.id, t, 0);
             } else {
