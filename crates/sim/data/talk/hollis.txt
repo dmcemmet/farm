@@ -1,0 +1,135 @@
+a+!f.bessamy_rests: Well, hey there! Don't mind Bessamy. She only leans on folk that she's thinking about.
+a: Slow down, neighbour. That hill's not going anywhere.
+a: You can learn all you need about a man from how he shuts a gate.
+a: You got animals yet? | Not yet. > +5 > Well, no hurry. They'll know when you're ready. One'll look at you a certain way, and that's your evenings gone. | A few. > +5 > [happy]Then you know! You know! You come talk to me any time. I'll bring the pictures.
+a: I say good night to every one of them. By name. It takes till nine. Best part of the day.
+a: That's not dirt on my hat. That's history.
+a: A chicken's got about four thoughts, and she's real happy with all of them.
+a+morn: Up with the cows! Not that I've got a say in it. They stand outside the window, and they breathe.
+a+noon: I've got my lunch in this pocket. ...I HAD my lunch in this pocket. Hey! Biscuit! Come back here!
+a+eve: Listen to that. They're all settling. It's like a big old house creaking.
+a+rain: They'll all be stood in the one corner. There's a whole field. One corner. I love 'em.
+b: You want to come and help me count? I get to about forty, and then they move.
+b: I never met an animal that was bad. I met a few that were tired. It's about the same with folk.
+b: Edda says I love the cows more than I love her. I told her it's a tie. I've been sleeping in the hay. ...I'm joking. It was one night.
+b: What do you do when you've had a hard day? | Sit with the animals. > +8 > Ain't it something? They don't fix a thing. They just chew at it with you. | Have a good meal. > +8 > That'll do it! Come by. Edda's made a stew. She's made enough for sixty-one.
+b: Had a goat on the roof this morning. I don't know how. She knew how. She wouldn't tell me.
+b: My daddy gave me one calf and one piece of advice. The advice was, 'Don't name it.' I named it Daddy.
+b: You can't push a cow. You can only make where you're going look real interesting.
+b: There's a barn cat that's had four litters under my bed. I sleep on the floor. It seemed politer.
+b: Oswin and me sat on the gate for two hours. Didn't say a word. He's the best talker I know.
+b: I tell folk that I'm going to sell that old bull. I've been telling 'em for nine years. He's got his own blanket.
+c: You're the kind of neighbour that you hope for when you hear a wagon coming up the road.
+c: When you walk in, the whole barn turns its head. They don't do that for the mayor.
+c: I cry at everything, you know that. I cried at a gate. But I don't cry in front of just anybody.
+c: You ever think about what you'd leave behind? | Sometimes. > +10 > Me, too. I used to think that it had to be kids. Now I look at this valley, and I think, 'There's some of me in every one of those calves.' That ain't nothing. | Not much. > +10 > That's all right. Leave the gate shut, and the trough full. That's about all that anybody needs to.
+c: Edda put your name on a peg by the door. She does that with family. She don't say it. She just puts up a peg.
+c: I had a real low day on Tuesday. Then I saw you out there, chasing that hen. I'm not laughing at you. ...I'm laughing at you a little.
+c: If you ever need me at three in the morning, I'm up. There's always something being born.
+c+eve+!f.bessamy_rests: Come sit on the fence. Sun's going down, and Bessamy's about to do her sigh. You've got to hear her sigh.
+spring+a: Lambs! I've got lambs in the kitchen! I've got lambs in the BATH!
+spring+b: That little one's mama wouldn't take her. So she's in my coat. Say hi. Her name's Button.
+spring+c: I let the herd out for the first time since winter. They danced. Great big cows, kicking their heels up. I was dancing, too. Don't tell the cows that I was bad at it.
+summer+a: Shade and water. For them, for you, for anybody. That's all of my summer advice.
+summer+b: I sleep out with them, when it's hot. You wake up, and there's a nose. It's a fine way to wake up.
+summer+c: Edda and me took a blanket up the hill. We watched the stars. I fell asleep. She put a daisy up my nose. Twenty years married.
+fall+a: Get your hay in. I can't say it enough. I'd say it to a stranger. I'd say it to the MOON.
+fall+b+!f.bessamy_rests: Took Bessamy to the fair. She won second place. I told her that it was first. She don't read.
+fall+c: It gets me, this time of year. All those little ones going off to other farms. I stand there, and I wave my hat until I can't see the wagon.
+winter+a: Barn's the warmest place in town. You come on in. Mind the goat. The goat's a hugger.
+winter+b: I read to them, in winter. They like the sea stories. The sheep don't like the sad bits.
+winter+c: You've got hay in your collar. I put it there. It's good insulation, and it was funny.
+sun+!f.bessamy_rests: Sunday's brushing day. Bessamy gets a ribbon. She picks the colour. She eats the other ones.
+sat: That Zephyrine offered me a horse that never gets tired. I said, 'Then how does she know when she's home?' She gave me a look. She took it off the shelf.
+fri: Edda's put me in a clean shirt. It itches. I look like a fence that somebody's painted.
+inn+!f.bessamy_rests: Evenin', neighbour! Pull up a chair! I'm just telling 'em about the time that Bessamy ate the hymn book!
+inn+b: Look at Edda. She's got a piece of straw in her hair. I ain't told her. It's the prettiest thing in here.
+inn+c: I had a real good look round, just now. I thought, 'That's a herd.' All those folk, all in one corner.
+party: [happy]YEE-haw! ...Sorry. It gets out, on Fridays.
+party+c: Come on! It's just like moving cattle! You step in, you turn 'em round, and you try not to get stood on!
+dark: Cows won't graze on that headland after sundown. Best grass in the valley. They get to the wall, and they just look up.
+lit: They're grazing up on the headland. All night long! By the light! I've got the fattest cows in the county!
+y2: Fella off a ship had never touched a cow. Grown man. Sixty years old. I held his hand and put it on her nose. He just stood there. He took off his hat.
+y3: We walked the herd up the ridge, in the dark, in that flood. All sixty-one. I called their names the whole way. I counted 'em at the top. I got to sixty-two. Bessamy'd had her calf on the WAY.
+y4: If that road goes through, it's right across the low field. I told the fella. He said, 'It's only grass.' I had to go stand with the horses.
+y5: They asked me to run for mayor! I said, 'I can't even get a goat off a roof.' I came second! I told Bessamy that it was first!
+y6: Kids from the new houses come up on Sundays, to brush 'em. We've got a list. We've got a list for BRUSHING.
+y7: I sold the bull's blanket to buy feed. No, I didn't. I sold my hat. I got it back, though. Somebody'd left it on the gatepost, with the money still in it.
+y8: Oldest cow in the county, my Bessamy. Twenty-two. She don't do much. She just stands there and approves of things.
+y9: Button's a grandma. You remember Button? She was in my coat.
+y10: Ten years. I went through the stock book. You've bought forty-four animals off me, and you never sent back a one. I read it out to Edda. We had to share the handkerchief.
+b: You know what a cow does when you're sad? She puts her whole head on you. It weighs about the same as whatever you were carrying.
+c: I told Edda that you're the closest thing we've got to... well. I told her that you're a real good neighbour.
+a: If a duck follows you, that's just what a duck does. You've got a duck now.
+b: I'm no good at being mad. I get about halfway there, and then I start feeling bad for it.
+c: Some folk you meet, and it's like putting on a coat you already owned.
+a: Folk say goats are trouble. Folk are right. You want one?
+b: I dreamed that all my cows could talk. All they said was, 'Hello, Hollis.' I woke up crying. Best dream I ever had.
+b+!f.bessamy_rests: Cass came and sat on my fence. Said nothing. Bessamy walked over and put her chin on his knee. He stayed till dark. I'd call that a real good talk.
+b: You'd not know Barnaby was mayor, would you? He came up here at five in the morning, and he pulled a calf with me. In his good trousers.
+b: Emeric does my gates. I told him that he's got gentle hands. He dropped a hammer on his foot.
+b+!f.bessamy_rests: Percival asked if his class could meet a cow. I got Bessamy a ribbon. She was more nervous than they were.
+b: Mina says I can't write 'love' in the column for expenses. I asked her what column it goes in. She thought about it for a whole day. She made me a new one.
+b: Linnea took a splinter out of my goat. Goat ate the bandage, and the bill.
+b: Sable said my barn's 'tolerable'. She's been back four times to tolerate it. There's a kitten that sleeps in her hat.
+a: That there's a rooster. He's all talk.
+a: You ever see two cows fall out? They just stand facing different ways for a while, and then they forget. I recommend it.
+c: Alder used to run about with my granddaddy, when they were boys. He don't remember it. I tell him the stories, up on that ridge. He says, 'Was I happy?' I say, 'Granddaddy said you were a terror.' He likes that one.
+c: Bettany's boy came to stay for a night, when they'd both got the flu. He slept in the henhouse. By choice. He told me that he'd 'made some contacts'.
+c: Jory helped with the hay. He fell off the wagon, he fell off the stack, and he fell off a thing that wasn't even there. I'd have him back tomorrow. He whistled the whole day.
+spring+b: Oswin and me put a hive on the gatepost. So now there's always somebody home.
+fall+b: Dot sends up the peelings for the pigs. She puts a bow on the bucket. The pigs don't know what to do with it. I've got a drawer full of bows.
+winter+b: Tamsin came down to borrow some hay for her swallow's nest. In this weather! She'd like it to be ready. I gave her the soft stuff.
+y5+c: I voted for Mina. Don't tell Mina. She'd say that it was a poor business decision.
+== The Spare Room :: Hollis and Edda have a room that nobody uses.
+- Now, don't you go telling Edda that I showed you this. It's just a room. It gets the sun of a morning.
+* It is small and yellow, and very clean. There's a rocking chair in it, and nothing else.
+- We painted it nineteen years ago. We figured that somebody'd come along. We kept the door open. And then, after a while, we kept it shut.
+? I'm sorry, Hollis. > +30 > Aw, you don't have to be sorry. We've got a good life. It's only that some mornings, I go by with the milk, and the sun's coming in under that door. And it's just such a waste of sun.
+? It's a lovely room. > +30 > Ain't it? Edda did the curtains. She's never taken 'em down. She washes them, every spring. She thinks that I think it's the kitchen ones.
+== Button :: Hollis tries to save a lamb that nobody else thinks will live.
+- You got a minute? Come hold her. It's the little one. She won't take the bottle. The vet from up the coast said, 'Let nature take its course.' I said, 'I AM nature.'
+? I'll sit up with you. > +35 > * You sit up in the straw. At four in the morning, there's a small, wet, furious tug on the bottle. // - [happy]There she goes! There she GOES! Listen to that! That's the prettiest sound there is!
+? Try some warm honey. > +35 +oswin:10 > Honey! Oswin swears by it! Why didn't I... look at her tail! LOOK at her TAIL!
+- You know what I think? I think that they can tell when somebody's decided that they're staying.
+== Summer Children :: Edda has an idea for the yellow room.
+- Edda's had an idea. She had it in the middle of the night. She sat straight up. She scared the cat.
+- There's kids up in Saltreach. In the city home. They've never seen a cow. She said, 'We've got a room, Hollis, and we've got the whole summer.'
+? You'd be wonderful at it. > +40 +edda:20 > I'm scared to death. What if they don't like us? What if they're sad, and I can't fix it? ...I guess that I'd just sit there with them. I guess that I do know how to do that.
+? What does your heart say? > +40 +edda:15 > It went and opened the curtains. Before I'd even answered her. I just got up and I went and I opened the curtains.
+== Four Pairs of Boots :: Children came to stay at the ranch for the summer.
+- Four of 'em! We'd said two! They got off the coach, all holding hands, and Edda looked at me, and I said, 'I'll build another bed.'
+- There's one that don't talk. She's about seven. She goes and sits with Bessamy. I went by, and she was whispering in her ear. It took her about an hour.
+? What did she say? > +40 +edda:15 > I don't know. I asked Bessamy. She said that it was private.
+? How's Edda? > +40 +edda:20 > She's singing. She's burned the porridge, she's lost a shoe, and there's a frog in the butter. And she's singing. I stood in the yard, and I just about came apart.
+== The Coach Back :: The summer children went home, and the house is quiet again.
+- [sad]They went back today. It was only ever for the summer. We knew that. We waved until our arms gave out.
+- Edda's in the yellow room. She's just folding things. I came out here. I don't want to be sad at her.
+? Be sad with her. > +45 +edda:25 > With her. ...Yeah. That's a whole different thing, ain't it? I'd been out here being sad all on my own, and she'd been in there. And there's only a door in the way. All right. I'm going in.
+? They'll remember this all their lives. > +45 +edda:15 > You think so? That little one gave me something. She put it in my pocket. I've not looked at it yet. ...It's a drawing. It's Bessamy. And there's me. She's put a big yellow window behind us, with the sun in it.
+== The Letter from Wynn :: The girl who didn't talk wrote to Hollis.
+- We got a letter! It's from Wynn! The quiet one! It's four pages long! She's writing with both sides of the paper!
+- She says... hold on. My eyes are doing it. You read it.
+* It says: 'Dear Hollis, please tell Bessamy that I talk now. It started with her and I thought that she'd want to know. Can I come back? Not for the summer. I mean, can I just come back?'
+? You know what to do. > +45 +edda:25 > Edda's already got her coat on! She's stood by the gate! The coach isn't until TUESDAY!
+? Go and tell Bessamy. > +45 +edda:15 > I did. I read it to her. She did her sigh. I swear to you, @. She'd been holding that one in since the summer.
+== Papa :: Wynn has been with them for a while, and she said something new.
+- I've got to tell somebody, or I'm going to burst. I was mending the trough. And Wynn hollered at me from the house. And she didn't holler 'Hollis'.
+? What did she say? > +50 > 'PAPA! THE GOAT'S ON THE ROOF!' ...And then she went all red. And I went all red. And I said, 'Well, go get your mama.' And she WENT. She just WENT. Like it was nothing. I had to hold on to the trough.
+? You're crying, Hollis. > +50 > I know it! I've been crying since ten o'clock! I got the goat down, and I hugged the goat!
+== Bessamy :: Hollis said goodbye to an old friend. :: 8
+- [sad]We lost Bessamy. It was last night. It was easy. She was in the straw. She did her sigh, and then she just didn't do another one.
+- Twenty-two years. I was a young man when I got her. I told her everything that I ever thought.
+? Tell me about her. > +50 !bessamy_rests > * He tells you about the hymn book, and the mayor, and the flood. Wynn comes out and sits under his arm. By the end, all three of you are laughing. // - Thank you, neighbour. That was a real good send-off.
+? She had such a good life. > +50 !bessamy_rests > She did. She had a whole field, and she had a ribbon every Sunday, and she got a little girl to talk. I don't know that many people who did as much. I don't know that many MAYORS.
+== The Peg by the Door :: Wynn is growing up on the ranch. :: 9
+- Wynn did the lambing this year. By herself. I was only standing there, holding the lamp. Fourteen years old. She had her whole arm in a ewe, and she was telling her about her day.
+- There was a bad one. A small one. It wouldn't breathe. And she looked at me, and I didn't say a thing.
+? What did she do? > +50 > She put it in her coat. She sat down in the straw. She said to it, 'You've got to decide that you're staying. I did.' ...And it did. It DID, @. It stayed.
+? You taught her that. > +50 > I never taught it to her. I just did it, and she was there. I think that might be the whole trick. I think that's all it ever is.
+== The Yellow Room :: Ten years on, Hollis shows you the room again.
+- Come on in the house. I want to show you something. You've seen it before. It was a long time ago.
+* The room is a terrible mess. There are boots, books, a saddle, a jar of tadpoles, a wall of ribbons, and a drawing of a cow. The sun is coming in through the window, and landing on all of it.
+- Look at that. There ain't one inch of it going to waste.
+? It's the best room in the house. > +50 > It always was. It was just waiting. ...I used to walk past this door and think, 'What did we do wrong?' And we hadn't done anything. She just hadn't been born yet. Ain't that something? She was on her way the whole time.
+? You kept the rocking chair. > +50 > [love]Edda's in it, most nights. Wynn's too big for it now. So she sits on the floor, and she puts her head on Edda's knee. And I stand right here, with the milk. And I'm the luckiest man that ever wore a hat.

@@ -31,6 +31,7 @@ impl Rig {
         let mut w = World::new(5, "Robin", "Wickfield", Avatar::default());
         for f in ["arrived"] { w.flags.insert(f.into()); }
         for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+        w.finish_works(&[]);
         w.set_date(1, season, day);
         w.weather = if season == 3 { Weather::Snow } else { Weather::Sun };
         w.min = hour * 60.0;

@@ -142,7 +142,7 @@ impl World {
     }
     pub fn secret_friend(&self) -> usize {
         let mut r = crate::rng::Rng::mix(&[self.seed, self.year() as u64, 61]);
-        let v: Vec<usize> = (0..self.npcs.len()).filter(|i| !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "zephyrine" | "isolde")).collect();
+        let v: Vec<usize> = (0..self.npcs.len()).filter(|i| !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "zephyrine" | "isolde") && !self.not_arrived(&DATA.npcs[*i].id)).collect();
         *r.pick(&v)
     }
     pub fn fest_score(&mut self, n: u32) {

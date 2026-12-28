@@ -10,7 +10,9 @@ const HELP: &str = "harness <command> [name..]
   bot       random input; --seeds N --frames N
   power     what the game costs to run
   docs      rewrite docs/ALMANAC.md and docs/img from the game
-  all       everything except shots";
+  film      lay the shots of a story scene out on a sheet in out/film
+  furniture, crops, doors    sheets for checking the art
+  all       everything except shots, docs and the sheets";
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
@@ -27,6 +29,10 @@ fn main() {
         "gpu" => bad += card(&want),
         "bot" => bad += bots(opt("--seeds", 8), opt("--frames", 6000)),
         "power" => power(),
+        "furniture" => { std::fs::create_dir_all("out").unwrap(); furniture().save_png("out/furniture.png".as_ref(), 3).unwrap(); println!("out/furniture.png") }
+        "crops" => { std::fs::create_dir_all("out").unwrap(); crops().save_png("out/crops.png".as_ref(), 2).unwrap(); println!("out/crops.png") }
+        "doors" => { std::fs::create_dir_all("out").unwrap(); doors().save_png("out/doors.png".as_ref(), 2).unwrap(); println!("out/doors.png") }
+        "film" => { std::fs::create_dir_all("out/film").unwrap(); std::thread::scope(|s| for k in 0..4 { let want = &want; s.spawn(move || for (i, e) in sim::DATA.events.iter().enumerate() { if i % 4 == k && want(&e.id) { film(&e.id).save_png(format!("out/film/{}.png", e.id).as_ref(), 1).unwrap(); println!("out/film/{}.png", e.id) } }); }) }
         "docs" => almanac::write().unwrap(),
         "all" => { bad += list(scenarios::ALL, &want) + list(checks::ALL, &want) + goldens(&want, false) + card(&want) + bots(8, 4000); power() }
         _ => { println!("{HELP}"); return }
@@ -62,4 +68,88 @@ fn bots(seeds: usize, frames: usize) -> usize {
 fn power() {
     println!("\n| Situation | Updates/s | Pictures drawn/s | CPU per update | CPU load (one core) |\n|---|--:|--:|--:|--:|");
     for c in power::report() { println!("| {} | {:.0} | {:.0} | {:.2} ms | {:.1}% |", c.name, c.updates, c.shown, c.ms, c.updates * c.ms / 10.0) }
+}
+
+/// Every piece of indoor furniture side by side, wall things on a wall and the rest on boards.
+fn furniture() -> art::canvas::Img {
+    use art::{canvas::{rgb, tone, Img}, room};
+    let mut kinds: Vec<(&str, u32, i32)> = vec![];
+    for k in room::KINDS { let n = match *k { "bed" | "plant" => 5, "armchair" | "drawers" => 3, "portrait" => 7, "kitchen" | "pedestal" => 4, "basket" | "sidetable" | "desk" => 3, "crates" => 5, "table" => 4, _ => 1 }; for v in 0..n { kinds.push((k, match *k { "table" => [202, 302, 201, 101][v as usize] + v * 10000, "counter" => 4, "doorway" => 2, _ => v }, 0)) } }
+    let (cw, ch, per) = (72, 74, 9); let rows = (kinds.len() as i32 + per - 1) / per;
+    let mut im = Img::new(cw * per, ch * rows);
+    for (n, (k, v, _)) in kinds.iter().enumerate() {
+        let (x0, y0) = (n as i32 % per * cw, n as i32 / per * ch); let hung = room::hung(k);
+        for y in 0..ch { for x in 0..cw { im.set(x0 + x, y0 + y, if x == 0 || y == 0 { rgb(0x3a2c28) } else if hung { rgb(0xe8d8b0) } else { tone(rgb(0xb88a58), if y % 7 == 0 { -0.9 } else { 0.0 }) }) } }
+        if let Some(s) = room::piece(k, *v, 0, 0, false, "cottage") { im.blit(&s, x0 + cw / 2 - s.w / 2, y0 + ch - 6 - s.h) }
+    }
+    let mut out = Img::new(im.w, im.h + 34 * 2);
+    out.blit(&im, 0, 0);
+    // the mine's lootables, shut and searched, in each stretch of it
+    for b in 0..5 { for k in 0..3 { for o in 0..2 { out.blit(&art::loot::cache(k, b, o == 1), (b * 6 + k * 2 + o) as i32 * 21, im.h + if b < 5 { 4 + (k as i32 % 2) * 32 } else { 0 }) } } }
+    out
+}
+
+/// A story scene as a strip of stills: one for every line spoken, and one a second in between.
+fn film(id: &str) -> art::canvas::Img {
+    use sim::*; use art::canvas::Img; use game::input::Act;
+    let e = DATA.events.iter().find(|e| e.id == id).unwrap();
+    let get = |k: &str| e.conds.iter().find(|c| c[0] == k).map(|c| c[1].clone());
+    let mut r = Rig::world(1, 9, 19.0);
+    r.g.w.day = get("after").and_then(|d| d.parse().ok()).unwrap_or_else(|| get("year>=").and_then(|y| y.parse::<u32>().ok()).unwrap_or(1) * 112 - 90);
+    if let Some(h) = get("hour") { r.g.w.min = h.split('-').next().unwrap().parse::<f32>().unwrap() * 60.0 + 60.0 }
+    for f in ["lantern_lit", "vesper_met"] { r.g.w.flags.insert(f.into()); }
+    r.g.w.weather = Weather::Sun;
+    r.g.w.start_event(id);
+    let (w, h) = (r.g.frame.w.max(480), r.g.frame.h.max(270));
+    let mut stills = vec![];
+    let mut quiet = 0;
+    for _ in 0..9000 {
+        if r.g.w.scene.is_none() || stills.len() >= 80 { break }
+        if r.g.talk.is_some() {
+            r.run(90);
+            stills.push(r.picture());
+            let was = r.g.talk.as_ref().map(|t| t.text.clone()); for _ in 0..8 { if r.g.talk.as_ref().map(|t| t.text.clone()) == was { r.tap(Act::Interact) } }
+            quiet = 0;
+        } else { r.step(); quiet += 1; if quiet % 60 == 45 { stills.push(r.picture()) } }
+    }
+    let _ = (w, h);
+    let (sw, sh) = (stills[0].w / 3, stills[0].h / 3);
+    let mut out = Img::new((sw + 4) * 4, (sh + 4) * ((stills.len() as i32 + 3) / 4));
+    for (k, p) in stills.iter().enumerate() { let (ox, oy) = (k as i32 % 4 * (sw + 4), k as i32 / 4 * (sh + 4)); for y in 0..sh { for x in 0..sw { out.set(ox + x, oy + y, p.get(x * 3 + 1, y * 3 + 1)) } } }
+    out
+}
+
+/// Every front door with a tall man, a woman and a child beside it, to see that they would all fit through.
+fn doors() -> art::canvas::Img {
+    use art::{canvas::{rgb, Img}, chars::{sprite, Pose}};
+    let look = |id: &str| sim::DATA.npcs[sim::data::npc_ix(id).unwrap()].look.clone();
+    let kinds = ["farmhouse", "inn", "store", "museum", "clinic", "smithy", "carpenter", "ranch", "manor", "tearoom", "school", "harbour", "netloft", "gablehouse", "bakery", "lamphouse", "beachhut", "witchhut", "hermitage", "coop", "barn"];
+    let mut out = Img::new(232 * 5, 186 * 5);
+    out.rect(0, 0, out.w, out.h, rgb(0x86a868));
+    for (k, kind) in kinds.iter().enumerate() {
+        let (ox, base) = (k as i32 % 5 * 232 + 4, k as i32 / 5 * 186 + 168);
+        let im = art::build::building(kind, 0, 1, false).unwrap().0;
+        assert_eq!(Some(im.h), game::view::art_h(kind), "{kind}");
+        out.blit(&im, ox, base - im.h);
+        let door = ox + 8 + match *kind { "inn" => 5, "manor" => 6, "coop" => 2, "clinic" | "tearoom" | "netloft" | "gablehouse" | "lamphouse" | "bakery" | "witchhut" | "hermitage" | "barn" => 3, _ => 4 } * 16 + 8;
+        for (id, dx) in [("maren", 24), ("bram", 0), ("finn", -22)] { if id == "bram" && k % 2 == 0 { continue } let s = sprite(&look(id), sim::Dir::Down, Pose::Walk(0)); out.blit(&s, door + dx - s.w / 2, base + if id == "bram" { 2 } else { 6 } - s.h) }
+    }
+    out
+}
+
+/// Every crop: how it grows, the four ways it can turn out, and its icons.
+fn crops() -> art::canvas::Img {
+    use art::canvas::{rgb, Img};
+    let all = &sim::DATA.crops;
+    let rows = (all.len() as i32 + 1) / 2;
+    let mut out = Img::new(620, rows * 38);
+    out.rect(0, 0, out.w, out.h, rgb(0x8a6448));
+    for (k, c) in all.iter().enumerate() {
+        let (ox, y) = (k as i32 / rows * 310 + 4, k as i32 % rows * 38);
+        let n = c.stages.len();
+        out.blit(&art::items::icon(c.item), ox, y + 18); out.blit(&art::items::icon(c.seeds), ox + 18, y + 18);
+        for st in 0..=n { out.blit(&art::crops::crop(&c.form, c.item.key(), st, n, st == n, false, c.a, c.b, 0), ox + 40 + st as i32 * 22, y) }
+        for v in 0..8 { out.blit(&art::crops::crop(&c.form, c.item.key(), n, n, true, false, c.a, c.b, [0, 1, 2, 3, 2, 0, 3, 1][v as usize]), ox + 170 + v * 16, y + 1) }
+    }
+    out
 }

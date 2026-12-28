@@ -6,6 +6,9 @@ use crate::world::*;
 pub const REACH: f32 = 30.0;
 pub const COOP_DOOR: (i32, i32) = (57, 16);
 pub const BARN_DOOR: (i32, i32) = (66, 16);
+/// x, y, width, height
+pub const COOP_PLOT: (i32, i32, i32, i32) = (55, 13, 6, 4);
+pub const BARN_PLOT: (i32, i32, i32, i32) = (63, 12, 8, 5);
 
 /// Tiles affected by a charged hoe or watering can.
 pub fn charge_area(tier: u8, t: (i32, i32), d: Dir) -> Vec<(i32, i32)> {
@@ -101,6 +104,8 @@ impl World {
 
     fn move_player(&mut self, dt: f32, c: &Control) {
         let len = (c.mx * c.mx + c.my * c.my).sqrt();
+        self.p.dance = (self.p.dance - dt).max(0.0);
+        if len > 0.15 { self.p.dance = 0.0; if let Some((x, y)) = self.p.seat.take() { self.p.x = x; self.p.y = y } }
         let m = self.p.map;
         if len > 0.15 {
             let k = if len > 1.0 { 1.0 / len } else { 1.0 };
@@ -247,12 +252,12 @@ impl World {
 
     pub fn swing(&mut self, tool: ItemId, target: (i32, i32), charge: u8) {
         if self.p.act.is_some() { return }
-        if self.p.stamina <= 0.0 && tool.key() != "sword" {
+        if self.p.stamina <= 0.0 && !crate::loot::is_weapon(tool.key()) {
             self.toast("You're exhausted. Eat something or get some rest.");
             self.sfx("deny");
             return;
         }
-        let dur = match tool.key() { "sword" => 0.28, "scythe" => 0.30, "can" => 0.40, _ => 0.38 };
+        let dur = match tool.key() { k if crate::loot::blade(k).is_some() => crate::loot::blade(k).unwrap().dur, "sword" => 0.28, "scythe" => 0.30, "can" => 0.40, _ => 0.38 };
         self.sfx(match tool.key() { "can" => "pour", _ => "swing" });
         self.p.act = Some(Action { kind: ActKind::Swing(tool), t: 0.0, dur, done: false, target, charge });
     }
@@ -308,8 +313,8 @@ impl World {
                 }
                 if hit { self.sfx("cut") }
             }
-            "sword" => {
-                self.sword_hit(tier);
+            k if crate::loot::is_weapon(k) => {
+                self.sword_hit(k);
                 let (x, y) = t;
                 if matches!(self.obj(m, x, y), Some(Obj::Weed(_) | Obj::Crate(_))) { self.cut(x, y); }
             }
@@ -773,6 +778,7 @@ impl World {
         if self.p.swim { return Some("Dive".into()) }
         if let Some(n) = self.npc_near(t) { return Some(format!("Talk to {}", DATA.npcs[n].first)) }
         if let Some(a) = self.animal_near(t) { return Some(format!("Pet {}", self.animals[a].name)) }
+        if let Some(s) = self.work_at(m, t.0, t.1) { return Some(if self.works.contains_key(s.id) { "See the Plans" } else { "Look" }.into()) }
         if let Some(o) = self.obj(m, t.0, t.1) {
             return Some(match o {
                 Obj::Forage(i) => format!("Pick {}", i.def().name),
@@ -785,6 +791,7 @@ impl World {
                 Obj::Lift => "Use Lift".into(),
                 Obj::Lever(false) => "Pull Lever".into(),
                 Obj::Treasure(_) => "Open".into(),
+                Obj::Cache(_, false) => "Search".into(),
                 Obj::Fountain(false) => "Drink".into(),
                 Obj::Deco(i) if i.key() == "garden_bench" => "Sit".into(),
                 _ => return None,
@@ -795,6 +802,9 @@ impl World {
                 if c.ripe() { return Some(format!("Harvest {}", c.item.def().name)) }
             }
         }
+        if self.p.seat.is_some() { return None }
+        if self.can_dance() && self.prop_at(m, t.0, t.1).is_none() { return Some("Dance".into()) }
+        if self.inn_evening() && self.prop_at(m, t.0, t.1).is_some_and(|p| p.kind == "roundbell") { return Some(format!("Buy a Round ({}g)", self.round_price())) }
         self.prop_at(m, t.0, t.1).filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed")).and_then(|p| prop_hint(&p.kind)).map(|s| s.into())
     }
 
@@ -808,15 +818,18 @@ impl World {
         if self.fest_interact(t) { return }
         if let Some(n) = self.npc_near(t) { return self.talk(n) }
         if let Some(a) = self.animal_near(t) { return self.pet_animal(a) }
+        if let Some(s) = self.work_at(m, x, y) { return self.look_at_work(s) }
         if self.interact_obj(x, y) { return }
         if m == MapId::Farm && self.soil.get(&t).is_some_and(|s| s.crop.as_ref().is_some_and(|c| c.ripe())) {
             self.harvest(x, y);
             return;
         }
-        let Some(kind) = self.prop_at(m, x, y).map(|p| p.kind.clone()) else { return };
+        if self.p.seat.is_some() { return }
+        let Some(kind) = self.prop_at(m, x, y).map(|p| p.kind.clone()) else { if self.can_dance() { self.start_dancing() } return };
         match kind.as_str() {
             "shipbin" => self.ev.push(Ev::Open(Ui::Ship)),
             "board" => self.ev.push(Ev::Open(Ui::Board)),
+            "innboard" => self.ev.push(Ev::Open(Ui::Board)),
             "board_chest" => self.claim_rank(),
             "vesper_shrine" if self.flag("vesper_met") => self.ev.push(Ev::Open(Ui::Perks)),
             "vesper_shrine" => self.toast("A moth of worn stone. It feels as if it's listening."),
@@ -828,6 +841,12 @@ impl World {
             "bigbed" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Sleep)),
             "mine_gate" => self.enter_mine_gate(),
             "counter" => self.use_counter(m),
+            "chair" | "bench" | "armchair" => self.sit(x, y),
+            "inncat" => { self.sfx("squeak"); self.toast(["Ballast opens one eye, and closes it.", "Ballast purrs like a small mill.", "Ballast puts a paw on your boot. You live here now."][self.min as usize / 7 % 3]) }
+            "dartboard" => self.toast("Three darts in the board. Eleven holes in the wall. Most are Greta's."),
+            "bigfish" => self.toast("'Caught by N. Crabbe.' Under it, in pencil: 'Bought by N. Crabbe.'"),
+            "roundbell" => self.buy_round(),
+            "buffet" => self.use_buffet(),
             "stall" => {
                 if self.weekday() == 5 && self.min < 1140.0 { self.ev.push(Ev::Open(Ui::Shop("market".into()))) }
                 else { self.toast("Market stalls. Zephyrine sets up here on Saturdays.") }
@@ -850,11 +869,19 @@ impl World {
                 self.ev.push(Ev::Note(v[i].into()));
             }
             "telescope" => {
-                let s = if self.hour() >= 19.0 { "The stars bend around an empty place above Lantern Head." } else { if m == MapId::Town { "Water, all the way out. One sail, a long way off, that never seems to come nearer." } else { "You can see your farm from here. Somebody ought to weed it." } };
+                let s = if self.hour() >= self.sun().1 { "The stars bend around an empty place above Lantern Head." } else { if m == MapId::Town { "Water, all the way out. One sail, a long way off, that never seems to come nearer." } else { "You can see your farm from here. Somebody ought to weed it." } };
                 self.ev.push(Ev::Note(s.into()));
             }
             "fountain" => self.toast(if self.season() == 3 { "Frozen mid-splash. Someone has given the ice a scarf." } else { "Pennies wink at the bottom. Most of the wishes are Pim's." }),
             "ship" => self.ev.push(Ev::Note("The 'Second Thoughts', trading ketch. Ottilie sends her up the coast with your turnips and gets news back.".into())),
+            "bandstand" => self.toast(if self.weekday() == 6 { "Caspian plays here on Sundays, and nobody pretends to be busy." } else { "Eight posts, one roof, very good echo." }),
+            "bin" => self.toast(["An apple core and a very stern shopping list.", "Somebody has folded their rubbish.", "Empty. Barnaby checks them himself."][(x + y) as usize % 3]),
+            "postbox" => self.toast("Next collection: when Finn remembers."),
+            "pump" => self.toast("Three creaks, then water. It's always three."),
+            "bicycle" => self.toast("The basket smells of peppermint. Not yours, sadly."),
+            "cafe" => self.toast("Someone's left a cup of tea and a crossword. Four across is wrong."),
+            "topiary" => self.toast("Clipped with a spirit level, by the look of it."),
+            "fingerpost" => self.ev.push(Ev::Note("North: Hollow Ridge. South: Lampwater Beach. West: Wickfield Farm. East: mind the edge.".into())),
             "well" => self.toast("Cold and clear. Something glints at the bottom."),
             "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere Village" } else { "South: The Whisperwood" }.into())),
             _ => {}
@@ -864,7 +891,7 @@ impl World {
     fn use_counter(&mut self, m: MapId) {
         let keeper = match m {
             MapId::Store => "mina", MapId::Inn => "dot", MapId::Smithy => "emeric", MapId::Carpenter => "bram",
-            MapId::Ranch => "hollis", MapId::Clinic => "linnea", MapId::Museum => "juniper", MapId::Tearoom => "wren", MapId::Harbour => "ottilie", _ => return,
+            MapId::Ranch => "hollis", MapId::Clinic => "linnea", MapId::Museum => "juniper", MapId::Tearoom => "wren", MapId::Harbour => "ottilie", MapId::Bakery => "toby", _ => return,
         };
         let n = &self.npcs[npc_ix(keeper).unwrap()];
         if n.map != m || !n.path.is_empty() {
@@ -879,6 +906,7 @@ impl World {
             MapId::Inn => Ui::Shop("inn".into()),
             MapId::Tearoom => Ui::Shop("tearoom".into()),
             MapId::Harbour => Ui::Shop("harbour".into()),
+            MapId::Bakery => Ui::Shop("bakery".into()),
             _ => Ui::Shop("clinic".into()),
         }));
     }
@@ -914,7 +942,7 @@ impl World {
                     self.put(m, x, y, Obj::Tree { kind, stage, hp, fruit: 0, age });
                 }
             }
-            Obj::Ladder | Obj::Lever(_) | Obj::Treasure(_) | Obj::Fountain(_) | Obj::Lift => self.mine_interact(x, y),
+            Obj::Ladder | Obj::Lever(_) | Obj::Treasure(_) | Obj::Cache(..) | Obj::Fountain(_) | Obj::Lift => self.mine_interact(x, y),
             _ => return false,
         }
         true
@@ -923,10 +951,10 @@ impl World {
 
 pub fn prop_hint(k: &str) -> Option<&'static str> {
     Some(match k {
-        "shipbin" => "Ship Goods", "board" => "Read Board", "board_chest" => "Claim Rewards", "vesper_shrine" => "Commune",
+        "shipbin" => "Ship Goods", "board" => "Read Board", "innboard" => "Read Board", "board_chest" => "Claim Rewards", "vesper_shrine" => "Commune",
         "flame_shrine" => "Make Offering", "kitchen" | "stove" => "Cook", "bigbed" => "Sleep", "mine_gate" => "Enter Mine",
-        "counter" => "Shop", "stall" => "Browse", "memorial" | "sign" => "Read", "lantern_tower" => "Look",
-        "bookcase" => "Read", "telescope" => "Look", "well" | "fountain" | "ship" => "Look", _ => return None,
+        "counter" => "Shop", "chair" | "bench" | "armchair" => "Sit", "inncat" => "Stroke Ballast", "dartboard" | "bigfish" => "Look", "roundbell" => "Ring the Bell", "buffet" => "Help Yourself", "stall" => "Browse", "memorial" | "sign" | "fingerpost" => "Read", "lantern_tower" => "Look",
+        "bookcase" => "Read", "telescope" => "Look", "well" | "fountain" | "ship" | "bandstand" | "bin" | "postbox" | "pump" | "bicycle" | "cafe" | "topiary" => "Look", _ => return None,
     })
 }
 

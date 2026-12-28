@@ -13,7 +13,7 @@ pub enum Page { Main, Load, Create, Options, Erase(usize), Credits, Controls }
 pub struct TitleMem {
     pub saves: Vec<Option<(String, String)>>,
     pub avatar: Avatar, pub name: String, pub farm: String, pub field: usize, pub dir: usize,
-    pub pinch: f32, pub scroll: f32, pub carry: (bool, bool, bool), pub stuck: f32, pub ui_from: usize, pub seed: u64, pub dirty: bool, pub controls: usize,
+    pub pinch: f32, pub scroll: f32, pub carry: (bool, bool, bool), pub stuck: f32, pub ui_from: usize, pub seed: u64, pub dirty: bool, pub controls: usize, /** Controls were opened from the front page. */ pub straight: bool,
 }
 impl TitleMem {
     pub fn refresh(&mut self, s: &dyn Store) {
@@ -24,6 +24,7 @@ impl TitleMem {
 pub fn backdrop() -> World {
     let mut w = World::new(7, "", "", Avatar::default());
     w.flags.insert("lantern_lit".into());
+    w.finish_works(&[]);
     w.min = 1165.0;
     w.p.map = MapId::Town;
     let t = static_map(MapId::Town).props.iter().find(|p| p.kind == "lantern_tower").map(|p| (p.x, p.y)).unwrap_or((104, 64));
@@ -76,7 +77,8 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 if any { y += 23 }
                 if cx.button("new", r(x, y, 120, 19), "New farm") { next = Page::Create; tm.avatar = Avatar::default(); tm.name = "Robin".into(); tm.farm = "Wickfield".into(); tm.field = 0; tm.dirty = true }
                 y += 23;
-                if cx.button("opt", r(x, y, 120, 19), "Settings") { next = Page::Options }
+                if cx.button("opt", r(x, y, 58, 19), "Settings") { next = Page::Options }
+                if cx.button("ctl", r(x + 62, y, 58, 19), "Controls") { next = Page::Controls; tm.straight = true }
                 y += 23;
                 if cx.button("quit", r(x, y, 58, 19), "Quit") { g.quit = true }
                 if cx.button("about", r(x + 62, y, 58, 19), "About") { next = Page::Credits }
@@ -112,10 +114,10 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
             Page::Options => {
                 let a = r(vw / 2 - 190, vh / 2 - 102, 380, 206);
                 cx.window(a, "Settings");
-                match menus::system(cx, a.inset(10), &mut g.settings, false) { Out::Go(_) => next = Page::Controls, Out::Save => save_set = true, Out::Quit => g.quit = true, Out::Title => next = Page::Main, _ => {} }
+                match menus::system(cx, a.inset(10), &mut g.settings, false) { Out::Go(_) => { next = Page::Controls; tm.straight = false } Out::Save => save_set = true, Out::Quit => g.quit = true, Out::Title => next = Page::Main, _ => {} }
                 if inp.hit(Act::Back) { next = Page::Main }
             }
-            Page::Controls => { let a = r(vw / 2 - 202, vh / 2 - 109, 404, 218); if menus::controls(cx, a, &mut tm.controls) { next = Page::Options } }
+            Page::Controls => { let a = r(vw / 2 - 202, vh / 2 - 109, 404, 218); if menus::controls(cx, a, &mut tm.controls) { next = if tm.straight { Page::Main } else { Page::Options } } }
             Page::Credits => {
                 let a = r(vw / 2 - 170, vh / 2 - 100, 340, 200);
                 cx.window(a, "About");

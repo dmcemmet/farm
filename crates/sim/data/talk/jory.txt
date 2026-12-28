@@ -1,0 +1,128 @@
+a: Mind your toes! ...Those were my toes. That's fine. That's better, really.
+a: I know eleven knots! I know how to UNDO three of them.
+a: I've got a tattoo! It's an anchor. It was meant to be an anchor. It's mostly a duck.
+a: Give us a hand with this? No? That's all right. I've got it. I haven't got it. I've GOT it!
+a: If you could sail anywhere, where would you go? | Far away. > +5 > YES! Me too! As far as there is! And then I'd turn round and come back, 'cause I'd have forgotten my hat. | Nowhere. I like it here. > +5 > Ha! That's what Auntie says. She says that the sea's best when it's in its box.
+a: What's in these crates? Dunno. I just shake 'em, and guess. That one's either cheese or a cat.
+a: I'm not clumsy. The floor's just very keen on me.
+a+morn: Morning! I've already been in the sea! Twice! Once on purpose!
+a+noon: I've got two sandwiches. I had three. There's a gull over there that looks REALLY pleased with himself.
+a+eve: Look at that sky. It looks like somebody's left the oven open.
+a+rain: I've got a system for the rain. You just get wet, and then you can't get any wetter.
+b: I practise my captain voice when there's nobody in. 'HARD ABOUT!' A bloke dropped his chips.
+b: I taught Finn to dive. He taught me to scream. I think I got the better half of it.
+b: That Nell from the mill lifted a whole sack of oats with one arm. ONE ARM. I'm not saying anything. I'm just saying that it was a really big sack.
+b: Maren says that I hold a hammer like it owes me money.
+b: What's the bravest thing you've ever done? | Went down the mine. > +8 > That's MAD! It's all dark, and it's got a ROOF! I like a job where you can see what's going to drown you. | Moved here. > +8 > Yeah. Yeah, that counts. That's a proper one. You didn't even know if we were nice.
+b: Nettie says I'll make a sailor when I stop looking at the sky and start looking at the rope. But the sky's RIGHT THERE.
+b: I got a letter from my dad. He's drawn a picture of a bridge. He says it's a good bridge. ...He's all right. He's just not much of a writer.
+b: I can carry four crates if I don't breathe.
+b: Caspian says that I've got 'natural rhythm'. Then he watched me clap. He's not said it again.
+b: I've been learning the stars. That's the Plough. That's the other Plough. That one's a lamp on Hollis's barn.
+b: I bought bread today. I bought bread yesterday, too. We've got a LOT of bread. I just like the bakery. It's got a nice... door.
+c: You know when you've had a rubbish day, and then you see somebody, and it's not so bad? I'm just saying that you've got one of those faces.
+c: I was telling a sailor about you. I told him you'd fought about ninety monsters. He said, 'Is that true?' I said, 'It's probably more.'
+c: Can I ask you something? Do you think I'm stupid? | Not even slightly. > +10 > ...Oh. You said that dead quick. You didn't even have a think. Ta. I'm going to go and lift something. | You're kind. That's rarer. > +10 > Huh. Auntie says something like that. I thought that she was just being an aunt.
+c: I always look up at your chimney when we come in. If there's smoke, I give it a wave. You've never waved back. That's fair. You're indoors.
+c: If I ever get a ship, you can come for free. You can have the good hammock. I'll have the one with the hole.
+c: When I dropped that crate, on your first day, I thought, 'That's it, they'll hate me.' And you just said, 'It's only turnips.' I tell people that story.
+c: I don't mind being on my own on the sea. It's being on my own in a ROOM that I can't do.
+spring+a: Come on in, the water's horrible!
+spring+b: There's baby seals on the rocks! One of them sneezed! I told everybody!
+spring+c: I cleaned my cabin out. I found six of my hats. I found one of YOURS.
+summer+a: I've gone brown. No. Hang on. It washes off.
+summer+b: Night swim! You, me, everybody! If something touches your leg, it's me. If it isn't me, we don't talk about it.
+summer+c: I like it best at about ten, when it's still a bit light, and somebody's got a guitar. I think, 'I bet there's nowhere better.' And then I think, 'But how would I KNOW?'
+fall+a: Wind's up! I got blown right past the shop! I had to buy my bread on the way back!
+fall+b: Big waves today. Auntie's tied everything down. She tied down a cat.
+fall+c: My mum loved the fall. That's nearly all I've got. She loved the fall, and she smelled like oranges. I eat a lot of oranges.
+winter+a: My hands have gone blue. Look. They match my eyes!
+winter+b: No boats, so I'm on barnacles. I've named the last one. I can't scrape him off now. He's Kevin.
+winter+c: It's dead quiet in winter. I come and sit in the inn, just to hear the forks.
+sun: Auntie makes me do my washing on a Sunday. All of it. I've got to stand there in a barrel until it dries.
+sat: I'm on the market stall! Fresh fish! Nearly fresh fish! It was alive on THURSDAY!
+fri+b: Payday! I'm rich! For about an hour and a half!
+inn: Budge up! There's always room for one more! That's just science!
+inn+b: See her laugh? Nell? She does it with her whole back. Oh, she's looking. Act normal. Act like I said something funny.
+inn+c: You lot. You're my favourite lot. I've only met the one lot, but still.
+party: [happy]WATCH THIS! I've been practising! ...That was it! Did you see it? I fell over at the END, but that was IT!
+party+c: She said YES! I asked Nell for a dance, and she said, 'Go on, then'! I don't know what to do with my ARMS!
+dark: The captains don't like coming in here. They look at the tower, and they go a bit funny. They say it's just habit.
+lit: I was right up the mast when we came round the point. And it went across the sail. The whole sail went GOLD. I just hung there. I yelled so loud that I hurt my throat.
+y2: Eleven ships! I've made friends with ALL of them! I've got nine invitations, and a black eye! That was an accident! He was showing me a dance!
+y3: We used the crates as rafts, in the flood. I'd always said that they'd come in useful! I only dropped the one!
+y4: A road'd be good for my dad. He could just come home on it. It wouldn't take him a week. I've not told Auntie that I'm for it.
+y5: It was my birthday! I thought I'd feel different. I found a grey hair. It was a bit of rope.
+y6: My dad came back. He got off the boat, and he'd gone all grey, and he had his hat in his hands. He said, 'You got tall.' And I said, 'You got short.' And then we were both rubbish at talking.
+y7: I'm on the water boats. Up and down, up and down. Nobody cheers for turnips. But you want to see their faces when you turn up with a barrel.
+y8: I let off Nettie's cannon for Hesper's birthday! It was only meant to be a little one! We'll get a new weathercock!
+y9: Captain Jory Crane. I've had it sewn in my hat. That's so somebody can bring it back.
+y10: I've been to twenty-six ports. I've done the list. And d'you know what I say when they ask me? I say, 'There's this place. You wouldn't have heard of it.' And they all have, now!
+b: I tried to be mysterious, yesterday. I lasted until ten o'clock. Then I saw a dog.
+b: Doctor Frost says that I'm her best customer. She's got me my own chair.
+a: Is that your hat? It's a good hat. If you ever lose it, I probably know where it'll go.
+c: I got you a shell. It's not a special one. It just looked like it'd get on with you.
+b: Emeric made me a hook, and I hooked myself with it. He's made me a cork. It goes on the hook.
+b: I sang the baron song to Kevin. He's a barnacle. He's a brilliant audience.
+b: Hollis let me milk Bessamy. I got a whole bucket! I put my foot in it! But I GOT it!
+b: Percival's teaching me long division. It's quite long.
+b: Emeric's made me a ring for my belt, so that I can tie things on. I'm tied to four crates and a dog.
+b: I carried Wren's books up from the boat, and she let me keep one. It's got a treasure map in it! It says that it's of somewhere else, but maps always say that!
+b: Greta threw a hat at me. I'd lost it in the spring. She'd MENDED it.
+b: Tamsin lets me ring the fog bell. I'm only allowed to do it in fog. I've never looked forward to fog so much.
+c: Cass showed me how he sits. You just sit there. I did it for eleven minutes! He said, 'Getting there.' I nearly fell in!
+c: Finn's like having a little brother. If your little brother was a bird. I'm teaching him to tie knots, and he's teaching me to land.
+summer+b: Oswin showed me how to hold still for a bee. I held still! I've never held still before! It's MENTAL! There's all this STUFF going on!
+winter+b: Hesper knitted me a jumper with three arms. I use the extra one for sandwiches.
+y4+b: Sunniva's painted a picture of me falling off the jetty. It's called 'Icarus'. I don't know who he is. I bet that he had a great time.
+== The Letter from Dad :: Jory's father works a long way away and doesn't write much.
+- Can you read this for me? I CAN read. It's just that his writing's like a spider fell over.
+* 'Dear Jory. Bridge going well. Weather wet. Hope you are being good for your aunt. Dad.' That's all.
+? He misses you. > +25 > Does it say that? Where? ...Oh. You mean, in the gaps. Yeah. Auntie does that. She leaves gaps, too. I never know if I'm meant to fill them in.
+? Write back to him. > +25 > I do. Every week. I write PAGES. I told him all about you. I bet that he's really fed up with you by now.
+== Too Much Bread :: Jory keeps going to the bakery, and it isn't for the bread. :: 2
+- I've got a problem. It's bread. We've got forty-one loaves. Auntie's started building with it.
+? Why do you keep buying it? > +30 +nell:10 > Because I go in there, and Nell says, 'What'll it be?' And my head goes completely white. And I say, 'Bread.' I've been going in there for a month. I've never even said a second WORD.
+? Is this about Nell? > +30 +nell:10 > WHAT? No! Who told you? ...Is it that obvious? It's her arms, @. And she hums. And she called me 'butterfingers', and it's the nicest thing that anybody's ever called me.
+- What would you say to her? If you were me? And you'd already said 'bread'?
+? 'Do you want to go for a walk?' > +30 +nell:15 > 'Do you want to go for a walk.' Right. That's eight words. I can do eight. I've got to do it without any of them being 'bread'.
+? Just be yourself. > +30 +nell:15 > But that's what I'm WORRIED about!
+== Eight Words :: Jory asked Nell to go for a walk.
+- I did it. I went in. I'd practised it all night. She said, 'What'll it be?' And I said, 'Do you want to go for a bread?'
+? And what did Nell say? > +35 +nell:20 > She looked at me for AGES. And then she got a loaf, and she took off her apron, and she said, 'Come on, then. Let's take it for a walk.' We went all the way up to the headland! With a LOAF!
+? Oh, Jory. > +35 +nell:20 > I KNOW! But she laughed! With her whole back! And she said, 'I'd wondered how long you could keep it up. I've been counting. It's forty-one.'
+== The Big Ship :: Jory has been offered his dream, and it's bad timing.
+- I got the offer again. The big ship. All of the ports, one leg at a time. A week out, a week home, and out again. It's everything I've ever wanted. I've got the chart on my CEILING.
+- And I should be jumping about. And I just feel sick. What's wrong with me?
+? You've got something to stay for. > +40 +nell:15 > Yeah. And that's never happened to me before. I always thought that it'd be easy. You just go. I never thought that you'd have to pull something UP.
+? Tell Nell about it. > +40 +nell:15 > What if she says to go? What if she says to stay? I don't know which one's worse!
+== What Nell Said :: Nell told Jory what she thought about the ship.
+- I told her. I thought that she'd be upset. She was doing the flour. She didn't even stop. She said, 'Are you asking me, or are you telling me?'
+- And I said, 'I don't know.' And she said, 'Then come back when you do. I'm not going to be your anchor, and I'm not going to be your excuse. I've got rolls in.'
+? She's right, you know. > +40 +nell:15 > I KNOW. She's always right. It's horrible. I've been walking up and down the jetty. I've fallen off it twice.
+? What do you want? > +40 +nell:15 > I want to go. And I want to come back. And I want her to be there when I do. ...That's not even complicated, is it? I just had to say it out loud. I thought there'd be a trick.
+== Not Ready :: Jory's aunt doesn't want him to go to sea.
+- We had a fight. Me and Auntie. A proper one. I shouted at her. I've never shouted at her. She'd got her stamp in her hand, and she just put it down.
+- She brought me up, @. She taught me how to tie my shoes. With a reef knot. I can't get them off, but they've never come undone.
+? She's frightened for you. > +40 +ottilie:20 > Auntie? She's not frightened of ANYTHING. ...Is she? She stays up. When I'm late. She says that she's checking the bollards. There's only eleven of them. It doesn't take until three. ...Oh, NO.
+? Go and talk to her. > +40 +ottilie:20 > I went back. She was sat at the desk, in the dark. And I said, 'I'll do any test you want.' And she said, 'Eleven hours. Bring a sandwich.' And she blew her nose on the TIDE TABLE.
+== Fourteen Ports :: Jory has seen every port on the big ship's chart.
+- I'm back! That was the last leg! Fourteen ports! Did you get my letters? I wrote you loads! I might not have posted them!
+? What was it like? > +45 +nell:10 > It's so BIG, @! There's a place with blue roofs! There's a fish with a LAMP on its head! And I'd be there, looking at it, and I'd turn round to say, 'Nell, LOOK at that!' And there'd just be a bloke called Derek.
+? Did you see Nell? > +45 +nell:15 > I went there first. I'd not even got my land legs. I fell in through the door. And she said, 'What'll it be?' And I said, 'You.' ONE WORD! I'd been practising it since the first PORT!
+== A Mark on the Door Frame :: Jory and Nell have plans.
+- Nell cut a line in the door frame. In the bakery. With everybody's heights on. And she did mine. I'd got my boots on. She made me take them off.
+- And I looked at it, and I thought, 'That's going to be there. Even when I'm not.' And I said, 'Nell, do you want to get married?' And I only MEANT to think it!
+? And what did she say? > +50 +nell:20 > She said, 'Are you asking me, or are you telling me?' And I said, 'I'm asking! I'm definitely asking!' And she said, 'Good. I've got rolls in. Ask me again at four.' So I went back at FOUR!
+? Congratulations! > +50 +nell:20 > I haven't told Auntie! She'll want a form! ...She DID want a form. She'd already got it filled in. It was dated from the day of the loaf.
+== Captain Crane :: Jory has his own ship at last. :: 9
+- They gave me a ship. A little one. She's called the Second Helping. She only does the coast. Three days out, four days home.
+- They'd offered me a big one. I said no. I said, 'What's the best thing you've got, that's back by Friday?'
+? Do you mind? > +50 +nell:15 +ottilie:10 > I used to lie there and look at that chart, and think that I'd got to colour it ALL in. And then I did it. And do you know which bit I looked at the most? It's a little dot. It's not even spelled right.
+? You found your own way. > +50 +nell:15 +ottilie:10 > I've got both! I didn't know that you were allowed to have BOTH! I kept waiting for somebody to come and take one off me!
+== The One That I Dropped :: Ten years on, Jory brings you something from your first day.
+- I've got something for you. I've had it for ten years. I kept meaning to give it back, and then it got too late, and then it got funny, and now it's sort of precious.
+* It's a small, dry, wrinkled thing on a string. It might once have been a turnip.
+- It's off the crate! The first one! The one that I dropped! It rolled under the ramp. It's been to every port with me. It's been round the HORN. It's my lucky turnip.
+? You kept it all this time? > +50 > You said, 'It's only turnips.' And you helped me pick them up. You'd been here for about an hour. And I thought, 'That's a mate, that is.' [love]I was right, wasn't I? I'm not right about much. But I was dead right about that.
+? Keep it. It's yours. > +50 > REALLY? Oh, thank goodness. Because she's hung up over my bunk, and I've told the whole crew that she's magic, and we'd never have got out of the harbour!

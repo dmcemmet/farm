@@ -1,0 +1,127 @@
+a: Shut the door, would you? The stairs whistle.
+a: I'm not lonely. People ask. I've got a broom, a view, and about sixty pigeons.
+a: Wipe your feet. It's a hundred and nine steps, and I've just done them. I'm always just doing them.
+a: I took this job for a winter. That was a while ago. Nobody's told me to stop.
+a: Do you want to go up? | Yes, please. > +5 > Hold the rail. Mind the third. Say good morning to the swallow on the ninetieth, or she sulks. | I'm not good with heights. > +5 > Nor am I. I look at the steps. If you only ever look at the next one, you never find out how high you are.
+a: It doesn't do anything. I know. You wouldn't sweep a thing any less for that, would you?
+a: I had a visitor in the spring. He asked if there was a lift. I'm still laughing. On the inside.
+a+morn: You get the sun up there a full four minutes before anybody else does. I've never told the inn.
+a+noon: I have my bread on the step. The pigeons have the crust. Then we all go back to work.
+a+eve: I go up at dusk. There's nothing to do. I just don't like to think of it getting dark up there all on its own.
+a+rain: There's a drip at sixty, a drip at eighty-one, and a new one. I'm running out of buckets with names.
+b: I'm no talker. It's all stairs, here. You save your breath.
+b: The bucket at step sixty's called Gerald. He's never let me down.
+b: Ambrose goes up on the first of the month. He tells his wife that he's at the dentist. I leave him a clean rag, and I look the other way.
+b: Do you ever do a thing just because somebody ought to? | All the time. > +8 > Then you'll know. It isn't noble. It's more that you'd never settle if you didn't. | Not if I can help it. > +8 > Ha. That's sensible. I'd have been a lot warmer, these ten years.
+b: Greta told me that this tower's a disgrace. Then she went up it. All of it. At seventy-nine. She came down, and she said, 'It's a clean disgrace.' I've never had such a good report.
+b: The boy Finn comes up to look at the gulls. I hold on to the back of his jumper. He's never noticed that I'm shaking.
+b: I went to Bettany's for tea. I'd meant to stay for ten minutes. I'd forgotten what my own voice sounds like when it's having a nice time.
+b: My mother wanted me to go into shops. I'm not good with people who want things.
+b: You can hear the whole village from up there. Not the words. Just the sort of hum it makes. I can tell what day it is.
+b: I like a job that's got a top and a bottom. You know where you are.
+b: There's a mark on the wall, on the hundredth step. It's just where your hand goes, if you're tired. Somebody else's hand wore that. It fits mine.
+c: I was thinking of you on the stairs. Somewhere about seventy. It got me to ninety without noticing.
+c: I cut you a key. You don't need to come. I only thought that you might like to have one.
+c: I'm not used to people coming back. They come once, and they have a look. You've come so often that Gerald knows your step.
+c: Can I tell you something? I've never told anyone. | You can. > +10 > I say good night to it. The lamp. Every night. I say, 'That's you done.' And there's never been a night when it didn't feel as if something had said it back. | Is it about Gerald? > +10 > [happy]No! ...Ha. No. It's about the lamp. I say good night to it. There. That's my whole secret, and you made me laugh on the way in.
+c: If anybody asked me what the view's like, I'd say that you can see their farm from here. I'd not mention the rest.
+c: I kept a bit of the good soup back. In case it was a day when you'd come.
+c: You make it look easy, talking. You just open your mouth, and there you are.
+spring+a: Swallow's back. Ninetieth step. I've put up a sign.
+spring+b: There's a week when the gorse is out, and the whole head smells of coconut. I've never seen a coconut. Jory told me.
+spring+c: Four eggs in the nest. I go up at night, with a candle, to see if she's all right. She looks at me like I'm the landlady.
+summer+a: It's like an oven, up in the glass. I did my own bread up there, one year. For a bet. With myself.
+summer+b: I sleep up on the gallery, when it's hot. You wake up, and there's the whole sky, right there, minding its business.
+summer+c: Come up at midnight, and I'll show you the fishing boats. They've each got one little lamp. It's like looking down at stars.
+fall+a: It's the wind you can hear. It's always been the one note. I found it on the piano at the inn. It's an A.
+fall+b: This is when I'd give up, if I was going to. It's the dark coming in at four. I get as far as the coat hooks. And then I go and get the broom.
+fall+c: On Hollow Night I put a candle up there. In the big lamp. Just the one. It looks so silly. I do it every year.
+winter+a: I've got a rope along the steps, for the ice. If you go, hang on to it. If you fall, shout. I'll know that it's you.
+winter+b: The snow gets in through the vents. It lies on the floor of the lamp room, and there's never a mark on it. I don't like to be the first.
+winter+c: It's a long night, the longest one. I didn't mind it so much, this time. I could see your window.
+wed: It's my day for the shops. I need soap, I need string, and I need to hear somebody complain about something.
+sat: I can see the market from the gallery. It looks like somebody's dropped a box of buttons.
+fri: I go down on a Friday. I tell myself that it's for the hot water.
+inn: I'm not used to it being on the one floor.
+inn+b: I like to sit here, where it's warm on the one side. You can watch them all. It's the same as from up there, but with faces.
+inn+c: I said something, and the whole table laughed. I don't know what to do now. Do I say another one?
+party: It's very loud. ...It's nice. It's like being inside of the bell.
+party+c: I've had two dances and a cider. If I do the third step wrong tonight, it won't be the step's fault.
+dark: They're warm, those brackets. I've told nobody but you. It's like when you put your hand on a stove, and somebody's only just let it go out.
+lit: I didn't know what to do with my hands. All those years, I'd been getting it ready, and I never knew what for. And then it was lit, and I just stood there with the duster.
+lit+c: Izzy talks all the way up, and she talks all the way down. A hundred and nine steps. I used to count them. I've not finished counting since she came.
+y2: The captains tip their hats to the tower. I thought that they meant the lamp. One of them said, 'No, miss. You.'
+y3: We had two hundred people on these stairs, in the flood. Two to a step. Nobody complained. They'd all wiped their feet.
+y4: You could see the new road from up here, if they built it. I'd rather look at the orchard. I've got it just how I like it.
+y5: I had to vote, and I'd never been asked what I thought before. I took so long that Isolde brought me out a chair.
+y6: A woman stood at the bottom of the stairs, and she cried. She'd played on them as a girl. I said, 'Go on up. Mind the third step.' She said, 'I KNOW.'
+y7: The buckets are all dry. Gerald, and the lot. I never thought that I'd miss a leak.
+y8: Hesper wanted to go up. At ninety. So we carried her. On a chair. All of us, in turns. She looked out, and she said, 'It's smaller than I remember. Isn't it lovely?'
+y9: Finn's gone off north, and the swallow's nest is empty. I left the feathers. I'm not sweeping that step.
+y10: I came for a winter. It's been twenty years. I've worn a dip in the third step. You can see it, when the light's low.
+a: I'd offer you a chair, but it's that one, and it's got the good broom on it.
+b: Nettie salutes me. I'm a cleaner. I've stopped arguing. I salute her back.
+c: You don't ask me why I stay here. I like that. I think you know. I think that it might be the same as yours.
+b: Emeric mended the rail. He did it with little waves in it. He said, 'It was only holding people up. I thought that it might like to be looked at.'
+b: Linnea told me that the stairs are why my heart's so good. I thought that it was just stubborn.
+a: That's a pigeon. That's also a pigeon. You get your eye in.
+b: Barnaby came. He didn't come in. He stood on the mat, and he looked at the hooks. Then he said, 'Well! Very clean!' And he went away. He'd been crying before he got here.
+b: Greta climbed up here with a loaf under her arm. She said that she'd come to check the mortar. She checked it for two hours, and she had three cups of tea.
+b: Oswin came up to bring me honey. He'd counted the stairs. I'd counted the stairs. I've not felt so understood in years.
+b: Wren sends me the thick books. I read them on the way up. I've done two wars and a wedding this month.
+b: Sable comes for the sky. She doesn't talk on the stairs. She says, 'Well swept,' when she goes. It's a lot, from her.
+c: Cass brings the coal up. All hundred and nine. I've never asked him to. He says, 'I was passing.' It's a tower. You can't pass it.
+c: Edda made me a coat with a deep pocket in it. She said, 'That's for the duster.' Nobody'd ever thought about where I put the duster.
+c: Finn told me that I'm 'the best perch'. I don't suppose I'll ever have a nicer reference.
+winter+b: Ottilie and I have a lamp and a flag. We've never been in each other's kitchens. I'd know if she was sad from half a mile off.
+y6+b: One of the old families left a drawing on the hundredth step. It was theirs, from when they were small. I've swept round it for years. I'd always thought that it was a cow. It's their mum.
+== Two Hooks :: There are two worn coat hooks in the lighthouse.
+- Look at these. By the door. You tell me what you see.
+* Two iron coat hooks, side by side. Both of them have been worn bright and smooth by years of use.
+- They tell you about Odile, if you ask. 'She kept the lamp.' And that's right. But a hook wears down on the side that the coat goes on. That one's worn on the left. The other one's worn on the right. That's two people.
+? Someone's been forgotten. > +25 > Yes. I've always thought so. I hang my coat on a nail. I've got a perfectly good hook there. It just always feels as if it's taken.
+? Maybe it was the same person. > +25 > I thought that, too. For a year. I tried it. I hung up my coat with my left, and then with my right. No. One of them hung it up neatly. The other one threw it.
+== The Neat One and the Other :: Tamsin found the marks left by two lampkeepers.
+- I've been all over this tower on my hands and knees. You find things. There's a tally behind the hundred-and-first step. There's a drawing of a bishop, with teeth marks. And there's this.
+* Low down on the wall, behind the oil store, somebody has scratched: 'O. SNORES.' And below it, in neat, furious capitals: 'I. DOES NOT WASH UP.'
+? 'I'. It's a name. > +30 > It's a whole PERSON. I laughed so much that I had to sit down. And then I didn't feel like laughing. Somebody loved it here. She was rude, and she was messy, and she loved it. And there's not a soul who'll say her name.
+? They were friends. > +30 > You wouldn't write that about anybody that you didn't love. ...I've been washing up two cups. I've been doing it for years. I only ever use the one.
+== The Hook :: Tamsin has been keeping a place for someone she's never met.
+- You'll think I'm soft in the head. It's not that I believe in ghosts.
+- But I leave the hook free. And I put the second cup out. And at night, when I've done the last step, I say, 'That's you done.' And I don't think I'm talking to the lamp.
+? Who are you talking to? > +35 > Whoever threw the coat. ...I've been here for ten years on my own, and I've never felt on my own. I've felt like somebody whose friend's just gone down to the shop.
+? I think she'd be grateful. > +35 > I hope so. I'd hate for her to come home, and find that somebody'd given away her hook.
+== She Threw It :: Tamsin met the person who belonged to the hook.
+{lantern_lit}- She came in. Isolde. The day after it was lit. She stood on the mat, dripping. And she looked up, and there's the hook. And she took off her coat.
+{!lantern_lit}- I had a dream. She came in. She stood on the mat, dripping. And she looked up at the hook, and she took off her coat. I never saw her face.
+? And did she hang it up neatly? > +40 > She THREW it. Right across the hall. And it caught. It just... went on. It was as if it had never been off. I had to go and look at Gerald for a while.
+? What did you say? > +40 > I had ten years of things to say. I said, 'I've put the kettle on.' And there were already two cups out.
+== The Same Step :: Tamsin isn't sure how to look after somebody who has bad nights. :: lit
+- She has bad nights. I hear her on the stairs. She sits down, about thirty steps up. I don't know what to say to her. I'm no good at it.
+- So I go and sweep. Just near her. I sweep the step that she's on. I do it for as long as she's there.
+? That's exactly right. > +40 +isolde:20 > Is it? I thought that she must think I was mad. It's the only thing I know how to do. I make it clean, and I don't go away.
+? She told me about it. > +40 +isolde:25 > [surprised]Did she? What did she... no. Don't tell me. ...Was it a nice sort of telling? ...Oh. Oh, my. I'll just go and do the third step again. It doesn't need it. I do.
+== Dust on Her Nose :: Isolde told Tamsin that she loves her.
+- She fell over the third step. Three hundred times, I've told her. And she's lying there, and she says it. Into the floorboards. She says that she'd like to stay. For me.
+? How did you feel? > +40 +isolde:20 > It was like when the lamp went on. I'd been getting it ready, and getting it ready. I'd never once thought that anybody would come along and LIGHT it.
+? What did you do? > +40 +isolde:20 > I got out the duster. I didn't know what else to do. I dusted her nose. And then I dusted it again. And she said, 'Tamsin, I think that it's clean.' And I said, 'I'll be the judge of that.'
+== The Broom :: Someone wants to replace the keeper of the lighthouse.
+- There was a man from the Council. He says the lamp's a 'coastal asset' now. It should have a qualified keeper. With a certificate. He looked at my broom.
+? What did you tell him? > +45 +isolde:10 > I didn't get to. Isolde had him by the tie. She said, 'She kept that lamp when there WASN'T one! Have you got a certificate for THAT?' And Greta was there. And Nettie. I don't know where they all came from. He went down those stairs very fast. He missed the third one.
+? You are the keeper. > +45 +isolde:10 > I'd always said that I was the cleaner. And Ambrose went up, and he came down with the old book. The register. He'd written my name in it. Under Odile's, and under Izzy's. And he'd put the date. Not today's date. The day that I first picked up the broom.
+== The Top Step :: Tamsin overcame her fear of heights.
+- I've something to tell you. I don't like heights. I've been up those stairs every day for more than ten years. And I've never once looked down. I look at the horizon, or I look at my feet.
+- I didn't tell Izzy. She found out. She'd seen my knuckles.
+? What did she say? > +50 +isolde:15 > She said, 'I don't like the dark.' As if it was a swap. So we've got an arrangement. She holds my hand at the top. And I hold hers at the bottom. We meet about halfway, and we both feel quite silly.
+? Have you looked down yet? > +50 +isolde:15 > This morning. She counted me in. 'One. Two. Mind your head.' And I looked. And it was all THERE. It was the whole village, with its chimneys on. I'd been listening to it for years. I'd never known that it was such a nice SHAPE.
+== The Third Hook :: Tamsin has put something new by the lighthouse door.
+- We've had a bit of an addition. By the door. Emeric did it. It's got a little wave on it. See what you think.
+* Next to the two old hooks, bright and new, there is a third.
+? Who's it for? > +50 > I didn't know, when I asked for it. I only thought that there was a gap. And then a girl turned up, off the coast road. She's fifteen. She'd nowhere to go. She stood on that mat, and she looked at it, and she said, 'Is somebody using that?'
+? Is it for me? > +50 > You've got a key. You've got a chair. You don't need a hook, you just drop your coat on Gerald. ...It's for whoever's next. There's a girl. Marrow, she's called. She turned up in the rain. She doesn't hang it up, and she doesn't throw it. She just holds on to it. We're waiting. We've got the kettle on.
+== That's You Done :: Ten years on, you climb the tower with Tamsin at dusk.
+- Come up with me. It's nearly time. I'd like to have you there for it.
+* A hundred and nine steps. She doesn't count them. At the top the four flames are turning, and the last of the sun is going, and window by window the village is putting on its lamps.
+- I used to come up here, and say good night to something that wasn't there. I'd no idea that I was only early.
+? Say it now. > +50 > * She puts her hand flat on the warm brass. // - That's you done. ...No. Wait. I've had that wrong, all these years. That's not what I say to IT. [love]That's what it was saying to ME. 'That's you done, Tamsin. You can stop now. You can go down, and have your tea.'
+? You kept it ready. > +50 > It's not hard, sweeping. Anybody could've done it. ...That's what I used to say. But they didn't, did they? It was me. [love]I did a hundred and nine steps, every day, for a light that I'd never seen. I'm quite proud of that. There. I've said it. Now mind the third step.

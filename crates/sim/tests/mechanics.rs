@@ -44,6 +44,7 @@ fn data_is_consistent() {
 #[test]
 fn every_scheduled_spot_exists_and_is_reachable() {
     let w = world();
+    let mut lost = vec![];
     for n in &DATA.npcs {
         if n.id == "vesper" || n.id == "zephyrine" || n.id == "isolde" { continue }
         let home = resolve_spot(&n.home).unwrap_or_else(|| panic!("{} home {}", n.id, n.home));
@@ -51,11 +52,12 @@ fn every_scheduled_spot_exists_and_is_reachable() {
             let mut at = home;
             for (_, spot) in s {
                 let to = resolve_spot(spot).unwrap_or_else(|| panic!("{} [{tag}] {spot}", n.id));
-                assert!(w.find_path(at, to).is_some(), "{} can't walk {at:?} -> {spot} {to:?}", n.id);
+                if w.find_path(at, to).is_none() { lost.push(format!("{} can't walk {at:?} -> {spot} {to:?}", n.id)) }
                 at = to;
             }
         }
     }
+    assert!(lost.is_empty(), "{lost:#?}");
     for f in &DATA.fests {
         for i in 0..map::RING { assert!(resolve_spot(&format!("{}.f{i}", f.map)).is_some()) }
     }
@@ -456,4 +458,354 @@ fn old_saves_move_into_the_bigger_town() {
         if let Obj::Chest(c) = o { assert_eq!(c[0].as_ref().unwrap().n, 3); kept += 1 }
     }
     assert_eq!(kept, 1);
+}
+
+#[test]
+fn the_village_mends_itself_one_job_at_a_time() {
+    use sim::works::*;
+    let mut w = world();
+    for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+    w.flags.insert("works_begun".into());
+    w.day = 5;
+    let folk: Vec<usize> = SITES.iter().flat_map(|s| s.folk).map(|f| sim::data::npc_ix(f).unwrap()).collect();
+    assert!(folk.len() >= 7 && folk.iter().all(|i| w.npc_hidden(*i)));
+    let door = |m: MapId| static_map(MapId::Town).warps.iter().find(|k| k.to == m).map(|k| (k.x, k.y)).unwrap();
+    for s in &SITES {
+        // held back until the village has grown enough
+        w.renown = RANKS[s.rank as usize - 1].1;
+        for _ in 0..=REST { w.end_day(false) }
+        assert_eq!(w.current_work().map(|k| k.id), Some(s.id));
+        assert!(w.quests.contains(&format!("work_{}", s.id)));
+        assert!(w.work_sign(MapId::Town, s.sign.0, s.sign.1) && w.tile_blocked(MapId::Town, s.sign.0, s.sign.1, false));
+        if let Some(m) = s.shut { let d = door(m); assert!(w.shut(m) && w.tile_blocked(MapId::Town, d.0, d.1, false), "{} was open", s.id) }
+        w.p.gold = 0;
+        w.p.inv.iter_mut().for_each(|s| *s = None);
+        assert!(!w.give_to_work(s.id), "took something from an empty bag");
+        // half now, half later
+        for (k, n) in s.needs { w.p.inv[20] = Some(Stack::new(it(k), n / 2)); w.give_to_work(s.id); }
+        assert_eq!(w.stage(s.id), Stage::Broken);
+        w.p.gold = 50_000;
+        for (k, n) in s.needs { w.p.inv[20] = Some(Stack::new(it(k), n + 7)); w.give_to_work(s.id); assert_eq!(w.p.count(it(k)), 7 + n / 2, "{k} was not given back"); w.p.inv[20] = None }
+        assert_eq!(w.p.gold, 50_000 - s.gold as i64);
+        assert_eq!(w.stage(s.id), Stage::Raising);
+        let left = |w: &World| w.works[s.id].ready.unwrap() - w.day;
+        let a = left(&w);
+        w.p.stamina = 100.0;
+        if a > 1 { assert!(w.help_with_work(s.id) && left(&w) == a - 1 && !w.help_with_work(s.id)); }
+        let mut nights = 0;
+        while w.stage(s.id) != Stage::Done { w.end_day(false); nights += 1; assert!(nights <= s.days + 1) }
+        if let Some(m) = s.shut { let d = door(m); assert!(!w.shut(m) && !w.tile_blocked(MapId::Town, d.0, d.1, false)) }
+        assert!(w.quests_done.contains(&format!("work_{}", s.id)), "{} never thanked anyone", s.id);
+        for f in s.folk { let i = sim::data::npc_ix(f).unwrap(); assert!(!w.npc_hidden(i) && w.npcs[i].map != MapId::Void, "{f} never came") }
+        let w2 = World::load(&w.save().unwrap()).unwrap();
+        assert_eq!(w2.stage(s.id), Stage::Done);
+    }
+    assert!(w.current_work().is_none());
+}
+
+#[test]
+fn nobody_visits_a_ruin() {
+    let mut w = world();
+    for day in 0..28 {
+        w.day = day;
+        for h in 6..25 {
+            w.min = h as f32 * 60.0;
+            w.schedule_npcs();
+            for (i, n) in w.npcs.iter().enumerate() {
+                if w.npc_hidden(i) { continue }
+                let m = MapId::from_key(n.goal.split('.').next().unwrap()).unwrap();
+                assert!(!w.shut(m), "{} is off to {} on day {day}", DATA.npcs[i].id, n.goal);
+            }
+        }
+    }
+}
+
+#[test]
+fn builders_turn_up_for_work() {
+    let mut w = world();
+    for s in &sim::works::SITES {
+        w.finish_works(&[s.id]);
+        w.works.insert(s.id.into(), sim::works::Work { given: vec![], ready: Some(99), helped: None, done: false });
+        w.day = 7;
+        w.weather = Weather::Sun;
+        w.min = 600.0;
+        w.schedule_npcs();
+        for n in ["rowan", "jory"] {
+            let n = &w.npcs[sim::data::npc_ix(n).unwrap()];
+            assert!(n.goal.starts_with("town.work_") && n.path.len() > 3, "{}: {} by {} steps", s.id, n.goal, n.path.len());
+        }
+        w.flags.remove(&format!("built_{}", s.id));
+        w.place_npcs_for_day();
+    }
+}
+
+#[test]
+fn villages_from_older_saves_stay_standing() {
+    let mut w = world();
+    w.version = 2;
+    let w = World::load(&w.save().unwrap()).unwrap();
+    assert!(!w.shut(MapId::Tearoom) && !w.npc_hidden(sim::data::npc_ix("wren").unwrap()));
+    assert!(w.shut(MapId::Bakery));
+}
+
+#[test]
+fn the_farm_is_put_back_together_by_hand() {
+    use sim::player::*;
+    use sim::works::*;
+    let mut w = World::new(9, "Tess", "Wickfield", Avatar::default());
+    for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+    w.ev.clear();
+    let top = w.p.max_stamina;
+    assert!(!w.order_build("coop") && !w.buy_animal("chicken") && w.tile_blocked(MapId::Farm, COOP_DOOR.0, COOP_DOOR.1, false));
+    for s in &FARM {
+        let at = match s.id { "coop" => COOP_DOOR, "barn" => BARN_DOOR, "roof" => (42, 18), _ => s.sign };
+        let found = w.work_at(s.map, at.0, at.1).unwrap();
+        assert_eq!(found.id, s.id);
+        w.look_at_work(found);
+        assert!(w.quests.contains(&format!("work_{}", s.id)));
+        w.p.gold = s.gold as i64;
+        w.p.inv.iter_mut().for_each(|s| *s = None);
+        for (i, (k, n)) in s.needs.iter().enumerate() { w.p.inv[20 + i] = Some(Stack::new(it(k), *n)) }
+        assert!(w.give_to_work(s.id) && w.prop_stage(s.map, s.prop) == Stage::Raising);
+        w.day = w.day / 7 * 7;
+        w.works.get_mut(s.id).unwrap().ready = Some(w.day + 2);
+        w.weather = Weather::Sun;
+        w.min = 600.0;
+        w.schedule_npcs();
+        let rowan = &w.npcs[sim::data::npc_ix("rowan").unwrap()];
+        assert!(rowan.goal.starts_with("farm.work_") && rowan.path.len() > 3, "{} {}", rowan.goal, rowan.path.len());
+        for _ in 0..2 { w.end_day(false) }
+        assert_eq!(w.stage(s.id), Stage::Done);
+        assert!(w.quests_done.contains(&format!("work_{}", s.id)));
+    }
+    assert!(w.coop == 1 && w.barn == 1 && w.p.max_stamina == top + 30.0);
+    assert!(!w.tile_blocked(MapId::Farm, COOP_DOOR.0, COOP_DOOR.1, false) && !w.tile_blocked(MapId::Farm, BARN_DOOR.0, BARN_DOOR.1, false));
+    w.p.gold = 90_000;
+    assert!(w.buy_animal("chicken") && build_cost_known(&w));
+}
+fn build_cost_known(w: &World) -> bool { ["coop", "barn", "farmhouse"].iter().all(|k| sim::town::build_cost(w, k).is_some()) }
+
+#[test]
+fn belongings_are_cleared_out_of_the_ruins_plots() {
+    let mut w = world();
+    w.version = 2;
+    let chests = |w: &World| w.objs[&MapId::Farm].iter().filter(|(_, o)| matches!(o, Obj::Chest(_))).map(|(p, _)| *p).collect::<Vec<_>>();
+    let before = chests(&w).len();
+    for p in [(56, 14), (64, 13), (70, 16)] { w.put(MapId::Farm, p.0, p.1, Obj::Chest(vec![Some(Stack::new(it("wood"), 5))])) }
+    let w = World::load(&w.save().unwrap()).unwrap();
+    assert_eq!(chests(&w).len(), before + 3);
+    assert!(chests(&w).iter().all(|p| !w.farm_building_blocks(p.0, p.1)));
+}
+
+#[test]
+fn the_square_is_square_and_open_on_every_side() {
+    let m = static_map(MapId::Town);
+    let p = m.props.iter().find(|p| p.kind == "plaza").unwrap();
+    let f = m.props.iter().find(|p| p.kind == "fountain").unwrap();
+    assert_eq!(p.w, p.h);
+    // to the nearest half tile
+    assert!(((p.x * 2 + p.w) - (f.x * 2 + f.w)).abs() <= 1 && ((p.y * 2 + p.h) - (f.y * 2 + f.h)).abs() <= 1, "the fountain is off centre");
+    for y in p.y..p.y + p.h { for x in p.x..p.x + p.w { assert_eq!(m.at(x, y), G::Cobble) } }
+    let w = world();
+    for to in [(3, 43), (58, 86), (70, 3), (90, 50), (45, 52), (78, 58)] {
+        assert!(w.find_path((MapId::Town, 58, 46), (MapId::Town, to.0, to.1)).is_some(), "no way from the square to {to:?}");
+    }
+}
+
+/// Follow every villager through whole weeks, step by step, and check that they really go where their day says.
+#[test]
+fn everyone_keeps_to_their_day_for_weeks_on_end() {
+    let mut trouble: Vec<String> = vec![];
+    for (year, season, dom, mended) in [(1, 0, 8, false), (1, 1, 15, true), (2, 2, 8, true), (3, 3, 15, true), (5, 0, 22, true)] {
+        let mut w = world();
+        for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+        for f in ["arrived", "vesper_met", "works_begun"] { w.flags.insert(f.into()); }
+        if mended { w.finish_works(&[]); w.flags.insert("lantern_lit".into()); }
+        w.set_date(year, season, dom);
+        // nobody to stop and chat to: the player stays in bed
+        w.p.map = MapId::FarmHouse;
+        let n = w.npcs.len();
+        let mut walked = vec![0.0f32; n]; let mut seen: Vec<HashSet<String>> = vec![HashSet::new(); n];
+        for _ in 0..7 {
+            w.place_npcs_for_day();
+            let day = w.day;
+            let (mut goal, mut since, mut got): (Vec<String>, Vec<f32>, Vec<bool>) = (w.npcs.iter().map(|n| n.goal.clone()).collect(), vec![w.min; n], vec![false; n]);
+            while w.day == day && w.min < 1545.0 {
+                let before: Vec<_> = w.npcs.iter().map(|n| (n.map, n.x, n.y, n.walk)).collect();
+                w.tick(0.1, &Control::default());
+                w.ev.clear(); w.chat = None; w.scene = None;
+                for i in 0..n {
+                    if w.npc_hidden(i) || w.npcs[i].map == MapId::Void { continue }
+                    let (p, id) = (&w.npcs[i], DATA.npcs[i].id.as_str());
+                    walked[i] += p.walk - before[i].3;
+                    let when = format!("{id} y{year} {} {:02}:{:02}", sim::data::DAYS[w.weekday()], w.min as u32 / 60, w.min as u32 % 60);
+                    if p.goal != goal[i] {
+                        if !got[i] && w.min - since[i] > 150.0 { trouble.push(format!("{when}: had {} minutes and never reached {}", w.min - since[i], goal[i])) }
+                        (goal[i], since[i], got[i]) = (p.goal.clone(), w.min, false);
+                    } else if p.map == before[i].0 && (p.x - before[i].1).abs() + (p.y - before[i].2).abs() > 18.0 { trouble.push(format!("{when}: jumped across {:?}", p.map)) }
+                    if let Some(t) = resolve_spot(&p.goal) { let q = p.tile(); if p.path.is_empty() && (p.map, q.0, q.1) == t { got[i] = true; seen[i].insert(p.goal.clone()); } }
+                    let q = p.tile();
+                    if static_map(p.map).is_solid(q.0, q.1) && w.seat_at(p.map, q.0, q.1).is_none() && !p.goal.contains("bed_") && !p.goal.contains("room_") && !p.moving && p.path.is_empty() { let t = format!("{id}: standing in something at {:?} {q:?} for {}", p.map, p.goal); if !trouble.contains(&t) { trouble.push(t) } }
+                }
+                if trouble.len() > 40 { panic!("{trouble:#?}") }
+            }
+            for i in 0..n { if !w.npc_hidden(i) && !w.asleep(i) && !matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde") { trouble.push(format!("{} y{year} {} is still up at quarter to two, at {:?} bound for {}", DATA.npcs[i].id, sim::data::DAYS[w.weekday()], w.npcs[i].map, w.npcs[i].goal)) } }
+            if w.day == day { w.end_day(false); }
+        }
+        for i in 0..n {
+            if w.npc_hidden(i) || matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde") { continue }
+            if walked[i] < 1500.0 || seen[i].len() < 4 { trouble.push(format!("{} y{year}: walked {} and saw {:?}", DATA.npcs[i].id, walked[i], seen[i])) }
+        }
+    }
+    assert!(trouble.is_empty(), "{trouble:#?}");
+}
+
+/// Every card can be taken and seen through to the end, and leaving them all alone costs nothing.
+#[test]
+fn neighbours_jobs_can_all_be_finished() {
+    use sim::errand::*;
+    let mut w = world();
+    for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+    w.p.map = MapId::FarmHouse;
+    let before: Vec<i32> = w.npcs.iter().map(|n| n.points).collect();
+    assert!(ERRANDS.iter().all(|e| !w.errand_open(e)), "a card is up before anyone knows you");
+    for _ in 0..12 { next_day(&mut w) }
+    assert_eq!(before, w.npcs.iter().map(|n| n.points).collect::<Vec<_>>());
+    for f in ["arrived", "vesper_met", "works_begun", "lantern_lit"] { w.flags.insert(f.into()); }
+    w.finish_works(&[]);
+    w.day = 30;
+    for i in 0..w.npcs.len() { w.stats.insert(format!("tale_{i}"), 1); }
+    assert_eq!(ERRANDS.len(), DATA.npcs.len());
+    for i in 0..DATA.npcs.len() { assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id) }
+    for (b, _) in BOARDS { assert!(!w.pinned(b).is_empty() && w.pinned(b).len() <= PINS) }
+    for e in ERRANDS.iter() {
+        assert!(!e.notice.is_empty() && e.legs.len() >= 2 && e.title.len() <= 40, "{}", e.id);
+        for (k, _) in &e.reward { if k != "g" { it(k); } }
+        assert!(w.take_errand(&e.id), "{} isn't up", e.id);
+        for k in 0..e.legs.len() {
+            assert_eq!(w.errands[&e.id].0 as usize, k);
+            w.p.inv = vec![None; 36];
+            match &e.legs[k].step {
+                Step::Bring(i, n, who) => { assert!(w.errand_with(*who).is_none()); w.p.give(Stack::new(*i, *n)); }
+                Step::Count(s, n) => { assert!(w.errand_with(e.giver).is_none()); *w.stats.entry(s.clone()).or_default() += n; }
+                Step::Go(s) => { let (m, x, y) = resolve_spot(s).unwrap(); w.p.map = m; w.p.x = x as f32 * 16.0 + 8.0; w.p.y = y as f32 * 16.0 + 12.0; }
+                Step::Talk(_) => {}
+            }
+            if let Some(i) = e.with(k) { w.min = 700.0; w.place_npcs_for_day(); w.npcs[i].met = true; w.talk(i); } else { w.tick(0.05, &Control::default()); }
+            assert!(w.chat.as_ref().is_some_and(|c| c.errand.as_deref() == Some(&e.id)), "{} step {k}", e.id);
+            for _ in 0..20 { if w.chat.is_some() { w.chat_advance(0) } }
+            w.p.map = MapId::FarmHouse;
+        }
+        assert!(w.errand_done(&e.id) && !w.errand_open(e));
+    }
+}
+
+/// Packs, strongboxes and urns turn up all the way down, can be reached, and give up every blade and charm in time.
+#[test]
+fn the_mine_is_worth_searching() {
+    use sim::loot::*;
+    let mut w = world();
+    for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
+    w.p.max_health = 9999.0;
+    let (mut seen, mut boxes) = ([0; 3], 0);
+    for round in 0..3 {
+        for floor in 1..100 {
+            w.day = 10 + round * 9;
+            w.p.inv = vec![None; 36];
+            w.enter_floor(floor);
+            let here: Vec<((i32, i32), u8)> = w.objs[&MapId::Mine].iter().filter_map(|(p, o)| if let Obj::Cache(k, false) = o { Some((*p, *k)) } else { None }).collect();
+            if round == 0 && floor % 10 == 0 { assert!(here.iter().any(|h| h.1 == BOX), "no strongbox on floor {floor}") }
+            for (p, k) in here {
+                seen[k as usize] += 1; boxes += (k == BOX) as i32;
+                assert!(!w.map(MapId::Mine).is_solid(p.0, p.1 + 1) && w.map(MapId::Mine).warp_at(p.0, p.1).is_none());
+                (w.p.x, w.p.y, w.p.dir) = (p.0 as f32 * 16.0 + 8.0, (p.1 + 1) as f32 * 16.0 + 12.0, Dir::Up);
+                w.p.inv = vec![None; 36];
+                w.interact(p);
+                assert!(matches!(w.obj(MapId::Mine, p.0, p.1), Some(Obj::Cache(_, true))), "floor {floor}: nothing happened");
+                w.interact(p);
+                assert!(w.hint(p).is_none());
+            }
+        }
+    }
+    assert!(seen.iter().all(|n| *n > 25) && boxes < 90, "{seen:?}");
+    for id in BLADES.iter().map(|b| b.id).chain(CHARMS.iter().map(|c| c.0)) { assert!(w.collection.contains_key(id), "nobody would ever find {id}") }
+    // each stretch's finds beat the sword you would be carrying there, but not by miles
+    for b in &BLADES {
+        let sword = [7, 14, 23, 36, 54, 82][b.biome as usize] as f32 / 0.28;
+        let k = b.dmg as f32 * (1.0 + b.crit * 1.5) / b.dur / sword;
+        assert!((1.15..2.6).contains(&k), "{}: {k}", b.id);
+    }
+    // a charm works from the bag and nowhere else
+    w.p.inv = vec![None; 36];
+    let bare = w.blade_damage("ember_brand");
+    w.p.give(Stack::new(it("cinder_bead"), 1));
+    assert_eq!(w.blade_damage("ember_brand"), bare + 6);
+}
+
+#[test]
+fn days_are_long_in_summer_and_short_in_winter() {
+    let mut w = world();
+    let len = |w: &mut World, day: u32| { w.day = day; let (up, down) = w.sun(); down - up };
+    let v: Vec<f32> = (0..112).map(|d| len(&mut w, d)).collect();
+    let (long, short) = ((0..112).max_by(|a, b| v[*a].total_cmp(&v[*b])).unwrap(), (0..112).min_by(|a, b| v[*a].total_cmp(&v[*b])).unwrap());
+    assert!((28..56).contains(&long) && short >= 84, "longest {long}, shortest {short}");
+    assert!(v[long] - v[short] > 4.0 && v[short] > 9.0);
+    for d in 0..112 { assert!((v[d] - v[(d + 1) % 112]).abs() < 0.2, "a jump on day {d}") }
+    w.min = 19.0 * 60.0;
+    w.day = 40; assert!(!w.is_dark(), "a summer evening is light");
+    w.day = 98; assert!(w.is_dark(), "a winter one is not");
+}
+
+#[test]
+fn every_sprinkler_waters_what_it_says() {
+    for (k, n) in [("sprinkler", 4), ("sprinkler_row", 6), ("sprinkler2", 8), ("sprinkler_feed", 8), ("sprinkler_spin", 12), ("sprinkler3", 24), ("sprinkler_tower", 60)] {
+        let mut w = world();
+        let (cx, cy) = (40, 26);
+        for x in cx - 6..=cx + 6 { for y in cy - 6..=cy + 6 { w.remove(MapId::Farm, x, y); w.soil.insert((x, y), Default::default()); } }
+        w.put(MapId::Farm, cx, cy, Obj::Machine { id: it(k), input: None, out: None, left: 0.0 });
+        w.weather = Weather::Sun; w.tomorrow = Weather::Sun;
+        assert_eq!(sim::farm::sprinkled(k, (cx, cy)).len(), n, "{k}");
+        next_day(&mut w);
+        if w.raining() { panic!("rain spoils the test") }
+        for t in sim::farm::sprinkled(k, (cx, cy)) { if let Some(s) = w.soil.get(&t) { assert!(s.water, "{k} missed {t:?}"); if k == "sprinkler_feed" { assert!(s.fert.is_some()) } } }
+        assert!(!w.soil.get(&(cx + 6, cy + 6)).is_some_and(|s| s.water));
+        assert!(DATA.recipes.iter().any(|r| r.out == it(k)), "nobody can make {k}");
+    }
+}
+
+/// Going away for a year costs you nothing with anybody.
+#[test]
+fn silence_never_costs_a_friendship() {
+    let mut w = world();
+    for n in &mut w.npcs { n.points = 600 }
+    let before: Vec<_> = w.npcs.iter().map(|n| n.points).collect();
+    for _ in 0..120 { next_day(&mut w) }
+    for (i, n) in w.npcs.iter().enumerate() { assert!(n.points >= before[i], "{} cooled", DATA.npcs[i].id) }
+}
+
+/// The town's own story comes in order and never two scenes on one day, even for somebody who stayed away.
+#[test]
+fn the_long_story_keeps_its_order() {
+    let arc: Vec<&str> = DATA.events.iter().filter(|e| e.conds.iter().any(|c| c[0] == "after")).map(|e| e.id.as_str()).collect();
+    assert!(arc.len() >= 14, "{arc:?}");
+    let mut w = world();
+    w.day = 1200; w.flags.insert("lantern_lit".into()); w.flags.insert("vesper_met".into());
+    let mut got = vec![];
+    for _ in 0..260 {
+        let was = got.len();
+        for h in [9.5f32, 16.5, 19.0, 21.0] { for m in [MapId::Town, MapId::Inn] {
+            w.min = h * 60.0; w.p.map = m; let (x, y) = if m == MapId::Town { (56.5, 60.5) } else { (12.5, 12.5) }; (w.p.x, w.p.y) = (x * 16.0, y * 16.0);
+            w.check_events();
+            if let Some(s) = &w.scene { if arc.contains(&s.id.as_str()) { got.push(s.id.clone()) } finish_scene(&mut w) }
+        } }
+        assert!(got.len() - was <= 1, "two on one day: {got:?}");
+        if got.len() == arc.len() { break }
+        next_day(&mut w);
+    }
+    let missed: Vec<_> = arc.iter().filter(|a| !got.iter().any(|g| g == *a)).collect();
+    assert!(missed.is_empty(), "never seen: {missed:?}; got {got:?}");
+    for (a, b) in [("election", "barnaby_steps_down"), ("rain_comes", "drought"), ("road_bends", "the_road")] { let at = |k: &str| got.iter().position(|g| g == k).unwrap(); assert!(at(a) > at(b)) }
+    // the children board at school in the week, and come home for good at the end
+    let pim = sim::data::npc_ix("pim").unwrap();
+    w.day = 1200 / 7 * 7 + 1; assert!(!w.npc_hidden(pim), "Pim should be home again");
 }

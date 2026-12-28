@@ -11,7 +11,8 @@ wait 0.6
 say barnaby [happy]There you are! Mind the thistles, mind the rake, mind the... everything, really. Welcome to Wickfield Farm!
 move barnaby 40 24
 say barnaby Your great-aunt Odile ran this place alone for thirty years. She left it to you. She was very exact about it.
-say barnaby [sad]It has run a little wild since. So has the village, if I'm honest.
+say barnaby [sad]It has run a little wild since. The storms had the roof off the barn, and the coop, and a bit of the house. The village is much the same, if I'm honest.
+say barnaby Walk up to any of the ruins when you've some timber to spare. Bram's people will do the climbing.
 narrate He presses a cold iron key and a folded letter into your hand.
 say barnaby There are tools in the chest and fifteen turnip seeds from Mina at the general store. Till, plant, water. Nature does the difficult part.
 say barnaby [happy]The village is just east. Come and meet everyone! And, ah... get to bed before two in the morning. Things get strange in the dark, these days.
@@ -49,6 +50,173 @@ quest act1
 fade out
 scene farmhouse 4 5
 fade in
+end
+[works_begin]
+when=map town|flag arrived|day>= 2
+scene town 57 47
+place player 57 47 up
+place barnaby 55 44 right
+place bram 57 43 down
+place hesper 60 44 left
+say barnaby Ah, @! You've caught us arguing. We do it every spring. It's about the houses.
+say bram Half the village is boarded up. Roofs in, floors gone. You'll have seen.
+say hesper There was a winter, thirty years back. The mine flooded, the lamp went out, and the storms took the slates off like playing cards.
+say hesper [sad]People went up the coast for a season. They meant to come back. I don't think anybody ever decided not to.
+say barnaby We always say we'll mend it next year. The truth is there were never enough hands. Now there's one more pair.
+choice bram One job at a time. That's all I ask.|I'll bring what I can.=a|What do I get for it?=b
+label a
+heart bram 30
+heart hesper 30
+say bram [happy]That's how it's done.
+goto c
+label b
+heart barnaby 20
+say barnaby [happy]Neighbours! ...And a tart, probably. There's usually a tart.
+label c
+say barnaby I'll pin up a notice at whichever place comes next. Bring materials as you find them, a little at a time if you like. Bram's lot will do the building.
+say hesper Start with the lamps, dear. I'd like to see who I'm talking to.
+flag works_begun
+quest work_lamps
+end
+[built_barn]
+when=map farm|flag built_barn|hour 6-22
+scene farm 66 19
+place player 66 20 up
+place bram 64 19 right
+place hollis 68 19 left
+say hollis I danced in that barn, the summer before the flood. Odile called the steps from the hayloft. Got most of them wrong.
+say bram Two hundred years old, that ridge beam. All we did was keep it company.
+say hollis [happy]Smells of nothing but sawdust. That won't do. Come and see me about a cow.
+heart bram 40
+heart hollis 60
+end
+[built_lamps]
+when=map town|flag built_lamps|hour 6-22
+scene town 53 44
+place player 53 44 up
+place hesper 51 43 right
+place pim 55 43 left
+say pim I climbed THREE of them. The new ones don't even wobble!
+say hesper [happy]One, two, three... I'd forgotten how many there were. You can count your way home by them.
+heart hesper 40
+heart pim 20
+end
+[built_fountain]
+when=map town|flag built_fountain|hour 6-22
+scene town 58 53
+place player 58 53 up
+place dot 55 52 right
+place pim 60 52 left
+sfx splash
+say dot [happy]Listen to that! I could never think what was missing from the mornings.
+say pim I've made nine wishes. Eight of them were the same wish.
+heart dot 40
+heart pim 20
+end
+[built_tearoom]
+when=map town|flag built_tearoom|hour 6-22
+scene town 76 41
+place player 76 41 up
+place wren 76 39 down
+place barnaby 74 40 right
+say wren You're the one who mended my roof. I had a letter about you. It was mostly timber.
+say wren I haven't got the sign back up, half my books are damp and the kettle's singing flat. We're open.
+say barnaby [happy]She's home, @! Do you know how long it's been since I had to put OUT a chair for the village meeting, and not away?
+give berry_tea 1
+heart wren 80
+heart barnaby 20
+end
+[built_school]
+when=map town|flag built_school|hour 6-22
+scene town 63 20
+place player 63 20 up
+place percival 63 18 down
+place poppy 61 19 right
+place pim 65 19 left
+sfx bell
+say percival [happy]It rings! It hasn't since before either of these two was born. I may have rung it more than was strictly necessary.
+say poppy He remembered where we'd got to. Page forty. I'd kept my finger in it.
+say pim [sad]You MENDED the SCHOOL? On PURPOSE?
+heart percival 80
+heart poppy 30
+end
+[built_netloft]
+when=map town|flag built_netloft|hour 6-22
+scene town 47 72
+place player 47 72 up
+place bettany 47 70 down
+place cass 45 71 right
+place finn 49 71 left
+say bettany My mother's hooks are still in the beam. I counted them. All forty.
+say cass Mm. It's a good floor.
+say finn SCREE! That's 'thank you' in gull. It's also 'chip'.
+heart bettany 60
+heart cass 60
+heart finn 60
+end
+[built_museum]
+when=map town|flag built_museum|hour 6-22
+scene town 78 20
+place player 78 20 up
+place juniper 78 18 down
+say juniper [happy]It rained last night, and I sat inside and listened to it not come in!
+say juniper I found a ledger behind the last bucket. Shipping, thirty years ago. There's a name rubbed out on every page. I'll keep at it.
+heart juniper 60
+end
+[built_harbour]
+when=map town|flag built_harbour|hour 6-22
+scene town 87 42
+place player 87 42 up
+place ottilie 86 40 down
+place jory 88 41 left
+say ottilie Square doors. Dry shelves. A roof I can't see the weather through. I've logged it.
+say jory A ship asked if we were OPEN! I said yes! Then I dropped a crate.
+say ottilie [happy]Your goods go up the coast at a better rate from today. That isn't kindness. That's commerce. ...It's a little bit kindness.
+heart ottilie 60
+heart jory 40
+end
+[built_gablehouse]
+when=map town|flag built_gablehouse|hour 6-22
+scene town 90 20
+place player 90 20 up
+place ambrose 91 18 down
+place sunniva 89 19 right
+say ambrose I stopped every clock in this house the day we left. I started them again this morning. They disagree by thirty years.
+say sunniva He cried on the barometer. I painted it.
+say ambrose Condensation. ...Thank you, @. It's a fine thing, to be somewhere on time.
+heart ambrose 70
+heart sunniva 70
+end
+[built_bakery]
+when=map town|flag built_bakery|hour 6-22
+scene town 75 32
+place player 75 32 up
+place toby 75 30 left
+place nell 77 31 left
+place dot 73 31 right
+say toby [happy]It's real. I keep touching the wall. Mum, it's REAL.
+say dot [sad]He's moved out. He's moved two hundred yards. I packed him sandwiches.
+say nell I'm Nell. I heard there was a bakery with no miller, so I walked. It was further than it looked.
+say toby First new house in thirty years, and it smells of bread. Come in any time. I mean it. Four in the morning. I'm up.
+heart toby 60
+heart nell 60
+heart dot 30
+end
+[built_bandstand]
+when=map town|flag built_bandstand|hour 6-22
+scene town 55 83
+place player 55 83 up
+place caspian 53 81 down
+place barnaby 51 82 right
+place hesper 57 82 left
+petals
+say barnaby [happy]That's the last notice on my list. I turned it over to see if there was anything on the back.
+say hesper We thought we were waiting for the village to come back. It was only waiting to be asked.
+say caspian I've written a song about a farmer who carries planks. It has nineteen verses. I'll do four.
+narrate He does all nineteen. Nobody leaves.
+heart caspian 40
+heart hesper 40
+heart barnaby 40
 end
 [mine_opens]
 when=map mountain|flag vesper_met|rank 2
@@ -108,7 +276,7 @@ place hesper 30 13 right
 narrate The bowl roars with orange fire. Every bird in the Whisperwood goes quiet.
 sfx flame
 flash 0.8
-narrate You see the headland, and the Long Lantern blazing above the sea. A young man with a chain of office begs Odile to put it out.
+narrate You see the headland, and the Long Lantern blazing above the sea. The young mayor stands in the wind without a coat, and begs Odile to put it out.
 say hesper [surprised]Barnaby. That's you.
 say barnaby [sad]...Yes. Yes. I'd half convinced myself it was a dream.
 say barnaby We thought the light had called the flood. I asked her to put it out. Then the forgetting came, and I was *grateful* for it.
@@ -156,29 +324,29 @@ end
 [rekindling]
 when=map town|flag isolde_free|hour 18-26
 fade out
-scene town 106 70
+scene town 106 80
 night
-place vesper 108 68 down
-place isolde 104 68 down
-place barnaby 109 68 left
-place hesper 102 68 right
-place juniper 101 70 right
-place greta 110 70 left
-place emeric 111 71 left
-place dot 100 71 right
-place toby 99 72 right
-place pim 103 72 up
-place poppy 108 72 up
-place alder 112 69 left
-place nettie 98 70 right
-place maren 97 71 right
-place bram 113 70 left
-place rowan 114 71 left
-place tamsin 110 68 left
-place finn 106 73 up
-place ottilie 102 73 up
-place cass 99 73 up
-place player 106 69 up
+place vesper 108 78 down
+place isolde 104 78 down
+place barnaby 109 78 left
+place hesper 102 78 right
+place juniper 101 80 right
+place greta 110 80 left
+place emeric 111 81 left
+place dot 100 81 right
+place toby 99 82 right
+place pim 103 82 up
+place poppy 108 82 up
+place alder 112 79 left
+place nettie 98 80 right
+place maren 97 81 right
+place bram 113 80 left
+place rowan 114 81 left
+place tamsin 110 78 left
+place finn 106 83 up
+place ottilie 102 83 up
+place cass 99 83 up
+place player 106 79 up
 fade in
 narrate The whole village is out on Lantern Head. Nobody arranged it. Everybody simply remembered to come.
 say hesper Isolde Vane. You've still got my hair ribbon.
@@ -198,7 +366,7 @@ renown 300
 quest done
 fade out
 narrate Lanterns of Wickmere. The story rests here, but the seasons go on. Thank you for keeping the light.
-scene town 106 71
+scene town 106 81
 fade in
 end
 [maren_2]
@@ -298,8 +466,8 @@ label c
 end
 [toby_2]
 when=map inn|hearts toby:2|hour 6-20
-scene inn 16 4
-place toby 18 3 down
+scene inn 21 4
+place toby 25 3 down
 sfx clang
 say toby [surprised]Don't look in the oven! It's fine! It's a *char* loaf! It's rustic!
 choice toby |Eat a slice, heroically.=a|Open a window.=b
@@ -314,9 +482,9 @@ label c
 end
 [toby_6]
 when=map inn|hearts toby:6|hour 14-24
-scene inn 17 7
-place toby 15 7 right
-place dot 18 6 down
+scene inn 8 7
+place toby 6 6 right
+place dot 9 5 left
 say toby [sad]Mum. The city letter. I should've told you.
 say dot I steamed it open in spring, love. I've been practising being proud and not crying. How'm I doing?
 say toby [sad]You're crying.
@@ -358,8 +526,8 @@ label c
 end
 [caspian_2]
 when=map inn|hearts caspian:2|hour 17-24
-scene inn 18 8
-place caspian 20 10 up
+scene inn 4 6
+place caspian 4 4 down
 say caspian Requests! Anything! A ballad? A jig? A stern look set to music?
 choice caspian |Something true.=a|The baron song!=b
 label a
@@ -391,7 +559,7 @@ end
 when=map clinic|hearts linnea:2|hour 8-18
 scene clinic 5 5
 place linnea 7 5 left
-say linnea Sit. You've been limping since Tuesday and thought I wouldn't notice from across the square.
+say linnea Sit. You've been limping since Sunday and thought I wouldn't notice from across the square.
 choice linnea |It's just a splinter.=a|You were watching me walk?=b
 label a
 heart linnea 40
@@ -458,20 +626,20 @@ scene town 58 44
 place player 57 44 right
 place spouse 59 44 left
 place barnaby 58 43 down
-place dot 54 47 up
+place dot 54 45 right
 place hesper 55 48 up
 place pim 61 48 up
-place poppy 62 47 up
-place gus 53 48 up
-place greta 63 48 up
+place poppy 62 45 left
+place gus 53 45 right
+place greta 63 45 left
 fade in
 music wedding
-say barnaby [happy]Friends! We are gathered because these two have been insufferable for months, and at last we may do something about it.
+say barnaby [happy]Hello, everyone! We're all here because these two have been staring at each other for months, and at last we can do something about it.
 say spouse [love]I had a whole speech. It's gone. You looked at me and it just went.
 say barnaby Then by the river, the ridge and the lamp between: be married!
 sfx fanfare
 petals
-say hesper [happy]Kiss, already! I'm ninety!
+say hesper [happy]Kiss, already! I'm not getting any younger!
 fade out
 scene farm 40 24
 fade in
@@ -518,7 +686,7 @@ place isolde 42 24 left
 say isolde [happy]I came to see the kitchen window. She used to throw turnips out of it. *At* me.
 say isolde You kept her chair. Thank you. I'm going to sit in it and complain about your fences.
 give moonstone 1
-narrate Isolde Vane will be staying at the Quills'. She has thirty years of gossip to catch up on.
+narrate Isolde Vane has taken the spare room at the lamp house. She has thirty years of gossip to catch up on.
 end
 [year3]
 when=map farmhouse|year>= 3
@@ -565,8 +733,8 @@ say finn [happy]Now you've got to share your chips. For ever. It's the law.
 end
 [tamsin_4]
 when=map town|hearts tamsin:4|hour 9-21|noflag lantern_lit
-scene town 104 70
-place tamsin 106 70 left
+scene town 104 80
+place tamsin 106 80 left
 say tamsin I found this behind the hundred-and-first step. It's a tally. Two hands. One does neat little gates of five. The other just scratches.
 say tamsin [sad]Every night for eleven years. And then only the neat ones, for one night more. And then nothing.
 choice tamsin |There were two keepers.=a|Keep sweeping.=b
@@ -579,4 +747,713 @@ heart tamsin 50
 say tamsin [happy]Ha. Yes. Somebody ought to be here when it's wanted.
 label c
 narrate She runs a cloth over the lowest bracket, though it's already clean.
+end
+[the_night]
+when=seen isolde|map farmhouse|hour 18-26
+narrate Sleep doesn't come. The lamp on the table burns low, and then, without anyone touching it, burns gold.
+fade out
+past on
+scene town 112 82
+night
+sky storm
+hide player
+place isolde 101 80 right
+place barnaby 104 80 right
+place alder 98 79 right
+fade in
+look 106 76
+narrate Lantern Head, thirty years ago. The Night.
+say barnaby [sad]Put it out! Miss Vane, PLEASE! The water's coming to the light! Can't you see it's coming to the light?
+say isolde It isn't, Barnaby. It's coming up the mine. There are men down there.
+go isolde 103 78
+say alder [sad]Seventeen of us got out, miss. The lift's gone. Tom Stone's still at the wheel.
+act isolde tinker up
+wait 1.0
+say isolde Then I'll take this one with me. Somebody ought to hold a light for them.
+narrate She lifts one small lamp out of the great one. It's no bigger than a teacup.
+sfx flame
+emote alder !
+say alder You can't. Nobody could hold that door.
+say isolde [happy]I only have to hold it until morning. How long can a night be?
+run isolde 98 82
+wait 0.8
+run isolde 92 80
+wait 1.6
+shake 0.8
+narrate Four minutes past eleven. Behind her, every clock in Wickmere stops, and waits.
+fade out
+past off
+narrate You wake in your own chair. It's getting light. The lamp has burned right down, and it's still warm.
+scene farmhouse 9 6
+fade in
+end
+[letter]
+when=map inn|fri|after 11|hour 18-23
+fade out
+scene inn 8 8
+place barnaby 5 5 down
+company
+place player 8 8 up
+fade in
+narrate Somebody taps a glass with a spoon. It takes a while. It's a very polite tap.
+look 7 6
+say barnaby Friends. Neighbours. I've got a letter here. I've been hiding it behind a hedge.
+emote mina ?
+say mina Is it the drains?
+say barnaby [sad]I wish it were. It's from the Coast Council. It says that Wickmere's charter lapses, unless the village can prove it's alive.
+say greta Tell them to come here and say that.
+say barnaby They want a roll. The name of every household, signed. And then they want it signed again, in ten years' time.
+wait 0.5
+narrate Nobody says anything. You can hear the fire.
+say dot Ten years. Half of us were only waiting to see out the winter.
+choice barnaby I don't know if there's a village left to count. Is there?|Count me. I'm staying.=a|I've only just got here.=b|What happens if we don't sign?=c
+label a
+say hesper [happy]There, dear. That's one. It's always easier to count after one.
+goto on
+label b
+say nettie Best time to sign anythin'! Before ye've read it!
+goto on
+label c
+say barnaby Then they take the name off the map. The houses stay. It's only the name that goes. I think I'd rather it were the houses.
+label on
+say bram I'll sign. I've just mended my step.
+say toby [happy]Me! I'll sign! Do we need a pen? I'll get ALL the pens!
+act all cheer
+sfx cheers
+say barnaby [love]...Oh. Well. I'd prepared some remarks for if you'd all said no. I don't seem to have any for this.
+narrate The roll will lie open on the bar until everybody's found the time. There's no hurry. That's rather the point of it.
+renown 20
+look player
+wait 0.6
+end
+[roll_signed]
+when=map inn|fri|seen letter|after 74|hour 18-23
+fade out
+scene inn 10 8
+company
+place barnaby 6 5 down
+place hesper 8 5 left
+place player 10 8 up
+fade in
+look 8 6
+say barnaby Forty names. I've counted them twice. There's one line left, and there's only one person in this room who hasn't signed.
+say hesper They've been busy, dear. They've been mending the place.
+move player 7 7
+face player up
+say barnaby It's alphabetical by farm. So you come last. I hope you don't mind.
+narrate You sign. The ink is still wet on the name above it. It says 'Vesper', in very small letters, with a footprint.
+sfx quest
+say hesper [love]Forty-one. When I was a girl it went over the page.
+act all cheer
+sfx cheers
+say caspian I shall write a song about this. It'll have forty-one verses.
+say dot You'll do ONE, and then you'll have your pie.
+narrate Barnaby blots the page, folds it once, and forgets to make a speech.
+renown 30
+look player
+wait 0.6
+end
+[ships_return]
+when=map town|after 124|hour 9-17
+fade out
+scene town 90 57
+place nettie 91 55 right
+place ottilie 90 58 right
+place jory 90 53 right
+place mina 88 55 right
+place finn 91 60 right
+extra ship 122 61
+fade in
+look 100 57
+sail ship 98 61 52
+say finn [surprised]SHIP! SHIP! It's a SHIP! I'm not making it up this time!
+say ottilie I can see it's a ship, Finn. I've got eyes. ...I've got a harbour.
+wait 2.2
+say nettie She's sittin' low. She's got cargo! That's no fishin' boat, that's a proper trader!
+wait 2.4
+sfx bell
+place captain 92 58 left
+say captain Permission to come alongside! Is Crabbe still harbour pest here?
+say nettie [surprised]...Tilly Wray? Little TILLY? Ye were sick in me hat!
+say captain [happy]It's Captain Wray now, ma'am. I've told every crew I've had about that hat.
+choice ottilie There's a form for this. I've not used it in thirty years. The ink's dry.|I'll fetch some ink.=a|Just wave them in.=b
+label a
+say ottilie [happy]No. No, I'd like to stand here a moment longer first. You can fetch it slowly.
+goto on
+label b
+say ottilie Wave them in. Just WAVE them in. ...You know, I believe I will.
+label on
+act ottilie cheer
+go jory 92 53
+say jory I'll get the rope! I've got it! I've... nobody saw that!
+sfx splash
+say captain The pilots all say there's folk living here again. A coast's a long dark thing, ma'am. It's good to have a place to be going to.
+narrate By nightfall there are two more at the wall, and Mina has run out of socks.
+renown 30
+look player
+wait 0.6
+end
+[the_flood]
+when=map town|after 254|hour 15-25
+fade out
+scene town 58 60
+night
+sky storm
+flood 80
+place barnaby 57 58 down
+place ottilie 59 58 down
+place cass 56 60 down
+place maren 60 60 down
+place nettie 61 59 down
+place mina 55 58 right
+fade in
+look 58 64
+narrate It has rained for nine days. At dusk the river stops going down to the sea, and starts coming back.
+flood 70
+say ottilie It's over the quay. It's over the QUAY. I've got the log. I want everybody north of the square, now.
+emote barnaby !
+say cass There's lights on, down by the clinic. There's folk still in there.
+flood 65
+wait 1.5
+say barnaby I... I'm no good in a boat. What can I do? Just tell me where to stand.
+say mina Stand at the inn door. Count them in. You're good at names.
+run barnaby 57 48
+say nettie [sad]I've not taken a boat out in the dark. Not since. I've told ye all that it was me knees.
+choice nettie It wasn't me knees.|I'll row with you.=a|You know these waters better than anyone.=b|Maren can go. You don't have to.=c
+label a
+say nettie [happy]Ye can't row. I've seen ye. Ye go in circles. Get in.
+goto on
+label b
+say nettie Aye. I do. I've been over 'em every night for thirty years, lyin' on me back.
+goto on
+label c
+say nettie [happy]That's kind. ...No. Shove over, Maren. Ye bail.
+label on
+place nettie 57.5 66.4 down
+place maren 58.5 66.5 down
+extra rowboat 58 67
+sfx splash
+go nettie 57.5 80
+go maren 58.5 80
+sail rowboat 58 80.6 48
+wait 2.0
+narrate She doesn't stop for her hat. The lamp in the bow gets smaller, and then it comes back, and there are eleven people behind it. And then it goes out again.
+fade out
+dry
+scene inn 14 8
+company
+place dot 12 6 down
+place hesper 13 4 down
+place caspian 16 7 left
+act caspian strum left
+place pim 11 8 right
+place finn 12 8 right
+place poppy 15 8 left
+act poppy write left
+fade in
+look 14 8
+narrate By midnight there are sixty people in the Lantern Rest, and nine goats, and most of the museum.
+say poppy That's everybody. I've ticked them. I'm going to go round again.
+say finn What if it doesn't stop?
+say hesper It stops, dear. I've been in the last one. There's a morning after it. It's muddy, but it's there.
+say dot There's soup. There's always soup. Mind the goat.
+wait 0.5
+fade out
+scene town 58 60
+hour 6.8
+sky sun
+flood 67
+place barnaby 57 58 down
+place nettie 59 58 down
+place maren 61 60 down
+place ottilie 55 59 right
+place linnea 56 61 right
+fade in
+look 58 64
+flood 80
+narrate And in the morning, it does.
+say linnea [happy]I've been through the list. Twice. Nobody. We didn't lose anybody at all.
+say nettie [love]...Say it again, Doctor. Slow.
+wait 0.6
+narrate Barnaby has a broom. He isn't sure where to begin, so he begins where he's standing.
+act barnaby sweep down
+renown 60
+heart nettie 60
+look player
+wait 1.0
+end
+[the_road]
+when=map inn|fri|after 349|hour 18-23
+fade out
+scene inn 9 8
+company
+place barnaby 5 5 down
+place surveyor 7 5 down
+place player 9 8 up
+fade in
+look 8 7
+say barnaby This is Mr Plimm. He's come from the Coast Council. He's got a map. Do be nice to him, he's walked.
+say surveyor G-good evening. It's a road. A proper one. It would come from Saltreach in half a day. It's all paid for.
+emote mina !
+say mina Paid for? By somebody ELSE?
+say surveyor It, um. It comes in along the low field. And then through the old orchard. That's this green bit.
+narrate The room goes quiet in patches.
+say linnea It would halve the time to the city hospital. I'd like somebody to write that down before we all get sentimental.
+say gus [sad]My plums are in that green bit.
+say hollis So's my grass, son. The cows'll want to know.
+say caspian I've loved every road I ever met. And I'd be sorry to meet this one.
+choice barnaby I'm supposed to have a view. I've had several. What do you think, @?|We need the road.=a|We need the orchard.=b|Does it have to be a straight line?=c
+label a
+say linnea [happy]Thank you. It isn't unkind to say so.
+say greta Hm. You're not wrong. But neither am I.
+goto on
+label b
+say gus [love]I'm going to cook you something. I'm going to cook you something ENORMOUS.
+say linnea Then we'll need a faster cart. I mean that.
+goto on
+label c
+narrate Mr Plimm looks at his map. He looks at his ruler. It seems that nobody's ever asked him that.
+say greta [surprised]Well. There's a sensible question. I'm going to put that in a letter.
+label on
+say barnaby Then we'll talk about it. Properly, and for as long as it takes. I believe that's what I'm for.
+narrate It takes all year, and thirty-nine letters.
+renown 20
+look player
+wait 0.6
+end
+[road_bends]
+when=map town|seen the_road|season fall|after 392|hour 9-18
+fade out
+scene town 16 77
+place greta 13 78 right
+place surveyor 15 78 left
+place gus 19 78 left
+place hollis 21 77 left
+fade in
+look 16 78
+narrate Out past the pasture, Greta has sat Mr Plimm down in the long grass. He has a map on his knees and a plum in his hand.
+say greta Eat it.
+say surveyor I really ought to... it's a site visit, Mrs Stone.
+say greta That IS the site. Eat it.
+act surveyor eat left
+wait 3.0
+say surveyor [surprised]...Oh.
+say gus [happy]That's my FACE! That's the face I made! I planted nothing! I just found them!
+wait 0.6
+act surveyor write left
+say surveyor If one were to... it would add eleven minutes. If it went round. By the river.
+say hollis Eleven minutes, son? I spend longer than that sayin' good mornin' to the cows.
+say greta Rub it out properly. Don't smudge.
+narrate He rubs out a very straight line. He draws one that bends. Then he asks, quite quietly, if he could have another plum.
+give plum 3
+renown 40
+look player
+wait 0.6
+end
+[barnaby_steps_down]
+when=map inn|fri|after 461|hour 18-23
+fade out
+scene inn 9 8
+company
+place barnaby 5 5 down
+place player 9 8 up
+fade in
+look 7 6
+say barnaby I'd written a very long speech. It had a joke in it about a goat.
+narrate He looks at the paper. He looks at the room. He puts the paper back in his pocket.
+say barnaby I've been mayor for thirty-five years. I'm going to stop now. Thank you.
+wait 0.8
+emote dot !
+say dot ...Is that it?
+say barnaby [happy]Yes. I think it is. I feel quite tall.
+act all cheer
+sfx cheers
+shake 0.2
+say hesper [love]That's my boy. Come and sit down. You're letting your supper go cold.
+move barnaby 11 5
+say nettie Who's goin' to do it, then? I'll do it! FREE CHOWDER!
+say mina You'll do no such thing. You'd sell the bridge. ...Somebody has to fix those drains.
+narrate Mina hears herself say it. So does everybody else.
+say mina [surprised]Oh, no. No, no, no. I've got a SHOP.
+renown 20
+look player
+wait 0.6
+end
+[election]
+when=map town|seen barnaby_steps_down|after 484|hour 10-18
+fade out
+scene town 58 53
+place ottilie 58 47 down
+place mina 55 48 right
+place hollis 61 48 left
+place nettie 62 49 left
+place barnaby 54 49 right
+place gus 53 51 right
+gather 58 51
+fade in
+look 58 49
+say ottilie I've counted these three times. I'll read them once.
+say ottilie Dorothea Fennick, who isn't standing. One vote.
+act gus cheer up
+say ottilie Captain Nettie Crabbe. Nine.
+say nettie [surprised]NINE? I only bribed eight!
+say ottilie Hollis Marsh. Thirteen.
+say hollis That's more folk than I've got chairs.
+say ottilie And Mina Penhallow. Seventeen. That's everybody. That's also the mayor.
+sfx fanfare
+act all cheer
+wait 1.4
+move barnaby 56 48
+face barnaby left
+say barnaby [happy]Madam Mayor. This is the key to the second drawer. It's all biscuits.
+say mina It WAS all biscuits, dear. It's going to be drains.
+choice mina You voted for me, didn't you? You did. Why did you do that?|Because you'll do the sums.=a|Because you'll do it even when it's dull.=b|I voted for the chowder.=c
+label a
+say mina [love]I will. I'll do them twice. Nobody's ever said that to me as if it were a nice thing.
+goto on
+label b
+say mina [love]...It's nearly all dull. That's what it's made of. Oh, you do see it, don't you?
+goto on
+label c
+say mina [happy]That's nine explained, then. Get along with you.
+label on
+renown 30
+look player
+wait 0.6
+end
+[homecoming]
+when=map town|after 574|hour 9-18
+fade out
+scene town 54 46
+place mina 56 45 left
+place barnaby 57 46 left
+place hesper 58 45 left
+place bram 60 46 left
+place percival 60 44 left
+fade in
+look 52 45
+place thomas 41 44 right
+place ada 40 43 right
+place elsie 39 44 right
+go thomas 53 45
+go ada 53 44
+go elsie 52 46
+wait 2.0
+narrate They come over the bridge on foot, all three of them, with one trunk between them. The man in the cap keeps stopping to look at things that aren't there any more.
+say barnaby Welcome home! I'm not the mayor. I only say it because I like to.
+say thomas It's Marlow. Thomas Marlow. We went away after the Night. I was fourteen. I don't suppose there's anybody who'd know me.
+emote percival !
+say percival M-Marlow? I've got you on a roll. Would you come by the school? Any morning. There's a chair.
+say thomas [happy]Is it the same chair?
+say percival It's the same chair.
+wait 0.4
+go hesper 54 45
+wait 0.8
+say hesper You had a sister, dear. With plaits.
+say ada [love]That was me, Mrs Quill. You used to give me toffee, over the wall.
+narrate Hesper looks at the small girl behind her. She has plaits as well. Hesper finds a toffee. It takes her a moment. It isn't the pocket that's the trouble.
+say elsie Is this the place with the big light? Mum says you could see it from everywhere.
+choice elsie Is it still here?|It's still here.=a|Come on, I'll show you.=b
+label a
+say elsie [happy]I KNEW it. I told the whole coach.
+goto on
+label b
+say elsie [happy]Can we run? Mum, can we run? I'm going to run.
+label on
+say bram I kept the footings. Your house. I thought that somebody might want them.
+narrate There are lights in four new windows that night.
+renown 40
+look player
+wait 0.6
+end
+[drought]
+when=map town|season summer|after 700|hour 9-18
+fade out
+scene town 60 53
+place mina 58 48 down
+place barnaby 56 49 right
+place alder 60 49 left
+place hollis 63 50 left
+place linnea 54 50 right
+place gus 62 52 left
+place pim 55 52 up
+fade in
+look 58 50
+narrate It hasn't rained for fifty days. The fountain has been turned down to a trickle. It's surprising how much you can miss a noise.
+say mina Half a bucket for each house. The animals drink first. I'll not have any arguing. ...Nobody's arguing. I do wish that somebody would.
+say hollis Bessamy's not complainin'. That's what's got me frightened.
+say alder There's a spring behind the hermitage. It's never failed. It's only a trickle, and it's a long way down with a bucket.
+say barnaby How long?
+say alder An hour. I've had worse company than a bucket.
+choice alder It would want a good many hands.|I'll carry.=a|What about a line? Hand to hand.=b|My well's still got some in it.=c
+label a
+say alder [happy]Then that's two of us. We'll go slowly. It spills when you hurry.
+goto on
+label b
+say mina [surprised]Like the books. In the flood. ...PIM! Go and knock on every door!
+goto on
+label c
+say hollis Keep it, neighbour. You've got mouths to water. But I'll not forget you said that.
+label on
+narrate They start at dawn. The line goes from the hermitage gate to the village pump. It has fifty-two people in it, and one goat.
+renown 30
+look player
+wait 0.6
+end
+[rain_comes]
+when=map town|seen drought|after 722|hour 8-20
+fade out
+scene town 58 54
+place hesper 57 48 down
+place sunniva 61 49 down
+place caspian 55 49 down
+place edda 60 51 left
+place hollis 61 51 left
+place toby 55 52 right
+place mina 56 51 right
+place oswin 57 52 left
+sky sun
+fade in
+look 58 50
+narrate Hesper has put a clean glass out on the edge of the fountain. She does it every evening. She sits down beside it, and waits.
+say sunniva [surprised]Hush! HUSH, everybody! What colour is that?
+say caspian What colour is what?
+say sunniva That cloud. It's GREY. Oh, look at it. It's the most beautiful, ordinary grey.
+wait 0.6
+sfx plop
+wait 0.8
+narrate Something goes 'tink' in the glass.
+say hesper There, dear. It was only resting.
+sky rain
+sfx splash
+shake 0.4
+emote toby !
+say toby [happy]RAIN! IT'S RAINING! MUM! IT'S RAINING ON ME!
+act caspian strum down
+act hollis dance right
+act edda dance left
+act mina dance right
+act oswin dance left
+act toby cheer down
+act sunniva cheer down
+wait 3.0
+say mina [happy]My good SHOES! Oh, who cares! Who CARES!
+narrate Nobody goes in. They stay out until they're soaked, and then they stay out a bit longer.
+renown 40
+look player
+wait 1.0
+end
+[ninety]
+when=map inn|fri|season winter|after 868|hour 18-23
+fade out
+scene inn 9 9
+place hesper 8 5 down
+place alder 5 7 right
+place barnaby 6 5 right
+place caspian 3 4 down
+place nettie 11 9 up
+place jory 12 9 up
+company
+place player 9 9 up
+confetti
+fade in
+look 8 7
+act caspian strum down
+narrate There's a chair with a rose on the back of it. Hesper won't sit in it. She says that she's going to be sitting down for the whole of her nineties, and she'd like to get some standing done first.
+say barnaby Mother, they'd like a speech.
+say hesper I don't care for them. I'll do one line.
+wait 0.5
+act caspian stop
+say hesper I forgot you all once, and I found out that I still loved you. So don't you worry.
+wait 1.0
+say hesper [happy]Cake.
+act all cheer
+sfx cheers
+say nettie That's the signal! JORY! LIGHT IT!
+say jory Which end?
+flash 1.0
+shake 1.2
+sfx rockbreak
+narrate It's only a small cannon. The weathercock is found on Thursday, in a tree.
+act nettie cheer up
+wait 0.8
+move alder 7 7
+say alder The last time I walked you home, you said that there'd be another dance on the Saturday.
+say hesper And was there?
+say alder There was. I'm running a bit late for it.
+say hesper [love]Forty years, Foxglove. You'd better not have forgotten the steps.
+move hesper 8 7
+act caspian strum down
+act alder dance right
+act hesper dance left
+wait 4.0
+narrate They aren't very fast. The whole room has something in its eye.
+heart hesper 60
+heart alder 60
+renown 40
+look player
+wait 0.6
+end
+[send_off]
+when=map town|after 924|hour 8-17
+fade out
+scene town 90 50
+place pim 92 48 left
+place poppy 93 49 left
+place finn 94 47 left
+place dot 90 48 right
+place gus 89 48 right
+place toby 89 46 right
+place mina 91 50 right
+place oswin 89 50 right
+place bettany 92 46 right
+place cass 91 45 right
+place jory 98 48 left
+place percival 88 47 right
+place nettie 90 45 right
+place ottilie 95 49 left
+extra boat 101 46
+fade in
+look 93 48
+narrate The Second Helping goes up the coast on a Monday and comes home on a Friday. This morning she has three passengers.
+say jory ALL ABOARD! I've always wanted to say that! I've said it four times!
+say gus I've put a pie in your bag. And a pie for the pie.
+say pim [sad]Dad. It's only until Friday.
+say dot [love]We know, love. The boat's back every Friday. We know. It's only that it's never been any of the OTHER days, before.
+say mina You've got your timetable. You've got your spare timetable. You've... Poppy, why are you writing this down?
+say poppy [sad]So that I've got it. You were wearing the blue scarf. You said, 'timetable'.
+wait 0.4
+say finn Dad says the gulls up north have got yellow feet. I'm going to tell them hello from ours.
+say cass Mind the third step on that boat. It's slippy. ...That's not what I meant to say.
+say finn [love]I know, Dad.
+choice pim @? You came here on your own. Was it scary?|Yes. I'm glad I did it.=a|Somebody met me at the gate.=b|Take a turnip.=c
+label a
+say pim [happy]That's what I thought. You looked really scared. You had a really stupid hat.
+goto on
+label b
+say pim [happy]Then I'm going to do that. When I'm back. I'm going to be the one at the gate.
+goto on
+label c
+say pim [happy]I'm not taking a... all right. All right! Give me the turnip!
+label on
+go pim 99 48
+go poppy 98 49
+go finn 97 47
+wait 2.2
+hide pim
+hide poppy
+hide finn
+hide jory
+sfx bell
+sail boat 116 44 34
+act dot cheer right
+act gus cheer right
+act nettie cheer right
+act percival cheer right
+wait 3.0
+narrate They wave until there's nothing to wave at. Then they go on for a little while, in case.
+say percival C-count them back in on Friday. That's all it is. I've always counted them back in.
+renown 30
+look player
+wait 0.6
+end
+[wren_percival]
+when=map museum|year>= 5|ch wren:8|ch percival:5|hour 9-19
+fade out
+scene museum 17 11
+petals
+place wren 14 8 right
+place percival 16 8 left
+place juniper 15 7 down
+place ambrose 11 9 right
+place sunniva 12 9 right
+place pim 12 11 up
+place finn 13 11 up
+place poppy 11 11 up
+place mina 19 9 left
+place caspian 20 10 left
+place hesper 18 8 left
+fade in
+look 15 8
+narrate There's a notice on the door of the museum. It says 'SILENCE, PLEASE. WEDDING.'
+say juniper I looked up the proper words. There are nine different versions. I've brought the footnotes.
+say percival I've w-written mine down. It's a sum. If you take one, and you take one...
+wait 0.6
+say percival [sad]I've lost my place.
+say wren [love]It's two. I'd got that far on my own. Yes.
+sfx heart
+emote percival ♥
+say finn Is it finished? Did they do it? I blinked!
+say wren Now there'll be forty minutes of silent reading.
+narrate And there is. It's the loudest silence that Wickmere has ever heard. Then Caspian drops his lute.
+act caspian strum left
+act wren dance right
+act percival dance left
+wait 3.0
+renown 20
+heart wren 60
+heart percival 60
+look player
+wait 0.6
+end
+[roll_again]
+when=map town|seen letter|after 1040|hour 16-24
+fade out
+scene town 54 84
+night
+place barnaby 53 81 down
+place hesper 50 81 right
+place mina 56 81 down
+place isolde 55 83 up
+unless lantern_lit noiz
+goto crowd
+label noiz
+hide isolde
+label crowd
+gather 53 83
+fade in
+look 53 84
+narrate Ten years. The same paper, the same pen. There are a good many more lines on it now, and it goes over the page.
+say mina I've checked it. It balances. I'm not going to cry. I've scheduled that for eight o'clock.
+say barnaby They've asked me to read the names. I'd like to do one of them first.
+unless lantern_lit plain
+say barnaby Isolde Vane.
+wait 1.2
+say isolde Here.
+wait 0.8
+narrate It's only one word. She says it as if she were at school. Barnaby has to clean his glasses, and he doesn't wear glasses.
+goto names
+label plain
+say barnaby Hesper Quill.
+wait 0.8
+say hesper Here, dear. Where else would I be?
+label names
+narrate He reads them all. He doesn't lose his place. He doesn't add a joke. After each name, somebody answers.
+say barnaby And last, because it's alphabetical by farm. @.
+choice barnaby @?|Here.=a|I'm home.=b|(Raise your hand.)=c
+label a
+narrate It turns out to be quite a hard word to say.
+goto on
+label b
+say barnaby [love]Yes. Yes, I rather think you are.
+goto on
+label c
+narrate Nobody needs to look round. They all know where you're standing.
+label on
+say barnaby Then that's everybody. That's a village.
+sfx fanfare
+act all cheer
+sfx cheers
+fireworks
+music wedding
+wait 2.0
+say nettie I told 'em it was only a SMALL cannon!
+look 53 76
+wait 4.5
+renown 200
+look player
+narrate The Coast Council writes back a month later. The letter's very short. It says, 'Noted.' Greta has it framed.
+fade out
+scene town 54 84
+fade in
 end

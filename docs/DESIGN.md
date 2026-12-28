@@ -23,7 +23,20 @@ Each flame you bring back returns a piece of that night.
 | 5 | | the hundredth floor, where Isolde is still holding the door |
 | Finale | | the whole village, one lamp each, relights the lantern |
 
-The Gloam is grief that nobody would share, and the ending turns on that: *share the dark, and it's small.* Isolde afterwards lives at the Lamp House, below the tower, with thirty years of gossip to catch up on. Events continue into the second and third years.
+The Gloam is grief that nobody would share, and the ending turns on that: *share the dark, and it's small.* Isolde afterwards lives at the Lamp House, below the tower, with thirty years of gossip to catch up on. The village's own story then runs on for ten years, a chapter or so a year:
+
+| Year | |
+|---|---|
+| 1 | Barnaby's letter: what he did on the Night, read aloud, and the roll signed |
+| 2 | Ships come back to the harbour |
+| 3 | The river floods. Nettie takes a boat out in the dark for the first time since that night |
+| 4 | A straight road through the orchard is put to the vote, and gets a bend in it |
+| 5 | Barnaby steps down, and Mina is elected |
+| 6 | The Marlows come home, thirty-five years after they left |
+| 7 | Drought, and then rain |
+| 8 | Hesper is ninety |
+| 9 | Poppy, Pim and Finn leave to see the world, and come back on the Friday coach |
+| 10 | The roll is signed again |
 
 Eight villagers can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding three days later.
 
@@ -31,9 +44,43 @@ Eight villagers can be courted, each with their own scenes at two and six hearts
 
 Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle, the market and quay lie east of it, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
 
-Homes: the manor, the inn (four lodgers and staff), the store, Gable House (a clockmaker and a painter), the schoolhouse, the tea room, the chandlery (harbourmaster and nephew), the Net Loft (a fishing family), the clinic, the smithy, the Lamp House, and the carpenter and ranch across the river.
+Homes: the Quills' house, the inn (four lodgers and staff), the store, Gable House (a clockmaker and a painter), the schoolhouse, the tea room, the chandlery (harbourmaster and nephew), the Net Loft (a fishing family), the clinic, the smithy, the Lamp House, and the carpenter and ranch across the river.
+
+### Evenings at the inn
+
+Most of the village eats at the Lantern Rest from about five. On Fridays there is a party: bunting, a band, dancing, and rounds you can stand. The common room follows two pages of the Fields of Mistria wiki, [the inn](https://fieldsofmistria.wiki.gg/wiki/The_Sleeping_Dragon_Inn) and [its Fridays](https://fieldsofmistria.wiki.gg/wiki/Friday_Night_at_the_Inn), for what goes on there; the room and everybody in it are our own.
+
+### Talking
+
+Every villager has at least a hundred things to say, in `data/talk/<id>.txt`: everyday lines, which depend on friendship, season, weather, place, day and year, and ten chapters of their own story. A chapter waits until enough days have gone by and you're close enough, and it waits for good: nothing can be missed, and not talking to somebody never costs you anything. Answers only ever add friendship, sometimes with a third person. Nobody mentions a neighbour who hasn't moved in yet.
+
+```
+b+rain: An everyday line, for middling friends, in the rain. | An answer > +8 > What they say back.
+== Title :: What the journal says. :: 6 lit      (not before year 6, and only once the lantern is lit)
+- Spoken.      * Told.      {flag}- Only if the flag is set.
+? An answer > +40 +bram:10 !a_flag > What they say. // * And then what happens.
+```
+
+`a`, `b` and `c` are how well they know you. They also talk to each other when you're near (`_banter.txt`) and meet up on their days off (`_together.txt`).
+
+### Notices
+
+Neighbours pin up small jobs on four boards, once their own story has reached the right place. They never run out. The format is at the top of `errands.txt`.
 
 New villagers go at the end of `data/npcs3.txt`, since saves refer to them by position. Saves from before the town grew are fitted to the new map when loaded (`settle_into_new_maps`): belongings left in the village move to open ground nearby.
+
+### Mending the village
+
+The same winter the lantern went out, storms broke the village and families left. `sim::works` holds ten jobs, offered one at a time, each needing a town rank and a few quiet days after the last. A job goes from *broken*, to *raising* once its materials and gold are handed over (in parts, if you like), to *done* after some nights. Helping once a day costs an hour and 25 stamina and saves a day.
+
+- **Lamps, fountain:** the streets are dark and the basin is dry until they're mended.
+- **Tea room, school, net loft, Gable House:** boarded up. Nobody can go in, and their people don't live here, until they're done.
+- **Museum, chandlery:** open, but leaking. A mended chandlery adds 5% to everything shipped.
+- **Bakery, bandstand:** new, on empty plots. Toby moves out of the inn to bake with Nell, and Caspian plays on the green on Sundays.
+
+The farm has six jobs of its own (`works::FARM`): the farmhouse roof, floor, windows and hearth, each worth a little health or stamina, then the old coop and the old barn. The house looks better with each, down to the flowers under its windows. They're open from the first day, in any order and alongside the village's. Walk up to the building to see its plans. Bram's larger sizes come after, and his jobs put up scaffolding too.
+
+The map itself never changes: plots and houses always take up their finished space, so nothing you own is ever in the way of a building. Only the drawing, the doors and who is about depend on the stage. Drawings of ruins and scaffolding are made from the finished building (`art::ruin`): holes and tarpaulins go only where bare roof shows (`build::roof_mask`), and boards are cut to each window. Saves from before this existed keep every house and neighbour they had, and get the bakery and bandstand as new jobs. If they hadn't built a coop or barn, anything left where the ruins now stand moves to open ground nearby, and growing crops there come back as seeds.
 
 ## How it works, and where it came from
 
@@ -51,6 +98,8 @@ The two games' wikis were read for how their systems fit together. Names, text, 
 | Fishing | shadows show where to cast, then a bar to hold over the fish | both |
 | Crops, quality, shipping | seasons of 28 days, three grades above plain | Stardew |
 | Goods | kegs, jars, looms, furnaces | Stardew |
+| Sprinklers | seven, from a copper one that wets four squares to a tower that wets sixty | Stardew |
+| Mine finds | packs, urns and strongboxes to search; ten found weapons and five charms | both |
 | Animals | feeding, petting, moods, rarer coats | both |
 
 Sources: Fields of Mistria wiki: [The Player](https://fieldsofmistria.wiki.gg/wiki/The_Player), [Skills](https://fieldsofmistria.wiki.gg/wiki/Skills), [The Mines](https://fieldsofmistria.wiki.gg/wiki/The_Mines), [Friendship](https://fieldsofmistria.wiki.gg/wiki/Friendship), [Town improvement](https://fieldsofmistria.wiki.gg/wiki/Town_improvement). Stardew Valley wiki: [The Mines](https://stardewvalleywiki.com/The_Mines), [Friendship](https://stardewvalleywiki.com/Friendship), [Fishing](https://stardewvalleywiki.com/Fishing), [Animals](https://stardewvalleywiki.com/Animals), [Skills](https://stardewvalleywiki.com/Skills).
@@ -64,10 +113,14 @@ Exact numbers are in the [Almanac](ALMANAC.md).
 - **Faces at rest:** each `look` line in `crates/sim/data/npcs*.txt` names a head tilt (`tilt-3`) and an expression (`smirk`, `soft`, `calm`, `grin`, `shy`, `stern`, `wistful`). The portrait and the walking sprite both follow it. Sprites are 32×48.
 - **Interface:** smoked oak and aged brass, cream text, a round clock with hands. No bright blues. The pointer's companion is a small moth.
 - **Light:** lamps, windows, fires and glow-worms light the night in visible steps. All three colour channels take the step together, so the edge of a pool of light keeps its hue.
+- **Sun:** shadows are long and lie to the west at dawn, shrink by noon and stretch east by evening, and the light runs from rose through white to amber. The sun is up for fifteen and a half hours at midsummer and ten and a half at midwinter; lamps, shop windows and lights in houses go by the sun, not the clock.
+- **Indoors:** every home has separate rooms and is furnished for whoever lives there. Furniture has a top, a front and a height.
+- **Crops** stand apart in their rows, in three shapes each.
+- **Doors** are as tall as the people who use them.
 - **Trees:** ten wild kinds in three shapes each, plus six fruit trees, each with its own crown. Fruit sits singly or in pairs in the shaded hollows, and a bearing tree keeps its leaves green so the fruit reads. `farm::wild_tree` decides what grows where.
 - **Season and weather** are a pair of small brass-rimmed medallions beside the clock. The weather one shows the moon after dark.
 - **Roads:** on the farm and in the village they run straight, along the tile grid, so there are square plots to build on. Trails in the wilds bend.
-- **The map page** (`game::chart`) is drawn as an inked, colour-washed chart on old paper that changes with the season, your fields and your buildings.
+- **The map page** (`game::chart`) is drawn as an inked, colour-washed chart on old paper that changes with the season, your fields and your buildings. Buildings are small, each with its own mark; their names appear only when pointed at, and a red pennant flies where hands are wanted.
 - **Round things look round:** the foot of a well, barrel, pot or plinth curves like its rim.
 - **Stone:** rocks are solids cut by planes, in eight shapes. Ore runs across them in a seam. Each stretch of the mine dresses its stone (frost, moss, glowing cracks, runes) and strews its own litter on the floor.
 - **The Gloam** wears warm charcoal, with every light it has swallowed burning behind its ribs.

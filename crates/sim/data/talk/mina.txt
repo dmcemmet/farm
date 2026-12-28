@@ -1,0 +1,134 @@
+a: Please don't lean on the counter. It was varnished on Monday, and you weren't.
+a: The price is on the ticket. The ticket is on the shelf. The shelf is where it's always been.
+a: I don't haggle, dear. I once let a man haggle, and we were both ashamed.
+a: You'll want a list. People who come in without a list go home with a lampshade.
+a: Exact change? | Here you are. > +5 > [happy]Oh, that's a pleasure. That's a real pleasure. I could frame that. | Not quite. > +5 > I see. I'll fetch the small coins. We'll get through this together.
+a: Everything in this shop has a place. Oswin has a place too. He's just rarely in it.
+a: I've counted those beans. I'm not accusing anybody. I'm only saying that I know.
+a+morn: We open at nine. It's three minutes past. You're the fourth. I don't make the rules. Yes, I do.
+a+eve: I'm cashing up. You may talk, but not in numbers.
+a+rain: Umbrellas are by the door. They're dearer when it rains. That isn't greed, it's weather.
+b: I've put a line in the ledger just for you. It's called 'Sundries, pleasant'.
+b: I read a great deal. Mostly the backs of packets. ...And other things. It's not important.
+b: Oswin brings me a flower every day. I press them in the accounts. We had a very good spring.
+b: What sort of stories do you like? | Adventures. > +8 > Yes. With a storm in them. And a woman who's good with money. ...I only mean that you don't see many of those. | Love stories. > +8 > [surprised]Do you? With, say, a mysterious beekeeper? ...I'm only asking. For stock purposes.
+b: Poppy asked me for a reference number for her pocket money. I've never been so proud.
+b: People think I'm hard. I'm not. I'm accurate. It comes to the same thing on a Monday.
+b: When somebody's short, I write it in pencil. Pencil gets rubbed out. That's all that I'll say about it.
+b: Barnaby's sums come to me on the back of menus. I've learned to add up round the gravy.
+b: I had a daydream this morning. In the middle of the flour. I'd like you to forget that I said so.
+b+noon: I take eleven minutes for lunch. You may have three of them. You've used one.
+c: I don't count your money any more. I weigh your character. It came out about right.
+c: You've a nice way of standing in a doorway. As if you've brought the outside with you. ...That's rather good. Excuse me. I need a pencil.
+c: I dreamed I'd given everything away, and the shop was empty, and I was dancing in it. I woke up, and I checked the stock.
+c: May I read you a sentence? | Please do. > +10 > 'She had kept the accounts for so long that she'd forgotten she was owed anything.' ...It's from a book. It's from a book that somebody may be writing. | Is it an invoice? > +10 > [happy]It is NOT an invoice! ...It has the same margins.
+c: You're the only one I'd leave the till with. I want you to understand that I've never said that to anyone. Oswin is hearing it for the first time, from behind those sacks.
+c: If this shop were on fire, I'd save Poppy, Oswin, and the ledgers. And I'd shout for you. That's four things. I'd manage.
+c: I laughed so much at what you said that I gave a customer the wrong change. She's keeping it. I let her.
+spring+a: Seeds are in. One packet per person until I see how you behave.
+spring+b: Spring sales are up nine per cent. I bought a hat. It's a statistical hat.
+spring+c: I walked home by the blossom. It cost me six minutes. I've decided to write them off.
+summer+a: Straw hats, sun cream, and something for wasps. It's all by the till. I know what you need before you do.
+summer+b: Too hot to sell soup. I've put the soup in the window, and called it 'cold'. It's gone.
+summer+c: I shut the shop at four yesterday. FOUR. I sat in the garden with my shoes off. I kept waiting to be told off, and then I remembered that it's me who does that.
+fall+a: Buy your blankets now. In two weeks you'll want one, and in three weeks so will everybody else.
+fall+b: This is the season I like to sit by the lamp, and... balance the books. Yes. The books.
+fall+c: Oswin knits when he thinks I'm not looking. I write when I think that he's not looking. We've been not looking for eleven years. It's a very happy marriage.
+winter+a: Candles, matches, salt. And if you can't pay until spring, then you can't pay until spring. Don't make a speech of it.
+winter+b: It's stocktaking. I've counted four thousand and nine nails. I found it soothing. I've started again.
+winter+c: It's snowing, and there isn't a customer. Put the sign round. I'll make a pot of tea, and we'll be *closed*. Doesn't it sound wicked?
+sun: We're shut on Sundays, too. I sit inside, and I enjoy it.
+sat: That Zephyrine has undercut me on buttons. I respect it. I'll destroy her on string.
+fri: I've done tonight's float, tomorrow's float, and next week's. So yes. I'm coming out.
+inn: I'm paying for this drink. I want a receipt.
+inn+b: I've worked out what this room spends on a Friday. I'm not going to say. I'm just going to sit here and admire Dot.
+inn+c: There. Two drinks. I may become unreliable.
+party: I've put my handbag on the hook. I want everybody to know that that's a first.
+party+c: Oswin's a wonderful dancer. Nobody expects it. I noticed it across a room, once. I didn't sell a single thing for a week.
+dark: There's an old order in the ledger, for lamp oil. Forty barrels. It's marked 'paid'. It's the only page in the book that I can't make balance.
+lit: I found out what the forty barrels were for. I've written 'delivered' on it. I used the good ink.
+y2: Three ships' worth of customers! I've sold out of socks! I've never sold out of socks! I went and I stood in the empty sock drawer!
+y3: I gave it all away, in the flood. Every blanket. I didn't write down one of them. I've never felt so rich.
+y4: Goods in at half the price, if there's a road. I ran the numbers four times. The numbers say yes. I don't know why I keep running them.
+y5: So. I'm mayor. The first thing that I did was open all of the windows in that office. The second was to throw out the second drawer. It was all biscuits.
+y6: I've got a waiting list for houses. For HOUSES, dear. In Wickmere. I read it at night. It's better than a novel.
+y7: I'm rationing water, and nobody's shouted at me. That's how I know that it's serious.
+y8: The village made a profit. I didn't know what to do. I've bought a slide for the playground, and I'm calling it 'infrastructure'.
+y9: Poppy's trunk is by the door. I packed it by weight. I've put my own notebook in the bottom. She'll find it. She finds everything.
+y10: Ten years, and the books balance. To the penny. I closed them, and I thought, 'Well. That's a good ending.' And I ought to know.
+y5+c: People will keep calling me 'Madam Mayor'. I look round for her every time.
+b: I've a drawer that sticks. If you hear me swear at it, that's between me and the drawer.
+c: You always look me in the eye and ask how trade is. And then you wait. And then you ask how I am. I'm never ready for the second one.
+b: I'm told there's a new serial in the coast paper. 'The Lady of the Lighthouse'. I wouldn't know. I've heard that it's very good. I've heard the ending's going to be a shock.
+a: That's the third time that you've looked at that jug. Just buy the jug, dear. You'll dream about it.
+b: My mother ran this shop with one arm and a stare. I've got both arms. I've still not got the stare.
+c: I put a little extra in your bag. It's not a gift. It's a rounding error. I meant it.
+a: Loose tea or a packet? The packet's neater. The loose has more hope in it.
+b: Somebody asked if I was 'fun'. I've been thinking about it all week. I've drawn up two columns.
+b: Greta pays for everything with exact change, and a complaint. I look forward to both.
+b: Zephyrine wrote back to my note about the buttons. She'd drawn a little cart, driving over a little shop. I've had it framed. It's in the back.
+b: Percival buys chalk as other men buy flowers. He stands there and he chooses.
+b: Bettany won't take payment for my string bags. So I overpay her for the fish. She's noticed. So she's been giving me more fish. We've reached a crisis.
+b: Sable's tab is paid in jars. I've no idea what's in them. I've put them on the top shelf, with the label facing the wall.
+b: Barnaby and I go over the village books on Sundays. He brings the biscuits. I've never known a man so sorry about a decimal point.
+a: That's Hollis's account. It's mostly for ribbon. For the cow. I don't ask.
+a: No, you can't feed the scale.
+c: Dot and I were girls together. She was going to go to sea. I was going to be a dancer. And look at us, with an apron each. She winked at me on Friday. She'd remembered, too.
+c: Linnea came in for soap. She stood in front of the hats, instead. For ten minutes. I didn't disturb her. I wrote it down. She's a red.
+c: Wren knows. About Thursdays. She saves me the paper, with page six already folded back. She's never said one word. She did once say, 'What a cliffhanger,' to the teapot.
+fall+b: Emeric came in to buy ribbon. 'For a gate,' he said. I've known that boy since he was up to the counter. I gave him the good ribbon. I hope that the gate likes it.
+winter+b: I found Alder's old account. Thirty years. He owed for a ring box. I've written it off. It's the first time that I've ever cried in blue ink.
+y5+b: Ottilie sent me her congratulations. It said, 'Adequate.' I've read it to Oswin twice.
+y2+b: Jory paid for a hat. Then he paid for another hat. I've given him a card. After nine hats, he gets a string.
+== Closed on Wednesdays :: Mina disappears every Wednesday and won't say where.
+- We're closed on Wednesdays. People ask me why. I say, 'Stocktaking.' It isn't stocktaking.
+- You've seen ink on my cuff. I saw you see it. I'd rather that you didn't mention it to Oswin.
+? Your secret's safe. > +25 > Thank you, dear. It isn't anything wicked. It's worse. It's a *hobby*.
+? Are you writing something? > +30 > [surprised]Lower your voice! There are PEAS in here! They hear everything! ...How did you know? Was it the semicolon? I said a semicolon out loud last week.
+== The Lady of the Lighthouse :: Mina writes adventure stories under another name.
+- You may as well know. I'm M. P. Harrow. 'The Lady of the Lighthouse'. Every Thursday, in the coast paper, page six.
+- Forty-one chapters. She's got a cutlass and a head for figures. There's a mysterious beekeeper. He's very tall, in the book.
+? I've read it! It's wonderful. > +30 > Have you? HAVE you? What did you think of the bit with the... no. No, don't tell me. ...Was the cave too much? I worried about the cave.
+? Why keep it secret? > +30 > Because people buy flour from me, and they've got to trust the scales. Would you buy flour from a woman who's just had a duke thrown off a cliff?
+- Oswin suspects something. He thinks that I'm leaving him. Can you imagine? The poor man's been bringing me TWO flowers.
+== Two Flowers :: Oswin thinks his wife is keeping a terrible secret.
+- It's gone too far. He asked me last night, very quietly, whether I was happy. He'd got his good shirt on.
+{oswin_told}- He said that you'd told him to ask. I'm glad that somebody did.
+- I've been so busy being embarrassed that I never saw he was frightened.
+? Give him chapter one. > +40 +oswin:30 !mina_told > I'm going to put it on his pillow. I'll go and stand in the shop. In the dark. With the peas.
+? Tell him he's the beekeeper. > +40 +oswin:40 !mina_told > Oh, he mustn't know THAT! ...He'd be so pleased. He'd be so pleased, he'd fall over. All right. All right. I'll tell him that.
+== What Oswin Thought :: Oswin read all of Mina's stories in one night.
+- He read it all. All forty-one. In one night. I came down at six, and he was sitting there with the bees going round his head, and he was crying.
+? Good crying? > +40 +oswin:15 > He said, 'He's so much braver than me.' I told him that he wasn't. I told him that I'd just written down what I saw. Eleven years married, and I'd never thought to mention it.
+? What did he say about the cave? > +40 +oswin:10 > He said that bees wouldn't live in there. It's too damp. He was very gentle about it. I've moved the bees.
+== Arithmetic :: Mina is asked to stand for mayor and isn't sure that people like her.
+- Barnaby wants me to stand. When he goes. He asked me in front of the turnips.
+- I can do the sums. I've been doing the sums for years. But a mayor has got to be *liked*, dear. I'm not liked. I'm relied on.
+? It's the same thing here. > +45 > Is it? ...I've seven casseroles on my step, from the last time that I had a cold. I thought people were returning the dishes.
+? You wipe out debts in pencil. People know. > +45 > [surprised]They KNOW? But I was so careful! ...All of them? For how long? ...Good heavens. And nobody said. They just kept bringing me eggs.
+== Madam Mayor :: Mina finds out that the job isn't really about sums. :: 5
+- I had a man in the office today. He wanted a new gutter. I told him the cost, the date, and the size of the bracket. He didn't leave.
+- He just sat there. And I thought, 'It isn't about the gutter.' I put my pen down. I've never put my pen down before.
+? What was it about? > +45 > His wife's chair. It's empty. The gutter drips on it. He can't bear to move the chair. ...I moved the gutter to the top of the list. I didn't put down why.
+? You're good at this. > +45 > I'm good at noticing when a thing doesn't add up. It turns out that people don't, mostly. You've just got to stay with the page.
+== The Critic :: Somebody wrote a cruel review of Mina's book.
+- They've made it into a book. A real one. With a spine. And a man in the city has written about it. Shall I read you what he put?
+- 'The plot is absurd, and the heroine does far too much bookkeeping.'
+? What does he know? > +45 > I've looked him up. He's got two debts and a hat that he can't afford. I'm putting him in chapter ninety. He'll be eaten.
+? The bookkeeping's the best part. > +45 > It IS! She finds the smuggler by the RECEIPTS! It's never been done! Nobody's ever been caught by receipts before! ...You've read it. You really have. Oh, I do like you.
+== The Ledger of Small Things :: Mina shows you a different kind of account book.
+- I'd like to show you a ledger. It isn't the shop's.
+* It's a small blue book. 'Emeric mended the till. Nettie made Poppy laugh. @ asked how I was, and waited.' It goes on for years.
+- I started it the winter that my mother died. I was sure that I'd been left with nothing. So I thought that I'd better do an audit.
+? What's the total? > +50 > I've never added it up. It's the only column in my life that I've never added up. I think that if I did, I'd have to stop.
+? May I write something in it? > +50 > * You write a line. She reads it, closes the book, and holds it shut with both hands for a while. // - That's going in ink.
+== A Quiet House :: Poppy left for college, and the shop is very quiet. :: 9
+- It's so tidy. I hate it. There's no string on anything. Nobody's fingerprinted the butter in nine days.
+- I found a note under the till. 'If you're reading this, you miss me. Case closed.' She'd left it there in the SPRING.
+? Write to her. > +50 +oswin:10 > I've written every day. I've sent the good ones. The others say only, 'Come home,' and I've filed those under 'Returns'.
+? You raised a brave one. > +50 > I did. And I'd like to complain to the management. That's me, is it? ...Well, then. I'd like it noted that it was worth every penny.
+== The Last Chapter :: Ten years on, Mina finishes her story.
+- It's finished. The last chapter. She's given up the cutlass. She's bought a shop.
+- They'll be furious. They'll all want a battle. But I sat there, and I thought, 'What does she want, after all that?' And it was so simple.
+? What does she want? > +50 > She wants to open the door at nine, and see who's there. [love]That's the end. That's the last line. 'She turned the sign round, and they came in.' I cried on the good ink.
+? Will you put your real name on it? > +50 > I've done it. 'By Mina Penhallow.' It's in the window. Between the string and the soup. I've had four customers ask me whether the cave was real, and I told every one of them that it's damp.

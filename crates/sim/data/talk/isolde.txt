@@ -1,0 +1,135 @@
+a: Say something. Anything. I like hearing how it turns out.
+a: I keep saying 'excuse me' to doors. I leaned on one for a long time. We got close.
+a: Is that a new kind of hat, or did something land on you?
+a: You don't need to whisper round me. I've had whispering. Shout. Shout about onions.
+a: What did I miss, in thirty years? Just the main bits. | Not much. > +5 > [happy]LIAR! There's a kind of bun with JAM in it! | Quite a lot. > +5 > Start with the jokes. I'm thirty years behind on jokes. I laughed at a wheelbarrow this morning, and I think it was only a wheelbarrow.
+a: I look thirty, I know. The lantern doesn't let its keepers get old. I'm seventy-something. I'm planning to be extremely annoying about it.
+a: I've got a coat, a cup and a hook. I keep checking the hook.
+a+morn: MORNING! There's one every DAY! Did you know about this?
+a+noon: The sun's right on top of me. I'm standing here like a cat.
+a+eve: I always go a bit quiet when the light goes. Don't mind me. Just keep talking about whatever it was.
+a+rain: It's touching me! It's touching my whole FACE! I'm never going to own an umbrella.
+b: I sleep with the window open and the door open. If I could take the roof off, I would. Tamsin's been very understanding.
+b: Hesper used to mind me, when I was little. She'd have been about twenty. She tied me to a table with a hair ribbon. I've still got it.
+b: Barnaby crosses the road when he sees me. Then he crosses back. Then he doesn't know where he is.
+b: What do you do when you can't sleep? | I walk about. > +8 > Come by the tower. I'll be up. I'll be the one arguing with a lamp. | I count things. > +8 > I counted breaths. I got to nine figures. I don't recommend it. Sheep are much jollier.
+b: Oswin brought me a jar of honey, and he stood there, and he said, 'It must have been very dark.' That's all. Everybody else had brought me speeches.
+b: I ate an apple yesterday. It took me an hour. I cried at the pips.
+b: Greta told me about her Tom. I'd never known his name. All I'd heard was boots, coming DOWN. When everybody else's were going up. You don't forget that.
+b: The Gloam wasn't wicked, you know. It was just everybody's worst day, in one room, with nobody to talk to.
+b: I've got opinions about curtains now. I had no idea that I'd have opinions about curtains.
+b: I have an awful temper. Did nobody warn you? They've made me into a sort of saint. I once bit a bishop.
+b: The children follow me about. Pim asked if I'd had to go to the toilet. It's the only sensible question that anybody's put to me.
+c: I heard you coming, you know. In the mine. For weeks. This tiny little tapping, miles above me. I thought, 'Somebody's in a mood.'
+c: When you opened that door, I thought you were Odile. You've got her way of coming into a room as if you've forgotten something.
+c: I'm not brave. I want you to know that. I was just nearest.
+c: Shall I tell you the worst part? | If you want to. > +10 > It wasn't the dark. It was thinking that I was winning. I'd think, 'They're all up there, having their breakfast.' And I'd feel so pleased. And then I'd think, 'I wonder if they've saved me any.' | Tell me the best part. > +10 > [surprised]...Nobody's ever asked me that. The singing. It came down through the rock, on Midwinter. I couldn't hear the words. I just made up my own. They were very rude.
+c: You're the nearest thing that I've got to family. It's you and a moth.
+c: I've been trying to be angry. I thought I should. I've got it all ready. And then somebody comes up to me with a bun.
+c: Come and stand next to me for a minute. No reason. I'm just out of practice at having somebody there.
+spring+a: Everything's so GREEN! It's showing off! Look at it!
+spring+b: I rolled down the bank. I'm seventy-something! I went right through a nettle! I LOVED it!
+spring+c: I planted something. All by myself. I've been out to look at it nine times today. How do you ever sit down?
+summer+a: I'm burning. I've gone pink. I'm so happy.
+summer+b: I went in the sea in my nightdress. Tamsin held my shoes. She said that the whole beach had stopped. I should hope so.
+summer+c: It stays light so late that I forget to be frightened. I get all the way to bed, and I think, 'Oh! I forgot to!'
+fall+a: I'd remembered it as red. It's not red. It's about four hundred things.
+fall+b: Hollow Night's hard. Everybody puts on a frightening face for fun. I handed out the apples. I'm all right with apples.
+fall+c: There was a cold wind down the lane today, and my shoulder went up against the wall. Just by itself. I stood there, holding up somebody's house.
+winter+a: SNOW! Nobody walk on it! ...All right, EVERYBODY walk on it!
+winter+b: It's my birthday on the first. I've missed thirty of them. Dot says that she'll make me thirty cakes. I said that that's silly. I hope that she's not listening.
+winter+c: On the longest night I like to have the lamps lit. All of them. And I like to have you within shouting distance.
+sun: I went to church, and I sang the wrong hymn. It turns out they'd changed the hymn. I think that mine was better.
+sat: I bought a thing off that Zephyrine that I don't understand at all. It goes 'ping'. Go on. Press it. PING!
+fri: Friday! You can hear them warming up! Do you know what I'd have given, for one Friday?
+inn: Nobody make a fuss. I just want to sit here, in the middle, and have people reach across me for the salt.
+inn+b: Listen to that. It's just people. It's just people, being a bit too loud. I could eat it with a spoon.
+inn+c: That's your knee, touching my knee. I'm not complaining. I'm only reporting it. Leave it there.
+party: MOVE OVER! I've got thirty years of dancing to do, and I've got to be up at nine!
+party+c: I don't know any of these songs! I'm singing them ANYWAY! Come ON!
+lit: I go up at dusk and I say hello to them. The four of them. They all talk at once. Then I come down again, and I shut the door. And it's just a door.
+lit+c: It doesn't need a keeper. Not the way it did. It needs about two hundred people, each doing a bit. You've no idea what a relief that is.
+y2: I stood on the quay, and a sailor said, 'Who are you, miss?' And I said, 'Nobody.' It was WONDERFUL. He told me all about his feet.
+y3: I got everybody up the tower stairs, in the flood. I counted them past me. 'One. Two. Mind your head.' I got to the end. And then I went up, too. I just thought that you'd like to know that. I went UP.
+y4: They want to put lights along the road, if they build it. A hundred lamps. I said, 'And who's going to say good night to them?' There was a very long silence.
+y5: I ran the ballot box. I've got a name for being good with doors.
+y6: One of the new children asked me if I was in a book. I said yes. She asked if I died at the end. I said, 'No! I get a bun!'
+y7: No rain. I dream about that first shower. I'd give it back, if it'd help. I'd give them all of it but the one on my face.
+y8: Hesper's ninety, and I'm seventy-eight, and I've got one grey hair. She's livid. She found it. She's asked if she can have it.
+y9: I'm getting wrinkles! Look! There! When I laugh! I've been waiting for those!
+y10: I'm forty. Or I'm eighty. I've had one candle of each. I blew them both out, and I didn't mind at all when it went dark.
+a: You've got to stop thanking me. I'll start charging.
+b: I went back and looked at the mine. From the outside. It's only a hole in a hill. I gave it a wave.
+b: I'm teaching Alder to laugh again. He's coming on. He did one on Thursday that nearly had a middle.
+c: If I grab hold of your sleeve, it isn't because I'm falling. I just like to check.
+c: Juniper's doing my whole story, for the museum. I keep telling her, 'Put in the bishop.'
+b: You know what's the hardest thing? Shopping. Mina said, 'Which jam?' There were NINE. I had to go and sit on the step.
+b: I talk too much. I know that. I'm using up the backlog.
+spring+dry: Quick, come outside. There's a cloud that looks like a pig. I've been guarding it for you.
+c: Some days I'm a story, and some days I'm a person. I'm always a person with you. Thank you for that.
+b: Poppy asked me if I'd forgiven the town. I said, 'Most Tuesdays.' She wrote it down.
+b: Greta shouted at me for not eating. I haven't been shouted at in thirty years! I nearly kissed her!
+b: Jory gave me a tour of the harbour. He fell off it twice. I haven't enjoyed anything so much since the buns.
+b: Pim asked if he could hold a door shut with me. For fun. We held the pantry. Gus was in the pantry.
+b: Mina's found out that I'm still owed wages. Thirty years of them. She's worked it out with INTEREST. I've bought everyone a bun, and I've hardly made a dent.
+b: Emeric showed me a rose on that gate, with no name on it. He said, 'I didn't know who it was for.' I said, 'It might be for me.' He gave me his hanky. It was mostly oil.
+b: Caspian's put me in a ballad. I've got raven hair in it. I said, 'It's RED.' He said that nothing rhymes with it. I said, 'BED. BREAD. FED. DEAD.'
+a: I've been introduced to a fork with a mixer on it. An egg thing. You turn the handle. I've done four dozen eggs.
+a: Do I know you? No! That's what's so good about you! I get to START!
+c: Edda put me back in the tapestry. I went to look. There's a hole that she left in. I put my finger in it. It's just the right size.
+c: Linnea says that I'm fit as a flea, and I'm to sleep more. I told her what I see when I shut my eyes. She didn't write it down. She just moved her chair.
+c: I took my shoes off in the inn, and nobody minded. I've never told anyone how much I'd thought about that. Shoes.
+spring+b: Oswin let me hold a queen. A bee one. She weighs nothing at all, and everybody's just mad about her. I said, 'You poor thing.'
+summer+b: Maren took me out in a boat. I wanted to see the light from the front. I'd only ever seen it from behind.
+fall+b: Hollis has named a calf after me. She doesn't like shut gates. He's had to take them all off.
+winter+b: Nettie says that she steered by me, once. In a gale. 'You were bang on time, lass.' I'm having that on my gravestone. In about fifty years.
+y5+b: Barnaby raises his cap to me, every single morning. I raise a bun to him. We've got a sort of system.
+y6+b: Some of them left because it got dark. They come up to me, and they say sorry. I say, 'Did you have a nice time? What was the weather like? Tell me EVERYTHING.'
+== The Door :: Isolde isn't used to doors that open.
+- Can I tell you something stupid? I can't shut the bedroom door. I just can't do it. I get my hand on it, and then it's an hour later, and I'm still standing there.
+? Leave it open, then. > +25 > Tamsin said that. She took it off its hinges! She didn't make a face, or anything. She got a screwdriver, and she took it off, and she said, 'There. Now it's a hole.' I laughed until I hiccuped.
+? That isn't stupid. > +25 > It's a bit stupid. It's a very nice door. It's got a flower on it. ...I'll get there. I've got time. Isn't that funny? I've got TIME.
+== Letters from Odile :: Isolde is reading thirty years of letters from your great-aunt.
+- She wrote to me, you know. Odile. Every winter. She'd no way to send them. Vesper kept them in the wall. There are thirty, and I'm reading one a week. I don't want to run out.
+- This one says, 'Izzy. We've got a new mayor. He fell in the fountain while he was mending it.' She KNEW me. She knew that I'd want to hear about the fountain.
+? Were you angry with her? > +30 > For about nine years. She let go, and I didn't. That's how I saw it. And then it wore off, and what was left was just... I wanted to tell her about it. Isn't that awful? She was the one I wanted to complain to.
+? What do the others say? > +30 > They get shorter. She was getting old. The last one only says, 'The girl's coming. Or the boy. I've left them the farm. They'll have to do the stairs, I'm no good at them now. Save me a seat.' That's you, @. That's YOU she's on about.
+== The Bishop :: Isolde wants people to stop treating her like a saint.
+- They want to put up a statue! Of ME! Barnaby's drawn it. I've got my eyes up to heaven, and I'm holding a lily. What would I be doing with a LILY?
+? You'd rather have the bishop. > +35 +barnaby:10 > YES! Me, biting a bishop! In bronze! Children could climb on it! ...He's gone very pale. But he's written it down.
+? What would you like instead? > +35 +barnaby:15 > A bench. That's all. Outside the mine. So that if anybody comes up out of there in a bad way, there's somewhere to sit, and somebody might sit next to them.
+== What I Said to Barnaby :: Isolde and Barnaby finally talked.
+- We had it out. Me and Barnaby. In the garden, with Hesper asleep in the chair. He'd written it all down. It was eleven pages. I took it off him, and I sat on it.
+- And I said, 'Did you save me any breakfast?' And he just stared at me. And I told him. How I used to think about it, down there. Everybody at breakfast.
+? What did he do? > +40 +barnaby:20 > He went inside. I thought that he'd run off. And he came back with an egg. It was one o'clock in the afternoon. He'd done it with soldiers. He stood there, with a tea towel over his shoulder, and he said, 'It's thirty years cold, Miss Vane. But I've warmed it up.'
+? Have you forgiven him? > +40 +barnaby:15 > He asked me that. I said that it's not a door. It doesn't just open. It's more like the tide. It comes in a bit, and it goes out a bit. But, on the whole, Barnaby, you're getting wet.
+== The Third Step :: Isolde has feelings that she isn't sure what to do with.
+- Can I ask you something? You know about people. I've got rusty.
+- There's a person. And she puts out two cups. And when I've had a bad night, she doesn't ask. She just comes and sweeps the step that I'm sitting on. The same step. For an hour. What does that mean?
+? It means she loves you. > +40 +tamsin:20 > [surprised]...Oh. OH. I'd thought that it was a very dirty step.
+? What do you feel? > +40 +tamsin:20 > I feel like I've come in from the cold, and there's a coat hook, and my name's been on it the whole time. ...I'm going to be sick. In a nice way.
+== Two Cups :: Isolde told Tamsin how she feels.
+- I told her. I had it all worked out. I got to the third step, and I fell over it. I went flat on my face. I said it into the floor.
+- I said, 'I'd like to stay. Not for the lantern. For you.' And there was this great long nothing. I thought, 'Well, I've survived worse.'
+? What did Tamsin say? > +40 +tamsin:20 > She said, 'I've been keeping that hook for you since before I knew that you were real.' And then she said, 'You've got dust on your nose.' She got her duster out. She was SHAKING, @. She's never shaken in her life.
+? I'm so glad. > +40 +tamsin:20 > I'd held on for thirty years because I had to. I'd forgotten that you could do it because you want to. It's a completely different set of muscles.
+== A Bad Night :: Isolde had a hard night and came to find you.
+- I'm all right. I'm just walking. Can I walk with you? It was one of those nights. I woke up, and I had my back against the wall, and I was counting. I'd got to four thousand.
+? What helps? > +45 +tamsin:10 > Stupid things. Tell me what you had for supper. Tell me about the hen that got in the kitchen. ...Go on. What did she DO? ...She DIDN'T.
+? I'm here. > +45 +tamsin:10 > I know. Isn't that ridiculous? I got as far as your gate, and I could see your light on. I didn't even need to knock. I just stood there and I thought, 'Oh, yes. That's right. That's how it came out.'
+== The Girl on the Stairs :: Isolde helped someone who was hiding from the world.
+- There was a boy in the mine. He'd gone down there because his dad had died. He'd sat down in the dark, on floor two, and he wouldn't come up.
+- They all looked at me. As if I'd know. And I DID know. That's what was so strange.
+? What did you do? > +45 > I went down. I wasn't sure that my legs would do it. I sat on the step next to him. And I said, 'It's good, isn't it? It's nice and quiet. But they don't do breakfast.' And after about an hour, he said, 'What sort of breakfast?'
+? That must have been hard for you. > +45 > I stood at the top, and I nearly couldn't. And then I thought, 'Somebody came for me.' And the stairs just went by. We came up together. I made him go first. I thought about it. And then I didn't. We went up side by side. It's a bit of a squeeze.
+== The Last Letter :: Isolde wrote a letter back to Odile.
+- I finished them. Odile's letters. Years ago, really. I kept it to myself. I'd been reading the last one over and over. 'Save me a seat.'
+- And I thought, 'She wrote me thirty letters. And I never wrote back. That's just RUDE.' So I've done it.
+? What does it say? > +50 > 'Dear Odile. You were right about the fountain. The buns have got jam in them. Your young farmer leaves the gate open. I'm not cross any more. I've saved you a seat, and I'm keeping my coat on it. There's no hurry. Love, Izzy.'
+? Where will you send it? > +50 > I read it to the kitchen window. At your place. I hope you don't mind. You were out with the cows. I opened it as wide as it'd go, and I read it LOUD. And do you know, @, I swear to you, somebody threw a turnip.
+== Breakfast :: Ten years on, Isolde asks you to come to breakfast.
+- Come to breakfast. I'm serious. Now. I know you've eaten. Come ANYWAY.
+* The tower door is open. There's a long table, outside, on the headland, in the sun. The whole village seems to be sitting at it, and passing the jam. There are two seats left.
+- I used to think about this. This, EXACTLY this. I had it all laid out, in my head. Who'd be next to who. Who'd burn the toast. It's what I held the door shut WITH.
+? Is it how you imagined it? > +50 > No. It's louder. Pim's got egg on the ceiling, and we haven't got a ceiling. Hesper's called me by the wrong name twice. [love]And somebody I hadn't even thought of is sitting in the best seat. I didn't know you, you see. I'd left a gap. I didn't know what it was for.
+? They saved you some. > +50 > [love]They saved me some. ...Oh, look at me. I got through thirty years without a peep, and I'm going to be finished off by a boiled egg. Sit DOWN. Pass me the salt. Reach right across somebody.

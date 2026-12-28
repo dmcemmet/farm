@@ -40,7 +40,24 @@ impl Default for View {
     fn default() -> Self { View { cam: (0.0, 0.0), bits: vec![], nums: vec![], shake: 0.0, flash: 0.0, emotes: vec![], ground: Img::new(16, 16), ground_id: 0, wet: vec![], seed: 1, ground_key: (None, 9, 0, 0), snap: true, leaf_t: 0.0, hide_player: false, busy: false, stir: false } }
 }
 
-struct Dc<'a> { a: &'a mut Atlas, items: Vec<(i32, Quad)>, lights: Vec<Light>, cx: i32, cy: i32, w: i32, h: i32 }
+struct Dc<'a> { a: &'a mut Atlas, items: Vec<(i32, Quad)>, lights: Vec<Light>, cx: i32, cy: i32, w: i32, h: i32, sun: Sun }
+/// Where shadows fall just now: how far they lean and how long they are, for each pixel of height, and how dark.
+#[derive(Clone, Copy, Default)]
+pub struct Sun { pub lean: f32, pub len: f32, pub dark: u32 }
+impl Sun {
+    /// The sun comes up over the sea, stands behind the reader at one o'clock, and goes down over the hills.
+    pub fn at(hour: f32, w: Weather, day: (f32, f32)) -> Sun {
+        if matches!(w, Weather::Rain | Weather::Storm | Weather::Snow) { return Sun::default() }
+        let (up, down) = day;
+        // it moves in ten-minute steps, so that a still picture stays still
+        let h = (hour * 6.0).floor() / 6.0;
+        if h <= up || h >= down { return Sun::default() }
+        let a = (h - 13.0) / if h < 13.0 { 13.0 - up } else { down - 13.0 };
+        let long = 1.0 - (down - up - 13.0) * 0.11; // low in winter, high in summer
+        let dark = 92.0 * ((h - up) / 1.2).min((down - h) / 1.4).clamp(0.0, 1.0);
+        Sun { lean: a * 1.45 * long, len: (0.3 + 0.26 * a * a) * long, dark: dark as u32 }
+    }
+}
 impl Dc<'_> {
     fn seen(&self, x: i32, y: i32, w: i32, h: i32) -> bool { x + w > self.cx && y + h > self.cy && x < self.cx + self.w && y < self.cy + self.h }
     fn get(&mut self, tag: &str, n: &[u32], f: impl FnOnce() -> Img) -> Sp { self.a.get(key(tag, n), f) }
@@ -50,7 +67,21 @@ impl Dc<'_> {
     fn stand(&mut self, s: Sp, tx: i32, ty: i32, w: i32, h: i32, z: i32, tint: u32) {
         let x = tx * 16 + w * 8 - s.w as i32 / 2;
         let y = (ty + h) * 16 - s.h as i32;
+        if z > -20000 { self.cast(s, x, y + s.h as i32 - 1, false) }
         if self.seen(x, y, s.w as i32, s.h as i32) { self.push(z, quad(s, x, y).tint(tint)) }
+    }
+    /// The shadow a sprite throws on the ground from its foot at `y`.
+    fn cast(&mut self, s: Sp, x: i32, y: i32, flip: bool) {
+        if self.sun.dark == 0 || s.h < 9 { return }
+        let (len, lean) = (((s.h as f32 * self.sun.len) as i32).max(3), (s.h as f32 * self.sun.lean) as i32);
+        if !self.seen(x + lean.min(0), y - len, s.w as i32 + lean.abs(), len) { return }
+        self.push(-29000, quad(s, x, y - len).size(s.w as i32, len).flip(flip).flat(self.sun.dark << 24 | 0x1c2820).lean(lean));
+    }
+    /// Indoors things only darken the boards they stand on.
+    fn contact(&mut self, tx: i32, ty: i32, w: i32, h: i32) {
+        let ww = w * 16 + 6;
+        let s = self.get("contact", &[ww as u32], || { let mut im = Img::new(ww, 11); for y in 0..11 { for x in 0..ww { let e = (x.min(ww - 1 - x) as f32 / 4.0).min((10 - y) as f32 / 4.0).min(1.0); if e > 0.0 { im.set(x, y, ((e * 92.0) as u32) << 24 | 0x2a1a14) } } } im });
+        self.push(-25000, quad(s, tx * 16 - 1, (ty + h) * 16 - 7));
     }
     fn light(&mut self, x: i32, y: i32, r: i32, color: u32, power: i32) {
         let (x, y) = (x - self.cx, y - self.cy);
@@ -64,14 +95,17 @@ impl Dc<'_> {
 }
 
 fn hash_look(l: &Look) -> u32 { let k = key(&format!("{l:?}"), &[]); (k ^ k >> 32) as u32 }
-fn wall_prop(k: &str) -> bool { matches!(k, "window" | "painting" | "wallshelf" | "cavelight" | "mineexit") }
+fn wall_prop(k: &str) -> bool { art::room::hung(k) || matches!(k, "window" | "painting" | "wallshelf" | "cavelight" | "mineexit" | "bottles" | "dartboard" | "bigfish") }
 
 /// Colour of daylight at an hour, 0xRRGGBB.
-pub fn daylight(h: f32, w: Weather, season: usize) -> u32 {
-    let keys: [(f32, u32); 8] = [(5.0, 0xb0b0d8), (6.0, 0xffe8d8), (7.5, 0xffffff), (16.5, 0xffffff), (18.0, 0xffd8a8), (19.2, 0xb8a0a8), (20.5, 0x6870b0), (26.0, 0x4a5298)];
-    let shift = if season == 3 { 1.0 } else if season == 1 { -0.7 } else { 0.0 };
-    let h = if h > 12.0 { h + shift } else { h };
-    let mut c = keys[7].1;
+/// `day` is when the sun rises and sets.
+pub fn daylight(h: f32, w: Weather, day: (f32, f32)) -> u32 {
+    // night, first light, sunrise, morning gold, noon, afternoon, golden hour, sunset, dusk, night
+    let keys: [(f32, u32); 12] = [(4.6, 0x5c6c84), (5.6, 0xa8acb8), (6.2, 0xf4cdb0), (7.2, 0xffe6c4), (9.0, 0xfff8ea), (11.5, 0xffffff), (14.5, 0xfffefa), (16.8, 0xfff0d0), (18.0, 0xffd098), (19.0, 0xe0a088), (20.2, 0x78869a), (26.0, 0x4c5e74)];
+    // the table is for an even day, 6 till 7; stretch the real one over it
+    let (up, down) = day;
+    let h = if h < up { 6.0 - (up - h) } else if h < 13.0 { 6.0 + (h - up) / (13.0 - up) * 7.0 } else if h < down { 13.0 + (h - 13.0) / (down - 13.0) * 6.0 } else { 19.0 + (h - down) };
+    let mut c = keys[11].1;
     for k in keys.windows(2) { if h < k[1].0 { c = mix(rgb(k[0].1), rgb(k[1].1), ((h - k[0].0) / (k[1].0 - k[0].0)).clamp(0.0, 1.0)); break } }
     let m = match w { Weather::Rain => 0xb8c4dcu32, Weather::Storm => 0x98a4c4, Weather::Snow => 0xe8ecfc, _ => 0xffffff };
     let f = |k: u32| ((c >> k & 255) * (m >> k & 255) / 255) << k;
@@ -80,7 +114,7 @@ pub fn daylight(h: f32, w: Weather, season: usize) -> u32 {
 
 pub fn look_of(w: &World, id: &str) -> Look {
     if id == "player" { return w.p.avatar.look() }
-    sim::data::npc_ix(id).map(|i| DATA.npcs[i].look.clone()).unwrap_or_else(|| w.p.avatar.look())
+    sim::data::npc_ix(id).map(|i| w.look(i)).or_else(|| sim::event::stranger(id).map(|s| sim::data::parse_look(s.2))).unwrap_or_else(|| w.p.avatar.look())
 }
 
 impl View {
@@ -134,6 +168,7 @@ impl View {
         if self.leaf_t <= 0.0 && w.p.map.outdoor() {
             self.leaf_t = 0.55;
             for p in &m.props {
+                if w.prop_stage(w.p.map, &p.kind) != sim::works::Stage::Done { continue }
                 if let Some((cx, cy)) = art::build::chimney_at(&p.kind) {
                     let iw = p.w * 16 + 16;
                     let hh = match art_h(&p.kind) { Some(h) => h, None => continue };
@@ -152,6 +187,7 @@ impl View {
         let f = |p: f32, v: f32, s: f32| if s <= v { s / 2.0 } else { p.clamp(v / 2.0, s - v / 2.0) };
         let (mut px, mut py) = (w.p.x, w.p.y - 12.0);
         if let Some(s) = &w.scene { if let Some(a) = s.line.as_ref().and_then(|l| l.who.as_ref()).and_then(|id| s.actors.iter().find(|a| &a.id == id)) { px = (px + a.x) / 2.0; py = (py + a.y - 12.0) / 2.0 } }
+        if let Some((x, y)) = w.scene.as_ref().and_then(|s| s.look) { (px, py) = (x, y - 12.0) }
         (f(px, vw as f32, mw), f(py, vh as f32, mh))
     }
 
@@ -177,8 +213,9 @@ impl View {
         self.bake(w);
         let to = self.aim(w, f.w, f.h);
         let d = ((to.0 - self.cam.0).powi(2) + (to.1 - self.cam.1).powi(2)).sqrt();
-        if self.snap || d > 260.0 { self.cam = to; self.snap = false } else if d > 0.4 {
-            let k = 1.0 - (-dt * 9.0).exp();
+        let pan = w.scene.as_ref().is_some_and(|s| s.look.is_some());
+        if self.snap || d > 260.0 && !pan { self.cam = to; self.snap = false } else if d > 0.4 {
+            let k = 1.0 - (-dt * if pan { 2.2 } else { 9.0 }).exp();
             self.cam.0 += (to.0 - self.cam.0) * k; self.cam.1 += (to.1 - self.cam.1) * k;
             self.busy = true;
         }
@@ -190,10 +227,11 @@ impl View {
         let out = id.outdoor();
         let season = if out { w.season() } else { 0 };
         let night = w.scene.as_ref().is_some_and(|s| s.night);
-        let hour = if night { 23.5 } else { w.hour() };
-        let dusk = hour > 18.0 - if w.season() == 3 { 1.0 } else { 0.0 } || hour < 6.2;
+        let hour = if night { 23.5 } else { w.scene.as_ref().and_then(|s| s.hour).unwrap_or(w.hour()) };
+        let (up, down) = w.sun();
+        let dusk = hour > down - 0.9 || hour < up + 0.5;
         let lit = dusk || w.raining();
-        let mut c = Dc { a: atlas, items: Vec::with_capacity(600), lights: vec![], cx, cy, w: f.w, h: f.h };
+        let mut c = Dc { a: atlas, items: Vec::with_capacity(600), lights: vec![], cx, cy, w: f.w, h: f.h, sun: if out && !night { Sun::at(hour, w.sky(), w.sun()) } else { Sun::default() } };
 
         // ---- liquid under the baked ground ----
         let (x0, y0) = (cx.div_euclid(16).max(0), cy.div_euclid(16).max(0));
@@ -229,7 +267,8 @@ impl View {
                 if let Some(cr) = &s.crop {
                     let d = cr.def();
                     let stage = if cr.regrowing { d.stages.len() - 1 } else { cr.stage as usize };
-                    let sp = c.get("crop", &[cr.item.0 as u32, stage as u32, cr.ripe() as u32, cr.dead as u32], || art::props::crop(&d.form, d.item.key(), stage, d.stages.len(), cr.ripe(), cr.dead, d.a, d.b));
+                    let look = hash(x, y, 41) % art::crops::LOOKS;
+                    let sp = c.get("crop", &[cr.item.0 as u32, stage as u32, cr.ripe() as u32, cr.dead as u32, look], || art::crops::crop(&d.form, d.item.key(), stage, d.stages.len(), cr.ripe(), cr.dead, d.a, d.b, look));
                     let near = (w.p.x - x as f32 * 16.0 - 8.0).abs() < 10.0 && (w.p.y - y as f32 * 16.0 - 10.0).abs() < 8.0 && w.p.moving;
                     let sway = if near { (ticks % 2) as i32 * 2 - 1 } else if stage > 1 && (ticks / 6 + x as u32) % 5 == 0 { 1 } else { 0 };
                     c.push(y * 16 + 13, quad(sp, x * 16 - 2 + sway, y * 16 + 14 - 32));
@@ -239,6 +278,7 @@ impl View {
         self.props(w, &mut c, season, lit, dusk, t);
         self.objects(w, &mut c, season, lit, t);
         self.people(w, &mut c, t);
+        if let Some(s) = &w.scene { self.staging(w, s, &mut c, season, t) }
         if let Some(mine) = &w.mine { if id == MapId::Mine { self.monsters(mine, &mut c, t) } }
         self.critters(w, &mut c, t, season, dusk);
 
@@ -246,6 +286,13 @@ impl View {
         if let Some(((tx, ty), good)) = target {
             let sp = c.get("target", &[good as u32], || { let mut im = Img::new(16, 16); let k = if good { 0xe0fff0b0 } else { 0x80ffffff }; for (x, y, a, b) in [(0, 0, 1, 1), (15, 0, -1, 1), (0, 15, 1, -1), (15, 15, -1, -1)] { for i in 0..5 { im.set(x + a * i, y, k); im.set(x, y + b * i, k) } } im });
             c.push(-29000, quad(sp, tx * 16, ty * 16));
+            // which tiles this sprinkler would reach, or the one already standing there does
+            let held = w.p.held().filter(|_| id == MapId::Farm).map(|s| s.id.key()).filter(|k| k.starts_with("sprinkler"));
+            let there = match w.obj(id, tx, ty) { Some(Obj::Machine { id, .. }) if id.key().starts_with("sprinkler") => Some(id.key()), _ => None };
+            if let Some(k) = there.or(held) {
+                let sp = c.get("reach", &[], || { let mut im = Img::new(16, 16); for i in 1..15 { for j in 1..15 { let edge = i == 1 || j == 1 || i == 14 || j == 14; im.set(i, j, if edge { 0x90f0e0b8 } else { 0x40e8d098 }) } } im });
+                for (x, y) in sim::farm::sprinkled(k, (tx, ty)) { c.push(-29500, quad(sp, x * 16, y * 16)) }
+            }
         }
         // ---- fishing ----
         if let Some(fi) = &w.fishing { self.fishing(w, fi, &mut c, t) }
@@ -265,12 +312,12 @@ impl View {
         f.world.extend(c.items.iter().map(|i| i.1));
 
         // ---- weather ----
-        if out && !night {
+        if out && (!night || w.scene.as_ref().is_some_and(|s| s.sky.is_some())) {
             let wt = (t * 15.0).floor() as i32;
             let white = c.a.white;
-            match w.weather {
+            match w.sky() {
                 Weather::Rain | Weather::Storm => {
-                    let n = if w.weather == Weather::Storm { 150 } else { 90 };
+                    let n = if w.sky() == Weather::Storm { 150 } else { 90 };
                     for i in 0..n {
                         let sp = 15 + (hash(i, 0, 7) % 6) as i32;
                         let x = ((hash(i, 1, 7) % 2000) as i32 - wt * sp / 3 - cx).rem_euclid(f.w + 40) - 20;
@@ -289,10 +336,10 @@ impl View {
                 _ => {}
             }
             let petals = w.scene.as_ref().is_some_and(|s| s.petals) || w.fest.as_ref().is_some_and(|x| DATA.fests[x.def].id == "blossom");
-            let n = if petals { 70 } else if w.weather == Weather::Wind { 40 } else if season == 2 { 8 } else if season == 0 && w.weather == Weather::Sun { 6 } else { 0 };
+            let n = if petals { 70 } else if w.sky() == Weather::Wind { 40 } else if season == 2 { 8 } else if season == 0 && w.sky() == Weather::Sun { 6 } else { 0 };
             let cols: [u32; 3] = if petals || season == 0 { [0xffc0d8, 0xffe0ec, 0xf8a0c0] } else if season == 2 { [0xe88038, 0xc84830, 0xf0b840] } else { [0x88c858, 0x68a840, 0xb0e078] };
             for i in 0..n {
-                let sp = if w.weather == Weather::Wind { 5 } else { 1 } + (hash(i, 0, 5) % 2) as i32;
+                let sp = if w.sky() == Weather::Wind { 5 } else { 1 } + (hash(i, 0, 5) % 2) as i32;
                 let x = ((hash(i, 1, 5) % 2000) as i32 + wt * sp - cx).rem_euclid(f.w + 8) - 4;
                 let y = ((hash(i, 2, 5) % 2000) as i32 + wt * 2 / 3 + ((wt + i * 11) as f32 / 7.0).sin() as i32 * 3 - cy).rem_euclid(f.h + 8) - 4;
                 let flip = (wt / 3 + i) % 2;
@@ -301,7 +348,8 @@ impl View {
         }
 
         // ---- light ----
-        let amb = if night { 0x5058a0 } else if out { daylight(hour, w.weather, w.season()) } else if id == MapId::Mine { [0x8478a0, 0x6888a8, 0x7c8868, 0x986058, 0x74707a][m.biome.min(4) as usize] } else if id == MapId::Void { 0x40386c } else if hour > 19.0 || hour < 6.3 { 0xb89890 } else if w.raining() { 0xd0d0e0 } else { 0xffffff };
+        let amb = if night { 0x5058a0 } else if out { daylight(hour, w.sky(), w.sun()) } else if id == MapId::Mine { [0x8478a0, 0x6888a8, 0x7c8868, 0x986058, 0x74707a][m.biome.min(4) as usize] } else if id == MapId::Void { 0x40386c } else if id == MapId::Inn && (hour > down || hour < up + 0.2) { 0xd4b09c } else if hour > down || hour < up + 0.2 { 0xb89890 } else if w.raining() { 0xd0d0e0 } else { 0xffffff };
+        let amb = if w.scene.as_ref().is_some_and(|s| s.past) { if night { 0x8a7a68 } else { 0xe0c498 } } else { amb };
         f.ambient = amb & 0xffffff;
         let bright = (amb >> 16 & 255) + (amb >> 8 & 255) + (amb & 255);
         if bright < 640 {
@@ -321,10 +369,12 @@ impl View {
 
     fn props(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, dusk: bool, t: f32) {
         let id = w.p.map;
+        if id == MapId::Town { if let Some(s) = w.current_work() { let (x, y) = s.sign; let sp = c.get("notice", &[], art::ruin::notice); c.shadow(x * 16 + 8, y * 16 + 13, 14); c.push(y * 16 + 12, quad(sp, x * 16 - 3, y * 16 - 17)) } }
         let m = w.map(id);
         let fr = (t * 5.0) as u32 % 4;
         let slow = (t * 1.6) as u32 % 8;
         for p in &m.props {
+            if p.kind == "plaza" { let sp = c.get("plaza", &[season as u32], || art::props::prop("plaza", 0, season, 0, false, "")); c.stand(sp, p.x, p.y, p.w, p.h, -31000, 0xffff_ffff); continue }
             if !c.seen(p.x * 16 - 40, (p.y + p.h) * 16 - 250, p.w * 16 + 80, 260) { continue }
             let z = (p.y + p.h) * 16 - if p.h > 1 { 2 } else { 4 };
             let k = p.kind.as_str();
@@ -348,10 +398,26 @@ impl View {
                 }
                 _ => {}
             }
-            let var = match k { "farmhouse" => w.p.house as u32, "table" => (p.w * 100 + p.h) as u32, "counter" => p.w as u32, "lantern_tower" => w.flag("lantern_lit") as u32, "mine_gate" => w.flag("mine_open") as u32,
+            let var = match k { "farmhouse" => w.p.house as u32, "table" => (p.w * 100 + p.h) as u32 + if id == MapId::Inn && p.var == 1 { 0 } else { p.var % 4 * 10000 }, "counter" | "doorway" => p.w as u32, "hearth" => (p.y > 1) as u32, "lantern_tower" => w.flag("lantern_lit") as u32, "mine_gate" => w.flag("mine_open") as u32,
                 "flame_shrine" => ["flame_root", "flame_tide", "flame_ember", "flame_frost"].iter().enumerate().map(|(i, f)| (w.flag(f) as u32) << i).sum(),
-                "case" => if (w.museum.len() as u32) > p.var % 24 { 1 + p.var % 5 } else { 0 }, "trough" => (w.hay > 0) as u32, "flowerbed" => p.w as u32 * 1000 + p.var % 7, "cavelight" => m.biome, "bench" => 1, _ => p.var % 12 };
+                "case" => if (w.museum.len() as u32) > p.var % 24 { 1 + p.var % 5 } else { 0 }, "trough" => (w.hay > 0) as u32, "flowerbed" => p.w as u32 * 1000 + p.var % 7, "cavelight" => m.biome, "hedge" | "chair" | "armchair" => p.var, "bench" => 1, _ => p.var % 12 };
             let kh = key(k, &[]) as u32;
+            // what has not been mended yet
+            let stage = w.prop_stage(id, k) as u8;
+            if k == "bandstand" { let on = lit && stage == 2; let sp = c.get("band", &[stage as u32, season as u32, on as u32], || art::ruin::bandstand(stage, season, on)); c.stand(sp, p.x, p.y, p.w, p.h, if stage == 0 { -26000 } else { z }, 0xffff_ffff); if on { let (x, y) = (p.x * 16 + 40, (p.y + p.h) * 16); for dx in [-17, 19] { c.light(x + dx, y - 51, 58, 0xffc870, 200) } } continue }
+            if stage < 2 && k == "fountain" { let sp = c.get("dry", &[stage as u32], || art::ruin::dry(stage)); c.stand(sp, p.x, p.y, p.w, p.h, z, 0xffff_ffff); continue }
+            if id == MapId::Farm && matches!(k, "flowerbed" | "planter" | "hydrangea") && (30..52).contains(&p.x) && (12..24).contains(&p.y) && w.stage("roof") != sim::works::Stage::Done {
+                let sp = c.get("withered", &[kh, var, season as u32], || art::ruin::withered(k, var, season));
+                c.stand(sp, p.x, p.y, p.w, p.h, z, 0xffff_ffff);
+                continue;
+            }
+            if stage < 2 && matches!(k, "window" | "hearth") {
+                let sp = c.get("shabby", &[kh, stage as u32, p.x as u32], || if k == "window" { art::ruin::boarded(stage, p.x as u32 / 3) } else { art::ruin::cold_hearth(stage) });
+                c.stand(sp, p.x, p.y, p.w, p.h, if k == "window" { (p.y + 1) * 16 - 20 } else { z }, 0xffff_ffff);
+                continue;
+            }
+            if stage < 2 && art_h(k).is_some() { self.unmended(w, c, id, k, var, (p.x, p.y, p.w, p.h), season, lit, dusk); continue }
+            let lit = lit && stage == 2; // broken lamps stay dark
             if let Some(h) = art_h(k) {
                 let on = lit && k != "coop" && k != "barn";
                 let sp = c.get("bld", &[kh, var, season as u32, on as u32], || art::build::building(k, var, season, on).unwrap().0);
@@ -364,29 +430,54 @@ impl View {
                 continue;
             }
             if k == "board_chest" && w.rank() <= w.rank_claimed && p.var % 2 > 5 { continue }
-            let anim = matches!(k, "hearth" | "forge" | "cauldron" | "flame_shrine" | "searock" | "lantern_tower" | "boat" | "rowboat" | "ship" | "fountain" | "laundry" | "campfire");
+            let anim = matches!(k, "hearth" | "forge" | "cauldron" | "flame_shrine" | "searock" | "lantern_tower" | "boat" | "rowboat" | "ship" | "fountain" | "laundry" | "campfire" | "inncat");
+            let fr = if k == "inncat" { slow / 2 } else { fr };
+            // things that only move indoors move a little better
             let fr = if anim { fr % 2 } else { 0 };
-            let plit = lit && matches!(k, "lamppost" | "window" | "lamp" | "lantern_tower" | "stall") || matches!(k, "lamp") || lit && k == "campfire";
+            let fr = match k { "hearth" | "bigforge" | "breadoven" | "bellows" | "cauldron" => (t * 6.0) as u32 % 4, "wallclock" | "gclock" => (t * 2.0) as u32 % 4, "stove" | "candles" | "frogtank" | "quench" => slow % 4, "spinwheel" => 0, _ => fr };
+            let plit = lit && matches!(k, "lamppost" | "window" | "lamp" | "lantern_tower" | "stall") || matches!(k, "lamp") || lit && k == "campfire" || k == "buffet" && w.inn_party() || k == "table" && id == MapId::Inn && p.var == 1;
             let st = key(&m.style, &[]) as u32;
             let sp = c.get("prop", &[kh, var, season as u32, fr, plit as u32, st], || art::props::prop(k, var, season, fr as u8, plit, &m.style));
             let bob = if matches!(k, "boat" | "rowboat" | "ship" | "lilypad") { (slow / 2 % 2) as i32 } else { 0 };
-            let z = match k { "chair" => p.y * 16 + 2, "lilypad" | "rail" if k == "lilypad" => -27000, "stairs" | "mushring" => -26000, _ if wall_prop(k) => (p.y + 1) * 16 - 20, _ => z };
+            let z = match k { "chair" | "armchair" => p.y * 16 + 2, "lilypad" | "rail" if k == "lilypad" => -27000, "stairs" | "mushring" | "mat" | "sill" => -26000, "rocker" => p.y * 16 + 2, "logs" | "basket" => p.y * 16 + 6, _ if wall_prop(k) => (p.y + 1) * 16 - 20, _ => z };
             // a mirrored chair on the far side of a table faces it
             // you can see yourself through the tower when you walk behind it
             let behind = k == "lantern_tower" && w.scene.is_none() && (w.p.x - (p.x * 16 + p.w * 8) as f32).abs() < 36.0 && w.p.y < (p.y * 16 + 8) as f32 && w.p.y > (p.y * 16 - 170) as f32;
             c.stand(sp, p.x, p.y, p.w, p.h, z, if behind { 0x90ff_ffff } else { 0xffff_ffff });
+            if !id.outdoor() && z > -20000 && !wall_prop(k) && k != "doorway" { c.contact(p.x, p.y, p.w, p.h) }
+            if k == "window" && !id.outdoor() && !lit && !w.raining() {
+                // the sun comes in, and crosses the floor while the day goes by
+                let hour = w.hour(); let s = Sun::at(hour, w.sky(), w.sun());
+                if s.dark > 20 { let len = 18 + (s.len * 30.0) as i32; let n = (s.lean * 16.0) as i32; let sp = c.get("sunbeam", &[], || { let mut im = Img::new(14, 24); for y in 0..24 { for x in 0..14 { if x != 6 && x != 7 && y != 11 && y != 12 { im.set(x, y, 0xff000000 | 0xffffff) } } } im }); c.push(-27000, quad(sp, p.x * 16 + 1 - n, (p.y + 1) * 16).size(14, len).flat((s.dark * 3 / 4) << 24 | if hour < 9.0 { 0xffe0a8 } else if hour > 16.0 { 0xffc888 } else { 0xfff4d0 }).lean(n)) }
+            }
             if let Some(q) = c.items.last_mut() { q.1.y += bob as i16 }
             if matches!(k, "tallgrass" | "beachgrass" | "fern" | "wildflowers") {
                 // brushing through it, and the odd breeze
                 let near = (w.p.x - p.x as f32 * 16.0 - 8.0).abs() < 13.0 && (w.p.y - p.y as f32 * 16.0 - 12.0).abs() < 9.0 && w.p.moving;
-                let puff = (slow + (p.x * 2 + p.y) as u32 / 3) % 8 < if w.weather == Weather::Wind { 4 } else { 1 };
+                let puff = (slow + (p.x * 2 + p.y) as u32 / 3) % 8 < if w.sky() == Weather::Wind { 4 } else { 1 };
                 if let Some(q) = c.items.last_mut() { q.1.x += if near { (t * 8.0) as i16 % 2 * 2 - 1 } else { puff as i16 }; if p.var % 2 == 0 { q.1.flags |= 2 } }
             }
             if matches!(k, "bush" | "hydrangea" | "rocks" | "log" | "driftwood") && p.var % 2 == 0 { if let Some(q) = c.items.last_mut() { q.1.flags |= 2 } }
             let (x, y) = (p.x * 16 + p.w * 8, (p.y + p.h) * 16);
             match k {
                 "lamppost" if lit => c.light(x, y - 38, 62, 0xffc870, 230),
-                "hearth" | "forge" => c.light(x, y - 12, 56 + (fr as i32) * 2, 0xff9040, 190),
+                "hearth" => { let f = [0, 3, 1, 2][fr as usize]; c.light(x, y - 12, 62 + f, 0xff9848, 200); c.light(x, y + 14, 46 + f, 0xff8838, 90) }
+                "bigforge" | "breadoven" => { let f = [0, 3, 1, 2][fr as usize]; c.light(x - if k == "breadoven" { 13 } else { 0 }, y - 20, 74 + f, 0xff8c3c, 215); c.light(x, y + 16, 60 + f, 0xff8838, 110) }
+                "nightstand" | "sconce" if dusk => c.light(x, y - 26, 48, 0xffd890, 180),
+                "candles" => c.light(x, y - 14, 34, 0xffc870, 150),
+                "greathearth" => {
+                    self.stir = true;
+                    let k = (t * 12.0) as u32 % 12;
+                    let sp = c.get("flames", &[k], || art::props::flames(k));
+                    c.push(y, quad(sp, x - 25, y - 32));
+                    // it never burns twice at the same height
+                    let f = ((t * 7.0).sin() * 3.0 + (t * 11.3).sin() * 2.0) as i32;
+                    c.light(x, y - 16, 112 + f, 0xffa050, 225); c.light(x, y + 24, 84 + f, 0xff8838, 120);
+                    // embers go up the chimney, not into the room
+                    for i in 0..4 { let q = t * 0.6 + i as f32 * 0.26; let (n, q) = (q as i32, q.fract()); let ex = x - 12 + (hash(i, n, 5) % 24) as i32; c.push(y + 1, quad(c.a.white, ex + ((q * 9.0 + i as f32).sin() * 2.0) as i32, y - 14 - (q * 14.0) as i32).size(1, 1).flat((((1.0 - q) * 255.0) as u32) << 24 | 0xffd080)) }
+                }
+                "innpost" => c.light(x, y - 38, 70, 0xffc880, 170),
+                "bottles" if dusk => c.light(x, y + 2, 34, 0xffc880, 90),
                 "lamp" => c.light(x, y - 24, 58, 0xffd890, 190),
                 "stove" | "kitchen" => c.light(x, y - 14, 26, 0xff9848, 70),
                 "cauldron" => c.light(x, y - 18, 40, 0x70e070, 120),
@@ -401,14 +492,44 @@ impl View {
                 _ => {}
             }
         }
+        if id == MapId::FarmHouse { self.shabby(w, c, t) }
         if id == MapId::Farm {
             for (k, lv, x, y, bw, bh) in [("coop", w.coop, 55, 13, 6, 4), ("barn", w.barn, 63, 12, 8, 5)] {
-                if lv == 0 { continue }
+                if w.prop_stage(id, k) != sim::works::Stage::Done { self.unmended(w, c, id, k, lv as u32, (x, y, bw, bh), season, lit, dusk); continue }
                 let sp = c.get("bld", &[key(k, &[]) as u32, lv as u32, season as u32, lit as u32], || art::build::building(k, lv as u32, season, lit).unwrap().0);
                 c.stand(sp, x, y, bw, bh, (y + bh) * 16 - 2, 0xffff_ffff);
                 if lit { c.light(x * 16 + bw * 8, (y + bh) * 16 - 20, 40, 0xffc060, 120) }
             }
         }
+    }
+
+    /// The farmhouse before anybody has been kind to it: a hole in the floor, cobwebs, and a bucket under the drip.
+    fn shabby(&mut self, w: &World, c: &mut Dc, t: f32) {
+        use sim::works::Stage;
+        let st = w.stage("floor");
+        if st != Stage::Done { let k = st as u8; let sp = c.get("floorhole", &[k as u32], || art::ruin::floor_hole(k)); c.push(-26000, quad(sp, 8 * 16 - 1, 6 * 16 - 1)) }
+        if w.stage("hearth") != Stage::Done { for (n, x) in [(0u32, 16), (1, 15 * 16 - 15)] { let sp = c.get("cobweb", &[n], || art::ruin::cobweb(n == 0)); c.push(2 * 16, quad(sp, x, if n == 0 { 12 } else { 14 })) } }
+        if w.stage("roof") != Stage::Done {
+            let (x, y) = (4 * 16 + 1, 7 * 16 + 1);
+            let sp = c.get("bucket", &[], art::ruin::bucket); c.shadow(x + 7, y + 12, 12); c.push(y + 12, quad(sp, x, y));
+            // drip
+            if w.raining() || w.min < 660.0 { let q = (t * 0.7).fract(); let h = (1.0 - q * q * 1.6) * 60.0; if h > 0.0 { c.push(y + 13, quad(c.a.white, x + 7, y + 3 - h as i32).size(1, 3).flat(0xd0b8dcec)) } }
+        }
+    }
+
+    /// A ruin, a bare plot, a leaking house, or any of them with the builders in.
+    #[allow(clippy::too_many_arguments)]
+    fn unmended(&mut self, w: &World, c: &mut Dc, id: MapId, k: &str, var: u32, p: (i32, i32, i32, i32), season: usize, lit: bool, dusk: bool) {
+        let s = sim::works::site_of(id, k);
+        let old = s.is_some_and(|s| w.stage(s.id) != sim::works::Stage::Done);
+        let raising = w.prop_stage(id, k) == sim::works::Stage::Raising;
+        let (fresh, ruin) = (old && s.unwrap().fresh, old && s.unwrap().ruin());
+        // people live in the leaking ones, and light their lamps
+        let on = lit && !ruin && !fresh && !matches!(k, "coop" | "barn");
+        let sp = c.get("ruin", &[key(k, &[]) as u32, var, season as u32, raising as u32 | (old as u32) << 1 | (on as u32) << 2], || if raising { art::ruin::raising(k, var, season, on, old).unwrap() } else if fresh { art::ruin::plot(p.2, p.3, season) } else { art::ruin::ruined(k, var, season, on, ruin).unwrap() });
+        let foot = (p.1 + p.3) * 16;
+        c.stand(sp, p.0, p.1, p.2, p.3, if fresh && !raising { -26000 } else { foot - 2 }, 0xffff_ffff);
+        if on { if let Some(h) = art_h(k) { for (lx, ly) in c.a_lights(k, var, season) { c.light(p.0 * 16 - 8 + lx, foot - h + ly, 30, 0xffc060, if dusk { 150 } else { 50 }) } } }
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -426,8 +547,15 @@ impl View {
         let fade = !bare && behind(w.p.x, w.p.y) && w.scene.is_none();
         let v = hash(tx, ty, 61);
         let tint = [0xffffffu32, 0xf4fcf0, 0xfff8ec, 0xecf4ec, 0xffffff][v as usize % 5];
-        let sway = if !bare && (slow + (tx * 3 + ty) as u32) % 8 < if w.weather == Weather::Wind || w.weather == Weather::Storm { 4 } else { 1 } { 1 } else { 0 };
+        let sway = if !bare && (slow + (tx * 3 + ty) as u32) % 8 < if w.sky() == Weather::Wind || w.sky() == Weather::Storm { 4 } else { 1 } { 1 } else { 0 };
         let hit = w.p.act.as_ref().is_some_and(|a| a.done && a.target == (tx, ty) && a.t < a.dur * 0.8);
+        if c.sun.dark > 0 {
+            let up = if bare { 0 } else if kind == 4 { 6 } else { 20 };
+            let (len, lean) = (((sp.h as i32 + up) as f32 * c.sun.len) as i32, ((sp.h as i32 + up) as f32 * c.sun.lean) as i32);
+            if up > 0 { let k = up as f32; let (l, n) = ((k * c.sun.len) as i32 + 2, (k * c.sun.lean) as i32); let wh = c.a.white; c.push(-29000, quad(wh, x - 3, y - 3 - l).size(6, l).flat(c.sun.dark << 24 | 0x1c2820).lean(n)) }
+            let (dx, dy) = ((up as f32 * c.sun.lean) as i32, (up as f32 * c.sun.len) as i32 + 2);
+            let h = (len - dy).max(6); c.push(-29000, quad(sp, x - sp.w as i32 / 2 + dx, y - 3 - dy - h).size(sp.w as i32, h).flip(v / 5 % 2 == 0).flat(c.sun.dark << 24 | 0x1c2820).lean(lean - dx));
+        }
         c.push(y - 3, quad(sp, x - sp.w as i32 / 2 + sway + hit as i32, y - sp.h as i32 - if bare { 0 } else if kind == 4 { 6 } else { 20 }).flip(v / 5 % 2 == 0).tint(if fade { 0x7800_0000 } else { 0xff00_0000 } | tint));
     }
 
@@ -470,6 +598,7 @@ impl View {
                 Obj::Crate(_) => go(c, "crate", false),
                 Obj::Ladder => { go(c, "ladder", false); c.light(mx, my - 8, 34, 0xc8d8ff, 110) }
                 Obj::Lever(on) => go(c, "lever", *on),
+                Obj::Cache(k, open) => { go(c, ["cache0", "cache1", "cache2"][*k as usize % 3], *open); if !open && *k == 1 { c.light(mx, my - 8, 26, 0xffd890, 90) } }
                 Obj::Treasure(_) => { go(c, "treasure", false); c.light(mx, my - 8, 34, 0xffd870, 130) }
                 Obj::Fountain(used) => { go(c, "fountain", *used); if !used { c.light(mx, my - 14, 46, 0x80e8ff, 170) } }
                 Obj::Lift => { go(c, "lift", false); c.light(mx, my - 20, 44, 0xffc870, 160) }
@@ -491,9 +620,16 @@ impl View {
                     if k == "moth_statue" && lit { c.light(mx, my - 24, 30, 0xb8a0ff, 90) }
                 }
                 Obj::Machine { id: i, input, out, left } => {
-                    let on = input.is_some() && *left > 0.0;
+                    // sprinklers run for the first hour and a half of the day
+                    let spray = i.key().starts_with("sprinkler") && w.hour() < 7.5 && !w.raining();
+                    let on = spray || input.is_some() && *left > 0.0;
                     let sp = c.get("mach", &[i.0 as u32, if on { fr } else { 0 }, on as u32], || art::props::machine(i.key(), if on { fr as u8 } else { 0 }, on));
                     c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                    if spray { for (k, (tx, ty)) in sim::farm::sprinkled(i.key(), (x, y)).into_iter().enumerate() {
+                        let n = ((t * 6.0) as usize + k * 3) % 4;
+                        let sp = c.get("spray", &[n as u32], || { let mut im = Img::new(14, 12); for q in 0..4 { let (a, b) = ((q * 4 + n * 3) % 13, (q * 5 + n * 4) % 11); im.set(a as i32, b as i32, rgb(0xd8f0f4)); im.set(a as i32, b as i32 + 1, rgb(0x9cd0e0)) } im });
+                        c.push(ty * 16 + 14, quad(sp, tx * 16 + 1, ty * 16));
+                    } }
                     if on && i.key() == "furnace" { c.light(mx, my - 8, 38, 0xff9040, 150) }
                     if let (Some(s), true) = (out, *left <= 0.0) {
                         // a little speech bubble with what's ready
@@ -550,16 +686,145 @@ impl View {
     fn person(c: &mut Dc, l: &Look, lh: u32, x: f32, y: f32, z: f32, dir: Dir, pose: Pose, swim: bool, tint: Option<u32>) {
         let (xi, yi) = (x.round() as i32, y.round() as i32);
         if !c.seen(xi - 16, yi - 52, 32, 56) { return }
-        let pk = match pose { Pose::Walk(f) => f as u32, Pose::Swing(f) => 10 + f as u32, Pose::Hold => 20, Pose::Sit => 21, Pose::Blink | Pose::Bust => 22 };
+        let pk = match pose { Pose::Walk(f) => f as u32, Pose::Swing(f) => 10 + f as u32, Pose::Hold => 20, Pose::Sit => 21, Pose::Blink | Pose::Bust => 22, Pose::Reach(s, a, b, c, d) => 1 << 30 | (s as u32) << 28 | [a, b, c, d].iter().fold(0, |k, v| k << 6 | (*v as i32 + 32) as u32) };
         let sp = c.get("char", &[lh, dir as u32, pk], || art::chars::sprite(l, dir, pose));
         let mut q = quad(sp, xi - 16, yi - 45 - z as i32);
-        if swim { q.sh = 33; q.h = 33; q.y += 11 } else { c.shadow(xi, yi - 1, 16) }
+        if swim { q.sh = 33; q.h = 33; q.y += 11 } else { c.shadow(xi, yi - 1, 16); c.cast(sp, xi - 16, yi - 1, false) }
         c.push(yi, q);
         if let Some(k) = tint { c.push(yi, q.flat(k)) }
         if swim { let s = c.get("wake", &[], || { let mut im = Img::new(22, 5); im.ell(10.5, 2.0, 11.0, 2.4, 0x90e8fcff); im }); c.push(yi + 1, quad(s, xi - 11, yi - 3)) }
     }
 
+    /// Somebody busy: the body, what they hold, and what comes off it.
+    fn act(c: &mut Dc, l: &Look, x: f32, y: f32, a: &art::life::Act, dir: Dir, dine: bool) {
+        use art::life::Bit;
+        let _ = dine;
+        let (xi, yi) = (x.round() as i32, y.round() as i32);
+        Self::person(c, l, hash_look(l), x, y, a.lift as f32, a.dir, a.pose, false, None);
+        let sit = matches!(a.pose, Pose::Sit | Pose::Reach(true, ..));
+        let (m, top) = (if dir == Dir::Left { -1 } else { 1 }, yi - art::life::shoulder(l, sit) - a.lift);
+        for it in &a.items {
+            let sp = c.get("held", &[key(it.kind, &[]) as u32, it.f as u32], || art::life::tool(it.kind, it.f));
+            let (w, h) = (sp.w as i32, sp.h as i32);
+            c.push(yi + it.z, quad(sp, xi + it.x * m - w / 2, top + it.y - h / 2).flip(m < 0));
+        }
+        for p in &a.puffs {
+            let wh = c.a.white; let k = p.k.fract(); let (px, py) = (xi + p.x * m, top + p.y); let z = yi + 3;
+            let fade = (((1.0 - k) * 230.0) as u32) << 24;
+            match p.kind {
+                Bit::Note => { let sp = c.get("note", &[], || { let mut im = Img::text(&["..###", "..#.#", "..#.#", "###.#", "###.."], &[('#', 0xf4e4b8)]); im.outline(); im }); c.push(17000, quad(sp, px + ((k * 9.0).sin() * 3.0) as i32, py - (k * 18.0) as i32).tint(fade | 0xffffff)) }
+                Bit::Steam => { let s = 2 + (k * 3.0) as i32; c.push(z, quad(wh, px + ((k * 7.0).sin() * 2.0) as i32, py - (k * 14.0) as i32).size(s, s).flat(((1.0 - k) * 110.0) as u32 * 0x1000000 | 0xf4f0ec)) }
+                Bit::Spark => { let o = (k * 7.0) as i32; c.push(z, quad(wh, px + o * m, py - o / 2).size(1, 1).flat(0xffffe090)); c.push(z, quad(wh, px - o * m / 2, py - o).size(1, 1).flat(0xfff0a040)) }
+                Bit::Drop => c.push(z, quad(wh, px + (k * 3.0) as i32 * m, py + (k * k * 13.0) as i32).size(1, 2).flat(fade | 0x90c8e0)),
+                Bit::Chip => c.push(z, quad(wh, px + (k * 6.0) as i32 * m, py - 4 + ((k - 0.4) * (k - 0.4) * 24.0) as i32).size(2, 1).flat(fade | 0xd8b078)),
+                Bit::Ball => { let away = 1.0 - (k * 2.0 - 1.0).abs(); let _ = away; let q = if k < 0.5 { k * 2.0 } else { 2.0 - k * 2.0 }; if m > 0 { c.push(z + 8, quad(wh, px + (q * 24.0) as i32, py - (q * (1.0 - q) * 44.0) as i32).size(4, 4).flat(0xffc85848)); c.push(z + 9, quad(wh, px + 1 + (q * 24.0) as i32, py - (q * (1.0 - q) * 44.0) as i32).size(1, 1).flat(0xfff0b0a0)) } }
+                Bit::Crumb => c.push(z, quad(wh, px + (k * 5.0) as i32 * m, py + (k * k * 15.0) as i32).size(1, 1).flat(0xffe8d0a0)),
+                Bit::Dust => { let s = 2 + (k * 2.0) as i32; c.push(z, quad(wh, px + (k * 5.0) as i32 * m, py - (k * 5.0) as i32).size(s, s - 1).flat(((1.0 - k) * 120.0) as u32 * 0x1000000 | 0xd8c8a8)) }
+            }
+        }
+    }
+    /// An umbrella for the walk home.
+    fn brolly(c: &mut Dc, i: usize, x: f32, y: f32, l: &Look) {
+        let sp = c.get("held", &[key("umbrella", &[]) as u32, i as u32 % 4], || art::life::tool("umbrella", i as u8 % 4));
+        c.push(y as i32 + 2, quad(sp, x as i32 - 7, y as i32 - art::life::shoulder(l, false) - 26));
+    }
+    /// Somebody's plate and cup, on the table in front of them.
+    fn supper(c: &mut Dc, w: &World, i: usize, tx: i32, ty: i32, dir: Dir, drinking: bool) {
+        let near = |x: i32, y: i32| w.map(MapId::Inn).props.iter().any(|p| matches!(p.kind.as_str(), "table" | "counter") && x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h);
+        let (v, (dx, dy)) = (dir.v(), match dir { Dir::Down => (3, 13), Dir::Up => (3, -9), Dir::Right => (12, 0), Dir::Left => (-6, 0) });
+        if !near(tx + v.0, ty + v.1) { return }
+        let (x, y) = (tx * 16 + dx, ty * 16 + dy);
+        let z = (ty + v.1) * 16 + 15;
+        let food = (w.day as usize + i) % 4;
+        let sp = c.get("held", &[key("plate", &[]) as u32, food as u32], || art::life::tool("plate", food as u8));
+        c.push(z, quad(sp, x, y));
+        if !drinking { let m = c.get("held", &[key("mug", &[]) as u32, 0], || art::life::tool("mug", 0)); c.push(z, quad(m, if matches!(dir, Dir::Down | Dir::Up) { x + 9 } else { x + 2 }, y - if matches!(dir, Dir::Down | Dir::Up) { 1 } else { 5 })) }
+    }
+    /// Friday at the Lantern Rest: paper lanterns, flags, and a good deal of light.
+    fn party(&self, w: &World, c: &mut Dc, t: f32) {
+        let wh = c.a.white;
+        let cols = [0xc85848u32, 0xe0b048, 0x5c9080, 0xe8dcc0];
+        for (n, (ax, bx, y)) in [(16, 256, 34), (256, 592, 34), (16, 136, 88), (136, 344, 88), (344, 592, 88)].into_iter().enumerate() {
+            let steps = (bx - ax) / 3;
+            for i in 0..=steps {
+                let q = i as f32 / steps as f32;
+                let (x, yy) = (ax + i * 3, y + (36.0 * q * (1.0 - q)) as i32 + ((t * 1.1 + q * 6.0 + n as f32).sin() * 0.7).round() as i32);
+                c.push(16000, quad(wh, x, yy).size(3, 1).flat(0xff5a4038));
+                if i % 4 == 2 { let col = rgb(cols[(i as usize / 4 + n) % 4]); for k in 0..4 { c.push(16001, quad(wh, x - 1 + k / 2, yy + 1 + k).size(5 - k / 2 * 2 - k % 2, 1).flat(col)) } }
+            }
+        }
+        for (i, x) in [72, 190, 300, 410, 520].into_iter().enumerate() {
+            let y = 52 + (i as i32 % 2) * 8 + ((t * 1.3 + i as f32).sin() * 0.8).round() as i32;
+            let sp = c.get("plamp", &[i as u32 % 3], || { let k = ramp([0xe07848, 0xe8b850, 0xc85858][i % 3]); let mut im = Img::new(13, 18); im.rect(6, 0, 1, 3, rgb(0x5a4038)); im.ell(6.5, 9.0, 5.5, 6.0, k[2]); im.ell(6.0, 8.5, 3.6, 5.0, k[4]); im.ell(6.0, 9.0, 1.8, 3.4, rgb(0xfff4c8)); im.rect(4, 2, 5, 2, k[0]); im.rect(4, 14, 5, 2, k[0]); im.rect(6, 16, 1, 2, rgb(0xe8c860)); im });
+            c.push(16002, quad(sp, x - 6, y));
+            c.light(x, y + 22, 74, 0xffc078, 210);
+        }
+        // confetti when the glasses go up
+        if w.cheer > 0.0 { let k = (2.4 - w.cheer) / 2.4; for i in 0..80 { let (x, y) = (20 + (hash(i, 3, 91) % 560) as i32, 40 + (hash(i, 5, 91) % 130) as i32); c.push(16500, quad(wh, x + ((t * 4.0 + i as f32).sin() * 3.0) as i32, y + (k * 90.0) as i32).size(2, 1 + (i + (t * 8.0) as i32) % 2).flat(rgb(cols[i as usize % 4]))) } }
+    }
+
+    /// Scenery, floods and fireworks belonging to a story scene.
+    fn staging(&mut self, w: &World, s: &sim::event::Scene, c: &mut Dc, season: usize, t: f32) {
+        let wh = c.a.white;
+        let fr = (t * 5.0) as u32 % 2;
+        for e in &s.extras {
+            let k = key(&e.kind, &[]) as u32;
+            let sp = c.get("prop", &[k, 0, season as u32, fr, 1, 0], || art::props::prop(&e.kind, 0, season, fr as u8, true, ""));
+            let bob = if matches!(e.kind.as_str(), "boat" | "rowboat" | "ship") { ((t * 1.3).sin() * 1.4).round() as i32 } else { 0 };
+            c.push(e.y as i32 + 2, quad(sp, e.x as i32 - sp.w as i32 / 2, e.y as i32 + 3 - sp.h as i32 + bob));
+            if e.kind == "campfire" { c.light(e.x as i32, e.y as i32 - 10, 70, 0xffa050, 220) }
+        }
+        if let Some((y, _)) = s.flood {
+            self.stir = true;
+            let wf = (t * 5.0) as u32 % 8;
+            let m = w.map(w.p.map);
+            for tx in (c.cx.div_euclid(16)).max(0)..=((c.cx + c.w) / 16).min(m.w - 1) {
+                let edge = y + (tx as f32 * 0.9).sin() * 5.0 + (tx as f32 * 0.37 + t * 0.9).sin() * 3.0;
+                let mut yy = edge as i32;
+                let sp = c.get("liq", &[0, wf], || art::terrain::liquid(0, wf as u8));
+                c.push(-20000, quad(wh, tx * 16, yy - 2).size(16, 2).flat(0x90f0f4ec));
+                while yy < c.cy + c.h {
+                    let h = 16 - yy.rem_euclid(16);
+                    let part = Sp { x: sp.x + (tx % 2) as i16 * 16, y: sp.y + (yy.div_euclid(16) % 2) as i16 * 16 + yy.rem_euclid(16) as i16, w: 16, h: h as u16 as _ };
+                    c.push(-20000, quad(part, tx * 16, yy));
+                    yy += h;
+                }
+            }
+        }
+        if s.confetti {
+            self.stir = true;
+            let cols = [0xc85848u32, 0xe0b048, 0x5c9080, 0xe8dcc0];
+            for i in 0..90 {
+                let x = c.cx + ((hash(i, 3, 91) % 2000) as i32 + ((t * 2.0 + i as f32).sin() * 6.0) as i32 - c.cx).rem_euclid(c.w);
+                let y = c.cy + ((hash(i, 5, 91) % 2000) as i32 + (t * (24.0 + (i % 5) as f32 * 5.0)) as i32 - c.cy).rem_euclid(c.h);
+                let f = (t * 6.0) as u32 + i as u32;
+                c.push(16500, quad(wh, x, y).size(1 + (f % 2) as i32, 2 - (f % 2) as i32).flat(rgb(cols[i as usize % 4])));
+            }
+        }
+        if s.fireworks {
+            self.stir = true;
+            for b in 0..4i32 {
+                let q = t * 0.42 + b as f32 * 0.27;
+                let (n, k) = (q as i32, q.fract());
+                let x = c.cx + 40 + (hash(b, n, 61) % (c.w as u32 - 80)) as i32;
+                let y = c.cy + 26 + (hash(b, n, 62) % (c.h as u32 / 3)) as i32;
+                let col = [0xf0c060u32, 0xe07858, 0x90c8a8, 0xf4e8c8][((n + b) % 4) as usize];
+                if k < 0.25 { let r = k / 0.25; c.push(16600, quad(wh, x, c.cy + c.h - ((c.cy + c.h - y) as f32 * r) as i32).size(1, 4).flat(0xffffe8b0)); continue }
+                let r = (k - 0.25) / 0.75;
+                let fade = ((1.0 - r) * 255.0) as u32;
+                for ring in 0..2 { for i in 0..18 {
+                    let a = i as f32 * 0.349 + ring as f32 * 0.17;
+                    let d = (1.0 - (1.0 - r).powi(3)) * (62.0 - ring as f32 * 24.0);
+                    let sz = if r < 0.55 { 3 } else { 2 };
+                    c.push(16600, quad(wh, x + (a.cos() * d) as i32, y + (a.sin() * d * 0.9 + r * r * 16.0) as i32).size(sz, sz).flat(fade << 24 | col));
+                } }
+                c.light(x, y, 120, mix(rgb(col), 0xffffffff, 0.4) & 0xffffff, ((1.0 - r) * 420.0).min(255.0) as i32);
+            }
+        }
+    }
+
     fn people(&mut self, w: &World, c: &mut Dc, t: f32) {
+        if w.p.map == MapId::Inn && w.inn_party() && w.scene.is_none() { self.party(w, c, t); if w.cheer > 0.0 { self.stir = true } }
         let id = w.p.map;
         let step = |walk: f32| ((walk / 9.0) as u32 % 4) as u8;
         let blink = |i: u32| ((t * 4.0) as u32 + i * 7) % 17 == 0;
@@ -567,30 +832,67 @@ impl View {
             for (i, a) in s.actors.iter().enumerate() {
                 let l = look_of(w, &a.id);
                 let pose = if a.moving { Pose::Walk(step(a.walk)) } else if blink(i as u32) && a.dir == Dir::Down { Pose::Blink } else { Pose::Walk(0) };
-                Self::person(c, &l, hash_look(&l), a.x, a.y, 0.0, a.dir, pose, false, None);
+                if let (Some((d, to)), false) = (a.act, a.moving) {
+                    self.stir = true;
+                    let sit = w.seat_at(id, (a.x / 16.0) as i32, (a.y / 16.0) as i32).is_some();
+                    let me = if matches!(d, sim::life::Doing::Dance | sim::life::Doing::Cheer) { t } else { t + i as f32 * 2.37 };
+                    Self::act(c, &l, a.x, a.y, &art::life::act(d, to, sit, me), to, false);
+                } else { Self::person(c, &l, hash_look(&l), a.x, a.y, 0.0, a.dir, pose, false, None) }
                 if let Some((ch, _)) = a.emote { emote(c, ch, a.x as i32, a.y as i32 - 52) }
             }
         } else {
             for (i, n) in w.npcs.iter().enumerate() {
-                if n.map != id || w.npc_hidden(i) || w.asleep(i) { continue }
+                if n.map != id || w.npc_hidden(i) { continue }
+                if w.asleep(i) {
+                    // tucked in, with only a head to show for it
+                    let (x, y) = (n.tile().0 * 16, n.tile().1 * 16); let lk = &w.look(i);
+                    let sp = c.get("abed", &[hash_look(lk)], || { let mut im = art::chars::sprite(lk, Dir::Down, Pose::Blink); let top = 45 - art::life::shoulder(lk, false) - 14; im = im.crop(5, top.max(0), 22, 17); im });
+                    c.push((y + 32) + 1, quad(sp, x - 3, y - 11));
+                    let k = (t * 0.6 + i as f32 * 0.4) % 1.0;
+                    if k < 0.7 { if let Some(g) = art::font::GLYPHS.get(&'z') { let s = c.get("g", &['z' as u32], || g.clone()); c.push(17001, quad(s, x + 12 + (k * 5.0) as i32, y - 10 - (k * 12.0) as i32).flat(0xd0f4ecdc)) } }
+                    continue;
+                }
                 if !c.seen(n.x as i32 - 24, n.y as i32 - 60, 48, 70) { continue }
-                let l = &DATA.npcs[i].look;
+                let l = &w.look(i);
                 let (tx, ty) = n.tile();
-                let sits = !n.moving && w.map(id).props.iter().any(|p| matches!(p.kind.as_str(), "chair" | "bench") && ty == p.y && tx >= p.x && tx < p.x + p.w);
-                let pose = if n.moving { self.stir = true; Pose::Walk(step(n.walk)) } else if sits { Pose::Sit } else if blink(i as u32) && n.dir == Dir::Down { Pose::Blink } else { Pose::Walk(0) };
-                Self::person(c, l, hash_look(l), n.x, n.y, 0.0, n.dir, pose, false, None);
+                let me = t + i as f32 * 2.37; // nobody keeps time with anybody else
+                let wet = id.outdoor() && w.raining();
+                if let Some((d, dir)) = w.doing(i) {
+                    let sit = w.seat_at(id, tx, ty).is_some();
+                    // partners, and a toast, are the exceptions
+                    let me = if matches!(d, sim::life::Doing::Dance | sim::life::Doing::Cheer) { t + (tx / 2) as f32 * 0.0 } else { me };
+                    let turned = n.dir != dir && d.idle(); // somebody has their attention
+                    let mut a = art::life::act(d, if n.pause > 0.0 || turned { n.dir } else { dir }, sit, me);
+                    if n.pause > 0.0 { a.items.clear(); a.puffs.clear(); a.lift = 0; a.pose = if sit { Pose::Sit } else { Pose::Walk(0) } }
+                    if a.pose == Pose::Walk(0) && a.dir == Dir::Down && blink(i as u32) { a.pose = Pose::Blink }
+                    Self::act(c, l, n.x, n.y, &a, dir, id == MapId::Inn && sit);
+                    if wet && !sit && !matches!(d, sim::life::Doing::Fish) { Self::brolly(c, i, n.x, n.y, l) }
+                    if sit && w.inn_evening() && id == MapId::Inn { Self::supper(c, w, i, tx, ty, dir, a.items.iter().any(|q| q.kind == "mug")) }
+                    // the odd word reaches you
+                    if d == sim::life::Doing::Chat && n.pause <= 0.0 && me % 9.0 < 1.6 { emote(c, if id == MapId::Inn && i % 3 == 0 { '♥' } else { '~' }, n.x as i32, n.y as i32 - 52) }
+                } else {
+                    if n.moving { self.stir = true }
+                    let pose = if n.moving { Pose::Walk(step(n.walk)) } else if blink(i as u32) && n.dir == Dir::Down { Pose::Blink } else { Pose::Walk(0) };
+                    Self::person(c, l, hash_look(l), n.x, n.y, 0.0, n.dir, pose, false, None);
+                    if wet { Self::brolly(c, i, n.x, n.y, l) }
+                }
+                // somebody with something on their mind
+                if w.errand_with(i).is_some() && !w.bubbles.iter().any(|b| b.npc == i) { let sp = c.get("errand", &[], || { let mut m = Img::text(&[".cccccc.", "cwwwwwwc", "cwllllwc", "cwwwwwwc", "cwlllwwc", "cwwwwwwc", ".cccccc."], &[('c', 0xc89858), ('w', 0xf8ecd0), ('l', 0x8a6040)]); m.outline(); m }); c.push(17002, quad(sp, n.x as i32 - 5, n.y as i32 - 58 + ((t * 2.0).sin() * 1.5) as i32)) }
+                else if w.ready_tale(i).is_some() && !w.bubbles.iter().any(|b| b.npc == i) { let sp = c.get("mind", &[], || { let mut m = Img::text(&[".yyyyyyy.", "yyyyyyyyy", "yy#yy#y#y", "yyyyyyyyy", ".yyyyyyy.", "...yyy...", "....y...."], &[('y', 0xf0c860), ('#', 0x5a3828)]); m.outline(); m }); c.push(17002, quad(sp, n.x as i32 - 5, n.y as i32 - 58 + ((t * 2.0).sin() * 1.5) as i32)) }
                 if let Some(e) = self.emotes.iter().find(|e| e.0 == i) { emote(c, e.1, n.x as i32, n.y as i32 - 52) }
                 else if w.dom() == DATA.npcs[i].birthday.1 && w.season() == DATA.npcs[i].birthday.0 && n.met && !n.gifted { emote(c, '★', n.x as i32, n.y as i32 - 52) }
                 if DATA.npcs[i].id == "vesper" { c.light(n.x as i32, n.y as i32 - 18, 60, 0xc8b0ff, 170) }
             }
         }
-        if self.hide_player { return self.pets(w, c, t) }
+        if self.hide_player || w.scene.as_ref().is_some_and(|s| s.absent) { return self.pets(w, c, t) }
         // the player
         let p = &w.p;
         let l = p.avatar.look();
         let lh = hash_look(&l);
         let mut pose = if p.moving { Pose::Walk(step(p.walk)) } else if blink(3) && p.dir == Dir::Down { Pose::Blink } else { Pose::Walk(0) };
         if p.z > 0.0 { pose = Pose::Walk(1) }
+        if p.seat.is_some() && p.act.is_none() { Self::act(c, &l, p.x, p.y, &art::life::act(if w.cheer > 0.0 && id == MapId::Inn { sim::life::Doing::Cheer } else { sim::life::Doing::Idle }, p.dir, true, t), p.dir, false); return self.pets(w, c, t) }
+        if p.dance > 0.0 && p.act.is_none() { self.stir = true; Self::act(c, &l, p.x, p.y, &art::life::act(sim::life::Doing::Dance, Dir::Right, false, t), Dir::Right, false); return self.pets(w, c, t) }
         let mut held: Option<(Sp, i32, i32, bool, i32)> = None;
         if let Some(a) = &p.act {
             let k = (a.t / a.dur).clamp(0.0, 0.999);
@@ -613,7 +915,7 @@ impl View {
         if let Some((sp, dx, dy, fl, z)) = held { if z >= 0 { c.push(py + 1, quad(sp, px + dx, py + dy - p.z as i32).flip(fl)) } }
         // sword arc
         if let Some(Action { kind: ActKind::Swing(tool), t: at, dur, .. }) = &p.act {
-            if matches!(tool.key(), "sword" | "scythe") && at / dur > 0.33 && at / dur < 0.8 {
+            if (sim::loot::is_weapon(tool.key()) || tool.key() == "scythe") && at / dur > 0.33 && at / dur < 0.8 {
                 let d = p.dir as u32;
                 let sp = c.get("arc", &[d], || arc(p.dir));
                 let (vx, vy) = p.dir.v();
@@ -738,7 +1040,7 @@ impl View {
 
 /// Pixel height of building art.
 pub fn art_h(k: &str) -> Option<i32> {
-    Some(match k { "farmhouse" => 114, "inn" => 136, "store" => 110, "museum" => 120, "clinic" => 98, "smithy" => 106, "carpenter" => 110, "ranch" => 108, "manor" => 132, "beachhut" => 98, "witchhut" => 114, "tearoom" => 112, "school" => 118, "harbour" => 116, "netloft" => 98, "gablehouse" => 100, "lamphouse" => 94, "hermitage" => 88, "coop" => 94, "barn" => 118, _ => return None })
+    Some(match k { "farmhouse" => 126, "inn" => 148, "store" => 122, "museum" => 132, "clinic" => 110, "smithy" => 118, "carpenter" => 122, "ranch" => 120, "manor" => 144, "beachhut" => 110, "witchhut" => 126, "tearoom" => 124, "school" => 130, "harbour" => 128, "netloft" => 110, "gablehouse" => 112, "bakery" => 112, "lamphouse" => 106, "hermitage" => 100, "coop" => 106, "barn" => 130, _ => return None })
 }
 thread_local! { static BLIGHTS: std::cell::RefCell<HashMap<u64, Vec<(i32, i32)>>> = Default::default(); }
 impl Dc<'_> {

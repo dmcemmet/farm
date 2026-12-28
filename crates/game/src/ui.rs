@@ -368,9 +368,9 @@ impl<'a> Cx<'a> {
     }
     pub fn draw_tip(&mut self) {
         let Some((t, body)) = self.tip.take() else { return };
-        let lines = font::wrap(&body, 150);
+        let lines = if body.is_empty() { vec![] } else { font::wrap(&body, 150) };
         let w = lines.iter().map(|l| font::text_w(l)).max().unwrap_or(0).max(font::text_w(&t)) + 16;
-        let h = lines.len() as i32 * font::LINE + if body.is_empty() { 17 } else { 28 };
+        let h = lines.len() as i32 * font::LINE + if body.is_empty() { 20 } else { 28 };
         let anchor = if self.focus.mouse { self.ptr.map(|p| (p.0 + 10, p.1 + 8)) } else { self.focus.cur.and_then(|c| self.focus.now.iter().find(|w| w.0 == c)).map(|w| (w.1.x2() + 4, w.1.y + 4)) };
         let Some((x, y)) = anchor else { return };
         let x = if x + w > self.w() - 4 { (x - w - 26).max(4) } else { x };
@@ -403,6 +403,8 @@ pub fn describe(s: &Stack, w: &World) -> (String, String) {
     // descriptions carry what makes a thing particular; only plain numbers are added here
     let mut b = d.desc.clone();
     if d.cat == Cat::Tool && w.p.tier(s.id.key()) > 0 { b = b.replace(" once upgraded", "") }
+    if let Some(k) = sim::loot::blade(s.id.key()) { b += &format!("\n{} damage, {}, {}% telling blows", w.blade_damage(s.id.key()), if k.dur < 0.22 { "very quick" } else if k.dur < 0.3 { "quick" } else if k.dur < 0.4 { "steady" } else { "slow" }, (k.crit * 100.0) as i32) }
+    else if s.id.key() == "sword" { b += &format!("\n{} damage, quick", w.blade_damage("sword")) }
     let e = s.energy();
     if e != 0 && !matches!(s.id.key(), "starlight_jelly" | "stamina_fruit") { b += &format!("\n{e:+} stamina") }
     let p = s.price() as i64;

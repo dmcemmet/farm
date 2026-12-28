@@ -34,3 +34,19 @@ frostkale|Frost Kale|W|1,2,2,2|0|120|65|34|1|head|6fb8b0|3a7a8a|Sweeter after ev
 snowdrop|Snowdrop|W|1,1,2,1|0|68|34|8|1|flower|f4faff|9ad0a0|The first thing brave enough to bloom.
 icemelon|Glass Melon|W|2,3,3,4|0|290|130|90|1|gourd|aee4f4|e8fbff|You can see the seeds suspended inside.
 lanternbloom|Lanternbloom|SUFW|2,3,3,4|0|480|0|60|1|flower|ffb84a|fff2b0|Glows faintly. It only roots where light was lost.
+radish|Radish|S|1,1,1|0|28|14|14|1|root|d8405a|f6e6ea|Three days from packet to plate. It bites back.
+lettuce|Butter Lettuce|S|1,1,1,2|0|58|30|16|1|head|a4d466|d0ec98|Slugs would like a word about the ownership of this one.
+asparagus|Asparagus|S|2,2,2,3|3|54|120|18|1-2|stalks|8cba5c|7c6a78|Look away and it's a foot taller.
+anemone|Anemone|S|1,1,2,2|0|48|24|8|1|flower|d8483c|3c3440|Shuts up shop at dusk and before rain.
+courgette|Courgette|U|1,2,2,2|3|40|60|20|1-2|gourd|4e8a40|9cc870|Pick them small. Turn your back and they're canoes.
+cucumber|Cucumber|U|1,2,2,2|3|44|65|14|1-2|trellis|4c8c3c|a8d080|Cool all the way through, even at noon.
+raspberry|Raspberry|U|2,2,3,3|3|52|110|22|2|bush|cc3456|f4a0ac|The best ones are always at the back, behind the thorns.
+cornflower|Cornflower|U|1,1,2,2|0|64|30|8|1|flower|4a78c4|2c4a80|Farmers used to pull it for a weed. Look at it, though.
+parsnip|Parsnip|F|1,2,2,2|0|92|40|28|1|root|f0e2b8|c8a868|Homely until it meets a hot oven.
+broccoli|Broccoli|F|2,2,2,3|0|170|78|36|1|head|5e9a4c|3c7440|A very small tree that Pim will not eat.
+hops|Hops|F|2,2,2,3|3|48|80|4|2-3|trellis|c4d478|8aa848|Too bitter to eat. Toby has another idea.
+dahlia|Dahlia|F|1,2,2,3|0|118|58|8|1|flower|b83c4c|f0b060|Big as a dinner plate and quite aware of it.
+chicory|Red Chicory|W|1,2,2,2|0|105|55|22|1|head|a83850|f4e4e4|Bitter in a grown-up sort of way.
+sprouts|Winter Sprouts|W|2,2,3,3|5|72|95|24|2-3|stalks|8cc060|5a9048|Bram loves them. Nobody has got to the bottom of it.
+frostberry|Snowcap Berry|W|1,2,3,3|4|66|125|22|2|bush|a8c8dc|f4fbff|Tastes the way new snow sounds.
+hellebore|Winter Rose|W|1,2,2,2|0|96|46|8|1|flower|e8dcd0|8a9c58|Not a rose. It's too well mannered to say so.

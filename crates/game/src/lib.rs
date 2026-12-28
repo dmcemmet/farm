@@ -68,6 +68,7 @@ pub struct Game {
     acc: f32,
     idle: f32,
     fade: f32,
+    bars: f32,
     path: Vec<(i32, i32)>,
     path_hit: bool,
     held_use: bool,
@@ -85,7 +86,7 @@ impl Game {
             update_state: Update::None, update_wanted: false, restart: false,
             screen: Screen::Title(title::Page::Main), w: title::backdrop(), view: Default::default(), atlas: Atlas::new(), frame: Frame::default(), focus: Default::default(),
             menu: None, mem: Mem::default(), talk: None, queue: VecDeque::new(), later: VecDeque::new(), toasts: vec![], gots: vec![], banner: None, banners: VecDeque::new(), settings, store,
-            sounds: vec![], quit: false, slot: 0, spell: 0, rumble: 0.0, title: Default::default(), clock: 0.0, world_t: 0.0, acc: 0.0, idle: 9.0, fade: 1.0, path: vec![], path_hit: false,
+            sounds: vec![], quit: false, slot: 0, spell: 0, rumble: 0.0, title: Default::default(), clock: 0.0, world_t: 0.0, acc: 0.0, idle: 9.0, fade: 1.0, bars: 0.0, path: vec![], path_hit: false,
             held_use: false, walking: false, walk_toggle: false, pace: Pace::Fps(60), scale: 3, last_map: None,
         };
         g.title.refresh(g.store.as_ref());
@@ -135,7 +136,7 @@ impl Game {
         if w.fest.is_some() { return "festival" }
         if w.p.map == MapId::Mine { return if w.mine.as_ref().is_some_and(|m| m.mons.iter().any(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead)) { "boss" } else if w.mine.as_ref().is_some_and(|m| m.map.biome >= 3) { "deep" } else { "mine" } }
         if w.p.map == MapId::Void { return "deep" }
-        if w.p.map == MapId::Inn { return "inn" }
+        if w.p.map == MapId::Inn { return if w.inn_party() { "party" } else { "inn" } }
         if w.min > 1200.0 { return "night" }
         if w.raining() { return "rain" }
         ["spring", "summer", "fall", "winter"][w.season()]
@@ -169,6 +170,10 @@ impl Game {
         let scene_fade = if let Screen::Play = self.screen { self.w.scene.as_ref().map_or(0.0, |s| s.fade) } else { 0.0 };
         let f = ((self.fade.max(scene_fade) * 12.0).round() / 12.0).clamp(0.0, 1.0);
         if f > 0.0 { let q = quad(self.atlas.white, 0, 0).size(vw, vh).flat(((f * 255.0) as u32) << 24 | 0x120c1c); if scene_fade > self.fade { let n = self.title.ui_from.min(self.frame.ui.len()); self.frame.ui.insert(n, q) } else { self.frame.ui.push(q) } }
+        // story scenes are watched through a wider, lower window
+        let on = matches!(self.screen, Screen::Play) && self.w.scene.is_some();
+        self.bars = (self.bars + if on { inp.dt } else { -inp.dt } * 3.0).clamp(0.0, 1.0);
+        if self.bars > 0.0 { let h = (self.bars * vh as f32 * 0.07) as i32; for y in [0, vh - h] { self.frame.ui.insert(0, quad(self.atlas.white, 0, y).size(vw, h).flat(0xff14100e)) } }
         self.set_pace(&inp);
     }
     fn zoom(&mut self, d: i8) { self.settings.zoom = (self.settings.zoom + d).clamp(-2, 2); self.save_settings(); self.view.reset() }
@@ -245,12 +250,14 @@ impl Game {
         let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
         self.title.ui_from = self.frame.ui.len();
 
+        let words: Vec<((i32, i32), String)> = self.w.bubbles.iter().map(|b| { let n = &self.w.npcs[b.npc]; (self.view.world_to_screen(&self.frame, n.x, n.y - 50.0), b.text.clone()) }).collect();
         let mut picked = None;
         let (mut menu, mut talk) = (self.menu.take(), self.talk.take());
         let mut done = None;
         let mut out = Out::Stay;
         {
             let mut cx = Cx { atlas: &mut self.atlas, f: &mut self.frame, inp, focus: &mut self.focus, ptr, sfx: &mut self.sounds, t, tip: None };
+            if self.w.scene.is_none() && menu.is_none() { for (at, s) in &words { hud::bubble(&mut cx, at.0, at.1, s) } }
             if self.w.scene.is_none() { picked = hud::draw(&mut cx, &self.w, &self.toasts, &self.gots, self.banner.as_ref(), hint.as_deref(), self.spell, self.idle, !matches!(menu, Some(Menu::Bag(_)))); }
             if let Some(f) = &self.w.fishing { hud::fishing(&mut cx, &self.w, f, at) }
             if let Some(m) = &menu { if !matches!(m, Menu::Note(_)) { cx.fill(r(0, 0, vw, vh), 0x60140c20) } out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings) }
@@ -266,7 +273,7 @@ impl Game {
             Out::Title => { menu = None; self.to_title() }
             Out::Quit => self.quit = true,
         }
-        if let Some(c) = done { let scene = talk.as_ref().is_some_and(|t| t.scene); talk = None; self.focus.reset(); if scene { self.w.scene_advance(if c == usize::MAX { 0 } else { c }) } }
+        if let Some(c) = done { let (scene, chat) = talk.as_ref().map_or((false, false), |t| (t.scene, t.chat)); talk = None; self.focus.reset(); if chat { self.w.chat_advance(c) } if scene { self.w.scene_advance(if c == usize::MAX { 0 } else { c }) } }
         self.menu = menu;
         self.talk = talk;
         self.events();
@@ -279,8 +286,9 @@ impl Game {
 
     fn scene_line(&mut self) {
         if self.talk.is_some() { return }
-        let Some(l) = self.w.scene.as_ref().and_then(|s| s.line.clone()) else { return };
-        self.talk = Some(Talk { who: l.who, mood: l.mood, text: l.text, choices: l.choices.into_iter().map(|c| c.0).collect(), scene: true, ..Default::default() });
+        let chat = self.w.chat.as_ref().and_then(|c| c.line.clone());
+        let (chat, l) = match (chat, self.w.scene.as_ref().and_then(|s| s.line.clone())) { (Some(l), _) => (true, l), (_, Some(l)) => (false, l), _ => return };
+        self.talk = Some(Talk { who: l.who, mood: l.mood, text: l.text, choices: l.choices.into_iter().map(|c| c.0).collect(), scene: !chat, chat, ..Default::default() });
         self.focus.reset();
     }
 
@@ -317,7 +325,7 @@ impl Game {
                 let me = self.w.p.tile();
                 let near = (t.0 - me.0).abs() <= 1 && (t.1 - me.1).abs() <= 1;
                 let gift = self.w.p.held().is_some_and(|s| s.giftable()) && self.w.npc_near(t).is_some();
-                let fight = self.w.p.held().is_some_and(|s| s.id.key() == "sword") && self.w.p.map == MapId::Mine;
+                let fight = self.w.p.held().is_some_and(|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
                 let what = self.w.hint(t).filter(|h| h != "Shake" && h != "Dive");
                 if near && what.is_some() && !gift && !fight { c.use_pressed = false; self.held_use = false; c.use_held = false; c.interact = true }
                 else if !near && self.settings.click_walk && !fight {

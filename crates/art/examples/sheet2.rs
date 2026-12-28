@@ -34,7 +34,7 @@ fn main() {
     s.save_png(&out.join("props.png"), 3).unwrap();
     // crops
     let mut s = Img::new(500, 460); s.rect(0, 0, 500, 460, rgb(0xb07c4c));
-    for (i, c) in DATA.crops.iter().enumerate() { let n = c.stages.len(); for st in 0..=n { let im = art::props::crop(&c.form, c.item.key(), st, n, st == n, false, c.a, c.b); s.blit(&im, (i as i32 % 4) * 124 + st as i32 * 21, (i as i32 / 4) * 40) } }
+    for (i, c) in DATA.crops.iter().enumerate() { let n = c.stages.len(); for st in 0..=n { let im = art::crops::crop(&c.form, c.item.key(), st, n, st == n, false, c.a, c.b, 0); s.blit(&im, (i as i32 % 4) * 124 + st as i32 * 21, (i as i32 / 4) * 40) } }
     s.save_png(&out.join("crops.png"), 4).unwrap();
     // critters
     let mut s = Img::new(420, 420); s.rect(0, 0, 420, 420, g);

@@ -60,11 +60,19 @@ Your great-aunt Odile kept Wickfield Farm alone for thirty years, and has left i
 
 On an early night a lantern-moth called Vesper wakes in the Whisperwood. The lantern had four flames. Each can be coaxed back with an offering, and each brings a memory with it. The last thing you need is at the hundredth floor of the mine.
 
-It unfolds over five acts and a finale at whatever pace you farm. The years carry on after it.
+It unfolds over five acts and a finale at whatever pace you farm. Then the village has a story of its own to get on with, ten years long: ships, a flood, an election, a drought, homecomings and goodbyes, played out in animated scenes.
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-five villagers" width="100%">
+![The night of the flood](docs/img/cut_flood.png)
 
-**Thirty-five people** live here. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+<img src="docs/img/cast.png" alt="Portraits of all thirty-six villagers" width="100%">
+
+**Thirty-six people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+
+**A hundred conversations each, and more.** Everybody has their own way of speaking and their own ten-chapter story, told a little at a time as you grow close: somebody is grieving, somebody is secretly in love, somebody is thinking of leaving. Your answers matter to them and to each other, there are no wrong ones, and nothing is ever missed by being busy. They gossip among themselves, go fishing together on their days off, and pin up small jobs that grow out of their own lives.
+
+| Fridays at the inn | Notices from the neighbours |
+|---|---|
+| ![Dancing at the Lantern Rest](docs/img/inn_friday.png) | ![Three cards on the inn's board](docs/img/ui_notices.png) |
 
 ## The farm
 
@@ -76,11 +84,13 @@ A farm a few good years in, through the seasons:
 | **Fall** | **Winter** |
 | ![Fall](docs/img/sample_fall.png) | ![Winter](docs/img/sample_winter.png) |
 
-- **35 crops** across four seasons, winter included. Some climb trellises, some regrow, all have quality. Fruit trees too.
-- Till, water, fertilise. Upgraded hoes and cans charge up to work a wider patch.
+- **51 crops** across four seasons, winter included. Some climb trellises, some regrow, all have quality. Fruit trees too.
+- Till, water, fertilise. Upgraded hoes and cans charge up to work a wider patch, and seven kinds of sprinkler do it for you, from a row to a rain tower.
 - **Eight kinds of animal**, from chickens to alpacas, each in several coats. Pet them, feed them, let them out in good weather.
 - Kegs, preserve jars, furnaces, looms and bee houses turn one thing into a dearer thing.
-- A bigger house, coop and barn, built by Bram while you get on with things.
+- Odile's barn and coop are ruins. The farmhouse has a leaking roof, a hole in the floor, boarded windows and a cold hearth. Mend them with timber, stone and gold as you find it, then have Bram make them bigger.
+
+![The old coop and barn on the first morning, boarded up with holes in their roofs](docs/img/farm_ruins.png)
 
 | The orchard | The pasture |
 |---|---|
@@ -92,7 +102,7 @@ A farm a few good years in, through the seasons:
 
 ![The Long Lantern lit again, out on the headland](docs/img/town_lantern.png)
 
-Wickmere is a harbour town. Straight streets run from the river to the quay, with the square and its fountain in the middle. There are fourteen buildings to walk into, among them a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
+Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are fifteen buildings to walk into, among them a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
 
 | The square | The quay |
 |---|---|
@@ -103,10 +113,30 @@ Wickmere is a harbour town. Straight streets run from the river to the quay, wit
 | Saturday market | After dark |
 |---|---|
 | ![Market stalls](docs/img/town_market.png) | ![Lamps in the square](docs/img/town_night.png) |
-| **By the river** | **Friday at the inn** |
+| **By the river** | **Supper at the inn** |
 | ![The river at dusk](docs/img/town_river_dusk.png) | ![The Lantern Rest](docs/img/inn.png) |
 
+The light changes through the day, shadows turn with the sun, and summer evenings are long while winter ones aren't.
+
+| Dusk in summer | The same hour in winter |
+|---|---|
+| ![The square at dusk in summer](docs/img/dusk_summer.png) | ![The square at the same time in winter, already dark](docs/img/dusk_winter.png) |
+
 Fill requests from the board and ship goods to earn renown. Renown raises the **town's rank**, and each of the ten ranks opens something: the mine gate, better stock, finer upgrades.
+
+### Mending it
+
+The winter the lantern went out, storms took the roofs and half the village left up the coast. You arrive to dark street lamps, a dry fountain and boarded windows. As the village grows, notices go up one at a time at ten places. Bring timber, stone and gold in whatever amounts you have, then lend a hand on the scaffolding to finish sooner.
+
+Mended houses bring people home: a bookseller, a schoolteacher, a fishing family, a clockmaker and a painter. Later come two things the village never had, a bakery and a bandstand. Everyone who moves in has a routine, opinions and a birthday.
+
+| Before | During | After |
+|---|---|---|
+| ![A boarded-up house with holes in its roof](docs/img/ruin_tearoom.png) | ![The timber frame of a new bakery](docs/img/raise_bakery.png) | ![The bakery, open](docs/img/town_bakery.png) |
+
+| The notice | The bandstand |
+|---|---|
+| ![What the net loft still needs, and who is waiting to move in](docs/img/ui_works.png) | ![The bandstand in autumn](docs/img/town_bandstand.png) |
 
 The museum wants one of everything you dig up. The smith improves tools, the carpenter improves buildings, the shop's stock follows the seasons, and a travelling merchant comes on Saturdays.
 
@@ -138,7 +168,7 @@ Ten kinds of tree grow wild, in stands: willows by water, spruce and pine on the
 | **Cinderways** | **Lantern Ruins** |
 | ![](docs/img/mine_4.png) | ![](docs/img/mine_5.png) |
 
-A hundred floors in five regions, laid out afresh each visit. Break rock to find the way down; a lift stops every fifth floor; a seal every twentieth wants an offering. Ore, gems, relics and **sixteen monsters** that hop, stalk, shoot, hide or fade. Pass out and you wake at home, somewhat the worse for it.
+A hundred floors in five regions, laid out afresh each visit. Break rock to find the way down; a lift stops every fifth floor; a seal every twentieth wants an offering. Ore, gems, relics and **sixteen monsters** that hop, stalk, shoot, hide or fade. Old packs, urns and strongboxes are worth a search: ten weapons and five charms are down there, and letters from the people who worked it. Pass out and you wake at home, somewhat the worse for it.
 
 Doing things well leaves **Essence**, which buys 27 perks and fuels four spells.
 
@@ -182,10 +212,10 @@ Measured by the harness on this repository's test machine; graphics driver work 
 
 | Situation | Updates/s | Pictures drawn/s | Game CPU per update |
 |---|--:|--:|--:|
-| Walking about the farm | 60 | 60 | 0.05 ms |
-| Standing on a busy farm | 28 | 25 | 0.04 ms |
-| Standing indoors | 15 | 5 | 0.01 ms |
-| Bag open | 6 | 4 | 0.05 ms |
+| Walking about the farm | 60 | 60 | 0.06 ms |
+| Standing on a busy farm | 27 | 25 | 0.06 ms |
+| Standing indoors | 15 | 7 | 0.02 ms |
+| Bag open | 6 | 4 | 0.08 ms |
 | Bag open, window in background | 0 | 0 | none |
 
 [How it works](docs/ARCHITECTURE.md#power).
@@ -198,7 +228,7 @@ cargo run --release -p harness -- all           # that, plus goldens, GPU parity
 cargo run --release -p harness -- shots farm    # look at any scene without playing to it
 ```
 
-The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 99 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
+The harness plays the real game with synthetic keys, clicks, gestures and sticks, checks the artwork, compares 150 scenes with blessed pictures, confirms the graphics card draws exactly what the reference renderer does, and lets random input loose on it.
 
 | Crate | |
 |---|---|

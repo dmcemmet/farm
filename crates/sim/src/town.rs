@@ -47,17 +47,15 @@ pub const OFFERS: [Offer; 4] = [
 
 pub const UPGRADES: [(&str, u32, i64); 5] = [("copper_bar", 5, 1500), ("iron_bar", 5, 4000), ("silver_bar", 5, 8000), ("gold_bar", 5, 16000), ("glimmer_bar", 5, 30000)];
 
-/// (what, level, gold, materials, days)
+/// What Bram asks for the next size up. The first coop and barn are mended, not bought: see `works::FARM`.
 pub fn build_cost(w: &World, what: &str) -> Option<(i64, Vec<(&'static str, u32)>, u32)> {
     let r = w.rank();
     Some(match (what, match what { "coop" => w.coop, "barn" => w.barn, _ => w.p.house }) {
-        ("coop", 0) => (4000, vec![("wood", 200), ("stone", 60)], 2),
         ("coop", 1) => (9000, vec![("wood", 300), ("stone", 120)], 2),
         ("coop", 2) if r >= 6 => (18000, vec![("hardwood", 30), ("stone", 200)], 2),
-        ("barn", 0) => (6000, vec![("wood", 250), ("stone", 100)], 3),
         ("barn", 1) => (12000, vec![("wood", 350), ("stone", 150)], 2),
         ("barn", 2) if r >= 6 => (24000, vec![("hardwood", 40), ("stone", 250)], 2),
-        ("farmhouse", 0) => (8000, vec![("wood", 300)], 3),
+        ("farmhouse", 0) if w.stage("roof") == crate::works::Stage::Done => (8000, vec![("wood", 300)], 3),
         ("farmhouse", 1) if r >= 6 => (30000, vec![("hardwood", 60), ("stone", 200)], 3),
         _ => return None,
     })
@@ -101,6 +99,12 @@ impl World {
                 let mut r = Rng::mix(&[self.seed, self.day as u64, 53]);
                 let sea: Vec<_> = DATA.fish.iter().filter(|f| f.seasons[self.season()] && f.difficulty < 60 && f.places.iter().any(|p| p == "sea")).collect();
                 if !sea.is_empty() { let f = sea[r.below(sea.len())]; add(f.item.key(), f.item.def().price as i64 * 2) }
+            }
+            "bakery" => {
+                for (i, p) in [("bread", 90), ("flour", 70), ("sugar", 80), ("fruit_tart", 440)] { add(i, p) }
+                // one pie a day, whichever Toby woke up thinking about
+                let pie = *Rng::mix(&[self.seed, self.day as u64, 67]).pick(&["rhubarb_pie", "apple_pie", "pumpkin_pie", "strawberry_cake"]);
+                add(pie, it(pie).def().price as i64 * 3 / 2);
             }
             "smith" => {
                 for (i, p) in [("copper_ore", 45), ("iron_ore", 90), ("coal", 80)] { add(i, p) }
@@ -147,7 +151,7 @@ impl World {
     pub fn buy_animal(&mut self, kind: &str) -> bool {
         let k = crate::farm::animal_kind(kind);
         let lv = if k.barn { self.barn } else { self.coop };
-        if lv == 0 { self.toast(format!("You'll need a {} first. Talk to Bram.", if k.barn { "barn" } else { "coop" })); return false }
+        if lv == 0 { self.toast(format!("Mend the old {} on your farm first.", if k.barn { "barn" } else { "coop" })); return false }
         if self.animals_in(k.barn) >= crate::farm::COOP_CAP[lv as usize] { self.toast("There's no more room for animals."); return false }
         if self.p.gold < k.price { self.toast("You can't afford that."); self.sfx("deny"); return false }
         self.p.gold -= k.price;
@@ -330,14 +334,13 @@ impl World {
             if self.deepest > 5 { pool.push((it("copper_ore"), 8)); pool.push((it("slime_goo"), 5)) }
             if self.deepest > 22 { pool.push((it("iron_bar"), 1)) }
             let (item, n) = *r.pick(&pool);
-            let npcs: Vec<usize> = (0..DATA.npcs.len()).filter(|i| !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine")).filter(|i| !self.requests.iter().any(|q| q.npc == *i)).collect();
+            let npcs: Vec<usize> = (0..DATA.npcs.len()).filter(|i| !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine") && !self.not_arrived(&DATA.npcs[*i].id)).filter(|i| !self.requests.iter().any(|q| q.npc == *i)).collect();
             let npc = *r.pick(&npcs);
             let mut gold = (item.def().price.max(4) as i64 * n as i64 * 5 / 2).max(80) + 40;
             if self.rank() >= 7 { gold = gold * 5 / 4 }
-            let text = match r.below(5) {
-                0 => "It's for a surprise. Please don't ask.", 1 => "I'd get it myself, but my knees have resigned.",
-                2 => "Dinner depends on it. No pressure. Some pressure.", 3 => "You'd be doing me a real kindness.", _ => "Good coin, and my undying gratitude.",
-            };
+            let said = ["It's for a surprise. Please don't ask.", "I'd get it myself, but my knees have resigned.", "Dinner depends on it. No pressure. Some pressure.", "You'd be doing me a real kindness.", "Good coin, and my undying gratitude."];
+            let fresh: Vec<&str> = said.into_iter().filter(|s| !self.requests.iter().any(|q| q.text == *s)).collect();
+            let text = *r.pick(if fresh.is_empty() { &said[..] } else { &fresh });
             self.requests.push(Request { npc, item, n, gold, renown: 20, until: day + 3 + r.below(3) as u32, text: text.into() });
         }
     }
@@ -368,6 +371,7 @@ impl World {
     /// (current, needed) for a quest.
     pub fn quest_progress(&self, q: &QuestDef) -> (u32, u32) {
         let (k, v) = (&q.goal.0, &q.goal.1);
+        if k == "work" { return self.work_progress(v) }
         if k == "flag" { return (self.flag(v) as u32, 1) }
         let need: u32 = v.parse().unwrap_or(1);
         let have = match k.as_str() {

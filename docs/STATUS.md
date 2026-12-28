@@ -28,10 +28,8 @@ These need hardware the project hasn't been near:
 
 1. A playtest on each system, starting with the Deck.
 2. Balance.
-3. More scenes for the villagers who can't be courted.
-4. Signing for macOS and Windows, and a Flatpak. Until then both systems warn before the first start.
-5. Key rebinding. Today, remap through Steam Input or the operating system.
-6. Other languages. All text is in data files except the interface's own.
+3. Signing for macOS and Windows, and a Flatpak. Until then both systems warn before the first start.
+4. Key rebinding. Today, remap through Steam Input or the operating system.
 
 ## Installing and updating
 

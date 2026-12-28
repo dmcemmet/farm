@@ -1,0 +1,126 @@
+a: Get out of my light! ...No, wait. Get back INTO my light. Look at that. You've got an edge.
+a: I don't clean my brushes. I let them remember.
+a: That's paint. That's paint. That's egg. That's paint.
+a: Everybody wants to know what it's a picture OF. It's a picture of Tuesday!
+a: What colour are you today? | Green. > +5 > Of course you are! With a sort of a brown hum underneath. You're a hedge in a good mood. | I've no idea. > +5 > Orange, darling. You're orange. You were blue when you came in, but I've fixed it.
+a: I was thrown out of art school for painting the teacher as a trout. It was a very good likeness.
+a: I never finish a painting. I only leave it, before it leaves me.
+a+morn: Morning light's so honest. I can't bear it until I've had some coffee.
+a+noon: Noon! No shadows! It's like a face with no eyebrows!
+a+eve: Hush. Look. It's doing the pink. It only does it for about four minutes. Nobody else ever claps.
+a+rain: Oh, the pavement! It's got the whole sky on it! And people are STEPPING on it!
+b: I've been painting your scarecrow. He's my favourite sitter. He's got such a lot to say, and he doesn't.
+b: I married a clock. He's very handsome, he's never wrong, and if you put your ear to him, he's going like the clappers.
+b: Sable wanted to hang me between two old masters. I told her, 'Only if you put me the right way up this time.'
+b: What do you see, when you shut your eyes? | Nothing. > +8 > Rubbish. Look again. There's a red one, there. And there's a sort of drifting green. It's the best gallery in the world, and there's no admission. | All sorts of things. > +8 > YES! Don't tell people. They'll make you do something useful with it.
+b: I got Cass from the back again. He's the only man I know who can lean on a horizon.
+b: I gave little Finn some wings. In the portrait. His mother asked why. I said, 'I only do what I see, dear.'
+b: Caspian does it in noises. I do it in mud. We're after the same animal. Neither of us has ever got closer than its tail.
+b: You want to know the secret of art? It's to have some lunch, and then ruin it.
+b: Edda brought me a yellow. She said, 'I think it's like somebody laughing.' I wept. I PUT IT ON MY FACE.
+b: I did a very quiet picture once. I hung it in the cupboard. It frightened the coats.
+b: I drew Doctor Frost laughing. She says that she never did it. I've got it here in charcoal.
+c: You've changed colour since you came here. You used to be a sort of an outline. Now I can't get you all in the frame.
+c: Bring your face over here. By the window. I want to learn it. I've got my reasons.
+c: I dreamed in a colour that there isn't. I woke Ambrose up, and I tried to describe it to him. He asked me what time it was.
+c: Do you want to know what I'm afraid of? | Tell me. > +10 > Beige. ...No. It's that there'll be a last one. A last blue. And that I shan't know it was the last, and I'll be looking at a teapot. | You're not afraid of anything. > +10 > [happy]What a lovely lie! You put it on in one stroke! Leave it, don't touch it, it's perfect!
+c: I like you in the doorway. You make the room look finished.
+c: I put a dot of you in everything now. You've got to look for it. In the storm picture, you're a chimney.
+c: If I can't find my way home, one of these days, you'll come and get me? I shan't be lost. I'll only be looking at something.
+spring+a: Everybody's painting blossom. I'm painting the DUSTBIN. It's never looked better.
+spring+b: Ambrose carried my easel for two hours, and he never said a word about the time. That man would follow me over a cliff. He'd tell me how long it'd take.
+spring+c: Come and lie in the grass with me. It's entirely different from underneath.
+summer+a: I'm burnt! I'm a wonderful colour! Nobody touch me until I've mixed it!
+summer+b: I swam out, and I painted from the water. It's the wettest thing I've ever done. It's coming off on everyone.
+summer+c: Somebody's got to paint the heat. It's right there, over the road, wobbling. It wants to be asked.
+fall+a: Look at that tree! It's got no shame at ALL!
+fall+b: Leaves in my hair. Leaves in my tea. I'm becoming a hedge. I'd always hoped that I would.
+fall+c: It's the best time for it, when it's all going. You love it better when it's got its coat on.
+winter+a: They tell me that it's bleak. It's got forty different whites in it! It's a RIOT!
+winter+b: I'm another year older on the sixteenth. I'd like a cake with no candles on it. I want to be surprised.
+winter+c: I've been painting by the fire. It's all come out warm. Even the snow. Sit there. You're helping it.
+sun: I did a church window on Sunday. In chalk, on the street. It lasted until the rain. It's the holiest that I've ever felt.
+sat: My stall's the one with nobody at it. They all stop, and they go, 'Ooh.' And then they buy a cabbage. I like an 'ooh'. You can't eat a cabbage twice.
+fri: Ambrose has laid out my good shawl. It's the clean one. We'll see about that.
+inn: What a mess of light! It's coming from everywhere! I don't know where to put my eyes!
+inn+b: That's a Dutchman's painting, that is. That table there. Greta's elbow, and the lamp, and the pie. Nobody move! ...They always move.
+inn+c: Give me your hand. Let me see it by the fire. There. That's all of the browns that I'll ever want.
+party: It's all just going ROUND! I can't see a single edge! It's MARVELLOUS!
+party+c: I'm not dancing with him, darling. I'm dancing the ROOM. He's just making sure that I don't hit anything.
+dark: There's something missing out there. On the head. I've painted that sky for years, and there's always a hole in it. I put a cloud there. It never looks convinced.
+lit: I ran out with no shoes on. I had the brush in my TEETH. I painted until it was morning. I've got it, @. I've got the gold. It's still wet. I'm never going to let it dry.
+y2: Sails! Triangles! After all these years of nothing but wobbly line! I'm DRUNK on triangles!
+y3: The flood took forty of my canvases down the river. People have been finding them on beaches. A woman wrote to me, from sixty miles off. She said, 'Your cow's arrived.'
+y4: They showed me the plan for the road. It was a straight line. I took it, and I put a bend in it. They said, 'What's it going round?' I told them, 'The POINT.'
+y5: I've painted Mina's portrait for the hall. She asked if I could do it to a budget. It's nine colours, and they all balance.
+y6: The families who came back wanted to know if I'd ever painted their house. I'd painted ALL of their houses. I'd just never known why they looked as if they were waiting.
+y7: Everything's gone gold, with the drought. It's a dreadful, beautiful colour. I don't want it. I'd give it back tomorrow for a bucket of grey.
+y8: I did Hesper at ninety. I did her in one line. I never took the brush off. She looked at it. She said, 'That's me. That's me, going to get the cake.'
+y9: I can only see the big shapes, now. The sea. The hill. You. It's what I always told the pupils. 'Lose the detail.' I never thought that I'd be so good at it.
+y10: I don't need to look any more. I just remember where it goes. I painted the sea this morning, with my eyes shut. Ambrose said, 'It's moving.' I said, 'I SHOULD think so.'
+a: Is that your shadow? It's better than you are. No offence. It's a very good one.
+b: Never trust anybody who straightens a picture without asking.
+b: Bram made me a frame, and he said, 'It's square.' I said, 'How brave of you.'
+c: What does it look like, from where you are? No, tell me. I like to borrow people's.
+b: I asked Alder what colour silence was. He thought about it for an hour. He said, 'Buttermilk.' He's RIGHT.
+b: Vesper isn't a white. She's every other colour, being polite. Don't look at me like that. Of course I can see her. I'm a PAINTER.
+b: Emeric's got a painter's eye, and a blacksmith's mouth. He looked at my sky for an hour, and he said, 'Hot.' HOT! I could have kissed him! I did!
+b: Mina prices my paintings by the foot. I've started doing very small ones, and she's started charging extra for the feeling.
+b: I did Greta in reds. She said, 'I'm not that angry.' I said, 'That isn't anger, darling. That's a furnace.' She bought it. She's told everybody that she hates it.
+b: Rowan and I went to look at bark. We didn't say anything for three hours. He's the only one who sees that it's purple.
+b: The Doctor has a grey soul with a bright green door in it. I told her so. She checked my temperature.
+b: Gus asked me what colour pepper is. I told him, 'It's the noise a trumpet makes.' He shook my hand for about a minute.
+a: Mind the canvas! It's wet! ...No, leave it. That's the best footprint I've ever seen.
+c: Hesper and I sit together and neither of us can find her spectacles. I can't see them, and she can't remember them. We laugh until we're ill.
+c: Tamsin stood and looked at my gold sky, the one from thirty years back. She said, 'That's what I've been sweeping for.' I had to turn it to the wall for a bit.
+c: Oswin asked me if I'd paint the hum. I've been at it for two years. I've nearly got the edge of it.
+fall+b: Cass brings me things off the beach. He never says what they are. He says, 'Thought of you.' It was half a plate. It was EXACTLY me.
+winter+b: Edda and I put our whites side by side. We'd got nineteen between us. Hollis said, 'It's snow.' We had to send him out.
+== The Patch of Gold :: Sunniva has an old painting that she doesn't remember making.
+- You'll like this. Come here. Tell me what's wrong with it.
+* It's Lantern Head at dusk, done thirty years ago. In the sky over the tower is a great soft patch of gold. There's nothing in the painting that could be making it.
+? Something was shining there. > +25 > But WHAT? I've got no memory of it! And it's not a mistake. I know what my mistakes look like. They're much bigger. That's somebody who was looking right at it, and loving it.
+? It's the best part of the picture. > +25 > It IS! It's the only bit that's alive! I've been trying to mix that gold ever since, and it keeps on coming out as custard!
+== Salt in the Tea :: Sunniva's sight is failing, and she hasn't told her husband.
+- Can you keep a secret from a clock? ...I put salt in his tea. I thought that it was the sugar. And he DRANK it. He said, 'Delicious.' And I knew that he knew.
+- It's my eyes. It's the edges first. It's like somebody's going round the whole world with a wet thumb.
+? Tell him, Sunniva. > +30 +ambrose:15 > He'll try to mend it. He'll get out his little glass. And I'd have to watch his face when he finds out that he can't. I could bear the dark, darling. I can't bear THAT.
+? He's already protecting you. > +35 +ambrose:20 > He is, isn't he? The old fool. And I'm protecting him. We'll both be so busy holding the door for each other that nobody's ever going to go through it.
+== The Last Blue :: Sunniva is trying to look at everything before it goes.
+- I'm making a list. It's things to look at. I've not much time, and I've been wasting it on teapots. I've done the harbour. I've done the frost. I did Ambrose asleep.
+? What's next on the list? > +35 > That's you. Come here. Stand there. Don't pose. Oh, there it is. That bit, there, when you think that nobody's asked you anything. ...There. Got it. You're in. You can go.
+? I'll help you find things. > +40 > * You walk until dusk. A snail on a gatepost. The inside of a tulip. The exact green of the third wave. She doesn't paint any of it. She just looks, and squeezes your arm. // - More. MORE. What else have you got?
+== What Finn Sees :: Finn has become Sunniva's eyes for small things.
+- I've got a new pair of eyes. They're very small, and they've got jam on them. Finn! He tells me what the birds are doing. I can't see anything smaller than a cow.
+- He said, 'It's sort of white, but it's cross.' CROSS! I've been at this for fifty years, and I've never once thought of white as CROSS!
+? He's a natural. > +40 +finn:20 > I've given him a book. I told him, 'Draw what's there.' He said, 'What if what's there's silly?' I said, 'Then you're a realist.' He's drawn a gull that looks exactly like Barnaby.
+? You're teaching each other. > +40 +finn:20 > He gives me the edges, and I give him the middle. We make about one good painter between us. She's five foot two, and she never washes.
+== By Hand :: Ambrose gave Sunniva a clock that she can read by touch.
+- Feel that. No, FEEL it. Shut your eyes. Isn't that the best thing you've ever seen?
+- He's put a chip in the bird's wing. He's left it there for me to find. Fifty-two years. That man has never once left a mistake in ANYTHING. He left one in for me.
+? What does it mean? > +40 +ambrose:20 > It means, 'I know that you hate it when it's perfect.' It means, 'I've been listening.' It means that it's a quarter past the cup, and he'll be putting the kettle on. ...Listen. There. What did I tell you?
+? It gave me an idea. You could paint by touch. > +45 +ambrose:15 > By TOUCH? You mean, thick? Like icing? So that you could stand there in the dark, and put your hand on the SEA? Get out of my way. Get out of my WAY! Where's the SAND?
+== Please Touch :: Sunniva has made paintings for the hands instead of the eyes.
+- It's my exhibition! Sable's hung it. She's had a sign made. It's in beautiful lettering. It says, 'PLEASE TOUCH.' It nearly killed her.
+* The canvases are thick with sand, shell, string and wax. People go along the wall with their eyes shut, laughing. A sailor has stopped at one, with both his palms flat on it.
+? What's he touching? > +40 +sable:15 > That's the third wave from the left. He told me, 'That's off the Cape.' It IS. It's off the Cape. I was only ever there once. He's a blind man, @. He's never been to a gallery in his life. He's been standing there for an hour.
+? This is your best work. > +40 +sable:15 > It is! It's the best that I've ever done, and I can't see a bit of it! Fifty years I spent, trying to get people to LOOK. I ought to have just got them to hold hands with it!
+== Five Colours :: Sunniva asks you to describe a sunset for her.
+- Sit. It's nearly time. I can feel it on my face. I can't get this one on my own any more. You'll have to do it for me.
+? It's like the inside of a peach. > +45 > Oh, GOOD. Yes. And at the bottom? ...Like a peach that somebody's sat on. Go on. ...And there's a boat? What's it doing? ...Going home. Yes. Of course it is. ...That was the finest one I've ever had. You did it with a PEACH.
+? It's like everybody coming in for supper. > +45 > ...Say that again. No, don't, I've got it. All those little lights going on, underneath. And the big one going out, so gently that nobody'd mind. Yes. That's it. That's what I was always trying to paint. I never had the WORD.
+== All Fifty-One :: Sunniva looked after Ambrose when he was ill.
+- He's been so ill. Did he tell you? He'll have told you that it was 'a chest'. I sat there, and I listened to it. I've never listened so hard to anything.
+- And the clocks were stopping. I thought, 'If they all stop...' I'm not a superstitious woman. I went round and I wound every last one of them.
+? In the dark? > +50 +ambrose:15 > It's all dark, darling. I'm very good at it now. I had to find every one of those tiny little holes. I called them some names. And when I'd finished the last, he said, from the bed, 'That one's running fast.' And I sat down on the stairs. And I howled.
+? He's better now. > +50 +ambrose:15 > He is. They all chime at the wrong time. It's a madhouse. And he won't let anybody fix them. He says it's the first time that they've ever had any COLOUR.
+== The Four Hundred and First :: Sunniva went back to paint the sea again.
+- I've painted the sea. I'd said that I wouldn't. Not after I couldn't see it. But it kept on making that noise. As if it'd got something to say.
+? Did it sit still? > +50 > It did! It DID, @! For the first time in its life! Because it wasn't out there any more. It was in HERE. And I could just walk all the way round it! And do you know, I think it said thank you. It may have been the wind. I'm taking it.
+? What does it look like? > +50 > Ambrose says that it isn't blue. I said, 'Blue's a distance. There's no distance.' Give me your hand. There. That's the wave. That's the foam. And that little hard bit's you. You're a pebble in this one. You're a very GOOD pebble.
+== The Middle of the Picture :: Ten years on, Sunniva gives you the painting she said you couldn't have.
+- Do you remember that I did you, on your porch? And I said that you couldn't have it? I've changed my mind. Come and get it.
+* It's your farm at dusk. There's a small figure on the steps, looking at nothing much, with their boots off. It's covered in ten years of fingermarks. All round your edges, the paint has been worn quite smooth.
+? You've been touching it. > +50 > Every night. Before I go up. I run my hand over it, and I think, 'There. They're in.' And then I can go to sleep. I don't need it now. I know where you are. I could find you in the DARK.
+? I love it. > +50 > [love]I called it 'The Middle of the Picture'. You're the red dot. Every landscape's got to have one. Otherwise it's only scenery. It's only weather, going on, with nobody to be happy in it.
+- Now, tell me. What colour are you today? ...No. No, let me guess. Come here. ...Oh. GOLD. I might have known.

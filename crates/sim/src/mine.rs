@@ -272,6 +272,13 @@ impl World {
             FloorKind::Fountain => objs.push((far, Obj::Fountain(false))),
             _ => {}
         }
+        let mut loot = Rng::mix(&[self.seed, self.day as u64, floor as u64, 19]);
+        for k in self.hide_loot(&mut loot, floor, kind) {
+            // tucked against a wall where there is one, out of the way of the ladder
+            let taken = |p: &(i32, i32)| objs.iter().any(|o| o.0 == *p);
+            let spots: Vec<(i32, i32)> = free.iter().copied().filter(|p| !taken(p) && map.at(p.0, p.1 - 1) == G::CaveWall && map.at(p.0, p.1 + 1) == G::CaveFloor && !map.props.iter().any(|q| q.x == p.0 && q.y == p.1 - 1)).collect();
+            if !spots.is_empty() { let p = spots[loot.below(spots.len())]; if !taken(&p) { objs.push((p, Obj::Cache(k, false))) } }
+        }
         for (p, o) in objs { self.put(MapId::Mine, p.0, p.1, o); }
 
         let mut mons = vec![];
@@ -318,7 +325,7 @@ impl World {
             FloorKind::Lever | FloorKind::Boss => 0.0,
             _ if from_kill => 0.15,
             _ => 0.02 + luck * 0.2 + 1.0 / (rocks as f32 + 1.0) + if alive == 0 { 0.04 } else { 0.0 },
-        } + if self.p.perk("spelunker") && !from_kill && m.kind == FloorKind::Normal { 0.04 } else { 0.0 };
+        } + if self.p.perk("spelunker") && !from_kill && m.kind == FloorKind::Normal { 0.04 } else { 0.0 } + if !from_kill && m.kind == FloorKind::Normal && self.charm("canary_feather") { 0.03 } else { 0.0 };
         if self.rng.chance(p) || rocks == 0 && alive == 0 && !matches!(self.mine.as_ref().unwrap().kind, FloorKind::Lever | FloorKind::Boss) {
             self.mine.as_mut().unwrap().ladder = true;
             self.put(MapId::Mine, x, y, Obj::Ladder);
@@ -374,6 +381,7 @@ impl World {
                     }
                 }
             }
+            Obj::Cache(k, false) => self.search(x, y, k),
             Obj::Fountain(false) => {
                 self.put(MapId::Mine, x, y, Obj::Fountain(true));
                 self.p.health = (self.p.health + 20.0).min(self.p.max_health);
@@ -386,23 +394,31 @@ impl World {
     }
 
     pub fn sword_damage(&self, tier: u8) -> i32 {
-        [7, 14, 23, 36, 54, 82][tier.min(5) as usize] + self.p.level(S_COMBAT) as i32 + self.p.buff("attack") + if self.p.perk("duelist") { 5 } else { 0 }
+        [7, 14, 23, 36, 54, 82][tier.min(5) as usize] + self.p.level(S_COMBAT) as i32 + self.p.buff("attack") + if self.p.perk("duelist") { 5 } else { 0 } + if self.charm("cinder_bead") { 6 } else { 0 }
     }
 
-    pub(crate) fn sword_hit(&mut self, tier: u8) {
+    /// What a held weapon does before luck comes into it.
+    pub fn blade_damage(&self, id: &str) -> i32 {
+        let sword = self.sword_damage(self.p.tier("sword"));
+        match crate::loot::blade(id) { Some(b) => b.dmg + sword - [7, 14, 23, 36, 54, 82][self.p.tier("sword").min(5) as usize], None => sword }
+    }
+
+    pub(crate) fn sword_hit(&mut self, id: &str) {
         if self.p.map != MapId::Mine { return }
         let (dx, dy) = self.p.dir.v();
-        let (cx, cy) = (self.p.x + dx as f32 * 15.0, self.p.y - 6.0 + dy as f32 * 15.0);
-        let base = self.sword_damage(tier);
-        let crit = if self.p.perk("keen") { 0.15 } else { 0.05 };
+        let (cr, reach, push) = crate::loot::blade(id).map_or((0.05, 19.0, 1.0), |b| (b.crit, b.reach, b.push));
+        let step = 15.0 + (reach - 19.0) * 0.4;
+        let (cx, cy) = (self.p.x + dx as f32 * step, self.p.y - 6.0 + dy as f32 * step);
+        let base = self.blade_damage(id);
+        let crit = cr * if self.p.perk("keen") { 3.0 } else { 1.0 } + if self.charm("keepers_lens") { 0.08 } else { 0.0 };
         for i in 0..self.mine.as_ref().map(|m| m.mons.len()).unwrap_or(0) {
             let m = &self.mine.as_ref().unwrap().mons[i];
-            let r = if m.k().ai == Ai::Boss { 30.0 } else { 19.0 };
+            let r = if m.k().ai == Ai::Boss { reach + 11.0 } else { reach };
             if m.dead || ((m.x - cx).powi(2) + (m.y - 6.0 - cy).powi(2)).sqrt() > r { continue }
             let mut d = self.rng.range(base * 85 / 100, base * 115 / 100).max(1);
             let c = self.rng.chance(crit);
             if c { d = d * 5 / 2 }
-            self.hurt_mon(i, d, c, (dx as f32, dy as f32));
+            self.hurt_mon(i, d, c, (dx as f32 * push, dy as f32 * push));
         }
         // swat projectiles
         if let Some(m) = &mut self.mine { m.shots.retain(|s| (s.x - cx).powi(2) + (s.y - cy).powi(2) > 256.0) }
@@ -469,7 +485,7 @@ impl World {
 
     pub fn hurt_player(&mut self, d: i32, from: (f32, f32)) {
         if self.p.hurt > 0.0 { return }
-        let def = self.p.buff("defence") + self.p.level(S_COMBAT) as i32 / 2 + if self.p.perk("ironhide") { 4 } else { 0 };
+        let def = self.p.buff("defence") + self.p.level(S_COMBAT) as i32 / 2 + if self.p.perk("ironhide") { 4 } else { 0 } + if self.charm("limpet_ring") { 3 } else { 0 };
         let d = (d - def).max(1);
         self.p.health -= d as f32;
         self.p.hurt = 0.9;
@@ -631,6 +647,7 @@ impl World {
         }
         self.mine = Some(mine);
         for (d, f) in hits { self.hurt_player(d, f) }
+        if self.charm("root_knot") { self.p.health = (self.p.health + dt * 0.35).min(self.p.max_health) }
     }
 }
 

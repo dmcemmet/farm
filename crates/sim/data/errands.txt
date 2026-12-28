@@ -1,0 +1,446 @@
+# Notices pinned up by the neighbours: small jobs that grow out of their own stories. They never run out and never go wrong.
+# [id] giver board | what must have happened | title | reward
+# notice: what is written on the card
+# > step :: what the journal says        steps: bring item:n who / talk who / go map.spot / count stat n
+# - spoken by whoever the step is with, or by the giver / * told
+
+[boat] maren harbour | ch:1 day:4 | Something That Floats | driftwood:10,g:400
+notice: WANTED. Wood that's never been in the sea, for something that's going to be. No questions. All right, one question.
+> bring wood:30 maren :: Bring Maren 30 wood for the hull she's working on.
+- [happy]Look at that. Not a knot in it. You've got an eye.
+- It's no good without somebody to tell me I've done it wrong, though. Ottilie knows every rule there is about boats. Would you ask her what I've missed?
+> talk ottilie :: Ask Ottilie what Maren has forgotten.
+- She sent you, did she? She could have walked. It's eighty yards.
+- Tell her that a hull wants two coats, not one, and a bailer. She'll say she has a bailer. She has a soup tin.
+> bring sap:10 maren :: Take Maren 10 sap for a second coat.
+- It's a perfectly good soup tin.
+- [sad]...Two coats. My mum always said one. I've been doing it her way.
+- [happy]Right. Two it is. She'd have argued, and then she'd have done it when nobody was looking.
+
+[owl] rowan town | ch:1 day:5 | Offcuts | wood:40,hardwood:5
+notice: Need some hardwood. For nothing much. Leave it by the bench if I'm not about. - Rowan
+> bring hardwood:5 rowan :: Bring Rowan 5 hardwood.
+- That's good. That's... yeah. That's really good.
+- I made this from the last bit. It's a wren. It's for Greta. She said that her kitchen was too quiet. Could you take it? I'd only stand there.
+> talk greta :: Take the wooden wren to Greta.
+- What's this? It's a bird. Who told him I wanted a bird?
+- [happy]...I told him I wanted a bird. Two years ago. I said it once, to a door.
+- You tell that lad it's a sound piece of work. Those words. Don't you dare improve them.
+> talk rowan :: Tell Rowan what Greta said.
+- 'A sound piece of work.' She said that?
+- [happy]I'm going to go and stand in the yard for a bit.
+
+[comet] sable town | ch:1 day:6 | Glass, for Science | mana_drop:1,g:500
+notice: The undersigned requires quartz. It must be clear. It must be cold. It need not be cheerful. - S. Wren, astronomer
+> bring quartz:3 sable :: Bring Sable 3 quartz for a new lens.
+- Hold it to the light. Do you see how it bends? Nothing else in this village has the decency to be that clear.
+- I can grind it, but I can't mount it. Ambrose has hands like a watch. I'd ask him myself. I owe him a pot of tea and four apologies.
+> talk ambrose :: Ask Ambrose to mount Sable's lens.
+- A brass collar, a hundredth of an inch loose, so that it can breathe in the cold. I have one here. I made it last winter. I thought she'd get round to asking.
+- Tell her it's only three apologies. I enjoyed one of the arguments.
+> go mountain.telescope :: Fit the lens to the telescope on the ridge.
+* You push the brass collar home. It turns without a sound, and stops exactly where it should.
+* Far out over the water there is a smudge of light that wasn't there before. It might be a cloud. It might not.
+> talk sable :: Tell Sable what you saw.
+- [surprised]A smudge? Low, and to the south? With an edge to it?
+- [happy]That's a nebula. People have sailed under it for a thousand years and called it bad weather. You're the first person to see it from here. I'll put your initials in the margin.
+
+[neil] toby inn | ch:1 day:4 | A Friend for Neil | bread:5,flour:5
+notice: Hello!! I need eggs! Not for me, for NEIL. Neil is a dough. Ask me about Neil! - Toby
+> bring egg:4 toby :: Bring Toby 4 eggs.
+- [happy]Four! And they're all egg-shaped! He's going to be so pleased!
+- So, he's meant to rest overnight with a spoon of really good honey, and I've used all ours on a bun that didn't work out. Could you ask Oswin? He's lovely. He just needs you to stand still first.
+> talk oswin :: Stand still near Oswin, and ask for honey.
+- Oh! For a dough? For the dough with the name?
+- This is from the third hive. They're very gentle. I told them who it was for, and they went quiet for a moment. I think that they approve.
+> talk toby :: Take the honey back to Toby.
+- [happy]He's RISING! Look! He's looking at you! That's the hole where his eye is!
+- I'm going to bake him in the morning. I know that's the point of him. I'm just going to sit with him for a bit first.
+
+[pages] juniper town | ch:1 day:5 | Lost Property | geode:4,g:600
+notice: The museum would be grateful for any old coins. Condition unimportant. Stories essential. - J. Quill, Curator
+> bring old_coin:1 juniper :: Bring Juniper an old coin. They turn up when you dig, and in geodes.
+- Oh, it's lovely. It's been in somebody's pocket for years. You can tell. The queen on it has lost her nose.
+- There's a mark on the rim. Three scratches. Alder would know it. The miners used to mark their pay. Would you show him?
+> talk alder :: Show Alder the marks on the coin.
+- Three scratches. That's Peter Marl. He marked everything he owned. He marked his sandwiches.
+- He'd three girls. A scratch for each. I'd forgotten that. Thank you. I'd not have liked to lose that.
+> talk juniper :: Tell Juniper whose coin it was.
+- [sad]One for each of them.
+- [happy]I won't put a date on the card. I'll put, 'He marked his sandwiches.' That's what I'd want to know about somebody.
+
+[rhyme] caspian inn | ch:1 day:6 | A Rhyme for Wickmere | wine:1,g:400
+notice: SEEKING: a word that rhymes with 'Wickmere'. Reward: undying fame, or a drink. The drink is more likely. - C.
+> talk wren :: Ask Wren for a rhyme for 'Wickmere'.
+- He's sent you? He was in here for an hour yesterday. He bought one scone and read me the whole of the letter W.
+- 'Quick, here.' 'Thick beer.' There isn't a good one. Tell him the best poets go round.
+> talk hesper :: Ask Hesper. She knows every old song in the valley.
+- A rhyme for Wickmere? Oh, we never bothered, dear. We always put it in the middle of the line, where nobody would trip on it.
+> talk caspian :: Tell Caspian what they said.
+- In the middle of the line. In the MIDDLE. Two years I've been trying to end on it!
+- [happy]You can't end on Wickmere. Of course you can't. That's not a problem with the song, that IS the song. Give me that pencil. Give me your back to lean on.
+
+[stock] linnea town | ch:1 day:5 | The Bottom Shelf | berry_tea:3,honey:2
+notice: The clinic is short of the following: dandelion (root and leaf). Please wash it. Please wash yourself. - Dr L. Frost
+> bring dandelion:3 linnea :: Bring Linnea 3 dandelions.
+- Washed. You washed them. You've no idea how rare that is.
+- I need the old proportions for the tonic. My books disagree with each other. Sable's never do, which is annoying. Would you ask her for me? You may say that it was your idea.
+> talk sable :: Ask Sable for the proportions.
+- One part root to three of leaf, and stop when it smells like a wet hedge. And you may tell the doctor that this was plainly not your idea.
+> talk linnea :: Take the proportions back to Linnea.
+- 'A wet hedge.' That's not a measurement.
+- [happy]...It does, though. It smells exactly like a wet hedge. Don't tell her that I laughed.
+
+[rose] emeric town | ch:1 day:6 | Not a Horseshoe | copper_bar:3,coal:15
+notice: Need copper bars. Two. Not for a tool. Don't ask Gran.
+> bring copper_bar:2 emeric :: Bring Emeric 2 copper bars.
+- Good colour. Ta.
+- It's a leaf. It goes on something. I can't get the veins right. They need to be off a real one. Sunniva draws leaves. I'd go, but she asks how I'm feeling.
+> talk sunniva :: Ask Sunniva how a leaf is put together.
+- He wants to know how a leaf works! Oh, that dear boy! Tell him it's a river. It's a river, going backwards, into one place. Draw the water, and forget about the leaf.
+- And how is he feeling?
+> talk emeric :: Tell Emeric that a leaf is a river.
+- A river. Going backwards.
+- [happy]...Huh. That's it. That's what was wrong with it. I'd been drawing a fence.
+- You can tell her that I'm feeling fine.
+
+[beans] barnaby town | ch:1 day:5 | A Civic Matter (Beans) | fertilizer:15,g:300
+notice: The gentleman at the end of the bean row would be glad of some advice, and some fertilizer. Mostly the second. - B. Quill
+> bring fertilizer:5 barnaby :: Bring Barnaby 5 fertilizer.
+- Ah! Splendid. I've read that you're to 'work it in'. I stood on it. Was that right?
+- I'd like a second opinion about the ducks. Hollis knows animals. Would you ask him whether a duck can hold a grudge?
+> talk hollis :: Ask Hollis whether ducks hold grudges.
+- A grudge? Friend, I had a duck who didn't speak to me for a year. I'd sat on her hat.
+- Tell him to put a saucer of grain at the other end of the garden. You don't fight a duck. You give her somewhere better to be.
+> talk barnaby :: Take Hollis's advice to Barnaby.
+- 'Somewhere better to be.' Good heavens. That's the whole of local government, in a saucer.
+- [happy]I shall do it this evening. I shall wear old shoes.
+
+[wool] hesper town | ch:1 day:6 | Red, If You Have It | honey:2,g:300
+notice: Wool, please, dears. I had some. It's either in the cat or in the kettle. - Hesper
+> bring wool:2 hesper :: Bring Hesper 2 wool.
+- How soft! Now, whose sheep was this? I should like to say thank you.
+- Edda has the red dye, you know. She keeps it for best. Ask her for a spoonful. Tell her that it's for the good end of the scarf.
+> talk edda :: Ask Edda for a spoonful of red dye.
+- For the good end? She told me that last year. And the year before. That scarf's all good end.
+- Here. That's two spoons. She'll drop one.
+> talk hesper :: Take the dye to Hesper.
+- [happy]Oh, look at that. That's the red. That's exactly the red.
+- There was a coat that colour, on the harbour wall, when I was a girl. I couldn't tell you who was in it. But I remember being so pleased that they'd come.
+
+[jug] dot inn | ch:1 day:4 | Glasses | juice:2,g:400
+notice: Whoever has eleven of my glasses, I'm not cross. I'm just counting. - Dot
+> talk nettie :: Ask Nettie about the missing glasses.
+- I've got four. I'm keeping barnacles in 'em. They're very settled. She can have three back.
+> talk caspian :: Ask Caspian about the missing glasses.
+- Seven. In a row, on my window sill, with water in. If you run a wet finger round them, you get most of a tune. The last one's flat.
+> bring sea_glass:2 dot :: Dot would like something for the tables. Bring her 2 sea glass from the beach.
+- Barnacles. And a tune. Well, I can't very well ask for them back now, can I?
+- [happy]Oh, these are pretty. I'll put one on each table, by the candle. There. That's worth eleven glasses.
+
+[taste] gus inn | ch:1 day:5 | Taste This | pepper_poppers:3,g:300
+notice: I NEED MOREL. I have had an IDEA. Bring them FAST, before Dot talks me out of it. - GUS
+> bring morel:2 gus :: Bring Gus 2 morels. They come up in spring.
+- YES! Smell that! That's the floor of a forest! That's what I wanted!
+- Now. Take this pot to Bram. He says that everything I make is 'fine'. Look at his FACE. Tell me what his face does.
+> talk bram :: Give Bram the pot, and watch his face.
+* Bram takes one spoonful. He puts down the spoon. He picks it up again.
+- It's fine.
+* He has scraped the bottom of the pot. He sees you looking, and hands it back.
+> talk gus :: Tell Gus what Bram's face did.
+- He scraped it? He SCRAPED it?
+- [happy]That's an ovation! That's roses on the stage! From Bram! I'm putting it on the board, and I'm calling it 'Fine'!
+
+[quest] pim inn | ch:1 day:4 | HEROES WANTED | slime_goo:10,miners_lunch:2
+notice: HEROES WANTED. Must have own sword. No grown-ups. (You're allowed.) - PIM
+> count slain 10 :: Pim wants 10 monsters seen off, and a full report.
+- Did you do it? Did you DO it? How many? Did any of them explode?
+- I need it written down. Poppy does reports. She's really strict. Tell her everything, even the boring bits.
+> talk poppy :: Give Poppy a full report.
+- Ten monsters. Approximate size? Did any of them have an alibi?
+- I'll file it under 'Heroism, Local'. Pim's in there twice, already. One's for a wasp.
+> talk pim :: Tell Pim that it's official.
+- [happy]It's in the FILE? With a NUMBER?
+- That's you and me, then. We're practically the same person. Except that you're allowed on the high roof.
+
+[ledger] mina town | ch:1 day:4 | Stock Taking | speed_gro:20,g:500
+notice: Fresh produce wanted for the window. Straight carrots, if you have them. I don't mind bent ones. The window does. - M. Penhallow
+> count ship 40 :: Mina would like to see more on the shelves. Ship 40 things from the farm.
+- I've been watching the bin, dear. Forty. I counted them. I always count.
+- Take this packet to Nettie, would you? She'll say that she didn't order it. She didn't. Just leave it on the step, and be hard of hearing.
+> talk nettie :: Leave Mina's packet with Nettie, and be hard of hearing.
+- I didn't order that. That's tea. That's the good tea. What's she playing at?
+- ...Are ye deaf? Aye. She told ye to be. Tell her that I've not noticed. I've not noticed since last winter.
+> talk mina :: Tell Mina that Nettie hasn't noticed.
+- Good. I shouldn't like her to.
+- [happy]It goes in the book as 'breakages', dear. I'm terribly clumsy, on paper.
+
+[bees] oswin town | ch:1 day:5 | For the Bees, Please | honey:3,bee_house:1
+notice: Sorry to bother you. The bees would like some flowers. Any that you can spare. They're not fussy, but they do like violets. Sorry. - Oswin
+> bring violet:3 oswin :: Bring Oswin 3 violets.
+- Oh. Oh, they're lovely. I'll put them by the second hive. She's had a difficult week.
+- There's a lady at the ranch who's nervous of them. The bees, I mean. She's never said. I just saw how she walked round. Could you take her this jar? It might help if she's met them as toast first.
+> talk edda :: Take the honey to Edda.
+- From Oswin? He noticed that? I walked round by the wall. I thought I'd been so clever.
+- I was stung on the ear, when I was nine. It's silly. Tell him I'd like to come and be introduced. From the gate.
+> talk oswin :: Tell Oswin that Edda would like to be introduced.
+- [happy]From the gate! That's the best place to begin! I'll tell them to come out two at a time.
+
+[case] poppy town | ch:1 day:4 | Case Number Twelve | g:500,cloth:1
+notice: CASE No. 12. Somebody has been leaving pebbles on the memorial. Witnesses should report to P. Penhallow (Detective). Bring your own pencil.
+> go town.memorial :: Look at the memorial for clues.
+* There's a row of white pebbles along the top step, smallest to largest. Somebody has put them there with great care.
+* Beside them is one feather. It's a gull's.
+> talk finn :: Ask Finn about the pebbles.
+- It's one for everyone! I counted the names, and I got a pebble each! And then there was the name that's a gap, so I put a feather. 'Cause I didn't know what they'd like.
+- Am I in TROUBLE?
+> talk poppy :: Report to Poppy.
+- One each. And a feather for the gap.
+- [sad]I wrote down 'vandalism', to begin with. In pen.
+- [happy]Case closed. I'm going to put a pebble there as well. I'm not writing that down. You didn't see anything.
+
+[pie] bram town | ch:1 day:6 | Door Wants Doing | wood:60,stone:40
+notice: Clay wanted. Pointing a chimney. Not a chat. - B. Ashby
+> bring clay:8 bram :: Bring Bram 8 clay.
+- That'll do. ...That's not what I say about bad work. That's what I say about good work, to somebody who I don't want to swell.
+- Harbour door sticks. I've planed it twice. Ask Ottilie which side. She'll know to the inch.
+> talk ottilie :: Ask Ottilie which side of the door sticks.
+- The left, eleven inches from the bottom, and only on an easterly. I've got it written down.
+- Tell Mister Ashby that there is no hurry. I've grown used to it. It lets me know who's coming in.
+> talk bram :: Take Ottilie's answer to Bram.
+- An easterly. Hm. So it's not the door. It's the frame.
+- 'No hurry.' ...I'll go down tomorrow. And maybe the day after. You can't rush a frame.
+
+[cup] greta mine | ch:1 day:6 | Bad Iron, Good Iron | iron_bar:2,coal:20
+notice: Iron ore. Proper stuff, not the crumbs. Anybody who brings me crumbs will hear about it. - G. Stone
+> bring iron_ore:10 greta :: Bring Greta 10 iron ore.
+- That's not crumbs. Hm. That's not crumbs at all.
+- There's a cup in the shed with a dent in it. My Tom's. It wants to go up to Alder. He was always after it. It's no good to me. I've got a cup.
+> talk alder :: Take Tom's cup to Alder.
+- That dent's mine. I threw it at him. He'd told a joke about a canary, and it was so bad that I threw the cup.
+- [sad]She's kept it. She's known where it was, all this time, and she's never washed the dent out.
+> talk greta :: Tell Greta how the cup got its dent.
+- A canary. Aye. I know that joke.
+- [happy]It's a terrible joke. He told it at our wedding. I'd forgotten the end of it. Tell Alder to come down for his tea, and he can finish it.
+
+[hay] hollis town | ch:1 day:5 | Neighbours of the Four-Legged Kind | hay:30,milk:3
+notice: Howdy, all! I've got a mama who's off her feed! Any sweet hay you can spare would be a kindness! Come say hi to everybody! - Hollis
+> bring hay:15 hollis :: Bring Hollis 15 hay.
+- [happy]Well, would you look at her! That's the first she's ate since Sunday! You've made a friend for life! She's a big one!
+- She's got a cough, though. Doc Frost says that she don't do cows. Could you ask her real nice? She does cows. She just don't like to say.
+> talk linnea :: Ask Linnea, very nicely, about a cow.
+- I trained for seven years. On people.
+- ...Which side does she lie on? Is it dry, or does it rattle? Tell him steam, and honey, and to prop her front end up. And tell him that I do NOT do cows.
+> talk hollis :: Take the doctor's advice to Hollis.
+- Steam and honey! I'll tell the lady it came from a specialist!
+- [happy]I'm gonna name the calf Linnea. Don't tell the doc till she's sat down.
+
+[thread] edda town | ch:1 day:6 | Something to Mend With | cloth:2,g:300
+notice: Rabbit wool wanted, for something small. I don't need much. It isn't for anyone in particular. - Edda
+> bring rabbit_wool:1 edda :: Bring Edda 1 rabbit wool.
+- Feel that. It's like nothing at all. It's like holding breath.
+- It's for a blanket. It's a very little one. I didn't know who it was for when I began, but Linnea says that a cold child on a hard bench is a cold child on a hard bench. Would you take it to her, when you pass?
+> talk linnea :: Take the small blanket to Linnea.
+- She made this for the clinic? It's too good for the clinic.
+- [happy]I'll have to wash it at sixty degrees. ...I'll wash it by hand. Don't tell anybody that I said that. I've a reputation.
+> talk edda :: Tell Edda that Linnea liked it.
+- By hand? She said she'd do it by hand?
+- [happy]Well. Then I'd best get on with another one.
+
+[candle] alder mine | ch:1 day:7 | Lights on the Ridge | miners_lamp:1,torch:10
+notice: Coal, for a small stove. I can pay in stories. I've only got the one good one, but it's a long one. - Alder
+> bring coal:12 alder :: Bring Alder 12 coal.
+- That'll see me through a cold spell. Thank you. I don't ask, as a rule. It's a bad rule.
+- There's a place by the old quarry where I leave a light on the clear nights. My knees won't have it today. Would you go and see that it's still standing?
+> go mountain.quarry :: Look for Alder's light by the quarry.
+* It's a jam jar, with a stub of candle in it, set on a flat stone. Somebody has cut a small number into the lid. It says 17.
+* You straighten it, and clear the leaves away.
+> talk alder :: Tell Alder that his light is still standing.
+- Still there. Good. It's stood through worse than me.
+- It's just so that there's something to walk towards. You'd be surprised how far a person can go, if there's something to walk towards.
+
+[bait] nettie harbour | ch:1 day:4 | A Proper Fish | bait:60
+notice: BAIT GONE. GULL HAD IT. WILL SWAP ONE (1) TRUE STORY FOR A MACKEREL. NO MACKEREL, THEN A SARDINE. - NETTIE
+> bring sardine:3 nettie :: Bring Nettie 3 sardines.
+- That's never a mackerel. That's three sardines in a line. ...Aye, go on. I'll squint.
+- Here's yer story. There was a lass had a boat, and one day she didn't take it out. There. That's the whole of it. It's truer than most of mine.
+- Take one o' these to young Maren. Don't say who sent it. She'll know. It'll have the head off.
+> talk maren :: Take a sardine to Maren.
+- It's got its head off. That's Nettie. She always took the heads off for me, when I was small. I thought that fish came like that.
+- [happy]Tell her I noticed. No. Tell her it was a good fish. That's the same thing, in Nettie.
+> talk nettie :: Tell Nettie that it was a good fish.
+- She said that? 'A good fish'?
+- Hmph. Wind's got in me eye. Off ye go, Turnip. Mind the rope.
+
+[seeds] vesper town | ch:1 f.vesper_met day:8 | A Notice, Written by a Moth | moth_dust:8,starlight_jelly:1
+notice: Dear People. Please may I have some crocuses? They come up through SNOW. I would like to ask them how. (This was hard to pin up. I have no thumbs.) - V
+> bring crocus:2 vesper :: Bring Vesper 2 crocuses. They come up in winter.
+- They are so small! And they simply went THROUGH it! I asked them how. They said, 'What snow?'
+- Odile had a word for that. I have forgotten it. The lady Hesper knew all of Odile's words. She cannot see me very well, but she always leaves room on the bench.
+> talk hesper :: Ask Hesper for Odile's word.
+- For something that comes up through the snow? 'Contrary', dear. She said it about everything that she liked best.
+> talk vesper :: Tell Vesper the word.
+- [happy]Contrary! YES! She called me that! Every single day!
+- I had thought that it was a complaint.
+
+[cart] zephyrine town | ch:1 day:12 | One Small Favour | moonstone:1,g:500
+notice: Three things wanted by the lady with the cart. I shall ask for them one at a time. That's how you know that it's a story.
+> bring amethyst:1 zephyrine :: Zephyrine wants an amethyst. She comes on Saturdays.
+- There's the first. It's not for me. It's for a man in the hills who's never seen the colour. I described it to him once, and he said that I was making it up.
+- Now, the second. Ask the clockmaker for an hour that he's not using.
+> talk ambrose :: Ask Ambrose for an hour that he isn't using.
+- An hour that I'm not using. Ha! Tell her she can have next Wednesday, from three until four. I was only going to spend it looking for my spectacles.
+> talk zephyrine :: Tell Zephyrine that she has Wednesday, from three until four.
+- Wednesday, three until four. That's a fine one. It's hardly been sat in.
+- And the third thing was for somebody to come back and tell me how it went. People don't, you know. They bring you the stone, and they're off.
+- [happy]There. That's the favour done. Take this. It's a fair price for a Wednesday.
+
+[visit] isolde town | ch:1 f.lantern_lit | Things I Have Missed | heart_crystal:1
+notice: Has anybody got a peach? I've been thinking about it since I got out. It doesn't have to be a good one. - Isolde V.
+> bring peach:1 isolde :: Bring Isolde a peach. They ripen on the tree in summer.
+- [happy]It's got FUR! I'd forgotten that it had fur! I'd remembered it as sort of a smooth thing! Oh, it's going all down my arm!
+- There's a list. Of things that I missed. Tamsin wrote it down for me, because my hands were shaking. Go and ask her what's next. I want it to be a surprise.
+> talk tamsin :: Ask Tamsin what's next on Isolde's list.
+- Next is 'the sand, with no shoes on'. She's been putting it off. She says that it's too good to waste.
+- She likes to know that a place is really there, before she goes. You could look at it for her.
+> go beach.sand :: Go and make sure that the beach is really there.
+* It's there. The sand is cool on top, and warm just underneath. The tide has left it perfectly smooth.
+* You leave it that way. The first footprints ought to be somebody else's.
+> talk isolde :: Tell Isolde that the beach is still there.
+- It's still there? All of it?
+- [happy]I'm going to go down in the morning. I'm going to take off my shoes, and I'm going to THROW them. You can come and help me look for them.
+
+[berth] ottilie harbour | w.harbour ch:1 | Regulations, Section Nine | glass_float:1,g:800
+notice: Under Section 9, all lamps on the quay are to have a spare wick. All lamps on the quay do not. Cloth required. - O. Crane, Harbourmaster
+> bring cloth:1 ottilie :: Bring Ottilie 1 cloth for lamp wicks.
+- Received, with thanks. I'll make you out a receipt. I like a receipt.
+- The far lamp, on the jetty, has a bracket that I can't reach. I could ask Jory. He'd fall in. Would you look at it?
+> go town.jetty :: Look at the lamp at the end of the jetty.
+* The bracket is sound. Somebody has tied a bit of blue ribbon to it, a long time ago, in a very neat bow.
+> talk ottilie :: Report back to Ottilie.
+- Blue ribbon. In a bow.
+- [sad]My mother tied that. It was so that I could find my way back along the jetty. I was six. I'd put in the log that it had blown away.
+- [happy]Section 9, paragraph 4. 'Existing marks are to be left in place.' I've just written it.
+
+[letter] jory harbour | w.harbour ch:1 | HELP WITH A LETTER!!! | g:500,sashimi:2
+notice: Can somebody help me write to my DAD??? I've got the paper! I've got the start! It says 'Dear Dad'! - JORY
+> talk percival :: Ask Percival what should go in a letter.
+- Ah! For a letter home? I always say, one true thing and one funny thing. If you can only manage one, then make it the true one.
+- I got mine wrong for years. I wrote to my mother about the weather, and she wrote back that she had some.
+> talk jory :: Tell Jory what Percival said.
+- One true thing. That's... huh. That's harder than it sounds.
+- [sad]The true thing's that I miss him. Can you just PUT that? In a letter? In ink?
+- I'm going to put it. And then I'm going to put about the time I got my head stuck in the bucket. Can you get me a feather? I want to send him something from here.
+> bring feather:1 jory :: Bring Jory 1 feather to put in the letter.
+- [happy]That's going in! He's going to open it, and it's going to go all over the engine room!
+- It's posted! I ran! I can't get it back now! I feel sick! I feel BRILLIANT!
+
+[marks] wren town | w.tearoom ch:1 | Overdue | berry_tea:3,g:500
+notice: Three books are overdue. I'm not saying whose. (Greta. Cass. Gus.) No fines. I'd just like to know how they ended. - Wren
+> talk greta :: Ask Greta about her overdue book.
+- I've not finished it. There's a lad in it who's an idiot. I'm waiting for him to improve.
+> talk cass :: Ask Cass about his overdue book.
+- S'about the sea. They got the knots wrong. ...I've read it three times.
+> talk gus :: Ask Gus about his overdue book.
+- It got GRAVY on it. A lot. I'm sorry. It's a better book now. You can taste chapter four.
+> talk wren :: Take Wren the news.
+- Waiting for him to improve. Three times. And gravy.
+- [happy]I'm going to buy them all another copy. You can't take back a book that somebody's living in.
+
+[bell] percival town | w.school ch:1 | A Question for the Class | g:600,fertilizer2:5
+notice: The school would be most grateful for something INTERESTING. The children have asked for a skeleton. I have said that we shall see. - P. Thorne
+> bring bone_shard:2 percival :: Bring Percival 2 bone shards from the mine.
+- Good heavens. They're real. I'd rather hoped for something in plaster.
+- [happy]They'll be overjoyed. Ah. But what is it? They'll ask. They always ask. Would you try Miss Quill, at the museum?
+> talk juniper :: Ask Juniper what the bones are.
+- It's the toe of something very large, and very old. It's nothing to worry about. It's been dead for ten thousand years. I've met livelier.
+- Tell Percival that the class can come and see the rest of it. If they bring clean hands. Finn may bring one clean hand.
+> talk percival :: Tell Percival about the toe.
+- A toe! They'll be quite unbearable!
+- I shall ask them to work out the size of the foot. And then the leg. And then I shall ask them what it was thinking about. That's the best part. There's no answer in the back.
+
+[knot] bettany harbour | w.netloft ch:1 | Fiber, and a Listening Ear | bait:40,cloth:1
+notice: FIBER! Forty! I'm out! I've been out since Tuesday! I've been mending with string! I don't want to talk about it! Come in and I'll tell you! - Bettany
+> bring fiber:40 bettany :: Bring Bettany 40 fiber.
+- You're a treasure. Sit down. No, not there, that's a net. No, that's a net as well. Just stand.
+- This is for my Cass. It's a new line, with a bit of red in it, so that he can see it against the water. He'll say that it's all right. You watch his ears. They go pink.
+> talk cass :: Take the new line to Cass, and watch his ears.
+- S'all right, that.
+* His ears have gone pink.
+- ...She put red in it. That's so I can see it. That's... aye. S'all right.
+> talk bettany :: Tell Bettany about Cass's ears.
+- Pink? Both of them?
+- [happy]He's a chatterbox, that man, if you know where to look!
+
+[oar] cass harbour | w.netloft ch:1 | No Rush | sashimi:3,g:400
+notice: Lost a float. Glass. Green. No rush. - C. Rudd
+> go beach.tidepool :: Look for Cass's float round the tide pools.
+* It isn't in the pools. There's a small, neat line of gull prints going round them, and a large, untidy line of boot prints going after it.
+> talk finn :: Ask Finn whether a gull has seen a green float.
+- Pudding's got it. He's my best gull. He's sitting on it. He thinks that it's an egg. I didn't like to SAY.
+- You can have it back if you give him something else that's round. He's not very clever, but he's really loyal.
+> bring sea_shell:1 finn :: Bring Finn 1 sea shell for Pudding the gull to sit on.
+- [happy]He likes it! He's turned it round twice! That's what he does when he LIKES it!
+> talk cass :: Give Cass his float.
+- That's the one. Ta.
+- It was on Davy's line. ...Sat on it, did he? Thinks it's an egg.
+- [happy]He'd have laughed at that, Davy. He'd have never let it go.
+
+[gull] finn harbour | w.netloft ch:1 | GULL FOOD | feather:3,glass_float:1
+notice: Bread PLEASE. Its for the FLOCK. They like the CRUST. Not for me. A bit for me. FINN
+> bring bread:2 finn :: Bring Finn 2 bread for the flock.
+- Two whole ones! That's a feast! That's their birthday! It's not their birthday, but I'll TELL them that it is!
+- I want to know what my best gull weighs. Miss Tamsin's got scales for the oil. But she said that he had to stand still, and he doesn't know how. Can you ask if I can come up and just be quick?
+> talk tamsin :: Ask Tamsin about the scales.
+- He wants to weigh a gull. In my lamp room. On the scales that I polish.
+- ...Tell him to come up after four, when the light's good. And he's to hold the rail. With both hands. The gull can hold on to him.
+> talk finn :: Tell Finn that he can come up after four.
+- [happy]YES! After four! Both hands! I'll put Pudding on my HEAD!
+
+[tick] ambrose town | w.gablehouse ch:1 | A Spring for a Clock | silver_bar:1,g:500
+notice: Wanted: one iron bar, to be made into something the thickness of a hair. There's no hurry. There's never any hurry. - A. Lind
+> bring iron_bar:1 ambrose :: Bring Ambrose 1 iron bar.
+- A solid piece. There are about nine hundred springs in there. We need to talk it into being one of them.
+- I can't draw wire that fine any more. Emeric can. He'll say that he can't. Give him a minute to finish saying it.
+> talk emeric :: Ask Emeric to draw a very fine wire.
+- Can't. That's jeweller's work. I'd need to... hang on.
+- If I drew it cold. Three passes. With a bit of oil. ...Yeah. All right. Tell him Thursday.
+> talk ambrose :: Tell Ambrose that it'll be Thursday.
+- He took about a minute, did he? I thought so.
+- [happy]I had a teacher who always asked me for things that I couldn't do. It took me years to notice that I'd done them all.
+
+[blue] sunniva town | w.gablehouse ch:1 | Blue! | g:700,sweet_pea:3
+notice: I'm out of BLUE. This is an emergency. An aquamarine will do it. I shall grind it up. Don't tell Juniper. - Sunniva
+> bring aquamarine:1 sunniva :: Bring Sunniva 1 aquamarine.
+- Oh! Oh, look at it! That's not a stone, that's a bit of the third of Summer!
+- Now, I need to be told what the sea's doing. I've a picture half done, and I don't trust my own eyes with the edge of it. Go and stand on the headland for me. Just look. Look the way that you'd listen.
+> go town.headland :: Look at the sea from the headland.
+* It's darker than you expected, further out, and nearly green where it's shallow. There's a line between them, as thin as a thread. It moves when you look at it.
+> talk sunniva :: Tell Sunniva about the line in the sea.
+- A line. As thin as a thread. And it MOVES when you look at it!
+- [happy]That's what I'd left out. I'd made it stand still, poor thing. No wonder it looked so cross.
+
+[steps] tamsin town | ch:1 day:6 | A Hundred and Nine Steps | lamp_post:2,g:600
+notice: Lamp oil. Any oil. I do the stairs, so you don't have to. Wipe your feet anyway. - T., the lighthouse
+> bring oil:2 tamsin :: Bring Tamsin 2 oil.
+- Good. That's the clean stuff. It won't smoke the glass.
+- I need a rope for the gallery rail. It isn't for anyone. It's just a good idea. Bettany makes the strongest, or Nettie, if you catch her first. Nettie will want to know why. Don't tell her why.
+> talk nettie :: Ask Nettie for a strong rope, and don't tell her why.
+- A rope. For the top o' the tower. And she says it's not for anyone.
+- Been up there years, that lass, and she's never once gone near the edge. Did she think that I'd not noticed? I've got a telescope.
+- Here. That'd hold a whale. Tell her that it's for the whale.
+> talk tamsin :: Take the rope to Tamsin.
+- 'For the whale.' She said that.
+- [happy]...It's a good rope. I'll put it up tonight. I might even stand next to it.
+
+[flour] nell town | w.bakery ch:1 | Heavy Sort | bread:6,flour:8
+notice: Something to grind. Corn, if anybody's got it. I like to keep the stone busy. It sulks. - Nell Fell
+> bring corn:6 nell :: Bring Nell 6 corn.
+- That's dry, and it's hard, and it's a good yellow. You know what you're doing. Don't let it go to your head.
+- I've a loaf here for Hollis, for all the oats. He'll not take money. He'll take a loaf, if you put it in his hand and walk off quick.
+> talk hollis :: Put the loaf in Hollis's hand, and walk off quick.
+- Now, what's this? Friend! Come back here! This loaf weighs more'n my calf!
+- [happy]Well, I'll be! It's got oats in it! Those are MY oats! They came home!
+> talk nell :: Tell Nell that the oats came home.
+- He said that? 'They came home'?
+- [happy]Aye. Well. That's what I like about flour. It goes all over the place, and then you're all sat round the one table with it.

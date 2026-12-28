@@ -83,6 +83,8 @@ fn recipe(name: &str) -> Vec<L> {
         "baa" => (0..7).map(|k| (Saw, 330.0 - k as f32 * 6.0, 300.0 - k as f32 * 6.0, k as f32 * 0.07, 0.06, 0.14)).collect(),
         "oink" => vec![(Saw, 170.0, 250.0, 0.0, 0.08, 0.2), (Hiss, 900.0, 600.0, 0.0, 0.09, 0.16), (Saw, 160.0, 230.0, 0.15, 0.08, 0.2)],
         "squeak" => vec![(Sin, 1700.0, 2300.0, 0.0, 0.06, 0.12), (Sin, 1900.0, 2500.0, 0.09, 0.06, 0.12)],
+        // cups together, then a happy noise from a dozen throats
+        "cheers" => { let mut v = vec![(Tri, 2500.0, 2440.0, 0.0, 0.14, 0.12), (Tri, 2900.0, 2860.0, 0.06, 0.16, 0.1), (Tri, 2200.0, 2160.0, 0.11, 0.14, 0.1)]; for (k, f) in [196.0f32, 247.0, 294.0, 370.0, 440.0].into_iter().enumerate() { let at = 0.16 + k as f32 * 0.035; v.push((Saw, f, f * 1.3, at, 0.22, 0.05)); v.push((Saw, f * 1.3, f * 1.05, at + 0.2, 0.34, 0.045)) } v.push((Hiss, 1500.0, 900.0, 0.16, 0.6, 0.08)); v }
         "ui_move" => vec![(Tri, 620.0, 640.0, 0.0, 0.025, 0.1)],
         "ui_ok" => vec![(Tri, 587.0, 587.0, 0.0, 0.04, 0.14), (Tri, 880.0, 880.0, 0.035, 0.08, 0.14)],
         _ => vec![],
@@ -130,7 +132,7 @@ const DOR: [i32; 7] = [0, 2, 3, 5, 7, 9, 10];
 const MIN: [i32; 7] = [0, 2, 3, 5, 7, 8, 10];
 const PHR: [i32; 7] = [0, 1, 3, 5, 7, 8, 10];
 /// The lantern theme, "5 3 6 5", turns up in most of these: whole at the title, minor below ground.
-const SCORE: [Piece; 15] = [
+const SCORE: [Piece; 16] = [
     Piece { name: "title", bpm: 84.0, key: 62, scale: MAJ, chords: &[1, 6, 4, 5, 1, 6, 4, 1], tune: &["5---3-6-", "5---3---", "4---6-8-", "7---5---", "5---3-6-", "8---9-8-", "6-5-4-2-", "1-------", "........", "3-4-5-3-", "6---4---", "5-6-7-5-", "8---5-6-", "5-3-6-5-", "4-3-2-7-", "1-------"], lead: V::Box_, arp: 2, drum: 0, pad: 0.7 },
     Piece { name: "lantern", bpm: 66.0, key: 60, scale: MAJ, chords: &[1, 4, 6, 5], tune: &["5---3---", "6---5---", "3---1-2-", "2-------", "5---3---", "6---8---", "7-6-5-3-", "5-------"], lead: V::Bell, arp: 1, drum: 0, pad: 1.0 },
     Piece { name: "wedding", bpm: 92.0, key: 65, scale: MAJ, chords: &[1, 5, 6, 4, 1, 4, 5, 1], tune: &["3-5-8---", "7-5-2---", "3-6-8---", "6-----5-", "5---3-6-", "6-5-4-3-", "2-4-7-6-", "8-------"], lead: V::Flute, arp: 2, drum: 1, pad: 0.9 },
@@ -142,12 +144,13 @@ const SCORE: [Piece; 15] = [
     Piece { name: "night", bpm: 60.0, key: 57, scale: MAJ, chords: &[1, 6, 4, 1], tune: &["........", "5-----3-", "6-------", "5-------", "........", "3-----8-", "6---4---", "3-------"], lead: V::Bell, arp: 1, drum: 0, pad: 1.0 },
     Piece { name: "inn", bpm: 126.0, key: 67, scale: MIX, chords: &[1, 1, 7, 7, 4, 4, 5, 1], tune: &["1.3.5.35", "8--.5.3.", "7.5.4.24", "7---5---", "6.4.6.84", "6-8-9-8-", "7.5.4.2.", "1---1---", "5.5.3.5.", "8.5.3.1.", "2.4.7.4.", "5---4---", "6.6.8.6.", "4.6.9.8.", "7.6.5.2.", "1-------"], lead: V::Reed, arp: 3, drum: 2, pad: 0.2 },
     Piece { name: "festival", bpm: 132.0, key: 65, scale: MAJ, chords: &[1, 4, 5, 1, 6, 4, 5, 5], tune: &["5.3.6.5.", "6.4.8.6.", "7.5.9.7.", "8---5---", "8.8.6.8.", "6.4.6.4.", "5.7.9.7.", "5---2-3-", "3.5.8.5.", "4.6.8.6.", "2.5.7.9.", "8---8---", "6-8-6-3-", "4-6-4-1-", "2.4.5.7.", "5-------"], lead: V::Flute, arp: 3, drum: 3, pad: 0.3 },
+    Piece { name: "party", bpm: 152.0, key: 62, scale: MIX, chords: &[1, 1, 7, 7, 1, 4, 5, 1], tune: &["1.355.35", "6.5.3.1.", "7.244.24", "5.4.2.7.", "1.355.35", "8.6.4.6.", "5.7.9.7.", "8-8.8---", "8.8.5.35", "6.8.6.5.", "4.7.4.24", "5.4.2.4.", "8.8.5.35", "6.8.9.8.", "7.5.4.2.", "1-1.1---"], lead: V::Reed, arp: 3, drum: 3, pad: 0.3 },
     Piece { name: "mine", bpm: 80.0, key: 50, scale: MIN, chords: &[1, 1, 6, 5], tune: &["........", "5---3---", "6---5---", "........", "........", "8-7-5---", "3---2---", "1-------"], lead: V::Bell, arp: 1, drum: 1, pad: 0.8 },
     Piece { name: "deep", bpm: 66.0, key: 47, scale: PHR, chords: &[1, 2, 1, 7], tune: &["........", "5-----3-", "6-----5-", "........", "2-------", "1-------", "........", "........"], lead: V::Bell, arp: 1, drum: 0, pad: 1.1 },
     Piece { name: "boss", bpm: 140.0, key: 50, scale: MIN, chords: &[1, 1, 6, 7, 1, 1, 4, 5], tune: &["5.3.6.5.", "5.3.6.8.", "6.5.3.1.", "2---7---", "5.3.6.5.", "8.7.5.8.", "6-6.4.6.", "5---7---"], lead: V::Reed, arp: 3, drum: 3, pad: 0.6 },
     Piece { name: "", bpm: 60.0, key: 60, scale: MAJ, chords: &[1], tune: &["........"], lead: V::Bell, arp: 0, drum: 0, pad: 0.0 },
 ];
-pub const TRACKS: [&str; 14] = ["title", "lantern", "wedding", "spring", "summer", "fall", "winter", "rain", "night", "inn", "festival", "mine", "deep", "boss"];
+pub const TRACKS: [&str; 15] = ["title", "lantern", "wedding", "spring", "summer", "fall", "winter", "rain", "night", "inn", "festival", "party", "mine", "deep", "boss"];
 
 #[derive(Copy, Clone)]
 struct Note { kind: u8, f: f32, p: f32, q: f32, t: f32, len: f32, v: f32, pan: f32, lp: f32, seed: u32 }

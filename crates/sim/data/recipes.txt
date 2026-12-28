@@ -16,12 +16,16 @@ craft|mill|1|wood:40,stone:60,copper_bar:2|cooking:3
 craft|cheese_press|1|wood:45,stone:45,copper_bar:1|ranching:4
 craft|speed_gro|3|sap:3,clay:1,fiber:5|farming:3
 craft|retain_soil|3|clay:2,fiber:4|farming:4
+craft|sprinkler_row|1|copper_bar:2,clay:2|farming:3
 craft|sprinkler2|1|silver_bar:1,iron_bar:1,quartz:1|farming:6
 craft|loom|1|wood:60,fiber:30,sap:4|ranching:5
 craft|keg|1|wood:30,copper_bar:1,iron_bar:1,sap:5|farming:7
 craft|seed_maker|1|wood:25,coal:10,gold_bar:1|farming:8
 craft|fertilizer2|3|moth_dust:1,sap:6,bone_shard:1|farming:6
+craft|sprinkler_spin|1|gold_bar:1,iron_bar:2,quartz:1|farming:7
+craft|sprinkler_feed|1|silver_bar:2,hardwood:2,fertilizer:10|farming:8
 craft|sprinkler3|1|glimmer_bar:1,gold_bar:1,moonstone:1|farming:9
+craft|sprinkler_tower|1|glimmer_bar:2,gold_bar:2,hardwood:20,moonstone:1|farming:10
 craft|lamp_post|1|iron_bar:1,stone:10,quartz:1|mining:3
 craft|flower_pot|1|clay:2|start
 craft|garden_bench|1|wood:30,hardwood:2|woodcraft:3
@@ -54,6 +58,13 @@ cook|spicy_eel|1|eel:1,pepper:1|heart:maren:3
 cook|hot_cocoa|1|milk:1,sugar:1|start
 cook|berry_tea|1|blueberry:3,lavender:1|heart:linnea:2
 cook|yam_roast|1|yam:2,honey:1|heart:hollis:3
+cook|garden_slaw|1|lettuce:1,radish:2|cooking:2
+cook|asparagus_eggs|1|asparagus:2,egg:1|cooking:4
+cook|cucumber_bites|1|cucumber:2,bread:1|cooking:3
+cook|raspberry_fool|1|raspberry:3,milk:1,sugar:1|cooking:5
+cook|roast_roots|1|parsnip:2,carrot:1,oil:1|cooking:6
+cook|broccoli_bake|1|broccoli:1,cheese:1,flour:1|cooking:6
+cook|winter_hash|1|sprouts:3,potato:1|cooking:4
 cook|starlit_supper|1|pumpkin:1,cheese:1,any_fish:1,lanternbloom:1|cooking:9
 # process: machine|output|count|input|minutes
 furnace|copper_bar|1|copper_ore:5,coal:1|30

@@ -17,7 +17,7 @@ pub struct Banner { pub title: String, pub sub: String, pub t: f32 }
 
 /// Something being said.
 #[derive(Clone, Debug, Default)]
-pub struct Talk { pub who: Option<String>, pub mood: String, pub text: String, pub choices: Vec<String>, pub shown: f32, pub page: usize, pub scene: bool }
+pub struct Talk { pub who: Option<String>, pub mood: String, pub text: String, pub choices: Vec<String>, pub shown: f32, pub page: usize, pub scene: bool, pub chat: bool }
 
 pub const TALK_LINES: usize = 5;
 
@@ -221,6 +221,23 @@ pub fn fishing(cx: &mut Cx, w: &World, f: &Fishing, at: (i32, i32)) {
     if f.perfect { cx.star(2, x + 24, y - 6) }
 }
 
+/// Words overheard: a small paper bubble with its tail over the speaker.
+pub fn bubble(cx: &mut Cx, x: i32, y: i32, s: &str) {
+    let (vw, vh) = (cx.f.w, cx.f.h);
+    if x < -20 || y < -10 || x > vw + 20 || y > vh + 20 { return }
+    let ls = font::wrap(s, 118);
+    let w = ls.iter().map(|l| font::text_w(l)).max().unwrap_or(0) + 10;
+    let h = ls.len() as i32 * 10 + 6;
+    let bx = (x - w / 2).clamp(3, (vw - w - 3).max(3));
+    let by = (y - h - 4).clamp(3, (vh - h - 34).max(3));
+    let (ink, paper) = (0xf0382a28, 0xf0f8f0dc);
+    cx.fill(r(bx + 1, by - 1, w - 2, h + 2), ink); cx.fill(r(bx - 1, by + 1, w + 2, h - 2), ink); cx.fill(r(bx, by, w, h), ink);
+    cx.fill(r(bx + 1, by, w - 2, h), paper); cx.fill(r(bx, by + 1, w, h - 2), paper);
+    let tx = x.clamp(bx + 5, bx + w - 6);
+    for k in 0..4 { cx.fill(r(tx - 4 + k, by + h + k, 9 - k * 2, 1), ink); if k < 3 { cx.fill(r(tx - 3 + k, by + h + k, 7 - k * 2, 1), paper) } }
+    for (i, l) in ls.iter().enumerate() { cx.text(bx + 5, by + 4 + i as i32 * 10, l, 0xff382a28); }
+}
+
 /// Dialogue box. Returns Some(choice) once dismissed (usize::MAX for plain text).
 pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
     let (vw, vh) = (cx.w(), cx.h());
@@ -232,7 +249,7 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
     let tw = a.x2() - tx - 14;
     cx.panel(a);
     if let Some(id) = &who {
-        let (look, name, ix) = if id == "player" { (w.p.avatar.look(), w.p.name.clone(), 900) } else { let i = npc_ix(id).unwrap_or(0); (DATA.npcs[i].look.clone(), DATA.npcs[i].first.clone(), i as u32) };
+        let (look, name, ix) = if id == "player" { (w.p.avatar.look(), w.p.name.clone(), 900) } else if let Some((k, s)) = sim::event::STRANGERS.iter().enumerate().find(|(_, s)| s.0 == id) { (sim::data::parse_look(s.2), s.1.to_string(), 901 + k as u32) } else { let i = npc_ix(id).unwrap_or(0); (w.look(i), DATA.npcs[i].first.clone(), i as u32) };
         let p = r(a.x + 5, a.y - 30, 102, 102);
         let back = key(&format!("{:?}", look.topcol), &[]) as u32 % 4;
                 // each speaker sits before one plain colour

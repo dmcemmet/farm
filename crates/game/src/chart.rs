@@ -8,14 +8,14 @@ const INK: u32 = 0xff4a3a30;
 pub fn scale(id: MapId) -> f32 { let m = static_map(id); (262.0 / m.w as f32).min(188.0 / m.h as f32) }
 
 /// The label for a prop, if it is a place worth marking: (written on the chart, said in full).
-pub fn place(kind: &str) -> Option<(&'static str, &'static str)> {
+pub fn place(kind: &str) -> Option<&'static str> {
     Some(match kind {
-        "farmhouse" => ("Home", "Your farmhouse"), "inn" => ("Inn", "The Lantern Rest"), "store" => ("Store", "General store"), "museum" => ("Museum", "Museum"),
-        "clinic" => ("Clinic", "Clinic"), "smithy" => ("Smithy", "Emeric's smithy"), "carpenter" => ("Workshop", "Bram's workshop"), "ranch" => ("Ranch", "Hollis's ranch"),
-        "manor" => ("Manor", "The manor"), "beachhut" => ("Fishing hut", "Fishing hut"), "witchhut" => ("Sable's cottage", "Sable's cottage"), "hermitage" => ("Hermitage", "The hermitage"),
-        "lantern_tower" => ("Long Lantern", "The Long Lantern"), "flame_shrine" => ("Four Flames", "Shrine of the four flames"), "vesper_shrine" => ("Moth shrine", "Moth shrine"),
-        "mine_gate" => ("The Underglow", "The Underglow (mine)"), "tearoom" => ("Tea room", "The Dog-Eared Page, tea and books"), "school" => ("School", "The schoolhouse"), "harbour" => ("Chandlery", "Crane's Chandlery"), "netloft" => ("", "The Net Loft, home of the Rudds"),
-        "gablehouse" => ("", "Gable House, home of the Linds"), "lamphouse" => ("", "The Lamp House"), "fountain" => ("", "The square"), "ship" => ("", "The 'Second Thoughts'"), "telescope" => ("", "Telescope"), "board" => ("", "Notice board"), "stall" => ("", "Saturday market"), "shipbin" => ("", "Shipping bin"),
+        "farmhouse" => "Your farmhouse", "inn" => "The Lantern Rest", "store" => "General store", "museum" => "Museum",
+        "clinic" => "Clinic", "smithy" => "Emeric's smithy", "carpenter" => "Bram's workshop", "ranch" => "Hollis's ranch",
+        "manor" => "The Quills' house", "beachhut" => "Fishing hut", "witchhut" => "Sable's cottage", "hermitage" => "The hermitage",
+        "lantern_tower" => "The Long Lantern", "flame_shrine" => "Shrine of the four flames", "vesper_shrine" => "Moth shrine",
+        "mine_gate" => "The Underglow (mine)", "tearoom" => "The Dog-Eared Page, tea and books", "school" => "The schoolhouse", "harbour" => "Crane's Chandlery", "netloft" => "The Net Loft, home of the Rudds",
+        "gablehouse" => "Gable House, home of the Linds", "lamphouse" => "The Lamp House", "bakery" => "Fennick & Fell, bakers", "bandstand" => "The bandstand", "fountain" => "The square", "ship" => "The 'Second Thoughts'", "telescope" => "Telescope", "board" => "Notice board", "stall" => "Saturday market", "shipbin" => "Shipping bin",
         _ => return None,
     })
 }
@@ -114,11 +114,12 @@ pub fn draw(w: &World, id: MapId) -> Img {
             "oaktree" | "ancienttree" => marks.push((p.y + 1, p.x, Mark::Tree(0))), "birchtree" => marks.push((p.y + 1, p.x, Mark::Tree(2))), "mapletree" => marks.push((p.y + 1, p.x, Mark::Tree(3))),
             "palm" => marks.push((p.y + 1, p.x, Mark::Tree(200))),
             "palmbush" => if (p.x + p.y) % 2 == 0 { marks.push((p.y + 1, p.x, Mark::Tree(201))) },
+            n if w.prop_stage(id, n) != sim::works::Stage::Done && n != "lamppost" => { let s = sim::works::site_of(id, n).unwrap(); marks.push((p.y + p.h, p.x, Mark::Prop(if s.fresh { "plot" } else if s.ruin() { "ruin" } else { n }.into(), p.w))) }
             n => marks.push((p.y + p.h, p.x, Mark::Prop(n.into(), p.w))),
         }
     }
     if let Some(o) = w.objs.get(&id) { for (p, o) in o { if let Obj::Tree { stage: 3.., kind, .. } = o { marks.push((p.1 + 1, p.0, Mark::Tree(*kind))) } } }
-    if id == MapId::Farm { for (lv, x, y, ww, h, n) in [(w.coop, 55, 13, 6, 4, "coop"), (w.barn, 63, 12, 8, 5, "barn")] { if lv > 0 { marks.push((y + h, x, Mark::Prop(n.into(), ww))) } } }
+    if id == MapId::Farm { for (lv, x, y, ww, h, n) in [(w.coop, 55, 13, 6, 4, "coop"), (w.barn, 63, 12, 8, 5, "barn")] { marks.push((y + h, x, Mark::Prop(if lv > 0 { n } else { "ruin" }.into(), ww))) } }
     let rank = |m: &Mark| match m { Mark::Tree(n) => *n as u32, Mark::Prop(n, ..) => 1000 + n.len() as u32 };
     marks.sort_by_key(|t| (t.0, t.1, rank(&t.2)));
     for (ty, tx, mark) in marks {
@@ -156,45 +157,58 @@ fn tree(im: &mut Img, x: i32, y: i32, kind: u8, s: usize) {
     if kind >= 10 && kind < 200 { im.set(x, y - 3, rgb(0xb84c3c)) }
 }
 
+/// One of the manor's two corner turrets.
+fn mark_tower(im: &mut Img, x: i32, base: i32) {
+    im.rect(x, base - 11, 4, 11, INK); im.rect(x + 1, base - 10, 2, 9, rgb(0xf0e6d0)); im.rect(x + 1, base - 8, 1, 2, INK);
+    for j in 0..3 { im.rect(x + 1 - j.min(2), base - 14 + j, 2 + j * 2, 1, INK) }
+    im.rect(x + 1, base - 13, 2, 1, rgb(0x7c8898));
+}
+
 /// Little front views, `cx` the middle and `base` the foot.
 fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, lit: bool) {
     let house = |im: &mut Img, w: i32, wall_h: i32, roof_h: i32, roof: u32, wall: u32, gable: bool| {
         let (x, y) = (cx - w / 2, base - wall_h);
         let roof = if s == 3 { mix(rgb(roof), rgb(0xf0f0ec), 0.55) } else { rgb(roof) };
-        im.rect(x - 1, base, w + 3, 1, mix(im.get(x, base), INK, 0.35));
-        im.rect(x, y, w, wall_h, INK); im.rect(x + 1, y, w - 2, wall_h - 1, rgb(wall)); im.rect(x + w - 4, y, 3, wall_h - 1, tone(rgb(wall), -0.6));
-        im.rect(x, y, w, 1, tone(rgb(wall), -1.2));
+        im.rect(x, base, w + 2, 1, mix(im.get(x, base), INK, 0.35));
+        im.rect(x, y, w, wall_h, INK); im.rect(x + 1, y, w - 2, wall_h - 1, rgb(wall)); im.rect(x + w - 3, y, 2, wall_h - 1, tone(rgb(wall), -0.6));
         // chimney behind the ridge
-        im.rect(x + w - 8, y - roof_h - 3, 4, 6, INK); im.rect(x + w - 7, y - roof_h - 2, 2, 5, rgb(0xb08c74));
-        for j in 0..roof_h { let inset = (roof_h - 1 - j) / 2 - 2; let (a, b) = (x + inset, w - inset * 2); im.rect(a, y - roof_h + j, b, 1, INK); if j > 0 { im.rect(a + 1, y - roof_h + j, b - 2, 1, tone(roof, if j == 1 { 0.9 } else if j % 3 == 0 { -0.7 } else { 0.0 })) } }
-        im.rect(x - 2, y, w + 4, 1, INK);
-        if gable { for j in 0..6 { im.rect(cx - 1 - j, y - 7 + j, 3 + j * 2, 1, INK); if j > 0 { im.rect(cx - j, y - 7 + j, 1 + j * 2, 1, rgb(wall)) } } im.rect(cx, y - 3, 1, 2, rgb(0x5c7c88)) }
-        im.rect(cx - 2, base - 6, 5, 6, INK); im.rect(cx - 1, base - 5, 3, 5, rgb(0x8c6040));
-        let mut wx = 3; while wx + 4 < w / 2 - 2 { for a in [x + wx, x + w - wx - 3] { im.rect(a, y + 2, 3, 3, INK); im.rect(a + 1, y + 2, 1, 2, rgb(0xf0d078)); im.set(a, y + 2, rgb(0xa8c4c4)); } wx += 6 }
+        im.rect(x + w - 6, y - roof_h - 2, 3, 5, INK); im.rect(x + w - 5, y - roof_h - 1, 1, 4, rgb(0xb08c74));
+        for j in 0..roof_h { let inset = (roof_h - 1 - j) / 2 - 1; let (a, b) = (x + inset, w - inset * 2); im.rect(a, y - roof_h + j, b, 1, INK); if j > 0 { im.rect(a + 1, y - roof_h + j, b - 2, 1, tone(roof, if j == 1 { 0.9 } else if j % 3 == 0 { -0.7 } else { 0.0 })) } }
+        im.rect(x - 1, y, w + 2, 1, INK);
+        if gable { for j in 0..4 { im.rect(cx - 1 - j, y - 5 + j, 3 + j * 2, 1, INK); if j > 0 { im.rect(cx - j, y - 5 + j, 1 + j * 2, 1, rgb(wall)) } } im.set(cx, y - 2, rgb(0x5c7c88)) }
+        im.rect(cx - 1, base - 4, 3, 4, INK); im.rect(cx, base - 3, 1, 3, rgb(0xa87048));
+        let mut wx = 2; while wx + 2 < w / 2 - 1 { for a in [x + wx, x + w - wx - 2] { im.rect(a, y + 2, 2, 2, INK); im.set(a, y + 2, rgb(0xf0d078)) } wx += 4 }
     };
+    // the thing each is known by, small enough to sit on the front or the ridge
+    let mark = |im: &mut Img, rows: &[&str], c: &[(char, u32)], up: i32| { let t = Img::text(rows, c); im.blit(&t, cx - t.w / 2, base - up) };
+    let awning = |im: &mut Img, w: i32, up: i32, c: u32| for i in 0..w { im.rect(cx - w / 2 + i, base - up, 1, 2, rgb(if i / 2 % 2 == 0 { c } else { 0xf8f0dc })) };
     match kind {
-        "farmhouse" => house(im, 28, 9, 9, 0xb4584c, 0xf0e2c4, true),
-        "coop" => house(im, 18, 8, 7, 0xc49858, 0xe8d8b8, false),
-        "barn" => { house(im, 25, 10, 9, 0x7c6c68, 0xb85c4c, false); im.line(cx - 1, base - 5, cx + 1, base - 1, rgb(0xf0e2c4)) }
-        "inn" => house(im, 30, 11, 9, 0x5c7c88, 0xecd8b0, true),
-        "store" => house(im, 24, 9, 8, 0x8c7484, 0xf0e2c4, true),
-        "museum" => { house(im, 26, 10, 7, 0x6c9084, 0xe4dccc, false); for i in [-9, -5, 5, 9] { im.rect(cx + i, base - 9, 2, 8, rgb(0xf8f4e8)); im.rect(cx + i + 1, base - 9, 1, 8, rgb(0xb8b0a0)) } }
-        "clinic" => { house(im, 20, 9, 7, 0x74a4a8, 0xf4f0e4, false); im.rect(cx - 1, base - 14, 3, 1, rgb(0xf8f4e8)); im.rect(cx, base - 15, 1, 3, rgb(0xf8f4e8)) }
-        "smithy" => house(im, 24, 9, 8, 0x706864, 0xc0b4a4, false),
-        "carpenter" => house(im, 24, 9, 8, 0x7c9458, 0xdcbc8c, true),
-        "ranch" => house(im, 24, 9, 8, 0xa87c50, 0xf0e0c0, true),
-        "tearoom" => house(im, 21, 9, 8, 0xa8584a, 0xf0dcc0, true),
-        "school" => { house(im, 23, 9, 8, 0x6c7888, 0xc88a70, false); im.rect(cx - 2, base - 21, 5, 5, INK); im.rect(cx - 1, base - 20, 3, 3, rgb(0xe8c058)) }
-        "harbour" => house(im, 23, 9, 8, 0x706864, 0x8aa4a8, true),
-        "netloft" => house(im, 18, 8, 7, 0x7c7470, 0xd08a68, false),
-        "gablehouse" => house(im, 18, 8, 8, 0x6c9084, 0xf0e4c8, true),
-        "lamphouse" => house(im, 17, 7, 6, 0x5a8078, 0xd8ccb8, false),
+        "farmhouse" => house(im, 19, 6, 6, 0xb4584c, 0xf0e2c4, true),
+        "coop" => house(im, 12, 5, 5, 0xc49858, 0xe8d8b8, false),
+        "barn" => { house(im, 17, 7, 6, 0x7c6c68, 0xb85c4c, false); im.rect(cx - 3, base - 6, 7, 6, INK); im.rect(cx - 2, base - 5, 5, 5, rgb(0x9c4438)); im.line(cx - 2, base - 5, cx + 2, base - 1, rgb(0xf0e2c4)); im.line(cx + 2, base - 5, cx - 2, base - 1, rgb(0xf0e2c4)) }
+        "inn" => { house(im, 21, 8, 6, 0x5c7c88, 0xecd8b0, true); awning(im, 7, 6, 0xb4584c) }
+        "store" => { house(im, 16, 6, 5, 0x8c7484, 0xf0e2c4, true); awning(im, 14, 5, 0x5c8c68) }
+        "museum" => { house(im, 19, 7, 4, 0x6c9084, 0xd8d0c0, false); for i in [-8, -5, 4, 7] { im.rect(cx + i, base - 6, 2, 5, rgb(0xf8f4e8)); im.rect(cx + i + 1, base - 6, 1, 5, rgb(0xa8a090)) } mark(im, &["....#....", "..##w##..", "##wwwww##", "#########"], &[('#', INK), ('w', 0xf0e8d8)], 11) }
+        "clinic" => { house(im, 14, 6, 6, 0x74a4a8, 0xf4f0e4, false); mark(im, &[".w.", "www", ".w."], &[('w', 0xfcf8f0)], 11) }
+        "smithy" => { house(im, 16, 6, 5, 0x706864, 0xc0b4a4, false); im.rect(cx + 3, base - 4, 4, 4, INK); im.rect(cx + 4, base - 3, 2, 2, rgb(0xe88840)); for (a, b) in [(3, 15), (4, 17), (3, 19)] { im.rect(cx + a, base - b, 2, 1, rgb(0x9c948c)) } }
+        "carpenter" => { house(im, 16, 6, 5, 0x7c9458, 0xdcbc8c, true); im.rect(cx + 8, base - 3, 5, 3, INK); for a in [8, 10, 12] { im.set(cx + a, base - 2, rgb(0xd8a868)) } }
+        "ranch" => { house(im, 16, 6, 5, 0xa87c50, 0xf0e0c0, true); im.rect(cx + 8, base - 4, 5, 4, INK); im.rect(cx + 9, base - 3, 3, 2, rgb(0xe0b850)) }
+        "tearoom" => { house(im, 14, 6, 5, 0xa8584a, 0xf0dcc0, false); mark(im, &["wwww.", "wwwww", ".ww.."], &[('w', 0xfcf4e4)], 10) }
+        "school" => { house(im, 16, 6, 5, 0x6c7888, 0xc88a70, false); mark(im, &["..#..", ".###.", "#ggg#", "#ggg#", "#####"], &[('#', INK), ('g', 0xe8c058)], 16) }
+        "harbour" => { house(im, 16, 6, 5, 0x706864, 0x8aa4a8, false); mark(im, &["..w..", ".www.", "..w..", "w.w.w", ".www."], &[('w', 0xf4ead0)], 12) }
+        "netloft" => { house(im, 12, 5, 5, 0x7c7470, 0xd08a68, false); mark(im, &["ww.w", ".www", "ww.w"], &[('w', 0xa8c4c8)], 9) }
+        "gablehouse" => house(im, 12, 5, 5, 0x6c9084, 0xf0e4c8, true),
+        "bakery" => { house(im, 14, 6, 5, 0xc08a48, 0xf4e2c0, false); awning(im, 12, 5, 0xc86850); mark(im, &[".www.", "wbwbw"], &[('w', 0xf8dca0), ('b', 0x8c5c34)], 10) }
+        "ruin" => { house(im, 13, 5, 5, 0x8c8478, 0xb8ac98, false); im.rect(cx - 4, base - 9, 3, 2, INK); im.rect(cx + 3, base - 8, 2, 2, INK); im.line(cx - 2, base - 4, cx + 2, base - 1, rgb(0xd8c8a8)) }
+        "plot" => { let (x0, x1, y0) = (cx - wide / 2, cx + wide / 2, base - 8); for x in (x0..x1).step_by(3) { im.set(x, y0, INK); im.set(x, base, INK) } for y in (y0..base).step_by(3) { im.set(x0, y, INK); im.set(x1, y, INK) } }
+        "bandstand" => { let t = Img::text(&[".....#.....", "...##g##...", ".##ggggg##.", "###########", ".#.#...#.#.", ".#.#...#.#.", "###########", ".#wwwwwww#.", "..#######.."], &[('#', INK), ('g', 0x6c9084), ('w', 0xe4dccc)]); im.blit(&t, cx - 5, base - 9) }
+        "lamphouse" => house(im, 12, 5, 4, 0x5a8078, 0xd8ccb8, false),
         "fountain" => { im.ell(cx as f32 + 0.5, base as f32 - 2.0, 4.5, 3.2, INK); im.ell(cx as f32 + 0.5, base as f32 - 2.4, 3.5, 2.2, rgb(0xa8ccd0)); im.rect(cx, base - 7, 1, 5, INK); im.set(cx - 1, base - 7, rgb(0xe8f0f0)); im.set(cx + 1, base - 7, rgb(0xe8f0f0)) }
         "ship" => { let t = Img::text(&["......#........", "......#w...#...", ".....w#ww..#w..", "....ww#www.#ww.", "...www#www.#ww.", "......#....#...", "###############", "#bbbbbbbbbbbbb#", ".#rrrrrrrrrrr#.", "..###########.."], &[('#', INK), ('w', 0xf4ead0), ('b', 0x7a949c), ('r', 0xb4584c)]); im.blit(&t, cx - 7, base - 10) }
-        "manor" => { house(im, 34, 12, 9, 0x6c7888, 0xe8dcc4, true) }
-        "beachhut" => house(im, 26, 9, 8, 0x6ca0a0, 0xe0c898, false),
-        "witchhut" => house(im, 24, 9, 12, 0x7c6484, 0xc8b498, true),
-        "hermitage" => house(im, 22, 9, 8, 0xa08860, 0xc4b8a4, false),
+        "manor" => { house(im, 25, 8, 6, 0x6c7888, 0xe8dcc4, true); for a in [-11, 9] { mark_tower(im, cx + a, base) } }
+        "beachhut" => house(im, 17, 6, 5, 0x6ca0a0, 0xe0c898, false),
+        "witchhut" => house(im, 15, 6, 9, 0x7c6484, 0xc8b498, true),
+        "hermitage" => house(im, 15, 6, 5, 0xa08860, 0xc4b8a4, false),
         "lantern_tower" => {
             im.ell(cx as f32 + 0.5, base as f32 - 1.0, 7.0, 2.6, INK); im.ell(cx as f32 + 0.5, base as f32 - 1.6, 6.0, 1.8, rgb(0xb8ac98));
             for j in 0..13 { let h = 4 - j / 6; im.rect(cx - h, base - 2 - j, h * 2 + 1, 1, INK); im.rect(cx - h + 1, base - 2 - j, h * 2 - 1, 1, rgb(0xe8dcc0)); im.rect(cx + h - 2, base - 2 - j, 2, 1, rgb(0xb09c80)) }

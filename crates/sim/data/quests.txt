@@ -1,5 +1,5 @@
 # id|kind|title|description|goal|reward
-# goals: ship n | item id:n(,..) | talk n | flag f | floor n | catch n | rank n | harvest n | animals n | museum n | till n | water n | smelt n | cook n | upgrade n | friends n
+# goals: work id | ship n | item id:n(,..) | talk n | flag f | floor n | catch n | rank n | harvest n | animals n | museum n | till n | water n | smelt n | cook n | upgrade n | friends n
 start_till|tutorial|Break Ground|Use your hoe to till six patches of soil.|till 6|turnip_seeds:5
 start_plant|tutorial|First Rows|Plant and harvest five crops.|harvest 5|potato_seeds:5,g:100
 start_talk|tutorial|Good Neighbours|Introduce yourself to ten people in Wickmere.|talk 10|g:300,bread:3
@@ -7,7 +7,7 @@ start_board|tutorial|Many Hands|Reach Town Rank 2 by shipping goods and filling 
 start_fish|tutorial|Gone Fishing|Catch three fish. The river in town is a good start.|catch 3|bait:20
 start_smelt|tutorial|Hot Metal|Smelt a copper bar in a furnace.|smelt 1|coal:10
 start_upgrade|tutorial|A Better Edge|Have Emeric upgrade a tool.|upgrade 1|g:500
-start_animal|tutorial|Small Hooves|Build a coop with Bram and buy an animal from Hollis.|animals 1|hay:20
+start_animal|tutorial|Small Hooves|Mend the old coop east of the farmhouse, then buy an animal from Hollis.|animals 1|hay:20
 start_museum|tutorial|Glass Cases|Donate five things to Juniper at the museum.|museum 5|geode:3
 start_cook|tutorial|House Warming|Cook three meals in your kitchen.|cook 3|flour:3,sugar:3
 start_friends|tutorial|Known by Name|Reach 4 hearts with five villagers.|friends 5|stamina_fruit:1
@@ -17,3 +17,19 @@ act3|story|The Ember Flame|The shrine asks for warmth: a pumpkin, three gold bar
 act4|story|The Frost Flame|The shrine asks for stillness: a snowdrop, a frost kale, a diamond and a cloth.|flag flame_frost|heat_scroll:4
 act5|story|The Hundredth Floor|Carry the four flames to the bottom of the Underglow. She is still holding the door.|flag isolde_free|starlight_jelly:3
 finale|story|Rekindling|Go into Wickmere after six in the evening. Everyone is heading for the lighthouse.|flag lantern_lit|g:10000
+work_lamps|town|Lamps in the Lanes|New posts and wicks for the street lamps. The notice is west of the inn.|work lamps|g:200
+work_fountain|town|The Dry Fountain|Stone and clay to mend the basin in the square.|work fountain|g:300
+work_tearoom|town|The Dog-Eared Page|Mend the roof of the old bookshop east of the square, and Wren Halloway will come back to it.|work tearoom|berry_tea:2
+work_school|town|The Schoolhouse|New slates and a stove for the school on the north street. There's a teacher waiting to come back.|work school|geode:3
+work_netloft|town|The Net Loft|A floor and a roof for the loft on the south street, so the Rudds can come home.|work netloft|bait:50
+work_museum|town|The Museum Roof|Juniper is running out of buckets. The notice is by the museum steps.|work museum|quartz:5
+work_harbour|town|The Chandlery|Put the harbour's shop to rights, and more ships will call.|work harbour|glass_float:1
+work_gablehouse|town|Gable House|Open up the shuttered house at the end of the north street for the Linds.|work gablehouse|heart_crystal:1
+work_bakery|town|A Bakery of Their Own|Help raise the first new house in thirty years, on the plot north of the tea room.|work bakery|fruit_tart:3
+work_bandstand|town|The Bandstand|A roof for the music, on the green by the south street.|work bandstand|starlight_jelly:2
+work_roof|town|The Farmhouse Roof|Bring timber, stone and fiber to your own front wall and get the roof mended.|work roof|bread:3
+work_floor|town|The Rotten Floor|Timber and stone for the soft boards by your own front door.|work floor|bread:3
+work_windows|town|Boarded Windows|Glass and curtains, and there will be morning in the farmhouse.|work windows|fried_egg:2
+work_hearth|town|The Cold Hearth|Clear the farmhouse chimney and light the first fire in years.|work hearth|coal:20
+work_coop|town|The Old Coop|Mend Odile's coop, east of the farmhouse.|work coop|hay:20
+work_barn|town|The Old Barn|Mend the big barn at the east end of the farm.|work barn|hay:40

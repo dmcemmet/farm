@@ -97,10 +97,15 @@ pub fn wild_tree(map: &Map, x: i32, y: i32, roll: u32) -> u8 {
     if h(x, y, 315) % 5 < 2 { stand } else { [0, 2, 3, 1, 7, 8, 5, 6, 0, 3][(roll + h(x, y, 316)) as usize % 10] }
 }
 
+/// The clearest ground on the farm on the first morning.
+pub const FIRST_PLOT: (std::ops::RangeInclusive<i32>, std::ops::RangeInclusive<i32>) = (42..=57, 30..=39);
+
 impl World {
     pub fn farm_building_blocks(&self, x: i32, y: i32) -> bool {
-        (self.coop > 0 && (55..61).contains(&x) && (13..17).contains(&y) && (x, y) != crate::player::COOP_DOOR)
-            || (self.barn > 0 && (63..71).contains(&x) && (12..17).contains(&y) && (x, y) != crate::player::BARN_DOOR)
+        use crate::player::*;
+        let on = |a: (i32, i32, i32, i32)| (a.0..a.0 + a.2).contains(&x) && (a.1..a.1 + a.3).contains(&y);
+        // the old coop and barn stand there from the start; only the doors depend on their being mended
+        on(COOP_PLOT) && !(self.coop > 0 && (x, y) == COOP_DOOR) || on(BARN_PLOT) && !(self.barn > 0 && (x, y) == BARN_DOOR)
     }
 
     /// First-day scatter of trees, stones, weeds and grass.
@@ -110,7 +115,7 @@ impl World {
         c[0] = Some(Stack::new(it("wood"), 20));
         c[1] = Some(Stack::new(it("cabbage_seeds"), 2));
         c[2] = Some(Stack::new(it("torch"), 4));
-        self.put(MapId::FarmHouse, 8, 3, Obj::Chest(c));
+        self.put(MapId::FarmHouse, 13, 6, Obj::Chest(c));
         for _ in 0..3 { self.spawn_forage() }
     }
 
@@ -129,7 +134,9 @@ impl World {
                 for x in 0..map.w {
                     if !map.is_wild(x, y) { continue }
                     let g = map.at(x, y);
-                    let f = r.f();
+                    let mut f = r.f();
+                    // a first plot by the lane, with nothing heavier on it than weeds
+                    if id == MapId::Farm && FIRST_PLOT.0.contains(&x) && FIRST_PLOT.1.contains(&y) { f = 0.105 + f * 0.6 }
                     let grassy = matches!(g, G::Grass | G::Meadow);
                     let mut lim = 0.0;
                     let mut hit = |p: f32| { lim += p; f < lim };
@@ -166,7 +173,41 @@ impl World {
         }
         let farm = static_map(MapId::Farm);
         if let Some(o) = self.objs.get_mut(&MapId::Farm) { o.retain(|p, o| farm.at(p.0, p.1) != G::Dirt || !matches!(o, Obj::Tree { kind: 0..=9, .. } | Obj::Rock { .. } | Obj::Weed(_) | Obj::Twig | Obj::Grass(_) | Obj::Stump { .. } | Obj::BigStump { .. })) }
+        // older farms had open ground where the ruins of the coop and barn stand now
+        for (lv, a) in [(self.coop, crate::player::COOP_PLOT), (self.barn, crate::player::BARN_PLOT)] {
+            if lv > 0 { continue }
+            for (x, y) in (a.0..a.0 + a.2).flat_map(|x| (a.1..a.1 + a.3).map(move |y| (x, y))) {
+                if let Some(c) = self.soil.remove(&(x, y)).and_then(|s| s.crop) { self.give(Stack::new(c.def().seeds, 1)); }
+                let Some(o) = self.objs.get_mut(&MapId::Farm).and_then(|o| o.remove(&(x, y))) else { continue };
+                if matches!(o, Obj::Tree { kind: 0..=9, .. } | Obj::Rock { .. } | Obj::Weed(_) | Obj::Grass(_) | Obj::Forage(_) | Obj::Dig | Obj::Twig | Obj::Stump { .. } | Obj::BigStump { .. }) { continue }
+                let free = |w: &World, x: i32, y: i32| farm.inside(x, y) && farm.at(x, y) == G::Grass && !w.tile_blocked(MapId::Farm, x, y, false) && w.obj(MapId::Farm, x, y).is_none() && !w.soil.contains_key(&(x, y));
+                let to = (0..60i32).find_map(|d| (-d..=d).flat_map(|p| (-d..=d).map(move |q| (p, q))).filter(|(p, q)| p.abs().max(q.abs()) == d).map(|(p, q)| (x + p, y + q)).find(|t| free(self, t.0, t.1)));
+                if let Some((x, y)) = to { self.put(MapId::Farm, x, y, o) }
+            }
+        }
         if self.p.map == MapId::Town { (self.p.x, self.p.y) = (58.0 * TILE + 8.0, 45.0 * TILE + 12.0) }
+    }
+
+    /// Things the player has set down that now stand in a wall, a pond or a new piece of furniture move to the nearest
+    /// open tile; plain growth there goes, and a crop comes back as its seed.
+    pub(crate) fn settle_farm(&mut self) {
+        for id in [MapId::Farm, MapId::FarmHouse] {
+            let map = static_map(id);
+            let bad = |x: i32, y: i32| !map.inside(x, y) || map.is_solid(x, y) || map.at(x, y) == G::Water;
+            let mut stuck: Vec<_> = self.objs.get(&id).into_iter().flatten().map(|(p, _)| *p).filter(|p| bad(p.0, p.1)).collect();
+            stuck.sort();
+            for (x, y) in stuck {
+                let Some(o) = self.objs.get_mut(&id).and_then(|o| o.remove(&(x, y))) else { continue };
+                if !matches!(o, Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_)) { continue }
+                let to = (1..60i32).find_map(|d| (-d..=d).flat_map(|a| (-d..=d).map(move |b| (a, b))).filter(|(a, b)| a.abs().max(b.abs()) == d).map(|(a, b)| (x + a, y + b)).find(|t| !bad(t.0, t.1) && self.obj(id, t.0, t.1).is_none() && !(id == MapId::Farm && self.soil.contains_key(t))));
+                if let Some((x, y)) = to { self.put(id, x, y, o) }
+            }
+        }
+        let farm = static_map(MapId::Farm);
+        let mut lost: Vec<_> = self.soil.keys().filter(|p| farm.is_solid(p.0, p.1) || farm.at(p.0, p.1) == G::Water).copied().collect();
+        lost.sort();
+        for p in lost { if let Some(c) = self.soil.remove(&p).and_then(|s| s.crop) { self.give(Stack::new(c.def().seeds, 1)) } }
+        if self.p.map == MapId::FarmHouse { (self.p.x, self.p.y) = (8.5 * TILE, 5.8 * TILE) }
     }
 
     fn spawn_forage(&mut self) {
@@ -248,7 +289,7 @@ impl World {
         let hc = h.id.def().cat;
         let made: Option<(Stack, u32, Option<(ItemId, u32)>, f32)> = match key {
             "preserves" if matches!(hc, Cat::Crop | Cat::Fruit | Cat::Forage) && h.id.def().energy > 0 => Some((Stack { of: Some(h.id), ..Stack::new(it("jam"), 1) }, 1, None, 1500.0)),
-            "keg" if matches!(hc, Cat::Fruit) || matches!(h.id.key(), "grape" | "strawberry" | "blueberry" | "melon" | "cranberry" | "starfruit" | "icemelon") => Some((Stack { of: Some(h.id), ..Stack::new(it("wine"), 1) }, 1, None, 5400.0)),
+            "keg" if matches!(hc, Cat::Fruit) || matches!(h.id.key(), "grape" | "strawberry" | "blueberry" | "melon" | "cranberry" | "starfruit" | "icemelon" | "raspberry" | "frostberry") => Some((Stack { of: Some(h.id), ..Stack::new(it("wine"), 1) }, 1, None, 5400.0)),
             "keg" if hc == Cat::Crop => Some((Stack { of: Some(h.id), ..Stack::new(it("juice"), 1) }, 1, None, 3600.0)),
             "seed_maker" => crop_by_item(h.id).map(|c| (Stack::new(DATA.crops[c].seeds, 2), 1, None, 20.0)),
             _ => DATA.processes.iter().find(|p| p.machine == id && p.input == h.id).map(|p| {
@@ -343,7 +384,7 @@ impl World {
 
     pub fn place_animals(&mut self) {
         let out = self.weather == Weather::Sun || self.weather == Weather::Wind;
-        let outside = out && self.season() != 3 && self.hour() < 18.0;
+        let outside = out && self.season() != 3 && self.hour() < self.sun().1 - 1.0;
         let (mut c, mut b) = (0, 0);
         for a in &mut self.animals {
             let barn = a.k().barn;
@@ -366,7 +407,7 @@ impl World {
 
     pub(crate) fn tick_animals(&mut self, dt: f32) {
         if self.animals.is_empty() { return }
-        if self.hour() >= 18.0 && self.animals.iter().any(|a| a.map == Some(MapId::Farm)) && self.p.map != MapId::Farm {
+        if self.hour() >= self.sun().1 - 1.0 && self.animals.iter().any(|a| a.map == Some(MapId::Farm)) && self.p.map != MapId::Farm {
             self.place_animals();
         }
         for i in 0..self.animals.len() {
@@ -418,7 +459,7 @@ impl World {
     pub fn end_day(&mut self, passed_out: bool) {
         let mut sum = Summary { passed_out, ..Default::default() };
         let mut by: std::collections::BTreeMap<String, (u32, i64)> = Default::default();
-        let mult = if self.rank() >= 9 { 1.05 } else { 1.0 };
+        let mult = 1.0 + if self.rank() >= 9 { 0.05 } else { 0.0 } + if self.flag("built_harbour") { 0.05 } else { 0.0 };
         for s in std::mem::take(&mut self.ship) {
             let pk = match s.id.def().cat {
                 Cat::Crop | Cat::Flower | Cat::Fruit if self.p.perk("tiller") => 1.1,
@@ -496,11 +537,10 @@ impl World {
         for ((x, y), o) in farm {
             match o {
                 Obj::Machine { id, input, out, left } => match id.key() {
-                    "sprinkler" => self.wet(&[(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)]),
-                    "sprinkler2" | "sprinkler3" => {
-                        let r = if id.key() == "sprinkler2" { 1 } else { 2 };
-                        let v: Vec<_> = (-r..=r).flat_map(|a| (-r..=r).map(move |b| (x + a, y + b))).collect();
+                    k if k.starts_with("sprinkler") => {
+                        let v = sprinkled(k, (x, y));
                         self.wet(&v);
+                        if k == "sprinkler_feed" { for t in &v { if let Some(so) = self.soil.get_mut(t) { if so.fert.is_none() && so.crop.is_none() { so.fert = Some(it("fertilizer")) } } } }
                     }
                     "bee_house" if season != 3 && out.is_none() => {
                         let k = format!("bee_{x}_{y}");
@@ -609,7 +649,6 @@ impl World {
             if self.day >= d {
                 match b.as_str() { "coop" => self.coop += 1, "barn" => self.barn += 1, _ => self.p.house += 1 }
                 self.build_queue = None;
-                self.clear_building_site(&b);
                 sum.notes.push(format!("Bram finished work on your {b}."));
             }
         }
@@ -622,16 +661,6 @@ impl World {
         self.start_day();
         self.ev.push(Ev::Open(Ui::DaySummary));
         self.ev.push(Ev::Warp);
-    }
-
-    fn clear_building_site(&mut self, b: &str) {
-        let (xs, ys) = match b { "coop" => (54..62, 12..19), "barn" => (62..72, 11..19), _ => return };
-        for x in xs {
-            for y in ys.clone() {
-                self.remove(MapId::Farm, x, y);
-                self.soil.remove(&(x, y));
-            }
-        }
     }
 
     fn wet(&mut self, v: &[(i32, i32)]) {
@@ -706,6 +735,7 @@ impl World {
         if self.raining() {
             for s in self.soil.values_mut() { s.water = true }
         }
+        self.works_overnight();
         self.place_npcs_for_day();
         self.place_animals();
         self.roll_requests();
@@ -714,7 +744,7 @@ impl World {
         }
         let today = (self.season(), self.dom());
         for n in &DATA.npcs {
-            if n.birthday == today && n.id != "isolde" { self.last_summary.notes.push(format!("It's {}'s birthday.", n.first)) }
+            if n.birthday == today && n.id != "isolde" && !self.not_arrived(&n.id) { self.last_summary.notes.push(format!("It's {}'s birthday.", n.first)) }
         }
         self.check_quests();
     }
@@ -726,6 +756,7 @@ pub fn fmt_min(m: f32) -> String {
 }
 pub const TIER_NAMES: [&str; 6] = ["Worn", "Copper", "Iron", "Silver", "Gold", "Glimmerite"];
 pub fn tool_name(t: &str, tier: u8) -> String {
+    if crate::loot::blade(t).is_some() { return it(t).def().name.clone() }
     format!("{} {}", TIER_NAMES[tier.min(5) as usize], it(t).def().name)
 }
 fn machine_help(k: &str) -> &'static str {
@@ -740,4 +771,18 @@ fn machine_help(k: &str) -> &'static str {
         "seed_maker" => "Hold a crop to turn it into seeds.",
         _ => "It hums to itself.",
     }
+}
+
+/// The tiles a sprinkler standing at `at` waters each morning.
+pub fn sprinkled(key: &str, at: (i32, i32)) -> Vec<(i32, i32)> {
+    let hit: fn(i32, i32) -> bool = match key {
+        "sprinkler" => |a, b| a.abs() + b.abs() == 1,
+        "sprinkler_row" => |a, b| b == 0 && a.abs() <= 3,
+        "sprinkler2" | "sprinkler_feed" => |a, b| a.abs().max(b.abs()) == 1,
+        "sprinkler_spin" => |a, b| a.abs() + b.abs() <= 2,
+        "sprinkler3" => |a, b| a.abs().max(b.abs()) <= 2,
+        "sprinkler_tower" => |a, b| a * a + b * b <= 18,
+        _ => |_, _| false,
+    };
+    (-4..=4).flat_map(|b| (-4..=4).map(move |a| (a, b))).filter(|&(a, b)| (a, b) != (0, 0) && hit(a, b)).map(|(a, b)| (at.0 + a, at.1 + b)).collect()
 }

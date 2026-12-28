@@ -178,6 +178,8 @@ pub struct InteriorDef {
     pub style: String,
     pub rows: Vec<String>,
     pub spots: Vec<(char, String, char)>,
+    /// letters only this house uses: symbol, what it is, which kind of one, how wide, whether it's in the way
+    pub uses: Vec<(char, String, Option<u32>, i32, bool)>,
 }
 
 pub struct Data {
@@ -398,11 +400,12 @@ fn load() -> Data {
     }
 
     let mut interiors: Vec<InteriorDef> = vec![];
-    for l in include_str!("../data/interiors.txt").lines().skip(1) {
+    for l in include_str!("../data/interiors.txt").lines() {
         let l = l.trim_end();
+        if l.starts_with("# ") || l.starts_with("#'") { continue }
         if l.starts_with('[') {
             interiors.push(InteriorDef {
-                id: l.trim_matches(|c| c == '[' || c == ']').into(), style: String::new(), rows: vec![], spots: vec![],
+                id: l.trim_matches(|c| c == '[' || c == ']').into(), style: String::new(), rows: vec![], spots: vec![], uses: vec![],
             });
         } else if let Some(s) = l.strip_prefix("style=") {
             interiors.last_mut().unwrap().style = s.into();
@@ -413,6 +416,14 @@ fn load() -> Data {
                 let rest = &p[sym.len_utf8() + 1..];
                 let (name, kind) = rest.split_once(':').unwrap_or((rest, " "));
                 interiors.last_mut().unwrap().spots.push((sym, name.into(), kind.chars().next().unwrap()));
+            }
+        } else if let Some(s) = l.strip_prefix("use ") {
+            for p in s.split_whitespace() {
+                let (sym, rest) = p.split_once('=').unwrap();
+                let solid = !rest.ends_with('~');
+                let (rest, w) = rest.trim_end_matches('~').split_once('*').map(|(a, b)| (a, b.parse().unwrap())).unwrap_or((rest.trim_end_matches('~'), 1));
+                let (kind, var) = rest.split_once(':').map(|(a, b)| (a, Some(b.parse().unwrap()))).unwrap_or((rest, None));
+                interiors.last_mut().unwrap().uses.push((sym.chars().next().unwrap(), kind.into(), var, w, solid));
             }
         } else if !l.is_empty() {
             interiors.last_mut().unwrap().rows.push(l.into());

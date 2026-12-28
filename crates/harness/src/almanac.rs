@@ -17,7 +17,7 @@ pub fn text() -> String {
     o.push_str("## Festivals\n\n");
     table(&mut o, "Festival | When | Hours | Host | Where", d.fests.iter().map(|f| format!("{} | {} {} | {} to {} | {} | {}", f.name, SEASONS[f.season], f.day, hour(f.from / 60), hour(f.to / 60), d.npcs[f.host].first, sim::map::MapId::from_key(&f.map).map_or(f.map.as_str(), |m| m.title()))));
     o.push_str("## Quests\n\n");
-    table(&mut o, "Quest | | What to do", d.quests.iter().map(|q| format!("{} | {} | {}", q.title, if q.story { "Story" } else { "Starter" }, q.desc)));
+    table(&mut o, "Quest | | What to do", d.quests.iter().map(|q| format!("{} | {} | {}", q.title, if q.story { "Story" } else if q.id.starts_with("work_") { "Village" } else { "Starter" }, q.desc)));
     let _ = writeln!(o, "## Crops\n\n{} kinds.\n", d.crops.len());
     table(&mut o, "Crop | Season | Days | Then every | Seed | Sells for", d.crops.iter().map(|c| format!("{} | {} | {} | {} | {}g | {}g", c.item.def().name, seasons(&c.seasons), c.days(), if c.regrow > 0 { format!("{} days", c.regrow) } else { "–".into() }, c.seed_price, c.item.def().price)));
     let _ = writeln!(o, "## Fish\n\n{} kinds.\n", d.fish.len());
@@ -40,7 +40,9 @@ pub fn text() -> String {
     table(&mut o, "Rank | Name | Renown | What changes", sim::world::RANKS.iter().enumerate().map(|(i, r)| format!("{} | {} | {} | {}", i + 1, r.0, r.1, r.2)));
     o.push_str("## Upgrades and building\n\nEmeric reworks any tool, one step at a time:\n\n");
     table(&mut o, "Tier | Bars | Gold", sim::town::UPGRADES.iter().enumerate().map(|(i, u)| format!("{} | {} {} | {}g", i + 1, u.1, it(u.0).def().name, u.2)));
-    o.push_str("Bram builds:\n\n");
+    o.push_str("Mending what the storms left, on the farm in any order and in the village one job at a time:\n\n");
+    table(&mut o, "Job | Where | Gold | Materials | Takes | Town rank", sim::works::FARM.iter().chain(&sim::works::SITES).map(|s| format!("{} | {} | {}g | {} | {} days | {}", s.title, if s.map == MapId::Farm { "Farm" } else { "Village" }, s.gold, s.needs.iter().map(|m| format!("{} {}", m.1, it(m.0).def().name)).collect::<Vec<_>>().join(", "), s.days, s.rank)));
+    o.push_str("Once they stand, Bram makes them bigger:\n\n");
     let mut w = World::new(1, "", "", Avatar::default()); w.renown = 9999;
     let mut rows = vec![];
     for what in ["coop", "barn", "farmhouse"] { for l in 0..3u8 { match what { "coop" => w.coop = l, "barn" => w.barn = l, _ => w.p.house = l } if let Some((g, m, days)) = sim::town::build_cost(&w, what) { rows.push(format!("{} {} | {}g | {} | {} days", what[..1].to_uppercase() + &what[1..], l + if what == "farmhouse" { 2 } else { 1 }, g, m.iter().map(|m| format!("{} {}", m.1, it(m.0).def().name)).collect::<Vec<_>>().join(", "), days)) } } }
@@ -50,7 +52,7 @@ pub fn text() -> String {
 pub fn path() -> std::path::PathBuf { std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/ALMANAC.md") }
 
 /// Scenes the README and docs show.
-pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_square", "town_quay", "town_headland", "tearoom", "school", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "inn", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "controls_keys", "controls_xbox", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
+pub const PICTURES: &[&str] = &["title", "title_create", "sample_spring", "sample_summer", "sample_fall", "sample_winter", "farm_orchard", "farm_pasture", "farmhouse", "town_square", "town_quay", "town_headland", "tearoom", "school", "ruin_tearoom", "farm_ruins", "raise_bakery", "town_bakery", "town_bandstand", "ui_works", "town_market", "town_lantern", "town_night", "forest_pond", "town_river_dusk", "dusk_summer", "dusk_winter", "cut_flood", "inn", "inn_friday", "ui_notices", "forest_hut", "beach", "mountain", "mine_1", "mine_3", "mine_4", "mine_5", "fishing", "talk", "festival", "festival_lights", "controls_keys", "controls_xbox", "menu_bag", "menu_people", "menu_skills", "map_town", "ui_shop", "deck_play"];
 pub fn write() -> std::io::Result<()> {
     std::fs::write(path(), text())?;
     let dir = path().parent().unwrap().join("img");
@@ -60,7 +62,7 @@ pub fn write() -> std::io::Result<()> {
     let m = art::bust::portrait(&DATA.npcs[0].look, "happy", 1).crop(14, 4, 64, 64);
     m.save_png(&dir.join("icon.png"), 4)?;
     // the cast
-    let n = DATA.npcs.len() as i32; let (c, s) = (7, 192);
+    let n = DATA.npcs.len() as i32; let (c, s) = (9, 192);
     let mut im = Img::new(c * (s + 6) + 6, (n + c - 1) / c * (s + 6) + 6); im.px.fill(0xff2a2622);
     for (i, p) in DATA.npcs.iter().enumerate() { let i = i as i32; let (x, y) = (6 + i % c * (s + 6), 6 + i / c * (s + 6)); im.rect(x, y, s, s, [0xff8f9c86, 0xffb8a27c, 0xff8c949c, 0xffb0917f][(i % 4) as usize]); let q = art::bust::portrait(&p.look, if i % 3 == 1 { "happy" } else { "" }, 2); lay(&mut im, &q, x, y, 1) }
     im.save_png(&dir.join("cast.png"), 1)?;

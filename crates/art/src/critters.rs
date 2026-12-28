@@ -122,7 +122,7 @@ pub fn monster(id: &str, f: u8) -> Img {
             let u = (x as f32 + 0.5 - 36.0 - sway(v)) / half; if u.abs() > 1.0 { continue }
             let hem = 63.0 + (x as f32 * 0.55 + t).sin() * 3.5 + (hash(x / 3, 1, 4) % 7) as f32 - u.abs() * 5.0; if v > hem { continue }
             let fold = ((u * 9.0 + (v * 0.07).sin() * 1.4).sin() * if y > 30 { 0.9 } else { 0.2 }).round() * 0.7;
-            im.set(x, y, tone(rgb(a), (0.7 - u * 1.1 - (v - 14.0) * 0.022 + fold + (bayer(x, y) - 0.5) * 0.5).clamp(-2.0, 1.7)));
+            im.set(x, y, tone(rgb(a), (0.7 - u * 1.1 - (v - 14.0) * 0.022 + fold).clamp(-2.0, 1.7)));
         } }
         // hood opening and slanted eyes
         im.ell(36.0, 25.0, 9.5, 9.0, tone(rgb(a), 1.2)); im.ell(36.0, 25.8, 8.4, 8.4, rgb(0x120c16));
