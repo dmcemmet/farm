@@ -1,9 +1,9 @@
 # Releasing
 
 1. Raise `version` under `[workspace.package]` in `Cargo.toml`, run any `cargo` command so `Cargo.lock` follows, say what is new under a heading with that number in `CHANGELOG.md`, and merge to `main`. The game shows those lines, so keep each to one short sentence, and add its Polish to `crates/sim/data/pl/ui.txt`.
-2. On GitHub: **Actions → release → Run workflow**. (Pushing a tag `v` + the version does the same.)
+2. On GitHub: **Actions → release → Run workflow**. (Pushing a tag `v` + the version does the same.) Untick *Include macOS* to release without it, for instance when GitHub has no Macs free; Mac players then get their build with the next version.
 
-The workflow tests and builds on Linux, Windows and macOS, checks that each program starts and reports the right version, and publishes everything at once. If one system fails, nothing is published. A version can be released once.
+The workflow tests and builds on Linux, Windows and macOS, checks that each program starts and reports the right version, and publishes everything at once. If one of the chosen systems fails, nothing is published. A version can be released once.
 
 | File | For |
 |---|---|
