@@ -1,4 +1,5 @@
 //! Things to search in the mine, and the weapons and charms that come out of them.
+use std::f32::consts::PI;
 use crate::canvas::*;
 
 const METAL: [u32; 5] = [0xb87848, 0x9098a4, 0x8ca070, 0xb05838, 0xd0b878];
@@ -51,7 +52,7 @@ pub fn blade(id: &str) -> Option<Img> {
     match id {
         "canary_knife" => { let m = ramp(0xb8c0c8); edge(&mut im, 6, 9, 6, m); im.line(4, 8, 8, 12, rgb(0xe8c048)); grip(&mut im, 2, 13, 3); im.rect(1, 13, 2, 2, rgb(0xe8c048)) }
         "pit_hammer" => { haft(&mut im, w); im.poly(&[(6.0, 4.0), (10.0, 0.0), (15.0, 6.0), (11.0, 10.0)], ramp(0x808890)[2]); im.line(6, 4, 10, 0, ramp(0x808890)[4]); im.line(11, 10, 15, 6, ramp(0x808890)[0]); im.line(12, 9, 14, 7, ramp(0x808890)[1]) }
-        "wreck_cutlass" => { let m = ramp(0x9cb4b4); for k in 0..11 { let t = k as f32 / 10.0; let (x, y) = (5.0 + t * 8.0 + (t * 3.14).sin() * 1.6, 11.0 - t * 9.5 + (t * 3.14).sin() * 1.6); im.ell(x, y, 1.5, 1.5, m[2]); im.set(x as i32 - 1, y as i32 - 1, m[4]) } im.ell(4.5, 11.5, 2.8, 2.2, rgb(0xc89a48)); im.set(3, 10, rgb(0xf0d080)); grip(&mut im, 1, 14, 3) }
+        "wreck_cutlass" => { let m = ramp(0x9cb4b4); for k in 0..11 { let t = k as f32 / 10.0; let (x, y) = (5.0 + t * 8.0 + (t * PI).sin() * 1.6, 11.0 - t * 9.5 + (t * PI).sin() * 1.6); im.ell(x, y, 1.5, 1.5, m[2]); im.set(x as i32 - 1, y as i32 - 1, m[4]) } im.ell(4.5, 11.5, 2.8, 2.2, rgb(0xc89a48)); im.set(3, 10, rgb(0xf0d080)); grip(&mut im, 1, 14, 3) }
         "kedge_anchor" => { let m = ramp(0x687880); haft(&mut im, m); im.line(7, 2, 14, 9, m[2]); im.line(7, 3, 13, 9, m[1]); im.poly(&[(5.0, 1.0), (9.0, 2.0), (6.0, 5.0)], m[3]); im.poly(&[(15.0, 11.0), (14.0, 7.0), (11.0, 10.0)], m[2]); im.ell(2.5, 13.5, 2.0, 2.0, rgb(0xb8864c)); im.set(2, 13, 0) }
         "thornblade" => { let m = ramp(0x78a058); edge(&mut im, 5, 10, 9, m); for (x, y) in [(6, 7), (9, 4), (10, 9), (13, 6)] { im.set(x, y, m[4]); im.set(x, y + 1, m[2]) } im.line(3, 9, 7, 13, ramp(0x6a4830)[3]); grip(&mut im, 1, 14, 3) }
         "root_maul" => { haft(&mut im, ramp(0x6a4c34)); im.ball(10.5, 5.0, 4.6, 4.4, 0x8a6844); for (x, y) in [(8, 3), (11, 2), (13, 5), (9, 7)] { im.set(x, y, rgb(0x9cb860)); im.set(x + 1, y + 1, rgb(0x5c4028)) } }

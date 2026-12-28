@@ -1,4 +1,5 @@
 //! Turns the simulation state into quads and lights.
+use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use art::canvas::*;
 use art::chars::Pose;
 use art::draw::*;
@@ -139,7 +140,7 @@ impl View {
             _ => (12, &[0xffffff, 0xd8d0e8, 0xa8a0c0], 42.0, 24.0, -8.0, 0.5, 3),
         };
         for _ in 0..n {
-            let (a, b, c, d) = (self.rnd() * 6.283, self.rnd(), self.rnd(), self.rnd());
+            let (a, b, c, d) = (self.rnd() * TAU, self.rnd(), self.rnd(), self.rnd());
             self.bits.push(Bit { x, y, z: 4.0, vx: a.cos() * sp * b, vy: a.sin() * sp * b * 0.5, vz: up * (0.5 + c * 0.5), t: 0.0, life: life * (0.7 + d * 0.5), col: cols[(c * 97.0) as usize % cols.len()], size, kind: 0 });
             if let Some(q) = self.bits.last_mut() { if g < 0.0 { q.kind = 4 } }
         }
@@ -170,10 +171,8 @@ impl View {
             for p in &m.props {
                 if w.prop_stage(w.p.map, &p.kind) != sim::works::Stage::Done { continue }
                 if let Some((cx, cy)) = art::build::chimney_at(&p.kind) {
-                    let iw = p.w * 16 + 16;
-                    let hh = match art_h(&p.kind) { Some(h) => h, None => continue };
+                    let Some(hh) = art::build::height(&p.kind) else { continue };
                     let (x, y) = ((p.x * 16 - 8 + cx) as f32, ((p.y + p.h) * 16 - hh + cy) as f32);
-                    let _ = iw;
                     if (x - self.cam.0).abs() < 300.0 && (y - self.cam.1).abs() < 200.0 && (w.season() != 1 || w.hour() > 17.0) { let r = self.rnd(); self.bits.push(Bit { x, y, z: 0.0, vx: 5.0 + r * 4.0, vy: -13.0, vz: 0.0, t: 0.0, life: 2.4, col: 0xe8e4ec, size: 3, kind: 5 }) }
                 }
             }
@@ -249,7 +248,7 @@ impl View {
         for s in &w.shadows {
             let (sx, sy) = (s.x as i32, s.y as i32);
             if !c.seen(sx - 12, sy - 12, 24, 24) { continue }
-            let a = ((s.a.rem_euclid(6.283) / 6.283 * 16.0).round() as u32) % 16;
+            let a = ((s.a.rem_euclid(TAU) / TAU * 16.0).round() as u32) % 16;
             let wag = (t * 5.0 + s.x) as u32 % 2;
             let sp = c.get("fshadow", &[s.size as u32, a, wag], || fish_shadow(s.size, a, wag));
             f.world.push(quad(sp, sx - 12 - cx, sy - 12 - cy));
@@ -382,7 +381,7 @@ impl View {
             match k {
                 "oaktree" | "birchtree" | "mapletree" | "bigtree" | "pinetree" | "ancienttree" => {
                     let kind = match k { "pinetree" => 1, "oaktree" => 0, "birchtree" => 2, "mapletree" => 3, _ => sim::farm::wild_tree(m, p.x, p.y, p.var) };
-                    self.tree(w, c, p.x + (p.w - 1) / 2, p.y + p.h - 1, kind, 0, season, slow, k == "ancienttree");
+                    self.tree(w, c, p.x + (p.w - 1) / 2, p.y + p.h - 1, kind, 0, season, slow);
                     continue;
                 }
                 "pasture_animal" => {
@@ -416,9 +415,9 @@ impl View {
                 c.stand(sp, p.x, p.y, p.w, p.h, if k == "window" { (p.y + 1) * 16 - 20 } else { z }, 0xffff_ffff);
                 continue;
             }
-            if stage < 2 && art_h(k).is_some() { self.unmended(w, c, id, k, var, (p.x, p.y, p.w, p.h), season, lit, dusk); continue }
+            if stage < 2 && art::build::height(k).is_some() { self.unmended(w, c, id, k, var, (p.x, p.y, p.w, p.h), season, lit, dusk); continue }
             let lit = lit && stage == 2; // broken lamps stay dark
-            if let Some(h) = art_h(k) {
+            if let Some(h) = art::build::height(k) {
                 let on = lit && k != "coop" && k != "barn";
                 let sp = c.get("bld", &[kh, var, season as u32, on as u32], || art::build::building(k, var, season, on).unwrap().0);
                 c.stand(sp, p.x, p.y, p.w, p.h, z, 0xffff_ffff);
@@ -518,7 +517,6 @@ impl View {
     }
 
     /// A ruin, a bare plot, a leaking house, or any of them with the builders in.
-    #[allow(clippy::too_many_arguments)]
     fn unmended(&mut self, w: &World, c: &mut Dc, id: MapId, k: &str, var: u32, p: (i32, i32, i32, i32), season: usize, lit: bool, dusk: bool) {
         let s = sim::works::site_of(id, k);
         let old = s.is_some_and(|s| w.stage(s.id) != sim::works::Stage::Done);
@@ -529,11 +527,10 @@ impl View {
         let sp = c.get("ruin", &[key(k, &[]) as u32, var, season as u32, raising as u32 | (old as u32) << 1 | (on as u32) << 2], || if raising { art::ruin::raising(k, var, season, on, old).unwrap() } else if fresh { art::ruin::plot(p.2, p.3, season) } else { art::ruin::ruined(k, var, season, on, ruin).unwrap() });
         let foot = (p.1 + p.3) * 16;
         c.stand(sp, p.0, p.1, p.2, p.3, if fresh && !raising { -26000 } else { foot - 2 }, 0xffff_ffff);
-        if on { if let Some(h) = art_h(k) { for (lx, ly) in c.a_lights(k, var, season) { c.light(p.0 * 16 - 8 + lx, foot - h + ly, 30, 0xffc060, if dusk { 150 } else { 50 }) } } }
+        if on { if let Some(h) = art::build::height(k) { for (lx, ly) in c.a_lights(k, var, season) { c.light(p.0 * 16 - 8 + lx, foot - h + ly, 30, 0xffc060, if dusk { 150 } else { 50 }) } } }
     }
 
-    #[allow(clippy::too_many_arguments)]
-    fn tree(&mut self, w: &World, c: &mut Dc, tx: i32, ty: i32, kind: u8, fruit: u8, season: usize, slow: u32, _old: bool) {
+    fn tree(&mut self, w: &World, c: &mut Dc, tx: i32, ty: i32, kind: u8, fruit: u8, season: usize, slow: u32) {
         let (x, y) = (tx * 16 + 8, ty * 16 + 16);
         if !c.seen(x - 40, y - 108, 80, 112) { return }
         c.shadow(x, y - 3, 34);
@@ -585,7 +582,7 @@ impl View {
             let hit = w.p.act.as_ref().is_some_and(|a| a.done && a.target == (x, y) && a.t < a.dur * 0.8) as i32;
             let go = |c: &mut Dc, k: &str, on: bool| { let sp = c.get("gobj", &[key(k, &[]) as u32, biome, on as u32, fr], || art::props::ground_obj(k, biome, on, fr as u8)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) };
             match o {
-                Obj::Tree { kind, stage: 4, fruit, .. } => self.tree(w, c, x, y, *kind, *fruit, season, slow, false),
+                Obj::Tree { kind, stage: 4, fruit, .. } => self.tree(w, c, x, y, *kind, *fruit, season, slow),
                 Obj::Tree { kind, stage, .. } => { let sp = c.get("sap", &[*kind as u32, *stage as u32, season as u32], || art::props::sapling(*kind, *stage, season)); c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) }
                 Obj::Stump { .. } => go(c, "stump", false),
                 Obj::BigStump { .. } => go(c, "bigstump", false),
@@ -696,9 +693,8 @@ impl View {
     }
 
     /// Somebody busy: the body, what they hold, and what comes off it.
-    fn act(c: &mut Dc, l: &Look, x: f32, y: f32, a: &art::life::Act, dir: Dir, dine: bool) {
+    fn act(c: &mut Dc, l: &Look, x: f32, y: f32, a: &art::life::Act, dir: Dir) {
         use art::life::Bit;
-        let _ = dine;
         let (xi, yi) = (x.round() as i32, y.round() as i32);
         Self::person(c, l, hash_look(l), x, y, a.lift as f32, a.dir, a.pose, false, None);
         let sit = matches!(a.pose, Pose::Sit | Pose::Reach(true, ..));
@@ -713,13 +709,13 @@ impl View {
             let fade = (((1.0 - k) * 230.0) as u32) << 24;
             match p.kind {
                 Bit::Note => { let sp = c.get("note", &[], || { let mut im = Img::text(&["..###", "..#.#", "..#.#", "###.#", "###.."], &[('#', 0xf4e4b8)]); im.outline(); im }); c.push(17000, quad(sp, px + ((k * 9.0).sin() * 3.0) as i32, py - (k * 18.0) as i32).tint(fade | 0xffffff)) }
-                Bit::Steam => { let s = 2 + (k * 3.0) as i32; c.push(z, quad(wh, px + ((k * 7.0).sin() * 2.0) as i32, py - (k * 14.0) as i32).size(s, s).flat(((1.0 - k) * 110.0) as u32 * 0x1000000 | 0xf4f0ec)) }
+                Bit::Steam => { let s = 2 + (k * 3.0) as i32; c.push(z, quad(wh, px + ((k * 7.0).sin() * 2.0) as i32, py - (k * 14.0) as i32).size(s, s).flat((((1.0 - k) * 110.0) as u32 * 0x1000000) | 0xf4f0ec)) }
                 Bit::Spark => { let o = (k * 7.0) as i32; c.push(z, quad(wh, px + o * m, py - o / 2).size(1, 1).flat(0xffffe090)); c.push(z, quad(wh, px - o * m / 2, py - o).size(1, 1).flat(0xfff0a040)) }
                 Bit::Drop => c.push(z, quad(wh, px + (k * 3.0) as i32 * m, py + (k * k * 13.0) as i32).size(1, 2).flat(fade | 0x90c8e0)),
                 Bit::Chip => c.push(z, quad(wh, px + (k * 6.0) as i32 * m, py - 4 + ((k - 0.4) * (k - 0.4) * 24.0) as i32).size(2, 1).flat(fade | 0xd8b078)),
-                Bit::Ball => { let away = 1.0 - (k * 2.0 - 1.0).abs(); let _ = away; let q = if k < 0.5 { k * 2.0 } else { 2.0 - k * 2.0 }; if m > 0 { c.push(z + 8, quad(wh, px + (q * 24.0) as i32, py - (q * (1.0 - q) * 44.0) as i32).size(4, 4).flat(0xffc85848)); c.push(z + 9, quad(wh, px + 1 + (q * 24.0) as i32, py - (q * (1.0 - q) * 44.0) as i32).size(1, 1).flat(0xfff0b0a0)) } }
+                Bit::Ball => { let q = if k < 0.5 { k * 2.0 } else { 2.0 - k * 2.0 }; if m > 0 { c.push(z + 8, quad(wh, px + (q * 24.0) as i32, py - (q * (1.0 - q) * 44.0) as i32).size(4, 4).flat(0xffc85848)); c.push(z + 9, quad(wh, px + 1 + (q * 24.0) as i32, py - (q * (1.0 - q) * 44.0) as i32).size(1, 1).flat(0xfff0b0a0)) } }
                 Bit::Crumb => c.push(z, quad(wh, px + (k * 5.0) as i32 * m, py + (k * k * 15.0) as i32).size(1, 1).flat(0xffe8d0a0)),
-                Bit::Dust => { let s = 2 + (k * 2.0) as i32; c.push(z, quad(wh, px + (k * 5.0) as i32 * m, py - (k * 5.0) as i32).size(s, s - 1).flat(((1.0 - k) * 120.0) as u32 * 0x1000000 | 0xd8c8a8)) }
+                Bit::Dust => { let s = 2 + (k * 2.0) as i32; c.push(z, quad(wh, px + (k * 5.0) as i32 * m, py - (k * 5.0) as i32).size(s, s - 1).flat((((1.0 - k) * 120.0) as u32 * 0x1000000) | 0xd8c8a8)) }
             }
         }
     }
@@ -730,7 +726,7 @@ impl View {
     }
     /// Somebody's plate and cup, on the table in front of them.
     fn supper(c: &mut Dc, w: &World, i: usize, tx: i32, ty: i32, dir: Dir, drinking: bool) {
-        let near = |x: i32, y: i32| w.map(MapId::Inn).props.iter().any(|p| matches!(p.kind.as_str(), "table" | "counter") && x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h);
+        let near = |x: i32, y: i32| w.map(MapId::Inn).props.iter().any(|p| matches!(p.kind.as_str(), "table" | "counter") && p.covers(x, y));
         let (v, (dx, dy)) = (dir.v(), match dir { Dir::Down => (3, 13), Dir::Up => (3, -9), Dir::Right => (12, 0), Dir::Left => (-6, 0) });
         if !near(tx + v.0, ty + v.1) { return }
         let (x, y) = (tx * 16 + dx, ty * 16 + dy);
@@ -836,7 +832,7 @@ impl View {
                     self.stir = true;
                     let sit = w.seat_at(id, (a.x / 16.0) as i32, (a.y / 16.0) as i32).is_some();
                     let me = if matches!(d, sim::life::Doing::Dance | sim::life::Doing::Cheer) { t } else { t + i as f32 * 2.37 };
-                    Self::act(c, &l, a.x, a.y, &art::life::act(d, to, sit, me), to, false);
+                    Self::act(c, &l, a.x, a.y, &art::life::act(d, to, sit, me), to);
                 } else { Self::person(c, &l, hash_look(&l), a.x, a.y, 0.0, a.dir, pose, false, None) }
                 if let Some((ch, _)) = a.emote { emote(c, ch, a.x as i32, a.y as i32 - 52) }
             }
@@ -865,7 +861,7 @@ impl View {
                     let mut a = art::life::act(d, if n.pause > 0.0 || turned { n.dir } else { dir }, sit, me);
                     if n.pause > 0.0 { a.items.clear(); a.puffs.clear(); a.lift = 0; a.pose = if sit { Pose::Sit } else { Pose::Walk(0) } }
                     if a.pose == Pose::Walk(0) && a.dir == Dir::Down && blink(i as u32) { a.pose = Pose::Blink }
-                    Self::act(c, l, n.x, n.y, &a, dir, id == MapId::Inn && sit);
+                    Self::act(c, l, n.x, n.y, &a, dir);
                     if wet && !sit && !matches!(d, sim::life::Doing::Fish) { Self::brolly(c, i, n.x, n.y, l) }
                     if sit && w.inn_evening() && id == MapId::Inn { Self::supper(c, w, i, tx, ty, dir, a.items.iter().any(|q| q.kind == "mug")) }
                     // the odd word reaches you
@@ -891,8 +887,8 @@ impl View {
         let lh = hash_look(&l);
         let mut pose = if p.moving { Pose::Walk(step(p.walk)) } else if blink(3) && p.dir == Dir::Down { Pose::Blink } else { Pose::Walk(0) };
         if p.z > 0.0 { pose = Pose::Walk(1) }
-        if p.seat.is_some() && p.act.is_none() { Self::act(c, &l, p.x, p.y, &art::life::act(if w.cheer > 0.0 && id == MapId::Inn { sim::life::Doing::Cheer } else { sim::life::Doing::Idle }, p.dir, true, t), p.dir, false); return self.pets(w, c, t) }
-        if p.dance > 0.0 && p.act.is_none() { self.stir = true; Self::act(c, &l, p.x, p.y, &art::life::act(sim::life::Doing::Dance, Dir::Right, false, t), Dir::Right, false); return self.pets(w, c, t) }
+        if p.seat.is_some() && p.act.is_none() { Self::act(c, &l, p.x, p.y, &art::life::act(if w.cheer > 0.0 && id == MapId::Inn { sim::life::Doing::Cheer } else { sim::life::Doing::Idle }, p.dir, true, t), p.dir); return self.pets(w, c, t) }
+        if p.dance > 0.0 && p.act.is_none() { self.stir = true; Self::act(c, &l, p.x, p.y, &art::life::act(sim::life::Doing::Dance, Dir::Right, false, t), Dir::Right); return self.pets(w, c, t) }
         let mut held: Option<(Sp, i32, i32, bool, i32)> = None;
         if let Some(a) = &p.act {
             let k = (a.t / a.dur).clamp(0.0, 0.999);
@@ -1018,7 +1014,7 @@ impl View {
         let q = match w.p.dir { Dir::Left => (tip.0 - 5, tip.1 - 3), Dir::Right => (tip.0 - 28, tip.1 - 3), _ => (tip.0 - 27, tip.1 - 3) };
         if f.phase != Phase::Caught { c.push(w.p.y as i32 + 1, quad(sp, q.0, q.1)) }
         let bob = match f.phase {
-            Phase::Fly => { let k = (f.t / 0.4).min(1.0); let z = (k * 3.14).sin() * 26.0; Some((tip.0 as f32 + (f.bob.0 - tip.0 as f32) * k, tip.1 as f32 + (f.bob.1 - tip.1 as f32) * k - z)) }
+            Phase::Fly => { let k = (f.t / 0.4).min(1.0); let z = (k * PI).sin() * 26.0; Some((tip.0 as f32 + (f.bob.0 - tip.0 as f32) * k, tip.1 as f32 + (f.bob.1 - tip.1 as f32) * k - z)) }
             Phase::Wait => Some((f.bob.0, f.bob.1 + ((t * 2.0) as i32 % 2) as f32)),
             Phase::Bite => Some((f.bob.0, f.bob.1 + 3.0)),
             Phase::Reel => Some((f.bob.0 + (f.t * 9.0).sin() * 4.0, f.bob.1 + 2.0)),
@@ -1026,7 +1022,7 @@ impl View {
         };
         if let Some((bx, by)) = bob {
             let wh = c.a.white;
-            for i in 0..=16 { let k = i as f32 / 16.0; let sag = (k * 3.14).sin() * if f.phase == Phase::Reel { 1.0 } else { 7.0 }; c.push(by as i32 + 30, quad(wh, (tip.0 as f32 + (bx - tip.0 as f32) * k) as i32, (tip.1 as f32 + (by - tip.1 as f32) * k + sag) as i32).size(1, 1).flat(0xc0ffffff)) }
+            for i in 0..=16 { let k = i as f32 / 16.0; let sag = (k * PI).sin() * if f.phase == Phase::Reel { 1.0 } else { 7.0 }; c.push(by as i32 + 30, quad(wh, (tip.0 as f32 + (bx - tip.0 as f32) * k) as i32, (tip.1 as f32 + (by - tip.1 as f32) * k + sag) as i32).size(1, 1).flat(0xc0ffffff)) }
             let sp = c.get("bobber", &[], || { let mut im = Img::new(7, 8); im.ell(3.0, 3.5, 2.5, 2.8, rgb(0xf04040)); im.rect(1, 4, 5, 3, rgb(0xffffff)); im.outline(); im });
             c.push(by as i32 + 31, quad(sp, bx as i32 - 3, by as i32 - 5));
             if f.phase == Phase::Bite { emote(c, '!', w.p.x as i32, w.p.y as i32 - 52) }
@@ -1038,10 +1034,6 @@ impl View {
     }
 }
 
-/// Pixel height of building art.
-pub fn art_h(k: &str) -> Option<i32> {
-    Some(match k { "farmhouse" => 126, "inn" => 148, "store" => 122, "museum" => 132, "clinic" => 110, "smithy" => 118, "carpenter" => 122, "ranch" => 120, "manor" => 144, "beachhut" => 110, "witchhut" => 126, "tearoom" => 124, "school" => 130, "harbour" => 128, "netloft" => 110, "gablehouse" => 112, "bakery" => 112, "lamphouse" => 106, "hermitage" => 100, "coop" => 106, "barn" => 130, _ => return None })
-}
 thread_local! { static BLIGHTS: std::cell::RefCell<HashMap<u64, Vec<(i32, i32)>>> = Default::default(); }
 impl Dc<'_> {
     fn a_lights(&self, k: &str, var: u32, season: usize) -> Vec<(i32, i32)> {
@@ -1077,11 +1069,11 @@ fn swing(c: &mut Dc, w: &World, tool: ItemId, f: u8, dir: Dir) -> (Sp, i32, i32,
 }
 fn arc(d: Dir) -> Img {
     let mut im = Img::new(48, 48);
-    let a0 = match d { Dir::Right => 0.0f32, Dir::Down => 1.571, Dir::Left => 3.1416, Dir::Up => -1.571 };
+    let a0 = match d { Dir::Right => 0.0f32, Dir::Down => FRAC_PI_2, Dir::Left => PI, Dir::Up => -FRAC_PI_2 };
     for y in 0..48 { for x in 0..48 {
         let (dx, dy) = (x as f32 - 23.5, y as f32 - 23.5);
         let r = (dx * dx + dy * dy).sqrt();
-        let mut a = dy.atan2(dx) - a0; while a > 3.1416 { a -= 6.2832 } while a < -3.1416 { a += 6.2832 }
+        let mut a = dy.atan2(dx) - a0; while a > PI { a -= TAU } while a < -PI { a += TAU }
         let k = 1.0 - (a / 1.15).abs();
         if k <= 0.0 { continue }
         let inner = 22.0 - 8.0 * k;
@@ -1091,7 +1083,7 @@ fn arc(d: Dir) -> Img {
 }
 fn fish_shadow(size: u8, a: u32, wag: u32) -> Img {
     let mut im = Img::new(24, 24);
-    let an = a as f32 / 16.0 * 6.2832;
+    let an = a as f32 / 16.0 * TAU;
     let (l, th) = [(4.5, 1.8), (6.5, 2.5), (9.0, 3.4)][size as usize];
     let (c, s) = (an.cos(), an.sin());
     for y in 0..24 { for x in 0..24 {

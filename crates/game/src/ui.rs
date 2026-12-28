@@ -233,7 +233,7 @@ impl<'a> Cx<'a> {
         let f = (self.t * 4.0) as i32 % 2;
         let s = self.sprite("moth", &[f as u32], || if f == 0 { Img::text(&[".#.......#.", "#o#.b.b.#o#", "#ow#.b.#wo#", "#oww#b#wwo#", ".#owwbwwo#.", "..#owbwo#..", ".#oo#b#oo#.", ".#o#.b.#o#.", "..#.....#.."], &[('#', 0x7a4a28), ('w', 0xfff8d8), ('o', 0xffc860), ('b', 0x4a3a2c)]) } else { Img::text(&["...........", "..#.b.b.#..", "..##.b.##..", "..#w#b#w#..", "..#owbwo#..", "..#owbwo#..", "...#obo#...", "...#.b.#...", "..........."], &[('#', 0x7a4a28), ('w', 0xfff8d8), ('o', 0xffc860), ('b', 0x4a3a2c)]) });
         let (x, y) = (a.x - 12, a.y + a.h / 2 - 5 + (self.t * 2.0) as i32 % 2);
-        let g = self.sprite("mglow", &[], || { let mut im = Img::new(21, 21); for y in 0..21 { for x in 0..21 { let d = (((x - 10) * (x - 10) + (y - 10) * (y - 10)) as f32).sqrt() / 10.5; if d < 1.0 { im.set(x, y, (((1.0 - d) * 6.0).ceil() / 6.0 * 70.0) as u32 * 0x1000000 | 0xffc860) } } } im });
+        let g = self.sprite("mglow", &[], || { let mut im = Img::new(21, 21); for y in 0..21 { for x in 0..21 { let d = (((x - 10) * (x - 10) + (y - 10) * (y - 10)) as f32).sqrt() / 10.5; if d < 1.0 { im.set(x, y, ((((1.0 - d) * 6.0).ceil() / 6.0 * 70.0) as u32 * 0x1000000) | 0xffc860) } } } im });
         self.put(g, x - 5, y - 6);
         self.put(s, x, y);
     }
@@ -314,7 +314,7 @@ impl<'a> Cx<'a> {
             let mut im = Img::new(20, 20);
             cut_rect(&mut im, 0, 0, 20, 20, 3, rgb(if on { 0xe4cc98 } else if hot { 0xb89c6c } else { 0x5f564b }));
             cut_rect(&mut im, 1, 1, 18, 18, 3, rgb(if on || hot { 0x302a26 } else { 0x24201e }));
-            for y in 2..18 { for x in 2..18 { if !im.on(x, y) || (x < 4 || x > 15) && (y < 4 || y > 15) && (x.min(19 - x) + y.min(19 - y)) < 6 { continue }
+            for y in 2..18 { for x in 2..18 { if !im.on(x, y) || !(4..=15).contains(&x) && !(4..=15).contains(&y) && (x.min(19 - x) + y.min(19 - y)) < 6 { continue }
                 let d = (((x as f32 - 9.5).powi(2) + (y as f32 - 9.5).powi(2)).sqrt() / 11.0).min(1.0);
                 let c = if on { mix(rgb(0xcdb486), rgb(0x7d6c50), d) } else if hot { mix(rgb(0x857660), rgb(0x544b40), d) } else { mix(rgb(0x4b443c), rgb(0x37322c), d) };
                 im.set(x, y, c) } }

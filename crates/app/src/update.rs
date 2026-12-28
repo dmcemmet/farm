@@ -179,7 +179,7 @@ mod tests {
         let sha = "ab".repeat(32);
         let t = format!("version 1.2.3\n{sha} 10 other\n{sha} 42 mine\n");
         assert_eq!(manifest(&t, "mine"), Some(Offer { version: "1.2.3".into(), sha: sha.clone(), size: 42 }));
-        for (t, f) in [(t.as_str(), "missing"), ("<html>", "mine"), ("version ../..\n", "mine"), (&format!("version 1.2.3\nabc 42 mine\n"), "mine")] { assert_eq!(manifest(t, f), None) }
+        for (t, f) in [(t.as_str(), "missing"), ("<html>", "mine"), ("version ../..\n", "mine"), ("version 1.2.3\nabc 42 mine\n", "mine")] { assert_eq!(manifest(t, f), None) }
     }
     /// The whole exchange against a folder laid out like a release.
     #[cfg(target_os = "linux")]

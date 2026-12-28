@@ -1,4 +1,5 @@
 //! The same buildings before and during their mending: holed roofs, boarded windows, scaffolding, bare plots.
+use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use crate::build::building;
 use crate::canvas::*;
 
@@ -26,7 +27,7 @@ impl Roof {
     fn at(&self, x: i32, y: i32) -> bool { x >= 0 && y >= 0 && x < self.w && y < self.h && self.bare[(y * self.w + x) as usize] }
     /// The largest oval that fits between `x0` and `x1` with whole tiles left all round it.
     fn open(&self, x0: i32, x1: i32) -> Option<Patch> {
-        let fits = |cx: i32, cy: i32, rx: i32, ry: i32| (0..24).all(|k| { let a = k as f32 * std::f32::consts::TAU / 24.0; [0.55, 1.0].iter().all(|q| self.at(cx + (a.cos() * rx as f32 * q) as i32, cy + (a.sin() * ry as f32 * q) as i32)) });
+        let fits = |cx: i32, cy: i32, rx: i32, ry: i32| (0..24).all(|k| { let a = k as f32 * TAU / 24.0; [0.55, 1.0].iter().all(|q| self.at(cx + (a.cos() * rx as f32 * q) as i32, cy + (a.sin() * ry as f32 * q) as i32)) });
         let mut best = None;
         for ry in (4..=13).rev() {
             let rx = ry * 3 / 2;
@@ -179,7 +180,7 @@ pub fn plot(w: i32, h: i32, season: usize) -> Img {
     let (pw, ph) = (w * 16, h * 16); let mut im = Img::new(pw, ph + 10);
     for y in 14..ph + 4 { for x in 4..pw - 4 { let n = noise(x as f32 / 9.0, y as f32 / 7.0, 5) - ((x - pw / 2).abs() as f32 / pw as f32 * 1.1).powi(4) * 4.0 - ((y - ph / 2 - 8).abs() as f32 / ph as f32 * 1.1).powi(4) * 5.0; if n > 0.46 { let r = ramp([0xa88860u32, 0xb0905e, 0xa08058, 0xc8c4c0][season]); im.set(x, y, if n < 0.5 { r[1] } else if hash(x, y, 3) % 17 == 0 { r[0] } else if hash(x, y, 4) % 13 == 0 { r[3] } else { r[2] }) } } }
     let pegs = [(5, 12), (pw - 9, 12), (pw - 9, ph + 2), (5, ph + 2)];
-    for k in 0..4 { let (a, b) = (pegs[k], pegs[(k + 1) % 4]); let n = (b.0 - a.0).abs().max((b.1 - a.1).abs()); for i in 0..=n { let t = i as f32 / n as f32; let sag = if a.1 == b.1 { (t * 3.14).sin() * 2.0 } else { 0.0 }; im.set(a.0 + 1 + ((b.0 - a.0) as f32 * t) as i32, a.1 - 4 + ((b.1 - a.1) as f32 * t + sag) as i32, rgb(0xf0e4c8)) } }
+    for k in 0..4 { let (a, b) = (pegs[k], pegs[(k + 1) % 4]); let n = (b.0 - a.0).abs().max((b.1 - a.1).abs()); for i in 0..=n { let t = i as f32 / n as f32; let sag = if a.1 == b.1 { (t * PI).sin() * 2.0 } else { 0.0 }; im.set(a.0 + 1 + ((b.0 - a.0) as f32 * t) as i32, a.1 - 4 + ((b.1 - a.1) as f32 * t + sag) as i32, rgb(0xf0e4c8)) } }
     for (x, y) in pegs { let r = ramp(0xb08860); im.rect(x, y - 8, 3, 12, r[2]); im.rect(x, y - 8, 1, 12, r[4]); im.rect(x + 2, y - 7, 1, 11, r[0]); im.rect(x, y - 8, 3, 2, rgb(0xb85c48)) }
     if h > 3 { timber(&mut im, pw - 44, ph - 6, 3); for (i, (x, y)) in [(18, 44), (28, 47), (22, 51)].into_iter().enumerate() { let r = ramp(0x9c9894); im.ell(x as f32 + 5.0, y as f32, 6.0, 3.6, r[0]); im.ell(x as f32 + 5.0, y as f32 - 0.8, 5.2, 2.8, r[2 + (i == 0) as usize]) } }
     im
@@ -203,7 +204,7 @@ pub fn bandstand(stage: u8, season: usize, lit: bool) -> Img {
         // railings, bunting and the roof
         for (a, b, y) in [(12, 24, h - 33), (68, 80, h - 33)] { for x in a..=b { let yy = y + if a < 40 { (x - a) / 3 } else { (b - x) / 3 }; im.set(x, yy, rgb(0xf0e6d0)); im.set(x, yy + 1, rgb(0xa89c88)); if x % 3 == 0 { im.rect(x, yy + 2, 1, 7, rgb(0xd8ccb4)) } } }
         let col = 0x4f7f78; let r = ramp(col);
-        for j in 0..32 { let t = j as f32 / 32.0; let half = (4.0 + t.powf(0.82) * 41.0) as i32; for i in -half..=half { let u = i as f32 / half as f32; let panel = ((u * 0.98).asin() / 1.5708 * 4.0 + 4.0).floor() as i32; let seam = ((u * 0.98).asin() / 1.5708 * 4.0 + 4.0).fract() < 0.09; let l = [1.3, 1.0, 0.5, 0.1, -0.2, -0.6, -1.0, -1.4][panel.clamp(0, 7) as usize] + if j % 5 == 4 { -0.8 } else { 0.0 }; im.set(46 + i, 8 + j, if seam { r[0] } else { tone(rgb(col), l) }) } }
+        for j in 0..32 { let t = j as f32 / 32.0; let half = (4.0 + t.powf(0.82) * 41.0) as i32; for i in -half..=half { let u = i as f32 / half as f32; let panel = ((u * 0.98).asin() / FRAC_PI_2 * 4.0 + 4.0).floor() as i32; let seam = ((u * 0.98).asin() / FRAC_PI_2 * 4.0 + 4.0).fract() < 0.09; let l = [1.3, 1.0, 0.5, 0.1, -0.2, -0.6, -1.0, -1.4][panel.clamp(0, 7) as usize] + if j % 5 == 4 { -0.8 } else { 0.0 }; im.set(46 + i, 8 + j, if seam { r[0] } else { tone(rgb(col), l) }) } }
         for i in -45..=45i32 { let y = 40 + ((1.0 - (i as f32 / 46.0).powi(2)).max(0.0).sqrt() * 6.0) as i32; for y0 in 38..y { im.over(46 + i, y0, r[1]); if !im.on(46 + i, y0) { im.set(46 + i, y0, r[1]) } } im.rect(46 + i, y, 1, 2, rgb(0xf0e6d0)); im.set(46 + i, y + 2, rgb(0x8c8070)); if (i + 45) % 6 < 5 { let e = ((i + 45) % 6 - 2).abs(); let c = [0xc06050u32, 0xe0b050, 0x5c8c84, 0xf0e6d0][((i + 45) / 6 % 4) as usize]; im.rect(46 + i, y + 3, 1, 4 - e, rgb(c)) } }
         im.rect(44, 1, 4, 8, rgb(0xd8b050)); im.rect(44, 1, 1, 8, rgb(0xf8e090)); im.ball(46.0, 2.5, 3.0, 2.6, 0xe0b850);
         for x in [27, 63] { im.rect(x, 50, 5, 6, rgb(if lit { 0xffe090 } else { 0xc8b888 })); im.rect(x, 49, 5, 1, rgb(0x4a4038)); im.rect(x, 56, 5, 1, rgb(0x4a4038)) }

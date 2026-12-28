@@ -1,8 +1,8 @@
 //! Everything you hear is worked out here: a small synthesiser, sixty-odd sound recipes and a
 //! sequencer playing the score. No samples are shipped. The shell calls [`Mixer::fill`] from
 //! its audio callback; nothing here allocates once a sound has been heard for the first time.
-use std::collections::HashMap;
 use std::f32::consts::TAU;
+use std::collections::HashMap;
 use std::sync::Arc;
 
 #[derive(Copy, Clone, PartialEq)]
@@ -222,8 +222,6 @@ impl Mixer {
             }
             low = false; slot += 1;
         }
-        let bars = p.tune.len();
-        let _ = bars;
         let (chord, bass) = ([deg(root) - 12, deg(root + 2) - 12, deg(root + 4) - 12], deg(root) - 24);
         let up = |d: i32| deg(d) + 12;
         if pass % 3 != 2 { if let Some((d, len)) = hit { let kind = match lead { V::Pluck => 0, V::Flute => 1, V::Bell => 2, V::Reed => 3, V::Box_ => 4 }; let m = up(d) - if lead == V::Reed { 12 } else { 0 }; self.note(kind, m, len as f32 * e8, 0.17, 0.12) } }
@@ -249,7 +247,6 @@ impl Mixer {
             if self.music > 0.0 {
                 self.wait -= dt;
                 if self.wait <= 0.0 { self.wait += 30.0 / SCORE[self.piece].bpm; self.beat() }
-                let rate = self.rate;
                 self.notes.retain_mut(|n| {
                     n.t += dt; n.p = (n.p + n.f).fract();
                     let t = n.t;
@@ -263,11 +260,10 @@ impl Mixer {
                         5 => { n.q = (n.q + n.f * 1.004).fract(); let x = osc(Saw, n.p) + osc(Saw, n.q); n.lp += (x - n.lp) * 0.055; (n.lp, (t * 1.6).min(1.0) * rel(n.len - 0.5, 0.9)) }
                         6 => (osc(Tri, n.p) + osc(Sin, n.p) * 0.5, (t * 120.0).min(1.0) * (-t * 2.2).exp()),
                         7 => { n.seed ^= n.seed << 13; n.seed ^= n.seed >> 17; n.seed ^= n.seed << 5; let x = n.seed as f32 / u32::MAX as f32 * 2.0 - 1.0; n.lp += (x - n.lp) * 0.5; (x - n.lp, (-t / n.len * 2.0).exp()) }
-                        _ => (((60.0 * t - 26.0 * (-t * 30.0).exp()) * TAU / 1.0).sin(), (-t * 16.0).exp()),
+                        _ => (((60.0 * t - 26.0 * (-t * 30.0).exp()) * TAU).sin(), (-t * 16.0).exp()),
                     };
                     let s = x * env * n.v;
                     l += s * (1.0 - n.pan.max(0.0)); r += s * (1.0 + n.pan.min(0.0));
-                    let _ = rate;
                     t < 0.3 || env > 0.002
                 });
                 let k = self.music * self.fade;

@@ -1,4 +1,5 @@
 //! Static maps: hand-placed outdoor areas built with small painting helpers, interiors parsed from text.
+use std::f32::consts::{PI, TAU};
 use crate::data::*;
 use crate::rng::hash2;
 use serde::{Deserialize, Serialize};
@@ -76,6 +77,15 @@ pub struct Prop {
 impl Prop {
     /// Loose greenery: it can be dug, built and planted over.
     pub fn soft(&self) -> bool { matches!(self.kind.as_str(), "tallgrass" | "beachgrass" | "wildflowers" | "fern" | "shrooms") }
+    pub fn covers(&self, x: i32, y: i32) -> bool { x >= self.x && x < self.x + self.w && y >= self.y && y < self.y + self.h }
+}
+
+/// The tile (or pixel's tile) a point stands on.
+pub fn tile_at(x: f32, y: f32) -> (i32, i32) { ((x / TILE).floor() as i32, (y / TILE).floor() as i32) }
+
+/// The first tile that will do, looking outward from `at` one ring at a time.
+pub fn nearest(at: (i32, i32), rings: std::ops::Range<i32>, will_do: impl Fn(i32, i32) -> bool) -> Option<(i32, i32)> {
+    rings.into_iter().find_map(|d| (-d..=d).flat_map(|a| (-d..=d).map(move |b| (a, b))).filter(|(a, b)| a.abs().max(b.abs()) == d).map(|(a, b)| (at.0 + a, at.1 + b)).find(|t| will_do(t.0, t.1)))
 }
 
 #[derive(Clone, Debug)]
@@ -120,7 +130,7 @@ fn wander(pts: &[(i32, i32)], g: G) -> Vec<(i32, i32)> {
             let side = if hash2(ax, by, 3) % 2 == 0 { 1.0 } else { -1.0 };
             for i in 1..n {
                 let t = i as f32 / n as f32;
-                let o = (t * std::f32::consts::TAU * waves / 2.0).sin() * (t * std::f32::consts::PI).sin().min(0.6) / 0.6 * amp * side;
+                let o = (t * TAU * waves / 2.0).sin() * (t * PI).sin().min(0.6) / 0.6 * amp * side;
                 v.push(((ax as f32 + dx * t - dy / len * o).round() as i32, (ay as f32 + dy * t + dx / len * o).round() as i32));
             }
         }
@@ -206,6 +216,14 @@ impl Map {
         let var = hash2(x, y, 99) % 1000;
         self.props.push(Prop { kind: kind.into(), x, y, w, h, solid, var });
         self.props.last_mut().unwrap()
+    }
+    /// Where the builders stand at each job.
+    fn building_sites<'a>(&mut self, sites: impl Iterator<Item = &'a crate::works::Site>) {
+        for s in sites {
+            let (x, y) = s.sign;
+            self.spot(&format!("work_{}_a", s.id), x - 1, y + 1);
+            self.spot(&format!("work_{}_b", s.id), x + 1, y + 1);
+        }
     }
     pub fn spot(&mut self, n: &str, x: i32, y: i32) {
         self.spots.insert(n.into(), (x, y));
@@ -508,7 +526,7 @@ fn farm() -> Map {
     m.spot("shrine", 24, 15);
     m.spot("porch", 40, 20);
     m.spot("gate", 74, 27);
-    for s in crate::works::FARM.iter().filter(|s| s.map == Farm) { let (x, y) = s.sign; m.spot(&format!("work_{}_a", s.id), x - 1, y + 1); m.spot(&format!("work_{}_b", s.id), x + 1, y + 1); }
+    m.building_sites(crate::works::FARM.iter().filter(|s| s.map == Farm));
     for (k, x, y, w) in [("woodpile", 46, 15, 2), ("barrels", 35, 17, 1), ("hydrangea", 34, 15, 1), ("birdbath", 49, 20, 1), ("hydrangea", 46, 16, 1), ("planter", 38, 20, 1), ("planter", 42, 20, 1)] { m.dress(k, x, y, w, 1, true); }
     m.landscape(451, 13, &[("wildflowers", 1, false, 12), ("tallgrass", 1, false, 10)]);
     m.mark_wild(3, 3, 74, 50);
@@ -543,7 +561,7 @@ fn town() -> Map {
     let land = m.clone();
     for y in 0..90 { for x in 86..120 {
         let wet = |k: i32| (-k..=k).any(|a| (-k..=k).any(|b| a * a + b * b <= k * k + 1 && x + a < 120 && y + b < 90 && land.at(x + a, y + b) == G::Water));
-        if land.at(x, y) == G::Grass && wet(2) && !(30..66).contains(&y) { m.set(x, y, if y < 30 || y > 87 { G::Sand } else { G::Rock }) }
+        if land.at(x, y) == G::Grass && wet(2) && !(30..66).contains(&y) { m.set(x, y, if !(30..=87).contains(&y) { G::Sand } else { G::Rock }) }
     } }
     // streets
     m.path(&[(0, 43), (90, 43)], 3, G::Cobble);
@@ -623,7 +641,7 @@ fn town() -> Map {
         ("memorial", 65, 28), ("playground", 45, 52), ("pasture", 14, 65), ("quay", 90, 45), ("jetty", 104, 48), ("mooring", 98, 36), ("lane", 84, 22), ("green", 54, 82), ("shore", 98, 20)] { m.spot(n, x, y) }
     for (i, x) in [70, 74, 78, 82].iter().enumerate() { m.spot(&format!("market{}", i + 1), *x, 49) }
     // where a notice goes up for each job in the village, and where the builders stand
-    for s in &crate::works::SITES { let (x, y) = s.sign; m.spot(&format!("work_{}_a", s.id), x - 1, y + 1); m.spot(&format!("work_{}_b", s.id), x + 1, y + 1); }
+    m.building_sites(crate::works::SITES.iter());
     ring(&mut m, 58, 50, 6.0, 4.6);
     m.mark_wild(3, 3, 112, 84);
     // keep the town, the ranch and the headland tidy
@@ -641,7 +659,7 @@ fn town() -> Map {
     ] { m.dress(k, x, y, w, 1, s); }
     let mut line = |k: &str, xs: std::ops::RangeInclusive<i32>, y: i32| for x in xs {
         let near = |a: i32, b: i32, d: i32| (a - x).abs() <= d && (b - y).abs() <= d;
-        let taken = m.is_solid(x, y) || m.at(x, y) != G::Grass || m.props.iter().any(|p| x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h);
+        let taken = m.is_solid(x, y) || m.at(x, y) != G::Grass || m.props.iter().any(|p| p.covers(x, y));
         // leave doors, the builders' standing places and their notices alone
         if taken || m.warps.iter().any(|w| near(w.x, w.y, 1)) || m.spots.iter().any(|(n, s)| near(s.0, s.1, if n.starts_with("work_") { 1 } else { 0 })) { continue }
         m.prop(k, x, y, 1, 1, true);

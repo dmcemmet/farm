@@ -5,7 +5,7 @@ fn lay(im: &mut Img, q: &Img, x: i32, y: i32) { for v in 0..q.h { for u in 0..q.
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let s: i32 = a.get(1).map_or(6, |v| v.parse().unwrap()); let n = &DATA.npcs; let w = 96 * s + 8;
-    for page in 0..(n.len() + 5) / 6 {
+    for page in 0..n.len().div_ceil(6) {
         let mut p = Img::new(w * 3, w * 2); p.px.fill(rgb(0xb8a88c));
         for i in 0..6 { if let Some(c) = n.get(page * 6 + i) { lay(&mut p, &portrait(&c.look, "", s), i as i32 % 3 * w, i as i32 / 3 * w) } }
         p.save_png(format!("{}/p{page}.png", a[0]).as_ref(), 1).unwrap();

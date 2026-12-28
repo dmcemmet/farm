@@ -119,7 +119,6 @@ fn film(id: &str) -> art::canvas::Img {
     for f in ["lantern_lit", "vesper_met"] { r.g.w.flags.insert(f.into()); }
     r.g.w.weather = Weather::Sun;
     r.g.w.start_event(id);
-    let (w, h) = (r.g.frame.w.max(480), r.g.frame.h.max(270));
     let mut stills = vec![];
     let mut quiet = 0;
     for _ in 0..9000 {
@@ -131,9 +130,8 @@ fn film(id: &str) -> art::canvas::Img {
             quiet = 0;
         } else { r.step(); quiet += 1; if quiet % 60 == 45 { stills.push(r.picture()) } }
     }
-    let _ = (w, h);
     let (sw, sh) = (stills[0].w / 3, stills[0].h / 3);
-    let mut out = Img::new((sw + 4) * 4, (sh + 4) * ((stills.len() as i32 + 3) / 4));
+    let mut out = Img::new((sw + 4) * 4, (sh + 4) * stills.len().div_ceil(4) as i32);
     for (k, p) in stills.iter().enumerate() { let (ox, oy) = (k as i32 % 4 * (sw + 4), k as i32 / 4 * (sh + 4)); for y in 0..sh { for x in 0..sw { out.set(ox + x, oy + y, p.get(x * 3 + 1, y * 3 + 1)) } } }
     out
 }
@@ -148,7 +146,6 @@ fn doors() -> art::canvas::Img {
     for (k, kind) in kinds.iter().enumerate() {
         let (ox, base) = (k as i32 % 5 * 232 + 4, k as i32 / 5 * 186 + 168);
         let im = art::build::building(kind, 0, 1, false).unwrap().0;
-        assert_eq!(Some(im.h), game::view::art_h(kind), "{kind}");
         out.blit(&im, ox, base - im.h);
         let door = ox + 8 + match *kind { "inn" => 5, "manor" => 6, "coop" => 2, "clinic" | "tearoom" | "netloft" | "gablehouse" | "lamphouse" | "bakery" | "witchhut" | "hermitage" | "barn" => 3, _ => 4 } * 16 + 8;
         for (id, dx) in [("maren", 24), ("bram", 0), ("finn", -22)] { if id == "bram" && k % 2 == 0 { continue } let s = sprite(&look(id), sim::Dir::Down, Pose::Walk(0)); out.blit(&s, door + dx - s.w / 2, base + if id == "bram" { 2 } else { 6 } - s.h) }

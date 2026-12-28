@@ -3,6 +3,9 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
+/// The lines of a data file that say something: no blanks, no `#` remarks.
+pub fn script(src: &str) -> impl Iterator<Item = &str> { src.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) }
+
 #[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
 pub struct ItemId(pub u16);
 
@@ -467,7 +470,7 @@ fn parse_npcs(g: &dyn Fn(&str) -> ItemId) -> Vec<NpcDef> {
         }
         let n = out.last_mut().expect("npc header first");
         let (k, v) = l.split_once('=').unwrap_or_else(|| panic!("bad npc line {l}"));
-        let list = |v: &str| v.split(',').map(|x| g(x)).collect::<Vec<_>>();
+        let list = |v: &str| v.split(',').map(g).collect::<Vec<_>>();
         match k {
             "name" => {
                 n.name = v.into();

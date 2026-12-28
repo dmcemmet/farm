@@ -44,7 +44,7 @@ impl Npc {
         HEARTS.iter().filter(|h| self.points >= **h).count() as u32
     }
     pub fn tile(&self) -> (i32, i32) {
-        ((self.x / TILE).floor() as i32, ((self.y - 2.0) / TILE).floor() as i32)
+        tile_at(self.x, self.y - 2.0)
     }
 }
 
@@ -215,7 +215,7 @@ impl World {
             if self.npc_hidden(i) { continue }
             let mut goal = self.sched_goal(i, now);
             if self.p.spouse == Some(i) {
-                goal = self.inn_goal(i, now).or(Some(if now < 540 { "farmhouse.kitchen" } else if self.raining() || now > 1080 { "farmhouse.kitchen" } else { "farm.porch" }.to_string()));
+                goal = self.inn_goal(i, now).or(Some(if now < 540 || now > 1080 || self.raining() { "farmhouse.kitchen" } else { "farm.porch" }.to_string()));
             }
             if let Some(f) = self.festival_today() {
                 if now + 90 >= f.from && now < f.to && DATA.npcs[i].id != "vesper" && DATA.npcs[i].id != "zephyrine" {
@@ -285,17 +285,20 @@ impl World {
 
     pub fn npc_near(&self, t: (i32, i32)) -> Option<usize> {
         let (cx, cy) = (t.0 as f32 * TILE + 8.0, t.1 as f32 * TILE + 12.0);
-        (0..self.npcs.len())
-            .filter(|i| self.npcs[*i].map == self.p.map && !self.npc_hidden(*i))
-            .map(|i| (i, (self.npcs[i].x - cx).abs().max((self.npcs[i].y - cy).abs() * 0.8)))
-            .filter(|(_, d)| *d < 14.0)
-            .min_by(|a, b| a.1.total_cmp(&b.1)).map(|a| a.0)
+        let here = self.npcs.iter().enumerate().filter(|(i, n)| n.map == self.p.map && !self.npc_hidden(*i));
+        closest(here.map(|(i, n)| (i, (n.x - cx).abs().max((n.y - cy).abs() * 0.8))), 14.0)
+    }
+
+    fn heart_over(&mut self, i: usize) {
+        let n = &self.npcs[i];
+        self.ev.push(Ev::Fx("heart", n.map, n.x, n.y - 26.0));
     }
 
     pub fn add_points(&mut self, i: usize, p: i32) {
         let n = &mut self.npcs[i];
         let a = n.hearts();
-        let cap = if self.p.spouse == Some(i) || !DATA.npcs[i].romance { 1755 } else if n.dating { 1755 } else if DATA.npcs[i].romance { HEARTS[7] + 200 } else { 1755 };
+        // a single villager stops short of the last hearts until they are courting
+        let cap = if DATA.npcs[i].romance && !n.dating && self.p.spouse != Some(i) { HEARTS[7] + 200 } else { 1755 };
         n.points = (n.points + p).clamp(0, cap.max(n.points));
         if n.hearts() > a {
             let h = n.hearts();
@@ -376,7 +379,7 @@ impl World {
                 self.npcs[i].dating = true;
                 self.add_points(i, 60);
                 self.sfx("fanfare");
-                self.ev.push(Ev::Fx("heart", self.npcs[i].map, self.npcs[i].x, self.npcs[i].y - 26.0));
+                self.heart_over(i);
                 return self.say(i, "[love]Is this... for me? Yes. Yes! I was starting to think I'd have to buy one myself.");
             }
             "moth_pendant" => {
@@ -410,10 +413,15 @@ impl World {
         let l = d.lines.iter().find(|l| l.0 == tag).map(|l| l.1.clone()).unwrap_or("Thank you.".into());
         let l = if bday { format!("{}You remembered my birthday! {}", if t >= 0 { "[happy]" } else { "" }, split_mood(&l).1) } else if t == -2 { format!("[angry]{}", split_mood(&l).1) } else { l };
         self.sfx(if t > 0 { "heart" } else { "talk" });
-        if t > 0 { self.ev.push(Ev::Fx("heart", self.npcs[i].map, self.npcs[i].x, self.npcs[i].y - 26.0)) }
+        if t > 0 { self.heart_over(i) }
         self.say(i, &l);
         self.check_quests();
     }
+}
+
+/// The nearest of some things and how far off they are, if it is within reach.
+pub(crate) fn closest(all: impl Iterator<Item = (usize, f32)>, reach: f32) -> Option<usize> {
+    all.filter(|a| a.1 < reach).min_by(|a, b| a.1.total_cmp(&b.1)).map(|a| a.0)
 }
 
 /// Split a leading `[mood]` tag from a line.

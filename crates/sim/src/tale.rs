@@ -43,11 +43,11 @@ pub const AFTER: [u32; 10] = [3, 24, 56, 90, 150, 260, 390, 540, 760, 1008];
 pub const CLOSE: [u32; 10] = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7];
 
 fn hash(s: &str) -> u32 { s.bytes().fold(0x811c9dc5, |h, b| (h ^ b as u32).wrapping_mul(0x01000193)) }
-fn effects(s: &str, me: usize) -> Vec<Effect> {
+fn effects(s: &str) -> Vec<Effect> {
     s.split_whitespace().map(|e| if let Some(f) = e.strip_prefix('!') { Effect::Flag(f.into()) } else {
         match e.rsplit_once(':') {
             Some((n, p)) => { let n = n.trim_start_matches('+'); Effect::Points(Some(npc_ix(n).unwrap_or_else(|| panic!("talk: nobody called {n}"))), p.parse().unwrap_or_else(|_| panic!("talk: {e}"))) }
-            None => { let _ = me; Effect::Points(None, e.trim_start_matches('+').parse().unwrap_or_else(|_| panic!("talk: bad effect {e:?} in {s:?}"))) }
+            None => { Effect::Points(None, e.trim_start_matches('+').parse().unwrap_or_else(|_| panic!("talk: bad effect {e:?} in {s:?}"))) }
         }
     }).collect()
 }
@@ -60,10 +60,10 @@ pub(crate) fn said(s: &str) -> Vec<Beat> {
     for k in cuts.chain([s.len()]) { out.push(Beat::Say { cond: None, who, text: s[from..k].trim().into() }); from = k }
     out
 }
-fn reply(s: &str, me: usize) -> Reply {
+fn reply(s: &str) -> Reply {
     let p: Vec<&str> = s.splitn(3, " > ").collect();
     assert!(p.len() == 3, "talk: a reply needs three parts: {s}");
-    Reply { label: p[0].trim().into(), effects: effects(p[1], me), lines: p[2].split(" // ").flat_map(said).collect() }
+    Reply { label: p[0].trim().into(), effects: effects(p[1]), lines: p[2].split(" // ").flat_map(said).collect() }
 }
 
 /// Who a line talks about, by the names people use for them.
@@ -74,7 +74,7 @@ fn about(me: usize, s: &str) -> Vec<usize> {
 
 fn voice(me: usize, src: &str) -> Voice {
     let mut v = Voice::default();
-    for l in src.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
+    for l in crate::data::script(src) {
         if let Some(t) = l.strip_prefix("== ") {
             let (a, b) = t.split_once(" :: ").unwrap_or_else(|| panic!("talk: a chapter needs a note: {l}"));
             let (b, when) = b.split_once(" :: ").unwrap_or((b, ""));
@@ -83,7 +83,7 @@ fn voice(me: usize, src: &str) -> Voice {
         } else if let Some(t) = v.tales.last_mut() {
             t.about.extend(about(me, l));
             if let Some(r) = l.strip_prefix("? ") {
-                let r = reply(r, me);
+                let r = reply(r);
                 if let Some(Beat::Ask(a)) = t.beats.last_mut() { a.push(r) } else { t.beats.push(Beat::Ask(vec![r])) }
             } else {
                 let (cond, rest) = match l.strip_prefix('{') { Some(r) => { let (c, r) = r.split_once('}').unwrap(); (Some(c.to_string()), r) } None => (None, l) };
@@ -94,7 +94,7 @@ fn voice(me: usize, src: &str) -> Voice {
             let (tags, rest) = l.split_once(": ").unwrap_or_else(|| panic!("talk: {l}"));
             let mut p = rest.split(" | ");
             let text = p.next().unwrap().to_string();
-            v.quick.push(Quick { tags: tags.split('+').map(|s| s.to_string()).collect(), id: hash(&text), text, replies: p.map(|r| reply(r, me)).collect(), about: about(me, rest) });
+            v.quick.push(Quick { tags: tags.split('+').map(|s| s.to_string()).collect(), id: hash(&text), text, replies: p.map(|r| reply(r)).collect(), about: about(me, rest) });
         }
     }
     v
@@ -109,7 +109,7 @@ pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| DATA.npcs.iter().enum
 pub static BANTER: LazyLock<Vec<Banter>> = LazyLock::new(|| {
     let mut v: Vec<Banter> = vec![];
     let mut names: Vec<String> = vec![];
-    for l in include_str!("../data/talk/_banter.txt").lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
+    for l in crate::data::script(include_str!("../data/talk/_banter.txt")) {
         if let Some(h) = l.strip_prefix('[') {
             let (w, t) = h.split_once(']').unwrap();
             names = w.split_whitespace().map(|s| s.to_string()).collect();
@@ -122,7 +122,7 @@ pub static BANTER: LazyLock<Vec<Banter>> = LazyLock::new(|| {
     }
     v
 });
-pub static OUTINGS: LazyLock<Vec<Outing>> = LazyLock::new(|| include_str!("../data/talk/_together.txt").lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).map(|l| {
+pub static OUTINGS: LazyLock<Vec<Outing>> = LazyLock::new(|| crate::data::script(include_str!("../data/talk/_together.txt")).map(|l| {
     let p: Vec<&str> = l.split('|').map(str::trim).collect();
     let (a, b) = p[2].split_once('-').unwrap();
     let hm = |s: &str| { let v: u32 = s.trim().parse().unwrap(); v / 100 * 60 + v % 100 };

@@ -205,7 +205,7 @@ fn units(kind: Kind, l: &str) -> Result<Vec<String>, String> {
 fn rows(kind: Kind, src: &str) -> Vec<(String, Vec<String>)> {
     let mut at = String::new();
     let mut v: Vec<(String, Vec<String>)> = vec![];
-    for l in src.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
+    for l in crate::data::script(src) {
         if let Kind::Table(_) = kind { v.push((l.split('|').next().unwrap().into(), units(kind, l).unwrap())); continue }
         match units(kind, l) {
             // a conversation overheard is one row; a job's title sits in its heading
@@ -230,7 +230,7 @@ pub fn sheet(name: &str) -> String {
 fn theirs(kind: Kind, src: &str) -> Vec<(String, Vec<String>)> {
     let mut at = String::new();
     let mut v = vec![];
-    for l in src.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
+    for l in crate::data::script(src) {
         let cut = |s: &str| s.split(" | ").map(|s| s.trim().to_string()).collect::<Vec<_>>();
         if let Kind::Table(_) = kind { let (a, b) = l.split_once(": ").unwrap_or((l, "")); v.push((a.into(), cut(b))) }
         else if l.starts_with('[') && l.ends_with(']') { at = l.into() }

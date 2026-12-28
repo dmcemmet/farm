@@ -1,5 +1,6 @@
 //! Exterior buildings. Each is composed from walls, roofs, gables, windows and trimmings.
 //! Images are anchored bottom-centre on their map footprint.
+use std::f32::consts::PI;
 use crate::canvas::*;
 
 #[derive(Clone, Copy, PartialEq)]
@@ -272,6 +273,19 @@ pub fn chimney_at(kind: &str) -> Option<(i32, i32)> {
     Some(match kind { "bakery" => (109, 6), "farmhouse" => (127, 10), "inn" => (32, 10), "smithy" => (124, 6), "store" => (32, 14), "carpenter" => (128, 14), "ranch" => (30, 16), "witchhut" => (92, 14), "beachhut" => (24, 12), "manor" => (34, 8), "tearoom" => (108, 14), "harbour" => (28, 12), "netloft" => (22, 12), "gablehouse" => (102, 10), "lamphouse" => (24, 12), "school" => (132, 14), _ => return None })
 }
 
+/// Pixel height of building art.
+pub fn height(kind: &str) -> Option<i32> {
+    Some(match kind { "farmhouse" => 126, "inn" => 148, "store" => 122, "museum" => 132, "clinic" => 110, "smithy" => 118, "carpenter" => 122, "ranch" => 120, "manor" => 144, "beachhut" => 110, "witchhut" => 126, "tearoom" => 124, "school" => 130, "harbour" => 128, "netloft" => 110, "gablehouse" => 112, "bakery" => 112, "lamphouse" => 106, "hermitage" => 100, "coop" => 106, "barn" => 130, _ => return None })
+}
+
+#[test]
+fn heights_are_right() {
+    for k in ["farmhouse", "inn", "store", "museum", "clinic", "smithy", "carpenter", "ranch", "manor", "beachhut", "witchhut", "tearoom", "school", "harbour", "netloft", "gablehouse", "bakery", "lamphouse", "hermitage", "coop", "barn"] {
+        assert_eq!(height(k), building(k, 0, 0, false).map(|b| b.0.h), "{k}");
+    }
+}
+
+
 /// `var`: house level for the farmhouse, building tier for coop and barn.
 pub fn building(kind: &str, var: u32, season: usize, lit: bool) -> Option<(Img, Vec<(i32, i32)>)> { Some(build(kind, var, season, lit)?.finish()) }
 
@@ -491,7 +505,7 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
             b.gable(86, 22, 26, 40, Wall::Plank, 0xd08a68, 0x6a6460); b.window(80, 41, 12, 11, 0xf4ecdc, None); b.dormer(38, 34, 0xd08a68, 0x6a6460, 0xf4ecdc);
             for x in [16, 88] { b.window(x, wy + 12, 16, 14, 0xf4ecdc, Some(0x4a6a78)) }
             // nets drying along the eaves
-            for i in 0..46 { let sag = ((i % 23) as f32 / 23.0 * 3.14).sin() * 7.0; for j in 0..6 + sag as i32 { if (i + j) % 7 == 0 || (i - j + 70) % 7 == 0 { b.im.set(74 + i, wy + 1 + j, rgb(0xdcd0b0)) } } } for i in [74, 97, 119] { b.im.ball(i as f32, wy as f32 + 2.0, 2.0, 2.0, 0xe0a040) }
+            for i in 0..46 { let sag = ((i % 23) as f32 / 23.0 * PI).sin() * 7.0; for j in 0..6 + sag as i32 { if (i + j) % 7 == 0 || (i - j + 70) % 7 == 0 { b.im.set(74 + i, wy + 1 + j, rgb(0xdcd0b0)) } } } for i in [74, 97, 119] { b.im.ball(i as f32, wy as f32 + 2.0, 2.0, 2.0, 0xe0a040) }
             b.door(dx, h, 0x4a6a78, false); b.lantern(dx + 19, h - 38); b.seasonal(dx, h); b.beam(14, h - 10, 14, 10, 0xa8784c); b.im.rect(15, h - 11, 12, 2, rgb(0xb8c8d0)); b.im.rect(18, h - 13, 5, 2, rgb(0x8aa4b4));
         }
         "gablehouse" => {

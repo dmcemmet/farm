@@ -29,7 +29,7 @@ impl Rig {
     pub fn world(season: u32, day: u32, hour: f32) -> Rig {
         let mut r = Rig::new(1440, 810);
         let mut w = World::new(5, "Robin", "Wickfield", Avatar::default());
-        for f in ["arrived"] { w.flags.insert(f.into()); }
+        w.flags.insert("arrived".into());
         for e in &DATA.events { w.seen_events.insert(e.id.clone()); }
         w.finish_works(&[]);
         w.set_date(1, season, day);

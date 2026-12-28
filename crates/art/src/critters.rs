@@ -1,4 +1,5 @@
 //! Farm animals, cave monsters and small ambient creatures.
+use std::f32::consts::{FRAC_PI_4, TAU};
 use crate::canvas::*;
 use sim::farm::animal_kind;
 use sim::mine::MONSTERS;
@@ -66,7 +67,7 @@ pub fn animal(kind: &str, coat: u8, baby: bool, dir: Dir, f: u8) -> Img {
                 im.ball(16.0, by, hgt * 1.12, hgt * 1.1, a);
             } else {
                 for (i, x) in [-0.72f32, -0.34, 0.42, 0.78].iter().enumerate() { let o = if i % 2 == 0 { st } else { -st }; let c = if i % 2 == 0 { skin[1] } else { skin[2] }; im.rect((15.0 + x * len) as i32 + o - 1, (gy as f32 - leg) as i32 - 2, lw, leg as i32 + 2, c); im.rect((15.0 + x * len) as i32 + o - 1, gy - 2, lw, 2, hoof) }
-                if woolly { for i in 0..9 { let t = i as f32 / 9.0 * 6.283; im.ball(15.0 + t.cos() * len * 0.8, by + t.sin() * hgt * 0.62, hgt * 0.52, hgt * 0.5, a) } im.ell(15.0, by, len * 0.8, hgt * 0.62, ra[2]); for i in 0..7 { let (x, y) = (15.0 + (hf(i, 1, 5) - 0.5) * len * 1.5, by + (hf(i, 2, 5) - 0.6) * hgt); im.over(x as i32, y as i32, ra[1]); im.over(x as i32 + 1, y as i32 - 1, ra[4]) } }
+                if woolly { for i in 0..9 { let t = i as f32 / 9.0 * TAU; im.ball(15.0 + t.cos() * len * 0.8, by + t.sin() * hgt * 0.62, hgt * 0.52, hgt * 0.5, a) } im.ell(15.0, by, len * 0.8, hgt * 0.62, ra[2]); for i in 0..7 { let (x, y) = (15.0 + (hf(i, 1, 5) - 0.5) * len * 1.5, by + (hf(i, 2, 5) - 0.6) * hgt); im.over(x as i32, y as i32, ra[1]); im.over(x as i32 + 1, y as i32 - 1, ra[4]) } }
                 else { im.ball(15.0, by, len, hgt, a); im.ell(15.0, by + hgt * 0.72, len * 0.72, hgt * 0.25, ra[1]) }
                 // tail
                 match kind { "pig" => { im.set((15.0 - len) as i32 - 1, by as i32 - 2, ra[1]); im.set((15.0 - len) as i32 - 2, by as i32 - 3, ra[1]); im.set((15.0 - len) as i32 - 1, by as i32 - 4, ra[1]) } "cow" => { im.line((15.0 - len) as i32, by as i32 - 3, (14.0 - len) as i32, by as i32 + 3, ra[1]); im.rect((13.0 - len) as i32, by as i32 + 3, 2, 2, rb[1]) } _ => im.ball(15.0 - len, by - 2.0, 2.0, 2.0, a) }
@@ -84,7 +85,7 @@ pub fn animal(kind: &str, coat: u8, baby: bool, dir: Dir, f: u8) -> Img {
                 let hc = if woolly { b } else { a }; let rh = ramp(hc); let hy = hy - if kind == "alpaca" { -1.0 } else { 1.5 * s };
                 for d in [-1.0f32, 1.0] { im.ell(hx + d * 4.6 * s, hy, 2.0 * s, 1.2 * s, rh[1]); if kind == "goat" || kind == "cow" && !baby { im.rect((hx + d * 3.4) as i32, hy as i32 - 5, 1, 3, rgb(0xe0d0b0)) } }
                 im.ball(hx, hy, 3.8 * s, 3.4 * s, hc);
-                if woolly { for i in 0..8 { let t = i as f32 * 0.785; im.ball(16.0 + t.cos() * hgt * 0.72, by + t.sin() * hgt * 0.66, hgt * 0.5, hgt * 0.48, a) } im.ell(16.0, by, hgt * 0.7, hgt * 0.62, ra[2]); for i in 0..6 { let (x, y) = (16.0 + (hf(i, 1, 6) - 0.5) * hgt * 1.5, by + (hf(i, 2, 6) - 0.5) * hgt * 1.4); im.over(x as i32, y as i32, ra[1]); im.over(x as i32 + 1, y as i32 - 1, ra[4]) } im.ball(16.0, by + 1.0, 2.0 * s, 2.0 * s, a) }
+                if woolly { for i in 0..8 { let t = i as f32 * FRAC_PI_4; im.ball(16.0 + t.cos() * hgt * 0.72, by + t.sin() * hgt * 0.66, hgt * 0.5, hgt * 0.48, a) } im.ell(16.0, by, hgt * 0.7, hgt * 0.62, ra[2]); for i in 0..6 { let (x, y) = (16.0 + (hf(i, 1, 6) - 0.5) * hgt * 1.5, by + (hf(i, 2, 6) - 0.5) * hgt * 1.4); im.over(x as i32, y as i32, ra[1]); im.over(x as i32 + 1, y as i32 - 1, ra[4]) } im.ball(16.0, by + 1.0, 2.0 * s, 2.0 * s, a) }
                 else { im.ball(16.0, by, hgt * 1.12, hgt * 1.05, a); if kind == "cow" { im.ell(12.5, by - 1.0, 2.6 * s, 2.4 * s, rb[2]); im.ell(19.5, by + 2.0, 2.0 * s, 1.8 * s, rb[1]) }
                     if kind == "pig" { im.rect(16, by as i32 - 1, 2, 1, ra[0]); im.set(17, by as i32, ra[0]); im.set(15, by as i32 + 1, ra[0]) } else { let l = if kind == "cow" { (hgt * 0.9) as i32 } else { 2 }; im.rect(15, by as i32 - 2, 2, l, ra[1]); im.rect(15, by as i32 - 2, 1, l, ra[3]); if kind == "cow" { im.rect(15, by as i32 - 2 + l, 2, 2, rb[0]) } } } } else {
                 let hc = if woolly { b } else { a };
@@ -111,7 +112,7 @@ pub fn monster(id: &str, f: u8) -> Img {
     let (ra, rb) = (ramp(a), ramp(b));
     let dark = rgb(0x1c1428);
     let white = rgb(0xffffff);
-    let t = f as f32 / 4.0 * 6.283;
+    let t = f as f32 / 4.0 * TAU;
     if id == "gloam" {
         // a tall ragged cloak with branching antlers, and every light it ever swallowed burning in its chest
         let mut im = Img::new(72, 72);

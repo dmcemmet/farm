@@ -154,7 +154,7 @@ fn tree(im: &mut Img, x: i32, y: i32, kind: u8, s: usize) {
     let t = Img::text(rows, &[('#', mix(c, INK, 0.62)), ('l', tone(c, 0.9)), ('c', c), ('d', tone(c, -0.7)), ('t', rgb(0x7a5c40))]);
     im.rect(x - t.w / 2 + 1, y, t.w - 1, 1, mix(im.get(x, y), INK, 0.3));
     im.blit(&t, x - t.w / 2, y - t.h);
-    if kind >= 10 && kind < 200 { im.set(x, y - 3, rgb(0xb84c3c)) }
+    if (10..200).contains(&kind) { im.set(x, y - 3, rgb(0xb84c3c)) }
 }
 
 /// One of the manor's two corner turrets.

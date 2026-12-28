@@ -1,4 +1,5 @@
 //! Every in-game screen. Each is a plain function over the widget context and the world.
+use std::f32::consts::FRAC_PI_4;
 use crate::input::*;
 use crate::settings::*;
 use crate::ui::*;
@@ -108,7 +109,7 @@ fn tab_icon(i: usize) -> Img {
     match i {
         0 => icon(it("chest")), 1 => tool("axe", 1), 2 => icon(it("mana_drop")), 3 => icon(it("bouquet")), 4 => icon(it("heat_scroll")), 5 => icon(it("amethyst")),
         6 => { let mut m = Img::new(16, 16); m.rect(1, 3, 14, 11, rgb(0xf0dca8)); m.rect(1, 3, 5, 11, rgb(0x88c868)); m.rect(10, 6, 5, 8, rgb(0x68b0e0)); m.line(2, 12, 7, 7, rgb(0xc04038)); m.line(7, 7, 12, 5, rgb(0xc04038)); m.rect(11, 4, 2, 2, rgb(0xc04038)); m.outline(); m }
-        _ => { let mut m = Img::new(16, 16); let g = ramp(0x98a0b4); for k in 0..8 { let a = k as f32 * 0.785; m.thick(8.0, 8.0, 8.0 + a.cos() * 5.6, 8.0 + a.sin() * 5.6, 1.1, g[2]) } m.ell(7.5, 7.5, 4.6, 4.6, g[2]); m.ell(7.0, 7.0, 3.6, 3.6, g[3]); m.ell(7.5, 7.5, 1.8, 1.8, rgb(0x5a4050)); m.outline(); m }
+        _ => { let mut m = Img::new(16, 16); let g = ramp(0x98a0b4); for k in 0..8 { let a = k as f32 * FRAC_PI_4; m.thick(8.0, 8.0, 8.0 + a.cos() * 5.6, 8.0 + a.sin() * 5.6, 1.1, g[2]) } m.ell(7.5, 7.5, 4.6, 4.6, g[2]); m.ell(7.0, 7.0, 3.6, 3.6, g[3]); m.ell(7.5, 7.5, 1.8, 1.8, rgb(0x5a4050)); m.outline(); m }
     }
 }
 
@@ -117,8 +118,8 @@ fn inv_grid(cx: &mut Cx, w: &World, x: i32, y: i32, dim: &dyn Fn(&Stack) -> bool
     for i in 0..INV_SIZE {
         let (cx_, cy) = (x + (i % 12) as i32 * 21, y + (i / 12) as i32 * 21 + if i >= 12 { 4 } else { 0 });
         let s = w.p.inv[i].clone();
-        let d = s.as_ref().is_some_and(|s| dim(s));
-        let q = cx.slot(w, key("inv", &[i as u32]), cx_, cy, s.as_ref(), i == w.p.sel && false, d);
+        let d = s.as_ref().is_some_and(dim);
+        let q = cx.slot(w, key("inv", &[i as u32]), cx_, cy, s.as_ref(), false, d);
         if q.click { hit = Some((i, false)) } else if q.alt { hit = Some((i, true)) }
     }
     hit
@@ -147,10 +148,8 @@ fn items(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     if cx.button("sort", r(bx, y + 2, 90, 16), "Sort bag") || cx.inp.hit(Act::Sort) && !cx.inp.device.pad() { sort_inv(&mut w.p.inv); }
     let can = mem.hand.as_ref().is_some_and(|h| !matches!(h.id.def().cat, Cat::Tool | Cat::Quest));
     if cx.button_on("trash", r(bx, y + 22, 90, 16), "Throw away", false, can) { mem.hand = None; cx.sfx.push("break") }
-    let eat = w.p.held().is_some_and(|s| s.energy() > 0);
-    let _ = eat;
     for (i, b) in w.p.buffs.iter().enumerate().take(4) { cx.text(bx, y + 44 + i as i32 * 11, &format!("+{} {} ({}m)", b.amount, b.kind, b.left as i32), BLUE); }
-    if let Some((t, d)) = &w.p.upgrading { let _ = d; cx.para(bx, y + 90, 92, &format!("Emeric has your {}.", it(t).def().name.to_lowercase()), SOFT); }
+    if let Some((t, _)) = &w.p.upgrading { cx.para(bx, y + 90, 92, &format!("Emeric has your {}.", it(t).def().name.to_lowercase()), SOFT); }
     cx.prompts(x, y + 106, &[(Act::Interact, "Move"), (Act::Alt, "Split")]);
     if let Some(h) = &mem.hand {
         let (px, py) = if cx.focus.mouse { cx.ptr.unwrap_or((b.x, b.y)) } else { cx.focus.cur.and_then(|c| (0..INV_SIZE).find(|i| key("inv", &[*i as u32]) == c)).map(|i| (gx + (i % 12) as i32 * 21 + 6, b.y + (i / 12) as i32 * 21 - 2)).unwrap_or((bx, y + 20)) };
@@ -184,7 +183,6 @@ fn recipes(cx: &mut Cx, w: &mut World, cooking: bool, mem: &mut Mem, at: Option<
     let list: Vec<&Recipe> = { let mut v: Vec<&Recipe> = DATA.recipes.iter().filter(|r| r.cooking == cooking).collect(); v.sort_by_key(|r| (!w.unlocked(r), !w.can_make(r))); v };
     let cols = 10usize;
     let y0 = b.y + 4;
-    let rows = list.len().div_ceil(cols);
     let mut hot = None;
     for (i, rc) in list.iter().enumerate() {
         let (x, y) = (b.x + 2 + (i % cols) as i32 * 21, y0 + (i / cols) as i32 * 21);
@@ -194,10 +192,9 @@ fn recipes(cx: &mut Cx, w: &mut World, cooking: bool, mem: &mut Mem, at: Option<
         let known = w.unlocked(rc);
         let s = cx.sprite("item", &[rc.out.0 as u32], || art::items::icon(rc.out));
         if known { cx.put(s, x + 2, y + 2); if !w.can_make(rc) { cx.fill(r(x + 1, y + 1, 18, 18), 0xb0302b27) } } else { cx.f.ui.push(quad(s, x + 2, y + 2).flat(0xff24201e)) }
-        if q.hot { hot = Some(i); mem.sel = i; if !cx.focus.mouse { let a = r(x, y, 20, 20); let _ = a; } }
+        if q.hot { hot = Some(i); mem.sel = i; }
         if q.click || q.alt { let n = if q.alt { 5 } else { 1 }; for _ in 0..n { if !w.make(rc) { break } } }
     }
-    let _ = rows;
     let i = hot.unwrap_or(mem.sel).min(list.len() - 1);
     let rc = list[i];
     let x = b.x + 222;
@@ -650,7 +647,7 @@ fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
     if let Some(h) = hi { cx.bar(r(b.x + 200, b.y + 6, 90, 8), (w.renown - lo) as f32 / (h - lo) as f32, 0xf0b030); cx.text(b.x + 294, b.y + 6, &format!("{}/{}", w.renown, h), SOFT); }
     if let Some(n) = RANKS.get(rk as usize) { cx.text_fit(b.x + 4, b.y + 18, b.w - 8, &format!("Next, {}: {}", n.0, n.2), SOFT) }
     if cx.button_on("folk", r(b.x2() - 98, b.y2() - 34, 94, 15), &if cards.is_empty() { "Neighbours".to_string() } else { format!("Neighbours ({})", cards.len()) }, !cards.is_empty(), true) { mem.sub = 1; return Out::Stay }
-    if w.rank() > w.rank_claimed { if cx.button("claim", r(b.x2() - 110, b.y2() - 16, 106, 16), "Claim reward!") { w.claim_rank() } }
+    if w.rank() > w.rank_claimed && cx.button("claim", r(b.x2() - 110, b.y2() - 16, 106, 16), "Claim reward!") { w.claim_rank() }
     let rq = w.requests.clone();
     if rq.is_empty() { cx.text_mid(b.x + b.w / 2, b.y + 80, "Nothing pinned up today. Look again tomorrow.", SOFT) }
     for (i, q) in rq.iter().enumerate().take(4) {
@@ -739,7 +736,6 @@ fn museum(cx: &mut Cx, w: &mut World) -> Out {
     let next = [5, 10, 15, 20, 30, 40].into_iter().find(|k| *k > n);
     if let Some(k) = next { cx.text(b.x + 4, b.y + 44, &format!("{} more for a gift from Juniper.", k - n), GREEN); }
     let x = b.x + (b.w - 252) / 2;
-    let w2: *const World = w; let _ = w2;
     let dim = { let m = w.museum.clone(); move |s: &Stack| !(matches!(s.id.def().cat, Cat::Artifact | Cat::Gem | Cat::Fish | Cat::Mineral) && !m.contains(s.id.key())) };
     if let Some((i, _)) = inv_grid(cx, w, x, b.y + 60, &dim) { w.donate(i); }
     cx.prompts(b.x + 4, b.y2() - 9, &[(Act::Interact, "Donate"), (Act::Back, "Leave")]);

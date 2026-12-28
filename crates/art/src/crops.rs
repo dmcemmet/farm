@@ -1,5 +1,6 @@
 //! Everything that grows in a row. Each plant keeps clear of the edges of its tile so that a full bed
 //! still shows the soil between the rows, and each has `LOOKS` ways of growing so no two neighbours match.
+use std::f32::consts::FRAC_PI_2;
 use crate::canvas::{hash, ramp, rgb, tone, Img};
 
 pub const LOOKS: u32 = 4;
@@ -225,8 +226,8 @@ pub fn crop(form: &str, id: &str, stage: usize, n: usize, ripe: bool, dead: bool
                     "daffodil" => { for q in 0..6 { let an = q as f32 * 1.047; p.im.ell(fx + an.cos() * 2.2, fy + an.sin() * 2.0, 1.2, 1.1, r[3]) } p.im.ball(fx, fy, 1.4, 1.4, b) }
                     "chrysanth" | "dahlia" => { for q in 0..9 { let an = q as f32 * 0.698; p.im.set((fx + an.cos() * 2.8) as i32, (fy + an.sin() * 2.6) as i32, r[2]) } p.im.ball(fx, fy, 2.4, 2.2, c); let e = ramp(b); for (dx, dy) in [(-1, -1), (1, -1), (0, 1), (-2, 1), (2, 0)] { p.im.over(fx as i32 + dx, fy as i32 + dy, if id == "dahlia" { e[3] } else { r[4] }) } p.im.set(fx as i32, fy as i32, e[2]) }
                     "cornflower" => { for q in 0..7 { let an = q as f32 * 0.9; let (dx, dy) = (an.cos() * 2.6, an.sin() * 2.3 - 0.5); p.im.line(fx as i32, fy as i32, (fx + dx) as i32, (fy + dy) as i32, r[2 + (q % 2) as usize]) } p.im.set(fx as i32, fy as i32, rgb(b)) }
-                    "hellebore" => { for q in 0..5 { let an = q as f32 * 1.256 - 1.57; p.im.ell(fx + an.cos() * 1.9, fy + 0.5 + an.sin() * 1.7, 1.4, 1.3, r[if q == 0 { 4 } else { 3 }]) } p.im.ell(fx, fy + 0.5, 1.0, 0.9, rgb(b)); p.im.set(fx as i32, fy as i32, rgb(0xf0e090)) }
-                    _ => { for q in 0..5 { let an = q as f32 * 1.256 - 1.57; p.im.ball(fx + an.cos() * 2.1, fy + an.sin() * 2.1, 1.5, 1.5, c) } p.im.ell(fx, fy, 1.3, 1.3, ramp(b)[3]) }
+                    "hellebore" => { for q in 0..5 { let an = q as f32 * 1.256 - FRAC_PI_2; p.im.ell(fx + an.cos() * 1.9, fy + 0.5 + an.sin() * 1.7, 1.4, 1.3, r[if q == 0 { 4 } else { 3 }]) } p.im.ell(fx, fy + 0.5, 1.0, 0.9, rgb(b)); p.im.set(fx as i32, fy as i32, rgb(0xf0e090)) }
+                    _ => { for q in 0..5 { let an = q as f32 * 1.256 - FRAC_PI_2; p.im.ball(fx + an.cos() * 2.1, fy + an.sin() * 2.1, 1.5, 1.5, c) } p.im.ell(fx, fy, 1.3, 1.3, ramp(b)[3]) }
                 }
             }
         }

@@ -16,7 +16,8 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
     ("holes only ever open in roofs", || {
         for (k, v, empty) in [("coop", 1, true), ("barn", 1, true), ("farmhouse", 0, false), ("farmhouse", 1, false), ("farmhouse", 2, false), ("tearoom", 0, true), ("school", 0, true), ("netloft", 0, true), ("gablehouse", 0, true), ("museum", 0, false), ("harbour", 0, false)] {
             let mask = art::build::roof_mask(k, v).unwrap();
-            for (what, im, mark) in [("hole", art::ruin::ruined(k, v, 0, false, empty).unwrap(), 0x1c161cu32)] {
+            {
+                let (what, im, mark) = ("hole", art::ruin::ruined(k, v, 0, false, empty).unwrap(), 0x1c161cu32);
                 let dark: Vec<usize> = (0..im.px.len()).filter(|i| im.px[*i] == 0xff00_0000 | mark).collect();
                 if let Some(i) = dark.iter().find(|i| !mask[**i]) { return Err(format!("{k}: a {what} at {},{} is not on the roof", *i as i32 % im.w, *i as i32 / im.w)) }
                 if empty && dark.is_empty() { return Err(format!("{k}: a ruin with a sound roof")) }

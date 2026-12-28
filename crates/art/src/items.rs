@@ -1,4 +1,5 @@
 //! 16x16 item icons, one drawing routine per shape, coloured per item.
+use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use crate::canvas::*;
 use sim::ItemId;
 
@@ -43,7 +44,7 @@ pub fn icon(id: ItemId) -> Img {
             let one = matches!(d.id.as_str(), "strawberry" | "pepper" | "eggplant" | "starfruit");
             if d.id == "pepper" { im.thick(5.0, 6.0, 11.0, 12.0, 2.4, ra[2]); im.thick(11.0, 12.0, 13.0, 14.0, 1.0, ra[1]); im.line(5, 5, 8, 8, ra[4]); im.thick(5.0, 4.0, 4.0, 2.0, 1.0, g[2]) }
             else if d.id == "eggplant" { im.ball(9.0, 10.0, 5.0, 5.0, a); im.ball(6.0, 6.5, 3.0, 3.0, a); im.poly(&[(2.0, 3.0), (8.0, 3.0), (6.0, 6.0), (3.0, 6.0)], g[2]); im.line(4, 3, 3, 1, g[1]) }
-            else if d.id == "starfruit" { let p: Vec<_> = (0..10).map(|i| { let t = i as f32 / 10.0 * 6.283 - 1.57; let r = if i % 2 == 0 { 7.4 } else { 3.6 }; (8.0 + t.cos() * r, 8.5 + t.sin() * r) }).collect(); im.poly(&p, ra[2]); im.ell(8.0, 8.5, 3.0, 3.0, ra[3]); im.line(8, 8, 8, 3, ra[4]); im.line(8, 9, 12, 13, rb[1]); im.line(8, 9, 4, 13, rb[2]) }
+            else if d.id == "starfruit" { let p: Vec<_> = (0..10).map(|i| { let t = i as f32 / 10.0 * TAU - FRAC_PI_2; let r = if i % 2 == 0 { 7.4 } else { 3.6 }; (8.0 + t.cos() * r, 8.5 + t.sin() * r) }).collect(); im.poly(&p, ra[2]); im.ell(8.0, 8.5, 3.0, 3.0, ra[3]); im.line(8, 8, 8, 3, ra[4]); im.line(8, 9, 12, 13, rb[1]); im.line(8, 9, 4, 13, rb[2]) }
             else if d.id == "raspberry" { for (y, n) in [(5, 4), (8, 5), (11, 3), (13, 1)] { for k in 0..n { im.ball(8.0 + (k as f32 - (n - 1) as f32 / 2.0) * 2.6, y as f32, 1.8, 1.8, a) } } im.poly(&[(3.0, 2.0), (8.0, 4.5), (13.0, 2.0), (10.0, 5.0), (6.0, 5.0)], g[2]); im.rect(8, 0, 1, 3, g[1]) }
             else if one { im.poly(&[(3.0, 5.0), (13.0, 5.0), (14.0, 8.0), (8.0, 15.0), (2.0, 8.0)], ra[2]); im.poly(&[(11.0, 5.0), (14.0, 8.0), (8.0, 15.0), (9.0, 9.0)], ra[1]); for (x, y) in [(5, 8), (8, 7), (10, 9), (7, 11), (4, 6), (12, 7)] { im.set(x, y, rb[3]) } im.poly(&[(3.0, 3.0), (8.0, 5.5), (13.0, 3.0), (11.0, 6.0), (5.0, 6.0)], g[2]); im.rect(7, 1, 2, 3, g[1]) }
             else { for (x, y) in [(5.0, 6.0), (10.0, 5.5), (12.0, 10.0), (4.0, 11.0), (8.0, 9.5), (8.5, 13.0)] { im.ball(x, y, 2.9, 2.9, a); im.set(x as i32 - 1, y as i32 - 2, tone(rgb(b), 1.0)) } leaf(&mut im, 9.0, 3.0, 4.0, -1.0, green); leaf(&mut im, 7.0, 3.0, -4.0, -1.0, green) }
@@ -72,10 +73,10 @@ pub fn icon(id: ItemId) -> Img {
                 "tulip" => { im.poly(&[(4.0, 2.0), (6.5, 4.0), (8.0, 1.0), (10.0, 4.0), (12.5, 2.0), (12.0, 8.0), (8.0, 10.0), (4.0, 8.0)], ra[2]); im.poly(&[(8.0, 1.0), (10.0, 4.0), (9.0, 9.0), (7.0, 9.0), (6.5, 4.0)], ra[3]); im.line(11, 4, 11, 7, ra[1]) }
                 "lavender" => { for k in 0..5 { let y = 2.0 + k as f32 * 1.8; for s in [-1.5, 1.5] { im.ball(8.0 + s, y, 1.6, 1.4, a) } } im.ell(8.0, 1.5, 1.2, 1.5, rb[3]) }
                 "snowdrop" => { im.line(8, 8, 11, 3, g[1]); im.poly(&[(11.0, 4.0), (14.0, 9.0), (11.5, 10.0), (9.0, 9.0)], ra[2]); im.line(11, 6, 11, 9, ra[1]); im.set(11, 4, g[2]) }
-                "sunflower" => { for i in 0..12 { let t = i as f32 / 12.0 * 6.283; im.ell(8.0 + t.cos() * 4.6, 6.5 + t.sin() * 4.6, 1.8, 1.8, if i % 2 == 0 { ra[2] } else { ra[3] }) } im.ball(8.0, 6.5, 3.2, 3.2, b) }
-                "cornflower" => { for i in 0..9 { let t = i as f32 / 9.0 * 6.283; let (x, y) = (8.0 + t.cos() * 5.0, 6.0 + t.sin() * 4.6); im.line(8, 6, x as i32, y as i32, ra[2 + i % 2]); im.set(x as i32 + 1, y as i32, ra[3]) } im.ell(8.0, 6.0, 1.8, 1.6, rb[2]); im.set(7, 5, rb[4]) }
-                "dahlia" => { for (n, r, l) in [(12, 5.2, 1), (9, 3.4, 2), (6, 1.8, 3)] { for i in 0..n { let t = i as f32 / n as f32 * 6.283; im.ell(8.0 + t.cos() * r, 6.4 + t.sin() * r * 0.95, 1.3, 1.2, ra[l]) } } im.ell(8.0, 6.4, 1.2, 1.2, rb[3]) }
-                _ => { for i in 0..6 { let t = i as f32 / 6.0 * 6.283; im.ball(8.0 + t.cos() * 3.4, 6.0 + t.sin() * 3.4, 2.4, 2.4, a) } im.ell(8.0, 6.0, 2.1, 2.1, rb[2]); im.set(7, 5, rb[4]); if d.id == "lanternbloom" { im.ell(8.0, 6.0, 1.2, 1.2, white) } }
+                "sunflower" => { for i in 0..12 { let t = i as f32 / 12.0 * TAU; im.ell(8.0 + t.cos() * 4.6, 6.5 + t.sin() * 4.6, 1.8, 1.8, if i % 2 == 0 { ra[2] } else { ra[3] }) } im.ball(8.0, 6.5, 3.2, 3.2, b) }
+                "cornflower" => { for i in 0..9 { let t = i as f32 / 9.0 * TAU; let (x, y) = (8.0 + t.cos() * 5.0, 6.0 + t.sin() * 4.6); im.line(8, 6, x as i32, y as i32, ra[2 + i % 2]); im.set(x as i32 + 1, y as i32, ra[3]) } im.ell(8.0, 6.0, 1.8, 1.6, rb[2]); im.set(7, 5, rb[4]) }
+                "dahlia" => { for (n, r, l) in [(12, 5.2, 1), (9, 3.4, 2), (6, 1.8, 3)] { for i in 0..n { let t = i as f32 / n as f32 * TAU; im.ell(8.0 + t.cos() * r, 6.4 + t.sin() * r * 0.95, 1.3, 1.2, ra[l]) } } im.ell(8.0, 6.4, 1.2, 1.2, rb[3]) }
+                _ => { for i in 0..6 { let t = i as f32 / 6.0 * TAU; im.ball(8.0 + t.cos() * 3.4, 6.0 + t.sin() * 3.4, 2.4, 2.4, a) } im.ell(8.0, 6.0, 2.1, 2.1, rb[2]); im.set(7, 5, rb[4]); if d.id == "lanternbloom" { im.ell(8.0, 6.0, 1.2, 1.2, white) } }
             }
         }
         "seeds" => { im.poly(&[(3.0, 3.0), (13.0, 3.0), (14.0, 15.0), (2.0, 15.0)], rgb(0xe8d4a8)); im.poly(&[(11.0, 3.0), (13.0, 3.0), (14.0, 15.0), (11.0, 15.0)], rgb(0xc8a878)); im.rect(3, 1, 10, 3, rgb(0xb88858)); im.rect(3, 3, 10, 1, rgb(0x8a5c3c)); im.ball(7.5, 9.5, 3.4, 3.4, a); im.set(7, 5, g[2]); im.set(8, 6, g[2]); im.rect(5, 13, 1, 1, rb[2]); im.rect(9, 13, 1, 1, rb[2]) }
@@ -100,7 +101,7 @@ pub fn icon(id: ItemId) -> Img {
         "orb" => { im.ball(8.0, 8.5, 6.3, 6.3, a); im.ell(6.0, 6.0, 1.8, 1.5, rb[4]); im.ell(10.0, 11.5, 1.6, 1.2, rb[2]) }
         "tablet" => { im.rect(3, 2, 10, 13, ra[2]); im.rect(11, 2, 2, 13, ra[1]); im.rect(3, 2, 10, 1, ra[4]); im.set(3, 2, 0); im.rect(12, 13, 1, 2, 0); im.line(8, 4, 8, 12, rb[1]); for k in 0..4 { im.line(8, 5 + k * 2, 5, 4 + k * 2, rb[2]); im.line(8, 5 + k * 2, 11, 4 + k * 2, rb[1]) } }
         "lamp" => { im.ell(8.0, 3.0, 3.0, 2.0, ra[1]); im.ell(8.0, 3.3, 1.8, 1.2, 0); im.rect(5, 4, 6, 2, ra[2]); im.rect(5, 6, 6, 6, rb[2]); im.rect(6, 7, 3, 3, rb[4]); im.rect(4, 12, 8, 3, ra[2]); im.rect(5, 6, 1, 6, ra[1]); im.rect(10, 6, 1, 6, ra[1]); im.rect(4, 14, 8, 1, ra[0]) }
-        "ring" => { for i in 0..24 { let t = i as f32 / 24.0 * 6.283; im.set((8.0 + t.cos() * 5.5) as i32, (6.0 + t.sin() * 4.5) as i32, ra[1]) } im.ball(8.0, 11.0, 3.6, 3.6, a); im.rect(7, 10, 2, 2, rb[2]) }
+        "ring" => { for i in 0..24 { let t = i as f32 / 24.0 * TAU; im.set((8.0 + t.cos() * 5.5) as i32, (6.0 + t.sin() * 4.5) as i32, ra[1]) } im.ball(8.0, 11.0, 3.6, 3.6, a); im.rect(7, 10, 2, 2, rb[2]) }
         "fang" => { im.poly(&[(4.0, 2.0), (12.0, 2.0), (11.0, 8.0), (6.0, 15.0), (5.0, 14.0), (7.0, 8.0)], ra[2]); im.poly(&[(9.0, 2.0), (12.0, 2.0), (11.0, 8.0), (6.0, 15.0), (9.0, 8.0)], ra[1]); im.rect(4, 2, 8, 2, rb[1]) }
         "nut" => { im.ball(8.0, 10.0, 4.8, 5.0, a); im.ell(8.0, 6.0, 5.4, 3.0, rb[2]); im.rect(4, 5, 5, 1, rb[3]); im.rect(7, 1, 2, 3, wood[1]); im.set(6, 9, ra[4]) }
         // ---- forage ----
@@ -193,7 +194,7 @@ pub fn tool(id: &str, tier: u8) -> Img {
         "axe" => { shaft(&mut im); im.blob(&[(7.0, 3.0), (11.0, 1.0), (15.0, 5.0), (14.0, 10.0), (11.0, 7.0), (9.0, 6.0)], m[2]); im.line(12, 2, 15, 6, m[4]); im.line(14, 7, 13, 9, m[1]) }
         "pick" => { shaft(&mut im); for i in 0..14 { let t = i as f32 / 13.0; let (x, y) = (4.0 + t * 10.5, 2.0 + t * 9.5); let b = (t - 0.5) * (t - 0.5) * 4.0; im.ell(x + 2.4 * (1.0 - b), y - 2.4 * (1.0 - b), 1.2, 1.2, if i > 7 { m[1] } else { m[2] }) } im.set(8, 1, m[4]); im.set(9, 1, m[4]); im.set(10, 2, m[4]) }
         "sword" => { im.line(6, 10, 14, 2, m[3]); im.line(5, 9, 13, 1, m[4]); im.line(7, 10, 14, 3, m[1]); im.line(3, 8, 8, 13, rgb(0xd8a840)); im.line(4, 8, 8, 12, rgb(0xf8d870)); im.line(2, 14, 4, 12, w[1]); im.line(1, 13, 3, 11, w[2]); im.rect(1, 14, 2, 2, rgb(0xd8a840)) }
-        "scythe" => { shaft(&mut im); for i in 0..12 { let t = i as f32 / 11.0; im.ell(12.0 - t * 9.0, 4.0 - (t * 3.14).sin() * 2.5 + t * 1.5, 1.2, 1.0, if t > 0.6 { m[1] } else { m[3] }) } im.set(2, 6, m[4]) }
+        "scythe" => { shaft(&mut im); for i in 0..12 { let t = i as f32 / 11.0; im.ell(12.0 - t * 9.0, 4.0 - (t * PI).sin() * 2.5 + t * 1.5, 1.2, 1.0, if t > 0.6 { m[1] } else { m[3] }) } im.set(2, 6, m[4]) }
         "rod" => { im.line(1, 15, 13, 3, w[2]); im.line(2, 15, 13, 4, w[1]); im.rect(4, 11, 3, 3, m[2]); im.line(14, 2, 14, 11, rgb(0xe8f0ff)); im.rect(13, 11, 3, 3, rgb(0xe84848)); im.rect(13, 12, 3, 1, rgb(0xffffff)) }
         _ => { im.ell(7.0, 10.0, 5.0, 4.5, m[2]); im.rect(3, 7, 8, 7, m[2]); im.rect(9, 7, 2, 7, m[1]); im.ell(7.0, 7.0, 4.0, 1.6, m[0]); im.line(11, 11, 14, 6, m[2]); im.line(11, 12, 14, 7, m[1]); im.rect(13, 4, 3, 3, m[3]); im.line(3, 5, 7, 2, m[1]); im.line(7, 2, 10, 5, m[1]); im.rect(4, 8, 1, 5, m[4]) }
     }

@@ -20,7 +20,7 @@ pub static ERRANDS: LazyLock<Vec<Errand>> = LazyLock::new(|| {
     let mut v: Vec<Errand> = vec![];
     let who = |n: &str| npc_ix(n).unwrap_or_else(|| panic!("errands: nobody called {n}"));
     let many = |s: &str| { let (a, b) = s.split_once(':').unwrap_or((s, "1")); (a.to_string(), b.parse::<u32>().unwrap_or_else(|_| panic!("errands: {s}"))) };
-    for l in include_str!("../data/errands.txt").lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
+    for l in crate::data::script(include_str!("../data/errands.txt")) {
         if let Some(h) = l.strip_prefix('[') {
             let (id, rest) = h.split_once("] ").unwrap();
             let p: Vec<&str> = rest.split(" | ").collect();

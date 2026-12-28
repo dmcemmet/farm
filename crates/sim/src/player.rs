@@ -28,7 +28,7 @@ impl World {
     pub fn target_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
         let (px, py) = self.p.tile();
         if let Some((ax, ay)) = aim {
-            let t = ((ax / TILE).floor() as i32, (ay / TILE).floor() as i32);
+            let t = tile_at(ax, ay);
             if (t.0 - px).abs() <= 1 && (t.1 - py).abs() <= 1 {
                 return t;
             }
@@ -148,7 +148,7 @@ impl World {
         }
         let (tx, ty) = self.p.tile();
         if self.p.z == 0.0 {
-            self.p.swim = self.map(m).at(tx, ty) == G::Water && !matches!(self.obj(m, tx, ty), Some(_));
+            self.p.swim = self.map(m).at(tx, ty) == G::Water && !self.obj(m, tx, ty).is_some();
         }
         if self.warp_cool <= 0.0 {
             if m == MapId::Farm {
@@ -327,7 +327,7 @@ impl World {
     pub fn till(&mut self, x: i32, y: i32) -> bool {
         if self.p.map != MapId::Farm || self.soil.contains_key(&(x, y)) || self.obj(MapId::Farm, x, y).is_some() { return false }
         if self.tile_blocked(MapId::Farm, x, y, false) || !matches!(static_map(MapId::Farm).at(x, y), G::Grass | G::Meadow | G::Dirt) { return false }
-        if static_map(MapId::Farm).props.iter().any(|p| !p.soft() && x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h) { return false }
+        if static_map(MapId::Farm).props.iter().any(|p| !p.soft() && p.covers(x, y)) { return false }
         let wet = self.raining();
         self.soil.insert((x, y), Soil { water: wet, ..Default::default() });
         self.fx("dirt", x, y);
@@ -809,7 +809,7 @@ impl World {
     }
 
     pub fn prop_at(&self, m: MapId, x: i32, y: i32) -> Option<&Prop> {
-        self.map(m).props.iter().find(|p| x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h && prop_hint(&p.kind).is_some())
+        self.map(m).props.iter().find(|p| p.covers(x, y) && prop_hint(&p.kind).is_some())
     }
 
     pub fn interact(&mut self, t: (i32, i32)) {
@@ -918,7 +918,7 @@ impl World {
             Obj::Forage(id) => {
                 self.remove(m, x, y);
                 let lv = self.p.level(S_FORAGE) as f32;
-                let q = if self.p.perk("naturalist") { 2 } else if self.rng.chance(lv / 30.0) { 2 } else if self.rng.chance(lv / 15.0) { 1 } else { 0 };
+                let q = if self.p.perk("naturalist") || self.rng.chance(lv / 30.0) { 2 } else if self.rng.chance(lv / 15.0) { 1 } else { 0 };
                 let n = if self.p.perk("gatherer") && self.rng.chance(0.25) { 2 } else { 1 };
                 self.give(Stack { id, n, q, of: None });
                 self.sfx("pickup");

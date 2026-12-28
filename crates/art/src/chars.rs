@@ -1,6 +1,7 @@
 //! People: walking sprites (32x48) and three-quarter dialogue portraits (96x96).
 //! Build, face shape, eye shape and signature garments all come from tags on `Look::acc`,
 //! so each villager has their own silhouette rather than a recoloured template.
+use std::f32::consts::{PI, TAU};
 use crate::canvas::*;
 use sim::data::Look;
 use sim::Dir;
@@ -417,8 +418,8 @@ fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, blen: i32) ->
             "locs" => h.ell(bx as f32, by as f32 + 1.0, 4.4, 2.6, hair),
             "ponytail" => { if side { for k in 0..14 { let o = [0, 1, 2, 2, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1][k as usize]; let w = if k > 11 { 2 } else { 4 }; h.rect(hx - 9 - o + if k > 6 { -sw.abs() } else { 0 }, hy + 1 + k, w, 1, hair) } } else if back { for k in 0..15 { h.rect(hx - 2 + (k > 7) as i32 * sw - (k > 3 && k < 11) as i32, hy + 3 + k, 4 + (k > 3 && k < 11) as i32 * 2 - (k > 13) as i32 * 2, 1, hair) } } else { for k in 0..14 { let o = [0, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1][k as usize]; h.rect(hx + 7 + o - (k == 0) as i32 + (k > 6) as i32 * sw.max(0), hy + 1 + k, if k > 11 { 1 } else { 3 }, 1, hair) } } }
             "pigtails" => for s in if side { vec![-9] } else { vec![-10, 9] } { let o = if side { -sw.abs() } else { sw }; h.ell((hx + s) as f32 + 0.5, hy as f32 + 7.0, 2.4, 3.6, hair); h.ell((hx + s + o) as f32 + 0.5, hy as f32 + 9.0, 2.4, 3.6, hair); h.rect(hx + s + o, hy + 12, 1, 2, hair) },
-            "curly" => for i in 0..11 { let a = 3.14 * (0.96 + i as f32 / 10.0 * 1.08); h.ell(hx as f32 - 0.5 - side as i32 as f32 + a.cos() * 8.0, hy as f32 + 5.0 + a.sin() * 7.0, 2.0, 2.0, hair) },
-            "afro" => { let (cx, cy) = (hx as f32 - side as i32 as f32 * 1.6 - 0.5, hy as f32 + 2.6); for i in 0..18 { let a = 6.28 * i as f32 / 18.0; if !back && a.sin() > 0.35 || side && a.cos() > 0.25 && a.sin() > -0.35 { continue } h.ell(cx + a.cos() * 7.6, cy + a.sin() * 6.4, 3.0, 3.0, hair) } }
+            "curly" => for i in 0..11 { let a = PI * (0.96 + i as f32 / 10.0 * 1.08); h.ell(hx as f32 - 0.5 - side as i32 as f32 + a.cos() * 8.0, hy as f32 + 5.0 + a.sin() * 7.0, 2.0, 2.0, hair) },
+            "afro" => { let (cx, cy) = (hx as f32 - side as i32 as f32 * 1.6 - 0.5, hy as f32 + 2.6); for i in 0..18 { let a = TAU * i as f32 / 18.0; if !back && a.sin() > 0.35 || side && a.cos() > 0.25 && a.sin() > -0.35 { continue } h.ell(cx + a.cos() * 7.6, cy + a.sin() * 6.4, 3.0, 3.0, hair) } }
             _ => {}
         }
     } else if hs == "balding" { if side { h.rect(hx - 7, hy + 4, 5, 5, hair); h.rect(hx - 6, hy + 3, 3, 1, hair); h.rect(hx - 6, hy + 9, 3, 1, hair) } else if back { h.rect(hx - 8, hy + 4, 16, 5, hair); h.rect(hx - 7, hy + 9, 14, 1, hair) } else { for x in [-8, 6] { h.rect(hx + x, hy + 3, 2, 5, hair) } h.set(hx - 8, hy + 8, hair); h.set(hx + 7, hy + 8, hair) } }

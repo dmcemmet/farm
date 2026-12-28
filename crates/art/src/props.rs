@@ -1,5 +1,6 @@
 //! Trees, crops, rocks, placeable machines, street furniture and interior furniture.
 //! Every image is anchored bottom-centre on its tile footprint.
+use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 use crate::build::snow;
 use crate::canvas::*;
 
@@ -150,14 +151,13 @@ pub fn tree_top(kind: u8, season: usize, fruit: u8, shape: u32) -> Img {
         };
         let mut im = Img::new(w, h);
         let b = ramp(match kind { 2 => 0xd8d0d4, 4 => 0x86705c, 5 => 0xa89c8c, 7 => 0x6e5a54, 9 => 0x8c8684, _ => 0x7a5a50 });
-        #[allow(clippy::too_many_arguments)]
         fn br(im: &mut Img, b: &[u32; 5], k: &Limb, x: f32, y: f32, a: f32, l: f32, w: f32, d: i32) {
             let (nx, ny) = (x + a.cos() * l, y + a.sin() * l);
             im.thick(x, y, nx, ny, w, b[2]); im.line(x as i32 + 1, y as i32, nx as i32 + 1, ny as i32, b[1]);
             if d > 0 { let h = hf(x as i32 * 7 + d, y as i32, k.seed); let sag = |a: f32| a + a.cos().signum() * k.hang * (4 - d) as f32 * 0.6; br(im, b, k, nx, ny, sag(a - k.turn - h * k.turn), l * k.keep, w * 0.68, d - 1); br(im, b, k, nx, ny, sag(a + k.turn + (1.0 - h) * k.turn), l * k.keep * 0.96, w * 0.68, d - 1) }
             else if k.hang > 0.2 { for q in 0..9 { im.over(nx as i32, ny as i32 + q, b[1]); if !im.on(nx as i32, ny as i32 + q) { im.set(nx as i32, ny as i32 + q, b[2]) } } }
         }
-        br(&mut im, &b, &k, w as f32 / 2.0, h as f32 - 1.0, -1.57 + (hf(1, 2, s) - 0.5) * if shape == 0 { 0.0 } else { 0.24 }, len, thick, depth);
+        br(&mut im, &b, &k, w as f32 / 2.0, h as f32 - 1.0, -FRAC_PI_2 + (hf(1, 2, s) - 0.5) * if shape == 0 { 0.0 } else { 0.24 }, len, thick, depth);
         if kind == 7 { for i in 0..70 { let (x, y) = ((hash(i, 1, s) % w as u32) as i32, (hash(i, 2, s) % 34) as i32); if im.on(x, y) { im.rect(x, y, 2, 2, rgb(0xc04038)); im.set(x, y, rgb(0xf08070)) } } }
         im.outline();
         let o = im.clone(); for y in 1..h { for x in 0..w { if o.on(x, y) && !o.on(x, y - 1) && hash(x, y, 4) % 3 != 0 { im.set(x, y, rgb(0xeef4ff)) } } }
@@ -183,7 +183,7 @@ pub fn tree_top(kind: u8, season: usize, fruit: u8, shape: u32) -> Img {
         im.outline(); return im;
     }
     let (w, h, c): (i32, i32, Vec<(f32, f32, f32)>) = match (kind, shape) {
-        (5, _) => { let h = [80, 72, 86][shape as usize % 3]; (30, h, (0..15).map(|i| { let t = i as f32 / 14.0; let q = 4.5 + ((t * 0.86 + 0.14) * 3.1416).sin().max(0.0).powf(0.8) * 7.6; (15.0 + [-1.6, 1.8, 0.2][i % 3] * (1.0 - t), h as f32 - 9.0 - t * (h as f32 - 16.0), q) }).collect()) }
+        (5, _) => { let h = [80, 72, 86][shape as usize % 3]; (30, h, (0..15).map(|i| { let t = i as f32 / 14.0; let q = 4.5 + ((t * 0.86 + 0.14) * PI).sin().max(0.0).powf(0.8) * 7.6; (15.0 + [-1.6, 1.8, 0.2][i % 3] * (1.0 - t), h as f32 - 9.0 - t * (h as f32 - 16.0), q) }).collect()) }
         (7, 0) => (50, 42, vec![(13.0, 31.0, 9.0), (37.0, 31.0, 9.0), (25.0, 32.0, 9.5), (10.0, 21.0, 7.5), (40.0, 20.0, 8.0), (25.0, 20.0, 12.0), (18.0, 11.0, 8.5), (33.0, 11.0, 8.0)]),
         (7, _) => (50, 42, vec![(17.0, 32.0, 9.0), (34.0, 33.0, 8.0), (9.0, 25.0, 7.5), (41.0, 26.0, 7.0), (21.0, 21.0, 11.0), (35.0, 18.0, 9.5), (17.0, 11.0, 8.0), (28.0, 9.5, 7.5)]),
         (8, 0) | (9, 1) => (76, 62, vec![(16.0, 48.0, 11.0), (60.0, 48.0, 11.0), (38.0, 50.0, 11.0), (10.0, 36.0, 9.5), (66.0, 36.0, 9.5), (26.0, 38.0, 14.0), (50.0, 38.0, 14.0), (20.0, 23.0, 12.0), (56.0, 23.0, 12.0), (38.0, 24.0, 15.0), (38.0, 13.0, 12.0)]),
@@ -306,7 +306,7 @@ pub(crate) fn stone(im: &mut Img, cx: f32, cy: f32, rx: f32, ry: f32, seed: u32,
     let j = |i: i32, k: u32| hf(i, 3, seed.wrapping_mul(31).wrapping_add(k)) - 0.5;
     let mut planes: Vec<([f32; 3], f32)> = [(-0.08f32, -0.62f32, 0.78f32), (-0.66, -0.34, 0.67), (0.62, -0.42, 0.67), (-0.42, 0.24, 0.87), (0.46, 0.2, 0.86), (0.05, 0.62, 0.78)].iter().enumerate()
         .map(|(i, n)| { let i = i as i32; let (x, y, z) = (n.0 + j(i, 1) * 0.42, n.1 + j(i, 2) * 0.34, n.2); let l = (x * x + y * y + z * z).sqrt(); ([x / l, y / l, z / l], 0.8 + j(i, 3) * 0.14) }).collect();
-    for i in 0..8 { let a = (i as f32 + j(i, 4) * 0.8) * 0.7854; planes.push(([a.cos() * 0.98, a.sin() * 0.98, 0.2], 0.95 + j(i, 5) * 0.16)) }
+    for i in 0..8 { let a = (i as f32 + j(i, 4) * 0.8) * FRAC_PI_4; planes.push(([a.cos() * 0.98, a.sin() * 0.98, 0.2], 0.95 + j(i, 5) * 0.16)) }
     let face = |x: i32, y: i32| -> Option<usize> {
         let (p, q) = ((x as f32 + 0.5 - cx) / rx, (y as f32 + 0.5 - cy) / ry);
         let (mut best, mut at) = (f32::MAX, 0);
@@ -514,7 +514,7 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
         }
         "mill" => {
             // two millstones, the top one turning, flour spilling from a spout into a sack
-            drum(&mut im, 9, 28, 8, 5, 0x9a6c44); drum(&mut im, 9, 23, 7, 4, 0x9c9894); let d = o * on as i32; drum(&mut im, 9, 18, 7, 4, 0xb8b2a8); im.ell(9.0, 13.5, 7.0, 2.8, rgb(0xd0cac0)); for k in 0..4 { let a = k as f32 * 1.57 + d as f32 * 0.7; im.line(9, 13, (9.0 + a.cos() * 6.0) as i32, (13.4 + a.sin() * 2.2) as i32, rgb(0x9a948c)) } im.ell(9.0, 13.4, 1.8, 1.0, rgb(0x3a3034)); im.thick(14.0, 13.0, 14.0 - d as f32, 6.0, 0.8, w[3]); im.poly(&[(5.0, 5.0), (12.0, 5.0), (10.0, 10.0), (7.0, 10.0)], w[2]); im.rect(5, 4, 8, 2, rgb(0xe8c868)); im.rect(7, 23, 4, 4, rgb(0xfff8ec));
+            drum(&mut im, 9, 28, 8, 5, 0x9a6c44); drum(&mut im, 9, 23, 7, 4, 0x9c9894); let d = o * on as i32; drum(&mut im, 9, 18, 7, 4, 0xb8b2a8); im.ell(9.0, 13.5, 7.0, 2.8, rgb(0xd0cac0)); for k in 0..4 { let a = k as f32 * FRAC_PI_2 + d as f32 * 0.7; im.line(9, 13, (9.0 + a.cos() * 6.0) as i32, (13.4 + a.sin() * 2.2) as i32, rgb(0x9a948c)) } im.ell(9.0, 13.4, 1.8, 1.0, rgb(0x3a3034)); im.thick(14.0, 13.0, 14.0 - d as f32, 6.0, 0.8, w[3]); im.poly(&[(5.0, 5.0), (12.0, 5.0), (10.0, 10.0), (7.0, 10.0)], w[2]); im.rect(5, 4, 8, 2, rgb(0xe8c868)); im.rect(7, 23, 4, 4, rgb(0xfff8ec));
         }
         "seed_maker" => {
             // a hopper on legs that drops seed into a drawer
@@ -637,7 +637,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
             let (wx, wy) = (20.5f32, 25.0f32);
             for y in 14..36 { for x in 9..32 {
                 let (dx, dy) = (x as f32 + 0.5 - wx, y as f32 + 0.5 - wy); let q = (dx * dx + dy * dy).sqrt(); if q > 9.6 { continue }
-                let a = dy.atan2(dx); let spoke = { let k = (a / 0.7854).round() * 0.7854; ((a - k).sin() * q).abs() < 0.75 };
+                let a = dy.atan2(dx); let spoke = { let k = (a / FRAC_PI_4).round() * FRAC_PI_4; ((a - k).sin() * q).abs() < 0.75 };
                 let lit = -(dx + dy) / q.max(1.0);
                 let c = if q > 8.6 { rgb(if lit > 0.4 { 0x8c8a98 } else { 0x4c4a56 }) } else if q > 6.6 { if lit > 0.5 { r[4] } else if lit > -0.3 { r[3] } else { r[1] } } else if q < 2.2 { rgb(if lit > 0.0 { 0xb0aebc } else { 0x6a6876 }) } else if spoke { if dy < 0.0 { r[4] } else { r[3] } } else if q > 5.8 { d[0] } else { continue };
                 im.set(x, y, c)
@@ -711,7 +711,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
             im = Img::new(100, 244); let cx = 50.0f32;
             let g = ramp([0x5a9a48, 0x4c8c40, 0x9a8a40, 0xc8d4dc][season]);
             im.ell(cx, 230.0, 49.0, 12.6, g[1]); im.ell(cx, 228.8, 48.2, 11.8, g[2]);
-            for i in 0..130 { let a = i as f32 / 130.0 * 6.283; let k = 0.93 + hf(i, 4, 8) * 0.05; let (x, y) = (cx + a.cos() * 48.0 * k, 229.0 + a.sin() * 11.6 * k); let c = [[0xf07898u32, 0xffe070, 0xffffff], [0xf05048, 0xffb030, 0xffffff], [0xf09030, 0xffd860, 0xc84878], [0xffffff, 0xe8f0f8, 0xd83848]][season][i as usize / 3 % 3]; if i % 3 == 0 { im.rect(x as i32, y as i32, 2, 2, rgb(c)); im.set(x as i32 + 1, y as i32 + 1, tone(rgb(c), -1.0)); im.set(x as i32, y as i32 + 2, g[0]) } else { im.set(x as i32, y as i32, g[if i % 3 == 1 { 3 } else { 0 }]) } }
+            for i in 0..130 { let a = i as f32 / 130.0 * TAU; let k = 0.93 + hf(i, 4, 8) * 0.05; let (x, y) = (cx + a.cos() * 48.0 * k, 229.0 + a.sin() * 11.6 * k); let c = [[0xf07898u32, 0xffe070, 0xffffff], [0xf05048, 0xffb030, 0xffffff], [0xf09030, 0xffd860, 0xc84878], [0xffffff, 0xe8f0f8, 0xd83848]][season][i as usize / 3 % 3]; if i % 3 == 0 { im.rect(x as i32, y as i32, 2, 2, rgb(c)); im.set(x as i32 + 1, y as i32 + 1, tone(rgb(c), -1.0)); im.set(x as i32, y as i32 + 2, g[0]) } else { im.set(x as i32, y as i32, g[if i % 3 == 1 { 3 } else { 0 }]) } }
             let r = ramp(0x6e7078);
             for (rx, ry, y) in [(41.0f32, 9.6f32, 227.0f32), (36.0, 8.2, 221.0), (31.0, 7.0, 215.0)] {
                 for k in 0..5 { im.ell_with(cx, y + 4.0 - k as f32, rx, ry, |u, _, x, _| if (x + y as i32) % 11 == 0 { r[0] } else if u > 0.55 { r[0] } else if u < -0.6 { r[2] } else { r[1] }) }
@@ -808,9 +808,9 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
         "old_stump" => return ground_obj("bigstump", 0, false, 0),
         "mushring" => { im = Img::new(24, 20); for i in 0..7 { let a = i as f32 * 0.9; let (x, y) = (12.0 + a.cos() * 9.0, 12.0 + a.sin() * 5.0); im.rect(x as i32, y as i32, 2, 4, rgb(0xf4ead8)); im.ell(x + 1.0, y, 2.8, 2.0, rgb([0xd84848, 0xe8a060, 0xb070c0][(var as usize + i) % 3])); im.set(x as i32, y as i32 - 1, rgb(0xfff8f0)) } }
         "lilypad" => { im = Img::new(16, 14); let g = ramp(0x58a858); im.ell(8.0, 8.0, 6.5, 4.2, g[1]); im.ell(7.5, 7.4, 6.2, 3.8, g[2]); im.poly(&[(8.0, 7.0), (15.0, 5.0), (15.0, 9.0)], 0); im.line(3, 7, 7, 7, g[3]); if var % 2 == 0 && season != 3 { im.ball(6.0, 5.0, 2.6, 2.2, 0xf8b0d0); im.set(6, 4, rgb(0xffe880)) } return im }
-        "palm" => { im = Img::new(68, 72); let r = ramp(0xb08858); for y in 0..46 { let t = y as f32 / 46.0; let x = 28.0 + (1.0 - t) * (1.0 - t) * 8.0; let hw = 2.0 + t * 1.6; for k in (x - hw) as i32..=(x + hw) as i32 { im.set(k, 24 + y, if y % 5 == 4 { r[0] } else if (k as f32) < x - 0.5 { r[3] } else { r[1 + (y % 5 < 2) as usize] }) } } let g = ramp([0x58b058, 0x4aa850, 0x78a848, 0x5a9a80][season]); for (i, a) in [3.5f32, 2.7, 4.3, 5.1, 5.9, 0.4].iter().enumerate() { for s in 0..24 { let t = s as f32 / 24.0; let x = 36.0 + a.cos() * t * 24.0; let y = 22.0 + a.sin() * t * 15.0 + t * t * 14.0 + (o as f32) * t; let ww = (3.14 * t).sin() * 3.6 + 0.8; im.rect(x as i32, (y - ww * 0.4) as i32, 2, (ww * 1.5) as i32 + 1, g[if (s + i) % 3 == 0 { 1 } else { 2 }]); im.set(x as i32, (y - ww * 0.4) as i32, g[4]) } } for (x, y) in [(33.0, 25.0), (37.5, 26.0), (35.0, 28.0)] { im.ball(x, y, 2.6, 2.6, 0x8a5a38) } }
+        "palm" => { im = Img::new(68, 72); let r = ramp(0xb08858); for y in 0..46 { let t = y as f32 / 46.0; let x = 28.0 + (1.0 - t) * (1.0 - t) * 8.0; let hw = 2.0 + t * 1.6; for k in (x - hw) as i32..=(x + hw) as i32 { im.set(k, 24 + y, if y % 5 == 4 { r[0] } else if (k as f32) < x - 0.5 { r[3] } else { r[1 + (y % 5 < 2) as usize] }) } } let g = ramp([0x58b058, 0x4aa850, 0x78a848, 0x5a9a80][season]); for (i, a) in [3.5f32, 2.7, 4.3, 5.1, 5.9, 0.4].iter().enumerate() { for s in 0..24 { let t = s as f32 / 24.0; let x = 36.0 + a.cos() * t * 24.0; let y = 22.0 + a.sin() * t * 15.0 + t * t * 14.0 + (o as f32) * t; let ww = (PI * t).sin() * 3.6 + 0.8; im.rect(x as i32, (y - ww * 0.4) as i32, 2, (ww * 1.5) as i32 + 1, g[if (s + i) % 3 == 0 { 1 } else { 2 }]); im.set(x as i32, (y - ww * 0.4) as i32, g[4]) } } for (x, y) in [(33.0, 25.0), (37.5, 26.0), (35.0, 28.0)] { im.ball(x, y, 2.6, 2.6, 0x8a5a38) } }
 "palmbush" => { im = Img::new(28, 24); let g = ramp([0x58b058, 0x4aa850, 0x78a848, 0x5a9a80][season]);
-            for (k, a) in [3.35f32, 6.07, 3.75, 5.67, 4.2, 5.22, 4.71].iter().enumerate() { for q in 0..26 { let t = q as f32 / 26.0; let (x, y) = (14.0 + a.cos() * t * 13.0, 20.0 + a.sin() * t * 19.0 + t * t * (4.0 + a.cos().abs() * 7.0)); let h = ((t * 3.14).sin() * 3.0) as i32 + 1; for d in -h..=h { let c = if d == 0 { g[4] } else if d < 0 { g[3] } else { g[1] }; if (q + d.abs()) % 3 != 0 || d == 0 { im.set(x as i32, y as i32 + d, if k < 2 { tone(c, -0.8) } else { c }) } } } }
+            for (k, a) in [3.35f32, 6.07, 3.75, 5.67, 4.2, 5.22, 4.71].iter().enumerate() { for q in 0..26 { let t = q as f32 / 26.0; let (x, y) = (14.0 + a.cos() * t * 13.0, 20.0 + a.sin() * t * 19.0 + t * t * (4.0 + a.cos().abs() * 7.0)); let h = ((t * PI).sin() * 3.0) as i32 + 1; for d in -h..=h { let c = if d == 0 { g[4] } else if d < 0 { g[3] } else { g[1] }; if (q + d.abs()) % 3 != 0 || d == 0 { im.set(x as i32, y as i32 + d, if k < 2 { tone(c, -0.8) } else { c }) } } } }
             im.ell(14.0, 21.0, 4.0, 2.0, g[0]); return im }
         "searock" => { im = rock(9, 1, 0); for x in 2..34 { im.over(x, 30, rgb(0xe8f8ff)); if x % 3 != o { im.over(x, 29, rgb(0xc8ecf8)) } } return im }
         "boat" | "rowboat" => {
@@ -828,7 +828,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
             for u in if big { vec![-0.55f32, 0.45] } else { vec![-0.35, 0.3] } { let x = (cx + u * len / 2.0) as i32; let h = (dep * 1.5) as i32; im.rect(x - 2, cy as i32 - h / 2 - 1, 4, h, n[3]); im.rect(x - 2, cy as i32 - h / 2 - 1, 1, h, n[4]); im.rect(x + 2, cy as i32 - h / 2, 1, h, n[0]) }
             if big {
                 beam(&mut im, 31, 3, 3, cy as i32 - 1, 0x9a6c44); im.line(32, 4, 64, cy as i32 - 6, rgb(0xb8a890)); im.line(32, 4, 3, cy as i32 - 6, rgb(0xb8a890));
-                for y in 0..38 { let t = y as f32 / 38.0; let e = 4.0 + t * 20.0 + (t * 3.14).sin() * 3.0; for x in 0..e as i32 { let k = x as f32 / e; im.set(35 + x, 8 + y, tone(rgb(if y / 8 % 2 == 0 { 0xf8f0dc } else { 0xe88a58 }), 0.9 - k * 1.6)) } }
+                for y in 0..38 { let t = y as f32 / 38.0; let e = 4.0 + t * 20.0 + (t * PI).sin() * 3.0; for x in 0..e as i32 { let k = x as f32 / e; im.set(35 + x, 8 + y, tone(rgb(if y / 8 % 2 == 0 { 0xf8f0dc } else { 0xe88a58 }), 0.9 - k * 1.6)) } }
                 for y in 0..34 { let e = (y as f32 * 0.52) as i32; for x in 0..e { im.set(29 - x, 12 + y, tone(rgb(0xf4e8d0), -0.2 + x as f32 / e as f32)) } }
                 im.poly(&[(32.0, 3.0), (32.0, 0.0), (42.0, 1.5)], rgb(0xf0c040));
                 im.ell(52.0, cy + dep + 2.0, 3.4, 3.4, rgb(0xf8f0e4)); im.ell(52.0, cy + dep + 2.0, 1.4, 1.4, r[1]);
@@ -850,7 +850,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
                 let d = dx * dx + dy * dy;
                 if d <= 1.0 {
                     let a = ((y as f32 - ty) * 1.5).atan2(x as f32 - tx);
-                    let g = (a / std::f32::consts::TAU + 1.0) * 8.0;
+                    let g = (a / TAU + 1.0) * 8.0;
                     let f = g.fract();
                     let mut l = 0.7 - dx * 0.9 - dy * 0.7 - (f - 0.5) * 0.5;
                     if f < 0.09 { l -= 0.8 }
@@ -858,7 +858,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
                 }
             } }
             // valance along the near edge
-            for x in 1..42 { let dx = (x as f32 + 0.5 - cx) / rx; if dx.abs() > 0.99 { continue } let y0 = cy + ry * (1.0 - dx * dx).sqrt(); let a = ((y0 - ty) * 1.5).atan2(x as f32 - tx); let g = (a / std::f32::consts::TAU + 1.0) * 8.0; let hang = 2 + ((g.fract() * 3.14).sin() * 2.4) as i32; for k in 0..hang { im.set(x, y0 as i32 + k, tone(rgb(if g as i32 % 2 == 0 { c } else { 0xfff4e4 }), -0.9 - dx * 0.5)) } }
+            for x in 1..42 { let dx = (x as f32 + 0.5 - cx) / rx; if dx.abs() > 0.99 { continue } let y0 = cy + ry * (1.0 - dx * dx).sqrt(); let a = ((y0 - ty) * 1.5).atan2(x as f32 - tx); let g = (a / TAU + 1.0) * 8.0; let hang = 2 + ((g.fract() * PI).sin() * 2.4) as i32; for k in 0..hang { im.set(x, y0 as i32 + k, tone(rgb(if g as i32 % 2 == 0 { c } else { 0xfff4e4 }), -0.9 - dx * 0.5)) } }
             im.ell(tx, ty, 2.0, 1.6, rgb(0xf8d878)); im.set(tx as i32, ty as i32 - 2, rgb(0xfff4c8));
         }
         "mine_gate" => { im = Img::new(56, 60); let r = ramp(0x7a7484); im.blob(&[(1.0, 59.0), (2.0, 22.0), (14.0, 4.0), (40.0, 3.0), (54.0, 22.0), (55.0, 59.0)], r[2]); for y in 0..60 { for x in 0..56 { if im.on(x, y) { let l = 2.4 - (x as f32 - 28.0) / 28.0 - (y as f32 - 20.0) / 40.0 + (hf(x / 4, y / 4, 6) - 0.5) * 2.0; im.set(x, y, r[l.clamp(0.0, 4.0) as usize]) } } } im.ell(28.0, 34.0, 15.0, 17.0, rgb(0x140e20)); im.rect(13, 34, 30, 26, rgb(0x140e20)); beam(&mut im, 10, 24, 5, 36, 0x8a5c3c); beam(&mut im, 41, 24, 5, 36, 0x8a5c3c); beam(&mut im, 7, 19, 42, 6, 0x9a6c44); if var == 0 { for k in 0..6 { im.rect(16 + k * 5, 26, 2, 33, rgb(0x8a6050)); im.rect(16 + k * 5, 26, 1, 33, rgb(0xb88068)) } for y in [32, 46] { im.rect(15, y, 26, 2, rgb(0x8a6050)) } im.rect(26, 40, 5, 6, rgb(0xc8a850)) } else { for k in 0..5 { im.rect(20 - k, 40 + k * 4, 16 + k * 2, 2, tone(rgb(0x5a5060), -2.0 + k as f32 * 0.5)) } im.rect(26, 26, 5, 7, rgb(0xffe890)); im.rect(26, 25, 5, 1, rgb(0x3a3040)); im.rect(26, 33, 5, 1, rgb(0x3a3040)) } }
@@ -920,7 +920,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
                 for yb in 0..6 { for xb in 0..ww { let (px, py) = (x + xb, row + yb); if px < 3 || px > 80 || (py < 26 && (px < 10 || px > 73)) { continue } let edge = xb == ww - 1 || yb == 5; let corner = (xb == 0 || xb == ww - 2) && (yb == 0 || yb == 4); im.set(px, py, if edge || corner { rgb(0x4c3c38) } else if yb == 0 { c[4] } else if yb == 4 || xb == ww - 2 { c[2] } else { c[3] }) } } x += ww; k += 1 } }
             // the opening, arched, and black with years of soot
             im.rect(17, 34, 50, 19, rgb(0x1c1214)); im.ell_with(42.0, 34.5, 25.0, 8.0, |_, dy, _, _| if dy < 0.0 { rgb(0x1c1214) } else { 0 });
-            for i in 0..11 { let a = 3.1416 + i as f32 * 0.31416; let (x, y) = (42.0 + a.cos() * 27.0, 34.5 + a.sin() * 10.0); let c = ramp(if i % 2 == 0 { 0xb09c88 } else { 0x9a8474 }); im.ell(x, y, 3.8, 3.0, rgb(0x4c3c38)); im.ell(x, y, 3.0, 2.3, c[3]); im.ell(x - 0.6, y - 0.7, 1.6, 1.0, c[4]) }
+            for i in 0..11 { let a = PI + i as f32 * 0.31416; let (x, y) = (42.0 + a.cos() * 27.0, 34.5 + a.sin() * 10.0); let c = ramp(if i % 2 == 0 { 0xb09c88 } else { 0x9a8474 }); im.ell(x, y, 3.8, 3.0, rgb(0x4c3c38)); im.ell(x, y, 3.0, 2.3, c[3]); im.ell(x - 0.6, y - 0.7, 1.6, 1.0, c[4]) }
             im.rect(20, 46, 44, 5, rgb(0x40201a)); for x in (22..62).step_by(3) { im.rect(x, 48, 2, 2, rgb(if x % 2 == 0 { 0xb84c28 } else { 0x7a3420 })) }
             for (x, y, l) in [(25, 46, 34), (29, 43, 26)] { im.rect(x, y, l, 4, w[0]); im.rect(x + 1, y, l - 2, 3, w[2]); im.rect(x + 1, y, l - 2, 1, w[3]); im.ell(x as f32 + 1.0, y as f32 + 1.7, 2.0, 2.0, w[4]) }
             // the slab, and a pair of iron dogs
@@ -968,7 +968,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
         "cot" | "bed" | "bigbed" => { let ww = if kind == "bigbed" { 32 } else { 16 }; im = Img::new(ww, 42);
             let c = match style { "clinic" => 0x88b4c0u32, "inn" => 0xb85850, "manor" => 0x5c7894, "witch" => 0x86649c, "stone" => 0x8a7a68, _ => [0xc87058, 0x5c88a8, 0x6c9c5c, 0xbc88a8, 0xd0a04c][var as usize % 5] }; let r = ramp(c); let f = ramp(0xa06c40);
             // headboard with a rounded crest and panels
-            for x in 0..ww { let h = (((x as f32 + 0.5) / ww as f32 * 3.1416).sin() * 4.0) as i32; im.rect(x, 4 - h, 1, 12 + h, f[2]); im.set(x, 4 - h, f[4]); im.set(x, 5 - h, f[3]) } for k in 0..ww / 8 { im.rect(1 + k * 8, 5, 6, 6, f[1]); im.rect(1 + k * 8, 5, 6, 1, f[0]) } im.rect(0, 2, 2, 13, f[3]); im.rect(ww - 2, 2, 2, 13, f[1]);
+            for x in 0..ww { let h = (((x as f32 + 0.5) / ww as f32 * PI).sin() * 4.0) as i32; im.rect(x, 4 - h, 1, 12 + h, f[2]); im.set(x, 4 - h, f[4]); im.set(x, 5 - h, f[3]) } for k in 0..ww / 8 { im.rect(1 + k * 8, 5, 6, 6, f[1]); im.rect(1 + k * 8, 5, 6, 1, f[0]) } im.rect(0, 2, 2, 13, f[3]); im.rect(ww - 2, 2, 2, 13, f[1]);
             im.rect(1, 10, ww - 2, 26, rgb(0xf0e8dc)); im.rect(1, 10, ww - 2, 1, rgb(0xb8a8a0));
             for x in 0..ww / 16 { let p = 2 + x * 16; im.rect(p + 1, 11, 10, 7, rgb(0xfffcf4)); im.rect(p, 12, 12, 5, rgb(0xfffcf4)); im.rect(p + 1, 17, 11, 1, rgb(0xc4b8bc)); im.rect(p + 11, 13, 1, 4, rgb(0xd8ccc8)); im.line(p + 3, 14, p + 5, 15, rgb(0xd8ccc8)); im.set(p + 8, 13, rgb(0xd8ccc8)) }
             // a quilt that bulges in the middle and falls over the sides
@@ -1003,7 +1003,7 @@ fn plaza(season: usize) -> Img {
             let along = if y.min(n - 1 - y) < x.min(n - 1 - x) { x } else { y };
             slab(along % 16, edge, 16, 8, along / 16, (x > y) as i32 + 2 * (x + y > n) as i32, 0x9a8e86)
         } else if (50.0..60.0).contains(&d) {
-            let a = ((dy.atan2(dx) / std::f32::consts::TAU + 0.5) * 28.0 * 8.0) as i32;
+            let a = ((dy.atan2(dx) / TAU + 0.5) * 28.0 * 8.0) as i32;
             slab(a % 8, (d - 50.0) as i32, 8, 10, a / 8, 9, 0xa4968a)
         } else {
             let row = (y - 8) / 16; let sx = x - 8 + (row % 2) * 8;

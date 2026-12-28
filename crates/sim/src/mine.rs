@@ -1,4 +1,5 @@
 //! The Underglow: 100 generated floors, five biomes, monsters and combat.
+use std::f32::consts::{PI, TAU};
 use crate::data::*;
 use crate::map::*;
 use crate::rng::{hash2, Rng};
@@ -411,7 +412,7 @@ impl World {
         let (cx, cy) = (self.p.x + dx as f32 * step, self.p.y - 6.0 + dy as f32 * step);
         let base = self.blade_damage(id);
         let crit = cr * if self.p.perk("keen") { 3.0 } else { 1.0 } + if self.charm("keepers_lens") { 0.08 } else { 0.0 };
-        for i in 0..self.mine.as_ref().map(|m| m.mons.len()).unwrap_or(0) {
+        for i in 0..self.mine.as_ref().map_or(0, |m| m.mons.len()) {
             let m = &self.mine.as_ref().unwrap().mons[i];
             let r = if m.k().ai == Ai::Boss { reach + 11.0 } else { reach };
             if m.dead || ((m.x - cx).powi(2) + (m.y - 6.0 - cy).powi(2)).sqrt() > r { continue }
@@ -428,7 +429,7 @@ impl World {
         self.ev.push(Ev::Flash(0.35));
         let (px, py) = (self.p.x, self.p.y);
         let d = 40 + self.p.level(S_COMBAT) as i32 * 8;
-        for i in 0..self.mine.as_ref().map(|m| m.mons.len()).unwrap_or(0) {
+        for i in 0..self.mine.as_ref().map_or(0, |m| m.mons.len()) {
             let m = &self.mine.as_ref().unwrap().mons[i];
             let (dx, dy) = (m.x - px, m.y - py);
             let l = (dx * dx + dy * dy).sqrt().max(1.0);
@@ -510,7 +511,7 @@ impl World {
         let floor = mine.floor;
         let block = |w: &World, map: &Map, x: f32, y: f32| -> bool {
             [(-4.0, -5.0), (4.0, -5.0), (-4.0, 0.0), (4.0, 0.0)].iter().any(|(a, b)| {
-                let (tx, ty) = (((x + a) / TILE).floor() as i32, ((y + b) / TILE).floor() as i32);
+                let (tx, ty) = tile_at(x + a, y + b);
                 map.is_solid(tx, ty) || map.at(tx, ty) == G::Water || map.warp_at(tx, ty).is_some() || w.obj(MapId::Mine, tx, ty).is_some_and(|o| o.solid())
             })
         };
@@ -531,9 +532,9 @@ impl World {
                         m.state = 1;
                         m.t = 0.45;
                         if dist < 120.0 { m.vx = ux * k.speed; m.vy = uy * k.speed }
-                        else { let a = self.rng.f() * 6.28; m.vx = a.cos() * 30.0; m.vy = a.sin() * 30.0 }
+                        else { let a = self.rng.f() * TAU; m.vx = a.cos() * 30.0; m.vy = a.sin() * 30.0 }
                     } else if m.state == 1 {
-                        m.z = (m.t / 0.45 * std::f32::consts::PI).sin().max(0.0) * 9.0;
+                        m.z = (m.t / 0.45 * PI).sin().max(0.0) * 9.0;
                         mv = (m.vx, m.vy);
                         if m.t <= 0.0 { m.state = 0; m.t = 0.5 + self.rng.f() * 0.8; m.z = 0.0; m.vx = 0.0; m.vy = 0.0 }
                     }
@@ -597,7 +598,7 @@ impl World {
                                         let n = if rage { 16 } else { 10 };
                                         let o = self.rng.f();
                                         for j in 0..n {
-                                            let a = (j as f32 + o) / n as f32 * std::f32::consts::TAU;
+                                            let a = (j as f32 + o) / n as f32 * TAU;
                                             mine.shots.push(Shot { x: m.x, y: m.y - 14.0, vx: a.cos() * 62.0, vy: a.sin() * 62.0, life: 3.2, dmg: 22, col: 0xf0b868 });
                                         }
                                         self.ev.push(Ev::Sfx("shoot"));

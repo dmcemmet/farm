@@ -1,4 +1,5 @@
 //! Crops, trees, machines, animals and the overnight update.
+use crate::npc::closest;
 use crate::data::*;
 use crate::map::*;
 use crate::rng::Rng;
@@ -163,11 +164,11 @@ impl World {
     pub(crate) fn settle_into_new_maps(&mut self) {
         let map = static_map(MapId::Town);
         let old = self.objs.remove(&MapId::Town).unwrap_or_default();
-        let kept: Vec<_> = old.into_iter().filter(|(_, o)| matches!(o, Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_))).collect();
+        let kept: Vec<_> = old.into_iter().filter(|(_, o)| o.placed()).collect();
         self.scatter(&[MapId::Town]);
         for ((x, y), o) in kept {
-            let free = |w: &World, x: i32, y: i32| map.inside(x, y) && !map.is_solid(x, y) && matches!(map.at(x, y), G::Grass | G::Sand) && map.spots.values().all(|s| (s.0 - x).abs() + (s.1 - y).abs() > 2) && !matches!(w.obj(MapId::Town, x, y), Some(Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_)));
-            let spot = (0..80i32).find_map(|d| (-d..=d).flat_map(|a| (-d..=d).map(move |b| (a, b))).filter(|(a, b)| a.abs().max(b.abs()) == d).map(|(a, b)| (x + a, y + b)).find(|p| free(self, p.0, p.1)));
+            let free = |w: &World, x: i32, y: i32| map.inside(x, y) && !map.is_solid(x, y) && matches!(map.at(x, y), G::Grass | G::Sand) && map.spots.values().all(|s| (s.0 - x).abs() + (s.1 - y).abs() > 2) && !w.obj(MapId::Town, x, y).is_some_and(Obj::placed);
+            let spot = nearest((x, y), 0..80, |x, y| free(self, x, y));
             let (x, y) = spot.unwrap_or((x, y));
             self.put(MapId::Town, x, y, o);
         }
@@ -181,7 +182,7 @@ impl World {
                 let Some(o) = self.objs.get_mut(&MapId::Farm).and_then(|o| o.remove(&(x, y))) else { continue };
                 if matches!(o, Obj::Tree { kind: 0..=9, .. } | Obj::Rock { .. } | Obj::Weed(_) | Obj::Grass(_) | Obj::Forage(_) | Obj::Dig | Obj::Twig | Obj::Stump { .. } | Obj::BigStump { .. }) { continue }
                 let free = |w: &World, x: i32, y: i32| farm.inside(x, y) && farm.at(x, y) == G::Grass && !w.tile_blocked(MapId::Farm, x, y, false) && w.obj(MapId::Farm, x, y).is_none() && !w.soil.contains_key(&(x, y));
-                let to = (0..60i32).find_map(|d| (-d..=d).flat_map(|p| (-d..=d).map(move |q| (p, q))).filter(|(p, q)| p.abs().max(q.abs()) == d).map(|(p, q)| (x + p, y + q)).find(|t| free(self, t.0, t.1)));
+                let to = nearest((x, y), 0..60, |x, y| free(self, x, y));
                 if let Some((x, y)) = to { self.put(MapId::Farm, x, y, o) }
             }
         }
@@ -198,8 +199,8 @@ impl World {
             stuck.sort();
             for (x, y) in stuck {
                 let Some(o) = self.objs.get_mut(&id).and_then(|o| o.remove(&(x, y))) else { continue };
-                if !matches!(o, Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_)) { continue }
-                let to = (1..60i32).find_map(|d| (-d..=d).flat_map(|a| (-d..=d).map(move |b| (a, b))).filter(|(a, b)| a.abs().max(b.abs()) == d).map(|(a, b)| (x + a, y + b)).find(|t| !bad(t.0, t.1) && self.obj(id, t.0, t.1).is_none() && !(id == MapId::Farm && self.soil.contains_key(t))));
+                if !o.placed() { continue }
+                let to = nearest((x, y), 1..60, |x, y| !bad(x, y) && self.obj(id, x, y).is_none() && !(id == MapId::Farm && self.soil.contains_key(&(x, y))));
                 if let Some((x, y)) = to { self.put(id, x, y, o) }
             }
         }
@@ -324,11 +325,7 @@ impl World {
     }
     pub fn animal_near(&self, t: (i32, i32)) -> Option<usize> {
         let (cx, cy) = (t.0 as f32 * TILE + 8.0, t.1 as f32 * TILE + 10.0);
-        self.animals.iter().enumerate()
-            .filter(|(_, a)| a.map == Some(self.p.map))
-            .map(|(i, a)| (i, (a.x - cx).abs().max((a.y - cy).abs())))
-            .filter(|(_, d)| *d < 15.0)
-            .min_by(|a, b| a.1.total_cmp(&b.1)).map(|a| a.0)
+        closest(self.animals.iter().enumerate().filter(|(_, a)| a.map == Some(self.p.map)).map(|(i, a)| (i, (a.x - cx).abs().max((a.y - cy).abs()))), 15.0)
     }
     pub fn pet_animal(&mut self, i: usize) {
         let shep = self.p.perk("shepherd");

@@ -1,4 +1,5 @@
 //! The whole mutable game state plus the top-level tick.
+use std::f32::consts::TAU;
 use crate::data::*;
 use crate::map::*;
 use crate::rng::Rng;
@@ -117,6 +118,8 @@ pub enum Obj {
     Lift,
 }
 impl Obj {
+    /// Something the player set down, rather than something that grew or fell there.
+    pub fn placed(&self) -> bool { matches!(self, Obj::Chest(_) | Obj::Machine { .. } | Obj::Deco(_)) }
     pub fn solid(&self) -> bool {
         match self {
             Obj::Weed(_) | Obj::Grass(_) | Obj::Forage(_) | Obj::Dig | Obj::Ladder => false,
@@ -269,7 +272,7 @@ impl Player {
         self.inv[self.sel].as_ref()
     }
     pub fn tile(&self) -> (i32, i32) {
-        ((self.x / TILE).floor() as i32, ((self.y - 2.0) / TILE).floor() as i32)
+        tile_at(self.x, self.y - 2.0)
     }
     pub fn count(&self, id: ItemId) -> u32 {
         self.inv.iter().flatten().filter(|s| s.id == id).map(|s| s.n).sum()
@@ -510,7 +513,7 @@ impl World {
     pub fn hour(&self) -> f32 { self.min / 60.0 }
     /// When the sun comes up and goes down today. The longest day falls in the middle of summer, the shortest in the middle of winter.
     pub fn sun(&self) -> (f32, f32) {
-        let k = ((self.day % 112) as f32 - 41.5) / 112.0 * std::f32::consts::TAU;
+        let k = ((self.day % 112) as f32 - 41.5) / 112.0 * TAU;
         (6.0 - 1.0 * k.cos(), 19.0 + 1.6 * k.cos())
     }
     /// Dark enough outside for lamps.
@@ -620,7 +623,7 @@ impl World {
     }
     pub fn box_blocked(&self, m: MapId, x: f32, y: f32, air: bool) -> bool {
         for (dx, dy) in [(-5.0, -6.0), (4.9, -6.0), (-5.0, -0.1), (4.9, -0.1)] {
-            let (tx, ty) = (((x + dx) / TILE).floor() as i32, ((y + dy) / TILE).floor() as i32);
+            let (tx, ty) = tile_at(x + dx, y + dy);
             if self.tile_blocked(m, tx, ty, air) { return true }
         }
         false

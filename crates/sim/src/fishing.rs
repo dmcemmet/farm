@@ -1,4 +1,5 @@
 //! Fishing: visible fish shadows and casting as in Mistria, a catch bar in the spirit of Stardew.
+use std::f32::consts::TAU;
 use crate::data::*;
 use crate::map::*;
 use crate::world::*;
@@ -79,7 +80,7 @@ impl World {
                 let (x, y) = water[self.rng.below(water.len())];
                 if let Some(f) = self.roll_fish() {
                     let d = DATA.fish[f].difficulty;
-                    self.shadows.push(Shadow { x: x as f32 * TILE + 8.0, y: y as f32 * TILE + 8.0, a: self.rng.f() * 6.28, t: self.rng.f() * 3.0, size: if d > 70 { 2 } else if d > 35 { 1 } else { 0 }, fish: f, interested: false });
+                    self.shadows.push(Shadow { x: x as f32 * TILE + 8.0, y: y as f32 * TILE + 8.0, a: self.rng.f() * TAU, t: self.rng.f() * 3.0, size: if d > 70 { 2 } else if d > 35 { 1 } else { 0 }, fish: f, interested: false });
                 }
             }
         }

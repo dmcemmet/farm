@@ -6,8 +6,15 @@ use crate::rng::Rng;
 use crate::world::*;
 
 /// Something a villager can be seen doing.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Doing {
+macro_rules! doings { ($($d:ident),* $(,)?) => {
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+    pub enum Doing { $($d),* }
+    impl Doing {
+        /// By name, as the story scripts write it.
+        pub fn named(s: &str) -> Option<Doing> { [$(($d, stringify!($d))),*].into_iter().find(|d| d.1.eq_ignore_ascii_case(s)).map(|d| d.0) }
+    }
+} }
+doings! {
     Idle, Chat, Stroll, Gaze, Warm,
     // meals and evenings
     Eat, Drink, Cards, Cheer, Dance, Strum, Squeeze,

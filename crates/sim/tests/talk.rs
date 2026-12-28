@@ -12,7 +12,7 @@ fn a_hundred_conversations_each() {
         assert_eq!(v.tales.len(), 10, "{} has {} chapters", n.id, v.tales.len());
         assert!(old + v.quick.len() + v.tales.len() >= 100, "{} has only {}", n.id, old + v.quick.len() + v.tales.len());
         assert!(v.quick.iter().filter(|q| !q.replies.is_empty()).count() >= 3, "{} asks too little", n.id);
-        assert!(v.tales.iter().all(|t| t.beats.iter().any(|b| matches!(b, Beat::Ask(r) if r.len() >= 1))), "{} has a chapter with nothing to answer", n.id);
+        assert!(v.tales.iter().all(|t| t.beats.iter().any(|b| matches!(b, Beat::Ask(r) if !r.is_empty()))), "{} has a chapter with nothing to answer", n.id);
         let mut seen = std::collections::HashSet::new();
         for q in &v.quick { assert!(seen.insert(q.id), "{} says this twice: {}", n.id, q.text) }
     }

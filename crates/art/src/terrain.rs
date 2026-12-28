@@ -1,5 +1,6 @@
 //! Ground baking: the whole map becomes one image with organic borders, banks, cliffs and scattered detail.
 //! Water and lava stay transparent so that animated tiles can show through from below.
+use std::f32::consts::TAU;
 use crate::canvas::*;
 use sim::map::{Map, G};
 
@@ -454,10 +455,10 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
 /// Tileable 32x32 animated liquid. `f` in 0..8.
 pub fn liquid(kind: u8, f: u8) -> Img {
     let mut im = Img::new(32, 32);
-    let t = f as f32 / 8.0 * 6.283;
+    let t = f as f32 / 8.0 * TAU;
     // 0 river/lake, 1 sea, 2 cave, 3 lava, 4 winter
     let (a, b, c) = [(0x4a9ad8u32, 0x62b0e4, 0xb8ecff), (0x3488c8, 0x48a4d8, 0xb0f0f8), (0x2e6480, 0x3a7890, 0x80d0d8), (0xd84820, 0xf07828, 0xffe070), (0x70a8d0, 0x88bcdc, 0xe0f8ff)][kind as usize];
-    let k = 6.2832 / 32.0;
+    let k = TAU / 32.0;
     for y in 0..32 { for x in 0..32 {
         let (fx, fy) = (x as f32 * k, y as f32 * k);
         let v = (fx * 2.0 + (fy * 1.0 + t).sin() * 1.3).sin() + (fy * 3.0 + (fx * 2.0 - t).sin() * 1.1).sin() * 0.9 + (fx + fy * 2.0 + t).sin() * 0.5;

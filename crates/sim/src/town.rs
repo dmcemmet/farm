@@ -384,8 +384,7 @@ impl World {
         (have.min(need), need)
     }
     pub fn add_quest(&mut self, id: &str) {
-        if !self.quests.iter().any(|q| q == id) && !self.quests_done.contains(id) {
-            self.quests.push(id.into());
+        if self.quiet_quest(id) {
             let t = &DATA.quests.iter().find(|q| q.id == id).unwrap_or_else(|| panic!("quest {id}")).title;
             self.toast(format!("New quest: {t}"));
             self.sfx("quest");
@@ -393,10 +392,10 @@ impl World {
     }
     pub fn check_quests(&mut self) {
         // tutorials open up as the days go by
-        if self.day >= 1 { for q in ["start_fish"] { self.quiet_quest(q) } }
-        if self.day >= 3 { for q in ["start_museum", "start_cook", "start_friends"] { self.quiet_quest(q) } }
-        if self.day >= 6 { self.quiet_quest("start_animal") }
-        if self.flag("mine_open") { for q in ["start_smelt", "start_upgrade"] { self.quiet_quest(q) } }
+        if self.day >= 1 { self.quiet_quest("start_fish"); }
+        if self.day >= 3 { for q in ["start_museum", "start_cook", "start_friends"] { self.quiet_quest(q); } }
+        if self.day >= 6 { self.quiet_quest("start_animal"); }
+        if self.flag("mine_open") { for q in ["start_smelt", "start_upgrade"] { self.quiet_quest(q); } }
         for id in self.quests.clone() {
             let q = DATA.quests.iter().find(|q| q.id == id).unwrap();
             let (h, n) = self.quest_progress(q);
@@ -413,8 +412,11 @@ impl World {
             }
         }
     }
-    fn quiet_quest(&mut self, id: &str) {
-        if !self.quests.iter().any(|q| q == id) && !self.quests_done.contains(id) { self.quests.push(id.into()) }
+    /// Add a quest to the journal without a word. False if it was there already.
+    fn quiet_quest(&mut self, id: &str) -> bool {
+        let new = !self.quests.iter().any(|q| q == id) && !self.quests_done.contains(id);
+        if new { self.quests.push(id.into()) }
+        new
     }
 
     /// Debug/harness helper: jump to a date.

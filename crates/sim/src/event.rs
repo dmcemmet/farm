@@ -49,12 +49,6 @@ pub struct Scene {
     /** The player is only watching. */ pub absent: bool,
 }
 
-/// Every pastime by name, for `act`.
-fn doing(s: &str) -> Option<crate::life::Doing> {
-    use crate::life::Doing::*;
-    [Idle, Chat, Gaze, Warm, Eat, Drink, Cards, Cheer, Dance, Strum, Squeeze, Serve, Cook, Knead, Stir, Hammer, Saw, Chop, Weave, Write, Teach, Learn, Tinker, Dust, Sweep, Coil, Net, Dig, Tend, Fish, Water, Rake, Read, Knit, Paint, Carve, Play, Pray, Spyglass].into_iter().find(|d| format!("{d:?}").eq_ignore_ascii_case(s))
-}
-
 fn dir(s: Option<&str>) -> Dir {
     match s { Some("up") => Dir::Up, Some("left") => Dir::Left, Some("right") => Dir::Right, _ => Dir::Down }
 }
@@ -189,7 +183,7 @@ impl World {
                 }
                 "face" => { let d = dir(w.get(1).copied()); if w[0] == "player" { self.p.dir = d } else if let Some(a) = s.actors.iter_mut().find(|a| a.id == w[0]) { a.dir = d } }
                 "act" => {
-                    let d = if w[1] == "stop" { None } else { Some(doing(w[1]).unwrap_or_else(|| panic!("nobody knows how to {} in {}", w[1], s.id))) };
+                    let d = if w[1] == "stop" { None } else { Some(crate::life::Doing::named(w[1]).unwrap_or_else(|| panic!("nobody knows how to {} in {}", w[1], s.id))) };
                     for a in s.actors.iter_mut().filter(|a| w[0] == "all" || a.id == w[0]) { let to = w.get(2).map_or(a.dir, |x| dir(Some(x))); a.act = d.map(|d| (d, to)); a.dir = to }
                 }
                 "look" => s.look = if w[0] == "player" { None } else { Some((px(w[0]), py(w[1]))) },

@@ -1,4 +1,5 @@
 //! Overlay while walking around: clock, meters, hotbar, toasts, fishing, dialogue.
+use std::f32::consts::TAU;
 use crate::input::*;
 use crate::ui::*;
 use art::canvas::*;
@@ -61,7 +62,6 @@ fn season_icon(s: usize) -> Img {
     })
 }
 
-#[allow(clippy::too_many_arguments)]
 pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Option<&Banner>, hint: Option<&str>, spell: usize, idle: f32, clock: bool) -> Option<usize> {
     let (vw, vh) = (cx.w(), cx.h());
     // date, time, purse, and a round clock face
@@ -83,7 +83,7 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
             let c = if d < 16.8 { let k = 0.25 - d / 60.0 + (bayer(x, y) - 0.5) * 0.12; tone(rgb(0xe9dfc8), k) } else if d < 17.8 { rgb(0x4a4036) } else if d < 20.6 { b[(2.0 + lit * 1.8).round().clamp(0.0, 4.0) as usize] } else if d < 21.6 { rgb(0x1d1a18) } else { continue };
             m.set(x, y, c);
         } }
-        for h in 0..12 { let a = h as f32 * std::f32::consts::TAU / 12.0; let (s, c) = a.sin_cos(); if h % 3 == 0 { m.thick(21.5 + s * 12.6, 21.5 - c * 12.6, 21.5 + s * 14.8, 21.5 - c * 14.8, 0.8, rgb(0x4a4036)) } else { m.set((21.5 + s * 14.6).round() as i32, (21.5 - c * 14.6).round() as i32, rgb(0x7a6c5a)) } }
+        for h in 0..12 { let a = h as f32 * TAU / 12.0; let (s, c) = a.sin_cos(); if h % 3 == 0 { m.thick(21.5 + s * 12.6, 21.5 - c * 12.6, 21.5 + s * 14.8, 21.5 - c * 14.8, 0.8, rgb(0x4a4036)) } else { m.set((21.5 + s * 14.6).round() as i32, (21.5 - c * 14.6).round() as i32, rgb(0x7a6c5a)) } }
         m
     });
     let (fx, fy) = (vw - 49, 7 + up);
@@ -93,7 +93,7 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
     let hands = cx.sprite("hands", &[tick as u32, late as u32], || {
         let mut m = Img::new(44, 44);
         let ink = rgb(if late { 0xa84838 } else { 0x35302b });
-        for (turn, len, wd) in [(tick as f32 / 72.0, 7.5, 1.1), ((tick % 6) as f32 / 6.0, 12.0, 0.5)] { let (s, c) = (turn * std::f32::consts::TAU).sin_cos(); m.thick(21.5 - s * 2.0, 21.5 + c * 2.0, 21.5 + s * len, 21.5 - c * len, wd, ink) }
+        for (turn, len, wd) in [(tick as f32 / 72.0, 7.5, 1.1), ((tick % 6) as f32 / 6.0, 12.0, 0.5)] { let (s, c) = (turn * TAU).sin_cos(); m.thick(21.5 - s * 2.0, 21.5 + c * 2.0, 21.5 + s * len, 21.5 - c * len, wd, ink) }
         m.rect(20, 20, 3, 3, rgb(0xa48c62)); m.set(21, 21, rgb(0xf0e0b8)); m
     });
     cx.put(hands, fx, fy);
@@ -123,8 +123,6 @@ pub fn draw(cx: &mut Cx, w: &World, toasts: &[Toast], gots: &[Got], banner: Opti
     let hw = 12 * 21 + 5;
     let (hx, hy) = ((vw - hw) / 2, vh - 27);
     let hx = hx.min(vw - 98 - hw).max(4);
-    let low = w.p.y as i32 + 40 > 999_999;
-    let _ = low;
     // a brass rail with the panes hung along it
     cx.fill(r(hx + 2, hy + 21, hw - 4, 4), 0xff1d1a18); cx.fill(r(hx + 3, hy + 22, hw - 6, 2), BRASS); cx.fill(r(hx + 3, hy + 22, hw - 6, 1), 0xfff0d088);
     for e in [hx, hx + hw - 5] { cx.fill(r(e, hy + 19, 5, 8), 0xff1d1a18); cx.fill(r(e + 1, hy + 20, 3, 6), BRASS); cx.fill(r(e + 1, hy + 20, 3, 1), 0xffffe8a8) }
