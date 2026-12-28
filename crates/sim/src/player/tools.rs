@@ -1,6 +1,19 @@
 //! Swinging a tool, and what it does to whatever it hits.
 use super::*;
 
+/// What a blow takes off a tree, by the metal of the axe. A grown tree stands 14.
+pub const AXE: [i32; 6] = [2, 3, 4, 6, 8, 12];
+/// What a blow takes off a rock, by the metal of the pickaxe.
+pub const PICK: [i32; 6] = [1, 2, 3, 4, 6, 9];
+/// The gems in each stretch of the mine.
+pub const GEMS: [[&str; 3]; 5] = [
+    ["quartz", "amethyst", "topaz"],
+    ["quartz", "aquamarine", "jade"],
+    ["amethyst", "emerald", "jade"],
+    ["ruby", "emerald", "diamond"],
+    ["diamond", "moonstone", "ruby"],
+];
+
 impl World {
     pub fn swing(&mut self, tool: ItemId, target: (i32, i32), charge: u8) {
         if self.p.act.is_some() {
@@ -171,7 +184,7 @@ impl World {
 
     pub(super) fn chop(&mut self, x: i32, y: i32, tier: u8) {
         let m = self.p.map;
-        let dmg = [2, 3, 4, 6, 8, 12][tier.min(5) as usize] + if self.p.perk("lumberjack") { 2 } else { 0 };
+        let dmg = AXE[tier.min(5) as usize] + if self.p.perk("lumberjack") { 2 } else { 0 };
         let Some(o) = self.obj(m, x, y).cloned() else { return };
         match o {
             Obj::Tree { kind, stage, hp, fruit, age } => {
@@ -259,7 +272,7 @@ impl World {
 
     pub fn pick(&mut self, x: i32, y: i32, tier: u8) {
         let m = self.p.map;
-        let dmg = [1, 2, 3, 4, 6, 9][tier.min(5) as usize] + self.p.buff("mining").max(0) / 2;
+        let dmg = PICK[tier.min(5) as usize] + self.p.buff("mining").max(0) / 2;
         match self.obj(m, x, y).cloned() {
             Some(Obj::Rock { kind, hp }) => {
                 if kind == 9 && tier < 2 {
@@ -301,16 +314,7 @@ impl World {
         let (id, n, xp): (&str, u32, u32) = match kind {
             0 => ("stone", self.rng.range(1, 2) as u32, 2),
             1..=5 => (ROCKS[kind as usize], self.rng.range(1, 3) as u32 + bonus, [5, 8, 11, 15, 25][kind as usize - 1]),
-            6 => {
-                let g: &[&str] = match deep / 20 {
-                    0 => &["quartz", "amethyst", "topaz"],
-                    1 => &["quartz", "aquamarine", "jade"],
-                    2 => &["amethyst", "emerald", "jade"],
-                    3 => &["ruby", "emerald", "diamond"],
-                    _ => &["diamond", "moonstone", "ruby"],
-                };
-                (*self.rng.pick(g), 1, 14)
-            }
+            6 => (*self.rng.pick(&GEMS[(deep / 20).min(4) as usize]), 1, 14),
             7 => ("coal", self.rng.range(1, 2) as u32, 4),
             8 => ("geode", 1, 8),
             _ => ("stone", 12, 15),

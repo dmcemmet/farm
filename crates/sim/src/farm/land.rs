@@ -1,6 +1,16 @@
 //! Laying out the farm and the wild places: trees, rocks, forage.
 use super::*;
 
+/// What can be picked in the wild, season by season.
+pub const FORAGE: [[&str; 5]; 4] = [
+    ["wild_leek", "dandelion", "violet", "fiddlehead", "morel"],
+    ["wild_grape", "sweet_pea", "spiceberry", "chanterelle", "fiddlehead"],
+    ["hazelnut", "blackberry", "elderberry", "red_cap", "chanterelle"],
+    ["winter_fern", "frost_berry", "snow_truffle", "crocus", "holly"],
+];
+/// What the tide leaves on the beach, all year.
+pub const SHORE: [&str; 5] = ["sea_shell", "coral", "sea_glass", "driftwood", "sea_shell"];
+
 impl World {
     pub fn farm_building_blocks(&self, x: i32, y: i32) -> bool {
         use crate::player::*;
@@ -192,12 +202,6 @@ impl World {
 
     pub(super) fn spawn_forage(&mut self) {
         let s = self.season();
-        let table: [&[&str]; 4] = [
-            &["wild_leek", "dandelion", "violet", "fiddlehead", "morel"],
-            &["wild_grape", "sweet_pea", "spiceberry", "chanterelle", "fiddlehead"],
-            &["hazelnut", "blackberry", "elderberry", "red_cap", "chanterelle"],
-            &["winter_fern", "frost_berry", "snow_truffle", "crocus", "holly"],
-        ];
         for (id, n, cap) in
             [(MapId::Forest, 5, 14), (MapId::Town, 2, 5), (MapId::Mountain, 2, 6), (MapId::Beach, 3, 8), (MapId::Farm, 1, 3)]
         {
@@ -217,9 +221,9 @@ impl World {
                     let o = if self.rng.chance(0.18) {
                         Obj::Dig
                     } else if id == MapId::Beach {
-                        Obj::Forage(it(self.rng.pick(&["sea_shell", "coral", "sea_glass", "driftwood", "sea_shell"])))
+                        Obj::Forage(it(self.rng.pick(&SHORE)))
                     } else {
-                        Obj::Forage(it(self.rng.pick(table[s])))
+                        Obj::Forage(it(self.rng.pick(&FORAGE[s])))
                     };
                     self.put(id, x, y, o);
                     break;

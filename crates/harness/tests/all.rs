@@ -19,9 +19,7 @@ fn random_input() {
     }
 }
 #[test]
-fn almanac_is_current() {
-    assert!(
-        std::fs::read_to_string(almanac::path()).is_ok_and(|t| t.replace("\r\n", "\n") == almanac::text()),
-        "run `cargo run --release -p harness -- docs`"
-    );
+fn wiki_is_current_and_its_links_lead_somewhere() {
+    let bad = wiki::faults();
+    assert!(bad.is_empty(), "run `cargo run --release -p harness -- docs`\n{}", bad.join("\n"));
 }

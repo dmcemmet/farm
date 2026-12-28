@@ -1,6 +1,28 @@
 //! Using, eating and casting whatever is in hand.
 use super::*;
 
+/// What a dive brings up: from the sea, and from rivers and lakes.
+pub const DIVES: [[&str; 5]; 2] =
+    [["sea_shell", "coral", "sea_glass", "driftwood", "glass_float"], ["clay", "sea_glass", "old_coin", "stone", "moth_dust"]];
+
+/// What eating something does for the next seven hours: (what for, how much).
+pub fn tonic(id: &str) -> &'static [(&'static str, i32)] {
+    match id {
+        "pepper_poppers" => &[("speed", 1), ("farming", 1)],
+        "miners_lunch" => &[("mining", 2), ("defence", 2)],
+        "spicy_eel" => &[("luck", 1), ("speed", 1)],
+        "chowder" => &[("fishing", 2)],
+        "tomato_stew" => &[("defence", 4)],
+        "pumpkin_soup" => &[("luck", 2), ("defence", 2)],
+        "mushroom_risotto" => &[("attack", 4)],
+        "fruit_tart" => &[("speed", 1)],
+        "starlit_supper" => &[("speed", 1), ("luck", 2), ("attack", 5), ("defence", 5)],
+        "corn_chowder" => &[("farming", 2)],
+        "honey" => &[("speed", 1)],
+        _ => &[],
+    }
+}
+
 impl World {
     pub(super) fn pick_up_object(&mut self, x: i32, y: i32) {
         let m = self.p.map;
@@ -175,21 +197,7 @@ impl World {
         }
         self.p.stamina = (self.p.stamina + e).clamp(0.0, self.p.max_stamina);
         self.p.health = (self.p.health + e * 0.45).clamp(1.0, self.p.max_health);
-        let b: &[(&str, i32)] = match id.key() {
-            "pepper_poppers" => &[("speed", 1), ("farming", 1)],
-            "miners_lunch" => &[("mining", 2), ("defence", 2)],
-            "spicy_eel" => &[("luck", 1), ("speed", 1)],
-            "chowder" => &[("fishing", 2)],
-            "tomato_stew" => &[("defence", 4)],
-            "pumpkin_soup" => &[("luck", 2), ("defence", 2)],
-            "mushroom_risotto" => &[("attack", 4)],
-            "fruit_tart" => &[("speed", 1)],
-            "starlit_supper" => &[("speed", 1), ("luck", 2), ("attack", 5), ("defence", 5)],
-            "corn_chowder" => &[("farming", 2)],
-            "honey" => &[("speed", 1)],
-            _ => &[],
-        };
-        for (k, a) in b {
+        for (k, a) in tonic(id.key()) {
             self.p.buffs.retain(|x| x.kind != *k);
             self.p.buffs.push(Buff { kind: k.to_string(), amount: *a, left: 420.0 });
         }
@@ -216,12 +224,7 @@ impl World {
         self.stats.insert(key, self.day + 1);
         self.tire(3.0, S_FISH);
         if self.rng.chance(0.45) {
-            let v: &[&str] = if self.p.map == MapId::Beach {
-                &["sea_shell", "coral", "sea_glass", "driftwood", "glass_float"]
-            } else {
-                &["clay", "sea_glass", "old_coin", "stone", "moth_dust"]
-            };
-            let id = it(self.rng.pick(v));
+            let id = it(self.rng.pick(&DIVES[(self.p.map != MapId::Beach) as usize]));
             self.give(Stack::new(id, 1));
             self.xp(S_ARCH, 5);
         }

@@ -9,7 +9,7 @@ const HELP: &str = "harness <command> [name..]
   gpu       compare the graphics card with the reference renderer
   bot       random input; --seeds N --frames N
   power     what the game costs to run
-  docs      rewrite docs/ALMANAC.md and docs/img from the game
+  docs      rewrite docs/wiki and docs/img from the game
   words     the English of a data file, laid out for translating: words talk/maren.txt
   polish    the scenes in Polish, to out/polish, and whatever is still in English
   film      lay the shots of a story scene out on a sheet in out/film
@@ -88,7 +88,7 @@ fn main() {
                 }
             })
         }
-        "docs" => almanac::write().unwrap(),
+        "docs" => wiki::write().unwrap(),
         "all" => {
             bad += list(scenarios::ALL, &want) + list(checks::ALL, &want) + goldens(&want, false) + card(&want) + bots(8, 4000);
             power()

@@ -1,6 +1,20 @@
 //! Digging out a floor, and what is found on it.
 use super::*;
 
+/// Set out on a treasure floor, one of them.
+pub const TREASURE: [(&str, u32); 10] = [
+    ("geode", 3),
+    ("bread", 4),
+    ("speed_gro", 10),
+    ("topaz", 2),
+    ("mana_drop", 1),
+    ("coal", 12),
+    ("starlight_jelly", 1),
+    ("heat_scroll", 1),
+    ("heart_crystal", 1),
+    ("stamina_fruit", 1),
+];
+
 impl World {
     pub fn enter_mine_gate(&mut self) {
         if !self.flag("mine_open") {
@@ -120,19 +134,7 @@ impl World {
             }
             FloorKind::Lever => objs.push((far, Obj::Lever(false))),
             FloorKind::Treasure => {
-                let v: &[(&str, u32)] = &[
-                    ("geode", 3),
-                    ("bread", 4),
-                    ("speed_gro", 10),
-                    ("topaz", 2),
-                    ("mana_drop", 1),
-                    ("coal", 12),
-                    ("starlight_jelly", 1),
-                    ("heat_scroll", 1),
-                    ("heart_crystal", 1),
-                    ("stamina_fruit", 1),
-                ];
-                let (i, n) = *r.pick(v);
+                let (i, n) = *r.pick(&TREASURE);
                 objs.push((far, Obj::Treasure(Stack::new(it(i), n))));
             }
             FloorKind::Fountain => objs.push((far, Obj::Fountain(false))),

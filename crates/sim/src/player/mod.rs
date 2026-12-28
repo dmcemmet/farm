@@ -6,9 +6,9 @@ use crate::world::*;
 mod hands;
 mod interact;
 mod tools;
-pub use hands::spell_info;
+pub use hands::{spell_info, tonic, DIVES};
 pub use interact::prop_hint;
-pub use tools::charge_area;
+pub use tools::{charge_area, AXE, GEMS, PICK};
 
 pub const REACH: f32 = 30.0;
 

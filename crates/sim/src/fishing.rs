@@ -4,6 +4,9 @@ use crate::map::*;
 use crate::world::*;
 use std::f32::consts::TAU;
 
+/// What sometimes comes up on the hook along with a fish.
+pub const SNAGS: [&str; 8] = ["geode", "old_coin", "sea_glass", "coal", "silver_ore", "topaz", "bait", "glass_float"];
+
 #[derive(Clone, Debug)]
 pub struct Shadow {
     pub x: f32,
@@ -351,16 +354,7 @@ impl World {
                         self.fest_score(1)
                     }
                     if self.rng.chance(0.08) || self.p.perk("treasure") && self.rng.chance(0.12) {
-                        let t = *self.rng.pick(&[
-                            "geode",
-                            "old_coin",
-                            "sea_glass",
-                            "coal",
-                            "silver_ore",
-                            "topaz",
-                            "bait",
-                            "glass_float",
-                        ]);
+                        let t = *self.rng.pick(&SNAGS);
                         self.give(Stack::new(it(t), 1));
                     }
                     self.sfx("catch");

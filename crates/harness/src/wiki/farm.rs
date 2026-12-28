@@ -1,0 +1,270 @@
+//! Growing, gathering, keeping, catching and digging.
+use super::*;
+use sim::farm::*;
+use sim::loot::*;
+use sim::mine::*;
+use sim::player::*;
+
+pub(super) fn crops() -> String {
+    let d = &DATA.crops;
+    let mut o = format!(
+        "{} kinds. Till with the hoe, plant, and water every day; rain does it for you. A crop that is out of its season when the season turns dies overnight, and one that was dry simply doesn't grow that day.\n\n![A summer farm](../img/sample_summer.png)\n\n",
+        d.len()
+    );
+    for (s, name) in SEASONS.iter().enumerate() {
+        let v: Vec<_> = d.iter().filter(|c| c.seasons[s]).collect();
+        let _ = writeln!(o, "## {name}\n\n{}.\n", plural(v.len(), "kind"));
+        table(
+            &mut o,
+            "Crop | How it grows | Days | Then every | A plant gives | Seed | Sells for",
+            v.into_iter().map(|c| {
+                format!(
+                    "{} | {} | {} | {} | {} | {} | {}",
+                    pic(c.item),
+                    img(&format!("crops/{}", c.item.key()), "", 320),
+                    c.days(),
+                    if c.regrow > 0 { format!("{} days", c.regrow) } else { "–".into() },
+                    if c.yields.0 == c.yields.1 { c.yields.0.to_string() } else { format!("{} to {}", c.yields.0, c.yields.1) },
+                    if c.seed_price > 0 { gold(c.seed_price) } else { "not sold".into() },
+                    gold(c.item.def().price)
+                )
+            }),
+        );
+    }
+    o.push_str("Starpetal seeds come only from Zephyrine's cart, and the first lanternbloom seeds are [a present](@/story.md) in the third year. Any crop can be turned back into two seeds in a [Seed Maker](@/items.md#seed_maker).\n\n");
+    o.push_str("## Quality\n\nA harvest can be plain, silver, gold or lucent, worth 1, 1.25, 1.5 and 2 times as much. Your farming skill and the compost in the soil decide the odds. Lucent needs Moonlit Compost.\n\n");
+    o.push_str("## Compost\n\nOne to a tile, before or after planting. It stays until the soil goes back to grass.\n\n");
+    table(
+        &mut o,
+        "Compost | What it does",
+        DATA.items.iter().filter(|i| i.cat == Cat::Fertilizer).map(|i| format!("{} | {}", pic(it(&i.id)), i.desc)),
+    );
+    o.push_str("## Sprinklers\n\nThey water at dawn, every day. The dark square is the sprinkler itself.\n\n");
+    let kinds = DATA.items.iter().filter(|i| i.id.starts_with("sprinkler"));
+    let mut v: Vec<_> = kinds.map(|i| (sprinkled(&i.id, (0, 0)).len(), i)).collect();
+    v.sort_by_key(|s| s.0);
+    table(
+        &mut o,
+        "Sprinkler | Reach | Tiles | Made from | Learned",
+        v.into_iter().map(|(n, i)| {
+            let r = DATA.recipes.iter().find(|r| r.out.key() == i.id).unwrap();
+            format!(
+                "{} | {} | {n} | {} | {}",
+                pic(r.out),
+                img(&format!("sprinklers/{}", i.id), "", 110),
+                made_from(r),
+                unlock(&r.unlock)
+            )
+        }),
+    );
+    o.push_str("## Crows\n\nWith more than fifteen crops in the ground, up to three crows a night will come for them. A [Scarecrow](@/items.md#scarecrow) keeps them off everything within eight tiles.\n");
+    o
+}
+
+pub(super) fn trees() -> String {
+    let mut o = String::from("## Fruit trees\n\nMina sells saplings from town rank 4. Plant them on open grass. They're grown in 21 days, need no water, and bear one fruit a day in their season, holding up to three until you shake the tree. The older the tree, the better the fruit: silver after a year, gold after two, lucent after three.\n\n");
+    table(
+        &mut o,
+        "Tree | | Bears in | Sapling | Fruit sells for",
+        sim::world::FRUIT_TREES.iter().map(|(k, s)| {
+            let sap = it(&format!("{k}_sapling"));
+            format!(
+                "{} | {} | {} | {} at {} | {}",
+                pic(it(k)),
+                img(&format!("trees/{k}"), "", 64),
+                SEASONS[*s],
+                pic(sap),
+                gold(sap.def().price * 4),
+                gold(it(k).def().price)
+            )
+        }),
+    );
+    let _ = writeln!(
+        o,
+        "![The orchard](../img/farm_orchard.png)\n\n## Wild trees\n\n{}\n\nTen kinds, in summer above and fall below. Willows keep to the water, and pines and spruces to the ridge. A grown tree gives 9 to 13 {}, some {} and often an {} or {}, which you can plant. The stump gives a little more. Big old stumps want a copper axe and give {}.\n",
+        img("trees/wild", "Ten wild trees", 640),
+        pic(it("wood")),
+        pic(it("sap")),
+        pic(it("acorn")),
+        pic(it("pine_cone")),
+        pic(it("hardwood"))
+    );
+    o.push_str("## Wild food\n\nNew things come up every night, most of all in the Whisperwood. What's left when the season turns is gone. The better your foraging, the more likely it is to be silver or gold.\n\n");
+    table(
+        &mut o,
+        "Season | What there is",
+        FORAGE.iter().enumerate().map(|(s, v)| format!("{} | {}", SEASONS[s], list(v, |k| pic(it(k))))),
+    );
+    let mut shore = SHORE.to_vec();
+    shore.dedup();
+    shore.truncate(4);
+    let _ = writeln!(o, "On the beach, all year: {}. Mushrooms grow in the mine as well.\n", list(shore, |k| pic(it(k))));
+    let _ = writeln!(
+        o,
+        "## Digging and diving\n\nA cracked patch of ground is worth a stroke of the hoe. Half the time it hides something the [museum](@/museum.md) hasn't got.\n\nJump into any water and press jump again to dive. Each stretch of water has something to find once a day at most. From the sea: {}. From rivers and lakes: {}.\n",
+        list(&DIVES[0], |k| pic(it(k))),
+        list(&DIVES[1], |k| pic(it(k)))
+    );
+    o
+}
+
+pub(super) fn animals() -> String {
+    let mut o = String::from("[Mend the coop or the barn](@/rebuilding.md) first, then see Hollis at the ranch. Stroke each animal once a day; it gives you what it has at the same time.\n\n![The pasture](../img/farm_pasture.png)\n\n");
+    table(
+        &mut o,
+        "Animal | Coats, common to rare | Lives in | Price | Grown after | Gives",
+        ANIMALS.iter().map(|a| {
+            let more = if a.id == "chicken" { format!(", {} from a golden hen", pic(it("golden_egg"))) } else { String::new() };
+            format!(
+                "**{}** | {} | {} | {} | {} days | {}{}{more}, every {}",
+                a.name,
+                img(&format!("animals/{}", a.id), "", 64 * a.coats.len() as i32),
+                if a.barn { "Barn" } else { "Coop" },
+                gold(a.price),
+                a.grown,
+                pic(it(a.product)),
+                if a.large != a.product { format!(", sometimes {}", pic(it(a.large))) } else { String::new() },
+                if a.every == 1 { "day".into() } else { format!("{} days", a.every) },
+            )
+        }),
+    );
+    let _ = writeln!(
+        o,
+        "## Keeping them happy\n\n- They eat grass outdoors on dry days from spring to fall, and a bale of {} each from the loft otherwise. Cutting grass with the scythe fills the loft.\n- An animal that goes hungry likes you less and may give nothing.\n- A fond, cheerful animal gives better quality, and larger eggs and milk.\n- Pigs find truffles rather than giving them. Look on the grass.\n\n## Room\n\nA coop or barn holds {}, then {} and {} as Bram enlarges it.\n\n## Young ones\n\nFeed a {} to a grown animal at three hearts or more, with room to spare, and there's a little one in the morning. It mostly takes after its parent, and three times in ten its coat is one step rarer. The two rarest coats can't be bought.\n",
+        pic(it("hay")),
+        COOP_CAP[1],
+        COOP_CAP[2],
+        COOP_CAP[3],
+        pic(it("heart_treat"))
+    );
+    o
+}
+
+const WATERS: [(&str, &str); 5] = [
+    ("river", "the river, in the village and the Whisperwood"),
+    ("lake", "still water: your own pond, the Whisperwood pond and the tarn on the ridge"),
+    ("sea", "the beach and the village quay"),
+    ("mine", "pools in the mine"),
+    ("lava", "lava in the Cinderways"),
+];
+
+pub(super) fn fish() -> String {
+    let d = &DATA.fish;
+    let mut o = format!(
+        "{} kinds.\n\n![Fishing](../img/fishing.png)\n\nHold to cast further. Dark shapes in the water are fish: drop the float close to one and it'll come. Press when the float dips, then hold and let go to keep the bar over the fish until it's landed. Never letting it out of the bar makes for a better fish. {} halves the wait, and each level and each new rod makes the bar longer. Now and then something else comes up too: {}.\n\n",
+        d.len(),
+        pic(it("bait")),
+        list(sim::fishing::SNAGS, |k| pic(it(k)))
+    );
+    table(
+        &mut o,
+        "Fish | Where | Season | Hours | Weather | Difficulty | Swims | Sells for",
+        d.iter().map(|f| {
+            format!(
+                "{} | {} | {} | {} | {} | {} | {} | {}",
+                pic(f.item),
+                if f.item.key() == "anglerlight" { "mine, from floor 81".into() } else { f.places.join(", ") },
+                seasons(&f.seasons),
+                if f.hours == (6, 26) { "Any".into() } else { format!("{} to {}", hour(f.hours.0), hour(f.hours.1)) },
+                match f.weather.as_str() {
+                    "rain" => "Rain",
+                    "sun" => "Dry",
+                    _ => "Any",
+                },
+                f.difficulty,
+                match f.style {
+                    FishStyle::Smooth => "steadily",
+                    FishStyle::Dart => "in darts",
+                    FishStyle::Mixed => "every which way",
+                    FishStyle::Sinker => "low",
+                },
+                gold(f.item.def().price)
+            )
+        }),
+    );
+    o.push_str("## Waters\n\n");
+    for (k, t) in WATERS {
+        assert!(d.iter().any(|f| f.places.iter().any(|p| p == k)), "wiki: nothing swims in the {k}");
+        let _ = writeln!(o, "- **{}**: {t}", k[..1].to_uppercase() + &k[1..]);
+    }
+    o
+}
+
+pub(super) fn mine() -> String {
+    let mut o = String::from("The Underglow lies under Hollow Ridge: a hundred floors, dug afresh every day. The gate opens at town rank 2, once you've met Vesper.\n\n![In the mine](../img/mine_1.png)\n\n## Getting down\n\n- Break rocks until a ladder turns up. The fewer are left, the better the odds. Fallen monsters sometimes leave one too.\n- The lift stops at every fifth floor you've reached.\n- Some floors are different: a **sealed arena** opens when every monster is gone, a **lever** has to be found, a **treasure** floor has one thing set out for you, and a **fountain** gives back 20 health and stamina.\n- On floors 20, 40, 60 and 80 a lampkeeper's seal wants an offering, once.\n- If your health runs out you wake at home, short of a tenth of your gold (1000g at most) and a quarter of your strength.\n\n");
+    let ores = ["copper_ore", "iron_ore", "silver_ore", "gold_ore", "glimmer_ore"];
+    table(
+        &mut o,
+        "Floors | | What it's like | Ore | Gems | Seal at the bottom",
+        BIOMES.iter().enumerate().map(|(b, n)| {
+            let end = (b as u32 + 1) * 20;
+            format!(
+                "{} to {end} | **{n}** | {} | {} | {} | {}",
+                end - 19,
+                words::BIOMES[b],
+                pic(it(ores[b])),
+                list(&GEMS[b], |g| pic(it(g))),
+                seal_cost(end).map_or("–".into(), |c| needs(&c))
+            )
+        }),
+    );
+    let _ = writeln!(
+        o,
+        "Stone, {} and the odd {} are everywhere. Emeric opens geodes for 25g; the deeper you've been, the better they are.\n\nA treasure floor holds one of {}.\n",
+        pic(it("coal")),
+        pic(it("geode")),
+        needs(&TREASURE)
+    );
+    o.push_str("## Monsters\n\n");
+    table(
+        &mut o,
+        "| Monster | Floors | Health | Hits for | Leaves | ",
+        MONSTERS.iter().map(|m| {
+            let floors = match m.biome {
+                b if b < 5 => format!("{} to {}", b * 20 + 1, b * 20 + 20),
+                _ => "100".into(),
+            };
+            format!(
+                "{} | **{}** | {floors} | {} | {} | {} | {}",
+                img(&format!("monsters/{}", m.id), "", 64),
+                m.name,
+                m.hp,
+                m.dmg,
+                pic(it(m.loot)),
+                words::find(&words::MONSTERS, m.id)
+            )
+        }),
+    );
+    o.push_str("## Things left behind\n\nPacks, urns and strongboxes stand against the walls. Packs hold ore, coal, food and scraps of writing from the people who worked here, ten in all. Urns hold gems, coins and relics, or a beetle. Strongboxes hold a weapon or charm you haven't got, or gold, bars and a gem. There's always one the first time you reach every tenth floor.\n\n![Packs, urns and strongboxes](../img/mine_loot.png)\n\n### Weapons\n\nOnly the plain sword can be [upgraded](@/tools.md). These are as they were made: a quick one and a heavy one for each stretch.\n\n");
+    table(
+        &mut o,
+        "Weapon | Found from floor | Damage | Swings a second | Critical hits | Reach",
+        BLADES.iter().map(|b| {
+            format!(
+                "{}<br>*{}* | {} | {} | {:.1} | {:.0}% | {}",
+                pic(it(b.id)),
+                it(b.id).def().desc,
+                b.biome * 20 + 1,
+                b.dmg,
+                1.0 / b.dur,
+                b.crit * 100.0,
+                match b.reach {
+                    r if r < 19.0 => "short",
+                    r if r < 23.0 => "middling",
+                    _ => "long",
+                }
+            )
+        }),
+    );
+    o.push_str("### Charms\n\nThey work for as long as they're in your bag.\n\n");
+    table(
+        &mut o,
+        "Charm | Found from floor | What it does",
+        CHARMS.iter().map(|(k, b)| format!("{} | {} | {}", pic(it(k)), b * 20 + 1, it(k).def().desc)),
+    );
+    o.push_str("### Scraps of writing\n\n");
+    for n in NOTES {
+        let _ = writeln!(o, "- {}", n.replace("\n\n", " "));
+    }
+    o
+}

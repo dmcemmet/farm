@@ -1,0 +1,229 @@
+# Shops
+
+[Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
+
+A shop is open while its keeper is in it. The hours below are for an ordinary day; days off are on each keeper's own page. You can sell anything, any time, by putting it in the box by the farmhouse.
+
+![At the general store](../img/ui_shop.png)
+
+## <a id="store"></a>Penhallow's General
+
+Ask for [Mina](villagers/mina.md), usually in from 8 am to 9:30 pm.
+
+| For sale | Price | When |
+|---|---|---|
+| <img src="img/items/turnip_seeds.png" alt="" width="24">&nbsp;[Turnip Seeds](items.md#turnip_seeds) | 20g | Spring |
+| <img src="img/items/potato_seeds.png" alt="" width="24">&nbsp;[Potato Seeds](items.md#potato_seeds) | 50g | Spring |
+| <img src="img/items/cabbage_seeds.png" alt="" width="24">&nbsp;[Cabbage Seeds](items.md#cabbage_seeds) | 85g | Spring |
+| <img src="img/items/strawberry_seeds.png" alt="" width="24">&nbsp;[Strawberry Seeds](items.md#strawberry_seeds) | 100g | Spring |
+| <img src="img/items/pea_seeds.png" alt="" width="24">&nbsp;[Snap Pea Seeds](items.md#pea_seeds) | 60g | Spring |
+| <img src="img/items/carrot_seeds.png" alt="" width="24">&nbsp;[Carrot Seeds](items.md#carrot_seeds) | 32g | Spring |
+| <img src="img/items/tulip_seeds.png" alt="" width="24">&nbsp;[Tulip Seeds](items.md#tulip_seeds) | 20g | Spring |
+| <img src="img/items/rhubarb_seeds.png" alt="" width="24">&nbsp;[Rhubarb Seeds](items.md#rhubarb_seeds) | 115g | Spring |
+| <img src="img/items/daffodil_seeds.png" alt="" width="24">&nbsp;[Daffodil Seeds](items.md#daffodil_seeds) | 18g | Spring |
+| <img src="img/items/radish_seeds.png" alt="" width="24">&nbsp;[Radish Seeds](items.md#radish_seeds) | 14g | Spring |
+| <img src="img/items/lettuce_seeds.png" alt="" width="24">&nbsp;[Butter Lettuce Seeds](items.md#lettuce_seeds) | 30g | Spring |
+| <img src="img/items/asparagus_seeds.png" alt="" width="24">&nbsp;[Asparagus Seeds](items.md#asparagus_seeds) | 120g | Spring |
+| <img src="img/items/anemone_seeds.png" alt="" width="24">&nbsp;[Anemone Seeds](items.md#anemone_seeds) | 24g | Spring |
+| <img src="img/items/fertilizer.png" alt="" width="24">&nbsp;[Rich Compost](items.md#fertilizer) | 60g | All year |
+| <img src="img/items/speed_gro.png" alt="" width="24">&nbsp;[Quickroot](items.md#speed_gro) | 80g | All year |
+| <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) | 6g | All year |
+| <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) | 90g | All year |
+| <img src="img/items/sugar.png" alt="" width="24">&nbsp;[Sugar](items.md#sugar) | 90g | All year |
+| <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) | 40g | All year |
+| <img src="img/items/bouquet.png" alt="" width="24">&nbsp;[Bouquet](items.md#bouquet) | 250g | Once a single villager is at six hearts |
+| <img src="img/items/tomato_seeds.png" alt="" width="24">&nbsp;[Tomato Seeds](items.md#tomato_seeds) | 55g | Summer |
+| <img src="img/items/corn_seeds.png" alt="" width="24">&nbsp;[Corn Seeds](items.md#corn_seeds) | 150g | Summer, Fall |
+| <img src="img/items/blueberry_seeds.png" alt="" width="24">&nbsp;[Blueberry Seeds](items.md#blueberry_seeds) | 85g | Summer |
+| <img src="img/items/pepper_seeds.png" alt="" width="24">&nbsp;[Hot Pepper Seeds](items.md#pepper_seeds) | 42g | Summer |
+| <img src="img/items/melon_seeds.png" alt="" width="24">&nbsp;[Honeymelon Seeds](items.md#melon_seeds) | 85g | Summer |
+| <img src="img/items/sunflower_seeds.png" alt="" width="24">&nbsp;[Sunflower Seeds](items.md#sunflower_seeds) | 40g | Summer, Fall |
+| <img src="img/items/wheat_seeds.png" alt="" width="24">&nbsp;[Wheat Seeds](items.md#wheat_seeds) | 12g | Summer, Fall |
+| <img src="img/items/lavender_seeds.png" alt="" width="24">&nbsp;[Lavender Seeds](items.md#lavender_seeds) | 38g | Summer |
+| <img src="img/items/garlic_seeds.png" alt="" width="24">&nbsp;[Garlic Seeds](items.md#garlic_seeds) | 38g | Summer |
+| <img src="img/items/courgette_seeds.png" alt="" width="24">&nbsp;[Courgette Seeds](items.md#courgette_seeds) | 60g | Summer |
+| <img src="img/items/cucumber_seeds.png" alt="" width="24">&nbsp;[Cucumber Seeds](items.md#cucumber_seeds) | 65g | Summer |
+| <img src="img/items/raspberry_seeds.png" alt="" width="24">&nbsp;[Raspberry Seeds](items.md#raspberry_seeds) | 110g | Summer |
+| <img src="img/items/cornflower_seeds.png" alt="" width="24">&nbsp;[Cornflower Seeds](items.md#cornflower_seeds) | 30g | Summer |
+| <img src="img/items/pumpkin_seeds.png" alt="" width="24">&nbsp;[Pumpkin Seeds](items.md#pumpkin_seeds) | 105g | Fall |
+| <img src="img/items/eggplant_seeds.png" alt="" width="24">&nbsp;[Eggplant Seeds](items.md#eggplant_seeds) | 25g | Fall |
+| <img src="img/items/cranberry_seeds.png" alt="" width="24">&nbsp;[Cranberry Seeds](items.md#cranberry_seeds) | 230g | Fall |
+| <img src="img/items/yam_seeds.png" alt="" width="24">&nbsp;[Yam Seeds](items.md#yam_seeds) | 62g | Fall |
+| <img src="img/items/beet_seeds.png" alt="" width="24">&nbsp;[Beet Seeds](items.md#beet_seeds) | 24g | Fall |
+| <img src="img/items/grape_seeds.png" alt="" width="24">&nbsp;[Grape Seeds](items.md#grape_seeds) | 65g | Fall |
+| <img src="img/items/artichoke_seeds.png" alt="" width="24">&nbsp;[Artichoke Seeds](items.md#artichoke_seeds) | 35g | Fall |
+| <img src="img/items/amaranth_seeds.png" alt="" width="24">&nbsp;[Amaranth Seeds](items.md#amaranth_seeds) | 75g | Fall |
+| <img src="img/items/chrysanth_seeds.png" alt="" width="24">&nbsp;[Chrysanthemum Seeds](items.md#chrysanth_seeds) | 45g | Fall |
+| <img src="img/items/bokchoy_seeds.png" alt="" width="24">&nbsp;[Bok Choy Seeds](items.md#bokchoy_seeds) | 50g | Fall |
+| <img src="img/items/parsnip_seeds.png" alt="" width="24">&nbsp;[Parsnip Seeds](items.md#parsnip_seeds) | 40g | Fall |
+| <img src="img/items/broccoli_seeds.png" alt="" width="24">&nbsp;[Broccoli Seeds](items.md#broccoli_seeds) | 78g | Fall |
+| <img src="img/items/hops_seeds.png" alt="" width="24">&nbsp;[Hops Seeds](items.md#hops_seeds) | 80g | Fall |
+| <img src="img/items/dahlia_seeds.png" alt="" width="24">&nbsp;[Dahlia Seeds](items.md#dahlia_seeds) | 58g | Fall |
+| <img src="img/items/snowpea_seeds.png" alt="" width="24">&nbsp;[Snow Pea Seeds](items.md#snowpea_seeds) | 70g | Winter |
+| <img src="img/items/winterroot_seeds.png" alt="" width="24">&nbsp;[Winter Root Seeds](items.md#winterroot_seeds) | 40g | Winter |
+| <img src="img/items/frostkale_seeds.png" alt="" width="24">&nbsp;[Frost Kale Seeds](items.md#frostkale_seeds) | 65g | Winter |
+| <img src="img/items/snowdrop_seeds.png" alt="" width="24">&nbsp;[Snowdrop Seeds](items.md#snowdrop_seeds) | 34g | Winter |
+| <img src="img/items/icemelon_seeds.png" alt="" width="24">&nbsp;[Glass Melon Seeds](items.md#icemelon_seeds) | 130g | Winter |
+| <img src="img/items/chicory_seeds.png" alt="" width="24">&nbsp;[Red Chicory Seeds](items.md#chicory_seeds) | 55g | Winter |
+| <img src="img/items/sprouts_seeds.png" alt="" width="24">&nbsp;[Winter Sprouts Seeds](items.md#sprouts_seeds) | 95g | Winter |
+| <img src="img/items/frostberry_seeds.png" alt="" width="24">&nbsp;[Snowcap Berry Seeds](items.md#frostberry_seeds) | 125g | Winter |
+| <img src="img/items/hellebore_seeds.png" alt="" width="24">&nbsp;[Winter Rose Seeds](items.md#hellebore_seeds) | 46g | Winter |
+| <img src="img/items/fertilizer2.png" alt="" width="24">&nbsp;[Moonlit Compost](items.md#fertilizer2) | 180g | All year, from town rank 4 |
+| <img src="img/items/apple_sapling.png" alt="" width="24">&nbsp;[Apple Sapling](items.md#apple_sapling) | 3200g | All year, from town rank 4 |
+| <img src="img/items/cherry_sapling.png" alt="" width="24">&nbsp;[Cherry Sapling](items.md#cherry_sapling) | 2800g | All year, from town rank 4 |
+| <img src="img/items/peach_sapling.png" alt="" width="24">&nbsp;[Peach Sapling](items.md#peach_sapling) | 4000g | All year, from town rank 4 |
+| <img src="img/items/orange_sapling.png" alt="" width="24">&nbsp;[Orange Sapling](items.md#orange_sapling) | 3600g | All year, from town rank 4 |
+| <img src="img/items/plum_sapling.png" alt="" width="24">&nbsp;[Plum Sapling](items.md#plum_sapling) | 3600g | All year, from town rank 4 |
+| <img src="img/items/pear_sapling.png" alt="" width="24">&nbsp;[Pear Sapling](items.md#pear_sapling) | 3400g | All year, from town rank 4 |
+
+## <a id="smith"></a>Stone & Stone, Smiths
+
+Ask for [Emeric](villagers/emeric.md), usually in from 8 am to 5 pm and 7:30 pm to 9:30 pm.
+
+Emeric also opens geodes for 25g and [reworks tools](tools.md).
+
+| For sale | Price | When |
+|---|---|---|
+| <img src="img/items/copper_ore.png" alt="" width="24">&nbsp;[Copper Ore](items.md#copper_ore) | 45g | All year |
+| <img src="img/items/iron_ore.png" alt="" width="24">&nbsp;[Iron Ore](items.md#iron_ore) | 90g | All year |
+| <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) | 80g | All year |
+| <img src="img/items/silver_bar.png" alt="" width="24">&nbsp;[Silver Bar](items.md#silver_bar) | 700g | All year, from town rank 5 |
+
+## <a id="ranch"></a>Marsh Ranch
+
+Ask for [Hollis](villagers/hollis.md), usually in from 8 am to 12 pm and 3 pm to 9 pm.
+
+Hollis also sells [animals](animals.md).
+
+| For sale | Price | When |
+|---|---|---|
+| <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) | 30g | All year |
+| <img src="img/items/heart_treat.png" alt="" width="24">&nbsp;[Heart Treat](items.md#heart_treat) | 1200g | All year |
+
+## <a id="inn"></a>The Lantern Rest
+
+Ask for [Dot](villagers/dot.md), usually in from 8 am to 2 pm and 3:30 pm to 12 am.
+
+One dish of the day changes every morning. In the evenings there's [more going on](inn.md).
+
+| For sale | Price | When |
+|---|---|---|
+| <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) | 110g | All year |
+| <img src="img/items/hot_cocoa.png" alt="" width="24">&nbsp;[Hot Cocoa](items.md#hot_cocoa) | 200g | All year |
+| <img src="img/items/salad.png" alt="" width="24">&nbsp;[Garden Salad](items.md#salad) | 190g | All year |
+| <img src="img/items/turnip_soup.png" alt="" width="24">&nbsp;[Turnip Soup](items.md#turnip_soup) | 180g | All year |
+| <img src="img/items/grilled_fish.png" alt="" width="24">&nbsp;[Grilled Fish](items.md#grilled_fish) | 220g | All year |
+| <img src="img/items/omelette.png" alt="" width="24">&nbsp;[Farm Omelette](items.md#omelette) | 260g | All year |
+| <img src="img/items/tomato_stew.png" alt="" width="24">&nbsp;[Tomato Stew](items.md#tomato_stew) | 400g | Some days in Spring, Summer, Winter |
+| <img src="img/items/asparagus_eggs.png" alt="" width="24">&nbsp;[Eggs and Asparagus](items.md#asparagus_eggs) | 380g | Some days in Spring, Fall, Winter |
+| <img src="img/items/spicy_eel.png" alt="" width="24">&nbsp;[Spicy Eel](items.md#spicy_eel) | 520g | Some days |
+| <img src="img/items/pumpkin_pie.png" alt="" width="24">&nbsp;[Pumpkin Pie](items.md#pumpkin_pie) | 840g | Some days |
+| <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake) | 640g | Some days in Spring, Summer, Winter |
+| <img src="img/items/broccoli_bake.png" alt="" width="24">&nbsp;[Broccoli Bake](items.md#broccoli_bake) | 720g | Some days |
+| <img src="img/items/rhubarb_pie.png" alt="" width="24">&nbsp;[Rhubarb Pie](items.md#rhubarb_pie) | 800g | Some days |
+| <img src="img/items/cheese_board.png" alt="" width="24">&nbsp;[Cheese Board](items.md#cheese_board) | 1040g | Some days in Spring, Fall, Winter |
+| <img src="img/items/raspberry_fool.png" alt="" width="24">&nbsp;[Raspberry Fool](items.md#raspberry_fool) | 580g | Some days |
+| <img src="img/items/mushroom_risotto.png" alt="" width="24">&nbsp;[Mushroom Risotto](items.md#mushroom_risotto) | 580g | Some days in Spring, Summer, Winter |
+| <img src="img/items/pumpkin_soup.png" alt="" width="24">&nbsp;[Pumpkin Soup](items.md#pumpkin_soup) | 680g | Some days in Spring, Summer |
+| <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) | 720g | Some days in Spring, Winter |
+| <img src="img/items/chowder.png" alt="" width="24">&nbsp;[Harbour Chowder](items.md#chowder) | 360g | Some days |
+| <img src="img/items/winter_hash.png" alt="" width="24">&nbsp;[Winter Hash](items.md#winter_hash) | 520g | Some days |
+| <img src="img/items/pepper_poppers.png" alt="" width="24">&nbsp;[Pepper Poppers](items.md#pepper_poppers) | 420g | Some days |
+| <img src="img/items/yam_roast.png" alt="" width="24">&nbsp;[Honeyed Yams](items.md#yam_roast) | 600g | Some days in Summer, Fall, Winter |
+| <img src="img/items/roast_roots.png" alt="" width="24">&nbsp;[Roast Roots](items.md#roast_roots) | 560g | Some days in Summer, Fall, Winter |
+| <img src="img/items/miners_lunch.png" alt="" width="24">&nbsp;[Miner's Lunch](items.md#miners_lunch) | 420g | Some days in Summer, Fall, Winter |
+| <img src="img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](items.md#apple_pie) | 760g | Some days in Summer, Fall |
+| <img src="img/items/corn_chowder.png" alt="" width="24">&nbsp;[Corn Chowder](items.md#corn_chowder) | 380g | Some days in Fall, Winter |
+
+## <a id="clinic"></a>Wickmere Clinic
+
+Ask for [Linnea](villagers/linnea.md), usually in from 8 am to 4 pm and 6 pm to 9:30 pm.
+
+| For sale | Price | When |
+|---|---|---|
+| <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) | 320g | All year |
+| <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) | 260g | All year |
+| <img src="img/items/elderberry.png" alt="" width="24">&nbsp;[Elderberry](items.md#elderberry) | 120g | All year |
+| <img src="img/items/garlic.png" alt="" width="24">&nbsp;[Garlic](items.md#garlic) | 130g | All year |
+
+## <a id="harbour"></a>Crane's Chandlery
+
+Ask for [Ottilie](villagers/ottilie.md), usually in from 8 am to 12:30 pm and 1:30 pm to 9 pm.
+
+| For sale | Price | When |
+|---|---|---|
+| <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) | 5g | All year |
+| <img src="img/items/sea_glass.png" alt="" width="24">&nbsp;[Sea Glass](items.md#sea_glass) | 90g | All year |
+| <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral) | 220g | All year |
+| <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float) | 420g | All year |
+| <img src="img/items/driftwood.png" alt="" width="24">&nbsp;[Driftwood](items.md#driftwood) | 40g | All year |
+| <img src="img/items/clay.png" alt="" width="24">&nbsp;[Clay](items.md#clay) | 30g | All year |
+| <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) | 1050g | All year |
+| <img src="img/items/sardine.png" alt="" width="24">&nbsp;[Sardine](items.md#sardine) | 60g | Some days in Spring, Fall, Winter |
+| <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder) | 200g | Some days in Spring, Summer |
+| <img src="img/items/seabream.png" alt="" width="24">&nbsp;[Rosy Bream](items.md#seabream) | 170g | Some days |
+| <img src="img/items/icefish.png" alt="" width="24">&nbsp;[Glass Icefish](items.md#icefish) | 190g | Some days in Winter |
+
+## <a id="tearoom"></a>The Dog-Eared Page
+
+Ask for [Wren](villagers/wren.md), usually in from 8 am to 9:30 pm.
+
+Opens once [The Dog-Eared Page](rebuilding.md) is finished.
+
+| For sale | Price | When |
+|---|---|---|
+| <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) | 300g | All year |
+| <img src="img/items/hot_cocoa.png" alt="" width="24">&nbsp;[Hot Cocoa](items.md#hot_cocoa) | 200g | All year |
+| <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) | 480g | All year |
+| <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake) | 620g | All year |
+| <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) | 260g | All year |
+| <img src="img/items/jam.png" alt="" width="24">&nbsp;[Jam](items.md#jam) | 380g | All year |
+
+## <a id="bakery"></a>Fennick & Fell, Bakers
+
+Ask for [Toby](villagers/toby.md), usually in from 6 am to 5 pm.
+
+Opens once [A Bakery of Their Own](rebuilding.md) is finished.
+
+| For sale | Price | When |
+|---|---|---|
+| <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) | 90g | All year |
+| <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) | 70g | All year |
+| <img src="img/items/sugar.png" alt="" width="24">&nbsp;[Sugar](items.md#sugar) | 80g | All year |
+| <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) | 440g | All year |
+| <img src="img/items/rhubarb_pie.png" alt="" width="24">&nbsp;[Rhubarb Pie](items.md#rhubarb_pie) | 600g | Some days |
+| <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake) | 480g | Some days |
+| <img src="img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](items.md#apple_pie) | 570g | Some days |
+| <img src="img/items/pumpkin_pie.png" alt="" width="24">&nbsp;[Pumpkin Pie](items.md#pumpkin_pie) | 630g | Some days |
+
+## <a id="carpenter"></a>Ashby Carpentry
+
+Ask for [Bram](villagers/bram.md), usually in from 8 am to 9:30 pm.
+
+Bram sells nothing over the counter. He [makes your buildings bigger](rebuilding.md).
+
+## <a id="market"></a>Zephyrine's cart
+
+![The Saturday market](../img/town_market.png)
+
+In the market, on Saturdays until 7 pm. [Zephyrine](villagers/zephyrine.md) always has a <img src="img/items/moth_pendant.png" alt="" width="24">&nbsp;[Moth Pendant](items.md#moth_pendant) for 5000g, and four other things, or seven from town rank 3, out of these:
+
+| Perhaps | Price |
+|---|---|
+| <img src="img/items/starfruit_seeds.png" alt="" width="24">&nbsp;[Starpetal Fruit Seeds](items.md#starfruit_seeds) | 330g |
+| <img src="img/items/mana_drop.png" alt="" width="24">&nbsp;[Mana Drop](items.md#mana_drop) | 1200g |
+| <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) | 2500g |
+| <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) | 2500g |
+| <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) | 150g |
+| <img src="img/items/ruby.png" alt="" width="24">&nbsp;[Ruby](items.md#ruby) | 700g |
+| <img src="img/items/moonstone.png" alt="" width="24">&nbsp;[Moonstone](items.md#moonstone) | 1100g |
+| <img src="img/items/truffle.png" alt="" width="24">&nbsp;[Truffle](items.md#truffle) | 1200g |
+| <img src="img/items/golden_egg.png" alt="" width="24">&nbsp;[Golden Egg](items.md#golden_egg) | 1200g |
+| <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond) | 2000g |
+| <img src="img/items/moth_dust.png" alt="" width="24">&nbsp;[Moth Dust](items.md#moth_dust) | 150g |
+| <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral) | 200g |
+| <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) | 1100g |
+| <img src="img/items/hardwood.png" alt="" width="24">&nbsp;[Hardwood](items.md#hardwood) | 60g |
+| <img src="img/items/silver_locket.png" alt="" width="24">&nbsp;[Silver Locket](items.md#silver_locket) | 900g |
+| <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starlight Jelly](items.md#starlight_jelly) | 900g |
+| <img src="img/items/heat_scroll.png" alt="" width="24">&nbsp;[Lampkeeper Scroll](items.md#heat_scroll) | 1500g |

@@ -107,6 +107,71 @@ pub fn build_cost(w: &World, what: &str) -> Option<(i64, Vec<(&'static str, u32)
     )
 }
 
+/// What Zephyrine may have on the cart, besides the pendant.
+pub const MARKET: [(&str, i64); 17] = [
+    ("starfruit_seeds", 330),
+    ("mana_drop", 1200),
+    ("stamina_fruit", 2500),
+    ("heart_crystal", 2500),
+    ("geode", 150),
+    ("ruby", 700),
+    ("moonstone", 1100),
+    ("truffle", 1200),
+    ("golden_egg", 1200),
+    ("diamond", 2000),
+    ("moth_dust", 150),
+    ("coral", 200),
+    ("cloth", 1100),
+    ("hardwood", 60),
+    ("silver_locket", 900),
+    ("starlight_jelly", 900),
+    ("heat_scroll", 1500),
+];
+
+/// Waiting by the board at each town rank, with 250g for every rank.
+pub const RANK_GIFTS: [(&str, u32); 10] = [
+    ("bread", 1),
+    ("speed_gro", 10),
+    ("sprinkler", 3),
+    ("stamina_fruit", 1),
+    ("gold_bar", 3),
+    ("heart_crystal", 1),
+    ("sprinkler2", 3),
+    ("mana_drop", 2),
+    ("sprinkler3", 2),
+    ("starlight_jelly", 5),
+];
+
+/// (things given, what Juniper gives back, how many). With none of something, it is 1500g.
+pub const MUSEUM_GIFTS: [(usize, &str, u32); 6] = [
+    (5, "geode", 3),
+    (10, "", 0),
+    (15, "stamina_fruit", 1),
+    (20, "sprinkler2", 2),
+    (30, "heart_crystal", 1),
+    (40, "moth_statue", 1),
+];
+
+/// What can be inside a geode. The deeper you have been, the further down this list it may be.
+pub const GEODE: [&str; 16] = [
+    "quartz",
+    "copper_ore",
+    "coal",
+    "amethyst",
+    "topaz",
+    "clay",
+    "iron_ore",
+    "aquamarine",
+    "jade",
+    "silver_ore",
+    "old_coin",
+    "emerald",
+    "ruby",
+    "gold_ore",
+    "diamond",
+    "moonstone",
+];
+
 impl World {
     // ---- shops ----
     pub fn shop_stock(&self, shop: &str) -> Vec<(Stack, i64)> {
@@ -225,27 +290,8 @@ impl World {
             "market" => {
                 add("moth_pendant", 5000);
                 let mut r = Rng::mix(&[self.seed, (self.day / 7) as u64, 41]);
-                let pool: &[(&str, i64)] = &[
-                    ("starfruit_seeds", 330),
-                    ("mana_drop", 1200),
-                    ("stamina_fruit", 2500),
-                    ("heart_crystal", 2500),
-                    ("geode", 150),
-                    ("ruby", 700),
-                    ("moonstone", 1100),
-                    ("truffle", 1200),
-                    ("golden_egg", 1200),
-                    ("diamond", 2000),
-                    ("moth_dust", 150),
-                    ("coral", 200),
-                    ("cloth", 1100),
-                    ("hardwood", 60),
-                    ("silver_locket", 900),
-                    ("starlight_jelly", 900),
-                    ("heat_scroll", 1500),
-                ];
                 let n = if rank >= 3 { 7 } else { 4 };
-                let mut p: Vec<_> = pool.to_vec();
+                let mut p = MARKET.to_vec();
                 for _ in 0..n {
                     let k = p.swap_remove(r.below(p.len()));
                     add(k.0, k.1)
@@ -376,25 +422,7 @@ impl World {
         }
         self.p.gold -= 25;
         let deep = (self.deepest / 20).min(4) as usize;
-        let v: &[&str] = &[
-            "quartz",
-            "copper_ore",
-            "coal",
-            "amethyst",
-            "topaz",
-            "clay",
-            "iron_ore",
-            "aquamarine",
-            "jade",
-            "silver_ore",
-            "old_coin",
-            "emerald",
-            "ruby",
-            "gold_ore",
-            "diamond",
-            "moonstone",
-        ];
-        let i = v[self.rng.below(7 + deep * 2 + if deep == 4 { 1 } else { 0 })];
+        let i = GEODE[self.rng.below(7 + deep * 2 + if deep == 4 { 1 } else { 0 })];
         let n = if i.ends_with("ore") || i == "coal" { 4 } else { 1 };
         self.give(Stack::new(it(i), n));
         self.sfx("rockbreak");
@@ -543,14 +571,7 @@ impl World {
         self.add_points(npc_ix("juniper").unwrap(), 6);
         self.sfx("donate");
         let n = self.museum.len();
-        for (k, r, c) in [
-            (5, "geode", 3),
-            (10, "amethyst_x", 0),
-            (15, "stamina_fruit", 1),
-            (20, "sprinkler2", 2),
-            (30, "heart_crystal", 1),
-            (40, "moth_statue", 1),
-        ] {
+        for (k, r, c) in MUSEUM_GIFTS {
             if n == k {
                 if c > 0 {
                     self.give(Stack::new(it(r), c))
@@ -651,18 +672,7 @@ impl World {
             return self.toast(next);
         }
         self.rank_claimed += 1;
-        let (i, n) = [
-            ("bread", 1),
-            ("speed_gro", 10),
-            ("sprinkler", 3),
-            ("stamina_fruit", 1),
-            ("gold_bar", 3),
-            ("heart_crystal", 1),
-            ("sprinkler2", 3),
-            ("mana_drop", 2),
-            ("sprinkler3", 2),
-            ("starlight_jelly", 5),
-        ][self.rank_claimed as usize - 1];
+        let (i, n) = RANK_GIFTS[self.rank_claimed as usize - 1];
         self.give(Stack::new(it(i), n));
         self.p.gold += 250 * self.rank_claimed as i64;
         self.sfx("fanfare");

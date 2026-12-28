@@ -8,6 +8,7 @@ use std::f32::consts::{PI, TAU};
 mod fight;
 mod floors;
 use floors::spawn;
+pub use floors::TREASURE;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Ai {

@@ -1,0 +1,65 @@
+# Quests
+
+[Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
+
+They're kept in the journal, and pay when they're done. Each also earns 20 renown.
+
+## The story
+
+One leads to the next.
+
+| Quest | What to do | Reward |
+|---|---|---|
+| **The Rooted Flame** | Vesper needs an offering at the Whisperwood shrine: five turnips, a cabbage, a morel and a wild leek. The mine gate on the ridge may matter too. | <img src="img/items/heat_scroll.png" alt="" width="24">&nbsp;[Lampkeeper Scroll](items.md#heat_scroll) |
+| **The Tidal Flame** | The shrine asks for the sea: a flounder, a coral, a melon and three iron bars. | <img src="img/items/heat_scroll.png" alt="" width="24">&nbsp;[Lampkeeper Scroll](items.md#heat_scroll) ×2 |
+| **The Ember Flame** | The shrine asks for warmth: a pumpkin, three gold bars, a ruby and a jar of honey. | <img src="img/items/heat_scroll.png" alt="" width="24">&nbsp;[Lampkeeper Scroll](items.md#heat_scroll) ×3 |
+| **The Frost Flame** | The shrine asks for stillness: a snowdrop, a frost kale, a diamond and a cloth. | <img src="img/items/heat_scroll.png" alt="" width="24">&nbsp;[Lampkeeper Scroll](items.md#heat_scroll) ×4 |
+| **The Hundredth Floor** | Carry the four flames to the bottom of the Underglow. She is still holding the door. | <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starlight Jelly](items.md#starlight_jelly) ×3 |
+| **Rekindling** | Go into Wickmere after six in the evening. Everyone is heading for the lighthouse. | 10000g |
+
+## First steps
+
+These come up over the first week, and once the mine is open.
+
+| Quest | What to do | Reward |
+|---|---|---|
+| **Break Ground** | Use your hoe to till six patches of soil. | <img src="img/items/turnip_seeds.png" alt="" width="24">&nbsp;[Turnip Seeds](items.md#turnip_seeds) ×5 |
+| **First Rows** | Plant and harvest five crops. | <img src="img/items/potato_seeds.png" alt="" width="24">&nbsp;[Potato Seeds](items.md#potato_seeds) ×5, 100g |
+| **Good Neighbours** | Introduce yourself to ten people in Wickmere. | 300g, <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×3 |
+| **Many Hands** | Reach Town Rank 2 by shipping goods and filling requests. | 500g |
+| **Gone Fishing** | Catch three fish. The river in town is a good start. | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×20 |
+| **Hot Metal** | Smelt a copper bar in a furnace. | <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×10 |
+| **A Better Edge** | Have Emeric upgrade a tool. | 500g |
+| **Small Hooves** | Mend the old coop east of the farmhouse, then buy an animal from Hollis. | <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) ×20 |
+| **Glass Cases** | Donate five things to Juniper at the museum. | <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) ×3 |
+| **House Warming** | Cook three meals in your kitchen. | <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) ×3, <img src="img/items/sugar.png" alt="" width="24">&nbsp;[Sugar](items.md#sugar) ×3 |
+| **Known by Name** | Reach 4 hearts with five villagers. | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
+
+## Repairs
+
+[What each one needs](rebuilding.md).
+
+| Quest | What to do | Reward |
+|---|---|---|
+| **Lamps in the Lanes** | New posts and wicks for the street lamps. The notice is west of the inn. | 200g |
+| **The Dry Fountain** | Stone and clay to mend the basin in the square. | 300g |
+| **The Dog-Eared Page** | Mend the roof of the old bookshop east of the square, and Wren Halloway will come back to it. | <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) ×2 |
+| **The Schoolhouse** | New slates and a stove for the school on the north street. There's a teacher waiting to come back. | <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) ×3 |
+| **The Net Loft** | A floor and a roof for the loft on the south street, so the Rudds can come home. | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×50 |
+| **The Museum Roof** | Juniper is running out of buckets. The notice is by the museum steps. | <img src="img/items/quartz.png" alt="" width="24">&nbsp;[Quartz](items.md#quartz) ×5 |
+| **The Chandlery** | Put the harbour's shop to rights, and more ships will call. | <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float) |
+| **Gable House** | Open up the shuttered house at the end of the north street for the Linds. | <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
+| **A Bakery of Their Own** | Help raise the first new house in thirty years, on the plot north of the tea room. | <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) ×3 |
+| **The Bandstand** | A roof for the music, on the green by the south street. | <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starlight Jelly](items.md#starlight_jelly) ×2 |
+| **The Farmhouse Roof** | Bring timber, stone and fiber to your own front wall and get the roof mended. | <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×3 |
+| **The Rotten Floor** | Timber and stone for the soft boards by your own front door. | <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×3 |
+| **Boarded Windows** | Glass and curtains, and there will be morning in the farmhouse. | <img src="img/items/fried_egg.png" alt="" width="24">&nbsp;[Fried Egg](items.md#fried_egg) ×2 |
+| **The Cold Hearth** | Clear the farmhouse chimney and light the first fire in years. | <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×20 |
+| **The Old Coop** | Mend Odile's coop, east of the farmhouse. | <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) ×20 |
+| **The Old Barn** | Mend the big barn at the east end of the farm. | <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) ×40 |
+
+## Requests
+
+![The board in the square](../img/ui_board.png)
+
+The board in the square always has a few. Somebody wants something ordinary: a crop or fish that's in season, wild food, timber, or later on ore and iron. They pay about two and a half times what it's worth, and 40g on top; from town rank 7, a quarter more. Take it to them within three to five days. It earns 20 renown and 30 points of friendship.
