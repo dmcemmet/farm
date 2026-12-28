@@ -2,7 +2,7 @@ Podejdź tu, skarbie, żebym cię widziała. Nie, to wieszak. O, tu jesteś.
 Zapominam imiona, a dobroci nigdy. Wychodzi to całkiem sprawiedliwie.
 Ty jesteś z farmy. Wiedziałam. Chciałam sprawdzić, czy wiem.
 Siadaj, siadaj. Nikt jeszcze nie żałował, że sobie posiedział.
-Słodzisz? | Tak, poproszę. | Dobrze. Nie ufam ludziom, którzy nie słodzą. Zawsze coś knują. | Nie, dziękuję. | Ojej. No cóż. Na pewno masz inne zalety.
+Słodzisz? | Poproszę. | Dobrze. Nie ufam ludziom, którzy nie słodzą. Zawsze coś knują. | Nie, dziękuję. | Ojej. No cóż. Na pewno masz inne zalety.
 Mój syn jest burmistrzem. Nikt się nie zdziwił bardziej niż on. Poszedł na zebranie tylko po to, żeby ustawić krzesła.
 Młodzi myślą, że ich nie słyszę. Nie słyszę. Ale lubię, jak ktoś zapyta.
 Zawsze wstaję razem z ptakami. Nie przepadam za tym, co mówią, ale chcą dobrze.
@@ -11,7 +11,7 @@ Posłuchaj tego. Wystawialiśmy wszystkie garnki w domu. To była orkiestra kuch
 Zrobiłam ci coś na drutach. Miała być czapka. Może to ocieplacz na czajniczek. Zdecyduj.
 Zawsze czekasz, aż skończę zdanie. Nawet takie, które mi się zgubiło. To się nazywa dobre wychowanie.
 Miałam rano słowo i odleciało, zanim go użyłam. Jakby gdzieś było, jest niebieskie i znaczy „dawno temu”.
-Zdradzić ci tajemnicę o starości? | Tak, poproszę. | W środku dalej masz dziewięć lat. Tylko kolana mają osiemdziesiąt. Wciąż mam ochotę wejść na ten murek. | Spodoba mi się? | Ani trochę! Ale towarzystwo jest bardzo dobre, skarbie.
+Zdradzić ci tajemnicę o starości? | Poproszę. | W środku dalej masz dziewięć lat. Tylko kolana mają osiemdziesiąt. Wciąż mam ochotę wejść na ten murek. | Spodoba mi się? | Ani trochę! Ale towarzystwo jest bardzo dobre, skarbie.
 Nauczyłam robić na drutach pół tej wsi. Poznasz które. To tym jest ciepło.
 Dot przysyła mi piętkę z chleba. Myśli, że lubię. Daję ją kaczkom. Trwa to od jedenastu lat i byłoby mi strasznie przykro, gdyby przestała.
 Kogoś mi przypominasz. Zaraz sobie przypomnę. Nie mów. ...Nie. Ale kimkolwiek była, była dobra.
@@ -79,7 +79,7 @@ Alder nie słodzi. Tyle lat się zastanawiałam, jaki on był, a to było pod r�
 Jak masz na imię, skarbie? | Hesper miewa lepsze i gorsze dni.
 Dzień dobry, skarbie. Ja cię przecież znam. Nie mów. To ty jesteś... ty masz... och, do licha.
 Jestem @. Z farmy. | @. Tak! Oczywiście. @, z farmy, z dobrymi rękami. Położę cię przy czajniku. Tam trzymam to, co chcę potem znaleźć.
-Bez pośpiechu. | Nikt tak nie mówi. Zawsze mi podpowiadają, szybko, jakby się bali tej dziury. ...@! No. Sama cię znalazłam. Dziękuję, skarbie.
+Nie śpiesz się. | Nikt tak nie mówi. Zawsze mi podpowiadają, szybko, jakby się bali tej dziury. ...@! No. Sama cię znalazłam. Dziękuję, skarbie.
 Bywają dni, że wszystko jest całkiem jasne. Chcę, żeby było ci wiadomo, że w te inne dni też tu jestem. Tylko szukam wyłącznika.
 Mężczyzna przy furtce | Hesper przypomina sobie kogoś, kto odprowadzał ją do domu.
 Był taki, co odprowadzał mnie z tańców. Byłam już wdową, z dorosłym synem. Niezły skandal.
