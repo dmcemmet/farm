@@ -645,6 +645,12 @@ pub const SCENES: &[Scene] = &[
     ("tool_pick", || swings::swing("pick", 4, Dir::Down, 3, 13)),
     ("tool_hoe", || swings::swing("hoe", 1, Dir::Right, 1, 12)),
     ("tool_scythe", || swings::swing("scythe", 0, Dir::Down, 1, 12)),
+    ("can_low", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Farm, 33, 20, Dir::Up);
+        r.g.w.p.water = 5;
+        r.g.w.p.sel = 1;
+        done(r)
+    }),
     ("tool_can", || swings::swing("can", 2, Dir::Right, 1, 18)),
     ("fight_sword", || fight::moment(8, "sword", false, 9, 2)),
     ("fight_slam", || fight::moment(50, "root_maul", true, 30, 3)),

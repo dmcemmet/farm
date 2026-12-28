@@ -73,7 +73,7 @@ flower_pot|Flower Pot|Decor|60|0|pot|c87850|f07090|Changes with the season.
 garden_bench|Garden Bench|Decor|150|0|bench|a87040|d0a060|Sit a while.
 moth_statue|Moth Statue|Decor|800|0|statue|b8b8d0|fff0a0|Vesper pretends not to like it.
 hoe|Hoe|Tool|0|0|hoe|a87040|a0a8b8|Tills soil. Hold to charge once upgraded.
-can|Watering Can|Tool|0|0|can|70a0c8|c0e0f8|Waters soil. Hold to charge once upgraded.
+can|Watering Can|Tool|0|0|can|70a0c8|c0e0f8|Waters soil. Fill it at a well or any water. Hold to charge once upgraded.
 axe|Axe|Tool|0|0|axe|a87040|a0a8b8|Chops trees, stumps and branches.
 pick|Pickaxe|Tool|0|0|pick|a87040|a0a8b8|Breaks rocks and ore.
 sword|Sword|Tool|0|0|sword|a87040|c8d0e0|For what waits in the Underglow.

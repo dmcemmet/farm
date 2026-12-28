@@ -20,7 +20,7 @@ Hold the button to charge the hoe or the can up to its reach. Old stumps need a 
 | Tool | What it's for |
 |---|---|
 | <img src="img/items/hoe.png" alt="" width="24">&nbsp;[Hoe](items.md#hoe) | Tills soil. Hold to charge once upgraded. |
-| <img src="img/items/can.png" alt="" width="24">&nbsp;[Watering Can](items.md#can) | Waters soil. Hold to charge once upgraded. |
+| <img src="img/items/can.png" alt="" width="24">&nbsp;[Watering Can](items.md#can) | Waters soil. Fill it at a well or any water. Hold to charge once upgraded. |
 | <img src="img/items/axe.png" alt="" width="24">&nbsp;[Axe](items.md#axe) | Chops trees, stumps and branches. |
 | <img src="img/items/pick.png" alt="" width="24">&nbsp;[Pickaxe](items.md#pick) | Breaks rocks and ore. |
 | <img src="img/items/sword.png" alt="" width="24">&nbsp;[Sword](items.md#sword) | For what waits in the Underglow. |

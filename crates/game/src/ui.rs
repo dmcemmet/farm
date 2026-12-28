@@ -730,7 +730,16 @@ impl<'a> Cx<'a> {
     /// An item with its count and quality.
     pub fn stack(&mut self, w: &World, s: &Stack, x: i32, y: i32) {
         if s.id.def().cat == Cat::Tool {
-            self.tool_icon(s.id.key(), w.p.tier(s.id.key()), x, y)
+            self.tool_icon(s.id.key(), w.p.tier(s.id.key()), x, y);
+            if s.id.key() == "can" {
+                // how much is left in it
+                let (n, of) = (w.p.water as i32, w.can_holds() as i32);
+                let (long, low) = ((n * 14 + of - 1) / of, n * 4 <= of);
+                self.fill(r(x, y + 13, 16, 4), if n == 0 { 0xffb84838 } else { 0xff1d1a18 });
+                self.fill(r(x + 1, y + 14, 14, 2), 0xff3a4a54);
+                self.fill(r(x + 1, y + 14, long, 2), if low { 0xffe0a040 } else { 0xff68b4e0 });
+                self.fill(r(x + 1, y + 14, long, 1), if low { 0xfff4cc78 } else { 0xffa8dcf4 })
+            }
         } else {
             self.icon(s.id, x, y)
         }
@@ -976,6 +985,9 @@ pub fn describe(s: &Stack, w: &World) -> (String, String) {
     let mut b = d.desc.clone();
     if d.cat == Cat::Tool && w.p.tier(s.id.key()) > 0 {
         b = b.replace(" once upgraded", "")
+    }
+    if s.id.key() == "can" {
+        b += &format!("\nWater for {} tiles of {}", w.p.water, w.can_holds())
     }
     if let Some(k) = sim::loot::arm(s.id.key()) {
         let pace = match k.dur {

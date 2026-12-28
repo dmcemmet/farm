@@ -392,6 +392,7 @@ impl World {
                 y: 5.8 * TILE,
                 dir: Dir::Down,
                 stamina: 100.0,
+                water: crate::player::CAN[0],
                 max_stamina: 100.0,
                 health: 100.0,
                 max_health: 100.0,

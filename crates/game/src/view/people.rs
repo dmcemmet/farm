@@ -27,9 +27,13 @@ impl View {
             Pose::Reach(s, a, b, c, d) => {
                 1 << 30 | (s as u32) << 28 | [a, b, c, d].iter().fold(0, |k, v| k << 6 | (*v as i32 + 32) as u32)
             }
+            Pose::Work(n, a, b, c, d) => {
+                1 << 31 | ((n + 1) as u32) << 24 | [a, b, c, d].iter().fold(0, |k, v| k << 6 | (*v as i32 + 32) as u32)
+            }
         };
         let sp = c.get("char", &[lh, dir as u32, pk], || art::chars::sprite(l, dir, pose));
-        let mut q = quad(sp, xi - 16, yi - 45 - z as i32);
+        let left = xi - 16 + art::chars::set_back(dir, pose);
+        let mut q = quad(sp, left, yi - 45 - z as i32);
         if swim {
             q.sh = 33;
             q.h = 33;
@@ -40,11 +44,13 @@ impl View {
             } else {
                 c.shadow(xi, yi - 1, 16)
             }
-            c.cast(sp, xi - 16, yi - 1, false)
+            c.cast(sp, left, yi - 1, false)
         }
-        c.push(yi, q);
+        // chopping sideways, in front of the leaves rather than up among them
+        let yz = if matches!((pose, dir), (Pose::Work(..), Dir::Left | Dir::Right)) { tools::beside(y) } else { yi };
+        c.push(yz, q);
         if let Some(k) = tint {
-            c.push(yi, q.flat(k))
+            c.push(yz, q.flat(k))
         }
         if swim {
             let s = c.get("wake", &[], || {

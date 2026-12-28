@@ -75,6 +75,9 @@ pub struct Player {
     pub y: f32,
     pub dir: Dir,
     pub stamina: f32,
+    /// How many more tiles the can will water.
+    #[serde(default = "brim")]
+    pub water: u8,
     pub max_stamina: f32,
     pub health: f32,
     pub max_health: f32,
@@ -210,4 +213,9 @@ impl Player {
         }
         Some(out)
     }
+}
+
+/// What a new can holds.
+fn brim() -> u8 {
+    crate::player::CAN[0]
 }

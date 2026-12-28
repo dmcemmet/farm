@@ -47,6 +47,9 @@ impl World {
         if self.p.seat.is_some() {
             return None;
         }
+        if self.wants_filling(t) {
+            return Some("Fill the Can".into());
+        }
         if self.can_dance() && self.prop_at(m, t.0, t.1).is_none() {
             return Some("Dance".into());
         }
@@ -61,6 +64,17 @@ impl World {
 
     pub fn prop_at(&self, m: MapId, x: i32, y: i32) -> Option<&Prop> {
         self.map(m).props.iter().find(|p| p.covers(x, y) && prop_hint(&p.kind).is_some())
+    }
+
+    /// With the can along and room in it: at a well or a pump, or by any water with the can in hand.
+    fn wants_filling(&self, t: (i32, i32)) -> bool {
+        let can = |s: &Stack| s.id.key() == "can";
+        self.p.water < self.can_holds()
+            && self.can_fill(t)
+            && match self.prop_at(self.p.map, t.0, t.1) {
+                Some(_) => self.p.inv.iter().flatten().any(can),
+                None => self.p.held().is_some_and(can),
+            }
     }
 
     pub fn interact(&mut self, t: (i32, i32)) {
@@ -87,6 +101,9 @@ impl World {
         }
         if self.p.seat.is_some() {
             return;
+        }
+        if self.wants_filling(t) {
+            return self.fill_can(t);
         }
         let Some(kind) = self.prop_at(m, x, y).map(|p| p.kind.clone()) else {
             if self.can_dance() {

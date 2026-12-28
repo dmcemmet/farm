@@ -4,6 +4,11 @@ One plain line for each thing a player would notice; the game shows them, so kee
 
 ## 0.2.3
 
+- Swinging a tool looks like hard work now: you lean back, then bend right into the blow.
+- The watering can runs out: a bar shows what is left, and any well or water fills it.
+- Better metal makes a bigger can.
+- Leaves no longer cover your face when you chop a tree from the side.
+- The thin green lines in the toolbar are gone.
 - What an item is no longer covers the items beside it when you use keys or a controller.
 - The clock slides away when you walk under it, and the tools do while somebody is talking.
 - Messages wait until the bag is closed, and never cover the health of whatever you're fighting.

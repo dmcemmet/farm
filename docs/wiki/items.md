@@ -440,7 +440,7 @@
 | <img src="img/items/ember_flame.png" alt="" width="48"> | <a id="ember_flame"></a>**Ember Flame**<br>*One quarter of the Long Lantern.* | – |  | [an offering](story.md) of [Pumpkin](items.md#pumpkin), 3 [Gold Bar](items.md#gold_bar), [Ruby](items.md#ruby), [Honey](items.md#honey) |  |
 | <img src="img/items/frost_flame.png" alt="" width="48"> | <a id="frost_flame"></a>**Frost Flame**<br>*One quarter of the Long Lantern.* | – |  | [an offering](story.md) of [Snowdrop](items.md#snowdrop), [Frost Kale](items.md#frostkale), [Diamond](items.md#diamond), [Cloth](items.md#cloth) |  |
 | <img src="img/items/hoe.png" alt="" width="48"> | <a id="hoe"></a>**Hoe**<br>*Tills soil. Hold to charge once upgraded.* | – |  | yours from the first day |  |
-| <img src="img/items/can.png" alt="" width="48"> | <a id="can"></a>**Watering Can**<br>*Waters soil. Hold to charge once upgraded.* | – |  | yours from the first day |  |
+| <img src="img/items/can.png" alt="" width="48"> | <a id="can"></a>**Watering Can**<br>*Waters soil. Fill it at a well or any water. Hold to charge once upgraded.* | – |  | yours from the first day |  |
 | <img src="img/items/axe.png" alt="" width="48"> | <a id="axe"></a>**Axe**<br>*Chops trees, stumps and branches.* | – |  | yours from the first day |  |
 | <img src="img/items/pick.png" alt="" width="48"> | <a id="pick"></a>**Pickaxe**<br>*Breaks rocks and ore.* | – |  | yours from the first day |  |
 | <img src="img/items/sword.png" alt="" width="48"> | <a id="sword"></a>**Sword**<br>*For what waits in the Underglow.* | – |  | waiting at the mine gate |  |
