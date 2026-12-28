@@ -9,6 +9,7 @@ const HELP: &str = "harness <command> [name..]
   gpu       compare the graphics card with the reference renderer
   bot       random input; --seeds N --frames N
   power     what the game costs to run
+  overdraw  how many times each pixel is painted, scene by scene; names draw maps to out/overdraw
   docs      rewrite docs/wiki and docs/img from the game
   words     the English of a data file, laid out for translating: words talk/maren.txt
   polish    the scenes in Polish, to out/polish, and whatever is still in English
@@ -60,6 +61,7 @@ fn main() {
         "gpu" => bad += card(&want),
         "bot" => bad += bots(opt("--seeds", 8), opt("--frames", 6000)),
         "power" => power(),
+        "overdraw" => overdraw(&pat),
         "furniture" => {
             std::fs::create_dir_all("out").unwrap();
             furniture().save_png("out/furniture.png".as_ref(), 3).unwrap();
@@ -205,6 +207,69 @@ fn power() {
     println!("\n| Situation | Updates/s | Pictures drawn/s | CPU per update | CPU load (one core) |\n|---|--:|--:|--:|--:|");
     for c in power::report() {
         println!("| {} | {:.0} | {:.0} | {:.2} ms | {:.1}% |", c.name, c.updates, c.shown, c.ms, c.updates * c.ms / 10.0)
+    }
+    println!("\n| Walking into | Longest frame | Next longest |\n|---|--:|--:|");
+    for (n, a, b) in power::entrances() {
+        println!("| {n} | {a:.0} ms | {b:.1} ms |")
+    }
+}
+
+/// How many times pixels are painted in every scene, heaviest first; for the scenes named, a map and the widest quads.
+fn overdraw(pat: &[String]) {
+    let todo: Vec<_> = scenes::SCENES.iter().filter(|s| pat.is_empty() || pat.iter().any(|p| p == s.0)).collect();
+    let (at, rows) = (std::sync::atomic::AtomicUsize::new(0), Mutex::new(vec![]));
+    std::thread::scope(|s| {
+        for _ in 0..4 {
+            s.spawn(|| {
+                while let Some((name, f)) = todo.get(at.fetch_add(1, std::sync::atomic::Ordering::Relaxed)) {
+                    let mut r = f();
+                    let p = overdraw::of(&r);
+                    if !pat.is_empty() {
+                        std::fs::create_dir_all("out/overdraw").unwrap();
+                        p.world.map().save_png(format!("out/overdraw/{name}.png").as_ref(), 3).unwrap();
+                        p.ui.map().save_png(format!("out/overdraw/{name}-ui.png").as_ref(), 1).unwrap();
+                        let mut o = String::new();
+                        for (l, q) in [(&p.world, &r.g.frame.world), (&p.ui, &r.g.frame.ui)] {
+                            for (n, none, i) in &l.worst {
+                                let q = &q[*i];
+                                o += &format!(
+                                    "  {n} px, {none} empty: {}x{} at {},{} tint {:08x} flags {}\n",
+                                    q.w, q.h, q.x, q.y, q.tint, q.flags
+                                )
+                            }
+                        }
+                        println!("{name}\n{o}")
+                    }
+                    let mut ms: Vec<f32> = (0..40)
+                        .map(|_| {
+                            let a = std::time::Instant::now();
+                            r.step();
+                            a.elapsed().as_secs_f32() * 1000.0
+                        })
+                        .collect();
+                    ms.sort_by(f32::total_cmp);
+                    rows.lock().unwrap().push((*name, p, r.g.frame.world.len(), r.g.frame.ui.len(), ms[20], ms[39]))
+                }
+            });
+        }
+    });
+    let mut v = rows.into_inner().unwrap();
+    v.sort_by(|a, b| b.1.each().total_cmp(&a.1.each()));
+    println!("| Scene | Paints a screen pixel | World | laid | hidden | most | Lamps | Interface | most | Quads | CPU | worst |");
+    println!("|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|");
+    for (n, p, w, u, ms, top) in &v {
+        let l = &p.world;
+        println!(
+            "| {n} | {:.2} | {:.2} | {:.2} | {:.2} | {} | {:.2} | {:.2} | {} | {w}+{u} | {ms:.2} | {top:.2} |",
+            p.each(),
+            l.mean(&l.run),
+            l.mean(&l.laid),
+            l.hidden as f32 / l.run.len() as f32,
+            l.most(),
+            p.lamps.mean(&p.lamps.run),
+            p.ui.mean(&p.ui.run),
+            p.ui.most()
+        )
     }
 }
 

@@ -279,6 +279,38 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(r.g.view.ground_id != id, "the ground picture didn't change");
         Ok(())
     }),
+    ("maps next door are ready before you get there", || {
+        let mut r = Rig::world(3, 9, 10.0).at(Town, 57, 47, Dir::Down);
+        r.g.view.ahead = true;
+        let same = |r: &Rig, m: MapId| r.g.view.ground.px == art::terrain::bake(&r.g.w.ground(m), r.g.w.season()).px;
+        let wait = |r: &mut Rig| {
+            for _ in 0..40 {
+                std::thread::sleep(std::time::Duration::from_millis(25));
+                r.run(1)
+            }
+        };
+        wait(&mut r);
+        want!(r.g.view.ready(&r.g.w, Farm), "the farm wasn't drawn ahead of time");
+        r.g.w.warp(Farm, 47, 23);
+        r.run(1);
+        want!(same(&r, Farm), "the farm drawn ahead isn't the farm");
+        // a path taken up elsewhere, or a new season, must not bring back an old drawing
+        r.g.w.warp(Town, 57, 47);
+        r.run(1);
+        want!(same(&r, Town), "the village kept isn't the village");
+        let path = (0..90).flat_map(|x| (0..60).map(move |y| (x, y))).find(|t| r.g.w.path_at(t.0, t.1)).ok_or("no path")?;
+        r.g.w.lifted.insert(path);
+        r.g.w.warp(Farm, 47, 23);
+        r.run(1);
+        want!(same(&r, Farm), "the farm still shows a path that was taken up");
+        r.g.w.warp(Town, 57, 47);
+        r.run(1);
+        r.g.w.day += 28;
+        r.g.w.warp(Farm, 47, 23);
+        r.run(1);
+        want!(same(&r, Farm), "the farm shows last season's ground");
+        Ok(())
+    }),
     ("a new game never keeps the old ground", || {
         let mut r = Rig::new(1280, 720);
         r.run(5);

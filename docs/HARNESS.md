@@ -13,7 +13,8 @@ cargo run --release -p harness -- <command> [part of a name]
 | `golden` | Compares 150 scenes with `crates/harness/goldens`. Fails if over 0.5% of pixels change noticeably, and writes a picture of the difference to `out/golden`. | | Linux |
 | `gpu` | Draws every scene, and one long session, on the graphics card and compares with the reference renderer. | | Linux, software Vulkan |
 | `bot` | Random input on every device at changing window sizes, checking that the farmer stays possible and that saves survive a round trip. | short | longer |
-| `power` | Plays scenes at the pace the game asks for; counts updates, pictures and CPU time. | | reported |
+| `power` | Plays scenes at the pace the game asks for; counts updates, pictures and CPU time, and times the first frame in each map. | | reported |
+| `overdraw` | Counts how often each pixel is drawn, scene by scene, heaviest first. With names it also saves heat maps to `out/overdraw`: `overdraw menu_map`. | | |
 | `shots` | Saves scenes to `out/shots`. | | |
 | `film` | Plays any story scene and lays its shots out on one sheet in `out/film`: `film the_flood`. | | |
 | `fight` | How hard the mine is with a middling player, floor by floor and weapon by weapon. | | reported, and tested |

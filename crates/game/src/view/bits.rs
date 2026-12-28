@@ -98,7 +98,8 @@ impl View {
     }
     pub fn tick(&mut self, dt: f32, w: &World) {
         self.stir = false;
-        self.busy = !self.bits.is_empty() || !self.nums.is_empty() || self.shake > 0.0 || self.flash > 0.0;
+        // chimney smoke is slow enough to look right at any rate
+        self.busy = self.bits.iter().any(|b| b.kind != 5) || !self.nums.is_empty() || self.shake > 0.0 || self.flash > 0.0;
         self.tick_marks(dt);
         for b in &mut self.bits {
             b.t += dt;

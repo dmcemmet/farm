@@ -44,6 +44,47 @@ fn measure(name: &'static str, mut r: Rig, mut each: impl FnMut(&mut Rig, f32)) 
         quads: r.g.frame.world.len() + r.g.frame.ui.len(),
     }
 }
+/// The longest single frame on walking into each place for the first time that session, in milliseconds.
+pub fn entrances() -> Vec<(String, f32, f32)> {
+    let places = [
+        (MapId::Farm, 47, 23),
+        (MapId::Town, 57, 47),
+        (MapId::Forest, 30, 30),
+        (MapId::Beach, 33, 30),
+        (MapId::Mountain, 32, 20),
+        (MapId::Inn, 8, 9),
+    ];
+    let mut v = vec![];
+    for (season, ahead) in [(0, false), (3, false), (3, true)] {
+        let mut r = Rig::world(season, 9, 11.0).at(MapId::FarmHouse, 5, 6, Dir::Down);
+        r.run(30);
+        for (m, x, y) in places {
+            if ahead {
+                // as if some time had been spent on the way there
+                r.g.view.ahead = true;
+                for _ in 0..40 {
+                    std::thread::sleep(std::time::Duration::from_millis(50));
+                    r.step()
+                }
+            }
+            r.g.w.warp(m, x, y);
+            let mut ms: Vec<f32> = (0..30)
+                .map(|_| {
+                    let a = Instant::now();
+                    r.step();
+                    a.elapsed().as_secs_f32() * 1000.0
+                })
+                .collect();
+            ms.sort_by(f32::total_cmp);
+            v.push((
+                format!("{m:?}, {}{}", ["spring", "", "", "winter"][season as usize], if ahead { ", prepared" } else { "" }),
+                ms[29],
+                ms[28],
+            ))
+        }
+    }
+    v
+}
 pub fn report() -> Vec<Cost> {
     let farm = || Rig::world(1, 9, 11.0).at(MapId::Farm, 47, 23, Dir::Down).with(lived_in);
     let house = || Rig::world(0, 9, 11.0).at(MapId::FarmHouse, 5, 6, Dir::Down);
@@ -69,6 +110,19 @@ pub fn report() -> Vec<Cost> {
         measure("Standing on the farm", farm(), nil),
         measure("Standing indoors", house(), nil),
         measure("Standing on the farm, saver mode", farm().with(|_| ()), |r, _| r.g.settings.power = 3),
+        measure("Standing on the farm, autumn leaves", Rig::world(2, 9, 11.0).at(MapId::Farm, 47, 23, Dir::Down), nil),
+        measure(
+            "Standing on the farm, light snow",
+            Rig::world(3, 9, 11.0).at(MapId::Farm, 47, 23, Dir::Down).with(|w| w.weather = Weather::Sun),
+            nil,
+        ),
+        measure("Standing on the farm, snowfall", Rig::world(3, 9, 11.0).at(MapId::Farm, 47, 23, Dir::Down), nil),
+        measure(
+            "Standing in the square, rain",
+            Rig::world(1, 9, 11.0).at(MapId::Town, 57, 47, Dir::Down).with(|w| w.weather = Weather::Rain),
+            nil,
+        ),
+        measure("Standing in the square, night", Rig::world(1, 9, 22.0).at(MapId::Town, 57, 47, Dir::Down), nil),
         measure("Bag open", menu(farm(), true), nil),
         measure("Playing, window in background", away, nil),
         measure("Bag open, window in background", menu(farm(), false), nil),

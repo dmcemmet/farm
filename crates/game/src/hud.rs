@@ -243,17 +243,18 @@ pub fn draw(
     // hands move every ten minutes
     let tick = (w.min as i32).rem_euclid(720) / 10;
     let hands = cx.sprite("hands", &[tick as u32, late as u32], || {
-        let mut m = Img::new(44, 44);
+        // only as big as they reach
+        let mut m = Img::new(28, 28);
         let ink = rgb(if late { 0xa84838 } else { 0x35302b });
         for (turn, len, wd) in [(tick as f32 / 72.0, 7.5, 1.1), ((tick % 6) as f32 / 6.0, 12.0, 0.5)] {
             let (s, c) = (turn * TAU).sin_cos();
-            m.thick(21.5 - s * 2.0, 21.5 + c * 2.0, 21.5 + s * len, 21.5 - c * len, wd, ink)
+            m.thick(13.5 - s * 2.0, 13.5 + c * 2.0, 13.5 + s * len, 13.5 - c * len, wd, ink)
         }
-        m.rect(20, 20, 3, 3, rgb(0xa48c62));
-        m.set(21, 21, rgb(0xf0e0b8));
+        m.rect(12, 12, 3, 3, rgb(0xa48c62));
+        m.set(13, 13, rgb(0xf0e0b8));
         m
     });
-    cx.put(hands, fx, fy);
+    cx.put(hands, fx + 8, fy + 8);
     let si = cx.sprite("sky", &[sky], || sky_icon(sky));
     cx.put(si, c.x + 3, c.y + 21);
     if w.weather != Weather::Sun {

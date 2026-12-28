@@ -150,7 +150,7 @@ impl Game {
     }
     fn enter(&mut self) {
         self.screen = Screen::Play;
-        self.view = Default::default();
+        self.view = self.view.fresh();
         self.menu = None;
         self.talk = None;
         self.queue.clear();
@@ -622,7 +622,7 @@ impl Game {
     fn show_title(&mut self) {
         self.screen = Screen::Title(title::Page::Main);
         self.w = title::backdrop();
-        self.view = Default::default();
+        self.view = self.view.fresh();
         self.fade = 1.0;
         self.title.refresh(self.store.as_ref());
         self.focus.reset()

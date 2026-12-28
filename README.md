@@ -230,11 +230,13 @@ Measured by the harness on this repository's test machine; graphics driver work 
 
 | Situation | Updates/s | Pictures drawn/s | Game CPU per update |
 |---|--:|--:|--:|
-| Walking about the farm | 60 | 60 | 0.06 ms |
-| Standing on a busy farm | 27 | 25 | 0.06 ms |
-| Standing indoors | 15 | 7 | 0.02 ms |
-| Bag open | 6 | 4 | 0.08 ms |
+| Walking about the farm | 60 | 60 | 0.09 ms |
+| Standing on a busy farm | 30 | 28 | 0.09 ms |
+| Standing indoors | 15 | 7 | 0.05 ms |
+| Bag open | 6 | 4 | 0.12 ms |
 | Bag open, window in background | 0 | 0 | none |
+
+On average each screen pixel is painted twice, menus included.
 
 [How it works](docs/ARCHITECTURE.md#power).
 
