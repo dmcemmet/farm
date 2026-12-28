@@ -1,0 +1,33 @@
+start_till: Pierwsza bruzda | Spulchnij motyką sześć pól ziemi.
+start_plant: Pierwsze rzędy | Posadź i zbierz pięć plonów.
+start_talk: Dobrzy sąsiedzi | Przedstaw się dziesięciu osobom w Wickmere.
+start_board: Wiele rąk | Osiągnij 2. rangę miasteczka: sprzedawaj towary i spełniaj prośby.
+start_fish: Na ryby | Złów trzy ryby. Rzeka we wsi to dobry początek.
+start_smelt: Gorący metal | Wytop w piecu sztabkę miedzi.
+start_upgrade: Lepsze ostrze | Zleć Emericowi ulepszenie narzędzia.
+start_animal: Małe kopytka | Napraw stary kurnik na wschód od domu, a potem kup zwierzę od Hollisa.
+start_museum: Szklane gabloty | Podaruj Juniper pięć rzeczy do muzeum.
+start_cook: Parapetówka | Ugotuj trzy posiłki we własnej kuchni.
+start_friends: Znajomi z imienia | Zdobądź 4 serca u pięciorga mieszkańców.
+act1: Płomień Korzeni | Vesper potrzebuje daru w kapliczce w Szeptoborze: pięć rzep, kapusta, smardz i dziki por. Brama kopalni na grani też może mieć znaczenie.
+act2: Płomień Przypływu | Kapliczka prosi o morze: flądra, koral, melon i trzy sztabki żelaza.
+act3: Płomień Żaru | Kapliczka prosi o ciepło: dynia, trzy sztabki złota, rubin i słoik miodu.
+act4: Płomień Mrozu | Kapliczka prosi o ciszę: przebiśnieg, mroźny jarmuż, diament i płótno.
+act5: Setny poziom | Zanieś cztery płomienie na dno Podblasku. Ona wciąż trzyma drzwi.
+finale: Rozniecenie | Przyjdź do Wickmere po szóstej wieczorem. Wszyscy idą do latarni morskiej.
+work_lamps: Lampy w uliczkach | Nowe słupy i knoty do latarni. Ogłoszenie wisi na zachód od gospody.
+work_fountain: Sucha fontanna | Kamień i glina na naprawę misy na rynku.
+work_tearoom: „Pod Oślim Uchem” | Napraw dach starej księgarni na wschód od rynku, a Wren Halloway do niej wróci.
+work_school: Szkoła | Nowe dachówki i piec dla szkoły przy północnej ulicy. Nauczyciel czeka, żeby wrócić.
+work_netloft: Sieciarnia | Podłoga i dach dla sieciarni przy południowej ulicy, żeby Ruddowie mogli wrócić do domu.
+work_museum: Dach muzeum | Juniper kończą się wiadra. Ogłoszenie wisi przy schodach muzeum.
+work_harbour: Skład morski | Doprowadź portowy sklep do porządku, a zacznie zawijać więcej statków.
+work_gablehouse: Dom pod Szczytem | Otwórz dla Lindów zamknięty dom na końcu północnej ulicy.
+work_bakery: Własna piekarnia | Pomóż postawić pierwszy nowy dom od trzydziestu lat, na działce na północ od herbaciarni.
+work_bandstand: Estrada | Dach dla muzyki, na błoniu przy południowej ulicy.
+work_roof: Dach domu | Przynieś drewno, kamień i włókno pod własną ścianę i napraw dach.
+work_floor: Spróchniała podłoga | Drewno i kamień na miękkie deski przy twoich własnych drzwiach.
+work_windows: Zabite okna | Szkło, firanki i w domu znów będzie poranek.
+work_hearth: Zimne palenisko | Oczyść komin i rozpal pierwszy ogień od lat.
+work_coop: Stary kurnik | Napraw kurnik Odile na wschód od domu.
+work_barn: Stara stodoła | Napraw wielką stodołę na wschodnim końcu farmy.

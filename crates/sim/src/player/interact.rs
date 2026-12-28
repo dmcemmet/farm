@@ -1,0 +1,317 @@
+//! Talking to, opening and reading things.
+use super::*;
+
+impl World {
+    /// The thing an "interact" press would do right now; used for the HUD hint.
+    pub fn hint(&self, t: (i32, i32)) -> Option<String> {
+        let m = self.p.map;
+        if self.p.swim {
+            return Some("Dive".into());
+        }
+        if let Some(n) = self.npc_near(t) {
+            return Some(format!("Talk to {}", DATA.npcs[n].first));
+        }
+        if let Some(a) = self.animal_near(t) {
+            return Some(format!("Pet {}", self.animals[a].name));
+        }
+        if let Some(s) = self.work_at(m, t.0, t.1) {
+            return Some(if self.works.contains_key(s.id) { "See the Plans" } else { "Look" }.into());
+        }
+        if let Some(o) = self.obj(m, t.0, t.1) {
+            return Some(match o {
+                Obj::Forage(i) => format!("Pick {}", i.def().name),
+                Obj::Machine { out: Some(_), left, .. } if *left <= 0.0 => "Collect".into(),
+                Obj::Machine { id, input: None, .. } if !id.key().starts_with("sprink") && id.key() != "scarecrow" => {
+                    format!("Use {}", id.def().name)
+                }
+                Obj::Chest(_) => "Open Chest".into(),
+                Obj::Tree { fruit, .. } if *fruit > 0 => "Pick Fruit".into(),
+                Obj::Tree { stage: 4, .. } => "Shake".into(),
+                Obj::Ladder => "Climb Down".into(),
+                Obj::Lift => "Use Lift".into(),
+                Obj::Lever(false) => "Pull Lever".into(),
+                Obj::Treasure(_) => "Open".into(),
+                Obj::Cache(_, false) => "Search".into(),
+                Obj::Fountain(false) => "Drink".into(),
+                Obj::Deco(i) if i.key() == "garden_bench" => "Sit".into(),
+                _ => return None,
+            });
+        }
+        if m == MapId::Farm {
+            if let Some(Soil { crop: Some(c), .. }) = self.soil.get(&t) {
+                if c.ripe() {
+                    return Some(format!("Harvest {}", c.item.def().name));
+                }
+            }
+        }
+        if self.p.seat.is_some() {
+            return None;
+        }
+        if self.can_dance() && self.prop_at(m, t.0, t.1).is_none() {
+            return Some("Dance".into());
+        }
+        if self.inn_evening() && self.prop_at(m, t.0, t.1).is_some_and(|p| p.kind == "roundbell") {
+            return Some(format!("Buy a Round ({}g)", self.round_price()));
+        }
+        self.prop_at(m, t.0, t.1)
+            .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed"))
+            .and_then(|p| prop_hint(&p.kind))
+            .map(|s| s.into())
+    }
+
+    pub fn prop_at(&self, m: MapId, x: i32, y: i32) -> Option<&Prop> {
+        self.map(m).props.iter().find(|p| p.covers(x, y) && prop_hint(&p.kind).is_some())
+    }
+
+    pub fn interact(&mut self, t: (i32, i32)) {
+        let m = self.p.map;
+        let (x, y) = t;
+        if self.fest_interact(t) {
+            return;
+        }
+        if let Some(n) = self.npc_near(t) {
+            return self.talk(n);
+        }
+        if let Some(a) = self.animal_near(t) {
+            return self.pet_animal(a);
+        }
+        if let Some(s) = self.work_at(m, x, y) {
+            return self.look_at_work(s);
+        }
+        if self.interact_obj(x, y) {
+            return;
+        }
+        if m == MapId::Farm && self.soil.get(&t).is_some_and(|s| s.crop.as_ref().is_some_and(|c| c.ripe())) {
+            self.harvest(x, y);
+            return;
+        }
+        if self.p.seat.is_some() {
+            return;
+        }
+        let Some(kind) = self.prop_at(m, x, y).map(|p| p.kind.clone()) else {
+            if self.can_dance() {
+                self.start_dancing()
+            }
+            return;
+        };
+        match kind.as_str() {
+            "shipbin" => self.ev.push(Ev::Open(Ui::Ship)),
+            "board" => self.ev.push(Ev::Open(Ui::Board)),
+            "innboard" => self.ev.push(Ev::Open(Ui::Board)),
+            "board_chest" => self.claim_rank(),
+            "vesper_shrine" if self.flag("vesper_met") => self.ev.push(Ev::Open(Ui::Perks)),
+            "vesper_shrine" => self.toast("A moth of worn stone. It feels as if it's listening."),
+            "flame_shrine" => {
+                if self.flag("vesper_met") {
+                    self.ev.push(Ev::Open(Ui::Shrine))
+                } else {
+                    self.toast("Four empty bowls, one for each season.")
+                }
+            }
+            "kitchen" | "stove" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Cook)),
+            "bigbed" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Sleep)),
+            "mine_gate" => self.enter_mine_gate(),
+            "counter" => self.use_counter(m),
+            "chair" | "bench" | "armchair" => self.sit(x, y),
+            "inncat" => {
+                self.sfx("squeak");
+                self.toast(
+                    [
+                        "Ballast opens one eye, and closes it.",
+                        "Ballast purrs like a small mill.",
+                        "Ballast puts a paw on your boot. You live here now.",
+                    ][self.min as usize / 7 % 3],
+                )
+            }
+            "dartboard" => self.toast("Three darts in the board. Eleven holes in the wall. Most are Greta's."),
+            "bigfish" => self.toast("'Caught by N. Crabbe.' Under it, in pencil: 'Bought by N. Crabbe.'"),
+            "roundbell" => self.buy_round(),
+            "buffet" => self.use_buffet(),
+            "stall" => {
+                if self.weekday() == 5 && self.min < 1140.0 {
+                    self.ev.push(Ev::Open(Ui::Shop("market".into())))
+                } else {
+                    self.toast("Market stalls. Zephyrine sets up here on Saturdays.")
+                }
+            }
+            "memorial" => {
+                let s = if self.flag("isolde_free") {
+                    "'ISOLDE VANE, Lampkeeper. She held the door.' The last line has been carved anew."
+                } else {
+                    "Names of the Wickmere miners who came home. The bottom line has been chiselled smooth."
+                };
+                self.ev.push(Ev::Note(s.into()));
+            }
+            "lantern_tower" => {
+                let s = if self.flag("lantern_lit") {
+                    "The Long Lantern burns. It is exactly as warm as you hoped."
+                } else {
+                    "The Long Lantern. Cold iron, clouded glass, four empty brackets."
+                };
+                self.ev.push(Ev::Note(s.into()));
+            }
+            "bookcase" => {
+                let v = [
+                    "'On Turnips, Vol. III': the author has strong feelings about volume II.",
+                    "'The Slime Who Came to Tea.' Someone has drawn extra slimes.",
+                    "'Lamps and Their Keepers.' Whole pages have gone blank with age, but only on alternate nights.",
+                    "'A Farmer's Year': water daily, rest often, talk to your neighbours.",
+                    "'Fishes of the Lampwater': the page about eels is damp.",
+                    "A town ledger. One date is missing entirely.",
+                ];
+                let i = (self.day as usize + x as usize) % v.len();
+                self.ev.push(Ev::Note(v[i].into()));
+            }
+            "telescope" => {
+                let s = if self.hour() >= self.sun().1 {
+                    "The stars bend around an empty place above Lantern Head."
+                } else {
+                    if m == MapId::Town {
+                        "Water, all the way out. One sail, a long way off, that never seems to come nearer."
+                    } else {
+                        "You can see your farm from here. Somebody ought to weed it."
+                    }
+                };
+                self.ev.push(Ev::Note(s.into()));
+            }
+            "fountain" => self.toast(if self.season() == 3 {
+                "Frozen mid-splash. Someone has given the ice a scarf."
+            } else {
+                "Pennies wink at the bottom. Most of the wishes are Pim's."
+            }),
+            "ship" => self.ev.push(Ev::Note(
+                "The 'Second Thoughts', trading ketch. Ottilie sends her up the coast with your turnips and gets news back."
+                    .into(),
+            )),
+            "bandstand" => self.toast(if self.weekday() == 6 {
+                "Caspian plays here on Sundays, and nobody pretends to be busy."
+            } else {
+                "Eight posts, one roof, very good echo."
+            }),
+            "bin" => self.toast(
+                [
+                    "An apple core and a very stern shopping list.",
+                    "Somebody has folded their rubbish.",
+                    "Empty. Barnaby checks them himself.",
+                ][(x + y) as usize % 3],
+            ),
+            "postbox" => self.toast("Next collection: when Finn remembers."),
+            "pump" => self.toast("Three creaks, then water. It's always three."),
+            "bicycle" => self.toast("The basket smells of peppermint. Not yours, sadly."),
+            "cafe" => self.toast("Someone's left a cup of tea and a crossword. Four across is wrong."),
+            "topiary" => self.toast("Clipped with a spirit level, by the look of it."),
+            "fingerpost" => self
+                .ev
+                .push(Ev::Note("North: Hollow Ridge. South: Lampwater Beach. West: Wickfield Farm. East: mind the edge.".into())),
+            "well" => self.toast("Cold and clear. Something glints at the bottom."),
+            "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere Village" } else { "South: The Whisperwood" }.into())),
+            _ => {}
+        }
+    }
+
+    pub(super) fn use_counter(&mut self, m: MapId) {
+        let keeper = match m {
+            MapId::Store => "mina",
+            MapId::Inn => "dot",
+            MapId::Smithy => "emeric",
+            MapId::Carpenter => "bram",
+            MapId::Ranch => "hollis",
+            MapId::Clinic => "linnea",
+            MapId::Museum => "juniper",
+            MapId::Tearoom => "wren",
+            MapId::Harbour => "ottilie",
+            MapId::Bakery => "toby",
+            _ => return,
+        };
+        let n = &self.npcs[npc_ix(keeper).unwrap()];
+        if n.map != m || !n.path.is_empty() {
+            return self.toast(format!("Nobody at the counter. {} must be out.", DATA.npcs[npc_ix(keeper).unwrap()].first));
+        }
+        self.ev.push(Ev::Open(match m {
+            MapId::Smithy => Ui::Smith,
+            MapId::Carpenter => Ui::Build,
+            MapId::Ranch => Ui::Ranch,
+            MapId::Museum => Ui::Museum,
+            MapId::Store => Ui::Shop("store".into()),
+            MapId::Inn => Ui::Shop("inn".into()),
+            MapId::Tearoom => Ui::Shop("tearoom".into()),
+            MapId::Harbour => Ui::Shop("harbour".into()),
+            MapId::Bakery => Ui::Shop("bakery".into()),
+            _ => Ui::Shop("clinic".into()),
+        }));
+    }
+
+    pub(super) fn interact_obj(&mut self, x: i32, y: i32) -> bool {
+        let m = self.p.map;
+        let Some(o) = self.obj(m, x, y).cloned() else { return false };
+        match o {
+            Obj::Forage(id) => {
+                self.remove(m, x, y);
+                let lv = self.p.level(S_FORAGE) as f32;
+                let q = if self.p.perk("naturalist") || self.rng.chance(lv / 30.0) {
+                    2
+                } else if self.rng.chance(lv / 15.0) {
+                    1
+                } else {
+                    0
+                };
+                let n = if self.p.perk("gatherer") && self.rng.chance(0.25) { 2 } else { 1 };
+                self.give(Stack { id, n, q, of: None });
+                self.sfx("pickup");
+                self.xp(S_FORAGE, 7);
+                self.count("forage", 1);
+            }
+            Obj::Machine { .. } => self.work_machine(x, y),
+            Obj::Chest(_) => {
+                self.sfx("chest");
+                self.ev.push(Ev::Open(Ui::Chest(m, x, y)));
+            }
+            Obj::Tree { kind, stage, hp, fruit, age } => {
+                if stage < 4 {
+                    return true;
+                }
+                self.fx("treehit", x, y);
+                self.sfx("rustle");
+                if fruit > 0 && kind >= 10 {
+                    let id = it(FRUIT_TREES[kind as usize - 10].0);
+                    let q = (age / 112).min(3) as u8;
+                    self.give(Stack { id, n: fruit as u32, q, of: None });
+                    self.xp(S_FARM, 6);
+                    self.put(m, x, y, Obj::Tree { kind, stage, hp, fruit: 0, age });
+                }
+            }
+            Obj::Ladder | Obj::Lever(_) | Obj::Treasure(_) | Obj::Cache(..) | Obj::Fountain(_) | Obj::Lift => {
+                self.mine_interact(x, y)
+            }
+            _ => return false,
+        }
+        true
+    }
+}
+
+pub fn prop_hint(k: &str) -> Option<&'static str> {
+    Some(match k {
+        "shipbin" => "Ship Goods",
+        "board" => "Read Board",
+        "innboard" => "Read Board",
+        "board_chest" => "Claim Rewards",
+        "vesper_shrine" => "Commune",
+        "flame_shrine" => "Make Offering",
+        "kitchen" | "stove" => "Cook",
+        "bigbed" => "Sleep",
+        "mine_gate" => "Enter Mine",
+        "counter" => "Shop",
+        "chair" | "bench" | "armchair" => "Sit",
+        "inncat" => "Stroke Ballast",
+        "dartboard" | "bigfish" => "Look",
+        "roundbell" => "Ring the Bell",
+        "buffet" => "Help Yourself",
+        "stall" => "Browse",
+        "memorial" | "sign" | "fingerpost" => "Read",
+        "lantern_tower" => "Look",
+        "bookcase" => "Read",
+        "telescope" => "Look",
+        "well" | "fountain" | "ship" | "bandstand" | "bin" | "postbox" | "pump" | "bicycle" | "cafe" | "topiary" => "Look",
+        _ => return None,
+    })
+}

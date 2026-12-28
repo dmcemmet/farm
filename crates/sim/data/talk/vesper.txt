@@ -87,7 +87,7 @@ y6+b: So many windows. I used to know them all by name. I have had to begin a se
 == The Two Lampkeepers :: Vesper talks about the lampkeeper that nobody remembers.
 - There were two coats, and two cups, and two voices on the stairs. When the light burned, they did not grow old. It was a gift, or it was a wage. I was never sure which.
 - One of them went down. And I have found that I am the only one who remembers her laugh. It is a great weight for something with no arms.
-? What was it like? > +30 > Like somebody dropping a tray and being glad. ...There. Now there are two of us who know. It is already lighter. Isn't that strange? That is how it was always meant to work.
+? What did it sound like? > +30 > Like somebody dropping a tray and being glad. ...There. Now there are two of us who know. It is already lighter. Isn't that strange? That is how it was always meant to work.
 ? I'll help you carry it. > +35 > She used to say that. 'Share the dark, and it's small.' No. Odile said it to HER. Oh, you have the very same shape of mouth when you say it.
 == What Odile Regretted :: Vesper tells you a secret about your great-aunt.
 - I want to tell you something about Odile. She never told anyone. She did not tell me. I was only in the curtains.

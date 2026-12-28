@@ -20,25 +20,54 @@ pub struct Settings {
     pub prompts: u8,
     /// Look for a newer version once a day.
     pub updates: bool,
+    /// 0 whatever the computer speaks, 1 English, 2 Polish
+    pub lang: u8,
+    /// Spoken to as a woman, in languages where that changes the words.
+    pub she: bool,
 }
 impl Default for Settings {
-    fn default() -> Self { Settings { music: 6, sound: 8, zoom: 0, power: 0, fullscreen: false, click_walk: cfg!(target_os = "macos"), shake: true, rumble: true, updates: true, text: 1, prompts: 0 } }
+    fn default() -> Self {
+        Settings {
+            music: 6,
+            sound: 8,
+            zoom: 0,
+            power: 0,
+            fullscreen: false,
+            click_walk: cfg!(target_os = "macos"),
+            shake: true,
+            rumble: true,
+            updates: true,
+            text: 1,
+            prompts: 0,
+            lang: 0,
+            she: false,
+        }
+    }
 }
 
 /// Named text blobs: saves and settings.
 pub trait Store {
     fn read(&self, name: &str) -> Option<String>;
     /// The version before the last write, if kept.
-    fn backup(&self, _name: &str) -> Option<String> { None }
+    fn backup(&self, _name: &str) -> Option<String> {
+        None
+    }
     fn write(&mut self, name: &str, text: &str) -> Result<(), String>;
     fn remove(&mut self, name: &str);
 }
 #[derive(Default)]
 pub struct MemStore(pub HashMap<String, String>);
 impl Store for MemStore {
-    fn read(&self, n: &str) -> Option<String> { self.0.get(n).cloned() }
-    fn write(&mut self, n: &str, t: &str) -> Result<(), String> { self.0.insert(n.into(), t.into()); Ok(()) }
-    fn remove(&mut self, n: &str) { self.0.remove(n); }
+    fn read(&self, n: &str) -> Option<String> {
+        self.0.get(n).cloned()
+    }
+    fn write(&mut self, n: &str, t: &str) -> Result<(), String> {
+        self.0.insert(n.into(), t.into());
+        Ok(())
+    }
+    fn remove(&mut self, n: &str) {
+        self.0.remove(n);
+    }
 }
 /// Files in a directory. Writes go to a temporary file first so a crash can't eat a save,
 /// and the previous version is kept beside it.
@@ -48,15 +77,23 @@ impl Store for DirStore {
         let p = self.0.join(format!("{n}.ron"));
         std::fs::read_to_string(&p).ok().or_else(|| std::fs::read_to_string(p.with_extension("bak")).ok())
     }
-    fn backup(&self, n: &str) -> Option<String> { std::fs::read_to_string(self.0.join(format!("{n}.bak"))).ok() }
+    fn backup(&self, n: &str) -> Option<String> {
+        std::fs::read_to_string(self.0.join(format!("{n}.bak"))).ok()
+    }
     fn write(&mut self, n: &str, t: &str) -> Result<(), String> {
         let e = |e: std::io::Error| e.to_string();
         std::fs::create_dir_all(&self.0).map_err(e)?;
         let p = self.0.join(format!("{n}.ron"));
         let tmp = p.with_extension("tmp");
         std::fs::write(&tmp, t).map_err(e)?;
-        if p.exists() { let _ = std::fs::rename(&p, p.with_extension("bak")); }
+        if p.exists() {
+            let _ = std::fs::rename(&p, p.with_extension("bak"));
+        }
         std::fs::rename(&tmp, &p).map_err(e)
     }
-    fn remove(&mut self, n: &str) { let p = self.0.join(format!("{n}.ron")); let _ = std::fs::remove_file(p.with_extension("bak")); let _ = std::fs::remove_file(p); }
+    fn remove(&mut self, n: &str) {
+        let p = self.0.join(format!("{n}.ron"));
+        let _ = std::fs::remove_file(p.with_extension("bak"));
+        let _ = std::fs::remove_file(p);
+    }
 }

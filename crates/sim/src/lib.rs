@@ -2,20 +2,32 @@
 //!
 //! No rendering, audio, wall-clock or OS access happens here: given the same seed and the same
 //! sequence of [`world::Control`] values the result is bit-for-bit identical.
+/// A plain enum that can be looked up by the names its variants have in the data files.
+macro_rules! named { ($(#[$doc:meta])* $e:ident: $($v:ident),* $(,)?) => {
+    $(#[$doc])*
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+    pub enum $e { $($v),* }
+    impl $e {
+        pub fn named(s: &str) -> Option<$e> { [$(($e::$v, stringify!($v))),*].into_iter().find(|v| v.1.eq_ignore_ascii_case(s)).map(|v| v.0) }
+    }
+} }
+pub(crate) use named;
+
 pub mod data;
 pub mod errand;
 pub mod event;
 pub mod farm;
 pub mod festival;
 pub mod fishing;
+pub mod lang;
 pub mod life;
 pub mod loot;
 pub mod map;
-pub mod tale;
 pub mod mine;
 pub mod npc;
 pub mod player;
 pub mod rng;
+pub mod tale;
 pub mod town;
 pub mod works;
 pub mod world;

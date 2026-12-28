@@ -2,25 +2,84 @@
 //! Water and lava stay transparent so that animated tiles can show through from below.
 use crate::canvas::*;
 use sim::map::{Map, G};
+use std::f32::consts::TAU;
 
-pub struct Pal { grass: u32, blade: u32, meadow: u32, dirt: u32, sand: u32, leaf: [u32; 3] }
+pub struct Pal {
+    grass: u32,
+    blade: u32,
+    meadow: u32,
+    dirt: u32,
+    sand: u32,
+    leaf: [u32; 3],
+}
 fn pal(season: usize) -> Pal {
     match season {
-        0 => Pal { grass: 0x86c850, blade: 0x68ac40, meadow: 0x9ad45c, dirt: 0xc89c68, sand: 0xf0d8a0, leaf: [0xf8b8d0, 0xffffff, 0xffe468] },
-        1 => Pal { grass: 0x62b048, blade: 0x4a943c, meadow: 0x78c050, dirt: 0xc49862, sand: 0xf4dca0, leaf: [0xffffff, 0xf8d848, 0xf08070] },
-        2 => Pal { grass: 0xc8a848, blade: 0xa88638, meadow: 0xd8b858, dirt: 0xb0845a, sand: 0xe8cc98, leaf: [0xd85830, 0xe88838, 0xa84830] },
-        _ => Pal { grass: 0xe4eef8, blade: 0xc4d4ea, meadow: 0xf0f6fc, dirt: 0xc0b4b8, sand: 0xe8e4e4, leaf: [0xc4d4ea, 0xffffff, 0xb0c4e0] },
+        0 => Pal {
+            grass: 0x86c850,
+            blade: 0x68ac40,
+            meadow: 0x9ad45c,
+            dirt: 0xc89c68,
+            sand: 0xf0d8a0,
+            leaf: [0xf8b8d0, 0xffffff, 0xffe468],
+        },
+        1 => Pal {
+            grass: 0x62b048,
+            blade: 0x4a943c,
+            meadow: 0x78c050,
+            dirt: 0xc49862,
+            sand: 0xf4dca0,
+            leaf: [0xffffff, 0xf8d848, 0xf08070],
+        },
+        2 => Pal {
+            grass: 0xc8a848,
+            blade: 0xa88638,
+            meadow: 0xd8b858,
+            dirt: 0xb0845a,
+            sand: 0xe8cc98,
+            leaf: [0xd85830, 0xe88838, 0xa84830],
+        },
+        _ => Pal {
+            grass: 0xe4eef8,
+            blade: 0xc4d4ea,
+            meadow: 0xf0f6fc,
+            dirt: 0xc0b4b8,
+            sand: 0xe8e4e4,
+            leaf: [0xc4d4ea, 0xffffff, 0xb0c4e0],
+        },
     }
 }
-const CAVE: [(u32, u32, u32); 5] = [(0x8a7868, 0x5c5060, 0x382e44), (0x6a8a98, 0x3e6078, 0x263850), (0x7a7450, 0x4c5a40, 0x2c3430), (0x8a5850, 0x5c3438, 0x34202c), (0x918c84, 0x5f5c5e, 0x2e2c30)];
+const CAVE: [(u32, u32, u32); 5] = [
+    (0x8a7868, 0x5c5060, 0x382e44),
+    (0x6a8a98, 0x3e6078, 0x263850),
+    (0x7a7450, 0x4c5a40, 0x2c3430),
+    (0x8a5850, 0x5c3438, 0x34202c),
+    (0x918c84, 0x5f5c5e, 0x2e2c30),
+];
 
-fn is_wet(g: G) -> bool { matches!(g, G::Water | G::Lava) }
-fn rank(g: G) -> i32 { match g { G::Water | G::Lava => 0, G::Sand => 1, G::Dirt => 2, G::Cobble => 3, G::Rock => 4, G::CaveFloor => 2, G::Cliff | G::CaveWall => 6, _ => 5 } }
+fn is_wet(g: G) -> bool {
+    matches!(g, G::Water | G::Lava)
+}
+fn rank(g: G) -> i32 {
+    match g {
+        G::Water | G::Lava => 0,
+        G::Sand => 1,
+        G::Dirt => 2,
+        G::Cobble => 3,
+        G::Rock => 4,
+        G::CaveFloor => 2,
+        G::Cliff | G::CaveWall => 6,
+        _ => 5,
+    }
+}
 /// Tiles whose outline follows the grid exactly.
-fn hard(g: G) -> bool { matches!(g, G::Plank | G::Floor | G::Rug | G::Wall | G::Void) }
+fn hard(g: G) -> bool {
+    matches!(g, G::Plank | G::Floor | G::Rug | G::Wall | G::Void)
+}
 
 /// Tone with ordered dithering between half steps, so gradients keep a hand-placed texture.
-fn dt(c: u32, l: f32, x: i32, y: i32) -> u32 { tone(c, (l * 2.0 + bayer(x, y) - 0.5).round() / 2.0) }
+fn dt(c: u32, l: f32, x: i32, y: i32) -> u32 {
+    tone(c, (l * 2.0 + bayer(x, y) - 0.5).round() / 2.0)
+}
 
 pub fn bake(m: &Map, season: usize) -> Img {
     let (w, h) = (m.w * 16, m.h * 16);
@@ -31,51 +90,97 @@ pub fn bake(m: &Map, season: usize) -> Img {
     let mut t = vec![G::Void; n];
     let outdoor = m.id.outdoor();
     let mut plain = vec![false; (m.w * m.h) as usize];
-    for ty in 0..m.h { for tx in 0..m.w { let c = at(tx, ty); plain[(ty * m.w + tx) as usize] = hard(c) || (-2..=2).all(|a| (-2..=2).all(|b| at(tx + a, ty + b) == c)) } }
-    for y in 0..h { for x in 0..w {
-        let c = at(x / 16, y / 16);
-        let i = (y * w + x) as usize;
-        if plain[((y / 16) * m.w + x / 16) as usize] { t[i] = c; continue }
-        let amp = if outdoor { 15.0 } else { 9.0 };
-        let wx = (noise(x as f32 / 23.0, y as f32 / 23.0, 101) - 0.5) * amp + (noise(x as f32 / 7.0, y as f32 / 7.0, 103) - 0.5) * 4.5;
-        let wy = (noise(x as f32 / 23.0, y as f32 / 23.0, 102) - 0.5) * amp + (noise(x as f32 / 7.0, y as f32 / 7.0, 104) - 0.5) * 4.5;
-        // keep things true right beside carpentry
-        let near_hard = (-1..=1).any(|a| (-1..=1).any(|b| hard(at(x / 16 + a, y / 16 + b))));
-        // and roads near the houses keep a trim edge, so it's plain where you can build; banks still meander
-        let trim = matches!(m.id, sim::map::MapId::Farm | sim::map::MapId::Town) && !(-2..=2).any(|a| (-2..=2).any(|b| at(x / 16 + a, y / 16 + b) == G::Water));
-        // dressed stone: the harbour wall runs dead straight
-        let quay = (-1..=1).any(|a| (-1..=1).any(|b| at(x / 16 + a, y / 16 + b) == G::Cobble)) && (-1..=1).any(|a| at(x / 16 + a, y / 16) == G::Water);
-        let k = if quay { 0.0 } else if near_hard { 0.25 } else if trim { 0.3 } else { 1.0 };
-        let (fx, fy) = ((x as f32 + 0.5 + wx * k) / 16.0, (y as f32 + 0.5 + wy * k) / 16.0);
-        let (tx, ty) = (fx.floor() as i32, fy.floor() as i32);
-        let mut votes: [(G, f32); 9] = [(G::Void, 0.0); 9];
-        let mut cnt = 0;
-        for b in -1..=1 { for a in -1..=1 {
-            let g = at(tx + a, ty + b);
-            if hard(g) { continue }
-            let (dx, dy) = (fx - (tx + a) as f32 - 0.5, fy - (ty + b) as f32 - 0.5);
-            let q = (1.0 - (dx * dx + dy * dy) / 2.1).max(0.0);
-            let q = q * q;
-            if let Some(v) = votes[..cnt].iter_mut().find(|v| v.0 == g) { v.1 += q } else { votes[cnt] = (g, q); cnt += 1 }
-        } }
-        t[i] = votes[..cnt].iter().max_by(|a, b| (a.1 + rank(a.0) as f32 * 0.01).total_cmp(&(b.1 + rank(b.0) as f32 * 0.01))).map(|v| v.0).unwrap_or(c);
-    } }
+    for ty in 0..m.h {
+        for tx in 0..m.w {
+            let c = at(tx, ty);
+            plain[(ty * m.w + tx) as usize] = hard(c) || (-2..=2).all(|a| (-2..=2).all(|b| at(tx + a, ty + b) == c))
+        }
+    }
+    for y in 0..h {
+        for x in 0..w {
+            let c = at(x / 16, y / 16);
+            let i = (y * w + x) as usize;
+            if plain[((y / 16) * m.w + x / 16) as usize] {
+                t[i] = c;
+                continue;
+            }
+            let amp = if outdoor { 15.0 } else { 9.0 };
+            let wx = (noise(x as f32 / 23.0, y as f32 / 23.0, 101) - 0.5) * amp
+                + (noise(x as f32 / 7.0, y as f32 / 7.0, 103) - 0.5) * 4.5;
+            let wy = (noise(x as f32 / 23.0, y as f32 / 23.0, 102) - 0.5) * amp
+                + (noise(x as f32 / 7.0, y as f32 / 7.0, 104) - 0.5) * 4.5;
+            // keep things true right beside carpentry
+            let near_hard = (-1..=1).any(|a| (-1..=1).any(|b| hard(at(x / 16 + a, y / 16 + b))));
+            // and roads near the houses keep a trim edge, so it's plain where you can build; banks still meander
+            let trim = matches!(m.id, sim::map::MapId::Farm | sim::map::MapId::Town)
+                && !(-2..=2).any(|a| (-2..=2).any(|b| at(x / 16 + a, y / 16 + b) == G::Water));
+            // dressed stone: the harbour wall runs dead straight
+            let quay = (-1..=1).any(|a| (-1..=1).any(|b| at(x / 16 + a, y / 16 + b) == G::Cobble))
+                && (-1..=1).any(|a| at(x / 16 + a, y / 16) == G::Water);
+            let k = if quay {
+                0.0
+            } else if near_hard {
+                0.25
+            } else if trim {
+                0.3
+            } else {
+                1.0
+            };
+            let (fx, fy) = ((x as f32 + 0.5 + wx * k) / 16.0, (y as f32 + 0.5 + wy * k) / 16.0);
+            let (tx, ty) = (fx.floor() as i32, fy.floor() as i32);
+            let mut votes: [(G, f32); 9] = [(G::Void, 0.0); 9];
+            let mut cnt = 0;
+            for b in -1..=1 {
+                for a in -1..=1 {
+                    let g = at(tx + a, ty + b);
+                    if hard(g) {
+                        continue;
+                    }
+                    let (dx, dy) = (fx - (tx + a) as f32 - 0.5, fy - (ty + b) as f32 - 0.5);
+                    let q = (1.0 - (dx * dx + dy * dy) / 2.1).max(0.0);
+                    let q = q * q;
+                    if let Some(v) = votes[..cnt].iter_mut().find(|v| v.0 == g) {
+                        v.1 += q
+                    } else {
+                        votes[cnt] = (g, q);
+                        cnt += 1
+                    }
+                }
+            }
+            t[i] = votes[..cnt]
+                .iter()
+                .max_by(|a, b| (a.1 + rank(a.0) as f32 * 0.01).total_cmp(&(b.1 + rank(b.0) as f32 * 0.01)))
+                .map(|v| v.0)
+                .unwrap_or(c);
+        }
+    }
     // cobbles are laid whole: a stone belongs to the road or it doesn't
     let stone = |x: i32, y: i32| -> (i32, i32, i32, i32) {
-        let row = y.div_euclid(7); let off = (hash(row, 3, 5) % 9) as i32; let q = x + off;
-        let id = q.div_euclid(9); (id, row, q.rem_euclid(9), y.rem_euclid(7))
+        let row = y.div_euclid(7);
+        let off = (hash(row, 3, 5) % 9) as i32;
+        let q = x + off;
+        let id = q.div_euclid(9);
+        (id, row, q.rem_euclid(9), y.rem_euclid(7))
     };
     if t.contains(&G::Cobble) {
         let old = t.clone();
-        for y in 0..h { for x in 0..w {
-            let i = (y * w + x) as usize;
-            let c = old[i];
-            if hard(c) || is_wet(c) { continue }
-            let (_, _, sx, sy) = stone(x, y);
-            let (mx, my) = ((x - sx + 4).clamp(0, w - 1), (y - sy + 3).clamp(0, h - 1));
-            let mid = old[(my * w + mx) as usize];
-            if mid == G::Cobble { t[i] = G::Cobble } else if c == G::Cobble { t[i] = G::Dirt }
-        } }
+        for y in 0..h {
+            for x in 0..w {
+                let i = (y * w + x) as usize;
+                let c = old[i];
+                if hard(c) || is_wet(c) {
+                    continue;
+                }
+                let (_, _, sx, sy) = stone(x, y);
+                let (mx, my) = ((x - sx + 4).clamp(0, w - 1), (y - sy + 3).clamp(0, h - 1));
+                let mid = old[(my * w + mx) as usize];
+                if mid == G::Cobble {
+                    t[i] = G::Cobble
+                } else if c == G::Cobble {
+                    t[i] = G::Dirt
+                }
+            }
+        }
     }
     let tg = |x: i32, y: i32| t[(y.clamp(0, h - 1) * w + x.clamp(0, w - 1)) as usize];
     let p = pal(season);
@@ -84,35 +189,65 @@ pub fn bake(m: &Map, season: usize) -> Img {
     let mut shade = vec![0.0f32; n];
     if outdoor {
         let mut spot = |cx: f32, cy: f32, rx: f32, ry: f32, d: f32| {
-            for y in (cy - ry) as i32..=(cy + ry) as i32 { for x in (cx - rx) as i32..=(cx + rx) as i32 {
-                if x < 0 || y < 0 || x >= w || y >= h { continue }
-                let q = 1.0 - ((x as f32 - cx) / rx).powi(2) - ((y as f32 - cy) / ry).powi(2) + (noise(x as f32 / 6.0, y as f32 / 6.0, 107) - 0.5) * 0.5;
-                if q > 0.0 { let s = &mut shade[(y * w + x) as usize]; *s = s.max(d * (q * 2.2).min(1.0)) }
-            } }
+            for y in (cy - ry) as i32..=(cy + ry) as i32 {
+                for x in (cx - rx) as i32..=(cx + rx) as i32 {
+                    if x < 0 || y < 0 || x >= w || y >= h {
+                        continue;
+                    }
+                    let q = 1.0 - ((x as f32 - cx) / rx).powi(2) - ((y as f32 - cy) / ry).powi(2)
+                        + (noise(x as f32 / 6.0, y as f32 / 6.0, 107) - 0.5) * 0.5;
+                    if q > 0.0 {
+                        let s = &mut shade[(y * w + x) as usize];
+                        *s = s.max(d * (q * 2.2).min(1.0))
+                    }
+                }
+            }
         };
         for q in &m.props {
             let (x, y) = (q.x as f32 * 16.0 + q.w as f32 * 8.0, (q.y + q.h) as f32 * 16.0);
-            if q.kind.ends_with("tree") || q.kind == "palm" { spot(x + 5.0, y + 1.0, 31.0, 17.0, 1.5) }
-            else if q.h >= 4 { spot(x + 6.0, y - 4.0, q.w as f32 * 8.0 + 15.0, 17.0, 1.5); spot((q.x + q.w) as f32 * 16.0 + 2.0, y - 26.0, 15.0, 32.0, 1.2) }
-            else if q.solid && q.kind != "rail" && q.kind != "railv" { spot(x + 2.0, y - 2.0, q.w as f32 * 8.0 + 7.0, 8.0, 1.2) }
+            if q.kind.ends_with("tree") || q.kind == "palm" {
+                spot(x + 5.0, y + 1.0, 31.0, 17.0, 1.5)
+            } else if q.h >= 4 {
+                spot(x + 6.0, y - 4.0, q.w as f32 * 8.0 + 15.0, 17.0, 1.5);
+                spot((q.x + q.w) as f32 * 16.0 + 2.0, y - 26.0, 15.0, 32.0, 1.2)
+            } else if q.solid && q.kind != "rail" && q.kind != "railv" {
+                spot(x + 2.0, y - 2.0, q.w as f32 * 8.0 + 7.0, 8.0, 1.2)
+            }
         }
     }
     let grass = |x: i32, y: i32, base: u32, blade: u32| -> u32 {
         // three overlapping scales of light and dark, dithered into one another
-        let a = noise(x as f32 / 62.0, y as f32 / 46.0, 5); let b = noise(x as f32 / 21.0, y as f32 / 15.0, 6); let c3 = noise(x as f32 / 6.0, y as f32 / 4.0, 7);
+        let a = noise(x as f32 / 62.0, y as f32 / 46.0, 5);
+        let b = noise(x as f32 / 21.0, y as f32 / 15.0, 6);
+        let c3 = noise(x as f32 / 6.0, y as f32 / 4.0, 7);
         let l = (a - 0.5) * 2.4 + (b - 0.5) * 1.5 + (c3 - 0.5) * 0.5;
         let mut c = dt(rgb(base), l.clamp(-1.3, 1.1), x, y);
-        if l < -0.5 { c = mix(c, rgb(blade), 0.22) }
+        if l < -0.5 {
+            c = mix(c, rgb(blade), 0.22)
+        }
         // blades: three stroke shapes on a jittered grid, denser in the lush parts
         let (gx, gy) = (x.div_euclid(8), y.div_euclid(7));
         let k = hash(gx, gy, 21);
         let (ox, oy) = (x - gx * 8 - (k % 4) as i32, y - gy * 7 - (k / 5 % 3) as i32);
         if (k % 100) as f32 > 38.0 + l * 34.0 {
-            let dk = mix(c, rgb(blade), 0.75); let lt = tone(c, 0.9);
+            let dk = mix(c, rgb(blade), 0.75);
+            let lt = tone(c, 0.9);
             match k / 128 % 3 {
-                0 => match (ox, oy) { (0, 0) | (3, 0) | (1, 1) | (3, 1) | (2, 2) | (1, 2) => return dk, (1, 0) | (2, 1) => return lt, _ => {} },
-                1 => match (ox, oy) { (1, 0) | (1, 1) | (0, 2) | (1, 2) => return dk, (2, 1) => return lt, _ => {} },
-                _ => match (ox, oy) { (0, 1) | (1, 2) | (2, 2) | (3, 1) | (4, 0) => return dk, (0, 0) | (3, 0) => return lt, _ => {} },
+                0 => match (ox, oy) {
+                    (0, 0) | (3, 0) | (1, 1) | (3, 1) | (2, 2) | (1, 2) => return dk,
+                    (1, 0) | (2, 1) => return lt,
+                    _ => {}
+                },
+                1 => match (ox, oy) {
+                    (1, 0) | (1, 1) | (0, 2) | (1, 2) => return dk,
+                    (2, 1) => return lt,
+                    _ => {}
+                },
+                _ => match (ox, oy) {
+                    (0, 1) | (1, 2) | (2, 2) | (3, 1) | (4, 0) => return dk,
+                    (0, 0) | (3, 0) => return lt,
+                    _ => {}
+                },
             }
         }
         c
@@ -123,141 +258,394 @@ pub fn bake(m: &Map, season: usize) -> Img {
     if m.g.iter().any(|g| matches!(g, G::Cliff | G::CaveWall)) {
         let wallish = |g: G| matches!(g, G::Cliff | G::CaveWall);
         for x in 0..w {
-            for y in (0..h - 1).rev() { let i = (y * w + x) as usize; if wallish(t[i]) { drop[i] = if wallish(t[i + w as usize]) { (drop[i + w as usize] + 1).min(999) } else { 0 } } }
-            for y in 1..h { let i = (y * w + x) as usize; if wallish(t[i]) { rise[i] = if wallish(t[i - w as usize]) { (rise[i - w as usize] + 1).min(999) } else { 0 } } }
+            for y in (0..h - 1).rev() {
+                let i = (y * w + x) as usize;
+                if wallish(t[i]) {
+                    drop[i] = if wallish(t[i + w as usize]) { (drop[i + w as usize] + 1).min(999) } else { 0 }
+                }
+            }
+            for y in 1..h {
+                let i = (y * w + x) as usize;
+                if wallish(t[i]) {
+                    rise[i] = if wallish(t[i - w as usize]) { (rise[i - w as usize] + 1).min(999) } else { 0 }
+                }
+            }
         }
     }
     // centre of a plaza gets a laid pattern
     let hub = m.props.iter().find(|q| q.kind == "fountain").map(|q| ((q.x * 16 + q.w * 8) as f32, ((q.y + q.h) * 16 - 2) as f32));
-    for y in 0..h { for x in 0..w {
-        let g = tg(x, y);
-        let (tx, ty) = (x / 16, y / 16);
-        let (px, py) = (x % 16, y % 16);
-        let i = (y * w + x) as usize;
-        let c = match g {
-            G::Grass => grass(x, y, p.grass, p.blade),
-            G::Meadow => grass(x, y, p.meadow, p.blade),
-            G::Dirt => {
-                let b = rgb(p.dirt);
-                let l = (noise(x as f32 / 26.0, y as f32 / 15.0, 9) - 0.5) * 2.0 + (noise(x as f32 / 7.0, y as f32 / 4.0, 10) - 0.5) * 1.3;
-                let mut c = dt(b, l, x, y);
-                // pebbles and little hollows
-                let (gx, gy) = (x.div_euclid(11), y.div_euclid(9)); let k = hash(gx, gy, 13);
-                let (ox, oy) = (x - gx * 11 - (k % 6) as i32, y - gy * 9 - (k / 7 % 5) as i32);
-                if k % 5 == 0 { match (ox, oy) { (1, 0) | (2, 0) | (0, 1) | (1, 1) => c = tone(rgb(0xc8b8a8), 0.9), (2, 1) | (3, 1) => c = tone(rgb(0xb0a090), 0.0), (1, 2) | (2, 2) | (3, 2) => c = tone(b, -1.5), _ => {} } }
-                else if k % 5 == 1 && oy == 0 && (0..4).contains(&ox) { c = tone(b, -1.0) } else if k % 5 == 1 && oy == 1 && (0..3).contains(&ox) { c = tone(b, 0.9) }
-                c
-            }
-            G::Sand => {
-                let b = rgb(p.sand);
-                let wave = (y as f32 + (x as f32 / 13.0).sin() * 3.0 + noise(x as f32 / 26.0, y as f32 / 26.0, 3) * 26.0) / 8.0;
-                let r = wave.fract(); let strength = noise(x as f32 / 40.0, y as f32 / 30.0, 4);
-                let l = (noise(x as f32 / 50.0, y as f32 / 30.0, 8) - 0.5) * 1.2 + if strength > 0.45 { if r < 0.16 { -0.7 } else if r < 0.32 { 0.6 } else { 0.0 } } else { 0.0 };
-                if hash(x, y, 15) % 71 == 0 { tone(b, -1.1) } else { dt(b, l, x, y) }
-            }
-            G::Cobble => {
-                // big pale coping stones along the water
-                if let Some(d) = (1..=7).find(|d| is_wet(tg(x + d, y))) {
-                    let r = ramp(if season == 3 { 0xc4c8d0 } else { 0xb8ac98 }); let k = y.rem_euclid(12);
-                    im.set(x, y, if d == 7 || k == 11 { r[0] } else if d == 1 { r[1] } else if k == 0 || d == 6 { r[4] } else { tone(r[3], (hf(y.div_euclid(12), 3, 61) - 0.5) * 0.8) });
-                    continue
+    for y in 0..h {
+        for x in 0..w {
+            let g = tg(x, y);
+            let (tx, ty) = (x / 16, y / 16);
+            let (px, py) = (x % 16, y % 16);
+            let i = (y * w + x) as usize;
+            let c = match g {
+                G::Grass => grass(x, y, p.grass, p.blade),
+                G::Meadow => grass(x, y, p.meadow, p.blade),
+                G::Dirt => {
+                    let b = rgb(p.dirt);
+                    let l = (noise(x as f32 / 26.0, y as f32 / 15.0, 9) - 0.5) * 2.0
+                        + (noise(x as f32 / 7.0, y as f32 / 4.0, 10) - 0.5) * 1.3;
+                    let mut c = dt(b, l, x, y);
+                    // pebbles and little hollows
+                    let (gx, gy) = (x.div_euclid(11), y.div_euclid(9));
+                    let k = hash(gx, gy, 13);
+                    let (ox, oy) = (x - gx * 11 - (k % 6) as i32, y - gy * 9 - (k / 7 % 5) as i32);
+                    if k % 5 == 0 {
+                        match (ox, oy) {
+                            (1, 0) | (2, 0) | (0, 1) | (1, 1) => c = tone(rgb(0xc8b8a8), 0.9),
+                            (2, 1) | (3, 1) => c = tone(rgb(0xb0a090), 0.0),
+                            (1, 2) | (2, 2) | (3, 2) => c = tone(b, -1.5),
+                            _ => {}
+                        }
+                    } else if k % 5 == 1 && oy == 0 && (0..4).contains(&ox) {
+                        c = tone(b, -1.0)
+                    } else if k % 5 == 1 && oy == 1 && (0..3).contains(&ox) {
+                        c = tone(b, 0.9)
+                    }
+                    c
                 }
-                let (id, row, sx, sy) = stone(x, y);
-                let v = hf(id, row, 17);
-                let warm = noise(x as f32 / 70.0, y as f32 / 60.0, 18);
-                let mut b = mix(rgb(if season == 3 { 0xb4b8cc } else { 0xb4a898 }), rgb([0x98a0b4u32, 0xc8ac90, 0xa89c94, 0xb8a0a0][(v * 3.99) as usize]), 0.45);
-                if warm > 0.6 { b = mix(b, rgb(0xc89c80), 0.2) }
-                // two rings of paler paving around the tower
-                if let Some((hx, hy)) = hub { let (mx, my) = ((x - sx + 4) as f32 - hx, ((y - sy + 3) as f32 - hy) * 1.25); let d = (mx * mx + my * my).sqrt(); if (66.0..75.0).contains(&d) || (108.0..117.0).contains(&d) { b = mix(b, rgb(0xe8d8b8), 0.75) } else if d < 66.0 { b = mix(b, rgb(0x9c94b0), 0.3) } }
-                let corner = (sx <= 1 || sx == 8) && (sy <= 1 || sy == 6);
-                let mossy = noise(x as f32 / 18.0, y as f32 / 18.0, 20) > 0.68;
-                if sx == 0 || sy == 0 || corner && v > 0.2 { if mossy && season != 3 { mix(tone(rgb(p.blade), -1.4), tone(b, -2.0), 0.35) } else { tone(b, -2.1) } }
-                else if sy == 1 || sx == 1 { tone(b, 1.0 + v * 0.4) } else if sy == 6 || sx == 8 { tone(b, -0.9) }
-                else { dt(b, (v - 0.5) * 1.2 + (noise(x as f32 / 3.0, y as f32 / 3.0, 22) - 0.5) * 1.2, x, y) }
-            }
-            G::Rock => {
-                let b = rgb(if season == 3 { 0xc4c8d8 } else { 0xb0a498 });
-                // flat slabs with cracks between
-                let q = noise(x as f32 / 17.0, y as f32 / 10.0, 19); let e = noise(x as f32 / 17.0 + 0.08, y as f32 / 10.0 + 0.12, 19) - q;
-                let slab = (q * 5.0).fract();
-                let mut l = (noise(x as f32 / 40.0, y as f32 / 30.0, 24) - 0.5) * 1.4 + (noise(x as f32 / 5.0, y as f32 / 4.0, 25) - 0.5) * 0.7;
-                if slab < 0.07 { l -= 1.6 } else if slab < 0.2 && e > 0.0 { l += 0.8 }
-                dt(b, l, x, y)
-            }
-            G::Plank => {
-                let indoor = !outdoor; let b = rgb(if indoor { 0x9a6844 } else { 0xb48450 });
-                let run_v = m.id == sim::MapId::Beach && ty < 34;
-                let (a, q) = if run_v || indoor { (y, x) } else { (x, y) };
-                let k = a.rem_euclid(6); let v = hf(a.div_euclid(6), (q / 40) * 3, 7) - 0.5;
-                if k == 0 { tone(b, -2.0) } else if k == 1 { tone(b, 0.9) } else if hash(a, q / 9, 8) % 9 == 0 { tone(b, -0.7 + v) } else { tone(b, v) }
-            }
-            G::Water | G::Lava => 0,
-            G::Floor | G::Rug => floor(m, x, y),
-            G::Wall => wall(m, tx, ty, px, py, x, y),
-            G::Void => rgb(if outdoor { 0x101018 } else { 0x140f1c }),
-            G::Cliff => cliff(x, y, season, drop[i], rise[i]),
-            G::CaveFloor => {
-                let b = rgb(CAVE[m.biome.min(4) as usize].0);
-                let q = noise(x as f32 / 15.0, y as f32 / 11.0, 29 + m.biome); let e = noise(x as f32 / 15.0 + 0.1, y as f32 / 11.0 + 0.13, 29 + m.biome) - q;
-                let mut l = (noise(x as f32 / 48.0, y as f32 / 36.0, 30) - 0.5) * 1.8 + (noise(x as f32 / 5.0, y as f32 / 4.0, 32) - 0.5) * 0.8;
-                let slab = (q * 4.0).fract(); if slab < 0.06 { l -= 1.1 } else if slab < 0.16 && e > 0.0 { l += 0.7 }
-                if m.biome == 4 { let (kx, ky) = ((x + (y / 16 % 2) * 8) % 16, y % 16); if noise(x as f32 / 30.0, y as f32 / 30.0, 33) > 0.38 { if kx == 0 || ky == 0 { l -= 1.3 } else if kx == 1 || ky == 1 { l += 0.5 } } }
-                let k = hash(x / 5, y / 4, 31); if k % 19 == 0 { match (x % 5, y % 4) { (1, 0) | (2, 0) | (0, 1) | (1, 1) => l += 1.3, (2, 1) | (3, 1) => l += 0.3, (1, 2) | (2, 2) | (3, 2) => l -= 1.3, _ => {} } }
-                dt(b, l, x, y)
-            }
-            G::CaveWall => cave_wall(m, x, y, drop[i], rise[i], &|a, b| matches!(tg(a, b), G::CaveWall)),
-        };
-        im.px[i] = c;
-    } }
+                G::Sand => {
+                    let b = rgb(p.sand);
+                    let wave =
+                        (y as f32 + (x as f32 / 13.0).sin() * 3.0 + noise(x as f32 / 26.0, y as f32 / 26.0, 3) * 26.0) / 8.0;
+                    let r = wave.fract();
+                    let strength = noise(x as f32 / 40.0, y as f32 / 30.0, 4);
+                    let l = (noise(x as f32 / 50.0, y as f32 / 30.0, 8) - 0.5) * 1.2
+                        + if strength > 0.45 {
+                            if r < 0.16 {
+                                -0.7
+                            } else if r < 0.32 {
+                                0.6
+                            } else {
+                                0.0
+                            }
+                        } else {
+                            0.0
+                        };
+                    if hash(x, y, 15) % 71 == 0 {
+                        tone(b, -1.1)
+                    } else {
+                        dt(b, l, x, y)
+                    }
+                }
+                G::Cobble => {
+                    // big pale coping stones along the water
+                    if let Some(d) = (1..=7).find(|d| is_wet(tg(x + d, y))) {
+                        let r = ramp(if season == 3 { 0xc4c8d0 } else { 0xb8ac98 });
+                        let k = y.rem_euclid(12);
+                        im.set(
+                            x,
+                            y,
+                            if d == 7 || k == 11 {
+                                r[0]
+                            } else if d == 1 {
+                                r[1]
+                            } else if k == 0 || d == 6 {
+                                r[4]
+                            } else {
+                                tone(r[3], (hf(y.div_euclid(12), 3, 61) - 0.5) * 0.8)
+                            },
+                        );
+                        continue;
+                    }
+                    let (id, row, sx, sy) = stone(x, y);
+                    let v = hf(id, row, 17);
+                    let warm = noise(x as f32 / 70.0, y as f32 / 60.0, 18);
+                    let mut b = mix(
+                        rgb(if season == 3 { 0xb4b8cc } else { 0xb4a898 }),
+                        rgb([0x98a0b4u32, 0xc8ac90, 0xa89c94, 0xb8a0a0][(v * 3.99) as usize]),
+                        0.45,
+                    );
+                    if warm > 0.6 {
+                        b = mix(b, rgb(0xc89c80), 0.2)
+                    }
+                    // two rings of paler paving around the tower
+                    if let Some((hx, hy)) = hub {
+                        let (mx, my) = ((x - sx + 4) as f32 - hx, ((y - sy + 3) as f32 - hy) * 1.25);
+                        let d = (mx * mx + my * my).sqrt();
+                        if (66.0..75.0).contains(&d) || (108.0..117.0).contains(&d) {
+                            b = mix(b, rgb(0xe8d8b8), 0.75)
+                        } else if d < 66.0 {
+                            b = mix(b, rgb(0x9c94b0), 0.3)
+                        }
+                    }
+                    let corner = (sx <= 1 || sx == 8) && (sy <= 1 || sy == 6);
+                    let mossy = noise(x as f32 / 18.0, y as f32 / 18.0, 20) > 0.68;
+                    if sx == 0 || sy == 0 || corner && v > 0.2 {
+                        if mossy && season != 3 {
+                            mix(tone(rgb(p.blade), -1.4), tone(b, -2.0), 0.35)
+                        } else {
+                            tone(b, -2.1)
+                        }
+                    } else if sy == 1 || sx == 1 {
+                        tone(b, 1.0 + v * 0.4)
+                    } else if sy == 6 || sx == 8 {
+                        tone(b, -0.9)
+                    } else {
+                        dt(b, (v - 0.5) * 1.2 + (noise(x as f32 / 3.0, y as f32 / 3.0, 22) - 0.5) * 1.2, x, y)
+                    }
+                }
+                G::Rock => {
+                    let b = rgb(if season == 3 { 0xc4c8d8 } else { 0xb0a498 });
+                    // flat slabs with cracks between
+                    let q = noise(x as f32 / 17.0, y as f32 / 10.0, 19);
+                    let e = noise(x as f32 / 17.0 + 0.08, y as f32 / 10.0 + 0.12, 19) - q;
+                    let slab = (q * 5.0).fract();
+                    let mut l = (noise(x as f32 / 40.0, y as f32 / 30.0, 24) - 0.5) * 1.4
+                        + (noise(x as f32 / 5.0, y as f32 / 4.0, 25) - 0.5) * 0.7;
+                    if slab < 0.07 {
+                        l -= 1.6
+                    } else if slab < 0.2 && e > 0.0 {
+                        l += 0.8
+                    }
+                    dt(b, l, x, y)
+                }
+                G::Plank => {
+                    let indoor = !outdoor;
+                    let b = rgb(if indoor { 0x9a6844 } else { 0xb48450 });
+                    let run_v = m.id == sim::MapId::Beach && ty < 34;
+                    let (a, q) = if run_v || indoor { (y, x) } else { (x, y) };
+                    let k = a.rem_euclid(6);
+                    let v = hf(a.div_euclid(6), (q / 40) * 3, 7) - 0.5;
+                    if k == 0 {
+                        tone(b, -2.0)
+                    } else if k == 1 {
+                        tone(b, 0.9)
+                    } else if hash(a, q / 9, 8) % 9 == 0 {
+                        tone(b, -0.7 + v)
+                    } else {
+                        tone(b, v)
+                    }
+                }
+                G::Water | G::Lava => 0,
+                G::Floor | G::Rug => floor(m, x, y),
+                G::Wall => wall(m, tx, ty, px, py, x, y),
+                G::Void => rgb(if outdoor { 0x101018 } else { 0x140f1c }),
+                G::Cliff => cliff(x, y, season, drop[i], rise[i]),
+                G::CaveFloor => {
+                    let b = rgb(CAVE[m.biome.min(4) as usize].0);
+                    let q = noise(x as f32 / 15.0, y as f32 / 11.0, 29 + m.biome);
+                    let e = noise(x as f32 / 15.0 + 0.1, y as f32 / 11.0 + 0.13, 29 + m.biome) - q;
+                    let mut l = (noise(x as f32 / 48.0, y as f32 / 36.0, 30) - 0.5) * 1.8
+                        + (noise(x as f32 / 5.0, y as f32 / 4.0, 32) - 0.5) * 0.8;
+                    let slab = (q * 4.0).fract();
+                    if slab < 0.06 {
+                        l -= 1.1
+                    } else if slab < 0.16 && e > 0.0 {
+                        l += 0.7
+                    }
+                    if m.biome == 4 {
+                        let (kx, ky) = ((x + (y / 16 % 2) * 8) % 16, y % 16);
+                        if noise(x as f32 / 30.0, y as f32 / 30.0, 33) > 0.38 {
+                            if kx == 0 || ky == 0 {
+                                l -= 1.3
+                            } else if kx == 1 || ky == 1 {
+                                l += 0.5
+                            }
+                        }
+                    }
+                    let k = hash(x / 5, y / 4, 31);
+                    if k % 19 == 0 {
+                        match (x % 5, y % 4) {
+                            (1, 0) | (2, 0) | (0, 1) | (1, 1) => l += 1.3,
+                            (2, 1) | (3, 1) => l += 0.3,
+                            (1, 2) | (2, 2) | (3, 2) => l -= 1.3,
+                            _ => {}
+                        }
+                    }
+                    dt(b, l, x, y)
+                }
+                G::CaveWall => cave_wall(m, x, y, drop[i], rise[i], &|a, b| matches!(tg(a, b), G::CaveWall)),
+            };
+            im.px[i] = c;
+        }
+    }
     // 2. lips, banks and shadows where materials meet
     let src = im.clone();
     let gr = |g: G| matches!(g, G::Grass | G::Meadow);
-    for y in 0..h { for x in 0..w {
-        let g = tg(x, y);
-        let i = (y * w + x) as usize;
-        if hard(g) && g != G::Plank || matches!(g, G::Cliff | G::CaveWall) { continue }
-        if is_wet(g) {
-            let mut d = 99; for k in 1..=9 { if y - k >= 0 && !is_wet(tg(x, y - k)) { d = k; break } }
-            let above = if d < 99 { tg(x, y - d) } else { G::Water };
-            let bank = match above { G::Sand => 0, G::Plank => 5, _ => 6 } + (noise(x as f32 / 4.0, y as f32 / 30.0, 41) * 2.0) as i32;
-            if d <= bank && above != G::Sand && d < 99 {
-                let b = rgb(match above { G::Plank => 0x6a4830, G::Rock | G::Cobble => 0x8a8290, G::CaveFloor | G::CaveWall => CAVE[m.biome.min(4) as usize].1, _ => if season == 3 { 0x8a7a88 } else { 0x9a6c48 } });
-                let v = hf(x / 4, y / 3, 43); im.px[i] = tone(b, if d == bank { -2.2 } else if d == 1 { -1.6 } else { 0.4 - d as f32 * 0.25 + (v - 0.5) * 1.2 });
-                // grass hangs over the edge
-                if gr(above) && d <= (hash(x, 0, 44) % 4) as i32 { im.px[i] = tone(rgb(p.blade), if d == 1 { 0.3 } else { -0.4 }) }
+    for y in 0..h {
+        for x in 0..w {
+            let g = tg(x, y);
+            let i = (y * w + x) as usize;
+            if hard(g) && g != G::Plank || matches!(g, G::Cliff | G::CaveWall) {
                 continue;
             }
-            let mut near = 99.0f32; for (dx, dy) in [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)] { for k in 1..=14 { if !is_wet(tg(x + dx * k, y + dy * k)) { near = near.min(k as f32 * if dx != 0 && dy != 0 { 1.41 } else { 1.0 }); break } } }
-            let near = near.min((d - bank).max(1) as f32) + (noise(x as f32 / 6.0, y as f32 / 6.0, 47) - 0.5) * 2.5;
-            let th = bayer(x, y) * 3.0;
-            im.px[i] = if g == G::Lava { if near < 2.0 { rgb(0xffe070) } else if near < 5.0 { 0x70ffc040 } else { 0 } }
-                else if near < 1.2 { 0xd8ffffff } else if near < 2.6 { 0x58e8fcff } else if near + th < 9.0 { 0x3cc8f4f4 } else if near - th > 10.5 { 0x30102868 } else { 0 };
-            continue;
-        }
-        if gr(g) {
-            // the last few pixels before an edge darken, and end in uneven blades
-            let mut e = 9; for k in 1..=3 { for (a, b) in [(k, 0), (-k, 0), (0, k), (0, -k)] { let q = tg(x + a, y + b); if !gr(q) && !hard(q) { e = e.min(k) } } }
-            if e == 1 { im.px[i] = tone(rgb(p.blade), if gr(tg(x, y + 1)) { 0.2 } else { -1.2 }) } else if e == 2 && hash(x, y, 45) % 3 != 0 { im.px[i] = mix(src.px[i], rgb(p.blade), 0.7) } else if e == 3 && bayer(x, y) > 0.5 { im.px[i] = mix(src.px[i], rgb(p.blade), 0.4) }
-        } else if !hard(g) || g == G::Plank {
-            // fringe of blades leaning onto the path, longer from above
-            let long = (hash(x, y / 64, 46) % 5) as i32;
-            let mut done = false;
-            if g != G::Plank {
-                for k in 1..=long { if gr(tg(x, y - k)) { im.px[i] = tone(rgb(p.blade), if k == long { -1.3 } else { 0.1 }); done = true; break } }
-                if !done { let s = (hash(x / 2, y, 48) % 4) as i32; for k in 1..=s.min(2) { if gr(tg(x - k, y)) || gr(tg(x + k, y)) || gr(tg(x, y + k)) { im.px[i] = tone(rgb(p.blade), -0.3); done = true; break } } }
+            if is_wet(g) {
+                let mut d = 99;
+                for k in 1..=9 {
+                    if y - k >= 0 && !is_wet(tg(x, y - k)) {
+                        d = k;
+                        break;
+                    }
+                }
+                let above = if d < 99 { tg(x, y - d) } else { G::Water };
+                let bank = match above {
+                    G::Sand => 0,
+                    G::Plank => 5,
+                    _ => 6,
+                } + (noise(x as f32 / 4.0, y as f32 / 30.0, 41) * 2.0) as i32;
+                if d <= bank && above != G::Sand && d < 99 {
+                    let b = rgb(match above {
+                        G::Plank => 0x6a4830,
+                        G::Rock | G::Cobble => 0x8a8290,
+                        G::CaveFloor | G::CaveWall => CAVE[m.biome.min(4) as usize].1,
+                        _ => {
+                            if season == 3 {
+                                0x8a7a88
+                            } else {
+                                0x9a6c48
+                            }
+                        }
+                    });
+                    let v = hf(x / 4, y / 3, 43);
+                    im.px[i] = tone(
+                        b,
+                        if d == bank {
+                            -2.2
+                        } else if d == 1 {
+                            -1.6
+                        } else {
+                            0.4 - d as f32 * 0.25 + (v - 0.5) * 1.2
+                        },
+                    );
+                    // grass hangs over the edge
+                    if gr(above) && d <= (hash(x, 0, 44) % 4) as i32 {
+                        im.px[i] = tone(rgb(p.blade), if d == 1 { 0.3 } else { -0.4 })
+                    }
+                    continue;
+                }
+                let mut near = 99.0f32;
+                for (dx, dy) in [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)] {
+                    for k in 1..=14 {
+                        if !is_wet(tg(x + dx * k, y + dy * k)) {
+                            near = near.min(k as f32 * if dx != 0 && dy != 0 { 1.41 } else { 1.0 });
+                            break;
+                        }
+                    }
+                }
+                let near = near.min((d - bank).max(1) as f32) + (noise(x as f32 / 6.0, y as f32 / 6.0, 47) - 0.5) * 2.5;
+                let th = bayer(x, y) * 3.0;
+                im.px[i] = if g == G::Lava {
+                    if near < 2.0 {
+                        rgb(0xffe070)
+                    } else if near < 5.0 {
+                        0x70ffc040
+                    } else {
+                        0
+                    }
+                } else if near < 1.2 {
+                    0xd8ffffff
+                } else if near < 2.6 {
+                    0x58e8fcff
+                } else if near + th < 9.0 {
+                    0x3cc8f4f4
+                } else if near - th > 10.5 {
+                    0x30102868
+                } else {
+                    0
+                };
+                continue;
             }
-            if !done {
-                for k in 1..=7 { if gr(tg(x, y - k)) || k < 5 && (gr(tg(x - k, y)) || gr(tg(x + k, y))) { let q = 1.5 - k as f32 * 0.22 + bayer(x, y) * 0.6 - 0.3; if q > 0.0 { im.px[i] = mix(tone(src.px[i], -q), rgb(p.blade), 0.12) } break } }
+            if gr(g) {
+                // the last few pixels before an edge darken, and end in uneven blades
+                let mut e = 9;
+                for k in 1..=3 {
+                    for (a, b) in [(k, 0), (-k, 0), (0, k), (0, -k)] {
+                        let q = tg(x + a, y + b);
+                        if !gr(q) && !hard(q) {
+                            e = e.min(k)
+                        }
+                    }
+                }
+                if e == 1 {
+                    im.px[i] = tone(rgb(p.blade), if gr(tg(x, y + 1)) { 0.2 } else { -1.2 })
+                } else if e == 2 && hash(x, y, 45) % 3 != 0 {
+                    im.px[i] = mix(src.px[i], rgb(p.blade), 0.7)
+                } else if e == 3 && bayer(x, y) > 0.5 {
+                    im.px[i] = mix(src.px[i], rgb(p.blade), 0.4)
+                }
+            } else if !hard(g) || g == G::Plank {
+                // fringe of blades leaning onto the path, longer from above
+                let long = (hash(x, y / 64, 46) % 5) as i32;
+                let mut done = false;
+                if g != G::Plank {
+                    for k in 1..=long {
+                        if gr(tg(x, y - k)) {
+                            im.px[i] = tone(rgb(p.blade), if k == long { -1.3 } else { 0.1 });
+                            done = true;
+                            break;
+                        }
+                    }
+                    if !done {
+                        let s = (hash(x / 2, y, 48) % 4) as i32;
+                        for k in 1..=s.min(2) {
+                            if gr(tg(x - k, y)) || gr(tg(x + k, y)) || gr(tg(x, y + k)) {
+                                im.px[i] = tone(rgb(p.blade), -0.3);
+                                done = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if !done {
+                    for k in 1..=7 {
+                        if gr(tg(x, y - k)) || k < 5 && (gr(tg(x - k, y)) || gr(tg(x + k, y))) {
+                            let q = 1.5 - k as f32 * 0.22 + bayer(x, y) * 0.6 - 0.3;
+                            if q > 0.0 {
+                                im.px[i] = mix(tone(src.px[i], -q), rgb(p.blade), 0.12)
+                            }
+                            break;
+                        }
+                    }
+                }
+                if g == G::Sand {
+                    let mut wet = 99;
+                    for k in 1..=9 {
+                        for (a, b) in [(k, 0), (-k, 0), (0, k), (0, -k)] {
+                            if is_wet(tg(x + a, y + b)) {
+                                wet = wet.min(k)
+                            }
+                        }
+                    }
+                    if wet < 99 {
+                        let q = wet as f32 + bayer(x, y) * 3.0;
+                        im.px[i] = if q < 6.0 {
+                            mix(tone(src.px[i], -1.3), rgb(0xb8a890), 0.2)
+                        } else if q < 9.5 {
+                            tone(src.px[i], -0.6)
+                        } else {
+                            src.px[i]
+                        }
+                    }
+                }
+                let (le, ri, dn) = (tg(x - 1, y), tg(x + 1, y), tg(x, y + 1));
+                if g == G::Plank && (is_wet(dn) || is_wet(tg(x, y + 2)) || is_wet(tg(x, y + 3))) {
+                    im.px[i] = tone(rgb(0x7a5434), if is_wet(dn) { -2.0 } else { 0.0 })
+                } else if g == G::Plank && (is_wet(le) || is_wet(ri)) {
+                    im.px[i] = tone(src.px[i], -1.5)
+                }
             }
-            if g == G::Sand { let mut wet = 99; for k in 1..=9 { for (a, b) in [(k, 0), (-k, 0), (0, k), (0, -k)] { if is_wet(tg(x + a, y + b)) { wet = wet.min(k) } } } if wet < 99 { let q = wet as f32 + bayer(x, y) * 3.0; im.px[i] = if q < 6.0 { mix(tone(src.px[i], -1.3), rgb(0xb8a890), 0.2) } else if q < 9.5 { tone(src.px[i], -0.6) } else { src.px[i] } } }
-            let (le, ri, dn) = (tg(x - 1, y), tg(x + 1, y), tg(x, y + 1));
-            if g == G::Plank && (is_wet(dn) || is_wet(tg(x, y + 2)) || is_wet(tg(x, y + 3))) { im.px[i] = tone(rgb(0x7a5434), if is_wet(dn) { -2.0 } else { 0.0 }) }
-            else if g == G::Plank && (is_wet(le) || is_wet(ri)) { im.px[i] = tone(src.px[i], -1.5) }
+            let s = shade[i];
+            if s > 0.0 {
+                im.px[i] = tone(im.px[i], -((s * 2.0 + bayer(x, y) - 0.5).round() / 2.0).max(0.0))
+            }
+            for k in 1..=9 {
+                let q = tg(x, y - k);
+                if matches!(q, G::Cliff | G::CaveWall) || q == G::Wall && k <= 5 {
+                    let v = 2.2 - k as f32 * 0.24 + bayer(x, y) * 0.5 - 0.25;
+                    if v > 0.0 {
+                        im.px[i] = tone(im.px[i], -v)
+                    }
+                    break;
+                }
+            }
         }
-        let s = shade[i]; if s > 0.0 { im.px[i] = tone(im.px[i], -((s * 2.0 + bayer(x, y) - 0.5).round() / 2.0).max(0.0)) }
-        for k in 1..=9 { let q = tg(x, y - k); if matches!(q, G::Cliff | G::CaveWall) || q == G::Wall && k <= 5 { let v = 2.2 - k as f32 * 0.24 + bayer(x, y) * 0.5 - 0.25; if v > 0.0 { im.px[i] = tone(im.px[i], -v) } break } }
-    } }
-    if outdoor { scatter(m, season, &mut im, &|x, y| tg(x, y)) }
+    }
+    if outdoor {
+        scatter(m, season, &mut im, &|x, y| tg(x, y))
+    }
     im
 }
 
@@ -265,9 +653,15 @@ pub fn bake(m: &Map, season: usize) -> Img {
 fn scatter(m: &Map, season: usize, im: &mut Img, tg: &dyn Fn(i32, i32) -> G) {
     let p = pal(season);
     let bl = rgb(p.blade);
-    let trees: Vec<(i32, i32)> = m.props.iter().filter(|q| q.kind.ends_with("tree")).map(|q| (q.x * 16 + q.w * 8, (q.y + q.h) * 16)).collect();
+    let trees: Vec<(i32, i32)> =
+        m.props.iter().filter(|q| q.kind.ends_with("tree")).map(|q| (q.x * 16 + q.w * 8, (q.y + q.h) * 16)).collect();
     let mut pts: Vec<(i32, i32, u32)> = vec![];
-    for gy in 0..m.h * 16 / 11 { for gx in 0..m.w * 16 / 11 { let k = hash(gx, gy, 201); pts.push((gx * 11 + (k % 11) as i32, gy * 11 + (k / 11 % 11) as i32, k / 121)) } }
+    for gy in 0..m.h * 16 / 11 {
+        for gx in 0..m.w * 16 / 11 {
+            let k = hash(gx, gy, 201);
+            pts.push((gx * 11 + (k % 11) as i32, gy * 11 + (k / 11 % 11) as i32, k / 121))
+        }
+    }
     for (x, y, k) in pts {
         let g = tg(x, y);
         let all = |g: &dyn Fn(G) -> bool| [(-4, -3), (4, 3), (-4, 3), (4, -3)].iter().all(|(a, b)| g(tg(x + a, y + b)));
@@ -277,46 +671,172 @@ fn scatter(m: &Map, season: usize, im: &mut Img, tg: &dyn Fn(i32, i32) -> G) {
             let shady = trees.iter().any(|t| (t.0 - x).abs() < 34 && (t.1 - y).abs() < 22);
             match season {
                 0 | 1 => {
-                    if drift > 0.58 && k % 10 < 7 { // one species to a drift
+                    if drift > 0.58 && k % 10 < 7 {
+                        // one species to a drift
                         let sp = (noise(x as f32 / 90.0, y as f32 / 90.0, 205) * 7.0) as usize % 6;
-                        let (c, heart) = [(0xffffffu32, 0xffd040u32), (0xf8a8c8, 0xffe890), (0xffe060, 0xe89030), (0xb898f0, 0xfff0a0), (0xf07868, 0x702838), (0x88b8f8, 0xffffff)][sp];
+                        let (c, heart) = [
+                            (0xffffffu32, 0xffd040u32),
+                            (0xf8a8c8, 0xffe890),
+                            (0xffe060, 0xe89030),
+                            (0xb898f0, 0xfff0a0),
+                            (0xf07868, 0x702838),
+                            (0x88b8f8, 0xffffff),
+                        ][sp];
                         let r = ramp(c);
-                        for i in 0..2 + (k % 3) as i32 { let (a, b) = ((hash(i, k as i32, 1) % 9) as i32 - 4, (hash(i, k as i32, 2) % 7) as i32 - 3); let (x, y) = (x + a, y + b); im.set(x, y + 2, bl); im.set(x + 1, y + 3, bl); im.set(x - 1, y + 2, tone(bl, 1.2)); im.set(x, y - 1, r[3]); im.set(x - 1, y, r[2]); im.set(x + 1, y, r[1]); im.set(x, y + 1, r[1]); im.set(x, y, rgb(heart)) }
-                    } else if drift < 0.36 && k % 7 < 2 { // clover
-                        for i in 0..9 { let (a, b) = ((hash(i, k as i32, 3) % 12) as i32 - 6, (hash(i, k as i32, 4) % 7) as i32 - 3); let c = tone(rgb(p.grass), -0.9); im.set(x + a, y + b, c); im.set(x + a + 1, y + b, c); im.set(x + a, y + b + 1, tone(c, -0.8)); im.set(x + a + 1, y + b - 1, tone(c, 1.5)) }
-                        if k % 3 == 0 { im.rect(x, y - 1, 2, 2, rgb(0xf8f0f8)); im.set(x, y + 1, rgb(0xd8b8d8)) }
-                    } else if k % 13 == 0 { stones(im, x, y, k, season) }
+                        for i in 0..2 + (k % 3) as i32 {
+                            let (a, b) = ((hash(i, k as i32, 1) % 9) as i32 - 4, (hash(i, k as i32, 2) % 7) as i32 - 3);
+                            let (x, y) = (x + a, y + b);
+                            im.set(x, y + 2, bl);
+                            im.set(x + 1, y + 3, bl);
+                            im.set(x - 1, y + 2, tone(bl, 1.2));
+                            im.set(x, y - 1, r[3]);
+                            im.set(x - 1, y, r[2]);
+                            im.set(x + 1, y, r[1]);
+                            im.set(x, y + 1, r[1]);
+                            im.set(x, y, rgb(heart))
+                        }
+                    } else if drift < 0.36 && k % 7 < 2 {
+                        // clover
+                        for i in 0..9 {
+                            let (a, b) = ((hash(i, k as i32, 3) % 12) as i32 - 6, (hash(i, k as i32, 4) % 7) as i32 - 3);
+                            let c = tone(rgb(p.grass), -0.9);
+                            im.set(x + a, y + b, c);
+                            im.set(x + a + 1, y + b, c);
+                            im.set(x + a, y + b + 1, tone(c, -0.8));
+                            im.set(x + a + 1, y + b - 1, tone(c, 1.5))
+                        }
+                        if k % 3 == 0 {
+                            im.rect(x, y - 1, 2, 2, rgb(0xf8f0f8));
+                            im.set(x, y + 1, rgb(0xd8b8d8))
+                        }
+                    } else if k % 13 == 0 {
+                        stones(im, x, y, k, season)
+                    }
                 }
                 2 => {
                     let dense = shady || drift > 0.6;
-                    if k % 10 < if dense { 8 } else { 2 } { for i in 0..3 + (k % 4) as i32 { let (a, b) = ((hash(i, k as i32, 5) % 13) as i32 - 6, (hash(i, k as i32, 6) % 9) as i32 - 4); let c = rgb(p.leaf[(hash(i, k as i32, 7) % 3) as usize]); im.set(x + a, y + b, c); im.set(x + a + 1, y + b, tone(c, 1.0)); im.set(x + a, y + b + 1, tone(c, -1.2)); if i % 2 == 0 { im.set(x + a - 1, y + b, tone(c, -0.6)) } } }
-                    else if k % 17 == 0 { stones(im, x, y, k, season) }
+                    if k % 10 < if dense { 8 } else { 2 } {
+                        for i in 0..3 + (k % 4) as i32 {
+                            let (a, b) = ((hash(i, k as i32, 5) % 13) as i32 - 6, (hash(i, k as i32, 6) % 9) as i32 - 4);
+                            let c = rgb(p.leaf[(hash(i, k as i32, 7) % 3) as usize]);
+                            im.set(x + a, y + b, c);
+                            im.set(x + a + 1, y + b, tone(c, 1.0));
+                            im.set(x + a, y + b + 1, tone(c, -1.2));
+                            if i % 2 == 0 {
+                                im.set(x + a - 1, y + b, tone(c, -0.6))
+                            }
+                        }
+                    } else if k % 17 == 0 {
+                        stones(im, x, y, k, season)
+                    }
                 }
-                _ => if k % 9 == 0 { im.ell(x as f32, y as f32, 6.0, 2.4, rgb(0xffffff)); im.line(x - 5, y + 2, x + 5, y + 2, rgb(0xc0d2ec)); im.line(x - 3, y + 3, x + 3, y + 3, rgb(0xb0c4e4)) } else if k % 11 == 0 { for i in 0..3 { im.line(x + i * 2, y + 2, x + i * 2 - 1 + i, y - 1, rgb(0xa89878)) } } else if k % 23 == 0 { stones(im, x, y, k, season) },
+                _ => {
+                    if k % 9 == 0 {
+                        im.ell(x as f32, y as f32, 6.0, 2.4, rgb(0xffffff));
+                        im.line(x - 5, y + 2, x + 5, y + 2, rgb(0xc0d2ec));
+                        im.line(x - 3, y + 3, x + 3, y + 3, rgb(0xb0c4e4))
+                    } else if k % 11 == 0 {
+                        for i in 0..3 {
+                            im.line(x + i * 2, y + 2, x + i * 2 - 1 + i, y - 1, rgb(0xa89878))
+                        }
+                    } else if k % 23 == 0 {
+                        stones(im, x, y, k, season)
+                    }
+                }
             }
-            if shady && season != 3 && k % 11 == 1 { for i in 0..2 { let (x, y) = (x + i * 5, y + i * 2); let c = if k % 2 == 0 { 0xd85040u32 } else { 0xc89868 }; im.rect(x, y, 2, 3, rgb(0xf4e8d4)); im.rect(x - 1, y - 2, 4, 2, rgb(c)); im.rect(x, y - 3, 2, 1, tone(rgb(c), 1.0)); im.set(x, y - 2, rgb(0xfff4e8)); im.set(x + 1, y + 2, rgb(0xc8b8a0)) } }
+            if shady && season != 3 && k % 11 == 1 {
+                for i in 0..2 {
+                    let (x, y) = (x + i * 5, y + i * 2);
+                    let c = if k % 2 == 0 { 0xd85040u32 } else { 0xc89868 };
+                    im.rect(x, y, 2, 3, rgb(0xf4e8d4));
+                    im.rect(x - 1, y - 2, 4, 2, rgb(c));
+                    im.rect(x, y - 3, 2, 1, tone(rgb(c), 1.0));
+                    im.set(x, y - 2, rgb(0xfff4e8));
+                    im.set(x + 1, y + 2, rgb(0xc8b8a0))
+                }
+            }
         }
-        if g == G::Dirt && k % 9 == 0 && all(&|q| q == G::Dirt) { stones(im, x, y, k, season) }
-        if g == G::Dirt && k % 14 == 1 && season != 3 { for i in 0..3 { im.line(x + i * 2 - 2, y + 1, x + i * 2 - 3 + i, y - 2 - (i % 2), if i == 1 { rgb(p.grass) } else { bl }) } }
-        if g == G::Sand && all(&|q| q == G::Sand) { match k % 31 {
-            0 => { im.ell(x as f32, y as f32, 2.4, 1.9, rgb(0xfff0e0)); for i in -1..=1 { im.set(x + i, y - 1, rgb(0xe0a898)) } im.line(x - 2, y + 2, x + 2, y + 2, rgb(0xc8a878)) }
-            1 => { let c = rgb(0xf08858); for (a, b) in [(0, -2), (0, -1), (0, 0), (-2, -1), (-1, 0), (1, 0), (2, -1), (-1, 1), (1, 1), (-2, 2), (2, 2)] { im.set(x + a, y + b, c) } im.set(x, y, tone(c, 1.5)) }
-            2 | 3 => stones(im, x, y, k, season),
-            4 => { for i in 0..7 { im.set(x + i - 3, y + (i * 2 % 3) - 1, rgb(0x6a9870)); im.set(x + i - 3, y + (i * 2 % 3), rgb(0x4a7858)) } }
-            _ => {}
-        } }
+        if g == G::Dirt && k % 9 == 0 && all(&|q| q == G::Dirt) {
+            stones(im, x, y, k, season)
+        }
+        if g == G::Dirt && k % 14 == 1 && season != 3 {
+            for i in 0..3 {
+                im.line(x + i * 2 - 2, y + 1, x + i * 2 - 3 + i, y - 2 - (i % 2), if i == 1 { rgb(p.grass) } else { bl })
+            }
+        }
+        if g == G::Sand && all(&|q| q == G::Sand) {
+            match k % 31 {
+                0 => {
+                    im.ell(x as f32, y as f32, 2.4, 1.9, rgb(0xfff0e0));
+                    for i in -1..=1 {
+                        im.set(x + i, y - 1, rgb(0xe0a898))
+                    }
+                    im.line(x - 2, y + 2, x + 2, y + 2, rgb(0xc8a878))
+                }
+                1 => {
+                    let c = rgb(0xf08858);
+                    for (a, b) in [(0, -2), (0, -1), (0, 0), (-2, -1), (-1, 0), (1, 0), (2, -1), (-1, 1), (1, 1), (-2, 2), (2, 2)]
+                    {
+                        im.set(x + a, y + b, c)
+                    }
+                    im.set(x, y, tone(c, 1.5))
+                }
+                2 | 3 => stones(im, x, y, k, season),
+                4 => {
+                    for i in 0..7 {
+                        im.set(x + i - 3, y + (i * 2 % 3) - 1, rgb(0x6a9870));
+                        im.set(x + i - 3, y + (i * 2 % 3), rgb(0x4a7858))
+                    }
+                }
+                _ => {}
+            }
+        }
     }
     // reeds and lily pads along quiet banks
-    if m.id != sim::MapId::Beach { for tx in 0..m.w { for ty in 1..m.h {
-        if m.at(tx, ty) != G::Water || m.id == sim::MapId::Town && tx > 80 { continue }
-        let k = hash(tx, ty, 207);
-        let up = m.at(tx, ty - 1); let side = matches!(m.at(tx - 1, ty), G::Grass) || matches!(m.at(tx + 1, ty), G::Grass);
-        if (matches!(up, G::Grass) || side) && k % 3 == 0 {
-            for i in 0..5 { let x = tx * 16 + 2 + i * 3 + (k % 3) as i32; let y = ty * 16 + 13; let ht = 9 + (hash(i, k as i32, 9) % 9) as i32; let lean = (hash(i, k as i32, 10) % 3) as i32 - 1; let c = rgb(if season == 3 { 0xb8a888 } else if season == 2 { 0xb09848 } else { 0x4e9048 }); im.line(x, y, x + lean, y - ht, tone(c, -0.8)); im.line(x + 1, y, x + 1 + lean, y - ht + 3, c); if i % 2 == 0 { im.rect(x + lean, y - ht - 2, 2, 5, rgb(0x7a4a30)); im.set(x + lean, y - ht - 2, rgb(0xa87048)) } }
-        } else if k % 9 == 1 && season != 3 && m.id != sim::MapId::Mountain {
-            for i in 0..2 { let (x, y) = ((tx * 16 + 4 + i * 7) as f32, (ty * 16 + 5 + i * 5) as f32); im.ell(x, y + 0.6, 4.0, 2.6, rgb(0x2e6a48)); im.ell(x, y, 3.8, 2.3, rgb(0x58a850)); im.line(x as i32, y as i32, x as i32 + 3, y as i32 - 1, rgb(0x3c8040)); if i == 0 && k % 2 == 0 && season == 1 { im.ell(x - 1.0, y - 1.5, 2.0, 1.6, rgb(0xf8c0d8)); im.set(x as i32 - 1, y as i32 - 2, rgb(0xfff0a0)) } }
+    if m.id != sim::MapId::Beach {
+        for tx in 0..m.w {
+            for ty in 1..m.h {
+                if m.at(tx, ty) != G::Water || m.id == sim::MapId::Town && tx > 80 {
+                    continue;
+                }
+                let k = hash(tx, ty, 207);
+                let up = m.at(tx, ty - 1);
+                let side = matches!(m.at(tx - 1, ty), G::Grass) || matches!(m.at(tx + 1, ty), G::Grass);
+                if (matches!(up, G::Grass) || side) && k % 3 == 0 {
+                    for i in 0..5 {
+                        let x = tx * 16 + 2 + i * 3 + (k % 3) as i32;
+                        let y = ty * 16 + 13;
+                        let ht = 9 + (hash(i, k as i32, 9) % 9) as i32;
+                        let lean = (hash(i, k as i32, 10) % 3) as i32 - 1;
+                        let c = rgb(if season == 3 {
+                            0xb8a888
+                        } else if season == 2 {
+                            0xb09848
+                        } else {
+                            0x4e9048
+                        });
+                        im.line(x, y, x + lean, y - ht, tone(c, -0.8));
+                        im.line(x + 1, y, x + 1 + lean, y - ht + 3, c);
+                        if i % 2 == 0 {
+                            im.rect(x + lean, y - ht - 2, 2, 5, rgb(0x7a4a30));
+                            im.set(x + lean, y - ht - 2, rgb(0xa87048))
+                        }
+                    }
+                } else if k % 9 == 1 && season != 3 && m.id != sim::MapId::Mountain {
+                    for i in 0..2 {
+                        let (x, y) = ((tx * 16 + 4 + i * 7) as f32, (ty * 16 + 5 + i * 5) as f32);
+                        im.ell(x, y + 0.6, 4.0, 2.6, rgb(0x2e6a48));
+                        im.ell(x, y, 3.8, 2.3, rgb(0x58a850));
+                        im.line(x as i32, y as i32, x as i32 + 3, y as i32 - 1, rgb(0x3c8040));
+                        if i == 0 && k % 2 == 0 && season == 1 {
+                            im.ell(x - 1.0, y - 1.5, 2.0, 1.6, rgb(0xf8c0d8));
+                            im.set(x as i32 - 1, y as i32 - 2, rgb(0xfff0a0))
+                        }
+                    }
+                }
+            }
         }
-    } } }
+    }
 }
 fn stones(im: &mut Img, x: i32, y: i32, k: u32, season: usize) {
     for i in 0..1 + (k / 32 % 3) as i32 {
@@ -324,7 +844,9 @@ fn stones(im: &mut Img, x: i32, y: i32, k: u32, season: usize) {
         let r = ramp(if season == 3 { 0xb8c0d4 } else { 0xb0a8a4 });
         let (cx, cy) = ((x + a) as f32, (y + b) as f32);
         im.ell(cx + 0.6, cy + 1.2, s + 0.8, s * 0.7, tone(im.get(x + a, y + b), -1.6));
-        im.ell(cx, cy, s + 0.4, s * 0.85, r[1]); im.ell(cx - 0.3, cy - 0.5, s, s * 0.6, r[2]); im.set((cx - 1.0) as i32, (cy - 1.0) as i32, r[4]);
+        im.ell(cx, cy, s + 0.4, s * 0.85, r[1]);
+        im.ell(cx - 0.3, cy - 0.5, s, s * 0.6, r[2]);
+        im.set((cx - 1.0) as i32, (cy - 1.0) as i32, r[4]);
     }
 }
 
@@ -339,25 +861,66 @@ fn cliff(x: i32, y: i32, season: usize, drop: i32, rise: i32) -> u32 {
     if on_face {
         // tall leaning blocks, lit from the left, with ledges
         let lean = x as f32 + drop as f32 * 0.22 + (noise(x as f32 / 30.0, y as f32 / 30.0, 51) - 0.5) * 16.0;
-        let col = lean / 13.0; let ci = col.floor(); let cf = col - ci;
+        let col = lean / 13.0;
+        let ci = col.floor();
+        let cf = col - ci;
         let jut = hf(ci as i32, 3, 52);
         let ledge = ((drop as f32 + jut * 23.0) / 15.0).fract();
         let mut l = (jut - 0.5) * 1.5 - 0.5 + drop as f32 * 0.024 + (noise(x as f32 / 4.0, y as f32 / 6.0, 53) - 0.5) * 1.3;
-        if cf < 0.1 { l -= 1.7 } else if cf < 0.32 { l += 0.9 } else if cf > 0.82 { l -= 0.8 }
-        if ledge < 0.09 { l -= 1.3 } else if ledge < 0.2 { l += 0.9 }
-        if drop < 5 { l -= 1.0 - drop as f32 * 0.15 }
+        if cf < 0.1 {
+            l -= 1.7
+        } else if cf < 0.32 {
+            l += 0.9
+        } else if cf > 0.82 {
+            l -= 0.8
+        }
+        if ledge < 0.09 {
+            l -= 1.3
+        } else if ledge < 0.2 {
+            l += 0.9
+        }
+        if drop < 5 {
+            l -= 1.0 - drop as f32 * 0.15
+        }
         // turf draped over the brow, trailing down in places
         let hang = 3 + (noise(x as f32 / 5.0, 1.0, 55) * 7.0) as i32 + (hash(x, 2, 56) % 3) as i32;
-        if from_top < hang { return if from_top >= hang - 2 { tone(rgb(p.blade), -0.9) } else { dt(rgb(p.grass), 0.5 - from_top as f32 * 0.14, x, y) } }
-        if from_top < hang + 4 { l -= 1.3 }
-        if season != 3 && noise(x as f32 / 9.0, y as f32 / 15.0, 58) > 0.7 { return mix(dt(base, l, x, y), rgb(p.blade), 0.5) }
+        if from_top < hang {
+            return if from_top >= hang - 2 {
+                tone(rgb(p.blade), -0.9)
+            } else {
+                dt(rgb(p.grass), 0.5 - from_top as f32 * 0.14, x, y)
+            };
+        }
+        if from_top < hang + 4 {
+            l -= 1.3
+        }
+        if season != 3 && noise(x as f32 / 9.0, y as f32 / 15.0, 58) > 0.7 {
+            return mix(dt(base, l, x, y), rgb(p.blade), 0.5);
+        }
         dt(base, l, x, y)
     } else {
         // the plateau above, fading into distance
-        let b = rgb(match season { 3 => 0xd4dff0, 2 => 0xb09850, _ => 0x68a058 });
+        let b = rgb(match season {
+            3 => 0xd4dff0,
+            2 => 0xb09850,
+            _ => 0x68a058,
+        });
         let far = ((drop - top) as f32 / 90.0).min(1.0);
-        let q = noise(x as f32 / 15.0, y as f32 / 11.0, 57); let e = noise(x as f32 / 15.0 + 0.1, y as f32 / 11.0 + 0.13, 57) - q;
-        let c = if q > 0.72 { dt(base, e * 9.0 + 0.4, x, y) } else if q > 0.69 { tone(b, -1.8) } else { dt(b, (noise(x as f32 / 34.0, y as f32 / 24.0, 59) - 0.5) * 2.0 + (noise(x as f32 / 4.0, y as f32 / 3.0, 60) - 0.5) * 0.8, x, y) };
+        let q = noise(x as f32 / 15.0, y as f32 / 11.0, 57);
+        let e = noise(x as f32 / 15.0 + 0.1, y as f32 / 11.0 + 0.13, 57) - q;
+        let c = if q > 0.72 {
+            dt(base, e * 9.0 + 0.4, x, y)
+        } else if q > 0.69 {
+            tone(b, -1.8)
+        } else {
+            dt(
+                b,
+                (noise(x as f32 / 34.0, y as f32 / 24.0, 59) - 0.5) * 2.0
+                    + (noise(x as f32 / 4.0, y as f32 / 3.0, 60) - 0.5) * 0.8,
+                x,
+                y,
+            )
+        };
         mix(c, rgb(if season == 3 { 0xa8b8dc } else { 0x4a6a78 }), far * 0.4)
     }
 }
@@ -368,100 +931,410 @@ fn cave_wall(m: &Map, x: i32, y: i32, drop: i32, rise: i32, wall: &dyn Fn(i32, i
         let b = rgb(face);
         let lit = drop as f32 * 0.045 - 0.4;
         if m.biome == 4 {
-            let ky = drop.rem_euclid(9); let row = drop / 9; let q = x + row * 8; let (kx, id) = (q.rem_euclid(15), q.div_euclid(15));
+            let ky = drop.rem_euclid(9);
+            let row = drop / 9;
+            let q = x + row * 8;
+            let (kx, id) = (q.rem_euclid(15), q.div_euclid(15));
             let v = hf(id, row, 63);
-            if v > 0.9 { return dt(b, -1.6, x, y) }
-            let mut l = (v - 0.5) * 1.2 + lit + (noise(x as f32 / 3.0, y as f32 / 3.0, 64) - 0.5) * 0.8; if kx == 0 || ky == 0 { l -= 1.7 } else if ky == 8 || kx == 1 { l += 0.9 } return dt(b, l, x, y)
+            if v > 0.9 {
+                return dt(b, -1.6, x, y);
+            }
+            let mut l = (v - 0.5) * 1.2 + lit + (noise(x as f32 / 3.0, y as f32 / 3.0, 64) - 0.5) * 0.8;
+            if kx == 0 || ky == 0 {
+                l -= 1.7
+            } else if ky == 8 || kx == 1 {
+                l += 0.9
+            }
+            return dt(b, l, x, y);
         }
         // bulging boulders
-        let q = noise(x as f32 / 10.0, y as f32 / 13.0, 65); let e = noise(x as f32 / 10.0 + 0.16, y as f32 / 13.0 + 0.12, 65) - q;
+        let q = noise(x as f32 / 10.0, y as f32 / 13.0, 65);
+        let e = noise(x as f32 / 10.0 + 0.16, y as f32 / 13.0 + 0.12, 65) - q;
         let crack = (q * 4.0).fract();
         let mut l = lit + e * 6.0 + (noise(x as f32 / 4.0, y as f32 / 4.0, 66) - 0.5) * 0.9;
-        if crack < 0.07 { l -= 1.6 }
-        if drop < 4 { l -= 1.1 } if drop > edge - 4 { l += 1.0 }
+        if crack < 0.07 {
+            l -= 1.6
+        }
+        if drop < 4 {
+            l -= 1.1
+        }
+        if drop > edge - 4 {
+            l += 1.0
+        }
         let k = hash(x / 6, y / 7, 67);
-        if m.biome == 2 && noise(x as f32 / 4.0, y as f32 / 40.0, 68) > 0.74 { return tone(rgb(0x6a5038), 0.8 - (x % 3) as f32) }
-        if m.biome == 2 && noise(x as f32 / 9.0, y as f32 / 9.0, 70) > 0.66 { return mix(dt(b, l, x, y), rgb(0x6a9848), 0.5) }
-        if m.biome == 3 && crack < 0.05 && noise(x as f32 / 22.0, y as f32 / 22.0, 71) > 0.55 { return rgb(0xf88038) }
-        if m.biome == 1 && noise(x as f32 / 3.0, y as f32 / 30.0, 72) > 0.78 { return tone(rgb(0x68b8c8), 0.3 - (drop % 7) as f32 * 0.1) }
-        if k % 37 == 0 && (x % 6 - 2).abs() + (y % 7 - 3).abs() < 2 { return tone(rgb([0xd88848, 0x68d8e8, 0xb0d870, 0xffb050, 0xb8a8ff][m.biome.min(4) as usize]), 0.6) }
+        if m.biome == 2 && noise(x as f32 / 4.0, y as f32 / 40.0, 68) > 0.74 {
+            return tone(rgb(0x6a5038), 0.8 - (x % 3) as f32);
+        }
+        if m.biome == 2 && noise(x as f32 / 9.0, y as f32 / 9.0, 70) > 0.66 {
+            return mix(dt(b, l, x, y), rgb(0x6a9848), 0.5);
+        }
+        if m.biome == 3 && crack < 0.05 && noise(x as f32 / 22.0, y as f32 / 22.0, 71) > 0.55 {
+            return rgb(0xf88038);
+        }
+        if m.biome == 1 && noise(x as f32 / 3.0, y as f32 / 30.0, 72) > 0.78 {
+            return tone(rgb(0x68b8c8), 0.3 - (drop % 7) as f32 * 0.1);
+        }
+        if k % 37 == 0 && (x % 6 - 2).abs() + (y % 7 - 3).abs() < 2 {
+            return tone(rgb([0xd88848, 0x68d8e8, 0xb0d870, 0xffb050, 0xb8a8ff][m.biome.min(4) as usize]), 0.6);
+        }
         dt(b, l, x, y)
     } else {
         let b = rgb(cap);
-        let q = noise(x as f32 / 13.0, y as f32 / 13.0, 69); let e = noise(x as f32 / 13.0 + 0.15, y as f32 / 13.0 + 0.15, 69) - q;
+        let q = noise(x as f32 / 13.0, y as f32 / 13.0, 69);
+        let e = noise(x as f32 / 13.0 + 0.15, y as f32 / 13.0 + 0.15, 69) - q;
         let mut l = (q - 0.5) * 0.8 + e * 2.5;
-        let mut rim = 9; for k in 1..=5 { if !wall(x - k, y) || !wall(x + k, y) || rise < k { rim = k; break } }
-        if rim < 9 { l += 1.9 - rim as f32 * 0.32 }
-        if drop < edge + 4 { l += 1.3 - (drop - edge) as f32 * 0.25 }
+        let mut rim = 9;
+        for k in 1..=5 {
+            if !wall(x - k, y) || !wall(x + k, y) || rise < k {
+                rim = k;
+                break;
+            }
+        }
+        if rim < 9 {
+            l += 1.9 - rim as f32 * 0.32
+        }
+        if drop < edge + 4 {
+            l += 1.3 - (drop - edge) as f32 * 0.25
+        }
         dt(b, l, x, y)
     }
 }
 /// Floors are darker where a wall stands over them, and a little warmer in the middle of the room.
 fn floor(m: &Map, x: i32, y: i32) -> u32 {
-    let c = flat(m, x, y); let w = |a: i32, b: i32| m.at(a, b) == G::Wall; let (tx, ty, px, py) = (x / 16, y / 16, x % 16, y % 16);
+    let c = flat(m, x, y);
+    let w = |a: i32, b: i32| m.at(a, b) == G::Wall;
+    let (tx, ty, px, py) = (x / 16, y / 16, x % 16, y % 16);
     let mut l = 0.0f32;
-    if w(tx, ty - 1) { l -= (1.5 - py as f32 * 0.17).max(0.0) }
-    if w(tx - 1, ty) { l -= (1.0 - px as f32 * 0.16).max(0.0) }
-    if w(tx + 1, ty) { l -= (0.5 - (15 - px) as f32 * 0.16).max(0.0) }
-    if l < 0.0 { tone(c, l) } else { c }
+    if w(tx, ty - 1) {
+        l -= (1.5 - py as f32 * 0.17).max(0.0)
+    }
+    if w(tx - 1, ty) {
+        l -= (1.0 - px as f32 * 0.16).max(0.0)
+    }
+    if w(tx + 1, ty) {
+        l -= (0.5 - (15 - px) as f32 * 0.16).max(0.0)
+    }
+    if l < 0.0 {
+        tone(c, l)
+    } else {
+        c
+    }
 }
 fn flat(m: &Map, x: i32, y: i32) -> u32 {
     let g = m.at(x / 16, y / 16);
-    let plank = |b: u32, wd: i32| { let r = y.div_euclid(wd); let k = y.rem_euclid(wd); let off = (hash(r, 1, 71) % 48) as i32; let q = (x + off).rem_euclid(48); let v = hf((x + off).div_euclid(48), r, 73) - 0.5; let grain = noise(x as f32 / 9.0, y as f32 * 0.9, 75); let b = rgb(b); if k == 0 || q == 0 { tone(b, -1.5) } else if k == 1 { tone(b, 0.6 + v) } else { tone(b, v * 0.9 + if grain > 0.7 { -0.5 } else { 0.0 }) } };
-    let tile = |a: u32, b: u32, s: i32| { let (i, j) = (x.div_euclid(s), y.div_euclid(s)); let (kx, ky) = (x.rem_euclid(s), y.rem_euclid(s)); let c = rgb(if (i + j) % 2 == 0 { a } else { b }); if kx == 0 || ky == 0 { tone(c, 0.8) } else if kx == s - 1 || ky == s - 1 { tone(c, -0.9) } else { tone(c, (hf(i, j, 79) - 0.5) * 0.5) } };
+    let plank = |b: u32, wd: i32| {
+        let r = y.div_euclid(wd);
+        let k = y.rem_euclid(wd);
+        let off = (hash(r, 1, 71) % 48) as i32;
+        let q = (x + off).rem_euclid(48);
+        let v = hf((x + off).div_euclid(48), r, 73) - 0.5;
+        let grain = noise(x as f32 / 9.0, y as f32 * 0.9, 75);
+        let b = rgb(b);
+        if k == 0 || q == 0 {
+            tone(b, -1.5)
+        } else if k == 1 {
+            tone(b, 0.6 + v)
+        } else {
+            tone(b, v * 0.9 + if grain > 0.7 { -0.5 } else { 0.0 })
+        }
+    };
+    let tile = |a: u32, b: u32, s: i32| {
+        let (i, j) = (x.div_euclid(s), y.div_euclid(s));
+        let (kx, ky) = (x.rem_euclid(s), y.rem_euclid(s));
+        let c = rgb(if (i + j) % 2 == 0 { a } else { b });
+        if kx == 0 || ky == 0 {
+            tone(c, 0.8)
+        } else if kx == s - 1 || ky == s - 1 {
+            tone(c, -0.9)
+        } else {
+            tone(c, (hf(i, j, 79) - 0.5) * 0.5)
+        }
+    };
     if g == G::Rug {
         let same = |a: i32, b: i32| m.at(a, b) == G::Rug;
         let (tx, ty, px, py) = (x / 16, y / 16, x % 16, y % 16);
-        let mut d = 16; if !same(tx - 1, ty) { d = d.min(px) } if !same(tx + 1, ty) { d = d.min(15 - px) } if !same(tx, ty - 1) { d = d.min(py) } if !same(tx, ty + 1) { d = d.min(15 - py) }
-        let (a, b, c) = match m.style.as_str() { "inn" => (0xb04040, 0xe8c070, 0x8a2c38), "manor" => (0x4a6e70, 0xe0cc94, 0x35545a), "museum" => (0x44705e, 0xe4d0a0, 0x305446), "witch" => (0x56683e, 0xd8c078, 0x3e4e2e), "clinic" => (0x78b8c0, 0xf0f8f8, 0x5898a4), "stone" => (0x9a5a40, 0xe8b878, 0x743e30), "shop" => (0x4a8a60, 0xf0e0b0, 0x34684a), _ => (0xc06848, 0xf4dca8, 0x94483a) };
-        return if d == 0 { if (x + y) % 2 == 0 { rgb(b) } else { tone(rgb(a), -1.5) } } else if d == 2 || d == 3 { rgb(b) } else if d < 5 { rgb(a) } else { let q = ((x.rem_euclid(16) - 8).abs() + (y.rem_euclid(16) - 8).abs()) as i32; if q == 6 { rgb(b) } else if q < 3 { rgb(b) } else if q < 6 { rgb(c) } else if (x + y) % 2 == 0 { rgb(a) } else { tone(rgb(a), -0.3) } };
+        let mut d = 16;
+        if !same(tx - 1, ty) {
+            d = d.min(px)
+        }
+        if !same(tx + 1, ty) {
+            d = d.min(15 - px)
+        }
+        if !same(tx, ty - 1) {
+            d = d.min(py)
+        }
+        if !same(tx, ty + 1) {
+            d = d.min(15 - py)
+        }
+        let (a, b, c) = match m.style.as_str() {
+            "inn" => (0xb04040, 0xe8c070, 0x8a2c38),
+            "manor" => (0x4a6e70, 0xe0cc94, 0x35545a),
+            "museum" => (0x44705e, 0xe4d0a0, 0x305446),
+            "witch" => (0x56683e, 0xd8c078, 0x3e4e2e),
+            "clinic" => (0x78b8c0, 0xf0f8f8, 0x5898a4),
+            "stone" => (0x9a5a40, 0xe8b878, 0x743e30),
+            "shop" => (0x4a8a60, 0xf0e0b0, 0x34684a),
+            _ => (0xc06848, 0xf4dca8, 0x94483a),
+        };
+        return if d == 0 {
+            if (x + y) % 2 == 0 {
+                rgb(b)
+            } else {
+                tone(rgb(a), -1.5)
+            }
+        } else if d == 2 || d == 3 {
+            rgb(b)
+        } else if d < 5 {
+            rgb(a)
+        } else {
+            let q = (x.rem_euclid(16) - 8).abs() + (y.rem_euclid(16) - 8).abs();
+            if q == 6 {
+                rgb(b)
+            } else if q < 3 {
+                rgb(b)
+            } else if q < 6 {
+                rgb(c)
+            } else if (x + y) % 2 == 0 {
+                rgb(a)
+            } else {
+                tone(rgb(a), -0.3)
+            }
+        };
     }
     match m.style.as_str() {
-        "inn" => plank(0xa8683c, 6), "shop" => plank(0xc89c68, 8), "stone" => { let (i, j) = ((x + y.div_euclid(12) % 2 * 9).div_euclid(18), y.div_euclid(12)); let (kx, ky) = ((x + y.div_euclid(12) % 2 * 9).rem_euclid(18), y.rem_euclid(12)); let b = rgb(0x8c8894); if kx == 0 || ky == 0 { tone(b, -1.6) } else if kx == 1 || ky == 1 { tone(b, 0.9) } else { tone(b, (hf(i, j, 81) - 0.5) * 1.3) } }
-        "clinic" => tile(0xf0f0ec, 0xc4dce0, 16), "museum" => tile(0xdcd6c6, 0xa4aea0, 16), "manor" => plank(0x8a5038, 5), "witch" => plank(0x745848, 7),
-        "barn" => { let c = plank(0xa87c50, 8); let k = hash(x / 3, y, 83); if k % 15 == 0 { rgb(0xe8c860) } else if k % 31 == 0 { rgb(0xf8e090) } else { c } }
+        "inn" => plank(0xa8683c, 6),
+        "shop" => plank(0xc89c68, 8),
+        "stone" => {
+            let (i, j) = ((x + y.div_euclid(12) % 2 * 9).div_euclid(18), y.div_euclid(12));
+            let (kx, ky) = ((x + y.div_euclid(12) % 2 * 9).rem_euclid(18), y.rem_euclid(12));
+            let b = rgb(0x8c8894);
+            if kx == 0 || ky == 0 {
+                tone(b, -1.6)
+            } else if kx == 1 || ky == 1 {
+                tone(b, 0.9)
+            } else {
+                tone(b, (hf(i, j, 81) - 0.5) * 1.3)
+            }
+        }
+        "clinic" => tile(0xf0f0ec, 0xc4dce0, 16),
+        "museum" => tile(0xdcd6c6, 0xa4aea0, 16),
+        "manor" => plank(0x8a5038, 5),
+        "witch" => plank(0x745848, 7),
+        "barn" => {
+            let c = plank(0xa87c50, 8);
+            let k = hash(x / 3, y, 83);
+            if k % 15 == 0 {
+                rgb(0xe8c860)
+            } else if k % 31 == 0 {
+                rgb(0xf8e090)
+            } else {
+                c
+            }
+        }
         _ => plank(0xc08c58, 7),
     }
 }
 fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
     let solid = |a: i32, b: i32| matches!(m.at(a, b), G::Wall | G::Void);
-    let cap = rgb(match m.style.as_str() { "stone" => 0x4a4454, "museum" => 0x3e4640, "witch" => 0x342a26, "clinic" => 0x5a7080, "barn" => 0x5a3428, _ => 0x4c3230 });
+    let cap = rgb(match m.style.as_str() {
+        "stone" => 0x4a4454,
+        "museum" => 0x3e4640,
+        "witch" => 0x342a26,
+        "clinic" => 0x5a7080,
+        "barn" => 0x5a3428,
+        _ => 0x4c3230,
+    });
     let open = |a: i32, b: i32| m.inside(a, b) && !solid(a, b);
     if ty > 1 && !m.style.is_empty() {
         // the end of a partition, or the side of a doorway: one stout post
-        let k = if open(tx, ty + 1) { 15 - py } else if open(tx, ty + 2) && m.at(tx, ty + 1) == G::Wall { 31 - py } else { -1 };
+        let k = if open(tx, ty + 1) {
+            15 - py
+        } else if open(tx, ty + 2) && m.at(tx, ty + 1) == G::Wall {
+            31 - py
+        } else {
+            -1
+        };
         let by = if open(tx, ty + 1) { ty } else { ty + 1 };
-        if (0..28).contains(&k) && !(solid(tx - 1, by) || solid(tx + 1, by)) { let w = rgb(if m.style == "stone" { 0x7a5a40 } else if m.style == "clinic" { 0xb8c4c0 } else { 0x86583a }); return if px == 0 || px == 15 { tone(w, -2.0) } else if k > 25 { tone(w, 1.6) } else if k == 24 || k == 4 { tone(w, -1.4) } else if px < 3 { tone(w, 1.0) } else if px > 12 { tone(w, -0.9) } else if (px * 7 + y / 5) % 9 == 0 { tone(w, -0.5) } else { w } }
+        if (0..28).contains(&k) && !(solid(tx - 1, by) || solid(tx + 1, by)) {
+            let w = rgb(if m.style == "stone" {
+                0x7a5a40
+            } else if m.style == "clinic" {
+                0xb8c4c0
+            } else {
+                0x86583a
+            });
+            return if px == 0 || px == 15 {
+                tone(w, -2.0)
+            } else if k > 25 {
+                tone(w, 1.6)
+            } else if k == 24 || k == 4 {
+                tone(w, -1.4)
+            } else if px < 3 {
+                tone(w, 1.0)
+            } else if px > 12 {
+                tone(w, -0.9)
+            } else if (px * 7 + y / 5) % 9 == 0 {
+                tone(w, -0.5)
+            } else {
+                w
+            };
+        }
     }
-    let mut k = -1; if open(tx, ty + 1) { k = 15 - py } else if ty > 1 && solid(tx, ty + 1) && open(tx, ty + 2) && (solid(tx - 1, ty + 1) || solid(tx + 1, ty + 1)) { k = 31 - py } else if ty == 0 && open(tx, ty + 2) || ty > 0 && open(tx, ty + 2) && m.at(tx, ty + 1) == G::Wall && ty <= 1 { k = 31 - py } else if ty == 0 && m.at(tx, 1) == G::Wall && (open(tx, 2)) { k = 31 - py }
+    let mut k = -1;
+    if open(tx, ty + 1) {
+        k = 15 - py
+    } else if ty > 1 && solid(tx, ty + 1) && open(tx, ty + 2) && (solid(tx - 1, ty + 1) || solid(tx + 1, ty + 1)) {
+        k = 31 - py
+    } else if ty == 0 && open(tx, ty + 2) || ty > 0 && open(tx, ty + 2) && m.at(tx, ty + 1) == G::Wall && ty <= 1 {
+        k = 31 - py
+    } else if ty == 0 && m.at(tx, 1) == G::Wall && (open(tx, 2)) {
+        k = 31 - py
+    }
     if k < 0 || k > 28 {
-        let d = [(open(tx - 1, ty), px), (open(tx + 1, ty), 15 - px), (open(tx, ty - 1), py)].iter().filter(|q| q.0).map(|q| q.1).min().unwrap_or(9);
-        return if d == 0 { tone(cap, -1.6) } else if d < 3 { tone(cap, 1.3) } else if k > 28 { tone(cap, if k == 29 { -1.0 } else { 1.0 }) } else { cap };
+        let d = [(open(tx - 1, ty), px), (open(tx + 1, ty), 15 - px), (open(tx, ty - 1), py)]
+            .iter()
+            .filter(|q| q.0)
+            .map(|q| q.1)
+            .min()
+            .unwrap_or(9);
+        return if d == 0 {
+            tone(cap, -1.6)
+        } else if d < 3 {
+            tone(cap, 1.3)
+        } else if k > 28 {
+            tone(cap, if k == 29 { -1.0 } else { 1.0 })
+        } else {
+            cap
+        };
     }
     // wallpaper above, wainscot below
-    let (paper, wood) = match m.style.as_str() { "inn" => (0xe8c890, 0x8a5434), "shop" => (0xc8dcb0, 0xa87848), "stone" => (0x9a94a0, 0x6a6474), "clinic" => (0xe8f4f4, 0x88b8c0), "museum" => (0xc6ceb4, 0x6e5844), "manor" => (0xc2cebe, 0x7a4e38), "witch" => (0x707658, 0x4a3a30), "barn" => (0xb86848, 0x8a4a34), _ => (0xf4dcae, 0xa87048) };
-    if m.style == "stone" { let row = y.div_euclid(7); let q = x + row * 5; let (kx, ky) = (q.rem_euclid(12), y.rem_euclid(7)); let v = hf(q.div_euclid(12), row, 85) - 0.5; let b = rgb(paper); return if kx == 0 || ky == 0 { tone(b, -1.8) } else if ky == 1 { tone(b, 0.8) } else { tone(b, v * 1.4 - if k < 3 { 0.9 } else { 0.0 }) } }
-    if m.style == "barn" { let b = rgb(paper); let kx = x.rem_euclid(8); return if k < 2 { tone(b, -2.0) } else if kx == 0 { tone(b, -1.7) } else if kx == 1 { tone(b, 0.6) } else { tone(b, (hf(x.div_euclid(8), 1, 87) - 0.5) * 0.9 - (k > 25) as i32 as f32) } }
-    if k < 11 { let b = rgb(wood); let kx = x.rem_euclid(16); if k == 10 { tone(b, 1.8) } else if k == 9 { tone(b, -1.2) } else if k < 2 { tone(b, -1.2 + k as f32 * 0.6) } else if (kx == 2 || kx == 13) && (3..8).contains(&k) || (k == 7 || k == 3) && (2..14).contains(&kx) { tone(b, if kx == 2 || k == 7 { -1.3 } else { 0.9 }) } else { b } }
-    else { let b = rgb(paper); let shade = if k > 26 { -1.3 } else if k > 24 { -0.6 } else { 0.0 }; match m.style.as_str() {
-        "manor" | "museum" => { let kx = x.rem_euclid(12); tone(b, shade + if kx < 2 { -0.7 } else if kx == 6 && k % 6 == 0 { 1.0 } else { 0.0 }) }
-        "witch" => { if hash(x, y, 89) % 61 == 0 { rgb(0xf0e0a0) } else { tone(b, shade) } }
-        "clinic" => tone(b, shade + if k == 14 { -1.0 } else { 0.0 }),
-        _ => { let (kx, ky) = (x.rem_euclid(10), (k + x.div_euclid(10) % 2 * 4).rem_euclid(8)); tone(b, shade + if kx == 5 && ky < 3 || ky == 1 && (4..7).contains(&kx) { -0.6 } else { 0.0 }) }
-    } }
+    let (paper, wood) = match m.style.as_str() {
+        "inn" => (0xe8c890, 0x8a5434),
+        "shop" => (0xc8dcb0, 0xa87848),
+        "stone" => (0x9a94a0, 0x6a6474),
+        "clinic" => (0xe8f4f4, 0x88b8c0),
+        "museum" => (0xc6ceb4, 0x6e5844),
+        "manor" => (0xc2cebe, 0x7a4e38),
+        "witch" => (0x707658, 0x4a3a30),
+        "barn" => (0xb86848, 0x8a4a34),
+        _ => (0xf4dcae, 0xa87048),
+    };
+    if m.style == "stone" {
+        let row = y.div_euclid(7);
+        let q = x + row * 5;
+        let (kx, ky) = (q.rem_euclid(12), y.rem_euclid(7));
+        let v = hf(q.div_euclid(12), row, 85) - 0.5;
+        let b = rgb(paper);
+        return if kx == 0 || ky == 0 {
+            tone(b, -1.8)
+        } else if ky == 1 {
+            tone(b, 0.8)
+        } else {
+            tone(b, v * 1.4 - if k < 3 { 0.9 } else { 0.0 })
+        };
+    }
+    if m.style == "barn" {
+        let b = rgb(paper);
+        let kx = x.rem_euclid(8);
+        return if k < 2 {
+            tone(b, -2.0)
+        } else if kx == 0 {
+            tone(b, -1.7)
+        } else if kx == 1 {
+            tone(b, 0.6)
+        } else {
+            tone(b, (hf(x.div_euclid(8), 1, 87) - 0.5) * 0.9 - (k > 25) as i32 as f32)
+        };
+    }
+    if k < 11 {
+        let b = rgb(wood);
+        let kx = x.rem_euclid(16);
+        if k == 10 {
+            tone(b, 1.8)
+        } else if k == 9 {
+            tone(b, -1.2)
+        } else if k < 2 {
+            tone(b, -1.2 + k as f32 * 0.6)
+        } else if (kx == 2 || kx == 13) && (3..8).contains(&k) || (k == 7 || k == 3) && (2..14).contains(&kx) {
+            tone(b, if kx == 2 || k == 7 { -1.3 } else { 0.9 })
+        } else {
+            b
+        }
+    } else {
+        let b = rgb(paper);
+        let shade = if k > 26 {
+            -1.3
+        } else if k > 24 {
+            -0.6
+        } else {
+            0.0
+        };
+        match m.style.as_str() {
+            "manor" | "museum" => {
+                let kx = x.rem_euclid(12);
+                tone(
+                    b,
+                    shade
+                        + if kx < 2 {
+                            -0.7
+                        } else if kx == 6 && k % 6 == 0 {
+                            1.0
+                        } else {
+                            0.0
+                        },
+                )
+            }
+            "witch" => {
+                if hash(x, y, 89) % 61 == 0 {
+                    rgb(0xf0e0a0)
+                } else {
+                    tone(b, shade)
+                }
+            }
+            "clinic" => tone(b, shade + if k == 14 { -1.0 } else { 0.0 }),
+            _ => {
+                let (kx, ky) = (x.rem_euclid(10), (k + x.div_euclid(10) % 2 * 4).rem_euclid(8));
+                tone(b, shade + if kx == 5 && ky < 3 || ky == 1 && (4..7).contains(&kx) { -0.6 } else { 0.0 })
+            }
+        }
+    }
 }
 
 /// Tileable 32x32 animated liquid. `f` in 0..8.
 pub fn liquid(kind: u8, f: u8) -> Img {
     let mut im = Img::new(32, 32);
-    let t = f as f32 / 8.0 * 6.283;
+    let t = f as f32 / 8.0 * TAU;
     // 0 river/lake, 1 sea, 2 cave, 3 lava, 4 winter
-    let (a, b, c) = [(0x4a9ad8u32, 0x62b0e4, 0xb8ecff), (0x3488c8, 0x48a4d8, 0xb0f0f8), (0x2e6480, 0x3a7890, 0x80d0d8), (0xd84820, 0xf07828, 0xffe070), (0x70a8d0, 0x88bcdc, 0xe0f8ff)][kind as usize];
-    let k = 6.2832 / 32.0;
-    for y in 0..32 { for x in 0..32 {
-        let (fx, fy) = (x as f32 * k, y as f32 * k);
-        let v = (fx * 2.0 + (fy * 1.0 + t).sin() * 1.3).sin() + (fy * 3.0 + (fx * 2.0 - t).sin() * 1.1).sin() * 0.9 + (fx + fy * 2.0 + t).sin() * 0.5;
-        im.set(x, y, if v > 1.75 { rgb(c) } else if v > 1.3 { mix(rgb(b), rgb(c), 0.4) } else if v > 0.1 { rgb(b) } else if v < -1.5 { tone(rgb(a), -0.6) } else { rgb(a) });
-    } }
+    let (a, b, c) = [
+        (0x4a9ad8u32, 0x62b0e4, 0xb8ecff),
+        (0x3488c8, 0x48a4d8, 0xb0f0f8),
+        (0x2e6480, 0x3a7890, 0x80d0d8),
+        (0xd84820, 0xf07828, 0xffe070),
+        (0x70a8d0, 0x88bcdc, 0xe0f8ff),
+    ][kind as usize];
+    let k = TAU / 32.0;
+    for y in 0..32 {
+        for x in 0..32 {
+            let (fx, fy) = (x as f32 * k, y as f32 * k);
+            let v = (fx * 2.0 + (fy * 1.0 + t).sin() * 1.3).sin()
+                + (fy * 3.0 + (fx * 2.0 - t).sin() * 1.1).sin() * 0.9
+                + (fx + fy * 2.0 + t).sin() * 0.5;
+            im.set(
+                x,
+                y,
+                if v > 1.75 {
+                    rgb(c)
+                } else if v > 1.3 {
+                    mix(rgb(b), rgb(c), 0.4)
+                } else if v > 0.1 {
+                    rgb(b)
+                } else if v < -1.5 {
+                    tone(rgb(a), -0.6)
+                } else {
+                    rgb(a)
+                },
+            );
+        }
+    }
     im
 }

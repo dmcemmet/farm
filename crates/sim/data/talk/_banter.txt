@@ -197,7 +197,7 @@ bram: Three times.
 juniper: Then it isn't... never mind. It's a lovely table.
 [juniper toby]
 juniper: They used to make bread in the shape of the sun, here. Six hundred years ago.
-toby: What was in it?
+toby: What did they put in it?
 juniper: Mostly gravel.
 toby: I could do it with cheese!
 [pim linnea]

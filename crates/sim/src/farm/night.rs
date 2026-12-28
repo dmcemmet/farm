@@ -1,0 +1,385 @@
+//! What happens between bedtime and morning.
+use super::*;
+
+impl World {
+    /// Finish the day: ship goods, grow things, roll the weather, wake up.
+    pub fn end_day(&mut self, passed_out: bool) {
+        let mut sum = Summary { passed_out, ..Default::default() };
+        let mut by: std::collections::BTreeMap<String, (u32, i64)> = Default::default();
+        let mult = 1.0 + if self.rank() >= 9 { 0.05 } else { 0.0 } + if self.flag("built_harbour") { 0.05 } else { 0.0 };
+        for s in std::mem::take(&mut self.ship) {
+            let pk = match s.id.def().cat {
+                Cat::Crop | Cat::Flower | Cat::Fruit if self.p.perk("tiller") => 1.1,
+                Cat::Animal if self.p.perk("rancher") => 1.2,
+                Cat::Fish if self.p.perk("fisher") => 1.25,
+                Cat::Bar if self.p.perk("smith") => 1.3,
+                Cat::Artisan | Cat::Dish if self.p.perk("connoisseur") => 1.2,
+                _ => 1.0,
+            };
+            let g = (s.price() as f64 * s.n as f64 * pk * mult) as i64;
+            let e = by.entry(s.name()).or_default();
+            e.0 += s.n;
+            e.1 += g;
+            self.count("ship", s.n);
+            *self.stats.entry(format!("ship_{}", s.id.key())).or_default() += s.n;
+        }
+        for (k, (n, g)) in by {
+            sum.total += g;
+            sum.lines.push((k, n, g));
+        }
+        sum.lines.sort_by_key(|l| -l.2);
+        self.p.gold += sum.total;
+        sum.renown = ((sum.total / 60) as u32).min(40);
+        self.add_renown(sum.renown);
+        if passed_out {
+            let fee = (self.p.gold / 10).min(1000);
+            self.p.gold -= fee;
+            sum.notes.push(format!("Someone carried you home. Lost {fee}g along the way."));
+        }
+        let (old_season, late) = (self.season(), self.min >= 1440.0);
+        let winter_before = old_season == 3;
+        self.day += 1;
+        self.min = DAY_START;
+        self.acc_min = 0.0;
+        self.weather = self.tomorrow;
+        let new_season = self.season() != old_season;
+        self.mine = None;
+        self.objs.remove(&MapId::Mine);
+        self.fest = None;
+        self.fest_done = None;
+
+        // crops
+        let season = self.season();
+        let retain = self.p.perk("dew");
+        let keys: Vec<_> = self.soil.keys().copied().collect();
+        let scare: Vec<(i32, i32)> = self
+            .objs
+            .get(&MapId::Farm)
+            .map(|o| {
+                o.iter()
+                    .filter(|(_, v)| matches!(v, Obj::Machine { id, .. } if id.key() == "scarecrow"))
+                    .map(|(k, _)| *k)
+                    .collect()
+            })
+            .unwrap_or_default();
+        let mut crows = 0;
+        let planted = self.soil.values().filter(|s| s.crop.is_some()).count();
+        for k in keys {
+            let mut s = self.soil.remove(&k).unwrap();
+            let quick = matches!(s.fert.map(|f| f.key()), Some("speed_gro"));
+            let dewy = matches!(s.fert.map(|f| f.key()), Some("retain_soil"));
+            if let Some(c) = &mut s.crop {
+                if !c.dead {
+                    if s.water {
+                        grow(c);
+                        if quick && self.rng.chance(0.17) || self.p.perk("agronomist") && self.rng.chance(0.1) {
+                            grow(c)
+                        }
+                    }
+                    if new_season && !c.def().seasons[season] {
+                        c.dead = true
+                    }
+                    if planted > 15
+                        && crows < 3
+                        && self.rng.chance(0.004)
+                        && !scare.iter().any(|p| (p.0 - k.0).pow(2) + (p.1 - k.1).pow(2) <= 64)
+                    {
+                        crows += 1;
+                        s.crop = None;
+                    }
+                }
+            }
+            let keep = s.crop.is_some() || !self.rng.chance(0.12);
+            s.water = s.water && (dewy && self.rng.chance(0.66) || retain && self.rng.chance(0.25));
+            if keep {
+                self.soil.insert(k, s);
+            }
+        }
+        if crows > 0 {
+            sum.notes.push(format!("Crows ate {crows} of your crops. A scarecrow would help."))
+        }
+        if new_season {
+            sum.notes.push(format!("{} has come to Wickmere.", SEASONS[season]))
+        }
+
+        // sprinklers, machines, trees
+        let farm: Vec<((i32, i32), Obj)> =
+            self.objs.get(&MapId::Farm).map(|o| o.iter().map(|(k, v)| (*k, v.clone())).collect()).unwrap_or_default();
+        for ((x, y), o) in farm {
+            match o {
+                Obj::Machine { id, input, out, left } => match id.key() {
+                    k if k.starts_with("sprinkler") => {
+                        let v = sprinkled(k, (x, y));
+                        self.wet(&v);
+                        if k == "sprinkler_feed" {
+                            for t in &v {
+                                if let Some(so) = self.soil.get_mut(t) {
+                                    if so.fert.is_none() && so.crop.is_none() {
+                                        so.fert = Some(it("fertilizer"))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    "bee_house" if season != 3 && out.is_none() => {
+                        let k = format!("bee_{x}_{y}");
+                        let d = *self.stats.get(&k).unwrap_or(&0) + 1;
+                        self.stats.insert(k.clone(), d);
+                        if d >= 4 {
+                            self.stats.insert(k, 0);
+                            let mut near = None;
+                            for (p, s) in &self.soil {
+                                if (p.0 - x).abs() + (p.1 - y).abs() <= 5 {
+                                    if let Some(c) = &s.crop {
+                                        if c.ripe() && c.def().form == "flower" {
+                                            near = Some(c.item)
+                                        }
+                                    }
+                                }
+                            }
+                            self.put(
+                                MapId::Farm,
+                                x,
+                                y,
+                                Obj::Machine { id, input, out: Some(Stack { of: near, ..Stack::new(it("honey"), 1) }), left },
+                            );
+                        }
+                    }
+                    _ => {}
+                },
+                Obj::Tree { kind, mut stage, hp, mut fruit, mut age } => {
+                    age += 1;
+                    if kind >= 10 {
+                        if age % 5 == 0 && stage < 4 {
+                            stage += 1
+                        }
+                        if age >= 21 {
+                            stage = 4
+                        }
+                        let f = FRUIT_TREES[kind as usize - 10];
+                        if stage == 4 && f.1 == season {
+                            fruit = (fruit + 1).min(3)
+                        } else if f.1 != season {
+                            fruit = 0
+                        }
+                    } else if stage < 4 && season != 3 && self.rng.chance(0.25) {
+                        stage += 1
+                    }
+                    let hp = if stage == 4 { 14.max(hp) } else { hp };
+                    self.put(MapId::Farm, x, y, Obj::Tree { kind, stage, hp, fruit, age });
+                    if kind < 10 && stage == 4 && self.rng.chance(0.02) {
+                        let (a, b) = (x + self.rng.range(-3, 3), y + self.rng.range(-3, 3));
+                        if static_map(MapId::Farm).is_wild(a, b)
+                            && self.obj(MapId::Farm, a, b).is_none()
+                            && !self.soil.contains_key(&(a, b))
+                            && !self.tile_blocked(MapId::Farm, a, b, false)
+                        {
+                            self.put(MapId::Farm, a, b, Obj::Tree { kind, stage: 0, hp: 4, fruit: 0, age: 0 });
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        for m in self.objs.values_mut() {
+            for o in m.values_mut() {
+                if let Obj::Machine { left, .. } = o {
+                    *left -= 480.0
+                }
+            }
+        }
+        // wild places recover
+        for id in [MapId::Forest, MapId::Mountain, MapId::Town] {
+            let map = static_map(id);
+            for _ in 0..6 {
+                let (x, y) = (self.rng.below(map.w as usize) as i32, self.rng.below(map.h as usize) as i32);
+                if map.is_wild(x, y) && self.obj(id, x, y).is_none() && self.objs.get(&id).map(|o| o.len()).unwrap_or(0) < 420 {
+                    let o = if map.at(x, y) == G::Rock {
+                        Obj::Rock { kind: if self.rng.chance(0.15) { 1 } else { 0 }, hp: 2 }
+                    } else {
+                        match self.rng.below(4) {
+                            0 => Obj::Twig,
+                            1 => Obj::Weed(self.rng.below(3) as u8),
+                            2 => Obj::Grass(self.rng.below(3) as u8),
+                            _ => Obj::Tree {
+                                kind: {
+                                    let roll = self.rng.below(4) as u32;
+                                    wild_tree(map, x, y, roll)
+                                },
+                                stage: 1,
+                                hp: 8,
+                                fruit: 0,
+                                age: 0,
+                            },
+                        }
+                    };
+                    self.put(id, x, y, o);
+                }
+            }
+            let k: Vec<_> = self
+                .objs
+                .get(&id)
+                .map(|o| o.iter().filter(|(_, v)| matches!(v, Obj::Tree { stage, .. } if *stage < 4)).map(|(k, _)| *k).collect())
+                .unwrap_or_default();
+            for (x, y) in k {
+                if self.rng.chance(0.2) {
+                    if let Some(Obj::Tree { stage, hp, .. }) = self.obj_mut(id, x, y) {
+                        *stage += 1;
+                        *hp = 14;
+                    }
+                }
+            }
+        }
+        if new_season {
+            for m in self.objs.values_mut() {
+                m.retain(|_, o| !matches!(o, Obj::Forage(_)))
+            }
+        }
+        if winter_before && season == 0 || season != 3 {
+            // farm grass spreads slowly
+            for _ in 0..4 {
+                let (x, y) = (self.rng.range(4, 75), self.rng.range(20, 50));
+                if static_map(MapId::Farm).is_wild(x, y)
+                    && self.obj(MapId::Farm, x, y).is_none()
+                    && !self.soil.contains_key(&(x, y))
+                {
+                    let v = self.rng.below(3) as u8;
+                    self.put(MapId::Farm, x, y, Obj::Grass(v));
+                }
+            }
+        }
+        self.spawn_forage();
+
+        self.animals_overnight(&mut sum);
+
+        // recovery (Mistria leaves you a quarter short after fainting)
+        let r = if passed_out {
+            0.75
+        } else if late {
+            0.9
+        } else {
+            1.0
+        };
+        self.p.stamina = self.p.max_stamina * r;
+        self.p.health = self.p.max_health * r;
+        self.p.mana = self.p.max_mana;
+        self.p.buffs.clear();
+        self.p.act = None;
+        self.p.charge = 0.0;
+        self.p.z = 0.0;
+        self.p.vz = 0.0;
+        self.p.swim = false;
+        self.fishing = None;
+        if let Some((t, d)) = self.p.upgrading.clone() {
+            if self.day >= d {
+                *self.p.tiers.entry(t.clone()).or_default() += 1;
+                self.p.upgrading = None;
+                self.count("upgrade", 1);
+                self.give(Stack::new(it(&t), 1));
+                sum.notes.push(format!("Emeric left your new {} by the door.", tool_name(&t, self.p.tier(&t))));
+            }
+        }
+        if let Some((b, d)) = self.build_queue.clone() {
+            if self.day >= d {
+                match b.as_str() {
+                    "coop" => self.coop += 1,
+                    "barn" => self.barn += 1,
+                    _ => self.p.house += 1,
+                }
+                self.build_queue = None;
+                sum.notes.push(format!("Bram finished work on your {b}."));
+            }
+        }
+        self.roll_weather();
+        self.p.map = MapId::FarmHouse;
+        self.p.x = 4.5 * TILE;
+        self.p.y = 5.8 * TILE;
+        self.p.dir = Dir::Down;
+        self.last_summary = sum;
+        self.start_day();
+        self.ev.push(Ev::Open(Ui::DaySummary));
+        self.ev.push(Ev::Warp);
+    }
+
+    pub(super) fn wet(&mut self, v: &[(i32, i32)]) {
+        for p in v {
+            if let Some(s) = self.soil.get_mut(p) {
+                s.water = true
+            }
+        }
+    }
+
+    pub(super) fn roll_weather(&mut self) {
+        // tomorrow's forecast; festivals always get fair weather
+        let d = self.day + 1;
+        let (s, dom) = ((d / 28 % 4) as usize, d % 28 + 1);
+        if DATA.fests.iter().any(|f| f.season == s && f.day == dom) {
+            self.tomorrow = if s == 3 { Weather::Snow } else { Weather::Sun };
+            return;
+        }
+        let r = self.rng.f();
+        self.tomorrow = match s {
+            0 => {
+                if r < 0.2 {
+                    Weather::Rain
+                } else if r < 0.35 {
+                    Weather::Wind
+                } else {
+                    Weather::Sun
+                }
+            }
+            1 => {
+                if r < 0.1 {
+                    Weather::Rain
+                } else if r < 0.2 {
+                    Weather::Storm
+                } else {
+                    Weather::Sun
+                }
+            }
+            2 => {
+                if r < 0.2 {
+                    Weather::Rain
+                } else if r < 0.25 {
+                    Weather::Storm
+                } else if r < 0.45 {
+                    Weather::Wind
+                } else {
+                    Weather::Sun
+                }
+            }
+            _ => {
+                if r < 0.55 {
+                    Weather::Snow
+                } else {
+                    Weather::Sun
+                }
+            }
+        };
+        if self.day < 2 {
+            self.tomorrow = if self.day == 1 { Weather::Rain } else { Weather::Sun }
+        }
+    }
+
+    pub(crate) fn start_day(&mut self) {
+        if self.raining() {
+            for s in self.soil.values_mut() {
+                s.water = true
+            }
+        }
+        self.works_overnight();
+        self.place_npcs_for_day();
+        self.place_animals();
+        self.roll_requests();
+        if let Some(f) = self.festival_today() {
+            self.last_summary.notes.push(format!("Today: the {}, {}!", f.name, MapId::from_key(&f.map).unwrap().whereabouts()));
+        }
+        let today = (self.season(), self.dom());
+        for n in &DATA.npcs {
+            if n.birthday == today && n.id != "isolde" && !self.not_arrived(&n.id) {
+                self.last_summary.notes.push(format!("It's {}'s birthday.", n.first))
+            }
+        }
+        self.check_quests();
+    }
+}

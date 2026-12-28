@@ -9,3 +9,6 @@ art.workspace = true
 game.workspace = true
 gpu.workspace = true
 png.workspace = true
+
+[lints]
+workspace = true

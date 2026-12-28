@@ -1,0 +1,479 @@
+[arrival]
+Otóż i ty! Uwaga na osty, uwaga na grabie, uwaga na... właściwie na wszystko. Witaj na farmie Wickfield!
+Twoja cioteczna babka Odile prowadziła to gospodarstwo sama przez trzydzieści lat. Zostawiła je tobie. Zaznaczyła to bardzo wyraźnie.
+Od tamtej pory trochę zdziczało. Burze zerwały dach ze stodoły, z kurnika i kawałek z domu. Z wioską jest, prawdę mówiąc, podobnie.
+Gdy znajdziesz trochę drewna na zbyciu, podejdź do którejś ruiny. Po dachach będą chodzić ludzie Brama.
+Wciska ci w dłoń zimny żelazny klucz i złożony list.
+W skrzyni są narzędzia i piętnaście nasion rzepy od Miny ze sklepu. Spulchnić, posadzić, podlać. To, co trudne, zrobi przyroda.
+Wioska jest tuż na wschód. Przyjdź wszystkich poznać! I jeszcze, hm... kładź się przed drugą w nocy. W ciemności dzieją się ostatnio dziwne rzeczy.
+[vesper_wakes]
+Budzisz się po północy. Między drzewami porusza się światło.
+Och! Och. Widzisz mnie? Patrzysz *na* mnie. Nie na wylot. Na!
+Jestem Vesper. Jestem ćmą z latarni. Strzegłam Wysokiej Latarni razem z Odile, gdy jeszcze płonęła.
+Była tu latarnia? | Co się z nią stało? | Bardzo duża z ciebie ćma.
+Zgasła. Trzydzieści lat temu, jednej nocy, i cała dolina zapomniała dlaczego. Pamiętam tylko, że to nie był przypadek.
+Dziękuję! Pracuję nad tym. ...Ale Latarnia, tak. Zgasła trzydzieści lat temu i dolina zapomniała dlaczego.
+Jej cztery płomienie zapadły się pod ziemię. Bez nich pory roku słabną, a Pomrok co roku podchodzi trochę wyżej.
+Kto o coś dba, temu na rękach zostaje Esencja. Przynieś ją do mojej kapliczki, a nauczę cię tego, co umiała Odile.
+Znasz już zaklęcie Rosa! Podlewa ziemię wokół ciebie. (Mana: 2)
+[works_begin]
+Ach, @! Akurat się kłócimy. Robimy to każdej wiosny. Chodzi o domy.
+Pół wsi zabite deskami. Dachy w środku, podłóg brak. Zresztą widzisz.
+Była taka zima, trzydzieści lat temu. Zalało kopalnię, lampa zgasła, a burze zrywały dachówki jak karty.
+Ludzie wyjechali na północ na jeden sezon. Mieli wrócić. Chyba nikt nigdy nie postanowił, że nie wróci.
+Co roku mówimy, że naprawimy to za rok. Prawda jest taka, że zawsze brakowało rąk. A teraz jest o jedną parę więcej.
+Po jednej robocie naraz. O nic więcej nie proszę. | Przyniosę, co się da. | A co z tego będę mieć?
+Tak to się robi.
+Sąsiadów! ...I pewnie tartę. Zwykle jest tarta.
+Powieszę ogłoszenie tam, gdzie zaczynamy następną robotę. Przynoś materiały, jak się trafią, choćby po trochu. Budować będą ludzie Brama.
+Zacznijcie od lamp, skarbie. Chcę widzieć, z kim rozmawiam.
+[built_barn]
+Tańczyłem w tej stodole latem przed powodzią. Odile zapowiadała kroki ze stryszku. Większość pomyliła.
+Dwieście lat ma ta belka. My jej tylko dotrzymaliśmy towarzystwa.
+Pachnie samymi trocinami. Tak nie może być. Przyjdź do mnie w sprawie krowy.
+[built_lamps]
+Wszedłem na TRZY. Te nowe nawet się nie chwieją!
+Raz, dwa, trzy... Zapomniałam już, ile ich było. Można po nich doliczyć się do domu.
+[built_fountain]
+Posłuchajcie tylko! Nigdy nie mogłam dojść, czego brakuje w tych porankach.
+Mam już dziewięć życzeń. Osiem z nich to to samo życzenie.
+[built_tearoom]
+To ty naprawi{łeś|łaś} mi dach. Dostałam o tobie list. Głównie o drewnie.
+Szyld jeszcze nie wisi, połowa książek jest wilgotna, a czajnik fałszuje. Otwarte.
+Wróciła do domu, @! Wiesz, jak dawno na zebraniu DOSTAWIAŁEM krzesło, zamiast je wynosić?
+[built_school]
+Dzwoni! Ostatni raz dzwonił, zanim te dwa tutaj przyszły na świat. Możliwe, że dzwoniłem trochę dłużej, niż to było konieczne.
+Pamiętał, gdzie skończyliśmy. Strona czterdziesta. Trzymałam tam palec.
+NAPRAWI{ŁEŚ|ŁAŚ} SZKOŁĘ? SPECJALNIE?
+[built_netloft]
+Haki mojej matki wciąż są w belce. Policzyłam. Wszystkie czterdzieści.
+Mm. Dobra podłoga.
+SKRII! To po mewiemu „dziękuję”. I także „frytka”.
+[built_museum]
+W nocy padało, a ja siedziałam w środku i słuchałam, jak nie kapie!
+Za ostatnim wiadrem była księga. Towary, sprzed trzydziestu lat. Na każdej stronie ktoś wytarł jedno imię. Szukam dalej.
+[built_harbour]
+Proste drzwi. Suche półki. Dach, przez który nie widać pogody. Zapisałam.
+Jeden statek pytał, czy mamy OTWARTE! Powiedziałem, że tak! A potem upuściłem skrzynię.
+Od dziś twoje towary płyną na północ po lepszej stawce. To nie dobroć. To handel. ...Trochę dobroć.
+[built_gablehouse]
+W dniu wyjazdu zatrzymałem w tym domu wszystkie zegary. Dziś rano je puściłem. Różnią się o trzydzieści lat.
+Płakał na barometr. Namalowałam to.
+Skropliny. ...Dziękuję, @. Dobrze jest gdzieś zdążyć na czas.
+[built_bakery]
+Jest prawdziwa. Ciągle dotykam ściany. Mamo, ona jest PRAWDZIWA.
+Wyprowadził się. Dwieście kroków dalej. Zapakowałam mu kanapki.
+Jestem Nell. Słyszałam, że jest piekarnia bez młynarza, to przyszłam. Było dalej, niż wyglądało.
+Pierwszy nowy dom od trzydziestu lat i pachnie chlebem. Wpadaj o każdej porze. Mówię serio. O czwartej rano. Nie śpię.
+[built_bandstand]
+To ostatnie ogłoszenie z mojej listy. Odwróciłem ją, żeby sprawdzić, czy nie ma czegoś z tyłu.
+Myśleliśmy, że czekamy, aż wieś wróci. A ona czekała tylko, aż ktoś ją poprosi.
+Napisałem piosenkę o kimś, kto nosi deski. Ma dziewiętnaście zwrotek. Zaśpiewam cztery.
+Śpiewa wszystkie dziewiętnaście. Nikt nie wychodzi.
+[mine_opens]
+Naprawdę muszę to odradzić. Kopalnię zapieczętowano nie bez powodu. Nie całkiem pamiętam, jaki to był powód. Ale był!
+Strach to był powód, Barnaby. Mamy go od trzydziestu lat i nie wyrosła z niego ani jedna rzepa.
+Brama i tak przerdzewiała na wylot. Jedno porządne uderzenie.
+Brama do Podblasku otwiera się z jękiem.
+Winda staje co pięć poziomów, jak już tam dotrzesz. Weź miecz. Skałom się coś poprzewracało w głowach.
+[flame_root]
+Z misy kapliczki wspina się zielony ogień i wcale jej nie pali.
+Płomień Korzeni! Och, on wciąż pachnie deszczem!
+W jego świetle widzisz okno wiejskiego domu. Wychylają się z niego dwie roześmiane dziewczynki. Jedna to Odile. Druga ma rude włosy.
+Też ją widzisz. Dobrze. Trzymaj się tego, @. To chce się wymknąć.
+Znasz już zaklęcie Przyśpieszenie! Pogania twoje uprawy. (Mana: 4)
+[flame_tide]
+O brzegi misy obija się niebieski ogień, jak mały przypływ.
+Widzisz, jak woda zalewa starą kopalnię. Krzyczą mężczyźni. Rudowłosa dziewczyna z lampą schodzi w dół, gdy wszyscy inni biegną do góry.
+Widziałam to. WIDZIAŁAM! Zaginiona noc! Była powódź i ktoś zszedł na dół!
+Mam imię z marginesu księgi. Isolde. Siostra Odile. Dlaczego nie ma grobu? Dlaczego nie ma *żadnego zapisu*?
+Bo ciemność przyjęła jej kształt, a potem wszyscy ten kształt zapomnieliście.
+Wypełnia cię siła przypływu. Maksymalna energia +15.
+[flame_ember]
+Misa ryczy pomarańczowym ogniem. W Szeptoborze milkną wszystkie ptaki.
+Widzisz cypel i Wysoką Latarnię płonącą nad morzem. Młody burmistrz stoi na wietrze bez płaszcza i błaga Odile, żeby ją zgasiła.
+Barnaby. To ty.
+...Tak. Tak. Już prawie sobie wmówiłem, że to był sen.
+Myśleliśmy, że to światło przywołało powódź. Prosiłem, żeby je zgasiła. A potem przyszło zapomnienie i byłem mu *wdzięczny*.
+Och, mój chłopcze. I nosisz to zupełnie sam.
+Pod żebrami osiada ci ciepło. Maksymalne zdrowie +25.
+[flame_frost]
+W misie staje biały ogień, cichy jak padający śnieg.
+Widzisz siedemnastu górników wytaczających się na śnieg. Dziewczyna z lampą liczy ich, uśmiecha się i wraca, by przytrzymać drzwi przed ciemnością.
+Siedemnastu. Byłem dziewiąty. Zawiązała mi własny szalik.
+Ona wciąż je trzyma. Na setnym poziomie. Znieś tam wszystkie cztery płomienie, @. Sprowadź ją *do domu*.
+Znasz już zaklęcie Płomień Lampy! Rozbłysk, który parzy Pomrok. (Mana: 3)
+[isolde]
+Ciemność składa się do środka, coraz mniejsza i mniejsza, aż zostaje z niej kobieta w starym płaszczu latarniczki, siedząca na ziemi, bardzo zmęczona.
+...Czy już rano? Powiedziałam im, że będę je trzymać do rana.
+Jej lampa jest pusta od bardzo dawna. | Już rano. Możesz puścić. | Nie musisz trzymać sama.
+Mogę? Jeśli puszczę, pójdzie w górę. Do domów. Jest zrobiona ze wszystkiego, czego nie potrafili unieść.
+Odile zawsze tak mówiła. „Podziel się ciemnością, Izzy, a zrobi się mała”. Myślałam, że to poezja.
+Wyciągasz przed siebie cztery płomienie. Zapala swoją lampę od twoich dłoni.
+Och. Jesteście, wszyscy. Zapomniałam, jaka *głośna* jest wieś.
+[rekindling]
+Cała wieś stoi na Cyplu Latarni. Nikt tego nie organizował. Po prostu wszyscy pamiętali, żeby przyjść.
+Isolde Vane. Wciąż masz moją wstążkę do włosów.
+A ty wciąż masz moją procę, Hesper.
+Panno Vane, ja... my... ja wymazałem panią z księgi.
+To wpisz mnie z powrotem, Barnaby. Poczekam. Umiem czekać.
+A więc razem. Wszystkie ręce. To nigdy nie miało być światło jednej osoby.
+Unosisz cztery płomienie i wkładasz je pod klosz Wysokiej Latarni.
+OOO.
+No. Już nikt nie musi trzymać jej sam.
+Złoto rozbiega się po wodzie, wraca w górę rzeki, po dachach, po grani i aż do twojej farmy.
+Lanterns of Wickmere. Tu opowieść odpoczywa, ale pory roku płyną dalej. Dziękujemy za strzeżenie światła.
+[maren_2]
+Potrzymaj. Nie, *drugi* koniec. Jak puszczę, stoczy się w fale, a ja popłaczę się przy mewach.
+Podpierasz na wpół zbudowany kadłub, a Maren wbija ostatni kołek.
+No. I co myślisz? | Jest piękna. | Ona ma się tak przechylać?
+Prawda? Ludzie zwykle mówią „solidna”.
+To *zawadiackie* przechylenie! ...No dobrze, poprawię to przechylenie.
+Wpadnij, jak będzie pływać. Albo jak nie będzie. Wsparcie przyda mi się tak czy tak.
+[maren_6]
+Maren siedzi na końcu pomostu z małą lampą na kolanach.
+Zapalam ją co roku. Dla mamy. Głupie, jedna mała lampka przeciw temu wszystkiemu.
+Ledwo ją widać za falami. | Usiądź obok niej. | Zapal drugą lampę.
+...Dzięki, że nie mówisz nic mądrego.
+Dwie lampy. To już nie świeczka, to *port*.
+Zostajesz, aż wypali się olej.
+[rowan_2]
+Ćśś. Tam. Najwyższa gałąź. Puszczyk. Pozwala mi patrzeć, jeśli nic nie mówię.
+...Mówię. Wszystko zepsułem. | Szepnij: „Wciąż tam jest”. | Zahucz do niej.
+No jest. I ty też.
+Ona... ona ci odpowiedziała. Trzy lata, a *mnie* nie odpowiedziała nigdy!
+[rowan_6]
+Synu. Ten warsztat. Mamy. Co wiosnę szlifował go głupiec, który nie umiał powiedzieć dlaczego.
+Myślałem, że nie możesz na niego patrzeć.
+Nie mogłem patrzeć, jak się *kurzy*. Korzystaj z niego. Chciałaby, żeby stały na nim sowy. Tuziny.
+Wychodzisz na dwór i zostawiasz im ten pokój.
+[sable_2]
+Stań tutaj. Dokładnie tutaj. Osłaniasz moje sadzonki od wiatru i robisz to lepiej niż płot.
+Przestały drżeć. Niezwykłe. Robisz to zawodowo? | Na polu nie mam sobie równych. | Mogę zostać trochę dłużej.
+...Nie znoszę tego, że się zaśmiałam. Idź już. Nie, zostań. A potem idź.
+Och. Cóż. Tak. Sadzonkom byłoby miło.
+[sable_6]
+Popatrz. Nie, nad cypel. Widzisz, jak gwiazdy go omijają? Mieszkało tam kiedyś coś jasnego i niebo trzyma mu miejsce.
+Jestem samotna tak jak to niebo. Bardzo grzecznie. Od lat.
+Weź ją za rękę. | Powiedz, że miejsce wciąż czeka.
+Masz lodowatą rękę. Ani się waż jej zabierać.
+To albo astronomia, albo wyznanie. Przyjmuję jedno i drugie.
+[toby_2]
+Nie zaglądaj do pieca! Wszystko w porządku! To chleb *na węglu*! Wiejski!
+Zjedz kromkę, bohatersko. | Otwórz okno.
+Zjad{łeś|łaś} to. Zjad{łeś|łaś} to CAŁE. Dobrze się czujesz? Mrugnij, jeśli dobrze.
+Praktycznie! Lubię praktyczność. Będę jej potrzebował strasznie dużo.
+[toby_6]
+Mamo. Ten list z miasta. Powinienem był ci powiedzieć.
+Otworzyłam go nad parą jeszcze na wiosnę, kochanie. Ćwiczę bycie dumną bez płakania. Jak mi idzie?
+Płaczesz.
+Płaczę *z dumy*. Jedź albo zostań, haczyk z twoim imieniem i tak się stąd nie ruszy.
+Zostaję. Chcę zostać. I chcę mieć w menu farmę. Jedną, bardzo konkretną farmę.
+[juniper_2]
+Szybko, potrzebna druga opinia. Kielich obrzędowy czy kieliszek na jajko?
+To będzie na tabliczce przez sto lat. | Obrzędowy kieliszek na jajko. | Zdecydowanie kielich.
+„Obrzędowy kieliszek na jajko”. Och, to się *znakomicie* obroni.
+Ma cztery centymetry. Kielich obrzędowy dla myszy. ...Właściwie jestem zachwycona.
+[juniper_6]
+Zrobiłam odbitkę. Ostatni wers ktoś skuł dłutem. Ktoś się nad tym *napracował*.
+Rachunek kamieniarza jest pisany ręką mojego ojca. Znalazłam go w teczce „Odwodnienia”.
+Bał się. | Zapytaj go o to.
+Tak. Byłam taka zła, że nie przyszło mi do głowy, że może być człowiekiem.
+Tak. Przy tobie? Przy świadkach gorzej mu idzie kłamanie.
+[caspian_2]
+Życzenia! Cokolwiek! Ballada? Skoczna? Surowe spojrzenie z podkładem muzycznym?
+Coś prawdziwego. | Piosenka o baronie!
+...Takiej nie mam. To straszne. Będę musiał ją napisać.
+Wszystkie dziewiętnaście zwrotek! Dot, zarygluj drzwi!
+[caspian_6]
+Przyszedł list. Od siostry. Od wtorku trzymam go w ręku jak żywego kraba.
+Przeczytaj go razem z nim. | Zaproponuj, że potrzymasz kraba.
+W liście jest: „Ty wielki głupku. Przyjedź na Gwiezdną Ucztę. Weź ze sobą tego, kto cię nauczył pisać bez rymów”.
+Ha! ...No dobrze. No dobrze. Zaczyna się od „Ty wielki głupku”. Och, *wybaczyła* mi.
+[linnea_2]
+Siadaj. Kulejesz od niedzieli. I to niby miało mi umknąć z drugiej strony rynku?
+To tylko drzazga. | Patrzysz, jak chodzę?
+To jest *płot*. Masz tam prawie cały płot. Nie ruszaj się.
+Klinicznie! Patrzyłam klinicznie. ...Nie ruszaj się, bo użyję zimnych rąk.
+[linnea_6]
+Linnea śpi na stercie notatek o pacjentach. Wszystkie są o pamięci.
+Okryj ją kocem. | Nastaw wodę na herbatę.
+...Mmf. Dawka. Och! Jak długo ja...? I ty tu cały czas?
+...Czy to herbata? *Mnie* nikt nie robi herbaty. To tak nie działa.
+Opiekuję się wszystkimi. Nie zauważyłam, że po drugiej stronie też ktoś jest.
+[emeric_2]
+Ty. Szczypce. Trzymaj to. Nie upuść.
+Spokojnie. Dobrze. Nawet drgnięcia. | W środku drgnęło. | A co robimy?
+Heh. U mnie też w środku.
+Zawias. ...Ozdobny zawias. Z taką małą różą. Nie mów babci.
+[emeric_6]
+Źródła są dobre na oparzenia. I do myślenia. W tym drugim nie jestem za dobry.
+Robię rzeczy na długo. Zawiasy. Furtki. Nigdy nie byłem pewien, czy ktoś by chciał na długo tego, kto je robi.
+Ja bym chcia{ł|ła}. | Podaj mu ten dobry ręcznik.
+...No. Dobrze. Włożę teraz na chwilę głowę pod wodę.
+Ty zawsze wiesz, jakie narzędzie podać.
+[wedding]
+Witajcie, kochani! Jesteśmy tu, bo tych dwoje od miesięcy się w siebie wpatruje i wreszcie możemy coś z tym zrobić.
+Miała być cała przemowa. Nie ma jej. Popatrzy{łeś|łaś} na mnie i po prostu znikła.
+A więc na rzekę, na grań i na lampę między nimi: jesteście małżeństwem!
+Całujcie się już! Młodsza się nie robię!
+[meteor]
+Za grań spada smuga zielonego światła i nuci akord, który prawie rozpoznajesz.
+W trawie u twoich stóp ląduje coś małego i ciepłego.
+[aurora]
+Całe niebo rozwija się w zieleni i fiolecie. Przez chwilę wygląda to, jakby ktoś strzepywał koc.
+Robi ci się lżej. Mana odnowiona.
+[gloam_night]
+Czujesz? Na końcu drogi stoi Pomrok. Nigdy nie wchodzi. Tylko patrzy w okna.
+Zostaw mu lampę na progu. | Zamknij okiennice.
+Rano lampa jest pusta, a ktoś poprawił przekrzywioną furtkę.
+Czeka chwilę. Potem odchodzi powoli, tak jak odszedłby człowiek.
+[isolde_visit]
+Przyszłam zobaczyć okno w kuchni. Wyrzucała przez nie rzepy. *We mnie*.
+Jej krzesło wciąż tu stoi. Dziękuję. Usiądę na nim i ponarzekam na twoje płoty.
+Isolde Vane zajmuje wolny pokój w domu przy latarni. Ma trzydzieści lat plotek do nadrobienia.
+[year3]
+Całe dwa lata, @! Mogę ci coś pokazać? Odile zostawiła to na strychu właśnie na ten dzień.
+Słoik nasion z podpisem starannym pismem: „Na dzień, kiedy postanowisz zostać”.
+[ottilie_4]
+Stań tutaj. A teraz popatrz na wodę. Powiedz, ile widzisz statków.
+Jeden. | Jedenaście miejsc.
+Zgadza się. Lubię ludzi, którzy nie zaokrąglają w górę.
+...Tak. Ja też tak je liczę.
+Pisze coś kredą na portowej tablicy. To twoje imię, przy miejscu numer cztery.
+[finn_4]
+SKRII. Robimy test. Żeby dołączyć do stada, trzeba zrobić ten odgłos.
+SKRII! | Dostojnie skiń głową.
+OOO. To było PRAWDZIWE.
+Sowa. Dobra. JEDNĄ sowę możemy mieć.
+Teraz musisz się dzielić frytkami. Na zawsze. Takie jest prawo.
+[tamsin_4]
+Znalazłam to za sto pierwszym stopniem. Ktoś liczył. Dwie ręce. Jedna robi równe płotki po pięć. Druga tylko drapie.
+Każda noc przez jedenaście lat. A potem jeszcze jedna noc, już tylko z tymi równymi. A potem nic.
+Latarniczki były dwie. | Zamiataj dalej.
+Dwa haczyki. Dwie ręce. To czemu nikt nigdy nie wypowiada tego drugiego imienia?
+Ha. Tak. Ktoś powinien tu być, kiedy będzie potrzebna.
+Przeciera szmatką najniższy uchwyt, choć jest już czysty.
+[the_night]
+Sen nie przychodzi. Lampa na stole przygasa, a potem, choć nikt jej nie dotyka, płonie na złoto.
+Cypel Latarni, trzydzieści lat temu. Tamta Noc.
+Niech pani ją zgasi! Panno Vane, BŁAGAM! Woda idzie do światła! Nie widzi pani, że idzie do światła?
+Nie do światła, Barnaby. Podchodzi kopalnią. Tam na dole są ludzie.
+Wyszło nas siedemnastu, panienko. Windy już nie ma. Tom Stone wciąż jest przy kole.
+W takim razie tę wezmę ze sobą. Ktoś powinien im poświecić.
+Wyjmuje z wielkiej lampy jedną małą. Nie większą niż filiżanka.
+Nie da rady. Nikt nie utrzyma tamtych drzwi.
+Muszę je tylko trzymać do rana. Jak długa może być jedna noc?
+Cztery po jedenastej. Za jej plecami staje każdy zegar w Wickmere i czeka.
+Budzisz się na własnym krześle. Świta. Lampa wypaliła się do końca i wciąż jest ciepła.
+[letter]
+Ktoś stuka łyżką w szklankę. Trochę to trwa. To bardzo uprzejme stukanie.
+Kochani. Sąsiedzi. Mam tu list. Chowałem go za żywopłotem.
+Czy to w sprawie rur?
+Chciałbym. To od Rady Wybrzeża. Piszą, że przywilej Wickmere wygasa, chyba że wieś udowodni, że żyje.
+Powiedz im, żeby przyjechali tu i to powtórzyli.
+Chcą spisu. Nazwisko z każdego domu, z podpisem. A potem jeszcze raz, za dziesięć lat.
+Nikt się nie odzywa. Słychać ogień.
+Dziesięć lat. Połowa z nas chciała tylko przeczekać zimę.
+Nie wiem, czy została jeszcze wieś, którą można policzyć. Została? | Licz mnie. Zostaję. | Dopiero co tu przyjecha{łem|łam}. | A co będzie, jeśli nie podpiszemy?
+No widzisz, skarbie. To już jest jeden. Po jednym zawsze liczy się łatwiej.
+Najlepszy czas na podpis! Zanim się przeczyta!
+Wtedy usuną nazwę z mapy. Domy zostaną. Znika tylko nazwa. Chyba wolałbym, żeby to były domy.
+Podpiszę. Dopiero co naprawiłem stopień.
+Ja! Ja podpiszę! Potrzebne pióro? Przyniosę WSZYSTKIE pióra!
+...Och. No tak. Przygotowałem parę słów na wypadek, gdybyście wszyscy odmówili. Na to chyba nic nie mam.
+Spis będzie leżał otwarty na barze, aż każdy znajdzie chwilę. Nie ma pośpiechu. O to w tym właściwie chodzi.
+[roll_signed]
+Czterdzieści nazwisk. Liczyłem dwa razy. Został jeden wiersz, a w tej sali tylko jedna osoba jeszcze się nie podpisała.
+Miała dużo pracy, skarbie. Naprawiała nam wieś.
+Kolejność jest alfabetyczna, według gospodarstw. Dlatego Wickfield jest na końcu. Mam nadzieję, że się nie gniewasz.
+Podpisujesz. Atrament nad twoim nazwiskiem jest jeszcze mokry. Malutkimi literami stoi tam „Vesper”, a obok odcisk nóżki.
+Czterdzieści jeden. Gdy byłam dziewczynką, szło na drugą stronę.
+Napiszę o tym piosenkę. Będzie miała czterdzieści jeden zwrotek.
+Zaśpiewasz JEDNĄ, a potem dostaniesz placek.
+Barnaby osusza kartkę bibułą, składa ją raz i zapomina wygłosić przemowę.
+[ships_return]
+STATEK! STATEK! To STATEK! Tym razem nie zmyślam!
+Widzę, że statek, Finn. Mam oczy. ...Mam port.
+Nisko siedzi. Ma ładunek! To nie żaden kuter, to porządny kupiec!
+Proszę o zgodę na dobicie! Czy Crabbe wciąż jest tutejszą zarazą portową?
+...Tilly Wray? Mała TILLY? Zwymiotowałaś mi do kapelusza!
+Teraz kapitan Wray, proszę pani. O tym kapeluszu opowiadałam każdej swojej załodze.
+Jest na to formularz. Nie używałam go od trzydziestu lat. Atrament wysechł. | Przyniosę atrament. | Po prostu ich wpuść.
+Nie. Nie, chcę tu jeszcze chwilę postać. Możesz go przynosić powoli.
+Wpuść ich. Po prostu ich WPUŚĆ. ...Wiesz, chyba tak zrobię.
+Ja wezmę linę! Mam ją! Mam... nikt tego nie widział!
+Piloci mówią, że znów tu ktoś mieszka. Wybrzeże jest długie i ciemne, proszę pani. Dobrze jest mieć dokąd płynąć.
+Do zmroku przy nabrzeżu stoją jeszcze dwa, a Minie skończyły się skarpetki.
+[the_flood]
+Pada od dziewięciu dni. O zmierzchu rzeka przestaje płynąć do morza i zaczyna wracać.
+Jest ponad nabrzeżem. Ponad NABRZEŻEM. Mam dziennik. Wszyscy na północ od rynku, natychmiast.
+Przy przychodni palą się światła. Tam jeszcze są ludzie.
+Ja... ja się nie nadaję do łodzi. Co mam robić? Powiedzcie mi tylko, gdzie stanąć.
+Stań w drzwiach gospody. Licz, kto wchodzi. Do imion masz głowę.
+Nie wypłynęłam po ciemku. Od tamtej pory ani razu. Mówiłam wam wszystkim, że to przez kolana.
+To nie przez kolana. | Powiosłuję z tobą. | Znasz te wody lepiej niż ktokolwiek. | Maren może popłynąć. Nie musisz ty.
+Nie umiesz wiosłować. Widziałam. W kółko pływasz. Wsiadaj.
+Ano znam. Od trzydziestu lat co noc po nich pływam, leżąc na wznak.
+Dobre z ciebie dziecko. ...Nie. Posuń się, Maren. Ty wybierasz wodę.
+Nie wraca po kapelusz. Lampa na dziobie robi się coraz mniejsza, a potem wraca i jest za nią jedenaście osób. A potem znów odpływa.
+O północy w gospodzie jest sześćdziesiąt osób, dziewięć kóz i większość muzeum.
+To już wszyscy. Odhaczyłam. Obejdę jeszcze raz.
+A jeśli nie przestanie?
+Przestanie, skarbie. Byłam przy poprzedniej. Po niej jest ranek. Błotnisty, ale jest.
+Jest zupa. Zawsze jest zupa. Uwaga na kozę.
+I rano przestaje.
+Przeszłam całą listę. Dwa razy. Nikogo. Nie straciliśmy absolutnie nikogo.
+...Powiedz to jeszcze raz, pani doktor. Powoli.
+Barnaby ma miotłę. Nie wie, od czego zacząć, więc zaczyna tam, gdzie stoi.
+[the_road]
+To jest pan Plimm. Przyjechał z Rady Wybrzeża. Ma mapę. Bądźcie dla niego mili, szedł pieszo.
+D-dobry wieczór. Chodzi o drogę. Porządną. Z Saltreach byłoby pół dnia. Wszystko jest już opłacone.
+Opłacone? Przez kogoś INNEGO?
+Ona, hm. Wchodzi przez dolną łąkę. A potem przez stary sad. To ten zielony kawałek.
+W sali miejscami robi się cicho.
+Do szpitala w mieście byłoby o połowę bliżej. Niech ktoś to zapisze, zanim się wszyscy rozczulimy.
+W tym zielonym kawałku są moje śliwki.
+I moja trawa, synu. Krowy będą chciały wiedzieć.
+Kochałem każdą drogę, jaką spotkałem. Tę byłoby mi przykro poznać.
+Podobno powinienem mieć zdanie. Miałem ich już kilka. A ty co myślisz, @? | Potrzebujemy drogi. | Potrzebujemy sadu. | A czy to musi być prosta kreska?
+Dziękuję. To nic nieżyczliwego, tak powiedzieć.
+Hm. Masz rację. Ale ja też mam.
+Ugotuję ci coś. Ugotuję ci coś OGROMNEGO.
+To będzie potrzebny szybszy wóz. Mówię poważnie.
+Pan Plimm patrzy na mapę. Patrzy na linijkę. Wygląda na to, że nikt go jeszcze o to nie zapytał.
+No. To jest rozsądne pytanie. Napiszę o tym list.
+W takim razie porozmawiamy. Porządnie i tak długo, jak będzie trzeba. Chyba po to właśnie jestem.
+Trwa to cały rok i trzydzieści dziewięć listów.
+[road_bends]
+Za pastwiskiem Greta posadziła pana Plimma w wysokiej trawie. Na kolanach ma mapę, a w ręku śliwkę.
+Jedz.
+Naprawdę powinienem... to wizja lokalna, pani Stone.
+TO jest ta lokalna. Jedz.
+...Och.
+To jest moja MINA! Ja też taką miałem! Niczego tu nie sadziłem! Po prostu je znalazłem!
+Gdyby tak... to byłoby jedenaście minut dłużej. Gdyby poszła dookoła. Wzdłuż rzeki.
+Jedenaście minut, synu? Ja dłużej mówię krowom dzień dobry.
+Wytrzyj porządnie. Nie rozmaż.
+Wyciera bardzo prostą kreskę. Rysuje taką, która skręca. A potem cichutko pyta, czy mógłby dostać jeszcze jedną śliwkę.
+[barnaby_steps_down]
+Napisałem bardzo długą przemowę. Był w niej żart o kozie.
+Patrzy na kartkę. Patrzy na salę. Chowa kartkę do kieszeni.
+Byłem burmistrzem trzydzieści pięć lat. Teraz przestanę. Dziękuję.
+...I to wszystko?
+Tak. Chyba tak. Czuję się dość wysoki.
+Mój chłopiec. Chodź, siadaj. Kolacja ci stygnie.
+To kto teraz będzie? Ja będę! DARMOWA ZUPA RYBNA!
+Ani mi się waż. Sprzedałabyś most. ...Ktoś musi naprawić te rury.
+Mina słyszy, jak to mówi. Wszyscy inni też.
+O nie. Nie, nie, nie. Ja mam SKLEP.
+[election]
+Policzyłam to trzy razy. Przeczytam raz.
+Dorothea Fennick, która nie kandyduje. Jeden głos.
+Kapitan Nettie Crabbe. Dziewięć.
+DZIEWIĘĆ? Przekupiłam tylko ośmioro!
+Hollis Marsh. Trzynaście.
+To więcej ludzi, niż mam krzeseł.
+I Mina Penhallow. Siedemnaście. To wszystkie głosy. I to jest burmistrz.
+Pani burmistrz. To klucz do drugiej szuflady. Są w niej same herbatniki.
+BYŁY same herbatniki, skarbie. Teraz będą rury.
+To był twój głos, prawda? Był. Czemu mi to robisz? | Bo policzysz jak trzeba. | Bo będziesz to robić, nawet gdy jest nudno. | Głosowa{łem|łam} na zupę.
+Policzę. Dwa razy. Nikt mi tego jeszcze nie powiedział tak, jakby to było coś miłego.
+...To prawie zawsze jest nudne. Z tego to się składa. Och, ty naprawdę to rozumiesz.
+No to dziewięć się wyjaśniło. Zmykaj mi stąd.
+[homecoming]
+Przechodzą przez most pieszo, całą trójką, z jednym kufrem na wszystkich. Mężczyzna w czapce co chwila przystaje i patrzy na rzeczy, których już nie ma.
+Witajcie w domu! Nie jestem burmistrzem. Mówię to tylko dlatego, że lubię.
+Marlow. Thomas Marlow. Wyjechaliśmy po tamtej Nocy. Miałem czternaście lat. Pewnie nikt mnie tu nie pozna.
+M-Marlow? Mam cię na liście. Zajrzysz do szkoły? Któregoś ranka. Stoi tam krzesło.
+To samo krzesło?
+To samo krzesło.
+Miałeś siostrę, skarbie. Z warkoczami.
+To byłam ja, pani Quill. Dawała mi pani toffi, przez mur.
+Hesper patrzy na dziewczynkę, która stoi za nią. Też ma warkocze. Hesper znajduje toffi. Zajmuje jej to chwilę. To nie kieszeń sprawia kłopot.
+To tutaj jest to wielkie światło? Mama mówi, że widać je było zewsząd.
+Jeszcze jest? | Jeszcze jest. | Chodź, pokażę ci.
+WIEDZIAŁAM. Mówiłam całemu dyliżansowi.
+Możemy pobiec? Mamo, możemy pobiec? Ja biegnę.
+Fundamenty zostawiłem. Waszego domu. Pomyślałem, że może będą komuś potrzebne.
+Tej nocy świeci się w czterech nowych oknach.
+[drought]
+Nie padało od pięćdziesięciu dni. Fontannę przykręcono, ledwie ciurka. Aż dziw, jak można tęsknić za dźwiękiem.
+Pół wiadra na dom. Zwierzęta piją pierwsze. I żadnego kłócenia się. ...Nikt się nie kłóci. Wolałabym, żeby ktoś się kłócił.
+Bessamy nie narzeka. I to mnie przeraża.
+Za pustelnią jest źródło. Nigdy nie wyschło. Ledwie się sączy, a z wiadrem to długa droga w dół.
+Jak długa?
+Godzina. Miewałem gorsze towarzystwo niż wiadro.
+Trzeba by wielu rąk. | Będę nosić. | A gdyby stanąć w szeregu? Z ręki do ręki. | W mojej studni jeszcze coś jest.
+Czyli jest nas dwoje. Pójdziemy powoli. Kto się śpieszy, ten rozlewa.
+Jak książki. Podczas powodzi. ...PIM! Leć zapukać do wszystkich drzwi!
+Zatrzymaj ją. Masz własne pyski do napojenia. Ale nie zapomnę, że to powiedzia{łeś|łaś}.
+Zaczynają o świcie. Szereg ciągnie się od furtki pustelni aż do pompy we wsi. Są w nim pięćdziesiąt dwie osoby i jedna koza.
+[rain_comes]
+Hesper postawiła na brzegu fontanny czystą szklankę. Robi to co wieczór. Siada obok i czeka.
+Cicho! CICHO, wszyscy! Jaki to kolor?
+Co jaki kolor?
+Tamta chmura. Jest SZARA. Och, popatrzcie. Jaka to piękna, zwyczajna szarość.
+Coś w szklance robi „dzyń”.
+No widzisz, skarbie. On tylko odpoczywał.
+DESZCZ! PADA! MAMO! PADA NA MNIE!
+Moje dobre BUTY! Och, kogo to obchodzi! Kogo to OBCHODZI!
+Nikt nie wchodzi do środka. Stoją, aż przemokną do nitki, a potem stoją jeszcze trochę.
+[ninety]
+Stoi krzesło z różą na oparciu. Hesper nie chce na nim usiąść. Mówi, że po dziewięćdziesiątce będzie już tylko siedzieć, więc najpierw chciałaby sobie postać.
+Mamo, oni chcą przemowy.
+Nie przepadam za przemowami. Powiem jedno zdanie.
+Raz was wszystkich zapomniałam i okazało się, że dalej was kocham. Więc się nie martwcie.
+Tort.
+To jest sygnał! JORY! PODPALAJ!
+Z której strony?
+To tylko mała armatka. Kurek z dachu znajduje się w czwartek, na drzewie.
+Gdy ostatni raz odprowadzałem cię do domu, mówiłaś, że w sobotę będą jeszcze jedne tańce.
+I były?
+Były. Trochę się na nie spóźniam.
+Czterdzieści lat, Naparstku. Lepiej, żebyś pamiętał kroki.
+Nie są bardzo szybcy. Całej sali coś wpadło do oka.
+[send_off]
+„Dokładka” płynie na północ w poniedziałek, a wraca w piątek. Dziś rano ma troje pasażerów.
+WSZYSCY NA POKŁAD! Zawsze chciałem to powiedzieć! Powiedziałem już cztery razy!
+W torbie masz placek. I placek dla placka.
+Tato. To tylko do piątku.
+Wiemy, kochanie. Statek wraca co piątek. Wiemy. Tylko że do tej pory nie było żadnych INNYCH dni.
+Masz rozkład. Masz zapasowy rozkład. Masz... Poppy, czemu to zapisujesz?
+Żebym to miała. Miałaś na sobie niebieski szalik. Powiedziałaś „rozkład”.
+Tata mówi, że mewy na północy mają żółte nogi. Pozdrowię je od naszych.
+Uważaj na trzeci stopień na tym statku. Śliski. ...Nie to chciałem powiedzieć.
+Wiem, tato.
+@? Ty tu przyjecha{łeś|łaś} w pojedynkę. To było straszne? | Tak. Ale dobrze, że tak wyszło. | Ktoś czekał na mnie przy furtce. | Weź rzepę.
+Tak myślałem. Wygląda{łeś|łaś} na naprawdę przerażon{ego|ą}. I mia{łeś|łaś} naprawdę głupi kapelusz.
+To ja też tak zrobię. Jak wrócę. To ja będę stał przy furtce.
+Nie wezmę żadnej... no dobra. Dobra! Dawaj tę rzepę!
+Machają, aż nie ma już do czego machać. A potem jeszcze chwilę, na wszelki wypadek.
+W piątek tr-trzeba ich policzyć z powrotem. To wszystko. Zawsze ich liczyłem z powrotem.
+[wren_percival]
+Na drzwiach muzeum wisi kartka. Jest na niej: „PROSIMY O CISZĘ. ŚLUB”.
+Sprawdziłam właściwe słowa. Jest dziewięć różnych wersji. Mam ze sobą przypisy.
+Ja swoje z-zapisałem. To działanie. Jeśli weźmiemy jeden i jeszcze jeden...
+Zgubiłem się.
+Dwa. Tyle doszłam sama. Tak.
+Już koniec? Już to zrobili? Mrugnąłem!
+A teraz czterdzieści minut cichego czytania.
+I tak jest. To najgłośniejsza cisza, jaką Wickmere kiedykolwiek słyszało. A potem Caspian upuszcza lutnię.
+[roll_again]
+Dziesięć lat. Ten sam papier, to samo pióro. Wierszy jest dużo więcej i spis idzie na drugą stronę.
+Sprawdziłam. Zgadza się. Nie będę płakać. Zapisałam to sobie na ósmą.
+Poproszono mnie, żebym odczytał nazwiska. Od jednego chciałbym zacząć.
+Isolde Vane.
+Jestem.
+To tylko jedno słowo. Mówi je jak w szkole. Barnaby musi przetrzeć okulary, a nie nosi okularów.
+Hesper Quill.
+Jestem, skarbie. A gdzież miałabym być?
+Odczytuje wszystkie. Nie gubi miejsca. Nie dodaje żartu. Po każdym nazwisku ktoś odpowiada.
+I na koniec, bo to alfabetycznie według gospodarstw. @.
+@? | Jestem. | Jestem w domu. | (Podnieś rękę).
+Okazuje się, że to całkiem trudne słowo.
+Tak. Tak, zdaje mi się, że tak.
+Nikt nie musi się rozglądać. Wszyscy wiedzą, gdzie stoisz.
+A więc to już wszyscy. To jest wieś.
+Mówiłam im, że to MAŁA armata!
+Rada Wybrzeża odpisuje po miesiącu. List jest bardzo krótki. Stoi w nim: „Odnotowano”. Greta oprawia go w ramkę.

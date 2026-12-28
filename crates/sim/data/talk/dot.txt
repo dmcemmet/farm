@@ -92,7 +92,7 @@ y5+b: Mina's got a chair in here with 'MAYOR' on it. She won't sit in it. She's 
 - I'll tell you something, and it doesn't go past this bar. Nobody ever asked me if I wanted this place.
 - Mum handed me an apron. That's all. I wanted to go on the ships. I'd have been a cook. I'd have seen whales. And I've been so careful never to say it, in case the boys felt they'd been left the bill.
 ? Do you wish you'd gone? > +35 > ...No. That's the thing. I'd choose it, love. I'd choose it every time. I'd just have liked to be the one who did the choosing.
-? Then choose it now. > +40 > [surprised]Can you do that? After? ...Well. Give me that apron. 'Dorothy Fennick, do you want to keep this inn?' ...Yes. I do. [happy]Oh, that's better! That's a LOT better!
+? Then choose it now. > +40 > [surprised]Can you do that? After? ...Well. Give me that apron. 'Dorothea Fennick, do you want to keep this inn?' ...Yes. I do. [happy]Oh, that's better! That's a LOT better!
 == Dot's Day Off :: Dot finally took a day off.
 - [happy]I did it! A whole day! Toby cooked, Gus poured, and Caspian did the beds, God help us!
 - I got as far as the other side of the bay. There's an inn there. I sat down. A girl brought me a pie.

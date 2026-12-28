@@ -1,0 +1,223 @@
+//! Brushes for laying out a map.
+use super::*;
+
+impl Map {
+    pub fn rect(&mut self, x: i32, y: i32, w: i32, h: i32, g: G) {
+        for j in y..y + h {
+            for i in x..x + w {
+                self.set(i, j, g);
+            }
+        }
+    }
+
+    pub fn blob(&mut self, cx: i32, cy: i32, rx: i32, ry: i32, g: G) {
+        for y in cy - ry - 1..=cy + ry + 1 {
+            for x in cx - rx - 1..=cx + rx + 1 {
+                let (dx, dy) = ((x - cx) as f32 / rx as f32, (y - cy) as f32 / ry as f32);
+                let wob = (hash2(x / 2, y / 2, 7) % 100) as f32 / 500.0;
+                if dx * dx + dy * dy <= 1.0 + wob - 0.1 {
+                    self.set(x, y, g);
+                }
+            }
+        }
+    }
+
+    /// Polyline of the given width.
+    pub fn path(&mut self, pts: &[(i32, i32)], w: i32, g: G) {
+        // roads on the farm and in the village run dead straight, which leaves square plots to build on
+        let bent = if matches!(self.id, Farm | Town) && g != G::Water { pts.to_vec() } else { wander(pts, g) };
+        let pts = &bent[..];
+        for p in pts.windows(2) {
+            let ((x0, y0), (x1, y1)) = (p[0], p[1]);
+            let n = (x1 - x0).abs().max((y1 - y0).abs()).max(1);
+            for i in 0..=n {
+                let x = x0 + (x1 - x0) * i / n;
+                let y = y0 + (y1 - y0) * i / n;
+                self.rect(x - (w - 1) / 2, y - (w - 1) / 2, w, w, g);
+            }
+        }
+    }
+
+    pub fn prop(&mut self, kind: &str, x: i32, y: i32, w: i32, h: i32, solid: bool) -> &mut Prop {
+        if solid {
+            for j in y..y + h {
+                for i in x..x + w {
+                    if self.inside(i, j) {
+                        let k = (j * self.w + i) as usize;
+                        self.solid[k] = true;
+                        self.low[k] = kind.starts_with("rail");
+                    }
+                }
+            }
+        }
+        let var = hash2(x, y, 99) % 1000;
+        self.props.push(Prop { kind: kind.into(), x, y, w, h, solid, var });
+        self.props.last_mut().unwrap()
+    }
+
+    /// Where the builders stand at each job.
+    pub(super) fn building_sites<'a>(&mut self, sites: impl Iterator<Item = &'a crate::works::Site>) {
+        for s in sites {
+            let (x, y) = s.sign;
+            self.spot(&format!("work_{}_a", s.id), x - 1, y + 1);
+            self.spot(&format!("work_{}_b", s.id), x + 1, y + 1);
+        }
+    }
+
+    pub fn spot(&mut self, n: &str, x: i32, y: i32) {
+        self.spots.insert(n.into(), (x, y));
+    }
+
+    /// Building with a door on the bottom row leading to an interior.
+    pub(super) fn building(&mut self, kind: &str, x: i32, y: i32, w: i32, h: i32, door: i32, to: MapId) {
+        self.prop(kind, x, y, w, h, true);
+        let (dx, dy) = (x + door, y + h - 1);
+        let k = (dy * self.w + dx) as usize;
+        self.solid[k] = false;
+        let (ix, iy) = interior_entry(to);
+        self.warps.push(Warp { x: dx, y: dy, to, tx: ix, ty: iy });
+        self.spot(&format!("door_{}", to.key()), dx, dy + 1);
+    }
+
+    pub(super) fn border(&mut self, kind: &str, thick: i32) {
+        for y in 0..self.h {
+            for x in 0..self.w {
+                let d = x.min(y).min(self.w - 1 - x).min(self.h - 1 - y);
+                let t = thick + (hash2(x / 3, y / 3, 5) % 2) as i32;
+                if d < t && matches!(self.at(x, y), G::Grass | G::Meadow) && !self.is_solid(x, y) {
+                    if (x + y * 2) % 3 != 0 || d == 0 {
+                        self.prop(kind, x, y, 1, 1, true);
+                    } else {
+                        self.prop("bush", x, y, 1, 1, true);
+                    }
+                }
+            }
+        }
+    }
+
+    pub(super) fn exit(
+        &mut self,
+        xs: std::ops::RangeInclusive<i32>,
+        ys: std::ops::RangeInclusive<i32>,
+        to: MapId,
+        tx: i32,
+        ty: i32,
+    ) {
+        let (x0, y0) = (*xs.start(), *ys.start());
+        let horiz = xs.end() - xs.start() > ys.end() - ys.start();
+        for y in ys {
+            for x in xs.clone() {
+                let (ax, ay) = if horiz { (tx + x - x0, ty) } else { (tx, ty + y - y0) };
+                self.warps.push(Warp { x, y, to, tx: ax, ty: ay });
+            }
+        }
+    }
+
+    pub(super) fn mark_wild(&mut self, x: i32, y: i32, w: i32, h: i32) {
+        for j in y..y + h {
+            for i in x..x + w {
+                if self.inside(i, j) {
+                    let near_path =
+                        (-1..=1).any(|a| (-1..=1).any(|b| matches!(self.at(i + a, j + b), G::Dirt | G::Cobble | G::Plank)));
+                    let k = (j * self.w + i) as usize;
+                    let ok = matches!(self.g[k], G::Grass | G::Meadow | G::Rock | G::Sand);
+                    self.wild[k] = ok && !near_path && !self.solid[k];
+                }
+            }
+        }
+    }
+
+    /// Place set dressing, but only where it blocks neither a road, a door nor a meeting place.
+    pub(super) fn dress(&mut self, kind: &str, x: i32, y: i32, w: i32, h: i32, solid: bool) -> bool {
+        let gap = solid as i32;
+        for ty in y - gap..y + h + gap {
+            for tx in x - gap..x + w + gap {
+                let own = tx >= x && ty >= y && tx < x + w && ty < y + h;
+                if !self.inside(tx, ty) || own && self.is_solid(tx, ty) {
+                    return false;
+                }
+                if own && !matches!(self.at(tx, ty), G::Grass | G::Meadow | G::Sand | G::Rock) {
+                    return false;
+                }
+                if solid
+                    && (matches!(self.at(tx, ty), G::Plank)
+                        || self.warp_at(tx, ty).is_some()
+                        || self.spots.values().any(|s| (s.0 - tx).abs() < 2 && (s.1 - ty).abs() < 2))
+                {
+                    return false;
+                }
+            }
+        }
+        if self.props.iter().any(|p| x < p.x + p.w && x + w > p.x && y < p.y + p.h && y + h > p.y) {
+            return false;
+        }
+        self.prop(kind, x, y, w, h, solid);
+        for ty in y..y + h {
+            for tx in x..x + w {
+                let k = (ty * self.w + tx) as usize;
+                self.wild[k] = false
+            }
+        }
+        true
+    }
+
+    /// Groves, shrubs and rocks in the empty parts. `kinds` are (name, width, solid, weight).
+    pub(super) fn landscape(&mut self, seed: u32, one_in: u32, kinds: &[(&str, i32, bool, u32)]) {
+        let total: u32 = kinds.iter().map(|k| k.3).sum();
+        for y in 2..self.h - 2 {
+            for x in 2..self.w - 2 {
+                // clumpy: some neighbourhoods are thick, others open
+                let thick = hash2(x / 7, y / 6, seed) % 3;
+                if hash2(x, y, seed + 1) % (one_in * (1 + thick * 2)) != 0 {
+                    continue;
+                }
+                let mut r = hash2(x, y, seed + 2) % total;
+                for k in kinds {
+                    if r < k.3 {
+                        self.dress(k.0, x, y, k.1, 1, k.2);
+                        break;
+                    }
+                    r -= k.3
+                }
+            }
+        }
+    }
+
+    /// Keep a clear radius around every named spot so villagers never get walled in.
+    pub(super) fn clear_spots(&mut self) {
+        let s: Vec<_> = self.spots.values().copied().collect();
+        for (sx, sy) in s {
+            for y in sy - 2..=sy + 2 {
+                for x in sx - 2..=sx + 2 {
+                    if self.inside(x, y) {
+                        let k = (y * self.w + x) as usize;
+                        self.wild[k] = false;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Water everywhere, and trails out in the wilds, bend: long straight stretches become gentle S-bends that still start and end where they should.
+pub(super) fn wander(pts: &[(i32, i32)], g: G) -> Vec<(i32, i32)> {
+    let mut v = vec![pts[0]];
+    for k in pts.windows(2) {
+        let ((ax, ay), (bx, by)) = (k[0], k[1]);
+        let (dx, dy) = ((bx - ax) as f32, (by - ay) as f32);
+        let len = (dx * dx + dy * dy).sqrt();
+        if len >= 14.0 && matches!(g, G::Dirt | G::Cobble | G::Water) {
+            let n = (len / 2.0) as i32;
+            let waves = (len / 17.0).round().max(1.0);
+            let amp = if g == G::Cobble { 1.15 } else { 1.7 };
+            let side = if hash2(ax, by, 3) % 2 == 0 { 1.0 } else { -1.0 };
+            for i in 1..n {
+                let t = i as f32 / n as f32;
+                let o = (t * TAU * waves / 2.0).sin() * (t * PI).sin().min(0.6) / 0.6 * amp * side;
+                v.push(((ax as f32 + dx * t - dy / len * o).round() as i32, (ay as f32 + dy * t + dx / len * o).round() as i32));
+            }
+        }
+        v.push((bx, by));
+    }
+    v
+}

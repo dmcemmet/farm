@@ -8,6 +8,8 @@ It takes after *Stardew Valley* and *Fields of Mistria*, and leans towards the s
 
 Written in Rust for **Windows, macOS, Linux and Steam Deck**. All artwork, music and sound is made by code in this repository; there are no image or audio assets to download.
 
+Playable in **English and Polish** (*po polsku!*). The game follows your system's language; Settings has a switch.
+
 > **State of play:** a playable prototype with its designs mostly settled. It has been run on Linux with a software graphics driver. It compiles for Windows and macOS but **has not been played on them, on a real graphics card, or on a Steam Deck**. See [what is and isn't tested](docs/STATUS.md).
 
 ## Contents
@@ -180,7 +182,7 @@ Doing things well leaves **Essence**, which buys 27 perks and fuels four spells.
 
 Eight a year, each with something to do: a hunt, a dance, a shared pot, floating lamps, a judged display, a night maze, an ice-fishing derby and a secret gift. Other events come unannounced, including meteors, auroras, weddings, and a few that wait for a later year.
 
-The [Almanac](docs/ALMANAC.md) lists every villager, crop, fish, recipe and more. It is one long spoiler.
+The **[wiki](docs/wiki/README.md)** describes everything in the game: a page for each villager, every crop, fish, item and recipe, the shops, the mine, the festivals and the story. It gives everything away.
 
 ## Controls
 
@@ -239,4 +241,4 @@ The harness plays the real game with synthetic keys, clicks, gestures and sticks
 | `crates/app` | The window, controllers and speakers. |
 | `crates/harness` | Plays, looks, compares, measures. |
 
-Further reading: [Architecture](docs/ARCHITECTURE.md) · [Design and story](docs/DESIGN.md) · [Controls](docs/CONTROLS.md) · [Harness](docs/HARNESS.md) · [Almanac](docs/ALMANAC.md) · [Releasing](docs/RELEASING.md) · [Status](docs/STATUS.md)
+Further reading: [Architecture](docs/ARCHITECTURE.md) · [Design and story](docs/DESIGN.md) · [Controls](docs/CONTROLS.md) · [Harness](docs/HARNESS.md) · [Wiki](docs/wiki/README.md) · [Releasing](docs/RELEASING.md) · [Status](docs/STATUS.md)

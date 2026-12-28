@@ -1,0 +1,441 @@
+[boat]
+Coś, co pływa
+POSZUKUJĘ: drewna, które nigdy nie było w morzu, na coś, co tam trafi. Bez pytań. No dobrze, jedno pytanie.
+Przynieś Maren 30 sztuk drewna na kadłub.
+Popatrz tylko. Ani jednego sęka. Masz oko.
+Tylko że to na nic, dopóki ktoś mi nie powie, co robię źle. Ottilie zna wszystkie przepisy o łodziach. Zapytasz ją, co mi umknęło?
+Zapytaj Ottilie, o czym zapomniała Maren.
+Ona cię przysłała, tak? Mogła przyjść sama. To osiemdziesiąt kroków.
+Powiedz jej, że kadłub potrzebuje dwóch warstw, nie jednej, i czerpaka. Powie, że czerpak ma. Ma puszkę po zupie.
+Zanieś Maren 10 żywic na drugą warstwę.
+To bardzo porządna puszka po zupie.
+...Dwie warstwy. Mama zawsze mówiła, że jedna. Cały czas robię po jej myśli.
+No dobrze. Niech będą dwie. Kłóciłaby się, a potem położyłaby drugą, gdy nikt nie patrzy.
+[owl]
+Ścinki
+Potrzebuję twardego drewna. Na nic wielkiego. Jak mnie nie ma, zostaw przy warsztacie. - Rowan
+Przynieś Rowanowi 5 sztuk twardego drewna.
+Dobre. To jest... no. Naprawdę dobre.
+Z ostatniego kawałka zrobiłem to. To strzyżyk. Dla Grety. Mówiła, że ma w kuchni za cicho. Zaniesiesz? Ja bym tam tylko stał.
+Zanieś drewnianego strzyżyka Grecie.
+Co to jest? To ptak. Kto mu powiedział, że chcę ptaka?
+...Ja mu powiedziałam, że chcę ptaka. Dwa lata temu. Raz to powiedziałam, do drzwi.
+Powiedz chłopakowi, że to solidna robota. Tymi słowami. Ani się waż ich poprawiać.
+Powtórz Rowanowi słowa Grety.
+„Solidna robota”. Tak powiedziała?
+Pójdę trochę postać na podwórku.
+[comet]
+Szkło dla nauki
+Niżej podpisana potrzebuje kwarcu. Ma być przejrzysty. Ma być zimny. Nie musi być wesoły. - S. Wren, astronomka
+Przynieś Sable 3 kwarce na nową soczewkę.
+Podnieś do światła. Widzisz, jak je zagina? Nic innego w tej wsi nie ma na tyle przyzwoitości, żeby być tak przejrzyste.
+Oszlifować umiem, ale oprawić nie. Ambrose ma ręce jak zegarek. Zapytałabym sama, ale jestem mu winna dzbanek herbaty i czworo przeprosin.
+Poproś Ambrose'a, żeby oprawił soczewkę Sable.
+Mosiężny kołnierz, luźny o włos, żeby na mrozie mógł oddychać. Mam tu taki. Zrobiłem go zeszłej zimy. Myślałem, że w końcu zapyta.
+Powiedz jej, że wystarczą troje. Jedna z tych kłótni mi się podobała.
+Załóż soczewkę na teleskop na grani.
+Wsuwasz mosiężny kołnierz na miejsce. Obraca się bezszelestnie i zatrzymuje dokładnie tam, gdzie powinien.
+Daleko nad wodą widać smużkę światła, której przedtem nie było. Może to chmura. Może nie.
+Powiedz Sable, co tam widać.
+Smużka? Nisko, na południu? Z wyraźną krawędzią?
+To mgławica. Od tysiąca lat ludzie przepływają pod nią i mówią, że idzie zła pogoda. Nikt przed tobą nie widział jej stąd. Wpiszę twoje inicjały na marginesie.
+[neil]
+Kolega dla Neila
+Hej!! Potrzebuję jajek! Nie dla siebie, dla NEILA. Neil to ciasto. Zapytaj mnie o Neila! - Toby
+Przynieś Toby'emu 4 jajka.
+Cztery! I wszystkie w kształcie jajka! Ale on się ucieszy!
+No więc ma odpoczywać przez noc z łyżką naprawdę dobrego miodu, a ja cały nasz zużyłem na bułkę, która nie wyszła. Zapytasz Oswina? Jest kochany. Tylko najpierw trzeba przy nim postać nieruchomo.
+Postój nieruchomo przy Oswinie i poproś o miód.
+Och! Do ciasta? Do tego ciasta z imieniem?
+To z trzeciego ula. Są bardzo łagodne. Powiedziałem im, dla kogo to, i na chwilę ucichły. Chyba się zgadzają.
+Zanieś miód Toby'emu.
+ROŚNIE! Popatrz! Patrzy na ciebie! Ta dziura to jego oko!
+Rano go upiekę. Wiem, że po to jest. Tylko najpierw trochę z nim posiedzę.
+[pages]
+Rzeczy znalezione
+Muzeum będzie wdzięczne za stare monety. Stan nieistotny. Historie niezbędne. - J. Quill, kustoszka
+Przynieś Juniper starą monetę. Trafiają się przy kopaniu i w geodach.
+Och, jaka śliczna. Latami siedziała w czyjejś kieszeni. To widać. Królowej wytarł się nos.
+Na brzegu jest znak. Trzy kreski. Alder będzie wiedział. Górnicy znaczyli kiedyś swoją wypłatę. Pokażesz mu?
+Pokaż Alderowi znaki na monecie.
+Trzy kreski. To Peter Marl. Znaczył wszystko, co miał. Znaczył kanapki.
+Miał trzy córki. Po kresce na każdą. Zapomniałem o tym. Dziękuję. Nie chciałbym tego zgubić.
+Powiedz Juniper, czyja to moneta.
+Po jednej na każdą.
+Nie dam na karteczce daty. Napiszę: „Znaczył kanapki”. Ja właśnie to chciałabym o kimś wiedzieć.
+[rhyme]
+Rym do Wickmere
+POSZUKUJĘ: słowa, które rymuje się z „Wickmere”. Nagroda: nieśmiertelna sława albo kielich. Raczej kielich. - C.
+Zapytaj Wren o rym do „Wickmere”.
+On cię przysłał? Siedział tu wczoraj godzinę. Kupił jedną bułeczkę i przeczytał mi całą literę W.
+„Spichlerz”. „Wicher”. Żaden nie jest dobry. Dobrego nie ma. Powiedz mu, że najlepsi poeci idą naokoło.
+Zapytaj Hesper. Zna każdą starą piosenkę w dolinie.
+Rym do Wickmere? Och, my się tym nie przejmowaliśmy, skarbie. Zawsze wstawialiśmy je w środek linijki, tam nikt się o nie nie potknął.
+Powtórz Caspianowi, co powiedziały.
+W środek linijki. W ŚRODEK. Dwa lata próbuję na nim skończyć!
+Nie da się skończyć na Wickmere. Oczywiście, że się nie da. To nie jest kłopot z piosenką, to JEST piosenka. Daj ołówek. I nadstaw plecy, będę na nich pisał.
+[stock]
+Najniższa półka
+W przychodni brakuje: mniszka lekarskiego (korzeń i liść). Proszę go umyć. Proszę umyć siebie. - dr L. Frost
+Przynieś Linnei 3 mniszki.
+Umyte. Umyte! Nie masz pojęcia, jakie to rzadkie.
+Potrzebuję dawnych proporcji tego toniku. Moje książki się ze sobą kłócą. Książki Sable nigdy, co jest irytujące. Zapytasz ją za mnie? Możesz powiedzieć, że to twój pomysł.
+Zapytaj Sable o proporcje.
+Jedna część korzenia na trzy liścia i przestać, kiedy pachnie jak mokry żywopłot. I proszę powiedzieć pani doktor, że to bardzo wyraźnie nie był twój pomysł.
+Zanieś proporcje Linnei.
+„Mokry żywopłot”. To nie jest jednostka miary.
+...Ale rzeczywiście. Pachnie dokładnie jak mokry żywopłot. Nie mów jej, że się śmiałam.
+[rose]
+To nie podkowa
+Potrzebne sztabki miedzi. Dwie. Nie na narzędzie. Nie pytać babci.
+Przynieś Emericowi 2 sztabki miedzi.
+Ładny kolor. Dzięki.
+To jest liść. Będzie na czymś. Nie wychodzą mi żyłki. Muszą być z prawdziwego. Sunniva rysuje liście. Poszedłbym sam, ale ona pyta, jak się czuję.
+Zapytaj Sunnivę, jak jest zbudowany liść.
+On chce wiedzieć, jak działa liść! Och, kochany chłopak! Powiedz mu, że to rzeka. Rzeka, która płynie wstecz, do jednego miejsca. Niech rysuje wodę i zapomni o liściu.
+A jak on się czuje?
+Powiedz Emericowi, że liść to rzeka.
+Rzeka. Która płynie wstecz.
+...Hm. To jest to. To było nie tak. Cały czas rysowałem płot.
+Możesz jej powiedzieć, że czuję się dobrze.
+[beans]
+Sprawa publiczna (fasola)
+Pan na końcu grządki z fasolą będzie wdzięczny za radę i trochę nawozu. Głównie za to drugie. - B. Quill
+Przynieś Barnaby'emu 5 nawozów.
+Ach! Znakomicie. Czytałem, że trzeba go „wdeptać”. No to po nim chodziłem. Czy to dobrze?
+Przydałaby mi się druga opinia w sprawie kaczek. Hollis zna się na zwierzętach. Zapytasz go, czy kaczka potrafi chować urazę?
+Zapytaj Hollisa, czy kaczki chowają urazę.
+Urazę? Miałem kaczkę, która przez rok się do mnie nie odzywała. Usiadłem jej na kapeluszu.
+Powiedz mu, żeby postawił spodek ziarna na drugim końcu ogrodu. Z kaczką się nie walczy. Kaczce się daje jakieś lepsze miejsce.
+Przekaż Barnaby'emu radę Hollisa.
+„Jakieś lepsze miejsce”. Wielkie nieba. To cała sztuka rządzenia, na jednym spodku.
+Zrobię to dziś wieczorem. Włożę stare buty.
+[wool]
+Czerwona, jeśli jest
+Poproszę wełnę, kochani. Miałam trochę. Jest albo w kocie, albo w czajniku. - Hesper
+Przynieś Hesper 2 wełny.
+Jaka mięciutka! A czyja to owca? Chciałabym jej podziękować.
+Wiesz, Edda ma czerwoną farbę. Trzyma ją na lepsze okazje. Poproś ją o łyżkę. Powiedz, że na ten ładny koniec szalika.
+Poproś Eddę o łyżkę czerwonej farby.
+Na ładny koniec? Mówiła mi to rok temu. I dwa lata temu. Ten szalik ma już same ładne końce.
+Masz. To dwie łyżki. Jedną upuści.
+Zanieś farbę Hesper.
+Och, popatrz. To jest ta czerwień. To jest dokładnie ta czerwień.
+Był taki płaszcz, na murku w porcie, gdy byłam dziewczyną. Nie powiem ci, kto w nim siedział. Ale pamiętam, jak się cieszyłam, że już jest.
+[jug]
+Szklanki
+Kto ma jedenaście moich szklanek: nie jestem zła. Tylko liczę. - Dot
+Zapytaj Nettie o zaginione szklanki.
+Cztery mam ja. Trzymam w nich pąkle. Zadomowiły się. Trzy może dostać z powrotem.
+Zapytaj Caspiana o zaginione szklanki.
+Siedem. W rządku na parapecie, z wodą. Przejedziesz po nich mokrym palcem i wychodzi prawie cała melodia. Ostatnia fałszuje.
+Dot przydałoby się coś na stoły. Przynieś jej z plaży 2 morskie szkiełka.
+Pąkle. I melodia. No to jak ja mam teraz prosić o zwrot?
+Och, jakie ładne. Położę po jednym na każdym stole, przy świecy. O tak. To jest warte jedenastu szklanek.
+[taste]
+Spróbuj tego
+POTRZEBUJĘ SMARDZÓW. Mam POMYSŁ. Przynieście je SZYBKO, zanim Dot mi go wybije z głowy. - GUS
+Przynieś Gusowi 2 smardze. Rosną wiosną.
+TAK! Powąchaj! Tak pachnie dno lasu! Tego właśnie chciałem!
+A teraz. Zanieś ten garnek Bramowi. O wszystkim, co zrobię, mówi „dobre”. Patrz mu na TWARZ. Powiedz mi, co robi ta twarz.
+Daj Bramowi garnek i patrz mu na twarz.
+Bram bierze jedną łyżkę. Odkłada ją. Podnosi ją z powrotem.
+Dobre.
+Wyskrobał garnek do dna. Widzi, że patrzysz, i oddaje ci go.
+Powiedz Gusowi, co zrobiła twarz Brama.
+Wyskrobał? WYSKROBAŁ?
+To jest owacja! To są róże na scenie! Od Brama! Wpisuję to na tablicę i nazywam „Dobre”!
+[quest]
+BOHATEROWIE POSZUKIWANI
+BOHATEROWIE POSZUKIWANI. Miecz mieć własny. Dorosłym wstęp wzbroniony. (Tobie wolno). - PIM
+Pim chce przegonienia 10 potworów i dokładnego raportu.
+Już? Już PO WSZYSTKIM? Ile? Czy któryś wybuchł?
+Musi być na piśmie. Raportami zajmuje się Poppy. Jest bardzo surowa. Powiedz jej wszystko, nawet nudne kawałki.
+Złóż Poppy pełny raport.
+Dziesięć potworów. Przybliżone rozmiary? Czy któryś miał alibi?
+Wpinam do teczki „Bohaterstwo miejscowe”. Pim już tam jest dwa razy. Raz za osę.
+Powiedz Pimowi, że to już oficjalne.
+Jest w AKTACH? Z NUMEREM?
+No to ty i ja. Jesteśmy właściwie tą samą osobą. Tylko że tobie wolno wchodzić na wysoki dach.
+[ledger]
+Spis towaru
+Na wystawę potrzebne świeże warzywa. Marchewki proste, jeśli są. Mnie krzywe nie przeszkadzają. Wystawie tak. - M. Penhallow
+Mina chce mieć pełniejsze półki. Sprzedaj 40 rzeczy z farmy.
+Patrzyłam na tę skrzynię, skarbie. Czterdzieści. Policzyłam. Ja zawsze liczę.
+Zanieś tę paczkę Nettie, dobrze? Powie, że tego nie zamawiała. Bo nie zamawiała. Zostaw na progu i udawaj, że nie słyszysz.
+Zostaw paczkę od Miny u Nettie i udawaj, że nie słyszysz.
+Nie zamawiałam. To herbata. To ta dobra herbata. Co ona knuje?
+...Ogłuch{łeś|łaś}? Aha. Kazała ci. Powiedz jej, że nic nie zauważyłam. Nie zauważam od zeszłej zimy.
+Powiedz Minie, że Nettie nic nie zauważyła.
+Dobrze. Wolałabym, żeby nie.
+W księgach to jest „stłuczka”, skarbie. Na papierze jestem okropnie niezdarna.
+[bees]
+Dla pszczół, proszę
+Przepraszam, że przeszkadzam. Pszczoły poprosiłyby o kwiaty. Jakiekolwiek są na zbyciu. Nie są wybredne, ale lubią fiołki. Przepraszam. - Oswin
+Przynieś Oswinowi 3 fiołki.
+Och. Och, jakie piękne. Postawię je przy drugim ulu. Miał ciężki tydzień.
+Na ranczu jest pani, która się ich boi. Pszczół, to znaczy. Nigdy nie mówiła. Po prostu widziałem, jak je obchodzi. Zaniesiesz jej ten słoik? Może będzie łatwiej, jeśli najpierw pozna je na grzance.
+Zanieś miód Eddzie.
+Od Oswina? Zauważył to? Szłam przy murku. Myślałam, że jestem taka sprytna.
+Jak miałam dziewięć lat, pszczoła użądliła mnie w ucho. To głupie. Powiedz mu, że chętnie przyjdę się przedstawić. Od furtki.
+Powiedz Oswinowi, że Edda chce się pszczołom przedstawić.
+Od furtki! Najlepsze miejsce na początek! Powiem im, żeby wychodziły po dwie!
+[case]
+Sprawa numer dwanaście
+SPRAWA NR 12. Ktoś zostawia kamyki na pomniku. Świadkowie proszeni są do P. Penhallow (detektywka). Ołówek przynieść własny.
+Poszukaj śladów przy pomniku.
+Na górnym stopniu leży rządek białych kamyków, od najmniejszego do największego. Ktoś ułożył je bardzo starannie.
+Obok leży jedno pióro. Mewie.
+Zapytaj Finna o kamyki.
+Po jednym dla każdego! Policzyłem imiona i dla każdego znalazłem kamyk! A jedno imię to dziura, więc dałem pióro. Bo nie wiedziałem, co ten ktoś lubi.
+Czy mam KŁOPOTY?
+Zamelduj się u Poppy.
+Po jednym dla każdego. A pióro dla dziury.
+Na początku napisałam „wandalizm”. Długopisem.
+Sprawa zamknięta. Ja też położę kamyk. Tego nie zapisuję. Nic nie widzia{łeś|łaś}.
+[pie]
+Drzwi do zrobienia
+Potrzebna glina. Do spoin w kominie. Nie do pogawędek. - B. Ashby
+Przynieś Bramowi 8 glin.
+Ujdzie. ...O złej robocie tak nie mówię. Tak mówię o dobrej, komuś, komu nie chcę przewrócić w głowie.
+Drzwi w porcie się zacinają. Dwa razy je heblowałem. Zapytaj Ottilie, z której strony. Będzie wiedziała co do cala.
+Zapytaj Ottilie, z której strony zacinają się drzwi.
+Z lewej, jedenaście cali od dołu, i tylko przy wschodnim wietrze. Mam zapisane.
+Proszę powiedzieć panu Ashby'emu, że nie ma pośpiechu. Przywykłam. Dzięki temu wiem, kto wchodzi.
+Zanieś Bramowi odpowiedź Ottilie.
+Wschodni. Hm. Czyli to nie drzwi. To futryna.
+„Nie ma pośpiechu”. ...Pójdę tam jutro. A może i pojutrze. Futryny nie można poganiać.
+[cup]
+Złe żelazo, dobre żelazo
+Ruda żelaza. Porządna, nie okruchy. Kto przyniesie okruchy, ten usłyszy, co o tym myślę. - G. Stone
+Przynieś Grecie 10 rud żelaza.
+To nie są okruchy. Hm. To zupełnie nie są okruchy.
+W szopie jest kubek z wgnieceniem. Mojego Toma. Powinien trafić na górę, do Aldera. Zawsze miał na niego chrapkę. Mnie na nic. Ja kubek mam.
+Zanieś Alderowi kubek Toma.
+To wgniecenie jest moje. Rzuciłem nim w niego. Opowiedział dowcip o kanarku, tak zły, że rzuciłem kubkiem.
+Trzymała go. Cały czas wiedziała, gdzie jest, i nigdy nie kazała tego wyklepać.
+Powiedz Grecie, skąd w kubku wzięło się wgniecenie.
+Kanarek. Ano. Znam ten dowcip.
+To straszny dowcip. Opowiedział go na naszym weselu. Zapomniałam, jak się kończy. Powiedz Alderowi, żeby zszedł na herbatę, to dokończy.
+[hay]
+Sąsiedzi na czterech nogach
+Czołem wszystkim! Mam tu mamuśkę, co nie chce jeść! Kto ma trochę słodkiego siana, zrobi dobry uczynek! Wpadajcie się przywitać! - Hollis
+Przynieś Hollisowi 15 siana.
+No popatrz ty na nią! Pierwszy raz je od niedzieli! Masz w niej przyjaciółkę do końca życia! I to dużą!
+Ale kaszle. A doktor Frost mówi, że krów nie leczy. Zapytasz ją tak ładnie, ładnie? Ona leczy krowy. Tylko nie lubi się przyznawać.
+Zapytaj Linneę, bardzo ładnie, o pewną krowę.
+Studiowałam siedem lat. Ludzi.
+...Na którym boku leży? Kaszel suchy czy rzęzi? Powiedz mu: para, miód i podeprzeć przód. I powiedz mu, że NIE leczę krów.
+Przekaż Hollisowi radę pani doktor.
+Para i miód! Powiem naszej damie, że to od specjalistki!
+Cielę nazwę Linnea. Nie mów pani doktor, dopóki nie usiądzie.
+[thread]
+Czym zacerować
+Potrzebna wełna z królika, na coś małego. Nie trzeba dużo. To nie jest dla nikogo konkretnego. - Edda
+Przynieś Eddzie 1 wełnę z królika.
+Dotknij. Jakby to było nic. Jakby się trzymało w rękach oddech.
+To na kocyk. Bardzo malutki. Jak zaczynałam, nie wiedziałam, dla kogo, ale Linnea mówi, że zmarznięte dziecko na twardej ławce to zmarznięte dziecko na twardej ławce. Zaniesiesz jej, jak będziesz przechodzić?
+Zanieś Linnei mały kocyk.
+Zrobiła to do przychodni? Za ładny jest do przychodni.
+Będę musiała prać go w sześćdziesięciu stopniach. ...Upiorę ręcznie. Nie mów nikomu, że to powiedziałam. Mam swoją reputację.
+Powiedz Eddzie, że kocyk się Linnei spodobał.
+Ręcznie? Powiedziała, że upierze ręcznie?
+No. To lepiej się wezmę za następny.
+[candle]
+Światła na grani
+Poproszę o węgiel do małego piecyka. Mogę zapłacić opowieściami. Dobrą mam tylko jedną, ale jest długa. - Alder
+Przynieś Alderowi 12 węgli.
+Starczy na całe mrozy. Dziękuję. Z zasady nie proszę. To zła zasada.
+Przy starym kamieniołomie zostawiam w pogodne noce światełko. Kolana mi dziś na to nie pozwolą. Pójdziesz sprawdzić, czy jeszcze stoi?
+Poszukaj światełka Aldera przy kamieniołomie.
+To słoik po dżemie z ogarkiem świecy, na płaskim kamieniu. Ktoś wyciął w pokrywce małą liczbę. To 17.
+Stawiasz go prosto i odgarniasz liście.
+Powiedz Alderowi, że jego światełko wciąż stoi.
+Stoi. Dobrze. Przetrwało gorsze rzeczy niż ja.
+To tylko po to, żeby było do czego iść. Zdziwisz się, jak daleko człowiek zajdzie, jeśli ma do czego iść.
+[bait]
+Porządna ryba
+PRZYNĘTY NIE MA. MEWA ZEŻARŁA. ZAMIENIĘ JEDNĄ (1) PRAWDZIWĄ HISTORIĘ NA MAKRELĘ. JAK NIE MA MAKRELI, TO NA SARDYNKĘ. - NETTIE
+Przynieś Nettie 3 sardynki.
+Makrela to to nie jest. To trzy sardynki w rządku. ...A niech tam. Przymrużę oko. To jedyne.
+Masz tę swoją historię. Była dziewczyna, co miała łódź, i jednego dnia nią nie wypłynęła. No. To już cała. Prawdziwsza niż większość moich.
+Weź jedną i zanieś młodej Maren. Nie mów, od kogo. Będzie wiedziała. Bo bez głowy.
+Zanieś Maren sardynkę.
+Nie ma głowy. Czyli od Nettie. Jak byłam mała, zawsze odcinała mi rybom głowy. Myślałam, że ryby takie są.
+Powiedz jej, że zauważyłam. Nie. Powiedz, że to dobra ryba. Po nettiemu to znaczy to samo.
+Powiedz Nettie, że to dobra ryba.
+Tak powiedziała? „Dobra ryba”?
+Phi. Wiatr mi wpadł do oka. No, zmykaj, Rzepo. I uważaj na linę.
+[seeds]
+Ogłoszenie napisane przez ćmę
+Drodzy Ludzie. Czy mogę prosić o krokusy? Wychodzą przez ŚNIEG. Chcę je zapytać, jak to robią. (Trudno było to przypiąć. Nie mam kciuków). - V
+Przynieś Vesper 2 krokusy. Wyrastają zimą.
+Są takie małe! I po prostu PRZESZŁY! Zapytałam jak. Powiedziały: „Jaki śnieg?”
+Odile miała na to słowo. Zapomniałam je. Pani Hesper znała wszystkie słowa Odile. Nie widzi mnie zbyt dobrze, ale zawsze zostawia mi miejsce na ławce.
+Zapytaj Hesper o słowo Odile.
+Na coś, co przebija się przez śnieg? „Przekorne”, skarbie. Mówiła tak o wszystkim, co najbardziej lubiła.
+Powiedz Vesper to słowo.
+Przekorna! TAK! Tak na mnie mówiła! Co dzień!
+A ja myślałam, że to skarga.
+[cart]
+Jedna drobna przysługa
+Pani z wozem prosi o trzy rzeczy. O każdą po kolei. Po tym poznaje się, że to bajka.
+Zephyrine prosi o ametyst. Przyjeżdża w soboty.
+Oto pierwsza. Nie dla mnie. Dla człowieka z gór, który nigdy nie widział tego koloru. Opisałam mu go kiedyś, a on powiedział, że zmyślam.
+Teraz druga. Poproś zegarmistrza o godzinę, której nie używa.
+Poproś Ambrose'a o godzinę, której nie używa.
+Godzina, której nie używam. Ha! Powiedz jej, że może wziąć przyszłą środę, od trzeciej do czwartej. I tak spędziłbym ją na szukaniu okularów.
+Powiedz Zephyrine, że ma środę, od trzeciej do czwartej.
+Środa, od trzeciej do czwartej. Piękna. Prawie nieużywana.
+A trzecia rzecz to żeby ktoś wrócił i opowiedział, jak było. Bo ludzie nie wracają. Przynoszą kamień i już ich nie ma.
+No. Przysługa spełniona. Weź to. Uczciwa cena za środę.
+[visit]
+Za czym tęskniłam
+Czy ktoś ma brzoskwinię? Myślę o niej, odkąd wyszłam. Nie musi być dobra. - Isolde V.
+Przynieś Isolde brzoskwinię. Dojrzewają na drzewie latem.
+Ma FUTERKO! Zapomniałam, że ma futerko! Pamiętałam ją jako coś gładkiego! Och, cieknie mi po całej ręce!
+Mam listę. Rzeczy, za którymi tęskniłam. Pisała ją Tamsin, bo mnie trzęsły się ręce. Idź zapytać, co jest następne. Chcę mieć niespodziankę.
+Zapytaj Tamsin, co jest następne na liście Isolde.
+Następny jest „piasek, bez butów”. Wciąż to odkłada. Mówi, że jest za dobre, żeby je zmarnować.
+Zanim gdzieś pójdzie, lubi wiedzieć, że to miejsce naprawdę jest. Możesz sprawdzić za nią.
+Idź się upewnić, że plaża naprawdę jest.
+Jest. Piasek jest chłodny z wierzchu, a tuż pod spodem ciepły. Odpływ zostawił go idealnie gładkim.
+Tak go zostawiasz. Pierwsze ślady powinny należeć do kogoś innego.
+Powiedz Isolde, że plaża wciąż tam jest.
+Wciąż jest? Cała?
+Rano tam pójdę. Zdejmę buty i RZUCĘ nimi. Możesz iść ze mną i pomóc ich szukać.
+[berth]
+Regulamin, paragraf dziewiąty
+Zgodnie z § 9 wszystkie lampy na nabrzeżu mają mieć zapasowy knot. Żadna lampa na nabrzeżu nie ma. Potrzebne płótno. - O. Crane, kapitan portu
+Przynieś Ottilie 1 płótno na knoty.
+Przyjęłam, dziękuję. Wypiszę pokwitowanie. Lubię pokwitowania.
+Ostatnia lampa na pomoście ma uchwyt, do którego nie sięgam. Mogłabym poprosić Jory'ego. Wpadłby do wody. Obejrzysz go?
+Obejrzyj lampę na końcu pomostu.
+Uchwyt jest cały. Ktoś dawno temu zawiązał na nim kawałek niebieskiej wstążki, w bardzo równą kokardkę.
+Zdaj raport Ottilie.
+Niebieska wstążka. W kokardkę.
+Zawiązała ją moja matka. Żebym umiała wrócić po pomoście. Miałam sześć lat. W dzienniku napisałam, że zdmuchnął ją wiatr.
+Paragraf 9, ustęp 4. „Istniejące znaki pozostawia się na miejscu”. Właśnie go napisałam.
+[letter]
+POMOCY Z LISTEM!!!
+Czy ktoś pomoże mi napisać do TATY??? Papier mam! Początek mam! Jest tam „Kochany tato”! - JORY
+Zapytaj Percivala, co powinno być w liście.
+Ach! Do domu? Zawsze mówię: jedna rzecz prawdziwa i jedna śmieszna. A jeśli uda się tylko jedna, to niech będzie prawdziwa.
+Mnie to latami nie wychodziło. Pisałem do matki o pogodzie, a ona odpisywała, że też ją ma.
+Powtórz Jory'emu słowa Percivala.
+Jedna prawdziwa. To... ha. To trudniejsze, niż się wydaje.
+Prawdziwe jest to, że za nim tęsknię. Czy tak można po prostu NAPISAĆ? W liście? Atramentem?
+Napiszę to. A potem o tym, jak głowa utknęła mi w wiadrze. Przyniesiesz mi pióro? Chcę mu wysłać coś stąd.
+Przynieś Jory'emu 1 pióro do listu.
+Idzie do środka! Otworzy kopertę i rozleci się to po całej maszynowni!
+Wysłane! Biegłem! Teraz już tego nie cofnę! Niedobrze mi! Jest mi WSPANIALE!
+[marks]
+Po terminie
+Trzy książki są po terminie. Nie powiem czyje. (Greta. Cass. Gus). Kar nie ma. Chcę tylko wiedzieć, jak się skończyły. - Wren
+Zapytaj Gretę o zaległą książkę.
+Nie skończyłam. Jest w niej chłopak, który jest idiotą. Czekam, aż się poprawi.
+Zapytaj Cassa o zaległą książkę.
+O morzu jest. Węzły mają źle. ...Trzy razy przeczytałem.
+Zapytaj Gusa o zaległą książkę.
+Wylał się na nią SOS. Dużo sosu. Przepraszam. Teraz jest lepsza. W czwartym rozdziale czuć smak.
+Przekaż Wren wieści.
+Czeka, aż się poprawi. Trzy razy. I sos.
+Kupię im wszystkim po drugim egzemplarzu. Nie odbiera się komuś książki, w której mieszka.
+[bell]
+Pytanie dla klasy
+Szkoła będzie ogromnie wdzięczna za coś CIEKAWEGO. Dzieci poprosiły o szkielet. Powiedziałem, że zobaczymy. - P. Thorne
+Przynieś Percivalowi 2 odłamki kości z kopalni.
+Wielkie nieba. Są prawdziwe. Miałem raczej nadzieję na coś z gipsu.
+Będą zachwycone. Ach. Ale czyje to? Zapytają. Zawsze pytają. Spróbujesz u panny Quill w muzeum?
+Zapytaj Juniper, co to za kości.
+To palec u nogi czegoś bardzo dużego i bardzo starego. Nie ma się czym martwić. Nie żyje od dziesięciu tysięcy lat. Znałam żywszych.
+Powiedz Percivalowi, że klasa może przyjść obejrzeć resztę. Jeśli będą mieć czyste ręce. Finn może mieć czystą jedną.
+Powiedz Percivalowi o palcu.
+Palec! Będą nie do wytrzymania!
+Każę im obliczyć wielkość stopy. A potem nogi. A potem zapytam, o czym to coś myślało. To najlepsza część. Z tyłu książki nie ma odpowiedzi.
+[knot]
+Włókno i ktoś do słuchania
+WŁÓKNO! Czterdzieści! Skończyło się! We wtorek się skończyło! Ceruję sznurkiem! Nie chcę o tym mówić! Wejdź, to ci opowiem! - Bettany
+Przynieś Bettany 40 włókien.
+Złoto, nie człowiek. Siadaj. Nie, nie tam, to sieć. Nie, to też sieć. Po prostu stój.
+To dla mojego Cassa. Nowa linka, z odrobiną czerwieni, żeby widział ją na wodzie. Powie, że może być. Patrz mu na uszy. Robią się różowe.
+Zanieś Cassowi nową linkę i patrz mu na uszy.
+Może być.
+Ma różowe uszy.
+...Wplotła czerwone. To żebym widział. To... no. Może być.
+Powiedz Bettany o uszach Cassa.
+Różowe? Oba?
+Gaduła z tego mojego chłopa, jak się wie, gdzie patrzeć!
+[oar]
+Bez pośpiechu
+Zgubiłem pływak. Szklany. Zielony. Bez pośpiechu. - C. Rudd
+Poszukaj pływaka Cassa przy kałużach po odpływie.
+Nie ma go w kałużach. Dookoła biegnie równy rządek mewich śladów, a za nim nierówny rządek śladów po butach.
+Zapytaj Finna, czy jakaś mewa nie widziała zielonego pływaka.
+Budyń go ma. To moja najlepsza mewa. Siedzi na nim. Myśli, że to jajko. Głupio mi było MÓWIĆ.
+Możesz go wziąć, jeśli dasz mu coś innego okrągłego. Nie jest zbyt mądry, ale za to strasznie wierny.
+Przynieś Finnowi 1 muszlę, na której usiądzie mewa Budyń.
+Podoba mu się! Obrócił ją dwa razy! Tak robi, jak mu się PODOBA!
+Oddaj Cassowi pływak.
+To ten. Dzięki.
+Był na lince Davy'ego. ...Siedział na nim, co? Myśli, że to jajko.
+Davy by się śmiał. Nigdy by tego nie odpuścił.
+[gull]
+JEDZENIE DLA MEW
+Poproszę CHLEP. To dla STADA. Lubiom SKURKE. Nie dla mnie. Troche dla mnie. FINN
+Przynieś Finnowi 2 chleby dla stada.
+Dwa całe! To uczta! To ich urodziny! To nie są ich urodziny, ale POWIEM im, że są!
+Chcę wiedzieć, ile waży moja najlepsza mewa. Pani Tamsin ma wagę do oleju. Ale powiedziała, że on musi stać nieruchomo, a on nie umie. Zapytasz, czy mogę wejść i zrobić to po prostu szybko?
+Zapytaj Tamsin o wagę.
+Chce zważyć mewę. W mojej lampowni. Na wadze, którą poleruję.
+...Powiedz mu, żeby przyszedł po czwartej, jak jest dobre światło. I ma trzymać się poręczy. Obiema rękami. Mewa może trzymać się jego.
+Powiedz Finnowi, że może przyjść po czwartej.
+TAK! Po czwartej! Obie ręce! Posadzę Budynia na GŁOWIE!
+[tick]
+Sprężyna do zegara
+Potrzebna: jedna sztabka żelaza na coś grubości włosa. Nie ma pośpiechu. Nigdy nie ma pośpiechu. - A. Lind
+Przynieś Ambrose'owi 1 sztabkę żelaza.
+Porządny kawałek. Siedzi w nim jakieś dziewięćset sprężyn. Trzeba go namówić, żeby został jedną.
+Tak cienkiego drutu już nie wyciągnę. Emeric umie. Powie, że nie umie. Daj mu minutę, żeby skończył to mówić.
+Poproś Emerica, żeby wyciągnął bardzo cienki drut.
+Nie da się. To robota dla jubilera. Musiałbym... czekaj.
+Gdyby ciągnąć na zimno. Trzy razy. Z odrobiną oleju. ...No. Dobra. Powiedz mu, że w czwartek.
+Powiedz Ambrose'owi, że będzie w czwartek.
+Zajęło mu to minutę, co? Tak myślałem.
+Miałem nauczyciela, który zawsze prosił mnie o rzeczy, których nie umiałem. Lata minęły, zanim zauważyłem, że wszystkie zrobiłem.
+[blue]
+Niebieski!
+Skończył mi się NIEBIESKI. To nagły wypadek. Wystarczy akwamaryn. Utrę go. Nie mówcie Juniper. - Sunniva
+Przynieś Sunnivie 1 akwamaryn.
+Och! Och, popatrz tylko! To nie kamień, to kawałek trzeciego dnia lata!
+A teraz ktoś mi musi powiedzieć, co robi morze. Mam obraz do połowy, a co do krawędzi nie ufam własnym oczom. Stań za mnie na cyplu. Po prostu patrz. Patrz tak, jak się słucha.
+Popatrz na morze z cypla.
+Dalej jest ciemniejsze, niż można się było spodziewać, a na płyciźnie prawie zielone. Między nimi biegnie linia, cienka jak nitka. Kiedy na nią patrzysz, porusza się.
+Powiedz Sunnivie o linii na morzu.
+Linia. Cienka jak nitka. I RUSZA SIĘ, kiedy patrzysz!
+Tego właśnie brakowało. Kazałam mu stać w miejscu, biedactwu. Nic dziwnego, że miało taką złą minę.
+[steps]
+Sto dziewięć stopni
+Olej do lamp. Jakikolwiek. Schodami zajmuję się ja, więc wy nie musicie. Buty i tak wytrzyjcie. - T., latarnia
+Przynieś Tamsin 2 oleje.
+Dobry. To ten czysty. Nie okopci szkła.
+Potrzebuję liny do poręczy na galerii. Nie dla kogoś. Po prostu dobrze ją mieć. Najmocniejsze robi Bettany albo Nettie, jeśli ją najpierw złapiesz. Nettie zapyta po co. Nie mów jej.
+Poproś Nettie o mocną linę i nie mów, po co.
+Lina. Na szczyt wieży. I mówi, że nie dla kogoś.
+Tyle lat tam siedzi ta dziewczyna i ani razu nie podeszła do krawędzi. Myślała, że nie widzę? Mam lunetę.
+Masz. Wieloryba utrzyma. Powiedz jej, że to dla wieloryba.
+Zanieś linę Tamsin.
+„Dla wieloryba”. Tak powiedziała.
+...Dobra lina. Założę ją dziś wieczorem. Może nawet przy niej stanę.
+[flour]
+Ciężki rodzaj
+Coś do zmielenia. Kukurydza, jeśli ktoś ma. Lubię, jak kamień ma zajęcie. Inaczej się dąsa. - Nell Fell
+Przynieś Nell 6 kukurydz.
+Sucha, twarda i ładnie żółta. Wiesz, co robisz. Tylko niech ci to nie uderzy do głowy.
+Mam tu bochenek dla Hollisa, za cały ten owies. Pieniędzy nie weźmie. Bochenek weźmie, jak mu się go wciśnie w rękę i szybko odejdzie.
+Wciśnij Hollisowi bochenek do ręki i szybko odejdź.
+A to co? Hej! Wracaj no tu! Ten chleb waży więcej niż moje cielę!
+A niech mnie! W nim jest owies! To MÓJ owies! Wrócił do domu!
+Powiedz Nell, że owies wrócił do domu.
+Tak powiedział? „Wrócił do domu”?
+No. To właśnie lubię w mące. Rozłazi się po całym świecie, a potem wszyscy siedzicie razem z nią przy jednym stole.

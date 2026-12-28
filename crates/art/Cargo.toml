@@ -6,3 +6,6 @@ edition.workspace = true
 [dependencies]
 sim.workspace = true
 png.workspace = true
+
+[lints]
+workspace = true

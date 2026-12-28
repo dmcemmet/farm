@@ -1,0 +1,220 @@
+//! Everything with a counter: shops, the smith, the carpenter and the rancher.
+use super::*;
+
+pub(super) fn shop(cx: &mut Cx, w: &mut World, id: &str, mem: &mut Mem) -> Out {
+    let a = mid(cx, 372, 200);
+    let title = match id {
+        "store" => "Mina's General Store",
+        "inn" => "The Inn",
+        "clinic" => "Clinic",
+        "smith" => "Emeric's Smithy",
+        "ranch" => "Hollis's Ranch",
+        "tearoom" => "The Dog-Eared Page",
+        "harbour" => "Crane's Chandlery",
+        _ => "Zephyrine's Cart",
+    };
+    cx.window(a, title);
+    let b = a.inset(10);
+    let v = w.shop_stock(id);
+    let la = r(b.x + 2, b.y + 4, 212, b.h - 22);
+    let vis = (la.h / 20) as usize;
+    let s = cx.list("shop", la, v.len(), vis);
+    for k in 0..vis.min(v.len()) {
+        let (st, price) = &v[s + k];
+        let q = cx.row(key("shop", &[(s + k) as u32]), r(la.x, la.y + k as i32 * 20, la.w - 8, 19));
+        let y = la.y + k as i32 * 20;
+        cx.stack(w, st, la.x + 3, y + 1);
+        let ok = w.p.gold >= *price;
+        cx.text_fit(la.x + 24, y + 5, 120, &st.name(), if ok { INK } else { FAINT });
+        cx.gold_r(la.x2() - 12, y + 5, *price, if ok { INK } else { RED });
+        if q.hot {
+            mem.sel = s + k
+        }
+        if q.click {
+            w.buy(st, *price, 1);
+        }
+        if q.alt {
+            let n = 5.min((w.p.gold / price.max(&1)) as u32).max(1);
+            w.buy(st, *price, n);
+        }
+    }
+    let x = la.x2() + 6;
+    let dw = b.x2() - x - 2;
+    cx.well(r(x, b.y + 4, dw, b.h - 22));
+    if let Some((st, _)) = v.get(mem.sel) {
+        let (n, d) = describe(st, w);
+        cx.stack(w, st, x + 6, b.y + 10);
+        for (i, l) in font::wrap(&n, dw - 34).iter().enumerate() {
+            cx.raw(x + 26, b.y + 10 + i as i32 * 10, l, INK);
+        }
+        let y = cx.para(x + 7, b.y + 33, dw - 13, &d, SOFT);
+        cx.text(x + 7, y + 4, &format!("You have {}", w.p.count(st.id)), BLUE);
+    }
+    purse(cx, w, b);
+    foot(cx, a, b, &[(Act::Interact, "Buy"), (Act::Alt, "Buy five"), (Act::Back, "Leave")])
+}
+
+pub(super) fn smith(cx: &mut Cx, w: &mut World) -> Out {
+    let a = mid(cx, 372, 204);
+    cx.window(a, "Emeric's Smithy");
+    let b = a.inset(10);
+    if cx.button("smshop", r(b.x + 4, b.y + 4, 100, 16), "Buy ore and coal") {
+        return Out::Go(Menu::Of(Ui::Shop("smith".into())));
+    }
+    let g = w.p.count(it("geode"));
+    if cx.button_on("geode", r(b.x + 110, b.y + 4, 150, 16), &format!("Crack geode, 25g ({g})"), false, g > 0) {
+        w.crack_geode();
+    }
+    for (i, t) in ["hoe", "can", "axe", "pick", "sword", "rod"].iter().enumerate() {
+        let tier = w.p.tier(t);
+        let y = b.y + 26 + i as i32 * 23;
+        let ra = r(b.x + 12, y, b.w - 16, 21);
+        let q = cx.row(key("up", &[i as u32]), ra);
+        cx.tool_icon(t, tier, ra.x + 2, y + 2);
+        cx.text(ra.x + 22, y + 6, &sim::farm::tool_name(t, tier), INK);
+        if tier < 5 {
+            let (bar, n, g) = UPGRADES[tier as usize];
+            cx.text(ra.x + 134, y + 6, "▶", SOFT);
+            cx.tool_icon(t, tier + 1, ra.x + 144, y + 2);
+            cx.icon(it(bar), ra.x + 178, y + 2);
+            let h = w.p.count(it(bar));
+            cx.text(ra.x + 196, y + 6, &format!("{h}/{n}"), if h >= n { GREEN } else { RED });
+            cx.gold_r(ra.x2() - 6, y + 6, g, if w.p.gold >= g { INK } else { RED });
+            if q.click {
+                w.order_upgrade(t);
+            }
+            if q.hot {
+                cx.tip = Some((
+                    sim::farm::tool_name(t, tier + 1),
+                    match *t {
+                        "hoe" | "can" => "Hold the button to work a larger area.",
+                        "axe" | "pick" => "Fewer swings, tougher targets.",
+                        "sword" => "Hits harder.",
+                        _ => "A longer bar while reeling.",
+                    }
+                    .into(),
+                ))
+            }
+        } else {
+            cx.text(ra.x + 178, y + 6, "Perfect", GREEN);
+        }
+    }
+    purse(cx, w, b);
+    foot(cx, a, b, &[(Act::Interact, "Upgrade"), (Act::Back, "Leave")])
+}
+
+pub(super) fn build(cx: &mut Cx, w: &mut World) -> Out {
+    let a = mid(cx, 372, 190);
+    cx.window(a, "Bram's Workshop");
+    let b = a.inset(10);
+    for (i, (what, name, desc, lv)) in [
+        ("coop", ["Coop", "Large Coop", "Grand Coop", "Coop"], "Room for chickens, ducks and rabbits.", w.coop),
+        ("barn", ["Barn", "Large Barn", "Grand Barn", "Barn"], "Room for cows, sheep and friends.", w.barn),
+        ("farmhouse", ["Bigger house", "Finest house", "House", "House"], "More room, and a better kitchen.", w.p.house),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let y = b.y + 6 + i as i32 * 46;
+        let c = r(b.x + 12, y, b.w - 16, 43);
+        let q = cx.row(key("bd", &[i as u32]), c);
+        cx.text(c.x + 5, y + 3, name[lv.min(3) as usize], INK);
+        cx.text(c.x + 5, y + 15, desc, SOFT);
+        match build_cost(w, what) {
+            Some((g, mats, d)) => {
+                let mut x = c.x + 4;
+                for (m, n) in mats {
+                    cx.icon(it(m), x, y + 25);
+                    let h = w.p.count(it(m));
+                    x = cx.text(x + 18, y + 30, &format!("{h}/{n}"), if h >= n { GREEN } else { RED }) + 8
+                }
+                cx.text(x + 6, y + 30, &format!("{d} days"), SOFT);
+                cx.gold_r(c.x2() - 6, y + 4, g, if w.p.gold >= g { INK } else { RED });
+                if q.click {
+                    w.order_build(what);
+                }
+            }
+            None if lv == 0 => {
+                cx.text(
+                    c.x + 5,
+                    y + 30,
+                    if what == "farmhouse" {
+                        "Get the roof mended before you add to it."
+                    } else {
+                        "The old one on your farm needs mending first. Go and look it over."
+                    },
+                    FAINT,
+                );
+            }
+            None => {
+                cx.text(
+                    c.x + 5,
+                    y + 30,
+                    if lv >= if what == "farmhouse" { 2 } else { 3 } {
+                        "As grand as it gets."
+                    } else {
+                        "Bram needs a higher town rank for this."
+                    },
+                    FAINT,
+                );
+            }
+        }
+    }
+    if let Some((q, d)) = &w.build_queue {
+        cx.text(b.x + 100, b.y2() - 9, &format!("Building: {q}, ready {}", date(*d)), BLUE);
+    }
+    purse(cx, w, b);
+    foot(cx, a, b, &[(Act::Back, "Leave")])
+}
+
+pub(super) fn ranch(cx: &mut Cx, w: &mut World) -> Out {
+    let a = mid(cx, 372, 200);
+    cx.window(a, "Hollis's Ranch");
+    let b = a.inset(10);
+    if cx.button("rshop", r(b.x2() - 104, b.y + 4, 100, 16), "Feed and treats") {
+        return Out::Go(Menu::Of(Ui::Shop("ranch".into())));
+    }
+    let caps = sim::farm::COOP_CAP;
+    cx.text(
+        b.x + 6,
+        b.y + 8,
+        &format!(
+            "Coop {}/{}   Barn {}/{}   Hay {}",
+            w.animals_in(false),
+            caps[w.coop as usize],
+            w.animals_in(true),
+            caps[w.barn as usize],
+            w.hay
+        ),
+        SOFT,
+    );
+    for (i, k) in sim::farm::ANIMALS.iter().enumerate() {
+        let (x, y) = (b.x + 12 + (i % 2) as i32 * (b.w / 2 - 4), b.y + 26 + (i / 2) as i32 * 33);
+        let c = r(x, y, b.w / 2 - 18, 31);
+        let q = cx.row(key("an", &[i as u32]), c);
+        let f = if q.hot { (cx.t * 5.0) as u32 % 4 } else { 0 };
+        let s = cx.sprite("pet", &[i as u32, 0, 0, Dir::Right as u32, f], || {
+            art::critters::animal(k.id, 0, false, Dir::Right, f as u8)
+        });
+        cx.put(s, x + 1, y + 1);
+        cx.text(x + 36, y + 4, k.name, INK);
+        cx.gold(x + 36, y + 17, k.price, if w.p.gold >= k.price { INK } else { RED });
+        cx.icon(it(k.product), c.x2() - 19, y + 8);
+        if q.hot {
+            cx.tip = Some((
+                k.name.into(),
+                format!(
+                    "Lives in the {}. Gives {} every {}.",
+                    if k.barn { "barn" } else { "coop" },
+                    it(k.product).def().name.to_lowercase(),
+                    if k.every == 1 { "day".into() } else { format!("{} days", k.every) }
+                ),
+            ))
+        }
+        if q.click {
+            w.buy_animal(k.id);
+        }
+    }
+    purse(cx, w, b);
+    foot(cx, a, b, &[(Act::Interact, "Adopt"), (Act::Back, "Leave")])
+}

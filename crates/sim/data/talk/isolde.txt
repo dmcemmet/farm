@@ -2,7 +2,7 @@ a: Say something. Anything. I like hearing how it turns out.
 a: I keep saying 'excuse me' to doors. I leaned on one for a long time. We got close.
 a: Is that a new kind of hat, or did something land on you?
 a: You don't need to whisper round me. I've had whispering. Shout. Shout about onions.
-a: What did I miss, in thirty years? Just the main bits. | Not much. > +5 > [happy]LIAR! There's a kind of bun with JAM in it! | Quite a lot. > +5 > Start with the jokes. I'm thirty years behind on jokes. I laughed at a wheelbarrow this morning, and I think it was only a wheelbarrow.
+a: What did I miss, in thirty years? Just the main bits. | Nothing much. > +5 > [happy]LIAR! There's a kind of bun with JAM in it! | Quite a lot. > +5 > Start with the jokes. I'm thirty years behind on jokes. I laughed at a wheelbarrow this morning, and I think it was only a wheelbarrow.
 a: I look thirty, I know. The lantern doesn't let its keepers get old. I'm seventy-something. I'm planning to be extremely annoying about it.
 a: I've got a coat, a cup and a hook. I keep checking the hook.
 a+morn: MORNING! There's one every DAY! Did you know about this?

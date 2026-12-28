@@ -87,7 +87,7 @@ y5+c: I voted for Mina. Don't tell Mina. She'd say that it was a poor business d
 - We painted it nineteen years ago. We figured that somebody'd come along. We kept the door open. And then, after a while, we kept it shut.
 ? I'm sorry, Hollis. > +30 > Aw, you don't have to be sorry. We've got a good life. It's only that some mornings, I go by with the milk, and the sun's coming in under that door. And it's just such a waste of sun.
 ? It's a lovely room. > +30 > Ain't it? Edda did the curtains. She's never taken 'em down. She washes them, every spring. She thinks that I think it's the kitchen ones.
-== Button :: Hollis tries to save a lamb that nobody else thinks will live.
+== Button the Lamb :: Hollis tries to save a lamb that nobody else thinks will live.
 - You got a minute? Come hold her. It's the little one. She won't take the bottle. The vet from up the coast said, 'Let nature take its course.' I said, 'I AM nature.'
 ? I'll sit up with you. > +35 > * You sit up in the straw. At four in the morning, there's a small, wet, furious tug on the bottle. // - [happy]There she goes! There she GOES! Listen to that! That's the prettiest sound there is!
 ? Try some warm honey. > +35 +oswin:10 > Honey! Oswin swears by it! Why didn't I... look at her tail! LOOK at her TAIL!

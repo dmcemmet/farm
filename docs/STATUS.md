@@ -10,7 +10,8 @@ Version 0.1: a playable prototype. All systems, places and people are in, and th
 | Keyboard, mouse, trackpad, controller logic | Scripted play with synthetic input |
 | Graphics card renderer | Every scene compared with the reference, on Mesa's software Vulkan driver |
 | Real window on Linux | Smoke test on a virtual X display, both renderers |
-| Windows and macOS | Type-checked from Linux only. The workflow in `.github/workflows/ci.yml` builds and tests on both, but has not run yet: GitHub is refusing to start jobs until the account's billing is sorted out |
+| Windows and macOS | Built and tested by GitHub on every change, without a window. Nobody has played on them yet |
+| Polish | Every scene is drawn in Polish and any English left over fails the build; every line read through, then spell-checked. No other native reader has been over it |
 
 ## Not tested yet
 

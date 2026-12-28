@@ -3,6 +3,11 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
+/// The lines of a data file that say something: no blanks, no `#` remarks.
+pub fn script(src: &str) -> impl Iterator<Item = &str> {
+    src.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#'))
+}
+
 #[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
 pub struct ItemId(pub u16);
 
@@ -26,10 +31,9 @@ impl<'de> Deserialize<'de> for ItemId {
     }
 }
 
-#[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]
-pub enum Cat {
-    Tool, Seed, Sapling, Crop, Fruit, Flower, Forage, Fish, Animal, Artisan, Mineral, Ore, Bar, Gem,
-    Artifact, Resource, Dish, Machine, Decor, Monster, Quest, Special, Fertilizer,
+crate::named! { /// What sort of thing an item is.
+Cat:
+    Tool, Seed, Sapling, Crop, Fruit, Flower, Forage, Fish, Animal, Artisan, Mineral, Ore, Bar, Gem, Artifact, Resource, Dish, Machine, Decor, Monster, Quest, Special, Fertilizer,
 }
 
 #[derive(Debug, Clone)]
@@ -65,7 +69,12 @@ impl CropDef {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum FishStyle { Smooth, Dart, Mixed, Sinker }
+pub enum FishStyle {
+    Smooth,
+    Dart,
+    Mixed,
+    Sinker,
+}
 
 #[derive(Debug, Clone)]
 pub struct FishDef {
@@ -79,10 +88,19 @@ pub struct FishDef {
 }
 
 #[derive(Debug, Clone, PartialEq)]
-pub enum Ingr { Item(ItemId, u32), AnyFish(u32), AnyFruit(u32) }
+pub enum Ingr {
+    Item(ItemId, u32),
+    AnyFish(u32),
+    AnyFruit(u32),
+}
 
 #[derive(Debug, Clone)]
-pub enum Unlock { Start, Skill(usize, u32), Heart(usize, u32), Rank(u32) }
+pub enum Unlock {
+    Start,
+    Skill(usize, u32),
+    Heart(usize, u32),
+    Rank(u32),
+}
 
 #[derive(Debug, Clone)]
 pub struct Recipe {
@@ -250,12 +268,7 @@ fn hhmm(s: &str) -> u32 {
     v / 100 * 60 + v % 100
 }
 fn cat(s: &str) -> Cat {
-    use Cat::*;
-    [Tool, Seed, Sapling, Crop, Fruit, Flower, Forage, Fish, Animal, Artisan, Mineral, Ore, Bar, Gem, Artifact,
-     Resource, Dish, Machine, Decor, Monster, Quest, Special, Fertilizer]
-        .into_iter()
-        .find(|c| format!("{c:?}") == s)
-        .unwrap_or_else(|| panic!("bad category {s}"))
+    Cat::named(s).unwrap_or_else(|| panic!("bad category {s}"))
 }
 
 fn load() -> Data {
@@ -264,8 +277,15 @@ fn load() -> Data {
         let f: Vec<&str> = l.split('|').collect();
         assert_eq!(f.len(), 9, "bad item line: {l}");
         items.push(ItemDef {
-            id: f[0].into(), name: f[1].into(), cat: cat(f[2]), price: num(f[3]), energy: num(f[4]),
-            shape: f[5].into(), a: hex(f[6]), b: hex(f[7]), desc: f[8].into(),
+            id: f[0].into(),
+            name: f[1].into(),
+            cat: cat(f[2]),
+            price: num(f[3]),
+            energy: num(f[4]),
+            shape: f[5].into(),
+            a: hex(f[6]),
+            b: hex(f[7]),
+            desc: f[8].into(),
         });
     }
     let mut crop_rows = vec![];
@@ -275,8 +295,15 @@ fn load() -> Data {
         let form = f[9];
         let (a, b) = (hex(f[10]), hex(f[11]));
         items.push(ItemDef {
-            id: f[0].into(), name: f[1].into(), cat: if form == "flower" { Cat::Flower } else { Cat::Crop },
-            price: num(f[5]), energy: num(f[7]), shape: format!("crop_{form}"), a, b, desc: f[12].into(),
+            id: f[0].into(),
+            name: f[1].into(),
+            cat: if form == "flower" { Cat::Flower } else { Cat::Crop },
+            price: num(f[5]),
+            energy: num(f[7]),
+            shape: format!("crop_{form}"),
+            a,
+            b,
+            desc: f[12].into(),
         });
         let sp: i32 = num(f[6]);
         let st: Vec<u8> = f[3].split(',').map(num).collect();
@@ -284,14 +311,19 @@ fn load() -> Data {
         let names: Vec<&str> = (0..4).filter(|i| seasons(f[2])[*i]).map(|i| SEASONS[i]).collect();
         let re = if f[4] != "0" { format!(", then every {} days", f[4]) } else { String::new() };
         items.push(ItemDef {
-            id: format!("{}_seeds", f[0]), name: format!("{} Seeds", f[1]), cat: Cat::Seed, price: (sp / 2).max(1),
-            energy: 0, shape: "seeds".into(), a, b,
+            id: format!("{}_seeds", f[0]),
+            name: format!("{} Seeds", f[1]),
+            cat: Cat::Seed,
+            price: (sp / 2).max(1),
+            energy: 0,
+            shape: "seeds".into(),
+            a,
+            b,
             desc: format!("Plant in {}. Ready in {days} days{re}.", names.join(" or ")),
         });
         crop_rows.push(f);
     }
-    let by_id: HashMap<String, ItemId> =
-        items.iter().enumerate().map(|(i, d)| (d.id.clone(), ItemId(i as u16))).collect();
+    let by_id: HashMap<String, ItemId> = items.iter().enumerate().map(|(i, d)| (d.id.clone(), ItemId(i as u16))).collect();
     assert_eq!(by_id.len(), items.len(), "duplicate item ids");
     let g = |s: &str| *by_id.get(s.trim()).unwrap_or_else(|| panic!("data references unknown item '{s}'"));
 
@@ -300,9 +332,16 @@ fn load() -> Data {
         .map(|f| {
             let y: Vec<i32> = f[8].split('-').map(num).collect();
             CropDef {
-                item: g(f[0]), seeds: g(&format!("{}_seeds", f[0])), seasons: seasons(f[2]),
-                stages: f[3].split(',').map(num).collect(), regrow: num(f[4]), seed_price: num(f[6]),
-                yields: (y[0], *y.last().unwrap()), form: f[9].into(), a: hex(f[10]), b: hex(f[11]),
+                item: g(f[0]),
+                seeds: g(&format!("{}_seeds", f[0])),
+                seasons: seasons(f[2]),
+                stages: f[3].split(',').map(num).collect(),
+                regrow: num(f[4]),
+                seed_price: num(f[6]),
+                yields: (y[0], *y.last().unwrap()),
+                form: f[9].into(),
+                a: hex(f[10]),
+                b: hex(f[11]),
             }
         })
         .collect();
@@ -311,11 +350,18 @@ fn load() -> Data {
         .map(|l| {
             let f: Vec<&str> = l.split('|').collect();
             FishDef {
-                item: g(f[0]), places: f[1].split(',').map(|s| s.into()).collect(), seasons: seasons(f[2]),
-                hours: (num(f[3]), num(f[4])), weather: f[5].into(), difficulty: num(f[6]),
+                item: g(f[0]),
+                places: f[1].split(',').map(|s| s.into()).collect(),
+                seasons: seasons(f[2]),
+                hours: (num(f[3]), num(f[4])),
+                weather: f[5].into(),
+                difficulty: num(f[6]),
                 style: match f[7] {
-                    "smooth" => FishStyle::Smooth, "dart" => FishStyle::Dart, "mixed" => FishStyle::Mixed,
-                    "sinker" => FishStyle::Sinker, x => panic!("fish style {x}"),
+                    "smooth" => FishStyle::Smooth,
+                    "dart" => FishStyle::Dart,
+                    "mixed" => FishStyle::Mixed,
+                    "sinker" => FishStyle::Sinker,
+                    x => panic!("fish style {x}"),
                 },
             }
         })
@@ -356,8 +402,13 @@ fn load() -> Data {
             let i = ingr(f[3]);
             let get = |x: &Ingr| if let Ingr::Item(a, n) = x { (*a, *n) } else { panic!("process input") };
             processes.push(Process {
-                machine: g(f[0]), out: g(f[1]), n: num(f[2]), input: get(&i[0]).0, input_n: get(&i[0]).1,
-                fuel: i.get(1).map(get), minutes: num(f[4]),
+                machine: g(f[0]),
+                out: g(f[1]),
+                n: num(f[2]),
+                input: get(&i[0]).0,
+                input_n: get(&i[0]).1,
+                fuel: i.get(1).map(get),
+                minutes: num(f[4]),
             });
         }
     }
@@ -366,8 +417,16 @@ fn load() -> Data {
         .map(|l| {
             let f: Vec<&str> = l.split('|').collect();
             FestDef {
-                id: f[0].into(), name: f[1].into(), season: season_ix(f[2]), day: num(f[3]), map: f[4].into(),
-                from: hhmm(f[5]), to: hhmm(f[6]), kind: f[7].into(), host: nix(f[8]), intro: f[9].into(),
+                id: f[0].into(),
+                name: f[1].into(),
+                season: season_ix(f[2]),
+                day: num(f[3]),
+                map: f[4].into(),
+                from: hhmm(f[5]),
+                to: hhmm(f[6]),
+                kind: f[7].into(),
+                host: nix(f[8]),
+                intro: f[9].into(),
             }
         })
         .collect();
@@ -378,8 +437,12 @@ fn load() -> Data {
             assert_eq!(f.len(), 6, "bad quest {l}");
             let (a, b) = f[4].split_once(' ').unwrap();
             QuestDef {
-                id: f[0].into(), story: f[1] == "story", title: f[2].into(), desc: f[3].into(),
-                goal: (a.into(), b.into()), reward: f[5].into(),
+                id: f[0].into(),
+                story: f[1] == "story",
+                title: f[2].into(),
+                desc: f[3].into(),
+                goal: (a.into(), b.into()),
+                reward: f[5].into(),
             }
         })
         .collect();
@@ -402,10 +465,16 @@ fn load() -> Data {
     let mut interiors: Vec<InteriorDef> = vec![];
     for l in include_str!("../data/interiors.txt").lines() {
         let l = l.trim_end();
-        if l.starts_with("# ") || l.starts_with("#'") { continue }
+        if l.starts_with("# ") || l.starts_with("#'") {
+            continue;
+        }
         if l.starts_with('[') {
             interiors.push(InteriorDef {
-                id: l.trim_matches(|c| c == '[' || c == ']').into(), style: String::new(), rows: vec![], spots: vec![], uses: vec![],
+                id: l.trim_matches(|c| c == '[' || c == ']').into(),
+                style: String::new(),
+                rows: vec![],
+                spots: vec![],
+                uses: vec![],
             });
         } else if let Some(s) = l.strip_prefix("style=") {
             interiors.last_mut().unwrap().style = s.into();
@@ -421,7 +490,11 @@ fn load() -> Data {
             for p in s.split_whitespace() {
                 let (sym, rest) = p.split_once('=').unwrap();
                 let solid = !rest.ends_with('~');
-                let (rest, w) = rest.trim_end_matches('~').split_once('*').map(|(a, b)| (a, b.parse().unwrap())).unwrap_or((rest.trim_end_matches('~'), 1));
+                let (rest, w) = rest
+                    .trim_end_matches('~')
+                    .split_once('*')
+                    .map(|(a, b)| (a, b.parse().unwrap()))
+                    .unwrap_or((rest.trim_end_matches('~'), 1));
                 let (kind, var) = rest.split_once(':').map(|(a, b)| (a, Some(b.parse().unwrap()))).unwrap_or((rest, None));
                 interiors.last_mut().unwrap().uses.push((sym.chars().next().unwrap(), kind.into(), var, w, solid));
             }
@@ -456,18 +529,32 @@ pub fn parse_look(s: &str) -> Look {
 
 fn parse_npcs(g: &dyn Fn(&str) -> ItemId) -> Vec<NpcDef> {
     let mut out: Vec<NpcDef> = vec![];
-    for l in lines(include_str!("../data/npcs1.txt")).chain(lines(include_str!("../data/npcs2.txt"))).chain(lines(include_str!("../data/npcs3.txt"))) {
+    for l in lines(include_str!("../data/npcs1.txt"))
+        .chain(lines(include_str!("../data/npcs2.txt")))
+        .chain(lines(include_str!("../data/npcs3.txt")))
+    {
         if let Some(id) = l.strip_prefix('[').and_then(|x| x.strip_suffix(']')) {
             out.push(NpcDef {
-                id: id.into(), name: String::new(), first: String::new(), role: String::new(), birthday: (0, 1),
-                romance: false, look: Look::default(), home: String::new(), loves: vec![], likes: vec![],
-                dislikes: vec![], hates: vec![], sched: vec![], lines: vec![],
+                id: id.into(),
+                name: String::new(),
+                first: String::new(),
+                role: String::new(),
+                birthday: (0, 1),
+                romance: false,
+                look: Look::default(),
+                home: String::new(),
+                loves: vec![],
+                likes: vec![],
+                dislikes: vec![],
+                hates: vec![],
+                sched: vec![],
+                lines: vec![],
             });
             continue;
         }
         let n = out.last_mut().expect("npc header first");
         let (k, v) = l.split_once('=').unwrap_or_else(|| panic!("bad npc line {l}"));
-        let list = |v: &str| v.split(',').map(|x| g(x)).collect::<Vec<_>>();
+        let list = |v: &str| v.split(',').map(g).collect::<Vec<_>>();
         match k {
             "name" => {
                 n.name = v.into();

@@ -1,0 +1,451 @@
+# Notices
+
+[Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
+
+36 small jobs, each growing out of somebody's own story. A card stays up until you take it, a job waits until you've done it, and leaving either alone costs nothing. A board shows 3 at a time.
+
+![A notice board](../img/ui_notices.png)
+
+## Village Notices
+
+### <a id="owl"></a>Offcuts
+
+From [Rowan](villagers/rowan.md), after 1 chapter of Rowan's story, from Spring 6, year 1.
+
+> Need some hardwood. For nothing much. Leave it by the bench if I'm not about. - Rowan
+
+1. Bring Rowan 5 hardwood. *(Bring <img src="img/items/hardwood.png" alt="" width="24">&nbsp;[Hardwood](items.md#hardwood) ×5 to [Rowan](villagers/rowan.md))*
+2. Take the wooden wren to Greta. *(Talk to [Greta](villagers/greta.md))*
+3. Tell Rowan what Greta said. *(Talk to [Rowan](villagers/rowan.md))*
+
+**Reward:** <img src="img/items/wood.png" alt="" width="24">&nbsp;[Wood](items.md#wood) ×40, <img src="img/items/hardwood.png" alt="" width="24">&nbsp;[Hardwood](items.md#hardwood) ×5
+
+### <a id="comet"></a>Glass, for Science
+
+From [Sable](villagers/sable.md), after 1 chapter of Sable's story, from Spring 7, year 1.
+
+> The undersigned requires quartz. It must be clear. It must be cold. It need not be cheerful. - S. Wren, astronomer
+
+1. Bring Sable 3 quartz for a new lens. *(Bring <img src="img/items/quartz.png" alt="" width="24">&nbsp;[Quartz](items.md#quartz) ×3 to [Sable](villagers/sable.md))*
+2. Ask Ambrose to mount Sable's lens. *(Talk to [Ambrose](villagers/ambrose.md))*
+3. Fit the lens to the telescope on the ridge. *(Go to [Hollow Ridge](places.md#mountain), telescope)*
+4. Tell Sable what you saw. *(Talk to [Sable](villagers/sable.md))*
+
+**Reward:** <img src="img/items/mana_drop.png" alt="" width="24">&nbsp;[Mana Drop](items.md#mana_drop), 500g
+
+### <a id="pages"></a>Lost Property
+
+From [Juniper](villagers/juniper.md), after 1 chapter of Juniper's story, from Spring 6, year 1.
+
+> The museum would be grateful for any old coins. Condition unimportant. Stories essential. - J. Quill, Curator
+
+1. Bring Juniper an old coin. They turn up when you dig, and in geodes. *(Bring <img src="img/items/old_coin.png" alt="" width="24">&nbsp;[Lampkeeper Coin](items.md#old_coin) to [Juniper](villagers/juniper.md))*
+2. Show Alder the marks on the coin. *(Talk to [Brother Alder](villagers/alder.md))*
+3. Tell Juniper whose coin it was. *(Talk to [Juniper](villagers/juniper.md))*
+
+**Reward:** <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) ×4, 600g
+
+### <a id="stock"></a>The Bottom Shelf
+
+From [Linnea](villagers/linnea.md), after 1 chapter of Linnea's story, from Spring 6, year 1.
+
+> The clinic is short of the following: dandelion (root and leaf). Please wash it. Please wash yourself. - Dr L. Frost
+
+1. Bring Linnea 3 dandelions. *(Bring <img src="img/items/dandelion.png" alt="" width="24">&nbsp;[Dandelion](items.md#dandelion) ×3 to [Linnea](villagers/linnea.md))*
+2. Ask Sable for the proportions. *(Talk to [Sable](villagers/sable.md))*
+3. Take the proportions back to Linnea. *(Talk to [Linnea](villagers/linnea.md))*
+
+**Reward:** <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) ×3, <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×2
+
+### <a id="rose"></a>Not a Horseshoe
+
+From [Emeric](villagers/emeric.md), after 1 chapter of Emeric's story, from Spring 7, year 1.
+
+> Need copper bars. Two. Not for a tool. Don't ask Gran.
+
+1. Bring Emeric 2 copper bars. *(Bring <img src="img/items/copper_bar.png" alt="" width="24">&nbsp;[Copper Bar](items.md#copper_bar) ×2 to [Emeric](villagers/emeric.md))*
+2. Ask Sunniva how a leaf is put together. *(Talk to [Sunniva](villagers/sunniva.md))*
+3. Tell Emeric that a leaf is a river. *(Talk to [Emeric](villagers/emeric.md))*
+
+**Reward:** <img src="img/items/copper_bar.png" alt="" width="24">&nbsp;[Copper Bar](items.md#copper_bar) ×3, <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×15
+
+### <a id="beans"></a>A Civic Matter (Beans)
+
+From [Barnaby](villagers/barnaby.md), after 1 chapter of Barnaby's story, from Spring 6, year 1.
+
+> The gentleman at the end of the bean row would be glad of some advice, and some fertilizer. Mostly the second. - B. Quill
+
+1. Bring Barnaby 5 fertilizer. *(Bring <img src="img/items/fertilizer.png" alt="" width="24">&nbsp;[Rich Compost](items.md#fertilizer) ×5 to [Barnaby](villagers/barnaby.md))*
+2. Ask Hollis whether ducks hold grudges. *(Talk to [Hollis](villagers/hollis.md))*
+3. Take Hollis's advice to Barnaby. *(Talk to [Barnaby](villagers/barnaby.md))*
+
+**Reward:** <img src="img/items/fertilizer.png" alt="" width="24">&nbsp;[Rich Compost](items.md#fertilizer) ×15, 300g
+
+### <a id="wool"></a>Red, If You Have It
+
+From [Hesper](villagers/hesper.md), after 1 chapter of Hesper's story, from Spring 7, year 1.
+
+> Wool, please, dears. I had some. It's either in the cat or in the kettle. - Hesper
+
+1. Bring Hesper 2 wool. *(Bring <img src="img/items/wool.png" alt="" width="24">&nbsp;[Wool](items.md#wool) ×2 to [Hesper](villagers/hesper.md))*
+2. Ask Edda for a spoonful of red dye. *(Talk to [Edda](villagers/edda.md))*
+3. Take the dye to Hesper. *(Talk to [Hesper](villagers/hesper.md))*
+
+**Reward:** <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×2, 300g
+
+### <a id="ledger"></a>Stock Taking
+
+From [Mina](villagers/mina.md), after 1 chapter of Mina's story, from Spring 5, year 1.
+
+> Fresh produce wanted for the window. Straight carrots, if you have them. I don't mind bent ones. The window does. - M. Penhallow
+
+1. Mina would like to see more on the shelves. Ship 40 things from the farm.
+2. Leave Mina's packet with Nettie, and be hard of hearing. *(Talk to [Nettie](villagers/nettie.md))*
+3. Tell Mina that Nettie hasn't noticed. *(Talk to [Mina](villagers/mina.md))*
+
+**Reward:** <img src="img/items/speed_gro.png" alt="" width="24">&nbsp;[Quickroot](items.md#speed_gro) ×20, 500g
+
+### <a id="bees"></a>For the Bees, Please
+
+From [Oswin](villagers/oswin.md), after 1 chapter of Oswin's story, from Spring 6, year 1.
+
+> Sorry to bother you. The bees would like some flowers. Any that you can spare. They're not fussy, but they do like violets. Sorry. - Oswin
+
+1. Bring Oswin 3 violets. *(Bring <img src="img/items/violet.png" alt="" width="24">&nbsp;[Wood Violet](items.md#violet) ×3 to [Oswin](villagers/oswin.md))*
+2. Take the honey to Edda. *(Talk to [Edda](villagers/edda.md))*
+3. Tell Oswin that Edda would like to be introduced. *(Talk to [Oswin](villagers/oswin.md))*
+
+**Reward:** <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×3, <img src="img/items/bee_house.png" alt="" width="24">&nbsp;[Bee House](items.md#bee_house)
+
+### <a id="case"></a>Case Number Twelve
+
+From [Poppy](villagers/poppy.md), after 1 chapter of Poppy's story, from Spring 5, year 1.
+
+> CASE No. 12. Somebody has been leaving pebbles on the memorial. Witnesses should report to P. Penhallow (Detective). Bring your own pencil.
+
+1. Look at the memorial for clues. *(Go to [Wickmere Village](places.md#town), memorial)*
+2. Ask Finn about the pebbles. *(Talk to [Finn](villagers/finn.md))*
+3. Report to Poppy. *(Talk to [Poppy](villagers/poppy.md))*
+
+**Reward:** 500g, <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth)
+
+### <a id="pie"></a>Door Wants Doing
+
+From [Bram](villagers/bram.md), after 1 chapter of Bram's story, from Spring 7, year 1.
+
+> Clay wanted. Pointing a chimney. Not a chat. - B. Ashby
+
+1. Bring Bram 8 clay. *(Bring <img src="img/items/clay.png" alt="" width="24">&nbsp;[Clay](items.md#clay) ×8 to [Bram](villagers/bram.md))*
+2. Ask Ottilie which side of the door sticks. *(Talk to [Ottilie](villagers/ottilie.md))*
+3. Take Ottilie's answer to Bram. *(Talk to [Bram](villagers/bram.md))*
+
+**Reward:** <img src="img/items/wood.png" alt="" width="24">&nbsp;[Wood](items.md#wood) ×60, <img src="img/items/stone.png" alt="" width="24">&nbsp;[Stone](items.md#stone) ×40
+
+### <a id="hay"></a>Neighbours of the Four-Legged Kind
+
+From [Hollis](villagers/hollis.md), after 1 chapter of Hollis's story, from Spring 6, year 1.
+
+> Howdy, all! I've got a mama who's off her feed! Any sweet hay you can spare would be a kindness! Come say hi to everybody! - Hollis
+
+1. Bring Hollis 15 hay. *(Bring <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) ×15 to [Hollis](villagers/hollis.md))*
+2. Ask Linnea, very nicely, about a cow. *(Talk to [Linnea](villagers/linnea.md))*
+3. Take the doctor's advice to Hollis. *(Talk to [Hollis](villagers/hollis.md))*
+
+**Reward:** <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) ×30, <img src="img/items/milk.png" alt="" width="24">&nbsp;[Milk](items.md#milk) ×3
+
+### <a id="thread"></a>Something to Mend With
+
+From [Edda](villagers/edda.md), after 1 chapter of Edda's story, from Spring 7, year 1.
+
+> Rabbit wool wanted, for something small. I don't need much. It isn't for anyone in particular. - Edda
+
+1. Bring Edda 1 rabbit wool. *(Bring <img src="img/items/rabbit_wool.png" alt="" width="24">&nbsp;[Angora Tuft](items.md#rabbit_wool) to [Edda](villagers/edda.md))*
+2. Take the small blanket to Linnea. *(Talk to [Linnea](villagers/linnea.md))*
+3. Tell Edda that Linnea liked it. *(Talk to [Edda](villagers/edda.md))*
+
+**Reward:** <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) ×2, 300g
+
+### <a id="seeds"></a>A Notice, Written by a Moth
+
+From [Vesper](villagers/vesper.md), after 1 chapter of Vesper's story, after meeting Vesper, from Spring 9, year 1.
+
+> Dear People. Please may I have some crocuses? They come up through SNOW. I would like to ask them how. (This was hard to pin up. I have no thumbs.) - V
+
+1. Bring Vesper 2 crocuses. They come up in winter. *(Bring <img src="img/items/crocus.png" alt="" width="24">&nbsp;[Crocus](items.md#crocus) ×2 to [Vesper](villagers/vesper.md))*
+2. Ask Hesper for Odile's word. *(Talk to [Hesper](villagers/hesper.md))*
+3. Tell Vesper the word. *(Talk to [Vesper](villagers/vesper.md))*
+
+**Reward:** <img src="img/items/moth_dust.png" alt="" width="24">&nbsp;[Moth Dust](items.md#moth_dust) ×8, <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starlight Jelly](items.md#starlight_jelly)
+
+### <a id="cart"></a>One Small Favour
+
+From [Zephyrine](villagers/zephyrine.md), after 1 chapter of Zephyrine's story, from Spring 13, year 1.
+
+> Three things wanted by the lady with the cart. I shall ask for them one at a time. That's how you know that it's a story.
+
+1. Zephyrine wants an amethyst. She comes on Saturdays. *(Bring <img src="img/items/amethyst.png" alt="" width="24">&nbsp;[Amethyst](items.md#amethyst) to [Zephyrine](villagers/zephyrine.md))*
+2. Ask Ambrose for an hour that he isn't using. *(Talk to [Ambrose](villagers/ambrose.md))*
+3. Tell Zephyrine that she has Wednesday, from three until four. *(Talk to [Zephyrine](villagers/zephyrine.md))*
+
+**Reward:** <img src="img/items/moonstone.png" alt="" width="24">&nbsp;[Moonstone](items.md#moonstone), 500g
+
+### <a id="visit"></a>Things I Have Missed
+
+From [Isolde](villagers/isolde.md), after 1 chapter of Isolde's story, once the Lantern is lit.
+
+> Has anybody got a peach? I've been thinking about it since I got out. It doesn't have to be a good one. - Isolde V.
+
+1. Bring Isolde a peach. They ripen on the tree in summer. *(Bring <img src="img/items/peach.png" alt="" width="24">&nbsp;[Peach](items.md#peach) to [Isolde](villagers/isolde.md))*
+2. Ask Tamsin what's next on Isolde's list. *(Talk to [Tamsin](villagers/tamsin.md))*
+3. Go and make sure that the beach is really there. *(Go to [Lampwater Beach](places.md#beach), on the sand)*
+4. Tell Isolde that the beach is still there. *(Talk to [Isolde](villagers/isolde.md))*
+
+**Reward:** <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal)
+
+### <a id="marks"></a>Overdue
+
+From [Wren](villagers/wren.md), once *The Dog-Eared Page* is finished, after 1 chapter of Wren's story.
+
+> Three books are overdue. I'm not saying whose. (Greta. Cass. Gus.) No fines. I'd just like to know how they ended. - Wren
+
+1. Ask Greta about her overdue book. *(Talk to [Greta](villagers/greta.md))*
+2. Ask Cass about his overdue book. *(Talk to [Cass](villagers/cass.md))*
+3. Ask Gus about his overdue book. *(Talk to [Gus](villagers/gus.md))*
+4. Take Wren the news. *(Talk to [Wren](villagers/wren.md))*
+
+**Reward:** <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) ×3, 500g
+
+### <a id="bell"></a>A Question for the Class
+
+From [Percival](villagers/percival.md), once *The Schoolhouse* is finished, after 1 chapter of Percival's story.
+
+> The school would be most grateful for something INTERESTING. The children have asked for a skeleton. I have said that we shall see. - P. Thorne
+
+1. Bring Percival 2 bone shards from the mine. *(Bring <img src="img/items/bone_shard.png" alt="" width="24">&nbsp;[Bone Shard](items.md#bone_shard) ×2 to [Percival](villagers/percival.md))*
+2. Ask Juniper what the bones are. *(Talk to [Juniper](villagers/juniper.md))*
+3. Tell Percival about the toe. *(Talk to [Percival](villagers/percival.md))*
+
+**Reward:** 600g, <img src="img/items/fertilizer2.png" alt="" width="24">&nbsp;[Moonlit Compost](items.md#fertilizer2) ×5
+
+### <a id="tick"></a>A Spring for a Clock
+
+From [Ambrose](villagers/ambrose.md), once *Gable House* is finished, after 1 chapter of Ambrose's story.
+
+> Wanted: one iron bar, to be made into something the thickness of a hair. There's no hurry. There's never any hurry. - A. Lind
+
+1. Bring Ambrose 1 iron bar. *(Bring <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) to [Ambrose](villagers/ambrose.md))*
+2. Ask Emeric to draw a very fine wire. *(Talk to [Emeric](villagers/emeric.md))*
+3. Tell Ambrose that it'll be Thursday. *(Talk to [Ambrose](villagers/ambrose.md))*
+
+**Reward:** <img src="img/items/silver_bar.png" alt="" width="24">&nbsp;[Silver Bar](items.md#silver_bar), 500g
+
+### <a id="blue"></a>Blue!
+
+From [Sunniva](villagers/sunniva.md), once *Gable House* is finished, after 1 chapter of Sunniva's story.
+
+> I'm out of BLUE. This is an emergency. An aquamarine will do it. I shall grind it up. Don't tell Juniper. - Sunniva
+
+1. Bring Sunniva 1 aquamarine. *(Bring <img src="img/items/aquamarine.png" alt="" width="24">&nbsp;[Aquamarine](items.md#aquamarine) to [Sunniva](villagers/sunniva.md))*
+2. Look at the sea from the headland. *(Go to [Wickmere Village](places.md#town), headland)*
+3. Tell Sunniva about the line in the sea. *(Talk to [Sunniva](villagers/sunniva.md))*
+
+**Reward:** 700g, <img src="img/items/sweet_pea.png" alt="" width="24">&nbsp;[Sweet Pea](items.md#sweet_pea) ×3
+
+### <a id="steps"></a>A Hundred and Nine Steps
+
+From [Tamsin](villagers/tamsin.md), after 1 chapter of Tamsin's story, from Spring 7, year 1.
+
+> Lamp oil. Any oil. I do the stairs, so you don't have to. Wipe your feet anyway. - T., the lighthouse
+
+1. Bring Tamsin 2 oil. *(Bring <img src="img/items/oil.png" alt="" width="24">&nbsp;[Oil](items.md#oil) ×2 to [Tamsin](villagers/tamsin.md))*
+2. Ask Nettie for a strong rope, and don't tell her why. *(Talk to [Nettie](villagers/nettie.md))*
+3. Take the rope to Tamsin. *(Talk to [Tamsin](villagers/tamsin.md))*
+
+**Reward:** <img src="img/items/lamp_post.png" alt="" width="24">&nbsp;[Lamp Post](items.md#lamp_post) ×2, 600g
+
+### <a id="flour"></a>Heavy Sort
+
+From [Nell](villagers/nell.md), once *A Bakery of Their Own* is finished, after 1 chapter of Nell's story.
+
+> Something to grind. Corn, if anybody's got it. I like to keep the stone busy. It sulks. - Nell Fell
+
+1. Bring Nell 6 corn. *(Bring <img src="img/items/corn.png" alt="" width="24">&nbsp;[Corn](items.md#corn) ×6 to [Nell](villagers/nell.md))*
+2. Put the loaf in Hollis's hand, and walk off quick. *(Talk to [Hollis](villagers/hollis.md))*
+3. Tell Nell that the oats came home. *(Talk to [Nell](villagers/nell.md))*
+
+**Reward:** <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×6, <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) ×8
+
+## Harbour Notices
+
+### <a id="boat"></a>Something That Floats
+
+From [Maren](villagers/maren.md), after 1 chapter of Maren's story, from Spring 5, year 1.
+
+> WANTED. Wood that's never been in the sea, for something that's going to be. No questions. All right, one question.
+
+1. Bring Maren 30 wood for the hull she's working on. *(Bring <img src="img/items/wood.png" alt="" width="24">&nbsp;[Wood](items.md#wood) ×30 to [Maren](villagers/maren.md))*
+2. Ask Ottilie what Maren has forgotten. *(Talk to [Ottilie](villagers/ottilie.md))*
+3. Take Maren 10 sap for a second coat. *(Bring <img src="img/items/sap.png" alt="" width="24">&nbsp;[Sap](items.md#sap) ×10 to [Maren](villagers/maren.md))*
+
+**Reward:** <img src="img/items/driftwood.png" alt="" width="24">&nbsp;[Driftwood](items.md#driftwood) ×10, 400g
+
+### <a id="bait"></a>A Proper Fish
+
+From [Nettie](villagers/nettie.md), after 1 chapter of Nettie's story, from Spring 5, year 1.
+
+> BAIT GONE. GULL HAD IT. WILL SWAP ONE (1) TRUE STORY FOR A MACKEREL. NO MACKEREL, THEN A SARDINE. - NETTIE
+
+1. Bring Nettie 3 sardines. *(Bring <img src="img/items/sardine.png" alt="" width="24">&nbsp;[Sardine](items.md#sardine) ×3 to [Nettie](villagers/nettie.md))*
+2. Take a sardine to Maren. *(Talk to [Maren](villagers/maren.md))*
+3. Tell Nettie that it was a good fish. *(Talk to [Nettie](villagers/nettie.md))*
+
+**Reward:** <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×60
+
+### <a id="berth"></a>Regulations, Section Nine
+
+From [Ottilie](villagers/ottilie.md), once *The Chandlery* is finished, after 1 chapter of Ottilie's story.
+
+> Under Section 9, all lamps on the quay are to have a spare wick. All lamps on the quay do not. Cloth required. - O. Crane, Harbourmaster
+
+1. Bring Ottilie 1 cloth for lamp wicks. *(Bring <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) to [Ottilie](villagers/ottilie.md))*
+2. Look at the lamp at the end of the jetty. *(Go to [Wickmere Village](places.md#town), jetty)*
+3. Report back to Ottilie. *(Talk to [Ottilie](villagers/ottilie.md))*
+
+**Reward:** <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float), 800g
+
+### <a id="letter"></a>HELP WITH A LETTER!!!
+
+From [Jory](villagers/jory.md), once *The Chandlery* is finished, after 1 chapter of Jory's story.
+
+> Can somebody help me write to my DAD??? I've got the paper! I've got the start! It says 'Dear Dad'! - JORY
+
+1. Ask Percival what should go in a letter. *(Talk to [Percival](villagers/percival.md))*
+2. Tell Jory what Percival said. *(Talk to [Jory](villagers/jory.md))*
+3. Bring Jory 1 feather to put in the letter. *(Bring <img src="img/items/feather.png" alt="" width="24">&nbsp;[Down Feather](items.md#feather) to [Jory](villagers/jory.md))*
+
+**Reward:** 500g, <img src="img/items/sashimi.png" alt="" width="24">&nbsp;[Sashimi](items.md#sashimi) ×2
+
+### <a id="knot"></a>Fiber, and a Listening Ear
+
+From [Bettany](villagers/bettany.md), once *The Net Loft* is finished, after 1 chapter of Bettany's story.
+
+> FIBER! Forty! I'm out! I've been out since Tuesday! I've been mending with string! I don't want to talk about it! Come in and I'll tell you! - Bettany
+
+1. Bring Bettany 40 fiber. *(Bring <img src="img/items/fiber.png" alt="" width="24">&nbsp;[Fiber](items.md#fiber) ×40 to [Bettany](villagers/bettany.md))*
+2. Take the new line to Cass, and watch his ears. *(Talk to [Cass](villagers/cass.md))*
+3. Tell Bettany about Cass's ears. *(Talk to [Bettany](villagers/bettany.md))*
+
+**Reward:** <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×40, <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth)
+
+### <a id="oar"></a>No Rush
+
+From [Cass](villagers/cass.md), once *The Net Loft* is finished, after 1 chapter of Cass's story.
+
+> Lost a float. Glass. Green. No rush. - C. Rudd
+
+1. Look for Cass's float round the tide pools. *(Go to [Lampwater Beach](places.md#beach), tidepool)*
+2. Ask Finn whether a gull has seen a green float. *(Talk to [Finn](villagers/finn.md))*
+3. Bring Finn 1 sea shell for Pudding the gull to sit on. *(Bring <img src="img/items/sea_shell.png" alt="" width="24">&nbsp;[Spiral Shell](items.md#sea_shell) to [Finn](villagers/finn.md))*
+4. Give Cass his float. *(Talk to [Cass](villagers/cass.md))*
+
+**Reward:** <img src="img/items/sashimi.png" alt="" width="24">&nbsp;[Sashimi](items.md#sashimi) ×3, 400g
+
+### <a id="gull"></a>GULL FOOD
+
+From [Finn](villagers/finn.md), once *The Net Loft* is finished, after 1 chapter of Finn's story.
+
+> Bread PLEASE. Its for the FLOCK. They like the CRUST. Not for me. A bit for me. FINN
+
+1. Bring Finn 2 bread for the flock. *(Bring <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×2 to [Finn](villagers/finn.md))*
+2. Ask Tamsin about the scales. *(Talk to [Tamsin](villagers/tamsin.md))*
+3. Tell Finn that he can come up after four. *(Talk to [Finn](villagers/finn.md))*
+
+**Reward:** <img src="img/items/feather.png" alt="" width="24">&nbsp;[Down Feather](items.md#feather) ×3, <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float)
+
+## Pinned Up at the Inn
+
+### <a id="neil"></a>A Friend for Neil
+
+From [Toby](villagers/toby.md), after 1 chapter of Toby's story, from Spring 5, year 1.
+
+> Hello!! I need eggs! Not for me, for NEIL. Neil is a dough. Ask me about Neil! - Toby
+
+1. Bring Toby 4 eggs. *(Bring <img src="img/items/egg.png" alt="" width="24">&nbsp;[Egg](items.md#egg) ×4 to [Toby](villagers/toby.md))*
+2. Stand still near Oswin, and ask for honey. *(Talk to [Oswin](villagers/oswin.md))*
+3. Take the honey back to Toby. *(Talk to [Toby](villagers/toby.md))*
+
+**Reward:** <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×5, <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) ×5
+
+### <a id="rhyme"></a>A Rhyme for Wickmere
+
+From [Caspian](villagers/caspian.md), after 1 chapter of Caspian's story, from Spring 7, year 1.
+
+> SEEKING: a word that rhymes with 'Wickmere'. Reward: undying fame, or a drink. The drink is more likely. - C.
+
+1. Ask Wren for a rhyme for 'Wickmere'. *(Talk to [Wren](villagers/wren.md))*
+2. Ask Hesper. She knows every old song in the valley. *(Talk to [Hesper](villagers/hesper.md))*
+3. Tell Caspian what they said. *(Talk to [Caspian](villagers/caspian.md))*
+
+**Reward:** <img src="img/items/wine.png" alt="" width="24">&nbsp;[Wine](items.md#wine), 400g
+
+### <a id="jug"></a>Glasses
+
+From [Dot](villagers/dot.md), after 1 chapter of Dot's story, from Spring 5, year 1.
+
+> Whoever has eleven of my glasses, I'm not cross. I'm just counting. - Dot
+
+1. Ask Nettie about the missing glasses. *(Talk to [Nettie](villagers/nettie.md))*
+2. Ask Caspian about the missing glasses. *(Talk to [Caspian](villagers/caspian.md))*
+3. Dot would like something for the tables. Bring her 2 sea glass from the beach. *(Bring <img src="img/items/sea_glass.png" alt="" width="24">&nbsp;[Sea Glass](items.md#sea_glass) ×2 to [Dot](villagers/dot.md))*
+
+**Reward:** <img src="img/items/juice.png" alt="" width="24">&nbsp;[Juice](items.md#juice) ×2, 400g
+
+### <a id="taste"></a>Taste This
+
+From [Gus](villagers/gus.md), after 1 chapter of Gus's story, from Spring 6, year 1.
+
+> I NEED MOREL. I have had an IDEA. Bring them FAST, before Dot talks me out of it. - GUS
+
+1. Bring Gus 2 morels. They come up in spring. *(Bring <img src="img/items/morel.png" alt="" width="24">&nbsp;[Morel](items.md#morel) ×2 to [Gus](villagers/gus.md))*
+2. Give Bram the pot, and watch his face. *(Talk to [Bram](villagers/bram.md))*
+3. Tell Gus what Bram's face did. *(Talk to [Gus](villagers/gus.md))*
+
+**Reward:** <img src="img/items/pepper_poppers.png" alt="" width="24">&nbsp;[Pepper Poppers](items.md#pepper_poppers) ×3, 300g
+
+### <a id="quest"></a>HEROES WANTED
+
+From [Pim](villagers/pim.md), after 1 chapter of Pim's story, from Spring 5, year 1.
+
+> HEROES WANTED. Must have own sword. No grown-ups. (You're allowed.) - PIM
+
+1. Pim wants 10 monsters seen off, and a full report.
+2. Give Poppy a full report. *(Talk to [Poppy](villagers/poppy.md))*
+3. Tell Pim that it's official. *(Talk to [Pim](villagers/pim.md))*
+
+**Reward:** <img src="img/items/slime_goo.png" alt="" width="24">&nbsp;[Slime Goo](items.md#slime_goo) ×10, <img src="img/items/miners_lunch.png" alt="" width="24">&nbsp;[Miner's Lunch](items.md#miners_lunch) ×2
+
+## Notices at the Mine Gate
+
+### <a id="cup"></a>Bad Iron, Good Iron
+
+From [Greta](villagers/greta.md), after 1 chapter of Greta's story, from Spring 7, year 1.
+
+> Iron ore. Proper stuff, not the crumbs. Anybody who brings me crumbs will hear about it. - G. Stone
+
+1. Bring Greta 10 iron ore. *(Bring <img src="img/items/iron_ore.png" alt="" width="24">&nbsp;[Iron Ore](items.md#iron_ore) ×10 to [Greta](villagers/greta.md))*
+2. Take Tom's cup to Alder. *(Talk to [Brother Alder](villagers/alder.md))*
+3. Tell Greta how the cup got its dent. *(Talk to [Greta](villagers/greta.md))*
+
+**Reward:** <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) ×2, <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×20
+
+### <a id="candle"></a>Lights on the Ridge
+
+From [Brother Alder](villagers/alder.md), after 1 chapter of Brother Alder's story, from Spring 8, year 1.
+
+> Coal, for a small stove. I can pay in stories. I've only got the one good one, but it's a long one. - Alder
+
+1. Bring Alder 12 coal. *(Bring <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×12 to [Brother Alder](villagers/alder.md))*
+2. Look for Alder's light by the quarry. *(Go to [Hollow Ridge](places.md#mountain), quarry)*
+3. Tell Alder that his light is still standing. *(Talk to [Brother Alder](villagers/alder.md))*
+
+**Reward:** <img src="img/items/miners_lamp.png" alt="" width="24">&nbsp;[Miner's Lamp](items.md#miners_lamp), <img src="img/items/torch.png" alt="" width="24">&nbsp;[Torch](items.md#torch) ×10

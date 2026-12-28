@@ -104,7 +104,7 @@ The two games' wikis were read for how their systems fit together. Names, text, 
 
 Sources: Fields of Mistria wiki: [The Player](https://fieldsofmistria.wiki.gg/wiki/The_Player), [Skills](https://fieldsofmistria.wiki.gg/wiki/Skills), [The Mines](https://fieldsofmistria.wiki.gg/wiki/The_Mines), [Friendship](https://fieldsofmistria.wiki.gg/wiki/Friendship), [Town improvement](https://fieldsofmistria.wiki.gg/wiki/Town_improvement). Stardew Valley wiki: [The Mines](https://stardewvalleywiki.com/The_Mines), [Friendship](https://stardewvalleywiki.com/Friendship), [Fishing](https://stardewvalleywiki.com/Fishing), [Animals](https://stardewvalleywiki.com/Animals), [Skills](https://stardewvalleywiki.com/Skills).
 
-Exact numbers are in the [Almanac](ALMANAC.md).
+Exact numbers are in the [wiki](wiki/README.md).
 
 ## The look
 

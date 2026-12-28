@@ -15,6 +15,23 @@ serde = { version = "1", features = ["derive"] }
 ron = "0.12"
 png = "0.18"
 
+[workspace.lints.clippy]
+# drawing code says what each pixel does, even where two of them come out the same
+if_same_then_else = "allow"
+needless_range_loop = "allow"
+manual_range_contains = "allow"
+# shifts and masks on packed colours
+precedence = "allow"
+# `x % 2 == 0` reads the same for signed and unsigned numbers
+manual_is_multiple_of = "allow"
+# a NaN has to count as "not above"
+neg_cmp_op_on_partial_ord = "allow"
+# `Rng::next` is no iterator
+should_implement_trait = "allow"
+# drawing and set-up helpers take a place, a size and a few colours
+too_many_arguments = "allow"
+type_complexity = "allow"
+
 # The software renderer has to be fast even in debug builds.
 [profile.dev]
 opt-level = 1

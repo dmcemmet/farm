@@ -95,7 +95,7 @@ dislike=I'll... put it out the back.
 fest=[happy]Eat something! You're all elbows!
 [gus]
 name=Gus Fennick
-role=Cook
+role=Cook at the inn
 birthday=summer 17
 look=skin:e8b088 hair:balding haircol:8a6040 eye:6a4a2a top:apron topcol:f8f4ec under:d04838 bottom:4a4a58 acc:beard,hat_chef,neckerchief,bignose,thickbrow,rolled,rosy,tilt3,soft build:stout
 home=inn_up.bed_gus

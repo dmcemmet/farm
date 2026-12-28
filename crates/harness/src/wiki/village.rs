@@ -1,0 +1,506 @@
+//! Getting about, getting on, shops, repairs, festivals and evenings out.
+use super::*;
+use sim::player::*;
+use sim::town::*;
+use sim::works;
+use sim::world::*;
+
+/// (what the game calls the shop, where it is, who has to be at the counter).
+pub(super) const SHOPS: [(&str, &str, &str); 9] = [
+    ("store", "store", "mina"),
+    ("smith", "smithy", "emeric"),
+    ("ranch", "ranch", "hollis"),
+    ("inn", "inn", "dot"),
+    ("clinic", "clinic", "linnea"),
+    ("harbour", "harbour", "ottilie"),
+    ("tearoom", "tearoom", "wren"),
+    ("bakery", "bakery", "toby"),
+    ("carpenter", "carpenter", "bram"),
+];
+pub(super) fn shop(k: &str) -> &'static (&'static str, &'static str, &'static str) {
+    SHOPS.iter().find(|s| s.0 == k).unwrap()
+}
+pub(super) struct Sale {
+    pub shop: &'static str,
+    pub item: ItemId,
+    pub price: i64,
+    /// The town rank it first turns up at.
+    rank: usize,
+    seasons: [bool; 4],
+    /// Days of the year it is on the shelf.
+    days: usize,
+}
+/// Every shelf, looked over on every day of a year and at every town rank.
+pub(super) static SALES: LazyLock<Vec<Sale>> = LazyLock::new(|| {
+    let mut v: Vec<Sale> = vec![];
+    let mut w = World::new(1, "", "", Avatar::default());
+    w.npcs.iter_mut().for_each(|n| n.points = 1000);
+    for (rank, r) in RANKS.iter().enumerate() {
+        w.renown = r.1;
+        for s in &SHOPS {
+            for day in 0..112 {
+                w.day = day;
+                for (st, price) in w.shop_stock(s.0) {
+                    let k = v.iter().position(|x| x.shop == s.0 && x.item == st.id).unwrap_or_else(|| {
+                        v.push(Sale { shop: s.0, item: st.id, price, rank: rank + 1, seasons: [false; 4], days: 0 });
+                        v.len() - 1
+                    });
+                    v[k].seasons[day as usize / 28] = true;
+                    if rank + 1 == RANKS.len() {
+                        v[k].days += 1
+                    }
+                }
+            }
+        }
+    }
+    v
+});
+pub(super) static PENDANT: LazyLock<i64> = LazyLock::new(|| {
+    let w = World::new(1, "", "", Avatar::default());
+    w.shop_stock("market").into_iter().find(|s| s.0.id.key() == "moth_pendant").unwrap().1
+});
+
+pub(super) fn start() -> String {
+    let mut w = World::new(1, "", "", Avatar::default());
+    let mut sun = |day| {
+        w.day = day;
+        let (a, b) = w.sun();
+        format!("{} to {}", clock((a * 6.0).round() as u32 * 10), clock((b * 6.0).round() as u32 * 10))
+    };
+    let mut o = format!(
+        "![The farm as you find it](../img/farm_ruins.png)\n\nThis page gives nothing away about the story.\n\n## The first week\n\n1. **Clear a patch and plant.** You have the tools and fifteen turnip seeds. Hoe, plant, water. Turnips take four days.\n2. **Meet people.** The village is east along the road. Everybody you greet counts.\n3. **Ship things.** The box by the farmhouse sells whatever is in it overnight, and every 60g of it also earns the village a point of [renown](@/rebuilding.md), up to 40 a day.\n4. **Pick wild food** on the way about. It sells, it's good to eat, and most people like it.\n5. **Mend the roof** of the farmhouse. It wants no gold, only timber, stone and fiber, and you'll sleep better.\n6. **Read the notice boards.** Neighbours want small things and pay well for them.\n7. **Get the village to rank 2** and the mine can be opened. Fish while you wait: the river in town is a good start.\n\nThe journal keeps track of all of this.\n\n## A day\n\nThe day runs from 6 am to 2 am and takes fourteen minutes. The clock stops while a menu is open. The game saves when you sleep.\n\n- **Midnight** is late. Go to bed after it and you wake with nine tenths of your strength.\n- **At 2 am**, or if your health runs out, you're carried home. It costs a tenth of your gold, 1000g at most, and you wake a quarter short.\n- The sun is up from {} at midsummer and {} at midwinter.\n\nA week is seven days, a season is 28, and a year is four seasons. Nothing is missed for good: festivals come round again, and people wait.\n\n",
+        sun(41),
+        sun(97)
+    );
+    let _ = writeln!(
+        o,
+        "## Strength\n\nYou start with 100 stamina, 100 health and 4 mana. Tools use stamina only when they do something, and less as you get better with them. Food gives back both; [mana](@/skills.md) comes back overnight.\n\nMore of each can be had for good: {} (+15 health), {} (+15 stamina), {} (+1 mana), and by [mending the farmhouse](@/rebuilding.md).\n\n## Getting about\n\nJump over fences, crops and low rocks. Jump into any water to swim, and again to dive. Paths are quicker than grass. You can sit on any chair or bench.\n\nFor keys and buttons see [Controls](@/../CONTROLS.md).\n",
+        pic(it("heart_crystal")),
+        pic(it("stamina_fruit")),
+        pic(it("mana_drop"))
+    );
+    o.push_str("## Next\n\nYour [first quests](@/quests.md), what [grows this season](@/crops.md), and [who lives here](@/villagers.md), if you don't mind knowing.\n");
+    o
+}
+
+pub(super) fn calendar() -> String {
+    let mut o = String::from("Four seasons of 28 days. Every season starts on a Monday. Zephyrine's cart comes on Saturdays, and the whole village is at the inn on Fridays.\n\n");
+    for (s, name) in SEASONS.iter().enumerate() {
+        let _ = writeln!(o, "## {name}\n");
+        table(
+            &mut o,
+            &DAYS.join(" | "),
+            (0..4).map(|week| {
+                (0..7)
+                    .map(|d| {
+                        let day = week * 7 + d + 1;
+                        let mut c = vec![format!("**{day}**")];
+                        c.extend(
+                            DATA.fests
+                                .iter()
+                                .filter(|f| f.season == s && f.day == day)
+                                .map(|f| format!("[{}](@/festivals.md)", f.name)),
+                        );
+                        c.extend(
+                            DATA.npcs
+                                .iter()
+                                .enumerate()
+                                .filter(|n| n.1.birthday == (s, day))
+                                .map(|(i, n)| format!("{} {}", img(&format!("people/{}", n.id), "", 32), who(i))),
+                        );
+                        c.join("<br>")
+                    })
+                    .collect::<Vec<_>>()
+                    .join(" | ")
+            }),
+        );
+    }
+    o.push_str("Faces are birthdays.\n");
+    o
+}
+
+pub(super) fn skills() -> String {
+    let mut o = String::from("Nine skills, each with ten levels. Doing a thing is how you get better at it.\n\n");
+    let how = [
+        "Harvesting. Better crops earn more.",
+        "Stroking animals and taking what they give.",
+        "Landing fish. Hard ones and perfect catches earn more.",
+        "Breaking rocks and ore, and smelting.",
+        "Beating monsters.",
+        "Felling trees and clearing stumps.",
+        "Picking wild things and cutting weeds.",
+        "Cooking, and emptying kegs, crocks and presses.",
+        "Digging up relics, giving to the museum, and searching the mine.",
+    ];
+    for (s, name) in SKILLS.iter().enumerate() {
+        let _ = writeln!(o, "## {name}\n\n{}\n", how[s]);
+        let v: Vec<_> = DATA.recipes.iter().filter(|r| matches!(r.unlock, Unlock::Skill(k, _) if k == s)).collect();
+        if !v.is_empty() {
+            let _ = writeln!(
+                o,
+                "Teaches: {}.\n",
+                list(v, |r| {
+                    let Unlock::Skill(_, l) = r.unlock else { unreachable!() };
+                    format!("{} ({l})", pic(r.out))
+                })
+            );
+        }
+        table(
+            &mut o,
+            "Perk | Level | Essence | What it does",
+            PERKS.iter().filter(|p| p.skill == s).map(|p| format!("**{}** | {} | {} | {}", p.name, p.level, p.cost, p.desc)),
+        );
+    }
+    o.push_str("## Experience\n\n");
+    table(
+        &mut o,
+        &format!("Level | {}", (1..=10).map(|n| n.to_string()).collect::<Vec<_>>().join(" | ")),
+        [format!("Points in all | {}", XP_TABLE.iter().map(|n| n.to_string()).collect::<Vec<_>>().join(" | "))],
+    );
+    let _ = writeln!(o, "Every level also makes that skill's tools a little less tiring.\n\n## Essence\n\nEvery 25 points of experience, in anything, leave one Essence behind. Spend it on perks at Vesper's shrine on the farm, once you've met. A {} holds 40.\n", pic(it("heat_scroll")));
+    o.push_str("## Magic\n\nSpells use mana, which comes back while you sleep.\n\n");
+    let learnt = |s: &str| {
+        let e = DATA.events.iter().find(|e| e.script.iter().any(|l| l == &format!("spell {s}")));
+        e.map_or("the perk Lampkeeper's Mercy".into(), |e| format!("[{}](@/story.md)", story::name(&e.id)))
+    };
+    table(
+        &mut o,
+        "Spell | Mana | What it does | Learned from",
+        ["dewfall", "growth", "sunbreath", "mend"].iter().map(|s| {
+            let (n, m, d) = spell_info(s);
+            format!("**{n}** | {m} | {d} | {}", learnt(s))
+        }),
+    );
+    let _ = writeln!(o, "{} gives back 2 mana, and {} all of it.", pic(it("berry_tea")), pic(it("starlight_jelly")));
+    o
+}
+
+pub(super) fn tools() -> String {
+    let mut o = String::from("You start with one of each. Emeric reworks them one at a time, overnight, and leaves them by your door. While he has one, you do without it.\n\n");
+    let w = World::new(1, "", "", Avatar::default());
+    let area = |t: u8| {
+        let v = charge_area(t, (0, 0), sim::Dir::Right);
+        let deep = v.iter().map(|p| p.1).collect::<std::collections::HashSet<_>>().len();
+        if deep == 1 {
+            plural(v.len(), "tile")
+        } else {
+            format!("{} by {deep}", v.len() / deep)
+        }
+    };
+    let blows = |t: usize| (14 + AXE[t] - 1) / AXE[t];
+    table(
+        &mut o,
+        "Metal | Costs | Hoe and can reach | Axe: blows to fell a tree | Pickaxe: strength | Sword: damage | From town rank",
+        (0..6u8).map(|t| {
+            let k = t as usize;
+            format!(
+                "**{}** | {} | {} | {} | {} | {} | {}",
+                sim::farm::TIER_NAMES[k],
+                if k == 0 {
+                    "–".into()
+                } else {
+                    format!("{}, {}", some(it(UPGRADES[k - 1].0), UPGRADES[k - 1].1), gold(UPGRADES[k - 1].2))
+                },
+                area(t),
+                blows(k),
+                PICK[k],
+                w.sword_damage(t),
+                match k {
+                    4 => "5",
+                    5 => "8",
+                    _ => "–",
+                }
+            )
+        }),
+    );
+    o.push_str("Hold the button to charge the hoe or the can up to its reach. Old stumps need a copper axe, and boulders an iron pickaxe. A better rod makes the bar longer when you fish. There are also [ten weapons to find](@/mine.md) in the mine.\n\n");
+    table(
+        &mut o,
+        "Tool | What it's for",
+        DATA.items
+            .iter()
+            .filter(|i| i.cat == Cat::Tool && sim::loot::blade(&i.id).is_none())
+            .map(|i| format!("{} | {}", pic(it(&i.id)), i.desc)),
+    );
+    o
+}
+
+/// The buildings that can be seen from outside.
+pub(super) const HOUSES: [&str; 21] = [
+    "farmhouse",
+    "coop",
+    "barn",
+    "inn",
+    "store",
+    "smithy",
+    "carpenter",
+    "clinic",
+    "museum",
+    "manor",
+    "ranch",
+    "beachhut",
+    "witchhut",
+    "hermitage",
+    "tearoom",
+    "school",
+    "harbour",
+    "netloft",
+    "gablehouse",
+    "lamphouse",
+    "bakery",
+];
+/// The scene that shows a place at its best.
+pub(super) fn view(key: &str) -> &str {
+    match key {
+        "farm" => "sample_spring",
+        "town" => "town_square",
+        "forest" => "forest_pond",
+        k => k,
+    }
+}
+pub(super) fn places() -> String {
+    let mut o = String::from("![Map of the village](../img/map_town.png)\n\n");
+    let all = sim::map::STATIC_MAPS.iter().filter(|m| **m != MapId::Void);
+    let (out, inside): (Vec<MapId>, Vec<MapId>) = all.copied().partition(|m| m.outdoor());
+    for (head, v) in [("Out of doors", out), ("Indoors", inside)] {
+        let _ = writeln!(o, "## {head}\n");
+        for m in v {
+            let k = m.key();
+            let _ = writeln!(o, "### <a id=\"{k}\"></a>{}\n\n{}\n", m.title(), words::find(&words::PLACES, k));
+            let home = list((0..DATA.npcs.len()).filter(|i| DATA.npcs[*i].home.split('.').next() == Some(k)), who);
+            if !home.is_empty() {
+                let _ = writeln!(o, "**Lives here:** {home}\n");
+            }
+            if let Some(s) = SHOPS.iter().find(|s| s.1 == k) {
+                let _ = writeln!(o, "**Shop:** [what's for sale](@/shops.md#{})\n", s.0);
+            }
+            if HOUSES.contains(&k) {
+                let _ = writeln!(o, "{}\n", img(&format!("houses/{k}"), &format!("{} from outside", m.title()), 260));
+            }
+            let _ = writeln!(o, "![{}](../img/{}.png)\n", m.title(), view(k));
+        }
+    }
+    let _ = writeln!(
+        o,
+        "### <a id=\"mine\"></a>{}\n\nUnder the ridge. It has [a page of its own](@/mine.md).\n\n### <a id=\"void\"></a>{}\n\n{}\n",
+        MapId::Mine.title(),
+        MapId::Void.title(),
+        words::find(&words::PLACES, "void")
+    );
+    o
+}
+
+/// When the keeper is behind the counter on an ordinary day.
+fn hours(npc: &str, map: &str) -> String {
+    let n = &DATA.npcs[npc_ix(npc).unwrap()];
+    let key = if npc == "toby" { "bakery" } else { "default" };
+    let v = &n.sched.iter().find(|s| s.0 == key).unwrap().1;
+    let mut spans: Vec<(u32, u32)> = vec![];
+    for (k, (t, s)) in v.iter().enumerate() {
+        let end = v.get(k + 1).map_or(1560, |x| x.0);
+        if s.starts_with(&format!("{map}.")) && !s.contains(".bed_") {
+            match spans.last_mut() {
+                Some(l) if l.1 == *t => l.1 = end,
+                _ => spans.push((*t, end)),
+            }
+        }
+    }
+    assert!(!spans.is_empty(), "wiki: {npc} is never in the shop");
+    spans.iter().map(|(a, b)| format!("{} to {}", clock(*a), clock(*b))).collect::<Vec<_>>().join(" and ")
+}
+pub(super) fn shops() -> String {
+    let mut o = String::from("A shop is open while its keeper is in it. The hours below are for an ordinary day; days off are on each keeper's own page. You can sell anything, any time, by putting it in the box by the farmhouse.\n\n![At the general store](../img/ui_shop.png)\n\n");
+    for (k, m, npc) in SHOPS {
+        let _ = writeln!(
+            o,
+            "## <a id=\"{k}\"></a>{}\n\nAsk for {}, usually in from {}.\n",
+            map(m).title(),
+            who(npc_ix(npc).unwrap()),
+            hours(npc, m)
+        );
+        if let Some(s) = works::SITES.iter().find(|s| s.shut == Some(map(m))) {
+            let _ = writeln!(o, "Opens once [{}](@/rebuilding.md) is finished.\n", s.title);
+        }
+        match k {
+            "carpenter" => {
+                o.push_str("Bram sells nothing over the counter. He [makes your buildings bigger](@/rebuilding.md).\n\n");
+                continue;
+            }
+            "smith" => o.push_str("Emeric also opens geodes for 25g and [reworks tools](@/tools.md).\n\n"),
+            "ranch" => o.push_str("Hollis also sells [animals](@/animals.md).\n\n"),
+            "inn" => {
+                o.push_str("One dish of the day changes every morning. In the evenings there's [more going on](@/inn.md).\n\n")
+            }
+            _ => {}
+        }
+        let mut v: Vec<&Sale> = SALES.iter().filter(|s| s.shop == k).collect();
+        v.sort_by_key(|s| (s.days < 20, s.rank));
+        table(
+            &mut o,
+            "For sale | Price | When",
+            v.into_iter().map(|s| {
+                let full = 28 * s.seasons.iter().filter(|x| **x).count();
+                let mut t = if s.days == full { seasons(&s.seasons) } else { "Some days".into() };
+                if s.days < full && s.seasons.iter().any(|x| !x) {
+                    let _ = write!(t, " in {}", seasons(&s.seasons));
+                }
+                if s.rank > 1 {
+                    let _ = write!(t, ", from town rank {}", s.rank);
+                }
+                if s.item.key() == "bouquet" {
+                    t = "Once a single villager is at six hearts".into()
+                }
+                format!("{} | {} | {t}", pic(s.item), gold(s.price))
+            }),
+        );
+    }
+    let _ = writeln!(
+        o,
+        "## <a id=\"market\"></a>Zephyrine's cart\n\n![The Saturday market](../img/town_market.png)\n\nIn the market, on Saturdays until 7 pm. {} always has a {} for {}g, and four other things, or seven from town rank 3, out of these:\n",
+        who(npc_ix("zephyrine").unwrap()),
+        pic(it("moth_pendant")),
+        *PENDANT
+    );
+    table(&mut o, "Perhaps | Price", MARKET.iter().map(|(k, p)| format!("{} | {}", pic(it(k)), gold(p))));
+    o
+}
+
+pub(super) fn rebuilding() -> String {
+    let mut o = String::from("## Town ranks\n\nRenown is how the village is doing. When it passes one of these marks the town goes up a rank, and there's something for you in the chest by the board in the square.\n\n");
+    table(
+        &mut o,
+        "Rank | Name | Renown | What changes | In the chest",
+        RANKS.iter().enumerate().map(|(i, r)| {
+            format!(
+                "{} | **{}** | {} | {} | {}, {}",
+                i + 1,
+                r.0,
+                r.1,
+                r.2,
+                some(it(RANK_GIFTS[i].0), RANK_GIFTS[i].1),
+                gold(250 * (i + 1))
+            )
+        }),
+    );
+    o.push_str("What earns renown:\n\n");
+    for l in [
+        "Shipping: 1 for every 60g, up to 40 a night",
+        "A quest finished: 20",
+        "A request from the board: 20",
+        "Something given to the museum: 6",
+        "A seal broken in the mine: 25",
+        "A festival joined: 20, or 40 to 60 for doing well",
+        "The repairs below",
+    ] {
+        let _ = writeln!(o, "- {l}");
+    }
+    let row = |s: &works::Site| {
+        let mut need = needs(s.needs);
+        if s.gold > 0 {
+            let _ = write!(need, ", {}", gold(s.gold));
+        }
+        format!("**{}**<br>*{}* | {need} | {} | {} | {}", s.title, s.plea, plural(s.days as usize, "day"), s.renown, s.news)
+    };
+    let _ = writeln!(
+        o,
+        "\n## The village\n\nThe same winter the light went out, storms broke the village and families left. The jobs come up one at a time, in this order, at least {} days apart. Materials can be handed over a little at a time. While it's being built you can lend a hand once a day, for an hour and 25 stamina, and it'll be finished a day sooner.\n\n| Before | During |\n|---|---|\n| ![The tea room in ruins](../img/ruin_tearoom.png) | ![The bakery going up](../img/raise_bakery.png) |\n",
+        works::REST
+    );
+    table(
+        &mut o,
+        "Job | Needs | Takes | Renown | Afterwards | Town rank | Moves in",
+        works::SITES.iter().map(|s| {
+            let folk = list(s.folk, |f| who(npc_ix(f).unwrap()));
+            format!("{} | {} | {folk}", row(s), s.rank)
+        }),
+    );
+    o.push_str("## The farm\n\nYours to mend from the first day, in any order. Walk up to the damage to see what it needs.\n\n");
+    table(&mut o, "Job | Needs | Takes | Renown | Afterwards", works::FARM.iter().map(row));
+    o.push_str(
+        "## Bigger still\n\nOnce they stand, Bram makes them bigger, one at a time. The farmhouse needs its roof first.\n\n",
+    );
+    let mut w = World::new(1, "", "", Avatar::default());
+    w.finish_works(&[]);
+    w.renown = 9999;
+    let mut rows = vec![];
+    for what in ["farmhouse", "coop", "barn"] {
+        for l in 0..3u8 {
+            match what {
+                "coop" => w.coop = l,
+                "barn" => w.barn = l,
+                _ => w.p.house = l,
+            }
+            let Some((g, m, days)) = build_cost(&w, what) else { continue };
+            w.renown = 0;
+            let early = build_cost(&w, what).is_some();
+            w.renown = 9999;
+            rows.push(format!(
+                "{}, {} time | {}, {} | {days} days | {}",
+                what[..1].to_uppercase() + &what[1..],
+                if l == (what != "farmhouse") as u8 { "first" } else { "second" },
+                needs(&m),
+                gold(g),
+                if early { "–" } else { "6" }
+            ));
+        }
+    }
+    table(&mut o, "What | Needs | Takes | Town rank", rows);
+    o
+}
+
+pub(super) fn museum() -> String {
+    let mut o = format!(
+        "![The museum](../img/museum.png)\n\n{} would like one of each of these {} things. Everything you give earns 6 renown, a little of Juniper's friendship, and experience in Archaeology.\n\n",
+        who(npc_ix("juniper").unwrap()),
+        World::museum_total()
+    );
+    table(
+        &mut o,
+        "Given | Juniper finds you",
+        MUSEUM_GIFTS.iter().map(|(n, k, c)| format!("{n} | {}", if *c > 0 { some(it(k), *c) } else { gold(1500) })),
+    );
+    for (t, c) in [("Relics", Cat::Artifact), ("Gems", Cat::Gem), ("Minerals", Cat::Mineral), ("Fish", Cat::Fish)] {
+        let v: Vec<_> = DATA.items.iter().filter(|i| i.cat == c).collect();
+        let _ = writeln!(o, "## {t}\n");
+        table(&mut o, "Thing | What Juniper would tell you", v.iter().map(|i| format!("{} | {}", pic(it(&i.id)), i.desc)));
+    }
+    o.push_str("Relics come out of cracked patches of ground, urns and packs in the mine, and the water. The ground offers something new half the time, for as long as there is anything new.\n");
+    o
+}
+
+pub(super) fn inn() -> String {
+    let mut o = String::from("Most of the village eats at the Lantern Rest. From six until half past nine, or half past eleven on Fridays, the room fills with people eating, arguing, playing cards and warming their feet. Festivals that run late replace it.\n\n![An ordinary evening](../img/inn.png)\n\n## Any evening\n\n- **Sit down** in any free chair.\n- **Talk.** People say different things of an evening, and to each other too.\n- **Ring the bell** by the bar to stand a round: 15g for everybody there, and they all like you a little better. Once a night.\n- **Stroke Ballast**, the cat.\n\n## Fridays\n\n![Friday night](../img/inn_friday.png)\n\nEverybody comes. There's bunting, Caspian's fiddle and Jory's squeezebox, and a new set takes the floor every half hour.\n\n- **Dance.** Stand on the open floor and press the button you talk with. Those dancing near you like you better for it.\n- **The long table** is free. One plate gives back 80 stamina and 30 health.\n\n## Who comes on a weeknight\n\n");
+    o.push_str("Caspian, Nettie, Toby and Jory are nearly always there. Maren, Greta and Pim mostly are. Sable, Linnea and Percival come now and then, and Alder, Hesper and Tamsin seldom. Dot and Gus are working. Everybody else comes about every other night, and the children go home at eight.\n\n## What happens here\n\nSeveral of the village's own [scenes](@/story.md) happen here, some of them only on a Friday:\n\n");
+    for e in DATA.events.iter().filter(|e| e.conds.iter().any(|c| c[0] == "map" && c[1] == "inn")) {
+        let _ = writeln!(o, "- [{}](@/story.md), {}", story::name(&e.id), story::when(e));
+    }
+    o
+}
+
+pub(super) fn festivals() -> String {
+    let mut o = String::from("Eight a year, two each season. Come to the place during those hours, and talk to the host when you're ready. The clock stands still while you compete, and with everybody there, no shop has anyone behind the counter.\n\n");
+    for f in &DATA.fests {
+        let _ = writeln!(
+            o,
+            "## {}\n\n**{} {}**, {} to {}, {}. Host: {}.\n\n> {}\n\n{}\n",
+            f.name,
+            SEASONS[f.season],
+            f.day,
+            clock(f.from),
+            clock(f.to),
+            whereabouts(map(&f.map)),
+            who(f.host),
+            f.intro,
+            words::find(&words::FESTIVALS, &f.kind)
+        );
+        if let Some(p) = match f.kind.as_str() {
+            "dance" => Some("festival"),
+            "lights" => Some("festival_lights"),
+            "gifts" => Some("festival_starfeast"),
+            _ => None,
+        } {
+            let _ = writeln!(o, "![{}](../img/{p}.png)\n", f.name);
+        }
+    }
+    o
+}

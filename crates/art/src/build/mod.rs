@@ -1,0 +1,1104 @@
+//! Exterior buildings. Each is composed from walls, roofs, gables, windows and trimmings.
+//! Images are anchored bottom-centre on their map footprint.
+use crate::canvas::*;
+use std::f32::consts::PI;
+
+mod farmstead;
+mod outskirts;
+mod village;
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum Wall {
+    Plank,
+    Plaster,
+    Timber,
+    Stone,
+    Brick,
+    Log,
+}
+
+pub struct B {
+    pub im: Img,
+    pub lit: bool,
+    pub season: usize,
+    pub lights: Vec<(i32, i32)>,
+    tiles: Img,
+    panes: Vec<(i32, i32, i32, i32)>,
+}
+
+impl B {
+    fn new(w: i32, h: i32, lit: bool, season: usize) -> B {
+        B { im: Img::new(w, h), lit, season, lights: vec![], tiles: Img::new(w, h), panes: vec![] }
+    }
+
+    pub fn wall(&mut self, x: i32, y: i32, w: i32, h: i32, m: Wall, col: u32) {
+        let r = ramp(col);
+        for j in 0..h {
+            for i in 0..w {
+                let edge = if i < 2 {
+                    0.7
+                } else if i > w - 4 {
+                    -0.9
+                } else {
+                    0.0
+                };
+                let l = 0.35 - j as f32 / h as f32 * 0.7 + edge + (bayer(x + i, y + j) - 0.5) * 0.5;
+                let mut l = if j < 5 { l - 1.5 + j as f32 * 0.22 } else { l };
+                let c = match m {
+                    Wall::Plank => {
+                        let k = j % 5;
+                        if k == 4 {
+                            l -= 1.5
+                        } else if k == 0 {
+                            l += 0.5
+                        }
+                        if (i + (j / 5) * 23) % 37 == 0 {
+                            l -= 1.0
+                        }
+                        if hash(i / 5, j / 5, 3) % 9 == 0 {
+                            l -= 0.35
+                        }
+                        r[2]
+                    }
+                    Wall::Plaster | Wall::Timber => {
+                        if noise(i as f32 / 5.0, j as f32 / 4.0, 3) > 0.72 {
+                            l -= 0.45
+                        }
+                        r[2]
+                    }
+                    Wall::Stone => {
+                        let row = j / 7;
+                        let off = (hash(row, 1, 5) % 9) as i32;
+                        let cw = 11;
+                        let (cx, cy) = ((i + off) % cw, j % 7);
+                        let v = hf((i + off) / cw, row, 9) - 0.5;
+                        if cx == 0 || cy == 6 {
+                            l -= 1.9
+                        } else if cy == 0 || cx == 1 {
+                            l += 0.8
+                        } else if cy == 5 {
+                            l -= 0.5
+                        }
+                        l += v * 1.4;
+                        r[2]
+                    }
+                    Wall::Brick => {
+                        let row = j / 4;
+                        let (cx, cy) = ((i + row % 2 * 4) % 8, j % 4);
+                        if cx == 7 || cy == 3 {
+                            l += 1.3
+                        } else {
+                            l += (hf((i + row % 2 * 4) / 8, row, 2) - 0.5) * 1.6
+                        }
+                        r[2]
+                    }
+                    Wall::Log => {
+                        let k = (j % 7) as f32;
+                        l += 0.9 - (k - 1.5).abs() * 0.42;
+                        if k == 6.0 {
+                            l = -2.6
+                        }
+                        if hash(i / 7, j / 7, 8) % 6 == 0 && j % 7 == 3 {
+                            l -= 0.8
+                        }
+                        r[2]
+                    }
+                };
+                self.im.set(x + i, y + j, tone(c, l));
+            }
+        }
+        if m == Wall::Timber {
+            let t = 0x6a4430;
+            for bx in [0, w / 4, w / 2, w * 3 / 4, w - 4] {
+                self.beam(x + bx, y + 2, 4, h - 2, t)
+            }
+            self.beam(x, y + 2, w, 3, t);
+            self.beam(x, y + h / 2 + 2, w, 3, t);
+            for (a, b) in [(4, w / 4), (w * 3 / 4 + 4, w - 4)] {
+                let (x0, x1, y0, y1) = (x + a, x + b, y + h / 2 + 5, y + h);
+                for k in 0..3 {
+                    self.im.line(x0 + k, y1, x1 - 3 + k, y0, ramp(t)[2 - (k == 2) as usize])
+                }
+            }
+        }
+        if m == Wall::Log {
+            for bx in [x - 2, x + w - 3] {
+                let mut j = 0;
+                while j < h {
+                    self.im.ball(bx as f32 + 2.5, y as f32 + j as f32 + 3.0, 3.2, 3.2, col);
+                    self.im.set(bx + 2, y + j + 2, r[4]);
+                    j += 7
+                }
+            }
+        }
+        // foundation stones
+        if m != Wall::Stone {
+            for i in 0..w {
+                for j in 0..4 {
+                    let c = ramp(0x8a8698);
+                    let k = (i + j / 4) % 9;
+                    self.im.set(
+                        x + i,
+                        y + h - 4 + j,
+                        if j == 0 {
+                            c[3]
+                        } else if k == 0 || j == 3 {
+                            c[0]
+                        } else {
+                            c[1 + (hash(i / 9, 0, 3) % 2) as usize]
+                        },
+                    )
+                }
+            }
+        }
+    }
+    pub fn beam(&mut self, x: i32, y: i32, w: i32, h: i32, c: u32) {
+        let r = ramp(c);
+        self.im.rect(x, y, w, h, r[2]);
+        self.im.rect(x, y, w, 1, r[3]);
+        self.im.rect(x, y, 1, h, r[3]);
+        self.im.rect(x, y + h - 1, w, 1, r[0]);
+        self.im.rect(x + w - 1, y, 1, h, r[1]);
+    }
+    /// Roof slope facing the viewer. `inset` narrows the ridge.
+    pub fn roof(&mut self, x: i32, y: i32, w: i32, h: i32, inset: i32, col: u32, style: u8) {
+        for j in 0..h {
+            let t = j as f32 / h as f32;
+            let ins = (inset as f32 * (1.0 - t)) as i32;
+            for i in ins..w - ins {
+                let row = j / 6;
+                let k = j % 6;
+                let sx = (i + (row % 2) * 4 + 40) % 8;
+                let v = hf((i + (row % 2) * 4) / 8, row, col % 97) - 0.5;
+                let mut l = 1.0 - t * 1.5 + v * 1.1;
+                match style {
+                    1 => {
+                        l = 0.8 - t * 1.4 + (noise(i as f32 / 2.0, j as f32 / 7.0, 4) - 0.5) * 3.0;
+                        if k == 5 {
+                            l -= 1.0
+                        }
+                    }
+                    2 => {
+                        if i % 9 == 0 {
+                            l += 1.2
+                        } else if i % 9 == 1 {
+                            l -= 1.2
+                        }
+                        l -= v * 0.8
+                    }
+                    _ => {
+                        let round = if k == 5 {
+                            true
+                        } else if k == 4 {
+                            sx == 0 || sx == 7
+                        } else {
+                            false
+                        };
+                        if round {
+                            l -= 1.7
+                        } else if k == 0 {
+                            l -= 0.9
+                        } else if k == 3 {
+                            l += 0.5
+                        }
+                        if sx == 0 {
+                            l -= 0.6
+                        }
+                    }
+                }
+                if i - ins < 3 {
+                    l += 0.7
+                }
+                if w - ins - i < 5 {
+                    l -= 0.9
+                }
+                self.im.set(x + i, y + j, tone(rgb(col), l));
+            }
+        }
+        // weather: moss in the damp corners, a few replaced tiles, leaves that nobody has swept
+        let moss = [0x7aa850u32, 0x5f9848, 0xb08038, 0x7a9080][self.season];
+        for i in 0..w * h / 26 {
+            let (mx, my) = (hf(i, w, 31), hf(i, h, 32));
+            let edge = (mx - 0.5).abs() * 2.0;
+            if my < 0.55 && edge < 0.8 {
+                continue;
+            }
+            let (px, py) = (x + inset / 2 + (mx * (w - inset) as f32) as i32, y + (my * h as f32) as i32);
+            if noise(px as f32 / 9.0, py as f32 / 5.0, 77) < 0.52 {
+                continue;
+            }
+            self.im.over(px, py, rgb(moss));
+            self.im.over(px + 1, py, tone(rgb(moss), 0.8));
+            self.im.over(px, py + 1, tone(rgb(moss), -1.0));
+        }
+        if style == 0 {
+            for i in 0..w / 22 {
+                let (tx, ty) =
+                    ((hf(i, 5, col % 91) * (w - 40) as f32) as i32 / 8 * 8 + 20, (hf(i, 6, col % 91) * h as f32) as i32 / 6 * 6);
+                let c = tone(rgb(col), if i % 2 == 0 { 1.7 } else { -1.2 });
+                let off = if (ty / 6) % 2 == 1 { 4 } else { 0 };
+                for dy in 1..4 {
+                    for dx in 1..7 {
+                        self.im.over(x + tx - off + dx, y + ty + dy, c)
+                    }
+                }
+            }
+        }
+        // ridge tiles
+        let r = ramp(col);
+        for i in inset - 1..w - inset + 1 {
+            let k = (i - inset + 60) % 9;
+            self.im.set(x + i, y - 2, if k == 0 { r[1] } else { r[3] });
+            self.im.set(
+                x + i,
+                y - 1,
+                if k == 0 {
+                    r[0]
+                } else if k == 1 {
+                    rgb(0xfff4e0)
+                } else {
+                    r[4]
+                },
+            );
+            self.im.set(x + i, y, if k == 0 { r[0] } else { r[3] });
+            self.im.set(x + i, y + 1, if k == 0 { r[0] } else { r[2] });
+            self.im.set(x + i, y + 2, r[0])
+        }
+        for j in 3..h - 1 {
+            let ins = (inset as f32 * (1.0 - j as f32 / h as f32)) as i32;
+            for i in ins + 1..w - ins - 1 {
+                let c = self.im.get(x + i, y + j);
+                self.tiles.set(x + i, y + j, c)
+            }
+        }
+        // the eaves stand proud of the wall: fascia, gutter, rafter ends and the shade beneath
+        for i in 0..w {
+            for d in 4..11 {
+                let c = self.im.get(x + i, y + h + d);
+                if c != 0 && i > 5 && i < w - 6 {
+                    self.im.set(
+                        x + i,
+                        y + h + d,
+                        tone(mix(c, rgb(0x4a3a78), 0.22 - (d - 4) as f32 * 0.02), -1.5 + (d - 4) as f32 * 0.16),
+                    )
+                }
+            }
+            self.im.set(x + i, y + h, r[0]);
+            self.im.set(x + i, y + h + 1, rgb(0xe8dcc8));
+            self.im.set(x + i, y + h + 2, rgb(0xb8a898));
+            self.im.set(x + i, y + h + 3, rgb(0x5a4048));
+        }
+        let mut i = 9;
+        while i < w - 10 {
+            for d in 4..6 {
+                for k in 0..3 {
+                    let q = (x + i + k, y + h + d);
+                    if self.im.on(q.0, q.1) {
+                        self.im.set(q.0, q.1, rgb(if d == 4 { 0x9a6c4c } else { 0x5a3a34 }))
+                    }
+                }
+            }
+            i += 11
+        }
+    }
+    /// Front-facing gable: triangular wall under two roof edges.
+    pub fn gable(&mut self, cx: i32, y: i32, half: i32, h: i32, m: Wall, wall: u32, roof: u32) {
+        let mut t = B::new(self.im.w, self.im.h, false, 0);
+        t.wall(cx - half, y, half * 2, h + 6, m, wall);
+        for j in 0..h {
+            let e = half * j / h;
+            for i in -e..e {
+                let c = t.im.get(cx + i, y + j);
+                self.im.set(cx + i, y + j, c)
+            }
+        }
+        let r = ramp(roof);
+        // the roof edge shades the wall beneath it
+        for j in 0..h + 4 {
+            for i in -half..half {
+                let e = half * j / h;
+                let d = e - i.abs();
+                if (0..7).contains(&d) {
+                    let c = self.im.get(cx + i, y + j);
+                    if c != 0 {
+                        self.im.set(cx + i, y + j, tone(mix(c, rgb(0x4a3a78), 0.16), -1.2 + d as f32 * 0.14))
+                    }
+                }
+            }
+        }
+        if half > 20 {
+            let t = rgb(0xf4e8d4);
+            for k in 0..9 {
+                self.im.set(cx - k, y + h / 4 + 6, t);
+                self.im.set(cx + k - 1, y + h / 4 + 6, t)
+            }
+            self.im.rect(cx - 1, y + 4, 2, h / 4 + 3, t);
+            self.im.rect(cx, y + 5, 1, h / 4 + 2, rgb(0xb8a090))
+        }
+        for k in 0..=half + 3 {
+            let yy = y + h * k / half;
+            for s in [-1, 1] {
+                let xx = cx + s * k - (s < 0) as i32;
+                for d in -5..2 {
+                    let c = if d == -5 {
+                        r[4]
+                    } else if d < -2 {
+                        if s < 0 {
+                            r[3]
+                        } else {
+                            r[2]
+                        }
+                    } else if d < 0 {
+                        r[if s < 0 { 2 } else { 1 }]
+                    } else if d == 0 {
+                        r[0]
+                    } else {
+                        tone(rgb(0x7a5238), 0.4)
+                    };
+                    self.im.set(xx, yy + d, c)
+                }
+                if k % 5 == 4 {
+                    for d in -4..0 {
+                        self.im.set(xx, yy + d, r[1])
+                    }
+                }
+            }
+        }
+    }
+    pub fn window(&mut self, x: i32, y: i32, w: i32, h: i32, frame: u32, shutters: Option<u32>) {
+        if let Some(s) = shutters {
+            let r = ramp(s);
+            for sx in [x - 7, x + w + 2] {
+                self.im.rect(sx, y - 1, 5, h + 2, r[0]);
+                self.im.rect(sx, y - 1, 4, h + 1, r[2]);
+                for j in 1..h - 1 {
+                    if j % 2 == 1 && (j - h / 2).abs() > 1 {
+                        self.im.rect(sx + 1, y + j, 2, 1, r[1])
+                    }
+                }
+                self.im.rect(sx, y - 1, 4, 1, r[4]);
+                self.im.rect(sx, y, 1, h, r[3]);
+                // a little cut-out heart of light
+                self.im.set(sx + 1, y + h / 2, r[0]);
+                self.im.set(sx + 2, y + h / 2, r[0]);
+            }
+        }
+        let r = ramp(frame);
+        // lintel, casing
+        self.im.rect(x - 2, y - 3, w + 4, 2, r[3]);
+        self.im.rect(x - 2, y - 3, w + 4, 1, r[4]);
+        self.im.rect(x - 1, y - 1, w + 2, h + 2, r[1]);
+        self.im.rect(x - 2, y - 1, 1, h + 1, r[3]);
+        self.im.rect(x + w + 1, y - 1, 1, h + 1, r[1]);
+        let v = hash(x, y, 4);
+        let lace = [0xfff4e8u32, 0xf8d0c8, 0xd0e4f0, 0xf4e0a8][(v % 4) as usize];
+        for j in 0..h {
+            for i in 0..w {
+                let g = (i + j) as f32 / (w + h) as f32;
+                let mut c = if self.lit {
+                    tone(rgb(0xffcc68), 1.7 - (j as f32 / h as f32) * 2.2)
+                } else {
+                    mix(rgb(0x3e6a9c), rgb(0x9cd4ec), 1.0 - g)
+                };
+                // curtains tied back
+                let open = 1.0 + (j as f32 / h as f32 - 0.55).abs() * 5.0;
+                let e = (i.min(w - 1 - i)) as f32;
+                if w >= 10 && (e < open || j < 2 + (i % 3 == 1) as i32) {
+                    c = if self.lit {
+                        mix(rgb(lace), rgb(0xffb858), 0.4)
+                    } else {
+                        tone(rgb(lace), if i % 2 == 0 { -0.2 } else { -1.1 })
+                    }
+                } else if !self.lit && (i + j + 1) % 11 < 2 {
+                    c = rgb(0xd8f4ff)
+                }
+                self.im.set(x + i, y + j, c);
+            }
+        }
+        // something on the sill: a plant, a cat, a jug
+        if w >= 12 {
+            let (sx, sy) = (x + w / 2, y + h);
+            let k = if self.lit { 0.5 } else { 0.0 };
+            let d = |c: u32| mix(rgb(c), rgb(0x7a3a30), k);
+            match v / 4 % 4 {
+                0 => {
+                    self.im.rect(sx + 1, sy - 3, 3, 3, d(0xc87048));
+                    self.im.rect(sx, sy - 6, 5, 3, d(0x58a050));
+                    self.im.set(sx + 2, sy - 7, d(0xf07090))
+                }
+                1 => {
+                    self.im.rect(sx - 4, sy - 4, 4, 4, d(0x4a3a48));
+                    self.im.set(sx - 4, sy - 5, d(0x4a3a48));
+                    self.im.set(sx - 1, sy - 5, d(0x4a3a48));
+                    self.im.set(sx, sy - 1, d(0x4a3a48))
+                }
+                2 => {
+                    self.im.rect(sx + 1, sy - 4, 3, 4, d(0x88a8d8));
+                    self.im.set(sx + 4, sy - 3, d(0x88a8d8))
+                }
+                _ => {}
+            }
+        }
+        self.im.rect(x + w / 2, y, 1, h, r[2]);
+        self.im.rect(x, y + h / 2 - 1, w, 1, r[2]);
+        for i in 0..w {
+            let c = self.im.get(x + i, y);
+            self.im.set(x + i, y, tone(mix(c, rgb(0x283058), 0.4), -0.6))
+        }
+        self.im.rect(x - 3, y + h, w + 6, 2, r[3]);
+        self.im.rect(x - 3, y + h, w + 6, 1, r[4]);
+        self.im.rect(x - 3, y + h + 2, w + 6, 1, r[0]);
+        for i in -2..w + 3 {
+            for d in 3..5 {
+                let c = self.im.get(x + i, y + h + d);
+                if c != 0 {
+                    self.im.set(x + i, y + h + d, tone(c, -0.9))
+                }
+            }
+        }
+        self.lights.push((x + w / 2, y + h / 2));
+        self.panes.push((x, y, w, h));
+    }
+    /// Little roofed window standing out of the slope.
+    pub fn dormer(&mut self, cx: i32, y: i32, wall: u32, roof: u32, frame: u32) {
+        let r = ramp(roof);
+        for j in 0..18 {
+            for i in 0..6 {
+                self.im.over(cx + 10 + i - j / 4, y + 8 + j, tone(self.im.get(cx + 10 + i - j / 4, y + 8 + j), -1.2))
+            }
+        }
+        self.wall(cx - 9, y + 5, 18, 17, Wall::Plank, wall);
+        self.window(cx - 5, y + 9, 10, 9, frame, None);
+        for k in 0..13 {
+            for s in [-1, 1] {
+                let xx = cx + s * k - (s < 0) as i32;
+                let yy = y + k * 3 / 5;
+                for d in 0..5 {
+                    self.im.set(
+                        xx,
+                        yy + d,
+                        if d == 0 {
+                            r[4]
+                        } else if d == 4 {
+                            r[0]
+                        } else if s < 0 {
+                            r[3]
+                        } else {
+                            r[1]
+                        },
+                    )
+                }
+            }
+        }
+    }
+    /// Iron weathervane on a ridge.
+    pub fn vane(&mut self, x: i32, y: i32, what: &str) {
+        let c = rgb(0x3a3448);
+        let g = rgb(0xf0c850);
+        self.im.rect(x, y - 12, 1, 13, c);
+        self.im.set(x, y - 6, g);
+        let m = match what {
+            "hen" => &["....##..", "#..####.", "##.###..", ".#####..", "..###..."][..],
+            "fish" => &["........", "#..####.", "########", "#..####.", "........"][..],
+            "moon" => &["...##...", "..##....", "..##....", "..###..#", "...###.."][..],
+            _ => &["...#....", "..##....", "########", "..##....", "...#...."][..],
+        };
+        self.im.blit(&Img::text(m, &[('#', 0xd8a840)]), x - 4, y - 17);
+    }
+    /// Lantern on a bracket.
+    pub fn lantern(&mut self, x: i32, y: i32) {
+        self.im.rect(x, y - 2, 5, 1, rgb(0x3a3040));
+        self.im.rect(x + 2, y - 1, 1, 1, rgb(0x3a3040));
+        self.im.rect(x, y, 5, 1, rgb(0xc8983c));
+        self.im.rect(x, y + 1, 5, 6, rgb(if self.lit { 0xffd868 } else { 0xc8b888 }));
+        self.im.rect(x + 1, y + 2, 2, 4, rgb(if self.lit { 0xfffce0 } else { 0xf0e8c8 }));
+        self.im.rect(x, y + 7, 5, 1, rgb(0x5a4048));
+        self.lights.push((x + 2, y + 4));
+    }
+    /// Blossom climbing a wall or up round a door.
+    pub fn roses(&mut self, pts: &[(i32, i32)], col: u32) {
+        let g = ramp([0x4f9a48u32, 0x3f8a44, 0xa87838, 0x6a7a68][self.season]);
+        for p in pts.windows(2) {
+            let n = (p[1].0 - p[0].0).abs().max((p[1].1 - p[0].1).abs()).max(1);
+            for k in 0..=n {
+                let (x, y) = (p[0].0 + (p[1].0 - p[0].0) * k / n, p[0].1 + (p[1].1 - p[0].1) * k / n);
+                self.im.over(x, y, g[0]);
+                for q in 0..4 {
+                    let v = hash(x * 5 + q, y, 6);
+                    let (dx, dy) = ((v % 7) as i32 - 3, (v / 7 % 6) as i32 - 2);
+                    if self.season == 3 && v % 3 != 0 {
+                        continue;
+                    }
+                    self.im.over(x + dx, y + dy, g[2 + (v / 50 % 2) as usize]);
+                    self.im.over(x + dx, y + dy + 1, g[1]);
+                    if self.season < 2 && v % 9 == 0 {
+                        let c = rgb(col);
+                        self.im.over(x + dx, y + dy, c);
+                        self.im.over(x + dx + 1, y + dy, tone(c, 1.2));
+                        self.im.over(x + dx, y + dy + 1, tone(c, -1.0));
+                        self.im.over(x + dx + 1, y + dy + 1, c)
+                    }
+                }
+            }
+        }
+    }
+    /// Pale boards or dressed stones up both corners, and a downpipe.
+    pub fn corners(&mut self, x: i32, y: i32, w: i32, h: i32, c: u32, stone: bool) {
+        let r = ramp(c);
+        for (bx, s) in [(x, 0), (x + w - 5, 1)] {
+            for j in 5..h - 4 {
+                if stone {
+                    let k = j / 6;
+                    let ww = if k % 2 == 0 { 7 } else { 4 };
+                    let bx = if s == 1 { x + w - ww } else { x };
+                    for i in 0..ww {
+                        self.im.set(
+                            bx + i,
+                            y + j,
+                            if j % 6 == 5 {
+                                r[0]
+                            } else if j % 6 == 0 {
+                                r[4]
+                            } else {
+                                r[2 + (s == 0) as usize]
+                            },
+                        )
+                    }
+                } else {
+                    for i in 0..5 {
+                        self.im.set(bx + i, y + j, if j < 10 { r[1] } else { r[[4, 3, 3, 2, 0][i as usize]] })
+                    }
+                }
+            }
+        }
+        let px = x + w - 9;
+        for j in 4..h - 3 {
+            self.im.set(px, y + j, rgb(0x9a98a8));
+            self.im.set(px + 1, y + j, rgb(0x6a6878));
+            self.im.set(px + 2, y + j, rgb(0x4a4458));
+            if j % 14 == 8 {
+                self.im.rect(px - 1, y + j, 5, 1, rgb(0x4a4458))
+            }
+        }
+        self.im.rect(px - 2, y + h - 4, 4, 2, rgb(0x6a6878));
+    }
+    /// What the household has put out for the time of year, either side of the door.
+    pub fn seasonal(&mut self, dx: i32, h: i32) {
+        let d = [dx - 11, dx + 20];
+        match self.season {
+            0 => {
+                for x in d {
+                    self.im.rect(x, h - 6, 7, 6, rgb(0xb86848));
+                    self.im.rect(x - 1, h - 7, 9, 2, rgb(0xd88860));
+                    for (i, c) in [(0, 0xf07898u32), (3, 0xffe070), (6, 0xf8f0ff)] {
+                        self.im.rect(x + i, h - 12 - (i == 3) as i32 * 2, 1, 5 + (i == 3) as i32 * 2, rgb(0x4f9a48));
+                        self.im.rect(x + i - 1, h - 14 - (i == 3) as i32 * 2, 3, 3, rgb(c));
+                        self.im.set(x + i, h - 14 - (i == 3) as i32 * 2, tone(rgb(c), 1.3))
+                    }
+                }
+            }
+            1 => {
+                for x in d {
+                    self.im.rect(x, h - 7, 7, 7, rgb(0x5a80a8));
+                    self.im.rect(x, h - 7, 7, 1, rgb(0xa8c8e0));
+                    self.im.ball(x as f32 + 3.5, h as f32 - 10.0, 4.6, 4.0, 0x4f9a48);
+                    for (i, j) in [(1, -12), (4, -13), (6, -10), (2, -9)] {
+                        self.im.rect(x + i, h + j, 2, 2, rgb(0xf05868))
+                    }
+                }
+            }
+            2 => {
+                for (x, y, s, c) in [
+                    (dx - 7, h - 3, 4.6f32, 0xf08830u32),
+                    (dx - 11, h - 8, 3.4, 0xf0a848),
+                    (dx + 24, h - 3, 4.8, 0xe87828),
+                    (dx + 20, h - 8, 2.8, 0x8aa850),
+                ] {
+                    self.im.ball(x as f32, y as f32, s, s * 0.8, c);
+                    for k in [-1, 1] {
+                        self.im.over(x + k * 2, y, tone(rgb(c), -1.3));
+                        self.im.over(x + k * 2, y - 1, tone(rgb(c), -1.3))
+                    }
+                    self.im.rect(x, y - (s * 0.8) as i32 - 1, 1, 2, rgb(0x5a7a38))
+                }
+            }
+            _ => {
+                for x in d {
+                    self.im.rect(x + 1, h - 4, 5, 4, rgb(0x9a4a40));
+                    for k in 0..4 {
+                        let e = k;
+                        self.im.rect(x + 3 - e, h - 16 + k * 3, 1 + e * 2, 3, ramp(0x3a7a58)[2 - (k % 2) as usize])
+                    }
+                    self.im.rect(x + 3, h - 18, 1, 2, rgb(0xffe070));
+                    for (i, j, c) in [(2, -12, 0xf05050u32), (4, -9, 0xffd860), (1, -7, 0x70b0f0)] {
+                        self.im.set(x + i, h + j, rgb(c))
+                    }
+                }
+            }
+        }
+        // wreath
+        let c = [[0x68b050u32, 0xf8a0c0], [0x4f9a48, 0xffe070], [0xc07838, 0xe84838], [0x3a7a58, 0xe84848]][self.season];
+        let (wx, wy) = (dx as f32 + 8.0, h as f32 - 27.0);
+        for k in 0..14 {
+            let a = k as f32 * 0.449;
+            self.im.set((wx + a.cos() * 3.4) as i32, (wy + a.sin() * 3.4) as i32, ramp(c[0])[1 + (k % 3) as usize]);
+            if k % 4 == 0 {
+                self.im.set((wx + a.cos() * 3.4) as i32, (wy + a.sin() * 3.4) as i32, rgb(c[1]))
+            }
+        }
+    }
+    pub fn planter(&mut self, x: i32, y: i32, w: i32) {
+        let c = [[0xf07898u32, 0xffe070], [0xf05048, 0xffffff], [0xf09030, 0xc84878], [0xd83848, 0xf4f8ff]][self.season];
+        self.im.rect(x, y, w, 4, rgb(0x8a5a3c));
+        self.im.rect(x, y, w, 1, rgb(0xb8804c));
+        self.im.rect(x, y + 3, w, 1, rgb(0x5a3a2c));
+        for i in 0..w {
+            let h = (hash(i, x, 4) % 3) as i32;
+            self.im.rect(x + i, y - h, 1, h + 1, ramp(0x4f9a48)[1 + (i % 3) as usize]);
+        }
+        for i in 0..w / 2 {
+            let k = hash(i, x, 8);
+            self.im.rect(x + i * 2, y - 1 - (k % 3) as i32, 2, 1, rgb(c[(k / 7 % 2) as usize]))
+        }
+    }
+    pub fn door(&mut self, x: i32, y1: i32, col: u32, round: bool) {
+        let r = ramp(col);
+        let (w, h) = (18, 36);
+        let y = y1 - h;
+        let x = x - 1;
+        self.im.rect(x - 2, y - 2, w + 4, h + 2, rgb(0x5a3c30));
+        self.im.rect(x - 2, y - 2, w + 4, 1, rgb(0xb08058));
+        self.im.rect(x - 2, y - 2, 1, h + 2, rgb(0x96684a));
+        for j in 0..h {
+            for i in 0..w {
+                let k = i % 6;
+                self.im.set(
+                    x + i,
+                    y + j,
+                    if k == 5 {
+                        r[0]
+                    } else if k == 0 {
+                        r[3]
+                    } else if j < 3 {
+                        r[1]
+                    } else {
+                        r[2]
+                    },
+                )
+            }
+        }
+        self.im.rect(x, y + 17, w, 1, r[0]);
+        self.im.rect(x, y + 18, w, 1, r[4]);
+        self.im.rect(x, y + 29, w, 1, r[0]);
+        if round {
+            for (i, j) in [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2), (w - 1, 0), (w - 2, 0), (w - 3, 0), (w - 1, 1), (w - 1, 2)] {
+                self.im.set(x + i, y + j, rgb(0x5a3c30))
+            }
+        }
+        let g = if self.lit { rgb(0xffd878) } else { rgb(0x88b8d8) };
+        self.im.rect(x + 4, y + 5, 10, 9, r[0]);
+        self.im.rect(x + 5, y + 6, 8, 7, g);
+        self.im.rect(x + 9, y + 6, 1, 7, r[1]);
+        self.im.rect(x + 5, y + 9, 8, 1, r[1]);
+        self.im.set(x + 5, y + 6, rgb(0xf0fcff));
+        self.im.set(x + 6, y + 6, rgb(0xf0fcff));
+        self.im.set(x + 5, y + 7, rgb(0xf0fcff));
+        self.im.rect(x + 4, y + 14, 10, 1, r[4]);
+        self.im.rect(x + 15, y + 20, 2, 2, rgb(0xf0c040));
+        self.im.set(x + 16, y + 21, rgb(0xa87820));
+        // hinges, transom glass and a little hood
+        for hy in [4, 24] {
+            self.im.rect(x, y + hy, 5, 1, rgb(0x2a2030))
+        }
+        self.im.rect(x - 4, y - 5, w + 8, 3, rgb(0xb8845c));
+        self.im.rect(x - 4, y - 5, w + 8, 1, rgb(0xe8c090));
+        self.im.rect(x - 4, y - 2, w + 8, 1, rgb(0x3a2030));
+        // step, seen from above, with its mat
+        self.im.rect(x - 4, y1 - 4, w + 8, 4, rgb(0xc8c4cc));
+        self.im.rect(x - 1, y1 - 4, w + 2, 2, rgb(0xc08850));
+        for k in 0..9 {
+            self.im.set(x + k * 2, y1 - 4, rgb(0x8a5838))
+        }
+        self.im.rect(x - 4, y1 - 2, w + 8, 1, rgb(0xe4e0e4));
+        self.im.rect(x - 4, y1 - 1, w + 8, 1, rgb(0x7a7688));
+    }
+    pub fn chimney(&mut self, x: i32, y: i32, h: i32) {
+        self.wall(x, y, 10, h, Wall::Brick, 0x9a5a50);
+        for j in 0..h {
+            self.im.set(x + 9, y + j, rgb(0x5a3038));
+            self.im.set(x + 8, y + j, tone(self.im.get(x + 8, y + j), -1.0));
+            self.im.set(x, y + j, tone(self.im.get(x, y + j), 0.8))
+        }
+        for (px, c) in [(x + 1, 0xc87850u32), (x + 5, 0xb86844)] {
+            self.im.rect(px, y - 8, 4, 6, rgb(c));
+            self.im.rect(px, y - 8, 1, 6, tone(rgb(c), 1.2));
+            self.im.rect(px + 3, y - 8, 1, 6, tone(rgb(c), -1.2));
+            self.im.rect(px, y - 8, 4, 1, rgb(0x2a2030))
+        }
+        self.im.rect(x - 1, y - 3, 12, 4, rgb(0xb0a8b0));
+        self.im.rect(x - 1, y - 3, 12, 1, rgb(0xd8d4d8));
+        self.im.rect(x - 1, y, 12, 1, rgb(0x6a6070));
+        self.im.rect(x + 2, y - 3, 6, 1, rgb(0x2a2030));
+    }
+    pub fn awning(&mut self, x: i32, y: i32, w: i32, h: i32, a: u32, b: u32) {
+        for j in 0..h {
+            for i in 0..w {
+                let s = (i / 6) % 2 == 0;
+                let l = 0.8 - j as f32 / h as f32 * 1.6;
+                if j == h - 1 && (i % 6 == 0 || i % 6 == 5) {
+                    continue;
+                }
+                self.im.set(x + i, y + j, tone(rgb(if s { a } else { b }), l))
+            }
+        }
+        self.im.rect(x, y, w, 1, tone(rgb(a), 2.0));
+        for i in 0..w {
+            for d in 0..3 {
+                let c = self.im.get(x + i, y + h + d);
+                if c != 0 {
+                    self.im.set(x + i, y + h + d, tone(c, -1.3))
+                }
+            }
+        }
+    }
+    /// Hanging sign with a little emblem.
+    pub fn sign(&mut self, x: i32, y: i32, w: i32, h: i32, board: u32, emblem: &str) {
+        self.beam(x, y, w, h, board);
+        let (cx, cy) = (x + w / 2, y + h / 2);
+        let p = |b: &mut B, v: &[(i32, i32, i32, i32, u32)]| {
+            for (dx, dy, w, h, c) in v {
+                b.im.rect(cx + dx, cy + dy, *w, *h, rgb(*c))
+            }
+        };
+        match emblem {
+            "lantern" => p(
+                self,
+                &[
+                    (-1, -5, 3, 1, 0x4a3828),
+                    (-3, -4, 7, 1, 0xf4d070),
+                    (-3, -3, 7, 6, 0xffe890),
+                    (-1, -2, 3, 4, 0xffffff),
+                    (-3, 3, 7, 1, 0xf4d070),
+                    (-3, -3, 1, 6, 0x4a3828),
+                    (3, -3, 1, 6, 0x4a3828),
+                ],
+            ),
+            "sack" => p(self, &[(-3, -2, 6, 6, 0xf4e4c0), (-2, -4, 4, 2, 0xd8b888), (-1, 0, 2, 2, 0x60a840)]),
+            "anvil" => {
+                p(self, &[(-5, -2, 10, 3, 0x3a3848), (-2, 1, 4, 2, 0x3a3848), (-3, 3, 7, 1, 0x3a3848), (-5, -2, 10, 1, 0x8a88a0)])
+            }
+            "saw" => p(
+                self,
+                &[
+                    (-5, -1, 8, 3, 0xd8dce8),
+                    (-5, 2, 1, 1, 0xd8dce8),
+                    (-3, 2, 1, 1, 0xd8dce8),
+                    (-1, 2, 1, 1, 0xd8dce8),
+                    (1, 2, 1, 1, 0xd8dce8),
+                    (3, -2, 3, 4, 0x7a4a30),
+                ],
+            ),
+            "cross" => p(self, &[(-1, -4, 3, 9, 0xe85868), (-4, -1, 9, 3, 0xe85868)]),
+            "moth" => p(
+                self,
+                &[
+                    (-5, -3, 4, 5, 0xf4e8c0),
+                    (2, -3, 4, 5, 0xf4e8c0),
+                    (-1, -3, 3, 7, 0x6a4a80),
+                    (-4, -2, 2, 2, 0x8a60a0),
+                    (3, -2, 2, 2, 0x8a60a0),
+                ],
+            ),
+            "hen" => p(
+                self,
+                &[
+                    (-3, -1, 6, 4, 0xfff8ec),
+                    (1, -4, 3, 4, 0xfff8ec),
+                    (4, -2, 2, 1, 0xf0a030),
+                    (1, -5, 2, 1, 0xe04040),
+                    (-5, -3, 3, 3, 0xe8dccc),
+                ],
+            ),
+            "cup" => p(
+                self,
+                &[
+                    (-4, -2, 7, 5, 0xfff8ec),
+                    (3, -1, 2, 1, 0xfff8ec),
+                    (4, 0, 1, 1, 0xfff8ec),
+                    (3, 1, 2, 1, 0xfff8ec),
+                    (-3, -2, 5, 1, 0x9a5a34),
+                    (-5, 3, 9, 1, 0xd8c8b0),
+                    (-2, -5, 1, 2, 0xf4e8d8),
+                    (1, -5, 1, 2, 0xf4e8d8),
+                ],
+            ),
+            "book" => p(
+                self,
+                &[
+                    (-5, -3, 5, 7, 0xfff8ec),
+                    (1, -3, 5, 7, 0xf0e4cc),
+                    (0, -3, 1, 8, 0x7a4a30),
+                    (-4, -1, 3, 1, 0x8a7a70),
+                    (-4, 1, 3, 1, 0x8a7a70),
+                    (2, -1, 3, 1, 0x8a7a70),
+                    (2, 1, 3, 1, 0x8a7a70),
+                ],
+            ),
+            "loaf" => p(
+                self,
+                &[
+                    (-5, -1, 11, 4, 0xd89850),
+                    (-4, -3, 9, 2, 0xe8b468),
+                    (-5, 3, 11, 1, 0x9a6034),
+                    (-3, -2, 1, 3, 0xf8dca0),
+                    (0, -2, 1, 3, 0xf8dca0),
+                    (3, -2, 1, 3, 0xf8dca0),
+                ],
+            ),
+            "wheel" => p(
+                self,
+                &[
+                    (-1, -5, 2, 10, 0xe0b878),
+                    (-5, -1, 10, 2, 0xe0b878),
+                    (-3, -4, 6, 1, 0xc08848),
+                    (-3, 3, 6, 1, 0xc08848),
+                    (-4, -3, 1, 6, 0xc08848),
+                    (3, -3, 1, 6, 0xc08848),
+                    (-1, -1, 2, 2, 0x5a3a28),
+                ],
+            ),
+            "fish" => p(self, &[(-3, -2, 6, 4, 0x70b8e0), (3, -3, 2, 6, 0x4888c0), (-2, -1, 1, 1, 0x101020)]),
+            _ => {}
+        }
+    }
+    pub fn ivy(&mut self, x: i32, y: i32, w: i32, h: i32, seed: u32) {
+        let col = [0x5aa848u32, 0x3f8f44, 0xc86830, 0x7a8a78][self.season];
+        for i in 0..w * h / 9 {
+            let (dx, dy) = (hf(i, 1, seed), hf(i, 2, seed));
+            if dx > 1.0 - dy * 0.75 {
+                continue;
+            }
+            let (px, py) = (x + (dx * w as f32) as i32, y + (dy * h as f32) as i32);
+            let r = ramp(col);
+            self.im.over(px, py, r[2]);
+            self.im.over(px + 1, py, r[3]);
+            self.im.over(px, py + 1, r[1]);
+            self.im.over(px + 1, py + 1, r[1]);
+        }
+    }
+    fn finish(mut self) -> (Img, Vec<(i32, i32)>) {
+        self.im.outline();
+        if self.season == 3 {
+            snow(&mut self.im, 5)
+        }
+        (self.im, self.lights)
+    }
+}
+
+/// Lay snow on every upward-facing edge.
+pub fn snow(im: &mut Img, depth: i32) {
+    let s = im.clone();
+    for x in 0..s.w {
+        let mut run = -1;
+        for y in 0..s.h {
+            if s.on(x, y) {
+                if run < 0 && y + 6 < s.h {
+                    let d = depth - 2 + (hash(x / 3, y / 5, 71) % 3) as i32;
+                    let mut n = 0;
+                    while n < 14 && s.on(x, y + n) {
+                        n += 1
+                    }
+                    if n > 4 {
+                        for k in 0..d.min(n - 2) {
+                            im.set(
+                                x,
+                                y + k,
+                                if k == d - 1 {
+                                    rgb(0xa8bce0)
+                                } else if k == 0 {
+                                    rgb(0xffffff)
+                                } else {
+                                    rgb(0xe8f0fc)
+                                },
+                            )
+                        }
+                    }
+                }
+                run = 1;
+            } else {
+                run = -1
+            }
+        }
+    }
+}
+
+/// Smoke rises from here (relative to the image), if the building has a chimney.
+pub fn chimney_at(kind: &str) -> Option<(i32, i32)> {
+    Some(match kind {
+        "bakery" => (109, 6),
+        "farmhouse" => (127, 10),
+        "inn" => (32, 10),
+        "smithy" => (124, 6),
+        "store" => (32, 14),
+        "carpenter" => (128, 14),
+        "ranch" => (30, 16),
+        "witchhut" => (92, 14),
+        "beachhut" => (24, 12),
+        "manor" => (34, 8),
+        "tearoom" => (108, 14),
+        "harbour" => (28, 12),
+        "netloft" => (22, 12),
+        "gablehouse" => (102, 10),
+        "lamphouse" => (24, 12),
+        "school" => (132, 14),
+        _ => return None,
+    })
+}
+
+/// Pixel height of building art.
+pub fn height(kind: &str) -> Option<i32> {
+    Some(match kind {
+        "farmhouse" => 126,
+        "inn" => 148,
+        "store" => 122,
+        "museum" => 132,
+        "clinic" => 110,
+        "smithy" => 118,
+        "carpenter" => 122,
+        "ranch" => 120,
+        "manor" => 144,
+        "beachhut" => 110,
+        "witchhut" => 126,
+        "tearoom" => 124,
+        "school" => 130,
+        "harbour" => 128,
+        "netloft" => 110,
+        "gablehouse" => 112,
+        "bakery" => 112,
+        "lamphouse" => 106,
+        "hermitage" => 100,
+        "coop" => 106,
+        "barn" => 130,
+        _ => return None,
+    })
+}
+
+#[test]
+fn heights_are_right() {
+    for k in [
+        "farmhouse",
+        "inn",
+        "store",
+        "museum",
+        "clinic",
+        "smithy",
+        "carpenter",
+        "ranch",
+        "manor",
+        "beachhut",
+        "witchhut",
+        "tearoom",
+        "school",
+        "harbour",
+        "netloft",
+        "gablehouse",
+        "bakery",
+        "lamphouse",
+        "hermitage",
+        "coop",
+        "barn",
+    ] {
+        assert_eq!(height(k), building(k, 0, 0, false).map(|b| b.0.h), "{k}");
+    }
+}
+
+/// `var`: house level for the farmhouse, building tier for coop and barn.
+pub fn building(kind: &str, var: u32, season: usize, lit: bool) -> Option<(Img, Vec<(i32, i32)>)> {
+    Some(build(kind, var, season, lit)?.finish())
+}
+
+/// Where bare roof shows: not the gables, dormers and chimneys standing in front of it, and none of the walls.
+pub fn roof_mask(kind: &str, var: u32) -> Option<Vec<bool>> {
+    let b = build(kind, var, 0, false)?;
+    Some(
+        (0..b.im.w * b.im.h)
+            .map(|i| {
+                let (x, y) = (i % b.im.w, i / b.im.w);
+                b.tiles.on(x, y) && b.tiles.get(x, y) == b.im.get(x, y)
+            })
+            .collect(),
+    )
+}
+
+/// Every window, as (x, y, width, height).
+pub fn panes(kind: &str, var: u32) -> Vec<(i32, i32, i32, i32)> {
+    build(kind, var, 0, false).map(|b| b.panes).unwrap_or_default()
+}
+
+/// The plot a building goes up on, in pixels: its picture, where the front door and the walls start, and the state it is in.
+struct Lot {
+    w: i32,
+    h: i32,
+    dx: i32,
+    x0: i32,
+    iw: i32,
+    var: u32,
+    season: usize,
+    lit: bool,
+}
+
+fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
+    // (footprint w, h, extra height, door offset)
+    let (fw, fh, up, door) = match kind {
+        "farmhouse" => (9, 5, 34, 4),
+        "inn" => (11, 6, 40, 5),
+        "store" => (9, 5, 30, 4),
+        "museum" => (10, 5, 40, 4),
+        "clinic" => (7, 4, 34, 3),
+        "smithy" => (9, 5, 26, 4),
+        "carpenter" => (9, 5, 30, 4),
+        "ranch" => (9, 5, 28, 4),
+        "manor" => (13, 5, 52, 6),
+        "beachhut" => (8, 4, 34, 4),
+        "tearoom" => (8, 5, 32, 3),
+        "school" => (9, 5, 38, 4),
+        "harbour" => (9, 5, 36, 4),
+        "netloft" => (7, 4, 34, 3),
+        "gablehouse" => (7, 4, 36, 3),
+        "lamphouse" => (7, 4, 30, 3),
+        "bakery" => (8, 4, 36, 3),
+        "witchhut" => (7, 4, 50, 3),
+        "hermitage" => (6, 4, 24, 3),
+        "coop" => (6, 4, 30, 2),
+        "barn" => (8, 5, 38, 3),
+        _ => return None,
+    };
+    let (w, h) = (fw * 16 + 16, fh * 16 + up + 12); // the front wall has to be taller than the people
+    let mut b = B::new(w, h, lit, season);
+    let lot = Lot { w, h, dx: 8 + door * 16, x0: 8, iw: fw * 16, var, season, lit };
+    let raise = match kind {
+        "farmhouse" => farmstead::farmhouse,
+        "inn" => village::inn,
+        "store" => village::store,
+        "museum" => village::museum,
+        "clinic" => village::clinic,
+        "smithy" => outskirts::smithy,
+        "carpenter" => outskirts::carpenter,
+        "ranch" => outskirts::ranch,
+        "manor" => village::manor,
+        "beachhut" => outskirts::beachhut,
+        "tearoom" => village::tearoom,
+        "school" => village::school,
+        "harbour" => outskirts::harbour,
+        "netloft" => outskirts::netloft,
+        "gablehouse" => outskirts::gablehouse,
+        "bakery" => village::bakery,
+        "lamphouse" => outskirts::lamphouse,
+        "witchhut" => outskirts::witchhut,
+        "hermitage" => outskirts::hermitage,
+        "coop" => farmstead::coop,
+        _ => farmstead::barn,
+    };
+    raise(&mut b, &lot);
+    Some(b)
+}

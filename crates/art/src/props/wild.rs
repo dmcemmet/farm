@@ -1,0 +1,313 @@
+//! Woods, shrines and the way into the mountain.
+use super::*;
+
+pub(super) fn draw(ask: &Ask) -> Option<Img> {
+    let &Ask { kind, var, season, frame, lit, .. } = ask;
+    let w = ramp(WOOD);
+    let o = (frame % 2) as i32;
+    let mut im;
+    let mut snowy = season == 3;
+    let glow = rgb(if lit { 0xffe890 } else { 0xc8d8d8 });
+    match kind {
+        "vesper_shrine" => {
+            im = Img::new(56, 72);
+            drum(&mut im, 28, 69, 22, 6, 0xa89c8c);
+            drum(&mut im, 28, 62, 15, 8, 0xcabb9c);
+            im.rect(24, 57, 9, 5, rgb(0x8a6430));
+            im.rect(24, 57, 9, 1, rgb(0xe8c070));
+            for y in [59, 60] {
+                im.rect(26, y, 5, 1, rgb(if y == 59 { 0xc89848 } else { 0xb08038 }))
+            }
+            for i in 0..12 {
+                let (x, y) = (8 + (hash(i, 1, 4) % 40) as i32, 60 + (hash(i, 2, 4) % 10) as i32);
+                im.over(x, y, rgb(0x78a860));
+                im.over(x + 1, y, rgb(0x5a8c50))
+            }
+            moth(&mut im, 28.0, 30.0, 1.0, lit)
+        }
+        "campfire" => {
+            im = Img::new(24, 26);
+            for a in 0..7 {
+                let a = a as f32 * 0.9;
+                im.ball(12.0 + a.cos() * 8.0, 20.0 + a.sin() * 3.6, 2.4, 2.0, 0x9a98a8)
+            }
+            im.thick(6.0, 21.0, 17.0, 17.0, 1.4, w[2]);
+            im.thick(7.0, 17.0, 18.0, 21.0, 1.4, w[1]);
+            if lit {
+                let f = o as f32;
+                im.blob(&[(12.0, 3.0 + f), (17.0, 12.0), (15.0, 18.0), (9.0, 18.0), (7.0, 11.0 - f)], rgb(0xf08030));
+                im.blob(&[(12.0, 8.0 - f), (14.5, 14.0), (13.0, 18.0), (10.5, 18.0), (9.5, 13.0)], rgb(0xffe070))
+            }
+        }
+        "wildflowers" => {
+            im = Img::new(18, 20);
+            blossom(&mut im, 1, 5, 16, 11, season, var);
+            if snowy {
+                return Some(grass(var as u8 % 4, 3));
+            }
+        }
+        "tallgrass" | "beachgrass" => {
+            im = Img::new(18, 22);
+            let g = ramp(if kind == "beachgrass" { 0xb8b860 } else { [0x70b848, 0x54a040, 0xc09840, 0xa8a898][season] });
+            for i in 0..13 {
+                let x = 2 + i + (hash(i, 1, var) % 2) as i32;
+                let ht = 8 + (hash(i, 2, var) % 10) as i32 - ((i - 6).abs() / 2);
+                let l = (i - 6) / 2 + (hash(i, 3, var) % 3) as i32 - 1;
+                im.line(x, 21, x + l / 2, 21 - ht / 2, g[1]);
+                im.line(x + l / 2, 21 - ht / 2, x + l, 21 - ht, g[2 + (hash(i, 4, var) % 2) as usize]);
+                if hash(i, 5, var) % 4 == 0 {
+                    im.rect(x + l, 20 - ht, 1, 3, g[4])
+                }
+            }
+            if snowy {
+                snow(&mut im, 3)
+            }
+            return Some(im);
+        }
+        "fern" => {
+            im = Img::new(24, 18);
+            let g = ramp([0x4f9a50, 0x3f8a48, 0x9a8840, 0x8a9a90][season]);
+            for a in 0..7 {
+                let an = 3.35 + a as f32 * 0.43;
+                for s in 0..11 {
+                    let t = s as f32 / 10.0;
+                    let (x, y) = (12.0 + an.cos() * t * 11.0, 16.0 + an.sin() * t * 12.0 + t * t * 7.0);
+                    let c = g[2 + ((a + s) % 2) as usize];
+                    im.set(x as i32, y as i32, c);
+                    if s > 1 && s % 2 == 0 {
+                        im.set(x as i32, y as i32 - 1, g[3]);
+                        im.set(x as i32, y as i32 + 1, g[1])
+                    }
+                }
+            }
+            return Some(im);
+        }
+        "shrooms" => {
+            im = Img::new(18, 18);
+            for (x, y, s, c) in [(5.0, 9.0, 3.4, 0xd85040u32), (12.0, 7.0, 4.2, 0xd85040), (9.0, 13.0, 2.4, 0xe88858)] {
+                let c = if var % 2 == 0 { c } else { 0xb88858 };
+                im.rect(x as i32 - 1, y as i32, 3, 6, rgb(0xf4ead8));
+                im.set(x as i32 + 1, y as i32 + 3, rgb(0xc8b8a0));
+                im.ell_with(x, y, s, s, |_, dy, _, _| {
+                    if dy > 0.25 {
+                        0
+                    } else if dy < -0.5 {
+                        tone(rgb(c), 0.9)
+                    } else {
+                        rgb(c)
+                    }
+                });
+                im.set(x as i32 - 1, y as i32 - 2, rgb(0xfff4e8));
+                im.set(x as i32 + 1, y as i32 - 1, rgb(0xfff4e8))
+            }
+        }
+        "flowers" => {
+            im = Img::new(16, 18);
+            blossom(&mut im, 1, 6, 14, 9, season, var);
+            snowy = false
+        }
+        "rail" | "railv" => {
+            im = fence(if kind == "rail" { 3 } else { 0 }, 0xc8a078);
+            if kind == "railv" {
+                im = Img::new(18, 24);
+                beam(&mut im, 7, 2, 4, 21, 0xc8a078);
+                im.outline()
+            }
+        }
+        "oaktree" | "birchtree" | "mapletree" | "bigtree" | "pinetree" | "ancienttree" => unreachable!("drawn as trees"),
+        "bush" => {
+            im = Img::new(26, 24);
+            let c = [0x58a848, 0x3f8f40, 0xc07838, 0x6a8a78][season];
+            foliage(
+                &mut im,
+                &[(7.0, 16.0, 6.5), (19.0, 16.0, 6.5), (13.0, 11.0, 8.0), (13.0, 17.0, 6.0)],
+                c,
+                var,
+                (13.0, 13.0, 12.0, 10.0),
+            );
+            if season != 3 && var % 3 == 0 {
+                for i in 0..5 {
+                    let (x, y) = (5 + (hash(i, var as i32, 2) % 16) as i32, 7 + (hash(i, var as i32, 3) % 12) as i32);
+                    im.rect(x, y, 2, 2, rgb([0xf8b0d0, 0x5a70e0, 0xd83840, 0][season]))
+                }
+            }
+        }
+        "flame_shrine" => {
+            im = Img::new(52, 56);
+            beam(&mut im, 2, 44, 48, 10, 0x7a8a84);
+            beam(&mut im, 7, 36, 38, 9, 0x8a9a94);
+            beam(&mut im, 14, 26, 24, 11, 0x9aaaa4);
+            im.ell(26.0, 25.0, 13.0, 4.0, rgb(0x5a6a68));
+            for i in 0..4 {
+                let c = [0xf08838u32, 0x58c878, 0xf0d048, 0x80c8f8][i as usize];
+                im.rect(11 + i * 8, 39, 4, 4, rgb(0x3a4448));
+                if var >> i & 1 == 1 {
+                    im.rect(12 + i * 8, 40, 2, 2, rgb(c))
+                }
+            }
+            if var & 15 != 0 {
+                let f = o as f32;
+                im.blob(
+                    &[(26.0 + f, 4.0), (32.0, 14.0), (31.0, 22.0), (26.0, 25.0), (21.0, 22.0), (20.0, 14.0 - f)],
+                    rgb(0x58c8a8),
+                );
+                im.blob(&[(26.0, 11.0), (29.0, 17.0), (26.0, 23.0), (23.0, 17.0)], rgb(0xe8fff0))
+            }
+            for i in 0..20 {
+                let (x, y) = (3 + (hash(i, 1, 6) % 46) as i32, 28 + (hash(i, 2, 6) % 24) as i32);
+                im.over(x, y, rgb(0x68a060));
+                im.over(x, y + 1, rgb(0x4a8050))
+            }
+        }
+        "standing_stone" => {
+            im = Img::new(20, 36);
+            let r = ramp(0x8a9494);
+            im.blob(&[(3.0, 34.0), (4.0, 12.0), (8.0, 3.0), (14.0, 5.0), (17.0, 16.0), (17.0, 34.0)], r[2]);
+            for y in 0..36 {
+                for x in 0..20 {
+                    if im.on(x, y) {
+                        let l = if x < 7 {
+                            3
+                        } else if x > 13 {
+                            1
+                        } else {
+                            2
+                        };
+                        im.set(x, y, r[(l + (hash(x / 2, y / 3, var) % 3) as i32 - 1).clamp(0, 4) as usize])
+                    }
+                }
+            }
+            im.line(10, 12, 10, 22, glow);
+            im.line(10, 14, 7, 11, glow);
+            im.line(10, 17, 13, 14, glow);
+            for x in 3..17 {
+                if hash(x, 1, var) % 2 == 0 {
+                    im.over(x, 31 + (x % 3), rgb(0x68a060))
+                }
+            }
+        }
+        "old_stump" => return Some(ground_obj("bigstump", 0, false, 0)),
+        "mushring" => {
+            im = Img::new(24, 20);
+            for i in 0..7 {
+                let a = i as f32 * 0.9;
+                let (x, y) = (12.0 + a.cos() * 9.0, 12.0 + a.sin() * 5.0);
+                im.rect(x as i32, y as i32, 2, 4, rgb(0xf4ead8));
+                im.ell(x + 1.0, y, 2.8, 2.0, rgb([0xd84848, 0xe8a060, 0xb070c0][(var as usize + i) % 3]));
+                im.set(x as i32, y as i32 - 1, rgb(0xfff8f0))
+            }
+        }
+        "lilypad" => {
+            im = Img::new(16, 14);
+            let g = ramp(0x58a858);
+            im.ell(8.0, 8.0, 6.5, 4.2, g[1]);
+            im.ell(7.5, 7.4, 6.2, 3.8, g[2]);
+            im.poly(&[(8.0, 7.0), (15.0, 5.0), (15.0, 9.0)], 0);
+            im.line(3, 7, 7, 7, g[3]);
+            if var % 2 == 0 && season != 3 {
+                im.ball(6.0, 5.0, 2.6, 2.2, 0xf8b0d0);
+                im.set(6, 4, rgb(0xffe880))
+            }
+            return Some(im);
+        }
+        "mine_gate" => {
+            im = Img::new(56, 60);
+            let r = ramp(0x7a7484);
+            im.blob(&[(1.0, 59.0), (2.0, 22.0), (14.0, 4.0), (40.0, 3.0), (54.0, 22.0), (55.0, 59.0)], r[2]);
+            for y in 0..60 {
+                for x in 0..56 {
+                    if im.on(x, y) {
+                        let l = 2.4 - (x as f32 - 28.0) / 28.0 - (y as f32 - 20.0) / 40.0 + (hf(x / 4, y / 4, 6) - 0.5) * 2.0;
+                        im.set(x, y, r[l.clamp(0.0, 4.0) as usize])
+                    }
+                }
+            }
+            im.ell(28.0, 34.0, 15.0, 17.0, rgb(0x140e20));
+            im.rect(13, 34, 30, 26, rgb(0x140e20));
+            beam(&mut im, 10, 24, 5, 36, 0x8a5c3c);
+            beam(&mut im, 41, 24, 5, 36, 0x8a5c3c);
+            beam(&mut im, 7, 19, 42, 6, 0x9a6c44);
+            if var == 0 {
+                for k in 0..6 {
+                    im.rect(16 + k * 5, 26, 2, 33, rgb(0x8a6050));
+                    im.rect(16 + k * 5, 26, 1, 33, rgb(0xb88068))
+                }
+                for y in [32, 46] {
+                    im.rect(15, y, 26, 2, rgb(0x8a6050))
+                }
+                im.rect(26, 40, 5, 6, rgb(0xc8a850))
+            } else {
+                for k in 0..5 {
+                    im.rect(20 - k, 40 + k * 4, 16 + k * 2, 2, tone(rgb(0x5a5060), -2.0 + k as f32 * 0.5))
+                }
+                im.rect(26, 26, 5, 7, rgb(0xffe890));
+                im.rect(26, 25, 5, 1, rgb(0x3a3040));
+                im.rect(26, 33, 5, 1, rgb(0x3a3040))
+            }
+        }
+        "minecart" => {
+            im = Img::new(36, 28);
+            im.rect(0, 25, 36, 1, rgb(0xa8a6b8));
+            for x in 0..6 {
+                im.rect(x * 6 + 1, 26, 4, 2, w[1])
+            }
+            im.poly(&[(3.0, 8.0), (33.0, 8.0), (29.0, 22.0), (7.0, 22.0)], ramp(0x7a7888)[2]);
+            im.rect(2, 7, 32, 2, ramp(0x7a7888)[4]);
+            im.poly(&[(27.0, 8.0), (33.0, 8.0), (29.0, 22.0), (25.0, 22.0)], ramp(0x7a7888)[1]);
+            for x in [11.0, 25.0] {
+                im.ball(x, 22.5, 3.2, 3.2, 0x4a4858)
+            }
+            for (x, y, c) in [(9.0, 6.0, 0x9a98a8), (16.0, 4.0, 0xe07838), (23.0, 5.5, 0x9a98a8), (28.0, 6.5, 0xffd040)] {
+                im.ball(x, y, 3.6, 3.2, c)
+            }
+        }
+        "boulder" => {
+            let mut b = rock(9, 0, 0);
+            if var % 2 == 0 {
+                b = b.flip()
+            }
+            if snowy {
+                snow(&mut b, 5)
+            }
+            return Some(b);
+        }
+        "mineexit" => {
+            im = Img::new(18, 34);
+            im.rect(3, 0, 12, 33, rgb(0x1c1620));
+            im.rect(5, 0, 8, 12, rgb(0x3a3444));
+            im.rect(7, 0, 4, 6, rgb(0x6c6a78));
+            for y in 0..8 {
+                im.rect(4, y * 4 + 3, 10, 1, rgb(0x100c14));
+                im.rect(4, y * 4 + 1, 10, 1, w[4]);
+                im.rect(4, y * 4 + 2, 10, 1, w[2])
+            }
+            for (x, a) in [(2, 3), (13, 2)] {
+                im.rect(x, 0, 3, 34, w[a]);
+                im.rect(x, 0, 1, 34, w[a + 1]);
+                im.rect(x + 2, 0, 1, 34, w[1]);
+                for y in 0..8 {
+                    im.set(x + 1, y * 4 + 1, rgb(0xb0aebc))
+                }
+            }
+        }
+        "cavelight" => {
+            im = Img::new(24, 26);
+            let c = [0xe8a850u32, 0x68c8dc, 0x98cc70, 0xe87840, 0xe8cc88][var as usize % 5];
+            let st = [0x8c8690u32, 0x74909c, 0x8a806c, 0x74545a, 0x8a847c][var as usize % 5];
+            for (x, y, h, w, l) in [
+                (8.0f32, 21.0f32, 13.0f32, 4.0f32, -2.0f32),
+                (17.0, 21.0, 10.0, 3.6, 2.4),
+                (12.5, 23.0, 19.0, 5.4, 0.4),
+                (5.0, 23.0, 6.0, 2.8, -2.0),
+                (19.5, 23.0, 6.0, 2.8, 2.0),
+            ] {
+                spike(&mut im, x, y, h, w, l, c)
+            }
+            stone(&mut im, 6.0, 22.5, 4.4, 2.8, 3, st, 1.0);
+            stone(&mut im, 18.0, 22.5, 4.6, 2.8, 8, st, 1.0);
+            stone(&mut im, 12.0, 23.4, 3.4, 2.2, 5, st, 1.0)
+        }
+        _ => return None,
+    }
+    Some(finish(im, snowy))
+}

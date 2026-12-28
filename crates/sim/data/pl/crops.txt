@@ -1,0 +1,51 @@
+turnip: Rzepa | Ostra i szybka. Od niej zaczyna każdy rolnik w Wickmere.
+potato: Ziemniak | Nierówny, niezawodny, dobry do wszystkiego.
+cabbage: Kapusta | Zwarta zielona głowa, skrzypi od rosy.
+strawberry: Truskawka | Czerwona, słodka i znika, zanim dojdziesz do domu.
+pea: Groszek | Pnie się po kratce. Rozłup jeden przy uchu.
+carrot: Marchew | Króliki mają o niej wyrobione zdanie.
+tulip: Tulipan | Kochają go pszczoły. I prawie wszyscy inni.
+rhubarb: Rabarbar | Straszliwie kwaśny, póki nie spotka cukru.
+daffodil: Żonkil | Małe trąbki ogłaszają odwilż.
+tomato: Pomidor | Najlepszy ciepły, prosto z krzaka. Inaczej się nie liczy.
+corn: Kukurydza | W środku lata wyższa od ciebie.
+blueberry: Borówka | Plami wszystko, ale warto.
+pepper: Ostra papryka | Gus namawia ludzi, żeby jedli w całości.
+melon: Miodowy melon | Tak ciężki, że pęd przestaje go trzymać.
+sunflower: Słonecznik | Obraca głowę także za światłem lampy.
+wheat: Pszenica | Zmiel, upiecz, uwarz.
+starfruit: Gwiezdny owoc | Przekrój w poprzek i oto ona: gwiazda.
+lavender: Lawenda | Wieszana nad drzwiami, żeby sny się nie rozchodziły.
+garlic: Czosnek | Odstrasza niewiele, poprawia bardzo dużo.
+pumpkin: Dynia | Następny przystanek: twarz albo placek.
+eggplant: Bakłażan | Lśni jak żuk.
+cranberry: Żurawina | Kwaśne latarenki na bagnie.
+yam: Ignam | Piecz, aż cukier sam wypłynie.
+beet: Burak | Różowe palce na tydzień.
+grape: Winogrono | Ciemne i chłodne, pełne pestek i obietnic.
+artichoke: Karczoch | Opancerzony jak smok i tak samo miękki w środku.
+amaranth: Amarantus | Dawne zboże, które cenili latarnicy.
+chrysanth: Chryzantema | Zostawiana na progach w Głuchą Noc.
+bokchoy: Pak choi | Łodyga chrupie, liść jest jak jedwab.
+snowpea: Śnieżny groszek | Rośnie pod szronem, smakuje czystym powietrzem.
+winterroot: Zimowy korzeń | Karmi całą wieś aż do odwilży.
+frostkale: Mroźny jarmuż | Po każdym mocnym mrozie słodszy.
+snowdrop: Przebiśnieg | Pierwszy ma odwagę zakwitnąć.
+icemelon: Szklany melon | Widać w nim zawieszone pestki.
+lanternbloom: Latarnik | Lekko świeci. Przyjmuje się tylko tam, gdzie zgubiono światło.
+radish: Rzodkiewka | Trzy dni od torebki do talerza. Odgryza się.
+lettuce: Sałata masłowa | Ślimaki chciałyby porozmawiać o tym, czyja ona jest.
+asparagus: Szparag | Odwrócisz wzrok, a jest o głowę wyższy.
+anemone: Zawilec | Zamyka kramik o zmroku i przed deszczem.
+courgette: Cukinia | Zbieraj małe. Odwrócisz się i są z nich kajaki.
+cucumber: Ogórek | Chłodny na wskroś, nawet w południe.
+raspberry: Malina | Najlepsze są zawsze z tyłu, za kolcami.
+cornflower: Chaber | Rolnicy wyrywali go jak chwast. A przecież spójrz tylko.
+parsnip: Pasternak | Niepozorny, póki nie trafi do gorącego pieca.
+broccoli: Brokuł | Bardzo małe drzewo, którego Pim nie zje.
+hops: Chmiel | Za gorzki do jedzenia. Toby ma inny pomysł.
+dahlia: Dalia | Wielka jak talerz i dobrze o tym wie.
+chicory: Czerwona cykoria | Gorzka w taki dorosły sposób.
+sprouts: Zimowa brukselka | Bram ją uwielbia. Nikt nie doszedł dlaczego.
+frostberry: Śnieżynka | Smakuje tak, jak brzmi świeży śnieg.
+hellebore: Zimowa róża | To nie róża. Jest zbyt dobrze wychowana, żeby o tym mówić.

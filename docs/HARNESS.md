@@ -17,10 +17,11 @@ cargo run --release -p harness -- <command> [part of a name]
 | `shots` | Saves scenes to `out/shots`. | | |
 | `film` | Plays any story scene and lays its shots out on one sheet in `out/film`: `film the_flood`. | | |
 | `furniture`, `crops`, `doors` | Sheets for checking the art: every piece of furniture on a floor, every crop at every stage, and every door with somebody standing in it. | | |
-| `docs` | Rewrites `docs/ALMANAC.md` and `docs/img`. | checked | checked |
+| `polish` | Draws the scenes in Polish into `out/polish`, and lists every string still in English and every slip in the catalogue. `polish -` checks the catalogue alone, `words talk/<id>.txt` prints the English in the layout the translation needs. | catalogue | yes |
+| `docs` | Rewrites `docs/wiki` and `docs/img`. | checked | checked |
 | `all` | Everything except `shots`, `docs` and the sheets. | | |
 
-The CI column is what `.github/workflows/ci.yml` asks for; see [Status](STATUS.md) for whether it has run.
+The CI column is what `.github/workflows/ci.yml` asks for.
 
 After changing the look on purpose, run `golden`, look at the differences, then `golden --bless`.
 
@@ -53,3 +54,11 @@ A session returns `Ok(())` or says what went wrong:
 `cargo run --release -p art --example people OUT_DIR [scale]` writes sheets of every portrait, mood and sprite, the walking, sitting and tool frames of six builds, and a spread of player looks. Use it when changing `bust.rs` or `chars.rs`.
 
 `--example ruins OUT.png` shows every breakable building whole, broken and under repair. Three more sheets show the rest of the art: `--example props OUT.png` (outdoor and indoor props), `--example rocks OUT.png` (every rock, ore and piece of floor litter in all five biomes) and `--example sheet2` (icons, buildings, trees, props, machines, crops, animals and monsters, into `out/`).
+
+## Moving drawing code about
+
+`cargo run --release -p art --example sums NAMES.txt` prints a checksum of every sprite, one per line, where the file lists the prop names to try. Run it before and after a tidy-up and compare: a change meant to leave the art alone should leave every line alone.
+
+## Style
+
+`cargo fmt --all` and `cargo clippy --workspace --all-targets` should both come back clean. The build checks the first in full and fails on the lints that point at likely bugs. The few lints switched off are listed in `Cargo.toml`, each with its reason.

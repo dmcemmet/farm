@@ -12,7 +12,7 @@ a+rain: Oh, the pavement! It's got the whole sky on it! And people are STEPPING 
 b: I've been painting your scarecrow. He's my favourite sitter. He's got such a lot to say, and he doesn't.
 b: I married a clock. He's very handsome, he's never wrong, and if you put your ear to him, he's going like the clappers.
 b: Sable wanted to hang me between two old masters. I told her, 'Only if you put me the right way up this time.'
-b: What do you see, when you shut your eyes? | Nothing. > +8 > Rubbish. Look again. There's a red one, there. And there's a sort of drifting green. It's the best gallery in the world, and there's no admission. | All sorts of things. > +8 > YES! Don't tell people. They'll make you do something useful with it.
+b: What do you see, when you shut your eyes? | Nothing at all. > +8 > Rubbish. Look again. There's a red one, there. And there's a sort of drifting green. It's the best gallery in the world, and there's no admission. | All sorts of things. > +8 > YES! Don't tell people. They'll make you do something useful with it.
 b: I got Cass from the back again. He's the only man I know who can lean on a horizon.
 b: I gave little Finn some wings. In the portrait. His mother asked why. I said, 'I only do what I see, dear.'
 b: Caspian does it in noises. I do it in mud. We're after the same animal. Neither of us has ever got closer than its tail.
