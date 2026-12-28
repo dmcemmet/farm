@@ -17,6 +17,23 @@
 
 **`app`** owns the window, controllers and speakers.
 
+## Where things are
+
+| Crate | Module | Holds |
+|---|---|---|
+| `sim` | `world/` | the clock, the state that is saved, the player's look, pack and skills |
+| | `farm/` | crops and machines, `animals`, the `land` they stand on, and what happens at `night` |
+| | `player/` | walking, `tools`, what is in the player's `hands`, and what they `interact` with |
+| | `map/` | tiles and doors, the `outdoors` maps, the `interior` reader, and the brushes that `paint` them |
+| | `mine/` | how `floors` are dug, and the `fight` on them |
+| | `npc`, `life`, `tale`, `errand`, `event`, `festival` | where people go, what they do there, what they say, and the story |
+| `art` | `props/`, `room/` | scenery outdoors and furniture indoors, by theme; both look a piece up by name |
+| | `build/`, `ruin` | houses, one function each, and how they look broken |
+| | `chars/`, `bust`, `life` | walking sprites with `head` and `hats`, portraits, and people at work |
+| | `items/`, `crops/`, `critters`, `terrain` | icons, plants, animals and monsters, the ground |
+| `game` | `view/` | turns the world into quads: `scenery`, `people`, `animals`, `light` |
+| | `menus/` | every screen, one function each; `foot` and `purse` draw what they share |
+
 ## A frame
 
 1. The shell gathers `Input`, calls `Game::update`, and gets sounds, rumble and a `Frame`.
@@ -69,4 +86,4 @@ The game thinks in English. Rules, saves and scripts never see a translation; `s
 | something to say | `data/talk/<id>.txt`; `_banter.txt` for what they say to each other; `_together.txt` for outings | the format is described in [Design](DESIGN.md#talking); `cargo test -p sim --test talk` proofreads it |
 | a neighbour's notice | `errands.txt` | the format is at its top |
 | a scene with dialogue | `events.txt` | commands are listed at its top |
-| a place | `crates/sim/src/map.rs`, or `interiors.txt` for rooms | `harness shots` with a new scene |
+| a place | `crates/sim/src/map/outdoors.rs`, or `interiors.txt` for rooms | `harness shots` with a new scene |

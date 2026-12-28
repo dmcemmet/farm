@@ -76,7 +76,7 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
                     a.pose = table
                 }
             } else if d == Gaze {
-                if let Some(_) = round(3.0, 5.0) {
+                if round(3.0, 5.0).is_some() {
                     a.pose = if side { hands(2, 6, 6, -5) } else { hands(-5, 6, 4, -5) }
                 }
             } else if !sit && dir == Dir::Down {

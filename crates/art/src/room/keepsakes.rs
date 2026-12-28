@@ -274,7 +274,7 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             }
             for k in 0..8 {
                 let x = 10 + k * 6;
-                let h = 15 - ((k - 3) as i32).abs() * 2 / 2;
+                let h = 15 - i32::abs(k - 3);
                 im.rect(x, 26 - h, 2, h, r[2]);
                 im.rect(x, 26 - h, 1, h, r[4]);
                 im.rect(x + 1, 25 - h, 1, h - 6, r[1])

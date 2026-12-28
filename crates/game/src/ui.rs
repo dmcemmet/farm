@@ -864,7 +864,7 @@ pub fn commas(g: i64) -> String {
 /// Tooltip text for an item.
 pub fn describe(s: &Stack, w: &World) -> (String, String) {
     let d = s.id.def();
-    let name = if d.cat == Cat::Tool { sim::farm::tool_name(s.id.key(), w.p.tier(s.id.key())) } else { s.name() };
+    let name = sim::farm::label(s, &w.p);
     // descriptions carry what makes a thing particular; only plain numbers are added here
     let mut b = d.desc.clone();
     if d.cat == Cat::Tool && w.p.tier(s.id.key()) > 0 {

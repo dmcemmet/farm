@@ -423,14 +423,7 @@ pub const SCENES: &[Scene] = &[
     }),
     ("talk", || {
         let mut r = Rig::world(0, 9, 11.0).at(Town, 60, 45, Dir::Down);
-        let i = sim::data::npc_ix("mina").unwrap();
-        r.g.w.npcs[i].met = true;
-        let n = &mut r.g.w.npcs[i];
-        n.map = Town;
-        n.x = 60.0 * 16.0 + 8.0;
-        n.y = 46.0 * 16.0 + 12.0;
-        n.path.clear();
-        n.pause = 60.0;
+        let i = r.meet("mina");
         r.g.w.talk(i);
         r.run(200);
         r

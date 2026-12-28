@@ -32,15 +32,13 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
             ("harbour", 0, false),
         ] {
             let mask = art::build::roof_mask(k, v).unwrap();
-            {
-                let (what, im, mark) = ("hole", art::ruin::ruined(k, v, 0, false, empty).unwrap(), 0x1c161cu32);
-                let dark: Vec<usize> = (0..im.px.len()).filter(|i| im.px[*i] == 0xff00_0000 | mark).collect();
-                if let Some(i) = dark.iter().find(|i| !mask[**i]) {
-                    return Err(format!("{k}: a {what} at {},{} is not on the roof", *i as i32 % im.w, *i as i32 / im.w));
-                }
-                if empty && dark.is_empty() {
-                    return Err(format!("{k}: a ruin with a sound roof"));
-                }
+            let im = art::ruin::ruined(k, v, 0, false, empty).unwrap();
+            let dark: Vec<usize> = (0..im.px.len()).filter(|i| im.px[*i] == 0xff1c_161c).collect();
+            if let Some(i) = dark.iter().find(|i| !mask[**i]) {
+                return Err(format!("{k}: a hole at {},{} is not on the roof", *i as i32 % im.w, *i as i32 / im.w));
+            }
+            if empty && dark.is_empty() {
+                return Err(format!("{k}: a ruin with a sound roof"));
             }
         }
         Ok(())

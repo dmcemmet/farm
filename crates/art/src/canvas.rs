@@ -164,7 +164,7 @@ impl Img {
                 }
             }
             xs.sort_by(|a, b| a.total_cmp(b));
-            for s in xs.chunks_exact(2) {
+            for s in xs.as_chunks::<2>().0 {
                 for x in (s[0] - 0.5).ceil() as i32..=(s[1] - 0.5).floor() as i32 {
                     self.set(x, y, c)
                 }
@@ -300,7 +300,9 @@ impl Img {
             return None;
         }
         let px = b[..(i.width * i.height * 4) as usize]
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .map(|p| (p[3] as u32) << 24 | (p[0] as u32) << 16 | (p[1] as u32) << 8 | p[2] as u32)
             .collect();
         Some(Img { w: i.width as i32, h: i.height as i32, px })

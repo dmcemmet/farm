@@ -605,7 +605,7 @@ fn orchard_top(kind: u8, season: usize, fruit: u8, shape: u32) -> Img {
             (-4, -1, -0.3),
         ] {
             if k != 1 || dy < -1 {
-                im.over(x + dx, y + dy + (k == 1) as i32 * -1, tone(g, t))
+                im.over(x + dx, y + dy - (k == 1) as i32, tone(g, t))
             }
         }
     }

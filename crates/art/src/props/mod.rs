@@ -368,8 +368,6 @@ fn blossom(im: &mut Img, x0: i32, y0: i32, w: i32, h: i32, season: usize, seed: 
     }
 }
 
-/// Outdoor and indoor set dressing.
-
 /// The fire in the great fireplace, cut to the shape of its arch: one of twelve frames that run on for ever.
 /// The last log and the iron dogs are drawn over it, so it burns inside and not in front.
 pub fn flames(k: u32) -> Img {

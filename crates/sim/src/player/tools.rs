@@ -1,0 +1,380 @@
+//! Swinging a tool, and what it does to whatever it hits.
+use super::*;
+
+impl World {
+    pub fn swing(&mut self, tool: ItemId, target: (i32, i32), charge: u8) {
+        if self.p.act.is_some() {
+            return;
+        }
+        if self.p.stamina <= 0.0 && !crate::loot::is_weapon(tool.key()) {
+            self.toast("You're exhausted. Eat something or get some rest.");
+            self.sfx("deny");
+            return;
+        }
+        let dur = match tool.key() {
+            k if crate::loot::blade(k).is_some() => crate::loot::blade(k).unwrap().dur,
+            "sword" => 0.28,
+            "scythe" => 0.30,
+            "can" => 0.40,
+            _ => 0.38,
+        };
+        self.sfx(match tool.key() {
+            "can" => "pour",
+            _ => "swing",
+        });
+        self.p.act = Some(Action { kind: ActKind::Swing(tool), t: 0.0, dur, done: false, target, charge });
+    }
+
+    pub(super) fn tire(&mut self, base: f32, skill: usize) {
+        let c = (base - self.p.level(skill) as f32 * 0.1).max(0.5);
+        self.p.stamina = (self.p.stamina - c).max(0.0);
+        if self.p.stamina == 0.0 {
+            self.toast("You're worn out...")
+        }
+    }
+
+    /// Apply a tool to the world immediately (animation already handled).
+    /// Following Mistria, a swing that achieves nothing costs no stamina.
+    pub fn perform(&mut self, tool: ItemId, t: (i32, i32), charge: u8) {
+        let m = self.p.map;
+        let key = tool.key();
+        let tier = self.p.tier(key);
+        match key {
+            "hoe" => {
+                let mut n = 0;
+                for (x, y) in charge_area(charge.min(tier), t, self.p.dir) {
+                    if let Some(Obj::Dig) = self.obj(m, x, y) {
+                        self.dig_up(x, y);
+                        n += 1;
+                    } else if self.till(x, y) {
+                        n += 1;
+                    }
+                }
+                if n > 0 {
+                    self.tire(2.0 + charge as f32, S_FARM);
+                    self.sfx("till");
+                }
+            }
+            "can" => {
+                let mut n = 0;
+                for (x, y) in charge_area(charge.min(tier), t, self.p.dir) {
+                    if m != MapId::Farm {
+                        break;
+                    }
+                    if let Some(s) = self.soil.get_mut(&(x, y)) {
+                        if !s.water {
+                            s.water = true;
+                            n += 1;
+                        }
+                        self.fx("water", x, y);
+                    }
+                }
+                self.count("water", n);
+                if n > 0 {
+                    self.tire(1.5 + charge as f32, S_FARM)
+                }
+            }
+            "scythe" => {
+                let (dx, dy) = self.p.dir.v();
+                let mut hit = false;
+                for (x, y) in [t, (t.0 + dy, t.1 + dx), (t.0 - dy, t.1 - dx)] {
+                    hit |= self.cut(x, y);
+                }
+                if hit {
+                    self.sfx("cut")
+                }
+            }
+            k if crate::loot::is_weapon(k) => {
+                self.sword_hit(k);
+                let (x, y) = t;
+                if matches!(self.obj(m, x, y), Some(Obj::Weed(_) | Obj::Crate(_))) {
+                    self.cut(x, y);
+                }
+            }
+            "axe" => self.chop(t.0, t.1, tier),
+            "pick" => self.pick(t.0, t.1, tier),
+            _ => {}
+        }
+    }
+
+    pub fn till(&mut self, x: i32, y: i32) -> bool {
+        if self.p.map != MapId::Farm || self.soil.contains_key(&(x, y)) || self.obj(MapId::Farm, x, y).is_some() {
+            return false;
+        }
+        if self.tile_blocked(MapId::Farm, x, y, false)
+            || !matches!(static_map(MapId::Farm).at(x, y), G::Grass | G::Meadow | G::Dirt)
+        {
+            return false;
+        }
+        if static_map(MapId::Farm).props.iter().any(|p| !p.soft() && p.covers(x, y)) {
+            return false;
+        }
+        let wet = self.raining();
+        self.soil.insert((x, y), Soil { water: wet, ..Default::default() });
+        self.fx("dirt", x, y);
+        self.count("till", 1);
+        if self.rng.chance(0.06) {
+            self.give(Stack::new(it("clay"), 1))
+        }
+        true
+    }
+
+    pub(super) fn cut(&mut self, x: i32, y: i32) -> bool {
+        let m = self.p.map;
+        match self.obj(m, x, y).cloned() {
+            Some(Obj::Weed(_)) => {
+                self.remove(m, x, y);
+                self.fx("leaf", x, y);
+                if self.rng.chance(0.6) {
+                    self.give(Stack::new(it("fiber"), 1))
+                }
+                if self.rng.chance(0.04) {
+                    self.give(Stack::new(it("turnip_seeds"), 2))
+                }
+                self.xp(S_FORAGE, 1);
+                true
+            }
+            Some(Obj::Grass(_)) => {
+                self.remove(m, x, y);
+                self.fx("leaf", x, y);
+                if self.rng.chance(0.5) {
+                    self.hay += 1;
+                    self.toast(format!("+1 hay in the loft ({})", self.hay));
+                }
+                true
+            }
+            Some(Obj::Crate(b)) => {
+                self.remove(m, x, y);
+                self.fx("wood", x, y);
+                self.sfx("break");
+                self.crate_loot(b);
+                true
+            }
+            _ => {
+                if m == MapId::Farm {
+                    if let Some(s) = self.soil.get(&(x, y)) {
+                        if let Some(c) = &s.crop {
+                            if c.dead {
+                                self.soil.get_mut(&(x, y)).unwrap().crop = None;
+                                self.fx("leaf", x, y);
+                                return true;
+                            }
+                            if c.ripe() {
+                                return self.harvest(x, y);
+                            }
+                        }
+                    }
+                }
+                false
+            }
+        }
+    }
+
+    pub(super) fn chop(&mut self, x: i32, y: i32, tier: u8) {
+        let m = self.p.map;
+        let dmg = [2, 3, 4, 6, 8, 12][tier.min(5) as usize] + if self.p.perk("lumberjack") { 2 } else { 0 };
+        let Some(o) = self.obj(m, x, y).cloned() else { return };
+        match o {
+            Obj::Tree { kind, stage, hp, fruit, age } => {
+                self.tire(2.0, S_WOOD);
+                self.sfx("chop");
+                self.fx("wood", x, y);
+                let hp = hp - dmg;
+                if hp > 0 {
+                    self.put(m, x, y, Obj::Tree { kind, stage, hp, fruit, age });
+                    self.fx("treehit", x, y);
+                    return;
+                }
+                self.remove(m, x, y);
+                self.sfx("treefall");
+                self.ev.push(Ev::Fx(
+                    if stage >= 3 { "treefall" } else { "leaf" },
+                    m,
+                    x as f32 * 16.0 + 8.0,
+                    y as f32 * 16.0 + 8.0,
+                ));
+                if stage >= 3 {
+                    let b = if self.p.perk("lumberjack") { 3 } else { 0 };
+                    let n = self.rng.range(9, 13) as u32 + b;
+                    self.give(Stack::new(it("wood"), n));
+                    let n = self.rng.range(2, 5) as u32;
+                    self.give(Stack::new(it("sap"), n));
+                    if kind < 10 {
+                        if self.rng.chance(0.6) {
+                            self.give(Stack::new(it(if crate::farm::evergreen(kind) { "pine_cone" } else { "acorn" }), 1))
+                        }
+                        self.put(m, x, y, Obj::Stump { hp: 6 });
+                    }
+                    self.xp(S_WOOD, 12);
+                    self.count("trees", 1);
+                } else {
+                    self.give(Stack::new(it("wood"), 2));
+                    self.xp(S_WOOD, 3);
+                }
+            }
+            Obj::Stump { hp } => {
+                self.tire(2.0, S_WOOD);
+                self.sfx("chop");
+                self.fx("wood", x, y);
+                if hp - dmg > 0 {
+                    self.put(m, x, y, Obj::Stump { hp: hp - dmg });
+                } else {
+                    self.remove(m, x, y);
+                    self.give(Stack::new(it("wood"), 4));
+                    self.xp(S_WOOD, 3);
+                }
+            }
+            Obj::BigStump { hp } => {
+                if tier < 1 {
+                    self.toast("The axe bounces off. You'll need a copper one.");
+                    self.sfx("deny");
+                    return;
+                }
+                self.tire(2.0, S_WOOD);
+                self.sfx("chop");
+                self.fx("wood", x, y);
+                if hp - dmg > 0 {
+                    self.put(m, x, y, Obj::BigStump { hp: hp - dmg });
+                } else {
+                    self.remove(m, x, y);
+                    self.give(Stack::new(it("hardwood"), 2));
+                    self.xp(S_WOOD, 25);
+                }
+            }
+            Obj::Twig => {
+                self.remove(m, x, y);
+                self.sfx("chop");
+                self.fx("wood", x, y);
+                self.tire(1.0, S_WOOD);
+                let n = self.rng.range(1, 2) as u32;
+                self.give(Stack::new(it("wood"), n));
+                self.xp(S_WOOD, 1);
+            }
+            Obj::Crate(_) => {
+                self.cut(x, y);
+            }
+            Obj::Machine { .. } | Obj::Chest(_) | Obj::Deco(_) => self.pick_up_object(x, y),
+            _ => {}
+        }
+    }
+
+    pub fn pick(&mut self, x: i32, y: i32, tier: u8) {
+        let m = self.p.map;
+        let dmg = [1, 2, 3, 4, 6, 9][tier.min(5) as usize] + self.p.buff("mining").max(0) / 2;
+        match self.obj(m, x, y).cloned() {
+            Some(Obj::Rock { kind, hp }) => {
+                if kind == 9 && tier < 2 {
+                    self.toast("That boulder needs an iron pickaxe.");
+                    self.sfx("deny");
+                    return;
+                }
+                self.tire(2.0, S_MINE);
+                self.fx("rock", x, y);
+                if hp - dmg > 0 {
+                    self.sfx("clink");
+                    self.put(m, x, y, Obj::Rock { kind, hp: hp - dmg });
+                } else {
+                    self.sfx("rockbreak");
+                    self.remove(m, x, y);
+                    self.rock_loot(kind, x, y);
+                }
+            }
+            Some(Obj::Crate(_)) => {
+                self.cut(x, y);
+            }
+            Some(Obj::Machine { .. } | Obj::Chest(_) | Obj::Deco(_)) => self.pick_up_object(x, y),
+            None if m == MapId::Farm => {
+                if let Some(s) = self.soil.get(&(x, y)) {
+                    if s.crop.is_none() || s.crop.as_ref().unwrap().dead {
+                        self.soil.remove(&(x, y));
+                        self.fx("dirt", x, y);
+                        self.sfx("till");
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    pub(super) fn rock_loot(&mut self, kind: u8, x: i32, y: i32) {
+        let deep = if self.p.map == MapId::Mine { self.mine.as_ref().map(|m| m.floor).unwrap_or(0) } else { 0 };
+        let bonus = self.p.perk("prospector") as u32;
+        let (id, n, xp): (&str, u32, u32) = match kind {
+            0 => ("stone", self.rng.range(1, 2) as u32, 2),
+            1..=5 => (ROCKS[kind as usize], self.rng.range(1, 3) as u32 + bonus, [5, 8, 11, 15, 25][kind as usize - 1]),
+            6 => {
+                let g: &[&str] = match deep / 20 {
+                    0 => &["quartz", "amethyst", "topaz"],
+                    1 => &["quartz", "aquamarine", "jade"],
+                    2 => &["amethyst", "emerald", "jade"],
+                    3 => &["ruby", "emerald", "diamond"],
+                    _ => &["diamond", "moonstone", "ruby"],
+                };
+                (*self.rng.pick(g), 1, 14)
+            }
+            7 => ("coal", self.rng.range(1, 2) as u32, 4),
+            8 => ("geode", 1, 8),
+            _ => ("stone", 12, 15),
+        };
+        self.give(Stack::new(it(id), n));
+        if kind == 0 {
+            if self.rng.chance(0.05 + self.luck().max(0.0) * 0.2) {
+                self.give(Stack::new(it("coal"), 1))
+            }
+            if self.rng.chance(0.012) {
+                self.give(Stack::new(it("geode"), 1))
+            }
+        }
+        self.xp(S_MINE, xp);
+        self.count("rocks", 1);
+        if self.p.map == MapId::Mine {
+            self.maybe_ladder(x, y, false)
+        }
+    }
+
+    pub(super) fn dig_up(&mut self, x: i32, y: i32) {
+        let m = self.p.map;
+        self.remove(m, x, y);
+        self.fx("dirt", x, y);
+        let arts: Vec<ItemId> =
+            (0..DATA.items.len()).map(|i| ItemId(i as u16)).filter(|i| i.def().cat == Cat::Artifact).collect();
+        // Prefer things the museum has not seen yet.
+        let new: Vec<_> = arts.iter().copied().filter(|a| !self.collection.contains_key(a.key())).collect();
+        let r = self.rng.f();
+        let id = if r < 0.5 && !new.is_empty() {
+            *self.rng.pick(&new)
+        } else if r < 0.65 {
+            *self.rng.pick(&arts)
+        } else if r < 0.8 {
+            it("clay")
+        } else if r < 0.9 {
+            it("geode")
+        } else {
+            it("moth_dust")
+        };
+        self.give(Stack::new(id, 1));
+        self.xp(S_ARCH, 15);
+        self.count("dig", 1);
+    }
+}
+
+/// Tiles affected by a charged hoe or watering can.
+pub fn charge_area(tier: u8, t: (i32, i32), d: Dir) -> Vec<(i32, i32)> {
+    let (dx, dy) = d.v();
+    let (px, py) = (-dy, dx); // perpendicular
+    let mut v = vec![];
+    let (len, half) = match tier {
+        0 => (1, 0),
+        1 => (3, 0),
+        2 => (5, 0),
+        3 => (3, 1),
+        4 => (6, 1),
+        _ => (5, 2),
+    };
+    for i in 0..len {
+        for j in -half..=half {
+            v.push((t.0 + dx * i + px * j, t.1 + dy * i + py * j));
+        }
+    }
+    v
+}

@@ -1,0 +1,338 @@
+//! Static maps: hand-placed outdoor areas built with small painting helpers, interiors parsed from text.
+use crate::data::*;
+use crate::rng::hash2;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::f32::consts::{PI, TAU};
+use std::sync::LazyLock;
+pub const TILE: f32 = 16.0;
+
+#[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Serialize, Deserialize)]
+pub enum MapId {
+    Farm,
+    FarmHouse,
+    Coop,
+    Barn,
+    Town,
+    Forest,
+    Beach,
+    Mountain,
+    Inn,
+    InnUp,
+    Store,
+    Smithy,
+    Carpenter,
+    Clinic,
+    Museum,
+    Manor,
+    Ranch,
+    BeachHut,
+    WitchHut,
+    Hermitage,
+    Void,
+    Mine,
+    Tearoom,
+    School,
+    Harbour,
+    NetLoft,
+    GableHouse,
+    LampHouse,
+    Bakery,
+}
+
+use MapId::*;
+
+mod interior;
+mod outdoors;
+mod paint;
+pub use interior::interior_entry;
+use interior::*;
+pub use outdoors::RING;
+use outdoors::*;
+
+pub const STATIC_MAPS: [MapId; 28] = [
+    Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
+    Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery,
+];
+
+impl MapId {
+    pub fn key(self) -> &'static str {
+        match self {
+            Farm => "farm",
+            FarmHouse => "farmhouse",
+            Coop => "coop",
+            Barn => "barn",
+            Town => "town",
+            Forest => "forest",
+            Beach => "beach",
+            Mountain => "mountain",
+            Inn => "inn",
+            InnUp => "inn_up",
+            Store => "store",
+            Smithy => "smithy",
+            Carpenter => "carpenter",
+            Clinic => "clinic",
+            Museum => "museum",
+            Manor => "manor",
+            Ranch => "ranch",
+            BeachHut => "beachhut",
+            WitchHut => "witchhut",
+            Hermitage => "hermitage",
+            Void => "void",
+            Mine => "mine",
+            Tearoom => "tearoom",
+            School => "school",
+            Harbour => "harbour",
+            NetLoft => "netloft",
+            GableHouse => "gablehouse",
+            LampHouse => "lamphouse",
+            Bakery => "bakery",
+        }
+    }
+    pub fn from_key(s: &str) -> Option<MapId> {
+        STATIC_MAPS.iter().copied().chain([Mine]).find(|m| m.key() == s)
+    }
+    pub fn title(self) -> &'static str {
+        match self {
+            Farm => "Wickfield Farm",
+            FarmHouse => "Farmhouse",
+            Coop => "Coop",
+            Barn => "Barn",
+            Town => "Wickmere Village",
+            Forest => "The Whisperwood",
+            Beach => "Lampwater Beach",
+            Mountain => "Hollow Ridge",
+            Inn => "The Lantern Rest",
+            InnUp => "Upstairs at the Inn",
+            Store => "Penhallow's General",
+            Smithy => "Stone & Stone, Smiths",
+            Carpenter => "Ashby Carpentry",
+            Clinic => "Wickmere Clinic",
+            Museum => "Wickmere Museum",
+            Manor => "The Quills' House",
+            Ranch => "Marsh Ranch",
+            BeachHut => "Boatwright's Hut",
+            WitchHut => "Sable's Cottage",
+            Hermitage => "The Hermitage",
+            Void => "Elsewhere",
+            Mine => "The Underglow",
+            Tearoom => "The Dog-Eared Page",
+            School => "Wickmere School",
+            Harbour => "Crane's Chandlery",
+            NetLoft => "The Net Loft",
+            GableHouse => "Gable House",
+            LampHouse => "The Lamp House",
+            Bakery => "Fennick & Fell, Bakers",
+        }
+    }
+    pub fn outdoor(self) -> bool {
+        matches!(self, Farm | Town | Forest | Beach | Mountain)
+    }
+}
+
+#[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]
+pub enum G {
+    Grass,
+    Meadow,
+    Dirt,
+    Cobble,
+    Sand,
+    Water,
+    Rock,
+    Cliff,
+    Plank,
+    Floor,
+    Rug,
+    Wall,
+    Void,
+    CaveFloor,
+    CaveWall,
+    Lava,
+}
+
+impl G {
+    pub fn solid(self) -> bool {
+        matches!(self, G::Cliff | G::Wall | G::Void | G::CaveWall | G::Lava)
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Prop {
+    pub kind: String,
+    /// Top-left tile of the footprint.
+    pub x: i32,
+    pub y: i32,
+    pub w: i32,
+    pub h: i32,
+    pub solid: bool,
+    pub var: u32,
+}
+
+impl Prop {
+    /// Loose greenery: it can be dug, built and planted over.
+    pub fn soft(&self) -> bool {
+        matches!(self.kind.as_str(), "tallgrass" | "beachgrass" | "wildflowers" | "fern" | "shrooms")
+    }
+    pub fn covers(&self, x: i32, y: i32) -> bool {
+        x >= self.x && x < self.x + self.w && y >= self.y && y < self.y + self.h
+    }
+}
+
+/// The tile (or pixel's tile) a point stands on.
+pub fn tile_at(x: f32, y: f32) -> (i32, i32) {
+    ((x / TILE).floor() as i32, (y / TILE).floor() as i32)
+}
+
+/// The first tile that will do, looking outward from `at` one ring at a time.
+pub fn nearest(at: (i32, i32), rings: std::ops::Range<i32>, will_do: impl Fn(i32, i32) -> bool) -> Option<(i32, i32)> {
+    rings.into_iter().find_map(|d| {
+        (-d..=d)
+            .flat_map(|a| (-d..=d).map(move |b| (a, b)))
+            .filter(|(a, b)| a.abs().max(b.abs()) == d)
+            .map(|(a, b)| (at.0 + a, at.1 + b))
+            .find(|t| will_do(t.0, t.1))
+    })
+}
+
+#[derive(Clone, Debug)]
+pub struct Warp {
+    pub x: i32,
+    pub y: i32,
+    pub to: MapId,
+    pub tx: i32,
+    pub ty: i32,
+}
+
+#[derive(Clone)]
+pub struct Map {
+    pub id: MapId,
+    pub w: i32,
+    pub h: i32,
+    pub g: Vec<G>,
+    pub solid: Vec<bool>,
+    /// Solid but short enough to hop over.
+    pub low: Vec<bool>,
+    /// Tiles where wild objects (trees, forage, debris) may appear.
+    pub wild: Vec<bool>,
+    pub props: Vec<Prop>,
+    pub spots: HashMap<String, (i32, i32)>,
+    pub warps: Vec<Warp>,
+    pub style: String,
+    /// Mine biome 0..4, otherwise 0
+    pub biome: u32,
+}
+
+impl Map {
+    pub fn blank(id: MapId, w: i32, h: i32, g: G) -> Map {
+        let n = (w * h) as usize;
+        Map {
+            id,
+            w,
+            h,
+            g: vec![g; n],
+            solid: vec![false; n],
+            low: vec![false; n],
+            wild: vec![false; n],
+            props: vec![],
+            spots: HashMap::new(),
+            warps: vec![],
+            style: String::new(),
+            biome: 0,
+        }
+    }
+
+    pub fn inside(&self, x: i32, y: i32) -> bool {
+        x >= 0 && y >= 0 && x < self.w && y < self.h
+    }
+
+    pub fn at(&self, x: i32, y: i32) -> G {
+        if self.inside(x, y) {
+            self.g[(y * self.w + x) as usize]
+        } else {
+            G::Void
+        }
+    }
+
+    pub fn set(&mut self, x: i32, y: i32, g: G) {
+        if self.inside(x, y) {
+            let i = (y * self.w + x) as usize;
+            self.g[i] = g;
+        }
+    }
+
+    pub fn is_solid(&self, x: i32, y: i32) -> bool {
+        !self.inside(x, y) || self.solid[(y * self.w + x) as usize] || self.at(x, y).solid()
+    }
+
+    pub fn is_wild(&self, x: i32, y: i32) -> bool {
+        self.inside(x, y) && self.wild[(y * self.w + x) as usize] && !self.is_solid(x, y)
+    }
+
+    pub fn warp_at(&self, x: i32, y: i32) -> Option<&Warp> {
+        self.warps.iter().find(|w| w.x == x && w.y == y)
+    }
+}
+
+static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
+    let mut m: HashMap<MapId, Map> = HashMap::new();
+    for id in STATIC_MAPS {
+        m.insert(
+            id,
+            match id {
+                Farm => farm(),
+                Town => town(),
+                Forest => forest(),
+                Beach => beach(),
+                Mountain => mountain(),
+                _ => interior(id),
+            },
+        );
+    }
+    // Interior doors lead back to the tile below the matching outdoor door.
+    let mut back: Vec<(MapId, MapId, i32, i32)> = vec![];
+    for o in [Farm, Town, Forest, Beach, Mountain] {
+        for w in &m[&o].warps {
+            if !w.to.outdoor() {
+                back.push((w.to, o, w.x, w.y + 1));
+            }
+        }
+    }
+    // The coop and barn are built during play; their outer doors are handled by the player code.
+    back.push((Coop, Farm, crate::player::COOP_DOOR.0, crate::player::COOP_DOOR.1 + 1));
+    back.push((Barn, Farm, crate::player::BARN_DOOR.0, crate::player::BARN_DOOR.1 + 1));
+    for (inside, out, x, y) in back {
+        let (dx, dy) = interior_door(inside);
+        let map = m.get_mut(&inside).unwrap();
+        for i in 0..2 {
+            map.warps.push(Warp { x: dx + i, y: dy, to: out, tx: x, ty: y });
+        }
+    }
+    // Caspian's rented room hangs off the inn.
+    let (dx, dy) = interior_door(InnUp);
+    let up = m.get_mut(&InnUp).unwrap();
+    for i in 0..2 {
+        up.warps.push(Warp { x: dx + i, y: dy, to: Inn, tx: 35, ty: 3 });
+    }
+    let (ex, ey) = interior_entry(InnUp);
+    let inn = m.get_mut(&Inn).unwrap();
+    inn.prop("stairs", 35, 2, 1, 1, false);
+    inn.warps.push(Warp { x: 35, y: 2, to: InnUp, tx: ex, ty: ey });
+    m
+});
+
+pub fn static_map(id: MapId) -> &'static Map {
+    MAPS.get(&id).unwrap_or(&MAPS[&Void])
+}
+
+/// Position of a `map.spot` reference.
+pub fn resolve_spot(s: &str) -> Option<(MapId, i32, i32)> {
+    // "+1" is one step to the right of the spot, for whoever came along
+    let (s, k) = match s.split_once('+') {
+        Some((s, k)) => (s, k.parse::<i32>().ok()?),
+        None => (s, 0),
+    };
+    let (m, p) = s.split_once('.')?;
+    let id = if p == "room_caspian" { InnUp } else { MapId::from_key(m)? };
+    let (x, y) = *static_map(id).spots.get(p)?;
+    Some((id, x + k, y))
+}

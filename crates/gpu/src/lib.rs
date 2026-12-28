@@ -91,7 +91,6 @@ impl Gpu {
             power_preference: PowerPreference::LowPower,
             compatible_surface: surface,
             force_fallback_adapter: software,
-            ..Default::default()
         }))
         .map_err(|e| e.to_string())?;
         let format = match surface {

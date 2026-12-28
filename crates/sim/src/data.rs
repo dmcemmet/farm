@@ -31,31 +31,9 @@ impl<'de> Deserialize<'de> for ItemId {
     }
 }
 
-#[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]
-pub enum Cat {
-    Tool,
-    Seed,
-    Sapling,
-    Crop,
-    Fruit,
-    Flower,
-    Forage,
-    Fish,
-    Animal,
-    Artisan,
-    Mineral,
-    Ore,
-    Bar,
-    Gem,
-    Artifact,
-    Resource,
-    Dish,
-    Machine,
-    Decor,
-    Monster,
-    Quest,
-    Special,
-    Fertilizer,
+crate::named! { /// What sort of thing an item is.
+Cat:
+    Tool, Seed, Sapling, Crop, Fruit, Flower, Forage, Fish, Animal, Artisan, Mineral, Ore, Bar, Gem, Artifact, Resource, Dish, Machine, Decor, Monster, Quest, Special, Fertilizer,
 }
 
 #[derive(Debug, Clone)]
@@ -290,14 +268,7 @@ fn hhmm(s: &str) -> u32 {
     v / 100 * 60 + v % 100
 }
 fn cat(s: &str) -> Cat {
-    use Cat::*;
-    [
-        Tool, Seed, Sapling, Crop, Fruit, Flower, Forage, Fish, Animal, Artisan, Mineral, Ore, Bar, Gem, Artifact, Resource,
-        Dish, Machine, Decor, Monster, Quest, Special, Fertilizer,
-    ]
-    .into_iter()
-    .find(|c| format!("{c:?}") == s)
-    .unwrap_or_else(|| panic!("bad category {s}"))
+    Cat::named(s).unwrap_or_else(|| panic!("bad category {s}"))
 }
 
 fn load() -> Data {

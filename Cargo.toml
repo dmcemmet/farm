@@ -16,6 +16,12 @@ ron = "0.12"
 png = "0.18"
 
 [workspace.lints.clippy]
+if_same_then_else = "allow" # neighbouring pixels that happen to share a colour
+needless_range_loop = "allow"
+neg_cmp_op_on_partial_ord = "allow" # a NaN has to count as "not above"
+should_implement_trait = "allow"
+precedence = "allow" # shifts and masks on packed colours
+manual_range_contains = "allow"
 # `x % 2 == 0` reads the same for signed and unsigned numbers
 manual_is_multiple_of = "allow"
 # drawing and set-up helpers take a place, a size and a few colours

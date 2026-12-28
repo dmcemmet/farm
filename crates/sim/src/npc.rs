@@ -326,7 +326,7 @@ impl World {
             let mut goal = self.sched_goal(i, now);
             if self.p.spouse == Some(i) {
                 goal = self.inn_goal(i, now).or(Some(
-                    if now < 540 || now > 1080 || self.raining() { "farmhouse.kitchen" } else { "farm.porch" }.to_string(),
+                    if !(540..=1080).contains(&now) || self.raining() { "farmhouse.kitchen" } else { "farm.porch" }.to_string(),
                 ));
             }
             if let Some(f) = self.festival_today() {

@@ -315,7 +315,7 @@ pub fn draw(
         }
     }
     if let Some(s) = w.p.held() {
-        let n = if s.id.def().cat == Cat::Tool { sim::farm::tool_name(s.id.key(), w.p.tier(s.id.key())) } else { s.name() };
+        let n = sim::farm::label(s, &w.p);
         if idle < 2.5 {
             cx.text_out(hx + 5 + w.p.sel as i32 * 21 - (font::text_w(&n) / 2 - 8).min(w.p.sel as i32 * 21), hy - 13, &n, CREAM)
         }

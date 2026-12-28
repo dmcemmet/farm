@@ -195,7 +195,7 @@ pub fn soil(mask: u8, wet: bool, fert: bool) -> Img {
     let r = ramp(if wet { 0x74492f } else { 0xb07c4c });
     for y in 0..16 {
         for x in 0..16 {
-            let edge = |on: bool, d: i32| on || d >= 1 + (hash(x / 2 + y / 2, d, 3) % 2) as i32;
+            let edge = |on: bool, d: i32| on || d > (hash(x / 2 + y / 2, d, 3) % 2) as i32;
             if !(edge(mask & 1 != 0, y) && edge(mask & 8 != 0, x) && edge(mask & 2 != 0, 15 - x) && edge(mask & 4 != 0, 15 - y)) {
                 continue;
             }

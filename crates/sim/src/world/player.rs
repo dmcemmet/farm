@@ -1,0 +1,157 @@
+//! The player: health, skills and belongings.
+use super::*;
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum ActKind {
+    Swing(ItemId),
+    Eat(ItemId),
+    Hold(ItemId),
+    Spell,
+    Pet,
+    Sleep,
+}
+
+#[derive(Clone, Debug)]
+pub struct Action {
+    pub kind: ActKind,
+    pub t: f32,
+    pub dur: f32,
+    pub done: bool,
+    pub target: (i32, i32),
+    pub charge: u8,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Buff {
+    pub kind: String,
+    pub amount: i32,
+    pub left: f32,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Player {
+    pub name: String,
+    pub farm: String,
+    pub avatar: Avatar,
+    pub map: MapId,
+    pub x: f32,
+    pub y: f32,
+    pub dir: Dir,
+    pub stamina: f32,
+    pub max_stamina: f32,
+    pub health: f32,
+    pub max_health: f32,
+    pub mana: f32,
+    pub max_mana: f32,
+    pub essence: u32,
+    pub gold: i64,
+    pub inv: Vec<Option<Stack>>,
+    pub sel: usize,
+    pub xp: [u32; 9],
+    pub perks: BTreeSet<String>,
+    pub spells: Vec<String>,
+    /// hoe, can, axe, pick, sword, rod : tier 0..=5
+    pub tiers: BTreeMap<String, u8>,
+    pub upgrading: Option<(String, u32)>,
+    pub buffs: Vec<Buff>,
+    pub house: u8,
+    pub spouse: Option<usize>,
+    #[serde(skip)]
+    pub z: f32,
+    #[serde(skip)]
+    pub vz: f32,
+    #[serde(skip)]
+    pub moving: bool,
+    #[serde(skip)]
+    pub swim: bool,
+    #[serde(skip)]
+    pub walk: f32,
+    #[serde(skip)]
+    pub act: Option<Action>,
+    #[serde(skip)]
+    pub charge: f32,
+    #[serde(skip)]
+    pub hurt: f32,
+    #[serde(skip)]
+    pub cool: f32,
+    #[serde(skip)]
+    pub armed: bool,
+    /// Sitting down; where they stood before.
+    #[serde(skip)]
+    pub seat: Option<(f32, f32)>,
+    #[serde(skip)]
+    pub rest: f32,
+    #[serde(skip)]
+    pub dance: f32,
+}
+
+pub const XP_TABLE: [u32; 10] = [100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000];
+
+impl Player {
+    pub fn level(&self, skill: usize) -> u32 {
+        XP_TABLE.iter().filter(|x| self.xp[skill] >= **x).count() as u32
+    }
+    pub fn perk(&self, id: &str) -> bool {
+        self.perks.contains(id)
+    }
+    pub fn tier(&self, tool: &str) -> u8 {
+        *self.tiers.get(tool).unwrap_or(&0)
+    }
+    pub fn held(&self) -> Option<&Stack> {
+        self.inv[self.sel].as_ref()
+    }
+    pub fn tile(&self) -> (i32, i32) {
+        tile_at(self.x, self.y - 2.0)
+    }
+    pub fn count(&self, id: ItemId) -> u32 {
+        self.inv.iter().flatten().filter(|s| s.id == id).map(|s| s.n).sum()
+    }
+    pub fn buff(&self, k: &str) -> i32 {
+        self.buffs.iter().filter(|b| b.kind == k).map(|b| b.amount).sum()
+    }
+    /// Add to the inventory; returns what did not fit.
+    pub fn give(&mut self, mut s: Stack) -> u32 {
+        add_to(&mut self.inv, &mut s);
+        s.n
+    }
+    pub fn has_room(&self, s: &Stack) -> bool {
+        let mut c = self.inv.clone();
+        let mut s = s.clone();
+        add_to(&mut c, &mut s);
+        s.n == 0
+    }
+    pub fn take(&mut self, id: ItemId, mut n: u32) -> bool {
+        if self.count(id) < n {
+            return false;
+        }
+        // lowest quality first
+        for q in 0..4 {
+            for slot in self.inv.iter_mut() {
+                if n == 0 {
+                    return true;
+                }
+                if let Some(s) = slot {
+                    if s.id == id && s.q == q {
+                        let k = s.n.min(n);
+                        s.n -= k;
+                        n -= k;
+                        if s.n == 0 {
+                            *slot = None
+                        }
+                    }
+                }
+            }
+        }
+        true
+    }
+    pub fn take_held(&mut self, n: u32) -> Option<Stack> {
+        let s = self.inv[self.sel].as_mut()?;
+        let mut out = s.clone();
+        out.n = n.min(s.n);
+        s.n -= out.n;
+        if s.n == 0 {
+            self.inv[self.sel] = None
+        }
+        Some(out)
+    }
+}

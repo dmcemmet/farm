@@ -203,7 +203,7 @@ fn voice(me: usize, src: &str) -> Voice {
                 tags: tags.split('+').map(|s| s.to_string()).collect(),
                 id: hash(&text),
                 text,
-                replies: p.map(|r| reply(r)).collect(),
+                replies: p.map(reply).collect(),
                 about: about(me, rest),
             });
         }

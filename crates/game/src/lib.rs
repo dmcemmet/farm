@@ -580,7 +580,7 @@ impl Game {
             Out::Save => self.save_settings(),
             Out::Title => {
                 menu = None;
-                self.to_title()
+                self.show_title()
             }
             Out::Quit => self.quit = true,
         }
@@ -607,7 +607,7 @@ impl Game {
             }
         }
     }
-    fn to_title(&mut self) {
+    fn show_title(&mut self) {
         self.screen = Screen::Title(title::Page::Main);
         self.w = title::backdrop();
         self.view = Default::default();

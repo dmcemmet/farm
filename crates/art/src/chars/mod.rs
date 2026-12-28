@@ -475,14 +475,12 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         for y in 0..th {
             for x in -wl - 2..wr + 2 {
                 let p = im.get(c + x, ty + y);
-                if p == top[2] || p == top[1] {
-                    if y % 4 == 1 || (x + 20) % 4 == 1 {
-                        im.set(
-                            c + x,
-                            ty + y,
-                            if y % 4 == 1 && (x + 20) % 4 == 1 { rgb(0xf0c898) } else { mix(p, rgb(0x3a1c2c), 0.5) },
-                        )
-                    }
+                if (p == top[2] || p == top[1]) && (y % 4 == 1 || (x + 20) % 4 == 1) {
+                    im.set(
+                        c + x,
+                        ty + y,
+                        if y % 4 == 1 && (x + 20) % 4 == 1 { rgb(0xf0c898) } else { mix(p, rgb(0x3a1c2c), 0.5) },
+                    )
                 }
             }
         }

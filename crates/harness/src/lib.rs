@@ -27,6 +27,18 @@ impl Rig {
     pub fn new(w: i32, h: i32) -> Rig {
         Rig { g: Game::new(Box::new(MemStore::default())), i: Input::new(w, h), frames: 0, still: 0, sounds: vec![], last: 0 }
     }
+    /// Have a villager the player knows wait on the tile below them. Returns who it is.
+    pub fn meet(&mut self, id: &str) -> usize {
+        let i = sim::data::npc_ix(id).unwrap();
+        let (map, (x, y)) = (self.g.w.p.map, self.g.w.p.tile());
+        let n = &mut self.g.w.npcs[i];
+        n.met = true;
+        n.map = map;
+        (n.x, n.y) = (x as f32 * TILE + 8.0, (y + 1) as f32 * TILE + 12.0);
+        n.path.clear();
+        n.pause = 60.0;
+        i
+    }
     /// In play, past the opening scene, on a sunny morning.
     pub fn world(season: u32, day: u32, hour: f32) -> Rig {
         let mut r = Rig::new(1440, 810);

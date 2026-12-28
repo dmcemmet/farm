@@ -7,65 +7,19 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::f32::consts::TAU;
 use std::sync::Arc;
 
+mod avatar;
+mod pack;
+mod player;
+pub use avatar::*;
+pub use pack::*;
+pub use player::*;
+
 /// Real seconds per in-game minute (Stardew's pace: 10 minutes every 7 seconds).
 pub const SEC_PER_MIN: f32 = 0.7;
-pub const DAY_START: f32 = 360.0;
-pub const DAY_END: f32 = 1560.0;
-pub const INV_SIZE: usize = 36;
-pub const HOTBAR: usize = 12;
 
-#[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
-pub struct Stack {
-    pub id: ItemId,
-    pub n: u32,
-    /// 0 normal, 1 silver, 2 gold, 3 lucent
-    #[serde(default)]
-    pub q: u8,
-    /// For preserves: what it was made from.
-    #[serde(default)]
-    pub of: Option<ItemId>,
-}
-impl Stack {
-    pub fn new(id: ItemId, n: u32) -> Self {
-        Stack { id, n, q: 0, of: None }
-    }
-    pub fn name(&self) -> String {
-        match self.of {
-            Some(o) => format!("{} {}", o.def().name, self.id.def().name),
-            None => self.id.def().name.clone(),
-        }
-    }
-    pub fn price(&self) -> i32 {
-        let mut p = self.id.def().price;
-        if let Some(o) = self.of {
-            let b = o.def().price;
-            p = match self.id.key() {
-                "jam" => b * 2 + 50,
-                "wine" => b * 3,
-                "juice" => b * 9 / 4,
-                "honey" => 110 + b * 2,
-                _ => p,
-            };
-        }
-        p * [4, 5, 6, 8][self.q.min(3) as usize] / 4
-    }
-    pub fn energy(&self) -> i32 {
-        self.id.def().energy * [10, 14, 18, 26][self.q.min(3) as usize] / 10
-    }
-    pub fn max(&self) -> u32 {
-        if self.id.def().cat == Cat::Tool {
-            1
-        } else {
-            999
-        }
-    }
-    pub fn same(&self, o: &Stack) -> bool {
-        self.id == o.id && self.q == o.q && self.of == o.of
-    }
-    pub fn giftable(&self) -> bool {
-        !matches!(self.id.def().cat, Cat::Tool | Cat::Quest | Cat::Machine | Cat::Seed | Cat::Sapling)
-    }
-}
+pub const DAY_START: f32 = 360.0;
+
+pub const DAY_END: f32 = 1560.0;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Crop {
@@ -77,6 +31,7 @@ pub struct Crop {
     #[serde(default)]
     pub dead: bool,
 }
+
 impl Crop {
     pub fn def(&self) -> &'static CropDef {
         &DATA.crops[crop_by_item(self.item).unwrap()]
@@ -85,6 +40,7 @@ impl Crop {
         !self.dead && self.stage as usize >= self.def().stages.len() && !self.regrowing
     }
 }
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Soil {
     pub water: bool,
@@ -139,6 +95,7 @@ pub enum Obj {
     Cache(u8, bool),
     Lift,
 }
+
 impl Obj {
     /// Something the player set down, rather than something that grew or fell there.
     pub fn placed(&self) -> bool {
@@ -172,6 +129,7 @@ pub enum Dir {
     Left,
     Right,
 }
+
 impl Dir {
     pub fn v(self) -> (i32, i32) {
         match self {
@@ -203,222 +161,6 @@ pub enum Weather {
     Storm,
     Snow,
     Wind,
-}
-
-/// Appearance choices from the character creator.
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
-pub struct Avatar {
-    pub skin: u8,
-    pub hair: u8,
-    pub haircol: u8,
-    pub eye: u8,
-    pub top: u8,
-    pub topcol: u8,
-    pub bottom: u8,
-    pub acc: u8,
-}
-impl Default for Avatar {
-    fn default() -> Self {
-        Avatar { skin: 1, hair: 3, haircol: 2, eye: 0, top: 0, topcol: 1, bottom: 0, acc: 0 }
-    }
-}
-pub const HAIRS: [&str; 12] =
-    ["short", "bob", "long", "ponytail", "bun", "curly", "spiky", "swept", "braid", "wavy", "pigtails", "afro"];
-pub const TOPS: [&str; 6] = ["overalls", "vest", "dress", "coat", "sweater", "shirt"];
-pub const ACCS: [&str; 8] = ["none", "glasses", "freckles", "earrings", "flower", "headband", "hat_straw", "beard"];
-pub const SKINS: [u32; 7] = [0xf8dcc4, 0xf0c49c, 0xd8a074, 0xb87c50, 0x8c5836, 0x64402a, 0xf0d0e0];
-pub const HAIRCOLS: [u32; 12] =
-    [0x2a2430, 0x4e3224, 0x8a4e2a, 0xb8482a, 0xe08838, 0xf0c860, 0xf0ece8, 0x8a92a8, 0xd86a90, 0x7a58c0, 0x4a80c8, 0x4a9a78];
-pub const EYECOLS: [u32; 6] = [0x5a3a24, 0x3f8a5a, 0x3a70b8, 0x8a8a98, 0xb87a28, 0x8a50b0];
-pub const CLOTHCOLS: [u32; 10] =
-    [0x3e64a8, 0xc84a3c, 0x4a8a4a, 0xe0a030, 0x7a4a9a, 0x3a8a90, 0xd0688a, 0x4a4a58, 0xe8e0d0, 0x8a5a38];
-pub const BOTTOMCOLS: [u32; 6] = [0x4a4a68, 0x6a4a34, 0x3a5a48, 0x2a2a34, 0x8a7a5a, 0x7a3a3a];
-impl Avatar {
-    pub fn look(&self) -> Look {
-        let p = |a: &[u32], i: u8| a[i as usize % a.len()];
-        let acc = ACCS[self.acc as usize % ACCS.len()];
-        Look {
-            skin: p(&SKINS, self.skin),
-            hair: HAIRS[self.hair as usize % HAIRS.len()].into(),
-            haircol: p(&HAIRCOLS, self.haircol),
-            eye: p(&EYECOLS, self.eye),
-            top: TOPS[self.top as usize % TOPS.len()].into(),
-            topcol: p(&CLOTHCOLS, self.topcol),
-            under: 0xf4ecdc,
-            bottom: p(&BOTTOMCOLS, self.bottom),
-            acc: if acc == "none" { vec![] } else { vec![acc.into()] },
-            build: "adult".into(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub enum ActKind {
-    Swing(ItemId),
-    Eat(ItemId),
-    Hold(ItemId),
-    Spell,
-    Pet,
-    Sleep,
-}
-#[derive(Clone, Debug)]
-pub struct Action {
-    pub kind: ActKind,
-    pub t: f32,
-    pub dur: f32,
-    pub done: bool,
-    pub target: (i32, i32),
-    pub charge: u8,
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct Buff {
-    pub kind: String,
-    pub amount: i32,
-    pub left: f32,
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct Player {
-    pub name: String,
-    pub farm: String,
-    pub avatar: Avatar,
-    pub map: MapId,
-    pub x: f32,
-    pub y: f32,
-    pub dir: Dir,
-    pub stamina: f32,
-    pub max_stamina: f32,
-    pub health: f32,
-    pub max_health: f32,
-    pub mana: f32,
-    pub max_mana: f32,
-    pub essence: u32,
-    pub gold: i64,
-    pub inv: Vec<Option<Stack>>,
-    pub sel: usize,
-    pub xp: [u32; 9],
-    pub perks: BTreeSet<String>,
-    pub spells: Vec<String>,
-    /// hoe, can, axe, pick, sword, rod : tier 0..=5
-    pub tiers: BTreeMap<String, u8>,
-    pub upgrading: Option<(String, u32)>,
-    pub buffs: Vec<Buff>,
-    pub house: u8,
-    pub spouse: Option<usize>,
-    #[serde(skip)]
-    pub z: f32,
-    #[serde(skip)]
-    pub vz: f32,
-    #[serde(skip)]
-    pub moving: bool,
-    #[serde(skip)]
-    pub swim: bool,
-    #[serde(skip)]
-    pub walk: f32,
-    #[serde(skip)]
-    pub act: Option<Action>,
-    #[serde(skip)]
-    pub charge: f32,
-    #[serde(skip)]
-    pub hurt: f32,
-    #[serde(skip)]
-    pub cool: f32,
-    #[serde(skip)]
-    pub armed: bool,
-    /// Sitting down; where they stood before.
-    #[serde(skip)]
-    pub seat: Option<(f32, f32)>,
-    #[serde(skip)]
-    pub rest: f32,
-    #[serde(skip)]
-    pub dance: f32,
-}
-
-pub const XP_TABLE: [u32; 10] = [100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000];
-impl Player {
-    pub fn level(&self, skill: usize) -> u32 {
-        XP_TABLE.iter().filter(|x| self.xp[skill] >= **x).count() as u32
-    }
-    pub fn perk(&self, id: &str) -> bool {
-        self.perks.contains(id)
-    }
-    pub fn tier(&self, tool: &str) -> u8 {
-        *self.tiers.get(tool).unwrap_or(&0)
-    }
-    pub fn held(&self) -> Option<&Stack> {
-        self.inv[self.sel].as_ref()
-    }
-    pub fn tile(&self) -> (i32, i32) {
-        tile_at(self.x, self.y - 2.0)
-    }
-    pub fn count(&self, id: ItemId) -> u32 {
-        self.inv.iter().flatten().filter(|s| s.id == id).map(|s| s.n).sum()
-    }
-    pub fn buff(&self, k: &str) -> i32 {
-        self.buffs.iter().filter(|b| b.kind == k).map(|b| b.amount).sum()
-    }
-    /// Add to the inventory; returns what did not fit.
-    pub fn give(&mut self, mut s: Stack) -> u32 {
-        add_to(&mut self.inv, &mut s);
-        s.n
-    }
-    pub fn has_room(&self, s: &Stack) -> bool {
-        let mut c = self.inv.clone();
-        let mut s = s.clone();
-        add_to(&mut c, &mut s);
-        s.n == 0
-    }
-    pub fn take(&mut self, id: ItemId, mut n: u32) -> bool {
-        if self.count(id) < n {
-            return false;
-        }
-        // lowest quality first
-        for q in 0..4 {
-            for slot in self.inv.iter_mut() {
-                if n == 0 {
-                    return true;
-                }
-                if let Some(s) = slot {
-                    if s.id == id && s.q == q {
-                        let k = s.n.min(n);
-                        s.n -= k;
-                        n -= k;
-                        if s.n == 0 {
-                            *slot = None
-                        }
-                    }
-                }
-            }
-        }
-        true
-    }
-    pub fn take_held(&mut self, n: u32) -> Option<Stack> {
-        let s = self.inv[self.sel].as_mut()?;
-        let mut out = s.clone();
-        out.n = n.min(s.n);
-        s.n -= out.n;
-        if s.n == 0 {
-            self.inv[self.sel] = None
-        }
-        Some(out)
-    }
-}
-pub fn add_to(inv: &mut [Option<Stack>], s: &mut Stack) {
-    for slot in inv.iter_mut().flatten() {
-        if slot.same(s) {
-            let k = (slot.max() - slot.n.min(slot.max())).min(s.n);
-            slot.n += k;
-            s.n -= k;
-        }
-    }
-    for slot in inv.iter_mut() {
-        if s.n > 0 && slot.is_none() {
-            let k = s.n.min(s.max());
-            *slot = Some(Stack { n: k, ..s.clone() });
-            s.n -= k;
-        }
-    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -683,51 +425,59 @@ impl World {
         w
     }
 
-    // ---- calendar ----
     pub fn season(&self) -> usize {
         (self.day / 28 % 4) as usize
     }
+
     pub fn dom(&self) -> u32 {
         self.day % 28 + 1
     }
+
     pub fn year(&self) -> u32 {
         self.day / 112 + 1
     }
+
     pub fn weekday(&self) -> usize {
         (self.day % 7) as usize
     }
+
     pub fn hour(&self) -> f32 {
         self.min / 60.0
     }
+
     /// When the sun comes up and goes down today. The longest day falls in the middle of summer, the shortest in the middle of winter.
     pub fn sun(&self) -> (f32, f32) {
         let k = ((self.day % 112) as f32 - 41.5) / 112.0 * TAU;
         (6.0 - 1.0 * k.cos(), 19.0 + 1.6 * k.cos())
     }
+
     /// Dark enough outside for lamps.
     pub fn is_dark(&self) -> bool {
         let (up, down) = self.sun();
         self.hour() > down - 0.9 || self.hour() < up + 0.5
     }
+
     /// The weather to be seen: a story scene can bring its own.
     pub fn sky(&self) -> Weather {
         self.scene.as_ref().and_then(|s| s.sky).unwrap_or(self.weather)
     }
+
     pub fn raining(&self) -> bool {
         matches!(self.sky(), Weather::Rain | Weather::Storm)
     }
+
     pub fn clock(&self) -> String {
         let m = (self.min as u32 / 10) * 10;
         let h = m / 60 % 24;
         let (h12, ap) = (if h % 12 == 0 { 12 } else { h % 12 }, if h < 12 { "am" } else { "pm" });
         format!("{}:{:02} {}", h12, m % 60, ap)
     }
+
     pub fn luck(&self) -> f32 {
         let mut r = Rng::mix(&[self.seed, self.day as u64, 77]);
         (r.f() * 2.0 - 1.0) * 0.1 + self.p.buff("luck") as f32 * 0.05
     }
 
-    // ---- helpers ----
     pub fn map(&self, id: MapId) -> &Map {
         if id == MapId::Mine {
             if let Some(m) = &self.mine {
@@ -736,33 +486,43 @@ impl World {
         }
         static_map(id)
     }
+
     pub fn obj(&self, m: MapId, x: i32, y: i32) -> Option<&Obj> {
         self.objs.get(&m)?.get(&(x, y))
     }
+
     pub fn obj_mut(&mut self, m: MapId, x: i32, y: i32) -> Option<&mut Obj> {
         self.objs.get_mut(&m)?.get_mut(&(x, y))
     }
+
     pub fn put(&mut self, m: MapId, x: i32, y: i32, o: Obj) {
         self.objs.entry(m).or_default().insert((x, y), o);
     }
+
     pub fn remove(&mut self, m: MapId, x: i32, y: i32) -> Option<Obj> {
         self.objs.get_mut(&m)?.remove(&(x, y))
     }
+
     pub fn flag(&self, f: &str) -> bool {
         self.flags.contains(f)
     }
+
     pub fn stat(&self, k: &str) -> u32 {
         *self.stats.get(k).unwrap_or(&0)
     }
+
     pub fn count(&mut self, k: &str, n: u32) {
         *self.stats.entry(k.into()).or_default() += n;
     }
+
     pub fn sfx(&mut self, s: &'static str) {
         self.ev.push(Ev::Sfx(s));
     }
+
     pub fn toast(&mut self, s: impl Into<String>) {
         self.ev.push(Ev::Toast(s.into()));
     }
+
     pub fn fx(&mut self, k: &'static str, tx: i32, ty: i32) {
         self.ev.push(Ev::Fx(k, self.p.map, tx as f32 * TILE + 8.0, ty as f32 * TILE + 8.0));
     }
@@ -781,6 +541,7 @@ impl World {
             self.toast("Bag full! The rest went to your shipping bin.");
         }
     }
+
     pub fn xp(&mut self, skill: usize, n: u32) {
         let a = self.p.level(skill);
         self.p.xp[skill] += n;
@@ -797,6 +558,7 @@ impl World {
             self.ev.push(Ev::Sfx("levelup"));
         }
     }
+
     pub fn add_renown(&mut self, n: u32) {
         let a = self.rank();
         self.renown += n;
@@ -809,9 +571,11 @@ impl World {
             self.sfx("fanfare");
         }
     }
+
     pub fn rank(&self) -> u32 {
         RANKS.iter().filter(|r| self.renown >= r.1).count() as u32
     }
+
     pub fn tile_blocked(&self, m: MapId, tx: i32, ty: i32, air: bool) -> bool {
         let map = self.map(m);
         if !map.inside(tx, ty) {
@@ -840,6 +604,7 @@ impl World {
         }
         false
     }
+
     pub fn box_blocked(&self, m: MapId, x: f32, y: f32, air: bool) -> bool {
         for (dx, dy) in [(-5.0, -6.0), (4.9, -6.0), (-5.0, -0.1), (4.9, -0.1)] {
             let (tx, ty) = tile_at(x + dx, y + dy);
@@ -850,7 +615,6 @@ impl World {
         false
     }
 
-    // ---- main tick ----
     pub fn tick(&mut self, dt: f32, c: &Control) {
         let dt = dt.min(0.1);
         if self.scene.is_some() {
@@ -941,6 +705,7 @@ impl World {
     pub fn save(&self) -> Result<String, String> {
         ron::to_string(self).map_err(|e| e.to_string())
     }
+
     pub fn load(s: &str) -> Result<World, String> {
         let mut w: World = ron::from_str(s).map_err(|e| e.to_string())?;
         // Villagers added by later versions of the game get appended.
@@ -976,6 +741,7 @@ impl World {
         }
         Ok(w)
     }
+
     pub fn arc_map(m: Map) -> Arc<Map> {
         Arc::new(m)
     }

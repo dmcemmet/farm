@@ -330,7 +330,7 @@ pub fn litter(biome: u32, v: u32) -> Img {
     let mut im = Img::new(20, 18);
     let glow = [0xf0b860u32, 0x70d8e8, 0xa8e078, 0xf08048, 0xf0d490][b];
     match v {
-        0 | 1 | 2 => {
+        0..=2 => {
             for i in 0..5 + v as i32 {
                 let q = 1.3 + hf(i, 1, v + 60) * 1.7;
                 stone(

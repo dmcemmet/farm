@@ -1087,7 +1087,7 @@ fn flat(m: &Map, x: i32, y: i32) -> u32 {
         } else if d < 5 {
             rgb(a)
         } else {
-            let q = ((x.rem_euclid(16) - 8).abs() + (y.rem_euclid(16) - 8).abs()) as i32;
+            let q = (x.rem_euclid(16) - 8).abs() + (y.rem_euclid(16) - 8).abs();
             if q == 6 {
                 rgb(b)
             } else if q < 3 {

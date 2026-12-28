@@ -78,7 +78,7 @@ pub(super) fn head(p: &mut Plant, row: &Row) {
                 let h = (5.0 + t * 5.0) * (0.75 + k as f32 * 0.07) + p.j(k as i32);
                 let w = ramp(if t > 0.6 { a } else { 0xc8dcb0 });
                 p.im.thick(CX + dx * 0.3, gy - 1.0, CX + dx * 0.7, gy - h * 0.6, 1.1, w[2 + (k > 1) as usize]);
-                let c = g[1 + (k + 1) / 2];
+                let c = g[1 + k.div_ceil(2)];
                 p.im.ell(CX + dx, gy - h, 2.2, 2.0, c);
                 p.im.set((CX + dx) as i32 - 1, (gy - h) as i32 - 1, g[4])
             }
@@ -170,7 +170,7 @@ pub(super) fn bush(p: &mut Plant, row: &Row) {
                     continue;
                 }
                 let q = 0.6 + t * 0.4;
-                p.paddle(CX, gy - 1.0, dx * q + p.j(k as i32) * 0.6, dy * q, s * 0.72, g[1], 1 + (k + 1) / 2)
+                p.paddle(CX, gy - 1.0, dx * q + p.j(k as i32) * 0.6, dy * q, s * 0.72, g[1], 1 + k.div_ceil(2))
             }
             spots = vec![(6.0, 30.5), (13.6, 31.0), (10.0, 29.6), (8.0, 26.4), (12.4, 27.0)];
         }
@@ -180,7 +180,7 @@ pub(super) fn bush(p: &mut Plant, row: &Row) {
             p.im.line(10, G, 10, (gy - h) as i32, g[1]);
             for (k, (dx, q)) in [(-4.6f32, 0.45f32), (4.4, 0.55), (-3.4, 0.8), (3.6, 0.9), (0.0, 1.05)].into_iter().enumerate() {
                 let e = p.j(k as i32 + 3) * 0.6;
-                p.leaf(CX, gy - h * q + 1.0, dx * (0.6 + t * 0.4) + e, -2.6 + e, 1.5, 1 + (k + 1) / 2)
+                p.leaf(CX, gy - h * q + 1.0, dx * (0.6 + t * 0.4) + e, -2.6 + e, 1.5, 1 + k.div_ceil(2))
             }
             spots = vec![(6.6, 27.6), (13.4, 26.4), (9.6, 23.6), (12.2, 30.0), (7.4, 22.8)];
         }
@@ -543,7 +543,7 @@ pub(super) fn stalks(p: &mut Plant, row: &Row) {
             for (k, (dx, dy)) in [(-4.4f32, -1.0f32), (4.4, -1.4), (-2.8, -3.8), (3.0, -4.0), (0.0, -4.8)].into_iter().enumerate()
             {
                 let z = p.j(k as i32 + 7) * 0.6;
-                p.leaf(CX + e * 0.8, gy - h, dx + z, dy, 1.4, 1 + (k + 1) / 2)
+                p.leaf(CX + e * 0.8, gy - h, dx + z, dy, 1.4, 1 + k.div_ceil(2))
             }
         }
         _ => {

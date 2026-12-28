@@ -5,16 +5,8 @@ use crate::npc::astar;
 use crate::rng::Rng;
 use crate::world::*;
 
-/// Something a villager can be seen doing.
-macro_rules! doings { ($($d:ident),* $(,)?) => {
-    #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-    pub enum Doing { $($d),* }
-    impl Doing {
-        /// By name, as the story scripts write it.
-        pub fn named(s: &str) -> Option<Doing> { [$(($d, stringify!($d))),*].into_iter().find(|d| d.1.eq_ignore_ascii_case(s)).map(|d| d.0) }
-    }
-} }
-doings! {
+crate::named! { /// Something a villager can be seen doing.
+Doing:
     Idle, Chat, Stroll, Gaze, Warm,
     // meals and evenings
     Eat, Drink, Cards, Cheer, Dance, Strum, Squeeze,
@@ -275,7 +267,7 @@ impl World {
             // every half hour a new set takes the floor
             let turn = (now - 1130) / 30;
             if let Some(k) = SETS[turn as usize % 3].iter().position(|n| *n == id) {
-                if !child && (k ^ 1) < 10 && self.dancer(turn, k ^ 1) {
+                if !child && k < 10 && self.dancer(turn, k ^ 1) {
                     return Some(format!("inn.dance{k}"));
                 }
             }
