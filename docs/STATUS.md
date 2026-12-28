@@ -1,6 +1,6 @@
 # Status
 
-Version 0.1: a playable prototype. All systems, places and people are in, and the story can be finished.
+Version 0.2: a playable prototype. All systems, places and people are in, and the story can be finished.
 
 ## Tested, and how
 

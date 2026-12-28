@@ -4,7 +4,7 @@
 
 <img src="../img/people/jory.png" alt="Jory" width="192">
 
-> Hey! You're the new farm! I load your crates! I'm Jory. I only dropped the one.
+> Hey! You're the one with the new farm! I'm Jory, and I load your crates! I've only dropped the one.
 
 Ottilie's nephew and deckhand, who drops things. Buys far more bread than one person can eat once Nell comes to the bakery.
 

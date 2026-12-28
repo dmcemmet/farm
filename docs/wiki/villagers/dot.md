@@ -59,3 +59,4 @@ Talks most about [Gus](../villagers/gus.md), [Pim](../villagers/pim.md), [Toby](
 ### Teaches you
 
 - <img src="../img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](../items.md#apple_pie) at 3 hearts
+- <img src="../img/items/mulled_wine.png" alt="" width="24">&nbsp;[Mulled Wine](../items.md#mulled_wine) at 5 hearts

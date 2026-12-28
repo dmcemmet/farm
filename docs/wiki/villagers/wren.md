@@ -62,3 +62,7 @@ Talks most about [Percival](../villagers/percival.md).
 ### Notices
 
 - [Overdue](../notices.md#marks): Ask Greta about her overdue book.
+
+### Teaches you
+
+- <img src="../img/items/lavender_shortbread.png" alt="" width="24">&nbsp;[Lavender Shortbread](../items.md#lavender_shortbread) at 2 hearts

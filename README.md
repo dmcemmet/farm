@@ -74,9 +74,9 @@ It unfolds over five acts and a finale at whatever pace you farm. Then the villa
 
 ![The night of the flood](docs/img/cut_flood.png)
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-six villagers" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all thirty-seven villagers" width="100%">
 
-**Thirty-six people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+**Thirty-seven people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
 
 **A hundred conversations each, and more.** Everybody has their own way of speaking and their own ten-chapter story, told a little at a time as you grow close: somebody is grieving, somebody is secretly in love, somebody is thinking of leaving. Your answers matter to them and to each other, there are no wrong ones, and nothing is ever missed by being busy. They gossip among themselves, go fishing together on their days off, and pin up small jobs that grow out of their own lives.
 
@@ -112,7 +112,7 @@ A farm a few good years in, through the seasons:
 
 ![The Long Lantern lit again, out on the headland](docs/img/town_lantern.png)
 
-Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are fifteen buildings to walk into, among them a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
+Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are sixteen buildings to walk into, among them a post office that sends birthday cards, a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
 
 | The square | The quay |
 |---|---|
@@ -168,7 +168,7 @@ The museum wants one of everything you dig up. The smith improves tools, the car
 
 ![Willows round the witch's pond in autumn](docs/img/forest_pond.png)
 
-Ten kinds of tree grow wild, in stands: willows by water, spruce and pine on the heights, hawthorn that flowers in spring and carries berries through the snow. Forage changes with the season. Fish show as shadows in the water, so cast just ahead of them, then keep the bar over the fish. Any shore is a place to swim, and there are things to dive for.
+Ten kinds of tree grow wild, in stands: willows by water, spruce and pine on the heights, hawthorn that flowers in spring and carries berries through the snow. Forage changes with the season. Fish show as shadows in the water, so cast just ahead of them, then play it on the line: let it run, lean the rod against it, and reel while it rests. Wild flowers and fruit turn into cordials, jams and wines, once a friend has told you how. Any shore is a place to swim, and there are things to dive for.
 
 ## The mine
 

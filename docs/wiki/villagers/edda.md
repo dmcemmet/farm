@@ -4,7 +4,7 @@
 
 <img src="../img/people/edda.png" alt="Edda" width="192">
 
-> Hello there. I'm Edda. Is that jumper *itchy*? Let me look at it. Oh, that won't do at all.
+> Hello there, I'm Edda. That jumper of yours looks *itchy*. Let me feel it. Oh, that won't do at all.
 
 Weaves at the ranch, on a loom older than the inn. Hollis's wife. Edda is the one who opens the door to the yellow room.
 
@@ -58,3 +58,7 @@ Talks most about [Hollis](../villagers/hollis.md), [Bram](../villagers/bram.md),
 ### Notices
 
 - [Something to Mend With](../notices.md#thread): Bring Edda 1 rabbit wool.
+
+### Teaches you
+
+- <img src="../img/items/pickled_radish.png" alt="" width="24">&nbsp;[Pickled Radishes](../items.md#pickled_radish) at 2 hearts

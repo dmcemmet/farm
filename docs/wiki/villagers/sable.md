@@ -4,7 +4,7 @@
 
 <img src="../img/people/sable.png" alt="Sable" width="192">
 
-> You have dirt on your nose and a moth on your shoulder. No? Look again in a month. I'm Sable.
+> You have dirt on your nose, and a moth on your shoulder. No? Then look again in a month. I'm Sable, and I'm usually early.
 
 Lives alone in the Whisperwood with herbs, a telescope and very little patience. She once found that a star was missing, and nobody would print it.
 

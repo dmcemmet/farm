@@ -4,7 +4,7 @@
 
 <img src="../img/people/percival.png" alt="Percival" width="192">
 
-> Good morning! Or afternoon. I set the clock myself, so it's anyone's guess. Percival Thorne. I teach.
+> Good morning! Or good afternoon. I set the school clock myself, so it's anyone's guess. I'm Percival Thorne, and I teach.
 
 The schoolteacher. Stammers a little, reads out the names of children who left long ago, and has been hiding flowers in library books.
 

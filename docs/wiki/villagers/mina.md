@@ -4,7 +4,7 @@
 
 <img src="../img/people/mina.png" alt="Mina" width="192">
 
-> Penhallow's General. Seeds in season, always fresh. Odile had an account here. You're starting a new one, dear.
+> Welcome to Penhallow's General, dear. We've got seeds for every season, and they're always fresh. Odile had an account here, so I've started a new one for you.
 
 Owns the general store and knows what everything costs. Closed on Wednesdays, for reasons she won't give. Oswin's wife and Poppy's mother.
 
@@ -59,3 +59,7 @@ Talks most about [Oswin](../villagers/oswin.md), [Poppy](../villagers/poppy.md),
 ### Notices
 
 - [Stock Taking](../notices.md#ledger): Mina would like to see more on the shelves. Ship 40 things from the farm.
+
+### Teaches you
+
+- <img src="../img/items/candied_violets.png" alt="" width="24">&nbsp;[Candied Violets](../items.md#candied_violets) at 3 hearts

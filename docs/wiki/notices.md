@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-36 small jobs, each growing out of somebody's own story. A card stays up until you take it, a job waits until you've done it, and leaving either alone costs nothing. A board shows 3 at a time.
+37 small jobs, each growing out of somebody's own story. A card stays up until you take it, a job waits until you've done it, and leaving either alone costs nothing. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -274,6 +274,19 @@ From [Nell](villagers/nell.md), once *A Bakery of Their Own* is finished, after 
 3. Tell Nell that the oats came home. *(Talk to [Nell](villagers/nell.md))*
 
 **Reward:** <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×6, <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) ×8
+
+### <a id="parcel"></a>No Known Address
+
+From [Rufus](villagers/rufus.md), once *The Net Loft* is finished, after 1 chapter of Rufus's story.
+
+> Wanted: somebody with a cloth and a bit of patience. I've a parcel here that's lost its label. - R. Lark, Post Office
+
+1. Bring Rufus some cloth to wrap a parcel again. *(Bring <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) to [Rufus](villagers/rufus.md))*
+2. Ask Bettany who 'the one with the cold' is. *(Talk to [Bettany](villagers/bettany.md))*
+3. Take the parcel to Cass. *(Talk to [Cass](villagers/cass.md))*
+4. Tell Rufus that the parcel got there. *(Talk to [Rufus](villagers/rufus.md))*
+
+**Reward:** <img src="img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](items.md#apple_pie), 500g
 
 ## Harbour Notices
 

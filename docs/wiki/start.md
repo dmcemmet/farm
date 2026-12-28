@@ -22,7 +22,9 @@ Before you move in you choose a name, age, build, face, hair and clothes. Up and
 6. **Read the notice boards.** Neighbours want small things and pay well for them.
 7. **Get the village to rank 2** and the mine can be opened. Fish while you wait: the river in town is a good start.
 
-The journal keeps track of all of this.
+The journal keeps track of all of this. The radio by the hearth has four programmes, new every morning: tomorrow's weather, what's on, tips, and letters with a story that goes on from day to day.
+
+![The radio](../img/ui_radio.png)
 
 ## A day
 

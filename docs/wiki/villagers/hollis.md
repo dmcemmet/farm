@@ -62,3 +62,4 @@ Talks most about [Edda](../villagers/edda.md), [Oswin](../villagers/oswin.md).
 ### Teaches you
 
 - <img src="../img/items/yam_roast.png" alt="" width="24">&nbsp;[Honeyed Yams](../items.md#yam_roast) at 3 hearts
+- <img src="../img/items/rowan_relish.png" alt="" width="24">&nbsp;[Rowan Relish](../items.md#rowan_relish) at 5 hearts

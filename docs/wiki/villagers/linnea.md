@@ -69,3 +69,4 @@ Talks most about [Sable](../villagers/sable.md), [Dot](../villagers/dot.md), [Ba
 ### Teaches you
 
 - <img src="../img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](../items.md#berry_tea) at 2 hearts
+- <img src="../img/items/rosehip_syrup.png" alt="" width="24">&nbsp;[Rosehip Syrup](../items.md#rosehip_syrup) at 3 hearts

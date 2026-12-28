@@ -6,7 +6,14 @@
 
 ![Fishing](../img/fishing.png)
 
-Hold to cast further. Dark shapes in the water are fish: drop the float close to one and it'll come. Press when the float dips, then hold and let go to keep the bar over the fish until it's landed. Never letting it out of the bar makes for a better fish. <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) halves the wait, and each level and each new rod makes the bar longer. Now and then something else comes up too: <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode), <img src="img/items/old_coin.png" alt="" width="24">&nbsp;[Lampkeeper Coin](items.md#old_coin), <img src="img/items/sea_glass.png" alt="" width="24">&nbsp;[Sea Glass](items.md#sea_glass), <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal), <img src="img/items/silver_ore.png" alt="" width="24">&nbsp;[Silver Ore](items.md#silver_ore), <img src="img/items/topaz.png" alt="" width="24">&nbsp;[Topaz](items.md#topaz), <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait), <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float).
+Hold to cast further. Dark shapes in the water are fish: drop the float close to one and it'll come. Press when the float dips, and it's on the line.
+
+- **While it rests**, hold to reel it in.
+- **When it runs**, let go, and lean the rod the other way: that tires it. The arrow shows which way.
+- **When it leaps**, let go at once.
+- The rod shows how hard it's pulling. If it turns red the line parts, and if the fish gets too far out it's gone.
+
+Never letting the rod reach red makes for a better fish. Each level and each new rod makes the line stronger, and <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) halves the wait. Now and then something else comes up too: <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode), <img src="img/items/old_coin.png" alt="" width="24">&nbsp;[Lampkeeper Coin](items.md#old_coin), <img src="img/items/sea_glass.png" alt="" width="24">&nbsp;[Sea Glass](items.md#sea_glass), <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal), <img src="img/items/silver_ore.png" alt="" width="24">&nbsp;[Silver Ore](items.md#silver_ore), <img src="img/items/topaz.png" alt="" width="24">&nbsp;[Topaz](items.md#topaz), <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait), <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float).
 
 | Fish | Where | Season | Hours | Weather | Difficulty | Swims | Sells for |
 |---|---|---|---|---|---|---|---|

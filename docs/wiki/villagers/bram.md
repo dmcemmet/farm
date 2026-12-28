@@ -4,7 +4,7 @@
 
 <img src="../img/people/bram.png" alt="Bram" width="192">
 
-> Bram Ashby. Coops, barns, house extensions. You bring the timber, I bring the level.
+> I'm Bram Ashby. I do coops, barns and house extensions. You bring the timber, and I bring the level.
 
 Carpenter. Builds the village back up and means it literally. A widower and Rowan's father, better with oak than with words.
 

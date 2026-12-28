@@ -1,6 +1,6 @@
 # Controls
 
-The game never asks which key was pressed. Every device is turned into the same short list of intentions (`Act` in `crates/game/src/input.rs`), and on-screen prompts follow whatever was touched last. Prompts can be fixed in Settings, which also has a page showing all of this. The buttons are drawn in `crates/art/src/keys.rs`.
+The game never asks which key was pressed. Every device is turned into the same short list of intentions (`Act` in `crates/game/src/input.rs`), and on-screen prompts follow whatever was touched last. With a keyboard and mouse, menus show mouse buttons while you point and keys while you use the keys, and both always work. Prompts can be fixed in Settings, which also has a page showing all of this. The buttons are drawn in `crates/art/src/keys.rs`.
 
 ## Keyboard
 
@@ -15,9 +15,9 @@ Keys go by position, so WASD is a cross on any layout.
 | Space | jump; dive while swimming; while walking in the mine, leap clear | |
 | 1 to 0, `[` `]` | hotbar | |
 | Tab, I | bag | close the bag |
-| M, J | map, journal | |
-| R | cast; Shift+R changes spell | next tab |
-| Q | | previous tab |
+| M, J | map, journal | go to that tab; again to close |
+| R, Page Down | R casts; Shift+R changes spell | next tab |
+| Q, Page Up | | previous tab |
 | X | | half a stack, five at a time |
 | Z | | sort the bag |
 | Esc | pause | back |
@@ -27,6 +27,14 @@ Keys go by position, so WASD is a cross on any layout.
 ## Mouse
 
 Left click uses the held item on the tile under the pointer, within reach. Seeds, machines and decorations can go up to four tiles away, and corners mark the tile while you hold one. The pickaxe takes up tilled soil and the farm's old paths, a strip of three tiles at a swing. If that tile plainly wants something else (a villager, a ripe crop, a door), the click does that instead. Holding a gift, it gives it. Right click always talks or opens; in menus it takes half. The wheel turns the hotbar and scrolls lists. Hold left to charge an upgraded tool or a weapon. A blow goes towards the pointer; without one it goes towards the nearest monster.
+
+## Fishing
+
+Hold *use* to draw the rod back and let go to cast. When the float goes under, press *use*. Hold it to reel while the fish rests. When it runs, let go, or the line will part, and lean the rod against it with the stick, the keys or the pointer. The arrow by the float shows which way.
+
+## Typing
+
+Names are typed on the keyboard. On a Steam Deck, or with a controller in Steam, choosing a text box brings up Steam's own on-screen keyboard.
 
 ## Trackpads, and Macs in particular
 
@@ -51,8 +59,8 @@ Xbox names; PlayStation pads show their own.
 | Y | bag | close |
 | LB, RB | hotbar | tabs |
 | Right stick, flick | hotbar | |
-| LT | cast | |
-| View, Menu | map, pause | , back |
+| LT | cast; with L3 held, change spell | |
+| View, Menu | map, pause | map tab, back |
 | L3, R3 | walk slowly on or off, journal | |
 
 Rumble marks hits, bites and falling trees, and can be turned off.

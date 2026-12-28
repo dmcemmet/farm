@@ -4,7 +4,7 @@
 
 <img src="../img/people/emeric.png" alt="Emeric" width="192">
 
-> Emeric. Smith. Bring ore, bring bars, bring blunt tools. Small talk costs extra. ...That was a joke.
+> I'm Emeric, the smith. Bring me ore, or bars, or blunt tools. Small talk costs extra. ...That was a joke.
 
 The blacksmith, Greta's grandson. Says little, breaks nothing, and makes iron roses in secret.
 

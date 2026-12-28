@@ -4,7 +4,7 @@
 
 <img src="../img/people/maren.png" alt="Maren" width="192">
 
-> New boots on the pier! You're Odile's kin. I'm Maren. I build boats nobody has ordered yet.
+> New boots on the pier! You must be Odile's kin. I'm Maren, and I build boats that nobody has ordered yet.
 
 Builds boats on Lampwater Beach that nobody has ordered yet. Her mother sailed out the year the Lantern went dark and couldn't find her way back. Shares a hut, and an unfinished argument, with Nettie.
 

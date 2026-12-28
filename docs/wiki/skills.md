@@ -32,19 +32,19 @@ Teaches: <img src="img/items/mayo_maker.png" alt="" width="24">&nbsp;[Mayo Whisk
 
 Landing fish. Hard ones and perfect catches earn more.
 
-Teaches: <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) (1), <img src="img/items/sashimi.png" alt="" width="24">&nbsp;[Sashimi](items.md#sashimi) (2).
+Teaches: <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) (1), <img src="img/items/cork_float.png" alt="" width="24">&nbsp;[Cork Float](items.md#cork_float) (2), <img src="img/items/silk_line.png" alt="" width="24">&nbsp;[Braided Line](items.md#silk_line) (4), <img src="img/items/sashimi.png" alt="" width="24">&nbsp;[Sashimi](items.md#sashimi) (2).
 
 | Perk | Level | Essence | What it does |
 |---|---|---|---|
 | **Fishmonger** | 2 | 15 | Fish sell for 25% more |
-| **Steady Line** | 5 | 45 | Fish escape more slowly |
+| **Steady Line** | 5 | 45 | Running fish take less line |
 | **Lucky Hook** | 8 | 100 | More treasure while fishing |
 
 ## Mining
 
 Breaking rocks and ore, and smelting.
 
-Teaches: <img src="img/items/furnace.png" alt="" width="24">&nbsp;[Furnace](items.md#furnace) (1), <img src="img/items/lamp_post.png" alt="" width="24">&nbsp;[Lamp Post](items.md#lamp_post) (3).
+Teaches: <img src="img/items/furnace.png" alt="" width="24">&nbsp;[Furnace](items.md#furnace) (1), <img src="img/items/lamp_post.png" alt="" width="24">&nbsp;[Lamp Post](items.md#lamp_post) (3), <img src="img/items/carbide_lamp.png" alt="" width="24">&nbsp;[Carbide Lamp](items.md#carbide_lamp) (2).
 
 | Perk | Level | Essence | What it does |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Teaches: <img src="img/items/furnace.png" alt="" width="24">&nbsp;[Furnace](item
 
 Beating monsters.
 
-Teaches: <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starlight Jelly](items.md#starlight_jelly) (6).
+Teaches: <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starlight Jelly](items.md#starlight_jelly) (6), <img src="img/items/whetstone.png" alt="" width="24">&nbsp;[Whetstone](items.md#whetstone) (2), <img src="img/items/iron_buckler.png" alt="" width="24">&nbsp;[Iron Buckler](items.md#iron_buckler) (3).
 
 | Perk | Level | Essence | What it does |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Teaches: <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starl
 
 Felling trees and clearing stumps.
 
-Teaches: <img src="img/items/garden_bench.png" alt="" width="24">&nbsp;[Garden Bench](items.md#garden_bench) (3).
+Teaches: <img src="img/items/garden_bench.png" alt="" width="24">&nbsp;[Garden Bench](items.md#garden_bench) (3), <img src="img/items/work_gloves.png" alt="" width="24">&nbsp;[Work Gloves](items.md#work_gloves) (2).
 
 | Perk | Level | Essence | What it does |
 |---|---|---|---|
@@ -80,6 +80,8 @@ Teaches: <img src="img/items/garden_bench.png" alt="" width="24">&nbsp;[Garden B
 
 Picking wild things and cutting weeds.
 
+Teaches: <img src="img/items/walking_boots.png" alt="" width="24">&nbsp;[Walking Boots](items.md#walking_boots) (3), <img src="img/items/gather_basket.png" alt="" width="24">&nbsp;[Gathering Basket](items.md#gather_basket) (2), <img src="img/items/hedgerow_salad.png" alt="" width="24">&nbsp;[Hedgerow Salad](items.md#hedgerow_salad) (2).
+
 | Perk | Level | Essence | What it does |
 |---|---|---|---|
 | **Gatherer** | 2 | 15 | 25% chance to forage double |
@@ -90,7 +92,7 @@ Picking wild things and cutting weeds.
 
 Cooking, and emptying kegs, crocks and presses.
 
-Teaches: <img src="img/items/mill.png" alt="" width="24">&nbsp;[Hand Mill](items.md#mill) (3), <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) (2), <img src="img/items/omelette.png" alt="" width="24">&nbsp;[Farm Omelette](items.md#omelette) (1), <img src="img/items/veg_medley.png" alt="" width="24">&nbsp;[Vegetable Medley](items.md#veg_medley) (2), <img src="img/items/rhubarb_pie.png" alt="" width="24">&nbsp;[Rhubarb Pie](items.md#rhubarb_pie) (4), <img src="img/items/pumpkin_pie.png" alt="" width="24">&nbsp;[Pumpkin Pie](items.md#pumpkin_pie) (6), <img src="img/items/pumpkin_soup.png" alt="" width="24">&nbsp;[Pumpkin Soup](items.md#pumpkin_soup) (5), <img src="img/items/corn_chowder.png" alt="" width="24">&nbsp;[Corn Chowder](items.md#corn_chowder) (3), <img src="img/items/tomato_stew.png" alt="" width="24">&nbsp;[Tomato Stew](items.md#tomato_stew) (3), <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) (5), <img src="img/items/cheese_board.png" alt="" width="24">&nbsp;[Cheese Board](items.md#cheese_board) (7), <img src="img/items/garden_slaw.png" alt="" width="24">&nbsp;[Garden Slaw](items.md#garden_slaw) (2), <img src="img/items/asparagus_eggs.png" alt="" width="24">&nbsp;[Eggs and Asparagus](items.md#asparagus_eggs) (4), <img src="img/items/cucumber_bites.png" alt="" width="24">&nbsp;[Cucumber Bites](items.md#cucumber_bites) (3), <img src="img/items/raspberry_fool.png" alt="" width="24">&nbsp;[Raspberry Fool](items.md#raspberry_fool) (5), <img src="img/items/roast_roots.png" alt="" width="24">&nbsp;[Roast Roots](items.md#roast_roots) (6), <img src="img/items/broccoli_bake.png" alt="" width="24">&nbsp;[Broccoli Bake](items.md#broccoli_bake) (6), <img src="img/items/winter_hash.png" alt="" width="24">&nbsp;[Winter Hash](items.md#winter_hash) (4), <img src="img/items/starlit_supper.png" alt="" width="24">&nbsp;[Starlit Supper](items.md#starlit_supper) (9).
+Teaches: <img src="img/items/mill.png" alt="" width="24">&nbsp;[Hand Mill](items.md#mill) (3), <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) (2), <img src="img/items/omelette.png" alt="" width="24">&nbsp;[Farm Omelette](items.md#omelette) (1), <img src="img/items/veg_medley.png" alt="" width="24">&nbsp;[Vegetable Medley](items.md#veg_medley) (2), <img src="img/items/rhubarb_pie.png" alt="" width="24">&nbsp;[Rhubarb Pie](items.md#rhubarb_pie) (4), <img src="img/items/pumpkin_pie.png" alt="" width="24">&nbsp;[Pumpkin Pie](items.md#pumpkin_pie) (6), <img src="img/items/pumpkin_soup.png" alt="" width="24">&nbsp;[Pumpkin Soup](items.md#pumpkin_soup) (5), <img src="img/items/corn_chowder.png" alt="" width="24">&nbsp;[Corn Chowder](items.md#corn_chowder) (3), <img src="img/items/tomato_stew.png" alt="" width="24">&nbsp;[Tomato Stew](items.md#tomato_stew) (3), <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) (5), <img src="img/items/cheese_board.png" alt="" width="24">&nbsp;[Cheese Board](items.md#cheese_board) (7), <img src="img/items/garden_slaw.png" alt="" width="24">&nbsp;[Garden Slaw](items.md#garden_slaw) (2), <img src="img/items/asparagus_eggs.png" alt="" width="24">&nbsp;[Eggs and Asparagus](items.md#asparagus_eggs) (4), <img src="img/items/cucumber_bites.png" alt="" width="24">&nbsp;[Cucumber Bites](items.md#cucumber_bites) (3), <img src="img/items/raspberry_fool.png" alt="" width="24">&nbsp;[Raspberry Fool](items.md#raspberry_fool) (5), <img src="img/items/roast_roots.png" alt="" width="24">&nbsp;[Roast Roots](items.md#roast_roots) (6), <img src="img/items/broccoli_bake.png" alt="" width="24">&nbsp;[Broccoli Bake](items.md#broccoli_bake) (6), <img src="img/items/winter_hash.png" alt="" width="24">&nbsp;[Winter Hash](items.md#winter_hash) (4), <img src="img/items/starlit_supper.png" alt="" width="24">&nbsp;[Starlit Supper](items.md#starlit_supper) (9), <img src="img/items/pressed_apple.png" alt="" width="24">&nbsp;[Pressed Apple Juice](items.md#pressed_apple) (2).
 
 | Perk | Level | Essence | What it does |
 |---|---|---|---|

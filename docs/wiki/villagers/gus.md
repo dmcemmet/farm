@@ -4,7 +4,7 @@
 
 <img src="../img/people/gus.png" alt="Gus" width="192">
 
-> You the farmer? You grow, I cook, everyone cries with happiness. Gus. Pleasure.
+> Are you the farmer? Then it's simple! You grow it, I cook it, and everyone cries with happiness. I'm Gus!
 
 The inn's cook, washed up on the beach years ago with no memory and very good knife skills. Dot kept him.
 
@@ -56,3 +56,4 @@ Talks most about [Dot](../villagers/dot.md), [Nettie](../villagers/nettie.md), [
 ### Teaches you
 
 - <img src="../img/items/pepper_poppers.png" alt="" width="24">&nbsp;[Pepper Poppers](../items.md#pepper_poppers) at 2 hearts
+- <img src="../img/items/fish_pie.png" alt="" width="24">&nbsp;[Fish Pie](../items.md#fish_pie) at 4 hearts

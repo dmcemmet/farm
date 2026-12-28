@@ -4,7 +4,7 @@
 
 <img src="../img/people/greta.png" alt="Greta" width="192">
 
-> Let me see your hands. Hmph. Soft. Give it a season. Greta Stone. I made half the nails in this town.
+> Greta Stone. I made half the nails in this town. Now let me see your hands. Hmph. Soft. Well, give it a season.
 
 Ran the smithy until her hands went, and now runs everybody else. Her husband Tom stayed at the lift wheel on the night the mine flooded.
 

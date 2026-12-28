@@ -4,7 +4,7 @@
 
 <img src="../img/people/rowan.png" alt="Rowan" width="192">
 
-> Oh. Hello. You're standing on a... no, it's all right, it's only moss. I'm Rowan. Welcome.
+> Oh. Hello. You're standing on a... no, it's all right, it's only moss. Welcome to Wickmere. I'm Rowan.
 
 Bram's son, who carves owls and hides them. His mother Ilse made fiddles, and neither he nor his father has said her name in years.
 

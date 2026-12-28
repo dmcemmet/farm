@@ -546,7 +546,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 6, Dir::Down).with(|w| w.p.gold = 9000);
         r.settle();
         r.open(Menu::Of(Ui::Shop("store".into())));
-        let left = |r: &Rig| r.g.w.shop_stock("store")[0].1.max(1) as i64;
+        let left = |r: &Rig| r.g.w.shop_stock("store")[0].1.max(1);
         let one = left(&r);
         // the keyboard alone
         r.tap(Act::Down);

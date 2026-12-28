@@ -4,7 +4,7 @@
 
 <img src="../img/people/tamsin.png" alt="Tamsin" width="192">
 
-> Mind the third step. I've just done it. Tamsin. I look after the tower. No, it doesn't do anything.
+> Mind the third step, I've just washed it. I'm Tamsin, and I look after the tower. No, it doesn't do anything.
 
 Sweeps a lighthouse that has had no light for thirty years, because somebody ought to be there when it's wanted. There are two coat hooks in it, and she'd like to know whose the other one was.
 

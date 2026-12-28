@@ -4,7 +4,7 @@
 
 <img src="../img/people/vesper.png" alt="Vesper" width="192">
 
-> You can see me? Oh... oh, it has been so long since anyone looked up. I am Vesper. I kept the light with Odile.
+> You can see me? Oh... oh, it has been so long since anyone looked up. I am Vesper, and I kept the light here with Odile.
 
 A lantern-moth, which is a kind of spirit. She kept the light with Odile, lives at the shrine on your farm, and teaches you what your great-aunt knew.
 

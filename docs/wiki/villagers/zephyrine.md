@@ -4,7 +4,7 @@
 
 <img src="../img/people/zephyrine.png" alt="Zephyrine" width="192">
 
-> Every road crosses itself eventually, and here you are at the crossing! Zephyrine. I sell what you didn't know you'd lost.
+> Every road crosses itself eventually, and here you are at the crossing! I'm Zephyrine. I sell what you didn't know you'd lost.
 
 Turns up with a cart on Saturdays and is gone by night. Never answers a question directly, though she'll tell you one true thing at a time.
 

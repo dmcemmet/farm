@@ -57,3 +57,7 @@ Talks most about [Hesper](../villagers/hesper.md), [Finn](../villagers/finn.md),
 ### Notices
 
 - [Lights on the Ridge](../notices.md#candle): Bring Alder 12 coal.
+
+### Teaches you
+
+- <img src="../img/items/medlar_cheese.png" alt="" width="24">&nbsp;[Medlar Cheese](../items.md#medlar_cheese) at 3 hearts

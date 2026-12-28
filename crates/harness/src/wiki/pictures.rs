@@ -26,6 +26,7 @@ pub const PICTURES: &[&str] = &[
     "raise_bakery",
     "town_bakery",
     "town_bandstand",
+    "ui_radio",
     "ui_works",
     "town_market",
     "town_lantern",

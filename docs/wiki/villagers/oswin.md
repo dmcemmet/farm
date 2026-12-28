@@ -4,7 +4,7 @@
 
 <img src="../img/people/oswin.png" alt="Oswin" width="192">
 
-> Oh! Mind the bees. They're just reading you. There. They approve. I'm Oswin.
+> Oh! Mind the bees. Stand still a moment, they're just reading you. There, they approve. I'm Oswin.
 
 Mina's husband. Keeps bees and speaks softly so as not to surprise them, or anyone else.
 
@@ -58,3 +58,7 @@ Talks most about [Mina](../villagers/mina.md), [Poppy](../villagers/poppy.md).
 ### Notices
 
 - [For the Bees, Please](../notices.md#bees): Bring Oswin 3 violets.
+
+### Teaches you
+
+- <img src="../img/items/dandelion_wine.png" alt="" width="24">&nbsp;[Dandelion Wine](../items.md#dandelion_wine) at 3 hearts

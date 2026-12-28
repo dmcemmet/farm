@@ -44,6 +44,8 @@ Eight villagers can be courted, each with their own scenes at two and six hearts
 
 Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle, the market and quay lie east of it, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
 
+Rufus Lark keeps the post office, and lives behind it. He was the telegram boy on the Night, and ran with nine letters still in his bag. He has delivered eight. The ninth is Isolde's, so nobody can read the name on it until the lantern is lit: it's a bill for a pair of gloves, ready on Thursday.
+
 Homes: the Quills' house, the inn (four lodgers and staff), the store, Gable House (a clockmaker and a painter), the schoolhouse, the tea room, the chandlery (harbourmaster and nephew), the Net Loft (a fishing family), the clinic, the smithy, the Lamp House, and the carpenter and ranch across the river.
 
 ### Evenings at the inn
@@ -96,6 +98,11 @@ The two games' wikis were read for how their systems fit together. Names, text, 
 | Mine | a hundred floors, five regions, a lift every five, a seal every twenty | both |
 | Passing out | wake at home a quarter short | Mistria |
 | Fishing | shadows show where to cast; a hooked fish is played on the line: it runs or leaps, and you ease off, lean the rod against it, and reel while it rests | casting from Mistria, the fight is our own |
+| Recipes | some come with skill, others are told by a friend in conversation or bought on a card | both |
+| Equipment | eight pieces to craft, each of which works from the bag | our own |
+| Post | letters and small presents from friends, festival notices, and birthday cards: posted the day before, worth 10 points, less than any present on the day | our own |
+| Calendar | shows only the birthdays of people you have met and the festivals you have heard of | our own |
+| Radio | the weather, what's on, tips and a serial, from about 250 lines | our own |
 | Crops, quality, shipping | seasons of 28 days, three grades above plain | Stardew |
 | Goods | kegs, jars, looms, furnaces | Stardew |
 | Sprinklers | seven, from a copper one that wets four squares to a tower that wets sixty | Stardew |
