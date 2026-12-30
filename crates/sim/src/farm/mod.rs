@@ -72,7 +72,13 @@ impl World {
         let xp = (16.0 * (0.018 * def.item.def().price as f32 + 1.0).ln()).round() as u32;
         self.xp(S_FARM, xp);
         self.count("harvest", 1);
-        self.fx("leaf", x, y);
+        self.fx("pick", x, y);
+        if q > 1 {
+            self.fx("sparkle", x, y)
+        }
+        if self.p.act.is_none() {
+            (self.p.stoop, self.p.stoop_at) = (STOOP, ((x, y), Some(def.item)))
+        }
         self.sfx("harvest");
         let so = self.soil.get_mut(&(x, y)).unwrap();
         if def.regrow > 0 {

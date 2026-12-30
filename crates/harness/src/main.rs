@@ -87,7 +87,8 @@ fn main() {
         "swings" => {
             std::fs::create_dir_all("out").unwrap();
             swings::sheet().save_png("out/swings.png".as_ref(), 2).unwrap();
-            println!("out/swings.png")
+            swings::field().save_png("out/field.png".as_ref(), 2).unwrap();
+            println!("out/swings.png out/field.png")
         }
         "works" => {
             std::fs::create_dir_all("out").unwrap();

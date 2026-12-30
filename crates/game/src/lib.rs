@@ -90,6 +90,9 @@ pub struct Game {
     path: Vec<(i32, i32)>,
     path_hit: bool,
     held_use: bool,
+    held_pick: bool,
+    /// Seconds since the last save.
+    since: f32,
     walking: bool,
     walk_toggle: bool,
     pace: Pace,
@@ -141,6 +144,8 @@ impl Game {
             path: vec![],
             path_hit: false,
             held_use: false,
+            held_pick: false,
+            since: 0.0,
             walking: false,
             walk_toggle: false,
             pace: Pace::Fps(60),
@@ -192,7 +197,47 @@ impl Game {
         self.w = w;
         self.slot = slot;
         self.enter();
+        self.spell = self.w.stat("spell") as usize;
+        for (who, mood, text) in std::mem::take(&mut self.w.unread) {
+            if who.is_none() && mood == "note" {
+                self.later.push_back(Menu::Note(text))
+            } else {
+                self.queue.push_back(Talk { who, mood, text, ..Default::default() })
+            }
+        }
         true
+    }
+    /// Save everything as it stands, down to the line somebody is in the middle of. At `dawn` a second copy is put by.
+    pub fn keep(&mut self, dawn: bool) {
+        if !matches!(self.screen, Screen::Play) {
+            return;
+        }
+        // what you had hold of in the bag goes back in it
+        if let Some(h) = self.mem.hand.take() {
+            self.w.put_back(h)
+        }
+        self.w.stats.insert("spell".into(), self.spell as u32);
+        let said = self.talk.iter().filter(|t| !t.chat && !t.scene).chain(&self.queue);
+        let said = said.map(|t| (t.who.clone(), t.mood.clone(), t.text.clone()));
+        let notes = self.menu.iter().chain(&self.later).filter_map(|m| match m {
+            Menu::Note(s) => Some((None, "note".to_string(), s.clone())),
+            _ => None,
+        });
+        self.w.unread = said.chain(notes).collect();
+        self.since = 0.0;
+        self.save();
+        if dawn {
+            if let Ok(s) = self.w.save() {
+                self.store.spare(&format!("save{}", self.slot), &s)
+            }
+        }
+        self.w.unread.clear()
+    }
+    /// The window is going away, or something else has come in front of it.
+    pub fn leave(&mut self) {
+        if self.since > 5.0 {
+            self.keep(false)
+        }
     }
     pub fn save(&mut self) {
         let r = self.w.save().and_then(|s| self.store.write(&format!("save{}", self.slot), &s));
@@ -316,6 +361,7 @@ impl Game {
         self.frame.scale = self.scale;
         let ptr = inp.pointer.map(|p| ((p.0 / self.scale as f32) as i32, (p.1 / self.scale as f32) as i32));
         self.clock += inp.dt;
+        self.since += inp.dt;
         self.rumble = 0.0;
         self.idle =
             if inp.active() || inp.down != 0 || inp.stick.0.abs() + inp.stick.1.abs() > 0.2 { 0.0 } else { self.idle + inp.dt };
@@ -447,10 +493,16 @@ impl Game {
         // the world
         let show = !self.blocked() && self.w.scene.is_none() && self.w.fishing.is_none();
         let target = if show {
-            let t = self.w.target_tile(aim);
+            let t = self.w.reach_tile(aim);
             hint = self.w.hint(t).map(|h| (h, self.hint_button(inp.device, aim, t)));
             // only what is about to be put down needs its place shown
-            self.w.placing().then(|| (self.w.place_tile(aim), true))
+            let t = self.w.work_tile(aim);
+            if self.w.placing() {
+                Some((t, true))
+            } else {
+                // and, faintly, the tile a hoe or a can would work on
+                self.w.tends(t).then_some((t, false))
+            }
         } else {
             None
         };
@@ -559,11 +611,16 @@ impl Game {
             }
             Out::Save => self.save_settings(),
             Out::Title => {
+                self.keep(false);
                 menu = None;
                 self.show_title()
             }
-            Out::Quit => self.quit = true,
+            Out::Quit => {
+                self.keep(false);
+                self.quit = true
+            }
             Out::Restart => {
+                self.keep(false);
                 self.restart = true;
                 self.quit = true
             }
@@ -779,9 +836,11 @@ impl Game {
             self.held_use = true
         }
         if !inp.left_down {
-            self.held_use = false
+            self.held_use = false;
+            self.held_pick = false
         }
         c.use_held = inp.is(Act::Use) || self.held_use;
+        c.interact_held = inp.is(Act::Interact) || inp.right_down;
         if inp.hit(Act::Spell) && !self.w.p.spells.is_empty() {
             if inp.is(Act::Walk) {
                 self.spell = (self.spell + 1) % self.w.p.spells.len();
@@ -807,6 +866,7 @@ impl Game {
                     c.use_pressed = false;
                     self.held_use = false;
                     c.use_held = false;
+                    self.held_pick = what.is_some_and(|h| h.starts_with("Harvest"));
                     c.interact = true
                 } else if !near && self.settings.click_walk && !fight && !(self.w.placing() && self.w.place_tile(aim) == t) {
                     self.route(t);
@@ -819,6 +879,7 @@ impl Game {
                 }
             }
         }
+        c.interact_held |= self.held_pick;
         // presses that arrive between simulation steps wait for the next one
         let k = std::mem::take(&mut self.title.carry);
         c.use_pressed |= k.0;
@@ -890,6 +951,8 @@ impl Game {
 
     fn events(&mut self) {
         let season = self.w.season();
+        // time to save, and whether a new day has begun
+        let mut due = None;
         for e in std::mem::take(&mut self.w.ev) {
             match e {
                 Ev::Sfx(s) => {
@@ -960,7 +1023,7 @@ impl Game {
                 Ev::Note(s) => self.later.push_back(Menu::Note(s)),
                 Ev::Open(u) => {
                     if u == Ui::DaySummary {
-                        self.save();
+                        due = Some(true);
                         self.fade = 1.0;
                         self.view.reset()
                     }
@@ -977,10 +1040,17 @@ impl Game {
                     {
                         self.toast(self.w.p.map.title().into())
                     }
-                    self.last_map = Some(self.w.p.map)
+                    self.last_map = Some(self.w.p.map);
+                    // the screen is dark for a moment anyway
+                    if self.since > 90.0 && due.is_none() {
+                        due = Some(false)
+                    }
                 }
                 Ev::Emote(i, c) => self.view.emotes.push((i, c, 1.4)),
             }
+        }
+        if let Some(dawn) = due {
+            self.keep(dawn)
         }
     }
 }

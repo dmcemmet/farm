@@ -3,7 +3,7 @@ use crate::data::*;
 use crate::map::*;
 use crate::world::*;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Fest {
     pub def: usize,
     pub active: Option<f32>,

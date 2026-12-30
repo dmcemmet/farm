@@ -38,6 +38,8 @@ pub struct TitleMem {
     pub controls: usize,
     /** Controls were opened from the front page. */
     pub straight: bool,
+    /// There is a place left for another farm.
+    pub room: bool,
 }
 impl TitleMem {
     /// A blank page for somebody new.
@@ -49,6 +51,7 @@ impl TitleMem {
         self.dirty = true
     }
     pub fn refresh(&mut self, s: &dyn Store) {
+        self.room = free_slot(s).is_some();
         self.saves = (0..3)
             .map(|i| {
                 let n = format!("save{i}");
@@ -61,6 +64,10 @@ impl TitleMem {
             })
             .collect();
     }
+}
+/// A place with nothing in it, not even a save that can't be read.
+fn free_slot(s: &dyn Store) -> Option<usize> {
+    (0..3).find(|i| s.read(&format!("save{i}")).is_none())
 }
 /// Lantern Head at dusk, with the lantern lit.
 pub fn backdrop() -> World {
@@ -175,8 +182,14 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                     y += 23
                 }
                 if cx.button("new", r(x, y, 120, 19), "New farm") {
-                    next = Page::Create;
-                    tm.begin()
+                    // never on top of a farm that is there already
+                    if tm.room {
+                        next = Page::Create;
+                        tm.begin()
+                    } else {
+                        next = Page::Load;
+                        act = Some((3, 0))
+                    }
                 }
                 y += 23;
                 if cx.button("opt", r(x, y, 58, 19), "Settings") {
@@ -317,8 +330,9 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
             g.title.refresh(g.store.as_ref());
             next = if g.title.saves.iter().any(|s| s.is_some()) { Page::Load } else { Page::Main }
         }
+        Some((3, _)) => g.toast("There's room for three farms. Remove one to start another.".into()),
         Some((2, _)) => {
-            let slot = g.title.saves.iter().position(|s| s.is_none()).unwrap_or(0);
+            let Some(slot) = free_slot(g.store.as_ref()) else { return };
             let nm = g.title.name.trim().to_string();
             let fm = g.title.farm.trim().to_string();
             let seed = if g.title.seed != 0 { g.title.seed } else { key(&format!("{nm}{fm}{}{}", g.clock, inp.luck), &[]) };

@@ -84,7 +84,7 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings, up: &Updates, playing: bool)
     let d = opt(cx, "Language", ["Automatic", "English", "Polski"][st.lang as usize].into(), y);
     st.lang = (st.lang as i32 + d).rem_euclid(3) as u8;
     let bx = b.x2() - 118;
-    cx.para(bx, b.y + 4, 116, "The game saves by itself each time you sleep.", SOFT);
+    cx.para(bx, b.y + 4, 116, "The game saves by itself when you sleep and when you leave.", SOFT);
     let mut out = Out::Stay;
     if cx.button("Controls", r(bx, b.y + 40, 112, 18), "Controls") {
         out = Out::Go(Menu::Controls)
@@ -166,7 +166,7 @@ pub fn updates(cx: &mut Cx, a: R, up: &mut Updates, playing: bool) -> Out {
     }
     if matches!(up.state, Update::Ready(_)) {
         if playing {
-            cx.text(b.x + 4, foot - 9, "The day so far is only kept once you sleep.", INK)
+            cx.text(b.x + 4, foot - 9, "The day so far is kept.", INK)
         } else {
             0
         };

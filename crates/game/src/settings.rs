@@ -59,6 +59,8 @@ pub trait Store {
         None
     }
     fn write(&mut self, name: &str, text: &str) -> Result<(), String>;
+    /// Put a second copy by, for `backup`.
+    fn spare(&mut self, _name: &str, _text: &str) {}
     fn remove(&mut self, name: &str);
 }
 #[derive(Default)]
@@ -76,7 +78,7 @@ impl Store for MemStore {
     }
 }
 /// Files in a directory. Writes go to a temporary file first so a crash can't eat a save,
-/// and the previous version is kept beside it.
+/// and a copy from the start of the day is kept beside it.
 pub struct DirStore(pub std::path::PathBuf);
 impl Store for DirStore {
     fn read(&self, n: &str) -> Option<String> {
@@ -92,10 +94,13 @@ impl Store for DirStore {
         let p = self.0.join(format!("{n}.ron"));
         let tmp = p.with_extension("tmp");
         std::fs::write(&tmp, t).map_err(e)?;
-        if p.exists() {
-            let _ = std::fs::rename(&p, p.with_extension("bak"));
-        }
         std::fs::rename(&tmp, &p).map_err(e)
+    }
+    fn spare(&mut self, n: &str, t: &str) {
+        let tmp = self.0.join(format!("{n}.bak.tmp"));
+        if std::fs::write(&tmp, t).is_ok() {
+            let _ = std::fs::rename(&tmp, self.0.join(format!("{n}.bak")));
+        }
     }
     fn remove(&mut self, n: &str) {
         let p = self.0.join(format!("{n}.ron"));

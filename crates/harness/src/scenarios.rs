@@ -1,7 +1,6 @@
 //! Playing the game the way people do: every step below goes in as key presses, clicks, taps,
 //! sticks or gestures, and the outcome is read back from the world.
 use crate::*;
-use game::settings::Store;
 use game::title::Page;
 use sim::fishing::Phase;
 use sim::map::MapId::*;
@@ -236,6 +235,94 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         r.tap(Act::Interact);
         r.run(40);
         want!(r.g.w.p.count(sim::data::it("turnip")) > had, "nothing harvested");
+        Ok(())
+    }),
+    ("work a row without letting go of the button", || {
+        // one key for the work and one for the way: the field gets done at a walk
+        for tier in [0, 1] {
+            let mut r = spring();
+            for k in ["hoe", "can"] {
+                r.g.w.p.tiers.insert(k.into(), tier);
+            }
+            let row: Vec<_> = (41..49).map(|x| (x, 24)).collect();
+            let mut took = vec![];
+            for (job, act) in [("hoe", Act::Use), ("turnip_seeds", Act::Use), ("can", Act::Use), ("turnip", Act::Interact)] {
+                r = r.at(Farm, 39, 24, Dir::Right);
+                r.settle();
+                if job != "turnip" {
+                    pick(&mut r, job)
+                }
+                r.g.w.p.stamina = r.g.w.p.max_stamina;
+                let done = |r: &Rig| {
+                    let n = row.iter().filter_map(|t| r.g.w.soil.get(t));
+                    match job {
+                        "hoe" => n.count(),
+                        "can" => n.filter(|s| s.water).count(),
+                        "turnip" => n.filter(|s| s.crop.is_none()).count(),
+                        _ => n.filter(|s| s.crop.is_some()).count(),
+                    }
+                };
+                r.i.press(Act::Right);
+                r.step();
+                r.i.press(act);
+                let mut n = 0;
+                while done(&r) < row.len() && n < 900 {
+                    r.step();
+                    n += 1
+                }
+                r.i.release(act);
+                r.i.release(Act::Right);
+                r.run(40);
+                took.push((job, n, done(&r)));
+                if job == "can" {
+                    for t in &row {
+                        let c = r.g.w.soil.entry(*t).or_default().crop.get_or_insert(Crop {
+                            item: it("turnip"),
+                            stage: 0,
+                            day: 0,
+                            regrowing: false,
+                            dead: false,
+                        });
+                        c.stage = c.def().stages.len() as u8
+                    }
+                }
+            }
+            // eight tiles are a second and a half on foot: tilling and watering take a swing each on top, the rest hardly slows you
+            for ((job, n, did), most) in took.iter().zip([260, 110, 260, 160]) {
+                want!(*did == row.len() && *n <= most, "tier {tier}, {job}: {did} of {} in {n} steps", row.len())
+            }
+            if std::env::var("TIMES").is_ok() {
+                println!("tier {tier}: {took:?}")
+            }
+        }
+        Ok(())
+    }),
+    ("leave in the middle of things and come back to them", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 57, 48, Dir::Up);
+        r.settle();
+        r.g.w.start_event("varley_comes");
+        for _ in 0..600 {
+            r.step();
+            if r.g.talk.is_some() {
+                break;
+            }
+        }
+        let line = r.g.talk.as_ref().map(|t| t.text.clone()).ok_or("nobody spoke")?;
+        let (slot, day) = (r.g.slot, r.g.w.day);
+        r.g.keep(false);
+        r.g.w = game::title::backdrop();
+        r.g.talk = None;
+        want!(r.g.load(slot), "it wouldn't load");
+        r.run(3);
+        want!(r.g.w.day == day && r.g.talk.as_ref().is_some_and(|t| t.text == line), "it says {:?}", r.g.talk);
+        // a letter still waiting to be read is still waiting
+        r.g.w.scene = None;
+        r.g.talk = None;
+        r.g.later.push_back(Menu::Note("Dear Robin".into()));
+        r.g.keep(false);
+        want!(r.g.load(slot), "it wouldn't load again");
+        r.run(3);
+        want!(r.g.menu == Some(Menu::Note("Dear Robin".into())), "the letter is gone: {:?}", r.g.menu);
         Ok(())
     }),
     ("till where the mouse points", || {
@@ -566,12 +653,38 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!((r.g.w.p.gold, r.g.w.day, r.g.w.soil.len()) == (g, d, n), "came back different");
         Ok(())
     }),
-    ("a damaged save falls back to the one before", || {
+    ("a fourth farm never takes the place of another", || {
+        let mut r = Rig::new(1280, 720);
+        let w = Rig::world(0, 9, 10.0).g.w.save()?;
+        for i in 0..3 {
+            // one of them can't be read: that is no reason to write over it
+            r.g.store.write(&format!("save{i}"), if i == 1 { "rubbish" } else { &w })?
+        }
+        r.g.title.refresh(r.g.store.as_ref());
+        r.run(30);
+        r.click_on("new");
+        r.run(5);
+        want!(r.g.screen == Screen::Title(Page::Load), "it goes to {:?}", r.g.screen);
+        want!(!r.g.toasts.is_empty(), "and doesn't say why");
+        want!(r.g.store.read("save1").as_deref() == Some("rubbish"), "the second is gone");
+        Ok(())
+    }),
+    ("a damaged save falls back to the start of the day", || {
         let dir = std::env::temp_dir().join(format!("wickmere-test-{}", std::process::id()));
-        let mut s = DirStore(dir.clone());
-        s.write("save0", "first")?;
-        s.write("save0", "second")?;
-        want!(s.read("save0").as_deref() == Some("second") && s.backup("save0").as_deref() == Some("first"), "backup not kept");
+        let mut r = Rig::world(0, 9, 10.0).at(Farm, 44, 23, Dir::Down);
+        r.g.store = Box::new(DirStore(dir.clone()));
+        r.g.w.end_day(false);
+        r.run(5);
+        let (slot, day, gold) = (r.g.slot, r.g.w.day, r.g.w.p.gold);
+        // later that day, and then something goes wrong with the file
+        r.g.w.p.gold += 77;
+        r.g.keep(false);
+        want!(r.g.load(slot) && r.g.w.p.gold == gold + 77, "the later save isn't the one that loads");
+        let file = dir.join(format!("save{slot}.ron"));
+        let whole = std::fs::read_to_string(&file).map_err(|e| e.to_string())?;
+        std::fs::write(&file, &whole[..whole.len() / 3]).map_err(|e| e.to_string())?;
+        want!(r.g.load(slot), "nothing loads");
+        want!(r.g.w.p.gold == gold && r.g.w.day == day, "day {} with {}g", r.g.w.day, r.g.w.p.gold);
         let _ = std::fs::remove_dir_all(dir);
         Ok(())
     }),

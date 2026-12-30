@@ -21,6 +21,8 @@ pub const PH: i32 = 96;
 #[derive(Copy, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Pose {
     Walk(u8),
+    /// Walking with something for the hands to do, which are put as in `Reach`.
+    Stride(u8, i8, i8, i8, i8),
     Swing(u8),
     Hold,
     Sit,
@@ -113,13 +115,13 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let (h0, th, sh, wa, hip) = body(&l.build);
     let child = l.build == "child";
     let (side, back) = (dir == Dir::Right, dir == Dir::Up);
-    let walking = matches!(pose, Pose::Walk(_));
-    let f = if let Pose::Walk(f) = pose { f % 4 } else { 0 };
+    let walking = matches!(pose, Pose::Walk(_) | Pose::Stride(..));
+    let f = if let Pose::Walk(f) | Pose::Stride(f, ..) = pose { f % 4 } else { 0 };
     let step = walking && f % 2 == 1;
     let bob = if step { -1 } else { 0 };
     let c = 16;
     let sit = matches!(pose, Pose::Sit | Pose::Reach(true, ..));
-    let busy = matches!(pose, Pose::Swing(_) | Pose::Hold | Pose::Reach(..) | Pose::Work(..));
+    let busy = matches!(pose, Pose::Swing(_) | Pose::Hold | Pose::Stride(..) | Pose::Reach(..) | Pose::Work(..));
     let set = matches!(pose, Pose::Work(..)); // feet planted apart
                                               // seated, the body comes down until the legs fold
     let drop =
@@ -727,7 +729,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
                 arm(&mut im, xr, ya, xr - i, ya + y, true)
             }
         }
-        Pose::Reach(_, lx, ly, rx, ry) | Pose::Work(_, lx, ly, rx, ry) => {
+        Pose::Stride(_, lx, ly, rx, ry) | Pose::Reach(_, lx, ly, rx, ry) | Pose::Work(_, lx, ly, rx, ry) => {
             let at = |x: i8, y: i8| (c as f32 + x as f32, ty as f32 + y as f32);
             let (l, r) = (at(lx, ly), at(rx, ry));
             if side {

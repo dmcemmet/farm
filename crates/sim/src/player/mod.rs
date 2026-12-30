@@ -57,11 +57,50 @@ impl World {
         (px + (t.0 - px).clamp(-PLACE_REACH, PLACE_REACH), py + (t.1 - py).clamp(-PLACE_REACH, PLACE_REACH))
     }
 
+    /// Whether what is in hand has something to do in the soil of that tile.
+    fn wanted(&self, (x, y): (i32, i32)) -> bool {
+        let (Some(h), Some(s)) = (self.p.held(), self.soil.get(&(x, y)).filter(|_| self.p.map == MapId::Farm)) else {
+            return false;
+        };
+        match h.id.def().cat {
+            Cat::Seed => s.crop.is_none() && crop_by_seed(h.id).is_some(),
+            Cat::Fertilizer => s.fert.is_none(),
+            _ => h.id.key() == "can" && !s.water,
+        }
+    }
+    /// The tile to work on: the one ahead, or the one you stand on if only that one needs it.
+    pub fn work_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
+        let (t, under) = (self.place_tile(aim), self.p.tile());
+        if aim.is_none() && !self.wanted(t) && self.wanted(under) {
+            under
+        } else {
+            t
+        }
+    }
+    /// A hoe or a can is in hand and that tile has a use for it.
+    pub fn tends(&self, t: (i32, i32)) -> bool {
+        let key = self.p.held().map(|s| s.id.key()).filter(|k| matches!(*k, "hoe" | "can"));
+        self.p.act.is_none() && self.p.charge < 1.0 && key.is_some_and(|k| self.worth(k, t))
+    }
+    fn ripe_at(&self, t: (i32, i32)) -> bool {
+        self.p.map == MapId::Farm && self.soil.get(&t).is_some_and(|s| s.crop.as_ref().is_some_and(|c| c.ripe()))
+    }
+    /// What a press of the other button is about: the tile ahead, or a ripe plant underfoot.
+    pub fn reach_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
+        let (t, under) = (self.target_tile(aim), self.p.tile());
+        if aim.is_none() && self.ripe_at(under) && self.hint(t).is_none() {
+            under
+        } else {
+            t
+        }
+    }
+
     pub(crate) fn tick_player(&mut self, dt: f32, c: &Control) {
         self.p.hurt = (self.p.hurt - dt).max(0.0);
         self.p.cool = (self.p.cool - dt).max(0.0);
         self.p.safe = (self.p.safe - dt).max(0.0);
         self.p.follow = (self.p.follow - dt).max(0.0);
+        self.p.stoop = (self.p.stoop - dt).max(0.0);
         self.tick_kick(dt);
         let c = &Control { jump: c.jump || std::mem::take(&mut self.p.leap), ..*c };
         self.p.moving = false;
@@ -108,11 +147,12 @@ impl World {
         }
         let fighting = matches!(self.p.act, Some(Action { kind: ActKind::Strike(..), .. }));
         let work = self.p.act.as_ref().is_some_and(|a| matches!(a.kind, ActKind::Swing(_)) && a.done);
-        if (fighting || work) && c.use_pressed {
+        let begun = self.p.act.as_ref().is_some_and(|a| matches!(a.kind, ActKind::Swing(_)) && a.t > a.dur * 0.2);
+        if (fighting || begun) && c.use_pressed {
             self.p.queued = true
         }
         // walking off cuts the end of a swing short
-        if work && self.p.act.as_ref().is_some_and(|a| a.t > a.dur * 0.75 && a.hold <= 0.0) && c.mx.hypot(c.my) > 0.3 {
+        if work && self.p.act.as_ref().is_some_and(|a| a.t > a.dur * a.free() && a.hold <= 0.0) && c.mx.hypot(c.my) > 0.3 {
             self.p.act = None
         }
         // a leap cuts the end of a blow short
@@ -143,8 +183,19 @@ impl World {
             if let Some(a) = c.aim {
                 self.face_towards(a)
             }
-            self.interact(self.target_tile(c.aim));
+            self.interact(self.reach_tile(c.aim));
             return;
+        }
+        // held down, it goes on picking whatever is ripe
+        if c.interact_held && self.p.stoop < STOOP * 0.4 {
+            let t = self.reach_tile(c.aim);
+            if self.ripe_at(t) && self.npc_near(t).is_none() {
+                if let Some(a) = c.aim {
+                    self.face_towards(a)
+                }
+                self.harvest(t.0, t.1);
+                return;
+            }
         }
         if let Some(s) = c.spell {
             self.cast(s);
@@ -183,6 +234,9 @@ impl World {
             }
             sp *= 1.0 + self.p.buff("speed") as f32 * 0.12 + if self.charm("walking_boots") { 0.08 } else { 0.0 };
             if self.p.stamina <= 0.0 {
+                sp *= 0.6
+            }
+            if self.p.stoop > 0.0 && self.p.stoop_at.1.is_some() {
                 sp *= 0.6
             }
             let fighting = self.p.act.is_some();
@@ -312,8 +366,22 @@ impl World {
         self.p.power = 0.0;
         let chargeable = matches!(key, "hoe" | "can") && self.p.tier(key) > 0;
         if chargeable {
+            let going = c.mx.hypot(c.my) > 0.3;
             if c.use_pressed {
-                self.p.armed = true
+                self.p.armed = true;
+                self.p.along = going
+            }
+            if self.p.armed && c.use_held && going && self.p.charge < 0.6 {
+                self.p.along = true
+            }
+            if self.p.along {
+                self.p.charge = 0.0;
+                self.p.armed = c.use_held;
+                self.p.along = c.use_held;
+                if c.use_pressed || c.use_held && self.worth(key, self.work_tile(c.aim)) {
+                    self.take_swing(c, s.id, 0)
+                }
+                return;
             }
             if c.use_held && self.p.armed {
                 let a = self.p.charge;
@@ -327,10 +395,7 @@ impl World {
                 let ch = self.p.charge.floor() as u8;
                 self.p.charge = 0.0;
                 self.p.armed = false;
-                if let Some(a) = c.aim {
-                    self.face_towards(a)
-                }
-                self.swing(s.id, self.target_tile(c.aim), ch);
+                self.take_swing(c, s.id, ch)
             }
             return;
         }
@@ -345,19 +410,26 @@ impl World {
             return;
         }
         if c.use_pressed
-            // holding on is no use with an empty can
-            || c.use_held && s.id.def().cat == Cat::Tool && !(key == "can" && self.p.water == 0)
+            // held down, a tool goes on for as long as there is something for it to do
+            || c.use_held && s.id.def().cat == Cat::Tool && self.worth(key, self.work_tile(c.aim))
             || c.use_held && matches!(s.id.def().cat, Cat::Seed | Cat::Fertilizer)
         {
             if let Some(a) = c.aim {
                 self.face_towards(a)
             }
-            let t = self.place_tile(c.aim);
+            let t = self.work_tile(c.aim);
             if s.id.def().cat == Cat::Tool {
                 self.swing(s.id, t, 0);
             } else {
                 self.use_item(t, c.use_pressed);
             }
         }
+    }
+    fn take_swing(&mut self, c: &Control, tool: ItemId, charge: u8) {
+        if let Some(a) = c.aim {
+            self.face_towards(a)
+        }
+        let t = if charge > 0 { self.target_tile(c.aim) } else { self.work_tile(c.aim) };
+        self.swing(tool, t, charge)
     }
 }

@@ -41,9 +41,13 @@ impl World {
         }
     }
 
+    /// The mine is dug anew every day.
+    pub(crate) fn floor_seed(&self) -> u64 {
+        self.seed ^ (self.day as u64) << 20
+    }
     pub fn enter_floor(&mut self, floor: u32) {
         let floor = floor.clamp(1, 100);
-        let (map, start) = generate(self.seed ^ (self.day as u64) << 20, floor);
+        let (map, start) = generate(self.floor_seed(), floor);
         let mut r = Rng::mix(&[self.seed, self.day as u64, floor as u64, 9]);
         if self.p.map == MapId::Mine {
             self.sweep(48.0)
@@ -355,7 +359,7 @@ impl World {
     }
 }
 
-pub(super) fn generate(seed: u64, floor: u32) -> (Map, (i32, i32)) {
+pub(crate) fn generate(seed: u64, floor: u32) -> (Map, (i32, i32)) {
     for attempt in 0..50 {
         let mut r = Rng::mix(&[seed, floor as u64, attempt, 5]);
         let big = floor % 10 == 0;

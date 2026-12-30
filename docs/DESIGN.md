@@ -108,6 +108,7 @@ The two games' wikis were read for how their systems fit together. Names, text, 
 | Calendar | shows only the birthdays of people you have met and the festivals you have heard of | our own |
 | Radio | the weather, what's on, tips and a serial, from about 250 lines | our own |
 | Crops, quality, shipping | seasons of 28 days, three grades above plain | Stardew |
+| Field work | hold a button and walk to do a row; a swing that would do nothing is never made | our own |
 | Goods | kegs, jars, looms, furnaces | Stardew |
 | Sprinklers | seven, from a copper one that wets four squares to a tower that wets sixty | Stardew |
 | The farmer | twenty choices on three pages, all of them seen on the sprite and the portrait; age greys, lines and bends; a wardrobe at home | our own |

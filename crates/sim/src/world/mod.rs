@@ -9,6 +9,7 @@ use std::sync::Arc;
 
 pub mod avatar;
 mod drops;
+mod moment;
 mod pack;
 mod player;
 pub use avatar::*;
@@ -256,6 +257,7 @@ pub struct Control {
     pub use_pressed: bool,
     pub use_held: bool,
     pub interact: bool,
+    pub interact_held: bool,
     pub jump: bool,
     /// Pointer position in world pixels when a pointer is driving.
     pub aim: Option<(f32, f32)>,
@@ -322,6 +324,9 @@ pub struct World {
     /// Where the farm's own flowers and shrubs have been cleared.
     #[serde(default)]
     pub cleared: BTreeSet<(i32, i32)>,
+    /// Words and letters that were still to be shown: who says it, if anybody, in what mood, and what.
+    #[serde(default)]
+    pub unread: Vec<(Option<String>, String, String)>,
     /// What lies about waiting to be picked up.
     #[serde(default)]
     pub drops: Vec<Drop>,
@@ -441,6 +446,9 @@ impl World {
                 leap: false,
                 kick: (0.0, 0.0),
                 safe: 0.0,
+                stoop: 0.0,
+                stoop_at: ((0, 0), None),
+                along: false,
             },
             soil: BTreeMap::new(),
             objs: BTreeMap::new(),
@@ -473,6 +481,7 @@ impl World {
             heard: BTreeMap::new(),
             lifted: BTreeSet::new(),
             cleared: BTreeSet::new(),
+            unread: vec![],
             drops: vec![],
             full: false,
             breaking: ((0, 0), 0),
@@ -641,6 +650,14 @@ impl World {
             // Never lose items: the overflow is posted to the shipping bin.
             self.ship.push(Stack { n: left, ..s });
             self.toast("Bag full! The rest went to your shipping bin.");
+        }
+    }
+
+    /// Back into the bag, without a word.
+    pub fn put_back(&mut self, s: Stack) {
+        let left = self.p.give(s.clone());
+        if left > 0 {
+            self.ship.push(Stack { n: left, ..s })
         }
     }
 
@@ -825,10 +842,11 @@ impl World {
     }
 
     pub fn save(&self) -> Result<String, String> {
-        ron::to_string(self).map_err(|e| e.to_string())
+        Ok(ron::to_string(self).map_err(|e| e.to_string())? + &self.moment()?)
     }
 
     pub fn load(s: &str) -> Result<World, String> {
+        let (s, moment) = World::parted(s);
         let mut w: World = ron::from_str(s).map_err(|e| e.to_string())?;
         // Villagers added by later versions of the game get appended.
         let fresh = crate::npc::spawn_all();
@@ -855,16 +873,23 @@ impl World {
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);
-        if w.p.map == MapId::Mine {
-            w.p.map = MapId::FarmHouse;
-            w.p.x = 4.5 * TILE;
-            w.p.y = 5.8 * TILE;
-        }
         // back to where the hour finds them, remembering who has been spoken to today
         let seen: Vec<_> = w.npcs.iter().map(|n| (n.talked, n.gifted)).collect();
         w.place_npcs_for_day();
         for (n, s) in w.npcs.iter_mut().zip(seen) {
             (n.talked, n.gifted) = s
+        }
+        w.place_animals();
+        // and on with whatever was going on
+        let on = moment.is_some_and(|m| w.resume(m));
+        if w.p.map == MapId::Mine && w.mine.is_none() || w.p.map == MapId::Void && !on {
+            w.p.map = MapId::FarmHouse;
+            w.p.x = 4.5 * TILE;
+            w.p.y = 5.8 * TILE;
+        }
+        if w.mine.is_none() {
+            w.objs.remove(&MapId::Mine);
+            w.drops.retain(|d| d.map != MapId::Mine)
         }
         Ok(w)
     }

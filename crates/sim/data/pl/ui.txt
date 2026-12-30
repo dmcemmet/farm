@@ -860,7 +860,7 @@ Instant = Od razu
 Button prompts = Ikony przycisków
 Keyboard = Klawiatura
 Language = Język
-The game saves by itself each time you sleep. = Gra zapisuje się sama za każdym razem, gdy idziesz spać.
+The game saves by itself when you sleep and when you leave. = Gra zapisuje się sama, gdy idziesz spać i gdy wychodzisz.
 Controls = Sterowanie
 Title screen = Ekran tytułowy
 Back = Wróć
@@ -963,6 +963,7 @@ A small farm, a forgetful village, and a light that went out thirty years ago. =
 Every picture, sound and note of music is drawn or played by the program as it runs. There are no asset files. = Każdy obrazek, dźwięk i nutę tworzy na bieżąco sam program. Nie ma żadnych plików z zasobami.
 With love for Stardew Valley, by ConcernedApe, and Fields of Mistria, by NPC Studio. This is an independent work and contains nothing of theirs. = Z miłości do Stardew Valley (ConcernedApe) i Fields of Mistria (NPC Studio). To niezależna gra i nie zawiera niczego z tamtych.
 Your farms are kept on this computer and nowhere else. = Twoje farmy są tylko na tym komputerze i nigdzie indziej.
+There's room for three farms. Remove one to start another. = Zmieszczą się trzy farmy. Usuń jedną, żeby zacząć nową.
 That save can't be read. = Nie da się odczytać tego zapisu.
 Couldn't save: {} = Nie udało się zapisać: {0=}
 Who's moving in? = Kto się wprowadza?
@@ -1046,7 +1047,13 @@ Fetching the new version: {n}% = Pobieranie nowej wersji: {0}%
 Version {} is ready. It starts the next time you play. = Wersja {0=} jest gotowa. Uruchomi się przy następnym włączeniu gry.
 What it brings = Co przynosi
 New in this version = Nowości w tej wersji
-The day so far is only kept once you sleep. = Dzisiejszy dzień zapisze się dopiero, gdy pójdziesz spać.
+Hold the button and walk to till, sow, water or pick a whole row. = Przytrzymaj przycisk i idź, a zaorzesz, obsiejesz, podlejesz albo zbierzesz cały rząd.
+Holding a tool no longer wastes swings where there is nothing to do. = Przytrzymane narzędzie nie macha już tam, gdzie nie ma nic do zrobienia.
+Seeds fall from your hand, water soaks in, and plants spring back when touched. = Nasiona sypią się z ręki, woda wsiąka, a potrącone rośliny się prostują.
+Ripe crops glint now and then, and tall ones thin out when you stand behind them. = Dojrzałe rośliny czasem błyskają, a wysokie przezroczyścieją, gdy za nimi stoisz.
+The game also saves when you leave, even in the middle of a scene, a talk or the mine. = Gra zapisuje się też przy wyjściu, nawet w środku sceny, rozmowy albo kopalni.
+A new farm never takes the place of one you already have. = Nowa farma nigdy nie zajmie miejsca tej, którą już masz.
+The day so far is kept. = Dzisiejszy dzień też się zapisze.
 Restart now = Uruchom ponownie
 Can't write here. Move the game to Applications, open it from there and try again = Nie mogę tu zapisywać. Przenieś grę do Aplikacji, otwórz ją stamtąd i spróbuj ponownie
 

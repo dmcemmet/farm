@@ -26,6 +26,8 @@ Keys go by position, so WASD is a cross on any layout.
 
 ## Mouse
 
+**Hold and walk.** Keep the use button down and walk along a row to till, sow or water it, or keep the talk button down to pick it. Standing still, holding a copper or better hoe or can gathers strength for a wider stroke instead. Faint corners show the tile a hoe or a can is about to work on.
+
 Left click uses the held item on the tile under the pointer, within reach. Seeds, machines and decorations can go up to four tiles away, and corners mark the tile while you hold one. The hoe clears any shrub, flower, weed or tall grass as it tills, and the scythe and the axe clear them too. The watering can runs out: the bar on it shows what is left, and using it on a well, the pump or open water fills it. The pickaxe takes up tilled soil at a swing, and the farm's old paths a tile at a time over several blows. If that tile plainly wants something else (a villager, a ripe crop, a door), the click does that instead. Holding a gift, it gives it. Right click always talks or opens; in menus it takes half. The wheel turns the hotbar and scrolls lists. Hold left to charge an upgraded tool or a weapon. A blow goes towards the pointer; without one it goes towards the nearest monster.
 
 ## Fishing

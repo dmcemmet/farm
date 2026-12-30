@@ -17,6 +17,7 @@ mod fight;
 mod ground;
 mod light;
 mod people;
+mod plots;
 mod scenery;
 mod tools;
 mod weather;
@@ -25,6 +26,7 @@ use angling::*;
 pub use light::*;
 pub use people::look_of;
 use people::*;
+use plots::Stir;
 
 /// A short-lived speck.
 #[derive(Clone, Debug)]
@@ -59,6 +61,10 @@ pub struct View {
     pub marks: Vec<(fight::Mark, f32, f32, f32, f32, u32)>,
     /// Sparks from one monster to another.
     pub arcs: Vec<((f32, f32), (f32, f32), f32)>,
+    /// What has just happened to which tile of soil, and how long ago.
+    plots: Vec<((i32, i32), Stir, f32)>,
+    /// The tile last stood on.
+    trod: (MapId, (i32, i32)),
     pub shake: f32,
     pub flash: f32,
     pub emotes: Vec<(usize, char, f32)>,
@@ -107,6 +113,8 @@ impl Default for View {
             nums: vec![],
             marks: vec![],
             arcs: vec![],
+            plots: vec![],
+            trod: (MapId::Void, (0, 0)),
             shake: 0.0,
             flash: 0.0,
             emotes: vec![],
@@ -264,7 +272,8 @@ impl View {
         self.bits.clear();
         self.nums.clear();
         self.marks.clear();
-        self.arcs.clear()
+        self.arcs.clear();
+        self.plots.clear()
     }
     fn rnd(&mut self) -> f32 {
         self.seed = self.seed.wrapping_mul(1664525).wrapping_add(1013904223);
@@ -457,7 +466,7 @@ impl View {
         );
 
         if id == MapId::Farm {
-            Self::field(w, &mut c, ticks)
+            self.field(w, &mut c, ticks)
         }
         self.props(w, &mut c, season, lit, dusk, t);
         self.objects(w, &mut c, season, lit, t);

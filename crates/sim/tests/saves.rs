@@ -1,0 +1,167 @@
+//! A save holds everything: whatever is going on goes on from there.
+use sim::data::*;
+use sim::map::*;
+use sim::world::*;
+
+fn world() -> World {
+    let mut w = World::new(5, "Robin", "Wickfield", Avatar::default());
+    w.flags.insert("arrived".into());
+    for e in &DATA.events {
+        w.seen_events.insert(e.id.clone());
+    }
+    w.finish_works(&[]);
+    w.set_date(1, 0, 9);
+    w.weather = Weather::Sun;
+    w.min = 660.0;
+    w.schedule_npcs();
+    w
+}
+fn run(w: &mut World, secs: f32) {
+    for _ in 0..(secs * 60.0) as u32 {
+        w.tick(1.0 / 60.0, &Control::default())
+    }
+}
+/// Save and load, and check that nothing changed on the way.
+fn again(w: &World) -> World {
+    let s = w.save().unwrap();
+    let l = World::load(&s).unwrap();
+    assert!(l.save().unwrap() == s, "a save changes when loaded");
+    l
+}
+
+#[test]
+fn a_scene_goes_on_from_the_same_line() {
+    let mut w = world();
+    w.start_event("varley_comes");
+    for _ in 0..4 {
+        run(&mut w, 12.0);
+        w.scene_advance(0)
+    }
+    run(&mut w, 12.0);
+    let l = again(&w);
+    let (a, b) = (w.scene.as_ref().unwrap(), l.scene.as_ref().unwrap());
+    assert!(a.line.is_some() && a.line == b.line && a.pc == b.pc && a.actors.len() == b.actors.len());
+    // and through to the end, with everything it leaves behind
+    let end = |mut w: World| {
+        for _ in 0..400 {
+            if w.scene.is_none() {
+                break;
+            }
+            run(&mut w, 1.0);
+            w.scene_advance(0)
+        }
+        assert!(w.scene.is_none(), "it never ends");
+        (w.flags, w.stats, w.quests)
+    };
+    assert!(end(w) == end(l));
+}
+
+#[test]
+fn a_talk_goes_on_from_the_same_line() {
+    let mut w = world();
+    let i = npc_ix("maren").unwrap();
+    w.npcs[i].met = true;
+    for _ in 0..5 {
+        w.talk(i);
+        if w.chat.is_some() {
+            break;
+        }
+    }
+    assert!(w.chat.as_ref().is_some_and(|c| c.line.is_some()), "she says nothing");
+    let mut l = again(&w);
+    assert_eq!(l.heard, w.heard);
+    for _ in 0..30 {
+        let line = |w: &World| w.chat.as_ref().and_then(|c| c.line.clone());
+        assert_eq!(line(&w), line(&l));
+        w.chat_advance(0);
+        l.chat_advance(0)
+    }
+    assert!(w.npcs[i].points == l.npcs[i].points && w.flags == l.flags);
+}
+
+#[test]
+fn a_floor_of_the_mine_is_as_you_left_it() {
+    let mut w = world();
+    w.p.map = MapId::Mountain;
+    w.enter_floor(7);
+    run(&mut w, 3.0);
+    let gone = *w.objs[&MapId::Mine].keys().next().unwrap();
+    w.remove(MapId::Mine, gone.0, gone.1);
+    let l = again(&w);
+    let (a, b) = (w.mine.as_ref().unwrap(), l.mine.as_ref().unwrap());
+    assert_eq!((l.p.map, l.p.tile(), b.floor), (MapId::Mine, w.p.tile(), 7));
+    assert!(!a.mons.is_empty() && a.mons.len() == b.mons.len());
+    assert!((0..a.map.h).all(|y| (0..a.map.w).all(|x| a.map.at(x, y) == b.map.at(x, y))), "another floor");
+    assert!(!l.objs[&MapId::Mine].contains_key(&gone));
+}
+
+#[test]
+fn a_contest_at_a_festival_goes_on() {
+    let mut w = world();
+    let f = DATA.fests.iter().find(|f| f.kind == "hunt").unwrap();
+    w.set_date(1, f.season as u32, f.day);
+    w.p.map = MapId::from_key(&f.map).unwrap();
+    w.min = f.from as f32 + 5.0;
+    w.pass_time(10.0);
+    w.fest_start(None);
+    w.fest_score(3);
+    let l = again(&w);
+    let (a, b) = (w.fest.unwrap(), l.fest.unwrap());
+    assert!(b.score == 3 && a.active == b.active && a.items == b.items && !b.items.is_empty());
+}
+
+#[test]
+fn neighbours_and_animals_are_where_they_were() {
+    let mut w = world();
+    w.coop = 1;
+    w.barn = 1;
+    w.add_animal("duck", 1);
+    w.add_animal("cow", 2);
+    w.p.map = MapId::Town;
+    run(&mut w, 20.0);
+    let l = again(&w);
+    assert!(w.npcs.iter().any(|n| !n.path.is_empty()), "nobody is on their way anywhere");
+    assert!(w.npcs.iter().zip(&l.npcs).all(|(a, b)| (a.map, a.x, a.y, &a.path) == (b.map, b.x, b.y, &b.path)));
+    assert!(w.animals.iter().zip(&l.animals).all(|(a, b)| (a.map, a.x, a.y) == (b.map, b.x, b.y)));
+}
+
+#[test]
+fn a_save_without_its_moment_still_opens() {
+    let mut w = world();
+    w.start_event("varley_comes");
+    run(&mut w, 5.0);
+    w.quests.push("first".into());
+    let s = w.save().unwrap();
+    let cut = s.find("\n---moment").unwrap();
+    // from before there was one; damaged; and from another version of the game
+    let old = World::load(&s[..cut]).unwrap();
+    assert!(old.scene.is_none() && old.quests == w.quests);
+    for bad in [s[..s.len() - 40].to_string(), s.replacen("---moment ", "---moment 9", 1)] {
+        let l = World::load(&bad).unwrap();
+        assert!(l.scene.is_none() && l.quests == w.quests);
+        assert!(!l.seen_events.contains("varley_comes"), "the scene would never be seen");
+    }
+    // the mine is left by the way you came in
+    let mut w = world();
+    w.p.map = MapId::Mountain;
+    w.enter_floor(7);
+    let s = w.save().unwrap();
+    let l = World::load(&s[..s.find("\n---moment").unwrap()]).unwrap();
+    assert!(l.p.map == MapId::FarmHouse && l.mine.is_none() && !l.objs.contains_key(&MapId::Mine));
+}
+
+#[test]
+fn saving_is_quick() {
+    let mut w = world();
+    for x in 30..70 {
+        for y in 22..45 {
+            w.soil.insert((x, y), Soil { water: true, ..Default::default() });
+        }
+    }
+    let t = std::time::Instant::now();
+    let s = w.save().unwrap();
+    let took = t.elapsed();
+    println!("{} kB in {took:?}", s.len() / 1024);
+    // it happens in the middle of play, so it has to fit inside a frame with room to spare
+    assert!(took.as_millis() < if cfg!(debug_assertions) { 200 } else { 10 }, "{took:?}")
+}

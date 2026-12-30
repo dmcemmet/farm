@@ -238,7 +238,10 @@ impl ApplicationHandler<pads::Event> for App {
     }
     fn window_event(&mut self, el: &ActiveEventLoop, _: WindowId, e: WindowEvent) {
         match e {
-            WindowEvent::CloseRequested => el.exit(),
+            WindowEvent::CloseRequested => {
+                self.g.keep(false);
+                el.exit()
+            }
             WindowEvent::Resized(s) => {
                 if s.width == 0 || s.height == 0 {
                     self.hidden = true;
@@ -260,6 +263,7 @@ impl ApplicationHandler<pads::Event> for App {
             WindowEvent::Focused(f) => {
                 self.inp.focused = f;
                 if !f {
+                    self.g.leave();
                     self.inp.down = 0;
                     self.inp.stick = (0.0, 0.0);
                     self.inp.left_down = false;

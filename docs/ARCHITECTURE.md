@@ -84,7 +84,9 @@ Settings → Power use: *Automatic* (steady in play, 6 in menus at rest), *Full 
 
 ## Saves
 
-RON text, written to a temporary file and then renamed, with the previous save kept as `.bak`. If a save can't be read, the game loads the spare.
+RON text, written to a temporary file and then renamed. The game saves when you sleep, when you leave for the title screen or the desktop, when the window closes or loses focus, and on the way through a door if the last save is more than a minute and a half old. It takes under a millisecond. The save from the start of the day is also kept as `.bak`, and is loaded if the other can't be read.
+
+A save has two parts. The first is `World`: everything that lasts, such as quests, neighbours' jobs, scenes seen, lines heard, friendships and the farm. The second, `world/moment.rs`, is whatever is going on right then: the line a scene or a talk has got to, a festival contest, the floor of the mine and its monsters, and where everybody is. If an update has come in between or it can't be read, the world opens without it and an interrupted scene plays again. **New state that must survive goes in one of the two**: anything marked `#[serde(skip)]` and not in `Moment` is forgotten. `crates/sim/tests/saves.rs` checks it.
 
 ## Languages
 

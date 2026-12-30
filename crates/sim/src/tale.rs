@@ -12,19 +12,19 @@ use crate::world::*;
 use std::collections::VecDeque;
 use std::sync::LazyLock;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum Effect {
     Points(Option<usize>, i32),
     Flag(String),
 }
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Reply {
     pub label: String,
     pub effects: Vec<Effect>,
     pub lines: Vec<Beat>,
 }
 /// One line of a conversation, or a question put to the player.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub enum Beat {
     Say { cond: Option<String>, who: Option<usize>, text: String },
     Ask(Vec<Reply>),
@@ -73,7 +73,7 @@ pub struct Outing {
 }
 
 /// A conversation under way with the player.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Chat {
     pub npc: usize,
     pub tale: Option<usize>,

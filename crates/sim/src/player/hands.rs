@@ -58,6 +58,12 @@ impl World {
         self.sfx("pickup");
     }
 
+    /// Something small goes into the ground from your hand.
+    fn sown(&mut self, t: (i32, i32)) {
+        (self.p.stoop, self.p.stoop_at) = (STOOP, (t, None));
+        self.fx("sow", t.0, t.1)
+    }
+
     /// Use a non-tool item on a tile.
     pub fn use_item(&mut self, t: (i32, i32), pressed: bool) {
         let Some(s) = self.p.held().cloned() else { return };
@@ -97,6 +103,7 @@ impl World {
                         self.soil.get_mut(&t).unwrap().crop =
                             Some(Crop { item: def.item, stage: 0, day: 0, regrowing: false, dead: false });
                         self.sfx("plant");
+                        self.sown(t);
                         self.count("plant", 1);
                     }
                     None if pressed => {
@@ -138,6 +145,7 @@ impl World {
                         so.fert = Some(s.id);
                         self.p.take_held(1);
                         self.sfx("plant");
+                        self.sown(t)
                     }
                 }
             }
@@ -253,8 +261,8 @@ impl World {
                 for y in py - 4..=py + 4 {
                     for x in px - 4..=px + 4 {
                         if let Some(z) = self.soil.get_mut(&(x, y)) {
-                            z.water = true;
-                            self.fx("water", x, y);
+                            let new = !std::mem::replace(&mut z.water, true);
+                            self.fx(if new { "wet" } else { "water" }, x, y);
                         }
                     }
                 }

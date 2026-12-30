@@ -52,7 +52,7 @@ cargo run --release -p wickmere
 | macOS | `~/Library/Application Support/Wickmere` |
 | Linux, Steam Deck | `~/.local/share/wickmere` |
 
-The game saves when you sleep and keeps the save before that as a spare. `WICKMERE_DIR` puts saves elsewhere. `--cpu` draws without a graphics card.
+The game saves when you sleep, when you leave and now and then in between. It picks up exactly where you stopped, and keeps a spare from the start of the day. `WICKMERE_DIR` puts saves elsewhere. `--cpu` draws without a graphics card.
 
 On a Steam Deck, follow the [controller setup](docs/CONTROLS.md#steam-deck).
 

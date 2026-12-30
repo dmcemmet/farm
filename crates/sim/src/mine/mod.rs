@@ -6,7 +6,7 @@ use crate::world::*;
 use std::f32::consts::{PI, TAU};
 
 mod fight;
-mod floors;
+pub(crate) mod floors;
 mod minds;
 use floors::spawn;
 pub use floors::TREASURE;
@@ -68,7 +68,7 @@ pub const MONSTERS: [MonKind; 16] = [
     mk!("gloam", "The Gloam", Boss, 4500, 15, 40.0, 500, "gloam_wisp", 9, (0x443844, 0xf0b058)),
 ];
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Mon {
     pub kind: usize,
     pub x: f32,
@@ -170,7 +170,7 @@ pub struct Bolt {
     pub id: u32,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Shot {
     pub x: f32,
     pub y: f32,
@@ -181,7 +181,7 @@ pub struct Shot {
     pub col: u32,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, serde::Serialize, serde::Deserialize)]
 pub enum FloorKind {
     Normal,
     Lift,

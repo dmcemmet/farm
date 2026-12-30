@@ -4,6 +4,12 @@ One plain line for each thing a player would notice; the game shows them, so kee
 
 ## 0.2.4
 
+- Hold the button and walk to till, sow, water or pick a whole row.
+- Holding a tool no longer wastes swings where there is nothing to do.
+- Seeds fall from your hand, water soaks in, and plants spring back when touched.
+- Ripe crops glint now and then, and tall ones thin out when you stand behind them.
+- The game also saves when you leave, even in the middle of a scene, a talk or the mine.
+- A new farm never takes the place of one you already have.
 - Mr Varley comes to town with a plan for a factory, and it is up to you to see him off.
 - Your neighbours have an opinion about Mr Varley, and he talks to you like anyone else.
 - The Polish has been gone through line by line, and people talk more naturally.
