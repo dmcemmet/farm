@@ -56,75 +56,96 @@ use g=starchart*1 K=drawers:2 G=lute N=nightstand V=drawers:0 y=wallmap*2 M=cook
 spots 0=room_caspian:b 1=bed_dot:b 4=bed_gus:b 2=bed_toby:b 3=bed_pim:b
 [store]
 style=shop
-###########################
-##hhhhh#w########w####X#w##
-#.........S#.0N1.dd#.2..V.#
-#.G..G....R#......c#......#
-#..........#..rrr..#.rr..Z#
-#.G..G....Q#..rrr..#.rr...#
-#....3....x######__#__#####
-#..........##o##H__#__#E###
-#.5........#L.............#
-#CCCC......=.a..b...ctttc.#
-#..........=...rrr..4tttc.#
-#.........x#...rrr.......Y#
-#p.......p.#p.....M......p#
-#....DD....################
-use S=sacks G=goods*2 R=crates:0 Q=crates:2 N=nightstand X=caseboard*2 V=drawers:2 Z=bookpile H=honeyshelf L=logs a=armchair:1 b=armchair:2 E=dresser*2 Y=skep M=basket:1
-spots 0=bed_mina:b 1=bed_oswin:b 2=bed_poppy:b 3=shelf 4=table:c 5=counter
+#################
+##w##X###w#w##w##
+#0.N1....V#.2..Z#
+#.........#.....#
+#..rrrr...#.rrr.#
+#..rrrr...#.rrr.#
+####__#######__##
+##o#__##H##E#__##
+#L..............#
+#..a..b...ctttc.#
+#..rrrr...4tttc.#
+#p.rrrr........Y#
+########__#######
+##h#v###__#h#v###
+#S............R.#
+#....5........Q.#
+#.CCCCC....G..G.#
+#..........3....#
+#.......6..G..G.#
+#x..............#
+#p.............p#
+#######DD########
+use S=sacks G=goods*2 R=crates:0 Q=crates:2 N=nightstand X=caseboard*2 V=drawers:2 Z=bookpile H=honeyshelf L=logs a=armchair:1 b=armchair:2 E=dresser*2 Y=skep
+spots 0=bed_mina:b 1=bed_oswin:b 2=bed_poppy:b 3=shelf 4=table:c 5=counter 6=aisle
 [smithy]
 style=stone
-###########################
-#######q##w##S####w###P#w##
-#.F..b...A.#.0.V.B.#.1.N.R#
-#..........#.......#......#
-#..n...Q...#..rrr..#.rr..J#
-#..2.......#..rrr..#.rr...#
-#..........######__#__#####
-#.........u##o##v__#__#E###
-#.4........#L.............#
-#CCCC......=.a..J...ctttc.#
-#..........=...rrr..3tttc.#
-#.........x#...rrr........#
-#x.......W.#p............Y#
-#....DD....################
-use F=bigforge*3 b=bellows n=anvil B=chestbox q=toolboard*2 A=coalbin Q=quench*2 u=barrel:1 W=weaponrack*2 S=swords*2 V=drawers:0 P=portrait:0 N=nightstand J=rocker L=logs a=armchair:1 E=dresser*2 Y=basket:2 R=wardrobe:1
+########################
+##w#S####w#q##q##w##w###
+#0.NV.B.#..F..b.....A..#
+#.......#..............#
+#..rrr..#....n...Q.....#
+#..rrr..#....2.........#
+#####__##..............#
+##o##__##............u.#
+#.......#..............#
+#L.ctt..=..........M...#
+#..3tt..=..............#
+#a.J....#............KK#
+#..rr...#.......4......#
+#####__##.....CCCCC....#
+##P##__##..............#
+#1.N..R.#..............#
+#.......#x..........W..#
+#..rrr..#..............#
+#p.....Y#p.............#
+###############DD#######
+use M=workbench*3 K=crates:3 F=bigforge*3 b=bellows n=anvil B=chestbox q=toolboard*2 A=coalbin Q=quench*2 u=barrel:1 W=weaponrack*2 S=swords*2 V=drawers:0 P=portrait:0 N=nightstand J=rocker L=logs a=armchair:1 Y=basket:2 R=wardrobe:1
 spots 0=bed_emeric:b 1=bed_greta:b 2=anvil 3=table:c 4=counter
 [carpenter]
 style=cottage
-###########################
-##q##q##w#####P##w####K#w##
-#.........U#.0N..V.#.1..TT#
-#..M.......#.......#......#
-#..2....H..#..rrr..#.rr...#
-#..........#..rrr..#.rr..Y#
-#..........######__#__#####
-#.........x##o##h__#__#E###
-#.4........#L.............#
-#CCCC......=.a..J...ctttc.#
-#..........=...rrr..3tttc.#
-#.........U#...rrr........#
-#Y.......p.#p............p#
-#....DD....################
+##########################
+##w#P#####q##q##w####w#K##
+#0.N.V.#..M......U#.1N.TT#
+#......#..........#......#
+#.rrr..#...2......#.rrr..#
+#.rrr..#......H...#.rrr.Y#
+###__###.....#######__####
+##h__###.....##o##E#__#h##
+#x...........#L..........#
+#...........U#a.J..ctttc.#
+#..4.........=rrr..3tttc.#
+#.CCCC.......=rrr........#
+#............#rrr........#
+#p.........Y.#p.........p#
+#######DD#################
 use q=toolboard*2 M=workbench*3 U=lumber*1 H=sawhorse*2 Y=basket:2 P=portrait:1 N=nightstand V=drawers:2 K=carvings*2 T=carving L=logs a=armchair:1 J=rocker E=dresser*2
 spots 0=bed_bram:b 1=bed_rowan:b 2=bench 3=table:c 4=counter
 [clinic]
 style=clinic
-###########################
-##A#w##w#########w####P##w#
-#........B.#.0.V.R.#.dd..B#
-#.y..y..y..#.......#.1....#
-#..........#..rrr..#......#
-#...Q......#..rrr..#p.....#
-#..........######__#__#####
-#........K.##o##h__#__#E###
-#.2........#..............#
-#CCCC......=.a..b...ctttc.#
-#..........=...rrr..ctttc.#
-#..........#...rrr........#
-#p.......p.#p............p#
-#....DD....################
-use A=anatomy B=cabinet Q=screen*2 K=washstand V=drawers:1 R=wardrobe:2 P=papers*1 a=armchair:1 b=armchair:2 E=dresser*2
+###############
+##w##w###w#P###
+#0.N.R.#.dd..B#
+#......#..1...#
+#.rrr..#......#
+#.rrr..#p.....#
+####__###__####
+##o#__#h#__#E##
+#.............#
+#.a..b..ctttc.#
+#.rrrr..ctttc.#
+#.rrrr.......p#
+######__#######
+##A##h__#P#v###
+#B.......y..y.#
+#...2.........#
+#.CCCC...Q....#
+#............K#
+#p...........p#
+######DD#######
+use A=anatomy B=cabinet Q=screen*2 K=washstand R=wardrobe:2 P=papers*1 N=nightstand a=armchair:1 b=armchair:2 E=dresser*2
 spots 0=bed_linnea:b 1=desk:c 2=counter
 [museum]
 style=museum
@@ -168,21 +189,20 @@ use P=chain*1 A=mirror H=bookcase G=gclock V=drawers:0 R=wardrobe:1 J=rocker N=n
 spots 0=bed_barnaby:B 1=bed_hesper:b 2=bed_juniper:b 3=study:c 4=parlor 5=table
 [ranch]
 style=cottage
-###########################
-##R##T##w#####R##w####T#w##
-#.........S#.0N..B.#.1..V.#
-#.L...W....#.......#......#
-#.2........#..rrr..#.rr..Y#
-#......Y...#..rrr..#.rr...#
-#..........######__#__#####
-#.........M##o##h__#__#E###
-#.4........#G.............#
-#CCCC......=.a..J...ctttc.#
-#..........=...rrr..3tttc.#
-#.........K#...rrr.......Y#
-#p.......S.#p............p#
-#....DD....################
-use R=rosettes T=tapestry*2 S=sacks W=spinwheel Y=basket:0 M=milkcans K=crates:4 N=nightstand B=chestbox V=drawers:1 G=logs a=armchair:1 J=rocker E=dresser*2
+#############################
+##R##T##w####w#o##E####T##w##
+#.........S#........G#0.N..V#
+#.L...W....#a..J.....#......#
+#.2........#rrrr.....=.rrr..#
+#......Y...#rrrr.....=.rrr..#
+#..........#.........########
+#.........M#..ctttc..##T##v##
+#.4........=..3tttc..#1.N..V#
+#CCCC......=.........=......#
+#..........#.........=.rrr..#
+#K.......SY#p.......p#.rrrB.#
+#####DD######################
+use R=rosettes T=tapestry*2 S=sacks W=spinwheel Y=basket:0 M=milkcans K=crates:4 L=loomprop N=nightstand B=chestbox V=drawers:1 G=logs a=armchair:1 J=rocker E=dresser*2
 spots 0=bed_hollis:b 1=bed_edda:b 2=loom 3=table:c 4=counter
 [beachhut]
 style=cottage
@@ -234,25 +254,31 @@ spots 0=bed_alder:b 1=altar 2=table:c
 [coop]
 style=barn
 ################
-####w####w######
-#gggggggg....x.#
+##L#w###w###w#L#
+#N...N...ggggE.#
 #..............#
 #.0..1..2..3...#
+#..R.....R.....#
 #..............#
-#.4..5..6..7...#
-#......DD......#
+#.4..5..6..7..W#
+#H............S#
+#######DD#######
+use N=nestbox*4 R=roost*3 E=feedbin W=waterbutt H=haybale S=sacks L=stablelamp
 spots 0=a0 1=a1 2=a2 3=a3 4=a4 5=a5 6=a6 7=a7
 [barn]
 style=barn
 ####################
-####w#####w####w####
-#gggggggg......x.x.#
+##L#w##T##w##F##w#L#
+#ggggPggggPggggPggg#
+#....P....P....P...#
+#.0..P.1..P.2..P.3.#
 #..................#
-#..0...1...2...3...#
 #..................#
+#.4...5....6...7...#
 #..................#
-#..4...5...6...7...#
-#........DD........#
+#H.H..........M.E.W#
+#########DD#########
+use P=stallrail L=stablelamp T=tack*2 F=pitchforks H=haybale M=milkcans E=feedbin W=waterbutt
 spots 0=a0 1=a1 2=a2 3=a3 4=a4 5=a5 6=a6 7=a7
 [void]
 style=stone
@@ -262,20 +288,30 @@ style=stone
 spots 0=away 1=b
 [tearoom]
 style=shop
-###########################
-##L##w##h########w###L##w##
-#..........#.0N..V.#......#
-#.tt...tt.H#.......#.S...Y#
-#.1c...2c.H#..rrr..#.rr...#
-#..........#..rrr..#.rr..B#
-#..........######__#__#####
-#.........B##o##M__#__#P###
-#.3........#............dd#
-#CCCC...tt.=.a..b.........#
-#.......cc.=...rrr......c.#
-#..........#...rrr........#
-#p.......p.#p............p#
-#....DD....################
+#################
+##L##w##w#w##L###
+#0.N..V..#.S...Y#
+#........#......#
+#..rrrr..#.rrr..#
+#..rrrr..#.rrr.B#
+####__#####__####
+##o#__##M##__#P##
+#...............#
+#.a..b.....dd...#
+#.rrrr......c..p#
+#.rrrr..........#
+##########__#####
+##L##h#L##__#L###
+#..............B#
+#........3.....H#
+#......CCCC.....#
+#.tt........tt..#
+#.1c........2c..#
+#...............#
+#.tt........tt..#
+#.cc........cc..#
+#p.............p#
+#######DD########
 use L=library*2 B=bookpile N=nightstand V=drawers:1 S=sofa*2 Y=sidetable:0 M=mirror P=papers a=armchair:1 b=armchair:2
 spots 0=bed_wren:b 1=table1:c 2=table2:c 3=counter
 [school]
@@ -299,20 +335,21 @@ spots 0=bed_percival:b 1=desk 2=seat1:c 3=seat2:c 4=seat3:c 5=table:c
 [harbour]
 style=cottage
 ###########################
-##M##R##w#####M##w####Y#w##
-#.dd......K#.0N..V.#.1..G.#
-#.2.......K#.......#......#
-#..........#..rrr..#.rr..U#
-#........U.#..rrr..#.rr..B#
-#..........######__#__#####
-#.........X##o##h__#__#E###
-#.3........#..............#
-#CCCC......=.a..b...ctttc.#
-#..........=...rrr..4tttc.#
-#.........x#...rrr........#
-#U.......F.#p............S#
-#....DD....################
-use M=wallmap*2 R=lifering K=shelf U=ropecoil X=crates:3 F=fishcrate N=nightstand V=drawers:0 Y=netwall*2 G=squeezebox B=chestbox a=armchair:1 b=armchair:2 E=dresser*2 S=shipmodel*1
+##w##M#####w##R##w######w##
+#0.N.V.#K.........K#.1.N.B#
+#......#K.........K#....G.#
+#.rrr..#...........#.rrr..#
+#.rrr..#.....3.....#.rrr..#
+###__###..CCCCCCC..###__###
+##h__###...........###__o##
+#......#..X........#a....b#
+#.dd...#...........#......#
+#..2...=.......X...=.ctt..#
+#......=...........=.4tt..#
+#U.....#x.........U#......#
+#p....S#F..........#p....p#
+############DD#############
+use M=wallmap*2 R=lifering K=shelf U=ropecoil X=crates:3 F=fishcrate N=nightstand V=drawers:0 G=squeezebox B=chestbox a=armchair:1 b=armchair:2 S=shipmodel*1
 spots 0=bed_ottilie:b 1=bed_jory:b 2=desk 3=counter 4=table:c
 [netloft]
 style=cottage
@@ -365,33 +402,43 @@ use G=starchart*2 V=drawers:2 T=chestbox L=logs l=lens K=armchair:2 Q=oilcans
 spots 0=bed_tamsin:b 1=bed_isolde:b 2=table:c 3=window
 [bakery]
 style=shop
-###########################
-########w#h###M##w####W#w##
-#.O.....K..#.0N..V.#.2..V.#
-#..........#.......#......#
-#..1.5....S#..rrr..#.rr..Y#
-#.........S#..rrr..#.rr..B#
-#...T......######__#__#####
-#..........##o##h__#__#E###
-#4.........#..............#
-#CCCC......=.a..b...ctttc.#
-#........K.=...rrr..3tttc.#
-#..........#...rrr........#
-#p.........#p............p#
-#....DD....################
+######################
+##w#W###w#o##E###w#M##
+#0.N.V#........#.2.NB#
+#.....#.a..b...#.....#
+#.rrr.=.rrrr...=.rrr.#
+#.rrr.=........=.rrr.#
+#.....#..3tttc.#....Y#
+#p....#..ctttc.#....p#
+########__############
+##h##v##__##h####v####
+#.O...........K..K..S#
+#...................S#
+#..1.5....4..........#
+#...T....CCCCCC......#
+#....................#
+#....................#
+#p.................p.#
+############DD########
 use O=breadoven*4 S=sacks K=breadrack*2 T=dough*2 M=wallmap*2 W=herbs*2 N=nightstand V=drawers:1 Y=sacks B=chestbox a=armchair:1 b=armchair:2 E=dresser*2
 spots 0=bed_toby:b 1=oven 2=bed_nell:b 3=table:c 4=counter 5=oven2
 [postoffice]
 style=shop
-##########################
-##w#G###Y#G###w###w#o##w##
-#S..............K#0....NW#
-#S....3.....T..KK#..4tt..#
-#...CCCCCCCCC....#...tt..#
-#..V.............=..rrra.#
-#.....rrrrrr.....=..rrr..#
-#p....rrrrrr....p#p......#
-#######DD#################
+###############
+##w##o##w##w###
+#0.N.........W#
+#....a....tt..#
+#...rrrr.4tt..#
+#p..rrrr.....p#
+#########__####
+##G###Y##__#v##
+#S...........K#
+#S....3...T..K#
+#..CCCCCCCC...#
+#V............#
+#..rrrrrrrr...#
+#p.rrrrrrrr..p#
+######DD#######
 use G=pigeonholes*3 Y=calendar V=postcards T=scales S=sacks K=parcels N=nightstand W=wardrobe:0 a=armchair:2
 spots 0=bed_rufus:b 3=counter 4=table:c
 [lostoffice]

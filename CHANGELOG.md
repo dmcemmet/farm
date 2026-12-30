@@ -2,6 +2,16 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.2.6
+
+- The shops, the workshops and the homes behind them each have a layout of their own.
+- The coop has nest boxes and perches, and the barn has proper stalls.
+- There's an islet with a wreck and a sandbar off the beach, and both can be reached by swimming.
+- The rocks in the sea all look different, and one of them has a seal on it.
+- The woods round the edges of the map look like woods, not like a wall.
+- The shrine in the Whisperwood has been drawn anew.
+- The toolbar no longer covers the door when you're indoors.
+
 ## 0.2.5
 
 - A new game opens in the city, with the letter that brings you to Wickmere.

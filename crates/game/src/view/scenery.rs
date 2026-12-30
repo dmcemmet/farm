@@ -115,7 +115,7 @@ impl View {
                 "trough" => (w.hay > 0) as u32,
                 "flowerbed" => p.w as u32 * 1000 + p.var % 7,
                 "cavelight" => m.biome,
-                "hedge" | "chair" | "armchair" | "grave" => p.var,
+                "hedge" | "chair" | "armchair" | "grave" | "searock" => p.var,
                 "bench" => 1,
                 _ => p.var % 12,
             };
@@ -189,6 +189,7 @@ impl View {
                     | "cauldron"
                     | "flame_shrine"
                     | "searock"
+                    | "kelp"
                     | "lantern_tower"
                     | "boat"
                     | "rowboat"
@@ -222,6 +223,7 @@ impl View {
                             | "grave"
                             | "window"
                             | "lamp"
+                            | "stablelamp"
                             | "lantern_tower"
                             | "stall"
                     )
@@ -233,10 +235,10 @@ impl View {
             let sp = c.get("prop", &[kh, var, season as u32, fr, plit as u32, st], || {
                 art::props::prop(k, var, season, fr as u8, plit, &m.style)
             });
-            let bob = if matches!(k, "boat" | "rowboat" | "ship" | "lilypad") { (slow / 2 % 2) as i32 } else { 0 };
+            let bob = if matches!(k, "boat" | "rowboat" | "ship" | "lilypad" | "buoy") { (slow / 2 % 2) as i32 } else { 0 };
             let z = match k {
                 "chair" | "armchair" => p.y * 16 + 2,
-                "lilypad" | "rail" if k == "lilypad" => -27000,
+                "lilypad" | "kelp" => -27000,
                 "stairs" | "mushring" | "mat" | "sill" | "tramway" => -26000,
                 "rocker" => p.y * 16 + 2,
                 "logs" | "basket" => p.y * 16 + 6,
@@ -384,6 +386,7 @@ impl View {
                 }
                 "innpost" => c.light(x, y - 38, 70, 0xffc880, 170),
                 "bottles" if dusk => c.light(x, y + 2, 34, 0xffc880, 90),
+                "stablelamp" => c.light(x, y - 6, 52, 0xffd080, 170),
                 "lamp" => c.light(x, y - 24, 58, 0xffd890, 190),
                 "stove" | "kitchen" => c.light(x, y - 14, 26, 0xff9848, 70),
                 "cauldron" => c.light(x, y - 18, 40, 0x70e070, 120),
@@ -392,7 +395,13 @@ impl View {
                 "flame_shrine" => {
                     for i in 0..4 {
                         if var >> i & 1 == 1 {
-                            c.light(x - 15 + i * 10, y - 34, 44, [0x80f090, 0x70c0ff, 0xffa050, 0xd8d8ff][i as usize], 130)
+                            c.light(
+                                x + [-20, -8, 8, 20][i as usize],
+                                y - [22, 16, 16, 22][i as usize],
+                                44,
+                                [0x80f090, 0x70c0ff, 0xffa050, 0xd8d8ff][i as usize],
+                                130,
+                            )
                         }
                     }
                 }

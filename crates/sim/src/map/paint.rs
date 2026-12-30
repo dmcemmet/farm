@@ -131,17 +131,52 @@ impl Map {
         self.prop("crypt", x + 11, y + 7, 3, 2, true);
     }
 
-    pub(super) fn border(&mut self, kind: &str, thick: i32) {
-        for y in 0..self.h {
-            for x in 0..self.w {
+    /// Woods all the way round, too thick to walk through: trees here and there, and scrub between them.
+    pub(super) fn border(&mut self, kind: &str, under: &str, thick: i32) {
+        // one trunk to a block of tiles, somewhere in it, so that they never line up; palms need more room
+        let b = if kind == "palm" { 3 } else { 2 };
+        let trunk = |x: i32, y: i32| {
+            let h = hash2(x.div_euclid(b), y.div_euclid(b), 51) as i32;
+            (h % b, h / 7 % b) == (x.rem_euclid(b), y.rem_euclid(b))
+        };
+        // rows past the edge of the map hide where it stops: down there you only see their crowns
+        const PAST: i32 = 3;
+        for y in -1..self.h + PAST {
+            for x in -1..self.w + 1 {
+                let green = |m: &Map, x: i32, y: i32| matches!(m.at(x, y), G::Grass | G::Meadow);
+                if !self.inside(x, y) {
+                    let (ex, ey) = (x.clamp(0, self.w - 1), y.clamp(0, self.h - 1));
+                    let clear = (-1..=1).all(|d| green(self, (ex + d).clamp(0, self.w - 1), ey));
+                    if clear && (trunk(x, y) || y >= self.h && hash2(x, y, 52) % 4 == 0) {
+                        self.prop(kind, x, y, 1, 1, false);
+                    }
+                    continue;
+                }
                 let d = x.min(y).min(self.w - 1 - x).min(self.h - 1 - y);
                 let t = thick + (hash2(x / 3, y / 3, 5) % 2) as i32;
-                if d < t && matches!(self.at(x, y), G::Grass | G::Meadow) && !self.is_solid(x, y) {
-                    if (x + y * 2) % 3 != 0 || d == 0 {
-                        self.prop(kind, x, y, 1, 1, true);
+                if d >= t || !green(self, x, y) || self.is_solid(x, y) {
+                    continue;
+                }
+                if trunk(x, y) {
+                    self.prop(kind, x, y, 1, 1, true);
+                } else if hash2(x, y, 53) % 5
+                    < if kind == "palm" {
+                        2
+                    } else if d + 1 >= t {
+                        5
                     } else {
-                        self.prop("bush", x, y, 1, 1, true);
+                        2
                     }
+                {
+                    let k = match hash2(x, y, 54) % 6 {
+                        0 => "rocks",
+                        1 | 2 if kind != "palm" => "fern",
+                        _ => under,
+                    };
+                    self.prop(k, x, y, 1, 1, true);
+                } else {
+                    let k = (y * self.w + x) as usize;
+                    self.solid[k] = true
                 }
             }
         }

@@ -31,7 +31,7 @@ pub(super) fn farm() -> Map {
     m.exit(79..=79, 26..=28, Town, 1, 42);
     m.exit(38..=40, 55..=55, Forest, 40, 1);
     m.exit(12..=14, 0..=0, Mountain, 1, 36);
-    m.border("bigtree", 2);
+    m.border("bigtree", "bush", 2);
     m.spot("shrine", 24, 15);
     m.spot("porch", 40, 20);
     m.spot("gate", 74, 27);
@@ -217,7 +217,7 @@ pub(super) fn town() -> Map {
     }
     for (x, y) in [(118, 77), (116, 85), (110, 88), (101, 88), (118, 70), (112, 66), (103, 58), (108, 10), (112, 20), (109, 27)] {
         if m.at(x, y) == G::Water {
-            m.prop("searock", x, y, 1, 1, true);
+            m.prop("searock", x, y, 1, 1, true).var = (x + y * 2) as u32 % 6;
         }
     }
 
@@ -309,7 +309,7 @@ pub(super) fn town() -> Map {
     m.exit(0..=0, 42..=44, Farm, 78, 26);
     m.exit(57..=59, 89..=89, Beach, 30, 1);
     m.exit(69..=71, 0..=0, Mountain, 30, 46);
-    m.border("bigtree", 2);
+    m.border("bigtree", "bush", 2);
     for (n, x, y) in [
         ("square", 58, 46),
         ("lantern", 106, 80),
@@ -528,7 +528,7 @@ pub(super) fn town() -> Map {
                     || (7..=23).contains(&p.x) && (60..=74).contains(&p.y)
                     || (47..=57).contains(&p.x) && (72..=84).contains(&p.y))
     };
-    for p in m.props.iter().filter(|p| stray(p)) {
+    for p in m.props.iter().filter(|p| stray(p) && p.y < m.h) {
         m.solid[(p.y * m.w + p.x) as usize] = false
     }
     m.props.retain(|p| !stray(p));
@@ -631,7 +631,7 @@ pub(super) fn forest() -> Map {
     }
     m.exit(40..=42, 0..=0, Farm, 38, 54);
     m.exit(63..=63, 40..=42, Beach, 1, 14);
-    m.border("bigtree", 3);
+    m.border("bigtree", "bush", 3);
     m.spot("shrine", 32, 15);
     m.spot("clearing", 41, 30);
     m.spot("stump", 46, 35);
@@ -657,7 +657,7 @@ pub(super) fn forest() -> Map {
 }
 
 pub(super) fn beach() -> Map {
-    let mut m = Map::blank(Beach, 64, 44, G::Sand);
+    let mut m = Map::blank(Beach, 64, 40, G::Sand);
     m.rect(0, 0, 64, 6, G::Grass);
     for x in 0..64 {
         let top = 5 + (hash2(x / 4, 0, 4) % 3) as i32;
@@ -665,11 +665,15 @@ pub(super) fn beach() -> Map {
             m.set(x, y, G::Grass);
         }
         let sea = 22 + ((x as f32 * 0.2).sin() * 2.0) as i32 + ((x as f32 * 0.07).cos() * 2.0) as i32;
-        for y in sea..44 {
+        for y in sea..m.h {
             m.set(x, y, G::Water);
         }
     }
     m.blob(50, 16, 3, 2, G::Water);
+    // an islet with a wreck on it, and a sandbar: both are worth the swim
+    m.blob(14, 32, 6, 3, G::Sand);
+    m.blob(13, 31, 3, 1, G::Grass);
+    m.blob(52, 31, 5, 2, G::Sand);
     m.path(&[(31, 0), (31, 10)], 3, G::Dirt);
     m.path(&[(0, 15), (6, 15)], 3, G::Dirt);
     m.rect(32, 19, 3, 18, G::Plank);
@@ -683,15 +687,26 @@ pub(super) fn beach() -> Map {
     for (x, y) in [(6, 8), (28, 7), (46, 7), (56, 9), (60, 14), (10, 11), (38, 8)] {
         m.prop("palm", x, y, 1, 1, true);
     }
-    for (x, y) in [(5, 28), (14, 32), (50, 30), (58, 27), (44, 36)] {
-        m.prop("searock", x, y, 1, 1, true);
+    for (x, y, v) in [(4, 27, 0), (22, 27, 1), (24, 36, 4), (43, 27, 3), (60, 27, 2), (45, 36, 5), (4, 37, 3), (61, 36, 4)] {
+        m.prop("searock", x, y, 1, 1, true).var = v;
+    }
+    m.prop("wreck", 14, 33, 4, 1, true);
+    m.prop("palm", 11, 31, 1, 1, true);
+    m.prop("palm", 54, 30, 1, 1, true);
+    m.prop("driftwood", 49, 32, 2, 1, true);
+    m.prop("rowboat", 26, 31, 2, 1, true);
+    for (x, y) in [(27, 28), (40, 34), (39, 25)] {
+        m.prop("buoy", x, y, 1, 1, true);
+    }
+    for (x, y) in [(8, 26), (19, 36), (29, 38), (46, 31), (47, 25), (58, 34), (38, 38), (57, 25), (1, 33)] {
+        m.prop("kelp", x, y, 2, 1, false);
     }
     for (x, y) in [(31, 21), (35, 21), (29, 33), (37, 33)] {
         m.prop("lamppost", x, y, 1, 1, true);
     }
     m.exit(30..=32, 0..=0, Town, 57, 88);
     m.exit(0..=0, 14..=16, Forest, 62, 40);
-    m.border("palmbush", 1);
+    m.border("palm", "palmbush", 1);
     m.spot("pier", 33, 33);
     m.spot("sand", 40, 16);
     m.spot("tidepool", 46, 17);
@@ -715,6 +730,8 @@ pub(super) fn beach() -> Map {
         &[("beachgrass", 1, false, 16), ("driftwood", 2, true, 2), ("rocks", 1, true, 3), ("wildflowers", 1, false, 4)],
     );
     m.mark_wild(2, 7, 60, 14);
+    m.mark_wild(8, 28, 13, 8);
+    m.mark_wild(46, 28, 12, 6);
     m.clear_spots();
     m
 }
@@ -783,7 +800,7 @@ pub(super) fn mountain() -> Map {
     }
     m.exit(30..=32, 47..=47, Town, 69, 1);
     m.exit(0..=0, 36..=38, Farm, 12, 1);
-    m.border("pinetree", 2);
+    m.border("pinetree", "bush", 2);
     m.spot("overlook", 14, 14);
     m.spot("springs", 21, 24);
     m.spot("quarry", 43, 30);

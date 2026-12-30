@@ -210,6 +210,47 @@ impl World {
         }
     }
 
+    /// Saves from before the shops were laid out afresh and the beach grew its islets: whatever was put down in them
+    /// moves to the nearest open floor, clear of the doors, and nobody wakes up inside a wall.
+    pub(crate) fn settle_rooms(&mut self) {
+        for id in STATIC_MAPS {
+            if id.outdoor() && id != MapId::Beach || matches!(id, MapId::Void | MapId::FarmHouse) {
+                continue;
+            }
+            let map = static_map(id);
+            let door = |x: i32, y: i32| map.warps.iter().any(|w| (w.x - x).abs() <= 1 && (w.y - y).abs() <= 2);
+            let bad = |x: i32, y: i32| !map.inside(x, y) || map.is_solid(x, y) || map.at(x, y) == G::Water || door(x, y);
+            // a passage has something on both sides of it, and must stay one
+            let tight = |x: i32, y: i32| {
+                map.is_solid(x - 1, y) && map.is_solid(x + 1, y) || map.is_solid(x, y - 1) && map.is_solid(x, y + 1)
+            };
+            let mut stuck: Vec<_> = self.objs.get(&id).into_iter().flatten().map(|(p, _)| *p).collect();
+            stuck.retain(|p| bad(p.0, p.1) || !id.outdoor() && tight(p.0, p.1));
+            stuck.sort();
+            for (x, y) in stuck {
+                let Some(o) = self.objs.get_mut(&id).and_then(|o| o.remove(&(x, y))) else { continue };
+                if !o.placed() {
+                    continue;
+                }
+                let to = nearest((x, y), 1..60, |x, y| {
+                    !bad(x, y)
+                        && !tight(x, y)
+                        && self.obj(id, x, y).is_none()
+                        && map.spots.values().all(|s| (s.0 - x).abs() + (s.1 - y).abs() > 1)
+                });
+                // a room full to the brim keeps it all the same, wherever it can still be reached
+                let to = to.or_else(|| nearest((x, y), 1..60, |x, y| !bad(x, y) && self.obj(id, x, y).is_none()));
+                let (x, y) = to.unwrap_or((x, y));
+                self.put(id, x, y, o)
+            }
+            let (x, y) = ((self.p.x / TILE) as i32, (self.p.y / TILE) as i32);
+            if self.p.map == id && (!map.inside(x, y) || map.is_solid(x, y)) {
+                let (x, y) = if id.outdoor() { map.spots["sand"] } else { interior_entry(id) };
+                (self.p.x, self.p.y) = (x as f32 * TILE + 8.0, y as f32 * TILE + 12.0)
+            }
+        }
+    }
+
     /// Things the player has set down that now stand in a wall, a pond or a new piece of furniture move to the nearest
     /// open tile; plain growth there goes, and a crop comes back as its seed.
     pub(crate) fn settle_farm(&mut self) {

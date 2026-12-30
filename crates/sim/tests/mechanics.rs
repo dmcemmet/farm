@@ -721,6 +721,37 @@ fn nothing_is_walled_up_in_the_terrace() {
 }
 
 #[test]
+fn nothing_is_lost_when_the_rooms_are_laid_out_afresh() {
+    let mut w = world();
+    w.version = 8;
+    w.p.map = MapId::Store;
+    (w.p.x, w.p.y) = (22.5 * 16.0, 4.5 * 16.0); // a bedroom once, and now outside the building
+    let mut c = vec![None; 36];
+    c[0] = Some(Stack::new(it("diamond"), 3));
+    let put = [
+        (MapId::Store, 24, 8),
+        (MapId::Clinic, 6, 12), // the way through to the back
+        (MapId::Coop, 3, 2),    // the nest boxes
+        (MapId::Barn, 5, 3),
+        (MapId::Smithy, 8, 5),
+        (MapId::Beach, 40, 42), // past the new edge of the sea
+        (MapId::Tearoom, 7, 22),
+    ];
+    for (m, x, y) in put {
+        w.put(m, x, y, Obj::Chest(c.clone()))
+    }
+    let w = World::load(&w.save().unwrap()).unwrap();
+    assert!(!static_map(MapId::Store).is_solid((w.p.x / 16.0) as i32, (w.p.y / 16.0) as i32));
+    for (m, ..) in put {
+        let map = static_map(m);
+        let at: Vec<_> = w.objs[&m].iter().filter(|(_, o)| matches!(o, Obj::Chest(_))).map(|(p, _)| *p).collect();
+        assert!(at.len() == 1 && map.inside(at[0].0, at[0].1) && !map.is_solid(at[0].0, at[0].1), "{m:?} {at:?}");
+        let door = map.warps[0].clone();
+        assert!((door.x - at[0].0).abs() + (door.y - at[0].1).abs() > 1, "{m:?} is blocked by {at:?}");
+    }
+}
+
+#[test]
 fn the_village_mends_itself_one_job_at_a_time() {
     use sim::works::*;
     let mut w = world();

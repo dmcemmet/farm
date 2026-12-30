@@ -105,6 +105,8 @@ pub struct View {
 type Ground = (Option<MapId>, usize, u32, u32);
 /// How many maps' ground is kept. A big one takes ten megabytes.
 const KEEP: usize = 5;
+/// How much of the bottom of the screen the toolbar takes up.
+const BAR: f32 = 34.0;
 
 impl Default for View {
     fn default() -> Self {
@@ -306,7 +308,9 @@ impl View {
         if let Some((x, y)) = w.scene.as_ref().and_then(|s| s.look) {
             (px, py) = (x, y - 12.0)
         }
-        (f(px, vw as f32, mw), f(py, vh as f32, mh))
+        // the way out of a room is at the bottom of it, so rooms are kept clear of the toolbar
+        let bar = if w.p.map.outdoor() || w.p.map == MapId::Mine { 0.0 } else { BAR };
+        (f(px, vw as f32, mw), f(py, vh as f32 - bar, mh) + bar / 2.0)
     }
     fn which(w: &World, id: MapId) -> Ground {
         (

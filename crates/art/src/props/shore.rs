@@ -473,12 +473,79 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             im.ell(14.0, 21.0, 4.0, 2.0, g[0]);
             return Some(im.outlined());
         }
-        "searock" => {
-            im = rock(9, 1, 0);
-            for x in 2..34 {
-                im.over(x, im.h - 8, rgb(0xe8f8ff));
-                if x % 3 != o {
-                    im.over(x, im.h - 9, rgb(0xc8ecf8))
+        "searock" => return Some(skerry(var % 6, season, o)),
+        "wreck" => {
+            // the bow of a fishing smack that came ashore before anybody's time
+            im = Img::new(84, 54);
+            let (k, d) = (ramp(0x8a7058), ramp(0x5c4840));
+            for i in 0..7 {
+                // ribs, tallest near the bow
+                let x = 8.0 + i as f32 * 9.0;
+                let h = 14.0 + i as f32 * 3.6 - (hash(i, 1, 4) % 7) as f32;
+                im.thick(x, 46.0, x + 3.0, 46.0 - h * 0.6, 1.8, d[1]);
+                im.thick(x + 3.0, 46.0 - h * 0.6, x + 8.0, 46.0 - h, 1.4, d[2])
+            }
+            for y in 18..50 {
+                let t = (y - 18) as f32 / 32.0;
+                let (a, b) = (22.0 + (hash(y / 4, 2, 5) % 16) as f32 - t * 14.0, 78.0 - t * t * 20.0);
+                for x in a as i32..b as i32 {
+                    let gone = hash(x / 9, y / 4, 6) % 5 == 0 && x < 60;
+                    if !gone {
+                        let l = if y % 4 == 3 { 0 } else { 2 + (hash(x / 6, y / 4, 7) % 2) as usize };
+                        im.set(x, y - ((x - 40).max(0) as f32 * 0.22) as i32, tone(k[l], -t * 0.7))
+                    }
+                }
+            }
+            im.thick(58.0, 49.0, 80.0, 6.0, 2.0, d[2]);
+            im.thick(57.0, 49.0, 79.0, 6.0, 0.8, k[4]);
+            let g = ramp(0x5c8c58);
+            for i in 0..26 {
+                let (x, y) = (12 + (hash(i, 1, 8) % 50) as i32, 40 + (hash(i, 2, 8) % 8) as i32);
+                im.over(x, y, g[1 + (i % 3) as usize]);
+                im.over(x, y + 1, g[1])
+            }
+            im.ell(32.0, 50.0, 28.0, 3.6, ramp(0xe0c890)[3]);
+            im.ell(30.0, 49.4, 24.0, 2.0, ramp(0xe0c890)[4])
+        }
+        "buoy" => {
+            im = Img::new(16, 26);
+            im.ell(8.0, 22.0, 7.4, 2.6, rgb(0xd8f0f8));
+            for y in 8..22 {
+                let half = if y < 14 { 1.6 + (y - 8) as f32 * 0.55 } else { 5.4 - ((y - 16) as f32).max(0.0) * 0.5 };
+                for x in (8.0 - half) as i32..=(8.0 + half) as i32 {
+                    let c = if (y / 4 + var as i32) % 2 == 0 { 0xf0e8d8 } else { 0xc85040 };
+                    im.set(
+                        x,
+                        y,
+                        tone(
+                            rgb(c),
+                            if x < 7 {
+                                0.5
+                            } else if x > 10 {
+                                -0.9
+                            } else {
+                                0.0
+                            },
+                        ),
+                    )
+                }
+            }
+            im.rect(7, 2, 2, 7, rgb(0x5a4c48));
+            im.rect(9, 2, 4, 4, rgb([0xe0b048, 0x5a9a78, 0xc85040][var as usize % 3]))
+        }
+        "kelp" => {
+            // under the surface, so it has no outline
+            im = Img::new(34, 24);
+            for i in 0..7 {
+                let x = 4.0 + i as f32 * 4.2;
+                let n = 9 + (hash(i, var as i32, 3) % 10) as i32;
+                for k in 0..n {
+                    let sway = ((k as f32 * 0.7 + i as f32) + o as f32 * 0.8).sin() * 1.8;
+                    let c = ramp(0x3c7c74)[1 + (k * 3 / n) as usize];
+                    im.rect((x + sway) as i32, 21 - k - (i % 3), 2, 1, c);
+                    if k % 4 == 2 {
+                        im.rect((x + sway) as i32 + if i % 2 == 0 { 2 } else { -2 }, 21 - k - (i % 3), 2, 1, c)
+                    }
                 }
             }
             return Some(im);
@@ -718,4 +785,134 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
         _ => return None,
     }
     Some(finish(im, season == 3))
+}
+
+/// A rock standing in the sea: dark and weedy where the waves reach, dry and pale above, white where the gulls sit.
+fn skerry(v: u32, season: usize, o: i32) -> Img {
+    // each lump back to front: middle, half width, top, how square its shoulders are
+    let (w, h, lumps): (i32, i32, &[(f32, f32, f32, f32)]) = match v {
+        0 => (52, 62, &[(33.0, 10.0, 24.0, 2.4), (20.0, 12.0, 6.0, 2.8), (39.0, 7.0, 42.0, 2.0)]), // a stack and its stump
+        1 => (68, 30, &[(44.0, 18.0, 14.0, 3.6), (22.0, 17.0, 18.0, 3.2)]),                        // a flat ledge
+        2 => (74, 56, &[(16.0, 11.0, 12.0, 2.6), (58.0, 11.0, 18.0, 2.4)]),                        // an arch
+        3 => (56, 50, &[(14.0, 8.0, 26.0, 1.5), (28.0, 9.0, 6.0, 1.4), (42.0, 9.0, 18.0, 1.6)]),   // three teeth
+        4 => (58, 28, &[(12.0, 8.0, 14.0, 2.2), (30.0, 11.0, 8.0, 2.4), (47.0, 7.0, 16.0, 2.0)]),  // low and awash
+        _ => (60, 44, &[(36.0, 18.0, 10.0, 2.6), (15.0, 9.0, 27.0, 2.0)]),                         // a green-topped holm
+    };
+    let mut im = Img::new(w, h);
+    let foot = h - 5;
+    let r = ramp(0x968c80);
+    let stand = |im: &mut Img, cx: f32, rx: f32, top: f32, sq: f32, foot: f32, seed: i32| {
+        for y in top as i32..=foot as i32 {
+            let t = (foot - y as f32) / (foot - top).max(1.0);
+            let jag = (hash(y / 4, seed, 11) % 3) as f32 - 1.0;
+            let half = (rx * (1.0 - t.powf(sq)).max(0.0).powf(0.55) + jag).max(1.0) * (1.0 - t * 0.12);
+            for x in (cx - half).round() as i32..=(cx + half).round() as i32 {
+                let u = (x as f32 - cx) / half;
+                // facets: broad planes, broken by ledges
+                let f = (hash((x + y / 5) / 5, y / 7, 12 + seed as u32) % 5) as f32 * 0.32 - 0.64;
+                let ledge = (y + (hash(x / 6, seed, 13) % 3) as i32) % 8;
+                let mut l = 0.55 - u * 1.5 + f + t * 0.4;
+                if ledge == 0 {
+                    l -= 0.9
+                } else if ledge == 1 {
+                    l += 0.5
+                }
+                let up = foot - y as f32;
+                let c = if up < 5.0 {
+                    tone(rgb(0x4c5454), l * 0.7)
+                } else if up < 8.0 && hash(x, y, 14) % 3 > 0 {
+                    tone(rgb(0x5c7450), l * 0.7)
+                } else {
+                    tone(r[2], l)
+                };
+                im.set(x, y, c)
+            }
+        }
+    };
+    for (i, (cx, rx, top, sq)) in lumps.iter().enumerate() {
+        stand(&mut im, *cx, *rx, *top, *sq, foot as f32 - if i == 0 { 2.0 } else { 0.0 }, i as i32 + v as i32 * 5)
+    }
+    if v == 2 {
+        // the lintel, thick over the pillars and thin in the middle
+        for x in 10..66 {
+            let u = (x as f32 - 37.0) / 28.0;
+            let (a, b) = (9.0 + u * u * 5.0 + (hash(x / 5, 1, 15) % 3) as f32, 20.0 + u * u * 16.0);
+            for y in a as i32..b as i32 {
+                let k = (y as f32 - a) / (b - a);
+                let f = (hash(x / 5, y / 4, 16) % 5) as f32 * 0.3 - 0.6;
+                im.set(x, y, tone(r[2], 1.1 - k * 2.4 + f))
+            }
+        }
+    }
+    let cap = |im: &Img, x: i32| (0..im.h).find(|y| im.on(x, *y));
+    if v == 0 || v == 5 || v == 2 {
+        // thrift and turf where the spray doesn't reach
+        let g = ramp([0x78a850, 0x6c9c48, 0xa09850, 0x8ca090][season]);
+        let (a, b) = [(12, 28), (0, 0), (22, 54), (0, 0), (0, 0), (23, 50)][v as usize];
+        for x in a..b {
+            if let Some(y) = cap(&im, x) {
+                let n = 2 + (hash(x / 2, 3, 17) % 4) as i32;
+                for k in -1..n {
+                    im.set(
+                        x,
+                        y + k,
+                        g[if k < 1 {
+                            4
+                        } else if k < n - 1 {
+                            3
+                        } else {
+                            1
+                        }],
+                    )
+                }
+                if season < 2 && hash(x, 4, 18) % 5 == 0 {
+                    im.rect(x, y - 2, 2, 2, rgb(0xf0a0b8))
+                }
+            }
+        }
+    } else {
+        for (cx, rx, ..) in lumps {
+            // gulls have been here
+            for x in (cx - rx * 0.4) as i32..(cx + rx * 0.4) as i32 {
+                if let Some(y) = cap(&im, x) {
+                    im.rect(x, y, 1, 1 + (hash(x, 5, 19) % 4) as i32, rgb(0xeeeae0))
+                }
+            }
+        }
+    }
+    im = im.outlined();
+    if v == 1 {
+        // somebody is asleep on the ledge
+        let s = ramp(0x8c8c94);
+        let y = 13.0;
+        im.ell(45.0, y, 11.0, 4.4, rgb(0x3a3840));
+        im.ell(45.0, y - 0.2, 10.0, 3.6, s[2]);
+        im.ell(43.0, y - 1.4, 7.0, 1.6, s[4]);
+        im.ell(35.0, y - 2.6 - o as f32 * 0.5, 4.6, 4.0, rgb(0x3a3840));
+        im.ell(35.0, y - 2.6 - o as f32 * 0.5, 3.6, 3.0, s[3]);
+        im.rect(33, y as i32 - 3, 1, 1, rgb(0x282430));
+        im.rect(55, y as i32 - 2, 5, 2, s[1]);
+        im.rect(57, y as i32 - 4, 3, 2, s[1])
+    }
+    // it stands in the water: a broken ring of foam that comes and goes, and no hard line at the bottom
+    for (cx, rx, ..) in lumps {
+        for x in (cx - rx - 3.0) as i32..=(cx + rx + 3.0) as i32 {
+            let u = (x as f32 - cx) / (rx + 3.0);
+            let y = foot - 1 + ((1.0 - u * u).max(0.0).sqrt() * 3.0) as i32;
+            for k in y + 1..im.h {
+                im.set(x, k, 0)
+            }
+            let n = hash(x / 2 + o * 3, v as i32, 20) % 5;
+            if n > 0 {
+                im.set(x, y, rgb(0xf0fbff))
+            }
+            if n > 2 {
+                im.set(x, y - 1, rgb(0xc4e8f4))
+            }
+            if n == 1 && y + 1 < im.h {
+                im.set(x, y + 1, rgb(0x8cc4e0))
+            }
+        }
+    }
+    im
 }
