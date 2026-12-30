@@ -1,29 +1,29 @@
 [barnaby]
 Burmistrz Wickmere
-Miło cię znowu widzieć! Udało się znaleźć narzędzia i nasiona rzepy? To dobrze. Twoja cioteczna babka Odile była... no cóż. Bardzo się cieszymy, że jesteś.
-To dzięki tablicy na rynku miasteczko jakoś się kręci. Każda przysługa zwiększa naszą sławę!
-Sprzedaż towarów, pomoc sąsiadom, dary dla muzeum: wszystko liczy się do rangi miasteczka.
-Nasza latarnia? Och, teraz to wyłącznie ozdoba. Może porozmawiamy o czymś innym? Piękna pogoda!
-Święto Gałązki jest trzynastego! Włóż coś, w czym można się czołgać. Chowam laleczki, a potem zapominam gdzie.
+Dzień dobry, dzień dobry! Narzędzia się znalazły? A nasiona rzepy? No to świetnie. Twoja cioteczna babka Odile była... ech. Dobrze, że jesteś.
+Zaglądaj na tablicę na rynku, ludzie wieszają tam prośby. Im więcej załatwimy, tym głośniej o Wickmere!
+Sprzedane plony, pomoc sąsiadom, dary dla muzeum. To wszystko podnosi rangę miasteczka.
+Nasza latarnia? Och, stoi już tylko dla ozdoby. Może porozmawiamy o czymś innym? Piękną mamy pogodę!
+Święto Gałązki jest trzynastego! Ubierz się tak, żeby dało się chodzić na czworakach. Chowam laleczki, a potem sam nie pamiętam gdzie.
 Jedenastego Uczta Przypływu. Każdy przynosi coś do kotła. Ja zmywam.
 Szesnastego Dożynki. Wybierz dziewięć najlepszych rzeczy. Stoły już rozstawiłem.
 Dwudziestego piątego jest Gwiezdna Uczta i każdy daje jeden sekretny prezent. Uwielbiam sekrety. To znaczy te *miłe*.
-Znakomite dla upraw. Dla chorągiewek mniej.
-Dobrze robisz temu miejscu. Zapomniałem już, jak wygląda na tej farmie oświetlone okno.
-Czy masz czasem poczucie, że zgubiło ci się coś ogromnego? ...Nieważne. Uwaga na stopień.
+Dla upraw świetnie. Dla chorągiewek na rynku trochę gorzej.
+Dobrze, że tu jesteś. Zapomniałem już, jak wygląda światło w oknie na tej farmie.
+Masz czasem wrażenie, że zgubiło ci się coś bardzo ważnego? ...Nieważne. Uwaga na stopień.
 To ja wymazałem ją z księgi, @. Całą tę noc. Myślałem, że tak będzie łagodniej.
 Poprosiłem Odile, żeby ją zgasiła. Mrok zabrał nam dziewczynę, a ja powiedziałem Odile, że przyciągnęło go światło. Byłem przerażonym młodym człowiekiem.
 Popatrz, jak płonie! Zapomniałem, jaki to kolor. Jak mogłem zapomnieć, jaki to kolor?
 Twój drugi rok! Mamy dla ciebie własne krzesło na zebrania. No, właściwie to taboret, ale sam go wyszlifowałem.
-Dla mnie? Och, to moje ulubione. Pójdę do domu i usiądę z tym w fotelu.
-Och, jak miło. Będzie mi z tym dobrze.
+Dla mnie? Och, uwielbiam to! Idę z tym prosto do domu, na fotel.
+Och, jak miło z twojej strony. Na pewno się nie zmarnuje.
 Jak miło, że o mnie myślisz. Dziękuję.
-Ach. Cóż. Dziękuję za pamięć.
-Powiedz mi, kiedy możemy zaczynać!
+Ach. No cóż. Liczy się pamięć.
+Daj mi znać, kiedy zaczynamy!
 [hesper]
 Najstarsza we wsi
-Odile? Nie... nie, za wysoka z ciebie osoba. Podejdź bliżej, skarbie, żebym cię zobaczyła. Moje oczy nie zawsze chcą współpracować.
-Gdy byłam mała, cała dolina nocą była złota. Można było przy tym czytać, aż po farmę.
+Odile? Nie... nie, ona była niższa. Podejdź bliżej, skarbie, niech cię zobaczę. Moje oczy widzą tylko wtedy, kiedy im się chce.
+Gdy byłam mała, nocą cała dolina była złota. Nawet na farmie dało się czytać bez lampy.
 Robię na drutach, żeby ręce pamiętały różne rzeczy za mnie.
 Przynieś mi coś słodkiego, a powiem ci coś prawdziwego. Taka tu zawsze była taryfa.
 Groszek pachnący przy płocie. Ktoś mi go kiedyś zrywał. Kto to był?
@@ -43,7 +43,7 @@ Za moich czasów wrzuciłoby się to z powrotem.
 Widziałam osiemdziesiąt takich świąt. Na tym jest najlepsze towarzystwo.
 [dot]
 Gospodyni „Pod Latarnią”
-Schowaj się przed tym wiatrem, złotko! Jestem Dot. To gospoda „Pod Latarnią”. Pierwsze kakao za darmo, na drugim zdzieram.
+Wchodź, złotko, bo wieje! Jestem Dot, a to gospoda „Pod Latarnią”. Pierwsze kakao za darmo, na drugim zdzieram.
 Gorące jedzenie, ciepłe krzesła, zimne plotki. Co podać?
 W piątkowe wieczory wali tu cała wieś. Najlepsze miejsce, żeby złapać tych, których nie możesz znaleźć.
 Gus gotuje z sercem i o wiele za dużą ilością pieprzu.
@@ -100,7 +100,7 @@ Fuj. To znaczy dziękuję. To znaczy fuj.
 Zjadłem cztery bułki i SŁYSZĘ KOLORY!
 [mina]
 Właścicielka sklepu
-Witaj w sklepie Penhallowów, skarbie. Mamy nasiona na każdą porę, zawsze świeże. Odile miała u nas rachunek, więc tobie otworzyłam nowy.
+Witaj w sklepie Penhallowów, skarbie. Mamy nasiona na każdą porę roku, zawsze świeże. Odile miała u nas rachunek, to i tobie otworzyłam.
 W środy zamknięte. Jest napisane na tabliczce. Ludzie i tak szarpią za klamkę.
 Sadź to, na co jest pora. Pierwszego następnego miesiąca wszystko, co nie w porę, więdnie.
 Nasiona w spulchnioną ziemię i woda co dzień, aż wzejdą. To cała tajemnica. Sprzedałam o niej niejedną książkę.
@@ -136,8 +136,8 @@ Będę to trzymał daleko od uli.
 Mam miodowe ciasteczka. Proszę, zjedz jedno. Przyniosłem dwieście.
 [poppy]
 Przyszła detektywka
-Jestem Poppy i prowadzę śledztwo. Dlatego proszę podać imię, zawód i ulubione warzywo.
-Pracuję nad sprawą numer dziewięć: kto zjadł polakierowany bochenek. Mam podejrzanego, bo ma na sobie okruszki. Polakierowane.
+Jestem Poppy i prowadzę śledztwo. Poproszę imię, zawód i ulubione warzywo.
+Pracuję nad sprawą numer dziewięć: kto zjadł polakierowany bochenek. Podejrzany miał na sobie okruszki. Polakierowane.
 Prowadzę notatki o wszystkich. Ty jesteś na stronie czterdziestej. Głównie „idzie do domu, coś podlewa”.
 Na pomniku przy północnej drodze jest puste miejsce. Wszyscy przechodzą obok i NIKT nie patrzy. To podejrzane.
 Ślady stóp w całym błocie. Najlepszy miesiąc na śledztwa.
@@ -155,7 +155,7 @@ Działam pod przykrywką. Zachowuj się naturalnie.
 [bram]
 Cieśla
 Jestem Bram Ashby. Robię kurniki, stodoły i rozbudowy domów. Ty przynosisz drewno, a ja poziomicę.
-Najpierw kurnik, potem stodoła. Zwierzę musi mieć najpierw dach nad głową, a dopiero potem czułości.
+Najpierw kurnik, potem stodoła. Zwierzę musi mieć dach nad głową. Na głaskanie przyjdzie czas.
 Jak w domu brakuje kuchni, idzie się do mnie. Każdemu zawsze brakuje kuchni.
 Chłopak rzeźbi sowy. Dobre sowy. Powinienem mu to powiedzieć.
 Drewno mokre. Daj mu miesiąc, zanim zażądasz, żeby było proste.
@@ -173,7 +173,7 @@ Hm.
 Scena to moja robota. Jeśli skrzypi, to dla ozdoby.
 [greta]
 Kowalka na emeryturze
-Greta Stone. Połowa gwoździ w tym miasteczku jest moja. A teraz pokaż ręce. Phi. Miękkie. No, poczekamy do lata.
+Greta Stone. Połowę gwoździ w tym miasteczku sama wykułam. A teraz pokaż ręce. Phi. Miękkie. No nic, do lata stwardnieją.
 W kopalni poniżej dwudziestki jest woda, poniżej czterdziestki korzenie, a poniżej sześćdziesiątki ogień. A poniżej osiemdziesiątki lepiej nikogo tam nie drażnij.
 Stara winda staje co pięć poziomów, a jak już do któregoś dotrzesz, zapamięta cię. Dobra maszyna. Moja robota.
 Jeśli poziom nie chce pokazać drabiny, rozbij więcej skał albo wybij więcej zębów.
@@ -192,8 +192,8 @@ I co mam z tym zrobić? Zapłakać?
 Za moich czasów na święcie była bójka. Brakuje mi jej.
 [hollis]
 Hodowca
-Czołem sąsiedztwu. Hollis Marsh. Jak coś ma cztery nogi albo dziób, to ci to sprzedam, a potem będę tęsknił.
-Pogłaszcz je, nakarm, pogadaj. Na tym polega robota. Mleko to tylko ich „dziękuję”.
+Czołem! Hollis Marsh. Wszystko, co ma cztery nogi albo dziób, mogę ci sprzedać. A potem będę za tym tęsknił.
+Pogłaskać, nakarmić, pogadać. Na tym polega cała robota. Mleko dają z wdzięczności.
 Jak zwierzak cię lubi i dostanie przysmak od serca, to czasem są z tego małe. A raz na jakiś czas trafi się naprawdę rzadkie umaszczenie.
 Kiedy sucho, niech się pasą. Siano trzymaj na deszcz i zimę.
 Wszędzie jagnięta. Nie śpię w ogóle. Nigdy nie byłem szczęśliwszy.
@@ -210,8 +210,8 @@ Może koza będzie chciała.
 O, tam stoi moja medalowa owca. Dobrze o tym wie.
 [edda]
 Tkaczka
-Dzień dobry, jestem Edda. Ten twój sweter chyba *gryzie*. Pokaż no. Oj, tak nie może być.
-Wełna, krosno, płótno. Płacą za nie cztery razy tyle co za runo, a jest to milsze niż liczenie owiec.
+Dzień dobry, jestem Edda. Ten twój sweter na pewno *gryzie*. Daj dotknąć. Oj nie, tak nie może być.
+Wełna idzie na krosno i wychodzi płótno. Płacą za nie cztery razy lepiej, a robota milsza niż liczenie owiec.
 Farbuję tym, co da las. Czarny bez, łupiny cebuli, jedna niefortunna żaba.
 Hollis rozmawia z krowami. Ja rozmawiam z Hollisem. Wszystko się układa.
 Strzyżenie. W maśle są kłaczki.
@@ -228,7 +228,7 @@ Zawinę to. Żeby nie patrzeć.
 Pół wsi ma na sobie moje szaliki. Wcale nie płaczę.
 [alder]
 Pustelnik z grani
-...Ach. Wybacz. Nie używałem głosu od wtorku. Pokój twoim polom. Jestem Alder.
+...Ach. Wybacz. Od wtorku z nikim nie rozmawiałem. Pokój twoim polom. Jestem Alder.
 Cisza nie jest pusta. Jest pełna rzeczy, które nie dotyczą ciebie.
 Kapliczka w Szeptoborze chce czterech płomieni. Jest cierpliwa. Ja mniej.
 Zanim stała się kopalnią, była schodami. Ktoś chciał zejść, popatrzeć na mrok i być wobec niego uprzejmy.
@@ -248,7 +248,7 @@ Wyrzekłem się posiadania. Tego akurat wyrzekam się wyjątkowo łatwo.
 Tylu ludzi. Jaka głośna jest wasza radość. Nie, nie przestawajcie.
 [nettie]
 Kapitanka na emeryturze
-Stać! Jaki ładunek? ...Rzepa? Hah! Jestem kapitan Crabbe, w spoczynku. Z morzem żeśmy się rozstali po przyjacielsku.
+Stać! Co na pokładzie? ...Rzepa? Hah! Jestem kapitan Crabbe, w stanie spoczynku. Z morzem żeśmy się rozstali po przyjacielsku.
 Tylko jeden homar na dwa miliony jest błękitny, a ja złapałam cztery. Policz sobie. ...Albo nie licz.
 Jak bierze, trzymaj rybę w zielonym. Nie szarp. Wszyscy szarpią.
 Oko straciłam przez krakena. Albo przez korek. Zależy, kto stawia.
