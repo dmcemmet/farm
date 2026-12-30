@@ -115,7 +115,7 @@ impl View {
                 "trough" => (w.hay > 0) as u32,
                 "flowerbed" => p.w as u32 * 1000 + p.var % 7,
                 "cavelight" => m.biome,
-                "hedge" | "chair" | "armchair" | "grave" | "searock" => p.var,
+                "hedge" | "chair" | "armchair" | "grave" | "searock" | "anchor" => p.var,
                 "bench" => 1,
                 _ => p.var % 12,
             };

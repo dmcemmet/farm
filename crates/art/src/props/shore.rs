@@ -189,15 +189,58 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             im.rect(27, 15, 6, 1, rgb(0xf4ecdc));
         }
         "anchor" => {
-            im = Img::new(22, 30);
-            let r = ramp(0x5a6078);
-            im.thick(11.0, 5.0, 11.0, 24.0, 1.4, r[2]);
-            im.ell(11.0, 4.5, 3.0, 3.0, r[2]);
-            im.ell(11.0, 4.5, 1.2, 1.2, 0);
-            im.rect(5, 9, 12, 2, r[3]);
-            for s in [-1.0, 1.0] {
-                im.thick(11.0, 25.0, 11.0 + s * 7.0, 21.0, 1.4, r[2]);
-                im.thick(11.0 + s * 7.0, 21.0, 11.0 + s * 8.0, 17.0, 1.2, r[1])
+            // laid down on its side with one arm up, and its rope beside it; on the beach the sand has half of it already
+            im = Img::new(38, 28);
+            let sandy = var == 0;
+            let (r, k) = (ramp(0x6c5c54), ramp(0xc8a878));
+            for (rx, ry) in [(6.5f32, 3.4f32), (4.0, 2.0)] {
+                for i in 0..44 {
+                    let a = i as f32 / 44.0 * TAU;
+                    let (x, y) = ((9.0 + a.cos() * rx) as i32, (21.0 + a.sin() * ry) as i32);
+                    im.rect(
+                        x,
+                        y,
+                        2,
+                        2,
+                        k[if i % 3 == 0 {
+                            1
+                        } else if a.sin() < 0.0 {
+                            3
+                        } else {
+                            2
+                        }],
+                    )
+                }
+            }
+            // arms, shank, stock and ring, each with a lit edge
+            let mut bar = |a: (f32, f32), b: (f32, f32), w: f32| {
+                im.thick(a.0, a.1, b.0, b.1, w, r[1]);
+                im.thick(a.0 - 0.4, a.1 - 0.8, b.0 - 0.4, b.1 - 0.8, w * 0.5, r[3])
+            };
+            bar((30.0, 21.0), (33.0, 12.0), 1.7);
+            bar((33.0, 12.0), (30.0, 6.0), 1.5);
+            bar((30.0, 21.0), (22.0, 24.0), 1.7);
+            bar((12.0, 13.0), (30.0, 20.0), 1.6);
+            bar((17.0, 9.0), (12.0, 20.0), 1.3);
+            im.poly(&[(30.0, 3.0), (34.0, 9.0), (27.0, 9.0)], r[2]);
+            im.line(30, 4, 28, 8, r[4]);
+            im.ell(9.5, 11.5, 4.4, 4.2, r[2]);
+            for (y, w) in [(9, 3), (10, 5), (11, 5), (12, 5), (13, 3)] {
+                for x in 0..w {
+                    im.set(9 - w / 2 + x, y, 0)
+                }
+            }
+            for i in 0..9 {
+                // rust
+                let (x, y) = (14 + (hash(i, 1, 21) % 20) as i32, 6 + (hash(i, 2, 21) % 16) as i32);
+                im.over(x, y, rgb(0xa86844))
+            }
+            if sandy {
+                let d = ramp(0xe0c890);
+                im.ell(25.0, 24.5, 11.0, 3.2, d[2]);
+                im.ell(24.0, 24.0, 9.0, 2.0, d[3]);
+                im.ell(30.0, 22.6, 4.6, 2.0, d[3]);
+                im.line(18, 23, 26, 22, d[4])
             }
         }
         "rocks" => {

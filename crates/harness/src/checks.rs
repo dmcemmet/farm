@@ -250,17 +250,22 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
             (r.g.w.p.x, r.g.w.p.y) = (420.0 + i as f32 * 1.5, 650.0);
             r.g.view.reset();
             r.step();
-            let (cx, _) = r.g.view.world_to_screen(&r.g.frame, 0.0, 0.0);
-            let tree = 45 * 16 + 8 + cx;
-            // what is dark, flat and leaning is a shadow
+            let (cx, cy) = r.g.view.world_to_screen(&r.g.frame, 0.0, 0.0);
+            let (tree, foot) = (45 * 16 + 8 + cx, 39 * 16 + cy);
+            // what is dark, flat and leaning is a shadow; the woods behind have their own, at another height
             let shade = r.g.frame.world.iter().any(|q| {
                 let top = q.x as i32 + (q.flags as i32 >> 16);
-                q.tint & 0xffffff == 0x1c2820 && q.h > 20 && (tree - 40..tree + 40).contains(&(q.x as i32 + q.w as i32 / 2)) && {
-                    let (a, b) = (top.min(q.x as i32), top.max(q.x as i32) + q.w as i32);
-                    b > 0 && a < r.g.frame.w
-                }
+                q.tint & 0xffffff == 0x1c2820
+                    && q.h > 20
+                    && (foot - 60..foot).contains(&(q.y as i32))
+                    && (tree - 40..tree + 40).contains(&(q.x as i32 + q.w as i32 / 2))
+                    && {
+                        let (a, b) = (top.min(q.x as i32), top.max(q.x as i32) + q.w as i32);
+                        b > 0 && a < r.g.frame.w
+                    }
             });
-            let shown = (-20..r.g.frame.w + 20).contains(&tree);
+            // it falls to the right, so past that edge there is nothing to see of either
+            let shown = (-20..r.g.frame.w).contains(&tree);
             early |= shade && !shown;
             both |= shade && shown;
             if shown && !shade {

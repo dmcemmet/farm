@@ -208,16 +208,27 @@ pub(super) fn town() -> Map {
         ("barrels", 91, 63, 1),
         ("lobsterpots", 89, 63, 2),
         ("nets", 88, 32, 2),
-        ("anchor", 92, 30, 1),
         ("barrels", 92, 38, 1),
         ("lobsterpots", 97, 37, 2),
         ("crates", 103, 49, 2),
     ] {
         m.prop(k, x, y, w, 1, true);
     }
-    for (x, y) in [(118, 77), (116, 85), (110, 88), (101, 88), (118, 70), (112, 66), (103, 58), (108, 10), (112, 20), (109, 27)] {
+    m.prop("anchor", 91, 30, 2, 1, true).var = 1;
+    for (x, y, v) in [
+        (118, 77, 0),
+        (116, 85, 4),
+        (110, 88, 1),
+        (101, 88, 5),
+        (118, 70, 2),
+        (112, 66, 4),
+        (103, 58, 3),
+        (108, 10, 5),
+        (112, 20, 0),
+        (109, 27, 1),
+    ] {
         if m.at(x, y) == G::Water {
-            m.prop("searock", x, y, 1, 1, true).var = (x + y * 2) as u32 % 6;
+            m.prop("searock", x, y, 1, 1, true).var = v;
         }
     }
 
@@ -657,7 +668,7 @@ pub(super) fn forest() -> Map {
 }
 
 pub(super) fn beach() -> Map {
-    let mut m = Map::blank(Beach, 64, 40, G::Sand);
+    let mut m = Map::blank(Beach, 64, 44, G::Sand);
     m.rect(0, 0, 64, 6, G::Grass);
     for x in 0..64 {
         let top = 5 + (hash2(x / 4, 0, 4) % 3) as i32;
@@ -687,10 +698,13 @@ pub(super) fn beach() -> Map {
     for (x, y) in [(6, 8), (28, 7), (46, 7), (56, 9), (60, 14), (10, 11), (38, 8)] {
         m.prop("palm", x, y, 1, 1, true);
     }
-    for (x, y, v) in [(4, 27, 0), (22, 27, 1), (24, 36, 4), (43, 27, 3), (60, 27, 2), (45, 36, 5), (4, 37, 3), (61, 36, 4)] {
+    for (x, y, v) in
+        [(4, 27, 0), (22, 27, 1), (24, 36, 4), (43, 27, 3), (60, 27, 2), (45, 36, 5), (4, 38, 3), (61, 37, 4), (30, 41, 0)]
+    {
         m.prop("searock", x, y, 1, 1, true).var = v;
     }
     m.prop("wreck", 14, 33, 4, 1, true);
+    m.prop("anchor", 27, 10, 2, 1, true).var = 0;
     m.prop("palm", 11, 31, 1, 1, true);
     m.prop("palm", 54, 30, 1, 1, true);
     m.prop("driftwood", 49, 32, 2, 1, true);
@@ -720,7 +734,6 @@ pub(super) fn beach() -> Map {
         ("log", 44, 18, 2),
         ("driftwood", 8, 19, 2),
         ("driftwood", 54, 19, 2),
-        ("anchor", 28, 11, 1),
     ] {
         m.dress(k, x, y, w, 1, true);
     }
