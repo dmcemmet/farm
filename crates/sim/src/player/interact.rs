@@ -268,6 +268,17 @@ impl World {
             "fingerpost" => self
                 .ev
                 .push(Ev::Note("North: Hollow Ridge. South: Lampwater Beach. West: Wickfield Farm. East: mind the edge.".into())),
+            "sundial" => self.toast(if self.season() == 3 || self.raining() {
+                "It only counts the sunny hours. There aren't any today."
+            } else {
+                "About right. It has never been told about dinner time."
+            }),
+            "hives" => self.toast(if self.season() == 3 {
+                "Quiet. If you listen closely, there's a very small hum."
+            } else {
+                "They're busy. Linnea says to tell them the news."
+            }),
+            "herbbed" => self.toast("Neat rows, and a label in a doctor's handwriting. Nobody can read it."),
             "well" => self.toast("Cold and clear. Something glints at the bottom."),
             "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere Village" } else { "South: The Whisperwood" }.into())),
             _ => {}
@@ -387,7 +398,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "lantern_tower" => "Look",
         "bookcase" => "Read",
         "telescope" => "Look",
-        "well" | "fountain" | "ship" | "bandstand" | "bin" | "postbox" | "pump" | "bicycle" | "cafe" | "topiary" => "Look",
+        "well" | "fountain" | "ship" | "bandstand" | "bin" | "postbox" | "pump" | "bicycle" | "cafe" | "topiary" | "sundial"
+        | "hives" | "herbbed" => "Look",
         _ => return None,
     })
 }

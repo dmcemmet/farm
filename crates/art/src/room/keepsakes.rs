@@ -1,10 +1,141 @@
 //! The things that say whose room it is.
 use super::*;
 
+/// A paper tag on a bit of string.
+fn tag(im: &mut Img, x: i32, y: i32) {
+    im.set(x + 1, y - 1, rgb(0xd8c8a0));
+    im.rect(x, y, 3, 4, rgb(0xf4ecd4));
+    im.rect(x, y + 3, 3, 1, rgb(0xc8b890));
+    im.set(x + 1, y + 1, rgb(0x8a7460))
+}
+/// One of eleven lost things standing at `x`, `y`, nine wide and at most nine high.
+fn lost(im: &mut Img, x: i32, y: i32, q: u32) {
+    let (fx, fy) = (x as f32, y as f32);
+    match q {
+        // a bowler, a bear, a pair of boots
+        0 => {
+            im.ell(fx + 4.5, fy - 1.0, 4.5, 1.2, rgb(0x4a4450));
+            im.ball(fx + 4.5, fy - 3.4, 3.0, 2.8, 0x4a4450);
+            im.rect(x + 2, y - 3, 6, 1, rgb(0x8a4440))
+        }
+        1 => {
+            im.ball(fx + 4.5, fy - 2.4, 2.8, 2.6, 0xb8885c);
+            im.ball(fx + 4.5, fy - 6.2, 2.3, 2.1, 0xc89868);
+            im.set(x + 2, y - 8, rgb(0xb8885c));
+            im.set(x + 6, y - 8, rgb(0xb8885c));
+            im.set(x + 4, y - 7, rgb(0x3a2828));
+            im.set(x + 6, y - 7, rgb(0x3a2828))
+        }
+        2 => {
+            for d in [0, 4] {
+                im.rect(x + d + 1, y - 7, 3, 7, rgb(0x6a4630));
+                im.rect(x + d + 1, y - 7, 1, 6, rgb(0x94684a));
+                im.rect(x + d + 3, y - 2, 2, 2, rgb(0x6a4630))
+            }
+        }
+        // a birdcage, a clock, a small case
+        3 => {
+            for i in 0..5 {
+                im.rect(x + 1 + i * 2 - i / 4, y - 7, 1, 7, rgb(0xd0a850))
+            }
+            im.rect(x + 1, y - 1, 8, 1, rgb(0xa87c38));
+            im.rect(x + 2, y - 8, 6, 1, rgb(0xe8c870));
+            im.set(x + 4, y - 9, rgb(0xe8c870));
+            im.ell(fx + 4.5, fy - 3.4, 1.4, 1.2, rgb(0x6c9cb0))
+        }
+        4 => {
+            im.ball(fx + 4.5, fy - 3.8, 3.6, 3.6, 0xa05448);
+            im.ell(fx + 4.5, fy - 3.8, 2.5, 2.5, rgb(0xf4ecd8));
+            im.line(x + 4, y - 4, x + 4, y - 6, rgb(0x2c2826));
+            im.line(x + 4, y - 4, x + 6, y - 4, rgb(0x2c2826))
+        }
+        5 => {
+            im.rect(x, y - 6, 9, 6, rgb(0x7a8a5c));
+            im.rect(x, y - 6, 9, 1, rgb(0xa0b080));
+            im.rect(x, y - 1, 9, 1, rgb(0x56644a));
+            im.rect(x + 3, y - 8, 3, 2, rgb(0x5a4030));
+            im.set(x + 4, y - 7, rgb(0x3a2a24))
+        }
+        // a horn, a teapot, a ball
+        6 => {
+            im.thick(fx + 1.0, fy - 2.0, fx + 6.0, fy - 4.0, 0.8, rgb(0xd0a040));
+            im.ell(fx + 7.0, fy - 4.6, 1.6, 3.2, rgb(0xe8c060));
+            im.ell(fx + 7.4, fy - 4.6, 0.8, 2.2, rgb(0x94682c));
+            im.rect(x + 3, y - 3, 2, 3, rgb(0xb88838))
+        }
+        7 => {
+            im.ball(fx + 4.0, fy - 3.0, 3.2, 2.8, 0x7ca0a8);
+            im.rect(x + 3, y - 7, 2, 1, rgb(0xb0ccd0));
+            im.line(x + 7, y - 3, x + 8, y - 5, rgb(0x7ca0a8));
+            im.set(x, y - 4, rgb(0x54747c));
+            im.set(x, y - 2, rgb(0x54747c))
+        }
+        8 => {
+            im.ball(fx + 4.5, fy - 3.6, 3.5, 3.5, 0xc86848);
+            im.rect(x + 1, y - 4, 7, 1, rgb(0xf0e4c8))
+        }
+        // folded scarves, a stack of books
+        9 => {
+            for (i, c) in [0xb09048u32, 0x5c7c70, 0xa85850].into_iter().enumerate() {
+                im.rect(x + i as i32 / 2, y - 2 - i as i32 * 2, 9 - i as i32, 2, rgb(c));
+                im.rect(x + i as i32 / 2, y - 2 - i as i32 * 2, 9 - i as i32, 1, tone(rgb(c), 1.0))
+            }
+        }
+        _ => books(im, x, y, 8, q as i32 + x),
+    }
+    if q % 3 != 2 {
+        tag(im, x + 5, y - 4)
+    }
+}
 pub(super) fn draw(ask: &Ask) -> Option<Img> {
     let &Ask { kind, var, f, .. } = ask;
     let mut im;
     match kind {
+        // what people leave on trains, each with a tag on it
+        "lostrack" => {
+            im = Img::new(34, 44);
+            bx(&mut im, 0, 1, 34, 4, 38, 0x7a5a40);
+            im.rect(2, 7, 30, 34, rgb(0x3a2a24));
+            im.rect(2, 7, 30, 1, rgb(0x281c1a));
+            let r = ramp(0x7a5a40);
+            for k in 0..3 {
+                let y = 17 + k * 11;
+                for s in 0..3 {
+                    // no two alike on one rack
+                    let q = ([0, 4, 7, 2][var as usize % 4] + k * 3 + s * [1, 3, 5, 9][var as usize % 4]) as u32 % 11;
+                    lost(&mut im, 3 + s * 10, y, q)
+                }
+                im.rect(2, y, 30, 1, r[4]);
+                im.rect(2, y + 1, 30, 1, r[1])
+            }
+        }
+        "umbrellas" => {
+            im = Img::new(16, 30);
+            for (i, c) in [0x34343cu32, 0x8a4440, 0x3c5a54, 0x34343c, 0xb08c48].into_iter().enumerate() {
+                let (x, h) = (3 + i as i32 * 2, (hash(i as i32, 2, 5) % 5) as i32);
+                im.thick(x as f32 + 0.5, 6.0 + h as f32, 5.5 + i as f32, 20.0, 1.2, rgb(c));
+                // the crook of the handle
+                im.rect(x, 3 + h, 1, 4, rgb(0xb8885c));
+                im.set(x + 1, 2 + h, rgb(0xb8885c));
+                im.set(x + 2, 3 + h, rgb(0xb8885c))
+            }
+            drum2(&mut im, 8.0, 17.0, 6.0, 9, 0x6c747c);
+            im.rect(3, 19, 10, 1, rgb(0x94a0a4));
+            tag(&mut im, 11, 12)
+        }
+        "trunks" => {
+            im = Img::new(26, 34);
+            for (x, y, w, h, c) in [(0, 19, 25, 10, 0x7a5038u32), (2, 10, 20, 7, 0x4c6a68), (5, 3, 14, 5, 0xb08850)] {
+                bx(&mut im, x, y, w, 3, h, c);
+                for q in [x + 3, x + w - 5] {
+                    im.rect(q, y, 2, h + 3, tone(rgb(c), -1.2))
+                }
+                im.rect(x + w / 2 - 2, y + 3, 4, 1, rgb(0xd0a850));
+                im.rect(x + w / 2 - 1, y + 4, 2, 2, rgb(0xe8c870))
+            }
+            tag(&mut im, 19, 23);
+            tag(&mut im, 14, 13)
+        }
         "piano" => {
             im = Img::new(46, 38);
             bx(&mut im, 0, 2, 46, 5, 17, 0x6a4630);

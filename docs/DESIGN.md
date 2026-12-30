@@ -12,6 +12,8 @@ Odile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, tog
 
 The village thought the lantern's light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting: nobody remembered that Isolde had ever lived. Only Odile and Vesper the moth knew, and Odile kept the farm alone until she left it to you.
 
+You come from Saltreach, the city up the coast. For six years you've tied tags on what other people leave on trains, at the Lost Property Office, until Barnaby's letter turns up in a sack, lost since the autumn, with your name on it. Mrs Pell, who works beside you, ties the last tag to your suitcase: *Claimed*. The game opens there (`lostoffice`, which nobody goes back to).
+
 Each flame you bring back returns a piece of that night.
 
 | Act | Flame | Asks for |
@@ -46,7 +48,7 @@ Eight villagers can be courted, each with their own scenes at two and six hearts
 
 ## The town
 
-Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle, the market and quay lie east of it, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
+Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle. Four townhouses stand wall to wall along its north side, beside the inn: the store, the clinic, the post office and the tea room, narrow and tall, each with its own front (`art/src/build/terrace.rs`). They are the only close building in the village; everything else keeps a garden or a lawn round it, so the middle is busy and two streets away is quiet: a duck pond by the ridge road, the doctor's herb garden with its hives and sundial, a court for bowls beside the smithy. The tea room is boarded up until the player mends it, which finishes the row. The market and quay lie east of the square, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
 
 Rufus Lark keeps the post office, and lives behind it. He was the telegram boy on the Night, and ran with nine letters still in his bag. He has delivered eight. The ninth is Isolde's, so nobody can read the name on it until the lantern is lit: it's a bill for a pair of gloves, ready on Thursday.
 

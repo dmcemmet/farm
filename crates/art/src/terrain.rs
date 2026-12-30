@@ -1157,6 +1157,7 @@ fn flat(m: &Map, x: i32, y: i32) -> u32 {
             "clinic" => (0x78b8c0, 0xf0f8f8, 0x5898a4),
             "stone" => (0x9a5a40, 0xe8b878, 0x743e30),
             "shop" => (0x4a8a60, 0xf0e0b0, 0x34684a),
+            "office" => (0x6a7a5c, 0xd8cca0, 0x4c5a44),
             _ => (0xc06848, 0xf4dca8, 0x94483a),
         };
         return if d == 0 {
@@ -1202,6 +1203,7 @@ fn flat(m: &Map, x: i32, y: i32) -> u32 {
         "clinic" => tile(0xf0f0ec, 0xc4dce0, 16),
         "museum" => tile(0xdcd6c6, 0xa4aea0, 16),
         "manor" => plank(0x8a5038, 5),
+        "office" => plank(0x80684c, 5),
         "witch" => plank(0x745848, 7),
         "barn" => {
             let c = plank(0xa87c50, 8);
@@ -1301,6 +1303,7 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         "stone" => (0x9a94a0, 0x6a6474),
         "clinic" => (0xe8f4f4, 0x88b8c0),
         "museum" => (0xc6ceb4, 0x6e5844),
+        "office" => (0xb8b898, 0x5e4c3a),
         "manor" => (0xc2cebe, 0x7a4e38),
         "witch" => (0x707658, 0x4a3a30),
         "barn" => (0xb86848, 0x8a4a34),

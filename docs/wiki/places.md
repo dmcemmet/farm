@@ -16,7 +16,7 @@ Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yar
 
 ### <a id="town"></a>Wickmere Village
 
-Between the river and the sea. The square with its fountain is the middle of it, with the market and quay to the east, the school and museum on the north street, and the green in the south. The Long Lantern stands alone on Lantern Head, in the far south-east. The carpenter and the ranch are over the bridge.
+Between the river and the sea. The square with its fountain is the middle of it, with the inn and a row of four townhouses along the north side: the shop, the clinic, the post office and the tea room. The market and quay are to the east, the school and museum on the north street, and the green in the south. The Long Lantern stands alone on Lantern Head, in the far south-east. The carpenter and the ranch are over the bridge.
 
 ![Wickmere Village](../img/town_square.png)
 

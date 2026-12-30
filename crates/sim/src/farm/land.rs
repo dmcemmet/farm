@@ -170,6 +170,46 @@ impl World {
         }
     }
 
+    /// Saves from before the terrace went up on the square: nothing of the player's, nor the player, is left inside a
+    /// house, in the new pond or on a doorstep, and nothing grows through the new paving.
+    pub(crate) fn settle_square(&mut self) {
+        let id = MapId::Town;
+        let map = static_map(id);
+        let wall = |x: i32, y: i32| map.is_solid(x, y) || map.at(x, y) == G::Water;
+        let door = |x: i32, y: i32| map.warps.iter().any(|w| (w.x - x).abs() <= 1 && (0..=2).contains(&(y - w.y)));
+        let mut stuck: Vec<_> = self
+            .objs
+            .get(&id)
+            .into_iter()
+            .flatten()
+            .filter(|(p, o)| wall(p.0, p.1) || door(p.0, p.1) || !o.placed() && map.at(p.0, p.1) == G::Cobble)
+            .map(|(p, _)| *p)
+            .collect();
+        stuck.sort();
+        for (x, y) in stuck {
+            let Some(o) = self.objs.get_mut(&id).and_then(|o| o.remove(&(x, y))) else { continue };
+            if !o.placed() {
+                continue;
+            }
+            let to = nearest((x, y), 1..60, |x, y| {
+                matches!(map.at(x, y), G::Grass | G::Sand)
+                    && !map.is_solid(x, y)
+                    && self.obj(id, x, y).is_none()
+                    && map.spots.values().all(|s| (s.0 - x).abs() + (s.1 - y).abs() > 1)
+            });
+            if let Some((x, y)) = to {
+                self.put(id, x, y, o)
+            }
+        }
+        let (x, y) = ((self.p.x / TILE) as i32, (self.p.y / TILE) as i32);
+        if self.p.map == id && wall(x, y) {
+            let to = nearest((x, y), 1..60, |x, y| map.at(x, y) == G::Cobble && !self.tile_blocked(id, x, y, false));
+            if let Some((x, y)) = to {
+                (self.p.x, self.p.y) = (x as f32 * TILE + 8.0, y as f32 * TILE + 12.0)
+            }
+        }
+    }
+
     /// Things the player has set down that now stand in a wall, a pond or a new piece of furniture move to the nearest
     /// open tile; plain growth there goes, and a crop comes back as its seed.
     pub(crate) fn settle_farm(&mut self) {

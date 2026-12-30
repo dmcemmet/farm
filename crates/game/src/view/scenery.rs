@@ -50,6 +50,34 @@ impl View {
                     self.tree(w, c, p.x + (p.w - 1) / 2, p.y + p.h - 1, kind, 0, season, t);
                     continue;
                 }
+                // the pair on the village pond, who go somewhere warmer in winter
+                "duckling" => {
+                    if season == 3 {
+                        continue;
+                    }
+                    let u = t * 0.16 + p.var as f32 * 2.4;
+                    let left = u.cos() < 0.0;
+                    let s = c.get("afloat", &[], || {
+                        let mut im = art::critters::animal("duck", 0, false, Dir::Right, 0);
+                        let foot = (0..im.h).rev().find(|y| (0..im.w).any(|x| im.on(x, *y))).unwrap_or(0);
+                        for y in foot - 3..=foot {
+                            for x in 0..im.w {
+                                im.set(x, y, 0)
+                            }
+                        }
+                        im
+                    });
+                    let (x, y) =
+                        (p.x * 16 + 8 + (u.sin() * 9.0) as i32, p.y * 16 + 14 + ((t * 1.3 + p.var as f32).sin() * 0.8) as i32);
+                    let wake = c.get("wake", &[], || {
+                        let mut im = Img::new(18, 5);
+                        im.ell(9.0, 2.5, 8.5, 2.2, 0x50ffffff);
+                        im
+                    });
+                    c.push(-27000, quad(wake, x - 9, y - 4));
+                    c.push(z, quad(s, x - s.w as i32 / 2, y - s.h as i32 + 4).flip(left));
+                    continue;
+                }
                 "pasture_animal" => {
                     let kinds = ["cow", "sheep", "goat", "alpaca"];
                     let kd = kinds[p.var as usize % 4];

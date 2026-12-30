@@ -92,7 +92,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         }
         r.g.w.ev.clear();
         r.g.w.min = 660.0;
-        r = r.at(Town, 76, 43, Dir::Up);
+        r = r.at(Town, 50, 42, Dir::Up);
         r.run(10);
         r.hear_out();
         quiet(&mut r);
@@ -721,6 +721,35 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(r.g.load(1), "save didn't load");
         r.run(10);
         want!((r.g.w.p.gold, r.g.w.day, r.g.w.soil.len()) == (g, d, n), "came back different");
+        Ok(())
+    }),
+    ("a new game begins in the city and ends up on the farm", || {
+        // whatever you answer, and even if you leave halfway and come back
+        for answer in 0..3 {
+            let mut r = Rig::new(1280, 720);
+            r.g.start(World::new(5, "Robin", "Wickfield", Avatar::default()), 0);
+            let (mut seen, mut left) = (vec![], false);
+            for _ in 0..20000 {
+                r.step();
+                if r.g.w.scene.is_none() {
+                    break;
+                }
+                let Some(l) = r.g.w.scene.as_ref().and_then(|s| s.line.clone()) else { continue };
+                if !left && l.text.contains("umbrellas today") {
+                    left = true;
+                    r.g.w = World::load(&r.g.w.save()?)?;
+                    r.g.talk = None;
+                    want!(r.g.w.p.map == LostOffice, "it comes back to {:?}", r.g.w.p.map);
+                    continue;
+                }
+                seen.push(l.text);
+                r.g.w.scene_advance(if l.choices.is_empty() { usize::MAX } else { answer });
+                r.g.talk = None
+            }
+            want!(r.g.w.scene.is_none() && r.g.w.flag("arrived"), "it never ends, after {:?}", seen.last());
+            want!(r.g.w.p.map == Farm && r.g.w.day == 0 && r.g.w.hour() < 7.0, "{:?} at {}", r.g.w.p.map, r.g.w.clock());
+            want!(left && seen.iter().any(|t| t.contains("Claimed")), "something was left out");
+        }
         Ok(())
     }),
     ("a fourth farm never takes the place of another", || {

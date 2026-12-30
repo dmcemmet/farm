@@ -458,8 +458,9 @@ fn doors() -> art::canvas::Img {
             + match *kind {
                 "inn" => 5,
                 "manor" => 6,
-                "coop" | "postoffice" => 2,
-                "clinic" | "tearoom" | "netloft" | "gablehouse" | "lamphouse" | "bakery" | "witchhut" | "hermitage" | "barn" => 3,
+                "coop" | "tearoom" => 2,
+                "store" | "clinic" | "postoffice" => 1,
+                "netloft" | "gablehouse" | "lamphouse" | "bakery" | "witchhut" | "hermitage" | "barn" => 3,
                 _ => 4,
             } * 16
             + 8;

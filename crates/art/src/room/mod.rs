@@ -831,6 +831,9 @@ pub const KINDS: &[&str] = &[
     "frogtank",
     "mat",
     "doorway",
+    "lostrack",
+    "umbrellas",
+    "trunks",
 ];
 
 /// Which piece, and how it should look just now.

@@ -1,4 +1,4 @@
-//! The village proper: the inn, the shops and the public buildings.
+//! The village proper: the inn, the bakery and the public buildings.
 use super::*;
 
 pub(super) fn inn(b: &mut B, lot: &Lot) {
@@ -56,36 +56,6 @@ pub(super) fn inn(b: &mut B, lot: &Lot) {
     b.put("barrel", 0, 147, h);
 }
 
-pub(super) fn store(b: &mut B, lot: &Lot) {
-    let &Lot { w, h, dx, x0, iw, .. } = lot;
-    let wall_h = 62;
-    let wy = h - wall_h;
-    b.chimney(27, 17, 24);
-    b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Plank, 0xa8c8a0);
-    b.corners(x0 + 2, wy, iw - 4, wall_h, 0xf4ecd8, false);
-    b.roof(1, 30, w - 2, wy - 28, 10, 0x7c6a50, Tile::Shake, Pitch::Flare);
-    b.gable(dx + 8, 20, 36, 44, Wall::Plank, 0xb8d4ae, 0x7c6a50);
-    b.dormer(29, 38, 0xb8d4ae, 0x7c6a50, 0xf4ecd8);
-    b.dormer(131, 38, 0xb8d4ae, 0x7c6a50, 0xf4ecd8);
-    b.sign(dx + 8, h - 41, "basket");
-    b.window(dx + 2, 42, 12, 12, 0xf4ecd8, None);
-    for x in [20, 106] {
-        b.window(x, h - 44, 34, 18, 0xf4ecd8, None);
-        for k in 0..4 {
-            let c = [0xe85848u32, 0xf0a038, 0x68b850, 0xf0e070][(k + x as usize) % 4];
-            b.im.ball(x as f32 + 5.0 + k as f32 * 8.0, h as f32 - 29.0, 3.0, 2.6, c)
-        }
-        b.awning(x - 3, h - 54, 40, 11, 0x4a9a68, 0xf8f4e4)
-    }
-    b.door(dx, h, 0x4a7a78, false);
-    b.lantern(dx + 19, h - 38);
-    b.seasonal(dx + 1, h);
-    b.put("cloth", 0, 132, h);
-    b.roses(&[(11, h - 2), (12, h - 36), (11, h - 56)], 0xf8f0ff);
-    b.put("crate", 0, 33, h);
-    b.put("crate", 1, 51, h);
-}
-
 pub(super) fn museum(b: &mut B, lot: &Lot) {
     let &Lot { w, h, x0, iw, .. } = lot;
     let wall_h = 72;
@@ -127,29 +97,6 @@ pub(super) fn museum(b: &mut B, lot: &Lot) {
     b.put("urn", 0, w - 13, h);
     b.lantern(mid - 23, h - 38);
     b.lantern(mid + 18, h - 38);
-}
-
-pub(super) fn clinic(b: &mut B, lot: &Lot) {
-    let &Lot { w, h, dx, x0, iw, .. } = lot;
-    let wall_h = 60;
-    let wy = h - wall_h;
-    b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Plaster, 0xf4f0ec);
-    b.corners(x0 + 2, wy, iw - 4, wall_h, 0xb8dce4, true);
-    b.roof(1, 24, w - 2, wy - 22, 10, 0x5a98b0, Tile::Diamond, Pitch::Plain);
-    b.gable(dx + 8, 16, 28, 38, Wall::Plaster, 0xf4f0ec, 0x5a98b0);
-    b.dormer(22, 32, 0xf4f0ec, 0x5a98b0, 0xd8e8f0);
-    b.chimney(108, 14, 18);
-    b.sign(dx + 8, 51, "cross");
-    for x in [25, 85] {
-        b.window(x, wy + 13, 18, 15, 0xd8e8f0, Some(0x78b8c8));
-        b.planter(x - 1, wy + 32, 20)
-    }
-    b.beam(x0 + 2, wy + 6, iw - 4, 2, 0x88c0cc);
-    b.door(dx, h, 0x4a90a0, false);
-    b.lantern(dx + 19, h - 38);
-    b.seasonal(dx, h);
-    b.roses(&[(dx - 6, h - 2), (dx - 5, h - 36), (dx + 2, h - 45), (dx + 14, h - 45)], 0xf8b0d0);
-    b.ivy(98, wy, 18, 34, 3);
 }
 
 pub(super) fn manor(b: &mut B, lot: &Lot) {
@@ -200,43 +147,6 @@ pub(super) fn manor(b: &mut B, lot: &Lot) {
     }
 }
 
-pub(super) fn tearoom(b: &mut B, lot: &Lot) {
-    let &Lot { w, h, dx, x0, iw, .. } = lot;
-    let wall_h = 60;
-    let wy = h - wall_h;
-    b.chimney(103, 16, 28);
-    b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Plaster, 0xf0dcc0);
-    b.beam(x0 + 2, h - 18, iw - 4, 18, 0x5a7a6a);
-    for x in (x0 + 8..x0 + iw - 6).step_by(10) {
-        b.im.rect(x, h - 16, 1, 14, rgb(0x44604f))
-    }
-    b.corners(x0 + 2, wy, iw - 4, wall_h, 0x5a7a6a, false);
-    b.roof(1, 30, w - 2, wy - 28, 10, 0xa8584a, Tile::Pan, Pitch::Plain);
-    b.gable(103, 24, 30, 42, Wall::Plaster, 0xf0dcc0, 0xa8584a);
-    b.window(97, 44, 13, 12, 0x5a7a6a, None);
-    b.dormer(31, 38, 0xf0dcc0, 0xa8584a, 0xf4ecd8);
-    b.vane(62, 27, "moon");
-    // a bow window full of books and cakes
-    b.im.rect(82, h - 46, 42, 24, rgb(0x44604f));
-    b.window(84, h - 45, 38, 19, 0xf4ecd8, None);
-    for (k, c) in [0xb84c44u32, 0x4a7a8a, 0xd8a848, 0x6a8a4a, 0x8a5a78, 0xc87848].into_iter().enumerate() {
-        b.im.rect(87 + k as i32 * 3, h - 33 - (k as i32 % 3), 2, 6 + (k as i32 % 3), rgb(c))
-    }
-    for (x, c) in [(109, 0xf8e8d0u32), (116, 0xe88a98)] {
-        b.im.rect(x - 2, h - 30, 6, 3, rgb(c));
-        b.im.rect(x - 2, h - 31, 6, 1, rgb(0xfff4ec));
-        b.im.set(x, h - 32, rgb(0xd84848))
-    }
-    b.awning(79, h - 56, 48, 10, 0x5a7a6a, 0xf4ecd8);
-    b.window(22, wy + 12, 18, 15, 0xf4ecd8, Some(0x5a7a6a));
-    b.planter(21, wy + 30, 20);
-    b.sign(dx + 8, wy + 16, "tea");
-    b.door(dx, h, 0xa8584a, true);
-    b.lantern(dx - 7, h - 38);
-    b.seasonal(dx, h);
-    b.roses(&[(12, h - 2), (12, h - 18), (13, h - 46)], 0xf0a0a8);
-}
-
 pub(super) fn school(b: &mut B, lot: &Lot) {
     let &Lot { w, h, dx, x0, iw, .. } = lot;
     let wall_h = 60;
@@ -264,26 +174,6 @@ pub(super) fn school(b: &mut B, lot: &Lot) {
     for (x, c) in [(24, 0x4a7490), (36, 0xb05444), (128, 0xc09444)] {
         b.put("satchel", c, x, h)
     }
-}
-
-pub(super) fn postoffice(b: &mut B, lot: &Lot) {
-    let &Lot { w, h, dx, x0, iw, .. } = lot;
-    let wall_h = 58;
-    let wy = h - wall_h;
-    b.chimney(14, 14, 22);
-    b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Brick, 0xb06a54);
-    b.corners(x0 + 2, wy, iw - 4, wall_h, 0xf0e4c8, true);
-    b.roof(1, 24, w - 2, wy - 22, 9, 0x50605c, Tile::Zigzag, Pitch::Plain);
-    b.gable(dx + 8, 14, 32, 40, Wall::Plaster, 0xf0e4c8, 0x50605c);
-    b.sign(dx + 8, 51, "letter");
-    b.beam(x0 + 2, wy + 5, iw - 4, 3, 0xf0e4c8);
-    for x in [17, 62] {
-        b.window(x, wy + 14, 17, 17, 0xf4ecdc, None);
-        b.planter(x - 1, wy + 36, 19)
-    }
-    b.door(dx, h, 0x9c4434, true);
-    b.lantern(dx + 19, h - 39);
-    b.seasonal(dx, h);
 }
 
 pub(super) fn bakery(b: &mut B, lot: &Lot) {

@@ -73,4 +73,4 @@
 
 ## Passing through
 
-These turn up in the story and don't stay: Captain Wray, Mr Plimm, Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Tom Stone.
+These turn up in the story and don't stay: Mrs Pell, Captain Wray, Mr Plimm, Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Tom Stone.

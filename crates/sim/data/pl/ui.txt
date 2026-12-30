@@ -43,6 +43,12 @@
 @ Rufus Rufus Rufusa Rufusowi Rufusa Rufusem Rufusie
 Captain Wray = Kapitan Wray
 Mr Plimm = Pan Plimm
+Mrs Pell = Pani Pell
+The Lost Property Office = Biuro Rzeczy Znalezionych
+A new game opens in the city, with the letter that brings you to Wickmere. = Nowa gra zaczyna się w mieście, od listu, który sprowadza cię do Wickmere.
+The village has a proper centre: four townhouses in a row on the square, beside the inn. = Wieś ma prawdziwe centrum: cztery kamieniczki w rzędzie przy rynku, obok gospody.
+The shop, the clinic, the post office and the tea room have moved into them. = Wprowadziły się do nich sklep, przychodnia, poczta i herbaciarnia.
+There's a duck pond, a herb garden and a court for bowls where they used to be. = Na ich dawnym miejscu jest staw z kaczkami, ogródek ziołowy i plac do gry w bule.
 
 = Maren Tallow, Rowan Ashby, Sable Wren, Toby Fennick, Juniper Quill, Caspian Rook, Linnea Frost, Emeric Stone, Barnaby Quill, Hesper Quill, Dot Fennick, Gus Fennick, Pim Fennick, Mina Penhallow, Oswin Penhallow, Poppy Penhallow, Bram Ashby, Greta Stone, Hollis Marsh, Edda Marsh, Nettie Crabbe, Isolde Vane, Ottilie Crane, Jory Crane, Wren Halloway, Percival Thorne, Bettany Rudd, Cass Rudd, Finn Rudd, Ambrose Lind, Sunniva Lind, Tamsin Reed, Nell Fell, Rufus Lark
 = Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Tom Stone, Mabel, Mochi, Robin, Wickmere, Wickfield, Lanterns of, Lanterns of Wickmere, Xbox, PlayStation, Steam Deck, English, Polski
@@ -609,6 +615,11 @@ An apple core and a very stern shopping list. = Ogryzek i bardzo surowa lista za
 Somebody has folded their rubbish. = Ktoś złożył swoje śmieci w kostkę.
 Empty. Barnaby checks them himself. = Pusty. Barnaby sam ich dogląda.
 Next collection: when Finn remembers. = Następny odbiór: kiedy Finn sobie przypomni.
+It only counts the sunny hours. There aren't any today. = Liczy tylko słoneczne godziny. Dziś ich nie ma.
+About right. It has never been told about dinner time. = Mniej więcej się zgadza. O porze obiadu nikt mu nie powiedział.
+Quiet. If you listen closely, there's a very small hum. = Cicho. Jeśli dobrze się wsłuchać, coś leciutko brzęczy.
+They're busy. Linnea says to tell them the news. = Są zajęte. Linnea mówi, że trzeba im opowiadać nowiny.
+Neat rows, and a label in a doctor's handwriting. Nobody can read it. = Równe rządki i etykieta lekarskim pismem. Nikt nie umie jej odczytać.
 Three creaks, then water. It's always three. = Trzy skrzypnięcia, potem woda. Zawsze trzy.
 The basket smells of peppermint. Not yours, sadly. = Kosz pachnie miętą. Niestety, nie twój.
 Someone's left a cup of tea and a crossword. Four across is wrong. = Ktoś zostawił herbatę i krzyżówkę. Cztery poziomo jest źle.

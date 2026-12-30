@@ -6,6 +6,7 @@ use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 
 mod churchyard;
 mod everlight;
+mod green;
 mod ground;
 mod indoors;
 mod machines;
@@ -39,6 +40,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
     crate::room::piece(kind, var, season, frame, lit, style)
         .or_else(|| yard::draw(&ask))
         .or_else(|| street::draw(&ask))
+        .or_else(|| green::draw(&ask))
         .or_else(|| shore::draw(&ask))
         .or_else(|| pit::draw(&ask))
         .or_else(|| churchyard::draw(&ask))

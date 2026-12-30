@@ -110,6 +110,9 @@ pub(super) fn town() -> Map {
     // the square: seventeen tiles each way, with the fountain in the exact middle
     m.rect(50, 41, 17, 17, G::Cobble);
     m.prop("plaza", 50, 41, 17, 17, false);
+    // and the pavement in front of the terrace and the inn, which carries it on to the river
+    m.rect(38, 39, 27, 3, G::Cobble);
+    m.rect(53, 38, 11, 1, G::Cobble);
     // the playground, on sand
     m.rect(42, 51, 7, 5, G::Sand);
     m.rect(47, 49, 3, 2, G::Sand);
@@ -118,23 +121,16 @@ pub(super) fn town() -> Map {
     m.rect(72, 57, 12, 2, G::Dirt);
     m.rect(76, 56, 4, 4, G::Dirt);
     m.blob(106, 80, 8, 4, G::Cobble);
-    for (x, y0, y1) in [
-        (49, 18, 22),
-        (63, 18, 22),
-        (78, 18, 22),
-        (90, 18, 22),
-        (46, 39, 43),
-        (58, 38, 43),
-        (76, 39, 43),
-        (86, 39, 43),
-        (47, 70, 74),
-        (65, 70, 74),
-        (77, 70, 74),
-        (98, 71, 74),
-        (85, 70, 74),
-    ] {
+    for (x, y0, y1) in
+        [(49, 18, 22), (63, 18, 22), (78, 18, 22), (90, 18, 22), (86, 39, 43), (47, 70, 74), (77, 70, 74), (98, 71, 74)]
+    {
         m.path(&[(x, y0), (x, y1)], 2, G::Cobble)
     }
+    // the duck pond, the doctor's herb garden and the bowls court
+    m.blob(78, 35, 3, 2, G::Water);
+    m.rect(65, 67, 1, 6, G::Dirt);
+    m.rect(62, 69, 7, 1, G::Dirt);
+    m.rect(84, 67, 4, 3, G::Sand);
     m.path(&[(16, 35), (16, 42)], 2, G::Dirt);
     m.path(&[(22, 45), (22, 57), (14, 57), (14, 55)], 2, G::Dirt);
     m.path(&[(65, 28), (69, 28)], 2, G::Dirt);
@@ -152,18 +148,19 @@ pub(super) fn town() -> Map {
     m.building("museum", 74, 13, 10, 5, 4, Museum);
     m.second_leaf(79, 17);
     m.building("gablehouse", 87, 14, 7, 4, 3, GableHouse);
-    m.building("store", 42, 34, 9, 5, 4, Store);
+    // the terrace: four houses wall to wall
+    m.building("store", 38, 34, 4, 5, 1, Store);
+    m.building("clinic", 42, 34, 3, 5, 1, Clinic);
+    m.building("postoffice", 45, 34, 3, 5, 1, PostOffice);
+    m.building("tearoom", 48, 34, 4, 5, 2, Tearoom);
     m.building("inn", 53, 32, 11, 6, 5, Inn);
-    m.building("tearoom", 73, 34, 8, 5, 3, Tearoom);
     m.building("harbour", 82, 34, 9, 5, 4, Harbour);
     m.building("netloft", 44, 66, 7, 4, 3, NetLoft);
-    m.building("clinic", 62, 66, 7, 4, 3, Clinic);
     m.building("smithy", 73, 65, 9, 5, 4, Smithy);
     m.building("lamphouse", 95, 67, 7, 4, 3, LampHouse);
     m.building("carpenter", 12, 30, 9, 5, 4, Carpenter);
     m.building("ranch", 10, 50, 9, 5, 4, Ranch);
     m.building("bakery", 73, 26, 8, 4, 3, Bakery);
-    m.building("postoffice", 83, 66, 5, 4, 2, PostOffice);
     m.prop("bandstand", 51, 77, 5, 3, true);
     m.prop("lantern_tower", 104, 74, 5, 3, true);
     m.prop("fountain", 57, 49, 3, 2, true);
@@ -171,7 +168,22 @@ pub(super) fn town() -> Map {
     m.prop("board", 85, 47, 2, 1, true);
     m.prop("board_chest", 68, 40, 1, 1, true);
     m.prop("memorial", 65, 26, 2, 1, true);
-    for (x, y) in [(53, 47), (62, 47), (53, 54), (62, 54), (112, 80), (51, 26), (73, 56), (81, 56), (46, 47)] {
+    for (x, y) in [
+        (53, 47),
+        (62, 47),
+        (53, 54),
+        (62, 54),
+        (112, 80),
+        (51, 26),
+        (73, 56),
+        (81, 56),
+        (46, 47),
+        (44, 39),
+        (74, 38),
+        (79, 38),
+        (63, 65),
+        (85, 65),
+    ] {
         m.prop("bench", x, y, 2, 1, false);
     }
     m.prop("swing", 42, 52, 3, 1, true);
@@ -213,6 +225,7 @@ pub(super) fn town() -> Map {
         (12, 41),
         (26, 41),
         (41, 41),
+        (48, 41),
         (72, 41),
         (81, 41),
         (51, 46),
@@ -245,24 +258,7 @@ pub(super) fn town() -> Map {
     ] {
         m.prop("lamppost", x, y, 1, 1, true);
     }
-    for (x, y) in [
-        (43, 18),
-        (46, 18),
-        (52, 18),
-        (54, 18),
-        (60, 18),
-        (75, 18),
-        (82, 18),
-        (42, 39),
-        (49, 39),
-        (54, 38),
-        (61, 38),
-        (73, 39),
-        (79, 39),
-        (83, 39),
-        (62, 70),
-        (67, 70),
-    ] {
+    for (x, y) in [(43, 18), (46, 18), (52, 18), (54, 18), (60, 18), (75, 18), (82, 18), (54, 38), (61, 38), (83, 39)] {
         m.prop("flowerbed", x, y, 2, 1, false);
     }
     for x in 44..52 {
@@ -304,6 +300,8 @@ pub(super) fn town() -> Map {
         (60, 8),
         (78, 6),
         (16, 20),
+        (73, 35),
+        (83, 63),
     ] {
         m.prop("oaktree", x, y, 1, 1, true);
     }
@@ -332,6 +330,9 @@ pub(super) fn town() -> Map {
         ("lane", 84, 22),
         ("green", 54, 82),
         ("graves", 81, 82),
+        ("pond", 76, 38),
+        ("herbs", 65, 68),
+        ("bowls", 86, 69),
         ("shore", 98, 20),
     ] {
         m.spot(n, x, y)
@@ -358,11 +359,9 @@ pub(super) fn town() -> Map {
         }
     }
     for (k, x, y, w, s) in [
-        ("planter", 51, 38, 1, true),
         ("planter", 64, 38, 1, true),
-        ("barrels", 52, 38, 1, true),
         ("planter", 41, 39, 1, true),
-        ("planter", 81, 39, 1, true),
+        ("planter", 48, 39, 1, true),
         ("hedge", 73, 18, 1, true),
         ("hedge", 84, 18, 1, true),
         ("birdbath", 86, 25, 1, true),
@@ -385,8 +384,6 @@ pub(super) fn town() -> Map {
         ("vegbed", 12, 46, 3, false),
         ("vegbed", 83, 27, 3, false),
         ("vegbed", 83, 29, 3, false),
-        ("planter", 61, 69, 1, true),
-        ("planter", 69, 69, 1, true),
         ("hydrangea", 60, 68, 1, true),
         ("hydrangea", 70, 67, 1, true),
         ("hydrangea", 41, 16, 1, true),
@@ -425,13 +422,14 @@ pub(super) fn town() -> Map {
     line("hedge", 80..=83, 20);
     line("railing", 87..=88, 20);
     line("railing", 92..=94, 20);
-    line("picket", 42..=44, 40);
-    line("picket", 73..=74, 40);
+    // the lawn under the oak, between the ridge road and the chandlery
+    line("hedge", 72..=75, 40);
+    line("hedge", 78..=80, 40);
     line("picket", 83..=84, 40);
     line("picket", 43..=45, 72);
     line("picket", 49..=51, 72);
-    line("hedge", 61..=63, 72);
-    line("hedge", 67..=69, 72);
+    line("hedge", 61..=64, 72);
+    line("hedge", 66..=69, 72);
     // low hedges round the square, open where the streets come in
     line("hedge", 50..=55, 58);
     line("hedge", 61..=66, 58);
@@ -452,7 +450,6 @@ pub(super) fn town() -> Map {
     // the kitchen garden behind the store, and the playground
     line("hedge", 43..=46, 25);
     line("hedge", 49..=53, 25);
-    line("picket", 43..=53, 31);
     line("picket", 41..=48, 58);
     line("railing", 63..=64, 27);
     line("railing", 67..=68, 27);
@@ -476,7 +473,7 @@ pub(super) fn town() -> Map {
         ("cafe", 54, 39, 2, 1, true),
         ("cafe", 61, 39, 2, 1, true),
         ("fingerpost", 48, 45, 1, 1, true),
-        ("postbox", 45, 40, 1, 1, true),
+        ("postbox", 47, 39, 1, 1, true),
         ("bin", 71, 40, 1, 1, true),
         ("bin", 85, 40, 1, 1, true),
         ("bicycle", 57, 18, 2, 1, true),
@@ -486,10 +483,22 @@ pub(super) fn town() -> Map {
         ("postbox", 83, 71, 1, 1, true),
         ("bin", 87, 63, 1, 1, true),
         ("bin", 45, 47, 1, 1, true),
+        ("herbbed", 62, 67, 3, 1, true),
+        ("herbbed", 66, 67, 3, 1, true),
+        ("herbbed", 62, 71, 3, 1, true),
+        ("herbbed", 66, 71, 3, 1, true),
+        ("hives", 67, 65, 2, 1, true),
+        ("sundial", 65, 66, 1, 1, true),
+        ("boules", 85, 68, 2, 1, false),
+        ("duckling", 77, 35, 1, 1, false),
+        ("duckling", 79, 35, 1, 1, false),
         ("topiary", 64, 25, 1, 1, true),
         ("topiary", 67, 25, 1, 1, true),
     ] {
         m.prop(k, x, y, w, h, s);
+    }
+    for (i, p) in m.props.iter_mut().filter(|p| matches!(p.kind.as_str(), "herbbed" | "duckling")).enumerate() {
+        p.var = i as u32
     }
     m.landscape(
         411,
@@ -514,6 +523,7 @@ pub(super) fn town() -> Map {
             || p.kind.ends_with("tree")
                 && p.kind != "bigtree"
                 && ((41..=87).contains(&p.x) && (38..=66).contains(&p.y)
+                    || (60..=71).contains(&p.x) && (64..=72).contains(&p.y)
                     || (100..=116).contains(&p.x) && (70..=87).contains(&p.y)
                     || (7..=23).contains(&p.x) && (60..=74).contains(&p.y)
                     || (47..=57).contains(&p.x) && (72..=84).contains(&p.y))
