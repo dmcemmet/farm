@@ -116,14 +116,7 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             blossom(&mut im, 1, 6, 14, 9, season, var);
             snowy = false
         }
-        "rail" | "railv" => {
-            im = fence(if kind == "rail" { 3 } else { 0 }, 0xc8a078);
-            if kind == "railv" {
-                im = Img::new(18, 24);
-                beam(&mut im, 7, 2, 4, 21, 0xc8a078);
-                im.outline()
-            }
-        }
+        "rail" => im = fence(var as u8, 0xc8a078),
         "oaktree" | "birchtree" | "mapletree" | "bigtree" | "pinetree" | "ancienttree" => unreachable!("drawn as trees"),
         "bush" => {
             im = Img::new(26, 24);

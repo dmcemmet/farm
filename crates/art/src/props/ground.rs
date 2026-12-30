@@ -455,7 +455,26 @@ pub fn overgrown(wild: u8, season: usize, v: u32) -> Img {
     im
 }
 
-/// mask bits: 1 left, 2 right.
+/// Which way a fence runs on from a post: left 1, right 2, up 4, down 8.
+pub fn fence_ties(on: impl Fn(i32, i32) -> bool) -> u8 {
+    [(-1, 0), (1, 0), (0, -1), (0, 1)].iter().enumerate().map(|(n, d)| (on(d.0, d.1) as u8) << n).sum()
+}
+
+/// The rails that run from a post to the next one up the screen, seen from their end. They go behind this post and in front of the other.
+pub fn fence_run(col: u32) -> Img {
+    let mut im = Img::new(5, 22);
+    let r = ramp(col);
+    for (y, h) in [(1, 14), (15, 6)] {
+        beam(&mut im, 1, y, 3, h, col);
+        im.rect(1, y + h - 1, 3, 1, r[0]);
+    }
+    im.set(2, 6, r[1]);
+    im.set(2, 11, r[1]);
+    im.outline();
+    im
+}
+
+/// One post with its rails to the sides; see [`fence_ties`]. Where the fence turns, the post is a stouter one with a cap.
 pub fn fence(mask: u8, col: u32) -> Img {
     let mut im = Img::new(18, 22);
     let c = col;
@@ -467,9 +486,16 @@ pub fn fence(mask: u8, col: u32) -> Img {
             beam(&mut im, 9, y, 9, 3, c)
         }
     }
-    beam(&mut im, 7, 5, 4, 16, c);
-    im.rect(7, 4, 4, 1, ramp(c)[4]);
-    im.rect(8, 3, 2, 1, ramp(c)[3]);
+    if mask & 3 != 0 && mask & 12 != 0 {
+        beam(&mut im, 6, 5, 6, 16, c);
+        beam(&mut im, 5, 3, 8, 2, c);
+        im.rect(5, 3, 8, 1, ramp(c)[4]);
+        im.rect(7, 2, 4, 1, ramp(c)[3]);
+    } else {
+        beam(&mut im, 7, 5, 4, 16, c);
+        im.rect(7, 4, 4, 1, ramp(c)[4]);
+        im.rect(8, 3, 2, 1, ramp(c)[3]);
+    }
     let l = mask & 1 != 0;
     let r = mask & 2 != 0;
     im.outline();

@@ -279,14 +279,17 @@ pub(super) fn town() -> Map {
             }
         }
     }
-    // ranch pasture
-    for x in 6..=24 {
-        m.prop("rail", x, 61, 1, 1, !(13..=15).contains(&x));
-        m.prop("rail", x, 73, 1, 1, true);
-    }
-    for y in 62..73 {
-        m.prop("railv", 6, y, 1, 1, true);
-        m.prop("railv", 24, y, 1, 1, true);
+    // ranch pasture, fenced all round, with a way in at the top
+    let post = |x: i32, y: i32| {
+        (6..=24).contains(&x) && (61..=73).contains(&y) && (x == 6 || x == 24 || y == 73 || y == 61 && !(13..=15).contains(&x))
+    };
+    for y in 61..=73 {
+        for x in 6..=24 {
+            if post(x, y) {
+                let ties = [(-1, 0), (1, 0), (0, -1), (0, 1)].iter().enumerate();
+                m.prop("rail", x, y, 1, 1, true).var = ties.map(|(n, d)| (post(x + d.0, y + d.1) as u32) << n).sum()
+            }
+        }
     }
     for (i, (x, y)) in [(10, 65), (19, 67), (13, 70), (21, 64)].iter().enumerate() {
         m.prop("pasture_animal", *x, *y, 1, 1, false).var = i as u32;

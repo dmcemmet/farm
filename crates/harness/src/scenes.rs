@@ -441,6 +441,25 @@ pub const SCENES: &[Scene] = &[
         }))
     }),
     ("farm_pasture", || done(Rig::world(1, 9, 11.0).at(Farm, 58, 17, Dir::Down).with(lived_in))),
+    // every way a fence can turn, and one post on its own
+    ("farm_fences", || {
+        done(Rig::world(0, 9, 11.0).at(Farm, 47, 26, Dir::Down).with(|w| {
+            let o = w.objs.entry(Farm).or_default();
+            for y in 20..=32 {
+                for x in 38..=58 {
+                    o.remove(&(x, y));
+                    let wall = (40..=54).contains(&x)
+                        && (22..=30).contains(&y)
+                        && (x == 40 || x == 46 || x == 54 || y == 22 || y == 26 || y == 30);
+                    if wall && !(48..=50).contains(&x) || (x, y) == (56, 24) {
+                        o.insert((x, y), Obj::Deco(it("fence")));
+                    }
+                }
+            }
+        }))
+    }),
+    ("pasture_corner", || done(Rig::world(0, 9, 11.0).at(Town, 10, 63, Dir::Down))),
+    ("pasture_gate", || done(Rig::world(0, 9, 11.0).at(Town, 17, 70, Dir::Down))),
     ("farmhouse_shabby", || {
         let mut r = Rig::world(0, 2, 7.0).at(FarmHouse, 7, 5, Dir::Right).with(ruins);
         r.settle();

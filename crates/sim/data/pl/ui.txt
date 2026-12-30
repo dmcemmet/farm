@@ -1361,3 +1361,4 @@ The toolbar no longer covers the door when you're indoors. = Pasek narzędzi nie
 The 'Patient Annie', out of Wickmere. She has been waiting for the tide since before the pier. = „Cierpliwa Anna” z Wickmere. Czeka na przypływ, odkąd jeszcze nie było tu mola.
 Warm straw, and a hen who would like some privacy. = Ciepła słoma i kura, która prosi o odrobinę prywatności.
 The Polish in the opening scenes and first greetings sounds the way people talk. = Pierwsze sceny i powitania po polsku brzmią tak, jak mówią ludzie.
+Fences have proper corners, and their sides are joined up from post to post. = Płoty mają porządne narożniki, a ich boki łączą się od słupka do słupka.

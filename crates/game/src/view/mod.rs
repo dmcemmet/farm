@@ -240,6 +240,14 @@ impl Dc<'_> {
             }
         }
     }
+    /// The rails of a fence up to the post above, if it goes on that way.
+    fn fence_run(&mut self, ties: u8, x: i32, y: i32, z: i32, col: u32) {
+        if ties & 4 != 0 {
+            let sp = self.get("fencerun", &[col], || art::props::fence_run(col));
+            self.push(z - 1, quad(sp, x * 16 + 6, y * 16 - 13))
+        }
+    }
+
     /// Standing on a tile footprint: bottom-centre anchored.
     /// Something standing on the ground there. False if it is out of sight and wasn't drawn.
     fn stand(&mut self, s: Sp, tx: i32, ty: i32, w: i32, h: i32, z: i32, tint: u32) -> bool {
