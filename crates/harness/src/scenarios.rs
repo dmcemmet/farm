@@ -350,6 +350,76 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(r.g.w.soil.contains_key(&(at.0 + 1, at.1)), "X should till ahead");
         Ok(())
     }),
+    ("the mouse works the tile it points at, wherever you walk", || {
+        let mut r = spring();
+        // walking along on the keys with the button down, and the pointer on the row below
+        r = r.at(Farm, 41, 24, Dir::Right);
+        r.settle();
+        pick(&mut r, "hoe");
+        r.i.press(Act::Right);
+        r.i.left_down = true;
+        r.aim(42, 25);
+        r.i.left_pressed = true;
+        for _ in 0..200 {
+            let x = r.g.w.p.tile().0;
+            r.aim(x, 25);
+        }
+        r.i.release(Act::Right);
+        r.i.left_down = false;
+        r.run(30);
+        let (below, ahead) = [25, 24].map(|y| r.g.w.soil.keys().filter(|t| t.1 == y).count()).into();
+        want!(below >= 4 && ahead == 0, "{below} where it points, {ahead} ahead");
+        // E is about what you face, though the pointer lies elsewhere
+        r = r.at(Farm, 44, 30, Dir::Left);
+        r.g.w.put(Farm, 43, 30, Obj::Twig);
+        r.settle();
+        r.aim(48, 30);
+        r.tap(Act::Interact);
+        want!(r.g.w.p.dir == Dir::Left, "E turned the farmer to {:?}", r.g.w.p.dir);
+        Ok(())
+    }),
+    ("a click a little too far away walks there first", || {
+        let mut r = spring();
+        r = r.at(Farm, 42, 24, Dir::Down);
+        r.settle();
+        pick(&mut r, "hoe");
+        r.aim(47, 24);
+        r.click();
+        r.run(150);
+        want!(r.g.w.soil.keys().copied().collect::<Vec<_>>() == [(47, 24)], "tilled {:?}", r.g.w.soil.keys());
+        want!(r.g.w.p.tile().0 < 47, "went further than needed");
+        // the button stays down and the pointer moves on: the farmer keeps up with it
+        r.i.left_pressed = true;
+        r.i.left_down = true;
+        for x in 0..6 {
+            for _ in 0..60 {
+                r.aim(48 - x, 26);
+            }
+        }
+        r.i.left_down = false;
+        r.run(60);
+        let n = r.g.w.soil.keys().filter(|t| t.1 == 26).count();
+        want!(n == 6, "{n} of 6");
+        // somebody to talk to, five tiles off
+        r = r.at(Farm, 42, 24, Dir::Down);
+        let i = r.meet("mina");
+        (r.g.w.npcs[i].x, r.g.w.npcs[i].y) = (47.0 * 16.0 + 8.0, 24.0 * 16.0 + 12.0);
+        r.settle();
+        r.aim(47, 24);
+        r.i.right_pressed = true;
+        r.run(150);
+        want!(r.g.talk.is_some(), "nobody was talked to");
+        r.settle();
+        // the keys call it off
+        r = r.at(Farm, 42, 28, Dir::Down);
+        r.settle();
+        r.aim(48, 28);
+        r.click();
+        r.hold(Act::Left, 6);
+        r.run(120);
+        want!(!r.g.w.soil.contains_key(&(48, 28)), "it went on regardless");
+        Ok(())
+    }),
     ("click to walk", || {
         let mut r = spring();
         r.g.settings.click_walk = true;

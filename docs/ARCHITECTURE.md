@@ -82,6 +82,12 @@ Settings → Power use: *Automatic* (steady in play, 6 in menus at rest), *Full 
 
 `game::audio` is a synthesiser. Effects are short recipes of tones and filtered noise, rendered once and kept. The fourteen pieces of music are written as scale degrees and played by a sequencer; a four-note figure, the lantern theme, runs through most of them. The audio callback receives messages over a channel and takes no locks.
 
+## Beds left empty, and wild things
+
+`Soil.wild` counts from 0 to 3 as grass takes an empty bed back; one step more and it is gone (`farm/night.rs`). Edges go faster, winter stops it, and seeds or a hoe set it to 0. It has its own dice, so nothing else that night depends on it.
+
+Who lives on a map is in the `KIN` table in `view/wild.rs`: hours, chance in each season, and how many. `passing` does the same for birds and bats overhead. Both are only drawn, never saved.
+
 ## Saves
 
 RON text, written to a temporary file and then renamed. The game saves when you sleep, when you leave for the title screen or the desktop, when the window closes or loses focus, and on the way through a door if the last save is more than a minute and a half old. It takes under a millisecond. The save from the start of the day is also kept as `.bak`, and is loaded if the other can't be read.

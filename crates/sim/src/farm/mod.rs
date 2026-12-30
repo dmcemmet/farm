@@ -35,6 +35,9 @@ pub fn grow(c: &mut Crop) {
     }
 }
 
+/// How overgrown a bed can get. The next step after that, it is a bed no more.
+pub const WILD: u8 = 3;
+
 impl World {
     pub fn harvest(&mut self, x: i32, y: i32) -> bool {
         let Some(s) = self.soil.get(&(x, y)).cloned() else { return false };

@@ -328,6 +328,22 @@ pub const SCENES: &[Scene] = &[
             }
         }))
     }),
+    ("farm_overgrown", || {
+        done(Rig::world(0, 9, 11.0).at(Farm, 50, 36, Dir::Up).with(|w| {
+            w.objs.remove(&Farm);
+            for (x, y) in (43..58).flat_map(|x| (29..35).map(move |y| (x, y))) {
+                let wild = ((x - 43) / 4 + (x * 7 + y * 5) % 2).min(3) as u8;
+                w.soil.insert((x, y), sim::Soil { wild, ..Default::default() });
+            }
+        }))
+    }),
+    ("hover", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in);
+        r.run(60);
+        r.aim(50, 26);
+        r.run(3);
+        r
+    }),
     ("farm_summer", || done(Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in))),
     ("wild_forest", || wild(0, 10.0, Forest, 30)),
     ("wild_farm", || wild(2, 11.0, Farm, 900)),

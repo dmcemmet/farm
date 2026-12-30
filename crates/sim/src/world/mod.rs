@@ -49,6 +49,9 @@ pub struct Soil {
     pub water: bool,
     pub fert: Option<ItemId>,
     pub crop: Option<Crop>,
+    /// How far the grass has taken it back since anything grew here, up to `crate::farm::WILD`.
+    #[serde(default)]
+    pub wild: u8,
 }
 
 pub const ROCKS: [&str; 10] =
@@ -262,6 +265,8 @@ pub struct Control {
     /// Pointer position in world pixels when a pointer is driving.
     pub aim: Option<(f32, f32)>,
     pub spell: Option<usize>,
+    /// The pointer is going from tile to tile: work at once, and don't gather strength for a wide stroke.
+    pub quick: bool,
 }
 
 #[derive(Serialize, Deserialize)]

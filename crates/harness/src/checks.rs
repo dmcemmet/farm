@@ -172,16 +172,69 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
             (sim::MapId::Beach, 30, 12, "crab"),
             (sim::MapId::Mountain, 30, 30, "rabbit"),
         ] {
-            let mut r = Rig::world(0, 9, 11.0).at(map, x, y, sim::Dir::Down);
-            r.g.w.weather = sim::Weather::Sun;
-            r.run(2);
-            let all = r.g.view.fauna();
-            let Some(b) = all.iter().find(|b| b.0 == want) else { return Err(format!("no {want} on the {map:?}")) };
+            // not every day, but within a week or two
+            let found = (1..15).find_map(|day| {
+                let mut r = Rig::world(0, day, 11.0).at(map, x, y, sim::Dir::Down);
+                r.g.w.weather = sim::Weather::Sun;
+                r.run(2);
+                let b = r.g.view.fauna().iter().find(|b| b.0 == want).copied()?;
+                Some((r, b))
+            });
+            let Some((mut r, b)) = found else { return Err(format!("no {want} on the {map:?}")) };
             (r.g.w.p.x, r.g.w.p.y) = (b.1 as f32 + 4.0, b.2 as f32 + 4.0);
             r.g.view.reset();
             r.run(3);
             if !r.g.view.fauna().iter().any(|a| (a.0, a.1, a.2, a.3) == (want, b.1, b.2, true)) {
                 return Err(format!("the {want} on the {map:?} let itself be trodden on"));
+            }
+        }
+        Ok(())
+    }),
+    ("wild things keep to their hours and seasons", || {
+        use game::view::{passing, Daypart};
+        let mut days = [[0; 4]; 7];
+        let kinds = ["bird", "rabbit", "squirrel", "duck", "frog", "hedgehog", "crab"];
+        for season in 0..4 {
+            for (day, hour) in (1..=10).flat_map(|d| [11.0, 23.0].map(|h| (d, h))) {
+                for map in [sim::MapId::Forest, sim::MapId::Beach] {
+                    let mut r = Rig::world(season as u32, day, hour).at(map, 30, 12, sim::Dir::Down);
+                    r.g.w.weather = sim::Weather::Sun;
+                    r.run(2);
+                    let all = r.g.view.fauna();
+                    if all.len() > 24 {
+                        return Err(format!("{} on the {map:?}", all.len()));
+                    }
+                    for (k, n) in kinds.iter().zip(&mut days) {
+                        let here = all.iter().any(|b| b.0 == *k);
+                        n[season] += here as i32;
+                        let wrong = match *k {
+                            "hedgehog" => hour < 12.0 || season == 3,
+                            "bird" | "squirrel" | "duck" | "rabbit" if hour > 12.0 => true,
+                            "duck" | "frog" | "crab" => season == 3,
+                            _ => false,
+                        };
+                        if here && wrong {
+                            return Err(format!("a {k} at {hour} in season {season}"));
+                        }
+                    }
+                }
+            }
+        }
+        if days[2][2] <= days[2][0] || days[4][1] <= days[4][2] || days.iter().any(|d| d.iter().sum::<i32>() == 0) {
+            return Err(format!("the seasons are all alike: {days:?}"));
+        }
+        for (season, phase) in (0..4).flat_map(|s| [Daypart::Day, Daypart::Dusk, Daypart::Night].map(|p| (s, p))) {
+            for (lane, pick) in (0..2).flat_map(|l| (0..20).map(move |p| (l, p))) {
+                let Some((k, ..)) = passing(sim::MapId::Beach, season, phase, lane, pick) else { continue };
+                let right = match k {
+                    "bat" => phase == Daypart::Night && season != 3,
+                    "owl" => phase == Daypart::Night,
+                    "swallow" | "finch" => phase != Daypart::Night && season < 2,
+                    _ => phase != Daypart::Night,
+                };
+                if !right {
+                    return Err(format!("a {k} in season {season}, {phase:?}"));
+                }
             }
         }
         Ok(())

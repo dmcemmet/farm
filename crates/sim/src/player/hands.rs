@@ -100,10 +100,15 @@ impl World {
                             return;
                         }
                         self.p.take_held(1);
-                        self.soil.get_mut(&t).unwrap().crop =
-                            Some(Crop { item: def.item, stage: 0, day: 0, regrowing: false, dead: false });
+                        let bed = self.soil.get_mut(&t).unwrap();
+                        // what had come up is pulled out to make room
+                        let weedy = std::mem::take(&mut bed.wild) > 0;
+                        bed.crop = Some(Crop { item: def.item, stage: 0, day: 0, regrowing: false, dead: false });
                         self.sfx("plant");
                         self.sown(t);
+                        if weedy {
+                            self.fx("leaf", x, y)
+                        }
                         self.count("plant", 1);
                     }
                     None if pressed => {

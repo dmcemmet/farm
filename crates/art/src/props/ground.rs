@@ -432,6 +432,29 @@ pub fn soil(near: u8, wet: bool, dry: u8, cell: u8, fert: bool) -> Img {
     im
 }
 
+/// What comes up on a bed left empty: a few shoots, then tufts, then more green than brown. `v` is any number.
+pub fn overgrown(wild: u8, season: usize, v: u32) -> Img {
+    let mut im = Img::new(16, 20);
+    let g = ramp([0x68ac40, 0x4a943c, 0xa88638, 0xa8b8b8][season]);
+    let n = [0, 5, 11, 19][wild.min(3) as usize];
+    // further down is nearer, so it goes on top
+    let mut at: Vec<_> = (0..n)
+        .map(|i| {
+            let h = hash(i, v as i32, 61);
+            (6 + (h / 16 % 13) as i32, 1 + (h % 14) as i32, h)
+        })
+        .collect();
+    at.sort();
+    for (y, x, h) in at {
+        let tall = 1 + wild as i32 + (h / 512 % 3) as i32;
+        let lean = (h / 2048 % 3) as i32 - 1;
+        im.line(x, y, x + lean, y - tall, g[1 + (h / 64 % 2) as usize]);
+        im.line(x + 1, y, x + 1, y - tall / 2, g[2]);
+        im.set(x + lean, y - tall, g[3])
+    }
+    im
+}
+
 /// mask bits: 1 left, 2 right.
 pub fn fence(mask: u8, col: u32) -> Img {
     let mut im = Img::new(18, 22);

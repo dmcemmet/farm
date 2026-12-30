@@ -84,6 +84,12 @@ impl View {
             if let Some(t) = soaks.filter(|_| s.water) {
                 lay(c, false, 0, 1.0);
                 lay(c, true, dry, t / 0.4)
+            } else if s.wild > 0 {
+                // the ground it was cut from shows through again
+                lay(c, s.water, dry, [1.0, 0.94, 0.78, 0.5][s.wild.min(3) as usize]);
+                let (v, season) = (hash(x, y, 23) % 6, w.season());
+                let sp = c.get("overgrown", &[s.wild as u32, season as u32, v], || art::props::overgrown(s.wild, season, v));
+                c.push(-30900, quad(sp, x * 16, y * 16 - 4))
             } else {
                 lay(c, s.water, dry, turned.map_or(1.0, |t| 0.45 + t / 0.12))
             }
@@ -119,11 +125,22 @@ impl View {
         }
     }
     /// The tile the player is aiming at, and what a sprinkler there would reach.
-    pub(super) fn marker(w: &World, c: &mut Dc, (tx, ty): (i32, i32), good: bool) {
+    pub(super) fn marker(w: &World, c: &mut Dc, (tx, ty): (i32, i32), mark: Mark) {
         let id = w.p.map;
-        let sp = c.get("target", &[good as u32], || {
+        let sp = c.get("target", &[mark as u32], || {
             let mut im = Img::new(16, 16);
-            let k = if good { 0xe0fff0b0 } else { 0x80ffffff };
+            if mark == Mark::Hover {
+                for (x, y) in (0..16).flat_map(|x| (0..16).map(move |y| (x, y))) {
+                    let (a, b) = (x.min(15 - x), y.min(15 - y));
+                    match a.min(b) {
+                        0 if a + b > 1 => im.set(x, y, 0x78fff8e0),
+                        0 => {}
+                        _ => im.set(x, y, 0x1cfff8e0),
+                    }
+                }
+                return im;
+            }
+            let k = if mark == Mark::Place { 0xe0fff0b0 } else { 0x80ffffff };
             for (x, y, a, b) in [(0, 0, 1, 1), (15, 0, -1, 1), (0, 15, 1, -1), (15, 15, -1, -1)] {
                 for i in 0..5 {
                     im.set(x + a * i, y, k);

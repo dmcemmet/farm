@@ -27,6 +27,7 @@ pub use light::*;
 pub use people::look_of;
 use people::*;
 use plots::Stir;
+pub use wild::{passing, Daypart};
 
 /// A short-lived speck.
 #[derive(Clone, Debug)]
@@ -254,6 +255,17 @@ impl Dc<'_> {
     }
 }
 
+/// How the tile under the pointer, or the one ahead, is marked.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Mark {
+    /// Something is about to be put down here.
+    Place,
+    /// A hoe or a can would work here.
+    Tend,
+    /// A click here does something.
+    Hover,
+}
+
 impl View {
     /// What falling things go by.
     fn even(&self, t: f32) -> f32 {
@@ -419,7 +431,7 @@ impl View {
         }
     }
 
-    pub fn draw(&mut self, w: &World, atlas: &mut Atlas, f: &mut Frame, t: f32, dt: f32, target: Option<((i32, i32), bool)>) {
+    pub fn draw(&mut self, w: &World, atlas: &mut Atlas, f: &mut Frame, t: f32, dt: f32, target: Option<((i32, i32), Mark)>) {
         self.bake(w);
         self.follow(w, f, dt);
         let ticks = (t * 8.0) as u32;
@@ -480,7 +492,14 @@ impl View {
                 self.monsters(mine, &mut c, t)
             }
         }
-        self.critters(w, &mut c, self.now, season, dusk);
+        let phase = if hour > down + 0.7 || hour < up - 0.5 {
+            Daypart::Night
+        } else if dusk {
+            Daypart::Dusk
+        } else {
+            Daypart::Day
+        };
+        self.critters(w, &mut c, self.now, season, phase);
 
         if let Some((at, good)) = target {
             Self::marker(w, &mut c, at, good)

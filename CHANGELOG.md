@@ -9,6 +9,12 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - Seeds fall from your hand, water soaks in, and plants spring back when touched.
 - Ripe crops glint now and then, and tall ones thin out when you stand behind them.
 - The game also saves when you leave, even in the middle of a scene, a talk or the mine.
+- With the mouse, a click works the tile you point at, also while you walk.
+- Click something a little out of reach, and your farmer walks up to it first.
+- Hold the mouse button and move along a row: your farmer follows and does the work.
+- A faint square shows what you can click.
+- A bed left empty slowly goes back to grass. Plant it or hoe it again to keep it.
+- Wild animals and birds are rarer, and each keeps to its own seasons and hours. Bats fly only at night.
 - A new farm never takes the place of one you already have.
 - Mr Varley comes to town with a plan for a factory, and it is up to you to see him off.
 - Your neighbours have an opinion about Mr Varley, and he talks to you like anyone else.

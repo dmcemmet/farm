@@ -23,6 +23,7 @@ use sim::*;
 use std::collections::VecDeque;
 use ui::*;
 pub use update::{Ask, Update, Updates};
+use view::Mark;
 
 /// Fixed simulation step.
 pub const STEP: f32 = 1.0 / 60.0;
@@ -88,7 +89,13 @@ pub struct Game {
     /// How far the clock has slid out of the way of the player, 0 to 1.
     tuck: f32,
     path: Vec<(i32, i32)>,
-    path_hit: bool,
+    /// What to do at the end of it.
+    errand: Option<Errand>,
+    /// The pointer says where to act, and how long since it last moved.
+    pointing: bool,
+    rested: f32,
+    /// The tile the button went down on, until the pointer leaves it.
+    pressed_at: Option<(i32, i32)>,
     held_use: bool,
     held_pick: bool,
     /// Seconds since the last save.
@@ -98,6 +105,23 @@ pub struct Game {
     pace: Pace,
     pub scale: i32,
     last_map: Option<MapId>,
+}
+
+/// How far you walk of your own accord to get at what was clicked on, in tiles.
+const STROLL: i32 = 8;
+#[derive(Clone, Copy)]
+enum Job {
+    Use,
+    Talk,
+}
+/// Something clicked on from too far away, to be done on getting there.
+struct Errand {
+    at: (i32, i32),
+    job: Job,
+    who: Option<usize>,
+}
+fn tile(a: (f32, f32)) -> (i32, i32) {
+    ((a.0 / 16.0).floor() as i32, (a.1 / 16.0).floor() as i32)
 }
 
 impl Game {
@@ -142,7 +166,10 @@ impl Game {
             bars: 0.0,
             tuck: 0.0,
             path: vec![],
-            path_hit: false,
+            errand: None,
+            pointing: false,
+            rested: 9.0,
+            pressed_at: None,
             held_use: false,
             held_pick: false,
             since: 0.0,
@@ -471,7 +498,14 @@ impl Game {
         let mut aim = None;
         let mut hint = None;
         if !blocked && !self.blocked() {
-            if self.focus.mouse {
+            // walking on the keys doesn't take the pointer's word away; working on them does, once it has lain still
+            self.rested = if inp.pointer_moved { 0.0 } else { self.rested + inp.dt };
+            if inp.pointer_moved || inp.left_pressed || inp.right_pressed {
+                self.pointing = true
+            } else if inp.hit(Act::Use) && self.rested > 1.0 {
+                self.pointing = false
+            }
+            if self.pointing {
                 aim = ptr.map(|p| self.view.screen_to_world(&self.frame, p.0, p.1))
             }
             let c = self.control(inp, ptr, aim);
@@ -493,15 +527,18 @@ impl Game {
         // the world
         let show = !self.blocked() && self.w.scene.is_none() && self.w.fishing.is_none();
         let target = if show {
-            let t = self.w.reach_tile(aim);
-            hint = self.w.hint(t).map(|h| (h, self.hint_button(inp.device, aim, t)));
-            // only what is about to be put down needs its place shown
+            let near = self.near_aim(aim);
+            let t = self.w.reach_tile(near);
+            hint = self.w.hint(t).map(|h| (h, self.hint_button(inp.device, near, t)));
             let t = self.w.work_tile(aim);
-            if self.w.placing() {
-                Some((t, true))
+            let over = aim.map(tile).filter(|t| self.clickable(*t));
+            if self.w.placing() && over.is_none_or(|o| o == t || self.w.hint(o).is_none()) {
+                Some((t, Mark::Place))
+            } else if let Some(o) = over {
+                Some((o, Mark::Hover))
             } else {
                 // and, faintly, the tile a hoe or a can would work on
-                self.w.tends(t).then_some((t, false))
+                self.w.tends(t).then_some((t, Mark::Tend))
             }
         } else {
             None
@@ -853,39 +890,107 @@ impl Game {
             }
         }
         if v != (0.0, 0.0) || c.interact || inp.hit(Act::Use) {
-            self.path.clear()
+            self.path.clear();
+            self.errand = None
         }
-        // One-button play: a plain click talks, opens and picks up when that is clearly what is under it.
-        if left && self.w.fishing.is_none() {
-            if let Some(a) = aim {
-                let t = ((a.0 / 16.0).floor() as i32, (a.1 / 16.0).floor() as i32);
-                let near = self.beside(t);
-                let fight = self.w.p.held().is_some_and(|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
-                let what = self.w.hint(t).filter(|h| h != "Shake" && h != "Dive");
-                if self.plain(t) {
-                    c.use_pressed = false;
-                    self.held_use = false;
-                    c.use_held = false;
-                    self.held_pick = what.is_some_and(|h| h.starts_with("Harvest"));
-                    c.interact = true
-                } else if !near && self.settings.click_walk && !fight && !(self.w.placing() && self.w.place_tile(aim) == t) {
-                    self.route(t);
-                    self.path_hit = what.is_some() || self.w.npc_near(t).is_some();
-                    if !self.path.is_empty() {
-                        c.use_pressed = false;
-                        self.held_use = false;
-                        c.use_held = false
+        if inp.hit(Act::Interact) && !inp.right_pressed {
+            c.aim = self.near_aim(aim)
+        }
+        // One-button play: a plain click talks, opens and picks up when that is clearly what is under it. A little out
+        // of reach, you go there first.
+        let on = aim.map(tile);
+        if inp.left_pressed || inp.right_pressed {
+            self.pressed_at = on
+        } else if self.pressed_at != on {
+            self.pressed_at = None
+        }
+        c.quick = self.held_use && self.pressed_at.is_none();
+        if let Some(t) = on.filter(|_| self.w.fishing.is_none() && self.w.scene.is_none()) {
+            let plain = |h: &String| h != "Shake" && h != "Dive";
+            let fight = self.fighting();
+            if left && self.plain(t) {
+                self.held_pick = self.w.hint(t).is_some_and(|h| h.starts_with("Harvest"));
+                self.held_use = false;
+                (c.use_pressed, c.use_held, c.interact) = (false, false, true)
+            } else if !self.beside(t) && v == (0.0, 0.0) {
+                let who = self.w.npc_near(t);
+                let gift = who.is_some() && self.w.p.held().is_some_and(|s| s.giftable());
+                let talks = who.is_some() || self.w.hint(t).as_ref().is_some_and(plain);
+                let within = self.w.placing() && self.w.place_tile(aim) == t;
+                let job = if inp.right_pressed && talks || left && talks && !fight && !gift {
+                    Some(Job::Talk)
+                } else if left && (gift || !within && self.w.useful(t)) {
+                    Some(Job::Use)
+                } else if self.held_use && !within && self.w.useful(t) {
+                    // the button is still down and the pointer has gone on
+                    Some(Job::Use)
+                } else if (self.held_pick || inp.right_down) && self.w.ripe_at(t) {
+                    Some(Job::Talk)
+                } else {
+                    None
+                };
+                let same = self.errand.as_ref().is_some_and(|e| e.at == t);
+                match job {
+                    Some(job) if !same || left || inp.right_pressed => {
+                        let far = if self.settings.click_walk { 999 } else { STROLL as usize + 3 };
+                        self.route(t);
+                        if self.path.is_empty() || self.path.len() > far {
+                            self.path.clear();
+                            self.errand = None
+                        } else {
+                            self.errand = Some(Errand { at: t, job, who })
+                        }
                     }
+                    None if left && self.settings.click_walk && !fight && !within => {
+                        self.errand = None;
+                        self.route(t)
+                    }
+                    _ => {}
                 }
+                if !self.path.is_empty() {
+                    if left && self.errand.is_none() {
+                        self.held_use = false
+                    }
+                    (c.use_pressed, c.use_held, c.interact) = (false, false, false)
+                }
+            } else if left {
+                self.path.clear();
+                self.errand = None
             }
         }
         c.interact_held |= self.held_pick;
+        if !self.path.is_empty() {
+            // on the way there
+            (c.use_held, c.interact_held) = (false, false)
+        }
         // presses that arrive between simulation steps wait for the next one
         let k = std::mem::take(&mut self.title.carry);
         c.use_pressed |= k.0;
         c.interact |= k.1;
         c.jump |= k.2;
         c
+    }
+    fn fighting(&self) -> bool {
+        self.w.p.held().is_some_and(|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine
+    }
+    /// How many tiles off that is.
+    fn away(&self, t: (i32, i32)) -> i32 {
+        let me = self.w.p.tile();
+        (t.0 - me.0).abs().max((t.1 - me.1).abs())
+    }
+    /// Whether a click on that tile does something, from here or after a few steps.
+    fn clickable(&self, t: (i32, i32)) -> bool {
+        self.away(t) <= STROLL
+            && !self.fighting()
+            && (self.w.npc_near(t).is_some() || self.w.hint(t).is_some_and(|h| h != "Dive") || self.w.useful(t))
+    }
+    /// For the keys, the pointer only counts when it is on something within reach. Lying anywhere else, it is
+    /// where you are looking that matters.
+    fn near_aim(&self, aim: Option<(f32, f32)>) -> Option<(f32, f32)> {
+        aim.filter(|a| {
+            let t = tile(*a);
+            self.beside(t) && (self.w.hint(t).is_some() || self.w.npc_near(t).is_some())
+        })
     }
     fn beside(&self, t: (i32, i32)) -> bool {
         let me = self.w.p.tile();
@@ -895,8 +1000,7 @@ impl Game {
     fn plain(&self, t: (i32, i32)) -> bool {
         let held = |f: &dyn Fn(&sim::Stack) -> bool| self.w.p.held().is_some_and(f);
         let gift = held(&|s| s.giftable()) && self.w.npc_near(t).is_some();
-        let fight = held(&|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
-        self.beside(t) && !gift && !fight && self.w.hint(t).is_some_and(|h| h != "Shake" && h != "Dive")
+        self.beside(t) && !gift && !self.fighting() && self.w.hint(t).is_some_and(|h| h != "Shake" && h != "Dive")
     }
     /// The button that does what the hint says. On a trackpad that is the fewest fingers that will.
     fn hint_button(&self, device: Device, aim: Option<(f32, f32)>, t: (i32, i32)) -> &'static str {
@@ -925,11 +1029,34 @@ impl Game {
     /// Steer along a clicked route.
     fn follow(&mut self, c: &mut Control) {
         let Some(&(x, y)) = self.path.first() else { return };
+        if let Some(e) = &mut self.errand {
+            // people don't wait where they were clicked on
+            if let Some(n) = e.who.and_then(|i| self.w.npcs.get(i)).filter(|n| n.map == self.w.p.map) {
+                let now = tile((n.x, n.y - 6.0));
+                if now != e.at {
+                    e.at = now;
+                    self.route(now);
+                    return;
+                }
+            }
+            let (at, job) = (e.at, e.job);
+            if self.path.len() <= 2 && self.beside(at) {
+                self.path.clear();
+                self.errand = None;
+                self.walking = false;
+                c.aim = Some((at.0 as f32 * 16.0 + 8.0, at.1 as f32 * 16.0 + 8.0));
+                match job {
+                    Job::Talk => c.interact = true,
+                    Job::Use => (c.use_pressed, c.use_held, c.quick) = (true, true, true),
+                }
+                return;
+            }
+        }
         let (dx, dy) = (x as f32 * 16.0 + 8.0 - self.w.p.x, y as f32 * 16.0 + 11.0 - self.w.p.y);
         if dx.abs() < 2.0 && dy.abs() < 2.5 {
             self.path.remove(0);
-            if self.path.is_empty() && self.path_hit {
-                c.interact = true
+            if self.path.is_empty() {
+                self.errand = None
             }
             return;
         }
@@ -937,10 +1064,11 @@ impl Game {
         c.mx = dx / l;
         c.my = dy / l;
         // stuck against something that wandered into the way
-        if self.walking && !self.w.p.moving {
+        if self.walking && !self.w.p.moving && self.w.p.act.is_none() {
             self.title.stuck += STEP;
             if self.title.stuck > 0.6 {
                 self.path.clear();
+                self.errand = None;
                 self.title.stuck = 0.0
             }
         } else {

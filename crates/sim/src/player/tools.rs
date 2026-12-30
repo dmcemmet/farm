@@ -230,7 +230,7 @@ impl World {
     /// Ground a hoe would turn over. What grows wild on it comes up with the sod.
     fn tillable(&self, x: i32, y: i32) -> bool {
         if self.p.map != MapId::Farm
-            || self.soil.contains_key(&(x, y))
+            || self.soil.get(&(x, y)).is_some_and(|s| s.wild == 0 || s.crop.is_some())
             || self.obj(MapId::Farm, x, y).is_some_and(|o| !matches!(o, Obj::Weed(_) | Obj::Grass(_)))
         {
             return false;
@@ -250,6 +250,13 @@ impl World {
     pub fn till(&mut self, x: i32, y: i32) -> bool {
         if self.obj(MapId::Farm, x, y).is_some() || !self.tillable(x, y) {
             return false;
+        }
+        // a bed the grass is taking back only wants turning over
+        if let Some(s) = self.soil.get_mut(&(x, y)) {
+            s.wild = 0;
+            self.fx("leaf", x, y);
+            self.fx("till", x, y);
+            return true;
         }
         self.clear_plants(x, y);
         let wet = self.raining();

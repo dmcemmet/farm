@@ -70,23 +70,16 @@ impl View {
             }
         }
     }
-    pub(super) fn critters(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, dusk: bool) {
+    pub(super) fn critters(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, phase: Daypart) {
         let id = w.p.map;
+        let dusk = phase != Daypart::Day;
         if !id.outdoor() || w.raining() {
             return;
         }
         let m = w.map(id);
         let wt = t;
-        // butterflies by day, fireflies and moths after dark
-        let n = if season == 3 {
-            if dusk {
-                6
-            } else {
-                0
-            }
-        } else {
-            22
-        };
+        // butterflies by day and fireflies after dark, most of them in the summer
+        let n = if dusk { [4, 15, 0, 0] } else { [11, 15, 5, 0] }[season];
         for i in 0..n {
             let (hx, hy) = (hf(i, 1, 91) * m.w as f32 * 16.0, hf(i, 2, 91) * m.h as f32 * 16.0);
             let a = wt * (0.3 + hf(i, 3, 91) * 0.4) + i as f32;
@@ -97,7 +90,7 @@ impl View {
             }
             self.stir = true;
             if dusk {
-                if (wt * 1.5 + i as f32 * 1.3).sin() > -0.2 && season != 3 {
+                if (wt * 1.5 + i as f32 * 1.3).sin() > -0.2 {
                     let wh = c.a.white;
                     c.push(15000, quad(wh, x, y).size(2, 2).flat(0xfff0ffa0));
                     c.light(x, y, 14, 0xe0ff80, 150)
@@ -109,10 +102,10 @@ impl View {
             }
         }
         // now and then somebody is at the birdbath when you arrive
-        for p in m.props.iter().filter(|p| p.kind == "birdbath" && !dusk) {
+        for p in m.props.iter().filter(|p| p.kind == "birdbath" && !dusk && season != 3) {
             let h = hash(p.x, p.y, 97 + self.visit as u32);
             let (x, y) = (p.x * 16 + p.w * 8, (p.y + p.h) * 16);
-            if h % 5 > 1 || !c.seen(x - 60, y - 120, 200, 130) {
+            if h % 5 > 0 || !c.seen(x - 60, y - 120, 200, 130) {
                 continue;
             }
             let near = (w.p.x - x as f32).powi(2) + (w.p.y - y as f32).powi(2) < 46.0f32.powi(2);
@@ -135,11 +128,12 @@ impl View {
                 let beat = (wt * 1.4) as u32 + h % 9;
                 ([0, 0, 1, 0, 2, 2, 0, 1, 2][beat as usize % 9], 0, 0)
             };
-            let sp = c.get("bather", &[h / 10 % 3, f], || art::critters::bather(h / 10 % 3, f));
+            let sp = c
+                .get("bather", &[wild::songbird(season, h / 10), f], || art::critters::bather(wild::songbird(season, h / 10), f));
             let side = if left { -1 } else { 1 };
             c.push(if gone >= 0.0 { 16000 } else { y + 1 }, quad(sp, x - 8 - side * 5 + side * dx, y - 35 - dy).flip(left));
         }
-        self.beasts(w, c, t, season, dusk);
-        self.flocks(w, c, t, season, dusk)
+        self.beasts(w, c, t, season, phase);
+        self.flocks(w, c, t, season, phase)
     }
 }

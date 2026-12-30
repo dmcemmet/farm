@@ -183,6 +183,7 @@ fn regrowing_crops_and_season_change() {
             water: true,
             fert: None,
             crop: Some(Crop { item: it("strawberry"), stage: 4, day: 0, regrowing: false, dead: false }),
+            wild: 0,
         },
     );
     assert!(w.harvest(45, 24));
@@ -1803,4 +1804,62 @@ fn the_matter_of_mr_varley_can_be_seen_through() {
         next_day(&mut w)
     }
     assert!(!w.npc_hidden(v));
+}
+
+#[test]
+fn an_empty_bed_goes_back_to_grass() {
+    let bed = |season: u32, crop: bool| {
+        let mut w = world();
+        w.set_date(1, season, 1);
+        w.p.map = MapId::Farm;
+        w.objs.remove(&MapId::Farm);
+        for (x, y) in (42..50).flat_map(|x| (30..36).map(move |y| (x, y))) {
+            // few enough that no crow comes for them
+            let crop = (crop && x < 44).then(|| Crop { item: it("turnip"), stage: 0, day: 0, regrowing: false, dead: false });
+            w.soil.insert((x, y), Soil { crop, ..Default::default() });
+        }
+        w
+    };
+    // a little at a time: nothing is gone in the first days, some shows green, and in three weeks it is a meadow
+    let mut w = bed(0, false);
+    for _ in 0..3 {
+        next_day(&mut w)
+    }
+    assert_eq!(w.soil.len(), 48);
+    assert!(w.soil.values().any(|s| s.wild > 0) && w.soil.values().any(|s| s.wild == 0));
+    // the edges go first
+    let wild = |w: &World, edge: bool| {
+        let v: Vec<f32> = w
+            .soil
+            .iter()
+            .filter(|(k, _)| (k.0 == 42 || k.0 == 49 || k.1 == 30 || k.1 == 35) == edge)
+            .map(|(_, s)| s.wild as f32)
+            .collect();
+        v.iter().sum::<f32>() / v.len() as f32
+    };
+    assert!(wild(&w, true) > wild(&w, false));
+    // a hoe or a seed sees to it, and what is in the soil stays there
+    let mut seen = w.soil.iter().filter(|s| s.1.wild > 0).map(|s| *s.0).collect::<Vec<_>>().into_iter();
+    let (a, b) = (seen.next().unwrap(), seen.next().unwrap());
+    w.p.map = MapId::Farm;
+    w.soil.get_mut(&a).unwrap().fert = Some(it("fertilizer"));
+    w.perform(it("hoe"), a, 0);
+    assert!(w.soil[&a].wild == 0 && w.soil[&a].fert.is_some());
+    w.p.sel = w.p.inv.iter().position(|s| s.as_ref().is_some_and(|s| s.id.key() == "turnip_seeds")).unwrap();
+    w.use_item(b, true);
+    assert!(w.soil[&b].wild == 0 && w.soil[&b].crop.is_some());
+    for _ in 0..22 {
+        next_day(&mut w)
+    }
+    assert!(w.soil.iter().filter(|s| s.1.crop.is_none()).count() < 6, "{} beds left", w.soil.len());
+    assert!(w.soil.contains_key(&b), "the planted one is gone");
+    // not where something grows, and not in winter
+    for (season, crop) in [(0, true), (3, false)] {
+        let mut w = bed(season, crop);
+        for _ in 0..12 {
+            next_day(&mut w)
+        }
+        let kept = w.soil.iter().filter(|s| s.1.wild == 0 && (season == 3 || s.0 .0 < 44)).count();
+        assert_eq!(kept, if season == 3 { 48 } else { 12 }, "season {season}");
+    }
 }

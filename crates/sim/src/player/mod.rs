@@ -39,6 +39,9 @@ impl World {
             if (t.0 - px).abs() <= 1 && (t.1 - py).abs() <= 1 {
                 return t;
             }
+            // too far: the tile next to you on that side
+            let (dx, dy) = Dir::of(ax - self.p.x, ay - (self.p.y - 6.0)).v();
+            return (px + dx, py + dy);
         }
         let (dx, dy) = self.p.dir.v();
         (px + dx, py + dy)
@@ -82,7 +85,19 @@ impl World {
         let key = self.p.held().map(|s| s.id.key()).filter(|k| matches!(*k, "hoe" | "can"));
         self.p.act.is_none() && self.p.charge < 1.0 && key.is_some_and(|k| self.worth(k, t))
     }
-    fn ripe_at(&self, t: (i32, i32)) -> bool {
+    /// What is in hand has something to do on that tile, wherever you are.
+    pub fn useful(&self, t: (i32, i32)) -> bool {
+        let Some(s) = self.p.held() else { return false };
+        match s.id.def().cat {
+            Cat::Seed | Cat::Fertilizer => self.wanted(t),
+            Cat::Sapling | Cat::Machine | Cat::Decor => !self.tile_blocked(self.p.map, t.0, t.1, false),
+            Cat::Tool if matches!(s.id.key(), "hoe" | "can" | "axe" | "pick" | "scythe") => {
+                self.worth(s.id.key(), t) || s.id.key() == "can" && self.can_fill(t)
+            }
+            _ => false,
+        }
+    }
+    pub fn ripe_at(&self, t: (i32, i32)) -> bool {
         self.p.map == MapId::Farm && self.soil.get(&t).is_some_and(|s| s.crop.as_ref().is_some_and(|c| c.ripe()))
     }
     /// What a press of the other button is about: the tile ahead, or a ripe plant underfoot.
@@ -366,7 +381,7 @@ impl World {
         self.p.power = 0.0;
         let chargeable = matches!(key, "hoe" | "can") && self.p.tier(key) > 0;
         if chargeable {
-            let going = c.mx.hypot(c.my) > 0.3;
+            let going = c.mx.hypot(c.my) > 0.3 || c.quick;
             if c.use_pressed {
                 self.p.armed = true;
                 self.p.along = going
