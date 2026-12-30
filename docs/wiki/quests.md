@@ -50,15 +50,15 @@ It begins in the square, in the first spring.
 
 | Quest | What to do | Reward |
 |---|---|---|
-| **Lamps in the Lanes** | New posts and wicks for the street lamps. The notice is west of the inn. | 200g |
+| **Lamps in the Lanes** | New posts and wicks for the street lamps. The notice is outside the inn. | 200g |
 | **The Dry Fountain** | Stone and clay to mend the basin in the square. | 300g |
-| **The Dog-Eared Page** | Mend the roof of the old bookshop east of the square, and Wren Halloway will come back to it. | <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) ×2 |
+| **The Dog-Eared Page** | Mend the roof of the old bookshop on the square, and Wren Halloway will come back to it. | <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) ×2 |
 | **The Schoolhouse** | New slates and a stove for the school on the north street. There's a teacher waiting to come back. | <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) ×3 |
 | **The Net Loft** | A floor and a roof for the loft on the south street, so the Rudds can come home. | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×50 |
 | **The Museum Roof** | Juniper is running out of buckets. The notice is by the museum steps. | <img src="img/items/quartz.png" alt="" width="24">&nbsp;[Quartz](items.md#quartz) ×5 |
 | **The Chandlery** | Put the harbour's shop to rights, and more ships will call. | <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float) |
 | **Gable House** | Open up the shuttered house at the end of the north street for the Linds. | <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
-| **A Bakery of Their Own** | Help raise the first new house in thirty years, on the plot north of the tea room. | <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) ×3 |
+| **A Bakery of Their Own** | Help raise the first new house in thirty years, on the plot beside the ridge road. | <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) ×3 |
 | **The Bandstand** | A roof for the music, on the green by the south street. | <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starlight Jelly](items.md#starlight_jelly) ×2 |
 | **The Farmhouse Roof** | Bring timber, stone and fiber to your own front wall and get the roof mended. | <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×3 |
 | **The Rotten Floor** | Timber and stone for the soft boards by your own front door. | <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×3 |

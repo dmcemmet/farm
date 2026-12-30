@@ -28,7 +28,7 @@ The village doctor. Looks after everybody and forgets that she counts. Disapprov
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Wickmere Clinic](../places.md#clinic), counter<br>**1 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**4 pm** [Wickmere Village](../places.md#town), garden<br>**6 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**9:30 pm** [Wickmere Clinic](../places.md#clinic), in bed |
+| Most days | **8 am** [Wickmere Clinic](../places.md#clinic), counter<br>**1 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**4 pm** [Wickmere Village](../places.md#town), herbs<br>**6 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**9:30 pm** [Wickmere Clinic](../places.md#clinic), in bed |
 | Tuesdays | **8 am** [Wickmere Clinic](../places.md#clinic), counter<br>**12 pm** [The Quills' House](../places.md#manor), parlor<br>**3 pm** [Lampwater Beach](../places.md#beach), tidepool<br>**6 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**9:30 pm** [Wickmere Clinic](../places.md#clinic), in bed |
 | Fridays | **8 am** [Wickmere Clinic](../places.md#clinic), counter<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Wickmere Clinic](../places.md#clinic), in bed |
 

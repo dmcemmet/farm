@@ -48,7 +48,7 @@ Eight villagers can be courted, each with their own scenes at two and six hearts
 
 ## The town
 
-Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle, the market and quay lie east of it, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
+Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle. Four townhouses stand wall to wall along its north side, beside the inn: the store, the clinic, the post office and the tea room, narrow and tall, each with its own front (`art/src/build/terrace.rs`). They are the only close building in the village; everything else keeps a garden or a lawn round it, so the middle is busy and two streets away is quiet: a duck pond by the ridge road, the doctor's herb garden with its hives and sundial, a court for bowls beside the smithy. The tea room is boarded up until the player mends it, which finishes the row. The market and quay lie east of the square, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
 
 Rufus Lark keeps the post office, and lives behind it. He was the telegram boy on the Night, and ran with nine letters still in his bag. He has delivered eight. The ninth is Isolde's, so nobody can read the name on it until the lantern is lit: it's a bill for a pair of gloves, ready on Thursday.
 

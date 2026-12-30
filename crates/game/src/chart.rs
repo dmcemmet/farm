@@ -463,6 +463,22 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             wx += 4
         }
     };
+    // one of a row: as wide as its plot and no wider, so that it meets its neighbours
+    let narrow = |im: &mut Img, up: i32, roof: u32, wall: u32| {
+        let x = cx - wide / 2;
+        let roof = if s == 3 { mix(rgb(roof), rgb(0xf0f0ec), 0.55) } else { rgb(roof) };
+        im.rect(x, base, wide + 1, 1, mix(im.get(x, base), INK, 0.35));
+        im.rect(x, base - up - 5, wide + 1, up + 5, INK);
+        im.rect(x + 1, base - up - 4, wide - 1, 3, roof);
+        im.rect(x + 1, base - up - 4, wide - 1, 1, tone(roof, 0.9));
+        im.rect(x + 1, base - up, wide - 1, up - 1, rgb(wall));
+        for a in (x + 2..x + wide - 1).step_by(3) {
+            im.rect(a, base - up + 1, 2, 2, INK);
+            im.set(a, base - up + 1, rgb(0xf0d078))
+        }
+        im.rect(cx - 1, base - 4, 3, 4, INK);
+        im.rect(cx, base - 3, 1, 3, rgb(0xa87048))
+    };
     // the thing each is known by, small enough to sit on the front or the ridge
     let mark = |im: &mut Img, rows: &[&str], c: &[(char, u32)], up: i32| {
         let t = Img::text(rows, c);
@@ -487,10 +503,7 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             house(im, 21, 8, 6, 0x5c7c88, 0xecd8b0, true);
             awning(im, 7, 6, 0xb4584c)
         }
-        "store" => {
-            house(im, 16, 6, 5, 0x8c7484, 0xf0e2c4, true);
-            awning(im, 14, 5, 0x5c8c68)
-        }
+        "store" => narrow(im, 8, 0x7c6a50, 0xb8c8a8),
         "museum" => {
             house(im, 19, 7, 4, 0x6c9084, 0xd8d0c0, false);
             for i in [-8, -5, 4, 7] {
@@ -499,10 +512,7 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             }
             mark(im, &["....#....", "..##w##..", "##wwwww##", "#########"], &[('#', INK), ('w', 0xf0e8d8)], 11)
         }
-        "clinic" => {
-            house(im, 14, 6, 6, 0x74a4a8, 0xf4f0e4, false);
-            mark(im, &[".w.", "www", ".w."], &[('w', 0xfcf8f0)], 11)
-        }
+        "clinic" => narrow(im, 11, 0x74a4a8, 0xf4f0e4),
         "smithy" => {
             house(im, 16, 6, 5, 0x706864, 0xc0b4a4, false);
             im.rect(cx + 3, base - 4, 4, 4, INK);
@@ -523,10 +533,7 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             im.rect(cx + 8, base - 4, 5, 4, INK);
             im.rect(cx + 9, base - 3, 3, 2, rgb(0xe0b850))
         }
-        "tearoom" => {
-            house(im, 14, 6, 5, 0xa8584a, 0xf0dcc0, false);
-            mark(im, &["wwww.", "wwwww", ".ww.."], &[('w', 0xfcf4e4)], 10)
-        }
+        "tearoom" => narrow(im, 8, 0xa8584a, 0xf0dcc0),
         "school" => {
             house(im, 16, 6, 5, 0x6c7888, 0xc88a70, false);
             mark(im, &["..#..", ".###.", "#ggg#", "#ggg#", "#####"], &[('#', INK), ('g', 0xe8c058)], 16)
@@ -545,6 +552,7 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             awning(im, 12, 5, 0xc86850);
             mark(im, &[".www.", "wbwbw"], &[('w', 0xf8dca0), ('b', 0x8c5c34)], 10)
         }
+        "ruin" if wide < 14 => narrow(im, 8, 0x8c8478, 0xb8ac98),
         "ruin" => {
             house(im, 13, 5, 5, 0x8c8478, 0xb8ac98, false);
             im.rect(cx - 4, base - 9, 3, 2, INK);
@@ -579,10 +587,7 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             );
             im.blit(&t, cx - 5, base - 9)
         }
-        "postoffice" => {
-            house(im, 10, 5, 4, 0x64746c, 0xc88468, false);
-            mark(im, &["wwwww", "wrwrw", "wwrww"], &[('w', 0xf8f0dc), ('r', 0x9c4434)], 9)
-        }
+        "postoffice" => narrow(im, 9, 0x64746c, 0xc88468),
         "lamphouse" => house(im, 12, 5, 4, 0x5a8078, 0xd8ccb8, false),
         "fountain" => {
             im.ell(cx as f32 + 0.5, base as f32 - 2.0, 4.5, 3.2, INK);
@@ -723,7 +728,7 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             ink(im, cx, base - 1, 0.35);
             ink(im, cx + 1, base - 2, 0.35)
         }
-        "vegbed" => {
+        "vegbed" | "herbbed" => {
             im.rect(cx - 4, base - 3, 8, 3, rgb(0xb89468));
             for i in 0..3 {
                 im.rect(cx - 3 + i * 3, base - 3, 1, 2, rgb(0x6c8848))

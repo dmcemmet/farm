@@ -2,7 +2,7 @@
 # when: day:n (the nth morning) / hearts:n / fest:id (the day before) / thanks (after a birthday card) / said (in person, on the birthday)
 [welcome] barnaby | day:2 | -
 This is your mailbox. I had it painted. Post comes in the morning, and the flag goes up when there is some. = To twoja skrzynka na listy. Kazałem ją pomalować. Poczta przychodzi rano, a gdy coś w niej jest, chorągiewka idzie w górę.
-The post office is on the south street, beside the smithy. Rufus Lark keeps it, when he isn't walking. If you know somebody with a birthday tomorrow, send them a card. = Poczta stoi przy południowej ulicy, obok kuźni. Prowadzi ją Rufus Lark, kiedy akurat nie chodzi. Jeśli ktoś znajomy ma jutro urodziny, wyślij mu kartkę.
+The post office is on the square, between the clinic and the bookshop. Rufus Lark keeps it, when he isn't walking. If you know somebody with a birthday tomorrow, send them a card. = Poczta stoi przy rynku, między przychodnią a księgarnią. Prowadzi ją Rufus Lark, kiedy akurat nie chodzi. Jeśli ktoś znajomy ma jutro urodziny, wyślij mu kartkę.
 [hesper] hesper | hearts:3 | honey:1
 I found this at the back of the cupboard, behind a jar that I think is older than Barnaby. Honey never goes off. I can't say the same of the jar. = Znalazłam to w głębi szafki, za słoikiem chyba starszym od Barnaby'ego. Miód nigdy się nie psuje. O słoiku tego nie powiem.
 Come and see me when your hands are clean, or when they aren't. = Wpadnij, gdy będziesz mieć czyste ręce. Albo brudne.

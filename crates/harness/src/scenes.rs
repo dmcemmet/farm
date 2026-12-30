@@ -225,7 +225,7 @@ pub const SCENES: &[Scene] = &[
         r
     }),
     ("ruin_tearoom", || {
-        let mut r = Rig::world(0, 9, 11.0).at(Town, 76, 43, Dir::Up).with(ruins).with(|w| {
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 50, 42, Dir::Up).with(ruins).with(|w| {
             w.works.insert("tearoom".into(), Default::default());
         });
         r.settle();
@@ -248,8 +248,22 @@ pub const SCENES: &[Scene] = &[
         r.settle();
         r
     }),
+    ("ruin_tearoom_snow", || {
+        let mut r = Rig::world(3, 9, 11.0).at(Town, 50, 42, Dir::Up).with(ruins).with(|w| {
+            w.works.insert("tearoom".into(), Default::default());
+        });
+        r.settle();
+        r
+    }),
+    ("ruin_tearoom_night", || {
+        let mut r = Rig::world(0, 9, 21.0).at(Town, 50, 42, Dir::Up).with(ruins).with(|w| {
+            w.works.insert("tearoom".into(), Default::default());
+        });
+        r.settle();
+        r
+    }),
     ("raise_tearoom", || {
-        let mut r = Rig::world(0, 9, 11.0).at(Town, 76, 43, Dir::Up).with(ruins).with(|w| {
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 50, 42, Dir::Up).with(ruins).with(|w| {
             raise(w, "tearoom");
         });
         r.settle();
@@ -447,6 +461,11 @@ pub const SCENES: &[Scene] = &[
     ("barn", || done(Rig::world(3, 9, 9.0).at(Barn, 7, 7, Dir::Up).with(lived_in).with(|w| w.place_animals()))),
     ("town_square", || done(Rig::world(0, 6, 11.0).at(Town, 58, 53, Dir::Up))),
     ("town_square_south", || done(Rig::world(1, 9, 11.0).at(Town, 58, 55, Dir::Down))),
+    ("town_terrace", || done(Rig::world(0, 9, 11.0).at(Town, 47, 42, Dir::Up))),
+    ("town_terrace_dusk", || done(Rig::world(2, 9, 19.0).at(Town, 50, 43, Dir::Up))),
+    ("town_lawn", || done(Rig::world(1, 9, 11.0).at(Town, 77, 40, Dir::Up))),
+    ("town_bowls", || done(Rig::world(1, 9, 11.0).at(Town, 84, 71, Dir::Up))),
+    ("town_herbs", || done(Rig::world(1, 9, 16.5).at(Town, 65, 73, Dir::Up))),
     ("town_garden", || done(Rig::world(1, 9, 11.0).at(Town, 78, 55, Dir::Down))),
     ("town_playground", || done(Rig::world(0, 9, 11.0).at(Town, 47, 52, Dir::Left))),
     ("town_lantern", || {
@@ -663,7 +682,7 @@ pub const SCENES: &[Scene] = &[
     }),
     ("postoffice", || done(Rig::world(1, 9, 11.0).at(PostOffice, 7, 7, Dir::Up))),
     ("town_post", || {
-        let mut r = Rig::world(0, 9, 11.0).at(Town, 85, 71, Dir::Down).with(lived_in);
+        let mut r = Rig::world(0, 9, 11.0).at(Town, 46, 41, Dir::Down).with(lived_in);
         r.settle();
         r
     }),

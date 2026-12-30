@@ -379,7 +379,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 7;
+const VERSION: u32 = 8;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -875,6 +875,9 @@ impl World {
         // Everybody used to start with these.
         if w.version < 7 {
             w.flags.extend(crate::lessons::LOANS.map(|l| l.2.to_string()))
+        }
+        if w.version < 8 {
+            w.settle_square()
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

@@ -154,10 +154,10 @@ heart pim 20
 end
 [built_tearoom]
 when=map town|flag built_tearoom|hour 6-22
-scene town 76 41
-place player 76 41 up
-place wren 76 39 down
-place barnaby 74 40 right
+scene town 50 41
+place player 50 41 up
+place wren 50 39 down
+place barnaby 48 40 right
 say wren You're the one who mended my roof. I had a letter about you. It was mostly timber.
 say wren I haven't got the sign back up, half my books are damp and the kettle's singing flat. We're open.
 say barnaby [happy]She's home, @! Do you know how long it's been since I had to put OUT a chair for the village meeting, and not away?

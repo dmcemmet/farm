@@ -51,7 +51,7 @@ pub const PLACES: [(&str, &str); 29] = [
     ("farmhouse", "A kitchen, a bedroom and a hole in the roof. It has four repairs of its own, and Bram can make it bigger twice."),
     ("coop", "Chickens, ducks and rabbits sleep here, once you've mended it."),
     ("barn", "Cows, goats, sheep, alpacas and pigs, once there's a roof."),
-    ("town", "Between the river and the sea. The square with its fountain is the middle of it, with the market and quay to the east, the school and museum on the north street, and the green in the south. The Long Lantern stands alone on Lantern Head, in the far south-east. The carpenter and the ranch are over the bridge."),
+    ("town", "Between the river and the sea. The square with its fountain is the middle of it, with the inn and a row of four townhouses along the north side: the shop, the clinic, the post office and the tea room. The market and quay are to the east, the school and museum on the north street, and the green in the south. The Long Lantern stands alone on Lantern Head, in the far south-east. The carpenter and the ranch are over the bridge."),
     ("forest", "Old trees, foxgloves, a pond, and the shrine with four empty bowls. The best place for wild food in every season. Sable's cottage is in the north."),
     ("beach", "Sand, a long pier and tide pools. Shells, coral and sea glass wash up every day of the year."),
     ("mountain", "Rock, thin air and a long view. The gate to the mine is here, with a quarry, hot springs, a telescope and Alder's hut."),

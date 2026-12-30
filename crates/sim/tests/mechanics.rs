@@ -698,6 +698,29 @@ fn old_saves_move_into_the_bigger_town() {
 }
 
 #[test]
+fn nothing_is_walled_up_in_the_terrace() {
+    let mut w = world();
+    w.version = 7;
+    w.p.map = MapId::Town;
+    (w.p.x, w.p.y) = (43.5 * 16.0, 36.5 * 16.0); // grass once, and now the clinic
+    let mut c = vec![None; 36];
+    c[0] = Some(Stack::new(it("diamond"), 3));
+    w.put(MapId::Town, 49, 36, Obj::Chest(c.clone()));
+    w.put(MapId::Town, 46, 39, Obj::Chest(c.clone()));
+    w.put(MapId::Town, 78, 35, Obj::Chest(c.clone())); // the pond
+    w.put(MapId::Town, 64, 70, Obj::Chest(c));
+    w.put(MapId::Town, 47, 40, Obj::Weed(0));
+    let w = World::load(&w.save().unwrap()).unwrap();
+    let m = static_map(MapId::Town);
+    assert!(!m.is_solid((w.p.x / 16.0) as i32, (w.p.y / 16.0) as i32));
+    assert!(w.find_path((MapId::Town, (w.p.x / 16.0) as i32, (w.p.y / 16.0) as i32), (MapId::Town, 58, 46)).is_some());
+    let chests: Vec<_> = w.objs[&MapId::Town].iter().filter(|(_, o)| matches!(o, Obj::Chest(_))).map(|(p, _)| *p).collect();
+    assert!(chests.len() == 4 && chests.iter().all(|p| !m.is_solid(p.0, p.1) && m.at(p.0, p.1) != G::Water), "{chests:?}");
+    assert!(!chests.contains(&(46, 39)), "a chest is blocking the post office");
+    assert!(w.obj(MapId::Town, 47, 40).is_none());
+}
+
+#[test]
 fn the_village_mends_itself_one_job_at_a_time() {
     use sim::works::*;
     let mut w = world();

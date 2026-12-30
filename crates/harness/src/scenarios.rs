@@ -92,7 +92,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         }
         r.g.w.ev.clear();
         r.g.w.min = 660.0;
-        r = r.at(Town, 76, 43, Dir::Up);
+        r = r.at(Town, 50, 42, Dir::Up);
         r.run(10);
         r.hear_out();
         quiet(&mut r);

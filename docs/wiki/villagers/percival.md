@@ -30,7 +30,7 @@ The schoolteacher. Stammers a little, reads out the names of children who left l
 |---|---|
 | Most days | **8 am** [Wickmere School](../places.md#school), desk<br>**1:30 pm** [Wickmere Village](../places.md#town), playground<br>**3 pm** [Wickmere School](../places.md#school), desk<br>**5 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**7:30 pm** [Wickmere School](../places.md#school), table<br>**9:30 pm** [Wickmere School](../places.md#school), in bed |
 | Rain, or heavy snow | **8 am** [Wickmere School](../places.md#school), desk<br>**5 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**7:30 pm** [Wickmere School](../places.md#school), table<br>**9:30 pm** [Wickmere School](../places.md#school), in bed |
-| Saturdays | **9 am** [Wickmere Village](../places.md#town), garden<br>**12 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**4 pm** [Wickmere Village](../places.md#town), riverbank<br>**7 pm** [Wickmere School](../places.md#school), table<br>**9:30 pm** [Wickmere School](../places.md#school), in bed |
+| Saturdays | **9 am** [Wickmere Village](../places.md#town), by the pond<br>**12 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**4 pm** [Wickmere Village](../places.md#town), riverbank<br>**7 pm** [Wickmere School](../places.md#school), table<br>**9:30 pm** [Wickmere School](../places.md#school), in bed |
 | Sundays | **10 am** [The Whisperwood](../places.md#forest), by the pond<br>**2 pm** [Wickmere Museum](../places.md#museum), reading<br>**7 pm** [Wickmere School](../places.md#school), table<br>**9:30 pm** [Wickmere School](../places.md#school), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.

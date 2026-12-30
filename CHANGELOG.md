@@ -5,6 +5,9 @@ One plain line for each thing a player would notice; the game shows them, so kee
 ## 0.2.5
 
 - A new game opens in the city, with the letter that brings you to Wickmere.
+- The village has a proper centre: four townhouses in a row on the square, beside the inn.
+- The shop, the clinic, the post office and the tea room have moved into them.
+- There's a duck pond, a herb garden and a court for bowls where they used to be.
 
 ## 0.2.4
 

@@ -9,7 +9,7 @@ const NEW: u32 = 0xd8b078;
 /// Doorway offset in tiles for houses that can be boarded up, and the height of their front wall.
 fn front(kind: &str) -> (i32, i32) {
     match kind {
-        "tearoom" => (3, 60),
+        "tearoom" => (2, 84),
         "school" => (4, 60),
         "museum" => (4, 72),
         "harbour" => (4, 62),
@@ -220,8 +220,18 @@ fn timber(im: &mut Img, x: i32, base: i32, n: i32) {
     }
 }
 
+/// A shop with nobody in it has nothing in the window and no flowers out.
+fn shut(kind: &str, var: u32) -> u32 {
+    if kind == "tearoom" {
+        crate::build::terrace::EMPTY
+    } else {
+        var
+    }
+}
+
 /// The house as nobody left it: `empty` and boarded up, or lived in but leaking.
 pub fn ruined(kind: &str, var: u32, season: usize, lit: bool, empty: bool) -> Option<Img> {
+    let var = shut(kind, var);
     let (mut im, _) = building(kind, var, season, lit)?;
     let (w, h) = (im.w, im.h);
     let (door, wall_h) = front(kind);
@@ -328,6 +338,7 @@ pub fn raising(kind: &str, var: u32, season: usize, lit: bool, old: bool) -> Opt
     if kind == "bakery" {
         return Some(frame(season));
     }
+    let var = if old { shut(kind, var) } else { var };
     let (mut im, _) = building(kind, var, season, lit)?;
     let (w, h) = (im.w, im.h);
     let wy = h - front(kind).1;
@@ -351,8 +362,10 @@ pub fn raising(kind: &str, var: u32, season: usize, lit: bool, old: bool) -> Opt
             Some(NEW),
         )
     }
-    scaffold(&mut im, 5, w - 6, wy - 10, h);
-    timber(&mut im, w / 2 - 34, h, 3);
+    // a house in a row keeps its builders off the neighbour's front
+    let left = if kind == "tearoom" { 11 } else { 5 };
+    scaffold(&mut im, left, w - 6, wy - 10, h);
+    timber(&mut im, (w / 2 - 34).max(left + 1), h, 3);
     Some(im)
 }
 

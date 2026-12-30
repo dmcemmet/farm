@@ -32,11 +32,11 @@ pub struct Site {
 
 /// In the order the village gets round to them.
 pub const SITES: [Site; 10] = [
-    Site { id: "lamps", map: MapId::Town, prop: "lamppost", title: "Lamps in the Lanes", sign: (50, 40), shut: None, fresh: false, needs: &[("wood", 30), ("stone", 20), ("fiber", 10)], gold: 0, days: 1, rank: 1, renown: 20, folk: &[],
+    Site { id: "lamps", map: MapId::Town, prop: "lamppost", title: "Lamps in the Lanes", sign: (56, 40), shut: None, fresh: false, needs: &[("wood", 30), ("stone", 20), ("fiber", 10)], gold: 0, days: 1, rank: 1, renown: 20, folk: &[],
         plea: "Every street lamp in Wickmere is dark. New posts, new wicks, and we could walk home without tripping over Pim.", news: "The street lamps are mended. Wickmere will be lit tonight." },
     Site { id: "fountain", map: MapId::Town, prop: "fountain", title: "The Dry Fountain", sign: (62, 51), shut: None, fresh: false, needs: &[("stone", 40), ("clay", 5)], gold: 200, days: 2, rank: 1, renown: 25, folk: &[],
         plea: "The basin cracked the winter the Lantern went out, and it hasn't held water since.", news: "There's water in the fountain. You can hear it from the bridge." },
-    Site { id: "tearoom", map: MapId::Town, prop: "tearoom", title: "The Dog-Eared Page", sign: (78, 39), shut: Some(MapId::Tearoom), fresh: false, needs: &[("wood", 80), ("stone", 30), ("fiber", 20)], gold: 600, days: 3, rank: 2, renown: 40, folk: &["wren"],
+    Site { id: "tearoom", map: MapId::Town, prop: "tearoom", title: "The Dog-Eared Page", sign: (52, 39), shut: Some(MapId::Tearoom), fresh: false, needs: &[("wood", 80), ("stone", 30), ("fiber", 20)], gold: 600, days: 3, rank: 2, renown: 40, folk: &["wren"],
         plea: "Wren Halloway's bookshop, until the roof came in on it. Wren is waiting in the city with nine crates of books. Mend it, and there'll be tea.", news: "The tea room is mended, and Wren Halloway has come home." },
     Site { id: "school", map: MapId::Town, prop: "school", title: "The Schoolhouse", sign: (66, 18), shut: Some(MapId::School), fresh: false, needs: &[("wood", 90), ("stone", 60), ("copper_bar", 3)], gold: 1000, days: 3, rank: 2, renown: 40, folk: &["percival"],
         plea: "Shut since the slates came off. Percival Thorne has been teaching up the coast, and he'll come back if there's a room to do it in.", news: "The school bell rang this morning. Percival Thorne has come back to teach." },
