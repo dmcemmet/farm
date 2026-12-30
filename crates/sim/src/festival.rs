@@ -44,7 +44,7 @@ impl World {
             result: String::new(),
         });
         for i in 0..self.npcs.len() {
-            if matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine") || self.npc_hidden(i) {
+            if matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "varley") || self.npc_hidden(i) {
                 continue;
             }
             let g = format!("{}.f{}", f.map, i % RING);
@@ -188,7 +188,8 @@ impl World {
         let mut r = crate::rng::Rng::mix(&[self.seed, self.year() as u64, 61]);
         let v: Vec<usize> = (0..self.npcs.len())
             .filter(|i| {
-                !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "zephyrine" | "isolde") && !self.not_arrived(&DATA.npcs[*i].id)
+                !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "zephyrine" | "isolde" | "varley")
+                    && !self.not_arrived(&DATA.npcs[*i].id)
             })
             .collect();
         r.pick(&v)

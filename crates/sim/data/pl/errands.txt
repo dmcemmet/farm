@@ -9,7 +9,7 @@ Ona cię przysłała, tak? Mogła przyjść sama. To osiemdziesiąt kroków.
 Powiedz jej, że kadłub potrzebuje dwóch warstw, nie jednej, i czerpaka. Powie, że czerpak ma. Ma puszkę po zupie.
 Zanieś Maren 10 żywic na drugą warstwę.
 To bardzo porządna puszka po zupie.
-...Dwie warstwy. Mama zawsze mówiła, że jedna. Cały czas robię po jej myśli.
+...Dwie warstwy. Mama zawsze mówiła, że jedna. Cały czas robię tak, jak ona kazała.
 No dobrze. Niech będą dwie. Kłóciłaby się, a potem położyłaby drugą, gdy nikt nie patrzy.
 [owl]
 Ścinki
@@ -29,10 +29,10 @@ Szkło dla nauki
 Niżej podpisana potrzebuje kwarcu. Ma być przejrzysty. Ma być zimny. Nie musi być wesoły. - S. Wren, astronomka
 Przynieś Sable 3 kwarce na nową soczewkę.
 Podnieś do światła. Widzisz, jak je zagina? Nic innego w tej wsi nie ma na tyle przyzwoitości, żeby być tak przejrzyste.
-Oszlifować umiem, ale oprawić nie. Ambrose ma ręce jak zegarek. Zapytałabym sama, ale jestem mu winna dzbanek herbaty i czworo przeprosin.
+Oszlifować umiem, ale oprawić nie. Ambrose ma najpewniejszą rękę w okolicy. Zapytałabym sama, ale jestem mu winna dzbanek herbaty i czworo przeprosin.
 Poproś Ambrose'a, żeby oprawił soczewkę Sable.
 Mosiężny kołnierz, luźny o włos, żeby na mrozie mógł oddychać. Mam tu taki. Zrobiłem go zeszłej zimy. Myślałem, że w końcu zapyta.
-Powiedz jej, że wystarczą troje. Jedna z tych kłótni mi się podobała.
+Powiedz jej, że wystarczy przeprosić trzy razy. Jedna z tych kłótni mi się podobała.
 Załóż soczewkę na teleskop na grani.
 Wsuwasz mosiężny kołnierz na miejsce. Obraca się bezszelestnie i zatrzymuje dokładnie tam, gdzie powinien.
 Daleko nad wodą widać smużkę światła, której przedtem nie było. Może to chmura. Może nie.
@@ -456,3 +456,71 @@ Popłynął za mnie, bo kichałem. ...Zatrzymam to. Dzięki, że chciało ci si�
 Powiedz Rufusowi, że paczka dotarła.
 To było dla Cassa. Od brata. Coś takiego. A u mnie leżała na półce ze zgubionymi parasolami.
 No. Teraz już jest na miejscu. Skreślę to „NIE TUTAJ”. Wszystkie cztery.
+[var_ask]
+Co myślą ludzie
+Barnaby chciałby wiedzieć, co wioska myśli o panu Varleyu.
+Zapytaj Sable, co sądzi o wielkiej lampie pana Varleya.
+Pokazał mi swoje obliczenia. Lampa byłaby tak jasna, że z Wickmere nie zobaczyłabym ani jednej gwiazdy. Ani jednej.
+Powiedziałam mu to. Odparł, że nikomu nie stała się krzywda od niewidzenia gwiazd. Dziwne, ale mówił to z życzliwością.
+Zapytaj Aldera o migot pod górą.
+Chce wykopać cały migot? Cały?
+Braliśmy zawsze tylko trochę, a wielkich żył nie ruszaliśmy. Migot trzyma tam ciemność w spokoju. Bez niego nic nas nie oddzieli od tego, co jest na dnie.
+Powiedziałem mu to, a on zapisał w notesie: „Miejscowy przesąd”.
+Zapytaj Dot, czego pan Varley szukał w gospodzie.
+Wykupił moją pożyczkę, skarbie. Pożyczyłam z banku na remont gospody, a teraz jestem winna pieniądze jemu.
+Pożyczki Ottilie i Hollisa też wykupił. Był przy tym przemiły. Mówi, że ze spłatą nie ma pośpiechu. A potem dodał, że liczy na nasz rozsądek w głosowaniu.
+Może i jestem kucharką, ale groźbę poznam zawsze.
+Powiedz Barnaby'emu, czego udało się dowiedzieć.
+Wykupił długi mieszkańców? To nie będą mogli głosować swobodnie. Będą się bali, że stracą domy.
+To ja mu otworzyłem drzwi, więc muszę pomóc je zamknąć. Może jest jakiś przepis, który go powstrzyma. Zabieram się do czytania, a ty miej oczy otwarte.
+[var_deed]
+Czyj jest Cypel Latarni
+Na poczcie leży stara paczka i Rufus uważa, że jest dla ciebie.
+Zapytaj Rufusa o paczkę na zapleczu poczty.
+Oto ona. Zaadresowana: „Do tego, kto prowadzi Wickfield, gdy ktoś przyjdzie po cypel”. To pismo Odile.
+Do wczoraj nie wiedziałem, co to znaczy. No i ktoś przyszedł po cypel. Czyli paczka jest twoja.
+W środku jest arkusz grubego papieru z czerwoną pieczęcią i liścik: „Powiedzą, że tak będzie najlepiej. Pokaż to Juniper. O. V.”
+Pokaż Juniper w muzeum papier Odile z pieczęcią.
+To akt własności! Dwieście lat temu Cypel Latarni podarowano strażnikom światła. Przechodzi na każdego, kto ma ich farmę. @, czyli na ciebie!
+Chwileczkę. Jest jeden warunek. Cypel jest twój, „dopóki płonie tam światło dla tych, co na morzu”. Gdy nikt już o nie nie dba, wioska może go sprzedać.
+Czyli trzeba dowieść, że przez te wszystkie lata coś tam świeciło. Ale nie napisano, jak duże ma to być światło! Wystarczy zwykła lampa. Porozmawiaj z Tamsin.
+Zapytaj Tamsin o światło na cyplu.
+Światło, o które ktoś dba? Odkąd tu mieszkam, co noc stawiam lampę w oknie, bez względu na to, czy wieża świeci. Nikt mnie nie prosił. Po prostu nie chciałam zostawiać morza bez niczego.
+I wszystko zapisuję. Każdą noc, z datą. Przyda się na coś?
+Zanieś Barnaby'emu akt własności i zeszyt Tamsin.
+Akt strażników i światło na każdą noc w zeszycie! | W takim razie bez twojej zgody nic na cyplu nie postawi!
+Ale błonia i cmentarz nadal może zabrać, jeśli ludzie będą się bali zagłosować przeciw. Więc to jeszcze nie koniec. Schowaj akt w bezpiecznym miejscu.
+[var_hat]
+Dobry kapelusz
+Nettie już kiedyś widziała twarz pana Varleya, dawno temu.
+Zapytaj Nettie, gdzie widziała już twarz pana Varleya.
+To było tej zimy, kiedy zgasła wielka lampa. Rano znalazłam na piasku marynarza i było już za późno na ratunek. Papierów nie miał. Tylko zegarek i bardzo dobry kapelusz.
+Pochowaliśmy go w wiosce i powiesiliśmy kapelusz na krzyżu, bo nie było nazwiska, żeby je napisać. I mówię ci, @, miał twarz tego Varleya. Identyczną.
+Zegarek ma Juniper, w muzeum. Może z niego się dowiemy, kto to był.
+Poproś Juniper o zegarek marynarza, który utonął.
+Zegarek marynarza? Tak, jest w tej szufladzie. Zardzewiał i nie da się go otworzyć, więc nikt nie wie, co jest w środku. Bałam się, że go zniszczę.
+Emeric by umiał. To najostrożniejszy człowiek, jakiego znam. Zaniesiesz mu?
+Zanieś zardzewiały zegarek Emericowi do kuźni.
+Dostała się do niego sól. Daj mi minutę.
+Wsuwa cienkie ostrze pod krawędź, kawałek po kawałku. Wieczko odskakuje z trzaskiem.
+W środku jest napis. „J. Varley. Wróć do domu za światłem. Od Conrada”. To pismo dziecka. Chłopiec musiał to wydrapać sam.
+Czyli miał syna i nikt nie mógł mu dać znać. Idź i oddaj mu ten zegarek.
+Oddaj zegarek panu Varleyowi. Często bywa na cyplu albo w gospodzie.
+Skąd to masz? | Dałem go ojcu, kiedy miałem dziewięć lat.
+Pływał na „Margery”. Zawsze wracał za światłem Wysokiej Latarni. Mówił, że póki widzę ją z okna, to znaczy, że już do mnie płynie.
+Pewnej nocy wyjrzałem i było ciemno. Nie wrócił. Nikt nie umiał nam powiedzieć, gdzie jest ani czy go odnaleziono.
+Opowiadasz mu o plaży i o krzyżu z kapeluszem. Słucha bez ruchu.
+On jest tutaj? Na tym cmentarzu? Wbiłem tam palik. Chciałem zbudować w tym miejscu ulicę.
+Muszę pomyśleć. Powiedz Barnaby'emu, że może urządzić głosowanie. Jutro wieczorem będę pod wieżą.
+[harbour_lamp]
+We właściwym miejscu
+Została mi jedna mała lampa i chcę, żeby stanęła tam, gdzie się przyda. Proszę najpierw zapytać w porcie, a potem przyjść do mnie. - C. Varley
+Zapytaj Ottilie, gdzie najbardziej przydałaby się mała lampa.
+Łodzie wiedzą, gdzie jest nabrzeże. Do wody wpadają ci, co chodzą pieszo.
+Trzeci stopień przy pomoście jest niższy od pozostałych i nocą go nie widać. Tam trzeba lampy. Tylko na żelaznym wsporniku. Drewno zgnije.
+Przynieś panu Varleyowi 2 sztabki żelaza na wspornik.
+Lampa dla jednego stopnia. Kiedyś bym się z tego śmiał. | Teraz myślę, że to najlepszy plan, jaki słyszałem w tym tygodniu.
+Zamontuję ją dziś wieczorem. Powiesz o tym Jory'emu? Ottilie mówi, że to on ciągle stamtąd spada.
+Powiedz Jory'emu o lampie przy pomoście.
+Postawił lampę dla MNIE? We wtorek spadłem z tego stopnia. W poprzedni wtorek też.
+Teraz będę musiał moknąć w jakiś inny sposób. Podziękuj mu. Albo nie, sam mu podziękuję. I przytrzymam mu drabinę.

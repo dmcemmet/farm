@@ -68,7 +68,7 @@ fn every_scheduled_spot_exists_and_is_reachable() {
     let w = world();
     let mut lost = vec![];
     for n in &DATA.npcs {
-        if n.id == "vesper" || n.id == "zephyrine" || n.id == "isolde" {
+        if matches!(n.id.as_str(), "vesper" | "zephyrine" | "isolde" | "varley") {
             continue;
         }
         let home = resolve_spot(&n.home).unwrap_or_else(|| panic!("{} home {}", n.id, n.home));
@@ -917,7 +917,11 @@ fn everyone_keeps_to_their_day_for_weeks_on_end() {
         }
         if mended {
             w.finish_works(&[]);
-            w.flags.insert("lantern_lit".into());
+            for f in ["lantern_lit", "varley_here", "varley_over", "varley_named"] {
+                w.flags.insert(f.into());
+            }
+        } else {
+            w.flags.insert("varley_here".into());
         }
         w.set_date(year, season, dom);
         // nobody to stop and chat to: the player stays in bed
@@ -982,7 +986,10 @@ fn everyone_keeps_to_their_day_for_weeks_on_end() {
                 }
             }
             for i in 0..n {
-                if !w.npc_hidden(i) && !w.asleep(i) && !matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde") {
+                if !w.npc_hidden(i)
+                    && !w.asleep(i)
+                    && !matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde" | "varley")
+                {
                     trouble.push(format!(
                         "{} y{year} {} is still up at quarter to two, at {:?} bound for {}",
                         DATA.npcs[i].id,
@@ -997,7 +1004,7 @@ fn everyone_keeps_to_their_day_for_weeks_on_end() {
             }
         }
         for i in 0..n {
-            if w.npc_hidden(i) || matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde") {
+            if w.npc_hidden(i) || matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde" | "varley") {
                 continue;
             }
             if walked[i] < 1500.0 || seen[i].len() < 4 {
@@ -1023,15 +1030,17 @@ fn neighbours_jobs_can_all_be_finished() {
         next_day(&mut w)
     }
     assert_eq!(before, w.npcs.iter().map(|n| n.points).collect::<Vec<_>>());
-    for f in ["arrived", "vesper_met", "works_begun", "lantern_lit"] {
+    for f in ["arrived", "vesper_met", "works_begun", "lantern_lit", "varley_here", "varley_over", "varley_named"] {
         w.flags.insert(f.into());
     }
     w.finish_works(&[]);
-    w.day = 30;
+    w.day = 32; // a Friday, with everybody about
     for i in 0..w.npcs.len() {
         w.stats.insert(format!("tale_{i}"), 1);
     }
-    assert_eq!(ERRANDS.len(), DATA.npcs.len());
+    // one each, and three that belong to the matter of Mr Varley
+    assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len());
+    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 3);
     for i in 0..DATA.npcs.len() {
         assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id)
     }
@@ -1219,12 +1228,14 @@ fn the_long_story_keeps_its_order() {
     let mut w = world();
     w.day = 1200;
     w.flags.insert("lantern_lit".into());
-    w.flags.insert("vesper_met".into());
+    for f in ["vesper_met", "did_var_ask", "did_var_deed", "did_var_hat"] {
+        w.flags.insert(f.into());
+    }
     let mut got = vec![];
     for _ in 0..260 {
         let was = got.len();
         for h in [9.5f32, 16.5, 19.0, 21.0] {
-            for m in [MapId::Town, MapId::Inn] {
+            for m in [MapId::Town, MapId::Inn, MapId::Farm] {
                 w.min = h * 60.0;
                 w.p.map = m;
                 let (x, y) = if m == MapId::Town { (56.5, 60.5) } else { (12.5, 12.5) };
@@ -1722,4 +1733,74 @@ fn a_request_can_be_taken_before_the_goods_are_there() {
     w.give(Stack::new(item, n));
     w.fill_request(0);
     assert_eq!(w.p.gold, before + gold)
+}
+
+/// From the first handshake to the name on the stone: every scene follows from the last, and he comes back as a friend.
+#[test]
+fn the_matter_of_mr_varley_can_be_seen_through() {
+    use sim::errand::*;
+    let mut w = world();
+    let ours = ["varley_comes", "varley_offer", "varley_night", "varley_vote", "varley_stone"];
+    for e in DATA.events.iter().filter(|e| !ours.contains(&e.id.as_str())) {
+        w.seen_events.insert(e.id.clone());
+    }
+    for f in ["arrived", "vesper_met", "works_begun"] {
+        w.flags.insert(f.into());
+    }
+    while w.rank() < 3 {
+        w.renown += 50
+    }
+    let v = sim::data::npc_ix("varley").unwrap();
+    assert!(w.npc_hidden(v) && w.pegged_out(MapId::Town).next().is_none());
+    let play = |w: &mut World, id: &str, map: MapId, hour: f32| {
+        next_day(w);
+        w.p.map = map;
+        w.min = hour * 60.0;
+        w.scene = None;
+        w.check_events();
+        assert_eq!(w.scene.as_ref().map(|s| s.id.clone()).as_deref(), Some(id), "on day {}", w.day);
+        finish_scene(w);
+    };
+    let errand_through = |w: &mut World, id: &str| {
+        let e = errand(id);
+        assert!(!BOARDS.iter().any(|b| w.pinned(b.0).iter().any(|p| p.id == id)));
+        for k in 0..e.legs.len() {
+            assert_eq!(w.errands.get(id).map(|x| x.0 as usize), Some(k), "{id}");
+            let i = e.with(k).unwrap();
+            assert!(!w.npc_hidden(i), "{id} step {k} is with somebody who isn't here");
+            w.p.map = MapId::FarmHouse;
+            w.min = 700.0;
+            w.place_npcs_for_day();
+            w.npcs[i].met = true;
+            w.talk(i);
+            for _ in 0..30 {
+                if w.chat.is_some() {
+                    w.chat_advance(0)
+                }
+            }
+        }
+        assert!(w.errand_done(id) && w.flag(&format!("did_{id}")));
+    };
+    w.day = 20;
+    play(&mut w, "varley_comes", MapId::Town, 11.0);
+    assert!(!w.npc_hidden(v) && w.quests.contains(&"varley".to_string()));
+    assert!(w.pegged_out(MapId::Town).count() > 8 && w.tile_blocked(MapId::Town, 94, 78, false));
+    assert!(w.ready_tale(v).is_none());
+    errand_through(&mut w, "var_ask");
+    play(&mut w, "varley_offer", MapId::Farm, 9.0);
+    errand_through(&mut w, "var_deed");
+    w.day = w.day.max(30);
+    play(&mut w, "varley_night", MapId::Town, 20.0);
+    assert!(!w.flag("varley_lit") && w.tile_blocked(MapId::Town, 113, 79, false));
+    errand_through(&mut w, "var_hat");
+    w.day = w.day.max(34);
+    play(&mut w, "varley_vote", MapId::Town, 18.0);
+    assert!(w.quests_done.contains("varley") && w.pegged_out(MapId::Town).next().is_none());
+    w.day = w.day.max(36);
+    play(&mut w, "varley_stone", MapId::Town, 10.0);
+    while w.weekday() != 4 {
+        assert!(w.npc_hidden(v), "he only comes at weekends");
+        next_day(&mut w)
+    }
+    assert!(!w.npc_hidden(v));
 }

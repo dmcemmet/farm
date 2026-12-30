@@ -79,6 +79,7 @@ c: Cass gave me a hand with the jetty. We didn't talk for two days. At the end h
 winter+b: Gus came round, when I was laid up. He cooked. He sang. He broke a chair. I mended it from my bed. I felt a lot better.
 y6+b: The Marlows' house. I built it back on the same footings. She walked in, and she put her hand out for the light, without looking. It was there. I'd remembered which side.
 y3+c: After the flood, Barnaby held the ladder for me for a whole week, in the rain, without a coat. We were boys together, you know, and even then he was always the one who held the ladder.
+f.varley_here+!f.varley_over: He offered me the work. Three hundred houses, all the same. I said that I'd sooner build one good shed.
 == The Bench :: Bram keeps his late wife's bench ready for work.
 - Don't put that down there. Not on that one. Use the other bench.
 - [sad]...It's all right. You weren't to know. It was my wife's. It's just that nobody's put anything on it for eleven years.

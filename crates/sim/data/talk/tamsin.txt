@@ -75,6 +75,7 @@ c: Edda made me a coat with a deep pocket in it. She said, 'That's for the duste
 c: Finn told me that I'm 'the best perch'. I don't suppose I'll ever have a nicer reference.
 winter+b: Ottilie and I have a lamp and a flag. We've never been in each other's kitchens. I'd know if she was sad from half a mile off.
 y6+b: One of the old families left a drawing on the hundredth step. It was theirs, from when they were small. I've swept round it for years. I'd always thought that it was a cow. It's their mum.
+f.varley_here+!f.varley_over: He told me that a lamp shouldn't need anybody. I've thought about that. I think that being needed is the good part.
 == Two Hooks :: There are two worn coat hooks in the lighthouse.
 - Have a look at these two hooks, here by the door. You tell me what you see.
 * Two iron coat hooks, side by side. Both of them have been worn bright and smooth by years of use.

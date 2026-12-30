@@ -32,3 +32,4 @@ work_windows: Zabite okna | Szkło, firanki i w domu znów będzie poranek.
 work_hearth: Zimne palenisko | Oczyść komin i rozpal pierwszy ogień od lat.
 work_coop: Stary kurnik | Napraw kurnik Odile na wschód od domu.
 work_barn: Stara stodoła | Napraw wielką stodołę na wschodnim końcu farmy.
+varley: Świetlana przyszłość | Pan Varley chce zbudować fabrykę na Cyplu Latarni. Dowiedz się, co myślą o tym ludzie i o co mu naprawdę chodzi.

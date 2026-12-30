@@ -1,6 +1,9 @@
 //! Talking to, opening and reading things.
 use super::*;
 
+/// Which of them is the drowned man nobody could name.
+const SAILOR: usize = 11;
+
 /// What it says on the stones of the graveyard, in the order they are numbered on the map.
 const GRAVES: [&str; 14] = [
     "ODILE VANE. 'She kept the farm.' There is always a fresh flower, and nobody admits to it.",
@@ -81,7 +84,7 @@ impl World {
     }
 
     pub fn prop_at(&self, m: MapId, x: i32, y: i32) -> Option<&Prop> {
-        self.map(m).props.iter().find(|p| p.covers(x, y) && prop_hint(&p.kind).is_some())
+        self.map(m).props.iter().chain(self.pegged_out(m)).find(|p| p.covers(x, y) && prop_hint(&p.kind).is_some())
     }
 
     /// With the can along and room in it: at a well or a pump, or by any water with the can in hand.
@@ -186,12 +189,20 @@ impl World {
             "grave" => {
                 let k = self.prop_at(m, x, y).map_or(0, |p| p.var as usize);
                 let s = match GRAVES.get(k) {
+                    Some(_) if k == SAILOR && self.flag("varley_named") => {
+                        "JOSEPH VARLEY, of the Margery. 'He came home by the light.' The hat has been brushed."
+                    }
                     Some(s) => s,
                     None if self.flag("isolde_free") => "This plot was being kept for Isolde Vane. She has planted beans in it.",
                     None => "A plot with no stone. Somebody keeps the grass short, and can't say who it's for.",
                 };
                 self.ev.push(Ev::Note(s.to_string()))
             }
+            "peg" => self.toast("A peg with a yellow ribbon. It has a number on it, and nobody asked you about the number."),
+            "billboard" => self.ev.push(Ev::Note(
+                "THE EVERLIGHT WORKS. Varley Light and Power will build here. 'You need never be in the dark again.'".into(),
+            )),
+            "mast" => self.toast("A steel mast with a lamp as wide as a cart wheel. The handle has been taken off."),
             "crypt" => self.ev.push(Ev::Note("THE QUILLS. Under that, in smaller letters: 'There is still room.'".into())),
             "keeper" => self.ev.push(Ev::Note(
                 "A stone woman with a lantern. The candle in it is a real one, and somebody lights it every night.".into(),
@@ -371,8 +382,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "roundbell" => "Ring the Bell",
         "buffet" => "Help Yourself",
         "stall" => "Browse",
-        "memorial" | "sign" | "fingerpost" | "grave" | "crypt" => "Read",
-        "keeper" => "Look",
+        "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" => "Read",
+        "keeper" | "peg" | "mast" => "Look",
         "lantern_tower" => "Look",
         "bookcase" => "Read",
         "telescope" => "Look",

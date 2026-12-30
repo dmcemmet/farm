@@ -689,6 +689,9 @@ impl World {
         if m == MapId::Town && (self.work_sign(m, tx, ty) || map.warp_at(tx, ty).is_some_and(|w| self.shut(w.to))) {
             return true;
         }
+        if self.pegged_out(m).any(|p| p.solid && p.covers(tx, ty)) {
+            return true;
+        }
         if let Some(o) = self.obj(m, tx, ty) {
             if o.solid() && !(air && o.low()) {
                 return true;

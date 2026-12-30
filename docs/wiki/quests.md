@@ -36,6 +36,14 @@ These come up over the first week, and once the mine is open.
 | **House Warming** | Cook three meals in your kitchen. | <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) ×3, <img src="img/items/sugar.png" alt="" width="24">&nbsp;[Sugar](items.md#sugar) ×3 |
 | **Known by Name** | Reach 4 hearts with five villagers. | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
 
+## The matter of Mr Varley
+
+It begins in the square, in the first spring.
+
+| Quest | What to do | Reward |
+|---|---|---|
+| **A Brighter Tomorrow** | Mr Varley wants to build a works on Lantern Head. Find out what people think of it, and what he's really after. | 2500g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
+
 ## Repairs
 
 [What each one needs](rebuilding.md).

@@ -18,7 +18,7 @@ impl View {
         let m = w.map(id);
         let fr = (t * 5.0) as u32 % 4;
         let slow = (t * 1.6) as u32 % 8;
-        for p in &m.props {
+        for p in m.props.iter().chain(w.pegged_out(id)) {
             if p.kind == "plaza" {
                 let sp = c.get("plaza", &[season as u32], || art::props::prop("plaza", 0, season, 0, false, ""));
                 c.stand(sp, p.x, p.y, p.w, p.h, -31000, 0xffff_ffff);
@@ -182,14 +182,25 @@ impl View {
                 "headframe" => (t * 1.5) as u32 % 4,
                 _ => fr,
             };
-            let plit =
-                lit && matches!(
-                    k,
-                    "lamppost" | "mine_gate" | "lychgate" | "keeper" | "grave" | "window" | "lamp" | "lantern_tower" | "stall"
-                ) || matches!(k, "lamp")
-                    || lit && k == "campfire"
-                    || k == "buffet" && w.inn_party()
-                    || k == "table" && id == MapId::Inn && p.var == 1;
+            let glare = k == "mast" && w.flag("varley_lit");
+            let plit = glare
+                || lit
+                    && matches!(
+                        k,
+                        "lamppost"
+                            | "mine_gate"
+                            | "lychgate"
+                            | "keeper"
+                            | "grave"
+                            | "window"
+                            | "lamp"
+                            | "lantern_tower"
+                            | "stall"
+                    )
+                || matches!(k, "lamp")
+                || lit && k == "campfire"
+                || k == "buffet" && w.inn_party()
+                || k == "table" && id == MapId::Inn && p.var == 1;
             let st = key(&m.style, &[]) as u32;
             let sp = c.get("prop", &[kh, var, season as u32, fr, plit as u32, st], || {
                 art::props::prop(k, var, season, fr as u8, plit, &m.style)
@@ -213,6 +224,13 @@ impl View {
                 && w.p.y > (p.y * 16 - 170) as f32;
             if c.deep {
                 c.pool(p.x * 16 + p.w * 8, (p.y + p.h) * 16, sp.w as i32)
+            }
+            if glare {
+                // far too much of it, and in the wrong place
+                let (x, y) = (p.x * 16 + 8, p.y * 16 - 84);
+                c.light(x, y, 420, 0xfff0c8, 235);
+                c.light(x, y, 150, 0xfff8e0, 255);
+                c.light(x - 40, y + 90, 260, 0xfff0c8, 220)
             }
             let drawn = c.stand(sp, p.x, p.y, p.w, p.h, z, if behind { 0x90ff_ffff } else { 0xffff_ffff });
             if !id.outdoor() && z > -20000 && !wall_prop(k) && k != "doorway" {

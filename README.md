@@ -76,9 +76,9 @@ It unfolds over five acts and a finale at whatever pace you farm. Then the villa
 
 ![The night of the flood](docs/img/cut_flood.png)
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-seven villagers" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all thirty-eight villagers" width="100%">
 
-**Thirty-seven people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+**Thirty-eight people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
 
 **A hundred conversations each, and more.** Everybody has their own way of speaking and their own ten-chapter story, told a little at a time as you grow close: somebody is grieving, somebody is secretly in love, somebody is thinking of leaving. Your answers matter to them and to each other, there are no wrong ones, and nothing is ever missed by being busy. They gossip among themselves, go fishing together on their days off, and pin up small jobs that grow out of their own lives.
 

@@ -58,3 +58,4 @@ Talks most about [Bram](../villagers/bram.md), [Juniper](../villagers/juniper.md
 ### Notices
 
 - [A Civic Matter (Beans)](../notices.md#beans): Bring Barnaby 5 fertilizer.
+- [What People Think](../notices.md#var_ask): Ask Sable what she thinks of Mr Varley's great lamp.

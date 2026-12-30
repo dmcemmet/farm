@@ -462,6 +462,16 @@ pub const SCENES: &[Scene] = &[
     ("mountain_snow", || {
         done(Rig::world(3, 9, 11.0).at(Mountain, 36, 13, Dir::Up).with(|w| _ = w.flags.insert("mine_open".into())))
     }),
+    ("varley_square", || upto("varley_comes", 11.0, "Conrad Varley")),
+    ("varley_night", || upto("varley_night", 21.0, "There! Look")),
+    ("varley_vote", || upto("varley_vote", 18.0, "Then ask")),
+    ("varley_pegs", || {
+        done(Rig::world(0, 20, 11.0).at(Town, 97, 80, Dir::Up).with(|w| {
+            for f in ["varley_here", "varley_mast"] {
+                w.flags.insert(f.into());
+            }
+        }))
+    }),
     ("graveyard", || done(Rig::world(0, 9, 11.0).at(Town, 82, 81, Dir::Up))),
     ("graveyard_night", || done(Rig::world(2, 9, 21.0).at(Town, 81, 80, Dir::Up))),
     ("graveyard_snow", || done(Rig::world(3, 9, 14.0).at(Town, 81, 80, Dir::Up))),
@@ -823,4 +833,24 @@ fn letters(w: &mut World) {
         w.day = day - 3 + k;
         w.morning_post()
     }
+}
+
+/// A scene from its beginning to the line that starts like this.
+fn upto(id: &str, hour: f32, line: &str) -> Rig {
+    let mut r = Rig::world(0, 20, hour);
+    for f in ["varley_here", "varley_mast"].iter().take(if id == "varley_comes" { 0 } else { 2 }) {
+        r.g.w.flags.insert(f.to_string());
+    }
+    r.g.w.start_event(id);
+    for _ in 0..2400 {
+        if r.g.w.scene.is_none() || r.g.talk.as_ref().is_some_and(|t| t.text.starts_with(line)) {
+            break;
+        }
+        if r.g.talk.is_some() {
+            r.tap(Act::Interact)
+        }
+        r.step();
+    }
+    r.run(90);
+    r
 }

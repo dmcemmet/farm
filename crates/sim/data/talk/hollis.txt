@@ -81,6 +81,8 @@ spring+b: Oswin and me put a hive on the gatepost. So now there's always somebod
 fall+b: Dot sends up the peelings for the pigs. She puts a bow on the bucket. The pigs don't know what to do with it. I've got a drawer full of bows.
 winter+b: Tamsin came down in this weather to borrow some hay! It's for her swallow's nest, so that it'll be ready. I gave her the soft stuff.
 y5+c: I voted for Mina. Don't tell Mina. She'd say that it was a poor business decision.
+f.varley_here+!f.varley_over: Mr Varley owns my loan now, so I guess he owns half a barn. He didn't want to meet the cows. I didn't care for that.
+f.varley_over: The barn's all mine again! I told the cows. They took it well.
 == The Spare Room :: Hollis and Edda have a room that nobody uses.
 - Now, don't you go telling Edda that I showed you this. It's just a room. It gets the sun of a morning.
 * It is small and yellow, and very clean. There's a rocking chair in it, and nothing else.

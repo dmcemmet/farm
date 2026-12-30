@@ -1,6 +1,6 @@
 # What people say as they pass on a recipe. [recipe] then `English = Polish`. Who and when is in recipes.txt.
 [rod]
-Hold on, this is yours. Odile lent me this rod the summer before last, and I kept meaning to walk it up the hill. Mind the reel. It sulks. = Czekaj, to należy do ciebie. Odile pożyczyła mi tę wędkę zeszłego lata i ciągle miałam ją odnieść na górę. Uważaj na kołowrotek. Miewa humory.
+Hold on, this is yours. Odile lent me this rod the summer before last, and I kept meaning to walk it up the hill. Mind the reel. It sulks. = Czekaj, to należy do ciebie. Odile pożyczyła mi tę wędkę zeszłego lata i ciągle miałam ją odnieść na górę. Uważaj na kołowrotek. Czasem się zacina, jak jest nie w humorze.
 [sword]
 You'll not go down there with bare hands. This was Odile's. She used it on brambles, mostly. Mostly. = Z gołymi rękami tam nie zejdziesz. Ten miecz był Odile. Używała go głównie na jeżyny. Głównie.
 [chowder]
@@ -18,9 +18,9 @@ Bread. Potato. Carrot. That's a miner's lunch. It'll keep you on your feet. Don'
 [spicy_eel]
 Eel, pepper, hot pan. If the gulls start shouting, it's done. = Węgorz, papryka, gorąca patelnia. Gdy mewy zaczną się drzeć, gotowe.
 [berry_tea]
-You look worn out. Blueberries and lavender, steeped for ten minutes. That's a prescription. = Wyglądasz na wyczerpanie w dwóch nogach. Borówki i lawenda, dziesięć minut pod przykryciem. To recepta.
+You look worn out. Blueberries and lavender, steeped for ten minutes. That's a prescription. = Wyglądasz, jakby zaraz miało cię zwalić z nóg. Borówki i lawenda, dziesięć minut pod przykryciem. To recepta.
 [yam_roast]
-[happy]Yams and honey, slow. I cried the first time I had them. Mind you, I cried at the oven, too. = [happy]Bataty z miodem, powoli. Płakałem, gdy jadłem je pierwszy raz. Co prawda, nad piekarnikiem też.
+[happy]Yams and honey, slow. I cried the first time I had them. Mind you, I cried at the oven, too. = [happy]Ignamy z miodem, powoli. Płakałem, gdy jadłem je pierwszy raz. Co prawda, nad piekarnikiem też.
 [rosehip_syrup]
 Rose hips and sugar. A spoonful a day, all winter. I'd like to see less of you in the clinic and more of you outside it. = Owoce róży i cukier. Łyżka dziennie, całą zimę. Wolę widywać cię poza przychodnią niż w niej.
 [bilberry_jam]

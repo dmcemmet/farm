@@ -5,7 +5,7 @@ pub fn find(v: &[(&'static str, &'static str)], id: &str) -> &'static str {
     v.iter().find(|k| k.0 == id).unwrap_or_else(|| panic!("wiki: nothing written about {id}")).1
 }
 
-pub const PEOPLE: [(&str, &str); 37] = [
+pub const PEOPLE: [(&str, &str); 38] = [
     ("maren", "Builds boats on Lampwater Beach that nobody has ordered yet. Her mother sailed out the year the Lantern went dark and couldn't find her way back. Shares a hut, and an unfinished argument, with Nettie."),
     ("rowan", "Bram's son, who carves owls and hides them. His mother Ilse made fiddles, and neither he nor his father has said her name in years."),
     ("sable", "Lives alone in the Whisperwood with herbs, a telescope and very little patience. She once found that a star was missing, and nobody would print it."),
@@ -43,6 +43,7 @@ pub const PEOPLE: [(&str, &str); 37] = [
     ("tamsin", "Sweeps a lighthouse that has had no light for thirty years, because somebody ought to be there when it's wanted. There are two coat hooks in it, and she'd like to know whose the other one was."),
     ("nell", "A miller whose mill was taken by a flood. She followed a flour cart forty miles to see who was buying, and stayed to bake with Toby."),
     ("rufus", "The postman, born over the post office. He was the telegram boy on the night the lantern went out, and came home thirty years later to finish the round. One letter is left, and nobody can read the name on it."),
+    ("varley", "Builds lamps that never go out, and wants to put the biggest of them where the Long Lantern stands. Polite, clever, and never out of doors after dark if he can help it. He arrives in the first spring, once the village has begun to mend itself."),
 ];
 
 pub const PLACES: [(&str, &str); 29] = [
@@ -78,7 +79,7 @@ pub const PLACES: [(&str, &str); 29] = [
 ];
 
 /// (event, what to call it, what happens)
-pub const SCENES: [(&str, &str, &str); 60] = [
+pub const SCENES: [(&str, &str, &str); 65] = [
     ("arrival", "Arrival", "Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two."),
     ("vesper_wakes", "Vesper Wakes", "A very large moth is in your kitchen. Vesper tells you about the Long Lantern and its four lost flames, and teaches you your first spell, Dewfall."),
     ("works_begin", "The Argument in the Square", "Barnaby, Bram and Hesper explain why half the village is boarded up, and ask you to help mend it. The first notice goes up."),
@@ -139,6 +140,11 @@ pub const SCENES: [(&str, &str, &str); 60] = [
     ("rain_comes", "Ordinary Grey", "Sunniva sees the cloud first."),
     ("ninety", "Hesper Is Ninety", "One line of a speech, then cake, then fireworks."),
     ("send_off", "All Aboard", "Poppy, Pim and Finn sail off to see the world. They're home most Fridays."),
+    ("varley_comes", "A Gentleman with Drawings", "Conrad Varley explains what he would like to build, and what would have to go. Barnaby asks you to find out what everybody thinks."),
+    ("varley_offer", "Thirty Thousand", "He'd like to buy your farm, and he stops to look at your lamp. Rufus has something for you at the back of the post office."),
+    ("varley_night", "The Wrong Light", "A lamp goes up on the headland, and a boat steers by it."),
+    ("varley_vote", "All Those in Favour", "The whole village comes out to the tower, and Barnaby takes off his hat."),
+    ("varley_stone", "By the Light", "A stone in the graveyard gets its name."),
 ];
 /// The rest of the scenes, which come late.
 pub const LATE: [(&str, &str, &str); 2] = [

@@ -331,7 +331,7 @@ const FILES: &[(&str, Kind, &str, &str)] = files![
     "talk/pim.txt" Kind::Talk, "talk/mina.txt" Kind::Talk, "talk/oswin.txt" Kind::Talk, "talk/poppy.txt" Kind::Talk, "talk/bram.txt" Kind::Talk, "talk/greta.txt" Kind::Talk,
     "talk/hollis.txt" Kind::Talk, "talk/edda.txt" Kind::Talk, "talk/alder.txt" Kind::Talk, "talk/nettie.txt" Kind::Talk, "talk/vesper.txt" Kind::Talk, "talk/zephyrine.txt" Kind::Talk,
     "talk/isolde.txt" Kind::Talk, "talk/ottilie.txt" Kind::Talk, "talk/jory.txt" Kind::Talk, "talk/wren.txt" Kind::Talk, "talk/percival.txt" Kind::Talk, "talk/bettany.txt" Kind::Talk,
-    "talk/cass.txt" Kind::Talk, "talk/finn.txt" Kind::Talk, "talk/ambrose.txt" Kind::Talk, "talk/sunniva.txt" Kind::Talk, "talk/tamsin.txt" Kind::Talk, "talk/nell.txt" Kind::Talk, "talk/rufus.txt" Kind::Talk,
+    "talk/cass.txt" Kind::Talk, "talk/finn.txt" Kind::Talk, "talk/ambrose.txt" Kind::Talk, "talk/sunniva.txt" Kind::Talk, "talk/tamsin.txt" Kind::Talk, "talk/nell.txt" Kind::Talk, "talk/rufus.txt" Kind::Talk, "talk/varley.txt" Kind::Talk,
 ];
 
 /// A line of speech, cut the way the game cuts it, without its moods.
@@ -389,8 +389,10 @@ fn units(kind: Kind, l: &str) -> Result<Vec<String>, String> {
                 return Err(head(l).unwrap());
             } else {
                 let (k, v) = l.split_once('=').unwrap();
-                if matches!(k, "name" | "birthday" | "romance" | "look" | "home" | "loves" | "likes" | "dislikes" | "hates")
-                    || k.starts_with("sched ")
+                if matches!(
+                    k,
+                    "name" | "first" | "birthday" | "romance" | "look" | "home" | "loves" | "likes" | "dislikes" | "hates"
+                ) || k.starts_with("sched ")
                 {
                     vec![]
                 } else {

@@ -237,7 +237,8 @@ impl World {
     pub(crate) fn inn_goal(&self, i: usize, now: u32) -> Option<String> {
         let id = DATA.npcs[i].id.as_str();
         let (open, close) = self.inn_hours()?;
-        if matches!(id, "vesper" | "zephyrine" | "dot" | "gus") || self.p.spouse == Some(i) && self.weekday() != FRIDAY {
+        if matches!(id, "vesper" | "zephyrine" | "varley" | "dot" | "gus") || self.p.spouse == Some(i) && self.weekday() != FRIDAY
+        {
             return None;
         }
         let friday = self.weekday() == FRIDAY;

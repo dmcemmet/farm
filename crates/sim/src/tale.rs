@@ -212,7 +212,7 @@ fn voice(me: usize, src: &str) -> Voice {
 }
 
 macro_rules! voices { ($($id:literal)*) => { &[$(($id, include_str!(concat!("../data/talk/", $id, ".txt")))),*] } }
-const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus"];
+const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley"];
 /// Everybody's words, in the order of `DATA.npcs`.
 pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| {
     DATA.npcs
@@ -347,6 +347,7 @@ impl World {
         let t = VOICES[i].tales.get(k)?;
         if t.year > self.year()
             || t.lit && !self.flag("lantern_lit")
+            || self.not_arrived(&DATA.npcs[i].id)
             || t.about.iter().any(|j| self.not_arrived(&DATA.npcs[*j].id))
         {
             return None;
@@ -375,7 +376,9 @@ impl World {
             .filter(|q| {
                 q.tags.iter().all(|t| self.tag(Some(i), t))
                     && (q.about.iter().all(|j| !self.npc_hidden(*j))
-                        || q.tags.iter().any(|t| t == "dark" || t == "y9" || t == "y10" || t.starts_with("act")))
+                        || q.tags
+                            .iter()
+                            .any(|t| t == "dark" || t == "y9" || t == "y10" || t.starts_with("act") || t.starts_with("f.")))
             })
             .map(|q| {
                 let w: usize = q

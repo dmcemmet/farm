@@ -4,7 +4,7 @@ Jaka była największa rzecz, w którą trafi{łeś|łaś} mieczem?
 Umiem wstrzymać oddech, aż się robię fioletowy. Chcesz zobaczyć? | No, pokaż. | Robi się różowy, potem czerwony, a potem trochę śliwkowy. | HA! To był REKORD! | Proszę, nie. | Mama też tak mówi. WSZYSCY tak mówią. Nikt nie kocha nauki.
 Nie wolno mi do kopalni, ale wolno mi W POBLIŻE kopalni. Więc zmierzyłem. Pobliże jest dotąd.
 Jak znajdziesz czaszkę, to dasz mi? Reszta może być twoja.
-Biegłem tu całą drogę! Bez powodu! Po prostu miałem nogi!
+Biegłem tu całą drogę! Bez powodu! Nogi same mnie niosły!
 Zamieniłem obiad na chrząszcza. Chrząszcz uciekł. No i nie mam ani obiadu, ani chrząszcza.
 Zaraz trzeba iść spać. Jakbyś spotka{ł|ła} moją mamę, to mnie tu nie było.
 KAŁUŻE! Ta jest głęboka! A ta to NAPRAWDĘ głęboka! ...Zabrała mi but.
@@ -38,7 +38,7 @@ Ta pani z wozu dała mi kulkę z burzą w środku! Jak się ją przyłoży do uc
 Pomagam! Noszę chleb! Zjadłem tylko trochę!
 Wolno mi siedzieć do ósmej! To w zasadzie północ!
 Będę tańczyć, aż ZWYMIOTUJĘ! W zeszłym tygodniu się udało! Było SUPER!
-Chodź! Zrób to z kręceniem się! Nie, SZYBCIEJ! Trzeba się kręcić, aż pokój zrobi to za ciebie!
+Chodź! Zrób to z kręceniem się! Nie, SZYBCIEJ! Trzeba się kręcić, aż pokój zacznie się kręcić razem z tobą!
 Nie boję się ciemności. Tylko lubię wiedzieć, co w niej jest. Co w niej jest?
 Widzę w NOCY własną rękę! WSZYSTKO widzę! Nie spałem i przeczytałem całą książkę, a ja nie cierpię książek!
 Ta pani, Isolde, trzymała drzwi TRZYDZIEŚCI LAT. No to spróbowałem i wytrzymałem cztery minuty. Potem ręce mi odpadły.
@@ -79,6 +79,8 @@ Pani Linnea ma szkielet! Nazywa się Henryk! Mogę mu podać rękę, jak najpier
 Zaniosłem Alderowi gulasz taty, a on opowiedział mi o kopalni. Tak naprawdę, i cały czas trzymał mnie za rękaw. Nikomu innemu nie mówiłem. Tylko tobie.
 Pan Ambrose robi mi zegar, który chodzi do tyłu. Mówi, że jak będę miał dziewięćdziesiąt lat, to będę miał dziewięć. Nie mogę się DOCZEKAĆ.
 Nell dała mi pokręcić wielkim kamieniem we młynie. Obróciłem go RAZ i musiałem się położyć. Powiedziała, że jeden obrót to jeden bochenek. Więc zrobiłem BOCHENEK! PLECAMI!
+Pan Varley dał mi pensa, żebym nie ruszał jego palików. No to ja mam pensa, a Finn ma paliki.
+Pan Varley dał mi przymierzyć swój wysoki kapelusz! Nic NIE WIDZIAŁEM! Było super!
 Śluz | Pim ukrywa pod łóżkiem śluza.
 Musisz przysiąc, że nie powiesz. Trzeba splunąć i przysiąc. ...No dobra, pluć nie musisz. Ale PATRZ na to.
 W słoiku po dżemie siedzi bardzo mały śluz. Kołysze się na twój widok.
@@ -94,7 +96,7 @@ Czuwa nad nami wielka ćma ze światłem. | WIEDZIAŁEM! WIDZIAŁEM ją! Ona jes
 Gordon | Pim oddał kocyk komuś, kto bardziej go potrzebował.
 Nie mam już Gordona. Nie płaczę. Po prostu wieje.
 Był taki nowy chłopak, ze statku. Nic nie miał. Trząsł się. No to dałem mu Gordona. A teraz pora spać i ciągle mi się wydaje, że nie zamknąłem drzwi.
-To najodważniejsza rzecz, jaką kiedykolwiek zrobiłeś. | To odważniejsze niż dach? ...To odważniejsze niż DACH. Hm. Ale nie czuję tego. Z dachem czułem się dużo lepiej.
+To najodważniejsza rzecz, jaką kiedykolwiek zrobiłeś. | To odważniejsze niż dach? ...To odważniejsze niż DACH. Hm. Ale jakoś wcale nie czuję się odważny. Po skoku z dachu czułem się dużo lepiej.
 Chcesz pożyczyć coś mojego? | Dajesz mu swój stary szalik. Wącha go. | Pachnie krową. ...Ale to dobry zapach. Będzie się nazywał Gordon Drugi.
 Czego mama nie mówi | Pim zauważył, że rodzice martwią się o pieniądze.
 Słyszałem, jak mama z tatą liczą. Robią to, jak myślą, że śpię. Szeptem. A oni nigdy nie szepczą.
@@ -104,7 +106,7 @@ Dobry z ciebie syn. | Mama znalazła kulkę. Przyszła i usiadła na moim łóż
 Piosenka ze spiżarni | Pim po kryjomu układa muzykę.
 Nie mów nikomu, ale ułożyłem piosenkę. Nie ma w niej żadnych pup. To taka prawdziwa.
 Gram ją w spiżarni, przy zamkniętych drzwiach. Cebula ją słyszała. Chyba jest całkiem niezła.
-Zagraj mi ją. | Jest krótka, trochę się chwieje i opowiada o czekaniu, aż ktoś wróci do domu. Ani trochę nie jest w jego stylu. A może właśnie jest. | Nic nie mówisz. Aż taka zła? ...Och. OCH. To ta DRUGA cisza.
+Zagraj mi ją. | Jest krótka, trochę się chwieje i opowiada o czekaniu, aż ktoś wróci do domu. Ani trochę nie jest w jego stylu. A może właśnie jest. | Nic nie mówisz. Aż taka zła? ...Och. OCH. Czyli ci się PODOBA.
 Zagraj ją Caspianowi. | Zagrałem. Poszedł do okna i strasznie długo wyglądał. A potem powiedział: „To niesprawiedliwe”. I nauczył mnie porządnych akordów.
 Derek | Coś w kopalni pamiętało Pima.
 Nie uwierzysz! Pamiętasz, jak byliśmy na pierwszym poziomie? No więc widziałem tam wielkiego śluza, takiego jak DRZWI.

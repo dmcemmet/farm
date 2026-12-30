@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-37 people. ♥ marks the 8 who can be courted. Nine of them don't live here until [something has been mended](rebuilding.md), Vesper shows herself on the third morning, and Isolde comes home at the end of the story.
+38 people. ♥ marks the 8 who can be courted. Nine of them don't live here until [something has been mended](rebuilding.md), Vesper shows herself on the third morning, and Isolde comes home at the end of the story.
 
 | | Name | What they do | Birthday | Loves |
 |---|---|---|---|---|
@@ -43,6 +43,7 @@
 | <img src="img/people/tamsin.png" alt="" width="64"> | **[Tamsin Reed](villagers/tamsin.md)** | Keeper of the empty tower | Winter 26 | <img src="img/items/oil.png" alt="" width="24">&nbsp;[Oil](items.md#oil), <img src="img/items/miners_lamp.png" alt="" width="24">&nbsp;[Miner's Lamp](items.md#miners_lamp), <img src="img/items/sunflower.png" alt="" width="24">&nbsp;[Sunflower](items.md#sunflower), <img src="img/items/mushroom_risotto.png" alt="" width="24">&nbsp;[Mushroom Risotto](items.md#mushroom_risotto) |
 | <img src="img/people/nell.png" alt="" width="64"> | **[Nell Fell](villagers/nell.md)** | Miller | Summer 6 | <img src="img/items/wheat.png" alt="" width="24">&nbsp;[Wheat](items.md#wheat), <img src="img/items/corn.png" alt="" width="24">&nbsp;[Corn](items.md#corn), <img src="img/items/pumpkin_soup.png" alt="" width="24">&nbsp;[Pumpkin Soup](items.md#pumpkin_soup), <img src="img/items/sunflower.png" alt="" width="24">&nbsp;[Sunflower](items.md#sunflower) |
 | <img src="img/people/rufus.png" alt="" width="64"> | **[Rufus Lark](villagers/rufus.md)** | Postman | Summer 26 | <img src="img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](items.md#apple_pie), <img src="img/items/hot_cocoa.png" alt="" width="24">&nbsp;[Hot Cocoa](items.md#hot_cocoa), <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey), <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) |
+| <img src="img/people/varley.png" alt="" width="64"> | **[Conrad Varley](villagers/varley.md)** | Builder of great lamps | Winter 5 | <img src="img/items/glimmer_bar.png" alt="" width="24">&nbsp;[Glimmerite Bar](items.md#glimmer_bar), <img src="img/items/miners_lamp.png" alt="" width="24">&nbsp;[Miner's Lamp](items.md#miners_lamp), <img src="img/items/ruby.png" alt="" width="24">&nbsp;[Ruby](items.md#ruby), <img src="img/items/hot_cocoa.png" alt="" width="24">&nbsp;[Hot Cocoa](items.md#hot_cocoa) |
 
 ## Families and households
 
@@ -60,7 +61,7 @@
 | [Marsh Ranch](places.md#ranch) | [Hollis](villagers/hollis.md), [Edda](villagers/edda.md) |
 | [The Hermitage](places.md#hermitage) | [Brother Alder](villagers/alder.md) |
 | [Wickfield Farm](places.md#farm) | [Vesper](villagers/vesper.md) |
-| [Elsewhere](places.md#void) | [Zephyrine](villagers/zephyrine.md) |
+| [Elsewhere](places.md#void) | [Zephyrine](villagers/zephyrine.md), [Mr Varley](villagers/varley.md) |
 | [The Lamp House](places.md#lamphouse) | [Isolde](villagers/isolde.md), [Tamsin](villagers/tamsin.md) |
 | [Crane's Chandlery](places.md#harbour) | [Ottilie](villagers/ottilie.md), [Jory](villagers/jory.md) |
 | [The Dog-Eared Page](places.md#tearoom) | [Wren](villagers/wren.md) |

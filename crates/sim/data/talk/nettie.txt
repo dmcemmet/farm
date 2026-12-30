@@ -78,6 +78,8 @@ c: Hesper sings, and I do the rude bits. We've been threatened with the vicar.
 c: Gus was off a ship called the Marigold. I found her on me list. I'd drawn a line under that name, thirty years back. And he'd been servin' me soup.
 winter+b: Rowan carved me a whale. It's got a look on its face. How'd he know about the look?
 y5+b: Mina banned me cannon. In writin'. It's the nicest letter I've ever had. It says, 'with the greatest affection' and 'on pain of a fine'.
+f.varley_here+!f.varley_over: He's never been to sea, that Varley. Ye can tell. He looks at the water as if it owed him money.
+f.varley_over: Thirty years I looked after that hat. I'd always hoped somebody would come for it. I never thought he'd come to knock the place down first.
 == Salt :: Nettie warns you about the sea, and stops halfway through.
 - Sit. I'll tell ye the only rule there is. If ye hear somebody callin' from the water, ye go. Ye don't think. Ye don't look at the sky. Ye go.
 - I've broken it once.

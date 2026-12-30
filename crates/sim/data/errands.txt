@@ -460,3 +460,72 @@ notice: Wanted: somebody with a cloth and a bit of patience. I've a parcel here 
 > talk rufus :: Tell Rufus that the parcel got there.
 - It was for Cass. From his brother. Oh, my word. And I'd had it on the shelf with the lost umbrellas.
 - [happy]Well. It's there now. I'll cross out the 'NOT HERE'. All four of them.
+
+# The matter of Mr Varley. These are handed out by scenes in events.txt and never pinned to a board, which is what `-` means.
+[var_ask] barnaby - | day:1 | What People Think | g:500,bread:3
+notice: Barnaby would like to know what the village makes of Mr Varley.
+> talk sable :: Ask Sable what she thinks of Mr Varley's great lamp.
+- He showed me his figures. The lamp would be so bright that I couldn't see a single star from Wickmere. Not one.
+- I told him so. He said that nobody has ever been hurt by not seeing a star. The strange thing is that he meant it kindly.
+> talk alder :: Ask Alder about the glimmer under the ridge.
+- He wants to dig out all of the glimmer? All of it?
+- We only ever took a little, and we left the big seams alone. The glimmer keeps the dark quiet down there. If it goes, there's nothing between us and what's at the bottom.
+- I told him that, and he wrote it in his notebook. He wrote, 'Local superstition.'
+> talk dot :: Ask Dot what Mr Varley wanted at the inn.
+- He's bought my loan, love. I borrowed from the bank to mend the inn, and now I owe the money to him.
+- He's bought Ottilie's loan as well, and Hollis's. He was ever so nice about it. He says that there's no hurry to pay. Then he said that he hoped we would all vote sensibly.
+- I may be a cook, but I know a threat when I hear one.
+> talk barnaby :: Tell Barnaby what you've heard.
+- [sad]He's bought up people's debts? Then they can't vote freely. They'd be too frightened of losing their homes.
+- I opened the door to him, so I must help to close it. There may be something in the law that would stop him. I'll start reading, and you keep your eyes open.
+
+[var_deed] rufus - | day:1 | Who Owns Lantern Head | g:1000,honey:2
+notice: There is an old parcel at the post office, and Rufus thinks that it's for you.
+> talk rufus :: Ask Rufus about the parcel at the back of the post office.
+- Here it is. It's addressed to 'Whoever farms Wickfield, when somebody comes for the headland.' That's Odile's writing.
+- I never knew what it meant until yesterday. Well, somebody has come for the headland. So it's yours.
+* Inside there is a sheet of thick paper with a red seal, and a note. It says, 'They will tell you that it's for the best. Show this to Juniper. O. V.'
+> talk juniper :: Show Odile's sealed paper to Juniper at the museum.
+- [surprised]It's a deed! Two hundred years ago Lantern Head was given to the keepers of the light. It passes to whoever has their farm. @, that means you!
+- Wait. There's one condition. The headland is yours 'for as long as a light is kept there for those at sea.' On the day that nobody keeps one, the village may sell it.
+- So we have to show that there's been a light up there all these years. But it doesn't say how big! Any lamp would do. You should talk to Tamsin.
+> talk tamsin :: Ask Tamsin about keeping a light on the headland.
+- A light that somebody looks after? I've put a lamp in my window every night since I came here, whether the tower was dark or not. Nobody asked me to. I just didn't like to leave the sea with nothing.
+- [happy]I've written it down, too. Every night, with the date. Is that any use to you?
+> talk barnaby :: Take the deed and Tamsin's book to Barnaby.
+- The keepers' deed, and a light for every night in the book! [happy]Then he can't build on the headland unless you let him!
+- He could still take the green and the graveyard, though, if people are too frightened to vote against him. So we haven't won yet. Keep the deed somewhere safe.
+
+[var_hat] nettie - | day:1 | The Good Hat | g:1000,aquamarine:1
+notice: Nettie has seen Mr Varley's face before, a long time ago.
+> talk nettie :: Ask Nettie where she has seen Mr Varley's face before.
+- It was the winter that the big lamp went out. In the mornin' I found a sailor on the sand, and it was too late to help him. He'd no papers on him. All he had was a watch, and a very good hat.
+- We buried him in the village, and we hung the hat on his cross, because we'd no name to put there. And I tell ye, @, he had that Varley's face. The very same.
+- Juniper has the watch, up at the museum. Maybe it can tell us who he was.
+> talk juniper :: Ask Juniper for the drowned sailor's watch.
+- The sailor's watch? Yes, it's in this drawer. It's rusted shut, so nobody has ever seen inside. I was too afraid of breaking it.
+- Emeric could open it. He's the most careful person that I know. Would you take it to him?
+> talk emeric :: Take the rusted watch to Emeric at the smithy.
+- Salt's got into it. Give me a minute.
+* He works a thin blade round the edge, a little at a time. The lid comes up with a click.
+- There's writing inside. 'J. Varley. Come home by the light. From Conrad.' It's a child's writing. The boy must've scratched it in himself.
+- [sad]So he had a son, and nobody could tell the son. Go and give it to him.
+> talk varley :: Give the watch to Mr Varley. He's often on the headland or at the inn.
+- Where did you get that? [sad]I gave it to my father when I was nine.
+- He sailed on the Margery. He always steered home by the Long Lantern. He told me that as long as I could see it from my window, he was on his way.
+- One night I looked out, and it was dark. He never came home. Nobody could tell us where he was, or if he'd been found.
+* You tell him about the beach, and the cross with the hat on it. He listens without moving.
+- [sad]He's here? In that graveyard? I put a peg in it. I was going to build a street there.
+- I need to think. Tell Barnaby that he can have his vote. I'll be at the tower tomorrow evening.
+
+[harbour_lamp] varley inn | f.varley_named ch:1 | The Right Place | g:1200,topaz:1
+notice: I have one small lamp left, and I'd like it to go where it's needed. Please ask at the harbour first, and then come and tell me. - C. Varley
+> talk ottilie :: Ask Ottilie where a small lamp would do the most good.
+- The boats know where the quay is. It's the people on foot that fall in.
+- The third step of the jetty is lower than the others, and you can't see it at night. Put your lamp there. It wants an iron bracket, mind. Wood rots.
+> bring iron_bar:2 varley :: Bring Mr Varley 2 iron bars for the bracket.
+- A lamp for one step. Two years ago I'd have laughed at that. [happy]Now I think it's the best plan I've heard all week.
+- I'll put it up this evening. Would you tell Jory? Ottilie says that he's the one who keeps falling off.
+> talk jory :: Tell Jory about the lamp on the jetty.
+- He's put up a lamp for ME? I fell off that step on Tuesday. And on the Tuesday before.
+- [happy]I'll have to find some other way to get wet now. Tell him thanks. No, I'll tell him. I'll help him to hold the ladder.

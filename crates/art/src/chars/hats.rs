@@ -51,7 +51,7 @@ pub(super) fn wear(hd: &mut Img, l: &Look, dir: Dir, hx: i32, hy: i32) {
         }
     }
     if has("hat_top") {
-        brimmed(hd, 0x443a54, 9, 9, 6, 0xb04450)
+        brimmed(hd, 0x3c3e42, 9, 9, 6, 0xa04a40)
     }
     if has("hat_flat") {
         // a soft tweed cap with a short peak

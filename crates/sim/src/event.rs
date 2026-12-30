@@ -523,6 +523,8 @@ impl World {
                     }
                     self.flags.insert(w[0].into());
                 }
+                "unflag" => _ = self.flags.remove(w[0]),
+                "errand" => self.hand_errand(w[0]),
                 "quest" => {
                     if w[0] != "done" {
                         self.add_quest(w[0])

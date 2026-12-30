@@ -6,7 +6,7 @@ Mieszkam w chacie z kapitan Crabbe. Chrapie po żeglarsku.
 Ludzie mówią, że mnie nosi. Nie nosi. Ja po prostu lubię wiedzieć, gdzie są wyjścia.
 Wcześnie wstajesz. Dobrze. Morze trzyma najlepsze kawałki na przed śniadaniem.
 Czerwone niebo. To dobry znak, chyba że jest się pomidorem.
-Zaczęłam ci trzymać ten dobry stołek. Ten, który nie szczypie.
+Zaczęłam ci trzymać ten dobry stołek. Ten, który się nie chwieje.
 Jak by ci się podobało nazwać łódź? | Jakoś odważnie. | „Jakoś Odważnie”. Wiesz, wcale mnie to nie odrzuca. | Jakoś głupio. | „Mokra Gęś”. Postanowione. Nie da się cofnąć.
 Mama nauczyła mnie gwizdać na tym pomoście. Znam tylko jedną melodię, i to jej.
 Kiepsko mi idzie siedzenie w miejscu. Ale przy tobie dziesięć minut wytrzymam.
@@ -19,7 +19,7 @@ Opowiedziałam o tobie mewom. Uważają, że mogłam trafić gorzej.
 Wiesz, czego się boję? Nie sztormów. Płaskiego morza i braku kogoś do rozmowy.
 Mam puszkę z pieniędzmi na dyliżans. Od miesięcy ich nie liczyłam. To trochę twoja wina.
 Jeśli kiedyś gdzieś pojadę, tobie powiem najpierw. Mama nie powiedziała nikomu. Nigdy bym ci tego nie zrobiła.
-Mogę powiedzieć coś miękkiego? | No, mów. | Cieszę się, że to twoje buty stanęły wtedy na moim pomoście. ...No, powiedziałam. A teraz podaj młotek. | Mam najpierw usiąść? | Aż takie miękkie to nie jest! ...No dobra, jest dość miękkie. Bardzo cię lubię i tyle.
+Mogę powiedzieć coś ckliwego? | No, mów. | Cieszę się, że mój pomost leżał ci wtedy po drodze. ...No, powiedziałam. A teraz podaj młotek. | Mam najpierw usiąść? | Aż takie ckliwe to nie jest! ...No dobra, trochę jest. Bardzo cię lubię i tyle.
 Lampa przygasa, woda na herbatę wrze, a ty stoisz w drzwiach. To trzy dobre rzeczy. Jestem bogata.
 Masz drzazgi. Daj rękę. Wyciągam je, odkąd skończyłam sześć lat.
 Chodź pod kadłub. To najsuchszy dach na plaży i sama go zbudowałam.
@@ -50,11 +50,11 @@ Kto by nie był burmistrzem, mój pomost dalej potrzebuje czterech nowych słupk
 Tylu ludzi wraca do domu, a ja patrzę na każdą twarz na nabrzeżu. Wiem, że jej tam nie będzie. Nic na to nie poradzę.
 Nigdy nie widziałam rzeki tak nisko. Znalazłam tam swoją pierwszą łódź. Jest dokładnie tak zła, jak ją pamiętam.
 Hesper powiedziała mi, że mama tańczyła na stołach. Nikt mi tego nigdy nie mówił! Od tygodnia chodzę i się szczerzę.
-Finn poprosił, żebym nauczyła go gwiazd. Pokazałam mu tę, na którą steruję do domu. Zapisał ją sobie.
+Finn poprosił, żebym nauczyła go rozpoznawać gwiazdy. Pokazałam mu tę, na którą steruję do domu. Zapisał ją sobie.
 Dziesięć lat. Zbudowałam dziewiętnaście łodzi i każdą z nich wróciłam do domu.
 Ładne buty. Nie wytrzymają. Tu na dole nic nie wytrzymuje oprócz mew.
 Jak widzisz linę, zwiń ją. To cała moja religia.
-Wy, od roli, co dzień budzicie się z tym samym widokiem. Jak wy to znosicie?
+Wy, rolnicy, co dzień budzicie się z tym samym widokiem. Jak wy to znosicie?
 Deszcz to tylko morze, które wyszło się rozejrzeć.
 Próbowałam wyhodować pomidora. Umarł z nudów. Jak ty to robisz?
 Masz dobry chód. Jakbyś wiedzia{ł|ła}, dokąd idziesz. Wiesz? | Mniej więcej. | To więcej niż ja. | Nie mam pojęcia. | Dobrze to ukrywasz! To już połowa żeglarstwa.
@@ -72,9 +72,10 @@ Postaw mi jedno, a opowiem ci o wielorybie. Postaw dwa, a powiem, co było napra
 Hej, farma! Chodź tu! W piątek nikt nie siada przed dziewiątą!
 Śnieg na morzu to śmieszna rzecz. Nigdy nie leży. Szanuję to.
 Bettany dalej zapina mi guziki na ulicy. Jestem dorosła i mam własną łódź, a stoję i jej na to pozwalam.
+Żeby żeglować nocą, trzeba ciemności. Oczy się do niej przyzwyczajają. Jedna taka lampa jak jego i przez pół godziny nic nie widzisz.
 Ta, którą się odpływa | Maren buduje łódź, którą mogłaby odpłynąć na zawsze.
 Ta łódź jest inna niż reszta. Ma porządny kil i suchy schowek, więc można nią popłynąć wszędzie. Nawet daleko.
-Tego kawałka nikomu nie mówiłam. Zrobiliby się wszyscy tacy mili.
+Tego kawałka nikomu nie mówiłam. Zaraz wszyscy zaczęliby być dla mnie tacy mili.
 A dokąd? | Tam, dokąd płynęła mama. Znalazłam jej mapę. Jest na niej linia, która po prostu się urywa.
 Będę za tobą tęsknić. | Znasz mnie jakiś tydzień! ...Ale powiedz to jeszcze kiedyś.
 Mogę pomóc przy budowie? | Umiesz trzymać deskę i nie zadawać pytań? Jedno już było. I tak cię biorę.
@@ -92,7 +93,7 @@ Mówi, że morze było za duże. Straciłaby i załogę. Krzyczałam. Potem zrob
 Próbowała ratować ludzi. | Wiem. WIEM. Zrobiłabym to samo. I to jest w tym najgorsze.
 Masz prawo się złościć. | ...Dziękuję. Wszyscy chcą, żeby do kolacji mi przeszło. Przejdzie mi gdzieś koło czwartku.
 Co teraz zrobisz? | Skończę łódź. Jak już będzie gotowa, wymyślę, po co jest.
-Dała mi kompas mamy. Cały ten czas go oliwiła. Nie oliwi się czegoś, co już przestało człowieka gryźć.
+Dała mi kompas mamy. Cały ten czas go oliwiła. Nie oliwi się czegoś, z czym człowiek już się pogodził.
 Wodowanie | Maren zwodowała łódź, odpłynęła za horyzont i wróciła.
 Pływa! Wypłynęłam nią wczoraj za cypel, dokładnie tam, gdzie urywa się linia na mapie.
 Nic tam nie było. Tylko woda. Bardzo niebieska. I pomyślałam: no, mogę płynąć dalej. Nikt mi nie zabroni.
@@ -102,7 +103,7 @@ Wymalowałam jej imię: „Dzień Placka”. Nettie mówi, że to niepoważne. M
 Pierwsze zamówienie | Pewien kapitan zamówił u Maren łódź. Prawdziwe, płatne zamówienie.
 Przeczytaj to. Nie, na głos. Muszę to usłyszeć cudzym głosem.
 To zamówienie na dwie łodzie rybackie, połowa pieniędzy z góry.
-Jak ja czytałam, było tam to samo. Nigdy nie miałam zamówienia. Miałam litość i miałam wymówki.
+Jak ja czytałam, było tam to samo. Nigdy nie miałam zamówienia. Dotąd kupowali ode mnie z litości albo wcale.
 Zasługujesz na to. | Zasługuję! Naprawdę! Pójdę zwymiotować, a potem kupię strasznie dużo dębiny.
 Przyda ci się druga para rąk? | Jory już się zgłosił. Powiedziałam, że może szlifować. Wyszlifował ławkę, drzwi i kawałek schodka.
 Cudza córka | Maren wzięła pierwszą uczennicę.
@@ -119,7 +120,7 @@ Wielka stocznia | Stocznia z północy zaproponowała Maren pracę.
 Chce mnie stocznia w Saltreach. Czterdziestu ludzi, suchy dok i dźwig, @. Mają DŹWIG.
 Dziesięć lat temu siedziałabym w dyliżansie, zanim wyschłby atrament.
 A czego ty chcesz? | Chcę dźwig. Nie chcę dyliżansu. Odpisałam im z pytaniem, czy sprzedaliby mi dźwig.
-Świetnie by ci tam szło. | Szłoby. Byłabym świetna i jadłabym obiady sama. Odmówię. To jest jak zdjąć mokre buty.
+Świetnie by ci tam szło. | Pewnie tak. Szłoby mi świetnie i jadłabym obiady sama. Odmówię. Od razu mi lżej, jakbym zdjęła mokre buty.
 Wachta Nettie | Nettie się starzeje, a Maren się nią opiekuje.
 W zeszłym tygodniu Nettie upadła na schodku. Mówi, że to schodek upadł na nią. Nic jej nie jest. Jest zła, czyli nic jej nie jest.
 Raz siedziała przy mnie całą noc, jak miałam gorączkę. Miałam siedem lat. Wymieniała mi wszystkie porty stąd aż do lodu, po kolei.
@@ -130,4 +131,4 @@ Pamiętasz tę puszkę z pieniędzmi na dyliżans? Znalazłam ją za farbami. Zu
 No i wreszcie policzyłam. Starczy dokładnie do Saltreach. Tyle lat, a nie było mnie nawet stać na porządny wyjazd.
 Na co je wydasz? | Na ławkę, na koniec pomostu. Będzie na niej miejsce dla ciebie, dla mnie, dla Nettie i jednej niegrzecznej mewy.
 Nie były ci potrzebne. | Nie. Myślałam, że oszczędzam na wyjazd. A ja tylko czekałam na kogoś, dla kogo warto zostać.
-Chodź. Jest odpływ, a ja tym razem z radością puszczę go beze mnie.
+Chodź. Zaczyna się odpływ, a ja tym razem wolę zostać na brzegu.

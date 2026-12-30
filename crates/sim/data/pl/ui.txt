@@ -39,6 +39,7 @@
 @ Sunniva Sunniva Sunnivy Sunnivie Sunnivę Sunnivą Sunnivie
 @ Tamsin Tamsin Tamsin Tamsin Tamsin Tamsin Tamsin
 @ Nell Nell Nell Nell Nell Nell Nell
+@ Mr_Varley pan_Varley pana_Varleya panu_Varleyowi pana_Varleya panem_Varleyem panu_Varleyu
 @ Rufus Rufus Rufusa Rufusowi Rufusa Rufusem Rufusie
 Captain Wray = Kapitan Wray
 Mr Plimm = Pan Plimm
@@ -284,7 +285,7 @@ Till the soil with your hoe first. = Najpierw spulchnij ziemię motyką.
 You can only place that on your farm. = To można postawić tylko na farmie.
 You're exhausted. Eat something or get some rest. = Padasz z nóg. Zjedz coś albo odpocznij.
 You're worn out... = Brak ci sił...
-Hold 5 ore (and have 1 coal) to smelt a bar. = Weź do ręki 5 rudy (i miej 1 węgiel), żeby wytopić sztabkę.
+Hold 5 ore (and have 1 coal) to smelt a bar. = Weź do ręki 5 sztuk rudy (i miej 1 węgiel), żeby wytopić sztabkę.
 Hold a fruit or vegetable to make jam. = Weź do ręki owoc lub warzywo, żeby zrobić dżem.
 Hold fruit for wine or vegetables for juice. = Weź do ręki owoce na wino albo warzywa na sok.
 Hold milk to make cheese. = Weź do ręki mleko, żeby zrobić ser.
@@ -579,7 +580,7 @@ HORACE PLUM, beekeeper. 'He was told to stand still.' = HORACE PLUM, pszczelarz.
 CONSTANCE BELL, builder. She made this cross herself, and left the bill. = CONSTANCE BELL, budowniczka. Sama zrobiła ten krzyż i zostawiła rachunek.
 THE THREE MISSES HAY. 'At last, a bit of quiet.' It doesn't say which one chose that. = TRZY PANNY HAY. 'Wreszcie trochę spokoju.' Nie napisano, która to wybrała.
 CAPTAIN MARROW. 'He knew these rocks like the back of his hand.' The stone is a broken mast. = KAPITAN MARROW. 'Znał te skały jak własną kieszeń.' Nagrobek to złamany maszt.
-A SAILOR. 'We never learned his name. He had a good hat.' = MARYNARZ. 'Nie poznaliśmy jego imienia. Miał dobrą czapkę.'
+A SAILOR. 'We never learned his name. He had a good hat.' = MARYNARZ. 'Nie poznaliśmy jego imienia. Miał dobry kapelusz.'
 DOROTHEA PINK, aged 101. 'And another thing.' = DOROTHEA PINK, lat 101. 'I jeszcze jedno.'
 BISCUIT, a dog. 'He brought it back every time.' = BISZKOPT, pies. 'Za każdym razem przynosił z powrotem.'
 This plot was being kept for Isolde Vane. She has planted beans in it. = To miejsce czekało na Isolde Vane. Posadziła w nim fasolę.
@@ -672,7 +673,7 @@ Finest house = Najlepszy dom
 House = Dom
 More room, and a better kitchen. = Więcej miejsca i lepsza kuchnia.
 Get the roof mended before you add to it. = Najpierw napraw dach, potem rozbudowuj.
-The old one on your farm needs mending first. Go and look it over. = Najpierw trzeba naprawić starą na farmie. Idź ją obejrzeć.
+The old one on your farm needs mending first. Go and look it over. = Najpierw napraw stary budynek na farmie. Idź go obejrzeć.
 As grand as it gets. = Większych już nie robią.
 Bram needs a higher town rank for this. = Do tego trzeba wyższej rangi miasteczka.
 Building: {}, ready {} = W budowie: {0}, gotowe: {1}
@@ -1099,6 +1100,9 @@ The scythe and the axe clear every shrub and flower on the farm, too. = Kosa i s
 Walking into another part of the valley no longer makes the game pause. = Przejście do innej części doliny nie zatrzymuje już gry na chwilę.
 The game does about half the work while you stand still in autumn and winter. = Gdy stoisz w miejscu jesienią i zimą, gra wykonuje o połowę mniej pracy.
 Menus are less work for the graphics card. = Menu mniej obciążają kartę graficzną.
+Mr Varley comes to town with a plan for a factory, and it is up to you to see him off. = Do wioski przyjeżdża pan Varley z planem fabryki. Tylko ty możesz go powstrzymać.
+Your neighbours have an opinion about Mr Varley, and he talks to you like anyone else. = Sąsiedzi mają swoje zdanie o panu Varleyu, a z nim samym też można porozmawiać.
+The Polish has been gone through line by line, and people talk more naturally. = Polskie teksty są poprawione linijka po linijce i brzmią naturalniej.
 The game keeps an even pace all the time, and follows screens of 90 and 120 hertz. = Gra cały czas działa równo, także na ekranach 90 i 120 Hz.
 Birds, butterflies and animals move smoothly, and so do rain, snow and leaves. = Ptaki, motyle i zwierzęta poruszają się płynnie, tak samo deszcz, śnieg i liście.
 What you chop, break, pick or dig up falls to the ground, and you pick it up by walking near. = To, co zetniesz, rozbijesz, zerwiesz lub wykopiesz, spada na ziemię. Wystarczy podejść, by to podnieść.

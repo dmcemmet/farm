@@ -51,7 +51,7 @@ pub static ERRANDS: LazyLock<Vec<Errand>> = LazyLock::new(|| {
             let (id, rest) = h.split_once("] ").unwrap();
             let p: Vec<&str> = rest.split(" | ").collect();
             let (g, b) = p[0].split_once(' ').unwrap();
-            assert!(BOARDS.iter().any(|x| x.0 == b), "errands: no board {b}");
+            assert!(b == "-" || BOARDS.iter().any(|x| x.0 == b), "errands: no board {b}");
             v.push(Errand {
                 id: id.into(),
                 giver: who(g),
@@ -143,6 +143,14 @@ impl World {
         self.sfx("quest");
         true
     }
+    /// A job that comes out of a scene, and isn't pinned up anywhere.
+    pub(crate) fn hand_errand(&mut self, id: &str) {
+        if !self.errands.contains_key(id) && !self.errand_done(id) {
+            self.begin_leg(id, 0);
+            self.toast(errand(id).legs[0].journal.clone());
+            self.sfx("quest")
+        }
+    }
     fn begin_leg(&mut self, id: &str, k: usize) {
         let base = match &errand(id).legs[k].step {
             Step::Count(s, _) => self.stat(s),
@@ -205,6 +213,7 @@ impl World {
         }
         self.errands.remove(id);
         self.quests_done.insert(format!("errand_{id}"));
+        self.flags.insert(format!("did_{id}"));
         self.add_points(e.giver, 40);
         self.add_renown(15);
         self.count("errands", 1);

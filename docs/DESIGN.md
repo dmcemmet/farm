@@ -38,6 +38,10 @@ The Gloam is grief that nobody would share, and the ending turns on that: *share
 | 9 | Poppy, Pim and Finn leave to see the world, and come back on the Friday coach |
 | 10 | The roll is signed again |
 
+### Mr Varley
+
+A threat to the village that isn't a monster. Conrad Varley, of Varley Light and Power, wants Lantern Head for a factory with a lamp that never goes out, and the green, the orchard and the old graveyard for its workers' houses. He's courteous throughout, and has quietly bought up the neighbours' debts. The player learns what people think (`var_ask`), finds the deed that ties the headland to the farm (`var_deed`), sees his trial lamp nearly put Jory on the rocks (`varley_night`), and works out that the unnamed sailor in the graveyard was his father, who drowned looking for the light on the Night (`var_hat`). The village votes the factory down. Varley tears up the loans himself, and comes back on Fridays as a neighbour who builds small harbour lamps, with ten chapters of his own. Pegs, a billboard and a mast stand about the village while the matter is open (`everlight.rs`).
+
 Eight villagers can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding three days later.
 
 ## The town

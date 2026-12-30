@@ -1,0 +1,127 @@
+!f.varley_over: You can't stop a lamp by disliking it. People said the same thing about the first lamp in every town I've built in.
+!f.varley_over: I'm not your enemy. I want the same thing as you do, which is for people here to be safe.
+!f.varley_over: The pegs are only pegs. Please don't pull them up. I'd have to measure everything again.
+!f.varley_over: I've walked every street in this village after dark. There are nineteen places where you can't see your own feet.
+!f.varley_over: Three hundred wages would fill every empty house on this map. Has your mayor told people that?
+!f.varley_over: What is it that you have against my works? | It would spoil the village. > +5 > Villages change. This one has been changing for thirty years, and always for the worse. I would only be the first person to do it on purpose. | It would hide the stars. > +5 > You can't eat stars, and you can't steer a wheelbarrow by them. I do understand that they're pretty.
+!f.varley_over+rain: My drawings got wet. I've hung them up by the fire at the inn. People have been reading them, so that's something.
+!f.varley_over+morn: Good morning. I've been up since five. I like to see the sun come up. I like to be sure of it.
+!f.varley_over+eve: It'll be dark in an hour. I'm going indoors. I'd advise you to do the same.
+!f.varley_over+eve: You walk home without a lantern? Every night? I don't know how you can.
+!f.varley_over+inn: They stop talking when I come in. I'm used to it. The soup is excellent.
+!f.varley_over+inn: I always take the seat by the fire. It isn't for the warmth. It's the brightest one.
+!f.varley_over+party: A party. How nice. No, thank you, I don't dance. I'll stay here and hold somebody's coat.
+!f.varley_over+dark: Look at that tower. Thirty years without a light in it, and they still call it the Long Lantern. I'd call it a warning.
+!f.varley_over+lit: So the old lamp is burning again. It's a fine sight. But who will see to it when all of you are gone? My lamps don't need anybody.
+!f.varley_over+winter: Dark by four o'clock. Do you see now why I do this work?
+!f.varley_over+summer: You all look happy enough today. Of course you do. It's light.
+!f.varley_over+fall: I'd like to have the first lamps up before the nights get long.
+!f.varley_over+spring: Good building weather. I'd start tomorrow, if people were sensible.
+!f.varley_over+f.varley_mast: The mast stays where it is, but I've taken the handle off. Nobody is going to light it again. You can check.
+!f.varley_over+f.varley_mast: I asked after the boy in the boat. They say that he's well. I sent him a new lamp for it. He sent it back.
+!f.varley_over+f.varley_mast: I haven't been sleeping well. It's nothing. Shall we talk about the weather?
+f.varley_over+a: I came on the Friday coach. The driver asked if I was here to build something. I told him that I was visiting family.
+f.varley_over+a: People still cross the road when they see me. Not all of them, though. Hesper waved.
+f.varley_over+a: I pulled out the last peg myself. It was in the middle of the green. A daisy had already grown over the hole by the next week.
+f.varley_over+a: I'm not sure what to say to people here. I've only ever known how to sell them things.
+f.varley_over+a: Is there anything on your farm that needs mending? I can't do much, but I can hold a lamp. | You could keep me company. > +10 > I could do that. I'd be glad to. | Everything's fine, thanks. > +5 > Then I'll simply say that it looks well. It does, too.
+f.varley_over+a: The first harbour lamp is finished. It's no bigger than a bucket. It took a sailor and me four days to decide where to put it.
+f.varley_over+a: I took my hat off to Emeric this morning, and he nodded. I'm told that's a long conversation, for him.
+f.varley_over+a+rain: My father's hat gets wet in this. I asked if I should bring it inside. Nettie said that he'd worn it in worse.
+f.varley_over+b: I've learned the names of everybody in the graveyard. It seemed only polite, after what I'd planned.
+f.varley_over+b: I used to say 'the public'. 'The public wants light.' I'd never met it. It turns out to be Dot, and Gus, and a boy with a frog.
+f.varley_over+b: I've sold the big lamp to a theatre. They only light it when somebody is singing. I think that's the right use for it.
+f.varley_over+b: May I ask you something? When did you stop being angry with me? | When you tore up the loans. > +10 > That was the easiest thing that I did all year. I'd thought that I would mind. | I'm not sure that I have. > +10 > That's fair. Thank you for telling me, instead of being polite about it.
+f.varley_over+b: I bought a pie from the inn and paid the proper price for it. Dot gave me the change in very small coins. I think that she enjoyed it.
+f.varley_over+b: We're up to five harbours. In each one I ask the same question. 'Where do you look, when you're frightened?' And then we put the lamp there.
+f.varley_over+b: Mina showed me the shop's accounts. They were perfect. I offered her a post, and she laughed at me. She already has one.
+f.varley_over+b: I brought flowers for him, and there were fresh ones there already. So I put mine on the grave beside his. I hope that's allowed.
+f.varley_over+b+eve: It's getting dark. I'd usually be indoors by now. But I'd like to stay out for another ten minutes, if you're not in a hurry.
+f.varley_over+c: I've stopped counting the lamps when I arrive. Now I count the people who say hello. It was eleven today.
+f.varley_over+c: I told my workmen about you. I said that a farmer had stopped the whole of Varley Light and Power with a pocket watch. They want to meet you.
+f.varley_over+c: I used to be proud that I didn't need anybody. I think that I was only proud of not asking.
+f.varley_over+c: What do you do when you can't sleep? | I go out and look at the farm. > +10 > In the dark? ...Yes. I suppose that it's still the same farm. I hadn't thought of it like that. | I make something hot to drink. > +10 > That's what my mother did. Hot milk, with too much sugar in it. I'd forgotten that until you said it.
+f.varley_over+c: I write to my sister now. Edith. I hadn't written for six years. She answered by return of post, and she used both sides of the paper.
+f.varley_over+c: You once told me that Wickmere didn't need a works. You were right. It was me who needed one.
+f.varley_over+c+eve: I walked here from the bridge without a lantern. I only stopped twice.
+f.varley_over+c: The inn has started to keep a bowl for me. It has a chip in it. Dot says that all the regulars have a chip.
+f.varley_over+spring: There are daffodils on the graves. I'd planned to put a coal shed there. I still go cold when I think of it.
+f.varley_over+spring: The road was thick with mud, and the coach got stuck. Everybody got down and pushed, so I did too. Nobody had asked me to push anything for years.
+f.varley_over+summer: I sat on the beach for an hour today. I'd never done that before. I took my shoes off, and nothing terrible happened.
+f.varley_over+summer: Captain Nettie says that I'm the colour of a candle. She's told me to sit in the sun until I'm done.
+f.varley_over+fall: The nights are drawing in. I still check my matches. But I only carry one box now.
+f.varley_over+fall: I picked blackberries on my way here, and I ruined a good pair of gloves. I'd do it again.
+f.varley_over+winter: Do you know what I noticed last night? When there's snow on the ground, it never gets really dark. Nobody had ever told me that.
+f.varley_over+winter: The coach was two hours late because of the snow. When I got here, Dot had left a lamp in the window for me. For me, in particular.
+f.varley_over+rain: I've left my umbrella with my father. It looked foolish there, but I felt better.
+f.varley_over+rain: I like the sound of it now. As a boy I only ever listened for a door.
+f.varley_over+sun: I've been to sit with him. I tell him about the week. He was always a good listener, and he hasn't changed.
+f.varley_over+sun: The coach leaves early tomorrow. I used to be glad to leave places.
+f.varley_over+sat: I went round the market. Zephyrine tried to sell me a candle. She said that it was the dearest one she had, because of who was buying it.
+f.varley_over+fri: I've just got down from the coach. Give me a moment. I like to stand here first, and hear how quiet it is.
+f.varley_over+morn: Good morning! I slept until seven. I can't remember when I last did that.
+f.varley_over+noon: I'm having my lunch on the wall. Barnaby lent me half of it. Half of the wall, I mean. He ate all of the sandwich.
+f.varley_over+inn: Nobody stops talking any more when I come in. In fact, it's hard to get a word in.
+f.varley_over+inn: I've moved to the table in the corner. It's darker there, but the company is better.
+f.varley_over+party: Hesper asked me to dance. I told her that I didn't know how, and she said that it had never stopped Gus.
+f.varley_over+party: I held four coats last week. This week I've hung up my own.
+f.varley_over+lit: That's what he steered by. I stand here, and I see just what he would have seen. It's a kind light. I'd never have built it so kind.
+f.varley_over+lit: Tamsin let me trim the wick. She watched my hands the whole time, and afterwards she said, 'You'll do.' I've had medals that meant less.
+f.varley_over+dark: I offered to pay for a new lamp in the tower. Tamsin says that it isn't a matter of money. For once I believe it.
+f.varley_over+y2: The new harbour lamps came through their first winter. Not one boat was lost on that coast. I've had the letter framed.
+f.varley_over+y3: I heard about the flood when I was three days away. I've never disliked a coach so much for being slow.
+f.varley_over+y4: There's talk of a straight road through the orchard. I told the surveyor about a man I knew, who drew straight lines on maps.
+f.varley_over+y5: Edith came with me this time. She looked at the hat for a long while. Then she said that he'd always hated it, and we laughed until we cried.
+f.varley_over+y6: I'm told that I've started to say 'we' when I mean Wickmere. Nobody has asked me to stop.
+f.varley_over+y7: A dry year. I sent the firm's water carts. It's good to own something large that people are pleased to see.
+f.varley_over+y8: A young man asked me how to become rich. I told him how. Then I told him what it cost, and he went fishing.
+f.varley_over+y9: I've handed the firm over to my foreman. He asks far better questions than I ever did.
+== The Window :: Mr Varley told you about the window where he used to wait for his father.
+- We lived in Saltreach, up on the hill. From my bed I could see right down the coast. When the weather was clear, there was one small light at the very end of it. That was yours.
+- My father told me that he could see it too, from the other side. So when I said goodnight to it, I was saying goodnight to him.
+? And then it went out. > +25 > Yes. I thought that I'd done something wrong. I was nine, and that's how you think when you're nine. I lit a candle and put it on the sill, and I sat up beside it. I did that every night for a year.
+? That was a good thing to have. > +25 > It was. I've tried to remember that part, too, now that I know the rest. For nine years I had a father who said goodnight to me from the sea.
+== Three Hundred Wages :: Mr Varley has to tell three hundred people that there won't be a works.
+- I'd promised those people work before I'd ever asked you for the land. That's how sure of myself I was. Tomorrow I have to stand on a box and tell them.
+? Tell them what happened here. > +30 > All of it? The watch, and the hat? ...I've never told a workman anything about myself. But I think that they'd sooner hear the truth than a speech. I'll do it.
+? Tell them about the small lamps. > +30 > There are sixty harbours on that coast, and every one of them has a dark place. That isn't one big job. It's sixty small ones. It might even take longer. ...You know, they'd be pleased about that.
+== The Boy in the Boat :: Mr Varley went to say sorry to Jory.
+- I went down to the quay to see young Jory. I'd written out what I wanted to say. It was a page and a half long.
+- I got as far as 'I'm sorry', and he asked me if I would hold the other end of a net.
+? Did you hold it? > +35 +jory:10 > For two hours. I ruined my cuffs. He showed me how to tie a knot that my father must have tied a thousand times. When we'd finished, he said, 'See you next week, then.' That was all. I kept the page and a half. I may need it for somebody else.
+? He isn't one for speeches. > +35 +jory:10 > No. I was ready for him to shout. I'd have known what to do with that. I hadn't expected to be given a job.
+== Ten Minutes :: Mr Varley asked you to stand outside with him in the dark.
+- I'd like to ask you for something, and I'd be grateful if you didn't laugh. I haven't stood outside in the dark since I was a boy. Not on purpose. I'd like to try it. Would you stand with me?
+* You put your lantern down and turn the wick until it goes out. For a while neither of you says anything.
+? What can you see? > +40 > Nothing. ...No, wait. I can see the edge of the roof. And there's the road, it's paler than the grass. And there are... [surprised]oh. There are a great many stars, aren't there? I'd told Sable that they were no use to anybody.
+? I'm right here. > +40 > Yes. I can hear you. That's strange. I always thought that in the dark everybody else would be gone. But you're exactly where you were.
+- That was ten minutes. I counted. Next week I'd like to do fifteen.
+== Edith :: Mr Varley's sister has kept something for him.
+- Edith sent me a box. She'd kept it since our mother died, and she never told me, because I never wrote.
+- It's candle ends. There must be three hundred of them. They're from my window. My mother had saved every one that I burned.
+? She knew that you were waiting. > +40 > She used to come in when I'd fallen asleep, and put a new one in the holder, so that it would still be burning when I woke up. I thought that I'd done it all by myself. I never knew. All those years I was so proud of never having had any help.
+? What will you do with all of them? > +40 > I've asked Oswin to melt them down. There's enough for one very large candle, he says. I'm going to give it to Edith, and we'll light it at supper. It's time that somebody got some use out of it.
+== The Ledger :: Mr Varley found an old account that he never paid. :: 2
+- I've been going through the old books of the firm. There was a village called Netherby. I built my third works there. They had an orchard, and a pond. I bought it in the same way that I tried to buy yours.
+- Nobody there had a farmer with a pocket watch. So nobody stopped me.
+? Can you put it right? > +45 > Not all of it. You can't put back a pond once it's gone. But I've closed the chimney, and I've given them the land. And I asked them what they wanted, and an old man said, 'Apples.' So we've planted two hundred trees. I'll be dead before they're any size. It's the best thing that I've ever built.
+? You were wrong, and you know it now. > +45 > I do. It's a hard thing to know at forty. But I'd sooner know it. I went there and I said so, out loud, in their square. Some of them shook my hand, and some of them didn't. I think that they were all right.
+== Off the Pier :: Nettie is teaching Mr Varley to fish. :: 3
+- Captain Nettie has decided to teach me to fish. I didn't ask her. She put a rod in my hand, and she said that Joseph Varley's son ought to know which end was which.
+? Have you caught anything? > +45 +nettie:15 > One boot, and one very small fish. I was so surprised that I apologised to it. Nettie laughed for so long that she had to hold on to the rail. I put the fish back. I kept the boot. It's about my size.
+? Does she talk about your father? > +45 +nettie:15 > She told me that when she found him, he was facing the land. Not the sea. She says that means that he'd got here. He'd come in to the light, even though there wasn't one. I'd never have known that. She'd been keeping it for me, she said, in case I ever turned up.
+== A House with a Lamp :: Mr Varley is thinking of buying a house, and he's afraid to ask. :: 5
+- I'd like some advice. I've bought eleven villages in my life, and now I want to rent one room. I don't know how to ask for it.
+? Just ask Dot. > +45 +dot:15 > I did, just now. She said, 'You've had the one at the end of the passage for two years, you daft man. Whose boots do you think are in it?' So it seems that I live here. Only from Friday to Sunday, but I live here.
+? Are you afraid that they'll say no? > +45 > I was. I made people afraid to say no to me, and that's worse, isn't it? If they'd said no, I would have thanked them. Nobody did. Bram asked what colour I wanted the door.
+== The Whole Night :: Mr Varley slept without a lamp. :: 7
+- I have some news. It isn't important to anybody but me, so I came to tell you first.
+- Last night I put out the lamp by my bed, and I went to sleep. That's all. I slept until the morning, in the dark, like anybody else.
+? I'm proud of you. > +50 > [happy]Do you know, I'm rather proud of myself. I'm forty-six years old. I woke up at five, and it was still dark, and I thought, 'It'll be light soon.' And I turned over. I didn't even look for the matches.
+? What changed? > +50 > I think it's that I know where everybody is. My father's down the road. Edith's at home. Dot's downstairs, and you're at the farm. When you know that, it's only a dark room.
+== The Watch :: Ten years on, Mr Varley gave you his father's watch to hold.
+- Emeric has been working on this in the evenings. He's been at it for years, it seems, and he never told me. Hold it up to your ear.
+* You hold the watch to your ear. It is ticking. It is slow, and a little rough, but it doesn't stop.
+? It works! > +50 > [love]It stopped on the night that he died, and it's going again. I set it by the inn clock this morning. It loses ten minutes a day. I don't mind. I've plenty of them now.
+? He'd be glad that you have it. > +50 > I scratched 'Come home by the light' in there when I was nine. I thought that I was telling him what to do. And in the end it was me who did it. It only took me thirty years, and one very stubborn farmer.
+- Come on. It's getting dark, and I'd like to walk down and say goodnight to him. You don't need to bring the lantern.

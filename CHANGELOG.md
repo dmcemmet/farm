@@ -4,6 +4,9 @@ One plain line for each thing a player would notice; the game shows them, so kee
 
 ## 0.2.4
 
+- Mr Varley comes to town with a plan for a factory, and it is up to you to see him off.
+- Your neighbours have an opinion about Mr Varley, and he talks to you like anyone else.
+- The Polish has been gone through line by line, and people talk more naturally.
 - The game keeps an even pace all the time, and follows screens of 90 and 120 hertz.
 - Birds, butterflies and animals move smoothly, and so do rain, snow and leaves.
 - What you chop, break, pick or dig up falls to the ground, and you pick it up by walking near.

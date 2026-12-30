@@ -647,7 +647,7 @@ impl World {
             let (item, n) = r.pick(&pool);
             let npcs: Vec<usize> = (0..DATA.npcs.len())
                 .filter(|i| {
-                    !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine")
+                    !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine" | "varley")
                         && !self.not_arrived(&DATA.npcs[*i].id)
                 })
                 .filter(|i| !self.requests.iter().any(|q| q.npc == *i))

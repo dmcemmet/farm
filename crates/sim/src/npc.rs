@@ -187,6 +187,7 @@ impl World {
             let block = |x: i32, y: i32| {
                 objs.and_then(|o| o.get(&(x, y))).is_some_and(|o| o.solid())
                     || self.work_sign(route[i], x, y)
+                    || self.pegged_out(route[i]).any(|p| p.solid && p.covers(x, y))
                     || route[i] == MapId::Farm && self.farm_building_blocks(x, y)
             };
             if i + 1 == route.len() {
@@ -239,6 +240,8 @@ impl World {
         match DATA.npcs[i].id.as_str() {
             "vesper" => !self.flag("vesper_met"),
             "isolde" => !self.flag("lantern_lit"),
+            // here every day until the vote, and at weekends after it
+            "varley" => !self.flag("varley_here") || self.flag("varley_over") && self.weekday() < 4,
             // grown up and gone, but home on the Friday coach, and all winter
             "pim" | "poppy" | "finn"
                 if self.seen_events.contains("send_off")
@@ -330,7 +333,7 @@ impl World {
                 ));
             }
             if let Some(f) = self.festival_today() {
-                if now + 90 >= f.from && now < f.to && DATA.npcs[i].id != "vesper" && DATA.npcs[i].id != "zephyrine" {
+                if now + 90 >= f.from && now < f.to && !matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "varley") {
                     goal = Some(format!("{}.f{}", f.map, i % RING));
                 }
             }

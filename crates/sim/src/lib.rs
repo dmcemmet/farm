@@ -17,6 +17,7 @@ pub mod arms;
 pub mod data;
 pub mod errand;
 pub mod event;
+pub mod everlight;
 pub mod farm;
 pub mod festival;
 pub mod fishing;

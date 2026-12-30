@@ -35,7 +35,7 @@ Four seasons of 28 days. Every season starts on a Monday. Zephyrine's cart comes
 
 | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |---|---|---|---|---|---|---|
-| **1**<br><img src="img/people/bram.png" alt="" width="32"> [Bram](villagers/bram.md)<br><img src="img/people/isolde.png" alt="" width="32"> [Isolde](villagers/isolde.md) | **2** | **3** | **4** | **5**<br><img src="img/people/linnea.png" alt="" width="32"> [Linnea](villagers/linnea.md) | **6** | **7** |
+| **1**<br><img src="img/people/bram.png" alt="" width="32"> [Bram](villagers/bram.md)<br><img src="img/people/isolde.png" alt="" width="32"> [Isolde](villagers/isolde.md) | **2** | **3** | **4** | **5**<br><img src="img/people/linnea.png" alt="" width="32"> [Linnea](villagers/linnea.md)<br><img src="img/people/varley.png" alt="" width="32"> [Mr Varley](villagers/varley.md) | **6** | **7** |
 | **8**<br>[Frostfin Derby](festivals.md) | **9**<br><img src="img/people/percival.png" alt="" width="32"> [Percival](villagers/percival.md) | **10** | **11** | **12** | **13**<br><img src="img/people/sable.png" alt="" width="32"> [Sable](villagers/sable.md) | **14** |
 | **15** | **16**<br><img src="img/people/sunniva.png" alt="" width="32"> [Sunniva](villagers/sunniva.md) | **17** | **18** | **19** | **20**<br><img src="img/people/hesper.png" alt="" width="32"> [Hesper](villagers/hesper.md) | **21** |
 | **22**<br><img src="img/people/cass.png" alt="" width="32"> [Cass](villagers/cass.md) | **23** | **24** | **25**<br>[Starfeast](festivals.md) | **26**<br><img src="img/people/tamsin.png" alt="" width="32"> [Tamsin](villagers/tamsin.md) | **27** | **28**<br><img src="img/people/alder.png" alt="" width="32"> [Brother Alder](villagers/alder.md) |

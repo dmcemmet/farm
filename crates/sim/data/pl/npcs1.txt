@@ -1,6 +1,6 @@
 [maren]
 Szkutniczka i rybaczka
-Nowe buty na pomoście! Ty pewnie od Odile, z rodziny. Jestem Maren i buduję łodzie, których nikt jeszcze nie zamówił.
+Ktoś nowy na pomoście! Ty pewnie od Odile, z rodziny. Jestem Maren i buduję łodzie, których nikt jeszcze nie zamówił.
 Przypływ to lepszy zegar niż ta zakurzona wieża. Wypływasz na śniadanie, wracasz na plotki.
 Widzisz ciemne kształty w wodzie? To ryby. Rzucaj tuż przed nie, nie na nie.
 Każda łódź, którą kończę, dostaje imię po kimś, kto mówił, że mi się nie uda.
@@ -19,7 +19,7 @@ Zbudowałam jedenaście łodzi, żeby stąd odpłynąć. Dwunasta ma dwa miejsca
 Dzień dobry, kochanie. Wypłynęłam wcześnie i złowiłam ci wschód słońca. O, tam jest. Uważaj na haczyk.
 Dzień dobry, kochanie! Przeniosłam narzędzia do szopy. I na ganek. I, no, do wanny.
 Drugi rok! Mewy cię zaakceptowały. Powiedziały mi to, kradnąc ci kanapkę.
-Wysoka Latarnia... jeśli znów zapłonie, ktoś tam na morzu może ją zobaczyć. Staram się nie mieć nadziei zbyt głośno.
+Wysoka Latarnia... jeśli znów zapłonie, ktoś tam na morzu może ją zobaczyć. Staram się nie cieszyć za wcześnie.
 Och, ty piękności! ...To było do prezentu, nie do ciebie. No. Do ciebie też.
 Porządny połów. Dzięki!
 Dzięki. Znajdę na to jakiś haczyk.
@@ -30,7 +30,7 @@ Snycerz
 Och. Dzień dobry. Stoisz na... nie, nic się nie stało, to tylko mech. Witaj w Wickmere. Jestem Rowan.
 Tata buduje domy. Ja głównie sowy. Na sowy jest mniejszy popyt.
 Jeśli zostawisz kilka drzew, same się rozsieją. Las dużo wybacza, jeśli mu pozwolić.
-Na duże pniaki trzeba przynajmniej miedzianej siekiery. Zużyta stal tylko się odbija i robi człowiekowi przykrość.
+Na duże pniaki trzeba przynajmniej miedzianej siekiery. Zwykła tylko się odbija i szkoda nerwów.
 Wszystko lepi się od soków. Lubię to. Jakby drewno się zastanawiało.
 Latem polana mruczy. Stań nieruchomo, a poczujesz to w zębach.
 Popatrz, jak klony się popisują. Muszą się wyszumieć przed zimą.
@@ -44,13 +44,13 @@ Ciągle znajduję w słojach twoją twarz. Chyba powinienem to po prostu powiedz
 Zrobiłem na polanę ławkę. Udała się za trzecim razem. Mieszczą się na niej dokładnie dwie osoby.
 W dniu, w którym mnie pocałował{eś|aś}, posadziłem drzewko. Ma się bardzo dobrze, zważywszy na wszystko.
 Naprawiłem skrzypiący stopień. Potem zatęskniłem za skrzypieniem, więc zepsułem go z powrotem.
-Jesteś tu już cały słój. Tak liczą drzewa.
+Minął rok. Gdyby człowiek był drzewem, mia{łbyś|łabyś} już jeden słój więcej.
 Najstarsze dęby pochylają się w stronę cypla. Pamiętają, gdzie było światło.
 Zauważył{eś|aś}... Ty wszystko zauważasz. Dziękuję.
 Śliczne. Postawię to na parapecie.
 Dziękuję. To miłe.
 Och. Na pewno jest to bardzo udany egzemplarz.
-W tłumie mam ochotę być meblem. Zostaniesz blisko?
+W tłumie najchętniej udawałbym mebel. Zostaniesz blisko?
 [sable]
 Zielarka i badaczka gwiazd
 Masz ziemię na nosie i ćmę na ramieniu. Nie? To sprawdź za miesiąc. Jestem Sable i zwykle mówię za wcześnie.
@@ -86,8 +86,8 @@ Sezon na truskawki! Mam plan tortu. Z rysunkiem technicznym.
 W kuchni jest jak w piecu. No, jest w niej piec. Wiesz, o co chodzi.
 Dynia we wszystkim. Śnię na pomarańczowo.
 Ludzie przychodzą tylko po to, żeby postać przy piecach. Udaję, że nie widzę, i niczego nie przypalam.
-W deszcz skórki się obrażają. Ja, szczerze mówiąc, też.
-Od dziś oficjalnie próbujesz moich wypieków. Płaca jest fatalna. Dodatki to bułki.
+W deszcz skórka na chlebie robi się klapnięta. Ja, szczerze mówiąc, też.
+Od dziś oficjalnie próbujesz moich wypieków. Płaca jest fatalna, ale premie wypłacam w bułkach.
 Mama chce, żebym kiedyś przejął gospodę. Nie powiedziałem jej o liście z piekarni w mieście.
 Podarłem ten list. Nie przez ciebie! ...Trochę przez ciebie.
 Upiekłem bochenek w kształcie serca i wszystkim mówię, że forma się wygięła. Forma się nie wygięła.
@@ -101,7 +101,7 @@ Babcia mówiła, że gdy Latarnia płonęła, chleb rósł wyżej. Chciałbym to
 Mówisz poważnie? CZY TY... zaraz popłaczę się w ciasto na bułki!
 Ooo! Już dokładnie wiem, co z tego upiekę.
 Dzięki! Postawię na półce.
-Och, eee. To... dość daleko od ciasta, prawda?
+Och, eee. To... raczej nie nadaje się do ciasta, prawda?
 Zrobiłem czterdzieści placków. Jest nas trzydzieści jeden osób. Policzyłem i czuję się świetnie.
 [juniper]
 Kustoszka muzeum
@@ -158,7 +158,7 @@ Lekarka
 Doktor Frost. Po godzinach Linnea, a podobno kiedyś będę miała jakieś „po godzinach”. Czy ty porządnie jadasz?
 Jak padniesz w kopalni, ktoś musi cię do mnie przynieść. Zwykle Emeric, i potem narzeka. Dlatego najpierw zjedz.
 Kładź się przed północą. To nie rada, to recepta.
-Przyjechałam na rok. Wieś wciąż miała kolana i łokcie, więc zostałam.
+Przyjechałam na rok. Ale we wsi wciąż ktoś obijał sobie kolana i łokcie, więc zostałam.
 Katar sienny, odciski i trzy osobne wypadki z latawcem. Czyli wiosna.
 Pij wodę. Nie, więcej. Patrzę na ciebie.
 Robię zapasy czarnego bzu. Wszyscy się śmieją aż do pierwszego kaszlu.
@@ -174,18 +174,18 @@ Zapisałam sobie wolny ranek. Długopisem. Wracaj do łóżka.
 Rok bez złamania. Jak na rolnika to cud. Jak na ciebie to niespodzianka.
 Hesper nazwała mnie dziś po imieniu, za pierwszym razem. Cokolwiek robisz w tej kapliczce, rób to dalej.
 To jest... przepraszam, daj mi chwilę. Zawodowo nic mi nie jest.
-Praktyczne i przemyślane. Nadawa{łbyś|łabyś} się na pielęgniarza.
+Praktyczne i przemyślane. Masz rękę do opieki nad ludźmi.
 Dziękuję. Odkażę to.
 Udam, że nie widzę, co niesiesz.
 Mam bandaże. Zawsze mam bandaże. No już, baw się dobrze.
 [emeric]
 Kowal
-Emeric, kowal. Noś rudę, sztabki albo tępe narzędzia. Pogawędki płatne osobno. ...To był żart.
+Emeric, kowal. Przynoś rudę, sztabki albo tępe narzędzia. Pogawędki płatne osobno. ...To był żart.
 Pięć sztabek i trochę monet, a rano oddam narzędzie ostrzejsze.
 Miedź jest na górze, a żelazo za wodą. Srebro leży pod korzeniami, a złoto tam, gdzie płonie. O tym, co niżej, nie rozmawiam.
 Skały, które na ciebie patrzą, to nie skały. Bij pierw{szy|sza}.
 Wszyscy chcą motyki. Zrobiłem dziewięć. Zamykam oczy i widzę motyki.
-Kuźnia latem. W osiemdziesięciu procentach jestem wodą i ona właśnie wychodzi.
+Kuźnia latem. Człowiek to podobno głównie woda. Moja właśnie wycieka.
 Dobra pora na żelazo. Równo stygnie.
 Zabawne, ilu przyjaciół ma zimą człowiek z piecem.
 Deszcz na gorącym łupku. Nie ma lepszego zapachu.
@@ -196,7 +196,7 @@ Zrobiłem ci pierścień. To znaczy, do furtki. Taki pierścień do furtki. ...I
 Metal pamięta ręce, które nad nim pracowały. Chciałbym, żebyś tak popracowa{ł|ła} nade mną.
 Mam dla ciebie drugie śniadanie. Zawinięte w tę dobrą skórę.
 Naprawiłem ci zawiasy, czajnik i łóżko, więc nie ma już nic do roboty. Siadaj i jedz. Lubię patrzeć, jak tu jesteś.
-Machasz lepiej niż rok temu. Już mniej, jakby skała miała przyjąć przeprosiny.
+Machasz lepiej niż rok temu. Wtedy wyglądało to, jakby skała miała się obrazić.
 Klosz tej latarni odlano w tej kuźni. Znalazłem formę. Powiedz słowo i rozpalam piec.
 ...Hm. To. No. To jest naprawdę dobre.
 Dobrze leży w dłoni. Dzięki.

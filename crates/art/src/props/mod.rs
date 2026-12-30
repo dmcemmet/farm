@@ -5,6 +5,7 @@ use crate::canvas::*;
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 
 mod churchyard;
+mod everlight;
 mod ground;
 mod indoors;
 mod machines;
@@ -41,6 +42,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
         .or_else(|| shore::draw(&ask))
         .or_else(|| pit::draw(&ask))
         .or_else(|| churchyard::draw(&ask))
+        .or_else(|| everlight::draw(&ask))
         .or_else(|| wild::draw(&ask))
         .or_else(|| indoors::draw(&ask))
         .unwrap_or_else(|| {

@@ -46,6 +46,18 @@ The main story, in order.
 | **The Hundredth Floor** | when the Gloam is beaten | The Gloam is beaten back, and Isolde is still holding the door. You tell her that it's morning. |
 | **Rekindling** | in [Wickmere Village](places.md#town), after *The Hundredth Floor*, 6 pm to 2 am | The whole village climbs Lantern Head, one lamp each, and lights the Long Lantern together. |
 
+### The matter of Mr Varley
+
+A man with a plan for the village, and what comes of it. Each scene opens a small job, and the job opens the next scene.
+
+| Scene | When | What happens |
+|---|---|---|
+| **A Gentleman with Drawings** | in [Wickmere Village](places.md#town), once the village has begun its repairs, from Spring 17, year 1, town rank 2, 9 am to 6 pm | Conrad Varley explains what he would like to build, and what would have to go. Barnaby asks you to find out what everybody thinks. |
+| **Thirty Thousand** | in [Wickfield Farm](places.md#farm), after *What People Think*, from Spring 23, year 1, 6 am to 4 pm | He'd like to buy your farm, and he stops to look at your lamp. Rufus has something for you at the back of the post office. |
+| **The Wrong Light** | in [Wickmere Village](places.md#town), after *Who Owns Lantern Head*, from Summer 3, year 1, 7 pm to 1 am | A lamp goes up on the headland, and a boat steers by it. |
+| **All Those in Favour** | in [Wickmere Village](places.md#town), after *The Good Hat*, from Summer 7, year 1, 5 pm to 1 am | The whole village comes out to the tower, and Barnaby takes off his hat. |
+| **By the Light** | in [Wickmere Village](places.md#town), after *All Those in Favour*, from Summer 9, year 1, 7 am to 6 pm | A stone in the graveyard gets its name. |
+
 ### Ten years
 
 The village's own story goes on for ten years after you arrive.

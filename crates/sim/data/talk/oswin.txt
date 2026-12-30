@@ -80,6 +80,7 @@ spring+b: Edda and I have been trying to say what colour a bee sounds like. We'v
 fall+b: I took some honey to Tamsin, up all those steps. I'd counted them so that I'd not be nervous. She said, 'A hundred and nine.' I said, 'A hundred and nine!' We were so pleased.
 winter+b: Greta told me to speak up, so I did. I said, 'Good morning, Greta!' And she jumped! I made GRETA jump! I've told all the hives.
 y6+c: The new lady who does the letters asked me if I was 'the' Oswin. I looked behind me.
+f.varley_here+!f.varley_over: Moths and bees both get lost when there's a strong light at night. I tried to tell Mr Varley. I, um, didn't get to the end of the sentence.
 == Telling the Bees :: Oswin worries that his wife is keeping something from him.
 - You have to tell the bees things. I told you that. But I've got one that I can't tell them.
 - [sad]It's Mina. She goes off on Wednesdays. She's got a locked drawer. When I come in, she puts her arm over the page. I think... I'm afraid that I'm boring her.

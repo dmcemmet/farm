@@ -22,12 +22,12 @@ Ach. Cóż. Dziękuję za pamięć.
 Powiedz mi, kiedy możemy zaczynać!
 [hesper]
 Najstarsza we wsi
-Odile? Nie... nie, za wysoka z ciebie osoba. Podejdź bliżej, skarbie, żebym cię zobaczyła. Moje oczy pracują w złych godzinach.
+Odile? Nie... nie, za wysoka z ciebie osoba. Podejdź bliżej, skarbie, żebym cię zobaczyła. Moje oczy nie zawsze chcą współpracować.
 Gdy byłam mała, cała dolina nocą była złota. Można było przy tym czytać, aż po farmę.
 Robię na drutach, żeby ręce pamiętały różne rzeczy za mnie.
 Przynieś mi coś słodkiego, a powiem ci coś prawdziwego. Taka tu zawsze była taryfa.
 Groszek pachnący przy płocie. Ktoś mi go kiedyś zrywał. Kto to był?
-Posiedź ze mną trochę w cieniu. Praca poczeka. Praca jest bardzo wierna.
+Posiedź ze mną trochę w cieniu. Praca poczeka. Praca jeszcze nikomu nie uciekła.
 W Głuchą Noc połóż na progu chryzantemę. Ktoś się ucieszy, nawet jeśli nie wiesz kto.
 Urodziłam się w śnieżycy. Wszystko, co było potem, wydaje mi się dość łagodne.
 Deszcz na szybie. Zawsze brzmi, jakby ktoś miał zaraz wejść.
@@ -43,13 +43,13 @@ Za moich czasów wrzuciłoby się to z powrotem.
 Widziałam osiemdziesiąt takich świąt. Na tym jest najlepsze towarzystwo.
 [dot]
 Gospodyni „Pod Latarnią”
-Schowaj się przed tym wiatrem, złotko! Jestem Dot. To gospoda „Pod Latarnią”. Pierwsze kakao za darmo, drugie to rozbój.
+Schowaj się przed tym wiatrem, złotko! Jestem Dot. To gospoda „Pod Latarnią”. Pierwsze kakao za darmo, na drugim zdzieram.
 Gorące jedzenie, ciepłe krzesła, zimne plotki. Co podać?
 W piątkowe wieczory wali tu cała wieś. Najlepsze miejsce, żeby złapać tych, których nie możesz znaleźć.
 Gus gotuje z sercem i o wiele za dużą ilością pieprzu.
 Sezon na błoto. Cztery razy myłam tę podłogę, a jest dopiero jedenasta.
 Okna otwarte, muzyka na zewnątrz, komary do środka. Lato!
-Jest już cydr. Zwykle wyciąga z ludzi prawdę.
+Jest już cydr. Zwykle rozwiązuje ludziom języki.
 Zimą nikt w Wickmere nie je sam. Zasada domu.
 Powieś płaszcz przy ogniu. Nie, nie NA ogniu. Pim tak zrobił.
 Przybiłam haczyk z twoim imieniem. Na płaszcz. Tylko bez ceregieli.
@@ -114,12 +114,12 @@ W księdze matki jest stara faktura na czterdzieści beczek oleju do lamp, któr
 No proszę! Zapytałabym, ile za to dano, ale staram się być wytworna.
 Och, to bardzo dobry towar.
 Dziękuję, skarbie.
-Nie sprzedałabym tego za pół ceny.
+Nie sprzedałabym tego nawet za pół ceny.
 Mam wolne. ...Ale stoisko jest otwarte.
 [oswin]
 Pszczelarz
-Oj! Uwaga na pszczoły. Stój chwilę spokojnie, tylko cię czytają. No już, podobasz im się. Jestem Oswin.
-Postaw ul przy kwiatach, a miód się w nie wda. Pszczoły uczciwie podają źródła.
+Oj! Uwaga na pszczoły. Stój chwilę spokojnie, tylko cię sprawdzają. No już, podobasz im się. Jestem Oswin.
+Postaw ul przy kwiatach, a miód będzie nimi pachniał. Po miodzie zawsze poznasz, skąd pszczoły brały nektar.
 Znam z imienia wszystkie ule. Ule. Nie pszczoły. To byłoby dziwne.
 Mina zajmuje się liczbami. Ja kwiatami. To bardzo trwały układ.
 Posłuchaj! Jak brzęczą! Obudziły się!
@@ -155,7 +155,7 @@ Działam pod przykrywką. Zachowuj się naturalnie.
 [bram]
 Cieśla
 Jestem Bram Ashby. Robię kurniki, stodoły i rozbudowy domów. Ty przynosisz drewno, a ja poziomicę.
-Najpierw kurnik, potem stodoła. Zwierzęta wolą dach niż czułości. W tej kolejności.
+Najpierw kurnik, potem stodoła. Zwierzę musi mieć najpierw dach nad głową, a dopiero potem czułości.
 Jak w domu brakuje kuchni, idzie się do mnie. Każdemu zawsze brakuje kuchni.
 Chłopak rzeźbi sowy. Dobre sowy. Powinienem mu to powiedzieć.
 Drewno mokre. Daj mu miesiąc, zanim zażądasz, żeby było proste.
@@ -164,7 +164,7 @@ Jak ci cieknie dach, mów teraz. Nie w śniegu. TERAZ.
 Nie da się kopać fundamentów w zmarzniętej ziemi, ale i tak kopię. Uparty jestem.
 Porządnie układasz drewno. Aż dziw, jak mało ludzi to umie.
 To warsztat mojej żony. Miała na imię Ilse. Co wiosnę go szlifuję, żeby był gotowy.
-Powiedziałem mu o sowach. On płakał, potem ja płakałem. Sowa trzymała się dobrze.
+Powiedziałem mu o sowach. On płakał, potem ja płakałem. Tylko sowa się nie rozkleiła.
 Sto razy odbudowałem w głowie rusztowanie tamtej latarni. Mam rysunki, gdyby były potrzebne.
 No proszę. To jest dobra robota. To jest bardzo dobra robota.
 Solidne. Podoba mi się. Dziękuję.
@@ -174,18 +174,18 @@ Scena to moja robota. Jeśli skrzypi, to dla ozdoby.
 [greta]
 Kowalka na emeryturze
 Greta Stone. Połowa gwoździ w tym miasteczku jest moja. A teraz pokaż ręce. Phi. Miękkie. No, poczekamy do lata.
-W kopalni poniżej dwudziestki jest woda, poniżej czterdziestki korzenie, a poniżej sześćdziesiątki ogień. Poniżej osiemdziesiątki pilnuje się manier.
+W kopalni poniżej dwudziestki jest woda, poniżej czterdziestki korzenie, a poniżej sześćdziesiątki ogień. A poniżej osiemdziesiątki lepiej nikogo tam nie drażnij.
 Stara winda staje co pięć poziomów, a jak już do któregoś dotrzesz, zapamięta cię. Dobra maszyna. Moja robota.
 Jeśli poziom nie chce pokazać drabiny, rozbij więcej skał albo wybij więcej zębów.
 Moje kolana mówią, że będzie padać. Moje kolana nigdy się nie pomyliły.
 Za gorąco. Idź zawracać głowę mojemu wnukowi.
 W Głuchą Noc nosiło się kiedyś lampy pod bramę kopalni. Nie pamiętam, po co ani czemuśmy przestali.
 Zimno jest zdrowe. Dokręca nity.
-Machasz całkiem porządnie. Jak na kogoś wychowanego na łyżkach.
+Machasz całkiem porządnie. Jak na kogoś, kto dotąd dźwigał najwyżej łyżkę.
 Mój mąż zapieczętował głębokie drzwi, a do śniadania już tego nie pamiętał. Zatrzymałam jego rękawice. Jest na nich olej do lamp.
 Migotyt. To jest na dnie. Światło, które spadło i nie umiało wrócić na górę.
 Zejdziesz tam i wrócisz. To nie nadzieja. To polecenie.
-Ha! Haaa! To się nazywa rzemiosło. Stara baba hałasuje przez ciebie.
+Ha! Haaa! To się nazywa rzemiosło. Patrz no, starą babę ucieszy{łeś|łaś}.
 Dobre. Użyteczne. Siadaj, bo ciepło ucieka.
 Może być. Połóż tam.
 I co mam z tym zrobić? Zapłakać?
@@ -215,7 +215,7 @@ Wełna, krosno, płótno. Płacą za nie cztery razy tyle co za runo, a jest to 
 Farbuję tym, co da las. Czarny bez, łupiny cebuli, jedna niefortunna żaba.
 Hollis rozmawia z krowami. Ja rozmawiam z Hollisem. Wszystko się układa.
 Strzyżenie. W maśle są kłaczki.
-Tkam na ganku, a rąbki zostawiam wiatrowi.
+Tkam na ganku, a frędzle plącze mi wiatr.
 Nagle wszyscy naraz chcą szalików, jakby zimno było niespodzianką.
 Wejdź i przymierz to dla mnie. Stój spokojnie, poprawię kołnierz. Och, od razu wyglądasz cieplej.
 Zaczęłam coś dla ciebie. Ma rękawy. Więcej nie powiem.
@@ -235,7 +235,7 @@ Zanim stała się kopalnią, była schodami. Ktoś chciał zejść, popatrzeć n
 Góra zrzuca płaszcz.
 Źródła są ciepłe. Nawet pustelnicy mają kolana.
 Drzewa tak dobrze umieją odpuszczać. Ćwiczę.
-Jeden ślad na świeżym śniegu. Potem drugi. Tym jest to wszystko.
+Jeden ślad na świeżym śniegu. Potem drugi. I na tym wszystko polega.
 Mówisz do mnie jak do sąsiada. Chyba nim jestem. To niepokojące.
 Byłem kiedyś górnikiem. Tamtej nocy wyszło nas siedemnastu. Powiedziano nam, że to szczęście.
 To nie było szczęście. To była dziewczyna z lampą. Trzydzieści lat siedzę na tej górze i próbuję sobie przypomnieć jej twarz.
@@ -253,9 +253,9 @@ Tylko jeden homar na dwa miliony jest błękitny, a ja złapałam cztery. Policz
 Jak bierze, trzymaj rybę w zielonym. Nie szarp. Wszyscy szarpią.
 Oko straciłam przez krakena. Albo przez korek. Zależy, kto stawia.
 Sardynki wróciły, niech im morze błogosławi te głupie pyszczki.
-Rankami ośmiornica. Mądra jak adwokat i dwa razy przystojniejsza.
+Rankami trafia się ośmiornica. Mądra jak adwokat i dwa razy przystojniejsza.
 Łosoś idzie, liść leci, kolano strzyka. Pełen zestaw.
-Nocą kałamarnice. Ubierz się ciepło i nie śpiewaj. Nie znoszą śpiewu.
+Nocą biorą kałamarnice. Ubierz się ciepło i nie śpiewaj. Nie znoszą śpiewu.
 To? To jest *mgiełka*. Jadałam bardziej mokre zupy.
 Możesz być, rzepo. Wzięłabym cię do załogi. Ino pod pokład. Na początek.
 Było na tym brzegu światło. Widać je było na dziewięć mil. A potem jednej nocy zgasło i razem z nim trzy dobre statki.
