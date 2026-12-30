@@ -94,7 +94,7 @@ fn every_scheduled_spot_exists_and_is_reachable() {
 #[test]
 fn doors_go_both_ways() {
     for id in STATIC_MAPS {
-        if id == MapId::Void {
+        if matches!(id, MapId::Void | MapId::LostOffice) {
             continue;
         }
         let m = static_map(id);

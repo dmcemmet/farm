@@ -43,6 +43,9 @@
 @ Rufus Rufus Rufusa Rufusowi Rufusa Rufusem Rufusie
 Captain Wray = Kapitan Wray
 Mr Plimm = Pan Plimm
+Mrs Pell = Pani Pell
+The Lost Property Office = Biuro Rzeczy Znalezionych
+A new game opens in the city, with the letter that brings you to Wickmere. = Nowa gra zaczyna się w mieście, od listu, który sprowadza cię do Wickmere.
 
 = Maren Tallow, Rowan Ashby, Sable Wren, Toby Fennick, Juniper Quill, Caspian Rook, Linnea Frost, Emeric Stone, Barnaby Quill, Hesper Quill, Dot Fennick, Gus Fennick, Pim Fennick, Mina Penhallow, Oswin Penhallow, Poppy Penhallow, Bram Ashby, Greta Stone, Hollis Marsh, Edda Marsh, Nettie Crabbe, Isolde Vane, Ottilie Crane, Jory Crane, Wren Halloway, Percival Thorne, Bettany Rudd, Cass Rudd, Finn Rudd, Ambrose Lind, Sunniva Lind, Tamsin Reed, Nell Fell, Rufus Lark
 = Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Tom Stone, Mabel, Mochi, Robin, Wickmere, Wickfield, Lanterns of, Lanterns of Wickmere, Xbox, PlayStation, Steam Deck, English, Polski

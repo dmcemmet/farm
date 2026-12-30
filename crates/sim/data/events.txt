@@ -3,6 +3,44 @@
 [arrival]
 when=manual
 fade out
+scene lostoffice 11 5
+place player 11 5 down
+place pell 19 5 left
+hour 18.5
+sky rain
+fade in
+wait 0.8
+narrate Saltreach, the last week of winter. You work at the Lost Property Office.
+narrate People leave things on trains. You tie a tag to each one and find it a shelf. Hardly anybody ever comes to ask.
+move pell 13 5
+face player right
+say pell Eleven umbrellas today, and a trombone. Who loses a trombone?
+say player [happy]Somebody who was tired of carrying it, perhaps.
+say pell And this letter was right at the bottom of the sack. It's been lost since the autumn, poor thing.
+emote pell !
+say pell [surprised]Well, that's odd. It's got your name on it.
+narrate It's from the mayor of a village called Wickmere. 'I'm so sorry to write with sad news. Your great-aunt Odile has died, and she has left you her farm.'
+narrate 'There's a letter from her too. I'm keeping it dry for you. The house needs a roof, and the fields need somebody. Please come, if you can.'
+say player [sad]Great-aunt Odile. She sent me honey every birthday. She always wrote, 'Come and see where it's made.' And I never went.
+say pell How long have you been here now?
+say player Six years. It was only going to be for the winter.
+choice pell You tie tags on things until somebody wants them. And now somebody wants you. What will you do?|I'm going.=a|I've never grown anything in my life.=b|Who'll look after the umbrellas?=c
+label a
+say pell [happy]Good. Go tonight, before you've had time to be sensible about it.
+goto d
+label b
+say pell [happy]Then you'll have something to write to me about. Go on. Take the good coat.
+goto d
+label c
+say pell [happy]They've waited this long. They can wait for me. Go on with you.
+label d
+narrate She writes out one more tag and ties it to your suitcase. It says 'Claimed'.
+move player 11 9
+sfx door
+fade out
+narrate Two trains and one very slow cart later, the road comes to an end at a gate.
+hour 6
+sky sun
 scene farm 40 24
 place barnaby 42 24 left
 place player 38 24 right

@@ -2,6 +2,10 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.2.5
+
+- A new game opens in the city, with the letter that brings you to Wickmere.
+
 ## 0.2.4
 
 - Hold the button and walk to till, sow, water or pick a whole row.

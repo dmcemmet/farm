@@ -261,7 +261,7 @@ pub(super) fn view(key: &str) -> &str {
 }
 pub(super) fn places() -> String {
     let mut o = String::from("![Map of the village](../img/map_town.png)\n\n");
-    let all = sim::map::STATIC_MAPS.iter().filter(|m| **m != MapId::Void);
+    let all = sim::map::STATIC_MAPS.iter().filter(|m| !matches!(m, MapId::Void | MapId::LostOffice));
     let (out, inside): (Vec<MapId>, Vec<MapId>) = all.copied().partition(|m| m.outdoor());
     for (head, v) in [("Out of doors", out), ("Indoors", inside)] {
         let _ = writeln!(o, "## {head}\n");

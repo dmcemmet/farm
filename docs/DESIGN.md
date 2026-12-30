@@ -12,6 +12,8 @@ Odile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, tog
 
 The village thought the lantern's light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting: nobody remembered that Isolde had ever lived. Only Odile and Vesper the moth knew, and Odile kept the farm alone until she left it to you.
 
+You come from Saltreach, the city up the coast. For six years you've tied tags on what other people leave on trains, at the Lost Property Office, until Barnaby's letter turns up in a sack, lost since the autumn, with your name on it. Mrs Pell, who works beside you, ties the last tag to your suitcase: *Claimed*. The game opens there (`lostoffice`, which nobody goes back to).
+
 Each flame you bring back returns a piece of that night.
 
 | Act | Flame | Asks for |

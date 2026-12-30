@@ -28,7 +28,8 @@ pub struct Extra {
 }
 
 /// People who pass through a story without moving in.
-pub const STRANGERS: [(&str, &str, &str); 7] = [
+pub const STRANGERS: [(&str, &str, &str); 8] = [
+    ("pell", "Mrs Pell", "skin:e4bc9c hair:bun haircol:b8b0a8 eye:5a6a5a top:vest topcol:9a6a44 under:f0e8d4 bottom:4a4644 acc:glasses,square,wrinkles,pencil,tilt-2,soft build:stout"),
     ("captain", "Captain Wray", "skin:a8704c hair:braid haircol:c8c4bc eye:4a6a6a top:coat topcol:6a3a34 under:f0e8d8 bottom:3a3a3c acc:hat_captain,earrings,square,keen,wrinkles,tilt2,smirk build:tall"),
     ("surveyor", "Mr Plimm", "skin:f0d0b4 hair:swept haircol:6a5a4a eye:5a6a6a top:coat topcol:6a6e68 under:f4f0e4 bottom:4a4a48 acc:glasses,bowtie,pencil,long,tilt-2,shy build:lanky"),
     ("ada", "Ada Marlow", "skin:d8a888 hair:bun haircol:8a7a6a eye:4a6a5a top:coat topcol:5a7a6a under:f0e4cc bottom:4a4440 acc:scarf,satchel,round,wrinkles,tilt3,wistful build:adult"),

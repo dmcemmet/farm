@@ -272,19 +272,19 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         }
         Ok(())
     }),
-    ("a new game never shows the house before the farm", || {
+    ("a new game never shows the house before its first scene", || {
         let mut r = Rig::new(1440, 810);
         r.g.start(sim::World::new(5, "Robin", "Wickfield", Default::default()), 0);
         for i in 0..200 {
             r.step();
-            if r.g.w.p.map == sim::MapId::Farm {
+            if r.g.w.p.map == sim::MapId::LostOffice {
                 return Ok(());
             }
             if let Some(p) = r.picture().px.iter().find(|p| [16, 8, 0].iter().any(|s| *p >> s & 255 > 60)) {
                 return Err(format!("frame {i} shows {p:x}"));
             }
         }
-        Err("never got to the farm".into())
+        Err("the first scene never came".into())
     }),
     ("the atlas has room", || {
         let bad = std::sync::Mutex::new(vec![]);

@@ -394,3 +394,18 @@ style=shop
 #######DD#################
 use G=pigeonholes*3 Y=calendar V=postcards T=scales S=sacks K=parcels N=nightstand W=wardrobe:0 a=armchair:2
 spots 0=bed_rufus:b 3=counter 4=table:c
+[lostoffice]
+style=office
+########################
+##w#####KwG##w#H##w#####
+#A.B...............V.E.#
+#.....l.........l......#
+#......................#
+#T......rrrrrrrr.....S.#
+#.......CCCCCCCC.......#
+#U.....................#
+#..E.V............B.A..#
+#......................#
+#p...T............U...p#
+###########DD###########
+use A=lostrack:0*2 B=lostrack:1*2 V=lostrack:2*2 E=lostrack:3*2 G=pigeonholes*3 K=wallclock H=hooks*2 U=umbrellas T=trunks S=sacks

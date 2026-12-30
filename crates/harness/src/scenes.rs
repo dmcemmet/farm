@@ -85,6 +85,26 @@ fn wild(season: u32, hour: f32, map: sim::MapId, steps: usize) -> Rig {
     r.run(steps);
     r
 }
+/// The start of a new game, up to the line with these words in it.
+fn opening(words: &str) -> Rig {
+    let mut r = Rig::new(1440, 810);
+    r.g.start(World::new(5, "Robin", "Wickfield", Avatar::default()), 0);
+    for _ in 0..200 {
+        for _ in 0..900 {
+            r.step();
+            if r.g.talk.is_some() {
+                break;
+            }
+        }
+        if r.g.talk.as_ref().is_none_or(|t| t.text.contains(words)) {
+            break;
+        }
+        r.g.w.scene_advance(0);
+        r.g.talk = None
+    }
+    r.run(400);
+    r
+}
 fn floor(n: u32) -> Rig {
     let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
         w.p.sel = 5;
@@ -303,18 +323,11 @@ pub const SCENES: &[Scene] = &[
         r
     }),
     ("title_credits", || title(Page::Credits)),
-    ("arrival", || {
-        let mut r = Rig::new(1440, 810);
-        r.g.start(World::new(5, "Robin", "Wickfield", Avatar::default()), 0);
-        for _ in 0..900 {
-            r.step();
-            if r.g.talk.is_some() {
-                break;
-            }
-        }
-        r.run(200);
-        r
-    }),
+    ("opening", || opening("find it a shelf")),
+    ("opening_letter", || opening("your name")),
+    ("opening_choice", || opening("What will you do")),
+    ("opening_road", || opening("Two trains")),
+    ("arrival", || opening("There you are")),
     ("farm_spring", || done(Rig::world(0, 9, 10.0).at(Farm, 44, 23, Dir::Down))),
     ("farm_soil", || {
         done(Rig::world(0, 9, 11.0).at(Farm, 50, 34, Dir::Down).with(|w| {

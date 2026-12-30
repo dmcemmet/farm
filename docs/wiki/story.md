@@ -35,7 +35,7 @@ The main story, in order.
 
 | Scene | When | What happens |
 |---|---|---|
-| **Arrival** | at the very start | Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two. |
+| **Arrival** | at the very start | One wet evening at the Lost Property Office in Saltreach, a letter turns up in a sack, months late, with your name on it: your great-aunt Odile has left you a farm. Two trains and a slow cart later, Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two. |
 | **Vesper Wakes** | in [Farmhouse](places.md#farmhouse), from day 3 | A very large moth is in your kitchen. Vesper tells you about the Long Lantern and its four lost flames, and teaches you your first spell, Dewfall. |
 | **The Argument in the Square** | in [Wickmere Village](places.md#town), from day 2 | Barnaby, Bram and Hesper explain why half the village is boarded up, and ask you to help mend it. The first notice goes up. |
 | **The Mine Gate** | on [Hollow Ridge](places.md#mountain), after meeting Vesper, town rank 2 | Barnaby advises against it. Greta doesn't. The gate is rusted through, and one good hit does it. |

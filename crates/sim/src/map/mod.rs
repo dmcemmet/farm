@@ -39,6 +39,8 @@ pub enum MapId {
     LampHouse,
     Bakery,
     PostOffice,
+    /// In the city, where the story begins. Nobody ever goes back.
+    LostOffice,
 }
 
 use MapId::*;
@@ -51,9 +53,10 @@ use interior::*;
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 29] = [
+pub const STATIC_MAPS: [MapId; 30] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
+    LostOffice,
 ];
 
 impl MapId {
@@ -89,6 +92,7 @@ impl MapId {
             LampHouse => "lamphouse",
             Bakery => "bakery",
             PostOffice => "postoffice",
+            LostOffice => "lostoffice",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -126,6 +130,7 @@ impl MapId {
             LampHouse => "The Lamp House",
             Bakery => "Fennick & Fell, Bakers",
             PostOffice => "The Post Office",
+            LostOffice => "The Lost Property Office",
         }
     }
     /// Where something happens: `in the Whisperwood`.

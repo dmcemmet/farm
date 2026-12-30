@@ -8,7 +8,7 @@ cargo run --release -p harness -- <command> [part of a name]
 
 | Command | What it does | In `cargo test` | In CI |
 |---|---|---|---|
-| `play` | 33 scripted sessions. Grow a turnip by keyboard, till with a stick, click to walk, pinch, catch a fish, fight, save and load. Input goes in as presses; results are read from the world. | yes | yes |
+| `play` | 34 scripted sessions. Grow a turnip by keyboard, till with a stick, click to walk, pinch, catch a fish, fight, save and load. Input goes in as presses; results are read from the world. | yes | yes |
 | `checks` | Every item, face, mood and sprite is distinct and not empty. The interface stays on screen. The atlas has room. | yes | yes |
 | `golden` | Compares 150 scenes with `crates/harness/goldens`. Fails if over 0.5% of pixels change noticeably, and writes a picture of the difference to `out/golden`. | | Linux |
 | `gpu` | Draws every scene, and one long session, on the graphics card and compares with the reference renderer. | | Linux, software Vulkan |
