@@ -274,7 +274,7 @@ pub fn ruined(kind: &str, var: u32, season: usize, lit: bool, empty: bool) -> Op
             board(&mut im, a, y + ph / 4 - 1 + tilt, b, y + ph / 4 - 1 - tilt, PLANK[n % 3]);
             board(&mut im, a, y + ph * 3 / 4 - 1 - tilt, b, y + ph * 3 / 4 - 1 + tilt, PLANK[(n + 1) % 3]);
         }
-        let (a, b) = if kind == "barn" { (dx - 9, dx + 25) } else { (dx - 4, dx + 19) };
+        let (a, b) = if matches!(kind, "barn" | "museum") { (im.w / 2 - 22, im.w / 2 + 21) } else { (dx - 4, dx + 19) };
         board(&mut im, a, h - 31, b, h - 27, PLANK[0]);
         board(&mut im, a, h - 14, b, h - 18, PLANK[2]);
         // slates in the grass

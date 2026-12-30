@@ -75,6 +75,8 @@ winter+b: Poppy sits in here when it's cold. She doesn't talk. She writes down h
 y6+b: That girl with the new forge asked me how I get the edge. I showed her. Gran says I shouldn't give it away. She'd already shown her the anvil.
 y4+c: Ambrose left me his tools. In his way. He just moved the box a bit closer to my side of the bench, every week, until it was mine.
 b: Rufus tied his bag up with string for eight years. I couldn't watch it any more. It's only a buckle.
+f.varley_here+!f.varley_over: He wanted iron for his chimney. I said I was busy. I'm not.
+f.varley_over: That watch. I'd like to get it going one day. Don't tell him.
 == The Bottom Drawer :: Emeric makes delicate things in secret.
 - Don't open that. That's... you've opened it.
 * The drawer is full of iron flowers. They're as thin as paper. There's a bee on one of them.

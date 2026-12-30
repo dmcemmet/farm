@@ -36,7 +36,7 @@ impl World {
         match self.obj(m, x, y).cloned() {
             Some(Obj::Chest(v)) if v.iter().all(|s| s.is_none()) => {
                 self.remove(m, x, y);
-                self.give(Stack::new(it("chest"), 1));
+                self.drop_at(x, y, Stack::new(it("chest"), 1));
             }
             Some(Obj::Chest(_)) => {
                 self.toast("Empty the chest first.");
@@ -44,18 +44,24 @@ impl World {
             }
             Some(Obj::Machine { id, input, out, .. }) => {
                 self.remove(m, x, y);
-                self.give(Stack::new(id, 1));
+                self.drop_at(x, y, Stack::new(id, 1));
                 if let Some(s) = out.or(input) {
-                    self.give(s)
+                    self.drop_at(x, y, s)
                 }
             }
             Some(Obj::Deco(id)) => {
                 self.remove(m, x, y);
-                self.give(Stack::new(id, 1));
+                self.drop_at(x, y, Stack::new(id, 1));
             }
             _ => return,
         }
         self.sfx("pickup");
+    }
+
+    /// Something small goes into the ground from your hand.
+    fn sown(&mut self, t: (i32, i32)) {
+        (self.p.stoop, self.p.stoop_at) = (STOOP, (t, None));
+        self.fx("sow", t.0, t.1)
     }
 
     /// Use a non-tool item on a tile.
@@ -94,9 +100,15 @@ impl World {
                             return;
                         }
                         self.p.take_held(1);
-                        self.soil.get_mut(&t).unwrap().crop =
-                            Some(Crop { item: def.item, stage: 0, day: 0, regrowing: false, dead: false });
+                        let bed = self.soil.get_mut(&t).unwrap();
+                        // what had come up is pulled out to make room
+                        let weedy = std::mem::take(&mut bed.wild) > 0;
+                        bed.crop = Some(Crop { item: def.item, stage: 0, day: 0, regrowing: false, dead: false });
                         self.sfx("plant");
+                        self.sown(t);
+                        if weedy {
+                            self.fx("leaf", x, y)
+                        }
                         self.count("plant", 1);
                     }
                     None if pressed => {
@@ -138,6 +150,7 @@ impl World {
                         so.fert = Some(s.id);
                         self.p.take_held(1);
                         self.sfx("plant");
+                        self.sown(t)
                     }
                 }
             }
@@ -253,8 +266,8 @@ impl World {
                 for y in py - 4..=py + 4 {
                     for x in px - 4..=px + 4 {
                         if let Some(z) = self.soil.get_mut(&(x, y)) {
-                            z.water = true;
-                            self.fx("water", x, y);
+                            let new = !std::mem::replace(&mut z.water, true);
+                            self.fx(if new { "wet" } else { "water" }, x, y);
                         }
                     }
                 }

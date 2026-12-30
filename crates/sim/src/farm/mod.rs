@@ -35,6 +35,9 @@ pub fn grow(c: &mut Crop) {
     }
 }
 
+/// How overgrown a bed can get. The next step after that, it is a bed no more.
+pub const WILD: u8 = 3;
+
 impl World {
     pub fn harvest(&mut self, x: i32, y: i32) -> bool {
         let Some(s) = self.soil.get(&(x, y)).cloned() else { return false };
@@ -64,15 +67,21 @@ impl World {
         if self.p.perk("bounty") && self.rng.chance(0.2) {
             n += 1
         }
-        self.give(Stack { id: def.item, n: 1, q, of: None });
+        self.drop_at(x, y, Stack { id: def.item, n: 1, q, of: None });
         if n > 1 {
-            self.give(Stack { id: def.item, n: n - 1, q: 0, of: None })
+            self.drop_at(x, y, Stack { id: def.item, n: n - 1, q: 0, of: None })
         }
         // Stardew's formula: 16 * ln(0.018 * price + 1)
         let xp = (16.0 * (0.018 * def.item.def().price as f32 + 1.0).ln()).round() as u32;
         self.xp(S_FARM, xp);
         self.count("harvest", 1);
-        self.fx("leaf", x, y);
+        self.fx("pick", x, y);
+        if q > 1 {
+            self.fx("sparkle", x, y)
+        }
+        if self.p.act.is_none() {
+            (self.p.stoop, self.p.stoop_at) = (STOOP, ((x, y), Some(def.item)))
+        }
         self.sfx("harvest");
         let so = self.soil.get_mut(&(x, y)).unwrap();
         if def.regrow > 0 {

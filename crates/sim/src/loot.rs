@@ -123,15 +123,19 @@ impl World {
                 }
                 self.p.gold += (60 + floor * 14) as i64;
                 self.toast(format!("+{}g", 60 + floor * 14));
-                self.give(Stack::new(it(bar), 2));
-                self.give(Stack::new(it(r.pick(gem)), 1));
+                self.drop_at(x, y, Stack::new(it(bar), 2));
+                self.drop_at(x, y, Stack::new(it(r.pick(gem)), 1));
             }
             URN => {
                 self.sfx("rockbreak");
                 match r.below(10) {
-                    0..=3 => self.give(Stack::new(it(r.pick(gem)), 1)),
-                    4..=6 => self.give(Stack::new(it("old_coin"), 1)),
-                    7 => self.give(Stack::new(it(r.pick(&["bone_flute", "clay_doll", "carved_tablet", "miners_lamp"])), 1)),
+                    0..=3 => self.drop_at(x, y, Stack::new(it(r.pick(gem)), 1)),
+                    4..=6 => self.drop_at(x, y, Stack::new(it("old_coin"), 1)),
+                    7 => self.drop_at(
+                        x,
+                        y,
+                        Stack::new(it(r.pick(&["bone_flute", "clay_doll", "carved_tablet", "miners_lamp"])), 1),
+                    ),
                     _ => self.toast("Dust, and a very surprised beetle."),
                 }
             }
@@ -148,7 +152,7 @@ impl World {
                     ("rusted_key", 1),
                     (ore, 6),
                 ]);
-                self.give(Stack::new(it(i), n));
+                self.drop_at(x, y, Stack::new(it(i), n));
                 // the seventeen, and the ones before them
                 if self.stat("searched") % 4 == 1 {
                     self.ev.push(Ev::Note(NOTES[(self.stat("searched") / 4) as usize % NOTES.len()].into()))

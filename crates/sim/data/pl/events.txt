@@ -1,5 +1,6 @@
 [arrival]
 Otóż i ty! Uwaga na osty, uwaga na grabie, uwaga na... właściwie na wszystko. Witaj na farmie Wickfield!
+Jestem Barnaby Quill i mieszkam przy rynku. Aha, i jestem burmistrzem. Zawsze zapominam o tym wspomnieć.
 Twoja cioteczna babka Odile prowadziła to gospodarstwo sama przez trzydzieści lat. Zostawiła je tobie. Zaznaczyła to bardzo wyraźnie.
 Od tamtej pory trochę zdziczało. Burze zerwały dach ze stodoły, z kurnika i kawałek z domu. Z wioską jest, prawdę mówiąc, podobnie.
 Gdy znajdziesz trochę drewna na zbyciu, podejdź do którejś ruiny. Po dachach będą chodzić ludzie Brama.
@@ -18,7 +19,7 @@ Kto o coś dba, temu na rękach zostaje Esencja. Przynieś ją do mojej kapliczk
 Znasz już zaklęcie Rosa! Podlewa ziemię wokół ciebie. (Mana: 2)
 [works_begin]
 Ach, @! Akurat się kłócimy. Robimy to każdej wiosny. Chodzi o domy.
-Pół wsi zabite deskami. Dachy w środku, podłóg brak. Zresztą widzisz.
+Pół wsi zabite deskami. Dachy zapadnięte, podłóg brak. Zresztą widzisz.
 Była taka zima, trzydzieści lat temu. Zalało kopalnię, lampa zgasła, a burze zrywały dachówki jak karty.
 Ludzie wyjechali na północ na jeden sezon. Mieli wrócić. Chyba nikt nigdy nie postanowił, że nie wróci.
 Co roku mówimy, że naprawimy to za rok. Prawda jest taka, że zawsze brakowało rąk. A teraz jest o jedną parę więcej.
@@ -203,8 +204,8 @@ Okryj ją kocem. | Nastaw wodę na herbatę.
 Opiekuję się wszystkimi. Nie zauważyłam, że po drugiej stronie też ktoś jest.
 [emeric_2]
 Ty. Szczypce. Trzymaj to. Nie upuść.
-Spokojnie. Dobrze. Nawet drgnięcia. | W środku drgnęło. | A co robimy?
-Heh. U mnie też w środku.
+Spokojnie. Dobrze. Ręka ci nawet nie drgnęła. | W środku cały czas drżę. | A co robimy?
+Heh. To jest nas dwoje.
 Zawias. ...Ozdobny zawias. Z taką małą różą. Nie mów babci.
 [emeric_6]
 Źródła są dobre na oparzenia. I do myślenia. W tym drugim nie jestem za dobry.
@@ -229,7 +230,7 @@ Zostaw mu lampę na progu. | Zamknij okiennice.
 Rano lampa jest pusta, a ktoś poprawił przekrzywioną furtkę.
 Czeka chwilę. Potem odchodzi powoli, tak jak odszedłby człowiek.
 [isolde_visit]
-Przyszłam zobaczyć okno w kuchni. Wyrzucała przez nie rzepy. *We mnie*.
+Przyszłam zobaczyć okno w kuchni. Odile ciskała przez nie rzepami. *We mnie*.
 Jej krzesło wciąż tu stoi. Dziękuję. Usiądę na nim i ponarzekam na twoje płoty.
 Isolde Vane zajmuje wolny pokój w domu przy latarni. Ma trzydzieści lat plotek do nadrobienia.
 [year3]
@@ -296,7 +297,7 @@ Barnaby osusza kartkę bibułą, składa ją raz i zapomina wygłosić przemowę
 STATEK! STATEK! To STATEK! Tym razem nie zmyślam!
 Widzę, że statek, Finn. Mam oczy. ...Mam port.
 Nisko siedzi. Ma ładunek! To nie żaden kuter, to porządny kupiec!
-Proszę o zgodę na dobicie! Czy Crabbe wciąż jest tutejszą zarazą portową?
+Proszę o zgodę na dobicie! Czy Crabbe wciąż jest postrachem tego portu?
 ...Tilly Wray? Mała TILLY? Zwymiotowałaś mi do kapelusza!
 Teraz kapitan Wray, proszę pani. O tym kapeluszu opowiadałam każdej swojej załodze.
 Jest na to formularz. Nie używałam go od trzydziestu lat. Atrament wysechł. | Przyniosę atrament. | Po prostu ich wpuść.
@@ -361,7 +362,7 @@ Napisałem bardzo długą przemowę. Był w niej żart o kozie.
 Patrzy na kartkę. Patrzy na salę. Chowa kartkę do kieszeni.
 Byłem burmistrzem trzydzieści pięć lat. Teraz przestanę. Dziękuję.
 ...I to wszystko?
-Tak. Chyba tak. Czuję się dość wysoki.
+Tak. Chyba tak. I czuję się tak, jakbym urósł.
 Mój chłopiec. Chodź, siadaj. Kolacja ci stygnie.
 To kto teraz będzie? Ja będę! DARMOWA ZUPA RYBNA!
 Ani mi się waż. Sprzedałabyś most. ...Ktoś musi naprawić te rury.
@@ -477,3 +478,76 @@ Nikt nie musi się rozglądać. Wszyscy wiedzą, gdzie stoisz.
 A więc to już wszyscy. To jest wieś.
 Mówiłam im, że to MAŁA armata!
 Rada Wybrzeża odpisuje po miesiącu. List jest bardzo krótki. Stoi w nim: „Odnotowano”. Greta oprawia go w ramkę.
+[varley_comes]
+@! Dobrze, że jesteś. Ten pan przyjechał porannym dyliżansem. Ma plan dla wioski i przywiózł rysunki.
+Conrad Varley, firma Varley Światło i Energia. Buduję lampy, które nigdy nie gasną. Największą z nich chciałbym postawić tutaj, w Wickmere.
+Na Cyplu Latarni stanęłaby fabryka z wysokim kominem i jedną wielką lampą. Starą wieżę trzeba by oczywiście rozebrać. W zamian na każdej ulicy świeciłoby się przez całą noc, a trzysta osób miałoby pracę.
+Trzysta? Nas jest ledwie czterdzieścioro, kochany. Gdzie ich pan pomieści?
+W nowych domach, proszę pani. Potrzebowałbym na nie błoni, sadu i tego starego cmentarza przy dolnej ulicy.
+Na tym starym cmentarzu leży mój mąż.
+Zostałby przeniesiony z całą troską. Nie jestem okrutny. Uważam tylko, że żywi są ważniejsi od kamieni.
+To ty prowadzisz teraz farmę, prawda? Co o tym sądzisz? | Nie potrzebujemy fabryki. | Dlaczego akurat tutaj?
+Na początku wszyscy tak mówią. A potem widzą swoją ulicę oświetloną od końca do końca i pytają, czemu nie przyjechałem wcześniej.
+Bo pod tą górą leży migot, i to tyle, że wystarczy na oświetlenie całego wybrzeża. I dlatego, że ta wioska wie najlepiej, co się dzieje, kiedy lampa gaśnie.
+Nic nie jest postanowione! Ma od rady pismo, które pozwala mu przygotować plany. Kiedy będą gotowe, wszyscy nad nimi zagłosujemy.
+Zobaczycie w wiosce paliki z żółtymi wstążkami. Pokazują tylko, co gdzie stanie. Życzę wszystkim miłego dnia.
+Był bardzo uprzejmy. Ale ani razu nie zapytał, czy my tego chcemy.
+Myślałem, że chodzi o nowe dachy, @. Podpisałem pismo, zanim doczytałem je do końca. Zapytasz ludzi, co o nim myślą? Tobie powiedzą rzeczy, których mnie by nie powiedzieli.
+[varley_offer]
+Dzień dobry. Mam nadzieję, że nie przeszkadzam. Chciałem zobaczyć farmę na własne oczy. Jest bardzo zadbana.
+Powiem wprost. Fabryka będzie potrzebować kolei, a tory muszą przejść przez tę ziemię. Dziś daję za całość trzydzieści tysięcy w złocie.
+Co ty na to? | Nie jest na sprzedaż. | Dostałem ją w spadku. | Muszę to przemyśleć.
+Z mojego doświadczenia wszystko jest na sprzedaż. Trzeba się tylko dowiedzieć, czego komu brakuje.
+Odile Vane, tak. Napisałem do niej cztery długie listy. Przysłała jedną odpowiedź. Brzmiała „Nie” i była podkreślona.
+Proszę bardzo. Ale nie za długo. Następna oferta będzie niższa.
+Odwraca się do wyjścia. Potem dostrzega lampę przy drzwiach domu i przystaje.
+Przy drzwiach stoi lampa. Moja matka też tak robiła. Paliła ją co noc, całymi latami, na wypadek, gdyby ktoś wrócił do domu.
+Przez chwilę wygląda, jakby zapomniał, po co przyszedł. Potem poprawia kapelusz i wraca na drogę.
+To był pan Varley? Wczoraj przyszedł do mnie na pocztę i zapytał, do kogo należy Cypel Latarni. Powiedziałem, że nie wiem.
+Ale przypomniała mi się paczka, która leży u nas na zapleczu. Od lat. Zajrzyj do mnie w tej sprawie, dobrze? Jestem prawie pewien, że jest dla ciebie.
+[varley_night]
+Od rana na cyplu stanął stalowy maszt. Pod nim, z ręką na dźwigni, czeka pan Varley.
+W samą porę. To jest jedna lampa. Fabryka będzie miała ich czterdzieści.
+Proszę! Spójrzcie na ulice! Nikt w Wickmere nie musi się już nigdy bać ciemności.
+Spójrzcie w górę. Gwiazdy zniknęły. Wszystkie.
+Mniejsza o gwiazdy! Gaś to! Łódź płynie do brzegu!
+Więc ta lampa im pomoże. Widzą brzeg.
+Widzą światło tam, gdzie nigdy żadnego nie było! Myślą, że to lampa portowa, i płyną prosto na nią! A tam są same skały!
+Nie zawrócą, póki nie zgaśnie! | Panie Varley, proszę ją zgasić! | Sam pociągnę za dźwignię.
+On się nie rusza. Wpatruje się w wodę, a twarz ma białą jak papier. Sięgasz obok niego i pociągasz za dźwignię.
+Przebiegasz obok niego i pociągasz za dźwignię. Nie próbuje cię zatrzymać. Wpatruje się w wodę, a twarz ma białą jak papier.
+Znowu jest ciemno. Słychać krzyki, a potem łopot przerzucanego żagla. Łódź odpływa. Od skał dzieliło ją dwanaście metrów.
+Odpłynęli! Są bezpieczni! To był młody Jory, wracał z sieciami.
+Światło ma ratować ludzi. Tylko po to jest.
+Nie wtedy, kiedy stoi w złym miejscu, chłopcze. Wtedy jest gorsze niż żadne. Każdy marynarz by ci to powiedział.
+Tak. Jeden mi powiedział, dawno temu. ...Dobranoc.
+Widzisz, @? Ja już kiedyś widziałam taką twarz. Miał ją człowiek, którego trzydzieści lat temu znalazłam na plaży. Przyjdź do mnie, jak będzie chwila.
+[varley_vote]
+Pod wieżę przyszła cała wioska. Nikt nie przyniósł krzesła, bo nikt nie zamierza zostać długo.
+Wszyscy widzieliście plany. Trzysta miejsc pracy i światło na każdej ulicy. Wykupiłem wasze długi i mógłbym jutro zażądać zwrotu. Wolałbym tego nie robić. Chcę od was tylko jednego słowa: tak.
+To proszę żądać ode mnie! Prędzej będę sprzedawać zupę z taczki, niż zagłosuję na tak ze strachu.
+Pracowałem pod tą górą, panie Varley. To migot trzyma tam ciemność w spokoju. Kto wykopie go do końca, ten się dowie, co powstrzymywał.
+A ja bym chciała, żeby mój mąż został tam, gdzie jest.
+Czyli wszyscy wolicie ciemność! Pozwoliliście, żeby zgasła wasza lampa, a mój ojciec utonął, szukając jej światła!
+Nikt się nie odzywa. Burmistrz Barnaby zdejmuje kapelusz.
+On ma rację. Tamtej zimy to ja byłem burmistrzem. Światło powinno było się palić, a się nie paliło. To ja miałem tego dopilnować, panie Varley. Nie mam nic na swoje usprawiedliwienie i bardzo mi przykro.
+Nie wiedzieliśmy, jak się nazywał twój ojciec. Ale siedziałam przy nim do rana, a potem pochowaliśmy go między swoimi. Odtąd każdej wiosny miał kwiaty.
+Kwiaty? Przez trzydzieści lat? | Nigdy nie był tu sam. | Nowe domy stanęłyby na jego grobie. | Chciał pan tylko, żeby ludzie byli bezpieczni.
+Tak. Teraz to widzę. Przez cały ten czas myślałem, że o nim zapomnieliście. A wy się nim opiekowaliście. To ja nie wiedziałem, gdzie jest.
+Wiem. Sam narysowałem tę linię na mapie, od linijki. Nikogo nie zapytałem, co pod nią jest.
+Tak. A potem zapaliłem jedną lampę i omal nie utopił się przez nią chłopak. Od tamtej pory nie śpię.
+W takim razie głosujmy. Kto jest za budową fabryki, niech podniesie rękę.
+Nikt nie podnosi ręki. Pan Varley patrzy na wszystkich, a potem sam chowa ręce do kieszeni.
+Zatem fabryki nie będzie. I tak nie mógłbym jej tu postawić. Cypel należy do farmy, a akt własności leży tam od tygodni. Można mnie było z nim odprawić. Zamiast tego dostałem zegarek ojca.
+Wyjmuje z płaszcza plik papierów. To umowy pożyczek. Drze je na pół, jedną po drugiej, i oddaje kawałki Dot.
+Paliki i maszt znikną do rana. A potem, jeśli nikt nie ma nic przeciwko, chciałbym zobaczyć, gdzie leży.
+Proszę mnie wziąć pod rękę, kochany. Zaprowadzę pana. Dobrze znam tę drogę.
+[varley_stone]
+Na krzyżu marynarza jest nowa mosiężna tabliczka. Jego kapelusz wciąż tam wisi i ktoś go wyczyścił.
+„Joseph Varley, z „Margery”. Wrócił do domu za światłem”. Dziękuję. Sam nie znalazłbym tych słów.
+Znalazła je Hesper. Ja tylko wyryłem.
+Dziś wracam na północ wybrzeża, @. Obiecałem pracę trzystu osobom i teraz muszę znaleźć im coś lepszego do zbudowania.
+Nie bardzo wiem, jak się z tym miejscem pożegnać. | To bez pożegnania. Proszę go odwiedzać. | Co pan zbuduje?
+Bardzo bym chciał. Mógłbym przyjeżdżać piątkowym dyliżansem, jeśli Dot sprzeda mi jeszcze miskę zupy.
+Chyba małe lampy. Po jednej dla każdego portu, we właściwym miejscu. I tym razem najpierw zapytam marynarza. Przyjadę piątkowym dyliżansem i opowiem, jak idzie.
+Daje ci czerwony kamień, przejrzysty jak woda. Miał trafić do wielkiej lampy. Mówi, że teraz to tylko ładny kamień i że bardzo go to cieszy.

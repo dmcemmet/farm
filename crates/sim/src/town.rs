@@ -647,7 +647,7 @@ impl World {
             let (item, n) = r.pick(&pool);
             let npcs: Vec<usize> = (0..DATA.npcs.len())
                 .filter(|i| {
-                    !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine")
+                    !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine" | "varley")
                         && !self.not_arrived(&DATA.npcs[*i].id)
                 })
                 .filter(|i| !self.requests.iter().any(|q| q.npc == *i))
@@ -666,8 +666,25 @@ impl World {
             ];
             let fresh: Vec<&str> = said.into_iter().filter(|s| !self.requests.iter().any(|q| q.text == *s)).collect();
             let text = r.pick(if fresh.is_empty() { &said[..] } else { &fresh });
-            self.requests.push(Request { npc, item, n, gold, renown: 20, until: day + 3 + r.below(3) as u32, text: text.into() });
+            self.requests.push(Request {
+                npc,
+                item,
+                n,
+                gold,
+                renown: 20,
+                until: day + 3 + r.below(3) as u32,
+                text: text.into(),
+                taken: false,
+            });
         }
+    }
+    /// Say yes to a card, with or without the goods in the bag. It goes into the journal.
+    pub fn take_request(&mut self, i: usize) {
+        let Some(r) = self.requests.get_mut(i).filter(|r| !r.taken) else { return };
+        r.taken = true;
+        let t = format!("Taken down: {}", r.item.def().name);
+        self.toast(t);
+        self.sfx("quest")
     }
     pub fn fill_request(&mut self, i: usize) {
         let r = self.requests.remove(i);

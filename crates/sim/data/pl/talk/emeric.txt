@@ -11,7 +11,7 @@ Schowaj się przed deszczem, bo zardzewiejesz. ...To był żart. Ludzie nie rdze
 Zrobiłem ci haczyk, na latarnię. Z takiego złomu, co mi został. ...To nie był złom.
 Babcia mówi, że z tobą rozmawiam więcej niż z nią. Powiedziałem, że ty mniej przerywasz.
 Wiesz, za co cię lubię? Oddajesz narzędzia czyste.
-Gdyby dało się naprawić jedną rzecz na świecie, to co? | Coś wielkiego. | Hm. Zacznij od zawiasów. Większość wielkich rzeczy wisi na małych. | Mój dach. | Dobrze. Uczciwie. Przyniosę drabinę.
+Gdyby dało się naprawić jedną rzecz na świecie, to co? | Coś wielkiego. | Hm. Zacznij od zawiasów. Większość wielkich rzeczy wisi na małych. | Mój dach. | Dobrze. Da się zrobić. Przyniosę drabinę.
 Maren złamała mi najlepsze dłuto. Płakała bardziej niż ja. Zrobiłem jej nowe. Różowe. Nie cierpi go.
 Nie śpiewam. Nucę przy piłowaniu. Jeśli to słyszysz, to nie słyszysz.
 Rowan dał mi sowę. Stoi na półce, nad kowadłem. Widziała już to i owo.
@@ -49,7 +49,7 @@ Na ścianie za krzesłem babci wisi szablon. Na klosz. Większy od człowieka. M
 Tam na górze, w latarni, jest mój nit, trzeci od lewej. Widzę go z łóżka. Trzyma.
 Statki chcą łańcucha, całych kilometrów. Ręce mam już grube jak nogi i śmiesznie przez to chodzę.
 Całą powódź utrzymałem ogień. Jedyny suchy ogień w mieście. Było tu trzydzieści osób. Nikt nie nabrudził.
-Droga to tanie żelazo. I moje gwoździe pojadą w świat. I nie będzie sadu. Nie cierpię, kiedy coś nie jest proste.
+Jak będzie droga, żelazo stanieje. I moje gwoździe pojadą w świat. I nie będzie sadu. Nie cierpię, kiedy coś nie jest proste.
 Mnie wszystko jedno, kto jest burmistrzem, ale babci nie. Zrobiła listę, kto ma kandydować, i jestem na niej. Powiedziałem, że nie. Podkreśliła.
 Przyszedł człowiek z zawiasem. Ze starych drzwi jego mamy. Robota dziadka. Czterdzieści lat. Nawet nie skrzypiał.
 Na tę suszę zrobiłem dziewiętnaście dźwigni do pomp i nic za nie nie biorę. Za wodę się nie bierze.
@@ -75,6 +75,8 @@ Poppy siedzi tu, jak jest zimno. Nic nie mówi. Zapisuje, ile razy wzdycham. Jed
 Ta dziewczyna z nowej kuźni spytała, jak robię ostrze. Pokazałem. Babcia mówi, że nie powinienem tego rozdawać. A sama już pokazała jej kowadło.
 Ambrose zostawił mi swoje narzędzia. Po swojemu. Co tydzień przesuwał skrzynkę trochę bliżej mojej strony stołu, aż zrobiła się moja.
 Rufus osiem lat wiązał torbę sznurkiem. Nie mogłem na to dłużej patrzeć. To tylko klamra.
+Chciał żelaza na komin. Powiedziałem, że jestem zajęty. Nie jestem.
+Ten zegarek. Chciałbym go kiedyś uruchomić. Nie mów mu.
 Dolna szuflada | Emeric robi w tajemnicy delikatne rzeczy.
 Nie otwieraj tego. To... no i otwarte.
 Szuflada jest pełna żelaznych kwiatów. Cienkich jak papier. Na jednym siedzi pszczoła.
@@ -98,10 +100,10 @@ Na bramie przy pomniku jest dwadzieścia sześć rodzajów kwiatów. Przy jednej
 Skończona. Bram przyszedł zobaczyć. Chwilę potrzymał naparstnicę. Powiedział: „Dobra robota, synu”. Nigdy tak do mnie nie mówił.
 Jedenaście razy sta{łeś|łaś} wtedy obok mnie. Sam nie doszedłbym nawet do trzeciego.
 Dla kogo jest róża? | Nie wiem. Było wolne miejsce, więc je wypełniłem. Miałem wrażenie, że kogoś brakuje. Zostawiłem tak, żeby można było dopisać imię.
-To twoje dzieło. | To nasze wspólne. Oni powiedzieli, jakie kwiaty, a ja je tylko wygiąłem. ...No. Dobra. Moje. Jedno mi wolno.
+To twoje dzieło. | To nasze wspólne. Oni powiedzieli, jakie kwiaty, a ja je tylko wygiąłem. ...No. Dobra. Moje. Raz mi wolno się pochwalić.
 Zamówienie | Bogata klientka chce od Emerica sto róż.
 Jedna pani z Saltreach chce na schody sto żelaznych róż. Sto! Przysłała rysunek i dużo pieniędzy.
-Kłopot w tym, że to sto razy ta sama róża. Zrobiłem sześć i ta szósta to już nie była róża. To był wtorek.
+Kłopot w tym, że to sto razy ta sama róża. Zrobiłem sześć i ta szósta to już nie była róża, tylko robota do odwalenia.
 Odmów. | Stracę pieniądze. ...Ale wolę róże. Dobra. Ty napisz list, a ja dopiszę „nie” i „dziękuję”.
 Niech każda będzie inna. | Nigdy nie zauważy. ...JA zauważę. Sto różnych róż na jednych schodach. To dobre. To jest naprawdę dobre. Podaj młot.
 Rękawice Grety | Greta nie może już pracować, a Emeric nie wie, co powiedzieć.
@@ -118,7 +120,7 @@ Znak na robocie | Emeric zaczął podpisywać to, co robi.
 Pod rączką jest takie miejsce, gdzie kowal daje swój znak. Ja zawsze zostawiałem puste. Po prostu gładko.
 Babcia zapytała czemu. Mówię: „Jak pęknie, będą wiedzieć, że to ja”. A ona: „A jak nie pęknie?”
 Jaki masz znak? | To bardzo mała pszczoła. | Nie śmiej się. ...Dobra. Trochę możesz. Podoba mi się. Jest na twojej konewce.
-Powinieneś być z siebie dumny. | Powoli idzie. Jak hartowanie. Jak się pośpieszyć, wychodzi człowiek, który pęka.
+Powinieneś być z siebie dumny. | Powoli idzie. Jak hartowanie. Jak się pośpieszyć, stal wychodzi krucha. Człowiek też.
 Wystawa | Kwiaty Emerica trafiły na wystawę w mieście.
 Wstawili moje kwiaty do sali w mieście i oświetlili. A ludzie chodzili dookoła nich bardzo powoli, z rękami za plecami.
 Jeden pan popatrzył na pszczołę i się rozpłakał. Nie wiedziałem, co zrobić, więc dałem mu swój placek.

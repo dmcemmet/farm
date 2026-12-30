@@ -2,6 +2,50 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.2.4
+
+- Hold the button and walk to till, sow, water or pick a whole row.
+- Holding a tool no longer wastes swings where there is nothing to do.
+- Seeds fall from your hand, water soaks in, and plants spring back when touched.
+- Ripe crops glint now and then, and tall ones thin out when you stand behind them.
+- The game also saves when you leave, even in the middle of a scene, a talk or the mine.
+- With the mouse, a click works the tile you point at, also while you walk.
+- Click something a little out of reach, and your farmer walks up to it first.
+- Hold the mouse button and move along a row: your farmer follows and does the work.
+- A faint square shows what you can click.
+- A bed left empty slowly goes back to grass. Plant it or hoe it again to keep it.
+- Wild animals and birds are rarer, and each keeps to its own seasons and hours. Bats fly only at night.
+- Barnaby, Vesper and Nell no longer introduce themselves twice.
+- A new farm never takes the place of one you already have.
+- Mr Varley comes to town with a plan for a factory, and it is up to you to see him off.
+- Your neighbours have an opinion about Mr Varley, and he talks to you like anyone else.
+- The Polish has been gone through line by line, and people talk more naturally.
+- The game keeps an even pace all the time, and follows screens of 90 and 120 hertz.
+- Birds, butterflies and animals move smoothly, and so do rain, snow and leaves.
+- What you chop, break, pick or dig up falls to the ground, and you pick it up by walking near.
+- With a full bag things stay where they fell until you have room.
+- The trunk of a tree fades along with its leaves when you are behind it.
+- Bushes, tall grass and weeds turn see-through when they hide something, like a stick.
+- Sprinklers, the mill, the torch, the mailbox and weeds have been drawn anew.
+- A flower pot keeps its colours, and changes them with the season.
+- Every shop and workshop hangs out a picture of its trade, each on its own kind of sign.
+- Flower pots, window boxes, mushrooms, barrels and other things by the walls look round and solid.
+- The barn has been rebuilt, with a curved roof and doors in the middle.
+- Windows, gables and doors line up, and the smithy has a real hearth.
+- The mine has a stone gateway, a winding wheel, a cart track and heaps of ore.
+- The health, energy and magic badges stand in one straight column.
+- Everything in the bag has a dark outline, small pictures of machines too.
+- The witch's cottage is a log cabin now, grown over with moss and vines.
+- The village has a graveyard south of the lower road, and you can read the stones.
+- Greta and Bram each go there once a week.
+- Roofs differ from house to house: thatch, clay, slate, boards and patterned tiles.
+- Log piles are neatly stacked between posts.
+- Shadows follow the sun now, for animals and loose things too, with no second patch underneath.
+- Rocks are no longer cut off at the edges or drawn with a double outline.
+- You can say yes to a request on the board before you have what it asks for.
+- The list of who is about on the map scrolls, and pointing at a name shows where they are.
+- For a longer battery life, choose Balanced or Saver under Power use.
+
 ## 0.2.3
 
 - Swinging a tool looks like hard work: you lean back, then bend into the blow.

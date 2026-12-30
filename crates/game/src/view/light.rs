@@ -55,15 +55,57 @@ impl Dc<'_> {
         });
         self.push(-29000, quad(s, x - w / 2 - 3, y - 7));
     }
+    /// The soft patch under a thing on a dull day. As the sun comes out it gives way to the shadow the sun throws.
     pub(super) fn shadow(&mut self, x: i32, y: i32, w: i32) {
-        let s = self.get("shadow", &[w as u32], || {
-            let mut im = Img::new(w, w / 2);
-            im.ell(w as f32 / 2.0 - 0.5, w as f32 / 4.0 - 0.5, w as f32 / 2.0, w as f32 / 4.0, 0x50201030);
+        let k = 255 - self.sun.dark.min(SHADE) * 255 / SHADE;
+        if k > 8 {
+            self.blob(x, y, w, k)
+        }
+    }
+    /// What stands on the ground darkens it a little along its foot while there is no sun to throw a shadow.
+    pub(super) fn rest(&mut self, x: i32, y: i32, w: i32) {
+        let k = SHADE.saturating_sub(self.sun.dark) * 255 / SHADE;
+        if !self.open || k <= 8 || !self.seen(x - w / 2 - 6, y - 8, w + 12, 13) {
+            return;
+        }
+        let ww = w + 12;
+        let s = self.get("rest", &[ww as u32], || {
+            let mut im = Img::new(ww, 13);
+            for y in 0..13 {
+                for x in 0..ww {
+                    let (dx, dy) = ((6 - x.min(ww - 1 - x)).max(0) as f32 / 6.0, (y as f32 - 6.0) / 6.5);
+                    let e = 1.0 - (dx * dx + dy * dy).sqrt();
+                    if e > 0.0 {
+                        im.set(x, y, ((e * 150.0).min(84.0) as u32) << 24 | 0x1c2820)
+                    }
+                }
+            }
             im
         });
-        self.push(-30000, quad(s, x - w / 2, y - w / 4));
+        self.push(-29500, quad(s, x - ww / 2, y - 8).tint(k << 24 | 0xffffff))
+    }
+    /// The same patch at a strength of its own, for what flies overhead.
+    pub(super) fn blob(&mut self, x: i32, y: i32, w: i32, k: u32) {
+        let s = self.get("shadow", &[w as u32], || {
+            let (fw, h) = (w as f32, w / 2);
+            let mut im = Img::new(w, h);
+            for y in 0..h {
+                for x in 0..w {
+                    let (dx, dy) = ((x as f32 + 0.5) / fw * 2.0 - 1.0, (y as f32 + 0.5) / h as f32 * 2.0 - 1.0);
+                    let d = dx * dx + dy * dy;
+                    if d < 1.0 {
+                        im.set(x, y, if d < 0.55 { 0x501c2820 } else { 0x301c2820 })
+                    }
+                }
+            }
+            im
+        });
+        self.push(-30000, quad(s, x - w / 2, y - w / 4).tint(k << 24 | 0xffffff));
     }
 }
+
+/// How dark a shadow is in full sun.
+const SHADE: u32 = 92;
 
 /// Where shadows fall just now: how far they lean and how long they are, for each pixel of height, and how dark.
 #[derive(Clone, Copy, Default)]
@@ -87,7 +129,7 @@ impl Sun {
         }
         let a = (h - 13.0) / if h < 13.0 { 13.0 - up } else { down - 13.0 };
         let long = 1.0 - (down - up - 13.0) * 0.11; // low in winter, high in summer
-        let dark = 92.0 * ((h - up) / 1.2).min((down - h) / 1.4).clamp(0.0, 1.0);
+        let dark = SHADE as f32 * ((h - up) / 1.2).min((down - h) / 1.4).clamp(0.0, 1.0);
         Sun { lean: a * 1.45 * long, len: (0.3 + 0.26 * a * a) * long, dark: dark as u32 }
     }
 }

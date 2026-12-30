@@ -34,3 +34,4 @@ work_windows|town|Boarded Windows|Glass and curtains, and there will be morning 
 work_hearth|town|The Cold Hearth|Clear the farmhouse chimney and light the first fire in years.|work hearth|coal:20
 work_coop|town|The Old Coop|Mend Odile's coop, east of the farmhouse.|work coop|hay:20
 work_barn|town|The Old Barn|Mend the big barn at the east end of the farm.|work barn|hay:40
+varley|town|A Brighter Tomorrow|Mr Varley wants to build a works on Lantern Head. Find out what people think of it, and what he's really after.|flag varley_over|g:2500,heart_crystal:1

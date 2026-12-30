@@ -52,7 +52,7 @@ cargo run --release -p wickmere
 | macOS | `~/Library/Application Support/Wickmere` |
 | Linux, Steam Deck | `~/.local/share/wickmere` |
 
-The game saves when you sleep and keeps the save before that as a spare. `WICKMERE_DIR` puts saves elsewhere. `--cpu` draws without a graphics card.
+The game saves when you sleep, when you leave and now and then in between. It picks up exactly where you stopped, and keeps a spare from the start of the day. `WICKMERE_DIR` puts saves elsewhere. `--cpu` draws without a graphics card.
 
 On a Steam Deck, follow the [controller setup](docs/CONTROLS.md#steam-deck).
 
@@ -76,9 +76,9 @@ It unfolds over five acts and a finale at whatever pace you farm. Then the villa
 
 ![The night of the flood](docs/img/cut_flood.png)
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-seven villagers" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all thirty-eight villagers" width="100%">
 
-**Thirty-seven people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+**Thirty-eight people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
 
 **A hundred conversations each, and more.** Everybody has their own way of speaking and their own ten-chapter story, told a little at a time as you grow close: somebody is grieving, somebody is secretly in love, somebody is thinking of leaving. Your answers matter to them and to each other, there are no wrong ones, and nothing is ever missed by being busy. They gossip among themselves, go fishing together on their days off, and pin up small jobs that grow out of their own lives.
 
@@ -224,16 +224,18 @@ A plain left click also talks, opens and harvests when that is obviously what is
 
 ## Easy on the battery
 
-Most of a farming game is a picture that isn't changing. So the game works out each frame as a short list of sprites, and if the list matches the last one **the graphics card is never woken**. It asks for only as many updates as the moment needs: 60 a second while you walk, 15 while you stand, a handful with a menu open, none with a menu open in the background. A paused audio stream is really paused.
+While you play, the game draws every picture your screen can show, up to 120 a second, so nothing on it ever stutters. That costs little: each picture is a short list of sprites. With a menu open it soon settles down to a handful of updates, and with a menu open in the background to none. A paused audio stream is really paused.
+
+For a longer battery life, set *Power use* to *Balanced* or *Saver*. Then the game asks for only as many updates as the moment needs, and if a picture matches the last one **the graphics card is never woken**.
 
 Measured by the harness on this repository's test machine; graphics driver work is not included.
 
 | Situation | Updates/s | Pictures drawn/s | Game CPU per update |
 |---|--:|--:|--:|
-| Walking about the farm | 60 | 60 | 0.09 ms |
-| Standing on a busy farm | 30 | 28 | 0.09 ms |
-| Standing indoors | 15 | 7 | 0.05 ms |
-| Bag open | 6 | 4 | 0.12 ms |
+| Walking about the farm | 60 | 60 | 0.07 ms |
+| Standing on a busy farm | 60 | 60 | 0.06 ms |
+| The same, on Saver | 30 | 30 | 0.07 ms |
+| Bag open for six seconds | 8 | 6 | 0.08 ms |
 | Bag open, window in background | 0 | 0 | none |
 
 On average each screen pixel is painted twice, menus included.

@@ -31,31 +31,43 @@ pub(crate) fn framed(im: &Img) -> Img {
     let mut o = Img::new(18, 18);
     o.blit(im, 1, 1);
     o.outline();
-    o.crop(1, 1, 16, 16)
+    // moved over if that keeps the whole line, and otherwise the outermost dots become the line
+    let used = |x0: i32, y0: i32, w: i32, h: i32| (0..w * h).any(|i| o.on(x0 + i % w, y0 + i / w));
+    let slide = |a: bool, b: bool, spare_a: bool, spare_b: bool| match (a, b) {
+        (true, false) if spare_b => 0,
+        (false, true) if spare_a => 2,
+        _ => 1,
+    };
+    let x = slide(used(0, 0, 1, 18), used(17, 0, 1, 18), !used(1, 0, 1, 18), !used(16, 0, 1, 18));
+    let y = slide(used(0, 0, 18, 1), used(0, 17, 18, 1), !used(0, 1, 18, 1), !used(0, 16, 18, 1));
+    sealed(o.crop(x, y, 16, 16))
+}
+/// Whatever reaches the edge of an icon is dark there.
+fn sealed(mut im: Img) -> Img {
+    for y in 0..im.h {
+        for x in 0..im.w {
+            let c = im.get(x, y);
+            if (x == 0 || y == 0 || x == im.w - 1 || y == im.h - 1) && im.on(x, y) && luma(c) > 80 {
+                im.set(x, y, ink(c))
+            }
+        }
+    }
+    im
 }
 
 pub fn icon(id: ItemId) -> Img {
     let d = id.def();
     if let Some(im) = crate::loot::blade(&d.shape).or_else(|| crate::loot::charm(&d.shape)) {
-        return im;
+        return sealed(im);
     }
     let mut im = Img::new(16, 16);
     match d.shape.as_str() {
         "hoe" | "axe" | "pick" | "sword" | "scythe" | "rod" | "can" => return tool(&d.id, 0),
         "chest" | "furnace" | "crock" | "barrel" | "press" | "loom" | "beehouse" | "sprinkler" | "scarecrow" | "torch"
         | "lamppost" | "fence" | "pathtile" | "pot" | "bench" | "statue" => {
-            // machines: scale the world sprite down to icon size
-            let s = crate::props::machine(&d.id, 0, false);
-            let k = (s.w as f32 / 16.0).max(s.h as f32 / 16.0).max(1.0);
-            let (ow, oh) = ((16.0 - s.w as f32 / k) / 2.0, 16.0 - s.h as f32 / k);
-            for y in 0..16 {
-                for x in 0..16 {
-                    let c = s.get(((x as f32 - ow) * k).floor() as i32, ((y as f32 - oh) * k).floor() as i32);
-                    if c != 0 {
-                        im.set(x, y, c)
-                    }
-                }
-            }
+            // the thing itself, made small, with a line of its own
+            let t = shrunk(&crate::props::machine(&d.id, 0, false), 14.0);
+            im.blit(&t, (16 - t.w) / 2, 16 - t.h);
             return im;
         }
         _ if produce::draw(d, &mut im) || goods::draw(d, &mut im) || food::draw(d, &mut im) => {}
@@ -68,10 +80,10 @@ pub const TIER_COL: [u32; 6] = [0x9c8c7c, 0xd0783c, 0x7f90ac, 0xe4f0ff, 0xf4c838
 /// Tool icon for a given metal tier. The business end points up and to the right.
 pub fn tool(id: &str, tier: u8) -> Img {
     if let Some(b) = crate::loot::blade(id) {
-        return b;
+        return sealed(b);
     }
     if matches!(id, "hoe" | "axe" | "pick" | "scythe" | "can") {
-        return crate::tools::icon(id, tier);
+        return sealed(crate::tools::icon(id, tier));
     }
     let mut im = Img::new(16, 16);
     let w = ramp(0xa8703c);
@@ -98,4 +110,51 @@ pub fn tool(id: &str, tier: u8) -> Img {
         _ => {}
     }
     framed(&im)
+}
+
+/// The same thing lying on the ground: about two thirds the size, with a line round it of its own.
+pub fn small(id: ItemId) -> Img {
+    shrunk(&icon(id), 9.0)
+}
+/// Made to fit a square of `to` dots, and outlined afresh.
+fn shrunk(im: &Img, to: f32) -> Img {
+    // the icon without its outline, unless it is too thin to have anything inside one
+    let bare = |x: i32, y: i32| {
+        let c = im.get(x, y);
+        let edge = [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|d| im.get(x + d.0, y + d.1) >> 24 == 0);
+        if c >> 24 < 128 || edge && luma(c) < 80 {
+            0
+        } else {
+            c
+        }
+    };
+    let spots = || (0..im.h).flat_map(|y| (0..im.w).map(move |x| (x, y)));
+    let thin = spots().filter(|p| bare(p.0, p.1) != 0).count() * 4 < spots().filter(|p| im.get(p.0, p.1) != 0).count();
+    let inner = |x: i32, y: i32| if thin { im.get(x, y) } else { bare(x, y) };
+    let all: Vec<(i32, i32)> = spots().filter(|p| inner(p.0, p.1) != 0).collect();
+    let (Some(l), Some(r)) = (all.iter().map(|p| p.0).min(), all.iter().map(|p| p.0).max()) else { return im.clone() };
+    let (t, b) = (all.iter().map(|p| p.1).min().unwrap(), all.iter().map(|p| p.1).max().unwrap());
+    let (w, h) = (r - l + 1, b - t + 1);
+    let k = (w.max(h) as f32 / to).max(1.0);
+    let (nw, nh) = (((w as f32 / k).round() as i32).max(2), ((h as f32 / k).round() as i32).max(2));
+    let mut o = Img::new(nw + 2, nh + 2);
+    for y in 0..nh {
+        for x in 0..nw {
+            let at = |f: f32, g: f32| {
+                inner(l + ((x as f32 + f) / nw as f32 * w as f32) as i32, t + ((y as f32 + g) / nh as f32 * h as f32) as i32)
+            };
+            // whichever colour covers most of this spot
+            let c: Vec<u32> =
+                [(0.5, 0.5), (0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)].iter().map(|p| at(p.0, p.1)).collect();
+            let best = *c.iter().max_by_key(|a| c.iter().filter(|b| b == a).count() * 2 + (**a == c[0]) as usize).unwrap();
+            if best != 0 {
+                o.set(x + 1, y + 1, best)
+            }
+        }
+    }
+    o.outline();
+    o
+}
+fn luma(c: u32) -> u32 {
+    ((c >> 16 & 255) * 3 + (c >> 8 & 255) * 6 + (c & 255)) / 10
 }

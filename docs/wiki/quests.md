@@ -36,6 +36,14 @@ These come up over the first week, and once the mine is open.
 | **House Warming** | Cook three meals in your kitchen. | <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) ×3, <img src="img/items/sugar.png" alt="" width="24">&nbsp;[Sugar](items.md#sugar) ×3 |
 | **Known by Name** | Reach 4 hearts with five villagers. | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
 
+## The matter of Mr Varley
+
+It begins in the square, in the first spring.
+
+| Quest | What to do | Reward |
+|---|---|---|
+| **A Brighter Tomorrow** | Mr Varley wants to build a works on Lantern Head. Find out what people think of it, and what he's really after. | 2500g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
+
 ## Repairs
 
 [What each one needs](rebuilding.md).
@@ -63,4 +71,4 @@ These come up over the first week, and once the mine is open.
 
 ![The board in the square](../img/ui_board.png)
 
-The board in the square always has a few. Somebody wants something ordinary: a crop or fish that's in season, wild food, timber, or later on ore and iron. They pay about two and a half times what it's worth, and 40g on top; from town rank 7, a quarter more. Take it to them within three to five days. It earns 20 renown and 30 points of friendship.
+The board in the square always has a few. Somebody wants something ordinary: a crop or fish that's in season, wild food, timber, or later on ore and iron. They pay about two and a half times what it's worth, and 40g on top; from town rank 7, a quarter more. Say you'll help whenever you like, even with an empty bag, and the journal keeps count for you. Take it to them within three to five days. It earns 20 renown and 30 points of friendship.

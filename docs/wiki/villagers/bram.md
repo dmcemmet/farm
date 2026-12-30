@@ -29,7 +29,7 @@ Carpenter. Builds the village back up and means it literally. A widower and Rowa
 | When | Where |
 |---|---|
 | Most days | **8 am** [Ashby Carpentry](../places.md#carpenter), counter<br>**5 pm** [Ashby Carpentry](../places.md#carpenter), table<br>**9:30 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
-| Sundays | **8 am** [Wickmere Village](../places.md#town), riverbank<br>**2 pm** [Wickmere Village](../places.md#town), memorial<br>**5 pm** [Ashby Carpentry](../places.md#carpenter), table<br>**9:30 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
+| Sundays | **8 am** [Wickmere Village](../places.md#town), riverbank<br>**2 pm** [Wickmere Village](../places.md#town), graves<br>**5 pm** [Ashby Carpentry](../places.md#carpenter), table<br>**9:30 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
 | Fridays | **8 am** [Ashby Carpentry](../places.md#carpenter), counter<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.

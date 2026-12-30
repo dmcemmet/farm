@@ -9,7 +9,7 @@ use sim::player::*;
 pub(super) fn crops() -> String {
     let d = &DATA.crops;
     let mut o = format!(
-        "{} kinds. Till with the hoe, plant, and water every day; rain does it for you. A crop that is out of its season when the season turns dies overnight, and one that was dry simply doesn't grow that day.\n\n![A summer farm](../img/sample_summer.png)\n\n",
+        "{} kinds. Till with the hoe, plant, and water every day; rain does it for you. A bed with nothing in it slowly goes back to grass, from the edges in, in about two weeks; planting it or turning it over with the hoe stops that, and nothing spreads in winter. A crop that is out of its season when the season turns dies overnight, and one that was dry simply doesn't grow that day.\n\n![A summer farm](../img/sample_summer.png)\n\n",
         d.len()
     );
     for (s, name) in SEASONS.iter().enumerate() {

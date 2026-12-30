@@ -40,7 +40,7 @@ Time off with friends:
 - Sundays, in year 3, 2 pm to 5 pm: a picnic with [Nell](../villagers/nell.md), [Wickmere Village](../places.md#town), shore
 - Sundays, in year 4, 2 pm to 5 pm: a picnic with [Nell](../villagers/nell.md), [Wickmere Village](../places.md#town), shore
 
-Talks most about [Nell](../villagers/nell.md).
+Talks most about [Nell](../villagers/nell.md), [Nettie](../villagers/nettie.md).
 
 ## Their story
 

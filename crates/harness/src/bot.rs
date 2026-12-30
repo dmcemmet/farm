@@ -85,11 +85,7 @@ pub fn mash(seed: u64, frames: usize) -> Result<String, String> {
             return Err(format!("seed {seed} frame {f}: impossible stack"));
         }
         if f % 2000 == 1999 {
-            let mut a = w.save()?;
-            if w.p.map == MapId::Mine {
-                // that one opens at home, by design
-                a = World::load(&a)?.save()?
-            }
+            let a = w.save()?;
             let b = World::load(&a)?.save()?;
             if a != b {
                 let i = a.bytes().zip(b.bytes()).position(|(x, y)| x != y).unwrap_or(0);

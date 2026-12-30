@@ -79,6 +79,7 @@ fall+b: The smith makes flowers, late, when he thinks that nobody can see. I giv
 winter+b: Cass looks for a light, when he rows home. For years there was not one. So I used to go and sit on the end of the jetty. I am not very big. I do hope that he saw.
 y2+b: The new sailors tell stories about a ghost on the headland. I was so excited that I went to look for her. ...I believe that it was me.
 y6+b: So many windows. I used to know them all by name. I have had to begin a second list.
+f.varley_here+!f.varley_over: I flew close to his little lamp, just to see. It's very bright, and there's nobody in it. It made me lonely.
 == Seed Packets :: Vesper asks you to read to her, as Odile used to.
 - Would you do something for me? You may say no. It is only that I have a very great longing.
 * She holds out, on two pale palms, a packet of turnip seeds.

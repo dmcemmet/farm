@@ -150,6 +150,10 @@ impl World {
         SITES.iter().find(|s| self.works.get(s.id).is_some_and(|w| !w.done))
     }
     pub(crate) fn not_arrived(&self, npc: &str) -> bool {
+        // he is somebody to be on terms with only once it is all over
+        if npc == "varley" {
+            return !self.flag("varley_named");
+        }
         SITES.iter().any(|s| s.folk.contains(&npc) && self.stage(s.id) != Stage::Done)
     }
     /// The job whose notice, boarded door or broken thing is at this tile.

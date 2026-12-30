@@ -205,37 +205,79 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
             im.rect(5 + d * 2, 2, 9 - d * 2, 1, rgb(0xb4b0bc))
         }
         "mayo_maker" => {
-            // a stoneware churn with a crank, and a jar waiting beside it
-            drum(&mut im, 8, 28, 6, 13, 0xe0d8c8);
-            im.rect(2, 18, 12, 2, rgb(0x6a90a4));
-            im.rect(12, 18, 2, 2, rgb(0x4c7084));
-            im.ell(8.0, 14.5, 6.0, 2.4, ramp(0xa87848)[3]);
-            im.ell(8.0, 14.3, 4.6, 1.6, ramp(0xa87848)[2]);
-            im.rect(7, 6, 2, 8, rgb(0x8a8898));
-            im.rect(7, 6, 1, 8, rgb(0xc8c4d0));
-            im.thick(8.0, 6.0, 14.0, 6.0 + o as f32 * on as i32 as f32 * 2.0, 0.8, rgb(0x8a8898));
-            im.ball(14.5, 5.0 + (o * on as i32 * 2) as f32, 1.8, 2.0, 0xb85c48);
-            im.rect(12, 21, 5, 8, rgb(0xfff4d8));
-            im.rect(12, 21, 1, 8, rgb(0xffffff));
-            im.rect(16, 21, 1, 8, rgb(0xd8c8a0));
-            im.rect(12, 20, 5, 2, rgb(0xc89c50));
+            // a glazed bowl on a stool, with a geared whisk standing in it and an egg waiting its turn
+            im = Img::new(22, 32);
+            let (oak, glaze) = (rgb(0x9a6c44), rgb(0xe4dccc));
+            for (x, l) in [(3, 0.2), (14, -1.2)] {
+                im.rect(x, 25, 3, 6, tone(oak, l));
+                im.rect(x + 2, 25, 1, 6, tone(oak, l - 1.0))
+            }
+            im.ell(10.0, 25.4, 9.6, 3.6, tone(oak, -1.4));
+            im.ell(10.0, 23.8, 9.6, 3.6, tone(oak, 1.2));
+            im.ell(10.6, 24.6, 6.0, 2.0, tone(oak, -1.0));
+            for y in 14..25 {
+                let k = (y - 14) as f32 / 10.0;
+                let half = 7.6 * (1.0 - k * k * 0.62).sqrt() - k * 1.2;
+                for x in 0..20 {
+                    let u = (x as f32 + 0.5 - 10.0) / half;
+                    if u.abs() <= 1.0 && y as f32 <= 24.6 - u * u * 1.4 {
+                        let band = (17.0..19.0).contains(&(y as f32 + u * u * 1.6));
+                        let c = if band { rgb(0x5f8aa0) } else { glaze };
+                        im.set(x, y, tone(c, 0.9 - (u + 0.4).abs() * 1.7 - k * 0.5))
+                    }
+                }
+            }
+            im.ell(10.0, 14.0, 7.8, 3.0, tone(glaze, 1.3));
+            im.ell(10.0, 14.2, 6.4, 2.2, rgb(0xb8a888));
+            im.ell(10.0, 14.6, 5.8, 1.7, rgb(0xfff0b8));
+            im.rect(6 + o * on as i32 * 3, 14, 3, 1, rgb(0xfffbe4));
+            // the whisk: wires in the cream, a shaft, and a wheel to turn it by
+            let q = o * on as i32;
+            im.line(8 + q, 10, 8 + q, 14, rgb(0xb8bcc4));
+            im.line(12 - q, 10, 12 - q, 14, rgb(0x868a94));
+            im.rect(9, 3, 2, 9, rgb(0x9a9ea8));
+            im.rect(9, 3, 1, 9, rgb(0xd4d8dc));
+            im.ell(10.0, 7.0, 3.2, 3.2, rgb(0x5c6068));
+            im.ell(9.8, 6.8, 2.2, 2.2, rgb(0x9a9ea8));
+            im.set(9, 6, rgb(0xe4e8ec));
+            im.thick(10.0, 7.0, 15.0, 6.0 + q as f32 * 3.0, 0.7, rgb(0x7c808a));
+            im.rect(14, 3 + q * 3, 2, 4, rgb(0xa85c44));
+            im.rect(14, 3 + q * 3, 1, 4, rgb(0xd08868));
+            im.rect(8, 1, 4, 3, tone(oak, 0.6));
+            im.rect(8, 1, 4, 1, tone(oak, 1.8));
+            im.ball(18.6, 22.4, 1.9, 2.4, 0xf0dcc0)
         }
         "mill" => {
-            // two millstones, the top one turning, flour spilling from a spout into a sack
-            drum(&mut im, 9, 28, 8, 5, 0x9a6c44);
-            drum(&mut im, 9, 23, 7, 4, 0x9c9894);
-            let d = o * on as i32;
-            drum(&mut im, 9, 18, 7, 4, 0xb8b2a8);
-            im.ell(9.0, 13.5, 7.0, 2.8, rgb(0xd0cac0));
-            for k in 0..4 {
-                let a = k as f32 * FRAC_PI_2 + d as f32 * 0.7;
-                im.line(9, 13, (9.0 + a.cos() * 6.0) as i32, (13.4 + a.sin() * 2.2) as i32, rgb(0x9a948c))
+            // a quern on a block: the upper stone turns on the lower, and flour works its way out all round
+            im = Img::new(22, 30);
+            let stone = rgb(0xa8a29a);
+            drum(&mut im, 11, 29, 9, 7, 0x9a6c44);
+            for x in [5, 10, 15] {
+                im.rect(x, 24 + (x == 10) as i32, 1, 4, tone(rgb(0x9a6c44), -1.6))
             }
-            im.ell(9.0, 13.4, 1.8, 1.0, rgb(0x3a3034));
-            im.thick(14.0, 13.0, 14.0 - d as f32, 6.0, 0.8, w[3]);
-            im.poly(&[(5.0, 5.0), (12.0, 5.0), (10.0, 10.0), (7.0, 10.0)], w[2]);
-            im.rect(5, 4, 8, 2, rgb(0xe8c868));
-            im.rect(7, 23, 4, 4, rgb(0xfff8ec));
+            im.ell(11.0, 19.6, 9.0, 2.8, rgb(0xf4ecdc));
+            im.ell(11.0, 19.0, 8.0, 2.4, tone(stone, -1.6));
+            drum(&mut im, 11, 20, 7, 2, 0x8e8880);
+            im.ell(11.0, 16.6, 7.4, 2.3, rgb(0xfff8ec));
+            drum(&mut im, 11, 17, 7, 5, 0xb4aea4);
+            for (x, y) in [(6, 13), (9, 15), (13, 14), (15, 12)] {
+                im.set(x, y, tone(stone, -1.2))
+            }
+            // furrows, the eye where the grain goes in, and the peg
+            let d = o * on as i32;
+            for k in 0..5 {
+                let a = k as f32 * 1.2566 + d as f32 * 0.6;
+                im.line(11, 10, (11.0 + a.cos() * 5.4) as i32, (10.4 + a.sin() * 1.5) as i32, tone(stone, -0.4))
+            }
+            im.ell(11.0, 10.4, 2.6, 1.3, tone(stone, -1.8));
+            im.ell(11.0, 10.6, 1.8, 0.9, rgb(0xe0b858));
+            let (x, y) = [(16, 9), (13, 12)][d as usize];
+            im.rect(x, y - 6, 2, 6, rgb(0x8c5c3c));
+            im.rect(x, y - 6, 1, 6, rgb(0xb88458));
+            im.rect(x, y - 7, 2, 1, rgb(0xd8a878));
+            // a scoop of what has been ground
+            im.ell(18.6, 26.6, 2.8, 2.2, rgb(0xe8dcc4));
+            im.ell(18.4, 26.0, 2.0, 1.4, rgb(0xfffaf0))
         }
         "seed_maker" => {
             // a hopper on legs that drops seed into a drawer
@@ -351,28 +393,24 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
             }
         }
         "sprinkler_row" => {
-            // a pipe along the row, with a jet every few inches
+            // a pipe laid along the row, clamped to the ground, with three roses standing up from it
             let r = ramp(0xb87448);
-            for x in [2, 14] {
-                im.rect(x, 24, 2, 4, rgb(0x6a5a50));
-                im.rect(x, 24, 1, 4, rgb(0x8a7868))
+            for (y, c) in [(24, r[4]), (25, r[3]), (26, r[2]), (27, r[1])] {
+                im.rect(0, y, 18, 1, c)
             }
-            im.rect(0, 21, 18, 4, r[2]);
-            im.rect(0, 21, 18, 1, r[4]);
-            im.rect(0, 24, 18, 1, r[1]);
-            for x in [0, 5, 11, 16] {
-                im.rect(x, 20, 2, 6, r[3]);
-                im.rect(x + 1, 20, 1, 6, r[1])
+            for x in [0, 6, 16] {
+                im.rect(x, 23, 2, 6, rgb(0x6c767a));
+                im.rect(x, 23, 2, 1, rgb(0xc8d0d2));
+                im.rect(x, 28, 2, 1, rgb(0x4c5458))
             }
-            for x in [2, 8, 14] {
-                im.rect(x, 18, 2, 3, rgb(0x9aa4a8));
-                im.set(x, 18, rgb(0xe0e8e8))
+            for x in [4, 9, 14] {
+                im.rect(x - 1, 17, 2, 8, r[2]);
+                im.rect(x - 1, 17, 1, 8, r[4]);
+                im.ell(x as f32, 17.2, 2.4, 1.5, r[1]);
+                im.ell(x as f32, 16.2, 2.4, 1.5, rgb(0xd4dcdc));
+                im.set(x - 1, 15, rgb(0x5c666a));
+                im.set(x, 16, rgb(0x5c666a))
             }
-            im.ell(9.0, 18.5, 0.1, 0.1, 0);
-            for (x, y) in [(8, 26), (9, 26), (7, 27), (10, 27), (8, 28), (9, 28)] {
-                im.set(x, y, rgb(0xb84c3c))
-            }
-            im.set(8, 27, rgb(0xe88868));
         }
         "sprinkler_spin" => {
             let r = ramp(0xc8a048);
@@ -395,25 +433,36 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
             im.ball(9.5, 10.5, 2.4, 2.0, 0xc8a048);
         }
         "sprinkler_feed" => {
-            let r = ramp(0xacb4c0);
-            let g = ramp(0x6e8c4c);
-            drum(&mut im, 9, 28, 6, 3, 0xacb4c0);
-            im.rect(8, 17, 3, 8, r[2]);
-            im.rect(8, 17, 1, 8, r[4]);
-            // the hopper of compost on top, with a leaf painted on it
-            im.rect(4, 9, 11, 8, g[2]);
-            im.rect(4, 9, 2, 8, g[3]);
-            im.rect(13, 9, 2, 8, g[1]);
-            im.rect(4, 15, 11, 1, g[1]);
-            im.poly(&[(5.0, 17.0), (14.0, 17.0), (11.0, 20.0), (8.0, 20.0)], g[1]);
-            im.ell(9.5, 9.0, 5.6, 1.8, g[3]);
-            im.ell(9.5, 9.0, 4.2, 1.1, rgb(0x5c4030));
-            for (x, y) in [(9, 11), (8, 12), (9, 12), (10, 12), (8, 13), (9, 13), (9, 14)] {
-                im.set(x, y, rgb(0xe8e4c0))
+            // a tub of compost with water led through it, and a rose either side to spread the tea
+            im = Img::new(24, 30);
+            for (s, c) in [(-1i32, [0xd4dcdcu32, 0xa4aeb2, 0x6c767a]), (1, [0xbcc6c8, 0x8c969a, 0x5c666a])] {
+                let x = 12 + s * 9;
+                im.line(12 + s * 5, 24, x, 24, rgb(c[2]));
+                im.line(12 + s * 5, 23, x, 23, rgb(c[1]));
+                im.rect(x - 1, 16, 2, 9, rgb(c[1]));
+                im.rect(x - 1, 16, 1, 9, rgb(c[0]));
+                im.ell(x as f32, 15.4, 2.6, 1.5, rgb(c[2]));
+                im.ell(x as f32, 14.6, 2.6, 1.5, rgb(c[0]));
+                im.set(x - 1, 14, rgb(0x5c666a));
+                im.set(x, 15, rgb(0x5c666a))
             }
-            for s in [-1i32, 1] {
-                im.line(9 + s, 22, 9 + s * 6, 20, r[2]);
-                im.ell((9 + s * 6) as f32 + 0.5, 19.6, 1.6, 1.6, r[if s < 0 { 3 } else { 1 }])
+            drum(&mut im, 12, 29, 7, 13, 0x6e8c4c);
+            for y in [18, 25] {
+                hoop(&mut im, 5, y, 14, 1, 0x4c5a48)
+            }
+            im.ell(12.0, 13.4, 7.0, 2.6, ramp(0x6e8c4c)[4]);
+            im.ell(12.0, 13.6, 5.8, 1.9, rgb(0x54382a));
+            for (x, y, c) in
+                [(8, 13, 0x7c563cu32), (11, 14, 0x7c563c), (14, 13, 0x8a6448), (15, 14, 0x3e281e), (10, 12, 0x3e281e)]
+            {
+                im.set(x, y, rgb(c))
+            }
+            // a sprout has got going in it
+            im.rect(12, 9, 1, 5, rgb(0x5c9444));
+            im.ell(10.4, 8.8, 1.8, 1.2, rgb(0x8cc460));
+            im.ell(14.4, 8.2, 1.8, 1.2, rgb(0x74b050));
+            for (x, y) in [(12, 21), (11, 22), (12, 22), (13, 22), (11, 23), (12, 23), (13, 23), (12, 24)] {
+                im.set(x - 1, y, rgb(0xe4e4bc))
             }
         }
         "sprinkler_tower" => {
@@ -446,28 +495,48 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
             im.set(17 - o, 0, rgb(0xf0e0a0));
         }
         "sprinkler" | "sprinkler2" | "sprinkler3" => {
+            // a stout riser on a round foot, with a wide pierced rose you look down on
+            im = Img::new(20, 30);
             let c = match id {
                 "sprinkler" => 0xb87448,
-                "sprinkler2" => 0xacb4c0,
-                _ => 0x5cbcac,
+                "sprinkler2" => 0xa4acb8,
+                _ => 0x5cb4a4,
             };
             let r = ramp(c);
-            drum(&mut im, 9, 28, 6, 3, c);
-            im.ell(9.0, 25.4, 5.6, 2.0, r[3]);
-            im.rect(7, 17, 4, 8, r[2]);
-            im.rect(7, 17, 1, 8, r[4]);
-            im.rect(10, 17, 1, 8, r[1]);
-            im.rect(6, 21, 6, 2, r[1]);
-            im.rect(6, 21, 6, 1, r[3]);
-            for s in [-1i32, 1] {
-                im.thick(9.0, 17.0, (9 + s * 5) as f32, 15.0, 1.0, r[2]);
-                im.ell((9 + s * 6) as f32, 14.4, 1.8, 1.8, r[if s < 0 { 3 } else { 1 }]);
-                im.rect(8 + s * 6, 13, 1, 1, rgb(0xd8f0f4))
+            im.ell(10.0, 26.6, 6.6, 2.5, r[0]);
+            im.ell(10.0, 25.6, 6.6, 2.5, r[2]);
+            im.ell(9.6, 25.2, 5.4, 1.8, r[3]);
+            let top = match id {
+                "sprinkler" => 13,
+                "sprinkler2" => 14,
+                _ => 14,
+            };
+            im.rect(8, top, 4, 26 - top, r[2]);
+            im.rect(8, top, 1, 26 - top, r[4]);
+            im.rect(11, top, 1, 26 - top, r[0]);
+            im.rect(7, 22, 6, 2, r[1]);
+            im.rect(7, 22, 5, 1, r[3]);
+            let mut rose = |x: f32, y: f32, rx: f32| {
+                let ry = rx * 0.42;
+                im.ell(x, y + 2.0, rx * 0.8, ry * 0.9, r[0]);
+                im.ell(x, y + 1.0, rx, ry, r[1]);
+                im.ell(x, y, rx, ry, r[3]);
+                im.ell(x - 0.4, y - 0.3, rx * 0.72, ry * 0.66, r[4]);
+                for k in 0..(rx * 1.4) as i32 {
+                    let a = k as f32 * TAU / (rx * 1.4).floor() + 0.4;
+                    im.set((x + a.cos() * rx * 0.6) as i32, (y + a.sin() * ry * 0.6) as i32, r[0])
+                }
+                im.set(x as i32, y as i32, r[1])
+            };
+            rose(10.0, top as f32, if id == "sprinkler" { 5.6 } else { 7.2 });
+            if id != "sprinkler" {
+                rose(10.0, top as f32 - 4.6, 3.8)
             }
-            im.ball(9.0, 15.0, 2.6, 2.4, c);
-            im.set(8, 13, rgb(0xffffff));
             if id == "sprinkler3" {
-                im.rect(8, 10, 2, 3, r[4])
+                // a splinter of glimmer keeps it going
+                im.poly(&[(10.0, 1.0), (12.5, 5.0), (10.0, 9.0), (7.5, 5.0)], rgb(0xa8f4e4));
+                im.poly(&[(10.0, 1.0), (12.5, 5.0), (10.0, 9.0)], rgb(0x58c8b8));
+                im.set(9, 4, rgb(0xffffff))
             }
         }
         "scarecrow" => {
@@ -576,11 +645,24 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
             im.blit(&hat, 1, 1)
         }
         "torch" => {
-            beam(&mut im, 8, 14, 3, 14, 0xa87040);
-            im.rect(7, 12, 5, 3, rgb(0x5a4a50));
+            // a stake with pitch-soaked rag bound to its head, in an iron ring
             let f = o as f32;
-            im.blob(&[(9.5, 1.0 + f), (12.5, 7.0), (12.0, 11.0), (9.5, 13.0), (7.0, 11.0), (6.5, 7.0 + f)], rgb(0xf07828));
-            im.blob(&[(9.5 + f, 5.0), (11.0, 9.0), (9.5, 12.0), (8.0, 9.0)], rgb(0xffd860))
+            im.ell(9.5, 27.0, 4.0, 1.7, rgb(0x6a4a34));
+            im.ell(9.2, 26.5, 2.8, 1.0, rgb(0x8c6648));
+            im.rect(8, 14, 3, 13, rgb(0x8a5c3c));
+            im.rect(8, 14, 1, 13, rgb(0xb48458));
+            im.rect(10, 14, 1, 13, rgb(0x643f2c));
+            im.rect(7, 11, 5, 5, rgb(0xc4a478));
+            im.rect(7, 11, 2, 5, rgb(0xe4caa0));
+            im.line(7, 14, 11, 12, rgb(0x8c6c4c));
+            im.rect(6, 15, 7, 2, rgb(0x4c4c54));
+            im.rect(6, 15, 4, 1, rgb(0x8c8e98));
+            im.blob(
+                &[(9.5 + f, 0.6), (12.0, 4.6 + f), (13.4, 8.6), (11.6, 12.4), (7.4, 12.4), (5.6, 8.6), (7.2, 5.6 - f)],
+                rgb(0xe4682c),
+            );
+            im.blob(&[(9.4 + f * 0.6, 3.6), (11.8, 8.4), (10.8, 12.0), (8.0, 12.0), (7.2, 8.6)], rgb(0xf8a83c));
+            im.blob(&[(9.6, 7.0 + f * 0.6), (10.8, 10.4), (9.5, 12.2), (8.2, 10.4)], rgb(0xffeca0))
         }
         "lamp_post" => return prop("lamppost", 0, 0, frame, on, ""),
         "fence" => return fence(3, 0xb8804c),
@@ -601,16 +683,70 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
             return im;
         }
         "flower_pot" => {
-            im.poly(&[(3.0, 18.0), (15.0, 18.0), (13.0, 28.0), (5.0, 28.0)], ramp(0xc87850)[2]);
-            im.rect(2, 17, 14, 3, ramp(0xc87850)[3]);
-            im.rect(11, 20, 3, 7, ramp(0xc87850)[1]);
-            for (x, y) in [(5.0, 13.0), (9.0, 11.0), (13.0, 13.0)] {
-                im.ball(x, y + 2.0, 3.4, 3.0, 0x5aae48);
-                im.ball(x, y, 2.4, 2.2, [0xf07090, 0xffd850, 0xf08838, 0xe8f4ff][frame as usize % 4]);
-                im.set(x as i32, y as i32, rgb(0xfff4c0))
+            // a clay pot you look down into, planted up for the time of year
+            im = Img::new(20, 30);
+            let r = ramp(0xb8704c);
+            for y in 0..11 {
+                let half = 6.6 - y as f32 * 0.24;
+                for x in 0..20 {
+                    let u = (x as f32 + 0.5 - 10.0) / half;
+                    if u.abs() <= 1.0 && y as f32 <= 10.6 - u * u * 1.8 {
+                        im.set(x, 18 + y, tone(rgb(0xb8704c), 0.9 - (u + 0.4).abs() * 1.8))
+                    }
+                }
+            }
+            im.ell(10.0, 18.6, 8.0, 3.1, r[1]);
+            im.ell(10.0, 17.2, 8.0, 3.1, r[3]);
+            im.ell(10.0, 17.4, 6.6, 2.3, rgb(0x4a3024));
+            let season = frame as usize % 4;
+            let leaf = [0x5a9c48, 0x4c8c44, 0x7c8840, 0x4c7a5c][season];
+            for (x, y, rx) in [(5.4, 15.0, 3.6), (14.6, 15.0, 3.6), (10.0, 14.0, 5.0), (7.4, 11.4, 3.4), (12.8, 11.2, 3.4)] {
+                im.ball(x, y, rx, rx * 0.78, leaf)
+            }
+            let bloom: [u32; 2] =
+                [[0xe87c98, 0xf8dce0], [0xf0c048, 0xf08850], [0xd8683c, 0xe8b048], [0xc83c40, 0xe4e8e0]][season];
+            for (i, (x, y)) in [(4, 13), (15, 13), (10, 14), (7, 9), (13, 9), (10, 6)].into_iter().enumerate() {
+                let c = rgb(bloom[i % 2]);
+                if season == 3 {
+                    // holly has berries, not flowers
+                    im.rect(x, y, 2, 2, c);
+                    im.set(x, y, tone(c, 1.8));
+                    continue;
+                }
+                for (dx, dy) in [(0, -1), (-1, 0), (1, 0), (0, 1)] {
+                    im.rect(x + dx, y + dy, 2, 2, tone(c, if dy > 0 { -0.8 } else { 0.4 }))
+                }
+                im.rect(x, y, 2, 2, rgb(0xfff0b0));
+                im.set(x + 1, y + 1, rgb(0xd8a048))
             }
         }
-        "garden_bench" => return prop("bench", 0, 0, 0, false, ""),
+        "garden_bench" => {
+            // two slats to lean on, three to sit on, and a thin arm at either end
+            im = Img::new(24, 24);
+            let (w, seat) = (rgb(0x9a6a40), rgb(0xd0a066));
+            for x in [3, 19] {
+                im.rect(x, 1, 2, 11, tone(w, -1.2))
+            }
+            for y in [1, 6] {
+                im.rect(1, y, 22, 3, tone(seat, -0.6));
+                im.rect(1, y, 22, 1, tone(seat, 0.8));
+                im.rect(1, y + 2, 22, 1, tone(seat, -2.0))
+            }
+            for x in [2, 20] {
+                im.rect(x, 17, 2, 6, tone(w, -0.6));
+                im.rect(x + 1, 17, 1, 6, tone(w, -1.8))
+            }
+            for y in 0..3 {
+                im.rect(1, 11 + y * 2, 22, 1, tone(seat, 1.2));
+                im.rect(1, 12 + y * 2, 22, 1, tone(seat, -1.2))
+            }
+            im.rect(1, 17, 22, 1, tone(w, -1.6));
+            for x in [0, 22] {
+                im.rect(x, 7, 2, 1, tone(seat, 1.6));
+                im.rect(x, 8, 2, 7, tone(w, 1.0));
+                im.rect(x, 14, 2, 3, tone(w, -1.0))
+            }
+        }
         "moth_statue" => {
             im = Img::new(26, 38);
             drum(&mut im, 13, 36, 9, 6, 0xc4b494);

@@ -67,20 +67,30 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
         "fern" => {
             im = Img::new(24, 18);
             let g = ramp([0x4f9a50, 0x3f8a48, 0x9a8840, 0x8a9a90][season]);
-            for a in 0..7 {
-                let an = 3.35 + a as f32 * 0.43;
-                for s in 0..11 {
-                    let t = s as f32 / 10.0;
-                    let (x, y) = (12.0 + an.cos() * t * 11.0, 16.0 + an.sin() * t * 12.0 + t * t * 7.0);
-                    let c = g[2 + ((a + s) % 2) as usize];
-                    im.set(x as i32, y as i32, c);
-                    if s > 1 && s % 2 == 0 {
-                        im.set(x as i32, y as i32 - 1, g[3]);
-                        im.set(x as i32, y as i32 + 1, g[1])
+            // fronds arch up and over from the middle, with leaflets that shorten towards the tip
+            for (tx, ty, c) in [
+                (-5.0f32, -12.0f32, 1usize),
+                (5.0, -12.0, 1),
+                (-9.0, -9.0, 1),
+                (9.0, -9.0, 1),
+                (-11.0, -3.0, 2),
+                (11.0, -3.0, 2),
+                (-6.0, 0.5, 2),
+                (6.0, 0.5, 2),
+            ] {
+                for s in 0..=14 {
+                    let u = s as f32 / 14.0;
+                    let up = (u * std::f32::consts::PI).sin() * 4.0;
+                    let (x, y) = ((12.0 + tx * u) as i32, (15.0 + ty * u - up) as i32);
+                    let l = ((1.0 - u) * 3.2) as i32;
+                    if s % 2 == 1 {
+                        im.rect(x, y + 1, 1, l, g[c - 1]);
+                        im.rect(x, y - l / 2, 1, l / 2 + 1, g[c])
                     }
+                    im.set(x, y, g[c + 1])
                 }
             }
-            return Some(im);
+            return Some(im.outlined());
         }
         "shrooms" => {
             im = Img::new(18, 18);
@@ -209,41 +219,6 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.set(6, 4, rgb(0xffe880))
             }
             return Some(im);
-        }
-        "mine_gate" => {
-            im = Img::new(56, 60);
-            let r = ramp(0x7a7484);
-            im.blob(&[(1.0, 59.0), (2.0, 22.0), (14.0, 4.0), (40.0, 3.0), (54.0, 22.0), (55.0, 59.0)], r[2]);
-            for y in 0..60 {
-                for x in 0..56 {
-                    if im.on(x, y) {
-                        let l = 2.4 - (x as f32 - 28.0) / 28.0 - (y as f32 - 20.0) / 40.0 + (hf(x / 4, y / 4, 6) - 0.5) * 2.0;
-                        im.set(x, y, r[l.clamp(0.0, 4.0) as usize])
-                    }
-                }
-            }
-            im.ell(28.0, 34.0, 15.0, 17.0, rgb(0x140e20));
-            im.rect(13, 34, 30, 26, rgb(0x140e20));
-            beam(&mut im, 10, 24, 5, 36, 0x8a5c3c);
-            beam(&mut im, 41, 24, 5, 36, 0x8a5c3c);
-            beam(&mut im, 7, 19, 42, 6, 0x9a6c44);
-            if var == 0 {
-                for k in 0..6 {
-                    im.rect(16 + k * 5, 26, 2, 33, rgb(0x8a6050));
-                    im.rect(16 + k * 5, 26, 1, 33, rgb(0xb88068))
-                }
-                for y in [32, 46] {
-                    im.rect(15, y, 26, 2, rgb(0x8a6050))
-                }
-                im.rect(26, 40, 5, 6, rgb(0xc8a850))
-            } else {
-                for k in 0..5 {
-                    im.rect(20 - k, 40 + k * 4, 16 + k * 2, 2, tone(rgb(0x5a5060), -2.0 + k as f32 * 0.5))
-                }
-                im.rect(26, 26, 5, 7, rgb(0xffe890));
-                im.rect(26, 25, 5, 1, rgb(0x3a3040));
-                im.rect(26, 33, 5, 1, rgb(0x3a3040))
-            }
         }
         "minecart" => {
             im = Img::new(36, 28);

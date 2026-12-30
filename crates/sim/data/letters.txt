@@ -40,11 +40,11 @@ There was a slice too many, love, and then there was a whole pie too many. You k
 You had nothing today, and it didn't seem right to walk all that way with nothing. These were by the bridge. = Nic dziś dla ciebie nie było, a głupio tak iść taki kawał z niczym. Rosły przy moście.
 R. Lark, Post Office. (I've paid for the stamp.) = R. Lark, Poczta. (Znaczek opłaciłem.)
 [sprig] barnaby | fest:sprig | -
-Tomorrow is the Sprig Festival, in the village, from nine until three. There are nine straw dolls to find. I hid them myself, and I have already forgotten two. = Jutro Święto Pędów, w miasteczku, od dziewiątej do piętnastej. Trzeba znaleźć dziewięć słomianych lalek. Chowałem je osobiście i już zapomniałem, gdzie są dwie.
+Tomorrow is the Sprig Festival, in the village, from nine until three. There are nine straw dolls to find. I hid them myself, and I have already forgotten two. = Jutro Święto Gałązki, w miasteczku, od dziewiątej do piętnastej. Trzeba znaleźć dziewięć słomianych lalek. Chowałem je osobiście i już zapomniałem, gdzie są dwie.
 [blossom] mina | fest:blossom | -
 The Blossom Dance is tomorrow, in the Whisperwood, from nine until three. Wear shoes that you can bear to have stepped on. = Jutro Taniec Kwiatów w Szeptoborze, od dziewiątej do piętnastej. Załóż buty, których nie będzie żal, gdy ktoś na nie nadepnie.
 [tideglow] gus | fest:tideglow | -
-TIDEGLOW FEAST! Tomorrow, on the beach, from nine! Bring something for the pot! Something GOOD! Last year somebody put in a shoe! = UCZTA BLASKU! Jutro, na plaży, od dziewiątej! Przynieś coś do garnka! Coś DOBREGO! W zeszłym roku ktoś wrzucił but!
+TIDEGLOW FEAST! Tomorrow, on the beach, from nine! Bring something for the pot! Something GOOD! Last year somebody put in a shoe! = UCZTA PRZYPŁYWU! Jutro, na plaży, od dziewiątej! Przynieś coś do garnka! Coś DOBREGO! W zeszłym roku ktoś wrzucił but!
 [lanterns] nettie | fest:lanterns | -
 We float the lamps tomorrow night, on the beach, from seven. Ye don't need to bring anythin'. Just whoever ye're thinkin' of. = Jutro wieczorem puszczamy lampy na wodę, na plaży, od dziewiętnastej. Nic nie trzeba brać. Tylko tego, o kim myślisz.
 [fair] barnaby | fest:fair | -
@@ -52,7 +52,7 @@ The Harvest Fair is tomorrow, in the village, from nine until four. Bring your n
 [hollow] sable | fest:hollow | -
 Hollow Night is tomorrow, in the village, from seven. Come after dark. Bring a flower if you've somebody to leave it for. Mind the maze. It minds you. = Jutro Głucha Noc, w miasteczku, od dziewiętnastej. Przyjdź po zmroku. Weź kwiat, jeśli masz go dla kogo zostawić. Uważaj na labirynt. On na ciebie uważa.
 [derby] maren | fest:derby | -
-Frostfin Derby tomorrow, on the ice in the Whisperwood, from nine. Bring a rod and two pairs of socks. I'm going to win. Come anyway. = Jutro Derby Mroźnej Płetwy, na lodzie w Szeptoborze, od dziewiątej. Weź wędkę i dwie pary skarpet. I tak wygram. Ale przyjdź.
+Frostfin Derby tomorrow, on the ice in the Whisperwood, from nine. Bring a rod and two pairs of socks. I'm going to win. Come anyway. = Jutro Mroźne Zawody, na lodzie w Szeptoborze, od dziewiątej. Weź wędkę i dwie pary skarpet. I tak wygram. Ale przyjdź.
 [starfeast] hesper | fest:starfeast | -
 It's the Starfeast tomorrow, dear, in the village, from nine until four. One table, and there's a chair at it for you. There always was, you know. = Jutro Gwiezdna Uczta, skarbie, w miasteczku, od dziewiątej do szesnastej. Jeden stół, a przy nim krzesło dla ciebie. Wiesz, ono zawsze tam było.
 [thanks] - | thanks | -

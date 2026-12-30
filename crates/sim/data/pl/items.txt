@@ -1,5 +1,5 @@
-wood: Drewno | Dobre, uczciwe drewno.
-hardwood: Twarde drewno | Zbite drewno ze starych pniaków.
+wood: Drewno | Zwykłe, porządne drewno.
+hardwood: Twarde drewno | Ciężkie i mocne, ze starych pniaków.
 stone: Kamień | Z niego zbudowano pół Wickmere.
 fiber: Włókno | Mocne roślinne włókna na liny i płótno.
 sap: Żywica | Lepka. Bardzo lepka.
@@ -60,7 +60,7 @@ winter_fern: Zimowa paproć | Rozwija się, gdy nikt nie patrzy.
 frost_berry: Mroźna jagoda | Zimne iskierki na języku.
 snow_truffle: Śnieżny ignam | Kop tam, gdzie śnieg leży krzywo.
 crocus: Krokus | Przebija się przez ostatni śnieg.
-holly: Ostrokrzew | Na drzwi, nie do jedzenia.
+holly: Ostrokrzew | Do wieszania na drzwiach, nie do jedzenia.
 primrose: Pierwiosnek | Miedza mówi, że najgorsze już za nami.
 bluebell: Dzwonek leśny | Gdzie jest jeden, tam jest tysiąc.
 wild_strawberry: Poziomka | Wielka jak koralik, a warta dziesięciu truskawek.
@@ -83,7 +83,7 @@ large_egg: Duże jajko | Kura prosi o odnotowanie, że było ciężko.
 golden_egg: Złote jajko | Od kury o rzadkim upierzeniu.
 duck_egg: Kacze jajko | Tłuste i lekko zielonkawe.
 feather: Puchowe pióro | Miękkie jak wnętrze rękawa.
-rabbit_wool: Kłębek angory | Prawie go nie ma.
+rabbit_wool: Kłębek angory | Lekki, jakby go wcale nie było.
 milk: Mleko | Śmietankowe, od zadowolonej krowy.
 large_milk: Duże mleko | Od *bardzo* zadowolonej krowy.
 goat_milk: Kozie mleko | Trawiaste i trochę uparte.

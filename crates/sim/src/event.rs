@@ -3,7 +3,7 @@ use crate::data::*;
 use crate::map::*;
 use crate::world::*;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Actor {
     pub id: String,
     pub x: f32,
@@ -18,7 +18,7 @@ pub struct Actor {
     pub act: Option<(crate::life::Doing, Dir)>,
 }
 /// Scenery that only exists for the length of a scene.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Extra {
     pub kind: String,
     pub x: f32,
@@ -41,7 +41,7 @@ pub fn stranger(id: &str) -> Option<&'static (&'static str, &'static str, &'stat
     STRANGERS.iter().find(|s| s.0 == id)
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Line {
     pub who: Option<String>,
     pub mood: String,
@@ -49,7 +49,7 @@ pub struct Line {
     pub choices: Vec<(String, String)>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Scene {
     pub id: String,
     pub script: Vec<String>,
@@ -523,6 +523,8 @@ impl World {
                     }
                     self.flags.insert(w[0].into());
                 }
+                "unflag" => _ = self.flags.remove(w[0]),
+                "errand" => self.hand_errand(w[0]),
                 "quest" => {
                     if w[0] != "done" {
                         self.add_quest(w[0])

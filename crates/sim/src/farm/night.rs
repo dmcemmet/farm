@@ -43,8 +43,12 @@ impl World {
         self.acc_min = 0.0;
         self.weather = self.tomorrow;
         let new_season = self.season() != old_season;
+        if self.p.map == MapId::Mine {
+            self.sweep(48.0)
+        }
         self.mine = None;
         self.objs.remove(&MapId::Mine);
+        self.drops.retain(|d| d.map != MapId::Mine);
         self.fest = None;
         self.fest_done = None;
 
@@ -64,6 +68,8 @@ impl World {
             .unwrap_or_default();
         let mut crows = 0;
         let planted = self.soil.values().filter(|s| s.crop.is_some()).count();
+        // grass comes in from the edges of a bed left empty, and not in winter
+        let beds: std::collections::BTreeSet<_> = self.soil.keys().copied().collect();
         for k in keys {
             let mut s = self.soil.remove(&k).unwrap();
             let quick = matches!(s.fert.map(|f| f.key()), Some("speed_gro"));
@@ -89,10 +95,19 @@ impl World {
                     }
                 }
             }
-            let keep = s.crop.is_some() || !self.rng.chance(0.12);
+            let mut dice = Rng::mix(&[self.seed, self.day as u64, k.0 as u64, k.1 as u64, 83]);
+            let open = [(0, 1), (1, 0), (0, -1), (-1, 0)].iter().filter(|d| !beds.contains(&(k.0 + d.0, k.1 + d.1))).count();
+            if s.crop.is_some() {
+                s.wild = 0
+            } else if season != 3 && dice.chance(0.22 + 0.1 * open as f32) {
+                s.wild += 1
+            }
+            let keep = s.wild <= WILD;
             s.water = s.water && (dewy && self.rng.chance(0.66) || retain && self.rng.chance(0.25));
             if keep {
                 self.soil.insert(k, s);
+            } else if dice.chance(0.4) && self.obj(MapId::Farm, k.0, k.1).is_none() {
+                self.put(MapId::Farm, k.0, k.1, Obj::Grass(dice.below(3) as u8))
             }
         }
         if crows > 0 {

@@ -217,6 +217,7 @@ pub fn lived_in(w: &mut World) {
             w.soil.insert(
                 t,
                 Soil {
+                    wild: 0,
                     water: (x + y) % 4 != 0 || y > 2,
                     fert: None,
                     crop: Some(Crop {
@@ -341,6 +342,7 @@ pub fn sample_farm(w: &mut World) {
                             water: true,
                             fert: None,
                             crop: Some(Crop { item: c.item, stage, day: 0, regrowing: false, dead: false }),
+                            wild: 0,
                         },
                     );
                 }

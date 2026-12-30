@@ -59,6 +59,53 @@ pub fn sheet() -> Img {
     o
 }
 
+/// Work in the field with the button held, frame by frame: a row for each job, going right, down and up.
+pub fn field() -> Img {
+    let (w, h) = (96, 72);
+    let ats = [2, 5, 8, 11, 15, 19, 24, 30];
+    let jobs = [("hoe", Act::Use), ("tomato_seeds", Act::Use), ("can", Act::Use), ("pepper", Act::Interact), ("corn", Act::Walk)];
+    let ways = [(Dir::Right, Act::Right), (Dir::Down, Act::Down), (Dir::Up, Act::Up)];
+    let mut o = Img::new(w * ats.len() as i32, h * (jobs.len() * ways.len()) as i32);
+    for (j, (job, act)) in jobs.into_iter().enumerate() {
+        for (d, (dir, go)) in ways.into_iter().enumerate() {
+            let mut r = Rig::world(1, 9, 10.0).at(MapId::Farm, 45, 25, dir);
+            let g = &mut r.g.w;
+            for (x, y) in (41..53).flat_map(|x| (19..34).map(move |y| (x, y))) {
+                g.remove(MapId::Farm, x, y);
+                if job != "hoe" && (x == 45 || y == 25) && (x, y) != (45, 25) {
+                    let mut s = Soil::default();
+                    let (kind, stage) = match job {
+                        "can" => ("melon", 2),
+                        _ => (job, 9),
+                    };
+                    if job != "tomato_seeds" {
+                        s.crop = Some(Crop { item: it(kind), stage, day: 0, regrowing: false, dead: false })
+                    }
+                    g.soil.insert((x, y), s);
+                }
+            }
+            g.p.inv[0] = Some(Stack::new(it(if matches!(job, "pepper" | "corn") { "hoe" } else { job }), 9));
+            g.p.sel = 0;
+            r.settle();
+            r.i.press(act);
+            if act != Act::Interact {
+                r.i.press(go)
+            }
+            let mut n = 0;
+            for (i, at) in ats.into_iter().enumerate() {
+                r.run(at - n);
+                n = at;
+                let im = r.picture();
+                for (x, y) in (0..w).flat_map(|x| (0..h).map(move |y| (x, y))) {
+                    let c = im.get(im.w / 2 + (x - w / 2) * 3, im.h / 2 + (y - h / 2) * 3);
+                    o.set(i as i32 * w + x, (j * ways.len() + d) as i32 * h + y, c)
+                }
+            }
+        }
+    }
+    o
+}
+
 /// Everything the villagers do on their feet: a second and a half of each, from the side and from the front.
 pub fn works() -> Img {
     use art::{chars, life};

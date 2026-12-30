@@ -3,29 +3,29 @@ Na świętach mówię parę słów. Juniper mierzy mi czas. Mój rekord to czter
 Drzwi do urzędu są zawsze otwarte. Klamka jest zepsuta. Bram już wie.
 Jeśli coś jest zepsute, powiedz mi. Jeśli sam nie naprawię, będę wiedział, kto umie. Na tym w zasadzie polega ta praca.
 Ludzie myślą, że burmistrz ma złoty łańcuch. Był taki. Sprzedaliśmy go, żeby kupić piec do szkoły.
-Jak ci się podoba nasza wieś? | Jest śliczna. | Prawda? Och, jak się cieszę. Obchodzę ją co rano i nigdy mi się nie nudzi. | Trochę podupadła. | Ach. Widać więc, że obok tych pustych domów przechodzę dość szybko. ...Dziękuję, że ty tak nie robisz.
-Dzień dobry! Zgubiłem już okulary, pióro i porządek obrad. Zaczynamy więc całkiem zwyczajnie.
-Zapalają lampy. Zawsze przystaję popatrzeć. Nawet na te dwie czy trzy.
+Jak ci się podoba nasza wieś? | Jest śliczna. | Prawda? Och, jak się cieszę. Obchodzę ją co rano i nigdy mi się nie nudzi. | Trochę podupadła. | Ach. Pewnie widać, że obok pustych domów przechodzę trochę szybciej. ...Dziękuję, że ty tak nie robisz.
+Dzień dobry! Zgubiłem już okulary, pióro i porządek obrad. Czyli dzień jak co dzień.
+Zapalają latarnie. Zawsze przystaję popatrzeć, choć świecą tylko dwie czy trzy.
 Mam kanapkę z serem i murek do siedzenia. Obiad załatwiony.
-Miałem dziś sprawdzić rynny. Wydaje mi się, że to rynny sprawdzają teraz mnie.
+Miałem dziś sprawdzić rynny. Zdaje się, że to one sprawdziły mnie. Jestem cały mokry.
 Kiedy mam wstać i coś powiedzieć, najpierw ćwiczę na kaczkach. Tak się denerwuję. Kaczki są bardzo cierpliwe.
-Moja córka mądrze mi wyjaśniła, że „komitet” to sposób na wspólne spóźnianie się.
+Córka wytłumaczyła mi kiedyś, że „komitet” to sposób na wspólne spóźnianie się.
 Wiesz, ja się naprawdę martwię. Ludzie słyszą „burmistrz” i zakładają, że mam plan.
 Mogę prosić o szczerą opinię o moich przemówieniach? | Płyną z serca. | Jak miło. Tak się mówi o kiepskich śpiewakach. Ale to miłe. | Są dość długie. | Ha! Mina powiedziała to samo i policzyła mi za stracony czas!
 Znalazłem dziś swój pierwszy list urzędowy. Obiecałem w nim „nowy dach na każdym domu w ciągu roku”. To było ponad trzydzieści lat temu.
 Mama wciąż poprawia mi kołnierzyk przed zebraniami. W moim wieku. Mam nadzieję, że nigdy nie przestanie.
 Nie zgodziliśmy się z Bramem w ani jednej sprawie, odkąd byliśmy chłopcami. Powierzyłbym mu życie. Rynien nie.
-W tej pracy człowiek uczy się uśmiechać. Trzeba uważać, żeby nie zapomnieć, jak się robi inne rzeczy.
+W tej pracy człowiek uczy się uśmiechać. Trzeba uważać, żeby nie zapomnieć, jak się robi inne miny.
 Jako chłopiec chciałem być piratem. Kapitan Crabbe mówi, że byłbym okropnym. Przepraszałbym statki.
 Przed snem obchodzę rynek. Liczę oświetlone okna. Ostatnio jest o jedno więcej.
 Księgi się zgadzają! Zrobiła to Mina. Ja trzymałem lampę.
 Cieszę się na nasze pogawędki. Ty nigdy nie zaczynasz od prośby o nową rynnę.
 Pół życia sprawuję ten urząd. Myślę, że to pierwsza przyjaźń, jaka mi się w nim trafiła.
-Podobno ostatnio łatwiej się ze mną rozmawia. Przestałem trzymać drzwi od środka. To o wiele mniej męczące.
-Czy mogę powiedzieć coś, co nie trafi do protokołu? | Oczywiście. | Nigdy nie miałem pewności, czy się do tego nadaję. A potem zjawiasz się ty i ludzie zaczynają naprawiać różne rzeczy. Zapomniałem, że wystarczy jedna osoba, która zacznie. | Mnie możesz powiedzieć zawsze. | Wiem. Niezwykle jest to wiedzieć. Od lat tak dobrze nie spałem.
+Podobno ostatnio łatwiej się ze mną rozmawia. Przestałem udawać. To o wiele mniej męczące.
+Czy mogę powiedzieć coś, co nie trafi do protokołu? | Oczywiście. | Nigdy nie miałem pewności, czy się do tego nadaję. A potem zjawiasz się ty i ludzie zaczynają naprawiać różne rzeczy. Zapomniałem, że wystarczy jedna osoba, która zacznie. | Mnie możesz powiedzieć zawsze. | Wiem. Dziwnie miło mieć taką pewność. Od lat tak dobrze nie spałem.
 Juniper zaśmiała się przy śniadaniu z czegoś, co powiedziałem! I to miało być śmieszne! Zapisałem sobie, żeby móc powiedzieć jeszcze raz.
 Masz błoto na butach, jest późno i niesiesz kurę. Nie umiem powiedzieć, jak bardzo poprawia mi to humor.
-Miałem dziś takie jasne, lekkie uczucie, że aż zacząłem szukać na nie słowa. Sądzę, że to „przebaczono”. Człowiek nie ma w tym wielkiej wprawy.
+Zrobiło mi się dziś tak lekko, że aż zacząłem szukać na to słowa. Chyba „przebaczenie”. Nie mam w nim wielkiej wprawy.
 Wejdź, usiądź przy ogniu. Nie będzie przemówienia. Może być kakao.
 Pod murem kwitną żonkile! Jesienią sadziłem cebulki. Zapomniałem gdzie. Prześliczna niespodzianka.
 Co wiosnę sadzę rządek fasoli. Nigdy nie wschodzi. Podejrzewam, że kaczki mają jakiś układ.
@@ -72,12 +72,15 @@ Prosiłem Caspiana o hymn i prosiłem, żeby był „dostojny”. Poszliśmy na 
 Proszę wybaczyć Grecie. Pisze do mnie co tydzień. Żadnego listu nie zaczęła jeszcze od „Szanowny”.
 Linnea kazała mi wziąć głęboki oddech. Nie zauważyłem, że przestałem oddychać. Możliwe, że to było gdzieś w trzecim roku urzędowania.
 Sunniva namalowała mnie jako rzepę. Wisi w przedpokoju. To jedyny portret, który wygląda tak, jak się czuję.
-Percival pozwala mi siedzieć na lekcji historii w oślej ławce. Mam papierową czapkę, a dzieci tłumaczą mi, gdzie popełniłem błąd. Nie umiem powiedzieć, jak to oczyszcza głowę.
+Percival pozwala mi siedzieć na lekcji historii w oślej ławce. Mam papierową czapkę, a dzieci tłumaczą mi, gdzie popełniłem błąd. Świetnie mi to robi na głowę.
 Gus daje mi mieszać. Wolno mi tylko zgodnie z ruchem wskazówek zegara. To wielka odpowiedzialność.
 Koza Hollisa weszła do sali obrad. Zjadła porządek obrad. To było najkrótsze posiedzenie w dziejach i chyba wszyscy czuliśmy, że ma trochę racji.
 Zaglądam do nowych domów Brama. Daje mi potrzymać koniec miarki. Mam sześćdziesiąt trzy lata i dostałem awans.
 Nosimy z Alderem wodę. On z lewej, ja z prawej. Odkąd przestaliśmy się przy tym certować, nie rozlaliśmy ani kropli.
 Rufus Lark przyniósł mi list, który sam napisałem trzydzieści lat temu. Pismo miałem bardzo staranne, a kwotę podałem złą.
+Wczoraj wieczorem znowu przeczytałem pismo pana Varleya. Tym razem do końca. Od tego trzeba było zacząć.
+Od trzydziestu lat jestem burmistrzem i omal nie oddałem wioski za nowe dachy. Proszę, nie pozwól mi dziś niczego podpisać.
+Pan Varley podał mi rękę. Powiedziałem mu o sobie najgorszą rzecz, jaką wiem, a on podał mi rękę. Myślę o tym codziennie.
 Delikatna sprawa | Barnaby ukrywa list od Rady Wybrzeża.
 Ach! Wcale mnie tu nie ma. To znaczy jestem, ale nie chowam się za tym żywopłotem. Ja go podziwiam.
 Dostałem list od Rady Wybrzeża. Czytałem go sześć razy, bo może źle zrozumiałem, ale za każdym razem jest w nim to samo.
@@ -85,9 +88,9 @@ Co w nim jest? | Że wieś musi wykazać, że żyje. Czy to nie okropne, kiedy k
 Nie musisz nieść tego sam. | Nie muszę? ...No tak, chyba nie muszę. Tak przywykłem do tego ciężaru, że mam wgniecenie w ramieniu. Dziękuję. Odczytam to wszystkim na głos. Naprawdę. Niedługo.
 Zamknięta szuflada | Barnaby ma jedną szufladę zamkniętą na klucz i nie daje mu to spokoju.
 Patrzysz na trzecią szufladę. Wszyscy patrzą. Tylko ona ma zamek.
-Mówię ludziom, że są tam herbatniki na czarną godzinę. Tylu ludziom przez lata naopowiadałem tyle drobnych rzeczy.
+Mówię ludziom, że są tam herbatniki na czarną godzinę. Przez lata naopowiadałem im wiele takich drobnych nieprawd.
 Ciężka jest? | To jedna kartka papieru. Najcięższa rzecz w całym budynku.
-Lubię herbatniki. | Ha! Tak, herbatniki, oczywiście. Proszę się poczęstować, są w drugiej szufladzie. ...Dziękuję ci. To był z twojej strony ratunek, prawda? Zauważyłem.
+Lubię herbatniki. | Ha! Tak, herbatniki, oczywiście. Proszę się poczęstować, są w drugiej szufladzie. ...Dziękuję ci. Nie chcesz mnie wypytywać, prawda? Doceniam to.
 Spacer do pomnika | Barnaby wreszcie poszedł pod pomnik.
 Od trzydziestu lat chodzę do pracy boczną drogą. Jest o cztery minuty dłuższa. Nie prowadzi obok pomnika.
 Zawsze omijam pomnik, ale dziś rano nogi po prostu mnie do niego zaprowadziły. Jest na nim puste miejsce, tam gdzie powinno być nazwisko. I to przeze mnie jest puste.
@@ -96,7 +99,7 @@ To wymagało odwagi. | To wymagało trzydziestu lat, a to nie całkiem to samo. 
 Strona | Barnaby nosi w płaszczu brakującą stronę.
 Chciałbym ci to pokazać. Pokazałem Juniper, a teraz chcę pokazać przyjacielowi.
 To jedna kartka, od składania miękka jak tkanina. Jest na niej jedno zdanie, starannym pismem młodego człowieka.
-Miałem ją spalić. Zapaliłem już nawet zapałkę, ale zamiast kartki sparzyłem sobie kciuk i schowałem ją z powrotem do kieszeni. Stchórzyłem więc w obie strony.
+Miałem ją spalić. Zapaliłem już nawet zapałkę, ale zamiast kartki sparzyłem sobie kciuk i schowałem ją z powrotem do kieszeni. Stchórzyłem więc podwójnie.
 Zachowałeś ją. | Ja... tak, można to pewnie i tak ująć. Ukryłem ją, ale też ją zachowałem. Jakie to dziwne. Przez te wszystkie lata mówiłem sobie tylko o tym pierwszym.
 Włóż ją z powrotem, Barnaby. | Tak zrobię. Wkleję ją i podpiszę się obok. Juniper obiecała potrzymać linijkę.
 Po godzinach urzędowania | Barnaby zastanawia się, czy powinien dalej być burmistrzem.
@@ -107,10 +110,10 @@ A co teraz robiłbyś lepiej? | Mówiłbym im o wszystkim, nawet o złych rzecza
 Przeprosiny, brudnopis | Barnaby chce przeprosić Isolde i nie umie znaleźć słów.
 Próbuję napisać do panny Vane. Mieszkam cztery ulice dalej i piszę do niej list. To brudnopis numer trzydzieści jeden.
 Próbuję napisać przeprosiny. Do kogoś, kto nie może ich przeczytać. To brudnopis numer trzydzieści jeden.
-Wszystkie zaczynają się ode mnie. Czy to nie dziwne w przeprosinach? Zawsze są o niewłaściwej osobie.
+Wszystkie zaczynają się ode mnie. Czy to nie dziwne w przeprosinach? Zawsze wychodzą mi o mnie, a powinny być o niej.
 Zacznij od niej. | Pisze przez chwilę. Potem obraca kartkę. Jest na niej: „Pani była odważna, a ja nie, i powinniśmy byli dziękować pani każdego dnia”. | No. Teraz chyba mogę to podpisać.
 Powiedz to po prostu. | Po prostu. „Nie miałem racji”. | Wielkie nieba. Mam trzydzieści jeden brudnopisów tego listu, a to były tylko trzy słowa.
-Czyjaś inna lista | Barnaby przyzwyczaja się do życia bez urzędu.
+Cudza lista | Barnaby przyzwyczaja się do życia bez urzędu.
 Obudziłem się o szóstej. Wyjąłem listę spraw i włożyłem czapkę. I wtedy sobie przypomniałem. To już nie moja lista. Siedziałem na brzegu łóżka z nią na kolanach.
 Nikt mnie nie potrzebuje przed śniadaniem. Bardzo jest cicho, kiedy nikt człowieka nie potrzebuje przed śniadaniem.
 Chodź, pomożesz mi na farmie. | Przez godzinę zbiera jajka i każdej kurze dziękuje po imieniu. | Byłem POTRZEBNY! Popatrz, skreśliłem jedenaście spraw! I ani jednej nie trzeba było poddać pod głosowanie!
@@ -125,7 +128,7 @@ Matka i syn | Barnaby i Hesper rozmawiają o latach, które stracili.
 Zapytałem mamę, czy jest na mnie zła za to wszystko, za zapominanie. Straciła przez to całe lata, @, a ja myślałem, że jej czegoś oszczędzam.
 Zastanawiała się bardzo długo. Odłożyła druty. Ona nigdy nie odkłada drutów.
 Co powiedziała? | „Byłam, skarbie. Jednej wiosny”. I tyle! JEDNEJ WIOSNY! Gniewała się na mnie miesiąc, przeszło jej i nawet o tym nie wspomniała!
-Jak się czujesz? | Lekko. I dosyć głupio. Karałem tego człowieka przez trzydzieści parę lat, a okazuje się, że wyrok był na miesiąc.
+Jak się czujesz? | Lekko. I dosyć głupio. Karałem sam siebie przez trzydzieści parę lat, a okazuje się, że wyrok był na miesiąc.
 Pierwsze nazwisko | Po dziesięciu latach Barnaby odczytuje spis.
 Zrobiłem to. Odczytałem z estrady cały spis, nie zgubiłem miejsca i nie dodałem żadnego żartu.
 Zacząłem od niej. „Isolde Vane”. I cisza jak makiem zasiał. A potem ktoś z tyłu powiedział: „Jestem”. To tylko ona. Po prostu odpowiedziała. Jak w szkole.

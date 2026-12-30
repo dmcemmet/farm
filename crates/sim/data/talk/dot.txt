@@ -79,6 +79,9 @@ winter+b: Tamsin came down in the snow. She'd not spoken to a soul for four days
 y7+b: Alder brings me two buckets from the springs every morning, at his age! So I gave him a key, to save him waiting on the step. He looked at it as if I'd knighted him.
 y5+b: Mina's got a chair in here with 'MAYOR' on it. She won't sit in it. She's put her handbag there.
 b: Rufus has his supper by the door. He says it's the draught he likes. It's so that he can see if anybody's lamp goes out.
+f.varley_here+!f.varley_over: I still give Mr Varley his soup. I'm not having anybody go hungry in my inn. But he doesn't get the good bread.
+f.varley_here+!f.varley_over: I keep adding up what I owe. It comes out the same every time. If he asks for it, I'll have to close.
+f.varley_over: [happy]I burned my half of that loan in the bread oven. Best loaf that I ever baked.
 == The Empty Jug :: Dot is more tired than she lets anyone see.
 - Don't mind me, love. I'm only sitting down because the chair was there.
 - Do you know that I've not been further than the bridge in six years? I worked it out. I was doing the glasses.

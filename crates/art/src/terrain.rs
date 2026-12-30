@@ -216,45 +216,17 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
     let tg = |x: i32, y: i32| t[(y.clamp(0, h - 1) * w + x.clamp(0, w - 1)) as usize];
     let p = pal(season);
     let mut im = Img::new(w, h);
-    // broad soft darkening under trees and beside buildings
-    let mut shade = vec![0.0f32; n];
-    if outdoor {
-        let mut spot = |cx: f32, cy: f32, rx: f32, ry: f32, d: f32| {
-            for y in (cy - ry) as i32..=(cy + ry) as i32 {
-                for x in (cx - rx) as i32..=(cx + rx) as i32 {
-                    if x < 0 || y < 0 || x >= w || y >= h {
-                        continue;
-                    }
-                    let q = 1.0 - ((x as f32 - cx) / rx).powi(2) - ((y as f32 - cy) / ry).powi(2)
-                        + (noise(x as f32 / 6.0, y as f32 / 6.0, 107) - 0.5) * 0.5;
-                    if q > 0.0 {
-                        let s = &mut shade[(y * w + x) as usize];
-                        *s = s.max(d * (q * 2.2).min(1.0))
-                    }
-                }
-            }
-        };
-        for q in &m.props {
-            let (x, y) = (q.x as f32 * 16.0 + q.w as f32 * 8.0, (q.y + q.h) as f32 * 16.0);
-            if q.kind.ends_with("tree") || q.kind == "palm" {
-                spot(x + 5.0, y + 1.0, 31.0, 17.0, 1.5)
-            } else if q.h >= 4 {
-                spot(x + 6.0, y - 4.0, q.w as f32 * 8.0 + 15.0, 17.0, 1.5);
-                spot((q.x + q.w) as f32 * 16.0 + 2.0, y - 26.0, 15.0, 32.0, 1.2)
-            } else if q.solid && q.kind != "rail" && q.kind != "railv" {
-                spot(x + 2.0, y - 2.0, q.w as f32 * 8.0 + 7.0, 8.0, 1.2)
-            }
-        }
-    }
     let grass = |x: i32, y: i32, base: u32, blade: u32| -> u32 {
         // three overlapping scales of light and dark, dithered into one another
         let a = noise(x as f32 / 62.0, y as f32 / 46.0, 5);
         let b = noise(x as f32 / 21.0, y as f32 / 15.0, 6);
         let c3 = noise(x as f32 / 6.0, y as f32 / 4.0, 7);
         let l = (a - 0.5) * 2.4 + (b - 0.5) * 1.5 + (c3 - 0.5) * 0.5;
-        let mut c = dt(rgb(base), l.clamp(-1.3, 1.1), x, y);
-        if l < -0.5 {
-            c = mix(c, rgb(blade), 0.22)
+        // never so dark that it could be taken for the shadow of something
+        let l = if l < 0.0 { l * 0.5 } else { l };
+        let mut c = dt(rgb(base), l.clamp(-0.6, 1.1), x, y);
+        if l < -0.25 {
+            c = mix(c, rgb(blade), 0.12)
         }
         // blades: three stroke shapes on a jittered grid, denser in the lush parts
         let (gx, gy) = (x.div_euclid(8), y.div_euclid(7));
@@ -654,10 +626,6 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                 } else if g == G::Plank && (is_wet(le) || is_wet(ri)) {
                     px[i] = tone(under, -1.5)
                 }
-            }
-            let s = shade[(y * w + x) as usize];
-            if s > 0.0 {
-                px[i] = tone(px[i], -((s * 2.0 + bayer(x, y) - 0.5).round() / 2.0).max(0.0))
             }
             for k in 1..=9 {
                 let q = tg(x, y - k);

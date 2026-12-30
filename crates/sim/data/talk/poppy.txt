@@ -79,6 +79,8 @@ c: I asked Bram if he missed his wife. You're not meant to ask that. He put down
 fall+b: Tamsin and I kept watch on the tower. I did the looking, and she did the biscuits, and we saw nothing suspicious at all. It was wonderful.
 winter+b: Cass left footprints right up to the edge of the jetty, and then they stopped. I ran all the way home. He'd got in a BOAT. It's a very good lesson about boats.
 y4+b: Caspian says that I've got a 'nose for a story'. I told him that I've got a nose for the truth. He asked me, 'What's the difference?' I've been up all night.
+f.varley_here+!f.varley_over: I'm watching Mr Varley for the good of the village. So far he's had soup, looked at the sea, and been sad. I've written it all down.
+f.varley_over: I was right about Mr Varley. I wrote 'sad' on the first day. Nobody ever reads my notes until it's over.
 == Case Number Ten :: Poppy is investigating the blank space on the memorial.
 - I'm glad you're here, because I need somebody tall for case number ten. It's called The Empty Space.
 - The memorial's got a gap in the names, and you can feel with your finger that someone took one OFF. But why would you put a name up, and then take it off again?

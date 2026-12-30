@@ -15,12 +15,16 @@ impl View {
         tint: Option<u32>,
         near: Option<i32>,
     ) {
+        c.someone(x as i32, y as i32, 26);
         let (xi, yi) = (x.round() as i32, y.round() as i32);
         if !c.near(xi - 16, yi - 52, 32, 56) {
             return;
         }
         let pk = match pose {
             Pose::Walk(f) => f as u32,
+            Pose::Stride(f, a, b, c, d) => {
+                3 << 30 | (f as u32 % 4) << 24 | [a, b, c, d].iter().fold(0, |k, v| k << 6 | (*v as i32 + 32) as u32)
+            }
             Pose::Swing(f) => 10 + f as u32,
             Pose::Hold => 20,
             Pose::Sit => 21,
@@ -526,6 +530,24 @@ impl View {
                 if !p.moving {
                     held = Some((sp, -8, -52 - high, false, 1))
                 }
+            }
+        }
+        // down to a plant and up again, or a hand held out over the furrow
+        if p.stoop > 0.0 && p.act.is_none() && p.charge <= 0.0 && !p.swim && p.z <= 0.0 {
+            let k = 1.0 - p.stoop / sim::world::STOOP;
+            let deep = p.stoop_at.1.is_some();
+            let low = if k < 0.65 { 2 } else { 1 };
+            if deep || k < 0.7 {
+                let y = if deep { 4 + low * 2 } else { 5 };
+                pose = match p.dir {
+                    // on the move the legs go on walking
+                    Dir::Left | Dir::Right if p.moving => Pose::Stride(step(p.walk), 7, y, 9, y + 1),
+                    _ if p.moving => Pose::Stride(step(p.walk), -3, y, 4, y + 1),
+                    Dir::Left | Dir::Right => Pose::Work(if deep { low } else { 1 }, 8, y, 6, y),
+                    _ if deep => Pose::Work(low, -2, y, 3, y),
+                    _ => Pose::Work(1, -4, 6, 3, 8),
+                };
+                held = None
             }
         }
         if w.scene.is_none() && !p.swim {

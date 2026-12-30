@@ -625,3 +625,28 @@ isolde: Oh, good. Come in and don't deliver it, then.
 dot: Who's Wren had a letter from?
 rufus: Somebody who can write.
 dot: That narrows it down.
+[dot barnaby] f.varley_here !f.varley_over
+a: What if he asks for the money, Barnaby?
+b: Then we'll all pay a little. That's what a village is for.
+[greta emeric] f.varley_here !f.varley_over
+a: Three pegs in my plums this morning.
+b: And now?
+a: Now I've got three plant stakes. They're good wood.
+[pim poppy] f.varley_here !f.varley_over
+a: Is Mr Varley a baddie?
+b: I'm not sure yet. Baddies don't usually say thank you for soup.
+[* *] f.varley_here !f.varley_over
+a: Will you vote for the works, {b}?
+b: No. I like to hear the sea.
+[* *] f.varley_here !f.varley_over
+a: Three hundred new neighbours. Imagine it.
+b: I'd never learn all the names.
+[* *] f.varley_over
+a: The pegs have all gone.
+b: I know. I keep looking for them anyway.
+[nettie varley] f.varley_over
+a: Ye've got yer father's ears, ye know.
+b: Nobody has ever told me that before.
+[hesper varley] f.varley_over
+a: Have you eaten today, dear?
+b: I have, thank you. ...No. I haven't.

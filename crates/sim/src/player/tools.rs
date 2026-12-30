@@ -37,6 +37,47 @@ impl World {
         }
     }
 
+    /// Whether a tool would do anything there, so that holding the button down never wastes a swing.
+    pub(super) fn worth(&self, key: &str, (x, y): (i32, i32)) -> bool {
+        let m = self.p.map;
+        let farm = m == MapId::Farm;
+        let o = self.obj(m, x, y);
+        let shrub = |x: i32, y: i32| {
+            farm && !self.cleared.contains(&(x, y))
+                && !self.farm_building_blocks(x, y)
+                && static_map(m).props.iter().any(|p| p.plant() && p.covers(x, y))
+        };
+        match key {
+            "hoe" => matches!(o, Some(Obj::Dig)) || self.tillable(x, y),
+            "can" => farm && self.p.water > 0 && self.soil.get(&(x, y)).is_some_and(|s| !s.water),
+            "scythe" => {
+                let (dx, dy) = self.p.dir.v();
+                [(x, y), (x + dy, y + dx), (x - dy, y - dx)].into_iter().any(|(x, y)| match self.obj(m, x, y) {
+                    Some(o) => matches!(o, Obj::Weed(_) | Obj::Grass(_) | Obj::Crate(_)),
+                    None => match self.soil.get(&(x, y)).filter(|_| farm) {
+                        Some(s) => s.crop.as_ref().is_some_and(|c| c.dead || c.ripe()),
+                        None => shrub(x, y),
+                    },
+                })
+            }
+            "axe" => match o {
+                Some(Obj::BigStump { .. }) => self.p.tier(key) > 0,
+                Some(o) => matches!(o, Obj::Tree { .. } | Obj::Stump { .. } | Obj::Twig | Obj::Crate(_)),
+                None => shrub(x, y),
+            },
+            "pick" => match o {
+                Some(Obj::Rock { kind, .. }) => *kind != 9 || self.p.tier(key) > 1,
+                Some(o) => matches!(o, Obj::Crate(_)),
+                None if !farm => false,
+                None => match self.soil.get(&(x, y)) {
+                    Some(s) => s.crop.as_ref().is_none_or(|c| c.dead),
+                    None => self.path_at(x, y),
+                },
+            },
+            _ => true,
+        }
+    }
+
     pub fn swing(&mut self, tool: ItemId, target: (i32, i32), charge: u8) {
         if self.p.act.is_some() {
             return;
@@ -59,8 +100,8 @@ impl World {
         // better metal is lighter in the hand as well as sharper
         let dur = match tool.key() {
             "scythe" => 0.34,
-            "can" => 0.50,
-            "hoe" => 0.42,
+            "can" => 0.42,
+            "hoe" => 0.38,
             _ => 0.46,
         } * (1.0 - 0.05 * self.p.tier(tool.key()) as f32);
         // every third blow at the same thing is a full one
@@ -147,12 +188,13 @@ impl World {
                         break;
                     }
                     if let Some(s) = self.soil.get_mut(&(x, y)) {
-                        if !s.water {
+                        let new = !s.water;
+                        if new {
                             s.water = true;
                             self.p.water -= 1;
                             n += 1;
                         }
-                        self.fx("water", x, y);
+                        self.fx(if new { "wet" } else { "water" }, x, y);
                     }
                 }
                 self.count("water", n);
@@ -185,8 +227,12 @@ impl World {
         *n = n.saturating_add(1)
     }
 
-    pub fn till(&mut self, x: i32, y: i32) -> bool {
-        if self.p.map != MapId::Farm || self.soil.contains_key(&(x, y)) || self.obj(MapId::Farm, x, y).is_some() {
+    /// Ground a hoe would turn over. What grows wild on it comes up with the sod.
+    fn tillable(&self, x: i32, y: i32) -> bool {
+        if self.p.map != MapId::Farm
+            || self.soil.get(&(x, y)).is_some_and(|s| s.wild == 0 || s.crop.is_some())
+            || self.obj(MapId::Farm, x, y).is_some_and(|o| !matches!(o, Obj::Weed(_) | Obj::Grass(_)))
+        {
             return false;
         }
         let shrub = static_map(MapId::Farm).props.iter().any(|p| p.plant() && p.covers(x, y));
@@ -199,16 +245,26 @@ impl World {
         if static_map(MapId::Farm).props.iter().any(|p| !p.plant() && p.covers(x, y)) {
             return false;
         }
-        if self.path_at(x, y) {
+        !self.path_at(x, y)
+    }
+    pub fn till(&mut self, x: i32, y: i32) -> bool {
+        if self.obj(MapId::Farm, x, y).is_some() || !self.tillable(x, y) {
             return false;
+        }
+        // a bed the grass is taking back only wants turning over
+        if let Some(s) = self.soil.get_mut(&(x, y)) {
+            s.wild = 0;
+            self.fx("leaf", x, y);
+            self.fx("till", x, y);
+            return true;
         }
         self.clear_plants(x, y);
         let wet = self.raining();
         self.soil.insert((x, y), Soil { water: wet, ..Default::default() });
-        self.fx("dirt", x, y);
+        self.fx("till", x, y);
         self.count("till", 1);
         if self.rng.chance(0.06) {
-            self.give(Stack::new(it("clay"), 1))
+            self.drop_at(x, y, Stack::new(it("clay"), 1))
         }
         true
     }
@@ -233,10 +289,10 @@ impl World {
                 self.remove(m, x, y);
                 self.fx("leaf", x, y);
                 if self.rng.chance(0.6) {
-                    self.give(Stack::new(it("fiber"), 1))
+                    self.drop_at(x, y, Stack::new(it("fiber"), 1))
                 }
                 if self.rng.chance(0.04) {
-                    self.give(Stack::new(it("turnip_seeds"), 2))
+                    self.drop_at(x, y, Stack::new(it("turnip_seeds"), 2))
                 }
                 self.xp(S_FORAGE, 1);
                 true
@@ -254,7 +310,7 @@ impl World {
                 self.remove(m, x, y);
                 self.fx("wood", x, y);
                 self.sfx("break");
-                self.crate_loot(b);
+                self.crate_loot(x, y, b);
                 true
             }
             _ => {
@@ -273,7 +329,7 @@ impl World {
                     }
                     if !self.soil.contains_key(&(x, y)) && self.obj(m, x, y).is_none() && self.clear_plants(x, y) {
                         if self.rng.chance(0.3) {
-                            self.give(Stack::new(it("fiber"), 1))
+                            self.drop_at(x, y, Stack::new(it("fiber"), 1))
                         }
                         return true;
                     }
@@ -290,7 +346,7 @@ impl World {
         let Some(o) = self.obj(m, x, y).cloned() else {
             if self.clear_plants(x, y) {
                 self.sfx("cut");
-                self.give(Stack::new(it("fiber"), 1));
+                self.drop_at(x, y, Stack::new(it("fiber"), 1));
             }
             return;
         };
@@ -318,19 +374,23 @@ impl World {
                 if stage >= 3 {
                     let b = if self.p.perk("lumberjack") { 3 } else { 0 };
                     let n = self.rng.range(9, 13) as u32 + b;
-                    self.give(Stack::new(it("wood"), n));
+                    self.drop_at(x, y, Stack::new(it("wood"), n));
                     let n = self.rng.range(2, 5) as u32;
-                    self.give(Stack::new(it("sap"), n));
+                    self.drop_at(x, y, Stack::new(it("sap"), n));
                     if kind < 10 {
                         if self.rng.chance(0.6) {
-                            self.give(Stack::new(it(if crate::farm::evergreen(kind) { "pine_cone" } else { "acorn" }), 1))
+                            self.drop_at(
+                                x,
+                                y,
+                                Stack::new(it(if crate::farm::evergreen(kind) { "pine_cone" } else { "acorn" }), 1),
+                            )
                         }
                         self.put(m, x, y, Obj::Stump { hp: 6 });
                     }
                     self.xp(S_WOOD, 12);
                     self.count("trees", 1);
                 } else {
-                    self.give(Stack::new(it("wood"), 2));
+                    self.drop_at(x, y, Stack::new(it("wood"), 2));
                     self.xp(S_WOOD, 3);
                 }
             }
@@ -343,7 +403,7 @@ impl World {
                     self.put(m, x, y, Obj::Stump { hp: hp - dmg });
                 } else {
                     self.remove(m, x, y);
-                    self.give(Stack::new(it("wood"), 4));
+                    self.drop_at(x, y, Stack::new(it("wood"), 4));
                     self.xp(S_WOOD, 3);
                 }
             }
@@ -362,7 +422,7 @@ impl World {
                     self.put(m, x, y, Obj::BigStump { hp: hp - dmg });
                 } else {
                     self.remove(m, x, y);
-                    self.give(Stack::new(it("hardwood"), 2));
+                    self.drop_at(x, y, Stack::new(it("hardwood"), 2));
                     self.xp(S_WOOD, 25);
                 }
             }
@@ -372,7 +432,7 @@ impl World {
                 self.fx("wood", x, y);
                 self.tire(1.0, S_WOOD);
                 let n = self.rng.range(1, 2) as u32;
-                self.give(Stack::new(it("wood"), n));
+                self.drop_at(x, y, Stack::new(it("wood"), n));
                 self.xp(S_WOOD, 1);
             }
             Obj::Crate(_) => {
@@ -451,13 +511,13 @@ impl World {
             8 => ("geode", 1, 8),
             _ => ("stone", 12, 15),
         };
-        self.give(Stack::new(it(id), n));
+        self.drop_at(x, y, Stack::new(it(id), n));
         if kind == 0 {
             if self.rng.chance(0.05 + self.luck().max(0.0) * 0.2) {
-                self.give(Stack::new(it("coal"), 1))
+                self.drop_at(x, y, Stack::new(it("coal"), 1))
             }
             if self.rng.chance(0.012) {
-                self.give(Stack::new(it("geode"), 1))
+                self.drop_at(x, y, Stack::new(it("geode"), 1))
             }
         }
         self.xp(S_MINE, xp);
@@ -487,7 +547,7 @@ impl World {
         } else {
             it("moth_dust")
         };
-        self.give(Stack::new(id, 1));
+        self.drop_at(x, y, Stack::new(id, 1));
         self.xp(S_ARCH, 15);
         self.count("dig", 1);
     }

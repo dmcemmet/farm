@@ -7,6 +7,40 @@ impl View {
         if self.fight_fx(kind, x, y) {
             return;
         }
+        let tile = ((x / 16.0).floor() as i32, (y / 16.0).floor() as i32);
+        match kind {
+            "till" => {
+                self.touch(tile, Stir::Tilled);
+                self.crumbs(x, y + 2.0, 0x6a4430, 4)
+            }
+            "wet" => self.touch(tile, Stir::Wet),
+            "pick" => {
+                self.touch(tile, Stir::Picked);
+                self.crumbs(x, y + 3.0, 0x8a5c3c, 3)
+            }
+            "sow" => {
+                self.touch(tile, Stir::Sown);
+                // out of the hand and down
+                for i in 0..5 {
+                    let (a, b, d) = (self.rnd(), self.rnd(), self.rnd());
+                    self.bits.push(Bit {
+                        x: x + a * 9.0 - 4.5,
+                        y: y + b * 6.0 - 2.0,
+                        z: 11.0 + d * 4.0,
+                        vx: 0.0,
+                        vy: 0.0,
+                        vz: 14.0,
+                        t: i as f32 * -0.018,
+                        life: 0.42,
+                        col: [0xf0dca8, 0xc89a5c, 0xe0c080][i % 3],
+                        size: 1,
+                        kind: 0,
+                    })
+                }
+                return;
+            }
+            _ => {}
+        }
         let (n, cols, sp, up, g, life, size): (i32, &[u32], f32, f32, f32, f32, i32) = match kind {
             "splash" => (10, &[0xffffff, 0xb8ecff, 0x68b8f0], 46.0, 90.0, 300.0, 0.5, 2),
             "ripple" => {
@@ -26,9 +60,9 @@ impl View {
                 return;
             }
             "dust" => (6, &[0xe8d8b8, 0xc8b090], 30.0, 20.0, 40.0, 0.35, 2),
-            "dirt" => (8, &[0x8a5c3c, 0xb8845c, 0x6a4430], 34.0, 80.0, 320.0, 0.45, 2),
-            "water" => (7, &[0x88d0ff, 0xd8f4ff, 0x58a8e8], 22.0, 40.0, 260.0, 0.4, 1),
-            "leaf" => (8, &[0x68b848, 0x98d868, 0x4a9040], 40.0, 60.0, 180.0, 0.6, 2),
+            "dirt" | "till" => (8, &[0x8a5c3c, 0xb8845c, 0x6a4430], 34.0, 80.0, 320.0, 0.45, 2),
+            "water" | "wet" => (7, &[0x88d0ff, 0xd8f4ff, 0x58a8e8], 22.0, 40.0, 260.0, 0.4, 1),
+            "leaf" | "pick" => (8, &[0x68b848, 0x98d868, 0x4a9040], 40.0, 60.0, 180.0, 0.6, 2),
             "wood" => (8, &[0xd8a868, 0x9a6c44, 0xf0d098], 48.0, 80.0, 320.0, 0.5, 2),
             "rock" => (9, &[0xb8b8c8, 0x80808e, 0xe0e0ec], 52.0, 90.0, 340.0, 0.5, 2),
             "treehit" | "treefall" => {
@@ -99,7 +133,10 @@ impl View {
     pub fn tick(&mut self, dt: f32, w: &World) {
         self.stir = false;
         // chimney smoke is slow enough to look right at any rate
-        self.busy = self.bits.iter().any(|b| b.kind != 5) || !self.nums.is_empty() || self.shake > 0.0 || self.flash > 0.0;
+        self.tick_plots(dt, w);
+        let hand = !self.plots.is_empty() || w.p.stoop > 0.0;
+        self.busy =
+            hand || self.bits.iter().any(|b| b.kind != 5) || !self.nums.is_empty() || self.shake > 0.0 || self.flash > 0.0;
         self.tick_marks(dt);
         for b in &mut self.bits {
             b.t += dt;

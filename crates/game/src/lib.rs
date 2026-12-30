@@ -7,6 +7,7 @@ pub mod hud;
 pub mod input;
 pub mod menus;
 pub mod names;
+pub mod pace;
 pub mod settings;
 pub mod title;
 pub mod ui;
@@ -22,6 +23,7 @@ use sim::*;
 use std::collections::VecDeque;
 use ui::*;
 pub use update::{Ask, Update, Updates};
+use view::Mark;
 
 /// Fixed simulation step.
 pub const STEP: f32 = 1.0 / 60.0;
@@ -74,6 +76,12 @@ pub struct Game {
     pub title: title::TitleMem,
     clock: f32,
     world_t: f32,
+    /// Where everybody was a step ago.
+    was: Vec<(f32, f32)>,
+    /// Seconds since anything was pressed.
+    rest: f32,
+    /// Show every picture, even one the same as the last.
+    pub steady: bool,
     acc: f32,
     idle: f32,
     fade: f32,
@@ -81,13 +89,39 @@ pub struct Game {
     /// How far the clock has slid out of the way of the player, 0 to 1.
     tuck: f32,
     path: Vec<(i32, i32)>,
-    path_hit: bool,
+    /// What to do at the end of it.
+    errand: Option<Errand>,
+    /// The pointer says where to act, and how long since it last moved.
+    pointing: bool,
+    rested: f32,
+    /// The tile the button went down on, until the pointer leaves it.
+    pressed_at: Option<(i32, i32)>,
     held_use: bool,
+    held_pick: bool,
+    /// Seconds since the last save.
+    since: f32,
     walking: bool,
     walk_toggle: bool,
     pace: Pace,
     pub scale: i32,
     last_map: Option<MapId>,
+}
+
+/// How far you walk of your own accord to get at what was clicked on, in tiles.
+const STROLL: i32 = 8;
+#[derive(Clone, Copy)]
+enum Job {
+    Use,
+    Talk,
+}
+/// Something clicked on from too far away, to be done on getting there.
+struct Errand {
+    at: (i32, i32),
+    job: Job,
+    who: Option<usize>,
+}
+fn tile(a: (f32, f32)) -> (i32, i32) {
+    ((a.0 / 16.0).floor() as i32, (a.1 / 16.0).floor() as i32)
 }
 
 impl Game {
@@ -123,14 +157,22 @@ impl Game {
             title: Default::default(),
             clock: 0.0,
             world_t: 0.0,
+            was: vec![],
+            rest: 0.0,
+            steady: false,
             acc: 0.0,
             idle: 9.0,
             fade: 1.0,
             bars: 0.0,
             tuck: 0.0,
             path: vec![],
-            path_hit: false,
+            errand: None,
+            pointing: false,
+            rested: 9.0,
+            pressed_at: None,
             held_use: false,
+            held_pick: false,
+            since: 0.0,
             walking: false,
             walk_toggle: false,
             pace: Pace::Fps(60),
@@ -182,7 +224,47 @@ impl Game {
         self.w = w;
         self.slot = slot;
         self.enter();
+        self.spell = self.w.stat("spell") as usize;
+        for (who, mood, text) in std::mem::take(&mut self.w.unread) {
+            if who.is_none() && mood == "note" {
+                self.later.push_back(Menu::Note(text))
+            } else {
+                self.queue.push_back(Talk { who, mood, text, ..Default::default() })
+            }
+        }
         true
+    }
+    /// Save everything as it stands, down to the line somebody is in the middle of. At `dawn` a second copy is put by.
+    pub fn keep(&mut self, dawn: bool) {
+        if !matches!(self.screen, Screen::Play) {
+            return;
+        }
+        // what you had hold of in the bag goes back in it
+        if let Some(h) = self.mem.hand.take() {
+            self.w.put_back(h)
+        }
+        self.w.stats.insert("spell".into(), self.spell as u32);
+        let said = self.talk.iter().filter(|t| !t.chat && !t.scene).chain(&self.queue);
+        let said = said.map(|t| (t.who.clone(), t.mood.clone(), t.text.clone()));
+        let notes = self.menu.iter().chain(&self.later).filter_map(|m| match m {
+            Menu::Note(s) => Some((None, "note".to_string(), s.clone())),
+            _ => None,
+        });
+        self.w.unread = said.chain(notes).collect();
+        self.since = 0.0;
+        self.save();
+        if dawn {
+            if let Ok(s) = self.w.save() {
+                self.store.spare(&format!("save{}", self.slot), &s)
+            }
+        }
+        self.w.unread.clear()
+    }
+    /// The window is going away, or something else has come in front of it.
+    pub fn leave(&mut self) {
+        if self.since > 5.0 {
+            self.keep(false)
+        }
     }
     pub fn save(&mut self) {
         let r = self.w.save().and_then(|s| self.store.write(&format!("save{}", self.slot), &s));
@@ -306,6 +388,7 @@ impl Game {
         self.frame.scale = self.scale;
         let ptr = inp.pointer.map(|p| ((p.0 / self.scale as f32) as i32, (p.1 / self.scale as f32) as i32));
         self.clock += inp.dt;
+        self.since += inp.dt;
         self.rumble = 0.0;
         self.idle =
             if inp.active() || inp.down != 0 || inp.stick.0.abs() + inp.stick.1.abs() > 0.2 { 0.0 } else { self.idle + inp.dt };
@@ -349,8 +432,17 @@ impl Game {
 
     fn set_pace(&mut self, inp: &Input) {
         let play = matches!(self.screen, Screen::Play);
+        self.rest = if inp.active() || inp.down != 0 { 0.0 } else { self.rest + inp.dt };
+        // with power to spare every picture is drawn and shown, so nothing on screen ever changes its rhythm
+        self.steady = inp.focused
+            && match self.settings.power {
+                0 => self.menu.is_none() || self.rest < 2.0,
+                1 => true,
+                _ => false,
+            };
         let w = &self.w;
-        let fast = self.fade > 0.0
+        let fast = self.steady
+            || self.fade > 0.0
             || play
                 && !self.blocked()
                 && (w.p.moving
@@ -371,7 +463,7 @@ impl Game {
         let full = match self.settings.power {
             2 => 40,
             3 => 30,
-            _ => 60,
+            _ => pace::rate(inp.hz).round() as u32,
         };
         let calm = match self.settings.power {
             1 => 30,
@@ -406,7 +498,14 @@ impl Game {
         let mut aim = None;
         let mut hint = None;
         if !blocked && !self.blocked() {
-            if self.focus.mouse {
+            // walking on the keys doesn't take the pointer's word away; working on them does, once it has lain still
+            self.rested = if inp.pointer_moved { 0.0 } else { self.rested + inp.dt };
+            if inp.pointer_moved || inp.left_pressed || inp.right_pressed {
+                self.pointing = true
+            } else if inp.hit(Act::Use) && self.rested > 1.0 {
+                self.pointing = false
+            }
+            if self.pointing {
                 aim = ptr.map(|p| self.view.screen_to_world(&self.frame, p.0, p.1))
             }
             let c = self.control(inp, ptr, aim);
@@ -428,10 +527,19 @@ impl Game {
         // the world
         let show = !self.blocked() && self.w.scene.is_none() && self.w.fishing.is_none();
         let target = if show {
-            let t = self.w.target_tile(aim);
-            hint = self.w.hint(t).map(|h| (h, self.hint_button(inp.device, aim, t)));
-            // only what is about to be put down needs its place shown
-            self.w.placing().then(|| (self.w.place_tile(aim), true))
+            let near = self.near_aim(aim);
+            let t = self.w.reach_tile(near);
+            hint = self.w.hint(t).map(|h| (h, self.hint_button(inp.device, near, t)));
+            let t = self.w.work_tile(aim);
+            let over = aim.map(tile).filter(|t| self.clickable(*t));
+            if self.w.placing() && over.is_none_or(|o| o == t || self.w.hint(o).is_none()) {
+                Some((t, Mark::Place))
+            } else if let Some(o) = over {
+                Some((o, Mark::Hover))
+            } else {
+                // and, faintly, the tile a hoe or a can would work on
+                self.w.tends(t).then_some((t, Mark::Tend))
+            }
         } else {
             None
         };
@@ -440,9 +548,13 @@ impl Game {
         let t = (self.clock * 16.0).floor() / 16.0;
         // behind a menu the world holds its breath, so an open bag costs next to nothing
         if self.menu.is_none() {
-            self.world_t = t
+            self.world_t = t;
+            self.view.now = self.clock
         }
+        self.view.smooth = self.steady;
+        let ahead = self.lean();
         self.view.draw(&self.w, &mut self.atlas, &mut self.frame, self.world_t, inp.dt, target);
+        self.unlean(ahead);
         if !self.settings.shake {
             self.view.shake = 0.0
         }
@@ -536,11 +648,16 @@ impl Game {
             }
             Out::Save => self.save_settings(),
             Out::Title => {
+                self.keep(false);
                 menu = None;
                 self.show_title()
             }
-            Out::Quit => self.quit = true,
+            Out::Quit => {
+                self.keep(false);
+                self.quit = true
+            }
             Out::Restart => {
+                self.keep(false);
                 self.restart = true;
                 self.quit = true
             }
@@ -604,6 +721,7 @@ impl Game {
                 c2.spell = None
             }
             self.follow(&mut c2);
+            self.was = self.movers().map(|m| (*m.0, *m.1)).collect();
             self.w.tick(STEP, &c2);
             first = false;
             self.events();
@@ -614,6 +732,40 @@ impl Game {
         }
         if first {
             self.carry(&c)
+        }
+    }
+    /// Everything that walks, in an order that only changes when somebody comes or goes.
+    fn movers(&mut self) -> impl Iterator<Item = (&mut f32, &mut f32)> {
+        let w = &mut self.w;
+        let mons = w.mine.iter_mut().flat_map(|m| m.mons.iter_mut());
+        std::iter::once((&mut w.p.x, &mut w.p.y))
+            .chain(w.npcs.iter_mut().map(|n| (&mut n.x, &mut n.y)))
+            .chain(w.animals.iter_mut().map(|a| (&mut a.x, &mut a.y)))
+            .chain(mons.map(|m| (&mut m.x, &mut m.y)))
+    }
+    /// The world moves sixty times a second, and not every display does. Between two steps, everybody is drawn a
+    /// little further along the way they are going. Gives back where they really are.
+    fn lean(&mut self) -> Vec<(f32, f32)> {
+        let k = self.acc / STEP;
+        let was = std::mem::take(&mut self.was);
+        let mut real = vec![];
+        if k > 0.02 && self.movers().count() == was.len() {
+            for (m, b) in self.movers().zip(&was) {
+                let (x, y) = (*m.0, *m.1);
+                real.push((x, y));
+                let d = (x - b.0, y - b.1);
+                // further than anybody walks in a step: they were put there
+                if d.0.abs() + d.1.abs() < 9.0 {
+                    (*m.0, *m.1) = (x + d.0 * k, y + d.1 * k)
+                }
+            }
+        }
+        self.was = was;
+        real
+    }
+    fn unlean(&mut self, real: Vec<(f32, f32)>) {
+        for (m, r) in self.movers().zip(real) {
+            (*m.0, *m.1) = r
         }
     }
     /// Age the messages along the edges of the screen.
@@ -721,9 +873,11 @@ impl Game {
             self.held_use = true
         }
         if !inp.left_down {
-            self.held_use = false
+            self.held_use = false;
+            self.held_pick = false
         }
         c.use_held = inp.is(Act::Use) || self.held_use;
+        c.interact_held = inp.is(Act::Interact) || inp.right_down;
         if inp.hit(Act::Spell) && !self.w.p.spells.is_empty() {
             if inp.is(Act::Walk) {
                 self.spell = (self.spell + 1) % self.w.p.spells.len();
@@ -736,30 +890,78 @@ impl Game {
             }
         }
         if v != (0.0, 0.0) || c.interact || inp.hit(Act::Use) {
-            self.path.clear()
+            self.path.clear();
+            self.errand = None
         }
-        // One-button play: a plain click talks, opens and picks up when that is clearly what is under it.
-        if left && self.w.fishing.is_none() {
-            if let Some(a) = aim {
-                let t = ((a.0 / 16.0).floor() as i32, (a.1 / 16.0).floor() as i32);
-                let near = self.beside(t);
-                let fight = self.w.p.held().is_some_and(|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
-                let what = self.w.hint(t).filter(|h| h != "Shake" && h != "Dive");
-                if self.plain(t) {
-                    c.use_pressed = false;
-                    self.held_use = false;
-                    c.use_held = false;
-                    c.interact = true
-                } else if !near && self.settings.click_walk && !fight && !(self.w.placing() && self.w.place_tile(aim) == t) {
-                    self.route(t);
-                    self.path_hit = what.is_some() || self.w.npc_near(t).is_some();
-                    if !self.path.is_empty() {
-                        c.use_pressed = false;
-                        self.held_use = false;
-                        c.use_held = false
+        if inp.hit(Act::Interact) && !inp.right_pressed {
+            c.aim = self.near_aim(aim)
+        }
+        // One-button play: a plain click talks, opens and picks up when that is clearly what is under it. A little out
+        // of reach, you go there first.
+        let on = aim.map(tile);
+        if inp.left_pressed || inp.right_pressed {
+            self.pressed_at = on
+        } else if self.pressed_at != on {
+            self.pressed_at = None
+        }
+        c.quick = self.held_use && self.pressed_at.is_none();
+        if let Some(t) = on.filter(|_| self.w.fishing.is_none() && self.w.scene.is_none()) {
+            let plain = |h: &String| h != "Shake" && h != "Dive";
+            let fight = self.fighting();
+            if left && self.plain(t) {
+                self.held_pick = self.w.hint(t).is_some_and(|h| h.starts_with("Harvest"));
+                self.held_use = false;
+                (c.use_pressed, c.use_held, c.interact) = (false, false, true)
+            } else if !self.beside(t) && v == (0.0, 0.0) {
+                let who = self.w.npc_near(t);
+                let gift = who.is_some() && self.w.p.held().is_some_and(|s| s.giftable());
+                let talks = who.is_some() || self.w.hint(t).as_ref().is_some_and(plain);
+                let within = self.w.placing() && self.w.place_tile(aim) == t;
+                let job = if inp.right_pressed && talks || left && talks && !fight && !gift {
+                    Some(Job::Talk)
+                } else if left && (gift || !within && self.w.useful(t)) {
+                    Some(Job::Use)
+                } else if self.held_use && !within && self.w.useful(t) {
+                    // the button is still down and the pointer has gone on
+                    Some(Job::Use)
+                } else if (self.held_pick || inp.right_down) && self.w.ripe_at(t) {
+                    Some(Job::Talk)
+                } else {
+                    None
+                };
+                let same = self.errand.as_ref().is_some_and(|e| e.at == t);
+                match job {
+                    Some(job) if !same || left || inp.right_pressed => {
+                        let far = if self.settings.click_walk { 999 } else { STROLL as usize + 3 };
+                        self.route(t);
+                        if self.path.is_empty() || self.path.len() > far {
+                            self.path.clear();
+                            self.errand = None
+                        } else {
+                            self.errand = Some(Errand { at: t, job, who })
+                        }
                     }
+                    None if left && self.settings.click_walk && !fight && !within => {
+                        self.errand = None;
+                        self.route(t)
+                    }
+                    _ => {}
                 }
+                if !self.path.is_empty() {
+                    if left && self.errand.is_none() {
+                        self.held_use = false
+                    }
+                    (c.use_pressed, c.use_held, c.interact) = (false, false, false)
+                }
+            } else if left {
+                self.path.clear();
+                self.errand = None
             }
+        }
+        c.interact_held |= self.held_pick;
+        if !self.path.is_empty() {
+            // on the way there
+            (c.use_held, c.interact_held) = (false, false)
         }
         // presses that arrive between simulation steps wait for the next one
         let k = std::mem::take(&mut self.title.carry);
@@ -767,6 +969,28 @@ impl Game {
         c.interact |= k.1;
         c.jump |= k.2;
         c
+    }
+    fn fighting(&self) -> bool {
+        self.w.p.held().is_some_and(|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine
+    }
+    /// How many tiles off that is.
+    fn away(&self, t: (i32, i32)) -> i32 {
+        let me = self.w.p.tile();
+        (t.0 - me.0).abs().max((t.1 - me.1).abs())
+    }
+    /// Whether a click on that tile does something, from here or after a few steps.
+    fn clickable(&self, t: (i32, i32)) -> bool {
+        self.away(t) <= STROLL
+            && !self.fighting()
+            && (self.w.npc_near(t).is_some() || self.w.hint(t).is_some_and(|h| h != "Dive") || self.w.useful(t))
+    }
+    /// For the keys, the pointer only counts when it is on something within reach. Lying anywhere else, it is
+    /// where you are looking that matters.
+    fn near_aim(&self, aim: Option<(f32, f32)>) -> Option<(f32, f32)> {
+        aim.filter(|a| {
+            let t = tile(*a);
+            self.beside(t) && (self.w.hint(t).is_some() || self.w.npc_near(t).is_some())
+        })
     }
     fn beside(&self, t: (i32, i32)) -> bool {
         let me = self.w.p.tile();
@@ -776,8 +1000,7 @@ impl Game {
     fn plain(&self, t: (i32, i32)) -> bool {
         let held = |f: &dyn Fn(&sim::Stack) -> bool| self.w.p.held().is_some_and(f);
         let gift = held(&|s| s.giftable()) && self.w.npc_near(t).is_some();
-        let fight = held(&|s| sim::loot::is_weapon(s.id.key())) && self.w.p.map == MapId::Mine;
-        self.beside(t) && !gift && !fight && self.w.hint(t).is_some_and(|h| h != "Shake" && h != "Dive")
+        self.beside(t) && !gift && !self.fighting() && self.w.hint(t).is_some_and(|h| h != "Shake" && h != "Dive")
     }
     /// The button that does what the hint says. On a trackpad that is the fewest fingers that will.
     fn hint_button(&self, device: Device, aim: Option<(f32, f32)>, t: (i32, i32)) -> &'static str {
@@ -806,11 +1029,34 @@ impl Game {
     /// Steer along a clicked route.
     fn follow(&mut self, c: &mut Control) {
         let Some(&(x, y)) = self.path.first() else { return };
+        if let Some(e) = &mut self.errand {
+            // people don't wait where they were clicked on
+            if let Some(n) = e.who.and_then(|i| self.w.npcs.get(i)).filter(|n| n.map == self.w.p.map) {
+                let now = tile((n.x, n.y - 6.0));
+                if now != e.at {
+                    e.at = now;
+                    self.route(now);
+                    return;
+                }
+            }
+            let (at, job) = (e.at, e.job);
+            if self.path.len() <= 2 && self.beside(at) {
+                self.path.clear();
+                self.errand = None;
+                self.walking = false;
+                c.aim = Some((at.0 as f32 * 16.0 + 8.0, at.1 as f32 * 16.0 + 8.0));
+                match job {
+                    Job::Talk => c.interact = true,
+                    Job::Use => (c.use_pressed, c.use_held, c.quick) = (true, true, true),
+                }
+                return;
+            }
+        }
         let (dx, dy) = (x as f32 * 16.0 + 8.0 - self.w.p.x, y as f32 * 16.0 + 11.0 - self.w.p.y);
         if dx.abs() < 2.0 && dy.abs() < 2.5 {
             self.path.remove(0);
-            if self.path.is_empty() && self.path_hit {
-                c.interact = true
+            if self.path.is_empty() {
+                self.errand = None
             }
             return;
         }
@@ -818,10 +1064,11 @@ impl Game {
         c.mx = dx / l;
         c.my = dy / l;
         // stuck against something that wandered into the way
-        if self.walking && !self.w.p.moving {
+        if self.walking && !self.w.p.moving && self.w.p.act.is_none() {
             self.title.stuck += STEP;
             if self.title.stuck > 0.6 {
                 self.path.clear();
+                self.errand = None;
                 self.title.stuck = 0.0
             }
         } else {
@@ -832,6 +1079,8 @@ impl Game {
 
     fn events(&mut self) {
         let season = self.w.season();
+        // time to save, and whether a new day has begun
+        let mut due = None;
         for e in std::mem::take(&mut self.w.ev) {
             match e {
                 Ev::Sfx(s) => {
@@ -902,7 +1151,7 @@ impl Game {
                 Ev::Note(s) => self.later.push_back(Menu::Note(s)),
                 Ev::Open(u) => {
                     if u == Ui::DaySummary {
-                        self.save();
+                        due = Some(true);
                         self.fade = 1.0;
                         self.view.reset()
                     }
@@ -919,10 +1168,17 @@ impl Game {
                     {
                         self.toast(self.w.p.map.title().into())
                     }
-                    self.last_map = Some(self.w.p.map)
+                    self.last_map = Some(self.w.p.map);
+                    // the screen is dark for a moment anyway
+                    if self.since > 90.0 && due.is_none() {
+                        due = Some(false)
+                    }
                 }
                 Ev::Emote(i, c) => self.view.emotes.push((i, c, 1.4)),
             }
+        }
+        if let Some(dawn) = due {
+            self.keep(dawn)
         }
     }
 }

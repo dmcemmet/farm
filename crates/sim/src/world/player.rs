@@ -42,6 +42,13 @@ pub enum Bite {
 }
 
 impl Action {
+    /// How far through it you can already walk off: field work flows from one tile into the next.
+    pub fn free(&self) -> f32 {
+        match &self.kind {
+            ActKind::Swing(t) if matches!(t.key(), "hoe" | "can" | "scythe") => 0.62,
+            _ => 0.75,
+        }
+    }
     pub fn new(kind: ActKind, dur: f32) -> Action {
         Action {
             kind,
@@ -142,7 +149,18 @@ pub struct Player {
     pub rest: f32,
     #[serde(skip)]
     pub dance: f32,
+    /// Stooping to a plant: seconds left of it, which tile, and what comes up. Nothing if something goes in.
+    #[serde(skip)]
+    pub stoop: f32,
+    #[serde(skip)]
+    pub stoop_at: ((i32, i32), Option<ItemId>),
+    /// The tool was taken up on the move: work along, and don't stand and gather strength.
+    #[serde(skip)]
+    pub along: bool,
 }
+
+/// How long you bend over a plant.
+pub const STOOP: f32 = 0.26;
 
 pub const XP_TABLE: [u32; 10] = [100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000];
 

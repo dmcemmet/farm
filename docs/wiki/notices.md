@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-37 small jobs, each growing out of somebody's own story. A card stays up until you take it, a job waits until you've done it, and leaving either alone costs nothing. A board shows 3 at a time.
+41 small jobs, each growing out of somebody's own story. A card stays up until you take it, a job waits until you've done it, and leaving either alone costs nothing. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -437,6 +437,18 @@ From [Pim](villagers/pim.md), after 1 chapter of Pim's story, from Spring 5, yea
 
 **Reward:** <img src="img/items/slime_goo.png" alt="" width="24">&nbsp;[Slime Goo](items.md#slime_goo) ×10, <img src="img/items/miners_lunch.png" alt="" width="24">&nbsp;[Miner's Lunch](items.md#miners_lunch) ×2
 
+### <a id="harbour_lamp"></a>The Right Place
+
+From [Mr Varley](villagers/varley.md), after *By the Light*, after 1 chapter of Mr Varley's story.
+
+> I have one small lamp left, and I'd like it to go where it's needed. Please ask at the harbour first, and then come and tell me. - C. Varley
+
+1. Ask Ottilie where a small lamp would do the most good. *(Talk to [Ottilie](villagers/ottilie.md))*
+2. Bring Mr Varley 2 iron bars for the bracket. *(Bring <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) ×2 to [Mr Varley](villagers/varley.md))*
+3. Tell Jory about the lamp on the jetty. *(Talk to [Jory](villagers/jory.md))*
+
+**Reward:** 1200g, <img src="img/items/topaz.png" alt="" width="24">&nbsp;[Topaz](items.md#topaz)
+
 ## Notices at the Mine Gate
 
 ### <a id="cup"></a>Bad Iron, Good Iron
@@ -462,3 +474,46 @@ From [Brother Alder](villagers/alder.md), after 1 chapter of Brother Alder's sto
 3. Tell Alder that his light is still standing. *(Talk to [Brother Alder](villagers/alder.md))*
 
 **Reward:** <img src="img/items/miners_lamp.png" alt="" width="24">&nbsp;[Miner's Lamp](items.md#miners_lamp), <img src="img/items/torch.png" alt="" width="24">&nbsp;[Torch](items.md#torch) ×10
+
+## The matter of Mr Varley
+
+These aren't pinned up. Each one is handed to you by a scene in [the story](story.md).
+
+### <a id="var_ask"></a>What People Think
+
+From [Barnaby](villagers/barnaby.md), from Spring 2, year 1.
+
+> Barnaby would like to know what the village makes of Mr Varley.
+
+1. Ask Sable what she thinks of Mr Varley's great lamp. *(Talk to [Sable](villagers/sable.md))*
+2. Ask Alder about the glimmer under the ridge. *(Talk to [Brother Alder](villagers/alder.md))*
+3. Ask Dot what Mr Varley wanted at the inn. *(Talk to [Dot](villagers/dot.md))*
+4. Tell Barnaby what you've heard. *(Talk to [Barnaby](villagers/barnaby.md))*
+
+**Reward:** 500g, <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×3
+
+### <a id="var_deed"></a>Who Owns Lantern Head
+
+From [Rufus](villagers/rufus.md), from Spring 2, year 1.
+
+> There is an old parcel at the post office, and Rufus thinks that it's for you.
+
+1. Ask Rufus about the parcel at the back of the post office. *(Talk to [Rufus](villagers/rufus.md))*
+2. Show Odile's sealed paper to Juniper at the museum. *(Talk to [Juniper](villagers/juniper.md))*
+3. Ask Tamsin about keeping a light on the headland. *(Talk to [Tamsin](villagers/tamsin.md))*
+4. Take the deed and Tamsin's book to Barnaby. *(Talk to [Barnaby](villagers/barnaby.md))*
+
+**Reward:** 1000g, <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×2
+
+### <a id="var_hat"></a>The Good Hat
+
+From [Nettie](villagers/nettie.md), from Spring 2, year 1.
+
+> Nettie has seen Mr Varley's face before, a long time ago.
+
+1. Ask Nettie where she has seen Mr Varley's face before. *(Talk to [Nettie](villagers/nettie.md))*
+2. Ask Juniper for the drowned sailor's watch. *(Talk to [Juniper](villagers/juniper.md))*
+3. Take the rusted watch to Emeric at the smithy. *(Talk to [Emeric](villagers/emeric.md))*
+4. Give the watch to Mr Varley. He's often on the headland or at the inn. *(Talk to [Mr Varley](villagers/varley.md))*
+
+**Reward:** 1000g, <img src="img/items/aquamarine.png" alt="" width="24">&nbsp;[Aquamarine](items.md#aquamarine)

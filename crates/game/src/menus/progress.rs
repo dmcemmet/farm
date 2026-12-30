@@ -83,7 +83,7 @@ pub(super) fn journal(cx: &mut Cx, w: &mut World, b: R) -> Out {
             ),
         )
     }
-    for q in &w.requests {
+    for q in w.requests.iter().filter(|q| q.taken) {
         rows.push((
             said(&format!("{} for {}", q.item.def().name, DATA.npcs[q.npc].first)),
             format!("Bring {} {}. {} Pays {}g. Until {}.", q.n, q.item.def().name, q.text, q.gold, date(q.until)),

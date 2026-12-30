@@ -12,25 +12,87 @@ struct Beast {
 }
 #[derive(Default)]
 pub(super) struct Wild {
-    key: (i32, u32, bool),
+    key: (i32, u32, Daypart),
     beasts: Vec<Beast>,
     /// Who is passing over in each lane: which turn it is, and the middle of the view when it began.
     lanes: [(i32, i32, i32); 2],
 }
 
-/// What lives where. Several of each to a map, which is some ten screens.
-fn dwellers(id: MapId, season: usize, dusk: bool) -> &'static [(&'static str, i32)] {
-    match (id, season == 3, dusk) {
-        (MapId::Beach, true, _) | (_, true, true) => &[],
-        (MapId::Beach, _, _) => &[("crab", 6), ("bird", 4)],
-        (_, true, _) => &[("rabbit", 4), ("squirrel", 3), ("bird", 10)],
-        (MapId::Farm, _, true) => &[("hedgehog", 5), ("rabbit", 2), ("frog", 3)],
-        (MapId::Farm, ..) => &[("rabbit", 5), ("squirrel", 4), ("frog", 3), ("duck", 3), ("bird", 12)],
-        (MapId::Town, _, true) => &[("hedgehog", 5)],
-        (MapId::Town, ..) => &[("squirrel", 7), ("duck", 5), ("bird", 14)],
-        (_, _, true) => &[("hedgehog", 5), ("rabbit", 3), ("frog", 5)],
-        _ => &[("rabbit", 6), ("squirrel", 6), ("frog", 5), ("duck", 4), ("bird", 12)],
+/// The part of the day, as the wild things have it.
+#[derive(Clone, Copy, PartialEq, Eq, Default, Debug)]
+pub enum Daypart {
+    #[default]
+    Day,
+    Dusk,
+    Night,
+}
+use Daypart::*;
+
+/// One sort of beast: when it is about, how likely a map is to have it on a day of each season, and how many at most.
+type Kin = (&'static str, &'static [Daypart], [f32; 4], i32);
+const KIN: [Kin; 7] = [
+    ("bird", &[Day], [1.0, 0.9, 0.7, 0.6], 7),
+    ("rabbit", &[Day, Dusk], [0.8, 0.6, 0.5, 0.35], 3),
+    // busy with its stores in the autumn
+    ("squirrel", &[Day], [0.4, 0.4, 0.9, 0.25], 4),
+    ("duck", &[Day, Dusk], [0.7, 0.6, 0.5, 0.0], 3),
+    // asleep all winter, both of these
+    ("frog", &[Day, Dusk, Night], [0.6, 0.7, 0.2, 0.0], 3),
+    ("hedgehog", &[Dusk, Night], [0.4, 0.5, 0.6, 0.0], 2),
+    ("crab", &[Day, Dusk, Night], [0.5, 0.9, 0.4, 0.0], 4),
+];
+/// Whether it lives on this map at all, whatever the day.
+fn native(id: MapId, kind: &str) -> bool {
+    match kind {
+        "bird" => true,
+        "crab" => id == MapId::Beach,
+        "rabbit" | "frog" => !matches!(id, MapId::Beach | MapId::Town),
+        _ => id != MapId::Beach,
     }
+}
+/// Who is about today, and how many. It holds for the whole day, however often you come by.
+fn dwellers(id: MapId, day: u32, season: usize, phase: Daypart) -> impl Iterator<Item = (usize, &'static str, i32)> {
+    let seed = key(&format!("{id:?}"), &[day]) as u32;
+    KIN.iter().enumerate().filter_map(move |(j, &(kind, when, odds, most))| {
+        let j2 = j as i32;
+        let here = native(id, kind) && when.contains(&phase) && hf(j2, 1, seed) < odds[season];
+        let n = 1 + (hf(j2, 2, seed) * most as f32 * odds[season]) as i32;
+        here.then_some((j, kind, n.min(most)))
+    })
+}
+/// Who goes over, if anybody: what, how many, how fast, and how high above their shadows. `lane` 0 is for the big ones
+/// and flocks and 1 for the small ones, and `pick`, out of twenty, says who it is this time.
+pub fn passing(id: MapId, season: usize, phase: Daypart, lane: usize, pick: u32) -> Option<(&'static str, i32, f32, i32)> {
+    let sea = matches!(id, MapId::Beach | MapId::Town);
+    let kind = match (lane, phase, season, pick) {
+        (0, Night, _, 0..=2) => "owl",
+        (0, Night, ..) => return None,
+        (0, Day, _, 10..=17) if sea => "gull",
+        (0, Day | Dusk, 0, 0..=5) | (0, Day | Dusk, 1, 0..=8) => "swallow",
+        // north in the spring, south in the autumn
+        (0, Day, 0, 6..=7) | (0, Day, 2, 0..=5) => "goose",
+        (0, Day | Dusk, 2, 6..=9) | (0, Day | Dusk, 3, 0..=6) => "crow",
+        (1, Night, 0, 0..=6) | (1, Night, 1, 0..=10) | (1, Night, 2, 0..=4) => "bat",
+        (1, Day, 0, 0..=4) | (1, Day, 1, 0..=1) | (1, Day, 2, 0..=4) | (1, Day, 3, 0..=3) => "robin",
+        (1, Day, 0, 5..=8) | (1, Day, 1, 5..=9) => "finch",
+        (1, Day, _, 10..=12) => "tit",
+        _ => return None,
+    };
+    let more = (pick % 4) as i32;
+    Some(match kind {
+        "owl" => (kind, 1, 52.0, 60),
+        "gull" => (kind, 1 + more, 62.0, 80),
+        "swallow" => (kind, 3 + more, 118.0, 70),
+        "goose" => (kind, 5 + more, 74.0, 110),
+        "crow" => (kind, 2 + more % 3, 70.0, 80),
+        "bat" => (kind, 1 + more % 3, 84.0, 40),
+        "finch" => (kind, 1 + more % 2, 92.0, 34),
+        _ => (kind, 1, 92.0, 34),
+    })
+}
+/// The small birds of a season: 0 robin, 1 tit, 2 finch, which is gone when the leaves turn.
+pub(super) fn songbird(season: usize, h: u32) -> u32 {
+    h % if season < 2 { 3 } else { 2 }
 }
 
 impl View {
@@ -64,16 +126,24 @@ impl View {
             .find(|&(x, y)| m.inside(x, y) && m.at(x, y) == G::Water)
             .map(|(x, y)| (x * 16 + 8, y * 16 + 10))
     }
-    fn settle_wild(&mut self, w: &World, season: usize, dusk: bool) {
-        let key = (self.visit, w.day, dusk);
+    fn settle_wild(&mut self, w: &World, season: usize, phase: Daypart) {
+        let key = (self.visit, w.day, phase);
         if self.wild.key == key {
             return;
         }
+        // when the light changes the ones already out go off in their own time, and others turn up out of sight
+        let later = (self.wild.key.0, self.wild.key.1) == (key.0, key.1);
         self.wild.key = key;
-        self.wild.beasts.clear();
+        if !later {
+            self.wild.beasts.clear()
+        }
         let m = w.map(w.p.map);
         let seed = self.visit as u32 ^ w.day.wrapping_mul(977);
-        for (j, &(kind, n)) in dwellers(w.p.map, season, dusk).iter().enumerate() {
+        let off = if later { 320.0 } else { 90.0 };
+        for (j, kind, n) in dwellers(w.p.map, w.day, season, phase) {
+            if self.wild.beasts.iter().any(|b| b.kind == kind) {
+                continue;
+            }
             for i in 0..n {
                 let k = j as i32 * 64 + i;
                 // frogs and ducks are choosy, and get more goes at finding a place
@@ -82,18 +152,27 @@ impl View {
                     let y = (hf(k, t * 2 + 1, seed) * m.h as f32 * 16.0) as i32;
                     let ok = Self::suits(w, kind, x, y) && (kind != "frog" || Self::pool_by(w, x, y).is_some());
                     // nobody is caught standing next to the door you come out of
-                    (ok && (w.p.x - x as f32).hypot(w.p.y - y as f32) > 90.0).then_some((x, y))
+                    (ok && (w.p.x - x as f32).hypot(w.p.y - y as f32) > off).then_some((x, y))
                 });
                 if let Some((x, y)) = spot {
-                    let coat = if kind == "rabbit" && season == 3 { 2 } else { hash(k, 7, seed) % 2 };
+                    let coat = match kind {
+                        "rabbit" if season == 3 => 2,
+                        "bird" => songbird(season, hash(k, 7, seed)),
+                        _ => hash(k, 7, seed) % 2,
+                    };
                     self.wild.beasts.push(Beast { kind, coat, x, y, gone: None })
                 }
             }
         }
     }
-    pub(super) fn beasts(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, dusk: bool) {
-        self.settle_wild(w, season, dusk);
+    pub(super) fn beasts(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, phase: Daypart) {
+        self.settle_wild(w, season, phase);
         let mut beasts = std::mem::take(&mut self.wild.beasts);
+        // its time is over, and nobody sees it go
+        beasts.retain(|b| {
+            let up = KIN.iter().any(|k| k.0 == b.kind && k.1.contains(&phase));
+            up || b.gone.is_none() && c.seen(b.x - 60, b.y - 50, 120, 90)
+        });
         for (i, b) in beasts.iter_mut().enumerate() {
             if let Some((at, x, y, way)) = b.gone {
                 let s = t - at;
@@ -176,11 +255,12 @@ impl View {
     /// One of them on the ground at `x`, `y`, `up` in the air.
     fn beast(&mut self, w: &World, c: &mut Dc, b: &Beast, f: u32, (x, y, up): (i32, i32, i32), left: bool) {
         let z = Self::among(w, x, y);
+        c.someone(x, y, 9);
         if b.kind == "bird" {
             let f = [0, 2, 0][f as usize % 3];
-            let coat = b.coat + (b.x % 2) as u32;
-            let sp = c.get("bather", &[coat, f], || art::critters::bather(coat, f));
+            let sp = c.get("bather", &[b.coat, f], || art::critters::bather(b.coat, f));
             c.shadow(x, y - 1, 8);
+            c.cast(sp, x - 8, y - 14 + sp.h as i32, left);
             return c.push(z, quad(sp, x - 8, y - 13 - up).flip(left));
         }
         let sp = c.get("beast", &[key(b.kind, &[]) as u32, b.coat, f], || art::wild::beast(b.kind, b.coat, f));
@@ -198,7 +278,7 @@ impl View {
                     return;
                 }
                 self.busy = true;
-                let k = ["robin", "tit", "finch"][(b.coat + (b.x % 2) as u32) as usize % 3];
+                let k = ["robin", "tit", "finch"][b.coat as usize % 3];
                 Self::wing(c, k, (s * 13.0) as u32 % 4, x, y - 6, left)
             }
             "frog" => {
@@ -247,11 +327,10 @@ impl View {
         let sp = c.get("flier", &[key(kind, &[]) as u32, f], || art::wild::flier(kind, f));
         c.push(16000, quad(sp, x - 12, y - 9).flip(left))
     }
-    /// Birds going over: a flock now and then, and one or two small ones flitting across more often.
-    pub(super) fn flocks(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, dusk: bool) {
-        let sea = matches!(w.p.map, MapId::Beach | MapId::Town);
+    /// Birds going over: a flock now and then, and one or two small ones a little more often.
+    pub(super) fn flocks(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, phase: Daypart) {
         for lane in 0..2 {
-            let every = [31.0, 13.0][lane];
+            let every = [42.0, 22.0][lane];
             // each lane waits a little before its first
             let turn = (t + hf(self.visit, lane as i32, 88) * 9.0) / every - 0.3;
             let (k, s) = (turn.floor() as i32, turn.fract() * every);
@@ -259,22 +338,7 @@ impl View {
                 continue;
             }
             let h = hash(k, lane as i32, 89 + self.visit as u32);
-            if h % 10 > 6 {
-                continue;
-            }
-            let pick = h / 10 % 4;
-            // who, how many, how fast, and how high above their shadows
-            let (kind, n, pace, high) = match (lane, dusk, season) {
-                (0, true, 3) | (1, true, 3) => ("owl", (pick == 0) as i32, 52.0, 60),
-                (0, true, _) if pick == 0 => ("owl", 1, 52.0, 60),
-                (_, true, _) => ("bat", 1 + pick as i32, 84.0, 40),
-                (0, _, _) if sea && pick < 3 => ("gull", 2 + pick as i32, 62.0, 80),
-                (0, _, 2) if pick > 0 => ("goose", 5 + pick as i32, 74.0, 110),
-                (0, _, 2 | 3) => ("crow", 3 + pick as i32 % 2, 70.0, 80),
-                (0, _, _) => ("swallow", 4 + pick as i32, 118.0, 70),
-                (_, _, 3) => (["robin", "tit"][pick as usize % 2], 1, 92.0, 34),
-                _ => (["robin", "tit", "finch", "finch"][pick as usize], 1 + (pick > 1) as i32, 92.0, 34),
-            };
+            let Some((kind, n, pace, high)) = passing(w.p.map, season, phase, lane, h / 10 % 20) else { continue };
             let at = &mut self.wild.lanes[lane];
             if at.0 != k + 1 {
                 *at = (k + 1, c.cx + c.w / 2, c.cy + c.h / 2)
@@ -322,7 +386,7 @@ impl View {
                 };
                 Self::wing(c, kind, if glide { 1 } else { (me * beat) as u32 % 4 }, x, y, way < 0.0);
                 if c.sun.dark > 40 {
-                    c.shadow(x + (high as f32 * c.sun.lean * 0.5) as i32, y + high, if kind == "goose" { 12 } else { 8 })
+                    c.blob(x + (high as f32 * c.sun.lean * 0.5) as i32, y + high, if kind == "goose" { 12 } else { 8 }, 255)
                 }
             }
         }

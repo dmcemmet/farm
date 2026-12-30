@@ -79,6 +79,8 @@ c: Miss Linnea's got a skeleton! He's called Henry! She lets me shake his hand i
 c: I took Alder some of Dad's stew, and he told me about the mine. He told me the real bit, and he held on to my sleeve the whole time. I haven't told anybody else. Only you.
 winter+b: Mister Ambrose is building me a clock that goes backwards. He says that by the time I'm ninety, I'll be nine. I can't WAIT.
 y4+b: Nell let me turn the big millstone. I got it round ONCE, and then I had to lie down. She said that once round is a loaf. So I made a LOAF! With my BACK!
+f.varley_here+!f.varley_over: Mr Varley gave me a penny to not touch his pegs. So I've got a penny, and Finn's got some pegs.
+f.varley_over: Mr Varley let me try on his tall hat! I couldn't see ANYTHING! It was brilliant!
 == The Slime :: Pim is hiding a slime under his bed.
 - You've got to swear not to tell. You've got to spit and swear. ...All right, you don't have to spit. But LOOK at this.
 * In a jam jar there is a very small slime. It wobbles at you.

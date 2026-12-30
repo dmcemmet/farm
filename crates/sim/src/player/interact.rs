@@ -1,6 +1,27 @@
 //! Talking to, opening and reading things.
 use super::*;
 
+/// Which of them is the drowned man nobody could name.
+const SAILOR: usize = 11;
+
+/// What it says on the stones of the graveyard, in the order they are numbered on the map.
+const GRAVES: [&str; 14] = [
+    "ODILE VANE. 'She kept the farm.' There is always a fresh flower, and nobody admits to it.",
+    "TOM STONE. 'He stayed at the wheel.' A cup of tea stands in front of it, still warm.",
+    "A fiddle, carved in pale stone. The name under it has been worn away by somebody's thumb.",
+    "DAVY RUDD. 'Lent to the sea.' There is nobody under this one. The sea never gave him back.",
+    "WINIFRED TUCK, baker. 'She got up at four for forty years. Let her sleep.'",
+    "OLD MRS CRANE, of the Chandlery. 'Never missed a morning.'",
+    "PIP, a hen. 'She was a good listener.'",
+    "HORACE PLUM, beekeeper. 'He was told to stand still.'",
+    "CONSTANCE BELL, builder. She made this cross herself, and left the bill.",
+    "THE THREE MISSES HAY. 'At last, a bit of quiet.' It doesn't say which one chose that.",
+    "CAPTAIN MARROW. 'He knew these rocks like the back of his hand.' The stone is a broken mast.",
+    "A SAILOR. 'We never learned his name. He had a good hat.'",
+    "DOROTHEA PINK, aged 101. 'And another thing.'",
+    "BISCUIT, a dog. 'He brought it back every time.'",
+];
+
 impl World {
     /// The thing an "interact" press would do right now; used for the HUD hint.
     pub fn hint(&self, t: (i32, i32)) -> Option<String> {
@@ -63,7 +84,7 @@ impl World {
     }
 
     pub fn prop_at(&self, m: MapId, x: i32, y: i32) -> Option<&Prop> {
-        self.map(m).props.iter().find(|p| p.covers(x, y) && prop_hint(&p.kind).is_some())
+        self.map(m).props.iter().chain(self.pegged_out(m)).find(|p| p.covers(x, y) && prop_hint(&p.kind).is_some())
     }
 
     /// With the can along and room in it: at a well or a pump, or by any water with the can in hand.
@@ -165,6 +186,27 @@ impl World {
                 };
                 self.ev.push(Ev::Note(s.into()));
             }
+            "grave" => {
+                let k = self.prop_at(m, x, y).map_or(0, |p| p.var as usize);
+                let s = match GRAVES.get(k) {
+                    Some(_) if k == SAILOR && self.flag("varley_named") => {
+                        "JOSEPH VARLEY, of the Margery. 'He came home by the light.' The hat has been brushed."
+                    }
+                    Some(s) => s,
+                    None if self.flag("isolde_free") => "This plot was being kept for Isolde Vane. She has planted beans in it.",
+                    None => "A plot with no stone. Somebody keeps the grass short, and can't say who it's for.",
+                };
+                self.ev.push(Ev::Note(s.to_string()))
+            }
+            "peg" => self.toast("A peg with a yellow ribbon. It has a number on it, and nobody asked you about the number."),
+            "billboard" => self.ev.push(Ev::Note(
+                "THE EVERLIGHT WORKS. Varley Light and Power will build here. 'You need never be in the dark again.'".into(),
+            )),
+            "mast" => self.toast("A steel mast with a lamp as wide as a cart wheel. The handle has been taken off."),
+            "crypt" => self.ev.push(Ev::Note("THE QUILLS. Under that, in smaller letters: 'There is still room.'".into())),
+            "keeper" => self.ev.push(Ev::Note(
+                "A stone woman with a lantern. The candle in it is a real one, and somebody lights it every night.".into(),
+            )),
             "lantern_tower" => {
                 let s = if self.flag("lantern_lit") {
                     "The Long Lantern burns. It is exactly as warm as you hoped."
@@ -283,8 +325,8 @@ impl World {
                 };
                 let luck = if self.p.perk("gatherer") { 0.25 } else { 0.0 } + if self.charm("gather_basket") { 0.2 } else { 0.0 };
                 let n = 1 + self.rng.chance(luck) as u32;
-                self.give(Stack { id, n, q, of: None });
-                self.sfx("pickup");
+                self.drop_at(x, y, Stack { id, n, q, of: None });
+                self.sfx("rustle");
                 self.xp(S_FORAGE, 7);
                 self.count("forage", 1);
             }
@@ -302,7 +344,7 @@ impl World {
                 if fruit > 0 && kind >= 10 {
                     let id = it(FRUIT_TREES[kind as usize - 10].0);
                     let q = (age / 112).min(3) as u8;
-                    self.give(Stack { id, n: fruit as u32, q, of: None });
+                    self.drop_at(x, y, Stack { id, n: fruit as u32, q, of: None });
                     self.xp(S_FARM, 6);
                     self.put(m, x, y, Obj::Tree { kind, stage, hp, fruit: 0, age });
                 }
@@ -340,7 +382,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "roundbell" => "Ring the Bell",
         "buffet" => "Help Yourself",
         "stall" => "Browse",
-        "memorial" | "sign" | "fingerpost" => "Read",
+        "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" => "Read",
+        "keeper" | "peg" | "mast" => "Look",
         "lantern_tower" => "Look",
         "bookcase" => "Read",
         "telescope" => "Look",

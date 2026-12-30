@@ -41,6 +41,8 @@ struct App {
     /// Steam's on-screen keyboard was called up.
     board: bool,
     last: Instant,
+    /// When the display was last asked how fast it is.
+    looked: Option<Instant>,
     /// Something happened that deserves a prompt answer.
     poke: bool,
     hash: u64,
@@ -70,7 +72,13 @@ impl App {
         let dt = (now - self.last).as_secs_f32();
         self.last = now;
         self.poke = false;
-        self.inp.dt = dt.min(0.25);
+        // screens can be changed, and so can their speed
+        if self.looked.is_none_or(|t| now - t > Duration::from_secs(2)) {
+            self.looked = Some(now);
+            let m = self.win.as_ref().and_then(|w| w.current_monitor()).and_then(|m| m.refresh_rate_millihertz());
+            self.inp.hz = m.map_or(0.0, |m| m as f32 / 1000.0)
+        }
+        self.inp.dt = if self.g.steady { game::pace::even(dt, self.inp.hz) } else { dt }.min(0.25);
         self.pads.apply(&mut self.inp);
         if let Some(s) = &mut self.smoke {
             s.ticks += 1;
@@ -136,7 +144,7 @@ impl App {
         }
         let h = self.g.frame.hash() ^ self.g.view.ground_id.wrapping_mul(0x9e3779b97f4a7c15);
         // the same picture again: leave the graphics card asleep
-        if (h != self.hash || self.dirty) && !self.hidden {
+        if (h != self.hash || self.dirty || self.g.steady) && !self.hidden {
             self.hash = h;
             self.dirty = false;
             w.request_redraw()
@@ -147,12 +155,19 @@ impl App {
     }
     fn step(&self) -> Option<Duration> {
         let f = |n: u32| Some(Duration::from_secs_f64(1.0 / n as f64));
+        let quick = match self.g.settings.power {
+            2 => 40.0,
+            3 => 30.0,
+            _ => game::pace::rate(self.inp.hz),
+        };
+        if self.g.steady && !self.hidden {
+            // showing a picture waits for the display, which keeps better time than we could. Waking just before it
+            // would only risk being late, so be ready well ahead. A display that doesn't make us wait gets a clock.
+            let waits = matches!(self.screen, Some(screen::Screen::Card { .. })) && self.inp.hz <= 125.0;
+            return Some(Duration::from_secs_f32(if waits { 0.7 } else { 1.0 } / quick));
+        }
         if self.poke {
-            return f(match self.g.settings.power {
-                2 => 40,
-                3 => 30,
-                _ => 60,
-            });
+            return f(quick as u32);
         }
         match self.g.pace() {
             _ if self.hidden => f(4),
@@ -223,7 +238,10 @@ impl ApplicationHandler<pads::Event> for App {
     }
     fn window_event(&mut self, el: &ActiveEventLoop, _: WindowId, e: WindowEvent) {
         match e {
-            WindowEvent::CloseRequested => el.exit(),
+            WindowEvent::CloseRequested => {
+                self.g.keep(false);
+                el.exit()
+            }
             WindowEvent::Resized(s) => {
                 if s.width == 0 || s.height == 0 {
                     self.hidden = true;
@@ -245,6 +263,7 @@ impl ApplicationHandler<pads::Event> for App {
             WindowEvent::Focused(f) => {
                 self.inp.focused = f;
                 if !f {
+                    self.g.leave();
                     self.inp.down = 0;
                     self.inp.stick = (0.0, 0.0);
                     self.inp.left_down = false;
@@ -478,6 +497,7 @@ fn main() {
         pads,
         board: false,
         last: now,
+        looked: None,
         poke: true,
         hash: 0,
         hidden: false,

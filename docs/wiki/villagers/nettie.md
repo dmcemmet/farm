@@ -57,6 +57,7 @@ Talks most about [Maren](../villagers/maren.md), [Linnea](../villagers/linnea.md
 ### Notices
 
 - [A Proper Fish](../notices.md#bait): Bring Nettie 3 sardines.
+- [The Good Hat](../notices.md#var_hat): Ask Nettie where she has seen Mr Varley's face before.
 
 ### Teaches you
 

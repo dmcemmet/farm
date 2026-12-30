@@ -88,12 +88,12 @@ Ach. Zostań po lekcji.
 Liczę głowy. Taki nawyk. Jesteśmy wszyscy. Jesteśmy wszyscy!
 [bettany]
 Sieciarka
-Potrzymaj. Nie, za pętlę. O, już pomagasz. Bettany Rudd. Masz na sobie sieć, kochanie.
-Sieć to głównie dziury. Sztuka polega na tym, żeby wiedzieć, gdzie je zatrzymać.
+Potrzymaj. Nie, za pętlę. O, już pomagasz. Bettany Rudd. Stoisz mi w sieci, kochanie.
+Sieć to głównie dziury. Sztuka polega na tym, żeby wiedzieć, gdzie mają się kończyć.
 Jak słychać stukanie, to Cass. Jak stukanie ucichnie, to kciuk Cassa.
 Finn od wtorku je tylko chleb. Postanowił, że jest mewą.
 Ja robię sieci Maren, a Maren nasz kadłub. Od dziesięciu lat nikt nikomu nie dał grosza.
-Wiosną piorę wszystkie sieci. Błonie wygląda jak pranie ducha.
+Wiosną piorę wszystkie sieci. Błonia wyglądają, jakby duchy rozwiesiły tam pranie.
 Usiądź na chwilę w cieniu. Dziury nie uciekną.
 Idą wielkie ławice. Jestem na nogach od czwartej i dalej nie nadążam.
 Palce mi sztywnieją, więc robię na drutach. Potem dalej są sztywne, ale jest czapka.
@@ -118,7 +118,7 @@ Niebo w cętki, czyli będzie pogoda. ...Wszystko znaczy, że będzie pogoda.
 Dobre światło. Długie wieczory. Nie mów nikomu, że to powiedziałem.
 Czujesz? Morze przewróciło się w łóżku na drugi bok.
 Za duża fala, żeby wypłynąć, więc naprawiłem dach. I krzesło. A potem drugie krzesło.
-Dobre łowienie. Zły kapelusz.
+Ryba dziś bierze. Tylko kapelusz przecieka.
 Możesz łowić z końca mojego pomostu. Ja tego nie mówię ludziom.
 Mój brat był na łodzi mamy Maren, tego roku, kiedy zgasło światło. Dalej wypływam i go szukam. Głupie.
 Jest zupa, jak chcesz. Bettany kazała mi to powiedzieć. ...Sam też bym powiedział.
@@ -163,7 +163,7 @@ Mosiądz kurczy się na mrozie. Ja też.
 Nastawiłem według ciebie zegarek. Zwykle przechodzisz dziesięć po. To bardzo uspokaja.
 To ja zrobiłem przekładnię, która obracała Wysoką Latarnię. To była moja pierwsza prawdziwa robota i znów ją oliwię. Nikt mi nie zabronił.
 Zrobiłem ci zegar bez cyfr. Są na nim „niedługo”, „teraz” i „zjedz herbatnik”.
-Obraca się. Trzydzieści lat, a ona po prostu... ruszyła. Ani skrzypnęła. Chcę to na nagrobku. „Ani skrzypnął”.
+Obraca się. Trzydzieści lat, a ona po prostu... ruszyła. Nawet nie skrzypnęła. Chcę to mieć na nagrobku. „Nawet nie skrzypnął”.
 Ojej. Och, popatrz tylko, ile w tym *pracy*.
 Pięknie zrobione. Dziękuję.
 Znajdę na to szufladę.
@@ -176,7 +176,7 @@ Czterysta razy malowałam morze. Ani razu nie usiedziało spokojnie i ani razu n
 Niebieski to nie kolor. To odległość.
 Ambrose mówi, że spóźniam się na kolację. A ja, że kolacja śpieszy się na mnie.
 Chwasty lepiej się maluje niż kwiaty. Kwiaty wiedzą, że się patrzy.
-Co za zieleń! Wulgarna. Uwielbiam ją.
+Co za zieleń! Bezczelna. Uwielbiam ją.
 Skończyła mi się żółta. Trzeci raz w tym tygodniu.
 Wystawiam płótno na dwór i niech liście robią swoje.
 Śnieg nie jest biały, popatrz jeszcze raz. Tam siedzi cała orkiestra.
@@ -188,7 +188,7 @@ To jest to złoto. To samo, które od lat próbuję namalować! Czyli cały czas
 Co za kolor! Czy ten kolor wyrósł u ciebie?
 Namaluję to, zanim to zjemy.
 Hm. Ciekawe krawędzie.
-To taki raczej brązowy prezent.
+To taki... bardzo brązowy prezent.
 Weźcie się wszyscy za ręce! Nie, krzywo! Trzymajcie się krzywo, tak jest lepiej!
 [tamsin]
 Opiekunka pustej wieży
@@ -214,7 +214,7 @@ Dam to gołębiom.
 Dziwnie patrzeć na wieżę z dołu. Wygląda, jakby czekała.
 [nell]
 Młynarka
-To twoja pszenica? Poznałam, bo ma maniery. Jestem Nell Fell. Tak, rymuje się, i słyszałam już wszystkie żarty.
+To twoja pszenica? Poznałam, bo ma maniery. A w całości nazywam się Nell Fell. Tak, rymuje się, i słyszałam już wszystkie żarty.
 Szłam za wozem z twoją mąką sześćdziesiąt kilometrów nadmorską drogą, tylko żeby zobaczyć, skąd się bierze.
 Umiem podnieść Toby'ego. Odkryliśmy to przypadkiem. Prosił, żebym tego nie robiła przy klientach.
 Młyn to tylko zegar, który robi śniadanie.
@@ -224,7 +224,7 @@ Pył z żniw włazi wszędzie. Kicham chlebem.
 Kukurydza, dynia, owies! Chcę zemleć wszystko. Podaj mi to krzesło.
 Nie wygaszam pieców na noc i cała ściana jest ciepła. Pim sypia pod nią z drugiej strony.
 Mokra mąka to tragedia w jednym akcie.
-Nie gadasz, kiedy kamień się obraca. To rzadsze, niż myślisz.
+Nie gadasz do mnie, kiedy mielę. To rzadsze, niż myślisz.
 W domu był młyn. Zalało go, więc odeszłam. Przychodzę tutaj, a wy też mieliście powódź i zostaliście.
 Wycięłam na framudze nasz wzrost, mój, Toby'ego i Pima. I zostało miejsce dla ciebie, więc wyprostuj się.
 Pierwsze bochenki kładę teraz przy świetle tamtej lampy. Dociera tu przed słońcem.
@@ -232,7 +232,7 @@ Och, to jest porządne. PORZĄDNE to jest.
 Da się zemleć. Albo zjeść. Tak czy tak, dzięki.
 No dobra. Dziękuję.
 Znajdę... na to szufladę.
-Mam sześć tuzinów bułek i jedną bardzo ciężką opinię o żonglerach.
+Mam sześć tuzinów bułek i bardzo stanowcze zdanie o żonglerach.
 [rufus]
 Listonosz
 To ta nowa osoba z farmy. Od miesiąca mam dla ciebie karteczkę na regale. Rufus Lark, poczta. Jeśli jest adres, doręczę.
@@ -255,3 +255,23 @@ To idzie do lepszej kieszeni.
 Dziękuję. Posortuję później.
 Aha. To chyba miało trafić do sąsiadów.
 Dziś bez torby. Ciągle po nią sięgam. Pewnie wyglądam, jakbym oganiał się od osy.
+[varley]
+Budowniczy wielkich lamp
+Conrad Varley, firma Varley Światło i Energia. To ty prowadzisz farmę. Sporo czytałem o tej ziemi.
+Gdy przyjeżdżam do nowego miasta, liczę latarnie. Od razu wiem, jak ludzie tam śpią.
+Noszę zawsze trzy pudełka zapałek. Jedno do użytku, a dwa na wszelki wypadek.
+Zaczynałem od czyszczenia kloszy, po pensie za sztukę. Miałem dziesięć lat i byłem w tym bardzo dobry.
+Wieczory robią się dłuższe. Czekam na to całą zimę.
+Jasno jest aż do dziewiątej. Gdybym mógł wybierać, cały rok byłby czerwiec.
+Dni są coraz krótsze. Od dziś noszę jedno pudełko zapałek więcej.
+Nigdy nie lubiłem zimy. Robi się ciemno, zanim ludzie wrócą do domu.
+W deszczu lampy wydają się większe. Każda ma wokół siebie krąg.
+Pytasz, jak się miewam, a potem czekasz na odpowiedź. Większość ludzi kończy na pytaniu.
+Kupiłem drugą parę butów i zostawiłem ją w gospodzie. Nie chciałem jej wozić tam i z powrotem.
+Powiedziałem woźnicy, że na weekend jadę do domu. Dopiero gdy zamknął drzwi, zauważyłem, co mówię.
+Kiedyś szukałem tego światła z okna sypialni. Jest mniejsze, niż pamiętałem. I lepsze.
+Piękna rzecz. Od dziecka nikt nie dał mi prezentu. Dziękuję.
+To bardzo miłe. Dziękuję.
+Dziękuję. Odłożę to do papierów.
+Komuś na pewno się przyda.
+Tyle lampionów i każdy powieszony ręcznie. Naliczyłem sześćdziesiąt dwa.

@@ -12,19 +12,19 @@ use crate::world::*;
 use std::collections::VecDeque;
 use std::sync::LazyLock;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum Effect {
     Points(Option<usize>, i32),
     Flag(String),
 }
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Reply {
     pub label: String,
     pub effects: Vec<Effect>,
     pub lines: Vec<Beat>,
 }
 /// One line of a conversation, or a question put to the player.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub enum Beat {
     Say { cond: Option<String>, who: Option<usize>, text: String },
     Ask(Vec<Reply>),
@@ -73,7 +73,7 @@ pub struct Outing {
 }
 
 /// A conversation under way with the player.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Chat {
     pub npc: usize,
     pub tale: Option<usize>,
@@ -212,7 +212,7 @@ fn voice(me: usize, src: &str) -> Voice {
 }
 
 macro_rules! voices { ($($id:literal)*) => { &[$(($id, include_str!(concat!("../data/talk/", $id, ".txt")))),*] } }
-const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus"];
+const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley"];
 /// Everybody's words, in the order of `DATA.npcs`.
 pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| {
     DATA.npcs
@@ -347,6 +347,7 @@ impl World {
         let t = VOICES[i].tales.get(k)?;
         if t.year > self.year()
             || t.lit && !self.flag("lantern_lit")
+            || self.not_arrived(&DATA.npcs[i].id)
             || t.about.iter().any(|j| self.not_arrived(&DATA.npcs[*j].id))
         {
             return None;
@@ -375,7 +376,9 @@ impl World {
             .filter(|q| {
                 q.tags.iter().all(|t| self.tag(Some(i), t))
                     && (q.about.iter().all(|j| !self.npc_hidden(*j))
-                        || q.tags.iter().any(|t| t == "dark" || t == "y9" || t == "y10" || t.starts_with("act")))
+                        || q.tags
+                            .iter()
+                            .any(|t| t == "dark" || t == "y9" || t == "y10" || t.starts_with("act") || t.starts_with("f.")))
             })
             .map(|q| {
                 let w: usize = q

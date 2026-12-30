@@ -1,6 +1,6 @@
 minnow: Strumykowa płotka | Mała, srebrna i wiecznie się śpieszy.
 sunny: Słoneczny okoń | Plama światła na płyciźnie.
-carp: Karp mułowy | Niewzruszony. Nawilżony. W stawie.
+carp: Karp mułowy | Spokojny. Mokry. Siedzi w stawie.
 trout: Pstrąg nakrapiany | Nakrapiany jak kamień z rzeki.
 salmon: Łosoś czerwonopłetwy | Jak zawsze wraca do domu pod górkę.
 pike: Szczupak trzcinowy | Same zęby, zero manier.
@@ -51,7 +51,7 @@ berry_tea: Herbata jagodowa | Przywraca trochę many.
 yam_roast: Ignamy w miodzie | Brzegi spalone na karmel, jak należy.
 starlit_supper: Gwiezdna wieczerza | Gotowana raz w roku, dla całego stołu.
 chest: Skrzynia | Mieści 36 stosów.
-furnace: Piec hutniczy | Zmienia 5 rudy i 1 węgiel w sztabkę.
+furnace: Piec hutniczy | Z 5 sztuk rudy i 1 węgla robi sztabkę.
 preserves: Garniec na przetwory | Zmienia owoce i warzywa w dżem.
 keg: Beczka | Z owoców robi wino, z warzyw sok.
 cheese_press: Prasa do sera | Zmienia mleko w ser.
@@ -137,7 +137,7 @@ fish_pie: Zapiekanka z rybą | Niespodzianka!
 candied_violets: Kandyzowane fiołki | Kwiaty dla niecierpliwych.
 hedgerow_salad: Sałatka z miedzy | Zebrana po drodze, zjedzona na stojąco.
 rowan_relish: Konfitura z jarzębiny | Chroni wędliny przed pechem.
-frost_sorbet: Sorbet z mroźnych jagód | Jedz powoli, bo czoło się dowie.
+frost_sorbet: Sorbet z mroźnych jagód | Jedz powoli, bo rozboli cię czoło.
 lavender_shortbread: Kruche ciastka z lawendą | Z rozdziału dziewiątego.
 work_gloves: Rękawice robocze | Gdy masz je w torbie, narzędzia mniej męczą.
 walking_boots: Porządne buty | Gdy masz je w torbie, chodzisz trochę szybciej.

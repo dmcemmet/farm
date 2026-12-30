@@ -5,7 +5,7 @@
 /// A plain enum that can be looked up by the names its variants have in the data files.
 macro_rules! named { ($(#[$doc:meta])* $e:ident: $($v:ident),* $(,)?) => {
     $(#[$doc])*
-    #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, serde::Serialize, serde::Deserialize)]
     pub enum $e { $($v),* }
     impl $e {
         pub fn named(s: &str) -> Option<$e> { [$(($e::$v, stringify!($v))),*].into_iter().find(|v| v.1.eq_ignore_ascii_case(s)).map(|v| v.0) }
@@ -17,6 +17,7 @@ pub mod arms;
 pub mod data;
 pub mod errand;
 pub mod event;
+pub mod everlight;
 pub mod farm;
 pub mod festival;
 pub mod fishing;

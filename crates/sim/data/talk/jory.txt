@@ -75,6 +75,8 @@ c: Finn's like having a little brother. If your little brother was a bird. I'm t
 summer+b: Oswin showed me how to hold still for a bee. I held still! I've never held still before! It's MENTAL! There's all this STUFF going on!
 winter+b: Hesper knitted me a jumper with three arms. I use the extra one for sandwiches.
 y4+b: Sunniva's painted a picture of me falling off the jetty. It's called 'Icarus'. I don't know who he is. I bet that he had a great time.
+f.varley_mast+!f.varley_over: I thought it was home. That lamp, I mean. I was so sure, and I was so wrong. I keep hearing Nettie shout.
+f.varley_over: He holds the net for me on Saturdays. Mr Varley. He's terrible at it. I haven't told him.
 == The Letter from Dad :: Jory's father works a long way away and doesn't write much.
 - Can you read this for me? I CAN read. It's just that his writing's like a spider fell over.
 * 'Dear Jory. The bridge is going well, but the weather is wet. I hope you are being good for your aunt. Dad.' And that's all there is.

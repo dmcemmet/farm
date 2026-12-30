@@ -74,6 +74,7 @@ fall+b: Hollis brought me a calf with a cough. I told him that I'm not a vet, an
 winter+b: Ambrose sleeps badly, and Sunniva sleeps badly, and each of them has asked me not to tell the other. I'm a drawer full of other people's kindness.
 y5+b: Mina's put a railing on the clinic steps. I'd asked Barnaby for one every spring for years. It took her until lunchtime.
 y9+b: Poppy wants to know how to read a bruise, for the law, so I taught her. I wish that nobody needed to know it. But if somebody must, I'm very glad that it'll be her.
+f.varley_here+!f.varley_over: Four people have asked me for something to help them sleep since Mr Varley bought those loans. I can't cure a loan.
 == The Case Notes :: Linnea writes about a patient she couldn't save.
 - So you saw the grey notebook. I don't usually leave it out.
 - There's only one patient in it. He was a boy in the city, before I came here. I did everything correctly, and it wasn't enough.

@@ -24,6 +24,17 @@ fn finish_scene(w: &mut World) {
     }
     panic!("scene {:?} never ended", w.scene.as_ref().map(|s| (s.id.clone(), s.pc)));
 }
+/// Walk over whatever has come loose.
+fn collect(w: &mut World) {
+    while let Some(d) = w.drops.iter().find(|d| d.map == w.p.map).cloned() {
+        let n = w.drops.len();
+        (w.p.x, w.p.y) = (d.x, d.y + 2.0);
+        for _ in 0..60 {
+            w.tick(1.0 / 60.0, &Control::default())
+        }
+        assert!(w.drops.len() < n, "{} stayed on the ground", d.what.id.key())
+    }
+}
 fn next_day(w: &mut World) {
     w.end_day(false);
     if w.scene.is_some() {
@@ -57,7 +68,7 @@ fn every_scheduled_spot_exists_and_is_reachable() {
     let w = world();
     let mut lost = vec![];
     for n in &DATA.npcs {
-        if n.id == "vesper" || n.id == "zephyrine" || n.id == "isolde" {
+        if matches!(n.id.as_str(), "vesper" | "zephyrine" | "isolde" | "varley") {
             continue;
         }
         let home = resolve_spot(&n.home).unwrap_or_else(|| panic!("{} home {}", n.id, n.home));
@@ -120,6 +131,7 @@ fn turnips_grow_when_watered() {
     assert!(w.soil[&t].crop.as_ref().unwrap().ripe());
     w.p.map = MapId::Farm;
     assert!(w.harvest(t.0, t.1));
+    collect(&mut w);
     assert_eq!(w.p.count(it("turnip")), 1);
     assert!(w.p.xp[S_FARM_] > 0);
 }
@@ -171,6 +183,7 @@ fn regrowing_crops_and_season_change() {
             water: true,
             fert: None,
             crop: Some(Crop { item: it("strawberry"), stage: 4, day: 0, regrowing: false, dead: false }),
+            wild: 0,
         },
     );
     assert!(w.harvest(45, 24));
@@ -213,7 +226,46 @@ fn tools_only_tire_you_when_they_work() {
         w.perform(it("axe"), (45, 24), 0)
     }
     assert!(w.p.stamina < s);
+    assert_eq!(w.p.count(it("wood")), 0);
+    collect(&mut w);
     assert!(w.p.count(it("wood")) >= 9);
+}
+
+#[test]
+fn what_comes_loose_waits_until_there_is_room() {
+    let mut w = world();
+    w.p.map = MapId::Farm;
+    w.freeze_time = true;
+    w.remove(MapId::Farm, 45, 24);
+    w.put(MapId::Farm, 45, 24, Obj::Rock { kind: 0, hp: 1 });
+    // a bag full of odds and ends
+    for (i, s) in w.p.inv.iter_mut().enumerate() {
+        *s = Some(Stack { q: 3, ..Stack::new(ItemId(i as u16), 1) })
+    }
+    (w.p.x, w.p.y) = (45.5 * 16.0, 25.6 * 16.0);
+    w.pick(45, 24, 0, false);
+    let lying: u32 = w.drops.iter().map(|d| d.what.n).sum();
+    assert!(lying >= 1);
+    let stand = |w: &mut World| {
+        let mut told = 0;
+        for _ in 0..180 {
+            w.tick(1.0 / 60.0, &Control::default());
+            told += w.ev.drain(..).filter(|e| matches!(e, Ev::Toast(s) if s.contains("full"))).count()
+        }
+        told
+    };
+    let told = stand(&mut w);
+    assert!(told <= 1, "said {told} times");
+    assert_eq!(w.drops.iter().map(|d| d.what.n).sum::<u32>(), lying);
+    assert!(w.ship.is_empty());
+    // it is still there next time, and a place in the bag is enough
+    let text = w.save().unwrap();
+    let mut w = World::load(&text).unwrap();
+    w.freeze_time = true;
+    w.p.inv[20] = None;
+    collect(&mut w);
+    assert!(w.p.inv[20].is_some());
+    assert_eq!(w.drops.len(), 0);
 }
 
 #[test]
@@ -866,7 +918,11 @@ fn everyone_keeps_to_their_day_for_weeks_on_end() {
         }
         if mended {
             w.finish_works(&[]);
-            w.flags.insert("lantern_lit".into());
+            for f in ["lantern_lit", "varley_here", "varley_over", "varley_named"] {
+                w.flags.insert(f.into());
+            }
+        } else {
+            w.flags.insert("varley_here".into());
         }
         w.set_date(year, season, dom);
         // nobody to stop and chat to: the player stays in bed
@@ -931,7 +987,10 @@ fn everyone_keeps_to_their_day_for_weeks_on_end() {
                 }
             }
             for i in 0..n {
-                if !w.npc_hidden(i) && !w.asleep(i) && !matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde") {
+                if !w.npc_hidden(i)
+                    && !w.asleep(i)
+                    && !matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde" | "varley")
+                {
                     trouble.push(format!(
                         "{} y{year} {} is still up at quarter to two, at {:?} bound for {}",
                         DATA.npcs[i].id,
@@ -946,7 +1005,7 @@ fn everyone_keeps_to_their_day_for_weeks_on_end() {
             }
         }
         for i in 0..n {
-            if w.npc_hidden(i) || matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde") {
+            if w.npc_hidden(i) || matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "isolde" | "varley") {
                 continue;
             }
             if walked[i] < 1500.0 || seen[i].len() < 4 {
@@ -972,15 +1031,17 @@ fn neighbours_jobs_can_all_be_finished() {
         next_day(&mut w)
     }
     assert_eq!(before, w.npcs.iter().map(|n| n.points).collect::<Vec<_>>());
-    for f in ["arrived", "vesper_met", "works_begun", "lantern_lit"] {
+    for f in ["arrived", "vesper_met", "works_begun", "lantern_lit", "varley_here", "varley_over", "varley_named"] {
         w.flags.insert(f.into());
     }
     w.finish_works(&[]);
-    w.day = 30;
+    w.day = 32; // a Friday, with everybody about
     for i in 0..w.npcs.len() {
         w.stats.insert(format!("tale_{i}"), 1);
     }
-    assert_eq!(ERRANDS.len(), DATA.npcs.len());
+    // one each, and three that belong to the matter of Mr Varley
+    assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len());
+    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 3);
     for i in 0..DATA.npcs.len() {
         assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id)
     }
@@ -1168,12 +1229,14 @@ fn the_long_story_keeps_its_order() {
     let mut w = world();
     w.day = 1200;
     w.flags.insert("lantern_lit".into());
-    w.flags.insert("vesper_met".into());
+    for f in ["vesper_met", "did_var_ask", "did_var_deed", "did_var_hat"] {
+        w.flags.insert(f.into());
+    }
     let mut got = vec![];
     for _ in 0..260 {
         let was = got.len();
         for h in [9.5f32, 16.5, 19.0, 21.0] {
-            for m in [MapId::Town, MapId::Inn] {
+            for m in [MapId::Town, MapId::Inn, MapId::Farm] {
                 w.min = h * 60.0;
                 w.p.map = m;
                 let (x, y) = if m == MapId::Town { (56.5, 60.5) } else { (12.5, 12.5) };
@@ -1658,4 +1721,145 @@ fn every_third_blow_is_a_full_one() {
     assert_eq!(w.dents[&(MapId::Farm, 45, 24)], 5);
     w.remove(MapId::Farm, 45, 24);
     assert!(w.dents.is_empty())
+}
+
+#[test]
+fn a_request_can_be_taken_before_the_goods_are_there() {
+    let mut w = world();
+    w.roll_requests();
+    let (item, n, gold, before) = (w.requests[0].item, w.requests[0].n, w.requests[0].gold, w.p.gold);
+    w.p.take(item, w.p.count(item));
+    w.take_request(0);
+    assert!(w.requests[0].taken && w.p.gold == before);
+    w.give(Stack::new(item, n));
+    w.fill_request(0);
+    assert_eq!(w.p.gold, before + gold)
+}
+
+/// From the first handshake to the name on the stone: every scene follows from the last, and he comes back as a friend.
+#[test]
+fn the_matter_of_mr_varley_can_be_seen_through() {
+    use sim::errand::*;
+    let mut w = world();
+    let ours = ["varley_comes", "varley_offer", "varley_night", "varley_vote", "varley_stone"];
+    for e in DATA.events.iter().filter(|e| !ours.contains(&e.id.as_str())) {
+        w.seen_events.insert(e.id.clone());
+    }
+    for f in ["arrived", "vesper_met", "works_begun"] {
+        w.flags.insert(f.into());
+    }
+    while w.rank() < 3 {
+        w.renown += 50
+    }
+    let v = sim::data::npc_ix("varley").unwrap();
+    assert!(w.npc_hidden(v) && w.pegged_out(MapId::Town).next().is_none());
+    let play = |w: &mut World, id: &str, map: MapId, hour: f32| {
+        next_day(w);
+        w.p.map = map;
+        w.min = hour * 60.0;
+        w.scene = None;
+        w.check_events();
+        assert_eq!(w.scene.as_ref().map(|s| s.id.clone()).as_deref(), Some(id), "on day {}", w.day);
+        finish_scene(w);
+    };
+    let errand_through = |w: &mut World, id: &str| {
+        let e = errand(id);
+        assert!(!BOARDS.iter().any(|b| w.pinned(b.0).iter().any(|p| p.id == id)));
+        for k in 0..e.legs.len() {
+            assert_eq!(w.errands.get(id).map(|x| x.0 as usize), Some(k), "{id}");
+            let i = e.with(k).unwrap();
+            assert!(!w.npc_hidden(i), "{id} step {k} is with somebody who isn't here");
+            w.p.map = MapId::FarmHouse;
+            w.min = 700.0;
+            w.place_npcs_for_day();
+            w.npcs[i].met = true;
+            w.talk(i);
+            for _ in 0..30 {
+                if w.chat.is_some() {
+                    w.chat_advance(0)
+                }
+            }
+        }
+        assert!(w.errand_done(id) && w.flag(&format!("did_{id}")));
+    };
+    w.day = 20;
+    play(&mut w, "varley_comes", MapId::Town, 11.0);
+    assert!(!w.npc_hidden(v) && w.quests.contains(&"varley".to_string()));
+    assert!(w.pegged_out(MapId::Town).count() > 8 && w.tile_blocked(MapId::Town, 94, 78, false));
+    assert!(w.ready_tale(v).is_none());
+    errand_through(&mut w, "var_ask");
+    play(&mut w, "varley_offer", MapId::Farm, 9.0);
+    errand_through(&mut w, "var_deed");
+    w.day = w.day.max(30);
+    play(&mut w, "varley_night", MapId::Town, 20.0);
+    assert!(!w.flag("varley_lit") && w.tile_blocked(MapId::Town, 113, 79, false));
+    errand_through(&mut w, "var_hat");
+    w.day = w.day.max(34);
+    play(&mut w, "varley_vote", MapId::Town, 18.0);
+    assert!(w.quests_done.contains("varley") && w.pegged_out(MapId::Town).next().is_none());
+    w.day = w.day.max(36);
+    play(&mut w, "varley_stone", MapId::Town, 10.0);
+    while w.weekday() != 4 {
+        assert!(w.npc_hidden(v), "he only comes at weekends");
+        next_day(&mut w)
+    }
+    assert!(!w.npc_hidden(v));
+}
+
+#[test]
+fn an_empty_bed_goes_back_to_grass() {
+    let bed = |season: u32, crop: bool| {
+        let mut w = world();
+        w.set_date(1, season, 1);
+        w.p.map = MapId::Farm;
+        w.objs.remove(&MapId::Farm);
+        for (x, y) in (42..50).flat_map(|x| (30..36).map(move |y| (x, y))) {
+            // few enough that no crow comes for them
+            let crop = (crop && x < 44).then(|| Crop { item: it("turnip"), stage: 0, day: 0, regrowing: false, dead: false });
+            w.soil.insert((x, y), Soil { crop, ..Default::default() });
+        }
+        w
+    };
+    // a little at a time: nothing is gone in the first days, some shows green, and in three weeks it is a meadow
+    let mut w = bed(0, false);
+    for _ in 0..3 {
+        next_day(&mut w)
+    }
+    assert_eq!(w.soil.len(), 48);
+    assert!(w.soil.values().any(|s| s.wild > 0) && w.soil.values().any(|s| s.wild == 0));
+    // the edges go first
+    let wild = |w: &World, edge: bool| {
+        let v: Vec<f32> = w
+            .soil
+            .iter()
+            .filter(|(k, _)| (k.0 == 42 || k.0 == 49 || k.1 == 30 || k.1 == 35) == edge)
+            .map(|(_, s)| s.wild as f32)
+            .collect();
+        v.iter().sum::<f32>() / v.len() as f32
+    };
+    assert!(wild(&w, true) > wild(&w, false));
+    // a hoe or a seed sees to it, and what is in the soil stays there
+    let mut seen = w.soil.iter().filter(|s| s.1.wild > 0).map(|s| *s.0).collect::<Vec<_>>().into_iter();
+    let (a, b) = (seen.next().unwrap(), seen.next().unwrap());
+    w.p.map = MapId::Farm;
+    w.soil.get_mut(&a).unwrap().fert = Some(it("fertilizer"));
+    w.perform(it("hoe"), a, 0);
+    assert!(w.soil[&a].wild == 0 && w.soil[&a].fert.is_some());
+    w.p.sel = w.p.inv.iter().position(|s| s.as_ref().is_some_and(|s| s.id.key() == "turnip_seeds")).unwrap();
+    w.use_item(b, true);
+    assert!(w.soil[&b].wild == 0 && w.soil[&b].crop.is_some());
+    for _ in 0..22 {
+        next_day(&mut w)
+    }
+    assert!(w.soil.iter().filter(|s| s.1.crop.is_none()).count() < 6, "{} beds left", w.soil.len());
+    assert!(w.soil.contains_key(&b), "the planted one is gone");
+    // not where something grows, and not in winter
+    for (season, crop) in [(0, true), (3, false)] {
+        let mut w = bed(season, crop);
+        for _ in 0..12 {
+            next_day(&mut w)
+        }
+        let kept = w.soil.iter().filter(|s| s.1.wild == 0 && (season == 3 || s.0 .0 < 44)).count();
+        assert_eq!(kept, if season == 3 { 48 } else { 12 }, "season {season}");
+    }
 }

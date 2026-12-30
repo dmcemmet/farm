@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-51 kinds. Till with the hoe, plant, and water every day; rain does it for you. A crop that is out of its season when the season turns dies overnight, and one that was dry simply doesn't grow that day.
+51 kinds. Till with the hoe, plant, and water every day; rain does it for you. A bed with nothing in it slowly goes back to grass, from the edges in, in about two weeks; planting it or turning it over with the hoe stops that, and nothing spreads in winter. A crop that is out of its season when the season turns dies overnight, and one that was dry simply doesn't grow that day.
 
 ![A summer farm](../img/sample_summer.png)
 

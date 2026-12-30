@@ -53,3 +53,4 @@ Talks most about [Greta](../villagers/greta.md), [Emeric](../villagers/emeric.md
 ### Notices
 
 - [No Known Address](../notices.md#parcel): Bring Rufus some cloth to wrap a parcel again.
+- [Who Owns Lantern Head](../notices.md#var_deed): Ask Rufus about the parcel at the back of the post office.

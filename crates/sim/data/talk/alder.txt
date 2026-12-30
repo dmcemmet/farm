@@ -78,6 +78,8 @@ summer+b: Sable walked up to see the stars from higher. She told me their names.
 fall+b: Cass left a fish on my step. A mile and a half, uphill. He'd gone by the time that I opened the door. I said, 'Thank you,' to the path.
 winter+b: Greta sends me a scarf every winter, and a letter telling me I don't deserve it. I wear the one, and I keep the other.
 y5+b: Barnaby came up here, after he'd stopped being mayor. We sat. He said, 'What do you DO all day?' I said, 'You're doing it.' He was rather good at it by sundown.
+f.varley_here+!f.varley_over: I've met men like Varley before. They look at a mountain, and they see a number. The mountain doesn't care for it.
+f.varley_over: Mr Varley sat with me yesterday, and he asked me about the seventeen. He wrote down their names. He didn't write down anything else.
 == What the Mountain Is For :: Alder says that he came up the mountain to get away from something.
 - This is the fourth time that you've come up. The others only ever came once. They wanted wisdom, and when I gave them soup instead, they went away.
 ? Why do you live up here? > +25 > ...I used to say, 'To listen.' It's a fine answer. It has a robe on. The true answer is that I was hiding. And then I'd been hiding for so long that people called it holy.

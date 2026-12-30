@@ -8,13 +8,15 @@ pub struct Cost {
     pub updates: f32,
     pub shown: f32,
     pub ms: f32,
+    /// The longest of them, in milliseconds.
+    pub worst: f32,
     pub quads: usize,
 }
 const SECS: f32 = 6.0;
 fn measure(name: &'static str, mut r: Rig, mut each: impl FnMut(&mut Rig, f32)) -> Cost {
     r.run(60);
     let (mut t, mut n, mut last, mut shown) = (0.0, 0, 0, 0);
-    let mut busy = 0.0;
+    let (mut busy, mut worst) = (0.0, 0.0f32);
     while t < SECS {
         let dt = match r.g.pace() {
             Pace::Fps(n) => 1.0 / n as f32,
@@ -29,9 +31,11 @@ fn measure(name: &'static str, mut r: Rig, mut each: impl FnMut(&mut Rig, f32)) 
         each(&mut r, t);
         let a = Instant::now();
         r.step();
-        busy += a.elapsed().as_secs_f32();
+        let took = a.elapsed().as_secs_f32();
+        busy += took;
+        worst = worst.max(took * 1000.0);
         let h = r.g.frame.hash();
-        if h != last {
+        if h != last || r.g.steady {
             shown += 1;
             last = h
         }
@@ -41,6 +45,7 @@ fn measure(name: &'static str, mut r: Rig, mut each: impl FnMut(&mut Rig, f32)) 
         updates: n as f32 / t,
         shown: shown as f32 / t,
         ms: busy * 1000.0 / n.max(1) as f32,
+        worst,
         quads: r.g.frame.world.len() + r.g.frame.ui.len(),
     }
 }
@@ -106,6 +111,9 @@ pub fn report() -> Vec<Cost> {
             let (on, off) = if t % 2.0 < 1.0 { (Act::Left, Act::Right) } else { (Act::Right, Act::Left) };
             r.i.release(off);
             r.i.press(on)
+        }),
+        measure("Crossing the town", Rig::world(1, 9, 11.0).at(MapId::Town, 20, 47, Dir::Right), |r, t| {
+            (r.g.w.p.x, r.g.w.p.y) = (320.0 + t * 200.0, 760.0)
         }),
         measure("Standing on the farm", farm(), nil),
         measure("Standing indoors", house(), nil),

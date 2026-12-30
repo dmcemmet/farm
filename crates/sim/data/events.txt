@@ -10,6 +10,7 @@ fade in
 wait 0.6
 say barnaby [happy]There you are! Mind the thistles, mind the rake, mind the... everything, really. Welcome to Wickfield Farm!
 move barnaby 40 24
+say barnaby I'm Barnaby Quill, and I live by the square. Oh, and I'm the mayor. I always forget to say that.
 say barnaby Your great-aunt Odile ran this place alone for thirty years. She left it to you. She was very exact about it.
 say barnaby [sad]It has run a little wild since. The storms had the roof off the barn, and the coop, and a bit of the house. The village is much the same, if I'm honest.
 say barnaby Walk up to any of the ruins when you've some timber to spare. Bram's people will do the climbing.
@@ -1456,4 +1457,194 @@ narrate The Coast Council writes back a month later. The letter's very short. It
 fade out
 scene town 54 84
 fade in
+end
+
+[varley_comes]
+when=map town|flag works_begun|after 16|rank 2|hour 9-18
+fade out
+scene town 57 47
+place player 57 47 up
+place barnaby 55 44 right
+place varley 57 43 down
+place hesper 60 44 left
+place pim 60 46 left
+fade in
+say barnaby [happy]@! Good, you're here. This gentleman came on the morning coach. He has a plan for the village, and he's brought drawings.
+say varley Conrad Varley, of Varley Light and Power. I build lamps that never go out. I'd like to build the biggest of them all here, in Wickmere.
+say varley There would be a works on Lantern Head, with a tall chimney and one great lamp. The old tower would have to come down, of course. In return there'd be light in every street, all night long, and wages for three hundred people.
+say hesper Three hundred? There are hardly forty of us, dear. Where would you put them?
+say varley In new houses, madam. For those I'd need the green, the orchard, and that old graveyard by the lower street.
+emote hesper !
+say hesper [sad]My husband is in that old graveyard.
+say varley He would be moved with every care. I'm not a cruel man. I only think that the living should come before stones.
+choice varley You're the new farmer, I believe. What do you say?|We don't need a works.=a|Why here, of all places?=b
+label a
+say varley Everybody says so at first. Then they see their own street lit from end to end, and they ask me why I didn't come sooner.
+goto c
+label b
+say varley Because there's glimmer under that ridge, enough of it to light the whole coast. And because this village knows better than any other what happens when a lamp goes out.
+label c
+say barnaby Nothing is settled! He has a letter from the council that lets him draw up his plans. When they're finished, we'll all vote on them.
+say varley You'll see some pegs with yellow ribbons about the village. They only show where things will go. Good day to you all.
+move varley 57 38
+wait 1.2
+hide varley
+say hesper He was very polite. But he never once asked if we wanted it.
+say barnaby [sad]I thought that it would be about new roofs, @. I signed his letter before I'd read it to the end. Would you ask people what they make of him? They'll tell you things that they wouldn't tell me.
+flag varley_here
+quest varley
+errand var_ask
+end
+[varley_offer]
+when=map farm|flag did_var_ask|after 22|hour 6-16
+fade out
+scene farm 40 24
+place varley 42 24 left
+place player 39 24 right
+fade in
+say varley Good morning. I hope you don't mind. I wanted to see the farm for myself. It's very well kept.
+say varley I'll be plain with you. The works will need a railway, and the railway has to cross your land. I'm offering you thirty thousand gold for all of it, today.
+choice varley What do you say?|It isn't for sale.=a|My great-aunt left it to me.=b|I'd need to think about it.=c
+label a
+say varley In my experience everything is for sale. You only have to find out what people are short of.
+goto d
+label b
+say varley Odile Vane, yes. I wrote her four long letters. She sent me one answer. It said 'No', and it was underlined.
+goto d
+label c
+say varley Please do. But don't think for too long. My next offer will be a smaller one.
+label d
+narrate He turns to go. Then he sees the lamp by your front door, and he stops.
+say varley You leave a lamp by the door. My mother used to do that. She kept it burning every night for years, in case somebody came home.
+narrate For a moment he seems to have forgotten what he came for. Then he puts his hat straight and walks back to the road.
+move varley 50 24
+wait 1.4
+hide varley
+place rufus 50 24 left
+move rufus 42 24
+wait 1.4
+say rufus Was that Mr Varley? He came to my counter yesterday, and he asked me who owns Lantern Head. I told him that I didn't know.
+say rufus But it made me think of a parcel that we've got at the back. It's been there for years. Come and see me about it, would you? I'm fairly sure that it's yours.
+flag varley_offer
+errand var_deed
+end
+[varley_night]
+when=map town|flag did_var_deed|after 30|hour 19-25
+fade out
+scene town 108 82
+place player 107 82 right
+place varley 111 80 down
+place nettie 109 84 up
+place sable 106 84 up
+flag varley_mast
+night
+fade in
+narrate A steel mast has gone up on the headland since this morning. Mr Varley is standing under it with his hand on a lever.
+say varley You're just in time. This is one lamp. The works will have forty of them.
+sfx clink
+flag varley_lit
+flash 0.8
+wait 0.6
+say varley [happy]There! Look at the streets! Nobody in Wickmere need ever be afraid of the dark again.
+say sable [sad]Look up. The stars have gone. All of them.
+say nettie Never mind the stars! Put it out! There's a boat comin' in!
+say varley Then they'll be glad of it. They can see the shore.
+say nettie They can see a light where there's never been one! They think it's the harbour lamp, and they're steerin' for it! There's nothin' there but rocks!
+shake 3
+choice nettie They won't turn until it's out!|Mr Varley, put it out!=a|I'll pull the lever myself.=b
+label a
+narrate He doesn't move. He is staring at the water, and his face has gone white. You reach past him and pull the lever yourself.
+goto off
+label b
+narrate You run past him and pull the lever. He doesn't try to stop you. He is staring at the water, and his face has gone white.
+label off
+unflag varley_lit
+sfx clink
+wait 0.8
+narrate It is dark again. You can hear shouting, and then the slap of a sail going over. The boat turns away. It was forty feet from the rocks.
+say nettie [happy]They're clear! They're safe! That was young Jory, bringin' in the nets.
+say varley [sad]A light is supposed to save people. That's the only thing that it's for.
+say nettie Not when it's in the wrong place, lad. Then it's worse than none. Any sailor could've told ye that.
+say varley [sad]Yes. One of them did, a long time ago. ...Good night.
+move varley 104 82
+wait 1.4
+hide varley
+say nettie Did ye see his face, @? I've seen that same face before. It was on a man that I found on the beach, thirty years ago. Come and talk to me when ye can.
+errand var_hat
+end
+[varley_vote]
+when=map town|flag did_var_hat|after 34|hour 17-25
+fade out
+scene town 106 83
+place varley 106 80 down
+place barnaby 104 81 right
+place hesper 103 83 right
+place alder 109 83 left
+place sable 110 82 left
+place dot 102 82 right
+place nettie 108 81 left
+place player 106 83 up
+gather 106 85
+fade in
+narrate The whole village has come out to the tower. Nobody has brought a chair, because nobody means to stay for long.
+say varley You've all seen my plans. There would be three hundred wages, and light in every street. I've bought up your loans, and I could ask for the money tomorrow. I'd rather not. All I want from you is a yes.
+say dot Then ask for mine tomorrow! I'll sell soup out of a wheelbarrow before I'll vote yes because I'm frightened.
+say alder I worked under that ridge, Mr Varley. The glimmer is what keeps the dark quiet down there. If you dig it all out, you'll find out what it was holding back.
+say hesper And I'd like my husband to stay where he is, please.
+say varley So you'd all rather have the dark! You let your own lamp go out, and my father drowned looking for it!
+wait 1.2
+narrate Nobody speaks. Mr Barnaby takes off his hat.
+say barnaby [sad]He's right. I was the mayor that winter. The light should have been burning, and it wasn't. I was the one who had to see to it, Mr Varley. I have no excuse, and I'm so very sorry.
+say nettie We didn't know yer father's name. But I sat with him until the mornin', and then we buried him with our own folk. There've been flowers on him every spring since.
+choice varley [sad]Flowers? For thirty years?|He was never alone here.=a|Your new houses would have stood on his grave.=b|You only wanted to keep people safe.=c
+label a
+say varley [sad]No. I can see that. All this time I thought that you had forgotten him. But you were looking after him, and I was the one who didn't know where he was.
+goto v
+label b
+say varley [sad]I know. I drew that line on the map myself, with a ruler. I never asked anybody what was under it.
+goto v
+label c
+say varley [sad]I did. And then I lit one lamp, and it nearly drowned a boy. I haven't slept since.
+label v
+say barnaby Then let's vote. All those in favour of the works, please raise a hand.
+wait 1.4
+narrate Nobody raises a hand. Mr Varley looks at them all, and then he puts his own hands in his pockets.
+say varley Then there won't be a works. I couldn't have built it here in any case. The headland goes with the farm, and your farmer has had the deed for weeks. You could have sent me away with it, and you brought me my father's watch instead.
+act all cheer
+sfx cheers
+narrate He takes a bundle of papers out of his coat. They are the loans. He tears them in half, one after another, and gives the pieces to Dot.
+say varley The pegs and the mast will be gone by the morning. And then, if nobody minds, I'd like to see where he is.
+say hesper Take my arm, dear. I'll show you the way. I know it very well.
+heart varley 60
+heart hesper 40
+heart barnaby 40
+heart dot 40
+renown 60
+flag varley_over
+end
+[varley_stone]
+when=map town|flag varley_over|after 36|hour 7-18
+fade out
+scene town 87 83
+place varley 88 83 up
+place emeric 86 83 up
+place player 87 84 up
+fade in
+narrate The sailor's cross has a new brass plate on it. His hat is still there, and somebody has brushed it.
+say varley 'Joseph Varley, of the Margery. He came home by the light.' Thank you. I couldn't have found the words myself.
+say emeric Hesper found them. I only cut them.
+face varley down
+say varley I'm going back up the coast today, @. I promised three hundred people work, and now I have to find them something better to build.
+choice varley [sad]I don't quite know how to say goodbye to this place.|Then don't. Come back and see him.=a|What will you build?=b
+label a
+say varley [happy]I'd like that. I could come on the Friday coach, if Dot will still sell me a bowl of soup.
+goto e
+label b
+say varley Small lamps, I think. One for each harbour, in the right place. And this time I'll ask a sailor first. I'll come back on the Friday coach, and tell you how it goes.
+label e
+narrate He gives you a red stone, as clear as water. It was meant for the great lamp. He says that it's only a pretty stone now, and that he's glad.
+give ruby 1
+heart varley 60
+renown 20
+flag varley_named
 end

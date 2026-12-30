@@ -582,6 +582,7 @@ fn parse_npcs(g: &dyn Fn(&str) -> ItemId) -> Vec<NpcDef> {
                 n.name = v.into();
                 n.first = if v.starts_with("Brother") { v.into() } else { v.split(' ').next().unwrap().into() };
             }
+            "first" => n.first = v.into(),
             "role" => n.role = v.into(),
             "birthday" => {
                 let (s, d) = v.split_once(' ').unwrap();

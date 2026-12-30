@@ -8,9 +8,12 @@ use std::f32::consts::TAU;
 use std::sync::Arc;
 
 pub mod avatar;
+mod drops;
+mod moment;
 mod pack;
 mod player;
 pub use avatar::*;
+pub use drops::*;
 pub use pack::*;
 pub use player::*;
 
@@ -46,6 +49,9 @@ pub struct Soil {
     pub water: bool,
     pub fert: Option<ItemId>,
     pub crop: Option<Crop>,
+    /// How far the grass has taken it back since anything grew here, up to `crate::farm::WILD`.
+    #[serde(default)]
+    pub wild: u8,
 }
 
 pub const ROCKS: [&str; 10] =
@@ -176,6 +182,9 @@ pub struct Request {
     pub renown: u32,
     pub until: u32,
     pub text: String,
+    /// The player has said they'll see to it.
+    #[serde(default)]
+    pub taken: bool,
 }
 
 /// Things the presentation layer reacts to. Drained every frame.
@@ -251,10 +260,13 @@ pub struct Control {
     pub use_pressed: bool,
     pub use_held: bool,
     pub interact: bool,
+    pub interact_held: bool,
     pub jump: bool,
     /// Pointer position in world pixels when a pointer is driving.
     pub aim: Option<(f32, f32)>,
     pub spell: Option<usize>,
+    /// The pointer is going from tile to tile: work at once, and don't gather strength for a wide stroke.
+    pub quick: bool,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -317,6 +329,15 @@ pub struct World {
     /// Where the farm's own flowers and shrubs have been cleared.
     #[serde(default)]
     pub cleared: BTreeSet<(i32, i32)>,
+    /// Words and letters that were still to be shown: who says it, if anybody, in what mood, and what.
+    #[serde(default)]
+    pub unread: Vec<(Option<String>, String, String)>,
+    /// What lies about waiting to be picked up.
+    #[serde(default)]
+    pub drops: Vec<Drop>,
+    /// You are standing over something you have no room for, and have been told.
+    #[serde(skip)]
+    pub full: bool,
     /// The piece of path being broken up, and the blows it has had.
     #[serde(skip)]
     pub breaking: ((i32, i32), i32),
@@ -430,6 +451,9 @@ impl World {
                 leap: false,
                 kick: (0.0, 0.0),
                 safe: 0.0,
+                stoop: 0.0,
+                stoop_at: ((0, 0), None),
+                along: false,
             },
             soil: BTreeMap::new(),
             objs: BTreeMap::new(),
@@ -462,6 +486,9 @@ impl World {
             heard: BTreeMap::new(),
             lifted: BTreeSet::new(),
             cleared: BTreeSet::new(),
+            unread: vec![],
+            drops: vec![],
+            full: false,
             breaking: ((0, 0), 0),
             dents: BTreeMap::new(),
             rhythm: ((0, 0), 0),
@@ -631,6 +658,14 @@ impl World {
         }
     }
 
+    /// Back into the bag, without a word.
+    pub fn put_back(&mut self, s: Stack) {
+        let left = self.p.give(s.clone());
+        if left > 0 {
+            self.ship.push(Stack { n: left, ..s })
+        }
+    }
+
     pub fn xp(&mut self, skill: usize, n: u32) {
         let a = self.p.level(skill);
         self.p.xp[skill] += n;
@@ -674,6 +709,9 @@ impl World {
             return !(air && map.low[(ty * map.w + tx) as usize]);
         }
         if m == MapId::Town && (self.work_sign(m, tx, ty) || map.warp_at(tx, ty).is_some_and(|w| self.shut(w.to))) {
+            return true;
+        }
+        if self.pegged_out(m).any(|p| p.solid && p.covers(tx, ty)) {
             return true;
         }
         if let Some(o) = self.obj(m, tx, ty) {
@@ -739,6 +777,7 @@ impl World {
         }
         self.tick_fest(dt);
         self.tick_shadows(dt);
+        self.tick_drops(dt);
         if self.p.health <= 0.0 || self.min >= DAY_END {
             self.end_day(true);
         }
@@ -780,6 +819,9 @@ impl World {
     /// Move the player between maps.
     pub fn warp(&mut self, m: MapId, tx: i32, ty: i32) {
         let old = self.p.map;
+        if old == MapId::Mine && m != old {
+            self.sweep(48.0)
+        }
         self.p.map = m;
         self.p.x = tx as f32 * TILE + 8.0;
         self.p.y = ty as f32 * TILE + 13.0;
@@ -796,6 +838,7 @@ impl World {
         if old == MapId::Mine && m != MapId::Mine {
             self.mine = None;
             self.objs.remove(&MapId::Mine);
+            self.drops.retain(|d| d.map != MapId::Mine);
         }
         self.check_festival_entry();
         if self.scene.is_none() {
@@ -804,10 +847,11 @@ impl World {
     }
 
     pub fn save(&self) -> Result<String, String> {
-        ron::to_string(self).map_err(|e| e.to_string())
+        Ok(ron::to_string(self).map_err(|e| e.to_string())? + &self.moment()?)
     }
 
     pub fn load(s: &str) -> Result<World, String> {
+        let (s, moment) = World::parted(s);
         let mut w: World = ron::from_str(s).map_err(|e| e.to_string())?;
         // Villagers added by later versions of the game get appended.
         let fresh = crate::npc::spawn_all();
@@ -834,16 +878,23 @@ impl World {
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);
-        if w.p.map == MapId::Mine {
-            w.p.map = MapId::FarmHouse;
-            w.p.x = 4.5 * TILE;
-            w.p.y = 5.8 * TILE;
-        }
         // back to where the hour finds them, remembering who has been spoken to today
         let seen: Vec<_> = w.npcs.iter().map(|n| (n.talked, n.gifted)).collect();
         w.place_npcs_for_day();
         for (n, s) in w.npcs.iter_mut().zip(seen) {
             (n.talked, n.gifted) = s
+        }
+        w.place_animals();
+        // and on with whatever was going on
+        let on = moment.is_some_and(|m| w.resume(m));
+        if w.p.map == MapId::Mine && w.mine.is_none() || w.p.map == MapId::Void && !on {
+            w.p.map = MapId::FarmHouse;
+            w.p.x = 4.5 * TILE;
+            w.p.y = 5.8 * TILE;
+        }
+        if w.mine.is_none() {
+            w.objs.remove(&MapId::Mine);
+            w.drops.retain(|d| d.map != MapId::Mine)
         }
         Ok(w)
     }

@@ -79,6 +79,9 @@ c: Tamsin's got nobody to tell her that she's done well. So I went up there, and
 fall+b: Edda did Tom's waistcoat. She found his pencil in the pocket. She'd put it back, when she'd finished. She never said. She let me find it.
 winter+b: Nettie and I had a row about which of us is going to go first. I told her that it'd be me, because she's late for everything. We've not laughed so much in years.
 y6+b: That girl at the new forge has burned her other eyebrow off. So now she's even.
+f.varley_here+!f.varley_over: He wants to put a chimney over the bay and a railway through the plums. Let him come and tell me so himself. I'm in every day.
+f.varley_here+!f.varley_over: Tom's grave has a peg beside it. I told Mr Varley that if it's still there in a month, I'll plant him next to it.
+f.varley_over: He came to say sorry about Tom's grave. I made him tea. It was strong, and he drank it. He'll do.
 == Soft :: Greta decides whether you are worth teaching.
 - You're going down that mine. Anybody can see it, because you've got that look, like a moth that's heard about lamps.
 - So. Tell me what you'd do if your light went out.

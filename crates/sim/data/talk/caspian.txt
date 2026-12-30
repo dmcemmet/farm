@@ -74,6 +74,7 @@ fall+b: I write to my sister on the first of the month. I used to say, 'You won'
 winter+b: Hesper falls asleep in the sad ones, and she wakes up for the applause. She's the ideal audience.
 y5+b: Mina's had the bandstand roof fixed, and it only took two days. I'd been singing about that roof for years. I ought to have just sent an invoice.
 y9+b: Pim's going off with my second lute. I told him it was my second-best. It wasn't.
+f.varley_here+!f.varley_over: I've written a song about Mr Varley. It rhymes 'chimney' with nothing, because nothing rhymes with it. That's how I know it's a bad idea.
 == The Verse That Won't Come :: Caspian has a song about Wickmere that he can't finish.
 - I'll confess something. I have a song about this village. It's got a first verse, a second verse, and a hole.
 - It's been two years. I've never been stuck for two years. I once wrote a ballad while falling down a well.

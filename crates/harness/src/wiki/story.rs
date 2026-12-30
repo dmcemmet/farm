@@ -39,6 +39,9 @@ pub(super) fn when(e: &EventDef) -> String {
                 "arrived" => continue,
                 "isolde_free" => format!("after *{}*", name("isolde")),
                 "lantern_lit" => "once the Lantern is lit".into(),
+                "works_begun" => "once the village has begun its repairs".into(),
+                "varley_over" => format!("after *{}*", name("varley_vote")),
+                a if a.starts_with("did_") => format!("after *{}*", sim::errand::errand(&a[4..]).title),
                 _ => {
                     let s = a.strip_prefix("built_").and_then(sim::works::site).unwrap_or_else(|| panic!("wiki: flag {a}"));
                     format!("once *{}* is finished", s.title)
@@ -83,7 +86,9 @@ pub(super) fn story() -> String {
     let has = |e: &EventDef, k: &str| e.conds.iter().any(|c| c[0] == k);
     let flag = |e: &EventDef, f: &str| e.conds.iter().any(|c| c.get(1).is_some_and(|a| a.starts_with(f)));
     let heading = |e: &EventDef| {
-        if has(e, "hearts") {
+        if e.id.starts_with("varley") {
+            "The matter of Mr Varley"
+        } else if has(e, "hearts") {
             "People"
         } else if flag(e, "built_") {
             "The village mended"
@@ -97,6 +102,7 @@ pub(super) fn story() -> String {
     };
     let about = [
         ("The Lantern", "The main story, in order."),
+        ("The matter of Mr Varley", "A man with a plan for the village, and what comes of it. Each scene opens a small job, and the job opens the next scene."),
         ("Ten years", "The village's own story goes on for ten years after you arrive."),
         ("People", "At so many hearts."),
         ("The village mended", "One for each job, the next time you pass by day."),
@@ -119,8 +125,9 @@ pub(super) fn quests() -> String {
     for (h, t, pick) in [
         ("The story", "One leads to the next.", (|q: &QuestDef| q.story) as fn(&QuestDef) -> bool),
         ("First steps", "These come up over the first week, and once the mine is open.", |q| {
-            !q.story && !q.id.starts_with("work_")
+            !q.story && !q.id.starts_with("work_") && q.id != "varley"
         }),
+        ("The matter of Mr Varley", "It begins in the square, in the first spring.", |q| q.id == "varley"),
         ("Repairs", "[What each one needs](@/rebuilding.md).", |q| q.id.starts_with("work_")),
     ] {
         let _ = writeln!(o, "## {h}\n\n{t}\n");
@@ -130,7 +137,7 @@ pub(super) fn quests() -> String {
             DATA.quests.iter().filter(|q| pick(q)).map(|q| format!("**{}** | {} | {}", q.title, q.desc, reward(quest_reward(q)))),
         );
     }
-    o.push_str("## Requests\n\n![The board in the square](../img/ui_board.png)\n\nThe board in the square always has a few. Somebody wants something ordinary: a crop or fish that's in season, wild food, timber, or later on ore and iron. They pay about two and a half times what it's worth, and 40g on top; from town rank 7, a quarter more. Take it to them within three to five days. It earns 20 renown and 30 points of friendship.\n");
+    o.push_str("## Requests\n\n![The board in the square](../img/ui_board.png)\n\nThe board in the square always has a few. Somebody wants something ordinary: a crop or fish that's in season, wild food, timber, or later on ore and iron. They pay about two and a half times what it's worth, and 40g on top; from town rank 7, a quarter more. Say you'll help whenever you like, even with an empty bag, and the journal keeps count for you. Take it to them within three to five days. It earns 20 renown and 30 points of friendship.\n");
     o
 }
 
@@ -150,6 +157,7 @@ fn waits(e: &sim::errand::Errand) -> String {
             Some(("ch", k)) => format!("after {} of {}'s story", plural(k.parse().unwrap(), "chapter"), DATA.npcs[e.giver].first),
             Some(("day", d)) => format!("from {}", date(d.parse().unwrap())),
             _ if n == "f.vesper_met" => "after meeting Vesper".into(),
+            _ if n == "f.varley_named" => format!("after *{}*", name("varley_stone")),
             _ if n == "f.lantern_lit" || n == "lit" => "once the Lantern is lit".into(),
             _ => match n.strip_prefix("w.").and_then(sim::works::site) {
                 Some(s) => format!("once *{}* is finished", s.title),
@@ -165,8 +173,11 @@ pub(super) fn notices() -> String {
         ERRANDS.len(),
         sim::errand::PINS
     );
-    for (b, title) in BOARDS {
+    for (b, title) in BOARDS.into_iter().chain([("-", "The matter of Mr Varley")]) {
         let _ = writeln!(o, "## {title}\n");
+        if b == "-" {
+            o.push_str("These aren't pinned up. Each one is handed to you by a scene in [the story](@/story.md).\n\n")
+        }
         for e in ERRANDS.iter().filter(|e| e.board == b) {
             let _ =
                 writeln!(o, "### <a id=\"{}\"></a>{}\n\nFrom {}, {}.\n\n> {}\n", e.id, e.title, who(e.giver), waits(e), e.notice);

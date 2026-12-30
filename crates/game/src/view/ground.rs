@@ -48,7 +48,7 @@ impl View {
         }
     }
     /// Tilled soil and what grows in it.
-    pub(super) fn field(w: &World, c: &mut Dc, ticks: u32) {
+    pub(super) fn field(&self, w: &World, c: &mut Dc, ticks: u32) {
         let has = |x: i32, y: i32| w.soil.contains_key(&(x, y));
         for (&(x, y), s) in &w.soil {
             if !c.seen(x * 16 - 16, y * 16 - 32, 48, 64) {
@@ -73,10 +73,26 @@ impl View {
                 }
             }
             let cell = (x.rem_euclid(2) + y.rem_euclid(2) * 2) as u32;
-            let sp = c.get("soil", &[near, s.water as u32, dry, cell, s.fert.is_some() as u32], || {
-                art::props::soil(near as u8, s.water, dry as u8, cell as u8, s.fert.is_some())
-            });
-            c.push(-31000, quad(sp, x * 16, y * 16));
+            let lay = |c: &mut Dc, water: bool, dry: u32, part: f32| {
+                let sp = c.get("soil", &[near, water as u32, dry, cell, s.fert.is_some() as u32], || {
+                    art::props::soil(near as u8, water, dry as u8, cell as u8, s.fert.is_some())
+                });
+                c.push(-31000, quad(sp, x * 16, y * 16).tint((part.clamp(0.0, 1.0) * 255.0) as u32 * 0x100_0000 | 0xff_ffff))
+            };
+            // water soaks in, and turned sod shows through the grass
+            let (soaks, turned) = (self.since((x, y), Stir::Wet), self.since((x, y), Stir::Tilled));
+            if let Some(t) = soaks.filter(|_| s.water) {
+                lay(c, false, 0, 1.0);
+                lay(c, true, dry, t / 0.4)
+            } else if s.wild > 0 {
+                // the ground it was cut from shows through again
+                lay(c, s.water, dry, [1.0, 0.94, 0.78, 0.5][s.wild.min(3) as usize]);
+                let (v, season) = (hash(x, y, 23) % 6, w.season());
+                let sp = c.get("overgrown", &[s.wild as u32, season as u32, v], || art::props::overgrown(s.wild, season, v));
+                c.push(-30900, quad(sp, x * 16, y * 16 - 4))
+            } else {
+                lay(c, s.water, dry, turned.map_or(1.0, |t| 0.45 + t / 0.12))
+            }
             if let Some(cr) = &s.crop {
                 let d = cr.def();
                 let stage = if cr.regrowing { d.stages.len() - 1 } else { cr.stage as usize };
@@ -84,25 +100,47 @@ impl View {
                 let sp = c.get("crop", &[cr.item.0 as u32, stage as u32, cr.ripe() as u32, cr.dead as u32, look], || {
                     art::crops::crop(&d.form, d.item.key(), stage, d.stages.len(), cr.ripe(), cr.dead, d.a, d.b, look)
                 });
-                let near =
-                    (w.p.x - x as f32 * 16.0 - 8.0).abs() < 10.0 && (w.p.y - y as f32 * 16.0 - 10.0).abs() < 8.0 && w.p.moving;
-                let sway = if near {
-                    (ticks % 2) as i32 * 2 - 1
-                } else if stage > 1 && (ticks / 6 + x as u32) % 5 == 0 {
-                    1
-                } else {
-                    0
-                };
-                c.push(y * 16 + 13, quad(sp, x * 16 - 2 + sway, y * 16 + 11 - 32));
+                let pose = self.stance((x, y));
+                // the wind goes over the field in a wave
+                let wind = (stage > 1 && (ticks / 6 + x as u32) % 5 == 0) as i32;
+                let h = (sp.h as f32 * pose.tall).round() as i32;
+                let foot = y * 16 + 11 - 32 + sp.h as i32;
+                let q = quad(sp, x * 16 - 2, foot - h).size(sp.w as i32, h).lean(pose.lean + wind);
+                c.push(y * 16 + 13, q);
+                // you can be seen among tall ones
+                if (w.p.x - x as f32 * 16.0 - 8.0).abs() < 20.0 && (0.0..40.0).contains(&(y as f32 * 16.0 + 16.0 - w.p.y)) {
+                    c.leaves(101, 26)
+                }
+                // now and then the light catches something ready to be picked
+                let turn = ticks + hash(x, y, 7) % 56;
+                if cr.ripe() && turn % 56 < 4 {
+                    let h = hash(x, y, turn / 56);
+                    let (a, b) = (x * 16 + 4 + (h % 9) as i32, y * 16 - 1 + (h / 16 % 8) as i32);
+                    let far = [0, 1, 2, 1][(turn % 56) as usize];
+                    let wh = c.a.white;
+                    c.push(y * 16 + 14, quad(wh, a - far, b).size(far * 2 + 1, 1).flat(0xe0fff4c8));
+                    c.push(y * 16 + 14, quad(wh, a, b - far).size(1, far * 2 + 1).flat(0xe0fff4c8))
+                }
             }
         }
     }
     /// The tile the player is aiming at, and what a sprinkler there would reach.
-    pub(super) fn marker(w: &World, c: &mut Dc, (tx, ty): (i32, i32), good: bool) {
+    pub(super) fn marker(w: &World, c: &mut Dc, (tx, ty): (i32, i32), mark: Mark) {
         let id = w.p.map;
-        let sp = c.get("target", &[good as u32], || {
+        let sp = c.get("target", &[mark as u32], || {
             let mut im = Img::new(16, 16);
-            let k = if good { 0xe0fff0b0 } else { 0x80ffffff };
+            if mark == Mark::Hover {
+                for (x, y) in (0..16).flat_map(|x| (0..16).map(move |y| (x, y))) {
+                    let (a, b) = (x.min(15 - x), y.min(15 - y));
+                    match a.min(b) {
+                        0 if a + b > 1 => im.set(x, y, 0x78fff8e0),
+                        0 => {}
+                        _ => im.set(x, y, 0x1cfff8e0),
+                    }
+                }
+                return im;
+            }
+            let k = if mark == Mark::Place { 0xe0fff0b0 } else { 0x80ffffff };
             for (x, y, a, b) in [(0, 0, 1, 1), (15, 0, -1, 1), (0, 15, 1, -1), (15, 15, -1, -1)] {
                 for i in 0..5 {
                     im.set(x + a * i, y, k);

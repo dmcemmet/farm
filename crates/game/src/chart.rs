@@ -29,6 +29,7 @@ pub fn place(kind: &str) -> Option<&'static str> {
         "flame_shrine" => "Shrine of the four flames",
         "vesper_shrine" => "Moth shrine",
         "mine_gate" => "The Underglow (mine)",
+        "lychgate" => "The graveyard",
         "tearoom" => "The Dog-Eared Page, tea and books",
         "school" => "The schoolhouse",
         "harbour" => "Crane's Chandlery",
@@ -700,6 +701,16 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
         "standing_stone" | "searock" | "boulder" | "memorial" => {
             im.ell(cx as f32, base as f32 - 2.0, 3.0, 3.2, INK);
             im.ell(cx as f32, base as f32 - 2.2, 2.0, 2.2, rgb(0xb4aa98))
+        }
+        "grave" => {
+            im.rect(cx - 1, base - 5, 3, 4, INK);
+            im.set(cx, base - 4, rgb(0xd0c8b8));
+            im.set(cx, base - 3, rgb(0xb4aa98))
+        }
+        "crypt" => {
+            im.rect(cx - 4, base - 6, 9, 6, INK);
+            im.rect(cx - 3, base - 5, 7, 4, rgb(0xc4baa8));
+            im.rect(cx, base - 4, 1, 3, INK)
         }
         "shipbin" | "board" => {
             im.rect(cx - 3, base - 5, 7, 5, INK);

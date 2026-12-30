@@ -201,20 +201,22 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             }
         }
         "rocks" => {
-            im = Img::new(26, 22);
-            let a = rock(0, 0, var % 8);
-            im.blit(&a.crop(0, 0, a.w, a.h), -4 + (var % 3) as i32, 22 - a.h);
+            // it has its own outline already
+            im = rock(0, 0, var % 8);
             if season < 3 {
                 let g = ramp([0x68a848, 0x58983c, 0xa09440, 0][season]);
                 for i in 0..16 {
-                    let (x, y) = (4 + (hash(i, 1, 9 + var) % 18) as i32, 7 + (hash(i, 2, 9 + var) % 8) as i32);
+                    let (x, y) = (4 + (hash(i, 1, 9 + var) % 18) as i32, 11 + (hash(i, 2, 9 + var) % 8) as i32);
                     if im.on(x, y) && !im.on(x, y - 3) {
                         im.set(x, y, g[3]);
                         im.over(x + 1, y, g[2]);
                         im.over(x, y + 1, g[1])
                     }
                 }
+            } else {
+                snow(&mut im, 4)
             }
+            return Some(im);
         }
         "lantern_tower" => {
             // the tallest thing in the village: a garden and three slate steps, a tapering shaft, a gallery, the lamp room
@@ -469,14 +471,14 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 }
             }
             im.ell(14.0, 21.0, 4.0, 2.0, g[0]);
-            return Some(im);
+            return Some(im.outlined());
         }
         "searock" => {
             im = rock(9, 1, 0);
             for x in 2..34 {
-                im.over(x, 30, rgb(0xe8f8ff));
+                im.over(x, im.h - 8, rgb(0xe8f8ff));
                 if x % 3 != o {
-                    im.over(x, 29, rgb(0xc8ecf8))
+                    im.over(x, im.h - 9, rgb(0xc8ecf8))
                 }
             }
             return Some(im);
