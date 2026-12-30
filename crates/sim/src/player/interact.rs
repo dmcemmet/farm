@@ -279,6 +279,10 @@ impl World {
                 "They're busy. Linnea says to tell them the news."
             }),
             "herbbed" => self.toast("Neat rows, and a label in a doctor's handwriting. Nobody can read it."),
+            "wreck" => {
+                self.toast("The 'Patient Annie', out of Wickmere. She has been waiting for the tide since before the pier.")
+            }
+            "nestbox" => self.toast("Warm straw, and a hen who would like some privacy."),
             "well" => self.toast("Cold and clear. Something glints at the bottom."),
             "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere Village" } else { "South: The Whisperwood" }.into())),
             _ => {}
@@ -399,7 +403,7 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "bookcase" => "Read",
         "telescope" => "Look",
         "well" | "fountain" | "ship" | "bandstand" | "bin" | "postbox" | "pump" | "bicycle" | "cafe" | "topiary" | "sundial"
-        | "hives" | "herbbed" => "Look",
+        | "hives" | "herbbed" | "wreck" | "nestbox" => "Look",
         _ => return None,
     })
 }

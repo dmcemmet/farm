@@ -461,9 +461,9 @@ label c
 end
 [rowan_6]
 when=map carpenter|hearts rowan:6
-scene carpenter 5 5
-place rowan 3 4 down
-place bram 8 4 left
+scene carpenter 12 6
+place rowan 11 4 down
+place bram 15 4 left
 say bram Son. That bench. Your mum's. It's been sanded every spring by a fool who couldn't say why.
 say rowan [sad]I thought you couldn't stand to look at it.
 say bram Couldn't stand for it to be *dusty*. Use it. She'd want owls on it. Dozens.
@@ -596,8 +596,8 @@ label c
 end
 [linnea_2]
 when=map clinic|hearts linnea:2|hour 8-18
-scene clinic 5 5
-place linnea 7 5 left
+scene clinic 5 17
+place linnea 7 17 left
 say linnea Sit. You've been limping since Sunday and thought I wouldn't notice from across the square.
 choice linnea |It's just a splinter.=a|You were watching me walk?=b
 label a
@@ -611,8 +611,8 @@ label c
 end
 [linnea_6]
 when=map clinic|hearts linnea:6|hour 16-24
-scene clinic 14 4
-place linnea 16 4 down
+scene clinic 9 4
+place linnea 10 3 up
 narrate Linnea is asleep on a pile of case notes. All of them are about memory.
 choice linnea |Put a blanket over her.=a|Put the kettle on.=b
 label a
@@ -627,8 +627,8 @@ say linnea [love]I look after everyone. I hadn't noticed there was anyone on the
 end
 [emeric_2]
 when=map smithy|hearts emeric:2|hour 8-18
-scene smithy 6 5
-place emeric 3 4 right
+scene smithy 15 5
+place emeric 12 5 right
 say emeric You. Tongs. Hold that. Don't let it drop.
 sfx clang
 sfx clang

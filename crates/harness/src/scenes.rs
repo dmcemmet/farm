@@ -292,7 +292,7 @@ pub const SCENES: &[Scene] = &[
     }),
     ("town_bakery", || done(Rig::world(0, 9, 11.0).at(Town, 78, 33, Dir::Up))),
     ("town_bandstand", || done(Rig::world(2, 7, 13.0).at(Town, 55, 84, Dir::Up))),
-    ("bakery", || done(Rig::world(0, 9, 11.0).at(Bakery, 6, 8, Dir::Up))),
+    ("bakery", || done(Rig::world(0, 9, 11.0).at(Bakery, 11, 14, Dir::Up))),
     ("ruin_night", || {
         let mut r = Rig::world(0, 9, 21.0).at(Town, 60, 47, Dir::Up).with(ruins);
         r.settle();
@@ -478,9 +478,9 @@ pub const SCENES: &[Scene] = &[
     ("town_lane", || done(Rig::world(2, 9, 12.0).at(Town, 72, 22, Dir::Down))),
     ("town_south", || done(Rig::world(1, 9, 15.0).at(Town, 58, 74, Dir::Down))),
     ("town_shore", || done(Rig::world(1, 9, 11.0).at(Town, 97, 18, Dir::Down))),
-    ("tearoom", || done(Rig::world(2, 9, 14.0).at(Tearoom, 5, 6, Dir::Up))),
+    ("tearoom", || done(Rig::world(2, 9, 14.0).at(Tearoom, 8, 18, Dir::Up))),
     ("school", || done(Rig::world(0, 9, 10.0).at(School, 7, 8, Dir::Up))),
-    ("harbour", || done(Rig::world(0, 9, 10.0).at(Harbour, 6, 7, Dir::Left))),
+    ("harbour", || done(Rig::world(0, 9, 10.0).at(Harbour, 12, 9, Dir::Left))),
     ("netloft", || done(Rig::world(0, 9, 19.0).at(NetLoft, 9, 7, Dir::Up))),
     ("gablehouse", || done(Rig::world(0, 9, 19.5).at(GableHouse, 6, 6, Dir::Up))),
     ("lamphouse", || done(Rig::world(0, 9, 20.5).at(LampHouse, 6, 6, Dir::Up))),
@@ -501,6 +501,11 @@ pub const SCENES: &[Scene] = &[
     ("forest", || done(Rig::world(1, 9, 9.0).at(Forest, 32, 18, Dir::Up))),
     ("forest_pond", || done(Rig::world(2, 9, 15.0).at(Forest, 18, 35, Dir::Down))),
     ("forest_hut", || done(Rig::world(0, 9, 19.5).at(Forest, 13, 30, Dir::Up))),
+    ("beach_islet", || done(Rig::world(1, 9, 10.0).at(Beach, 17, 31, Dir::Left))),
+    ("beach_sandbar", || done(Rig::world(1, 9, 10.0).at(Beach, 51, 31, Dir::Down))),
+    ("forest_shrine", || done(Rig::world(0, 9, 11.0).at(Forest, 32, 15, Dir::Up))),
+    ("forest_edge", || done(Rig::world(0, 9, 11.0).at(Forest, 30, 52, Dir::Down))),
+    ("store_door", || done(Rig::world(0, 9, 11.0).at(Store, 8, 20, Dir::Down))),
     ("beach", || done(Rig::world(1, 9, 10.0).at(Beach, 33, 17, Dir::Down))),
     ("beach_pier", || done(Rig::world(1, 9, 19.0).at(Beach, 33, 31, Dir::Down))),
     ("mountain", || done(Rig::world(2, 9, 15.0).at(Mountain, 31, 14, Dir::Up))),
@@ -526,7 +531,7 @@ pub const SCENES: &[Scene] = &[
     ("mountain_springs", || done(Rig::world(1, 9, 10.0).at(Mountain, 19, 24, Dir::Up))),
     ("mountain_hermitage", || done(Rig::world(3, 9, 10.0).at(Mountain, 9, 19, Dir::Up))),
     ("inn", || evening(2, 19.0, 14, 8)),
-    ("clock_aside", || done(Rig::world(0, 9, 11.0).at(Bakery, 24, 4, Dir::Down))),
+    ("clock_aside", || done(Rig::world(0, 9, 11.0).at(Museum, 28, 3, Dir::Down))),
     ("inn_upstairs", || done(Rig::world(0, 2, 22.8).at(InnUp, 12, 10, Dir::Up))),
     ("inn_supper", || evening(3, 19.5, 27, 8)),
     ("inn_friday", || {
@@ -542,16 +547,16 @@ pub const SCENES: &[Scene] = &[
         r.run(12);
         r
     }),
-    ("carpenter", || done(Rig::world(0, 9, 11.0).at(Carpenter, 6, 11, Dir::Up))),
-    ("ranch", || done(Rig::world(0, 9, 11.0).at(Ranch, 6, 11, Dir::Up))),
+    ("carpenter", || done(Rig::world(0, 9, 11.0).at(Carpenter, 7, 12, Dir::Up))),
+    ("ranch", || done(Rig::world(0, 9, 11.0).at(Ranch, 6, 10, Dir::Up))),
     ("beachhut", || done(Rig::world(0, 9, 11.0).at(BeachHut, 7, 10, Dir::Up))),
     ("hermitage", || done(Rig::world(0, 9, 11.0).at(Hermitage, 5, 8, Dir::Up))),
     ("inn_up", || done(Rig::world(0, 9, 11.0).at(InnUp, 14, 9, Dir::Up))),
-    ("store", || done(Rig::world(0, 9, 11.0).at(Store, 6, 7, Dir::Up))),
-    ("smithy", || done(Rig::world(0, 9, 11.0).at(Smithy, 6, 7, Dir::Up))),
+    ("store", || done(Rig::world(0, 9, 11.0).at(Store, 6, 17, Dir::Up))),
+    ("smithy", || done(Rig::world(0, 9, 11.0).at(Smithy, 16, 14, Dir::Up))),
     ("museum", || done(Rig::world(0, 9, 11.0).at(Museum, 7, 7, Dir::Up))),
     ("manor", || done(Rig::world(0, 9, 11.0).at(Manor, 7, 7, Dir::Up))),
-    ("clinic", || done(Rig::world(0, 9, 11.0).at(Clinic, 6, 7, Dir::Up))),
+    ("clinic", || done(Rig::world(0, 9, 11.0).at(Clinic, 4, 17, Dir::Up))),
     ("witchhut", || done(Rig::world(0, 9, 11.0).at(WitchHut, 5, 6, Dir::Up))),
     ("mine_1", || floor(3)),
     ("mine_2", || floor(24)),
@@ -603,7 +608,7 @@ pub const SCENES: &[Scene] = &[
         r
     }),
     ("talk_postman", || {
-        let mut r = Rig::world(1, 9, 11.0).at(PostOffice, 6, 5, Dir::Up);
+        let mut r = Rig::world(1, 9, 11.0).at(PostOffice, 6, 11, Dir::Up);
         let i = sim::data::npc_ix("rufus").unwrap();
         r.g.w.npcs[i].met = true;
         r.g.w.npcs[i].points = 400;
@@ -680,7 +685,7 @@ pub const SCENES: &[Scene] = &[
         r.open(Menu::Of(Ui::Calendar));
         r
     }),
-    ("postoffice", || done(Rig::world(1, 9, 11.0).at(PostOffice, 7, 7, Dir::Up))),
+    ("postoffice", || done(Rig::world(1, 9, 11.0).at(PostOffice, 7, 12, Dir::Up))),
     ("town_post", || {
         let mut r = Rig::world(0, 9, 11.0).at(Town, 46, 41, Dir::Down).with(lived_in);
         r.settle();

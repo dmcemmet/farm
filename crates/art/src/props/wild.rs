@@ -143,30 +143,71 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             }
         }
         "flame_shrine" => {
-            im = Img::new(52, 56);
-            beam(&mut im, 2, 44, 48, 10, 0x7a8a84);
-            beam(&mut im, 7, 36, 38, 9, 0x8a9a94);
-            beam(&mut im, 14, 26, 24, 11, 0x9aaaa4);
-            im.ell(26.0, 25.0, 13.0, 4.0, rgb(0x5a6a68));
-            for i in 0..4 {
-                let c = [0xf08838u32, 0x58c878, 0xf0d048, 0x80c8f8][i as usize];
-                im.rect(11 + i * 8, 39, 4, 4, rgb(0x3a4448));
-                if var >> i & 1 == 1 {
-                    im.rect(12 + i * 8, 40, 2, 2, rgb(c))
+            // a round stepped hearth, a carved stone with Vesper's moth at the back, and a bowl for each season round it
+            im = Img::new(56, 66);
+            let r = ramp(0x9a9688);
+            drum(&mut im, 28, 65, 27, 5, 0x8e8a7e);
+            drum(&mut im, 28, 58, 21, 5, 0x9e9a8c);
+            for y in 3..50 {
+                // shoulders a little uneven, wider at the foot
+                let half = if y < 12 {
+                    10.5 * (1.0 - ((12 - y) as f32 / 9.5).powi(2)).max(0.0).sqrt()
+                } else {
+                    10.5 + (y - 12) as f32 * 0.06
+                };
+                for x in (28.0 - half) as i32..=(28.0 + half) as i32 {
+                    let u = (x as f32 - 28.0) / half.max(1.0);
+                    let g = hash(x / 3, y / 3, 7) % 5;
+                    let l = 0.9 - (u + 0.4) * 1.1 + [-0.5, -0.2, 0.0, 0.2, 0.5][g as usize] - (y as f32 - 20.0) * 0.012;
+                    im.set(x, y, tone(r[2], l))
                 }
             }
-            if var & 15 != 0 {
-                let f = o as f32;
-                im.blob(
-                    &[(26.0 + f, 4.0), (32.0, 14.0), (31.0, 22.0), (26.0, 25.0), (21.0, 22.0), (20.0, 14.0 - f)],
-                    rgb(0x58c8a8),
-                );
-                im.blob(&[(26.0, 11.0), (29.0, 17.0), (26.0, 23.0), (23.0, 17.0)], rgb(0xe8fff0))
+            // the moth, cut into the face
+            let cut = if var & 15 != 0 { rgb(0xf4e2a4) } else { r[0] };
+            for (x, y) in [(28, 14), (28, 28)] {
+                im.line(28, 14, x, y, cut)
             }
-            for i in 0..20 {
-                let (x, y) = (3 + (hash(i, 1, 6) % 46) as i32, 28 + (hash(i, 2, 6) % 24) as i32);
-                im.over(x, y, rgb(0x68a060));
-                im.over(x, y + 1, rgb(0x4a8050))
+            for d in [-1, 1] {
+                im.line(28, 18, 28 + d * 7, 13, cut);
+                im.line(28 + d * 7, 13, 28 + d * 7, 19, cut);
+                im.line(28 + d * 7, 19, 28, 22, cut);
+                im.line(28, 22, 28 + d * 5, 26, cut);
+                im.line(28 + d * 5, 26, 28, 26, cut);
+                im.set(28 + d * 5, 16, cut);
+                im.line(28, 14, 28 + d * 3, 10, cut)
+            }
+            let m = ramp([0x6c9c50, 0x5c8c48, 0x98904c, 0x84988c][season]);
+            for i in 0..46 {
+                // moss keeps to the shoulders and the steps
+                let (a, b) = ((hash(i, 1, 6) % 50) as i32, (hash(i, 2, 6) % 5) as i32);
+                let (x, y) = if i % 3 == 0 { (19 + a % 10, 6 + b * 2) } else { (3 + a, 50 + b * 2 + i % 3) };
+                im.over(x, y, m[2 + (i % 2) as usize]);
+                im.over(x + 1, y, m[3]);
+                im.over(x, y + 1, m[1])
+            }
+            for (i, (x, y)) in [(8, 51), (20, 57), (36, 57), (48, 51)].into_iter().enumerate() {
+                let c = [0x68c858u32, 0x58b0e0, 0xf09040, 0xd8e4f0][i];
+                let (fx, fy) = (x as f32, y as f32);
+                im.rect(x - 2, y - 2, 5, 6, ramp(0x7c786e)[1]);
+                im.rect(x - 2, y - 2, 2, 6, ramp(0x7c786e)[3]);
+                im.ell(fx, fy - 3.0, 6.0, 3.2, ramp(0x7c786e)[1]);
+                im.ell(fx, fy - 4.0, 6.0, 2.6, ramp(0xa8a496)[4]);
+                im.ell(fx, fy - 3.8, 4.4, 1.6, rgb(0x38343a));
+                im.rect(x - 1, y - 2, 3, 1, rgb(c));
+                if var >> i & 1 == 1 {
+                    let f = if i % 2 == 0 { o } else { 1 - o } as f32;
+                    im.blob(
+                        &[
+                            (fx + f, fy - 16.0),
+                            (fx + 3.6, fy - 8.0),
+                            (fx + 2.6, fy - 4.0),
+                            (fx - 2.6, fy - 4.0),
+                            (fx - 3.6, fy - 8.0 - f),
+                        ],
+                        rgb(c),
+                    );
+                    im.blob(&[(fx, fy - 11.0), (fx + 1.6, fy - 6.0), (fx, fy - 4.0), (fx - 1.6, fy - 6.0)], rgb(0xfffbe8))
+                }
             }
         }
         "standing_stone" => {

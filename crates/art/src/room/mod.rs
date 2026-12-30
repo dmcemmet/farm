@@ -3,6 +3,7 @@
 use crate::canvas::*;
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 
+mod byre;
 mod furniture;
 mod keepsakes;
 mod trades;
@@ -154,6 +155,9 @@ pub fn hung(k: &str) -> bool {
             | "kidart"
             | "oilskin"
             | "clocks"
+            | "stablelamp"
+            | "tack"
+            | "pitchforks"
     )
 }
 fn cloth(style: &str) -> u32 {
@@ -786,6 +790,14 @@ pub const KINDS: &[&str] = &[
     "sawhorse",
     "spinwheel",
     "milkcans",
+    "nestbox",
+    "roost",
+    "feedbin",
+    "waterbutt",
+    "stallrail",
+    "stablelamp",
+    "tack",
+    "pitchforks",
     "breadoven",
     "dough",
     "globe",
@@ -857,5 +869,9 @@ fn glass(season: usize, lit: bool) -> (u32, u32) {
 /// Draw a piece of furniture, or `None` if it isn't kept here. `f` is one of four frames.
 pub fn piece(kind: &str, var: u32, season: usize, f: u8, lit: bool, style: &str) -> Option<Img> {
     let ask = Ask { kind, var, season, f, lit, style };
-    furniture::draw(&ask).or_else(|| walls::draw(&ask)).or_else(|| trades::draw(&ask)).or_else(|| keepsakes::draw(&ask))
+    furniture::draw(&ask)
+        .or_else(|| byre::draw(&ask))
+        .or_else(|| walls::draw(&ask))
+        .or_else(|| trades::draw(&ask))
+        .or_else(|| keepsakes::draw(&ask))
 }

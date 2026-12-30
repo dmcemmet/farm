@@ -587,7 +587,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         Ok(())
     }),
     ("buy seeds with a pad", || {
-        let mut r = Rig::world(0, 9, 11.0).at(Store, 6, 7, Dir::Up).device(Device::Xbox);
+        let mut r = Rig::world(0, 9, 11.0).at(Store, 6, 17, Dir::Up).device(Device::Xbox);
         r.settle();
         r.open(Menu::Of(Ui::Shop("store".into())));
         let g = r.g.w.p.gold;
