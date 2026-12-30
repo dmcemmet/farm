@@ -63,4 +63,4 @@ These come up over the first week, and once the mine is open.
 
 ![The board in the square](../img/ui_board.png)
 
-The board in the square always has a few. Somebody wants something ordinary: a crop or fish that's in season, wild food, timber, or later on ore and iron. They pay about two and a half times what it's worth, and 40g on top; from town rank 7, a quarter more. Take it to them within three to five days. It earns 20 renown and 30 points of friendship.
+The board in the square always has a few. Somebody wants something ordinary: a crop or fish that's in season, wild food, timber, or later on ore and iron. They pay about two and a half times what it's worth, and 40g on top; from town rank 7, a quarter more. Say you'll help whenever you like, even with an empty bag, and the journal keeps count for you. Take it to them within three to five days. It earns 20 renown and 30 points of friendship.

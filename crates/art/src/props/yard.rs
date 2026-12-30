@@ -17,30 +17,61 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             im.poly(&[(19.0, 17.0), (22.0, 20.0), (19.0, 23.0)], rgb(0xc85838))
         }
         "mailbox" => {
-            // frame 1 has the flag up
-            im = Img::new(20, 32);
-            im.rect(8, 15, 4, 16, w[2]);
-            im.rect(8, 15, 1, 16, w[3]);
-            im.rect(11, 15, 1, 16, w[1]);
-            im.line(5, 20, 8, 17, w[1]);
-            let c = ramp(0x5c8478);
-            im.ell(9.0, 8.0, 7.0, 6.0, c[2]);
-            im.rect(2, 8, 15, 8, c[2]);
-            im.ell(8.0, 6.0, 5.4, 3.0, c[3]);
-            im.rect(4, 4, 7, 1, c[4]);
-            im.rect(2, 15, 15, 1, c[0]);
-            im.rect(14, 5, 3, 10, c[1]);
-            im.rect(4, 9, 8, 5, rgb(0xf0e4c8));
-            im.rect(5, 10, 6, 1, rgb(0x8a7a68));
-            im.rect(5, 12, 4, 1, rgb(0x8a7a68));
-            if frame == 1 {
-                im.rect(17, 1, 1, 9, rgb(0x7a3428));
-                im.rect(13, 1, 4, 4, rgb(0xd0483a));
-                im.rect(13, 1, 4, 1, rgb(0xf07c60))
-            } else {
-                im.rect(12, 9, 6, 1, rgb(0x7a3428));
-                im.rect(14, 9, 4, 3, rgb(0xb8402f))
+            // a tin box lying along its shelf: the round of its back seen from above, its side facing you, and the lid at
+            // the left. Frame 1 has the flag up, the lid down and a letter looking out
+            im = Img::new(28, 36);
+            let (oak, tin) = (rgb(0x946440), rgb(0x5c8478));
+            for (x, y, r, l) in [(9.6, 32.6, 2.8, -0.2), (18.4, 32.8, 2.6, -1.0), (14.0, 33.6, 3.2, 0.5)] {
+                im.ell(x, y, r, r * 0.62, tone(rgb(0x9c9894), l - 1.0));
+                im.ell(x - 0.3, y - 0.6, r * 0.8, r * 0.42, tone(rgb(0x9c9894), l + 0.8))
             }
+            im.rect(12, 20, 5, 13, oak);
+            im.rect(12, 20, 1, 13, tone(oak, 1.2));
+            im.rect(16, 20, 1, 13, tone(oak, -1.4));
+            im.rect(14, 24, 1, 5, tone(oak, -0.7));
+            im.rect(13, 21, 3, 1, tone(oak, -2.0));
+            im.rect(4, 17, 21, 1, tone(oak, 1.6));
+            im.rect(4, 18, 21, 1, tone(oak, 0.4));
+            im.rect(4, 19, 21, 2, tone(oak, -1.2));
+            // the back: bright where it faces the sky, and rolling over into the side
+            for y in 0..14 {
+                let l = [1.0, 1.9, 2.3, 2.0, 1.6, 1.1, 0.6, 0.1, -0.5, -0.8, -0.9, -1.0, -1.1, -1.9][y as usize];
+                let inset = [2, 1][(y > 0) as usize] * (y < 2) as i32;
+                im.rect(4 + inset, 4 + y, 20 - inset, 1, tone(tin, l))
+            }
+            // two pressed ribs go over it, and the ends have rims
+            for x in [10, 18] {
+                for y in 0..13 {
+                    im.over(x, 4 + y, tone(im.get(x, 4 + y), -0.9));
+                    im.over(x + 1, 4 + y, tone(im.get(x + 1, 4 + y), 0.8))
+                }
+            }
+            for y in 1..14 {
+                im.set(23, 4 + y, tone(tin, -1.8))
+            }
+            im.rect(12, 12, 5, 3, rgb(0xeadfc4));
+            im.rect(13, 13, 3, 1, rgb(0x84705c));
+            if frame == 1 {
+                im.rect(3, 5, 2, 12, rgb(0x26302e));
+                im.poly(&[(0.0, 9.0), (6.0, 7.0), (7.0, 13.0), (1.0, 15.0)], rgb(0xf8f0de));
+                im.line(1, 9, 4, 11, rgb(0xc4b290));
+                im.line(4, 11, 5, 8, rgb(0xc4b290));
+                im.rect(1, 17, 4, 5, tone(tin, 0.4));
+                im.rect(1, 17, 4, 1, tone(tin, 1.6));
+                im.rect(2, 20, 2, 1, rgb(0xe0bc68));
+                im.rect(20, 1, 1, 11, rgb(0x7a3428));
+                im.rect(21, 1, 5, 4, rgb(0xc84434));
+                im.rect(21, 1, 5, 1, rgb(0xec7c60));
+                im.rect(21, 4, 5, 1, rgb(0x982e28))
+            } else {
+                im.rect(3, 5, 2, 12, tone(tin, 0.6));
+                im.rect(3, 5, 1, 12, tone(tin, 1.8));
+                im.rect(2, 9, 1, 3, rgb(0xe0bc68));
+                im.rect(20, 11, 5, 1, rgb(0x7a3428));
+                im.rect(22, 11, 4, 3, rgb(0xb84434));
+                im.rect(22, 11, 4, 1, rgb(0xe07058))
+            }
+            im.rect(20, 11, 1, 2, rgb(0xe0bc68))
         }
         "well" => {
             im = Img::new(38, 50);
@@ -343,17 +374,11 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             tuft(12, 17, 2, 4);
         }
         "woodpile" => {
-            im = Img::new(36, 26);
-            for (y, n, o) in [(19, 5, 0), (12, 4, 3), (5, 3, 6)] {
-                for x in 0..n {
-                    let (cx, cy) = ((4 + o + x * 7) as f32, y as f32);
-                    im.ell(cx + 0.5, cy + 0.5, 4.0, 4.0, rgb(0x6a4430));
-                    im.ell(cx, cy, 3.3, 3.3, rgb(0xe0b47c));
-                    im.ell(cx, cy, 1.8, 1.8, rgb(0xc08c58));
-                    im.set(cx as i32, cy as i32, rgb(0x8a5c3c))
-                }
+            im = cord();
+            if snowy {
+                snow(&mut im, 4)
             }
-            im.rect(33, 6, 2, 19, w[1])
+            return Some(im);
         }
         "log" => {
             im = Img::new(36, 22);
@@ -525,9 +550,55 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 }
                 im.rect(0, 12, 16, 1, w[4])
             }
+            im.rect(0, 19, 16, 1, rgb(0x2c2020));
             return Some(im);
         }
         _ => return None,
     }
     Some(finish(im, snowy))
+}
+
+/// Split logs stacked between posts: ends towards us, the bark of the top row running away behind.
+pub(crate) fn cord() -> Img {
+    let mut im = Img::new(38, 32);
+    let bark = rgb(0x6c503c);
+    for i in 0..5 {
+        let x = 4 + i * 6;
+        for k in 0..12 {
+            for d in 0..6 {
+                let l = [-0.4, 1.0, 0.6, 0.0, -0.8, -2.0][d as usize] + (hf(x + d, k / 3, 14) - 0.5) * 1.1;
+                im.set(x + d, 2 + (i % 2) + k, tone(bark, l - (k < 2) as i32 as f32 * 0.7))
+            }
+        }
+    }
+    im.rect(4, 12, 30, 18, rgb(0x2c2220));
+    // sawn ends, each with its own rim, laid in the hollows of the row below
+    const END: [&str; 7] = ["..####..", ".#lccc#.", "#lcccdc#", "#ccoocd#", "#cdoccd#", ".#cddd#.", "..####.."];
+    for row in 0..3 {
+        for i in 0..5 {
+            let (x0, y0) = (3 + i * 7 - row % 2 * 4, 24 - row * 6);
+            let cut = tone(rgb(0xc09a70), (hf(i, row, 17) - 0.5) * 1.3);
+            for (y, line) in END.iter().enumerate() {
+                for (x, k) in line.chars().enumerate() {
+                    let c = match k {
+                        '#' => rgb(0x4c3628),
+                        'l' => tone(cut, 1.2),
+                        'c' => cut,
+                        'd' => tone(cut, -0.6),
+                        'o' => tone(cut, -1.3),
+                        _ => continue,
+                    };
+                    let (x, y) = (x0 + x as i32, y0 + y as i32);
+                    if (4..34).contains(&x) && y < 31 {
+                        im.set(x, y, c)
+                    }
+                }
+            }
+        }
+    }
+    for x in [1, 34] {
+        beam(&mut im, x, 6, 3, 25, 0x8c6848);
+        im.rect(x, 5, 3, 1, rgb(0xc09870))
+    }
+    im.outlined()
 }

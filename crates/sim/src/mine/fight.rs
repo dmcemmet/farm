@@ -131,16 +131,16 @@ impl World {
         let luck = self.luck();
         if self.rng.chance(0.55 + luck) {
             let n = self.rng.range(1, 2) as u32;
-            self.give(Stack::new(it(k.loot), n))
+            self.drop_px(x, y, Stack::new(it(k.loot), n))
         }
         if self.rng.chance(0.012) {
-            self.give(Stack::new(it("mana_drop"), 1))
+            self.drop_px(x, y, Stack::new(it("mana_drop"), 1))
         }
         if self.rng.chance(0.006) {
-            self.give(Stack::new(it("heart_crystal"), 1))
+            self.drop_px(x, y, Stack::new(it("heart_crystal"), 1))
         }
         if floor >= 60 && self.rng.chance(0.02) {
-            self.give(Stack::new(it("moth_dust"), 2))
+            self.drop_px(x, y, Stack::new(it("moth_dust"), 2))
         }
         if self.p.perk("leech") {
             self.p.health = (self.p.health + 3.0).min(self.p.max_health)

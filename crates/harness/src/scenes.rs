@@ -456,6 +456,15 @@ pub const SCENES: &[Scene] = &[
     ("beach", || done(Rig::world(1, 9, 10.0).at(Beach, 33, 17, Dir::Down))),
     ("beach_pier", || done(Rig::world(1, 9, 19.0).at(Beach, 33, 31, Dir::Down))),
     ("mountain", || done(Rig::world(2, 9, 15.0).at(Mountain, 31, 14, Dir::Up))),
+    ("mountain_night", || {
+        done(Rig::world(0, 9, 21.0).at(Mountain, 34, 14, Dir::Up).with(|w| _ = w.flags.insert("mine_open".into())))
+    }),
+    ("mountain_snow", || {
+        done(Rig::world(3, 9, 11.0).at(Mountain, 36, 13, Dir::Up).with(|w| _ = w.flags.insert("mine_open".into())))
+    }),
+    ("graveyard", || done(Rig::world(0, 9, 11.0).at(Town, 82, 81, Dir::Up))),
+    ("graveyard_night", || done(Rig::world(2, 9, 21.0).at(Town, 81, 80, Dir::Up))),
+    ("graveyard_snow", || done(Rig::world(3, 9, 14.0).at(Town, 81, 80, Dir::Up))),
     ("mountain_springs", || done(Rig::world(1, 9, 10.0).at(Mountain, 19, 24, Dir::Up))),
     ("mountain_hermitage", || done(Rig::world(3, 9, 10.0).at(Mountain, 9, 19, Dir::Up))),
     ("inn", || evening(2, 19.0, 14, 8)),
@@ -568,6 +577,15 @@ pub const SCENES: &[Scene] = &[
         r.point(870.0, 354.0);
         r
     }),
+    ("map_find", || {
+        let mut r = Rig::world(2, 9, 11.0).at(Town, 60, 45, Dir::Down).with(lived_in);
+        r.settle();
+        r.open(Menu::Bag(Tab::Map));
+        r.run(2);
+        r.point(240.0, 604.0);
+        r.run(2);
+        r
+    }),
     ("map_forest", || {
         let mut r = Rig::world(0, 9, 11.0).at(Forest, 41, 30, Dir::Down).with(lived_in);
         r.settle();
@@ -652,6 +670,65 @@ pub const SCENES: &[Scene] = &[
         done(r)
     }),
     ("tool_can", || swings::swing("can", 2, Dir::Right, 1, 18)),
+    // things that have just come loose, some in the air, and a full bag so that they stay
+    ("loose", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Farm, 45, 26, Dir::Up).with(|w| {
+            for (x, y) in (38..53).flat_map(|x| (18..29).map(move |y| (x, y))) {
+                w.remove(Farm, x, y);
+                w.soil.remove(&(x, y));
+            }
+            w.put(Farm, 45, 24, Obj::Tree { kind: 0, stage: 4, hp: 1, fruit: 0, age: 0 });
+            w.put(Farm, 41, 25, Obj::Rock { kind: 1, hp: 1 });
+            w.put(Farm, 49, 25, Obj::Forage(it("daffodil")));
+            for (i, s) in w.p.inv.iter_mut().enumerate() {
+                *s = Some(Stack { q: 3, ..Stack::new(ItemId(i as u16), 1) })
+            }
+        });
+        r.g.w.perform(it("axe"), (45, 24), 0);
+        r.g.w.interact((49, 25));
+        r.run(70);
+        r.g.w.pick(41, 25, 0, false);
+        r.run(11);
+        done(r)
+    }),
+    // whoever is behind a tree shows through all of it, and a stick shows through a bush
+    ("behind", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Farm, 45, 22, Dir::Down).with(|w| {
+            for (x, y) in (36..56).flat_map(|x| (16..29).map(move |y| (x, y))) {
+                w.remove(Farm, x, y);
+                w.soil.remove(&(x, y));
+            }
+            w.put(Farm, 45, 24, Obj::Tree { kind: 0, stage: 4, hp: 9, fruit: 0, age: 0 });
+            for p in w.map(Farm).props.iter().filter(|p| matches!(&*p.kind, "bush" | "hydrangea")).cloned().collect::<Vec<_>>() {
+                if !w.tile_blocked(Farm, p.x, p.y - 1, false) {
+                    w.put(Farm, p.x, p.y - 1, Obj::Twig)
+                }
+            }
+        });
+        r.run(5);
+        done(r)
+    }),
+    // everything that can be set down, in rows
+    ("set_down", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Farm, 45, 27, Dir::Down).with(|w| {
+            for (x, y) in (32..58).flat_map(|x| (16..32).map(move |y| (x, y))) {
+                w.remove(Farm, x, y);
+                w.soil.remove(&(x, y));
+            }
+            let all = (0..DATA.items.len() as u16).map(ItemId).filter(|i| matches!(i.def().cat, Cat::Machine | Cat::Decor));
+            for (i, id) in all.enumerate() {
+                let (x, y) = (38 + i as i32 % 8 * 2, 19 + i as i32 / 8 * 3);
+                let o = match id.key() {
+                    "chest" => Obj::Chest(vec![None; 36]),
+                    _ if id.def().cat == Cat::Decor => Obj::Deco(id),
+                    _ => Obj::Machine { id, input: None, out: None, left: 0.0 },
+                };
+                w.put(Farm, x, y, o)
+            }
+        });
+        r.run(5);
+        done(r)
+    }),
     ("fight_sword", || fight::moment(8, "sword", false, 9, 2)),
     ("fight_slam", || fight::moment(50, "root_maul", true, 30, 3)),
     ("fight_wand", || fight::moment(30, "tide_caller", true, 26, 4)),

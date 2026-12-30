@@ -36,7 +36,7 @@ impl World {
         match self.obj(m, x, y).cloned() {
             Some(Obj::Chest(v)) if v.iter().all(|s| s.is_none()) => {
                 self.remove(m, x, y);
-                self.give(Stack::new(it("chest"), 1));
+                self.drop_at(x, y, Stack::new(it("chest"), 1));
             }
             Some(Obj::Chest(_)) => {
                 self.toast("Empty the chest first.");
@@ -44,14 +44,14 @@ impl World {
             }
             Some(Obj::Machine { id, input, out, .. }) => {
                 self.remove(m, x, y);
-                self.give(Stack::new(id, 1));
+                self.drop_at(x, y, Stack::new(id, 1));
                 if let Some(s) = out.or(input) {
-                    self.give(s)
+                    self.drop_at(x, y, s)
                 }
             }
             Some(Obj::Deco(id)) => {
                 self.remove(m, x, y);
-                self.give(Stack::new(id, 1));
+                self.drop_at(x, y, Stack::new(id, 1));
             }
             _ => return,
         }

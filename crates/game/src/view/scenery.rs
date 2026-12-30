@@ -11,6 +11,7 @@ impl View {
                 let (x, y) = s.sign;
                 let sp = c.get("notice", &[], art::ruin::notice);
                 c.shadow(x * 16 + 8, y * 16 + 13, 14);
+                c.cast(sp, x * 16 - 3, y * 16 - 18 + sp.h as i32, false);
                 c.push(y * 16 + 12, quad(sp, x * 16 - 3, y * 16 - 17))
             }
         }
@@ -58,6 +59,7 @@ impl View {
                         c.get("animal", &[p.var % 4, 0, 0, 2, f], || art::critters::animal(kd, 0, false, Dir::Right, f as u8));
                     let (x, y) = (p.x * 16 + 8, p.y * 16 + 14);
                     c.shadow(x, y, 20);
+                    c.cast(s, x - 16, y - 27 + s.h as i32, left);
                     c.push(z, quad(s, x - 16, y - 26).flip(left));
                     continue;
                 }
@@ -85,7 +87,7 @@ impl View {
                 "trough" => (w.hay > 0) as u32,
                 "flowerbed" => p.w as u32 * 1000 + p.var % 7,
                 "cavelight" => m.biome,
-                "hedge" | "chair" | "armchair" => p.var,
+                "hedge" | "chair" | "armchair" | "grave" => p.var,
                 "bench" => 1,
                 _ => p.var % 12,
             };
@@ -177,13 +179,17 @@ impl View {
                 "wallclock" | "gclock" => (t * 2.0) as u32 % 4,
                 "stove" | "candles" | "frogtank" | "quench" => slow % 4,
                 "spinwheel" => 0,
+                "headframe" => (t * 1.5) as u32 % 4,
                 _ => fr,
             };
-            let plit = lit && matches!(k, "lamppost" | "window" | "lamp" | "lantern_tower" | "stall")
-                || matches!(k, "lamp")
-                || lit && k == "campfire"
-                || k == "buffet" && w.inn_party()
-                || k == "table" && id == MapId::Inn && p.var == 1;
+            let plit =
+                lit && matches!(
+                    k,
+                    "lamppost" | "mine_gate" | "lychgate" | "keeper" | "grave" | "window" | "lamp" | "lantern_tower" | "stall"
+                ) || matches!(k, "lamp")
+                    || lit && k == "campfire"
+                    || k == "buffet" && w.inn_party()
+                    || k == "table" && id == MapId::Inn && p.var == 1;
             let st = key(&m.style, &[]) as u32;
             let sp = c.get("prop", &[kh, var, season as u32, fr, plit as u32, st], || {
                 art::props::prop(k, var, season, fr as u8, plit, &m.style)
@@ -192,7 +198,7 @@ impl View {
             let z = match k {
                 "chair" | "armchair" => p.y * 16 + 2,
                 "lilypad" | "rail" if k == "lilypad" => -27000,
-                "stairs" | "mushring" | "mat" | "sill" => -26000,
+                "stairs" | "mushring" | "mat" | "sill" | "tramway" => -26000,
                 "rocker" => p.y * 16 + 2,
                 "logs" | "basket" => p.y * 16 + 6,
                 _ if wall_prop(k) => (p.y + 1) * 16 - 20,
@@ -285,6 +291,13 @@ impl View {
                     q.1.flags |= 2
                 }
             }
+            if drawn && matches!(k, "bush" | "hydrangea" | "topiary" | "reeds") {
+                c.leaves(6, 30)
+            }
+            // people wade through these, but what lies among them should be seen
+            if drawn && matches!(k, "tallgrass" | "beachgrass" | "fern" | "wildflowers") {
+                c.leaves(3, 200)
+            }
             let (x, y) = (p.x * 16 + p.w * 8, (p.y + p.h) * 16);
             match k {
                 "lamppost" if lit => c.light(x, y - 38, 62, 0xffc870, 230),
@@ -342,6 +355,14 @@ impl View {
                 }
                 "mineexit" => c.light(x, y - 8, 60, 0xd8ecff, 200),
                 "window" if !dusk => c.light(x, y + 4, 34, 0xfff0d0, 60),
+                "keeper" if lit => c.light(x, y - 28, 40, 0xffc468, 190),
+                "lychgate" if lit => c.light(x, y - 27, 64, 0xffc468, 200),
+                "grave" if lit && p.var % 3 == 1 => c.light(x + 6, y - 9, 22, 0xf88850, 170),
+                "mine_gate" if lit => {
+                    for dx in [-26, 27] {
+                        c.light(x + dx, y - 42, 50, 0xffc060, 190)
+                    }
+                }
                 "campfire" if lit => c.light(x, y - 8, 64 + fr as i32 * 2, 0xff9848, 210),
                 "stall" if lit => c.light(x, y - 24, 40, 0xffc870, 120),
                 _ => {}
@@ -440,7 +461,6 @@ impl View {
     }
     /// Leaves let go one at a time, rock their way down and lie for a while where they land.
     fn shed(c: &mut Dc, x: i32, y: i32, (tx, ty): (i32, i32), t: f32) {
-        let t = (t * 15.0).floor() / 15.0;
         for i in 0..3 {
             let s = hash(tx, ty, 300 + i);
             let long = 8.0 + hf(tx, ty, 310 + i) * 6.0;
@@ -474,16 +494,18 @@ impl View {
         c.shadow(x, y - 3, 34);
         let bare = season == 3 && !sim::farm::evergreen(kind);
         let shape = hash(tx, ty, 62) % if kind >= 10 { 8 } else { 3 };
+        // hide-and-seek: the whole tree fades when somebody is behind it, or something that has come loose
+        let behind = |px: f32, py: f32| (px - x as f32).abs() < 24.0 && py < y as f32 - 6.0 && py > y as f32 - 66.0;
+        let fade =
+            w.scene.is_none() && (behind(w.p.x, w.p.y) || w.drops.iter().any(|d| d.map == w.p.map && behind(d.x, d.y - 2.0)));
+        let veil = if fade { 0x7800_0000u32 } else { 0xff00_0000 };
         let sp = c.get("trunk", &[kind as u32], || art::props::tree_trunk(kind));
         if !bare {
-            c.push(y - 4, quad(sp, x - 14, y - 30))
+            c.push(y - 4, quad(sp, x - 14, y - 30).tint(veil | 0xffffff))
         }
         let sp = c.get("top", &[kind as u32, season as u32, fruit.min(3) as u32, shape], || {
             art::props::tree_top(kind, season, fruit, shape)
         });
-        // hide-and-seek: fade the canopy when somebody is behind it
-        let behind = |px: f32, py: f32| (px - x as f32).abs() < 24.0 && py < y as f32 - 6.0 && py > y as f32 - 66.0;
-        let fade = !bare && behind(w.p.x, w.p.y) && w.scene.is_none();
         let v = hash(tx, ty, 61);
         let tint = [0xffffffu32, 0xf4fcf0, 0xfff8ec, 0xecf4ec, 0xffffff][v as usize % 5];
         let sway = if !bare
@@ -494,7 +516,7 @@ impl View {
             0
         };
         if season == 2 && !sim::farm::evergreen(kind) && !w.raining() {
-            Self::shed(c, x, y, (tx, ty), t)
+            Self::shed(c, x, y, (tx, ty), self.even(t))
         }
         let hit = tools::jolt(w, (tx, ty));
         if c.sun.dark > 0 {
@@ -538,13 +560,33 @@ impl View {
                     },
             )
             .flip(v / 5 % 2 == 0)
-            .tint(if fade { 0x7800_0000 } else { 0xff00_0000 } | tint),
+            .tint(veil | tint),
         );
         if let Some(&n) = w.dents.get(&(w.p.map, tx, ty)) {
             // the notch is on whichever side you stand
             let left = w.p.x < x as f32;
             let sp = c.get("notch", &[n.min(4) as u32], || art::tools::notch(n.min(4)));
             c.push(y - 3, quad(sp, if left { x - 5 } else { x - 5 }, y - 13).flip(!left))
+        }
+    }
+    /// What has come loose and waits to be picked up.
+    pub(super) fn drops(&mut self, w: &World, c: &mut Dc) {
+        for d in w.drops.iter().filter(|d| d.map == w.p.map) {
+            let (x, y, up) = d.at();
+            let (x, y) = (x as i32, y as i32);
+            if !c.seen(x - 8, y - 30, 16, 32) {
+                continue;
+            }
+            if d.t < sim::world::HOP || d.pull > 0.0 {
+                self.busy = true
+            }
+            let sp = c.get("bit", &[d.what.id.0 as u32], || art::items::small(d.what.id));
+            c.shadow(x, y, 8);
+            c.cast(sp, x - sp.w as i32 / 2, y, false);
+            // on its way to you it leaves the ground
+            let up = up as i32 + if d.pull > 0.0 { 5 } else { 0 };
+            c.push(y + 1, quad(sp, x - sp.w as i32 / 2, y + 1 - sp.h as i32 - up));
+            c.worth()
         }
     }
     pub(super) fn objects(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, t: f32) {
@@ -637,20 +679,26 @@ impl View {
                 }
                 Obj::Weed(v) => {
                     let sp = c.get("weed", &[*v as u32 % 4, season as u32], || art::props::weed(*v % 4, season));
-                    c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                    if c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) {
+                        c.leaves(6, 200)
+                    }
                 }
                 Obj::Grass(v) => {
                     let sp = c.get("grass", &[*v as u32 % 4, season as u32], || art::props::grass(*v % 4, season));
-                    if c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) && (slow + x as u32) % 6 == 0 {
-                        if let Some(q) = c.items.last_mut() {
-                            q.1.x += 1
+                    if c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) {
+                        c.leaves(3, 200);
+                        if (slow + x as u32) % 6 == 0 {
+                            if let Some(q) = c.items.last_mut() {
+                                q.1.x += 1
+                            }
                         }
                     }
                 }
                 Obj::Twig => {
                     let sp = c.get("twig", &[], || art::props::ground_obj("twig", 0, false, 0));
                     // some lie the other way round
-                    c.push(z - 8, quad(sp, x * 16 - 2, y * 16 - 8).flip(hash(x, y, 78) % 2 == 0))
+                    c.push(z - 1, quad(sp, x * 16 - 2, y * 16 - 8).flip(hash(x, y, 78) % 2 == 0));
+                    c.worth()
                 }
                 Obj::Forage(i) => {
                     let look = hash(x, y, 79) % 3;
@@ -658,12 +706,17 @@ impl View {
                         let sp = c.get("gathered", &[i.0 as u32, look], || {
                             art::props::gathered(i.def(), look).unwrap_or_else(|| art::items::icon(*i))
                         });
-                        c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                        if c.stand(sp, x, y, 1, 1, z, 0xffff_ffff) {
+                            c.worth();
+                            c.leaves(30, 30)
+                        }
                         continue;
                     }
-                    c.shadow(mx, my - 3, 12);
                     let sp = c.get("item", &[i.0 as u32], || art::items::icon(*i));
-                    c.push(z, quad(sp, x * 16, y * 16 - 2))
+                    c.shadow(mx, my - 3, 12);
+                    c.cast(sp, x * 16, my - 4, false);
+                    c.push(z, quad(sp, x * 16, y * 16 - 2));
+                    c.worth()
                 }
                 Obj::Dig => go(c, "dig", false),
                 Obj::Crate(_) => go(c, "crate", false),
@@ -715,6 +768,8 @@ impl View {
                         c.push(-30500, quad(sp, x * 16, y * 16));
                         continue;
                     }
+                    // what grows in a pot goes with the season, and nothing else here has more than two drawings
+                    let fr = if k == "flower_pot" { season as u32 } else { fr };
                     let sp = c.get("mach", &[i.0 as u32, fr, lit as u32], || art::props::machine(k, fr as u8, lit));
                     if k.ends_with("_path") {
                         c.push(-30500, quad(sp, x * 16, y * 16));

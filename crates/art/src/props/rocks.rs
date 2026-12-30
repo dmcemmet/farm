@@ -105,7 +105,7 @@ pub fn rock(kind: u8, biome: u32, v: u32) -> Img {
     let base = [0x9a96a0u32, 0x7c98a4, 0x968c78, 0x7c5c5c, 0x9c968c][b];
     let big = kind == 9;
     let v = v % SHAPES;
-    let mut im = if big { Img::new(40, 38) } else { Img::new(26, 26) };
+    let mut im = if big { Img::new(40, 41) } else { Img::new(26, 26) };
     let k = if big { 1.6 } else { 1.0 };
     // boulders back to front: middle, half width, half height
     let set: &[(f32, f32, f32, f32)] = match if big { 0 } else { v } {
@@ -319,8 +319,7 @@ pub fn rock(kind: u8, biome: u32, v: u32) -> Img {
         im.over(11, 13, rgb(0xffffff));
         im.over(17, 20, rgb(0xf0e0ff));
     }
-    im.outline();
-    im
+    im.outlined()
 }
 
 /// Bits and pieces on a mine floor, nothing you can bump into. `v` 0 to 8.

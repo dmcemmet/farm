@@ -79,6 +79,58 @@ impl Map {
         self.spot(&format!("door_{}", to.key()), dx, dy + 1);
     }
 
+    /// Double doors: the tile right of a door leads the same way.
+    pub(super) fn second_leaf(&mut self, x: i32, y: i32) {
+        let to = self.warps.iter().find(|w| (w.x, w.y) == (x - 1, y)).cloned();
+        self.solid[(y * self.w + x) as usize] = false;
+        self.warps.extend(to.map(|w| Warp { x, ..w }))
+    }
+
+    /// The graveyard: sixteen tiles by ten inside its railings, with a roofed gate in the middle of the north side.
+    pub(super) fn graveyard(&mut self, x: i32, y: i32) {
+        self.rect(x, y, 16, 10, G::Grass);
+        self.rect(x + 7, y - 1, 2, 8, G::Dirt);
+        for i in (0..6).chain(10..16) {
+            self.prop("railing", x + i, y, 1, 1, true);
+        }
+        for i in 0..16 {
+            self.prop("railing", x + i, y + 9, 1, 1, true);
+        }
+        for j in 1..9 {
+            self.prop("hedge", x, y + j, 1, 1, true);
+            self.prop("hedge", x + 15, y + j, 1, 1, true);
+        }
+        self.prop("lychgate", x + 6, y, 4, 1, false);
+        for i in [6, 9] {
+            self.solid[(y * self.w + x + i) as usize] = true
+        }
+        // side by side, two and two, with room to walk between
+        for (i, (gx, gy)) in [
+            (5, 4),
+            (3, 4),
+            (1, 1),
+            (12, 1),
+            (3, 1),
+            (10, 1),
+            (1, 7),
+            (1, 4),
+            (14, 1),
+            (5, 1),
+            (12, 4),
+            (14, 4),
+            (3, 7),
+            (5, 7),
+            (10, 4),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            self.prop("grave", x + gx, y + gy, 1, 2, true).var = i as u32
+        }
+        self.prop("keeper", x + 7, y + 7, 2, 1, true);
+        self.prop("crypt", x + 11, y + 7, 3, 2, true);
+    }
+
     pub(super) fn border(&mut self, kind: &str, thick: i32) {
         for y in 0..self.h {
             for x in 0..self.w {

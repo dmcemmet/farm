@@ -163,17 +163,35 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let about: Vec<usize> = (0..w.npcs.len()).filter(|i| w.npcs[*i].map == id && w.npcs[*i].met && !w.npc_hidden(*i)).collect();
     cx.text(b.x + 4, y, if about.is_empty() { "Nobody you know is here" } else { "Round here now" }, SOFT);
     y += 11;
-    for (row, i) in about.iter().enumerate() {
-        if row == 5 && about.len() > 6 {
-            cx.text(b.x + 14, y, &format!("and {} more", about.len() - 5), SOFT);
-            break;
+    let vis = ((b.y2() - y) / 11).max(1) as usize;
+    let la = r(b.x + 2, y, 102, vis as i32 * 11);
+    let from = cx.list(&format!("who{}", mem.area), la, about.len(), vis);
+    let mut find = None;
+    for (row, i) in about.iter().enumerate().skip(from).take(vis) {
+        let a = r(la.x, la.y + (row - from) as i32 * 11, la.w - 6, 11);
+        if cx.row(key(&format!("who{}", mem.area), &[row as u32]), a).hot {
+            find = Some(*i)
         }
         let l = &w.look(*i);
-        cx.fill(r(b.x + 4, y + 1, 7, 7), 0xff30202c);
-        cx.fill(r(b.x + 5, y + 2, 5, 2), l.haircol);
-        cx.fill(r(b.x + 5, y + 4, 5, 3), l.skin);
-        cx.text(b.x + 14, y, &DATA.npcs[*i].first, INK);
-        y += 11;
+        cx.fill(r(a.x + 3, a.y + 2, 7, 7), 0xff30202c);
+        cx.fill(r(a.x + 4, a.y + 3, 5, 2), l.haircol);
+        cx.fill(r(a.x + 4, a.y + 5, 5, 3), l.skin);
+        cx.text(a.x + 13, a.y + 1, &DATA.npcs[*i].first, INK);
+    }
+    // the one being pointed at in the list: a ring round them and an arrow over it
+    if let Some(i) = find {
+        let (x, y) = (ox + q(w.npcs[i].x / 16.0), oy + q(w.npcs[i].y / 16.0));
+        cx.frame(r(x - 5, y - 5, 11, 11), 0xff30202c);
+        cx.frame(r(x - 4, y - 4, 9, 9), 0xfff8e8b8);
+        // from below where there is no room above
+        let (bob, below) = ((cx.t * 3.0) as i32 % 2, y - 18 < oy);
+        for k in 0..7 {
+            let at = |d: i32| if below { y + 7 + bob + d } else { y - 7 - bob - d };
+            cx.fill(r(x - k - 1, at(k), k * 2 + 3, 1), 0xff30202c);
+            if k > 0 && k < 6 {
+                cx.fill(r(x - k + 1, at(k), k * 2 - 1, 1), 0xffc4503c)
+            }
+        }
     }
     Out::Stay
 }

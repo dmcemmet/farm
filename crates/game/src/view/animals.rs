@@ -55,6 +55,8 @@ impl View {
                 art::critters::animal(&a.kind, a.coat, !a.adult(), d, f as u8)
             });
             c.shadow(x, y, if a.k().barn { 22 } else { 12 });
+            c.cast(sp, x - 16, y - 27 + sp.h as i32, left);
+            c.someone(x, y, if a.k().barn { 16 } else { 10 });
             c.push(Self::among(w, x, y), quad(sp, x - 16, y - 26).flip(left));
             if a.ready && a.adult() && a.k().barn {
                 let b = c.get("item", &[it(a.k().product).0 as u32], || art::items::icon(it(a.k().product)));
@@ -74,7 +76,7 @@ impl View {
             return;
         }
         let m = w.map(id);
-        let wt = (t * 8.0).floor() / 8.0;
+        let wt = t;
         // butterflies by day, fireflies and moths after dark
         let n = if season == 3 {
             if dusk {
@@ -93,6 +95,7 @@ impl View {
             if !c.seen(x - 8, y - 8, 16, 16) || !dusk && m.at(hx as i32 / 16, hy as i32 / 16) == G::Water {
                 continue;
             }
+            self.stir = true;
             if dusk {
                 if (wt * 1.5 + i as f32 * 1.3).sin() > -0.2 && season != 3 {
                     let wh = c.a.white;

@@ -3,36 +3,93 @@ use super::*;
 use crate::coffer::Coffer;
 
 /// A growing crop, 20x36 (gourds and heads are wider at the base).
+/// A blade that bends as it rises: thick and dark at the foot, light at the tip.
+fn blade(im: &mut Img, x: i32, foot: i32, bend: f32, h: i32, g: &[u32; 5]) {
+    for k in 0..h {
+        let u = k as f32 / h as f32;
+        let c = g[if u < 0.3 {
+            1
+        } else if u < 0.7 {
+            2
+        } else {
+            3
+        }];
+        let a = x + (bend * u * u).round() as i32;
+        im.set(a, foot - k, c);
+        if u < 0.55 {
+            im.set(a + 1, foot - k, g[1])
+        }
+    }
+}
+
 pub fn weed(v: u8, season: usize) -> Img {
-    let mut im = Img::new(18, 18);
-    let g = ramp([0x5a9c40, 0x4a8a3c, 0xa8803c, 0x98a898][season]);
+    let mut im = Img::new(20, 20);
+    let leaf = [0x5a9440, 0x4c8438, 0xa07c40, 0x8e9c90][season];
+    let g = ramp(leaf);
     match v {
         0 => {
-            for (dx, h) in [(-6, 8), (-3, 12), (0, 14), (3, 11), (6, 8)] {
-                im.line(9, 17, 9 + dx, 17 - h, g[2 + (dx.abs() % 2) as usize]);
-                im.line(10, 17, 10 + dx, 17 - h, g[1])
+            // couch grass, falling every way
+            for (x, bend, h) in [
+                (8, -8.0, 8),
+                (11, 8.0, 8),
+                (9, -2.0, 17),
+                (11, 3.0, 16),
+                (8, -5.0, 13),
+                (12, 5.0, 13),
+                (7, -3.0, 9),
+                (12, 2.0, 10),
+                (10, 0.0, 12),
+            ] {
+                blade(&mut im, x, 19, bend, h, &g)
             }
+            return im;
         }
         1 => {
-            for (x, y) in [(5.0, 12.0), (13.0, 12.0), (9.0, 8.0)] {
-                im.ball(x, y, 4.2, 3.6, [0x5a9c40, 0x4a8a3c, 0xa8803c, 0x98a898][season])
+            // clover
+            for (x, y, r) in [(5.0, 14.0, 4.2), (15.0, 14.0, 4.2), (10.0, 15.4, 4.6), (10.0, 10.4, 4.6)] {
+                im.ball(x, y, r, r * 0.8, leaf)
             }
-            for (x, y) in [(4, 9), (12, 9), (9, 5)] {
-                im.rect(x, y, 2, 2, rgb([0xf0a0d0, 0xb080e0, 0xd05840, 0xd8e8f8][season]))
+            for (x, y) in [(5, 11), (14, 12), (9, 7)] {
+                let c = rgb([0xe8a0bc, 0xe0d8c8, 0xc06848, 0xd4e0e0][season]);
+                im.rect(x, y, 3, 2, c);
+                im.rect(x, y - 1, 2, 1, tone(c, 1.2));
+                im.set(x + 2, y + 1, tone(c, -1.2))
             }
+        }
+        2 => {
+            // a dandelion: a flat rosette, two flowers and a clock
+            for (dx, dy) in [(-8.0, -1.0), (8.0, -1.0), (-6.0, -5.0), (6.0, -5.0), (-3.0, 1.0), (3.0, 1.0)] {
+                im.thick(10.0, 17.0, 10.0 + dx, 17.0 + dy, 1.0, g[2]);
+                im.line(10, 16, (10.0 + dx * 0.8) as i32, (16.0 + dy) as i32, g[3])
+            }
+            let c = rgb([0xf4cc40, 0xf4cc40, 0xd88c3c, 0xe4ecec][season]);
+            for (x, y) in [(5, 7), (14, 9)] {
+                im.line(x, y + 2, 9 + x / 8, 16, g[1]);
+                im.ell(x as f32 + 0.5, y as f32, 2.6, 2.0, tone(c, -1.0));
+                im.ell(x as f32 + 0.2, y as f32 - 0.5, 2.0, 1.4, tone(c, 0.8))
+            }
+            im.line(10, 5, 10, 16, g[1]);
+            im.ball(10.5, 4.0, 2.6, 2.6, 0xe4e6dc)
         }
         _ => {
-            im.line(9, 17, 9, 6, g[1]);
-            for y in [7, 10, 13] {
-                im.poly(&[(9.0, y as f32), (3.0, y as f32 - 3.0), (4.0, y as f32 + 2.0)], g[3]);
-                im.poly(&[(10.0, y as f32), (16.0, y as f32 - 3.0), (15.0, y as f32 + 2.0)], g[2])
+            // nettles: pairs of leaves up a stem, smaller as they go
+            im.rect(10, 3, 1, 16, g[0]);
+            for (y, l) in [(16, 6.0f32), (12, 5.4), (8, 4.2), (5, 2.8)] {
+                for s in [-1.0f32, 1.0] {
+                    for k in 0..(l * 2.0) as i32 {
+                        let u = k as f32 / (l * 2.0);
+                        let x = 10.5 + s * (0.8 + u * l);
+                        let y = y as f32 - (u * std::f32::consts::PI).sin() * 1.6 + u * 1.4;
+                        let thick = 1.7 * (1.0 - u).sqrt();
+                        im.ell(x, y, 0.8, thick, g[if s < 0.0 { 3 } else { 2 }]);
+                        im.set(x as i32, (y + thick) as i32, g[1])
+                    }
+                }
             }
-            im.rect(8, 3, 3, 3, rgb([0xffe060, 0xffffff, 0xd87838, 0xe8f0f8][season]))
+            im.ell(10.5, 3.0, 1.6, 1.4, g[4])
         }
     }
-    if v == 1 {
-        im.outline()
-    }
+    im.outline();
     im
 }
 

@@ -635,6 +635,33 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(r.g.menu.is_none(), "M left {:?} open", r.g.menu);
         Ok(())
     }),
+    ("the frame rate never wavers", || {
+        for hz in [60.0, 90.0] {
+            let mut r = Rig::world(1, 9, 11.0).at(Farm, 40, 26, Dir::Right).with(|w| {
+                for (x, y) in (36..62).flat_map(|x| (23..29).map(move |y| (x, y))) {
+                    w.remove(Farm, x, y);
+                }
+            });
+            r.settle();
+            (r.i.hz, r.i.dt) = (hz, 1.0 / hz);
+            for _ in 0..600 {
+                r.step();
+                want!(r.g.steady && r.g.pace() == Pace::Fps(hz as u32), "standing still asked for {:?} at {hz} Hz", r.g.pace());
+            }
+            // and somebody walking gets as far in each picture as in the last
+            r.i.press(Act::Right);
+            r.run(60);
+            let mut at = vec![];
+            for _ in 0..60 {
+                let was = r.g.view.cam.0;
+                r.step();
+                at.push(r.g.view.cam.0 - was)
+            }
+            let (lo, hi) = at.iter().fold((f32::MAX, f32::MIN), |(l, h), d| (l.min(*d), h.max(*d)));
+            want!(lo > 0.2 && hi - lo < 0.25, "at {hz} Hz the view moved between {lo:.2} and {hi:.2} pixels a picture");
+        }
+        Ok(())
+    }),
     ("nothing moves, nothing is redrawn", || {
         let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 6, Dir::Down);
         r.settle();

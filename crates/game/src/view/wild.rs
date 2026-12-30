@@ -176,11 +176,13 @@ impl View {
     /// One of them on the ground at `x`, `y`, `up` in the air.
     fn beast(&mut self, w: &World, c: &mut Dc, b: &Beast, f: u32, (x, y, up): (i32, i32, i32), left: bool) {
         let z = Self::among(w, x, y);
+        c.someone(x, y, 9);
         if b.kind == "bird" {
             let f = [0, 2, 0][f as usize % 3];
             let coat = b.coat + (b.x % 2) as u32;
             let sp = c.get("bather", &[coat, f], || art::critters::bather(coat, f));
             c.shadow(x, y - 1, 8);
+            c.cast(sp, x - 8, y - 14 + sp.h as i32, left);
             return c.push(z, quad(sp, x - 8, y - 13 - up).flip(left));
         }
         let sp = c.get("beast", &[key(b.kind, &[]) as u32, b.coat, f], || art::wild::beast(b.kind, b.coat, f));
@@ -322,7 +324,7 @@ impl View {
                 };
                 Self::wing(c, kind, if glide { 1 } else { (me * beat) as u32 % 4 }, x, y, way < 0.0);
                 if c.sun.dark > 40 {
-                    c.shadow(x + (high as f32 * c.sun.lean * 0.5) as i32, y + high, if kind == "goose" { 12 } else { 8 })
+                    c.blob(x + (high as f32 * c.sun.lean * 0.5) as i32, y + high, if kind == "goose" { 12 } else { 8 }, 255)
                 }
             }
         }

@@ -15,6 +15,7 @@ impl View {
         tint: Option<u32>,
         near: Option<i32>,
     ) {
+        c.someone(x as i32, y as i32, 26);
         let (xi, yi) = (x.round() as i32, y.round() as i32);
         if !c.near(xi - 16, yi - 52, 32, 56) {
             return;

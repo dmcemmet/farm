@@ -242,6 +242,16 @@ impl Img {
             }
         }
     }
+    /// The same, with room made for the line wherever the shape reaches the edge of its picture. Stays centred.
+    pub fn outlined(&self) -> Img {
+        let touch = |x0: i32, y0: i32, w: i32, h: i32| (0..w * h).any(|i| self.on(x0 + i % w, y0 + i / w));
+        let side = (touch(0, 0, 1, self.h) || touch(self.w - 1, 0, 1, self.h)) as i32;
+        let (top, foot) = (touch(0, 0, self.w, 1) as i32, touch(0, self.h - 1, self.w, 1) as i32);
+        let mut o = Img::new(self.w + side * 2, self.h + top + foot);
+        o.blit(self, side, top);
+        o.outline();
+        o
+    }
     /// Shade an already filled region of colour `from` with vertical or diagonal light.
     pub fn relight(&mut self, col: u32, x0: i32, y0: i32, w: i32, h: i32, f: impl Fn(f32, f32) -> f32) {
         let base = rgb(col);

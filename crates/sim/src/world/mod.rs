@@ -8,9 +8,11 @@ use std::f32::consts::TAU;
 use std::sync::Arc;
 
 pub mod avatar;
+mod drops;
 mod pack;
 mod player;
 pub use avatar::*;
+pub use drops::*;
 pub use pack::*;
 pub use player::*;
 
@@ -176,6 +178,9 @@ pub struct Request {
     pub renown: u32,
     pub until: u32,
     pub text: String,
+    /// The player has said they'll see to it.
+    #[serde(default)]
+    pub taken: bool,
 }
 
 /// Things the presentation layer reacts to. Drained every frame.
@@ -317,6 +322,12 @@ pub struct World {
     /// Where the farm's own flowers and shrubs have been cleared.
     #[serde(default)]
     pub cleared: BTreeSet<(i32, i32)>,
+    /// What lies about waiting to be picked up.
+    #[serde(default)]
+    pub drops: Vec<Drop>,
+    /// You are standing over something you have no room for, and have been told.
+    #[serde(skip)]
+    pub full: bool,
     /// The piece of path being broken up, and the blows it has had.
     #[serde(skip)]
     pub breaking: ((i32, i32), i32),
@@ -462,6 +473,8 @@ impl World {
             heard: BTreeMap::new(),
             lifted: BTreeSet::new(),
             cleared: BTreeSet::new(),
+            drops: vec![],
+            full: false,
             breaking: ((0, 0), 0),
             dents: BTreeMap::new(),
             rhythm: ((0, 0), 0),
@@ -739,6 +752,7 @@ impl World {
         }
         self.tick_fest(dt);
         self.tick_shadows(dt);
+        self.tick_drops(dt);
         if self.p.health <= 0.0 || self.min >= DAY_END {
             self.end_day(true);
         }
@@ -780,6 +794,9 @@ impl World {
     /// Move the player between maps.
     pub fn warp(&mut self, m: MapId, tx: i32, ty: i32) {
         let old = self.p.map;
+        if old == MapId::Mine && m != old {
+            self.sweep(48.0)
+        }
         self.p.map = m;
         self.p.x = tx as f32 * TILE + 8.0;
         self.p.y = ty as f32 * TILE + 13.0;
@@ -796,6 +813,7 @@ impl World {
         if old == MapId::Mine && m != MapId::Mine {
             self.mine = None;
             self.objs.remove(&MapId::Mine);
+            self.drops.retain(|d| d.map != MapId::Mine);
         }
         self.check_festival_entry();
         if self.scene.is_none() {

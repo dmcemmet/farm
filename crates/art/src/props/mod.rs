@@ -4,9 +4,11 @@ use crate::build::snow;
 use crate::canvas::*;
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 
+mod churchyard;
 mod ground;
 mod indoors;
 mod machines;
+mod pit;
 mod rocks;
 mod shore;
 mod street;
@@ -18,6 +20,7 @@ pub use machines::*;
 pub use rocks::*;
 pub use trees::*;
 pub use wild::{gathered, grows};
+pub(crate) use yard::cord;
 
 /// Which prop, and how it should look just now.
 struct Ask<'a> {
@@ -36,6 +39,8 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
         .or_else(|| yard::draw(&ask))
         .or_else(|| street::draw(&ask))
         .or_else(|| shore::draw(&ask))
+        .or_else(|| pit::draw(&ask))
+        .or_else(|| churchyard::draw(&ask))
         .or_else(|| wild::draw(&ask))
         .or_else(|| indoors::draw(&ask))
         .unwrap_or_else(|| {
@@ -47,7 +52,12 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
 
 /// An outline, and snow on top in winter.
 fn finish(mut im: Img, snowy: bool) -> Img {
-    im.outline();
+    // whatever is a tile wide joins on to the next one
+    if im.w > 18 {
+        im = im.outlined()
+    } else {
+        im.outline()
+    }
     if snowy {
         snow(&mut im, 4)
     }

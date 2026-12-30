@@ -227,6 +227,8 @@ impl Device {
 pub struct Input {
     /// Seconds since the previous frame.
     pub dt: f32,
+    /// How often the display shows a new picture, in hertz. Nought if nobody knows.
+    pub hz: f32,
     /// Window size in physical pixels.
     pub screen: (i32, i32),
     pub device: Device,

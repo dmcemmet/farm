@@ -209,9 +209,17 @@ fn bots(seeds: usize, frames: usize) -> usize {
     v.iter().filter(|r| r.is_err()).count()
 }
 fn power() {
-    println!("\n| Situation | Updates/s | Pictures drawn/s | CPU per update | CPU load (one core) |\n|---|--:|--:|--:|--:|");
+    println!("\n| Situation | Updates/s | Pictures drawn/s | CPU per update | Longest | CPU load (one core) |\n|---|--:|--:|--:|--:|--:|");
     for c in power::report() {
-        println!("| {} | {:.0} | {:.0} | {:.2} ms | {:.1}% |", c.name, c.updates, c.shown, c.ms, c.updates * c.ms / 10.0)
+        println!(
+            "| {} | {:.0} | {:.0} | {:.2} ms | {:.1} ms | {:.1}% |",
+            c.name,
+            c.updates,
+            c.shown,
+            c.ms,
+            c.worst,
+            c.updates * c.ms / 10.0
+        )
     }
     println!("\n| Walking into | Longest frame | Next longest |\n|---|--:|--:|");
     for (n, a, b) in power::entrances() {

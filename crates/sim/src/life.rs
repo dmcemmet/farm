@@ -146,6 +146,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
     ("*", ".market", Stroll),
     ("poppy", ".memorial", Learn),
     ("*", ".memorial", Pray),
+    ("*", ".graves", Pray),
     ("*", ".mooring", Coil),
     ("*", ".pasture", Rake),
     ("percival", ".playground", Read),

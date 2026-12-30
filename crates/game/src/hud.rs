@@ -268,6 +268,10 @@ pub fn draw(
     if !quiet {
         // meters, bottom right
         let mut y = vh - 9;
+        let long = |m: f32, tag: i32| (m * if tag == 2 { 5.0 } else { 0.62 }).min(110.0) as i32;
+        // all as long as the longest, so the badges stand in one column
+        let mana = if w.p.spells.is_empty() { 0 } else { long(w.p.max_mana, 2) };
+        let bw = long(w.p.max_stamina, 0).max(long(w.p.max_health, 1)).max(mana);
         for (v, m, col, tag) in [
             (w.p.stamina, w.p.max_stamina, 0x68c848u32, 0),
             (w.p.health, w.p.max_health, 0xf05050, 1),
@@ -276,7 +280,6 @@ pub fn draw(
             if tag == 2 && w.p.spells.is_empty() {
                 continue;
             }
-            let bw = (m * if tag == 2 { 5.0 } else { 0.62 }).min(110.0) as i32;
             let low = v / m < 0.2 && (cx.t * 3.0) as i32 % 2 == 0;
             let b = r(vw - 8 - bw, y - 8, bw, 8);
             cx.bar(b, v / m, if low { 0xffffff } else { col });
@@ -286,17 +289,24 @@ pub fn draw(
                 }
             }
             let t = cx.sprite("mtr", &[tag as u32], || {
-                let mut im = Img::new(15, 14);
+                let mut im = Img::new(15, 15);
                 let br = ramp(0xa48c62);
-                im.poly(&[(7.0, 0.0), (14.0, 6.5), (7.0, 13.0), (0.0, 6.5)], br[2]);
-                im.poly(&[(7.0, 1.6), (12.0, 6.5), (7.0, 11.4), (2.0, 6.5)], rgb(0x282421));
+                for y in 0i32..15 {
+                    for x in 0i32..15 {
+                        match (x - 7).abs() + (y - 7).abs() {
+                            0..=5 => im.set(x, y, rgb(0x282421)),
+                            6 => im.set(x, y, if y < 7 { br[3] } else { br[2] }),
+                            7 => im.set(x, y, rgb(0x1d1a18)),
+                            _ => {}
+                        }
+                    }
+                }
                 let g = match tag {
-                    0 => Img::text(&["...ww", "..ww.", ".wwww", "..ww.", ".ww..", ".w..."], &[('w', 0xb8f088)]),
-                    1 => Img::text(&[".w.w.", "wwwww", "wwwww", ".www.", "..w.."], &[('w', 0xff7080)]),
+                    0 => Img::text(&["...w.", "..ww.", ".ww..", "wwwww", "..ww.", ".ww..", ".w..."], &[('w', 0xb8f088)]),
+                    1 => Img::text(&["ww.ww", "wwwww", "wwwww", ".www.", "..w.."], &[('w', 0xff7080)]),
                     _ => Img::text(&["..w..", ".www.", "wwwww", ".www.", "..w.."], &[('w', 0xa8b8ff)]),
                 };
-                im.blit(&g, 5, 4);
-                im.outline();
+                im.blit(&g, 7 - g.w / 2, 7 - g.h / 2);
                 im
             });
             cx.put(t, b.x - 11, b.y - 3);

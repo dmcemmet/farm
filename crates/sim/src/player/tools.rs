@@ -208,7 +208,7 @@ impl World {
         self.fx("dirt", x, y);
         self.count("till", 1);
         if self.rng.chance(0.06) {
-            self.give(Stack::new(it("clay"), 1))
+            self.drop_at(x, y, Stack::new(it("clay"), 1))
         }
         true
     }
@@ -233,10 +233,10 @@ impl World {
                 self.remove(m, x, y);
                 self.fx("leaf", x, y);
                 if self.rng.chance(0.6) {
-                    self.give(Stack::new(it("fiber"), 1))
+                    self.drop_at(x, y, Stack::new(it("fiber"), 1))
                 }
                 if self.rng.chance(0.04) {
-                    self.give(Stack::new(it("turnip_seeds"), 2))
+                    self.drop_at(x, y, Stack::new(it("turnip_seeds"), 2))
                 }
                 self.xp(S_FORAGE, 1);
                 true
@@ -254,7 +254,7 @@ impl World {
                 self.remove(m, x, y);
                 self.fx("wood", x, y);
                 self.sfx("break");
-                self.crate_loot(b);
+                self.crate_loot(x, y, b);
                 true
             }
             _ => {
@@ -273,7 +273,7 @@ impl World {
                     }
                     if !self.soil.contains_key(&(x, y)) && self.obj(m, x, y).is_none() && self.clear_plants(x, y) {
                         if self.rng.chance(0.3) {
-                            self.give(Stack::new(it("fiber"), 1))
+                            self.drop_at(x, y, Stack::new(it("fiber"), 1))
                         }
                         return true;
                     }
@@ -290,7 +290,7 @@ impl World {
         let Some(o) = self.obj(m, x, y).cloned() else {
             if self.clear_plants(x, y) {
                 self.sfx("cut");
-                self.give(Stack::new(it("fiber"), 1));
+                self.drop_at(x, y, Stack::new(it("fiber"), 1));
             }
             return;
         };
@@ -318,19 +318,23 @@ impl World {
                 if stage >= 3 {
                     let b = if self.p.perk("lumberjack") { 3 } else { 0 };
                     let n = self.rng.range(9, 13) as u32 + b;
-                    self.give(Stack::new(it("wood"), n));
+                    self.drop_at(x, y, Stack::new(it("wood"), n));
                     let n = self.rng.range(2, 5) as u32;
-                    self.give(Stack::new(it("sap"), n));
+                    self.drop_at(x, y, Stack::new(it("sap"), n));
                     if kind < 10 {
                         if self.rng.chance(0.6) {
-                            self.give(Stack::new(it(if crate::farm::evergreen(kind) { "pine_cone" } else { "acorn" }), 1))
+                            self.drop_at(
+                                x,
+                                y,
+                                Stack::new(it(if crate::farm::evergreen(kind) { "pine_cone" } else { "acorn" }), 1),
+                            )
                         }
                         self.put(m, x, y, Obj::Stump { hp: 6 });
                     }
                     self.xp(S_WOOD, 12);
                     self.count("trees", 1);
                 } else {
-                    self.give(Stack::new(it("wood"), 2));
+                    self.drop_at(x, y, Stack::new(it("wood"), 2));
                     self.xp(S_WOOD, 3);
                 }
             }
@@ -343,7 +347,7 @@ impl World {
                     self.put(m, x, y, Obj::Stump { hp: hp - dmg });
                 } else {
                     self.remove(m, x, y);
-                    self.give(Stack::new(it("wood"), 4));
+                    self.drop_at(x, y, Stack::new(it("wood"), 4));
                     self.xp(S_WOOD, 3);
                 }
             }
@@ -362,7 +366,7 @@ impl World {
                     self.put(m, x, y, Obj::BigStump { hp: hp - dmg });
                 } else {
                     self.remove(m, x, y);
-                    self.give(Stack::new(it("hardwood"), 2));
+                    self.drop_at(x, y, Stack::new(it("hardwood"), 2));
                     self.xp(S_WOOD, 25);
                 }
             }
@@ -372,7 +376,7 @@ impl World {
                 self.fx("wood", x, y);
                 self.tire(1.0, S_WOOD);
                 let n = self.rng.range(1, 2) as u32;
-                self.give(Stack::new(it("wood"), n));
+                self.drop_at(x, y, Stack::new(it("wood"), n));
                 self.xp(S_WOOD, 1);
             }
             Obj::Crate(_) => {
@@ -451,13 +455,13 @@ impl World {
             8 => ("geode", 1, 8),
             _ => ("stone", 12, 15),
         };
-        self.give(Stack::new(it(id), n));
+        self.drop_at(x, y, Stack::new(it(id), n));
         if kind == 0 {
             if self.rng.chance(0.05 + self.luck().max(0.0) * 0.2) {
-                self.give(Stack::new(it("coal"), 1))
+                self.drop_at(x, y, Stack::new(it("coal"), 1))
             }
             if self.rng.chance(0.012) {
-                self.give(Stack::new(it("geode"), 1))
+                self.drop_at(x, y, Stack::new(it("geode"), 1))
             }
         }
         self.xp(S_MINE, xp);
@@ -487,7 +491,7 @@ impl World {
         } else {
             it("moth_dust")
         };
-        self.give(Stack::new(id, 1));
+        self.drop_at(x, y, Stack::new(id, 1));
         self.xp(S_ARCH, 15);
         self.count("dig", 1);
     }

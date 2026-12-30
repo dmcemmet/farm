@@ -43,8 +43,12 @@ impl World {
         self.acc_min = 0.0;
         self.weather = self.tomorrow;
         let new_season = self.season() != old_season;
+        if self.p.map == MapId::Mine {
+            self.sweep(48.0)
+        }
         self.mine = None;
         self.objs.remove(&MapId::Mine);
+        self.drops.retain(|d| d.map != MapId::Mine);
         self.fest = None;
         self.fest_done = None;
 

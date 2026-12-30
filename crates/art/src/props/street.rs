@@ -85,6 +85,7 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.rect(0, y, 18, 1, r[4]);
                 im.rect(0, y + 1, 18, 1, r[1])
             }
+            im.outline();
             if season == 3 {
                 snow(&mut im, 2)
             }

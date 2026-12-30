@@ -7,6 +7,7 @@ pub mod hud;
 pub mod input;
 pub mod menus;
 pub mod names;
+pub mod pace;
 pub mod settings;
 pub mod title;
 pub mod ui;
@@ -74,6 +75,12 @@ pub struct Game {
     pub title: title::TitleMem,
     clock: f32,
     world_t: f32,
+    /// Where everybody was a step ago.
+    was: Vec<(f32, f32)>,
+    /// Seconds since anything was pressed.
+    rest: f32,
+    /// Show every picture, even one the same as the last.
+    pub steady: bool,
     acc: f32,
     idle: f32,
     fade: f32,
@@ -123,6 +130,9 @@ impl Game {
             title: Default::default(),
             clock: 0.0,
             world_t: 0.0,
+            was: vec![],
+            rest: 0.0,
+            steady: false,
             acc: 0.0,
             idle: 9.0,
             fade: 1.0,
@@ -349,8 +359,17 @@ impl Game {
 
     fn set_pace(&mut self, inp: &Input) {
         let play = matches!(self.screen, Screen::Play);
+        self.rest = if inp.active() || inp.down != 0 { 0.0 } else { self.rest + inp.dt };
+        // with power to spare every picture is drawn and shown, so nothing on screen ever changes its rhythm
+        self.steady = inp.focused
+            && match self.settings.power {
+                0 => self.menu.is_none() || self.rest < 2.0,
+                1 => true,
+                _ => false,
+            };
         let w = &self.w;
-        let fast = self.fade > 0.0
+        let fast = self.steady
+            || self.fade > 0.0
             || play
                 && !self.blocked()
                 && (w.p.moving
@@ -371,7 +390,7 @@ impl Game {
         let full = match self.settings.power {
             2 => 40,
             3 => 30,
-            _ => 60,
+            _ => pace::rate(inp.hz).round() as u32,
         };
         let calm = match self.settings.power {
             1 => 30,
@@ -440,9 +459,13 @@ impl Game {
         let t = (self.clock * 16.0).floor() / 16.0;
         // behind a menu the world holds its breath, so an open bag costs next to nothing
         if self.menu.is_none() {
-            self.world_t = t
+            self.world_t = t;
+            self.view.now = self.clock
         }
+        self.view.smooth = self.steady;
+        let ahead = self.lean();
         self.view.draw(&self.w, &mut self.atlas, &mut self.frame, self.world_t, inp.dt, target);
+        self.unlean(ahead);
         if !self.settings.shake {
             self.view.shake = 0.0
         }
@@ -604,6 +627,7 @@ impl Game {
                 c2.spell = None
             }
             self.follow(&mut c2);
+            self.was = self.movers().map(|m| (*m.0, *m.1)).collect();
             self.w.tick(STEP, &c2);
             first = false;
             self.events();
@@ -614,6 +638,40 @@ impl Game {
         }
         if first {
             self.carry(&c)
+        }
+    }
+    /// Everything that walks, in an order that only changes when somebody comes or goes.
+    fn movers(&mut self) -> impl Iterator<Item = (&mut f32, &mut f32)> {
+        let w = &mut self.w;
+        let mons = w.mine.iter_mut().flat_map(|m| m.mons.iter_mut());
+        std::iter::once((&mut w.p.x, &mut w.p.y))
+            .chain(w.npcs.iter_mut().map(|n| (&mut n.x, &mut n.y)))
+            .chain(w.animals.iter_mut().map(|a| (&mut a.x, &mut a.y)))
+            .chain(mons.map(|m| (&mut m.x, &mut m.y)))
+    }
+    /// The world moves sixty times a second, and not every display does. Between two steps, everybody is drawn a
+    /// little further along the way they are going. Gives back where they really are.
+    fn lean(&mut self) -> Vec<(f32, f32)> {
+        let k = self.acc / STEP;
+        let was = std::mem::take(&mut self.was);
+        let mut real = vec![];
+        if k > 0.02 && self.movers().count() == was.len() {
+            for (m, b) in self.movers().zip(&was) {
+                let (x, y) = (*m.0, *m.1);
+                real.push((x, y));
+                let d = (x - b.0, y - b.1);
+                // further than anybody walks in a step: they were put there
+                if d.0.abs() + d.1.abs() < 9.0 {
+                    (*m.0, *m.1) = (x + d.0 * k, y + d.1 * k)
+                }
+            }
+        }
+        self.was = was;
+        real
+    }
+    fn unlean(&mut self, real: Vec<(f32, f32)>) {
+        for (m, r) in self.movers().zip(real) {
+            (*m.0, *m.1) = r
         }
     }
     /// Age the messages along the edges of the screen.

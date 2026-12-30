@@ -150,6 +150,7 @@ pub(super) fn town() -> Map {
     m.building("manor", 43, 13, 13, 5, 6, Manor);
     m.building("school", 59, 13, 9, 5, 4, School);
     m.building("museum", 74, 13, 10, 5, 4, Museum);
+    m.second_leaf(79, 17);
     m.building("gablehouse", 87, 14, 7, 4, 3, GableHouse);
     m.building("store", 42, 34, 9, 5, 4, Store);
     m.building("inn", 53, 32, 11, 6, 5, Inn);
@@ -295,9 +296,7 @@ pub(super) fn town() -> Map {
         (30, 70),
         (44, 82),
         (66, 86),
-        (72, 82),
-        (78, 86),
-        (86, 80),
+        (71, 83),
         (84, 9),
         (97, 12),
         (96, 25),
@@ -308,6 +307,7 @@ pub(super) fn town() -> Map {
     ] {
         m.prop("oaktree", x, y, 1, 1, true);
     }
+    m.graveyard(74, 77);
     m.exit(0..=0, 42..=44, Farm, 78, 26);
     m.exit(57..=59, 89..=89, Beach, 30, 1);
     m.exit(69..=71, 0..=0, Mountain, 30, 46);
@@ -331,6 +331,7 @@ pub(super) fn town() -> Map {
         ("mooring", 98, 36),
         ("lane", 84, 22),
         ("green", 54, 82),
+        ("graves", 81, 82),
         ("shore", 98, 20),
     ] {
         m.spot(n, x, y)
@@ -348,6 +349,7 @@ pub(super) fn town() -> Map {
             if x >= 92 && y > 28
                 || (41..=92).contains(&x) && (11..=76).contains(&y)
                 || (45..=67).contains(&x) && (76..=87).contains(&y)
+                || (72..=90).contains(&x) && (76..=88).contains(&y)
                 || (6..=25).contains(&x) && (46..=74).contains(&y)
             {
                 let k = (y * m.w + x) as usize;
@@ -505,9 +507,10 @@ pub(super) fn town() -> Map {
             ("fern", 1, false, 5),
         ],
     );
-    // no saplings pushing up beside the square, the quay or the tower
+    // no saplings pushing up beside the square, the quay or the tower, nor among the graves
     let stray = |p: &Prop| {
         (p.kind == "bush" || p.kind == "hydrangea") && (68..=87).contains(&p.x) && (53..=66).contains(&p.y)
+            || p.kind.ends_with("tree") && (73..=92).contains(&p.x) && p.y > 75
             || p.kind.ends_with("tree")
                 && p.kind != "bigtree"
                 && ((41..=87).contains(&p.x) && (38..=66).contains(&p.y)
@@ -734,8 +737,16 @@ pub(super) fn mountain() -> Map {
     m.spot("mine_door", 33, 10);
     m.building("hermitage", 6, 13, 6, 4, 3, Hermitage);
     m.prop("telescope", 53, 14, 1, 1, true);
-    m.prop("crates", 38, 11, 2, 1, true);
+    // the workings: tramway round to the cart, winding frame, and what the shift left out
+    m.prop("tramway", 27, 10, 7, 4, false);
     m.prop("minecart", 28, 12, 2, 1, true);
+    m.prop("spoil", 24, 10, 3, 1, true);
+    m.prop("orebay", 29, 10, 2, 1, true);
+    m.prop("pickrack", 35, 10, 2, 1, true);
+    m.prop("headframe", 38, 10, 3, 2, true);
+    m.prop("barrels", 42, 11, 1, 1, true);
+    m.prop("woodpile", 43, 11, 2, 1, true);
+    m.prop("campfire", 43, 14, 1, 1, true);
     m.prop("board", 24, 13, 2, 1, true);
     for (x, y) in [(36, 13), (29, 18), (34, 26), (34, 38), (24, 35)] {
         m.prop("lamppost", x, y, 1, 1, true);

@@ -45,6 +45,10 @@ impl World {
         let floor = floor.clamp(1, 100);
         let (map, start) = generate(self.seed ^ (self.day as u64) << 20, floor);
         let mut r = Rng::mix(&[self.seed, self.day as u64, floor as u64, 9]);
+        if self.p.map == MapId::Mine {
+            self.sweep(48.0)
+        }
+        self.drops.retain(|d| d.map != MapId::Mine);
         self.objs.insert(MapId::Mine, Default::default());
         self.dents.retain(|k, _| k.0 != MapId::Mine);
         let kind = if floor == 100 {
@@ -262,7 +266,7 @@ impl World {
         }
     }
 
-    pub(crate) fn crate_loot(&mut self, b: u8) {
+    pub(crate) fn crate_loot(&mut self, x: i32, y: i32, b: u8) {
         let r = self.rng.f();
         let ore = ROCKS[1 + b as usize];
         let (i, n) = if r < 0.25 {
@@ -278,7 +282,7 @@ impl World {
         } else {
             return;
         };
-        self.give(Stack::new(it(i), n));
+        self.drop_at(x, y, Stack::new(it(i), n));
     }
 
     pub(crate) fn mine_interact(&mut self, x: i32, y: i32) {

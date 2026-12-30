@@ -38,7 +38,7 @@
 
 1. The shell gathers `Input`, calls `Game::update`, and gets sounds, rumble and a `Frame`.
 2. The simulation runs in fixed 1/60 s steps. Presses that fall between steps wait for the next.
-3. The frame is hashed. Same hash, same picture: nothing is drawn or presented.
+3. The frame is hashed. Same hash, same picture: nothing is drawn or presented, unless the game is keeping a steady pace (below).
 4. Otherwise three passes: world at game resolution, lamps at game resolution (light in 24 visible steps, like older hardware), then both enlarged by a whole number and the interface drawn over them at full density.
 
 The scale is always a whole number of pixels, chosen to show about 270 lines, and adjustable by two steps either way.
@@ -46,6 +46,19 @@ The scale is always a whole number of pixels, chosen to show about 270 lines, an
 The atlas records which parts changed and only those are uploaded. The ground of the current map is one baked picture on a second texture, replaced when its id changes. Ids are unique for the life of the program; when they weren't, a new game showed the title screen's grass indoors.
 
 If no graphics adapter works, the reference renderer draws to the window through shared memory.
+
+## Pace
+
+In play, and for two seconds after the last touch in a menu, the game is *steady* (`Game::steady`): every picture is presented, changed or not, and the display does the timing. Waking by our own clock just before each refresh meant missing one now and then, and slowing down whenever little moved made the frame rate wander.
+
+| Measure | Where |
+|---|---|
+| One picture for each refresh up to 125 Hz, an even share above that | `pace::rate` |
+| The time between pictures is rounded to whole refreshes, so each holds the same number of steps | `pace::even` |
+| Between two 1/60 s steps, whoever is walking is drawn a little further on | `Game::lean` |
+| What flies, runs or falls goes by the exact time; drawings change by a clock of sixteenths | `View::now`, `world_t` |
+
+*Balanced* and *Saver* give this up for the measures below.
 
 ## Power
 
@@ -63,7 +76,7 @@ If no graphics adapter works, the reference renderer draws to the window through
 | Sound pauses when silent or unfocused | `speaker.rs` |
 | The controller thread blocks in the operating system | `pads.rs` |
 
-Settings → Power use: *Automatic* (60/30/15), *Full*, *Balanced* (40), *Saver* (30/10).
+Settings → Power use: *Automatic* (steady in play, 6 in menus at rest), *Full speed* (steady everywhere), *Balanced* (40/30/15), *Saver* (30/10).
 
 ## Sound
 

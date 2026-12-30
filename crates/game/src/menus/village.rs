@@ -98,8 +98,17 @@ pub(super) fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
             cx.raw(x + 6, y + 28 + k as i32 * 9, l, SOFT);
         }
         let ok = w.p.count(q.item) >= q.n;
-        if cx.button_on(&format!("rq{i}"), r(c.x2() - 58, y + 45, 55, 14), if ok { "Deliver" } else { "Need more" }, ok, ok) {
-            w.fill_request(i);
+        let (label, live) = match (ok, q.taken) {
+            (true, _) => ("Deliver", true),
+            (_, true) => ("In hand", false),
+            _ => ("I'll help", true),
+        };
+        if cx.button_on(&format!("rq{i}"), r(c.x2() - 58, y + 45, 55, 14), label, live, live) {
+            if ok {
+                w.fill_request(i)
+            } else {
+                w.take_request(i)
+            }
             break;
         }
     }

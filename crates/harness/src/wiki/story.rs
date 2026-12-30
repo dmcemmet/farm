@@ -130,7 +130,7 @@ pub(super) fn quests() -> String {
             DATA.quests.iter().filter(|q| pick(q)).map(|q| format!("**{}** | {} | {}", q.title, q.desc, reward(quest_reward(q)))),
         );
     }
-    o.push_str("## Requests\n\n![The board in the square](../img/ui_board.png)\n\nThe board in the square always has a few. Somebody wants something ordinary: a crop or fish that's in season, wild food, timber, or later on ore and iron. They pay about two and a half times what it's worth, and 40g on top; from town rank 7, a quarter more. Take it to them within three to five days. It earns 20 renown and 30 points of friendship.\n");
+    o.push_str("## Requests\n\n![The board in the square](../img/ui_board.png)\n\nThe board in the square always has a few. Somebody wants something ordinary: a crop or fish that's in season, wild food, timber, or later on ore and iron. They pay about two and a half times what it's worth, and 40g on top; from town rank 7, a quarter more. Say you'll help whenever you like, even with an empty bag, and the journal keeps count for you. Take it to them within three to five days. It earns 20 renown and 30 points of friendship.\n");
     o
 }
 

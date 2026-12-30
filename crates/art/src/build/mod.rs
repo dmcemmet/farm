@@ -5,6 +5,8 @@ use std::f32::consts::PI;
 
 mod farmstead;
 mod outskirts;
+pub mod signs;
+mod trim;
 mod village;
 
 #[derive(Clone, Copy, PartialEq)]
@@ -25,6 +27,30 @@ pub struct B {
     tiles: Img,
     panes: Vec<(i32, i32, i32, i32)>,
 }
+
+/// What a roof is covered with.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Tile {
+    Scale,
+    Thatch,
+    Seam,
+    Pan,
+    Diamond,
+    Bands,
+    Shake,
+    Slab,
+    Board,
+    Zigzag,
+}
+/// How a roof's sides fall: straight, spreading at the foot, or steep below a break.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Pitch {
+    Plain,
+    Flare,
+    Broken,
+}
+/// How far down a broken roof turns steep.
+const KERB: f32 = 0.36;
 
 impl B {
     fn new(w: i32, h: i32, lit: bool, season: usize) -> B {
@@ -160,25 +186,47 @@ impl B {
         self.im.rect(x, y + h - 1, w, 1, r[0]);
         self.im.rect(x + w - 1, y, 1, h, r[1]);
     }
-    /// Roof slope facing the viewer. `inset` narrows the ridge.
-    pub fn roof(&mut self, x: i32, y: i32, w: i32, h: i32, inset: i32, col: u32, style: u8) {
+    /// Roof slope facing the viewer. `inset` narrows the ridge, `pitch` is how the sides run down from it.
+    #[allow(clippy::too_many_arguments)]
+    pub fn roof(&mut self, x: i32, y: i32, w: i32, h: i32, inset: i32, col: u32, tile: Tile, pitch: Pitch) {
+        let side = |j: i32| {
+            let t = j as f32 / h as f32;
+            (inset as f32
+                * match pitch {
+                    Pitch::Plain => 1.0 - t,
+                    Pitch::Flare => (1.0 - t).powf(2.1),
+                    Pitch::Broken if t < KERB => 1.0 - t * 0.9,
+                    Pitch::Broken => (1.0 - t) * 0.42,
+                }) as i32
+        };
+        // a second colour for the roofs that have a pattern laid into them
+        let pale = mix(rgb(col), rgb(0xe8d0a8), 0.34);
         for j in 0..h {
             let t = j as f32 / h as f32;
-            let ins = (inset as f32 * (1.0 - t)) as i32;
+            let ins = side(j);
             for i in ins..w - ins {
-                let row = j / 6;
-                let k = j % 6;
+                let (row, k) = (j / 6, j % 6);
                 let sx = (i + (row % 2) * 4 + 40) % 8;
                 let v = hf((i + (row % 2) * 4) / 8, row, col % 97) - 0.5;
+                let mut c = rgb(col);
                 let mut l = 1.0 - t * 1.5 + v * 1.1;
-                match style {
-                    1 => {
-                        l = 0.8 - t * 1.4 + (noise(i as f32 / 2.0, j as f32 / 7.0, 4) - 0.5) * 3.0;
-                        if k == 5 {
-                            l -= 1.0
+                match tile {
+                    Tile::Thatch => {
+                        // straw in long bundles, combed downwards
+                        l = 0.7 - t * 1.2 + (noise(i as f32 / 1.6, j as f32 / 9.0, 4) - 0.5) * 2.6;
+                        l += (noise(i as f32 / 11.0, j as f32 / 7.0, 6) - 0.5) * 1.4;
+                        // a thicker ridge, cut in points and stitched down
+                        let point = 10 + ((i % 12) - 6).abs() / 2;
+                        if j < point {
+                            l += 0.6;
+                            if j == 5 || (i + j) % 6 == 0 && (3..8).contains(&j) {
+                                l -= 1.5
+                            }
+                        } else if j < point + 2 {
+                            l -= 1.8
                         }
                     }
-                    2 => {
+                    Tile::Seam => {
                         if i % 9 == 0 {
                             l += 1.2
                         } else if i % 9 == 1 {
@@ -186,15 +234,36 @@ impl B {
                         }
                         l -= v * 0.8
                     }
-                    _ => {
-                        let round = if k == 5 {
-                            true
-                        } else if k == 4 {
-                            sx == 0 || sx == 7
-                        } else {
-                            false
-                        };
-                        if round {
+                    Tile::Pan => {
+                        // round clay tiles, lapping in columns
+                        let (p, k, row) = (i % 6, j % 8, j / 8);
+                        let v = hf(i / 6, row, col % 89) - 0.5;
+                        l = 0.7 - t * 1.2 + v * 1.3 + [-1.5, 0.1, 1.0, 0.8, 0.1, -0.7][p as usize];
+                        let lip = if (2..4).contains(&p) { 7 } else { 6 };
+                        if k == lip {
+                            l -= 1.6
+                        } else if k == lip - 1 {
+                            l += 0.4
+                        }
+                    }
+                    Tile::Diamond => {
+                        let (a, b) = ((i + j).div_euclid(10), (i - j + 200).div_euclid(10));
+                        let (p, q) = ((i + j).rem_euclid(10), (i - j + 200).rem_euclid(10));
+                        l = 0.8 - t * 1.4 + (hf(a, b, col % 83) - 0.5) * 1.5;
+                        if p == 9 || q == 0 {
+                            l -= 1.6
+                        } else if p == 0 || q == 9 {
+                            l += 0.6
+                        }
+                    }
+                    Tile::Bands | Tile::Scale => {
+                        let band = tile == Tile::Bands && (row + 1) % 4 < 2;
+                        if band {
+                            c = pale
+                        }
+                        // bands are pointed, the rest is round
+                        let low = if band { 5 - ((sx - 4).abs() + 1) / 2 } else { 5 - (sx == 0 || sx == 7) as i32 };
+                        if k >= low {
                             l -= 1.7
                         } else if k == 0 {
                             l -= 0.9
@@ -205,6 +274,64 @@ impl B {
                             l -= 0.6
                         }
                     }
+                    Tile::Shake => {
+                        // split by hand: no two the same width or length
+                        let (row, k) = (j / 7, j % 7);
+                        let mut at = -((hash(row, 1, 61) % 7) as i32);
+                        let mut n = 0;
+                        while at + 5 + (hash(n, row, 62) % 6) as i32 <= i {
+                            at += 5 + (hash(n, row, 62) % 6) as i32;
+                            n += 1
+                        }
+                        l = 0.8 - t * 1.3 + (hf(n, row, 63) - 0.5) * 2.2 + (hf(i, j / 4, 64) - 0.5) * 0.5;
+                        let low = 5 + (hash(n, row, 65) % 2) as i32;
+                        if k >= low || i == at {
+                            l -= 1.7
+                        } else if k == low - 1 {
+                            l += 0.5
+                        }
+                    }
+                    Tile::Slab => {
+                        // stone, in courses that grow towards the eaves
+                        let (mut row, mut top) = (0, 0);
+                        while top + 5 + row <= j {
+                            top += 5 + row;
+                            row += 1
+                        }
+                        let wide = 10 + row * 2;
+                        let i = i + row * 7;
+                        l = 0.7 - t * 1.2 + (hf(i / wide, row, 71) - 0.5) * 1.8 + (hf(i, j, 72) - 0.5) * 0.5;
+                        if j == top + 4 + row || i % wide == 0 {
+                            l -= 1.7
+                        } else if j == top || i % wide == 1 {
+                            l += 0.6
+                        }
+                    }
+                    Tile::Board => {
+                        // tarred boards with a batten over every join
+                        let p = i % 8;
+                        l = 0.5 - t * 1.1 + (hf(i / 8, 0, 73) - 0.5) * 1.1 + (noise(i as f32, j as f32 / 6.0, 74) - 0.5) * 0.9;
+                        l += match p {
+                            0 => 1.3,
+                            1 => 0.5,
+                            2 => -1.6,
+                            _ => 0.0,
+                        };
+                        if j % 15 == 9 && (p == 4 || p == 7) {
+                            l -= 1.6
+                        }
+                    }
+                    Tile::Zigzag => {
+                        let z = (j + ((i % 16) - 8).abs()) / 6;
+                        if z % 3 == 0 {
+                            c = pale
+                        }
+                        if k == 5 || sx == 0 {
+                            l -= 1.4
+                        } else if k == 0 {
+                            l += 0.3
+                        }
+                    }
                 }
                 if i - ins < 3 {
                     l += 0.7
@@ -212,7 +339,17 @@ impl B {
                 if w - ins - i < 5 {
                     l -= 0.9
                 }
-                self.im.set(x + i, y + j, tone(rgb(col), l));
+                if pitch == Pitch::Broken {
+                    // where the steep half begins
+                    match j - (h as f32 * KERB) as i32 {
+                        -2 => l = 1.6,
+                        -1 => l = 0.6,
+                        0 | 1 => l = -2.2,
+                        d if d > 1 => l -= 0.25,
+                        _ => {}
+                    }
+                }
+                self.im.set(x + i, y + j, tone(c, l));
             }
         }
         // weather: moss in the damp corners, a few replaced tiles, leaves that nobody has swept
@@ -231,7 +368,7 @@ impl B {
             self.im.over(px + 1, py, tone(rgb(moss), 0.8));
             self.im.over(px, py + 1, tone(rgb(moss), -1.0));
         }
-        if style == 0 {
+        if tile == Tile::Scale {
             for i in 0..w / 22 {
                 let (tx, ty) =
                     ((hf(i, 5, col % 91) * (w - 40) as f32) as i32 / 8 * 8 + 20, (hf(i, 6, col % 91) * h as f32) as i32 / 6 * 6);
@@ -264,8 +401,15 @@ impl B {
             self.im.set(x + i, y + 1, if k == 0 { r[0] } else { r[2] });
             self.im.set(x + i, y + 2, r[0])
         }
+        if tile == Tile::Zigzag || tile == Tile::Diamond {
+            // an iron crest along the top
+            for i in (inset + 3..w - inset - 3).step_by(5) {
+                self.im.rect(x + i, y - 5, 1, 3, rgb(0x4a4a52));
+                self.im.rect(x + i - 1, y - 4, 3, 1, rgb(0x6c6c76))
+            }
+        }
         for j in 3..h - 1 {
-            let ins = (inset as f32 * (1.0 - j as f32 / h as f32)) as i32;
+            let ins = side(j);
             for i in ins + 1..w - ins - 1 {
                 let c = self.im.get(x + i, y + j);
                 self.tiles.set(x + i, y + j, c)
@@ -283,13 +427,22 @@ impl B {
                     )
                 }
             }
+            if tile == Tile::Thatch {
+                // straw hangs over the edge, trimmed in a soft wave
+                let long = 3 + ((i as f32 / 7.0).sin() * 1.3 + hf(i, 0, 75) * 1.4) as i32;
+                for d in 0..=long {
+                    let l = (hf(i, d / 2, 76) - 0.5) * 1.4 - d as f32 * 0.3;
+                    self.im.set(x + i, y + h + d, if d == long { tone(rgb(col), -2.4) } else { tone(rgb(col), l) })
+                }
+                continue;
+            }
             self.im.set(x + i, y + h, r[0]);
             self.im.set(x + i, y + h + 1, rgb(0xe8dcc8));
             self.im.set(x + i, y + h + 2, rgb(0xb8a898));
             self.im.set(x + i, y + h + 3, rgb(0x5a4048));
         }
         let mut i = 9;
-        while i < w - 10 {
+        while i < w - 10 && tile != Tile::Thatch {
             for d in 4..6 {
                 for k in 0..3 {
                     let q = (x + i + k, y + h + d);
@@ -505,16 +658,6 @@ impl B {
         };
         self.im.blit(&Img::text(m, &[('#', 0xd8a840)]), x - 4, y - 17);
     }
-    /// Lantern on a bracket.
-    pub fn lantern(&mut self, x: i32, y: i32) {
-        self.im.rect(x, y - 2, 5, 1, rgb(0x3a3040));
-        self.im.rect(x + 2, y - 1, 1, 1, rgb(0x3a3040));
-        self.im.rect(x, y, 5, 1, rgb(0xc8983c));
-        self.im.rect(x, y + 1, 5, 6, rgb(if self.lit { 0xffd868 } else { 0xc8b888 }));
-        self.im.rect(x + 1, y + 2, 2, 4, rgb(if self.lit { 0xfffce0 } else { 0xf0e8c8 }));
-        self.im.rect(x, y + 7, 5, 1, rgb(0x5a4048));
-        self.lights.push((x + 2, y + 4));
-    }
     /// Blossom climbing a wall or up round a door.
     pub fn roses(&mut self, pts: &[(i32, i32)], col: u32) {
         let g = ramp([0x4f9a48u32, 0x3f8a44, 0xa87838, 0x6a7a68][self.season]);
@@ -571,7 +714,7 @@ impl B {
                 }
             }
         }
-        let px = x + w - 9;
+        let px = x + w - 5;
         for j in 4..h - 3 {
             self.im.set(px, y + j, rgb(0x9a98a8));
             self.im.set(px + 1, y + j, rgb(0x6a6878));
@@ -582,61 +725,7 @@ impl B {
         }
         self.im.rect(px - 2, y + h - 4, 4, 2, rgb(0x6a6878));
     }
-    /// What the household has put out for the time of year, either side of the door.
-    pub fn seasonal(&mut self, dx: i32, h: i32) {
-        let d = [dx - 11, dx + 20];
-        match self.season {
-            0 => {
-                for x in d {
-                    self.im.rect(x, h - 6, 7, 6, rgb(0xb86848));
-                    self.im.rect(x - 1, h - 7, 9, 2, rgb(0xd88860));
-                    for (i, c) in [(0, 0xf07898u32), (3, 0xffe070), (6, 0xf8f0ff)] {
-                        self.im.rect(x + i, h - 12 - (i == 3) as i32 * 2, 1, 5 + (i == 3) as i32 * 2, rgb(0x4f9a48));
-                        self.im.rect(x + i - 1, h - 14 - (i == 3) as i32 * 2, 3, 3, rgb(c));
-                        self.im.set(x + i, h - 14 - (i == 3) as i32 * 2, tone(rgb(c), 1.3))
-                    }
-                }
-            }
-            1 => {
-                for x in d {
-                    self.im.rect(x, h - 7, 7, 7, rgb(0x5a80a8));
-                    self.im.rect(x, h - 7, 7, 1, rgb(0xa8c8e0));
-                    self.im.ball(x as f32 + 3.5, h as f32 - 10.0, 4.6, 4.0, 0x4f9a48);
-                    for (i, j) in [(1, -12), (4, -13), (6, -10), (2, -9)] {
-                        self.im.rect(x + i, h + j, 2, 2, rgb(0xf05868))
-                    }
-                }
-            }
-            2 => {
-                for (x, y, s, c) in [
-                    (dx - 7, h - 3, 4.6f32, 0xf08830u32),
-                    (dx - 11, h - 8, 3.4, 0xf0a848),
-                    (dx + 24, h - 3, 4.8, 0xe87828),
-                    (dx + 20, h - 8, 2.8, 0x8aa850),
-                ] {
-                    self.im.ball(x as f32, y as f32, s, s * 0.8, c);
-                    for k in [-1, 1] {
-                        self.im.over(x + k * 2, y, tone(rgb(c), -1.3));
-                        self.im.over(x + k * 2, y - 1, tone(rgb(c), -1.3))
-                    }
-                    self.im.rect(x, y - (s * 0.8) as i32 - 1, 1, 2, rgb(0x5a7a38))
-                }
-            }
-            _ => {
-                for x in d {
-                    self.im.rect(x + 1, h - 4, 5, 4, rgb(0x9a4a40));
-                    for k in 0..4 {
-                        let e = k;
-                        self.im.rect(x + 3 - e, h - 16 + k * 3, 1 + e * 2, 3, ramp(0x3a7a58)[2 - (k % 2) as usize])
-                    }
-                    self.im.rect(x + 3, h - 18, 1, 2, rgb(0xffe070));
-                    for (i, j, c) in [(2, -12, 0xf05050u32), (4, -9, 0xffd860), (1, -7, 0x70b0f0)] {
-                        self.im.set(x + i, h + j, rgb(c))
-                    }
-                }
-            }
-        }
-        // wreath
+    fn wreath(&mut self, dx: i32, h: i32) {
         let c = [[0x68b050u32, 0xf8a0c0], [0x4f9a48, 0xffe070], [0xc07838, 0xe84838], [0x3a7a58, 0xe84848]][self.season];
         let (wx, wy) = (dx as f32 + 8.0, h as f32 - 27.0);
         for k in 0..14 {
@@ -645,35 +734,6 @@ impl B {
             if k % 4 == 0 {
                 self.im.set((wx + a.cos() * 3.4) as i32, (wy + a.sin() * 3.4) as i32, rgb(c[1]))
             }
-        }
-    }
-    pub fn planter(&mut self, x: i32, y: i32, w: i32) {
-        let c = [[0xf07898u32, 0xffe070], [0xf05048, 0xffffff], [0xf09030, 0xc84878], [0xd83848, 0xf4f8ff]][self.season];
-        self.im.rect(x, y, w, 4, rgb(0x8a5a3c));
-        self.im.rect(x, y, w, 1, rgb(0xb8804c));
-        self.im.rect(x, y + 3, w, 1, rgb(0x5a3a2c));
-        if self.season == 3 {
-            // nothing flowers now: snow in the box, and a sprig or two of fir
-            for i in 0..w {
-                let h = (hash(i / 3, x, 4) % 2) as i32;
-                self.im.rect(x + i, y - 1 - h, 1, 2 + h, rgb(if i % 5 == 4 { 0xd4e2f4 } else { 0xf4f8ff }))
-            }
-            for i in (3..w - 2).step_by(7) {
-                let g = ramp(0x3a7a58);
-                self.im.rect(x + i, y - 5, 1, 4, g[1]);
-                self.im.set(x + i - 1, y - 3, g[2]);
-                self.im.set(x + i + 1, y - 3, g[2]);
-                self.im.set(x + i, y - 6, g[3])
-            }
-            return;
-        }
-        for i in 0..w {
-            let h = (hash(i, x, 4) % 3) as i32;
-            self.im.rect(x + i, y - h, 1, h + 1, ramp(0x4f9a48)[1 + (i % 3) as usize]);
-        }
-        for i in 0..w / 2 {
-            let k = hash(i, x, 8);
-            self.im.rect(x + i * 2, y - 1 - (k % 3) as i32, 2, 1, rgb(c[(k / 7 % 2) as usize]))
         }
     }
     pub fn door(&mut self, x: i32, y1: i32, col: u32, round: bool) {
@@ -737,6 +797,17 @@ impl B {
         self.im.rect(x - 4, y1 - 2, w + 8, 1, rgb(0xe4e0e4));
         self.im.rect(x - 4, y1 - 1, w + 8, 1, rgb(0x7a7688));
     }
+    /// A pair of doors under one lintel, meeting at `mid`.
+    pub fn doors(&mut self, mid: i32, y1: i32, col: u32) {
+        self.door(mid - 17, y1, col, false);
+        for y in y1 - 44..y1 {
+            for i in 0..24 {
+                let c = self.im.get(mid - 1 - i, y);
+                self.im.set(mid + i, y, c)
+            }
+        }
+        self.im.rect(mid, y1 - 36, 1, 36, tone(rgb(col), -2.4))
+    }
     pub fn chimney(&mut self, x: i32, y: i32, h: i32) {
         self.wall(x, y, 10, h, Wall::Brick, 0x9a5a50);
         for j in 0..h {
@@ -776,128 +847,36 @@ impl B {
             }
         }
     }
-    /// Hanging sign with a little emblem.
-    pub fn sign(&mut self, x: i32, y: i32, w: i32, h: i32, board: u32, emblem: &str) {
-        self.beam(x, y, w, h, board);
-        let (cx, cy) = (x + w / 2, y + h / 2);
-        let p = |b: &mut B, v: &[(i32, i32, i32, i32, u32)]| {
-            for (dx, dy, w, h, c) in v {
-                b.im.rect(cx + dx, cy + dy, *w, *h, rgb(*c))
+    /// A trade sign hung from two hooks, its lower edge at `foot` and its middle at `mid`.
+    pub fn sign(&mut self, mid: i32, foot: i32, what: &str) {
+        let im = signs::board(what);
+        let (x, y) = (mid - im.w / 2, foot - im.h);
+        // it stands off the wall a little
+        for i in 0..im.w {
+            for d in 0..2 {
+                let c = self.im.get(x + i, foot + d);
+                if c != 0 {
+                    self.im.set(x + i, foot + d, tone(c, -1.4))
+                }
             }
-        };
-        match emblem {
-            "lantern" => p(
-                self,
-                &[
-                    (-1, -5, 3, 1, 0x4a3828),
-                    (-3, -4, 7, 1, 0xf4d070),
-                    (-3, -3, 7, 6, 0xffe890),
-                    (-1, -2, 3, 4, 0xffffff),
-                    (-3, 3, 7, 1, 0xf4d070),
-                    (-3, -3, 1, 6, 0x4a3828),
-                    (3, -3, 1, 6, 0x4a3828),
-                ],
-            ),
-            "sack" => p(self, &[(-3, -2, 6, 6, 0xf4e4c0), (-2, -4, 4, 2, 0xd8b888), (-1, 0, 2, 2, 0x60a840)]),
-            "anvil" => {
-                p(self, &[(-5, -2, 10, 3, 0x3a3848), (-2, 1, 4, 2, 0x3a3848), (-3, 3, 7, 1, 0x3a3848), (-5, -2, 10, 1, 0x8a88a0)])
-            }
-            "saw" => p(
-                self,
-                &[
-                    (-5, -1, 8, 3, 0xd8dce8),
-                    (-5, 2, 1, 1, 0xd8dce8),
-                    (-3, 2, 1, 1, 0xd8dce8),
-                    (-1, 2, 1, 1, 0xd8dce8),
-                    (1, 2, 1, 1, 0xd8dce8),
-                    (3, -2, 3, 4, 0x7a4a30),
-                ],
-            ),
-            "letter" => p(
-                self,
-                &[
-                    (-6, -4, 12, 8, 0xfff8ec),
-                    (-6, 3, 12, 1, 0xd0c0a0),
-                    (-5, -3, 2, 1, 0xa89878),
-                    (-3, -2, 2, 1, 0xa89878),
-                    (-1, -1, 2, 1, 0xa89878),
-                    (1, -2, 2, 1, 0xa89878),
-                    (3, -3, 2, 1, 0xa89878),
-                    (-1, 0, 2, 2, 0xb4503c),
-                ],
-            ),
-            "cross" => p(self, &[(-1, -4, 3, 9, 0xe85868), (-4, -1, 9, 3, 0xe85868)]),
-            "moth" => p(
-                self,
-                &[
-                    (-5, -3, 4, 5, 0xf4e8c0),
-                    (2, -3, 4, 5, 0xf4e8c0),
-                    (-1, -3, 3, 7, 0x6a4a80),
-                    (-4, -2, 2, 2, 0x8a60a0),
-                    (3, -2, 2, 2, 0x8a60a0),
-                ],
-            ),
-            "hen" => p(
-                self,
-                &[
-                    (-3, -1, 6, 4, 0xfff8ec),
-                    (1, -4, 3, 4, 0xfff8ec),
-                    (4, -2, 2, 1, 0xf0a030),
-                    (1, -5, 2, 1, 0xe04040),
-                    (-5, -3, 3, 3, 0xe8dccc),
-                ],
-            ),
-            "cup" => p(
-                self,
-                &[
-                    (-4, -2, 7, 5, 0xfff8ec),
-                    (3, -1, 2, 1, 0xfff8ec),
-                    (4, 0, 1, 1, 0xfff8ec),
-                    (3, 1, 2, 1, 0xfff8ec),
-                    (-3, -2, 5, 1, 0x9a5a34),
-                    (-5, 3, 9, 1, 0xd8c8b0),
-                    (-2, -5, 1, 2, 0xf4e8d8),
-                    (1, -5, 1, 2, 0xf4e8d8),
-                ],
-            ),
-            "book" => p(
-                self,
-                &[
-                    (-5, -3, 5, 7, 0xfff8ec),
-                    (1, -3, 5, 7, 0xf0e4cc),
-                    (0, -3, 1, 8, 0x7a4a30),
-                    (-4, -1, 3, 1, 0x8a7a70),
-                    (-4, 1, 3, 1, 0x8a7a70),
-                    (2, -1, 3, 1, 0x8a7a70),
-                    (2, 1, 3, 1, 0x8a7a70),
-                ],
-            ),
-            "loaf" => p(
-                self,
-                &[
-                    (-5, -1, 11, 4, 0xd89850),
-                    (-4, -3, 9, 2, 0xe8b468),
-                    (-5, 3, 11, 1, 0x9a6034),
-                    (-3, -2, 1, 3, 0xf8dca0),
-                    (0, -2, 1, 3, 0xf8dca0),
-                    (3, -2, 1, 3, 0xf8dca0),
-                ],
-            ),
-            "wheel" => p(
-                self,
-                &[
-                    (-1, -5, 2, 10, 0xe0b878),
-                    (-5, -1, 10, 2, 0xe0b878),
-                    (-3, -4, 6, 1, 0xc08848),
-                    (-3, 3, 6, 1, 0xc08848),
-                    (-4, -3, 1, 6, 0xc08848),
-                    (3, -3, 1, 6, 0xc08848),
-                    (-1, -1, 2, 2, 0x5a3a28),
-                ],
-            ),
-            "fish" => p(self, &[(-3, -2, 6, 4, 0x70b8e0), (3, -3, 2, 6, 0x4888c0), (-2, -1, 1, 1, 0x101020)]),
-            _ => {}
         }
+        if signs::bare(what) {
+            let bar = rgb(0x34303a);
+            self.im.rect(x - 1, y - 4, im.w + 2, 1, bar);
+            self.im.rect(x - 1, y - 5, im.w + 2, 1, rgb(0x74707c));
+            for h in [x + im.w / 4, x + im.w - 1 - im.w / 4] {
+                // down to wherever the thing itself begins
+                let n = (0..im.h).find(|&k| im.on(h - x, k)).unwrap_or(0);
+                for k in 0..4 + n {
+                    self.im.set(h, y - 4 + k, if k % 2 == 0 { bar } else { rgb(0x9c98a4) })
+                }
+            }
+        } else {
+            for h in [x + im.w / 2 - 5, x + im.w / 2 + 4] {
+                self.im.rect(h, y - 2, 1, 4, rgb(0x2c2024))
+            }
+        }
+        self.im.blit(&im, x, y)
     }
     pub fn ivy(&mut self, x: i32, y: i32, w: i32, h: i32, seed: u32) {
         let col = [0x5aa848u32, 0x3f8f44, 0xc86830, 0x7a8a78][self.season];
@@ -1143,7 +1122,6 @@ struct Lot {
     x0: i32,
     iw: i32,
     var: u32,
-    season: usize,
     lit: bool,
 }
 
@@ -1176,7 +1154,7 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
     };
     let (w, h) = (fw * 16 + 16, fh * 16 + up + 12); // the front wall has to be taller than the people
     let mut b = B::new(w, h, lit, season);
-    let lot = Lot { w, h, dx: 8 + door * 16, x0: 8, iw: fw * 16, var, season, lit };
+    let lot = Lot { w, h, dx: 8 + door * 16, x0: 8, iw: fw * 16, var, lit };
     let raise = match kind {
         "farmhouse" => farmstead::farmhouse,
         "inn" => village::inn,

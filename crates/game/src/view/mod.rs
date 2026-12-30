@@ -88,6 +88,10 @@ pub struct View {
     pub busy: bool,
     /// Only others are moving: half the frame rate is plenty.
     pub stir: bool,
+    /// The time to the instant, for what flies, runs or falls. Drawings that only change now and then go by the other clock.
+    pub now: f32,
+    /// Nothing is being saved: let falling things fall evenly too.
+    pub smooth: bool,
 }
 
 /// Which drawing of the ground: map, season, and the floor and day in the mine.
@@ -124,6 +128,8 @@ impl Default for View {
             hide_player: false,
             busy: false,
             stir: false,
+            now: 0.0,
+            smooth: false,
         }
     }
 }
@@ -139,6 +145,12 @@ struct Dc<'a> {
     sun: Sun,
     /// Down the mine, where lamplight throws the shadows.
     deep: bool,
+    /// Out of doors.
+    open: bool,
+    /// Leafy things that may stand in front of others, how much of a thing and of a person they cover before they thin
+    /// out, in hundredths, and what they may hide: which line it stands on and where it is.
+    leafy: Vec<(usize, i32, i32)>,
+    small: Vec<(i32, [i32; 4], bool)>,
 }
 
 impl Dc<'_> {
@@ -156,6 +168,36 @@ impl Dc<'_> {
     /// World-space quad with an explicit sort line.
     fn push(&mut self, z: i32, q: Quad) {
         self.items.push((z, Quad { x: q.x - self.cx as i16, y: q.y - self.cy as i16, ..q }))
+    }
+    /// The last thing drawn can hide others behind its leaves.
+    fn leaves(&mut self, things: i32, people: i32) {
+        self.leafy.push((self.items.len() - 1, things, people))
+    }
+    /// The last thing drawn is worth seeing through leaves.
+    fn worth(&mut self) {
+        if let Some((z, q)) = self.items.last() {
+            self.small.push((*z, [q.x, q.y, q.w, q.h].map(i32::from), false))
+        }
+    }
+    /// So is somebody standing here.
+    fn someone(&mut self, x: i32, y: i32, tall: i32) {
+        self.small.push((y, [x - 6 - self.cx, y - tall - self.cy, 12, tall], true))
+    }
+    /// Leaves thin out where they stand in front of something worth seeing.
+    fn part(&mut self) {
+        for &(i, things, people) in &self.leafy {
+            let (z, q) = self.items[i];
+            let [l, t, w, h] = [q.x, q.y, q.w, q.h].map(i32::from);
+            let hides = self.small.iter().any(|&(y, [a, b, c, d], person)| {
+                let wide = (l + w).min(a + c) - l.max(a);
+                let high = (t + h).min(b + d) - t.max(b);
+                y < z && wide > 0 && high > 0 && wide * high * 100 > c * d * if person { people } else { things }
+            });
+            if hides {
+                let a = (q.tint >> 24) * 0x80 / 255;
+                self.items[i].1.tint = q.tint & 0xff_ffff | a << 24
+            }
+        }
     }
     /// Indoors, the top of a wall is nearer than what stands beside or against it, so it hides whatever sticks out past it.
     fn tuck(&mut self, m: &Map) {
@@ -193,6 +235,7 @@ impl Dc<'_> {
         let x = tx * 16 + w * 8 - s.w as i32 / 2;
         let y = (ty + h) * 16 - s.h as i32;
         if z > -20000 {
+            self.rest(tx * 16 + w * 8, (ty + h) * 16, (w * 16).max(s.w as i32 - 8));
             self.cast(s, x, y + s.h as i32 - 1, false)
         }
         let seen = self.seen(x, y, s.w as i32, s.h as i32);
@@ -204,6 +247,14 @@ impl Dc<'_> {
 }
 
 impl View {
+    /// What falling things go by.
+    fn even(&self, t: f32) -> f32 {
+        if self.smooth {
+            self.now
+        } else {
+            (t * 15.0).floor() / 15.0
+        }
+    }
     /// A new one for another world.
     pub fn fresh(&self) -> View {
         View { ahead: self.ahead, ..Default::default() }
@@ -383,6 +434,9 @@ impl View {
             h: f.h,
             sun: if out && !night { Sun::at(hour, w.sky(), w.sun()) } else { Sun::default() },
             deep: id == MapId::Mine,
+            open: id.outdoor(),
+            leafy: vec![],
+            small: vec![],
         };
 
         self.liquid(w, &mut c, f, season, t);
@@ -407,6 +461,7 @@ impl View {
         }
         self.props(w, &mut c, season, lit, dusk, t);
         self.objects(w, &mut c, season, lit, t);
+        self.drops(w, &mut c);
         self.people(w, &mut c, t);
         if let Some(s) = &w.scene {
             self.staging(w, s, &mut c, season, t)
@@ -416,7 +471,7 @@ impl View {
                 self.monsters(mine, &mut c, t)
             }
         }
-        self.critters(w, &mut c, t, season, dusk);
+        self.critters(w, &mut c, self.now, season, dusk);
 
         if let Some((at, good)) = target {
             Self::marker(w, &mut c, at, good)
@@ -429,11 +484,14 @@ impl View {
         if !id.outdoor() && id != MapId::Mine {
             c.tuck(w.map(id))
         }
+        if w.scene.is_none() {
+            c.part()
+        }
         c.items.sort_by_key(|i| i.0);
         f.world.extend(c.items.iter().map(|i| i.1));
 
         if out && (!night || w.scene.as_ref().is_some_and(|s| s.sky.is_some())) {
-            weather::draw(w, c.a, f, (cx, cy), season, t)
+            weather::draw(w, c.a, f, (cx, cy), season, self.even(t))
         }
         let amb = ambient(w, hour, night);
         f.ambient = amb & 0xffffff;

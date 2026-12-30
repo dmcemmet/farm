@@ -16,7 +16,12 @@ pub const REACH: f32 = 30.0;
 
 pub const COOP_DOOR: (i32, i32) = (57, 16);
 
+/// The left leaf; the right one is a tile further on.
 pub const BARN_DOOR: (i32, i32) = (66, 16);
+
+pub fn at_barn_door(x: i32, y: i32) -> bool {
+    y == BARN_DOOR.1 && (0..2).contains(&(x - BARN_DOOR.0))
+}
 
 /// x, y, width, height
 pub const COOP_PLOT: (i32, i32, i32, i32) = (55, 13, 6, 4);
@@ -226,7 +231,7 @@ impl World {
                     self.sfx("door");
                     return self.warp(MapId::Coop, e.0, e.1);
                 }
-                if self.barn > 0 && (tx, ty) == BARN_DOOR {
+                if self.barn > 0 && at_barn_door(tx, ty) {
                     let e = interior_entry(MapId::Barn);
                     self.sfx("door");
                     return self.warp(MapId::Barn, e.0, e.1);

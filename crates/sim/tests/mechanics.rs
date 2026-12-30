@@ -24,6 +24,17 @@ fn finish_scene(w: &mut World) {
     }
     panic!("scene {:?} never ended", w.scene.as_ref().map(|s| (s.id.clone(), s.pc)));
 }
+/// Walk over whatever has come loose.
+fn collect(w: &mut World) {
+    while let Some(d) = w.drops.iter().find(|d| d.map == w.p.map).cloned() {
+        let n = w.drops.len();
+        (w.p.x, w.p.y) = (d.x, d.y + 2.0);
+        for _ in 0..60 {
+            w.tick(1.0 / 60.0, &Control::default())
+        }
+        assert!(w.drops.len() < n, "{} stayed on the ground", d.what.id.key())
+    }
+}
 fn next_day(w: &mut World) {
     w.end_day(false);
     if w.scene.is_some() {
@@ -120,6 +131,7 @@ fn turnips_grow_when_watered() {
     assert!(w.soil[&t].crop.as_ref().unwrap().ripe());
     w.p.map = MapId::Farm;
     assert!(w.harvest(t.0, t.1));
+    collect(&mut w);
     assert_eq!(w.p.count(it("turnip")), 1);
     assert!(w.p.xp[S_FARM_] > 0);
 }
@@ -213,7 +225,46 @@ fn tools_only_tire_you_when_they_work() {
         w.perform(it("axe"), (45, 24), 0)
     }
     assert!(w.p.stamina < s);
+    assert_eq!(w.p.count(it("wood")), 0);
+    collect(&mut w);
     assert!(w.p.count(it("wood")) >= 9);
+}
+
+#[test]
+fn what_comes_loose_waits_until_there_is_room() {
+    let mut w = world();
+    w.p.map = MapId::Farm;
+    w.freeze_time = true;
+    w.remove(MapId::Farm, 45, 24);
+    w.put(MapId::Farm, 45, 24, Obj::Rock { kind: 0, hp: 1 });
+    // a bag full of odds and ends
+    for (i, s) in w.p.inv.iter_mut().enumerate() {
+        *s = Some(Stack { q: 3, ..Stack::new(ItemId(i as u16), 1) })
+    }
+    (w.p.x, w.p.y) = (45.5 * 16.0, 25.6 * 16.0);
+    w.pick(45, 24, 0, false);
+    let lying: u32 = w.drops.iter().map(|d| d.what.n).sum();
+    assert!(lying >= 1);
+    let stand = |w: &mut World| {
+        let mut told = 0;
+        for _ in 0..180 {
+            w.tick(1.0 / 60.0, &Control::default());
+            told += w.ev.drain(..).filter(|e| matches!(e, Ev::Toast(s) if s.contains("full"))).count()
+        }
+        told
+    };
+    let told = stand(&mut w);
+    assert!(told <= 1, "said {told} times");
+    assert_eq!(w.drops.iter().map(|d| d.what.n).sum::<u32>(), lying);
+    assert!(w.ship.is_empty());
+    // it is still there next time, and a place in the bag is enough
+    let text = w.save().unwrap();
+    let mut w = World::load(&text).unwrap();
+    w.freeze_time = true;
+    w.p.inv[20] = None;
+    collect(&mut w);
+    assert!(w.p.inv[20].is_some());
+    assert_eq!(w.drops.len(), 0);
 }
 
 #[test]
@@ -1658,4 +1709,17 @@ fn every_third_blow_is_a_full_one() {
     assert_eq!(w.dents[&(MapId::Farm, 45, 24)], 5);
     w.remove(MapId::Farm, 45, 24);
     assert!(w.dents.is_empty())
+}
+
+#[test]
+fn a_request_can_be_taken_before_the_goods_are_there() {
+    let mut w = world();
+    w.roll_requests();
+    let (item, n, gold, before) = (w.requests[0].item, w.requests[0].n, w.requests[0].gold, w.p.gold);
+    w.p.take(item, w.p.count(item));
+    w.take_request(0);
+    assert!(w.requests[0].taken && w.p.gold == before);
+    w.give(Stack::new(item, n));
+    w.fill_request(0);
+    assert_eq!(w.p.gold, before + gold)
 }
