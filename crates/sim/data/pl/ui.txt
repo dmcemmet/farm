@@ -515,7 +515,7 @@ There you are, {}! = Tu jesteś, {0}!
 Mustn't grumble. = Nie ma co narzekać.
 See you at the inn? = Do zobaczenia w gospodzie?
 And to you! = I wzajemnie!
-Dear {},\n\nIf you're reading this I've gone to see what's on the other side of the hedge.\n\nThe farm is yours. So is the chair by the kitchen window, the bad tap and the good knife. There's something else I'm leaving you, and I'm sorry, because it isn't finished.\n\nThe light was never mine, dear. I only carried it. Ask the moth. Ask Hesper, on a clear day. And if you ever find my sister, tell her I kept her chair.\n\nAll my love, and mind the thistles,\nOdile = {0=},\n\njeśli to czytasz, to znaczy, że poszłam sprawdzić, co jest po drugiej stronie żywopłotu.\n\nFarma jest twoja. Krzesło pod kuchennym oknem, zły kran i dobry nóż też. Zostawiam ci jeszcze coś i przepraszam, bo nie jest skończone.\n\nTo światło nigdy nie było moje, skarbie. Ja je tylko niosłam. Zapytaj ćmy. Zapytaj Hesper, w pogodny dzień. A jeśli kiedyś znajdziesz moją siostrę, powiedz jej, że zatrzymałam jej krzesło.\n\nŚciskam mocno i uważaj na osty,\nOdile
+Dear {},\n\nIf you're reading this I've gone to see what's on the other side of the hedge.\n\nThe farm is yours. So is the chair by the kitchen window, the bad tap and the good knife. There's something else I'm leaving you, and I'm sorry, because it isn't finished.\n\nThe light was never mine, dear. I only carried it. Ask the moth. Ask Hesper, on a clear day. And if you ever find my sister, tell her I kept her chair.\n\nAll my love, and mind the thistles,\nOdile = {0=},\n\njeśli to czytasz, to znaczy, że poszłam sprawdzić, co jest po drugiej stronie żywopłotu.\n\nFarma jest twoja. Krzesło pod kuchennym oknem, cieknący kran i ten dobry nóż też. Zostawiam ci jeszcze jedno i przepraszam, bo nie zdążyłam tego dokończyć.\n\nTo światło nigdy nie było moje, skarbie. Ja je tylko niosłam. Zapytaj ćmę. Zapytaj Hesper, w pogodny dzień. A jeśli kiedyś znajdziesz moją siostrę, powiedz jej, że zatrzymałam jej krzesło.\n\nŚciskam mocno i uważaj na osty,\nOdile
 Married to you = W małżeństwie z tobą
 Sweethearts = Chodzicie ze sobą
 Single = Serce wolne
@@ -1360,3 +1360,5 @@ The shrine in the Whisperwood has been drawn anew. = Kapliczka w Szeptoborze zos
 The toolbar no longer covers the door when you're indoors. = Pasek narzędzi nie zasłania już drzwi, kiedy jesteś w środku.
 The 'Patient Annie', out of Wickmere. She has been waiting for the tide since before the pier. = „Cierpliwa Anna” z Wickmere. Czeka na przypływ, odkąd jeszcze nie było tu mola.
 Warm straw, and a hen who would like some privacy. = Ciepła słoma i kura, która prosi o odrobinę prywatności.
+The Polish in the opening scenes and first greetings sounds the way people talk. = Pierwsze sceny i powitania po polsku brzmią tak, jak mówią ludzie.
+Fences have proper corners, and their sides are joined up from post to post. = Płoty mają porządne narożniki, a ich boki łączą się od słupka do słupka.

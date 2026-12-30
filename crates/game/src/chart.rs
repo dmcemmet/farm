@@ -305,6 +305,8 @@ pub fn draw(w: &World, id: MapId) -> Img {
                     ),
                 ))
             }
+            // the side of a fence, which only runs up and down
+            "rail" if p.var & 3 == 0 => marks.push((p.y + p.h, p.x, Mark::Prop("railv".into(), p.w))),
             n => marks.push((p.y + p.h, p.x, Mark::Prop(n.into(), p.w))),
         }
     }
@@ -721,8 +723,8 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             im.rect(cx - 3, base - 5, 7, 5, INK);
             im.rect(cx - 2, base - 4, 5, 3, rgb(0xc49858))
         }
-        "rail" | "picket" => im.rect(cx - wide / 2, base - 2, wide.max(3), 1, mix(INK, rgb(0xa87c50), 0.5)),
         "railv" => im.rect(cx, base - 4, 1, 4, mix(INK, rgb(0xa87c50), 0.5)),
+        "rail" | "picket" => im.rect(cx - wide / 2, base - 2, wide.max(3), 1, mix(INK, rgb(0xa87c50), 0.5)),
         "tallgrass" | "beachgrass" => {
             ink(im, cx - 1, base - 2, 0.35);
             ink(im, cx, base - 1, 0.35);

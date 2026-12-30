@@ -38,6 +38,9 @@ impl View {
             {
                 continue;
             }
+            if k == "rail" {
+                c.fence_run(p.var as u8, p.x, p.y, z, 0xc8a078)
+            }
             match k {
                 "oaktree" | "birchtree" | "mapletree" | "bigtree" | "pinetree" | "ancienttree" => {
                     let kind = match k {
@@ -115,7 +118,7 @@ impl View {
                 "trough" => (w.hay > 0) as u32,
                 "flowerbed" => p.w as u32 * 1000 + p.var % 7,
                 "cavelight" => m.biome,
-                "hedge" | "chair" | "armchair" | "grave" | "searock" | "anchor" => p.var,
+                "hedge" | "chair" | "armchair" | "grave" | "searock" | "anchor" | "rail" => p.var,
                 "bench" => 1,
                 _ => p.var % 12,
             };
@@ -807,9 +810,10 @@ impl View {
                 Obj::Deco(i) => {
                     let k = i.key();
                     if k == "fence" {
-                        let f = |a: i32| matches!(objs.get(&(a, y)), Some(Obj::Deco(j)) if j == i) as u32;
-                        let mask = f(x - 1) | f(x + 1) << 1;
-                        let sp = c.get("fence", &[mask], || art::props::fence(mask as u8, 0xb8804c));
+                        let ties =
+                            art::props::fence_ties(|a, b| matches!(objs.get(&(x + a, y + b)), Some(Obj::Deco(j)) if j == i));
+                        c.fence_run(ties, x, y, z, 0xb8804c);
+                        let sp = c.get("fence", &[ties as u32], || art::props::fence(ties, 0xb8804c));
                         c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
                         continue;
                     }

@@ -93,7 +93,6 @@ fn main() {
         "lamppost",
         "flowers",
         "rail",
-        "railv",
         "bush",
         "flame_shrine",
         "standing_stone",

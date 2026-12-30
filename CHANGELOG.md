@@ -2,6 +2,11 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.2.7
+
+- The Polish in the opening scenes and first greetings sounds the way people talk.
+- Fences have proper corners, and their sides are joined up from post to post.
+
 ## 0.2.6
 
 - The shops, the workshops and the homes behind them each have a layout of their own.

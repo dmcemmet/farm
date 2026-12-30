@@ -1,6 +1,6 @@
 [maren]
 Szkutniczka i rybaczka
-Ktoś nowy na pomoście! Ty pewnie od Odile, z rodziny. Jestem Maren i buduję łodzie, których nikt jeszcze nie zamówił.
+Ktoś nowy na pomoście! Ty pewnie z rodziny Odile. Jestem Maren i buduję łodzie, których nikt jeszcze nie zamówił.
 Przypływ to lepszy zegar niż ta zakurzona wieża. Wypływasz na śniadanie, wracasz na plotki.
 Widzisz ciemne kształty w wodzie? To ryby. Rzucaj tuż przed nie, nie na nie.
 Każda łódź, którą kończę, dostaje imię po kimś, kto mówił, że mi się nie uda.
@@ -105,7 +105,7 @@ Och, eee. To... raczej nie nadaje się do ciasta, prawda?
 Zrobiłem czterdzieści placków. Jest nas trzydzieści jeden osób. Policzyłem i czuję się świetnie.
 [juniper]
 Kustoszka muzeum
-Ty jesteś... nie, nie mów. Wickfield! Rodzina Odile, trzecie pokolenie w bok! Wiedziałam, bo mam cię w księdze. Jestem Juniper.
+Nie, nie, nie mów! Wickfield! Rodzina Odile! Wiedziałam, mam cię w księdze. Jestem Juniper.
 Muzeum płaci wdzięcznością, a czasem nagrodami. Przynoś mi wszystko, co stare i dziwne.
 Tam, gdzie ziemia w kopalni i na plaży wygląda jak ruszana przez robaki, leżą artefakty. Kop delikatnie. Albo w ogóle kop.
 W kronikach miasteczka jest dziura długości dokładnie jednej nocy. Sprzed trzydziestu lat. Nie daje mi spać.
@@ -131,7 +131,7 @@ To święto jest starsze niż ratusz. Mam jedenaście ciekawostek. Mogę?
 [caspian]
 Wędrowny bard
 Ach, następca rzepowego tronu! Jestem Caspian Rook. Do usług: pieśni, opowieści i skromny niezapłacony rachunek w barze.
-Zatrzymałem się tu tylko na jedną noc. Było to dość dawno temu. To bardzo długa noc.
+Zatrzymałem się tu tylko na jedną noc. To było dość dawno temu. Bardzo długa noc.
 Każde miasteczko ma pieśń, której nie chce śpiewać. Wasze milknie przy słowie „latarnia”.
 Zapytaj, jak przechytrzyłem barona. Nie o zakończenie. Tylko o pierwszą połowę.
 Wiosna! Fatalna do pisania piosenek. Wszyscy są za szczęśliwi, żeby mnie potrzebować.
@@ -155,8 +155,8 @@ Płacono mi gorzej. Raz.
 Zachowaj dla mnie taniec, kieliszek albo alibi.
 [linnea]
 Lekarka
-Doktor Frost. Po godzinach Linnea, a podobno kiedyś będę miała jakieś „po godzinach”. Czy ty porządnie jadasz?
-Jak padniesz w kopalni, ktoś musi cię do mnie przynieść. Zwykle Emeric, i potem narzeka. Dlatego najpierw zjedz.
+Doktor Frost. Prywatnie Linnea, choć nie pamiętam, kiedy ostatnio miałam czas być prywatnie. Jadasz coś porządnego?
+Jak zasłabniesz w kopalni, ktoś musi cię do mnie dotaszczyć. Zwykle Emeric, a potem narzeka. Więc najpierw coś zjedz.
 Kładź się przed północą. To nie rada, to recepta.
 Przyjechałam na rok. Ale we wsi wciąż ktoś obijał sobie kolana i łokcie, więc zostałam.
 Katar sienny, odciski i trzy osobne wypadki z latawcem. Czyli wiosna.
@@ -181,7 +181,7 @@ Mam bandaże. Zawsze mam bandaże. No już, baw się dobrze.
 [emeric]
 Kowal
 Emeric, kowal. Przynoś rudę, sztabki albo tępe narzędzia. Pogawędki płatne osobno. ...To był żart.
-Pięć sztabek i trochę monet, a rano oddam narzędzie ostrzejsze.
+Przynieś pięć sztabek i trochę monet, a rano odbierzesz narzędzie ostrzejsze niż kiedykolwiek.
 Miedź jest na górze, a żelazo za wodą. Srebro leży pod korzeniami, a złoto tam, gdzie płonie. O tym, co niżej, nie rozmawiam.
 Skały, które na ciebie patrzą, to nie skały. Bij pierw{szy|sza}.
 Wszyscy chcą motyki. Zrobiłem dziewięć. Zamykam oczy i widzę motyki.
