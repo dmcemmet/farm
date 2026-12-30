@@ -15,6 +15,7 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - A faint square shows what you can click.
 - A bed left empty slowly goes back to grass. Plant it or hoe it again to keep it.
 - Wild animals and birds are rarer, and each keeps to its own seasons and hours. Bats fly only at night.
+- Barnaby, Vesper and Nell no longer introduce themselves twice.
 - A new farm never takes the place of one you already have.
 - Mr Varley comes to town with a plan for a factory, and it is up to you to see him off.
 - Your neighbours have an opinion about Mr Varley, and he talks to you like anyone else.

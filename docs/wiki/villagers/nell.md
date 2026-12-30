@@ -4,7 +4,7 @@
 
 <img src="../img/people/nell.png" alt="Nell" width="192">
 
-> Is that your wheat? I could tell, because it's got manners. I'm Nell Fell. Yes, it rhymes, and I've heard all the jokes.
+> Is that your wheat? I could tell, because it's got manners. It's Nell Fell, by the way, the whole of it. Yes, it rhymes, and I've heard all the jokes.
 
 A miller whose mill was taken by a flood. She followed a flour cart forty miles to see who was buying, and stayed to bake with Toby.
 

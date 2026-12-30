@@ -1058,6 +1058,7 @@ Hold the mouse button and move along a row: your farmer follows and does the wor
 A faint square shows what you can click. = Delikatny kwadrat pokazuje, co można kliknąć.
 A bed left empty slowly goes back to grass. Plant it or hoe it again to keep it. = Pusta grządka powoli zarasta trawą. Obsiej ją albo skop, żeby ją zachować.
 Wild animals and birds are rarer, and each keeps to its own seasons and hours. Bats fly only at night. = Dzikie zwierzęta i ptaki widać rzadziej, a każde ma swoje pory roku i dnia. Nietoperze latają tylko nocą.
+Barnaby, Vesper and Nell no longer introduce themselves twice. = Barnaby, Vesper i Nell nie przedstawiają się już dwa razy.
 A new farm never takes the place of one you already have. = Nowa farma nigdy nie zajmie miejsca tej, którą już masz.
 The day so far is kept. = Dzisiejszy dzień też się zapisze.
 Restart now = Uruchom ponownie

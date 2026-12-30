@@ -1,6 +1,6 @@
 [barnaby]
 Burmistrz Wickmere
-Dzień dobry! Jestem Barnaby i mieszkam przy rynku. Aha, i jestem burmistrzem. Zawsze zapominam o tym wspomnieć. Twoja cioteczna babka Odile była... no cóż. Bardzo się cieszymy, że jesteś.
+Miło cię znowu widzieć! Udało się znaleźć narzędzia i nasiona rzepy? To dobrze. Twoja cioteczna babka Odile była... no cóż. Bardzo się cieszymy, że jesteś.
 To dzięki tablicy na rynku miasteczko jakoś się kręci. Każda przysługa zwiększa naszą sławę!
 Sprzedaż towarów, pomoc sąsiadom, dary dla muzeum: wszystko liczy się do rangi miasteczka.
 Nasza latarnia? Och, teraz to wyłącznie ozdoba. Może porozmawiamy o czymś innym? Piękna pogoda!
@@ -267,7 +267,7 @@ Z kadłuba zeskrobywałam lepsze.
 Pierwsza kolejka na twój koszt! Taka tradycja! Właśnie ją zaczęłam!
 [vesper]
 Duch ćmy z latarni
-Widzisz mnie? Och... och, tak dawno nikt nie spojrzał w górę. Jestem Vesper i strzegłam tu światła razem z Odile.
+Znów tu jesteś! I nadal mnie widzisz. Och... tak dawno nikt nie spojrzał w górę. Ostatnia była Odile.
 Uprawiaj, naprawiaj, kop, twórz. Wszystko to zostawia Esencję. Przynoś ją tutaj, a nauczę twoje ręce nowych sztuczek.
 Nie jem zasłon. Ja je *doceniam*.
 W Wysokiej Latarni mieszkały kiedyś cztery płomienie: Korzeń, Przypływ, Żar i Mróz. Zatonęły, gdy zgasła.

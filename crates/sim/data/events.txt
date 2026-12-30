@@ -10,6 +10,7 @@ fade in
 wait 0.6
 say barnaby [happy]There you are! Mind the thistles, mind the rake, mind the... everything, really. Welcome to Wickfield Farm!
 move barnaby 40 24
+say barnaby I'm Barnaby Quill, and I live by the square. Oh, and I'm the mayor. I always forget to say that.
 say barnaby Your great-aunt Odile ran this place alone for thirty years. She left it to you. She was very exact about it.
 say barnaby [sad]It has run a little wild since. The storms had the roof off the barn, and the coop, and a bit of the house. The village is much the same, if I'm honest.
 say barnaby Walk up to any of the ruins when you've some timber to spare. Bram's people will do the climbing.

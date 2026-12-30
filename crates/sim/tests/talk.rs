@@ -184,3 +184,20 @@ fn people_know_each_other() {
         assert!(k.len() >= 6, "{} only knows {}", DATA.npcs[i].id, k.len())
     }
 }
+
+#[test]
+fn nobody_introduces_themselves_twice() {
+    // whoever gives their name in a scene has done it by the time you first talk to them
+    let scenes = include_str!("../data/events.txt");
+    let names = |s: &str, first: &str| ["I'm", "I am"].iter().any(|i| s.contains(&format!("{i} {first}")));
+    let mut told = vec![];
+    for n in &DATA.npcs {
+        let say = format!("say {} ", n.id);
+        if scenes.lines().any(|l| l.starts_with(&say) && names(l, &n.first)) {
+            let intro = &n.lines.iter().find(|l| l.0 == "intro").unwrap().1;
+            assert!(!names(intro, &n.first), "{} says it again: {intro}", n.first);
+            told.push(n.id.as_str())
+        }
+    }
+    assert!(told.contains(&"barnaby"), "the mayor never says who he is: {told:?}");
+}
