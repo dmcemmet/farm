@@ -1,0 +1,406 @@
+# What you have found out about everybody, in the order it is told: who.when|text
+# when: a chapter of their story by its number; f.flag; q.quest that is done. Each line must make sense next to any other, or alone.
+# It is about them, so it says 'he' or 'she' when the line before must be about them too, and their name when it can come first.
+alder.1|People used to climb up to Alder looking for wisdom, and he gave them soup. The truth is that he went up there to get away from something.
+alder.2|In his old miner's hat there was a pressed foxglove that he couldn't explain. His hand still knew how to lift that hat at somebody's gate.
+alder.3|The gate was Hesper's. He used to walk her home on Saturdays, and he had bought a ring. When he came up out of the mine he forgot that there was anyone to leave.
+alder.4|Seventeen men were lost in the dark on the night of the flood, and a girl with a lamp counted them up the stairs. Alder was the last. He asked, 'What about you?'
+alder.q.act4|It was Isolde who counted the last of the miners out. She had put her own scarf round Alder's neck before she went back down.
+alder.5|For thirty years he had meant to go down on his knees and thank Isolde. She wouldn't hear of it. 'Don't be daft,' she says, and pulls him up again.
+alder.6|The ring had been in the toe of his left boot all along. Hesper keeps it on her knitting needle now, and it clicks when she knits.
+alder.f.did_temple|Far under the mine he found out how the first lampkeepers had managed: they took turns. Alder had been standing guard all by himself.
+alder.f.quiet_bell|Alder doesn't stand guard alone any more. A bell hangs by the mine gate, and there is a list of whose day it is.
+alder.7|For the children's sake he walked back under that arch, and showed them that the mine is only a dark place, as far as the first bend.
+alder.8|One night he fell on the path and couldn't get up. He had always thought that he would like to go that way, under the stars. All he could think about was soup with Hesper on Wednesday.
+alder.9|He came down off the mountain with one chair and moved in with her. Some mornings she asks him who he is, and he tells her.
+alder.10|After ten years he gave you the second bowl from his shelf. It had been yours since the first winter.
+ambrose.1|Nineteen clocks in Ambrose's book all stopped at four minutes past eleven on the same night, and started again an hour later. He took every one of them apart and found nothing wrong.
+ambrose.2|He isn't at the dentist once a month, whatever Sunniva thinks. He is up on the clock tower with an oil can.
+ambrose.3|He has noticed that his wife is losing her sight. She put salt in his tea. He drank it, and told her that it was delicious.
+ambrose.4|So he made her a clock that can be read with the fingers, with a bird, a cup and a moon in place of the numbers.
+ambrose.5|He has nobody to leave his tools to. Then he looked across the bench and saw how quietly Emeric can hold a hairspring.
+ambrose.6|Leopold, his old apprentice, went away to make cannon. He came back at sixty in a fine coat, and couldn't look Ambrose in the eye.
+ambrose.7|He has found the lost hour. Isolde shut the door at four minutes past eleven, and Odile held on to the lamp for an hour more. The clocks had waited with her.
+ambrose.8|When he was ill in bed he heard Sunniva wind all fifty-one clocks in the dark, finding each keyhole with her fingers.
+ambrose.9|He is giving the clocks away, one to each house, so that they won't all stop on the same day.
+ambrose.10|His last clock took ten years. It has no hands and no numbers, and it only ticks.
+barnaby.1|Barnaby hid behind a hedge with a letter from the Coast Council. They had been asking whether Wickmere was worth keeping on the map.
+barnaby.2|One drawer of his desk is locked. He says that it's the emergency biscuits.
+barnaby.q.act3|Barnaby was the young mayor when the mine flooded, and he begged Odile to put the Long Lantern out. Then the forgetting came, and he was grateful for it.
+barnaby.3|For thirty years he walked the long way to work, so as not to pass the memorial. There is a space on it where a name ought to be, and he is the reason.
+barnaby.4|He cut a page out of the town ledger. He could never make himself burn it, and carried it in his coat instead.
+barnaby.5|He wrote two letters, one to resign and one to stay, and asked himself whether a man who had lied to his own town should be looking after it.
+barnaby.6|He wrote thirty-one drafts of an apology to Isolde. They all began with 'I', and that was what was wrong with them.
+barnaby.7|He isn't the mayor any more. The first morning he put on his cap, and then remembered that nobody needed him before breakfast.
+barnaby.8|After thirty-four years of trying, his beans came up. Each of them has a flag and a name, and one is called after a pothole.
+barnaby.9|He asked Hesper whether she was angry with him for the years that she lost. She put her knitting down before she answered.
+barnaby.10|After ten years he read the whole roll aloud from the bandstand, and he read Isolde's name first. She answered, 'Here.'
+bettany.1|Bettany once had everything packed to leave Wickmere. When she came down for the last box, Cass had unpacked a chipped cup and made her tea in it.
+bettany.2|Every year, at the same time, Cass rows out without a line and just sits there. It's where his brother was lost.
+bettany.3|She went out there with him. She was sick four times, and she would do it again, so that he needn't be alone with it.
+bettany.4|A man came selling nets made by a machine, for half her price, and she began to feel a hundred years old.
+bettany.5|Then the Fishers' Guild came to ask about her knot, the one that catches the others when they go. It's in their book now, and it's called the Bettany.
+bettany.6|An older boy called Finn simple, and he stopped being a gull. Bettany found him sitting under the bed.
+bettany.7|Cass was once a whole day late coming home. She scrubbed the step until there was hardly any step left.
+bettany.8|Up the coast she walked past the house that she had nearly lived in. It still has a green door, and she was glad to go home.
+bettany.9|Finn has gone north. His bed had nine pebbles and a feather in it, and she made it up round them.
+bettany.10|She puts one gold knot into something for each of hers: Cass, Finn and you. That's the lot.
+bram.1|Nobody is allowed to put anything down on one of Bram's benches. It was Ilse's, his wife's. She died eleven years before you came.
+bram.2|Rowan showed him a carved owl. He wanted to say that it was beautiful, and what came out was, 'Good base.'
+bram.3|He spent nine days on shelves for Ottilie Crane that should have taken two. She kept finding something that wasn't quite right, and he didn't mind.
+bram.4|One morning he caught himself whistling. Then he looked at Ilse's bench, and felt like a thief.
+bram.5|He asked Ottilie to supper by offering her some more shelves. She worked out what he meant.
+bram.6|Ilse had left a fiddle half made. Bram and Rowan finished it together, he the straight parts and his son the scroll.
+bram.7|His hands are stiff in the mornings. Rowan pretends that he can't manage the measuring, and Bram pretends to believe him.
+bram.8|He and Ottilie never set a wedding day. They sit in two chairs of an evening, and at ten he walks home.
+bram.9|Rowan asked if his pupils could use Ilse's bench. There are children at it now, and it has scratches at last.
+bram.10|He came to check the step that he had put in at your house ten years before. It hadn't moved.
+caspian.1|Caspian has a song about Wickmere with two verses and a hole. He always means to be gone by autumn.
+caspian.2|He found out that Dot had never charged him. For two years she had been writing his room off as 'Entertainment'.
+caspian.3|He had his bag packed for the morning coach. His rule is to leave while people are still clapping, so that he never hears them stop.
+caspian.4|He stayed, and the song is finished. It has no ending. He had been trying to write a goodbye, and it wasn't one.
+caspian.5|His sister came to visit and told everyone the truth about the goat. The baron in his best story was their Uncle Pell, the grocer.
+caspian.6|He slipped on the ice and couldn't play for six weeks. He wasn't sure what he was for without it.
+caspian.7|Somebody in Saltreach was performing as Caspian Rook, cape and all. The worst of it was that he was good.
+caspian.8|He gave his Friday evening to a nervous girl with a pipe, and sat in the audience for once, facing the other way.
+caspian.9|The town named the bandstand after him. All his life he had wanted to be adored, and he tried to hide in a barrel.
+caspian.10|Twelve years after he had asked Dot for one night, he went to the desk and paid for it. One night, in full.
+cass.1|Cass carries an oar in his boat that he never uses. It has a D cut into it.
+cass.2|It was his brother Davy's. Cass had a cold on the night that Maren's mother sailed, and Davy went in his place.
+cass.3|Bettany came out in the boat with him and asked about Davy. Once he had started, he couldn't stop.
+cass.4|He told Finn whose net it is that hangs on their wall. Finn had always thought that it was only a net.
+cass.5|He was caught in fog so thick that he couldn't find the land. A light on Lantern Head brought him home.
+cass.6|He has taken on a lad from the new houses, who is so afraid of mistakes that he says sorry to the fish.
+cass.7|The Coast Council sent him a medal for the people he had pulled out of the water. He hid in the shed.
+cass.8|He wrote to Bettany on the back of a tide table. When he comes in and she's there, it is like the engine stops.
+cass.9|Finn took the boat out alone. Cass sat on the jetty until he came back, and understood what Bettany's evenings had been like.
+cass.10|After ten years he put Davy's oar in your hands. Your letter is cut beneath the D.
+dot.1|Dot only sits down 'because the chair was there'. When you met, she hadn't been further than the bridge for six years.
+dot.2|She steamed open Toby's letter from the city bakery. She has been proud of him ever since, and ashamed of herself.
+dot.3|Nobody ever asked her if she wanted the inn. Her mother handed her an apron, and she had wanted to be a ship's cook and see whales.
+dot.4|She took a whole day off. She went across the bay and sat in somebody else's inn, and a girl brought her a pie.
+dot.5|A thin gold ring turned up in her soup. Gus had been carrying it on the day she found him, and he has never known who it was for.
+dot.6|A stray dog has slept under table four for eight winters. She never gave him a name, so that it wouldn't count.
+dot.7|She has hired a girl to help, who stacks the cups upside down. Dot goes out into the yard until it passes.
+dot.8|On her birthday Maren took her out to sea, and she saw her whale. It had an eye like a wise old cow's.
+dot.9|She won't hand her grandmother's apron to anybody. She will hang it on the hook, and say that it's there.
+dot.10|Your hook by the door became a rail with twenty hooks, and yours is the first.
+edda.1|Edda knitted you a jumper, and remembered that she used to make very small ones, and put them away in a drawer.
+edda.2|She and Hollis never had the child that those were meant for. She isn't unhappy, but she never knew where to put all that love.
+edda.3|In the middle of the night she thought of the children who have no room of their own. It was the same hole, seen from the other side.
+edda.4|Four children came from the city for the summer, in thin little coats, and every jumper in the drawer fitted.
+edda.5|She has mended the Quills' old tapestry and put the red-haired girl back into it. Whoever picked her out had been careful, as if they hadn't wanted to.
+edda.6|Wynn came back to stay. Edda had made her a coat with plenty of room in the hems.
+edda.7|She is teaching Wynn to weave. Her first row went wrong four times, and Edda wouldn't let her cut it off.
+edda.8|When her loom broke, they found nine names cut inside the beam: every woman who had worked at it before her.
+edda.9|Wynn wanted to spend a winter helping at the home in Saltreach. Edda let down the last of the hem for her.
+edda.10|She leaves one mistake in everything that she weaves. After ten years she told you where to look for it.
+emeric.1|Emeric keeps a drawer full of iron flowers, as thin as paper. He says that it's practice for hinges.
+emeric.2|His grandmother found them and lined them up on the anvil. All she said was that the stems were too thick.
+emeric.3|The memorial had no gate, and he wanted to make one with everybody's flower on it. First he had to go round and ask.
+emeric.4|The gate is up, with twenty-six kinds of flower. Bram held Ilse's foxglove for a while, and called Emeric 'son'.
+emeric.5|A lady in Saltreach ordered a hundred iron roses, all the same. By the sixth it wasn't a rose any more, it was just Tuesday.
+emeric.6|Greta can't close her left hand now. He saw her crying over one nail, and didn't know what to do with it.
+emeric.7|One of his hinges broke, and a barn door came down right beside Hollis. He checked all the others, forty of them. They were good.
+emeric.8|He never used to put his mark on his work, in case it broke. Greta asked him, 'And if it doesn't?'
+emeric.9|His flowers were shown in the city. A man cried over the bee, and Emeric gave him his pie.
+emeric.10|He kept your first hoe for ten years, and engraved all the fields of your farm on its blade.
+finn.1|Finn had one question before he let you into the flock: what would you do if a smaller gull wanted your chip?
+finn.2|He stands next to his dad and helps him look at the sea. He doesn't know what they're looking for, and didn't like to ask.
+finn.3|He went right up the lighthouse with Tamsin. He thought that it would make him feel big. It made him want to look after everything.
+finn.4|Now he knows about Uncle Davy, who went into the sea and didn't come out. He thinks that the gull with the wonky wing is him, saying hello.
+finn.5|A boy called him simple, and he stopped being a gull.
+finn.6|Sunniva gave him a real drawing book. He draws what's there, and not what he thinks is there.
+finn.7|Oil from a ship caught the gulls, and they looked to him for help. The whole town washed birds for two days, and he held every one of them.
+finn.8|Nobody knows where the gulls go in summer. He means to find out, if only his mum would stop giving him bread.
+finn.9|He went north, and left Admiral Steve in your care.
+finn.10|He came back with a printed book about gulls. On the first page are a small boy and a farmer, both with their arms out.
+greta.1|Greta wanted to know what you would do if your light went out in the mine. She doesn't teach people who haven't thought about it.
+greta.2|Her husband Tom came home from the mine and said, 'I've left somebody, Greta.' By morning he had forgotten it. She hadn't.
+greta.3|She found Emeric's iron flowers, and her heart went like a hammer. And all she told him was that the stems were too thick.
+greta.4|It was Isolde that Tom had left. He had gone back down with a can of oil for her lamp, as far as a man could go.
+greta.5|A girl set up a smithy in the old stable, with the anvil at the wrong height. Greta told herself that it was none of her business, all the way up the path.
+greta.6|She has made her last nail. It took all morning, and it's bent.
+greta.7|After thirty-nine letters about the road, the Coast Council sent a man. She gave him a plum and said nothing, and he moved the line on his map.
+greta.8|Her heart is tired, the doctor says. Greta says that it has only been busy.
+greta.9|It took her eight years, but she stood behind Emeric and said, 'It's good.' And then she managed to stop there.
+greta.10|After ten years she laid her good hammer across your hands.
+gus.1|Gus remembers nothing before the day Dot found him on the beach. Sometimes he smells tar and oranges, and then it's gone.
+gus.2|Nettie found a ship that was lost that winter, the Marigold, with oranges on board. Her cook was an A. Costa.
+gus.3|There were nine people on that ship, and he was the only one who reached the beach.
+gus.4|He wrote to the port that she sailed from, and asked if anybody knew a loud cook with an A in his name.
+gus.5|He has a sister called Rosa. His name is Augustin, and the ladle with 'Gus' on it was his own.
+gus.6|Rosa came and made their mother's rice. He remembered a blue door with the sun on it, and that was enough.
+gus.7|He has lost his sense of taste, and that's why the stew has been so hot.
+gus.8|Juniper wanted his stew written down. He says that it's like writing down a hug.
+gus.9|He has asked Dot to dance every Friday for thirty years. Each time she says no he is afraid, for a second, that she means it.
+gus.10|A boy washed up on the beach and crawled to the lamp in the kitchen window. Gus gave him broth, and knew that face. It had once been his.
+hesper.1|Hesper has good days and bad days. On the bad ones she is still in there, looking for the light switch.
+hesper.2|A man used to walk her home from the dances and take his hat off at the gate. She could see the hat, but not the man.
+hesper.3|Then Alder bent down to pick up her stick, with a foxglove in his buttonhole, and it all came back at once. It was him.
+hesper.4|She told him that the gate had never been locked. They had each forgotten the other, and been lonely in the same shape.
+hesper.5|There is a card by her bed for the mornings when she isn't sure. It says the important things, and not the date.
+hesper.6|She taught the children all the verses of the old lantern song. It turned out that she keeps it in her feet, and not in her head.
+hesper.7|One bad week she forgot almost everybody. She was sorry for them, not for herself.
+hesper.8|When she turned ninety they asked for a speech, and she kept it to one line.
+hesper.9|She told Alder to come down off his mountain. They have a view at her house too, with a kettle in front of it.
+hesper.10|The knitting that she started when you came is a blanket now, with a stripe for every nice thing that happened.
+hollis.1|There is a small yellow room in Hollis and Edda's house. They painted it nineteen years before you saw it, and nobody had ever lived in it.
+hollis.2|He sat up with a lamb that the vet had given up on. He thinks that they can tell when somebody has decided they're staying.
+hollis.3|Edda wanted to ask the children from the city home for the summer. He said yes before he was properly awake.
+hollis.4|Two were coming, and four got off the coach. One of them, Wynn, didn't talk to anybody except Bessamy the cow.
+hollis.5|When summer ended the coach took them back. He and Edda waved until their arms gave out.
+hollis.6|Then Wynn wrote that she talks now, and asked if she could come back. Not for the summer. Just back.
+hollis.7|She lives with them now. One day she shouted across the yard, and what she shouted wasn't 'Hollis'. It was 'Papa'.
+hollis.8|Bessamy died in the straw one night, quite easily. He had told her everything for twenty-two years.
+hollis.9|At fourteen Wynn did the lambing by herself, and he only held the lamp.
+hollis.10|The yellow room is a terrible mess now, and not one inch of it is going to waste.
+isolde.q.act2|There was a girl with red hair who walked down into the flooding mine as everybody else ran up. She was Odile's sister, and nobody remembered her.
+isolde.q.act5|Isolde held a door shut against the Gloam for thirty years. You found her on the hundredth floor and brought her home.
+isolde.1|She can't shut her bedroom door. She gets her hand on it, and an hour later she's still standing there.
+isolde.2|Odile wrote to her every winter, though there was no way to send it. There are thirty letters, and Isolde reads one a week so that they last.
+isolde.3|The town wanted to put up a statue of her with a lily. She would rather that they remembered the jokes.
+isolde.4|Barnaby brought eleven pages of apology. She sat on them, and asked if he had saved her any breakfast.
+isolde.5|Somebody puts out two cups, and sweeps the same step for an hour when Isolde has had a bad night. She asked you what it meant.
+isolde.6|She told Tamsin that she would like to stay, for her and not for the lantern. She had just fallen over the third step, so she said it to the floor.
+isolde.7|On bad nights she still wakes up counting. It helps if somebody walks with her.
+isolde.8|A boy sat down in the dark of the mine after his father died, and wouldn't come up. She knew how to sit with him.
+isolde.9|Odile's last letter ends with 'Save me a seat.' Isolde has finally written back.
+isolde.10|She held that door shut by thinking about breakfast, and who would burn the toast. After ten years you all sat down to it.
+jory.1|Jory's father builds bridges far away. His letters are three lines long.
+jory.2|He had bought forty-one loaves from Nell, because 'bread' was the only word that he could manage in front of her.
+jory.f.varley_lit|Mr Varley's new light shone in the wrong place, and Jory nearly drowned steering by it.
+jory.3|He practised all night, and then asked her, 'Do you want to go for a bread?' She did.
+jory.4|He was offered a place on a ship that calls at every port on the chart above his bed, and it made him feel sick.
+jory.5|Nell told him that she wouldn't be his anchor, and she wouldn't be his excuse either.
+jory.6|He shouted at his aunt, who had brought him up and taught him to tie his shoes with a reef knot.
+jory.7|He sailed to all fourteen ports and came home. He wrote a great many letters, and forgot to post some of them.
+jory.8|Nell cut his height into the bakery's door frame, and he asked her to marry him before he had finished thinking it.
+jory.9|He is a captain now. They had offered him a big ship, and he asked for the best one that was back by Friday.
+jory.10|On your first day he dropped a crate. He kept one of the turnips for ten years, and it has been to every port with him.
+juniper.1|One page is missing from the town's ledger, from thirty years ago. Juniper noticed that it had been cut out with a ruler, by somebody careful.
+juniper.2|Poppy joined the investigation, and the only suspect she has cleared is a cow.
+juniper.3|The ruler was in her father's desk. All that time she had been looking for a villain, and it was the man who makes her cocoa.
+juniper.4|Barnaby told her everything. He had thought that if nobody knew, nobody would hurt.
+juniper.5|She is writing the history of Wickmere, and had to decide what to say about her own father.
+juniper.6|The National Museum asked for her best pieces. They have marble floors, and she has a bucket.
+juniper.7|Somebody wrote, without signing it, that page two hundred was wrong. She was insulted, and then she checked, and it was.
+juniper.8|In the pocket of her father's old coat there was a drawing that she had made when she was five. He has nine fingers on each hand in it.
+juniper.9|One case in her museum has always been empty. She was keeping it for something important, and she doesn't think now that it will come out of the ground.
+juniper.10|The book is printed. She was miserable for a whole day, and then she bought a new notebook.
+linnea.1|Linnea's grey notebook is about one patient, a boy in the city. She did everything correctly, and it wasn't enough.
+linnea.2|She had Sable's tonic analysed, and it was honey and thyme. It bothered her that it works.
+linnea.3|The city hospital offered her a ward with sixty beds, and she couldn't find anything wrong with the sum.
+linnea.4|She turned it down. She wrote that she was needed here, and then crossed out 'needed' and wrote 'happy'.
+linnea.5|Behind the clinic there is a small pond for frogs. The boy's name was Tomas, and he had liked them.
+linnea.6|There is only one of her, so she is teaching the town to look after each other. Sable helps, and says 'gruesome' too often.
+linnea.7|She fell ill, and had to let other people take care of her. There were nine cards on the desk, and a jar of Sable's tonic.
+linnea.8|Her mother, who is a legend in the city, came to inspect the clinic. Linnea had always been afraid of disappointing her.
+linnea.9|A second doctor has come, for a year. Linnea came for a year too, and didn't say a word about it.
+linnea.10|After ten years there was an empty Tuesday in her diary, with a small frog in the corner.
+maren.1|Maren was building a boat with a proper keel, good enough to leave in and not come back. She asked you not to tell Nettie.
+maren.2|Her mother sailed on the night that the Long Lantern went out. Nettie, who brought Maren up, goes quiet whenever she asks about it.
+maren.3|Nettie told her the truth: she had the only boat that could have gone after her, and she kept it tied up. Maren shouted, and then she made her tea.
+maren.4|She launched the boat, and sailed to where the line on her mother's chart stops. There was nothing there but water, and she came home.
+maren.5|A captain ordered two fishing boats from her and paid half in advance. It was her first real order.
+maren.6|A girl off one of the ships kept coming to put crooked things straight. Her mother is always at sea, and Maren knows that look. She took her on.
+maren.7|She wrote her mother a letter about the boats, the cat and the flood, and let it go.
+maren.8|The big yard at Saltreach wanted her. Ten years ago she would have been on the coach before the ink was dry.
+maren.9|Nettie is getting old. She once sat up all night with Maren, naming every port from here to the ice, and now it's the other way round.
+maren.10|She counted the coach fare that she had been saving all those years. It would have taken her exactly as far as Saltreach.
+mina.1|The shop is closed on Wednesdays, and Mina says it's for stocktaking. It isn't. There is ink on her cuffs.
+mina.2|She is M. P. Harrow, who writes 'The Lady of the Lighthouse' in the coast paper. The tall beekeeper in it is Oswin.
+mina.3|Oswin thought that she was going to leave him, and was bringing her two flowers a day. She had been too embarrassed to notice that he was frightened.
+mina.4|He read all forty-one chapters in one night, and cried.
+mina.5|Barnaby asked her to be the next mayor. She wasn't sure. People don't like her, she said, they rely on her.
+mina.6|She is the mayor now. A man came about a gutter and wouldn't leave, and she put down her pen and waited. It wasn't about the gutter.
+mina.7|Her serial became a book. A critic in the city wrote that there was far too much bookkeeping in it.
+mina.8|She keeps a small blue ledger of the kind things that people do. She started it the winter that her mother died.
+mina.9|Poppy went away to study, and the house is terribly tidy. There was a note under the till: 'If you're reading this, you miss me. Case closed.'
+mina.10|She has written the last chapter. The Lady gives up her cutlass and buys a shop.
+nell.1|Nell worked in a grey bread factory in Saltreach. One sack of flour was warm and smelled of somewhere, so she followed the cart for forty miles.
+nell.2|Jory from the harbour kept buying bread from her, far more than two people can eat. She decided to see how high he could count.
+nell.3|Her family had a mill for four generations. The river came up one night. She got her mother out, and her father went back for the stone.
+nell.4|When Jory was offered his ship she told him that she wouldn't be his anchor. It wasn't easy to say.
+nell.5|Her mother came, grown very small, and tasted her barley loaf. Nell had been trying to get it right ever since she left.
+nell.6|Somebody found the old millstone in the river mud. It grinds Wickmere's flour now.
+nell.7|Jory was away for ninety-one days, and she hadn't been counting. When he came in, she asked what it would be, and he said, 'You.'
+nell.8|He asked her to marry him while her rolls were in the oven. She told him to ask again at four.
+nell.9|The river rose again, and for a moment she thought of lifting the stone, like her father. She left it, and walked out.
+nell.10|There are ten marks beside your name on the bakery's door frame, all at the same height.
+nettie.1|Nettie has one rule: if somebody calls from the water, you go. She has broken it once.
+nettie.2|It was the night that the light went out. She could see Ingrid Tallow's flare, and she had the only boat. There were forty people on the quay who might need it, and she let go of the rope.
+nettie.3|Ingrid was Maren's mother. Maren asked about that night over breakfast, and Nettie put down her spoon and walked out.
+nettie.4|When Maren knew, she stayed away for nine days. Nettie laid the table for two every morning, until she came back and passed her the jam.
+nettie.5|Bernard is only a gull, but when he didn't come for three days she stood on the pier with a whole sandwich.
+nettie.6|In the flood somebody called from the water, and this time she went, at nearly eighty, in her nightcap.
+nettie.7|She went to the memorial for the first time, and told Ingrid that her girl had done well.
+nettie.8|The true story of the whale is that she was nineteen, with no water left, and had given up. It stayed beside her all night, and in the morning there was wind.
+nettie.9|Maren took her out past the head once more. She wouldn't take the wheel. She wanted to see where Maren would go.
+nettie.10|She can't see the horizon any more. She gave you her telescope, and you tell her what's out there.
+oswin.1|Oswin tells his bees everything, except that he's afraid Mina is tired of him.
+oswin.2|He had a good honey for the fair. But when they call your name everybody looks at you, and last year he went home and lay on the floor.
+oswin.3|Mina hadn't been hiding anything terrible. She had put him in her book, with a cape, and said that she only wrote down what she saw.
+oswin.4|A swarm settled in the square, and somebody said, 'Get Oswin.' They all looked at him, and he wasn't frightened.
+oswin.5|A boy who hates being looked at stood behind his hedge for a week. Oswin said nothing, and just worked a little more slowly.
+oswin.6|He lost the third hive from the left, which was older than Poppy.
+oswin.7|He left its door open, and wild bees from the oak moved in.
+oswin.8|He was asked to give a speech. He wrote it on his arm, and ran out at the elbow.
+oswin.9|Mina has pressed every flower that he ever gave her, with the date. He had thought that she threw them away.
+oswin.10|After ten years he took his hat off, looked straight at you, and said thank you for waiting, that first morning.
+ottilie.1|Ottilie sweeps all eleven berths every day, though most of them have been empty for thirty years. A ship ought to find its place ready.
+ottilie.2|Bram's shelves were a sixteenth of an inch out, she said, and he had to come back. They looked perfectly straight.
+ottilie.3|He asked her if she wanted more shelves, and she explained to him that he was asking her to supper. Then she had to hold on to the crane.
+ottilie.4|On the night that the light went out, eighteen ships were at sea and fifteen came in. Her mother wrote 'No sails' for eleven pages.
+ottilie.5|Ottilie finished that entry for her. There are three ships' names in it now, and beside each: 'Berth kept.'
+ottilie.6|She told Jory in front of the crew that he wasn't ready for the big ship. He said that she didn't want him to be.
+ottilie.7|She tested him for eleven hours, and then stamped his book 'Fit for sea', so hard that it went through the page.
+ottilie.8|Her mother used to sing at that desk, until the night that everything stopped. An old sailor taught Ottilie the tune.
+ottilie.9|She was ill for four days, and the harbour ran without her. It took her a while to see that it was good news.
+ottilie.10|There is a boat in berth number four that half the town built. It's yours.
+percival.1|Once a year Percival reads out the old school roll to empty chairs, and leaves a gap after each name, in case somebody answers.
+percival.2|It was he who was putting flowers in the library books, in the poetry section.
+percival.3|Wren wrote 'Page ninety-one' in a margin. It was a poem about a kettle, so he walked eleven miles to buy her one. She has four.
+percival.4|A new boy in his class stammers. Percival did too, until he was fifteen, and he never finishes the boy's words for him.
+percival.5|He wanted to ask Wren to marry him, and was afraid that the stammer would come back in the middle.
+percival.6|The children wrote about somebody brave, and eight of them chose him. 'Mister Thorne is scared of everything and he does it anyway.'
+percival.7|One year, when he got to Thomas Marlow on the old roll, a voice at the door said, 'Here, sir.'
+percival.8|He was offered a school with six hundred pupils. He wouldn't have been able to count them in the morning, so he stayed.
+percival.9|Poppy, Pim and Finn have left. He kept their first slates, and never corrected 'I AM A GUL'.
+percival.10|After ten years his whole class asked you what the most important thing is that you've learned, and then he left a gap.
+pim.1|Pim has a very small slime called Derek in a jam jar. It came up the drain, and nobody had asked it if it was bad.
+pim.2|He has a friend who is scared of the dark, he says. It's when the dark is looking at you.
+pim.3|He gave Gordon, his blanket, to a new boy off the boats who had nothing.
+pim.4|He heard his parents counting money in whispers, and put his own nine coins in the till.
+pim.5|He makes up songs in the pantry, and only the onions have heard them. They haven't got any bottoms in them.
+pim.6|Down in the mine there was a slime as big as a door, and inside it was Pim's stripy sock. Derek had grown up.
+pim.7|He could stay and cook with his dad, or go and see the ports. He likes both, and that was the trouble.
+pim.8|A little girl at the inn said that the dark was looking at her. He remembered being eight, and sat on the stairs with her.
+pim.9|He sailed away for a year as a cook's boy. When he hugged you goodbye, he was the taller one.
+pim.10|He had soup in eleven ports, and came home to the apron on the hook.
+poppy.1|Poppy found a gap on the memorial where a name had been taken off. She made it case number ten.
+poppy.2|She had a private client too: a girl whose mother had a locked drawer, and whose parents stopped talking when she came in.
+poppy.3|The girl was Poppy. She had packed a bag with her dad's hat in it. And it was only a story that her mother was writing.
+poppy.4|The name on the memorial was Isolde Vane. Poppy thought that solving it would make her happy. But it was the Mayor, and she likes the Mayor.
+poppy.5|A man paid her to find his wife, and she found her, hiding. Finding out is only the first half of the job.
+poppy.6|One case beats her. Zephyrine is in a drawing two hundred years old, in the same hat.
+poppy.7|She accused the new boy of stealing in front of everybody, and she was wrong. The money had fallen behind the stove.
+poppy.8|The Academy wanted her, and Juniper wrote nine pages about her. She worried about who would notice things here.
+poppy.9|She gave you her first notebook. On page forty it says that you go home and water things, and are suspicious. Later she cleared you.
+poppy.10|After ten years she had one question left, for the file: why did you stay?
+rowan.1|Rowan had ninety carved animals hidden behind the timber. He was afraid that they might be good.
+rowan.2|He let his father see an owl. Bram said, 'Good base,' and Rowan couldn't tell if that was the best thing he had ever said to him, or nothing at all.
+rowan.3|A fair in Saltreach asked him for a whole carousel. Bram read the letter and sharpened all of his tools, and didn't say a word.
+rowan.4|He carves the animals here at home, four a month. One of the horses is really Bessamy, Hollis's cow.
+rowan.5|There's a clearing that he won't have cut. His parents met there. His mother was up the big tree, and his father was underneath with a saw.
+rowan.6|One winter he couldn't carve at all. He put aside a piece of firewood that looked a little like a face, and it passed.
+rowan.7|His father dropped a chisel twice. Rowan asks him to do the measuring now, and says that he's no good at it himself.
+rowan.8|Bram painted a new sign and left a gap after 'Ashby'. What to put there was up to Rowan.
+rowan.9|He teaches carving on Thursdays, and speaks in whole sentences. Next to a boy who never talks, he just put down a bit of lime wood.
+rowan.10|The shelf is empty now. He has given the animals away, and there's one on a windowsill in every house.
+rufus.1|There's a slot for everybody at the post office, and one of them had a blank card. Rufus knew that there used to be a name on it.
+rufus.2|He was twelve, and the post boy. On the night that the light went out he had nine letters in his bag, and he only got as far as the bridge.
+rufus.3|He found that bag thirty years later, and came home to finish the round. He delivered eight of them.
+rufus.4|The ninth was for the Long Lantern, to somebody whose name nobody could keep their eyes on.
+rufus.5|It was for Isolde. She opened the door with jam on her chin and said, 'Any post?' and he said, 'One, miss.'
+rufus.6|His mother, Constance, sent him a page from the old daybook. That night she had kept back a pair of gloves for Isolde, and left the lamp on in case.
+rufus.7|In the flood he was on that same bridge with forty letters when the same bell rang. This time he went on.
+rufus.8|A man with a chart wanted to close the post office. It needs five hundred letters a month, and it had two hundred and six.
+rufus.9|Constance came back at last. She pointed out that there is only one F in 'Office', and she has taken over the counter.
+rufus.10|After ten years there was one envelope left at the bottom of the old bag.
+sable.1|Sable was at the Observatory once, until she told them that a star was missing. She keeps their letters, unopened, behind the newts.
+sable.2|The doctor told Oswin to stop taking her tonic because it's mostly honey. Sable says that he didn't need medicine, he needed somebody to tell him he'd be all right.
+sable.3|She opened all nineteen letters with a toast fork. Her old teacher had believed her the whole time.
+sable.4|Her paper about the missing star has been printed, and they want her back. She doesn't want to go.
+sable.5|The hat was her grandmother's, who wore it when she was scared, so that people would look at the hat.
+sable.6|She and Linnea teach a class together. Somebody asked a good question, and she felt something that she believes was joy.
+sable.7|The old professor came to see where she lives. She was afraid that he would see a clever girl wasted on a bog.
+sable.8|One bad night the sky only seemed large to her. Being clever is no help at four in the morning.
+sable.9|Her comet comes back in fifty-two years, and she has started a fund for a party, for whoever is here.
+sable.10|She has redrawn her star chart. Everything on it is measured from Wickmere now.
+silas.1|Silas let you climb his ladder. He has nine rungs, the top of a lamp and a whole street to look at, instead of a picture on the wall.
+silas.2|He was sixteen and no good at anything, and old Mr Penn was going blind and needed somebody to tell him if the lamps were lit.
+silas.3|He met Winnie by falling off the ladder in front of her. She became his wife.
+silas.f.did_vault_key|Silas kept the key to the Quills' crypt in a street lamp for thirty years. On the Night he had told Margery Quill, who was dying, that the Long Lantern was burning. It wasn't.
+silas.f.vault_done|He has told Margery Quill's family the truth. The lamp by the graveyard gate is lit again, and it was Mr Varley who lit it.
+silas.4|After they put out the big light, people were afraid of the small ones too. He did his round backwards and put out every lamp.
+silas.5|The roof of the lodge used to be paid for by one family. They stopped paying, and he never liked to ask.
+silas.6|Pim's feet and a stick were following him in the dark. He said out loud that his oil can was heavy, and now he has a helper.
+silas.7|He asked you to supper, and took down Winnie's bowl for the first time in nineteen years. It was only a bowl.
+silas.8|Isolde said that her shoulder was sore, and asked him to light the Long Lantern for one night. There was nothing wrong with her shoulder.
+silas.9|The town made him a new ladder. Everybody's name is under the rungs, where only he can see them.
+silas.10|At the end of his round he gave you Mr Penn's matches, and let you light the last lamp.
+sunniva.1|Sunniva has an old painting with a patch of gold in the sky above Lantern Head. She couldn't say what was making it.
+sunniva.2|She is losing her sight, from the edges in. She put salt in Ambrose's tea, and he drank it, and she knew that he knew.
+sunniva.3|She made a list of things to look at while she still could: the harbour, the frost, and Ambrose asleep.
+sunniva.4|Finn is her eyes for anything smaller than a cow. He told her that a white can be cross, and she had never thought of it in fifty years.
+sunniva.5|Ambrose made her a clock for the fingers, and left a chip in the bird's wing for her to find. He never leaves mistakes.
+sunniva.6|She paints with sand and shell and string now. At her exhibition there was a sign that said 'Please Touch'.
+sunniva.7|She can feel the sunset on her face, but she needs somebody to tell her the colours.
+sunniva.8|When Ambrose was ill she wound all fifty-one of his clocks in the dark. She was afraid of what it would mean if they stopped.
+sunniva.9|She had said that she would never paint the sea again. It kept on making that noise, so she did.
+sunniva.10|After ten years she gave you the painting of you on your porch. The edges of you are worn smooth from being touched.
+tamsin.1|There are two coat hooks by the lighthouse door, worn on different sides. Tamsin thinks that Odile didn't keep the lamp alone.
+tamsin.2|Somebody has scratched 'O. SNORES' behind the oil store, and somebody else 'I. DOES NOT WASH UP'.
+tamsin.3|She keeps the second hook free, puts out a second cup, and says good night to somebody she has never met.
+tamsin.4|The hook is Isolde's. Tamsin had pictured her coming in, dripping, and hanging up her coat as if she had only been out for an hour.
+tamsin.5|Isolde has bad nights, and Tamsin never knows what to say. So she sweeps the step that Isolde is sitting on.
+tamsin.6|Isolde fell over the third step and said, into the floorboards, that she would like to stay. For Tamsin.
+tamsin.7|The Council wanted a qualified keeper with a certificate. They looked at her broom.
+tamsin.8|She is afraid of heights. For more than ten years she went up every day and never once looked down. Now she has.
+tamsin.9|There is a third hook by the door now, with a little wave on it. It's for whoever turns up next with nowhere to go.
+tamsin.10|You went up with her at dusk to say good night. She used to say it to something that wasn't there. She had only been early.
+toby.1|Toby hadn't slept properly since a letter came. He had made nine kinds of roll.
+toby.2|The best bakery in the city had offered him a place. It was all that he had wanted at twelve, and it felt like swallowing a brick.
+toby.3|He found his gran's recipe for the lantern loaf. One line was unfinished: 'Let it rise until...'
+toby.4|He got the loaf right on the thirty-first try, and knew that he couldn't do it in the city. He stayed.
+toby.5|The Head Baker came to see what he had chosen instead. She ordered one of everything, and wrote down his gran's name.
+toby.6|He can't say no to people, and fell asleep with his face in the dough. He has started asking for help.
+toby.7|He came fourth out of sixty in the great baking competition, with plain rye bread. It was what he would want to eat.
+toby.8|He saw Dot sit down in the middle of the lunch rush. The bakery is forty steps from the inn, and some days it feels like the city.
+toby.9|A child so small that he can only see her bow over the counter made a bun out of mud. It had a really good shape.
+toby.10|He has filled in his gran's empty line: 'Let it rise until everyone's home.'
+varley.f.varley_here|Mr Varley came by coach to build a works on Lantern Head, and light the whole coast with glimmer.
+varley.f.did_var_hat|His father was a sailor who drowned on the night that our light went out. Nobody had ever told him where he was buried.
+varley.f.varley_over|He gave up the works. When he heard that there had been flowers on the grave every spring, he couldn't ask for it any more.
+varley.1|As a boy in Saltreach he could see our light from his bed. His father had told him to say goodnight to it.
+varley.2|He had promised three hundred people work before he had asked for the land, and he had to stand on a box and tell them.
+varley.3|His first lamp had nearly drowned Jory. He wrote a page and a half to say sorry, and got as far as holding the other end of a net.
+varley.f.vault_done|Margery Quill, who used to pay for the lamps, was his grandmother. He has lit the one by the graveyard gate for her.
+varley.4|He hadn't stood outside in the dark since he was a boy. He asked you to stand with him, and managed ten minutes.
+varley.5|His sister Edith sent him a box of candle ends. His mother had kept every one that he burned at his window.
+varley.6|In his old books he found Netherby, a village that he had bought up for a works. Nobody there had been able to stop him, and he is paying it back.
+varley.7|Captain Nettie is teaching him to fish. She says that Joseph Varley's son ought to know which end of the rod is which.
+varley.8|He has bought eleven villages in his life, and he didn't know how to ask for one room.
+varley.9|One night he put out the lamp by his bed and slept until morning.
+varley.10|After ten years Emeric got his father's watch to go. It's a little slow, and it doesn't stop.
+vesper.1|Vesper loves to have seed packets read to her, as Odile used to do. She is made of moth and light, and has no arms to hold one.
+vesper.2|There were two lampkeepers, and while the light burned they didn't grow old. Vesper was the only one who remembered the other one's laugh.
+vesper.3|Every winter, on the longest night, Odile sat by the mine gate and read the seed packets down into the dark, in case her sister was listening.
+vesper.4|She had watched the inn from outside the window eleven times. She didn't know if there was a word that one says to the door.
+vesper.5|She keeps sounds in a jar: a laugh, a spoon in a cup, and somebody saying, 'I'm home.'
+vesper.6|Her wings wore thin and the dust came off. She had never been so old before, and it frightened her.
+vesper.7|You are keeper number one hundred. She used to dread a new coat on the hook, because it was another one to lose.
+vesper.8|In the hedge she found a spark as small as a grain of rice. She had thought that she was the last of her kind.
+vesper.9|The spark is called Pip, and she is its teacher. It tries to be the sun, and then it lies on its back and says, 'Again.'
+vesper.10|It took her ten years to finish her list about you. It ends with the lamp in your kitchen window.
+wren.1|Wren was on her way to a very good job, and went into a cold little shop to wait for the coach. There was a book open on the floor, and she missed the coach.
+wren.2|Somebody kept leaving pressed flowers in the poetry, always at a good line.
+wren.3|She wrote an answer in the margin, 'Page ninety-one', and then saw that it was a poem about a kettle. She had meant nineteen.
+wren.4|It was Percival, the schoolmaster. He brought a book back nine days late, on purpose, and asked to pay the fine.
+wren.5|The people in the city wrote again. She read the letter as if it were addressed to somebody who used to live here.
+wren.6|The empty book that had made her stay has filled itself in. It's about the town, with a page by everybody.
+wren.7|The last page was a hundred years old, so she took the book round again. Cass drew the horizon.
+wren.8|Percival asked her to marry him on a blackboard. It said 'One, and one', and he held out the chalk.
+wren.9|She has spent her life telling people what's wrong with chapter four, and now she has written a book with one of her own.
+wren.10|Two lines are carved into the table under your 'Farm' sign. 'She stayed,' and below it, 'So did you.'
+zephyrine.1|Zephyrine has run out of things to sell you, so she gives you something rarer: one true thing about herself at a time.
+zephyrine.2|There's a drawer in her cart that won't open. Her mother told her that it would, when she stopped. She didn't say what.
+zephyrine.3|She was up on the pass on the night that our light went out. She saw it go, and turned the cart round.
+zephyrine.4|She has been asked to stay eleven times, once by a king. She asked him what she would do on a Tuesday, and he had no idea.
+zephyrine.5|Her horse lay down in the sun on the pass and looked at her as if to ask what the hurry was.
+zephyrine.6|She spent a Tuesday in Wickmere. There was no market, and people said good morning to her for free.
+zephyrine.7|A girl called Tilly asked her why the ugly vase goes at the front. She is teaching her the trade.
+zephyrine.8|She is the woman in the drawing at the museum, the one from two hundred years ago. The road doesn't count the days as long as you're on it.
+zephyrine.9|She stopped the cart by the river for no reason, and took off her boots, and the drawer went click.
+zephyrine.10|Tilly has the cart now. Zephyrine bought a chair, and said, 'I'll see you tomorrow.'

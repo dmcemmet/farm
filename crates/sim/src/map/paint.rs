@@ -344,6 +344,49 @@ impl Map {
         }
     }
 
+    /// No tree stands in rock, sand or a road, or with its roots over the edge of one: it moves to the nearest soil, or
+    /// makes way for a bush.
+    pub(super) fn root_trees(&mut self) {
+        let bad = |p: &Prop| p.kind.ends_with("tree") && p.kind != "palmtree";
+        for i in 0..self.props.len() {
+            let (x, y, w) = (self.props[i].x, self.props[i].y, self.props[i].w);
+            if !bad(&self.props[i]) || !self.inside(x, y) || (x..x + w).all(|x| self.verdant(x, y)) {
+                continue;
+            }
+            for a in x..x + w {
+                let k = (y * self.w + a) as usize;
+                self.solid[k] = false
+            }
+            let free = |m: &Map, a: i32, b: i32| {
+                (a..a + w).all(|a| m.verdant(a, b) && !m.is_solid(a, b) && m.warp_at(a, b).is_none())
+                    && m.spots.values().all(|s| (s.0 - a).abs() + (s.1 - b).abs() > 2)
+                    && m.props.iter().all(|p| !((a - 1..=a + w).any(|a| p.covers(a, b))))
+            };
+            let to = (self.props[i].kind != "bigtree")
+                .then(|| {
+                    (-5..=5)
+                        .flat_map(|b| (-5..=5).map(move |a| (x + a, y + b)))
+                        .filter(|t| free(self, t.0, t.1))
+                        .min_by_key(|t| ((t.0 - x).pow(2) + (t.1 - y).pow(2), t.0, t.1))
+                })
+                .flatten();
+            if let Some((a, b)) = to {
+                (self.props[i].x, self.props[i].y) = (a, b);
+                for a in a..a + w {
+                    let k = (b * self.w + a) as usize;
+                    self.solid[k] = true
+                }
+            } else if matches!(self.at(x, y), G::Grass | G::Meadow) {
+                self.props[i].kind = "bush".into();
+                let k = (y * self.w + x) as usize;
+                self.solid[k] = true
+            } else {
+                self.props[i].kind.clear()
+            }
+        }
+        self.props.retain(|p| !p.kind.is_empty())
+    }
+
     /// Keep a clear radius around every named spot so neighbours never get walled in.
     pub(super) fn clear_spots(&mut self) {
         let s: Vec<_> = self.spots.values().copied().collect();

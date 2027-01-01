@@ -2046,3 +2046,76 @@ fn the_temple_below() {
     w.enter_mine_gate();
     assert!(w.p.health > 60.0, "the bell is warm");
 }
+
+#[test]
+fn a_finished_job_waits_to_be_collected() {
+    let mut w = World::new(7, "a", "b", Avatar::default());
+    let (gold, id) = (w.p.gold, "start_talk".to_string());
+    w.stats.insert("talk".into(), 5);
+    w.check_quests();
+    assert!(w.quests_done.contains(&id) && w.rewards.contains(&id) && w.p.gold == gold);
+    assert!(w.ev.iter().any(|e| matches!(e, Ev::Finished(_, true))));
+    assert!(w.jobs()[0].ready && w.finished(false).iter().all(|j| j.id != id));
+    // it is still there tomorrow, and pays once
+    let mut w = World::load(&w.save().unwrap()).unwrap();
+    assert!(w.collect(&id) && !w.collect(&id));
+    assert!(w.p.gold == gold + 300 && w.p.count(it("bread")) >= 3);
+    assert!(w.finished(false).iter().any(|j| j.id == id));
+}
+
+#[test]
+fn a_long_story_keeps_its_steps_together() {
+    let mut w = World::new(7, "a", "b", Avatar::default());
+    w.quests.push("varley".into());
+    w.errands.insert("var_ask".into(), (0, 0));
+    w.errands.insert("boat".into(), (0, 0));
+    let v = w.jobs();
+    assert!(v.iter().any(|j| j.id == "errand_boat") && v.iter().all(|j| j.id != "errand_var_ask"));
+    assert!(v.iter().find(|j| j.id == "varley").unwrap().parts.iter().any(|p| !p.done));
+    w.quests.clear();
+    w.quests_done.insert("varley".into());
+    let t = &w.finished(true)[0];
+    assert!(t.text.contains("his father's watch") && w.jobs().iter().all(|j| j.id != "varley"));
+    // every story has something to look back on, and every job can be shown on a map without trouble
+    for q in &DATA.quests {
+        assert_eq!(q.story, !q.told.is_empty(), "{}", q.id);
+        w.job_at(&q.id);
+    }
+    for e in sim::errand::ERRANDS.iter() {
+        for k in 0..e.legs.len() {
+            w.errands.insert(e.id.clone(), (k as u32, 0));
+            let at = w.job_at(&format!("errand_{}", e.id));
+            assert!(at.is_none_or(|a| a.0.outdoor()), "{} {k} {at:?}", e.id)
+        }
+    }
+}
+
+#[test]
+fn what_you_find_out_about_people_is_written_down() {
+    let mut w = world();
+    let (i, s) = (sim::data::npc_ix("maren").unwrap(), sim::data::npc_ix("silas").unwrap());
+    (w.npcs[i].met, w.npcs[s].met) = (true, true);
+    assert!(w.story_of(i).is_empty());
+    w.stats.insert(format!("tale_{i}"), 2);
+    let told = |w: &mut World| {
+        for _ in 0..120 {
+            w.tick(0.05, &Control::default());
+        }
+        let n = w.ev.iter().filter(|e| matches!(e, Ev::Learned(_))).count();
+        w.ev.clear();
+        n
+    };
+    // said once, however much there is, until the page has been read
+    assert_eq!((told(&mut w), told(&mut w), w.story_of(i).len()), (1, 0, 2));
+    // out of order: what happened to Silas before he has told you anything
+    w.flags.insert("vault_done".into());
+    assert!(told(&mut w) == 1 && w.story_of(s).len() == 1 && w.story_of(s)[0].contains("Margery Quill"));
+    // everybody has a line for each of their ten chapters, and whatever can come first says who it is about
+    for (k, n) in DATA.npcs.iter().enumerate() {
+        let v: Vec<_> = sim::known::KNOWN.iter().filter(|f| f.who == k).collect();
+        for c in 1..=10 {
+            assert!(v.iter().any(|f| f.id == format!("{}.{c}", n.id)), "{} {c}", n.id);
+        }
+        assert!(v[0].text.contains(n.first.split(' ').next_back().unwrap()) || v[0].text.contains("red hair"), "{}: {}", n.id, v[0].text);
+    }
+}

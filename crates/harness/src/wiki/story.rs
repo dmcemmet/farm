@@ -133,7 +133,7 @@ const ARCS: [&str; 3] = ["varley", "vault", "temple"];
 pub(super) fn quests() -> String {
     let mut o = String::from("They're kept in the journal, and pay when they're done. Each also earns 20 renown.\n\n");
     for (h, t, pick) in [
-        ("The story", "One leads to the next.", (|q: &QuestDef| q.story) as fn(&QuestDef) -> bool),
+        ("The story", "One leads to the next.", (|q: &QuestDef| q.kind == "story") as fn(&QuestDef) -> bool),
         ("First steps", "These come up over the first week, and once the mine is open.", |q| {
             !q.story && !q.id.starts_with("work_") && !ARCS.contains(&q.id.as_str())
         }),

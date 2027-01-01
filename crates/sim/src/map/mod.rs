@@ -348,6 +348,9 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
                 _ => interior(id),
             },
         );
+        if id.outdoor() {
+            m.get_mut(&id).unwrap().root_trees()
+        }
     }
     // Interior doors lead back to the tile below the matching outdoor door.
     let mut back: Vec<(MapId, MapId, i32, i32)> = vec![];

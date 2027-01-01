@@ -35,6 +35,8 @@ label c
 say pell [happy]They've waited this long. They can wait for me. Go on with you.
 label d
 narrate She writes out one more tag and ties it to your suitcase. It says 'Claimed'.
+move player 7 5
+move player 7 7
 move player 11 9
 sfx door
 fade out
@@ -944,7 +946,7 @@ place ottilie 59 58 down
 place cass 56 60 down
 place maren 60 60 down
 place nettie 61 59 down
-place mina 55 58 right
+place mina 55 59 right
 fade in
 look 58 64
 narrate It has rained for nine days. At dusk the river stops going down to the sea, and starts coming back.
@@ -956,7 +958,7 @@ flood 65
 wait 1.5
 say barnaby I... I'm no good in a boat. What can I do? Just tell me where to stand.
 say mina Stand at the inn door. Count them in. You're good at names.
-run barnaby 57 48
+run barnaby 55 48
 say nettie [sad]I've not taken a boat out in the dark. Not since. I've told ye all that it was me knees.
 choice nettie It wasn't me knees.|I'll row with you.=a|You know these waters better than anyone.=b|Maren can go. You don't have to.=c
 label a
@@ -1123,7 +1125,7 @@ when=map town|seen barnaby_steps_down|after 484|hour 10-18
 fade out
 scene town 58 53
 place ottilie 58 47 down
-place mina 55 48 right
+place mina 54 47 right
 place hollis 61 48 left
 place nettie 62 49 left
 place barnaby 54 49 right
@@ -1174,9 +1176,9 @@ look 52 45
 place thomas 41 44 right
 place ada 40 43 right
 place elsie 39 44 right
-go thomas 53 45
-go ada 53 44
-go elsie 52 46
+go thomas 53 44
+go ada 53 43
+go elsie 52 44
 wait 2.0
 narrate They come over the bridge on foot, all three of them, with one trunk between them. The man in the cap keeps stopping to look at things that aren't there any more.
 say barnaby Welcome home! I'm not the mayor. I only say it because I like to.
@@ -1339,13 +1341,13 @@ fade out
 scene town 90 50
 place pim 92 48 left
 place poppy 93 49 left
-place finn 94 47 left
+place finn 94 48 left
 place dot 90 48 right
 place gus 89 48 right
-place toby 89 46 right
+place toby 90 46 right
 place mina 91 50 right
 place oswin 89 50 right
-place bettany 92 46 right
+place bettany 93 46 right
 place cass 91 45 right
 place jory 98 48 left
 place percival 88 47 right
@@ -1399,15 +1401,15 @@ end
 [wren_percival]
 when=map museum|year>= 5|ch wren:8|ch percival:5|hour 9-19
 fade out
-scene museum 17 11
+scene museum 18 11
 petals
 place wren 14 8 right
 place percival 16 8 left
 place juniper 15 7 down
 place ambrose 11 9 right
 place sunniva 12 9 right
-place pim 12 11 up
-place finn 13 11 up
+place pim 13 10 up
+place finn 14 10 up
 place poppy 11 11 up
 place mina 19 9 left
 place caspian 20 10 left
@@ -1663,10 +1665,10 @@ end
 [varley_stone]
 when=map town|flag varley_over|after 36|hour 7-18
 fade out
-scene town 20 17
-place varley 21 18 up
-place emeric 19 18 up
-place player 20 18 up
+scene town 19 19
+place varley 20 19 up
+place emeric 19 19 up
+place player 18 19 up
 fade in
 narrate The sailor's cross has a new brass plate on it. His hat is still there, and somebody has brushed it.
 say varley 'Joseph Varley, of the Margery. He came home by the light.' Thank you. I couldn't have found the words myself.

@@ -63,6 +63,8 @@ pub struct Game {
     pub gots: Vec<Got>,
     pub banner: Option<Banner>,
     banners: VecDeque<Banner>,
+    /// Jobs just finished, shown one at a time.
+    pub cards: VecDeque<hud::Card>,
     pub settings: Settings,
     /// The language of the computer, as far as the shell can tell.
     pub speaks: sim::lang::Lang,
@@ -146,6 +148,7 @@ impl Game {
             gots: vec![],
             banner: None,
             banners: VecDeque::new(),
+            cards: VecDeque::new(),
             settings,
             speaks: sim::lang::now(),
             store,
@@ -207,6 +210,7 @@ impl Game {
         self.gots.clear();
         self.banner = None;
         self.banners.clear();
+        self.cards.clear();
         self.focus.reset();
         self.fade = 1.0;
         self.path.clear();
@@ -603,6 +607,7 @@ impl Game {
                     &self.w,
                     &self.gots,
                     self.banner.as_ref(),
+                    self.cards.front().filter(|_| self.menu.is_none()),
                     hint.as_ref().map(|h| (h.0.as_str(), h.1)),
                     self.spell,
                     self.idle,
@@ -780,6 +785,17 @@ impl Game {
             t.t += dt
         }
         self.gots.retain(|t| t.t < 2.6);
+        // a finished job waits until there is somebody to look at it, and the journal says it all
+        if matches!(self.menu, Some(Menu::Bag(Tab::Journal))) {
+            self.cards.clear()
+        } else if self.w.scene.is_none() && self.talk.is_none() && self.menu.is_none() {
+            if let Some(c) = self.cards.front_mut() {
+                c.t += dt;
+                if c.t > hud::CARD {
+                    self.cards.pop_front();
+                }
+            }
+        }
         if let Some(b) = &mut self.banner {
             b.t += dt;
             if b.t > 3.0 {
@@ -1090,6 +1106,20 @@ impl Game {
                     }
                 }
                 Ev::Toast(s) => self.toast(s),
+                Ev::Finished(title, pay) => self.cards.push_back(hud::Card {
+                    head: "Finished!",
+                    title,
+                    line: if pay { "Collect your reward" } else { "Read about it" },
+                    who: None,
+                    t: 0.0,
+                }),
+                Ev::Learned(i) => self.cards.push_back(hud::Card {
+                    head: "You've found something out",
+                    title: DATA.npcs[i].first.clone(),
+                    line: "It's under Neighbours.",
+                    who: Some(i),
+                    t: 0.0,
+                }),
                 Ev::Got(s) => {
                     if let Some(g) = self.gots.iter_mut().find(|g| g.s.same(&s) && g.t < 1.8) {
                         g.s.n += s.n;

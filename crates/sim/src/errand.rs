@@ -217,16 +217,7 @@ impl World {
         self.add_points(e.giver, 40);
         self.add_renown(15);
         self.count("errands", 1);
-        self.toast(format!("Done: {}!", e.title));
-        self.sfx("fanfare");
-        for (k, n) in &e.reward {
-            if k == "g" {
-                self.p.gold += *n as i64;
-                self.toast(format!("+{n}g"))
-            } else {
-                self.give(Stack::new(it(k), *n))
-            }
-        }
+        self.earned(&format!("errand_{id}"), &e.title)
     }
     /// Places to be looked at count as soon as you are standing in them.
     pub(crate) fn tick_errands(&mut self) {

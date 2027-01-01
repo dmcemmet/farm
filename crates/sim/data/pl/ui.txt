@@ -1429,3 +1429,39 @@ All the Polish has been read through again, and neighbours greet each other in P
 
 # a friendship that grew by a heart; the number is drawn by itself
 {} ♥ = {0} ♥
+
+# the journal
+All = Wszystkie
+Story = Opowieść
+Requests = Prośby
+Told = Opowiedziane
+For the town = Dla miasteczka
+For a neighbour = Dla sąsiada
+From the board = Z tablicy
+First steps = Pierwsze kroki
+Your reward is waiting. = Nagroda czeka na odbiór.
+Nobody has asked you for anything. The neighbours pin up notices in the square, at the inn, by the harbour and at the mine. = Nikt cię o nic nie prosił. Sąsiedzi wieszają ogłoszenia na rynku, w gospodzie, w porcie i przy kopalni.
+You haven't taken any requests. They hang on the board in the square. = Nie {wziąłeś|wzięłaś} na siebie żadnej prośby. Wiszą na tablicy na rynku.
+No story has come to its end yet. = Żadna opowieść jeszcze się nie skończyła.
+Nothing finished yet. = Nic jeszcze nie jest zrobione.
+Nothing in hand just now. = Na razie nie ma nic do zrobienia.
+Town Rank {}: {} = Ranga {0}: {1}
+It paid = Nagroda
+Pays = Nagroda
+Collect the reward = Odbierz nagrodę
+Collect your reward = Odbierz nagrodę
+Follow = Śledź
+Following = Śledzone
+Show on the Map = Pokaż na mapie
+Finished! = Gotowe!
+Rewards: {} = Nagrody: {0}
+The builders are at work. = Budowlańcy są przy pracy.
+Take it to {}. = Zanieś to do {0:g}.
+Until {}. = Do: {0}.
+Everybody = Wszyscy
+You don't know much yet. People tell you about themselves when they know you better. = Na razie niewiele wiadomo. Ludzie opowiadają o sobie, kiedy lepiej cię poznają.
+Something new = Coś nowego
+Their story = Historia
+Read about it = Poczytaj o tym w dzienniku
+You've found something out = Wiesz o kimś coś nowego
+It's under Neighbours. = Zapisane w zakładce Sąsiedzi.

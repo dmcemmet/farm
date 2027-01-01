@@ -1,4 +1,4 @@
-//! Skills, the perks they open, the journal and the collection.
+//! Skills, the perks they open, and the collection.
 use super::*;
 
 const SKILL_ICONS: [&str; 9] = ["turnip", "egg", "trout", "copper_ore", "slime_goo", "wood", "morel", "bread", "old_coin"];
@@ -61,74 +61,7 @@ pub(super) fn skills(cx: &mut Cx, w: &mut World, b: R) -> Out {
     Out::Stay
 }
 
-pub(super) fn journal(cx: &mut Cx, w: &mut World, b: R) -> Out {
-    let said = |s: &str| sim::lang::tr(s).into_owned();
-    let mut rows: Vec<(String, String, Option<(u32, u32)>, bool)> = vec![];
-    for q in &w.quests {
-        if let Some(d) = DATA.quests.iter().find(|d| d.id == *q) {
-            rows.push((said(&d.title), d.desc.clone(), Some(w.quest_progress(d)), d.story))
-        }
-    }
-    rows.sort_by_key(|r| !r.3);
-    for (id, (k, _)) in &w.errands {
-        let e = sim::errand::errand(id);
-        let l = &e.legs[*k as usize];
-        rows.insert(
-            0,
-            (
-                format!("{}: {}", sim::lang::tr(&DATA.npcs[e.giver].first), sim::lang::tr(&e.title)),
-                l.journal.clone(),
-                matches!(l.step, sim::errand::Step::Bring(..) | sim::errand::Step::Count(..)).then(|| w.leg_progress(id)),
-                false,
-            ),
-        )
-    }
-    for q in w.requests.iter().filter(|q| q.taken) {
-        rows.push((
-            said(&format!("{} for {}", q.item.def().name, DATA.npcs[q.npc].first)),
-            format!("Bring {} {}. {} Pays {}g. Until {}.", q.n, q.item.def().name, q.text, q.gold, date(q.until)),
-            Some((w.p.count(q.item).min(q.n), q.n)),
-            false,
-        ))
-    }
-    if let Some((what, d)) = &w.build_queue {
-        rows.push((said(&format!("Bram is building: {what}")), format!("Ready on {}.", date(*d)), None, false))
-    }
-    if let Some(f) = next_fest(w) {
-        rows.push((said(&format!("Coming up: {}", f.0)), f.1, None, false))
-    }
-    if cx.button("jrcal", r(b.x2() - 74, b.y2() - 14, 72, 14), "Calendar") {
-        return Out::Go(Menu::Of(Ui::Calendar));
-    }
-    let done = w.quests_done.len();
-    let la = r(b.x + 2, b.y + 2, b.w - 4, b.h - 17);
-    let vis = (la.h / 38).max(1) as usize;
-    let s = cx.list("jr", la, rows.len(), vis);
-    for k in 0..vis.min(rows.len()) {
-        let q = &rows[s + k];
-        let a = r(la.x, la.y + k as i32 * 38, la.w - 8, 36);
-        cx.row(key("jr", &[(s + k) as u32]), a);
-        cx.raw(a.x + 4, a.y + 2, &if q.3 { format!("★ {}", q.0) } else { q.0.clone() }, if q.3 { GOLD } else { INK });
-        for (i, l) in font::wrap(&q.1, a.w - 90).iter().take(2).enumerate() {
-            cx.raw(a.x + 4, a.y + 13 + i as i32 * 10, l, SOFT);
-        }
-        if let Some((h, n)) = q.2 {
-            cx.bar(r(a.x2() - 78, a.y + 16, 70, 8), h as f32 / n.max(1) as f32, 0x68c050);
-            cx.text_r(a.x2() - 8, a.y + 4, &format!("{}/{}", h.min(n), n), INK)
-        }
-    }
-    cx.text(
-        b.x + 4,
-        b.y2() - 9,
-        &format!("Finished: {done}    Town Rank {}: {} ({} renown)", w.rank(), RANKS[w.rank() as usize - 1].0, w.renown),
-        SOFT,
-    );
-    Out::Stay
-}
-
-pub fn date(d: u32) -> String {
-    format!("{} {}", SEASONS[(d / 28 % 4) as usize], d % 28 + 1)
-}
+pub use sim::quests::date;
 
 pub(super) fn next_fest(w: &World) -> Option<(String, String)> {
     let now = w.day % 112;

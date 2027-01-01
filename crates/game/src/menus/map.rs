@@ -3,6 +3,11 @@ use super::*;
 
 const AREAS: [MapId; 6] = [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove];
 
+/// Which page of the map shows this place.
+pub(super) fn area_of(m: MapId) -> usize {
+    AREAS.iter().position(|a| *a == m).unwrap_or(0)
+}
+
 pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let here = AREAS.iter().position(|a| *a == w.p.map);
     if mem.sub == 0 {
@@ -184,9 +189,10 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         cx.fill(r(a.x + 4, a.y + 5, 5, 3), l.skin);
         cx.text(a.x + 13, a.y + 1, &DATA.npcs[*i].first, INK);
     }
-    // the one being pointed at in the list: a ring round them and an arrow over it
-    if let Some(i) = find {
-        let (x, y) = (ox + q(w.npcs[i].x / 16.0), oy + q(w.npcs[i].y / 16.0));
+    // the one being pointed at in the list, or else where the job being followed leads: a ring and an arrow over it
+    let goal = w.follow.as_ref().and_then(|j| w.job_at(j)).filter(|g| g.0 == id).map(|g| (g.1, g.2));
+    if let Some((px, py)) = find.map(|i| (w.npcs[i].x, w.npcs[i].y)).or(goal) {
+        let (x, y) = (ox + q(px / 16.0), oy + q(py / 16.0));
         cx.frame(r(x - 5, y - 5, 11, 11), 0xff30202c);
         cx.frame(r(x - 4, y - 4, 9, 9), 0xfff8e8b8);
         // from below where there is no room above

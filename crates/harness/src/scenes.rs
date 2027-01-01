@@ -779,6 +779,40 @@ pub const SCENES: &[Scene] = &[
         r.open(Menu::Of(Ui::Board));
         r
     }),
+    ("quests_story", || quests(1, 0)),
+    ("quests_reward", || quests(0, 0)),
+    ("people_story", || known(&[("maren", 6), ("silas", 3)], "maren")),
+    ("people_story_gaps", || known(&[("silas", 4), ("barnaby", 0)], "silas")),
+    ("people_new", || {
+        let mut r = known(&[("maren", 2)], "maren");
+        r.g.mem.sub = 0;
+        r.run(3);
+        r
+    }),
+    ("people_card", || {
+        let mut r = known(&[("maren", 2)], "maren");
+        r.g.menu = None;
+        r.g.w.stats.insert(format!("tale_{}", sim::data::npc_ix("maren").unwrap()), 3);
+        r.run(140);
+        r
+    }),
+    ("quests_told", || quests(5, 1)),
+    ("quests_follow", || {
+        let mut r = quests(0, 0);
+        r.g.menu = None;
+        r.run(20);
+        r
+    }),
+    ("quests_done_card", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Town, 57, 50, Dir::Down).with(lived_in);
+        r.g.w.quests.clear();
+        r.g.w.rewards.clear();
+        r.g.w.quests.push("start_till".into());
+        r.g.w.stats.insert("till".into(), 9);
+        r.g.w.check_quests();
+        r.run(60);
+        r
+    }),
     ("ui_errands", || {
         let mut r = Rig::world(0, 20, 11.0).at(Inn, 17, 2, Dir::Up).with(friends).with(|w| {
             for e in ["neil", "jug", "quest"] {
@@ -980,5 +1014,46 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
         r.step();
     }
     r.run(90);
+    r
+}
+
+/// The journal of somebody in the thick of things, open at a page and a line.
+fn quests(page: usize, sel: usize) -> Rig {
+    let mut r = Rig::world(1, 9, 11.0).at(Town, 57, 50, Dir::Down).with(lived_in);
+    let w = &mut r.g.w;
+    w.quests = ["act3", "vault", "work_bakery", "start_cook", "start_museum"].map(String::from).to_vec();
+    w.quests_done.extend(["act1", "act2", "varley", "start_till", "errand_owl"].map(String::from));
+    w.quests_done.remove("vault");
+    w.errands.clear();
+    for e in ["boat", "neil"] {
+        w.errands.insert(e.into(), (0, 0));
+    }
+    w.errands.insert("testament".into(), (1, 0));
+    w.quests_done.insert("errand_vault_key".into());
+    w.rewards = vec!["act2".into(), "errand_owl".into()];
+    w.follow = Some("errand_boat".into());
+    for (k, n) in [("pumpkin", 1), ("wood", 18), ("gold_bar", 2)] {
+        w.p.give(sim::world::Stack::new(sim::data::it(k), n));
+    }
+    w.ev.clear();
+    r.settle();
+    r.open(Menu::Bag(Tab::Journal));
+    r.g.mem.sub = page;
+    r.g.mem.sel = sel;
+    r.run(3);
+    r
+}
+
+/// The neighbours' page, some way into a few of their stories.
+fn known(chapters: &[(&str, u32)], open: &str) -> Rig {
+    let mut r = Rig::world(1, 9, 11.0).at(Town, 57, 50, Dir::Down).with(lived_in);
+    for (who, n) in chapters {
+        r.g.w.stats.insert(format!("tale_{}", sim::data::npc_ix(who).unwrap()), *n);
+    }
+    r.g.w.flags.extend(["vault_done", "varley_over", "varley_here"].map(String::from));
+    r.settle();
+    r.open(Menu::Bag(Tab::People));
+    r.g.mem.sub = sim::data::npc_ix(open).unwrap() + 1;
+    r.run(3);
     r
 }

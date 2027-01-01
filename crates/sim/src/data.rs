@@ -178,11 +178,14 @@ pub struct FestDef {
 #[derive(Debug, Clone)]
 pub struct QuestDef {
     pub id: String,
+    pub kind: String,
     pub story: bool,
     pub title: String,
     pub desc: String,
     pub goal: (String, String),
     pub reward: String,
+    /// What happened, in a few sentences, for when a story is over.
+    pub told: String,
 }
 
 #[derive(Debug, Clone)]
@@ -438,15 +441,17 @@ fn load() -> Data {
     let quests = lines(include_str!("../data/quests.txt"))
         .map(|l| {
             let f: Vec<&str> = l.split('|').collect();
-            assert_eq!(f.len(), 6, "bad quest {l}");
+            assert_eq!(f.len(), 7, "bad quest {l}");
             let (a, b) = f[4].split_once(' ').unwrap();
             QuestDef {
                 id: f[0].into(),
-                story: f[1] == "story",
+                kind: f[1].into(),
+                story: matches!(f[1], "story" | "tale"),
                 title: f[2].into(),
                 desc: f[3].into(),
                 goal: (a.into(), b.into()),
                 reward: f[5].into(),
+                told: f[6].into(),
             }
         })
         .collect();

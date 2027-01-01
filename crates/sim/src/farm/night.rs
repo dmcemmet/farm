@@ -212,7 +212,7 @@ impl World {
                     let o = if map.at(x, y) == G::Rock {
                         Obj::Rock { kind: if self.rng.chance(0.15) { 1 } else { 0 }, hp: 2 }
                     } else {
-                        match self.rng.below(4) {
+                        match self.rng.below(if map.verdant(x, y) { 4 } else { 3 }) {
                             0 => Obj::Twig,
                             1 => Obj::Weed(self.rng.below(3) as u8),
                             2 => Obj::Grass(self.rng.below(3) as u8),

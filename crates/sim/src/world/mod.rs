@@ -192,6 +192,10 @@ pub struct Request {
 pub enum Ev {
     Sfx(&'static str),
     Toast(String),
+    /// A job is done, and whether its pay is waiting in the journal.
+    Finished(String, bool),
+    /// There is something new on somebody's page.
+    Learned(usize),
     Got(Stack),
     Level(usize, u32),
     Fx(&'static str, MapId, f32, f32),
@@ -304,6 +308,17 @@ pub struct World {
     pub stats: BTreeMap<String, u32>,
     pub quests: Vec<String>,
     pub quests_done: BTreeSet<String>,
+    /// What has been written down about people, and whose page has something new on it.
+    #[serde(default)]
+    pub noted: BTreeSet<String>,
+    #[serde(default)]
+    pub fresh: BTreeSet<usize>,
+    /// Finished jobs whose pay hasn't been collected yet.
+    #[serde(default)]
+    pub rewards: Vec<String>,
+    /// The job being followed, which shows on the screen and the map.
+    #[serde(default)]
+    pub follow: Option<String>,
     pub seen_events: BTreeSet<String>,
     pub museum: BTreeSet<String>,
     pub collection: BTreeMap<String, u32>,
@@ -382,7 +397,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 10;
+const VERSION: u32 = 11;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -473,6 +488,10 @@ impl World {
             stats: BTreeMap::new(),
             quests: vec![],
             quests_done: BTreeSet::new(),
+            noted: BTreeSet::new(),
+            fresh: BTreeSet::new(),
+            rewards: vec![],
+            follow: None,
             seen_events: BTreeSet::new(),
             museum: BTreeSet::new(),
             collection: BTreeMap::new(),
@@ -755,6 +774,9 @@ impl World {
             self.tick_scene(dt);
             return;
         }
+        if self.chat.is_none() && (self.min * 2.0) as u32 != ((self.min - dt / SEC_PER_MIN) * 2.0) as u32 {
+            self.note_down()
+        }
         self.warp_cool = (self.warp_cool - dt).max(0.0);
         if !self.freeze_time && self.fest.as_ref().is_none_or(|f| f.active.is_none()) {
             self.pass_time(dt / SEC_PER_MIN);
@@ -895,6 +917,14 @@ impl World {
             // the graveyard went over the river, and the river went down to the sea
             w.settle_into_new_maps();
             w.settle_wilds()
+        }
+        if w.version < 11 {
+            w.settle_into_new_maps();
+            w.settle_trees();
+            // what was heard before there was a page for it
+            w.note_down();
+            w.fresh.clear();
+            w.ev.clear()
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

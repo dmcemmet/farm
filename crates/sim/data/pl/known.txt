@@ -1,0 +1,403 @@
+alder.1: Ludzie wspinali się do Aldera po mądrość, a on dawał im zupę. Tak naprawdę poszedł na górę, żeby od czegoś uciec.
+alder.2: W jego starym górniczym kapeluszu leżała zasuszona naparstnica, której nie umiał wytłumaczyć. Ręka wciąż pamiętała, jak uchylić tego kapelusza przy czyjejś furtce.
+alder.3: To była furtka Hesper. Odprowadzał ją w soboty i miał już kupiony pierścionek. Kiedy wyszedł z kopalni, nie pamiętał nawet, że kogoś zostawia.
+alder.4: W noc powodzi siedemnastu ludzi zgubiło się w ciemności, a dziewczyna z lampą liczyła ich na schodach. Alder był ostatni. Zapytał ją: „A ty?”.
+alder.q.act4: To Isolde policzyła ostatnich górników. Zanim wróciła na dół, owinęła Alderowi szyję własnym szalikiem.
+alder.5: Przez trzydzieści lat chciał na kolanach podziękować Isolde. Ona nie chce o tym słyszeć. „Nie wygłupiaj się”, mówi i stawia go z powrotem na nogi.
+alder.6: Pierścionek przez cały ten czas leżał w czubku lewego buta. Teraz Hesper nosi go na drucie i słychać, jak stuka, kiedy robi na drutach.
+alder.f.did_temple: Głęboko pod kopalnią dowiedział się, jak radziły sobie pierwsze strażniczki światła: zmieniały się. A on trzymał wartę zupełnie sam.
+alder.f.quiet_bell: Alder nie trzyma już warty sam. Przy bramie kopalni wisi dzwon, a obok niego lista, kiedy czyja kolej.
+alder.7: Dla dzieci wszedł jeszcze raz pod ten łuk i pokazał im, że kopalnia to po prostu ciemne miejsce, w każdym razie do pierwszego zakrętu.
+alder.8: Pewnej nocy upadł na ścieżce i nie mógł wstać. Zawsze myślał, że tak właśnie chciałby odejść, pod gwiazdami. A w głowie miał tylko środową zupę u Hesper.
+alder.9: Zszedł z góry z jednym krzesłem i zamieszkał u niej. Czasem rano Hesper pyta, kim on jest, a on jej odpowiada.
+alder.10: Po dziesięciu latach dał ci drugą miskę ze swojej półki. Była twoja od pierwszej zimy.
+ambrose.1: W księdze Ambrose'a jest dziewiętnaście zegarów, które tej samej nocy stanęły cztery minuty po jedenastej i ruszyły godzinę później. Rozebrał każdy z nich i nie znalazł żadnej usterki.
+ambrose.2: Raz w miesiącu wcale nie chodzi do dentysty, choć tak myśli Sunniva. Siedzi na wieży zegarowej z oliwiarką.
+ambrose.3: Zauważył, że jego żona traci wzrok. Posoliła mu herbatę. Wypił ją i powiedział, że pyszna.
+ambrose.4: Zrobił jej więc zegar, który można czytać palcami. Zamiast cyfr ma ptaka, filiżankę i księżyc.
+ambrose.5: Nie ma komu zostawić narzędzi. A potem spojrzał przez stół i zobaczył, jak spokojnie Emeric trzyma włosową sprężynkę.
+ambrose.6: Leopold, jego dawny uczeń, wyjechał robić armaty. Wrócił po sześćdziesiątce, w pięknym płaszczu, i nie umiał spojrzeć Ambrose'owi w oczy.
+ambrose.7: Odnalazł zgubioną godzinę. Isolde zamknęła drzwi cztery minuty po jedenastej, a Odile trzymała lampę jeszcze przez godzinę. Zegary czekały razem z nią.
+ambrose.8: Kiedy leżał chory, słyszał, jak Sunniva po ciemku nakręca wszystkie pięćdziesiąt jeden zegarów i szuka palcami każdej dziurki od kluczyka.
+ambrose.9: Rozdaje zegary, po jednym do każdego domu, żeby nie stanęły wszystkie jednego dnia.
+ambrose.10: Ostatni zegar robił dziesięć lat. Nie ma wskazówek ani cyfr, tylko tyka.
+barnaby.1: Barnaby schował się za żywopłotem z listem od Rady Wybrzeża. Pytali w nim, czy Wickmere w ogóle warto trzymać na mapie.
+barnaby.2: Jedną szufladę biurka trzyma zamkniętą na klucz. Mówi, że to ciastka na czarną godzinę.
+barnaby.q.act3: Kiedy zalało kopalnię, Barnaby był młodym burmistrzem i błagał Odile, żeby zgasiła Wysoką Latarnię. Potem przyszło zapomnienie i był za nie wdzięczny.
+barnaby.3: Przez trzydzieści lat chodził do pracy naokoło, żeby nie mijać pomnika. Jest na nim puste miejsce po nazwisku i to jego wina.
+barnaby.4: Wyciął stronę z kroniki miasteczka. Nigdy nie potrafił jej spalić i nosił ją w płaszczu.
+barnaby.5: Napisał dwa listy, jeden z rezygnacją, drugi bez, i pytał sam siebie, czy ktoś, kto okłamał własne miasteczko, powinien się nim opiekować.
+barnaby.6: Napisał trzydzieści jeden wersji przeprosin dla Isolde. Każda zaczynała się od „ja” i na tym polegał kłopot.
+barnaby.7: Nie jest już burmistrzem. Pierwszego ranka włożył czapkę i dopiero wtedy sobie przypomniał, że przed śniadaniem nikt go nie potrzebuje.
+barnaby.8: Po trzydziestu czterech latach prób wzeszła mu fasola. Każda ma chorągiewkę i imię, a jedna nazywa się tak jak pewna dziura w drodze.
+barnaby.9: Zapytał Hesper, czy jest na niego zła o lata, które straciła. Zanim odpowiedziała, odłożyła robótkę.
+barnaby.10: Po dziesięciu latach odczytał z estrady cały spis, zaczynając od Isolde. Odpowiedziała: „Obecna”.
+bettany.1: Bettany miała już wszystko spakowane do wyjazdu z Wickmere. Kiedy zeszła po ostatnie pudło, Cass rozpakował wyszczerbiony kubek i zrobił jej w nim herbatę.
+bettany.2: Co roku o tej samej porze Cass wypływa bez żyłki i po prostu siedzi w łodzi. Tam zginął jego brat.
+bettany.3: Popłynęła tam razem z nim. Cztery razy wymiotowała i popłynęłaby znowu, byle nie był z tym sam.
+bettany.4: Przyjechał człowiek z sieciami z maszyny, o połowę tańszymi niż jej, i poczuła się, jakby miała sto lat.
+bettany.5: Potem przyszli z Cechu Rybaków zapytać o jej węzeł, ten, który łapie pozostałe, kiedy puszczają. Jest już w ich książce i nazywa się „bettany”.
+bettany.6: Starszy chłopak powiedział Finnowi, że jest głupi, i Finn przestał być mewą. Bettany znalazła go pod łóżkiem.
+bettany.7: Raz Cass wrócił do domu o cały dzień za późno. Szorowała próg, aż prawie nic z niego nie zostało.
+bettany.8: Na północy przeszła obok domu, w którym o mało nie zamieszkała. Ma wciąż zielone drzwi, a ona chętnie wróciła do siebie.
+bettany.9: Finn wyjechał na północ. W jego łóżku było dziewięć kamyków i piórko. Posłała je, niczego nie ruszając.
+bettany.10: Każdemu ze swoich wplata gdzieś jeden złoty węzeł: Cassowi, Finnowi i tobie. Więcej ich nie ma.
+bram.1: Na jednym ze stołów Brama nie wolno niczego kłaść. Należał do Ilse, jego żony. Zmarła jedenaście lat przed twoim przyjazdem.
+bram.2: Rowan pokazał mu wyrzeźbioną sowę. Bram chciał powiedzieć, że jest piękna, a wyszło mu: „Dobra podstawa”.
+bram.3: Nad półkami dla Ottilie Crane, robotą na dwa dni, spędził dziewięć. Ciągle znajdowała coś nie całkiem równego, a jemu to nie przeszkadzało.
+bram.4: Pewnego ranka przyłapał się na tym, że gwiżdże. Potem spojrzał na stół Ilse i poczuł się jak złodziej.
+bram.5: Zaprosił Ottilie na kolację, proponując jej kolejne półki. Domyśliła się, o co chodzi.
+bram.6: Ilse zostawiła niedokończone skrzypce. Bram i Rowan skończyli je razem: ojciec to, co ma być proste, a syn ślimak.
+bram.7: Rano sztywnieją mu ręce. Rowan udaje, że nie radzi sobie z mierzeniem, a Bram udaje, że mu wierzy.
+bram.8: Ślubu z Ottilie nie planują. Wieczorem siedzą na dwóch krzesłach, a o dziesiątej on wraca do siebie.
+bram.9: Rowan zapytał, czy jego uczniowie mogą pracować przy stole Ilse. Teraz siedzą przy nim dzieci i wreszcie ma rysy.
+bram.10: Po dziesięciu latach przyszedł sprawdzić próg, który kiedyś zrobił w twoim domu. Ani drgnął.
+caspian.1: Caspian ma piosenkę o Wickmere, która składa się z dwóch zwrotek i dziury. Co roku zamierza wyjechać przed jesienią.
+caspian.2: Okazało się, że Dot nigdy nie policzyła mu za pokój. Przez dwa lata wpisywała go w rachunki jako „rozrywkę”.
+caspian.3: Miał spakowaną torbę na poranny dyliżans. Trzyma się zasady, żeby wyjeżdżać, póki ludzie klaszczą, i nigdy nie słyszeć, jak przestają.
+caspian.4: Został, a piosenka jest skończona. Nie ma zakończenia. Próbował napisać pożegnanie, a to wcale nie było pożegnanie.
+caspian.5: Przyjechała jego siostra i opowiedziała wszystkim, jak było z kozą. Baron z jego najlepszej historii to ich wujek Pell, sklepikarz.
+caspian.6: Poślizgnął się na lodzie i przez sześć tygodni nie mógł grać. Nie bardzo wiedział, po co w takim razie jest.
+caspian.7: Ktoś w Saltreach występował jako Caspian Rook, z peleryną włącznie. Najgorsze, że był dobry.
+caspian.8: Oddał swój piątkowy wieczór stremowanej dziewczynie z fletem i raz usiadł na widowni, zwrócony w drugą stronę.
+caspian.9: Miasteczko nazwało estradę jego imieniem. Całe życie chciał być uwielbiany, a wtedy próbował schować się w beczce.
+caspian.10: Dwanaście lat po tym, jak poprosił Dot o jedną noc, podszedł do lady i za nią zapłacił. Za jedną, co do grosza.
+cass.1: Cass wozi w łodzi wiosło, którego nigdy nie używa. Jest na nim wycięta litera D.
+cass.2: Należało do jego brata Davy'ego. W noc, kiedy wypłynęła matka Maren, Cass był przeziębiony i Davy popłynął za niego.
+cass.3: Bettany wypłynęła z nim i zapytała o Davy'ego. Jak już zaczął, nie mógł przestać.
+cass.4: Powiedział Finnowi, czyja sieć wisi u nich na ścianie. Finn zawsze myślał, że to po prostu sieć.
+cass.5: Złapała go mgła tak gęsta, że nie wiedział, gdzie jest brzeg. Do domu przyprowadziło go światło na Cyplu Latarni.
+cass.6: Wziął do pomocy chłopaka z nowych domów, który tak się boi pomyłek, że przeprasza ryby.
+cass.7: Rada Wybrzeża przysłała mu medal za ludzi, których wyciągnął z wody. Schował się w szopie.
+cass.8: Napisał do Bettany na odwrocie tablicy pływów. Kiedy wraca, a ona czeka, to tak, jakby ucichł silnik.
+cass.9: Finn sam wypłynął łodzią. Cass siedział na pomoście, aż syn wrócił, i zrozumiał, jak wyglądały wszystkie wieczory Bettany.
+cass.10: Po dziesięciu latach dał ci do rąk wiosło Davy'ego. Pod D wyciął twoją literę.
+dot.1: Dot siada tylko dlatego, że „krzesło akurat stało”. Kiedy się poznaliście, od sześciu lat nie była dalej niż za mostem.
+dot.2: Otworzyła nad parą list do Toby'ego z miejskiej piekarni. Od tej pory jest z niego dumna i wstydzi się za siebie.
+dot.3: Nikt jej nigdy nie zapytał, czy chce tę gospodę. Matka podała jej fartuch, a ona chciała być kucharką na statku i zobaczyć wieloryby.
+dot.4: Wzięła cały dzień wolnego. Popłynęła na drugi brzeg zatoki, usiadła w cudzej gospodzie i ktoś przyniósł jej placek.
+dot.5: W jej zupie znalazł się cienki złoty pierścionek. Gus miał go przy sobie, kiedy go znalazła, i do dziś nie wie, dla kogo był.
+dot.6: Pod czwartym stolikiem od ośmiu zim śpi bezpański pies. Nigdy nie dała mu imienia, żeby się nie liczyło.
+dot.7: Zatrudniła do pomocy dziewczynę, która układa kubki do góry dnem. Dot wychodzi wtedy na podwórko i czeka, aż jej przejdzie.
+dot.8: Na urodziny Maren zabrała ją w morze i Dot zobaczyła swojego wieloryba. Miał oko jak mądra stara krowa.
+dot.9: Nikomu nie wciśnie do rąk fartucha po babci. Powiesi go na haczyku i powie, że tam wisi.
+dot.10: Z twojego haczyka przy drzwiach zrobił się cały wieszak. Ma dwadzieścia haczyków, a twój jest pierwszy.
+edda.1: Edda zrobiła ci sweter i przypomniała sobie, że kiedyś robiła bardzo małe i chowała je do szuflady.
+edda.2: Dziecko, dla którego miały być, nigdy się nie zjawiło. Nie jest nieszczęśliwa, ale nie wiedziała, co zrobić z całą tą miłością.
+edda.3: W środku nocy pomyślała o dzieciach, które nie mają swojego pokoju. To ta sama pustka, tylko widziana z drugiej strony.
+edda.4: Na lato przyjechało z miasta czworo dzieci w cienkich płaszczykach i wszystkie sweterki z szuflady pasowały.
+edda.5: Naprawiła starą tkaninę Quillów i przywróciła na niej rudą dziewczynę. Ktoś, kto ją wypruł, robił to ostrożnie, jakby wcale nie chciał.
+edda.6: Wynn wróciła na stałe. Edda uszyła jej płaszcz z dużym zapasem w podwinięciach.
+edda.7: Uczy Wynn tkać. Pierwszy rząd cztery razy się nie udał, ale Edda nie pozwoliła go odciąć.
+edda.8: Kiedy pękło krosno, w środku belki znaleźli dziewięć wyciętych imion: wszystkie kobiety, które tkały na nim przed nią.
+edda.9: Wynn chciała przez zimę pomagać w domu dziecka w Saltreach. Edda wypuściła jej ostatni kawałek podwinięcia.
+edda.10: W każdej tkaninie zostawia jeden błąd. Po dziesięciu latach powiedziała ci, gdzie go szukać.
+emeric.1: Emeric trzyma w szufladzie żelazne kwiaty, cienkie jak papier. Mówi, że to ćwiczenia do zawiasów.
+emeric.2: Babcia je znalazła i ustawiła na kowadle. Powiedziała tylko, że łodyżki są za grube.
+emeric.3: Pomnik nie miał bramy. Chciał zrobić taką, na której będzie kwiat każdego mieszkańca. Najpierw musiał wszystkich zapytać.
+emeric.4: Brama stoi i jest na niej dwadzieścia sześć rodzajów kwiatów. Bram potrzymał chwilę naparstnicę Ilse i powiedział do Emerica „synu”.
+emeric.5: Pani z Saltreach zamówiła sto jednakowych żelaznych róż. Przy szóstej to już nie była róża, tylko zwykły wtorek.
+emeric.6: Greta nie może już zacisnąć lewej ręki. Widział, jak płacze nad jednym gwoździem, i nie wiedział, co z tym zrobić.
+emeric.7: Pękł jeden z jego zawiasów i wrota stodoły runęły tuż obok Hollisa. Sprawdził wszystkie pozostałe, całe czterdzieści. Były dobre.
+emeric.8: Kiedyś nie podpisywał swoich rzeczy, na wypadek gdyby pękły. Greta zapytała: „A jeśli nie pękną?”.
+emeric.9: Jego kwiaty pokazano na wystawie w mieście. Jakiś pan popłakał się przy pszczole, więc Emeric oddał mu swój placek.
+emeric.10: Przez dziesięć lat trzymał twoją pierwszą motykę i wyrył na niej wszystkie pola twojej farmy.
+finn.1: Zanim Finn przyjął cię do stada, miał jedno pytanie: co robisz, kiedy na twoją frytkę ma ochotę mniejsza mewa?
+finn.2: Staje obok taty i pomaga mu patrzeć na morze. Nie wie, czego szukają, i głupio mu było zapytać.
+finn.3: Wszedł z Tamsin na sam szczyt latarni. Myślał, że poczuje się duży. Zamiast tego chciał się wszystkim zaopiekować.
+finn.4: Teraz już wie o wujku Davym, który wszedł do morza i nie wrócił. Myśli, że to on jest tą mewą z krzywym skrzydłem i macha na powitanie.
+finn.5: Jakiś chłopak powiedział mu, że jest głupi, i przestał być mewą.
+finn.6: Sunniva dała mu prawdziwy zeszyt do rysunków. Rysuje to, co jest, a nie to, co mu się wydaje.
+finn.7: Mewy wpadły w ropę ze statku i patrzyły na niego, jakby czekały na pomoc. Całe miasteczko przez dwa dni myło ptaki, a on trzymał każdego.
+finn.8: Nikt nie wie, dokąd mewy lecą na lato. On zamierza to sprawdzić, jeśli tylko mama przestanie dawać mu chleb.
+finn.9: Popłynął na północ i zostawił ci pod opieką Admirała Steve'a.
+finn.10: Wrócił z wydrukowaną książką o mewach. Na pierwszej stronie stoją mały chłopiec i ktoś z farmy, oboje z rozłożonymi rękami.
+greta.1: Greta chciała wiedzieć, co zrobisz, kiedy w kopalni zgaśnie ci światło. Nie uczy ludzi, którzy się nad tym nie zastanowili.
+greta.2: Jej mąż Tom wrócił z kopalni i powiedział: „Kogoś tam zostawiłem, Greto”. Rano już tego nie pamiętał. Ona pamiętała.
+greta.3: Znalazła żelazne kwiaty Emerica i serce waliło jej jak młot. A powiedziała mu tylko, że łodyżki są za grube.
+greta.4: Tą, którą Tom zostawił, była Isolde. Wrócił do niej na dół z bańką oliwy do lampy, tak daleko, jak tylko człowiek mógł dojść.
+greta.5: Jakaś dziewczyna urządziła w starej stajni kuźnię, z kowadłem na złej wysokości. Greta całą drogę pod górę powtarzała sobie, że to nie jej sprawa.
+greta.6: Zrobiła swój ostatni gwóźdź. Zajął jej cały ranek i jest krzywy.
+greta.7: Po trzydziestu dziewięciu listach w sprawie drogi Rada Wybrzeża przysłała człowieka. Dała mu śliwkę, nic nie mówiła, a on przesunął kreskę na mapie.
+greta.8: Lekarka mówi, że jej serce jest zmęczone. Greta mówi, że po prostu miało dużo pracy.
+greta.9: Zajęło jej to osiem lat, ale stanęła za Emerikiem i powiedziała: „Dobre”. I udało jej się na tym poprzestać.
+greta.10: Po dziesięciu latach położyła ci na rękach swój najlepszy młotek.
+gus.1: Gus nie pamięta niczego sprzed dnia, kiedy Dot znalazła go na plaży. Czasem czuje smołę i pomarańcze, a potem zapach znika.
+gus.2: Nettie odnalazła statek, który zaginął tamtej zimy: „Nagietek”, z ładunkiem pomarańczy. Kucharz nazywał się A. Costa.
+gus.3: Na tym statku było dziewięć osób, a na plażę dotarł tylko on.
+gus.4: Napisał do portu, z którego wypłynęła, czy ktoś nie zna głośnego kucharza na literę A.
+gus.5: Ma siostrę, Rosę. Ma na imię Augustin, a chochla z napisem „Gus” była jego.
+gus.6: Rosa przyjechała i ugotowała ryż ich matki. Przypomniały mu się niebieskie drzwi w słońcu i to wystarczyło.
+gus.7: Stracił smak i to dlatego gulasz był taki ostry.
+gus.8: Juniper chciała mieć przepis na jego gulasz. Gus mówi, że to jak zapisać uścisk.
+gus.9: Od trzydziestu lat co piątek prosi Dot do tańca. Za każdym razem, kiedy odmawia, przez chwilę się boi, że mówi poważnie.
+gus.10: Morze wyrzuciło na plażę chłopca, który doczołgał się do lampy w oknie kuchni. Gus dał mu rosołu i poznał tę twarz. Kiedyś była jego własna.
+hesper.1: Hesper miewa lepsze i gorsze dni. W te gorsze też tam jest, tylko szuka światła.
+hesper.2: Pewien mężczyzna odprowadzał ją z tańców i przy furtce zdejmował kapelusz. Kapelusz pamiętała, jego nie.
+hesper.3: A potem Alder schylił się po jej laskę, z naparstnicą w butonierce, i wszystko wróciło naraz. To był on.
+hesper.4: Powiedziała mu, że furtka nigdy nie była zamknięta. Każde z nich zapomniało o drugim i oboje byli samotni w ten sam sposób.
+hesper.5: Przy łóżku ma kartkę na te poranki, kiedy nie jest pewna. Są na niej ważne rzeczy, bez daty.
+hesper.6: Nauczyła dzieci wszystkich zwrotek dawnej pieśni o latarni. Okazało się, że ma ją w nogach, a nie w głowie.
+hesper.7: W jednym złym tygodniu zapomniała prawie wszystkich. Było jej żal ich, nie siebie.
+hesper.8: Na dziewięćdziesiąte urodziny poproszono ją o przemówienie. Zmieściła się w jednym zdaniu.
+hesper.9: Kazała Alderowi zejść z tej góry. U niej też jest widok, i to z czajnikiem na pierwszym planie.
+hesper.10: Robótka, którą zaczęła po twoim przyjeździe, jest już kocem. Każdy pasek to coś miłego, co się wydarzyło.
+hollis.1: W domu Hollisa i Eddy jest mały żółty pokój. Pomalowali go dziewiętnaście lat przed tym, jak ci go pokazał, i nikt w nim nigdy nie mieszkał.
+hollis.2: Czuwał przy jagnięciu, na którym weterynarz postawił krzyżyk. Uważa, że zwierzęta czują, kiedy ktoś postanowił, że zostają.
+hollis.3: Edda chciała zaprosić na lato dzieci z miejskiego sierocińca. Zgodził się, zanim się na dobre obudził.
+hollis.4: Miało przyjechać dwoje, a z dyliżansu wysiadło czworo. Jedna dziewczynka, Wynn, rozmawiała tylko z krową Bessamy.
+hollis.5: Kiedy lato się skończyło, dyliżans zabrał je z powrotem. Hollis i Edda machali, aż im opadły ręce.
+hollis.6: Potem Wynn napisała, że już mówi, i zapytała, czy może wrócić. Nie na lato. Po prostu wrócić.
+hollis.7: Teraz mieszka z nimi. Któregoś dnia zawołała go przez całe podwórko, ale nie „Hollis”, tylko „tato”.
+hollis.8: Pewnej nocy Bessamy spokojnie odeszła na sianie. Przez dwadzieścia dwa lata mówił jej o wszystkim.
+hollis.9: W wieku czternastu lat Wynn sama odebrała wszystkie jagnięta, a on tylko trzymał lampę.
+hollis.10: W żółtym pokoju jest dziś okropny bałagan i nie marnuje się ani kawałek.
+isolde.q.act2: Była dziewczyna o rudych włosach, która schodziła do zalewanej kopalni, gdy wszyscy inni uciekali. Była siostrą Odile i nikt jej nie pamiętał.
+isolde.q.act5: Isolde przez trzydzieści lat trzymała drzwi, za którymi był Pomrok. Znalazła się na setnym poziomie i wróciła z tobą do domu.
+isolde.1: Nie umie zamknąć drzwi swojej sypialni. Kładzie rękę na klamce i godzinę później nadal tam stoi.
+isolde.2: Odile pisała do niej co zimę, choć nie miała jak tego wysłać. Listów jest trzydzieści. Isolde czyta jeden na tydzień, żeby starczyły na dłużej.
+isolde.3: Miasteczko chciało jej postawić pomnik z lilią w ręku. Wolałaby, żeby pamiętali jej żarty.
+isolde.4: Barnaby przyniósł jedenaście stron przeprosin. Usiadła na nich i zapytała, czy zostawił jej coś na śniadanie.
+isolde.5: Jest ktoś, kto wystawia dwa kubki i po złej nocy zamiata godzinę ten sam stopień, na którym siedzi Isolde. Zapytała cię, co to znaczy.
+isolde.6: Powiedziała Tamsin, że chciałaby zostać, dla niej, a nie dla latarni. Właśnie potknęła się o trzeci stopień, więc powiedziała to do podłogi.
+isolde.7: W złe noce wciąż się budzi i liczy. Pomaga, kiedy ktoś z nią pochodzi.
+isolde.8: Chłopiec, któremu umarł ojciec, usiadł w ciemnej kopalni i nie chciał wyjść. Ona wiedziała, jak przy nim posiedzieć.
+isolde.9: Ostatni list Odile kończy się słowami „Zajmij mi miejsce”. Isolde wreszcie na niego odpisała.
+isolde.10: Tamte drzwi trzymała myślą o śniadaniu i o tym, kto przypali grzanki. Po dziesięciu latach wszyscy naprawdę przy nim usiedli.
+jory.1: Ojciec Jory'ego buduje mosty gdzieś daleko. Jego listy mają po trzy linijki.
+jory.2: Kupił u Nell czterdzieści jeden bochenków, bo przy niej umiał powiedzieć tylko „chleb”.
+jory.f.varley_lit: Nowe światło pana Varleya stało w złym miejscu i Jory, płynąc na nie, o mało nie utonął.
+jory.3: Całą noc ćwiczył, a potem ją zapytał: „Pójdziesz ze mną na chleb?”. Poszła.
+jory.4: Zaproponowano mu miejsce na statku, który zawija do każdego portu z mapy nad jego łóżkiem, a jemu zrobiło się od tego niedobrze.
+jory.5: Nell powiedziała, że nie będzie jego kotwicą ani jego wymówką.
+jory.6: Nakrzyczał na ciotkę, która go wychowała i nauczyła wiązać buty na węzeł płaski.
+jory.7: Opłynął wszystkie czternaście portów i wrócił. Napisał mnóstwo listów i części z nich zapomniał wysłać.
+jory.8: Nell wycięła jego wzrost na framudze w piekarni, a on się oświadczył, zanim zdążył to do końca pomyśleć.
+jory.9: Jest już kapitanem. Proponowali mu wielki statek, a on poprosił o najlepszy z tych, które wracają do piątku.
+jory.10: Pierwszego dnia upuścił przy tobie skrzynkę. Jedną rzepę z niej nosił dziesięć lat i była z nim w każdym porcie.
+juniper.1: W kronice miasteczka brakuje jednej strony sprzed trzydziestu lat. Juniper zauważyła, że ktoś wyciął ją starannie, od linijki.
+juniper.2: Do śledztwa dołączyła Poppy. Na razie z listy podejrzanych skreśliła tylko krowę.
+juniper.3: Linijka leżała w biurku jej ojca. Cały czas szukała złoczyńcy, a to był człowiek, który robi jej kakao.
+juniper.4: Barnaby opowiedział jej wszystko. Myślał, że jeśli nikt nie będzie wiedział, to nikogo nie będzie bolało.
+juniper.5: Pisze historię Wickmere i musiała zdecydować, co w niej napisać o własnym ojcu.
+juniper.6: Muzeum Narodowe poprosiło o jej najlepsze eksponaty. Oni mają marmury, a ona wiadro.
+juniper.7: Ktoś napisał jej bez podpisu, że na stronie dwusetnej jest błąd. Obraziła się, a potem sprawdziła i rzeczywiście był.
+juniper.8: W kieszeni starego płaszcza ojca był rysunek, który zrobiła, mając pięć lat. Barnaby ma na nim po dziewięć palców u każdej ręki.
+juniper.9: Jedna gablota w jej muzeum zawsze stała pusta. Trzymała ją na coś ważnego i nie sądzi już, żeby to miało wyjść z ziemi.
+juniper.10: Książka jest już wydrukowana. Juniper przez cały dzień była nieszczęśliwa, a potem kupiła nowy zeszyt.
+linnea.1: Szary notes Linnei jest o jednym pacjencie, chłopcu z miasta. Zrobiła wszystko jak należy i to nie wystarczyło.
+linnea.2: Oddała tonik Sable do badania. To miód i tymianek. Złościło ją, że działa.
+linnea.3: Szpital w mieście zaproponował jej oddział na sześćdziesiąt łóżek i w tym rachunku nie umiała znaleźć błędu.
+linnea.4: Odmówiła. Napisała, że jest tu potrzebna, a potem skreśliła „potrzebna” i napisała „szczęśliwa”.
+linnea.5: Za przychodnią jest mały staw dla żab. Chłopiec miał na imię Tomas i lubił żaby.
+linnea.6: Jest tylko jedna, więc uczy mieszkańców, jak dbać o siebie nawzajem. Pomaga jej Sable, która za często mówi „makabryczne”.
+linnea.7: Rozchorowała się i musiała pozwolić, żeby inni się nią zajęli. Na biurku czekało dziewięć kartek i słoik toniku od Sable.
+linnea.8: Do przychodni przyjechała na inspekcję jej matka, w mieście legenda. Linnea zawsze bała się ją rozczarować.
+linnea.9: Przyjechał drugi lekarz, na rok. Linnea też przyjechała na rok, ale nic mu o tym nie powiedziała.
+linnea.10: Po dziesięciu latach w jej kalendarzu pojawił się pusty wtorek z małą żabą w rogu.
+maren.1: Maren budowała łódź z porządnym kilem, taką, którą można odpłynąć i nie wrócić. Prosiła, żeby nie mówić Nettie.
+maren.2: Jej matka wypłynęła w noc, kiedy zgasła Wysoka Latarnia. Nettie, która Maren wychowała, milknie, gdy tylko ta o to zapyta.
+maren.3: Nettie powiedziała jej prawdę: miała jedyną łódź, która mogła popłynąć na pomoc, i jej nie odwiązała. Maren nakrzyczała na nią, a potem zrobiła jej herbatę.
+maren.4: Zwodowała łódź i dopłynęła tam, gdzie kończy się linia na mapie matki. Była tam tylko woda, więc wróciła do domu.
+maren.5: Pewien kapitan zamówił u niej dwie łodzie i zapłacił połowę z góry. To było jej pierwsze prawdziwe zamówienie.
+maren.6: Dziewczyna z jednego ze statków przychodziła poprawiać to, co krzywe. Jej matka ciągle jest na morzu i Maren zna to spojrzenie. Przyjęła ją na naukę.
+maren.7: Napisała do matki list o łodziach, kocie i powodzi i go puściła.
+maren.8: Chciała ją wielka stocznia w Saltreach. Dziesięć lat temu siedziałaby w dyliżansie, zanim atrament by wysechł.
+maren.9: Nettie się starzeje. Kiedyś przesiedziała przy Maren całą noc i wymieniała jej wszystkie porty stąd do lodów, a teraz jest na odwrót.
+maren.10: Policzyła pieniądze na dyliżans, które odkładała przez te wszystkie lata. Starczyłoby dokładnie do Saltreach.
+mina.1: W środy sklep jest zamknięty i Mina mówi, że to inwentaryzacja. Nieprawda. Ma atrament na mankietach.
+mina.2: To ona jest M. P. Harrow i pisze do gazety „Damę z latarni”. Wysoki pszczelarz z tej powieści to Oswin.
+mina.3: Oswin myślał, że ona chce odejść, i przynosił jej po dwa kwiaty dziennie. Było jej tak wstyd za te powieści, że nie zauważyła, jak bardzo on się boi.
+mina.4: Przeczytał wszystkie czterdzieści jeden rozdziałów w jedną noc i się popłakał.
+mina.5: Barnaby poprosił ją, żeby była po nim burmistrzem. Wahała się. Powiedziała, że ludzie jej nie lubią, tylko na niej polegają.
+mina.6: Jest teraz burmistrzem. Ktoś przyszedł w sprawie rynny i nie chciał wyjść, więc odłożyła pióro i poczekała. Nie chodziło o rynnę.
+mina.7: Z jej powieści w odcinkach zrobiła się książka. Krytyk z miasta napisał, że za dużo w niej rachunków.
+mina.8: Prowadzi małą niebieską księgę, w której zapisuje cudzą dobroć. Zaczęła ją w zimę, kiedy umarła jej matka.
+mina.9: Poppy wyjechała na studia i w domu jest okropnie porządnie. Pod kasą była karteczka: „Jeśli to czytasz, to znaczy, że tęsknisz. Sprawa zamknięta”.
+mina.10: Napisała ostatni rozdział. Dama odkłada kordelas i kupuje sklep.
+nell.1: Nell pracowała w szarej fabryce chleba w Saltreach. Jeden worek mąki był ciepły i czymś pachniał, więc poszła za wozem sześćdziesiąt kilometrów.
+nell.2: Jory z portu kupował u niej dużo więcej chleba, niż zjedzą dwie osoby. Postanowiła sprawdzić, do ilu umie liczyć.
+nell.3: Jej rodzina miała młyn od czterech pokoleń. Pewnej nocy wezbrała rzeka. Matkę wyprowadziła, a ojciec wrócił po kamień.
+nell.4: Kiedy Jory dostał propozycję rejsu, powiedziała mu, że nie będzie jego kotwicą. Nie przyszło jej to łatwo.
+nell.5: Przyjechała jej matka, bardzo już drobna, i spróbowała jej chleba jęczmiennego. Nell od wyjazdu próbowała upiec go tak jak trzeba.
+nell.6: Ktoś znalazł w rzecznym mule ich stary kamień młyński. Teraz miele mąkę w Wickmere.
+nell.7: Jory'ego nie było dziewięćdziesiąt jeden dni, a ona wcale nie liczyła. Kiedy wszedł, zapytała: „Co podać?”, a on powiedział: „Ciebie”.
+nell.8: Oświadczył się, kiedy miała bułki w piecu. Kazała mu zapytać jeszcze raz o czwartej.
+nell.9: Rzeka znów wezbrała i przez chwilę chciała, tak jak ojciec, dźwignąć kamień. Zostawiła go i wyszła.
+nell.10: Przy twoim imieniu na framudze piekarni jest dziesięć kresek, wszystkie na tej samej wysokości.
+nettie.1: Nettie ma jedną zasadę: jeśli ktoś woła z wody, to się płynie. Raz ją złamała.
+nettie.2: To było w noc, kiedy zgasło światło. Widziała racę Ingrid Tallow i miała jedyną łódź. Na nabrzeżu stało czterdzieści osób, którym mogła być potrzebna, i puściła linę.
+nettie.3: Ingrid była matką Maren. Maren zapytała przy śniadaniu o tamtą noc, a Nettie odłożyła łyżkę i wyszła.
+nettie.4: Kiedy Maren poznała prawdę, nie było jej dziewięć dni. Nettie co rano nakrywała dla dwóch osób, aż Maren wróciła i podała jej dżem.
+nettie.5: Bernard to tylko mewa, ale kiedy nie przyleciał przez trzy dni, stała na molo z całą kanapką.
+nettie.6: Podczas powodzi ktoś zawołał z wody i tym razem popłynęła, prawie osiemdziesięcioletnia, w szlafmycy.
+nettie.7: Pierwszy raz poszła pod pomnik i powiedziała Ingrid, że jej dziewczyna dobrze sobie radzi.
+nettie.8: Prawdziwa historia o wielorybie jest taka, że miała dziewiętnaście lat, skończyła się woda i już się poddała. Był przy niej całą noc, a rano zawiał wiatr.
+nettie.9: Maren jeszcze raz zabrała ją za przylądek. Nie chciała steru. Wolała zobaczyć, dokąd popłynie Maren.
+nettie.10: Nie widzi już horyzontu. Dała ci swoją lunetę i opowiadasz jej, co tam widać.
+oswin.1: Oswin mówi pszczołom o wszystkim, tylko nie o tym, że się boi, że znudził się Minie.
+oswin.2: Miał na dożynki dobry miód. Ale kiedy wywołują twoje nazwisko, wszyscy na ciebie patrzą. Rok wcześniej wrócił do domu i położył się na podłodze.
+oswin.3: Mina nie ukrywała niczego strasznego. Dała go do swojej powieści, w pelerynie, i powiedziała, że opisała tylko to, co widzi.
+oswin.4: Na rynku osiadł rój i ktoś zawołał: „Dajcie tu Oswina”. Wszyscy na niego patrzyli, a on się nie bał.
+oswin.5: Chłopiec, który nie znosi, gdy się na niego patrzy, przez tydzień stał za żywopłotem. Oswin nic nie mówił, tylko pracował trochę wolniej.
+oswin.6: Stracił trzeci ul od lewej, starszy niż Poppy.
+oswin.7: Zostawił otwarty wlotek i wprowadziły się dzikie pszczoły z dębu.
+oswin.8: Poproszono go o przemówienie. Napisał je sobie na ręce i przy łokciu skończyło się miejsce.
+oswin.9: Mina zasuszyła każdy kwiat, jaki jej dał, i przy każdym zapisała datę. Myślał, że je wyrzuca.
+oswin.10: Po dziesięciu latach zdjął kapelusz, spojrzał ci prosto w oczy i podziękował, że tamtego pierwszego ranka ktoś na niego poczekał.
+ottilie.1: Ottilie codziennie zamiata wszystkie jedenaście stanowisk, choć większość od trzydziestu lat stoi pusta. Statek powinien zastać swoje miejsce gotowe.
+ottilie.2: Mówiła, że półki Brama są o milimetr krzywe i musi przyjść jeszcze raz. Wyglądały na zupełnie proste.
+ottilie.3: Zapytał, czy nie chce więcej półek, a ona mu wyjaśniła, że zaprasza ją na kolację. Potem musiała przytrzymać się dźwigu.
+ottilie.4: W noc, kiedy zgasło światło, na morzu było osiemnaście statków, a wróciło piętnaście. Jej matka przez jedenaście stron pisała: „Brak żagli”.
+ottilie.5: Ottilie dokończyła za nią ten wpis. Są w nim teraz nazwy trzech statków, a przy każdej: „Miejsce czeka”.
+ottilie.6: Powiedziała Jory'emu przy załodze, że nie jest gotowy na wielki statek. Odparł, że ona wcale nie chce, żeby był.
+ottilie.7: Egzaminowała go jedenaście godzin, a potem wbiła mu w książeczkę „Zdolny do służby na morzu”, aż przebiło na drugą stronę.
+ottilie.8: Jej matka śpiewała przy tym biurku aż do nocy, kiedy wszystko ucichło. Stary marynarz nauczył Ottilie tej melodii.
+ottilie.9: Chorowała cztery dni, a port działał bez niej. Trochę trwało, zanim zrozumiała, że to dobra wiadomość.
+ottilie.10: Na stanowisku numer cztery stoi łódź, którą zbudowało pół miasteczka. Jest twoja.
+percival.1: Raz w roku Percival czyta pustym krzesłom starą listę uczniów i po każdym nazwisku robi przerwę, na wypadek gdyby ktoś odpowiedział.
+percival.2: To on wkładał kwiaty do książek z biblioteki, w dziale z poezją.
+percival.3: Wren napisała na marginesie: „Strona dziewięćdziesiąt jeden”. Był tam wiersz o czajniku, więc poszedł po czajnik osiemnaście kilometrów. Ona ma ich cztery.
+percival.4: Nowy chłopiec w klasie się jąka. Percival też się jąkał do piętnastego roku życia i nigdy nie kończy słów za niego.
+percival.5: Chciał poprosić Wren o rękę i bał się, że w połowie wróci jąkanie.
+percival.6: Dzieci pisały o kimś odważnym i ośmioro wybrało jego. „Pan Thorne boi się wszystkiego i robi to mimo to”.
+percival.7: Pewnego roku, kiedy na starej liście doszedł do Thomasa Marlowa, ktoś w drzwiach powiedział: „Obecny, proszę pana”.
+percival.8: Zaproponowano mu szkołę na sześciuset uczniów. Rano nie dałby rady ich policzyć, więc został.
+percival.9: Poppy, Pim i Finn wyjechali. Zachował ich pierwsze tabliczki i nigdy nie poprawił napisu „JESTEM MEWOM”.
+percival.10: Po dziesięciu latach cała jego klasa zapytała cię, czego najważniejszego udało ci się nauczyć, a potem zrobił przerwę.
+pim.1: Pim trzyma w słoiku po dżemie bardzo małego śluza imieniem Derek. Przyszedł rurą i nikt go nie zapytał, czy jest zły.
+pim.2: Mówi, że ma kolegę, który boi się ciemności. Najgorzej, kiedy ciemność na ciebie patrzy.
+pim.3: Oddał swój kocyk, Gordona, chłopcu ze statku, który nie miał nic.
+pim.4: Usłyszał, jak rodzice szeptem liczą pieniądze, i włożył do kasy swoje dziewięć monet.
+pim.5: W spiżarni układa piosenki i słyszały je tylko cebule. Nie ma w nich ani jednej pupy.
+pim.6: W kopalni siedział śluz wielki jak drzwi, a w środku miał pasiastą skarpetkę Pima. Derek dorósł.
+pim.7: Mógł zostać i gotować z tatą albo popłynąć i zobaczyć porty. Podobało mu się jedno i drugie, i na tym polegał kłopot.
+pim.8: Mała dziewczynka w gospodzie powiedziała, że ciemność na nią patrzy. Przypomniał sobie, jak miał osiem lat, i usiadł z nią na schodach.
+pim.9: Wypłynął na rok jako pomocnik kucharza. Kiedy cię uściskał na pożegnanie, okazało się, że jest już bardzo wysoki.
+pim.10: W jedenastu portach jadł zupę i wrócił do domu, do fartucha na haczyku.
+poppy.1: Poppy znalazła na pomniku puste miejsce po zdjętym nazwisku. Zrobiła z tego sprawę numer dziesięć.
+poppy.2: Miała też prywatną klientkę: dziewczynkę, której mama zamyka szufladę na klucz i której rodzice milkną, kiedy wchodzi.
+poppy.3: Ta dziewczynka to Poppy. Spakowała już torbę, a do niej kapelusz taty. A mama po prostu pisała powieść.
+poppy.4: Na pomniku było nazwisko Isolde Vane. Poppy myślała, że ucieszy się z rozwiązania. Ale winny był burmistrz, a ona go lubi.
+poppy.5: Pewien człowiek zapłacił jej za odnalezienie żony. Znalazła ją, ukrytą przed nim. Odkryć coś to dopiero połowa pracy.
+poppy.6: Jedna sprawa z nią wygrywa. Zephyrine jest na rysunku sprzed dwustu lat, w tym samym kapeluszu.
+poppy.7: Przy wszystkich oskarżyła nowego chłopca o kradzież i się pomyliła. Pieniądze wpadły za piec.
+poppy.8: Przyjęła ją Akademia, a Juniper napisała o niej dziewięć stron. Martwiła się tylko, kto będzie tu wszystko zauważał.
+poppy.9: Dała ci swój pierwszy notes. Na stronie czterdziestej stoi, że wracasz do domu, podlewasz i budzisz podejrzenia. Później cię oczyściła.
+poppy.10: Po dziesięciu latach zostało jej jedno pytanie, do akt: dlaczego ta farma nie poszła na sprzedaż?
+rowan.1: Rowan miał za deskami dziewięćdziesiąt wyrzeźbionych zwierząt. Bał się, że mogą być dobre.
+rowan.2: Pokazał ojcu sowę. Bram powiedział: „Dobra podstawa”, a Rowan nie wiedział, czy to najlepsze, co od niego usłyszał, czy zupełnie nic.
+rowan.3: Wesołe miasteczko w Saltreach zamówiło u niego całą karuzelę. Bram przeczytał list i bez słowa naostrzył mu wszystkie narzędzia.
+rowan.4: Rzeźbi te zwierzęta w domu, po cztery na miesiąc. Jeden z koni to tak naprawdę Bessamy, krowa Hollisa.
+rowan.5: Jest polana, której nie da wyciąć. Poznali się na niej jego rodzice. Mama siedziała na wielkim drzewie, a tata stał pod nim z piłą.
+rowan.6: Jednej zimy w ogóle nie mógł rzeźbić. Odłożył na bok kawałek drewna trochę podobny do twarzy i w końcu przeszło.
+rowan.7: Ojcu dwa razy wypadło dłuto. Teraz Rowan prosi go o mierzenie i mówi, że sam tego nie umie.
+rowan.8: Bram namalował nowy szyld i po słowie „Ashby” zostawił puste miejsce. Co tam będzie, miał zdecydować Rowan.
+rowan.9: W czwartki uczy rzeźbienia i mówi pełnymi zdaniami. Obok chłopca, który się nie odzywa, po prostu położył kawałek lipy.
+rowan.10: Półka jest już pusta. Rozdał zwierzęta i w każdym domu któreś stoi na parapecie.
+rufus.1: Na poczcie każdy ma swoją przegródkę, a jedna miała pustą karteczkę. Rufus wiedział, że kiedyś było na niej nazwisko.
+rufus.2: Miał dwanaście lat i roznosił pocztę. W noc, kiedy zgasło światło, niósł w torbie dziewięć listów i dotarł tylko do mostu.
+rufus.3: Po trzydziestu latach odnalazł tę torbę i wrócił dokończyć obchód. Osiem listów doręczył.
+rufus.4: Dziewiąty był do Wysokiej Latarni, do kogoś, na czyim nazwisku nikt nie mógł zatrzymać wzroku.
+rufus.5: Był do Isolde. Otworzyła drzwi z dżemem na brodzie i zapytała: „Jest coś dla mnie?”, a on powiedział: „Jeden, proszę pani”.
+rufus.6: Jego matka, Constance, przysłała mu kartkę ze starego dziennika. Tamtego wieczoru odłożyła dla Isolde paczkę z rękawiczkami i na wszelki wypadek zostawiła w oknie lampę.
+rufus.7: Podczas powodzi stał na tym samym moście z czterdziestoma listami, kiedy zadzwonił ten sam dzwon. Tym razem poszedł dalej.
+rufus.8: Ktoś z wykresem chciał zamknąć pocztę. Trzeba pięciuset listów miesięcznie, a było dwieście sześć.
+rufus.9: Constance wreszcie przyjechała. Od razu zauważyła błąd na szyldzie, który wisiał tam trzynaście lat, i przejęła ladę.
+rufus.10: Po dziesięciu latach na dnie starej torby została jedna koperta.
+sable.1: Sable pracowała kiedyś w Obserwatorium, dopóki nie powiedziała, że brakuje jednej gwiazdy. Listy stamtąd trzyma nieotwarte za traszkami.
+sable.2: Lekarka zabroniła Oswinowi brać jej tonik, bo to głównie miód. Sable mówi, że nie potrzebował lekarstwa, tylko kogoś, kto mu powie, że będzie dobrze.
+sable.3: Otworzyła wszystkie dziewiętnaście listów widelcem do grzanek. Jej dawny profesor przez cały czas jej wierzył.
+sable.4: Jej artykuł o brakującej gwieździe wydrukowano i chcą, żeby wróciła. Ona już nie chce.
+sable.5: Kapelusz należał do jej babci, która wkładała go, kiedy się bała, żeby ludzie patrzyli na kapelusz.
+sable.6: Prowadzi z Linneą wspólne zajęcia. Ktoś zadał dobre pytanie i poczuła coś, co chyba było radością.
+sable.7: Stary profesor przyjechał zobaczyć, gdzie mieszka. Bała się, że zobaczy zdolną dziewczynę, która marnuje się na bagnie.
+sable.8: Pewnej złej nocy niebo wydało jej się po prostu wielkie. O czwartej rano mądrość na nic się nie przydaje.
+sable.9: Jej kometa wróci za pięćdziesiąt dwa lata, a ona już zbiera na przyjęcie dla tych, którzy tu wtedy będą.
+sable.10: Narysowała mapę nieba od nowa. Wszystko jest na niej mierzone od Wickmere.
+silas.1: Silas pozwolił ci wejść na drabinę. Ma dziewięć szczebli, lampę na górze i całą ulicę w dole, zamiast obrazka na ścianie.
+silas.2: Miał szesnaście lat i do niczego się nie nadawał, a stary pan Penn tracił wzrok i potrzebował kogoś, kto powie mu, czy lampy się palą.
+silas.3: Winnie poznał w ten sposób, że spadł przed nią z drabiny. Została jego żoną.
+silas.f.did_vault_key: Silas trzydzieści lat trzymał w ulicznej lampie klucz do krypty Quillów. Tamtej Nocy powiedział umierającej Margery Quill, że Wysoka Latarnia się pali. Nie paliła się.
+silas.f.vault_done: Powiedział rodzinie Margery Quill prawdę. Lampa przy bramie cmentarza znowu się pali, a zapalił ją pan Varley.
+silas.4: Kiedy zgaszono wielkie światło, ludzie bali się i tych małych. Zrobił obchód od końca i zgasił wszystkie lampy.
+silas.5: Za dach jego domu płaciła kiedyś pewna rodzina. Przestała, a on wstydził się upomnieć.
+silas.6: W ciemności ktoś za nim szedł: dwie stopy i patyk. Powiedział na głos, że bańka jest ciężka, i teraz ma pomocnika.
+silas.7: Zaprosił cię na kolację i pierwszy raz od dziewiętnastu lat zdjął z półki miskę Winnie. To była tylko miska.
+silas.8: Isolde powiedziała, że boli ją ramię, i poprosiła, żeby raz to on zapalił Wysoką Latarnię. Ramieniu nic nie było.
+silas.9: Miasteczko zrobiło mu nową drabinę. Pod szczeblami są imiona wszystkich, tam, gdzie widzi je tylko on.
+silas.10: Na końcu obchodu dał ci zapałki pana Penna i ostatnia lampa była twoja.
+sunniva.1: Sunniva ma stary obraz z plamą złota na niebie nad Cyplem Latarni. Nie umiała powiedzieć, skąd się tam wzięła.
+sunniva.2: Traci wzrok, od brzegów do środka. Posoliła Ambrose'owi herbatę, a on ją wypił i wiedziała, że on wie.
+sunniva.3: Zrobiła listę rzeczy, na które chce jeszcze popatrzeć: port, szron i śpiący Ambrose.
+sunniva.4: Finn jest jej oczami do wszystkiego, co mniejsze od krowy. Powiedział jej, że biel może być zła. Przez pięćdziesiąt lat nie przyszło jej to do głowy.
+sunniva.5: Ambrose zrobił jej zegar dla palców i zostawił w skrzydle ptaka szczerbę, żeby ją znalazła. On nigdy nie zostawia błędów.
+sunniva.6: Maluje teraz piaskiem, muszlami i sznurkiem. Na jej wystawie wisiała tabliczka „Proszę dotykać”.
+sunniva.7: Zachód słońca czuje na twarzy, ale kolory ktoś musi jej opowiedzieć.
+sunniva.8: Kiedy Ambrose chorował, po ciemku nakręciła wszystkie pięćdziesiąt jeden zegarów. Bała się, co by znaczyło, gdyby stanęły.
+sunniva.9: Mówiła, że już nigdy nie namaluje morza. Ale wciąż szumiało, więc je namalowała.
+sunniva.10: Po dziesięciu latach dała ci obraz, na którym siedzisz na swoim ganku. Farba na tej postaci jest wytarta od dotykania.
+tamsin.1: Przy drzwiach latarni są dwa haczyki, wytarte z różnych stron. Tamsin uważa, że Odile nie pilnowała światła sama.
+tamsin.2: Za składem oliwy ktoś wydrapał „O. CHRAPIE”, a ktoś inny pod spodem: „I. NIE ZMYWA”.
+tamsin.3: Drugi haczyk trzyma wolny, wystawia drugi kubek i mówi dobranoc komuś, kogo nigdy nie spotkała.
+tamsin.4: Ten haczyk należy do Isolde. Tamsin wyobrażała ją sobie, jak wchodzi przemoczona i wiesza płaszcz, jakby wyszła tylko na godzinę.
+tamsin.5: Isolde miewa złe noce, a Tamsin nigdy nie wie, co powiedzieć. Zamiata więc stopień, na którym siedzi Isolde.
+tamsin.6: Isolde potknęła się o trzeci stopień i powiedziała do desek, że chciałaby zostać. Dla Tamsin.
+tamsin.7: Rada chciała latarnika z uprawnieniami i zaświadczeniem. Popatrzyli na jej miotłę.
+tamsin.8: Ma lęk wysokości. Przez ponad dziesięć lat codziennie wchodziła na górę i ani razu nie spojrzała w dół. Wreszcie spojrzała.
+tamsin.9: Przy drzwiach jest teraz trzeci haczyk, z małą falą. Czeka na następną osobę, która nie będzie miała dokąd pójść.
+tamsin.10: O zmierzchu weszliście razem na górę powiedzieć dobranoc. Kiedyś mówiła to do kogoś, kogo nie było. Po prostu była za wcześnie.
+toby.1: Odkąd przyszedł pewien list, Toby nie mógł spać. Upiekł dziewięć rodzajów bułek.
+toby.2: Najlepsza piekarnia w mieście zaproponowała mu pracę. Marzył o tym, mając dwanaście lat, a czuł się, jakby połknął cegłę.
+toby.3: Znalazł przepis babci na chleb latarniany. Jedna linijka była niedokończona: „Niech rośnie, aż...”.
+toby.4: Za trzydziestym pierwszym razem chleb wyszedł tak jak jej i wiedział, że w mieście mu się to nie uda. Został.
+toby.5: Główna piekarka przyjechała zobaczyć, co wolał od jej piekarni. Zamówiła po jednym ze wszystkiego i zapisała nazwisko jego babci.
+toby.6: Nie umie ludziom odmawiać i zasnął z twarzą w cieście. Zaczął prosić o pomoc.
+toby.7: W wielkim konkursie zajął czwarte miejsce na sześćdziesiąt, ze zwykłym żytnim chlebem. Takim, jaki sam chciałby zjeść.
+toby.8: Zobaczył, jak w największym ruchu Dot siada na krześle. Od piekarni do gospody jest czterdzieści kroków, a czasem ma wrażenie, że to drugi koniec świata.
+toby.9: Dziewczynka tak mała, że zza lady widać tylko jej kokardę, ulepiła bułkę z błota. Miała naprawdę dobry kształt.
+toby.10: Dopisał brakującą linijkę babci: „Niech rośnie, aż wszyscy będą w domu”.
+varley.f.varley_here: Pan Varley przyjechał dyliżansem, żeby zbudować na Cyplu Latarni fabrykę i oświetlić migotem całe wybrzeże.
+varley.f.did_var_hat: Jego ojciec był marynarzem i utonął w noc, kiedy zgasło nasze światło. Nikt mu nigdy nie powiedział, gdzie jest pochowany.
+varley.f.varley_over: Zrezygnował z fabryki. Kiedy usłyszał, że na grobie co wiosnę leżały kwiaty, nie umiał już o nią prosić.
+varley.1: Jako chłopiec w Saltreach widział z łóżka nasze światło. Ojciec powiedział mu, żeby mówił mu dobranoc.
+varley.2: Obiecał pracę trzystu osobom, zanim zapytał o ziemię, i musiał stanąć na skrzynce i im to powiedzieć.
+varley.3: Przez jego pierwszą lampę o mało nie utonął Jory. Przeprosiny miał na półtorej strony, a skończyło się na trzymaniu drugiego końca sieci.
+varley.f.vault_done: Margery Quill, która płaciła kiedyś za latarnie, była jego babcią. Zapalił dla niej tę przy bramie cmentarza.
+varley.4: Od dzieciństwa nie stał na dworze po ciemku. Poprosił cię o towarzystwo i wytrzymał dziesięć minut.
+varley.5: Siostra, Edith, przysłała mu pudełko ogarków. Matka zachowała każdą świecę, którą wypalił przy oknie.
+varley.6: W starych księgach znalazł Netherby, wieś, którą wykupił pod fabrykę. Tam nikt nie zdołał go powstrzymać. Teraz spłaca ten dług.
+varley.7: Kapitan Nettie uczy go łowić ryby. Mówi, że syn Josepha Varleya powinien wiedzieć, z której strony trzyma się wędkę.
+varley.8: W życiu kupił jedenaście wsi i nie wiedział, jak poprosić o jeden pokój.
+varley.9: Pewnej nocy zgasił lampę przy łóżku i spał do rana.
+varley.10: Po dziesięciu latach Emeric uruchomił zegarek jego ojca. Trochę się spóźnia, ale nie staje.
+vesper.1: Vesper uwielbia, kiedy czyta jej się torebki z nasionami, tak jak robiła to Odile. Jest z ćmy i światła.
+vesper.2: Latarniczki były dwie i dopóki paliło się światło, nie starzały się. Tylko Vesper pamiętała śmiech tej drugiej.
+vesper.3: Co zimę, w najdłuższą noc, Odile siadała przy bramie kopalni i czytała w ciemność torebki z nasionami, na wypadek gdyby siostra słuchała.
+vesper.4: Jedenaście razy oglądała gospodę przez okno. Nie wiedziała, czy drzwiom trzeba coś powiedzieć.
+vesper.5: W słoiku trzyma dźwięki: śmiech, łyżeczkę w filiżance i kogoś, kto mówi: „Już jestem”.
+vesper.6: Jej skrzydła zrobiły się cienkie i sypał się z nich pył. Nigdy jeszcze nie była taka stara i bardzo się bała.
+vesper.7: Jesteś setną osobą, która strzeże światła. Dawniej bała się każdego nowego płaszcza na haczyku, bo i jego właściciela kiedyś straci.
+vesper.8: W żywopłocie znalazła iskierkę małą jak ziarnko ryżu. A myślała, że jest ostatnia.
+vesper.9: Iskierka ma na imię Pip, a Vesper ją uczy. Próbuje być słońcem, a potem kładzie się na plecach i mówi: „Jeszcze raz”.
+vesper.10: Dziesięć lat kończyła listę o tobie. Na końcu jest lampa w oknie twojej kuchni.
+wren.1: Wren jechała do bardzo dobrej pracy i weszła do zimnego sklepiku, żeby zaczekać na dyliżans. Na podłodze leżała otwarta książka i dyliżans odjechał bez niej.
+wren.2: Ktoś zostawiał w tomikach poezji zasuszone kwiaty, zawsze przy dobrym wersie.
+wren.3: Odpisała na marginesie: „Strona dziewięćdziesiąt jeden”, a potem zobaczyła, że to wiersz o czajniku. Chodziło jej o dziewiętnastą.
+wren.4: To był Percival, nauczyciel. Oddał książkę dziewięć dni po terminie, specjalnie, i powiedział, że chce zapłacić karę.
+wren.5: Z miasta znowu napisali. Przeczytała ten list tak, jakby był do kogoś, kto kiedyś tu mieszkał.
+wren.6: Pusta książka, przez którą została, sama się zapełniła. Jest o miasteczku i każdy ma w niej swoją stronę.
+wren.7: Ostatnia strona miała sto lat, więc Wren znowu obeszła z książką wszystkich. Cass narysował horyzont.
+wren.8: Percival oświadczył się na tablicy. Było na niej „Jeden i jeden”. Potem podał jej kredę.
+wren.9: Całe życie mówiła ludziom, co jest nie tak z czwartym rozdziałem, a teraz napisała książkę i ma własny.
+wren.10: Pod karteczką „Farma” na twoim stoliku wycięte są dwa napisy. „Została”, a pod nim: „Ty też”.
+zephyrine.1: Zephyrine nie ma ci już czego sprzedać, więc daje coś rzadszego: po jednej prawdziwej rzeczy o sobie.
+zephyrine.2: W jej wozie jest szuflada, która się nie otwiera. Matka powiedziała jej, że się otworzy, kiedy ona przestanie. Nie powiedziała co.
+zephyrine.3: W noc, kiedy zgasło nasze światło, była na przełęczy. Zobaczyła to i zawróciła wóz.
+zephyrine.4: Jedenaście razy proszono ją, żeby została, raz prosił król. Zapytała go, co miałaby robić we wtorki, i nie wiedział.
+zephyrine.5: Jej klacz położyła się w słońcu na przełęczy i spojrzała na nią, jakby pytała, po co ten pośpiech.
+zephyrine.6: Spędziła w Wickmere wtorek. Nie było targu i ludzie mówili jej dzień dobry za darmo.
+zephyrine.7: Dziewczyna imieniem Tilly zapytała, czemu brzydki wazon stoi z przodu. Zephyrine uczy ją handlu.
+zephyrine.8: To ona jest na rysunku w muzeum, tym sprzed dwustu lat. Droga nie liczy dni, dopóki się nią jedzie.
+zephyrine.9: Bez powodu zatrzymała wóz nad rzeką, zdjęła buty i szuflada zrobiła klik.
+zephyrine.10: Wóz ma teraz Tilly. Zephyrine kupiła krzesło i powiedziała: „Do zobaczenia jutro”.

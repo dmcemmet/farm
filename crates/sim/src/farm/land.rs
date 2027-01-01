@@ -68,7 +68,7 @@ impl World {
                     };
                     let near_tree =
                         (-1..=1).any(|a| (-1..=1).any(|b| matches!(self.obj(id, x + a, y + b), Some(Obj::Tree { .. }))));
-                    let o = if grassy && !near_tree && hit(tree) {
+                    let o = if grassy && !near_tree && map.verdant(x, y) && hit(tree) {
                         let roll = r.below(5) as u32;
                         let kind = wild_tree(map, x, y, roll);
                         Obj::Tree { kind, stage: if r.chance(0.85) { 4 } else { r.range(1, 3) as u8 }, hp: 14, fruit: 0, age: 0 }
@@ -225,6 +225,15 @@ impl World {
             }
         }
         self.settle([MapId::Beach, MapId::Forest, MapId::Mountain].into_iter())
+    }
+    /// Trees that had come up in the edge of a rock or a beach are gone; whoever planted one keeps it.
+    pub(crate) fn settle_trees(&mut self) {
+        for id in [MapId::Town, MapId::Forest, MapId::Mountain] {
+            let map = static_map(id);
+            if let Some(o) = self.objs.get_mut(&id) {
+                o.retain(|p, o| !matches!(o, Obj::Tree { kind: 0..=9, .. }) || map.verdant(p.0, p.1))
+            }
+        }
     }
     fn settle(&mut self, maps: impl Iterator<Item = MapId>) {
         for id in maps {

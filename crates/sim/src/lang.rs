@@ -331,7 +331,7 @@ enum Kind {
 }
 macro_rules! files { ($($name:literal $kind:expr),* $(,)?) => { &[$(($name, $kind, include_str!(concat!("../data/", $name)), include_str!(concat!("../data/pl/", $name)))),*] } }
 const FILES: &[(&str, Kind, &str, &str)] = files![
-    "items.txt" Kind::Table(&[1, 8]), "items2.txt" Kind::Table(&[1, 8]), "crops.txt" Kind::Table(&[1, 12]), "festivals.txt" Kind::Table(&[1, 9]), "quests.txt" Kind::Table(&[2, 3]),
+    "items.txt" Kind::Table(&[1, 8]), "items2.txt" Kind::Table(&[1, 8]), "crops.txt" Kind::Table(&[1, 12]), "festivals.txt" Kind::Table(&[1, 9]), "quests.txt" Kind::Table(&[2, 3, 6]), "known.txt" Kind::Table(&[1]),
     "npcs1.txt" Kind::People, "npcs2.txt" Kind::People, "npcs3.txt" Kind::People, "errands.txt" Kind::Errands, "events.txt" Kind::Events, "talk/_banter.txt" Kind::Banter,
     "talk/maren.txt" Kind::Talk, "talk/rowan.txt" Kind::Talk, "talk/sable.txt" Kind::Talk, "talk/toby.txt" Kind::Talk, "talk/juniper.txt" Kind::Talk, "talk/caspian.txt" Kind::Talk,
     "talk/linnea.txt" Kind::Talk, "talk/emeric.txt" Kind::Talk, "talk/barnaby.txt" Kind::Talk, "talk/hesper.txt" Kind::Talk, "talk/dot.txt" Kind::Talk, "talk/gus.txt" Kind::Talk,
@@ -366,7 +366,12 @@ fn units(kind: Kind, l: &str) -> Result<Vec<String>, String> {
     Ok(match kind {
         Kind::Table(cols) => {
             let f: Vec<&str> = l.split('|').collect();
-            cols.iter().map(|c| f[*c].trim().to_string()).collect()
+            let mut v: Vec<String> = cols.iter().map(|c| f[*c].trim().to_string()).collect();
+            // most rows have nothing in the last column
+            while v.last().is_some_and(|s| s.is_empty()) {
+                v.pop();
+            }
+            v
         }
         Kind::Talk => {
             if let Some(t) = l.strip_prefix("== ") {

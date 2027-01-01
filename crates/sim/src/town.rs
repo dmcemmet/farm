@@ -770,19 +770,8 @@ impl World {
             }
             self.quests.retain(|x| *x != id);
             self.quests_done.insert(id.clone());
-            self.toast(format!("Quest complete: {}!", q.title));
-            self.sfx("quest");
             self.add_renown(20);
-            for p in q.reward.split(',') {
-                let (k, v) = p.split_once(':').unwrap();
-                let v: u32 = v.parse().unwrap();
-                if k == "g" {
-                    self.p.gold += v as i64;
-                    self.toast(format!("+{v}g"))
-                } else {
-                    self.give(Stack::new(it(k), v))
-                }
-            }
+            self.earned(&id, &q.title)
         }
     }
     /// Add a quest to the journal without a word. False if it was there already.
