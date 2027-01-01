@@ -61,7 +61,7 @@ fn is_wet(g: G) -> bool {
 }
 fn rank(g: G) -> i32 {
     match g {
-        G::Water | G::Lava => 0,
+        G::Water | G::Lava | G::Chasm => 0,
         G::Sand => 1,
         G::Dirt => 2,
         G::Cobble => 3,
@@ -403,12 +403,29 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                 }
                 G::Plank => {
                     let indoor = !outdoor;
-                    let b = rgb(if indoor { 0x9a6844 } else { 0xb48450 });
-                    let run_v = m.id == sim::MapId::Beach && ty < 34 && tx > 20;
+                    let b = rgb(if m.id == sim::MapId::Mine {
+                        0x7c5c40
+                    } else if indoor {
+                        0x9a6844
+                    } else {
+                        0xb48450
+                    });
+                    let over = |a: i32, b: i32| matches!(at(tx + a, ty + b), G::Water | G::Lava | G::Chasm);
+                    let bridge = m.id == sim::MapId::Mine;
+                    let run_v = m.id == sim::MapId::Beach && ty < 34 && tx > 20 || bridge && (over(-1, 0) || over(1, 0));
                     let (a, q) = if run_v || indoor { (y, x) } else { (x, y) };
                     let k = a.rem_euclid(6);
                     let v = hf(a.div_euclid(6), (q / 40) * 3, 7) - 0.5;
-                    if k == 0 {
+                    // a beam along each side of a bridge, with a stump in it every other plank
+                    let edge = (0..=2).find(|k| {
+                        let off =
+                            |d: i32| matches!(if run_v { tg(x + d, y) } else { tg(x, y + d) }, G::Water | G::Lava | G::Chasm);
+                        bridge && (off(k + 1) || off(-k - 1))
+                    });
+                    if let Some(e) = edge {
+                        let post = a.rem_euclid(18) < 4;
+                        tone(b, [-2.6, if post { 1.8 } else { 0.5 }, if post { 0.9 } else { -1.5 }][e as usize])
+                    } else if k == 0 {
                         tone(b, -2.0)
                     } else if k == 1 {
                         tone(b, 0.9)
@@ -477,6 +494,39 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                     }
                     dt(b, l, x, y)
                 }
+                G::Chasm => {
+                    // the far side shows its face, in ledges, and then it is too dark to see
+                    let (_, face, deep) = CAVE[m.biome.min(4) as usize];
+                    let lip = (1..=34).find(|k| tg(x, y - k) != G::Chasm).unwrap_or(99);
+                    let lip = lip + ((noise(x as f32 / 9.0, 3.0, 51) - 0.5) * 9.0) as i32;
+                    let side = (1..=5).find(|k| tg(x - k, y) != G::Chasm || tg(x + k, y) != G::Chasm);
+                    let ledge = lip + ((noise(x as f32 / 6.0, y as f32 / 15.0, 52) - 0.5) * 7.0) as i32;
+                    let dark = mix(rgb(deep), rgb(0x08060c), 0.72);
+                    let mut c = if lip < 34 {
+                        let crack = hash(x / 3 + ledge / 9 * 5, ledge / 9, 53) % 5 == 0 && ledge % 9 > 2;
+                        let l = 0.5 - lip as f32 * 0.085
+                            + match ledge.rem_euclid(9) {
+                                0 => 1.1,
+                                1 => 0.4,
+                                8 => -1.0,
+                                _ => 0.0,
+                            }
+                            - if crack { 0.7 } else { 0.0 };
+                        mix(dt(rgb(face), l, x, y), dark, (lip as f32 / 30.0 + bayer(x, y) * 0.16 - 0.08).clamp(0.0, 1.0))
+                    } else {
+                        // a breath of whatever is down there
+                        let n = noise(x as f32 / 34.0, y as f32 / 18.0, 54);
+                        let glow = [0x3a3044u32, 0x20384a, 0x26382c, 0x58241c, 0x343040][m.biome.min(4) as usize];
+                        mix(dark, rgb(glow), ((n - 0.45) * 1.6 + bayer(x, y) * 0.14).clamp(0.0, 0.5))
+                    };
+                    if let Some(k) = side {
+                        c = mix(c, rgb(face), 0.34 - k as f32 * 0.06)
+                    }
+                    if lip <= 1 {
+                        c = tone(rgb(face), -2.0)
+                    }
+                    c
+                }
                 G::CaveWall => cave_wall(m, x, y, drop[i], rise[i], &|a, b| matches!(tg(a, b), G::CaveWall)),
             };
             px_row[x as usize] = c;
@@ -490,7 +540,7 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
             let g = tg(x, y);
             let i = x as usize;
             let under = src.px[(y * w + x) as usize];
-            if hard(g) && g != G::Plank || matches!(g, G::Cliff | G::CaveWall) {
+            if hard(g) && g != G::Plank || matches!(g, G::Cliff | G::CaveWall | G::Chasm) {
                 continue;
             }
             if is_wet(g) {
@@ -582,6 +632,13 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                 };
                 continue;
             }
+            // a worn lip where the ground stops, and it is darker just before it
+            if matches!(g, G::CaveFloor) && m.id == sim::MapId::Mine {
+                let e = (1..=3).find(|k| [(*k, 0), (-k, 0), (0, *k), (0, -k)].iter().any(|(a, b)| tg(x + a, y + b) == G::Chasm));
+                if let Some(k) = e {
+                    px[i] = tone(under, [1.5, 0.5, -0.5][k as usize - 1])
+                }
+            }
             if gr(g) {
                 // the last few pixels before an edge darken, and end in uneven blades
                 let mut e = 9;
@@ -654,6 +711,7 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                         }
                     }
                 }
+                let is_wet = |g: G| is_wet(g) || g == G::Chasm;
                 let (le, ri, dn) = (tg(x - 1, y), tg(x + 1, y), tg(x, y + 1));
                 if g == G::Plank && (is_wet(dn) || is_wet(tg(x, y + 2)) || is_wet(tg(x, y + 3))) {
                     px[i] = tone(rgb(0x7a5434), if is_wet(dn) { -2.0 } else { 0.0 })

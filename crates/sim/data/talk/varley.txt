@@ -79,6 +79,9 @@ f.varley_over+y9: I've handed the firm over to my foreman. He asks far better qu
 f.vault_done: I have a cousin who's a mayor. He shook my hand, and he didn't let go of it for about a minute. I've signed contracts that were shorter.
 f.vault_done: Mr Garrow lets me do the lamp by the gate, when I'm here. He says that I hold the match like a banker.
 hot: I have taken my jacket off. I would be obliged if you didn't mention it to anybody.
+thx.like: [happy]You're very kind. I'm still not used to it.
+thx.like: [happy]I'd pay you for it, but I've learned that one doesn't.
+thx.love: [love]I'm going to put it where I'll see it first thing in the morning. Thank you.
 == The Window :: Mr Varley told you about the window where he used to wait for his father.
 - We lived in Saltreach, up on the hill. From my bed I could see right down the coast. When the weather was clear, there was one small light at the very end of it. That was yours.
 - My father told me that he could see it too, from the other side. So when I said goodnight to it, I was saying goodnight to him.

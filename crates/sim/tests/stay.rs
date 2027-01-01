@@ -166,14 +166,22 @@ fn along(floor: u32, seed: u64, hired: bool) -> (usize, usize, f32, f32) {
 #[test]
 fn he_is_good_and_he_leaves_you_plenty() {
     let (mut all, mut left, mut with, mut without, mut wall) = (0, 0, 0.0, 0.0, 0.0f32);
-    for (k, f) in [8, 12, 27, 33, 47, 52, 68, 73, 86, 93].into_iter().enumerate() {
-        let (a, l, hurt, stuck) = along(f, k as u64 + 2, true);
+    // enough floors that one where nobody happens to come near doesn't settle it
+    let floors = [8, 12, 27, 33, 47, 52, 68, 73, 86, 93];
+    let runs: Vec<_> = std::thread::scope(|s| {
+        let one = |f: u32, k: u64| (f, along(f, k, true), along(f, k, false).2);
+        let h: Vec<_> = (0..4u64)
+            .map(|t| s.spawn(move || floors.iter().enumerate().map(|(k, f)| one(*f, k as u64 * 4 + t + 2)).collect::<Vec<_>>()))
+            .collect();
+        h.into_iter().flat_map(|h| h.join().unwrap()).collect()
+    });
+    for (f, (a, l, hurt, stuck), alone) in runs {
         assert!(l >= a - a / 3, "floor {f}: {l} left of {a}");
         all += a;
         left += l;
         with += hurt;
         wall = wall.max(stuck);
-        without += along(f, k as u64 + 2, false).2
+        without += alone
     }
     println!("{left} of {all} left, {with:.0} health lost with him and {without:.0} without");
     assert!(left < all, "he never finished anything: {left} of {all}");

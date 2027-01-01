@@ -80,6 +80,9 @@ fall+b: Sable came to tell the children about the stars. She said, 'You're all m
 winter+b: Wren's lent me her own copy of something. It's got her pencil in the margins. I've read the margins three times. I couldn't tell you what the book's about.
 y6+c: The new teacher asked me how I keep order. I told her that I don't. I only keep the biscuits.
 hot: I let the children off at noon. I'd like to say that it was for their sake.
+thx.like: [happy]May I show the children? They think that I don't get presents.
+thx.like: [happy]Excellent. Neat, and handed in on time.
+thx.love: [love]I shall have to mark everybody kindly today. It's your fault.
 == The Roll :: Percival reads out the names of children who left long ago.
 - I do something odd, once a year. I should like to tell somebody. When I took over the school, there was a roll. It'd forty names on it, once. Then twenty. Then three.
 - So I read them all out, to the empty chairs. And I leave a little gap after each name, just in case.

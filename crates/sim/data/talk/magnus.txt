@@ -77,6 +77,9 @@ b+hot: I carried Hesper's shopping home. And then I carried Hesper. She says tha
 c+hot: Don't go back out to that field until four. I mean it. Sit in here with the ferns. They like somebody to breathe on them.
 f.hunter_stays: I sold him a posy. I didn't ask who it's for, and my hands shook so much that I gave him two. He's brought one back.
 f.hunter_stays: She asked me which flower means 'sorry that it took so long'. There isn't one. We've decided on the snowdrop.
+thx.like: [happy]I'll put it in water. Does it want water? I'll ask it.
+thx.like: [happy]Look at that. You've made the whole shop nicer.
+thx.love: [love]I tie a ribbon round everything that leaves here. And then somebody brings ME something.
 == One Good Bunch :: Magnus taught you how to tie a bunch of flowers.
 - Hold your hand out. Like that, in a ring. That's your vase. Now put one in, and then lay the next one across it. Always the same way round.
 * His hands are as big as plates, and there are old white lines across all the knuckles. He puts a stem between your fingers as if it were asleep.

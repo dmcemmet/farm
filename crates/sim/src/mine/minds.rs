@@ -457,7 +457,7 @@ impl World {
             s.life -= dt;
             s.x += s.vx * dt;
             s.y += s.vy * dt;
-            if mine.map.is_solid((s.x / TILE) as i32, (s.y / TILE) as i32) {
+            if mine.map.stops((s.x / TILE) as i32, (s.y / TILE) as i32) {
                 s.life = 0.0
             }
             let clear = self.p.hurt > 0.0 || self.p.safe > 0.0 || pz >= 8.0;

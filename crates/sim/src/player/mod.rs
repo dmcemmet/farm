@@ -152,6 +152,9 @@ impl World {
                 self.p.z = 0.0;
                 self.p.vz = 0.0;
                 let (tx, ty) = self.p.tile();
+                if self.p.map == MapId::Mine && self.box_blocked(MapId::Mine, self.p.x, self.p.y, false) && self.footing() {
+                    return;
+                }
                 let wet = self.map(self.p.map).at(tx, ty) == G::Water;
                 self.ev.push(Ev::Fx(if wet { "splash" } else { "dust" }, self.p.map, self.p.x, self.p.y));
                 self.sfx(if wet { "splash" } else { "land" });

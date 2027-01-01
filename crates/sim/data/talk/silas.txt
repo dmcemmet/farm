@@ -81,6 +81,9 @@ f.hunter_stays: She walks the round with me some evenings. She says good evening
 b+f.vault_done: I've got a wage. It's written down in a will, for as long as there are lamps. Margery always did think of everything. I only wish that she'd thought of knees.
 c+f.vault_done: I told one lie in my life that mattered, and I carried it for thirty years. You'd be surprised how light the ladder is without it.
 hot: I don't light them until nine, in this. The ladder's too hot to hold.
+thx.like: That's good of you. I'll think of it on the round tonight.
+thx.like: [happy]There. And it isn't even my birthday.
+thx.love: [happy]I've lit this street for fifty-six years, and nobody ever came out with one of these. Thank you, @.
 == Nine Rungs :: Silas let you climb the ladder.
 - You keep looking at it. Go on, then. Put your foot there. Not that one. That one's for decoration.
 * You climb. It creaks at every step, and each creak is different. At the top there's the glass, and the wick, and the whole of the street below you.

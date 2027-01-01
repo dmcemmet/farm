@@ -267,7 +267,7 @@ impl World {
             }
             b.x += b.vx * dt;
             b.y += b.vy * dt;
-            let wall = mine.map.is_solid((b.x / TILE).floor() as i32, ((b.y + 6.0) / TILE).floor() as i32);
+            let wall = mine.map.stops((b.x / TILE).floor() as i32, ((b.y + 6.0) / TILE).floor() as i32);
             let r = if b.big { 11.0 } else { 6.0 };
             let mut hit = vec![];
             for (i, m) in mine.mons.iter_mut().enumerate() {

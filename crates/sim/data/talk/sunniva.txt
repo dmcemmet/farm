@@ -77,6 +77,9 @@ c: Oswin asked me if I'd paint the hum. I've been at it for two years. I've near
 fall+b: Cass brings me things off the beach. He never says what they are. He says, 'Thought of you.' It was half a plate. It was EXACTLY me.
 winter+b: Edda and I put all our whites side by side, and we'd got nineteen between us! Then Hollis looked at them, and he said, 'It's snow.' We had to send him out.
 hot: Look at the road! It's wobbling! I've been trying to paint that all morning, and now the paint's doing it too.
+thx.like: [happy]Hold it there. In that light. Don't move. ...There, I've got it.
+thx.like: [happy]It's got a shadow like a small hat. Thank you!
+thx.love: [love]I'll paint it every day until it's gone. Then I'll paint where it was.
 == The Patch of Gold :: Sunniva has an old painting that she doesn't remember making.
 - Come here, you'll like this one. I want you to tell me what's wrong with it.
 * It's Lantern Head at dusk, done thirty years ago. In the sky over the tower is a great soft patch of gold. There's nothing in the painting that could be making it.

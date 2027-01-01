@@ -83,6 +83,9 @@ y6+c: The new lady who does the letters asked me if I was 'the' Oswin. I looked 
 f.varley_here+!f.varley_over: Moths and bees both get lost when there's a strong light at night. I tried to tell Mr Varley. I, um, didn't get to the end of the sentence.
 hot: The bees are all out on the doorstep, fanning. I stood next to them for a bit. It's very well organised.
 f.hush_done: I went on Thursday. I only said hello. She said hello back.
+thx.like: [happy]Oh! Is it really for me? I looked behind me, in case.
+thx.like: [happy]I'll have to tell the bees. They like good news best.
+thx.love: [love]I don't know what to say. I never do. But this time it's because I'm happy.
 == Telling the Bees :: Oswin worries that his wife is keeping something from him.
 - You have to tell the bees things. I told you that. But I've got one that I can't tell them.
 - [sad]It's Mina. She goes off on Wednesdays. She's got a locked drawer. When I come in, she puts her arm over the page. I think... I'm afraid that I'm boring her.

@@ -85,6 +85,9 @@ f.hunter_stays: I asked him if he's ever been scared. He said, 'Every time.' EVE
 f.hunter_stays: I asked her what it was like, being a monster. She said, 'Lonely.' So I've said that she can be in our gang.
 a: Silas can go up a ladder with no hands! He's got the oil in one and the matches in the other! That's ALL his hands!
 hot: You can fry an egg on the slide! It was MY egg, so it's allowed! Linnea says I have to scrub it.
+thx.like: [happy]I'm putting this in the secret box! Don't ask where it is. It's under my bed.
+thx.like: [happy]Finn hasn't got one of THESE!
+thx.love: [happy]I'm going to be you when I grow up! I've just decided!
 == The Slime :: Pim is hiding a slime under his bed.
 - You've got to swear not to tell. You've got to spit and swear. ...All right, you don't have to spit. But LOOK at this.
 * In a jam jar there is a very small slime. It wobbles at you.

@@ -88,6 +88,9 @@ f.hunter_here: He's had four dinners, love. He sat in the corner with his back t
 f.hunter_stays: He makes his own bed, and he sweeps. I've told everybody that he's as good as gold. They all say, 'Yes, Dot,' and they sit by the door.
 f.hunter_stays: I've told Morwen that she needn't thank the hot water. She says that it costs her nothing, and somebody ought to.
 f.hunter_done: I've left Morwen's room the way it was. She folded the towels. She left a note for the hot water.
+thx.like: [happy]You'll spoil us! Have you eaten? You haven't. Sit.
+thx.like: [happy]That'll cheer the whole bar up. Me first.
+thx.love: [love]Gus! Put the good plates out! No, not for you!
 == The Empty Jug :: Dot is more tired than she lets anyone see.
 - Don't mind me, love. I'm only sitting down because the chair was there.
 - Do you know that I've not been further than the bridge in six years? I worked it out. I was doing the glasses.

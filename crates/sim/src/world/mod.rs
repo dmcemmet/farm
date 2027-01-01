@@ -425,7 +425,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 11;
+const VERSION: u32 = 12;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -984,6 +984,9 @@ impl World {
             w.fresh.clear();
             w.ev.clear();
             w.pin_notices()
+        }
+        if w.version < 12 {
+            w.clear_boards()
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

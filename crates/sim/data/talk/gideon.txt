@@ -78,6 +78,9 @@ c+hot: There's a cold breath coming off the mine today. I went up and stood in i
 f.hunter_here: We compared scars. I won on the arms, and he won on everything else. He's seen a wyvern, @. A real one. He said that it was 'all right'.
 f.hunter_done: I asked Torsten how to draw Morwen. He took the pencil, and he drew a woman sitting down. I've left the page like that.
 f.hunter_stays: He's told me eleven things that aren't in the book. I've written down ten. I want to sleep.
+thx.like: [happy]What a find! I'd have walked three days for that.
+thx.like: [happy]I've just the page for it. Page forty. It's the one with the soup on it.
+thx.love: [love]I've dug in six deserts, and never turned up anything that I liked so much.
 == The Field Guide :: Gideon showed you the book that he's making.
 - You can look at it, if your hands are dry. 'A Field Guide to What Lives Underneath.' It's not finished. It's got two hundred and six in it, and I've left the back open.
 * Every page has a creature on it, drawn so finely that you could count the hairs. Round the edges there are little notes. 'Shy.' 'Likes cheese.' 'Do NOT whistle.'

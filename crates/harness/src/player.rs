@@ -83,6 +83,8 @@ pub struct Player {
     stood: HashMap<usize, (f32, f32, f32, bool)>,
     day: u32,
     choice: u64,
+    /// Kept when there are years to fill.
+    pub long: Option<Box<crate::decade::Notes>>,
 }
 
 /// Frames to a second: as few as the game still moves well at.
@@ -114,6 +116,7 @@ impl Player {
             stood: Default::default(),
             day: 0,
             choice: seed,
+            long: None,
         }
     }
     fn w(&self) -> &World {
@@ -135,7 +138,15 @@ impl Player {
     // ---- hands -------------------------------------------------------------------------------------------------
 
     fn step(&mut self) {
-        self.r.step();
+        if self.long.is_some() {
+            // nobody compares the pictures
+            self.r.g.update(&self.r.i);
+            self.r.i.next();
+            self.r.g.sounds.clear();
+            crate::decade::Notes::bosses(&mut self.r.g.w)
+        } else {
+            self.r.step()
+        }
         let w = &self.r.g.w;
         self.earned += (w.p.gold - self.gold).max(0);
         self.gold = w.p.gold;
@@ -192,6 +203,9 @@ impl Player {
             }
             if talking {
                 let t = self.r.g.talk.as_ref().unwrap();
+                if let (Some(l), false) = (&mut self.long, t.scene) {
+                    l.heard(self.r.g.w.day, t.who.as_deref().unwrap_or("-"), &t.text)
+                }
                 // another answer each time, so that over the days everything is said
                 let answers = t.choices.len() as u64;
                 if answers > 1 && t.shown > 1.0 {
@@ -1049,6 +1063,11 @@ impl Player {
         self.day = self.w().day;
         self.skip.clear();
         self.tally.clear();
+        if let Some(l) = &mut self.long {
+            l.affairs(&mut self.r.g.w);
+            self.gold = self.r.g.w.p.gold;
+            self.attend()
+        }
         let (gold, scenes) = (self.w().p.gold, self.w().seen_events.clone());
         while !self.late() {
             self.attend();
@@ -1121,6 +1140,9 @@ impl Player {
             goals.join(", ")
         );
         self.diary.push(l);
+        if let Some(l) = &mut self.long {
+            l.night(&self.r.g.w, self.day)
+        }
         self.reload()
     }
     /// What was saved overnight has to be the world that is being played.
@@ -1258,6 +1280,17 @@ pub fn live(seed: u64, days: u32, goals: Vec<Goal>, polish: bool, chatty: bool) 
         if !name && !done.contains(&m) {
             p.wrong.insert(format!("still English: {m:?}"));
         }
+    }
+    p
+}
+
+/// Years of it, telling each day as it goes by.
+pub fn live_with(seed: u64, days: u32, mut tell: impl FnMut(&str)) -> Player {
+    let mut p = Player::new(seed, vec![]);
+    p.long = Some(Default::default());
+    for _ in 0..days {
+        p.play_day();
+        tell(p.diary.last().unwrap())
     }
     p
 }

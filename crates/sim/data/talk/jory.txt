@@ -79,6 +79,9 @@ f.varley_mast+!f.varley_over: I thought it was home. That lamp, I mean. I was so
 f.varley_over: He holds the net for me on Saturdays. Mr Varley. He's terrible at it. I haven't told him.
 b: I rowed out to the Teeth, once. You can see right into that old wreck through the hole in her side. There's a hammock still hanging up. It was swinging. I rowed back a LOT faster.
 hot: I've been in the sea four times, and I've dried off before I got up the steps. Every time!
+thx.like: [happy]Yes! I'm showing everyone. Starting with the sea.
+thx.like: [happy]You're all right, you know that?
+thx.love: [love]I've never had one of these that was MINE.
 == The Letter from Dad :: Jory's father works a long way away and doesn't write much.
 - Can you read this for me? I CAN read. It's just that his writing's like a spider fell over.
 * 'Dear Jory. The bridge is going well, but the weather is wet. I hope you are being good for your aunt. Dad.' And that's all there is.

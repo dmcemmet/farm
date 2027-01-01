@@ -2,6 +2,14 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.7.0
+
+- The floors of the mine are bigger: caves, winding passages, lakes, rivers, and halls far down.
+- Chasms: leap the narrow ones, or drop in and land a few floors down. It hurts a little.
+- On some floors of the mine a ladder is already there, at the far end.
+- Everybody has more ways to say thank you for a present.
+- Stones no longer settle in front of the notice board by the mine.
+
 ## 0.6.0
 
 - You can wear armour: something for the head, the body and the feet. Your bag has a place for each.

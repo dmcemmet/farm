@@ -86,6 +86,9 @@ f.hunter_here: He let me HOLD the bread one! It's so HEAVY! I can't feel my arm!
 f.hunter_done: When I grow up I'm going to have two swords. Pim can have the bread one.
 f.hunter_stays: I'm not scared of Mr Torsten. I'm only standing behind Pim because it's sunny.
 f.hunter_stays: She's a REAL princess, and she doesn't know how to do a zip! I've been teaching her. She's nearly as good as me.
+thx.like: [happy]A present, with no reason given. That's suspicious. I like it.
+thx.like: [happy]I'm adding you to the list of good people. It's a short list. You should be proud.
+thx.love: [surprised]How did you find out? WHO TALKED? ...Thank you. But who?
 == Case Number Ten :: Poppy is investigating the blank space on the memorial.
 - I'm glad you're here, because I need somebody tall for case number ten. It's called The Empty Space.
 - The memorial's got a gap in the names, and you can feel with your finger that someone took one OFF. But why would you put a name up, and then take it off again?

@@ -52,6 +52,8 @@ It is the same story as Barnaby's and as Isolde's, a third time: somebody carrie
 
 ### The Keepers Below
 
+Every other floor is dug by `mine/digger.rs` from the seed, the day and the number, in one of seven ways: a cavern, a warren of chambers and winding passages, a lake with an island, a river, a rift, a cave with holes in it, or halls with corners. Each stretch of the mine has its own mix. Water, lava and rifts cut a floor up freely, and then bridges are laid until it's in one piece again, so that whatever is put on a floor can be walked to. Nothing that stays (a chest, a lever, the lift) stands where it would close a way. `tests/floors.rs` walks six thousand floors to make sure, and digs every one of them out until it gives up its ladder. A chasm can be leapt, or dropped into: that costs about an eighth of the player's health, and leads one to three floors down, never past the next lift, a seal or the temple. On a floor with something to do first (an arena, a lever) the player climbs back instead.
+
 Between floors 61 and 69 the mine breaks into a hall where women kept a light long before there was a tower (`mine/temple.rs`). Brother Alder, who got out on the Night and has stood guard at the gate ever since without telling anybody, learns from their tablets how they bore it: *we don't fight the dark, we take turns with it.* The bell that is handed from one to the next makes no sound. It hangs by the gate afterwards, and other people take their turn.
 
 The [story map](wiki/threads.md) shows how all of it hangs together: what leads to what, who is in it and where.
@@ -232,5 +234,5 @@ Thought about, in order of how much they would add for the work. None of it is p
 2. **A tide.** Low water twice a day uncovers the sandbar, the wreck and things to gather, and gives the beach a clock.
 3. **The temple as a floor of your own.** After the bell is taken it stays quiet; it could be swept, lit lamp by lamp, and give a place to plant what grows in the dark.
 4. **Cooking for somebody.** Invite a neighbour to supper; what you serve and who else is there decides what they talk about.
-5. **A busier winter.** A player who plays by themselves (`harness live`) earns almost nothing in winter and goes down the mine instead. Mushrooms in the cellar, ice to cut, or something to mend indoors would give farmers a reason to get up.
+5. **A busier winter.** (In hand: the [roadmap](ROADMAP.md).) A player who plays by themselves (`harness live`) earns almost nothing in winter and goes down the mine instead. Mushrooms in the cellar, ice to cut, or something to mend indoors would give farmers a reason to get up.
 6. **Shorter early floors.** The same player gets through about twenty floors in a year, because breaking rock uses up the day's strength by the fifteenth stone. Either more ladders above floor 10, or a cheaper swing.

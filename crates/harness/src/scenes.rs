@@ -160,6 +160,32 @@ fn floor(n: u32) -> Rig {
     r
 }
 
+/// A floor below `from` with a bridge over that, seen from beside the bridge.
+fn bridge(from: u32, over: G) -> Rig {
+    let mut r = Rig::world(1, 9, 13.0).with(lived_in);
+    for (day, n) in (9..40).flat_map(|d| (from..from + 18).map(move |n| (d, n))).filter(|n| n.1 % 5 != 0) {
+        r.g.w.day = day;
+        r.g.w.enter_floor(n);
+        let m = r.g.w.mine.as_ref().unwrap();
+        let tiles = (2..m.map.w - 2).flat_map(|x| (3..m.map.h - 3).map(move |y| (x, y)));
+        let by = |x: i32, y: i32| {
+            let g = |a: i32, b: i32| m.map.at(x + a, y + b);
+            let side = g(1, 0) == G::Plank && g(2, 0) == G::Plank && (g(1, 2) == over || g(2, 2) == over);
+            let down = g(0, 1) == G::Plank && g(0, 2) == G::Plank && (g(2, 1) == over || g(2, 2) == over);
+            g(0, 0) == G::CaveFloor && (side || down)
+        };
+        let found = tiles.into_iter().find(|(x, y)| by(*x, *y) && r.g.w.obj(Mine, *x, *y).is_none());
+        if let Some((x, y)) = found {
+            (r.g.w.p.x, r.g.w.p.y, r.g.w.p.dir) = (x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 11.0, Dir::Right);
+            break;
+        }
+    }
+    r.g.toasts.clear();
+    r.g.w.p.hurt = 0.4;
+    r.run(45);
+    r
+}
+
 pub const SCENES: &[Scene] = &[
     ("title", || title(Page::Main)),
     ("title_update", || {
@@ -783,6 +809,11 @@ pub const SCENES: &[Scene] = &[
     ("mine_3", || floor(46)),
     ("mine_4", || floor(67)),
     ("mine_5", || floor(88)),
+    ("mine_rift", || bridge(6, G::Chasm)),
+    ("mine_river", || bridge(21, G::Water)),
+    ("mine_roots", || bridge(41, G::Chasm)),
+    ("mine_lava", || bridge(61, G::Lava)),
+    ("mine_deep", || bridge(81, G::Chasm)),
     ("fishing", || {
         let mut r = Rig::world(1, 9, 10.0).at(Beach, 33, 35, Dir::Down).with(|w| w.p.sel = 6);
         r.settle();

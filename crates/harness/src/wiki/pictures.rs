@@ -43,6 +43,7 @@ pub const PICTURES: &[&str] = &[
     "beach",
     "mountain",
     "mine_1",
+    "mine_deep",
     "mine_3",
     "mine_4",
     "mine_5",
