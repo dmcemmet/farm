@@ -42,6 +42,7 @@ pub(super) fn when(e: &EventDef) -> String {
                 "works_begun" => "once the town has begun its repairs".into(),
                 "varley_over" => format!("after *{}*", name("varley_vote")),
                 "varley_named" => format!("after *{}*", name("varley_stone")),
+                "hush_open" => format!("after *{}*", name("hush_opens")),
                 "temple_seen" => "after finding the temple".into(),
                 a if a.starts_with("did_") => format!("after *{}*", sim::errand::errand(&a[4..]).title),
                 _ => {
@@ -94,6 +95,8 @@ pub(super) fn story() -> String {
             "The lamp by the gate"
         } else if e.id.starts_with("temple") {
             "The Keepers Below"
+        } else if e.id.starts_with("hush") || e.id == "wood_quiet" {
+            "What the wood was keeping"
         } else if has(e, "hearts") {
             "People"
         } else if flag(e, "built_") {
@@ -111,6 +114,7 @@ pub(super) fn story() -> String {
         ("The matter of Mr Varley", "A man with a plan for the town, and what comes of it. Each scene opens a small job, and the job opens the next scene."),
         ("The lamp by the gate", "Begins once the sailor in the graveyard has his name. Somebody has been keeping a secret for thirty years, and it turns out to be about Mr Varley's family, and Barnaby's."),
         ("The Keepers Below", "Begins when you find the hall under the sixtieth floor of [the mine](@/mine.md)."),
+        ("What the wood was keeping", "Begins in the Whisperwood in the second summer. Until then a few people let something slip, now and then."),
         ("Ten years", "The town's own story goes on for ten years after you arrive."),
         ("People", "At so many hearts."),
         ("The town mended", "One for each job, the next time you pass by day."),
@@ -128,10 +132,10 @@ pub(super) fn story() -> String {
     o
 }
 
-const ARCS: [&str; 3] = ["varley", "vault", "temple"];
+const ARCS: [&str; 4] = ["varley", "vault", "temple", "hush"];
 
 pub(super) fn quests() -> String {
-    let mut o = String::from("They're kept in the journal, and pay when they're done. Each also earns 20 renown.\n\n");
+    let mut o = String::from("They're kept in the journal, and when one is done there's a button there to collect what it pays. Story quests that are over have a page to themselves, with a summary of what happened. Each also earns 20 renown.\n\n");
     for (h, t, pick) in [
         ("The story", "One leads to the next.", (|q: &QuestDef| q.kind == "story") as fn(&QuestDef) -> bool),
         ("First steps", "These come up over the first week, and once the mine is open.", |q| {
@@ -140,8 +144,8 @@ pub(super) fn quests() -> String {
         ("The matter of Mr Varley", "It begins in the square, in the first spring.", |q| q.id == "varley"),
         (
             "Old secrets",
-            "One begins by the graveyard gate once Mr Varley has gone, and the other a long way down the mine.",
-            |q| q.id == "vault" || q.id == "temple",
+            "One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, and one in the Whisperwood, in the second summer.",
+            |q| matches!(q.id.as_str(), "vault" | "temple" | "hush"),
         ),
         ("Repairs", "[What each one needs](@/rebuilding.md).", |q| q.id.starts_with("work_")),
     ] {
@@ -184,7 +188,7 @@ fn waits(e: &sim::errand::Errand) -> String {
 }
 pub(super) fn notices() -> String {
     let mut o = format!(
-        "{} small jobs, each growing out of somebody's own story. A card stays up until you take it, a job waits until you've done it, and leaving either alone costs nothing. A board shows {} at a time.\n\n![A notice board](../img/ui_notices.png)\n\n",
+        "{} small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows {} at a time.\n\n![A notice board](../img/ui_notices.png)\n\n",
         ERRANDS.len(),
         sim::errand::PINS
     );

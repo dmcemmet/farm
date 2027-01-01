@@ -10,7 +10,7 @@ Four seasons of 28 days. Every season starts on a Monday. Zephyrine's cart comes
 |---|---|---|---|---|---|---|
 | **1**<br><img src="img/people/vesper.png" alt="" width="32"> [Vesper](villagers/vesper.md) | **2** | **3**<br><img src="img/people/mina.png" alt="" width="32"> [Mina](villagers/mina.md) | **4** | **5** | **6** | **7**<br><img src="img/people/pim.png" alt="" width="32"> [Pim](villagers/pim.md) |
 | **8** | **9** | **10** | **11**<br><img src="img/people/ottilie.png" alt="" width="32"> [Ottilie](villagers/ottilie.md) | **12** | **13**<br>[Sprig Festival](festivals.md) | **14** |
-| **15** | **16** | **17** | **18**<br><img src="img/people/toby.png" alt="" width="32"> [Toby](villagers/toby.md) | **19** | **20** | **21** |
+| **15**<br><img src="img/people/magnus.png" alt="" width="32"> [Magnus](villagers/magnus.md) | **16** | **17** | **18**<br><img src="img/people/toby.png" alt="" width="32"> [Toby](villagers/toby.md) | **19** | **20** | **21** |
 | **22**<br><img src="img/people/edda.png" alt="" width="32"> [Edda](villagers/edda.md) | **23** | **24**<br>[Blossom Dance](festivals.md) | **25** | **26**<br><img src="img/people/emeric.png" alt="" width="32"> [Emeric](villagers/emeric.md) | **27**<br><img src="img/people/finn.png" alt="" width="32"> [Finn](villagers/finn.md) | **28** |
 
 ## Summer
@@ -27,7 +27,7 @@ Four seasons of 28 days. Every season starts on a Monday. Zephyrine's cart comes
 | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |---|---|---|---|---|---|---|
 | **1**<br><img src="img/people/zephyrine.png" alt="" width="32"> [Zephyrine](villagers/zephyrine.md) | **2** | **3** | **4**<br><img src="img/people/rowan.png" alt="" width="32"> [Rowan](villagers/rowan.md) | **5** | **6** | **7** |
-| **8**<br><img src="img/people/poppy.png" alt="" width="32"> [Poppy](villagers/poppy.md) | **9** | **10** | **11**<br><img src="img/people/dot.png" alt="" width="32"> [Dot](villagers/dot.md) | **12** | **13** | **14**<br><img src="img/people/wren.png" alt="" width="32"> [Wren](villagers/wren.md) |
+| **8**<br><img src="img/people/poppy.png" alt="" width="32"> [Poppy](villagers/poppy.md) | **9**<br><img src="img/people/gideon.png" alt="" width="32"> [Gideon](villagers/gideon.md) | **10** | **11**<br><img src="img/people/dot.png" alt="" width="32"> [Dot](villagers/dot.md) | **12** | **13** | **14**<br><img src="img/people/wren.png" alt="" width="32"> [Wren](villagers/wren.md) |
 | **15** | **16**<br>[Harvest Fair](festivals.md) | **17** | **18** | **19**<br><img src="img/people/nettie.png" alt="" width="32"> [Nettie](villagers/nettie.md) | **20** | **21** |
 | **22**<br><img src="img/people/juniper.png" alt="" width="32"> [Juniper](villagers/juniper.md) | **23** | **24** | **25**<br><img src="img/people/ambrose.png" alt="" width="32"> [Ambrose](villagers/ambrose.md) | **26** | **27**<br>[Hollow Night](festivals.md)<br><img src="img/people/silas.png" alt="" width="32"> [Silas](villagers/silas.md) | **28**<br><img src="img/people/greta.png" alt="" width="32"> [Greta](villagers/greta.md) |
 

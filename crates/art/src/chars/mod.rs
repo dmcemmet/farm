@@ -132,7 +132,6 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let ty = ny + if child { 1 } else { 2 }; // shoulders
     let gy = CH - 3;
     let ly = ty + th;
-    let lean = ((l.build == "elder" || has("stoop")) && side) as i32;
     let (skin, top, bot, und) = (ramp(l.skin), ramp(l.topcol), ramp(l.bottom), ramp(l.under));
     let shoe = ramp(if has("tallboots") {
         0x7a4a2c
@@ -195,7 +194,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     };
     if !back && blen > 11 {
         let mut h = Img::new(CW, CH);
-        tresses(&mut h, hs, if side { c + 1 } else { c }, hy, blen, side, step as i32 * if f == 1 { 1 } else { -1 });
+        tresses(&mut h, hs, c, hy, blen, side, step as i32 * if f == 1 { 1 } else { -1 });
         let r = ramp(l.haircol);
         for y in 0..CH {
             for x in 0..CW {
@@ -301,7 +300,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         let v = v.round() as i32;
         if side {
             let d = (v * 2 / 3).max(3) + (v > 5) as i32;
-            (d + lean, d - (l.build == "stout" && t < 0.3) as i32)
+            (d, d - (l.build == "stout" && t < 0.3) as i32)
         } else {
             (v, v)
         }
@@ -781,7 +780,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     }
 
     // ---- neck, collars ----
-    let hx = c + lean * 2 + side as i32;
+    let hx = c;
     im.rect(hx - 2, ny - 1, 4, ty - ny + 2, skin[1]);
     im.rect(hx - 2, ny - 1, 1, ty - ny + 2, skin[2]);
     if !back && !matches!(l.top.as_str(), "sweater") {

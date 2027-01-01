@@ -25,7 +25,7 @@ pub fn place(kind: &str) -> Option<&'static str> {
         "beachhut" => "Fishing hut",
         "witchhut" => "Sable's cottage",
         "hermitage" => "The hermitage",
-        "listening" => "The Listening House",
+        "listening" => "The Mausoleum",
         "lantern_tower" => "The Long Lantern",
         "flame_shrine" => "Shrine of the four flames",
         "vesper_shrine" => "Moth shrine",

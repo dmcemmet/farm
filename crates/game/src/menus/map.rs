@@ -1,8 +1,7 @@
 //! The map page.
 use super::*;
 
-const AREAS: [MapId; 7] =
-    [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove, MapId::Hush];
+const AREAS: [MapId; 7] = [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove, MapId::Hush];
 
 /// Which page of the map shows this place.
 pub(super) fn area_of(m: MapId) -> usize {

@@ -431,7 +431,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "stall" => "Browse",
         "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" | "tablet" | "epitaph" | "margery" => "Read",
         "whisperbowl" => "Listen",
-        "briar" | "harker" | "waitseat" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn" | "seachest" | "chartpapers" | "bellshrine" | "quietbell" => "Look",
+        "briar" | "harker" | "waitseat" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn" | "seachest" | "chartpapers"
+        | "bellshrine" | "quietbell" => "Look",
         "keeper" | "peg" | "mast" => "Look",
         "lantern_tower" => "Look",
         "bookcase" => "Read",

@@ -5,7 +5,7 @@ pub fn find(v: &[(&'static str, &'static str)], id: &str) -> &'static str {
     v.iter().find(|k| k.0 == id).unwrap_or_else(|| panic!("wiki: nothing written about {id}")).1
 }
 
-pub const PEOPLE: [(&str, &str); 39] = [
+pub const PEOPLE: [(&str, &str); 41] = [
     ("maren", "Builds boats on Lampwater Beach that nobody has ordered yet. Her mother sailed out the year the Lantern went dark and couldn't find her way back. Shares a hut, and an unfinished argument, with Nettie."),
     ("rowan", "Bram's son, who carves owls and hides them. His mother Ilse made fiddles, and neither he nor his father has said her name in years."),
     ("sable", "Lives alone in the Whisperwood with herbs, a telescope and very little patience. She once found that a star was missing, and nobody would print it."),
@@ -45,9 +45,11 @@ pub const PEOPLE: [(&str, &str); 39] = [
     ("rufus", "The postman, born over the post office. He was the telegram boy on the night the lantern went out, and came home thirty years later to finish the round. One letter is left, and nobody can read the name on it."),
     ("varley", "Builds lamps that never go out, and wants to put the biggest of them where the Long Lantern stands. Polite, clever, and never out of doors after dark if he can help it. He arrives in the first spring, once the town has begun to mend itself."),
     ("silas", "The lamplighter. He has gone round the town with a ladder and a can of oil every evening for fifty-six years, one lamp at a time, and lives in a lodge that's mostly roof. There's one lamp he walks past."),
+    ("magnus", "The florist, in the shop by the rose garden. He sells seeds and bouquets, and wants flowers from you: wild ones and grown ones, but only what's in season. He talks to the slow ones."),
+    ("gideon", "Draws monsters for a book nobody has asked for, and lives in a tent by the river. He turns up in the second spring, for a night or two, and stays. He'll pay well for the rarest bits of what you meet in the mine."),
 ];
 
-pub const PLACES: [(&str, &str); 34] = [
+pub const PLACES: [(&str, &str); 38] = [
     ("farm", "Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the town leaves from the east side and the path to the Whisperwood from the south."),
     ("farmhouse", "A kitchen, a bedroom and a hole in the roof. It has four repairs of its own, and Bram can make it bigger twice."),
     ("coop", "Chickens, ducks and rabbits sleep here, once you've mended it."),
@@ -82,10 +84,14 @@ pub const PLACES: [(&str, &str); 34] = [
     ("crypt", "The Quills' vault, in the graveyard over the river. Three old tombs and a newer one, with an empty place beside it. Locked; somebody in the town knows where the key is."),
     ("lodge", "One table, one good chair and two bowls. The Council gave it to Silas with the job, and hasn't been back to look at the roof."),
     ("temple", "Somewhere between the sixty-first floor of the mine and the sixty-ninth, different in every game, the rock stops and there's a hall with a floor laid by hand. Two rows of stone women hold lamps. There are three tablets to read, and an altar."),
+    ("florist", "Magnus lives over the shop and the flowers live in it. Buckets stand outside in spring, summer and fall, and small firs in winter."),
+    ("tent", "A camp bed, a great many drawings, and jars that you shouldn't open. In the first year there's only a bramble patch here."),
+    ("hush", "A clearing west of the Whisperwood, at the end of an old road: a broken court, a pool, and stone people with a hand behind one ear. Thorns have grown across the way in, behind Sable's cottage, and nobody gets past them in the first year."),
+    ("listening", "One room, with bowls all along the walls and no lock on the door. When its story is told, one of the bowls will take 40 stamina's worth of tiredness off you, once a day, and on Thursdays somebody sits behind the wall."),
 ];
 
 /// (event, what to call it, what happens)
-pub const SCENES: [(&str, &str, &str); 70] = [
+pub const SCENES: [(&str, &str, &str); 75] = [
     ("arrival", "Arrival", "One wet evening at the Lost Property Office in Saltreach, a letter turns up in a sack, months late, with your name on it: your great-aunt Odile has left you a farm. Two trains and a slow cart later, Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two."),
     ("vesper_wakes", "Vesper Wakes", "A very large moth is in your kitchen. Vesper tells you about the Long Lantern and its four lost flames, and teaches you your first spell, Dewfall."),
     ("works_begin", "The Argument in the Square", "Barnaby, Bram and Hesper explain why half the town is boarded up, and ask you to help mend it. The first notice goes up."),
@@ -156,6 +162,11 @@ pub const SCENES: [(&str, &str, &str); 70] = [
     ("vault_family", "A Good One", "Silas tells Mr Varley, Barnaby finds out that he has a cousin, and the last lamp is lit."),
     ("temple_found", "Lime on Your Boots", "Alder sees where you've been. The old miners used to talk about it."),
     ("temple_bell", "That's Enough, Alder", "The bell that doesn't ring is hung by the mine gate, and somebody else takes the next turn."),
+    ("gideon_comes", "A Night or Two", "Where there was a bramble patch on Friday there's a tent. Gideon Marrick draws monsters, and would like to see a few bits of them."),
+    ("wood_quiet", "In the Middle of a Word", "The Whisperwood has stopped whispering, and Sable notices that she has never asked what is behind her own back door."),
+    ("hush_opens", "All It Wanted Was Manners", "You and Sable each tell the thorns something you've never told anybody."),
+    ("hush_found", "No Handle", "An old court in the trees, and a door that was made to be easy to open."),
+    ("hush_hat", "I Hope She Is Tall", "Hesper has something to say to a wall, more than seventy years late."),
 ];
 /// The rest of the scenes, which come late.
 pub const LATE: [(&str, &str, &str); 2] = [

@@ -949,6 +949,7 @@ impl World {
         if w.version < 11 {
             w.settle_into_new_maps();
             w.settle_trees();
+            w.scatter(&[MapId::Hush]);
             // what was heard before there was a page for it
             w.note_down();
             w.fresh.clear();

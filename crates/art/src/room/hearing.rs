@@ -1,4 +1,4 @@
-//! Inside the Listening House: bowls in the walls, bowls on stands, and a screen with somebody's seat behind it.
+//! Inside the Mausoleum: bowls in the walls, bowls on stands, and a screen with somebody's seat behind it.
 use super::*;
 
 const SAND: u32 = 0xb8a684;

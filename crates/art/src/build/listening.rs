@@ -1,4 +1,4 @@
-//! The Listening House, in its clearing past the Whisperwood: honey-coloured stone, moss, and no lock.
+//! The Mausoleum, in its clearing past the Whisperwood: honey-coloured stone, moss, and doors with no lock.
 use super::*;
 
 const SAND: u32 = 0xb8a684;
@@ -46,7 +46,13 @@ pub(super) fn listening(b: &mut B, lot: &Lot) {
         for x in cx - half..=cx + half {
             let row = (y - wy) / 9;
             let joint = (y - wy) % 9 == 8 || (x + row * 11).rem_euclid(22) == 0;
-            let shade = if y > h - 5 { -0.9 } else if y < wy + 13 { -1.0 } else { -0.3 };
+            let shade = if y > h - 5 {
+                -0.9
+            } else if y < wy + 13 {
+                -1.0
+            } else {
+                -0.3
+            };
             b.im.set(x, y, tone(rgb(SAND), shade - if joint { 0.9 } else { 0.0 } + worn(x, y)))
         }
     }
@@ -85,10 +91,38 @@ pub(super) fn listening(b: &mut B, lot: &Lot) {
             b.im.rect(cx - r, y, r * 2 + 1, 1, tone(rgb(0x3c362e), (y - h) as f32 * 0.02))
         }
     }
-    b.im.rect(cx - 12, h - 2, 25, 2, tone(rgb(SAND), 0.6));
+    // two tall leaves of grey oak with iron across them; no handle, no lock, and they never quite close
+    for y in wy + 27..h - 2 {
+        let up = (wy + 37 - y).max(0) as f32 / 13.0;
+        let r = ((1.0 - up * up).max(0.0).sqrt() * 12.0) as i32;
+        for x in cx - r..=cx + r {
+            if x == cx {
+                continue;
+            }
+            let u = (x - cx).abs();
+            let band = matches!(y - wy, 39 | 40 | 60 | 61);
+            let c = if band {
+                tone(rgb(0x4a4640), if (y - wy) % 2 == 1 && y - wy != 61 || y - wy == 60 { 0.9 } else { -0.6 })
+            } else {
+                let plank = if u % 4 == 0 {
+                    -1.1
+                } else if u % 4 == 1 && x < cx || u % 4 == 3 && x > cx {
+                    0.7
+                } else {
+                    0.0
+                };
+                tone(rgb(0x84705a), plank + if x > cx { -0.3 } else { 0.2 } - if y < wy + 31 { 0.9 } else { 0.0 })
+            };
+            b.im.set(x, y, c);
+            if band && u % 4 == 2 && y - wy != 40 && y - wy != 61 {
+                b.im.set(x, y, rgb(0xa49c8c))
+            }
+        }
+    }
+    b.im.rect(cx - 14, h - 2, 29, 2, tone(rgb(SAND), 1.2));
+    b.im.rect(cx - 14, h - 1, 29, 1, tone(rgb(SAND), -0.8));
     if b.lit {
-        b.im.ell(cx as f32, h as f32 - 18.0, 5.0, 8.0, rgb(0x6c5230));
-        b.im.rect(cx - 1, h - 20, 2, 4, rgb(0xffc870))
+        b.im.rect(cx, wy + 28, 1, h - wy - 30, rgb(0xf0b858))
     }
     // an ear over the door, cut as three rings
     for (r, l) in [(9.0, 1.4f32), (7.4, -1.6), (5.6, 1.0), (4.0, -1.8), (2.2, 0.8)] {

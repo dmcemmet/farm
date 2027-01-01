@@ -25,6 +25,8 @@ Ask for [Mina](villagers/mina.md), usually in from 8 am to 9:30 pm.
 | <img src="img/items/lettuce_seeds.png" alt="" width="24">&nbsp;[Butter Lettuce Seeds](items.md#lettuce_seeds) | 30g | Spring |
 | <img src="img/items/asparagus_seeds.png" alt="" width="24">&nbsp;[Asparagus Seeds](items.md#asparagus_seeds) | 120g | Spring |
 | <img src="img/items/anemone_seeds.png" alt="" width="24">&nbsp;[Anemone Seeds](items.md#anemone_seeds) | 24g | Spring |
+| <img src="img/items/hyacinth_seeds.png" alt="" width="24">&nbsp;[Hyacinth Seeds](items.md#hyacinth_seeds) | 26g | Spring |
+| <img src="img/items/ranunculus_seeds.png" alt="" width="24">&nbsp;[Ranunculus Seeds](items.md#ranunculus_seeds) | 32g | Spring |
 | <img src="img/items/fertilizer.png" alt="" width="24">&nbsp;[Rich Compost](items.md#fertilizer) | 60g | All year |
 | <img src="img/items/speed_gro.png" alt="" width="24">&nbsp;[Quickroot](items.md#speed_gro) | 80g | All year |
 | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) | 6g | All year |
@@ -46,6 +48,9 @@ Ask for [Mina](villagers/mina.md), usually in from 8 am to 9:30 pm.
 | <img src="img/items/cucumber_seeds.png" alt="" width="24">&nbsp;[Cucumber Seeds](items.md#cucumber_seeds) | 65g | Summer |
 | <img src="img/items/raspberry_seeds.png" alt="" width="24">&nbsp;[Raspberry Seeds](items.md#raspberry_seeds) | 110g | Summer |
 | <img src="img/items/cornflower_seeds.png" alt="" width="24">&nbsp;[Cornflower Seeds](items.md#cornflower_seeds) | 30g | Summer |
+| <img src="img/items/rose_seeds.png" alt="" width="24">&nbsp;[Garden Rose Seeds](items.md#rose_seeds) | 84g | Summer |
+| <img src="img/items/zinnia_seeds.png" alt="" width="24">&nbsp;[Zinnia Seeds](items.md#zinnia_seeds) | 26g | Summer |
+| <img src="img/items/larkspur_seeds.png" alt="" width="24">&nbsp;[Larkspur Seeds](items.md#larkspur_seeds) | 34g | Summer |
 | <img src="img/items/pumpkin_seeds.png" alt="" width="24">&nbsp;[Pumpkin Seeds](items.md#pumpkin_seeds) | 105g | Fall |
 | <img src="img/items/eggplant_seeds.png" alt="" width="24">&nbsp;[Eggplant Seeds](items.md#eggplant_seeds) | 25g | Fall |
 | <img src="img/items/cranberry_seeds.png" alt="" width="24">&nbsp;[Cranberry Seeds](items.md#cranberry_seeds) | 230g | Fall |
@@ -60,6 +65,9 @@ Ask for [Mina](villagers/mina.md), usually in from 8 am to 9:30 pm.
 | <img src="img/items/broccoli_seeds.png" alt="" width="24">&nbsp;[Broccoli Seeds](items.md#broccoli_seeds) | 78g | Fall |
 | <img src="img/items/hops_seeds.png" alt="" width="24">&nbsp;[Hops Seeds](items.md#hops_seeds) | 80g | Fall |
 | <img src="img/items/dahlia_seeds.png" alt="" width="24">&nbsp;[Dahlia Seeds](items.md#dahlia_seeds) | 58g | Fall |
+| <img src="img/items/cosmos_seeds.png" alt="" width="24">&nbsp;[Cosmos Seeds](items.md#cosmos_seeds) | 28g | Fall |
+| <img src="img/items/rudbeckia_seeds.png" alt="" width="24">&nbsp;[Black-Eyed Susan Seeds](items.md#rudbeckia_seeds) | 36g | Fall |
+| <img src="img/items/gladiolus_seeds.png" alt="" width="24">&nbsp;[Gladiolus Seeds](items.md#gladiolus_seeds) | 46g | Fall |
 | <img src="img/items/snowpea_seeds.png" alt="" width="24">&nbsp;[Snow Pea Seeds](items.md#snowpea_seeds) | 70g | Winter |
 | <img src="img/items/winterroot_seeds.png" alt="" width="24">&nbsp;[Winter Root Seeds](items.md#winterroot_seeds) | 40g | Winter |
 | <img src="img/items/frostkale_seeds.png" alt="" width="24">&nbsp;[Frost Kale Seeds](items.md#frostkale_seeds) | 65g | Winter |
@@ -69,6 +77,9 @@ Ask for [Mina](villagers/mina.md), usually in from 8 am to 9:30 pm.
 | <img src="img/items/sprouts_seeds.png" alt="" width="24">&nbsp;[Winter Sprouts Seeds](items.md#sprouts_seeds) | 95g | Winter |
 | <img src="img/items/frostberry_seeds.png" alt="" width="24">&nbsp;[Snowcap Berry Seeds](items.md#frostberry_seeds) | 125g | Winter |
 | <img src="img/items/hellebore_seeds.png" alt="" width="24">&nbsp;[Winter Rose Seeds](items.md#hellebore_seeds) | 46g | Winter |
+| <img src="img/items/cyclamen_seeds.png" alt="" width="24">&nbsp;[Cyclamen Seeds](items.md#cyclamen_seeds) | 40g | Winter |
+| <img src="img/items/pansy_seeds.png" alt="" width="24">&nbsp;[Winter Pansy Seeds](items.md#pansy_seeds) | 28g | Winter |
+| <img src="img/items/winter_iris_seeds.png" alt="" width="24">&nbsp;[Winter Iris Seeds](items.md#winter_iris_seeds) | 44g | Winter |
 | <img src="img/items/fertilizer2.png" alt="" width="24">&nbsp;[Moonlit Compost](items.md#fertilizer2) | 180g | All year, from town rank 4 |
 | <img src="img/items/apple_sapling.png" alt="" width="24">&nbsp;[Apple Sapling](items.md#apple_sapling) | 3200g | All year, from town rank 4 |
 | <img src="img/items/cherry_sapling.png" alt="" width="24">&nbsp;[Cherry Sapling](items.md#cherry_sapling) | 2800g | All year, from town rank 4 |
@@ -224,6 +235,56 @@ Opens once [A Bakery of Their Own](rebuilding.md) is finished.
 Ask for [Bram](villagers/bram.md), usually in from 8 am to 9:30 pm.
 
 Bram sells nothing over the counter. He [makes your buildings bigger](rebuilding.md).
+
+## <a id="florist"></a>In Season, Flowers
+
+Ask for [Magnus](villagers/magnus.md), usually in from 6:20 am to 9:30 pm.
+
+| For sale | Price | When |
+|---|---|---|
+| <img src="img/items/tulip_seeds.png" alt="" width="24">&nbsp;[Tulip Seeds](items.md#tulip_seeds) | 20g | Spring |
+| <img src="img/items/daffodil_seeds.png" alt="" width="24">&nbsp;[Daffodil Seeds](items.md#daffodil_seeds) | 18g | Spring |
+| <img src="img/items/anemone_seeds.png" alt="" width="24">&nbsp;[Anemone Seeds](items.md#anemone_seeds) | 24g | Spring |
+| <img src="img/items/hyacinth_seeds.png" alt="" width="24">&nbsp;[Hyacinth Seeds](items.md#hyacinth_seeds) | 26g | Spring |
+| <img src="img/items/ranunculus_seeds.png" alt="" width="24">&nbsp;[Ranunculus Seeds](items.md#ranunculus_seeds) | 32g | Spring |
+| <img src="img/items/flower_pot.png" alt="" width="24">&nbsp;[Flower Pot](items.md#flower_pot) | 240g | All year |
+| <img src="img/items/bouquet.png" alt="" width="24">&nbsp;[Bouquet](items.md#bouquet) | 220g | Once a single neighbour is at six hearts |
+| <img src="img/items/sunflower_seeds.png" alt="" width="24">&nbsp;[Sunflower Seeds](items.md#sunflower_seeds) | 40g | Summer, Fall |
+| <img src="img/items/lavender_seeds.png" alt="" width="24">&nbsp;[Lavender Seeds](items.md#lavender_seeds) | 38g | Summer |
+| <img src="img/items/cornflower_seeds.png" alt="" width="24">&nbsp;[Cornflower Seeds](items.md#cornflower_seeds) | 30g | Summer |
+| <img src="img/items/rose_seeds.png" alt="" width="24">&nbsp;[Garden Rose Seeds](items.md#rose_seeds) | 84g | Summer |
+| <img src="img/items/zinnia_seeds.png" alt="" width="24">&nbsp;[Zinnia Seeds](items.md#zinnia_seeds) | 26g | Summer |
+| <img src="img/items/larkspur_seeds.png" alt="" width="24">&nbsp;[Larkspur Seeds](items.md#larkspur_seeds) | 34g | Summer |
+| <img src="img/items/chrysanth_seeds.png" alt="" width="24">&nbsp;[Chrysanthemum Seeds](items.md#chrysanth_seeds) | 45g | Fall |
+| <img src="img/items/dahlia_seeds.png" alt="" width="24">&nbsp;[Dahlia Seeds](items.md#dahlia_seeds) | 58g | Fall |
+| <img src="img/items/cosmos_seeds.png" alt="" width="24">&nbsp;[Cosmos Seeds](items.md#cosmos_seeds) | 28g | Fall |
+| <img src="img/items/rudbeckia_seeds.png" alt="" width="24">&nbsp;[Black-Eyed Susan Seeds](items.md#rudbeckia_seeds) | 36g | Fall |
+| <img src="img/items/gladiolus_seeds.png" alt="" width="24">&nbsp;[Gladiolus Seeds](items.md#gladiolus_seeds) | 46g | Fall |
+| <img src="img/items/snowdrop_seeds.png" alt="" width="24">&nbsp;[Snowdrop Seeds](items.md#snowdrop_seeds) | 34g | Winter |
+| <img src="img/items/hellebore_seeds.png" alt="" width="24">&nbsp;[Winter Rose Seeds](items.md#hellebore_seeds) | 46g | Winter |
+| <img src="img/items/cyclamen_seeds.png" alt="" width="24">&nbsp;[Cyclamen Seeds](items.md#cyclamen_seeds) | 40g | Winter |
+| <img src="img/items/pansy_seeds.png" alt="" width="24">&nbsp;[Winter Pansy Seeds](items.md#pansy_seeds) | 28g | Winter |
+| <img src="img/items/winter_iris_seeds.png" alt="" width="24">&nbsp;[Winter Iris Seeds](items.md#winter_iris_seeds) | 44g | Winter |
+| <img src="img/items/violet.png" alt="" width="24">&nbsp;[Wood Violet](items.md#violet) | 114g | Some days in Spring |
+| <img src="img/items/dandelion.png" alt="" width="24">&nbsp;[Dandelion](items.md#dandelion) | 96g | Some days in Spring |
+| <img src="img/items/forget_me_not.png" alt="" width="24">&nbsp;[Forget-Me-Not](items.md#forget_me_not) | 132g | Some days in Spring |
+| <img src="img/items/primrose.png" alt="" width="24">&nbsp;[Primrose](items.md#primrose) | 108g | Some days in Spring |
+| <img src="img/items/cowslip.png" alt="" width="24">&nbsp;[Cowslip](items.md#cowslip) | 120g | Some days in Spring |
+| <img src="img/items/bluebell.png" alt="" width="24">&nbsp;[Bluebell](items.md#bluebell) | 126g | Some days in Spring |
+| <img src="img/items/honeysuckle.png" alt="" width="24">&nbsp;[Honeysuckle](items.md#honeysuckle) | 156g | Some days in Summer |
+| <img src="img/items/foxglove.png" alt="" width="24">&nbsp;[Foxglove](items.md#foxglove) | 198g | Some days in Summer |
+| <img src="img/items/oxeye.png" alt="" width="24">&nbsp;[Oxeye Daisy](items.md#oxeye) | 114g | Some days in Summer |
+| <img src="img/items/field_poppy.png" alt="" width="24">&nbsp;[Field Poppy](items.md#field_poppy) | 132g | Some days in Summer |
+| <img src="img/items/sweet_pea.png" alt="" width="24">&nbsp;[Sweet Pea](items.md#sweet_pea) | 138g | Some days in Summer |
+| <img src="img/items/meadow_saffron.png" alt="" width="24">&nbsp;[Meadow Saffron](items.md#meadow_saffron) | 174g | Some days in Fall |
+| <img src="img/items/aster.png" alt="" width="24">&nbsp;[Michaelmas Daisy](items.md#aster) | 138g | Some days in Fall |
+| <img src="img/items/heather.png" alt="" width="24">&nbsp;[Heather](items.md#heather) | 144g | Some days in Fall |
+| <img src="img/items/goldenrod.png" alt="" width="24">&nbsp;[Goldenrod](items.md#goldenrod) | 126g | Some days in Fall |
+| <img src="img/items/coltsfoot.png" alt="" width="24">&nbsp;[Coltsfoot](items.md#coltsfoot) | 144g | Some days in Winter |
+| <img src="img/items/witch_hazel.png" alt="" width="24">&nbsp;[Witch Hazel](items.md#witch_hazel) | 210g | Some days in Winter |
+| <img src="img/items/winter_jasmine.png" alt="" width="24">&nbsp;[Winter Jasmine](items.md#winter_jasmine) | 192g | Some days in Winter |
+| <img src="img/items/winter_aconite.png" alt="" width="24">&nbsp;[Winter Aconite](items.md#winter_aconite) | 174g | Some days in Winter |
+| <img src="img/items/crocus.png" alt="" width="24">&nbsp;[Crocus](items.md#crocus) | 186g | Some days in Winter |
 
 ## <a id="market"></a>Zephyrine's cart
 

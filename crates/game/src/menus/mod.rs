@@ -9,7 +9,6 @@ use art::font;
 use sim::data::*;
 use sim::town::*;
 use sim::*;
-use std::f32::consts::FRAC_PI_4;
 
 mod bag;
 mod craft;

@@ -2,13 +2,13 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-51 kinds. Till with the hoe, plant, and water every day; rain does it for you. A bed with nothing in it slowly goes back to grass, from the edges in, in about two weeks; planting it or turning it over with the hoe stops that, and nothing spreads in winter. A crop that is out of its season when the season turns dies overnight, and one that was dry simply doesn't grow that day.
+62 kinds. Till with the hoe, plant, and water every day; rain does it for you. A bed with nothing in it slowly goes back to grass, from the edges in, in about two weeks; planting it or turning it over with the hoe stops that, and nothing spreads in winter. A crop that is out of its season when the season turns dies overnight, and one that was dry simply doesn't grow that day.
 
 ![A summer farm](../img/sample_summer.png)
 
 ## Spring
 
-14 kinds.
+16 kinds.
 
 | Crop | How it grows | Days | Then every | A plant gives | Seed | Sells for |
 |---|---|---|---|---|---|---|
@@ -26,10 +26,12 @@
 | <img src="img/items/lettuce.png" alt="" width="24">&nbsp;[Butter Lettuce](items.md#lettuce) | <img src="img/crops/lettuce.png" alt="" width="320"> | 5 | – | 1 | 30g | 58g |
 | <img src="img/items/asparagus.png" alt="" width="24">&nbsp;[Asparagus](items.md#asparagus) | <img src="img/crops/asparagus.png" alt="" width="320"> | 9 | 3 days | 1 to 2 | 120g | 54g |
 | <img src="img/items/anemone.png" alt="" width="24">&nbsp;[Anemone](items.md#anemone) | <img src="img/crops/anemone.png" alt="" width="320"> | 6 | – | 1 | 24g | 48g |
+| <img src="img/items/hyacinth.png" alt="" width="24">&nbsp;[Hyacinth](items.md#hyacinth) | <img src="img/crops/hyacinth.png" alt="" width="320"> | 6 | – | 1 | 26g | 52g |
+| <img src="img/items/ranunculus.png" alt="" width="24">&nbsp;[Ranunculus](items.md#ranunculus) | <img src="img/crops/ranunculus.png" alt="" width="320"> | 7 | – | 1 | 32g | 66g |
 
 ## Summer
 
-15 kinds.
+18 kinds.
 
 | Crop | How it grows | Days | Then every | A plant gives | Seed | Sells for |
 |---|---|---|---|---|---|---|
@@ -48,10 +50,13 @@
 | <img src="img/items/cucumber.png" alt="" width="24">&nbsp;[Cucumber](items.md#cucumber) | <img src="img/crops/cucumber.png" alt="" width="320"> | 7 | 3 days | 1 to 2 | 65g | 44g |
 | <img src="img/items/raspberry.png" alt="" width="24">&nbsp;[Raspberry](items.md#raspberry) | <img src="img/crops/raspberry.png" alt="" width="320"> | 10 | 3 days | 2 | 110g | 52g |
 | <img src="img/items/cornflower.png" alt="" width="24">&nbsp;[Cornflower](items.md#cornflower) | <img src="img/crops/cornflower.png" alt="" width="320"> | 6 | – | 1 | 30g | 64g |
+| <img src="img/items/rose.png" alt="" width="24">&nbsp;[Garden Rose](items.md#rose) | <img src="img/crops/rose.png" alt="" width="320"> | 10 | – | 1 | 84g | 168g |
+| <img src="img/items/zinnia.png" alt="" width="24">&nbsp;[Zinnia](items.md#zinnia) | <img src="img/crops/zinnia.png" alt="" width="320"> | 5 | – | 1 | 26g | 54g |
+| <img src="img/items/larkspur.png" alt="" width="24">&nbsp;[Larkspur](items.md#larkspur) | <img src="img/crops/larkspur.png" alt="" width="320"> | 6 | – | 1 | 34g | 70g |
 
 ## Fall
 
-18 kinds.
+21 kinds.
 
 | Crop | How it grows | Days | Then every | A plant gives | Seed | Sells for |
 |---|---|---|---|---|---|---|
@@ -73,10 +78,13 @@
 | <img src="img/items/broccoli.png" alt="" width="24">&nbsp;[Broccoli](items.md#broccoli) | <img src="img/crops/broccoli.png" alt="" width="320"> | 9 | – | 1 | 78g | 170g |
 | <img src="img/items/hops.png" alt="" width="24">&nbsp;[Hops](items.md#hops) | <img src="img/crops/hops.png" alt="" width="320"> | 9 | 3 days | 2 to 3 | 80g | 48g |
 | <img src="img/items/dahlia.png" alt="" width="24">&nbsp;[Dahlia](items.md#dahlia) | <img src="img/crops/dahlia.png" alt="" width="320"> | 8 | – | 1 | 58g | 118g |
+| <img src="img/items/cosmos.png" alt="" width="24">&nbsp;[Cosmos](items.md#cosmos) | <img src="img/crops/cosmos.png" alt="" width="320"> | 5 | – | 1 | 28g | 60g |
+| <img src="img/items/rudbeckia.png" alt="" width="24">&nbsp;[Black-Eyed Susan](items.md#rudbeckia) | <img src="img/crops/rudbeckia.png" alt="" width="320"> | 6 | – | 1 | 36g | 76g |
+| <img src="img/items/gladiolus.png" alt="" width="24">&nbsp;[Gladiolus](items.md#gladiolus) | <img src="img/crops/gladiolus.png" alt="" width="320"> | 7 | – | 1 | 46g | 98g |
 
 ## Winter
 
-10 kinds.
+13 kinds.
 
 | Crop | How it grows | Days | Then every | A plant gives | Seed | Sells for |
 |---|---|---|---|---|---|---|
@@ -90,6 +98,9 @@
 | <img src="img/items/sprouts.png" alt="" width="24">&nbsp;[Winter Sprouts](items.md#sprouts) | <img src="img/crops/sprouts.png" alt="" width="320"> | 10 | 5 days | 2 to 3 | 95g | 72g |
 | <img src="img/items/frostberry.png" alt="" width="24">&nbsp;[Snowcap Berry](items.md#frostberry) | <img src="img/crops/frostberry.png" alt="" width="320"> | 9 | 4 days | 2 | 125g | 66g |
 | <img src="img/items/hellebore.png" alt="" width="24">&nbsp;[Winter Rose](items.md#hellebore) | <img src="img/crops/hellebore.png" alt="" width="320"> | 7 | – | 1 | 46g | 96g |
+| <img src="img/items/cyclamen.png" alt="" width="24">&nbsp;[Cyclamen](items.md#cyclamen) | <img src="img/crops/cyclamen.png" alt="" width="320"> | 6 | – | 1 | 40g | 82g |
+| <img src="img/items/pansy.png" alt="" width="24">&nbsp;[Winter Pansy](items.md#pansy) | <img src="img/crops/pansy.png" alt="" width="320"> | 5 | – | 1 | 28g | 58g |
+| <img src="img/items/winter_iris.png" alt="" width="24">&nbsp;[Winter Iris](items.md#winter_iris) | <img src="img/crops/winter_iris.png" alt="" width="320"> | 7 | – | 1 | 44g | 90g |
 
 Starpetal seeds come only from Zephyrine's cart, and the first lanternbloom seeds are [a present](story.md) in the third year. Any crop can be turned back into two seeds in a [Seed Maker](items.md#seed_maker).
 

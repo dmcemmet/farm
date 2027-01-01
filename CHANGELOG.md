@@ -2,6 +2,23 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.4.0
+
+- There's a florist by the rose garden, who wants flowers from you: wild or grown, but only what's in season.
+- Every season has many more flowers, in the fields and in the woods.
+- In the second year a stranger puts up a tent by the river, and asks for rare parts of monsters.
+- In the second summer the Whisperwood goes quiet. Sable wants to know what is behind the thorns.
+- The journal has been laid out anew, with filters, and finished stories have a page with a summary.
+- When a job is done you're told, and you collect what it pays from the journal.
+- Each neighbour's page tells their story as far as you've found it out.
+- Cards on the notice boards stay up for two days, and come back later if nobody takes them.
+- Some summer days are scorching, and work out of doors wears you out faster. Listen to the radio.
+- The first jobs all ask for about as much of each thing.
+- Nobody walks through the furniture in scenes any more.
+- Trees no longer grow out of bare rock and sand.
+- The tabs in the menu have new pictures.
+- Everybody stands up straight when you see them from the side.
+
 ## 0.3.0
 
 - An old lamplighter, Silas, goes round the town at dusk. Each lamp comes on when he lights it.

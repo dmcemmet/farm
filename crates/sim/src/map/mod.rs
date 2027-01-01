@@ -68,8 +68,7 @@ use outdoors::*;
 pub const STATIC_MAPS: [MapId; 38] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
-    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent,
-    Hush, Listening,
+    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening,
 ];
 
 impl MapId {
@@ -159,7 +158,7 @@ impl MapId {
             Florist => "In Season, Flowers",
             Tent => "Gideon's Tent",
             Hush => "The Hush",
-            Listening => "The Listening House",
+            Listening => "The Mausoleum",
         }
     }
     /// Where something happens: `in the Whisperwood`.

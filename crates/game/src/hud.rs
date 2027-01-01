@@ -302,7 +302,7 @@ pub fn draw(
         }
         if let Some(j) = w.follow.as_ref().and_then(|id| w.job(id)).filter(|j| !j.done) {
             let now = j.parts.iter().find(|p| !p.done);
-            let mut lines = font::wrap(&sim::lang::tr(now.map_or(&j.text, |p| &p.text)), 130);
+            let mut lines = font::wrap(now.map_or(&j.text, |p| &p.text), 130);
             lines.truncate(3);
             let title = sim::lang::tr(&j.title).into_owned();
             let of = now.and_then(|p| p.of).or(j.of).map(|(h, n)| format!("{h}/{n}")).unwrap_or_default();
@@ -310,7 +310,7 @@ pub fn draw(
                 lines.iter().map(|l| font::raw_w(l)).max().unwrap_or(0).max(font::raw_w(&title) + font::text_w(&of) + 8).min(146)
                     + 12;
             cx.dark(r(x2 - wd, y, wd, lines.len() as i32 * 10 + 17));
-            cx.text_fit(x2 - wd + 6, y + 4, wd - 16 - font::text_w(&of), &title, GOLD);
+            cx.text_fit(x2 - wd + 6, y + 4, wd - 16 - font::text_w(&of), &j.title, GOLD);
             cx.text_r(x2 - 5, y + 4, &of, CREAM);
             for (i, l) in lines.iter().enumerate() {
                 cx.raw(x2 - wd + 6, y + 14 + i as i32 * 10, l, CREAM);

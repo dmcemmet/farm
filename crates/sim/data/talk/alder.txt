@@ -84,7 +84,7 @@ b: The old miners had a story about a temple, a long way down. They said that yo
 f.quiet_bell: It was my turn with the bell last night. I sat by the gate until ten, and nothing happened at all. It was wonderful. Then I gave it to Emeric and I went home.
 hot: It's hot enough to fry an egg on the altar. I haven't. I did think about it for most of the morning.
 rare+!f.hush_open: There used to be a road past Sable's. My gran took it once, about a cough. I don't know where it went.
-f.hush_done: I walked out to the Listening House. I told it about my cough.
+f.hush_done: I walked out to the Mausoleum. I told it about my cough.
 == What the Mountain Is For :: Alder says that he came up the mountain to get away from something.
 - This is the fourth time that you've come up. The others only ever came once. They wanted wisdom, and when I gave them soup instead, they went away.
 ? Why do you live up here? > +25 > ...I used to say, 'To listen.' It's a fine answer. It has a robe on. The true answer is that I was hiding. And then I'd been hiding for so long that people called it holy.

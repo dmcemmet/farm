@@ -89,7 +89,7 @@ pub(super) fn journal(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
                 6 => "Nothing finished yet.",
                 _ => "Nothing in hand just now.",
             };
-            cx.para(pane.x + 9, pane.y + 9, pane.w - 18, &sim::lang::tr(t), SOFT);
+            cx.para(pane.x + 9, pane.y + 9, pane.w - 18, t, SOFT);
             Out::Stay
         }
     };
@@ -122,8 +122,7 @@ pub(super) fn journal(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
 fn detail(cx: &mut Cx, w: &mut World, j: &Job, a: R, mem: &mut Mem, take: &mut Option<String>) -> Out {
     let (x, tw) = (a.x + 9, a.w - 18);
     let mut y = a.y + 7;
-    let title = sim::lang::tr(&j.title).into_owned();
-    for l in font::wrap(&title, tw) {
+    for l in font::wrap(&j.title, tw) {
         cx.raw(x, y, &l, if j.sort == Sort::Story { GOLD } else { INK });
         y += 10
     }
@@ -157,9 +156,8 @@ fn detail(cx: &mut Cx, w: &mut World, j: &Job, a: R, mem: &mut Mem, take: &mut O
     }
     // what to do; once a story is over, what happened
     let room = |y: i32| ((low - 3 - y) / 10).max(0) as usize;
-    let text = sim::lang::tr(&j.text).into_owned();
     let over = j.done && !j.text.is_empty() && j.sort == Sort::Story;
-    let lines = font::wrap(&text, tw);
+    let lines = font::wrap(&j.text, tw);
     let keep = if over { lines.len() } else { 5 };
     for l in lines.iter().take(keep.min(room(y))) {
         cx.raw(x, y, l, if over { INK } else { SOFT });
@@ -171,7 +169,7 @@ fn detail(cx: &mut Cx, w: &mut World, j: &Job, a: R, mem: &mut Mem, take: &mut O
         let mut v: Vec<(bool, Option<ItemId>, Vec<String>, Option<(u32, u32)>)> = j
             .parts
             .iter()
-            .map(|p| (p.done, p.item, font::wrap(&sim::lang::tr(&p.text), tw - 14 - if p.of.is_some() { 30 } else { 0 }), p.of))
+            .map(|p| (p.done, p.item, font::wrap(&p.text, tw - 14 - if p.of.is_some() { 30 } else { 0 }), p.of))
             .collect();
         while v.iter().map(|p| p.2.len()).sum::<usize>() > room(y) && v.len() > 1 {
             v.remove(0);

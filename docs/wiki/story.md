@@ -38,6 +38,7 @@ The main story, in order.
 | **Arrival** | at the very start | One wet evening at the Lost Property Office in Saltreach, a letter turns up in a sack, months late, with your name on it: your great-aunt Odile has left you a farm. Two trains and a slow cart later, Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two. |
 | **Vesper Wakes** | in [Farmhouse](places.md#farmhouse), from day 3 | A very large moth is in your kitchen. Vesper tells you about the Long Lantern and its four lost flames, and teaches you your first spell, Dewfall. |
 | **The Argument in the Square** | in [Wickmere Town](places.md#town), from day 2 | Barnaby, Bram and Hesper explain why half the town is boarded up, and ask you to help mend it. The first notice goes up. |
+| **A Night or Two** | in [Wickmere Town](places.md#town), from year 2, 6 am to 8 pm | Where there was a bramble patch on Friday there's a tent. Gideon Marrick draws monsters, and would like to see a few bits of them. |
 | **The Mine Gate** | on [Hollow Ridge](places.md#mountain), after meeting Vesper, town rank 2 | Barnaby advises against it. Greta doesn't. The gate is rusted through, and one good hit does it. |
 | **The Rooted Flame** | on offering <img src="img/items/turnip.png" alt="" width="24">&nbsp;[Turnip](items.md#turnip) ×5, <img src="img/items/cabbage.png" alt="" width="24">&nbsp;[Cabbage](items.md#cabbage), <img src="img/items/morel.png" alt="" width="24">&nbsp;[Morel](items.md#morel), <img src="img/items/wild_leek.png" alt="" width="24">&nbsp;[Wild Leek](items.md#wild_leek) | The first memory comes back: two girls laughing at a farmhouse window. You learn Quicken. |
 | **The Tidal Flame** | on offering <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder), <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral), <img src="img/items/melon.png" alt="" width="24">&nbsp;[Honeymelon](items.md#melon), <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) ×3 | The town sees the missing night, and Juniper finds a name: Isolde. |
@@ -76,6 +77,17 @@ Begins when you find the hall under the sixtieth floor of [the mine](mine.md).
 |---|---|---|
 | **Lime on Your Boots** | on [Hollow Ridge](places.md#mountain), after finding the temple, 7 am to 9 pm | Alder sees where you've been. The old miners used to talk about it. |
 | **That's Enough, Alder** | on [Hollow Ridge](places.md#mountain), after *The Keepers Below*, 6 pm to 1 am | The bell that doesn't ring is hung by the mine gate, and somebody else takes the next turn. |
+
+### What the wood was keeping
+
+Begins in the Whisperwood in the second summer. Until then a few people let something slip, now and then.
+
+| Scene | When | What happens |
+|---|---|---|
+| **In the Middle of a Word** | in [the Whisperwood](places.md#forest), from Summer 11, year 2, 8 am to 8 pm | The Whisperwood has stopped whispering, and Sable notices that she has never asked what is behind her own back door. |
+| **All It Wanted Was Manners** | in [the Whisperwood](places.md#forest), after *Past the Back Door*, 7 am to 10 pm | You and Sable each tell the thorns something you've never told anybody. |
+| **No Handle** | in [the Hush](places.md#hush), after *All It Wanted Was Manners* | An old court in the trees, and a door that was made to be easy to open. |
+| **I Hope She Is Tall** | in [The Mausoleum](places.md#listening), after *Three Without a Lid*, 8 am to 1 am | Hesper has something to say to a wall, more than seventy years late. |
 
 ### Ten years
 

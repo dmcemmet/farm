@@ -1,4 +1,4 @@
-//! The Listening House, past the thorns behind Sable's cottage.
+//! The Mausoleum, past the thorns behind Sable's cottage.
 use crate::world::*;
 use crate::*;
 
@@ -48,7 +48,9 @@ impl World {
             return self.toast("The Listener's seat. There's a cushion on it, and a card: 'THURSDAYS. Knock. S.'");
         }
         if self.p.count(it("hatpin")) > 0 || self.flag("hatpin") {
-            return self.toast("A stone seat, behind a wall with holes in it. You could hear everything from here, and nobody would see you.");
+            return self.toast(
+                "A stone seat, behind a wall with holes in it. You could hear everything from here, and nobody would see you.",
+            );
         }
         let s = Stack::new(it("hatpin"), 1);
         if !self.p.has_room(&s) {

@@ -15,7 +15,7 @@ Keys go by position, so WASD is a cross on any layout.
 | Space | jump; while walking in the mine, leap clear | |
 | 1 to 0, `[` `]` | hotbar | |
 | Tab, I | bag | close the bag |
-| M, J | map, journal | go to that tab; again to close |
+| M, J | map, journal | go to that tab; again to close. In the journal, Enter on a finished job collects what it pays |
 | R, Page Down | R casts; Shift+R changes spell | next tab |
 | Q, Page Up | | previous tab |
 | X | | half a stack, five at a time |

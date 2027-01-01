@@ -122,7 +122,7 @@ pub(super) fn tab_icon(i: usize) -> Img {
                 "..ssssssrrrs..",
             ],
             &[
-                ('B', 0x7cacA0),
+                ('B', 0x7caca0),
                 ('b', 0x4c8078),
                 ('s', 0x345850),
                 ('G', 0xfff0b0),

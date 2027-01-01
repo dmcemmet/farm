@@ -107,6 +107,7 @@ The game thinks in English. Rules, saves and scripts never see a translation; `s
 | a crop, fish, item, recipe | `crates/sim/data/*.txt` | `harness docs`; icons come from the item's shape and colours |
 | a neighbour | `npcs3.txt`: look, tastes, routine, lines | add them to the end, since saves go by position; their conversations go in `data/talk/<id>.txt`, listed in `tale.rs` and `lang.rs`; a page in `harness/src/wiki/words.rs` |
 | something to say | `data/talk/<id>.txt`; `_banter.txt` for what they say to each other; `_together.txt` for outings | the format is described in [Design](DESIGN.md#talking); `cargo test -p sim --test talk` proofreads it |
+| what the player has learned about somebody | `known.txt`, one line `id.chapter\|text` each | a mirror line in `pl/known.txt` |
 | a neighbour's notice | `errands.txt` | the format is at its top |
 | a scene with dialogue | `events.txt` | commands are listed at its top |
 | a place | `crates/sim/src/map/outdoors.rs`, or `interiors.txt` for rooms | `harness shots` with a new scene |

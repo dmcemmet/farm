@@ -2262,6 +2262,10 @@ fn what_the_wood_was_keeping() {
     assert!(w.errand_done("hush_way") && thorns(&w));
     scene_at(&mut w, "hush_opens", MapId::Forest, 11.0);
     assert!(!thorns(&w) && w.flag("hush_open"));
+    let (wood, clearing) = (sim::map::static_map(MapId::Forest), sim::map::static_map(MapId::Hush));
+    let on_foot =
+        |w: &World, m: &sim::map::Map, a, b| sim::npc::astar(m, &|x, y| w.tile_blocked(m.id, x, y, false), a, b).is_some();
+    assert!(on_foot(&w, wood, (41, 30), (1, 30)) && on_foot(&w, clearing, (44, 21), (20, 14)));
     scene_at(&mut w, "hush_found", MapId::Hush, 12.0);
     w.p.map = MapId::Listening;
     let bowls: Vec<(i32, i32)> =

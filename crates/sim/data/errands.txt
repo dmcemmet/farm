@@ -622,7 +622,7 @@ notice: The Whisperwood has stopped whispering. Sable would like to know what's 
 > talk juniper :: Ask Juniper what used to be beyond Sable's cottage.
 - Beyond the cottage? There isn't a beyond. The map stops there. ...Hold on. It doesn't stop. Somebody has glued a picture of a cow over it.
 * She slides a knife under the cow. There's a road beneath it, and a round court, and a very small drawing of an ear.
-- [surprised]'The Listening House.' People went there from all down the coast. You'd sit, and you'd say the thing that you couldn't say, and there was a Listener behind a wall. And she'd never tell.
+- [surprised]'The Mausoleum.' Not for people. For what people couldn't say. They came to lay it to rest, from all down the coast. You'd sit, and you'd say the thing that you couldn't say, and there was a Listener behind a wall. And she'd never tell.
 - That's why it's called the Whisperwood! It was never the trees! ...Who'd cover that up? And with a COW? Alder knows about old roads. Ask him how you got in.
 > talk alder :: Ask Alder how people used to get through the thorns.
 - My gran walked there once, and back. Two days. She said that she'd gone about a cough. She never had a cough.
@@ -634,8 +634,8 @@ notice: The Whisperwood has stopped whispering. Sable would like to know what's 
 - Meet me by the thorns. Give me time to find my hat.
 
 [whispers] sable - | day:1 | Three Without a Lid | g:1200,heart_crystal:1
-notice: There are three bowls in the Listening House that nobody put a lid on.
-> count bowls_heard 3 :: Put your ear to the three open bowls in the Listening House, past the thorns in the Whisperwood.
+notice: There are three bowls in the Mausoleum that nobody put a lid on.
+> count bowls_heard 3 :: Put your ear to the three open bowls in the Mausoleum, past the thorns in the Whisperwood.
 - They're still IN there? The voices? After all that time?
 - So the wood was never whispering. It was only passing things on. And now it has run out of wall to keep them in.
 - I think that they ought to go home, don't you? You've got two names. Start with those. We'll find the girl.

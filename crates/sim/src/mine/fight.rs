@@ -138,7 +138,9 @@ impl World {
         }
         if let Some((_, part)) = RARE.iter().find(|r| r.0 == k.loot) {
             let asked = self.requests.iter().any(|q| q.taken && q.item.key() == *part && self.p.count(q.item) < q.n);
-            if self.rng.chance(if asked { RARELY.1 } else { RARELY.0 }) {
+            // dice of its own, so that the fight goes on as it would have
+            let n = self.stats.values().map(|n| *n as u64).sum::<u64>();
+            if Rng::mix(&[self.seed, self.day as u64, n, 0x2a7e]).chance(if asked { RARELY.1 } else { RARELY.0 }) {
                 self.drop_px(x, y, Stack::new(it(part), 1))
             }
         }

@@ -89,7 +89,25 @@ b+rain: An everyday line, for middling friends, in the rain. | An answer > +8 > 
 
 ### Notices
 
-Neighbours pin up small jobs on four boards, once their own story has reached the right place. They never run out. The format is at the top of `errands.txt`.
+Neighbours pin up small jobs on four boards, once their own story has reached the right place. They never run out. A card is up for two days, and if nobody takes it, it comes back some days later. The format is at the top of `errands.txt`.
+
+Anything finished, a notice or a quest, waits in the journal with a button to collect what it pays (`World::rewards`). Story quests that are over move to a page of their own, with a few lines on how they went (`told` in `quests.txt`).
+
+### What you know about people
+
+The neighbours page writes down each person's story as you find it out (`known.txt`: one or two lines to a chapter). Lines appear in the order of the story with gaps left where something hasn't been heard, and a note tells you when a page has something new.
+
+### Two who ask for things
+
+`orders.rs` gives two people wants of their own. **Magnus Sorrel**, the florist, asks for flowers that are in season on that very day, wild or grown, and takes his cards down when the season turns. **Gideon Marrick** pitches a tent by the river in the second spring and asks for the rarest parts of monsters you have already met; those drop three times in a hundred, and more often while he is asking.
+
+### Scorching days
+
+About one summer day in five, after the first three, is too hot (`Weather::Heat`). Tools and casting cost half as much again out of doors, and the usual amount under a roof or in the mine. The radio warns of it the night before, the air shimmers, and everybody has something to say about it.
+
+### The Hush
+
+West of Sable's cottage an old road ends in thorns. Until the second summer there is nothing but a stray remark now and then: lines tagged `rare` turn up about one day in nine for each of six people. Then the wood goes quiet, and a quest leads past the thorns to the Mausoleum (`map/outdoors.rs` `hush`, `hush.rs`), where people once told a stone bowl what they could tell nobody. The Keepers Below kept a light going; the Listeners kept secrets, and the story is about the one time it was right to break one.
 
 New neighbours go at the end of `data/npcs3.txt`, since saves refer to them by position. Saves from before the town grew are fitted to the new map when loaded (`settle_into_new_maps`): belongings left in the town move to open ground nearby.
 

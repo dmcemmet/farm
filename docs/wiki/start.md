@@ -42,6 +42,10 @@ You start with 100 stamina, 100 health and 4 mana. Tools use stamina only when t
 
 More of each can be had for good: <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) (+15 health), <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) (+15 stamina), <img src="img/items/mana_drop.png" alt="" width="24">&nbsp;[Mana Drop](items.md#mana_drop) (+1 mana), and by [mending the farmhouse](rebuilding.md).
 
+## Scorching days
+
+A few days in summer are too hot to work in, and the radio says so the evening before. Outdoors on a day like that, tools and fishing take half as much strength again. Indoors, and down in the mine, nothing changes.
+
 ## Getting about
 
 Jump over fences, crops and low rocks. Wade into any water that is pale; the dark part is too deep. Paths are quicker than grass. You can sit on any chair or bench.

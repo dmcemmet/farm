@@ -14,7 +14,7 @@ fn story(cx: &mut Cx, w: &mut World, b: R, i: usize, mem: &mut Mem) -> Out {
     let d = &DATA.npcs[i];
     crate::hud::bust(cx, &w.look(i), "", b.x + 3, b.y + 5);
     let mut y = b.y + 108;
-    for l in font::wrap(&d.name, 98) {
+    for l in font::fold(&d.name, 98) {
         cx.raw(b.x + 5, y, &l, INK);
         y += 10
     }
@@ -32,13 +32,10 @@ fn story(cx: &mut Cx, w: &mut World, b: R, i: usize, mem: &mut Mem) -> Out {
         if k > 0 {
             lines.push(String::new())
         }
-        lines.extend(font::wrap(&sim::lang::tr(p), t.w - 10))
+        lines.extend(font::wrap(p, t.w - 10))
     }
     if lines.is_empty() {
-        lines = font::wrap(
-            &sim::lang::tr("You don't know much yet. People tell you about themselves when they know you better."),
-            t.w - 10,
-        )
+        lines = font::wrap("You don't know much yet. People tell you about themselves when they know you better.", t.w - 10)
     }
     // the space between two pieces is half a line
     let tall = |v: &[String]| v.iter().map(|l| if l.is_empty() { 5 } else { 10 }).sum::<i32>();
