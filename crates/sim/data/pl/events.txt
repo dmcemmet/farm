@@ -47,11 +47,11 @@ Przy każdej kolejnej budowie wywieszę ogłoszenie. Materiały przynoś, jak co
 Zacznijcie od latarni, skarbie. Chciałabym widzieć, z kim rozmawiam.
 [built_barn]
 Tańczyłem w tej stodole latem przed powodzią. Odile zapowiadała kroki ze stryszku. Większość pomyliła.
-Dwieście lat ma ta belka. My jej tylko dotrzymaliśmy towarzystwa.
+Dwieście lat ma ta belka. My ją tylko podparliśmy.
 Pachnie samymi trocinami. Tak nie może być. Przyjdź do mnie w sprawie krowy.
 [built_lamps]
 Wszedłem na TRZY. Te nowe nawet się nie chwieją!
-Raz, dwa, trzy... Zapomniałam już, ile ich było. Można po nich doliczyć się do domu.
+Raz, dwa, trzy... Zapomniałam już, ile ich było. Teraz trafię po nich do domu.
 [built_fountain]
 Posłuchajcie tylko! Nigdy nie mogłam dojść, czego brakuje w tych porankach.
 Mam już dziewięć życzeń. Osiem z nich to to samo życzenie.
@@ -85,7 +85,7 @@ Jestem Nell. Słyszałam, że jest piekarnia bez młynarza, to przyszłam. Było
 Pierwszy nowy dom od trzydziestu lat i pachnie chlebem. Wpadaj o każdej porze. Mówię serio. O czwartej rano. Nie śpię.
 [built_bandstand]
 To ostatnie ogłoszenie z mojej listy. Odwróciłem ją, żeby sprawdzić, czy nie ma czegoś z tyłu.
-Myśleliśmy, że czekamy, aż wieś wróci. A ona czekała tylko, aż ktoś ją poprosi.
+Myśleliśmy, że trzeba czekać, aż wieś sama odżyje. A wystarczyło ją poprosić.
 Napisałem piosenkę o kimś, kto nosi deski. Ma dziewiętnaście zwrotek. Zaśpiewam cztery.
 Śpiewa wszystkie dziewiętnaście. Nikt nie wychodzi.
 [mine_opens]
@@ -98,7 +98,7 @@ Winda staje co pięć poziomów, jak już tam dotrzesz. Weź miecz. Skałom się
 Z misy kapliczki wspina się zielony ogień i wcale jej nie pali.
 Płomień Korzeni! Och, on wciąż pachnie deszczem!
 W jego świetle widzisz okno wiejskiego domu. Wychylają się z niego dwie roześmiane dziewczynki. Jedna to Odile. Druga ma rude włosy.
-Też ją widzisz. Dobrze. Trzymaj się tego, @. To chce się wymknąć.
+Też ją widzisz. Dobrze. Zapamiętaj to, @. Łatwo to zgubić.
 Znasz już zaklęcie Przyśpieszenie! Pogania twoje uprawy. (Mana: 4)
 [flame_tide]
 O brzegi misy obija się niebieski ogień, jak mały przypływ.
@@ -125,7 +125,7 @@ Znasz już zaklęcie Płomień Lampy! Rozbłysk, który parzy Pomrok. (Mana: 3)
 Ciemność składa się do środka, coraz mniejsza i mniejsza, aż zostaje z niej kobieta w starym płaszczu latarniczki, siedząca na ziemi, bardzo zmęczona.
 ...Czy już rano? Powiedziałam im, że będę je trzymać do rana.
 Jej lampa jest pusta od bardzo dawna. | Już rano. Możesz puścić. | Nie musisz trzymać sama.
-Mogę? Jeśli puszczę, pójdzie w górę. Do domów. Jest zrobiona ze wszystkiego, czego nie potrafili unieść.
+Mogę? Jeśli puszczę, pójdzie w górę. Do domów. Zebrało się w niej wszystko, czego nie potrafili unieść.
 Odile zawsze tak mówiła. „Podziel się ciemnością, Izzy, a zrobi się mała”. Myślałam, że to poezja.
 Wyciągasz przed siebie cztery płomienie. Zapala swoją lampę od twoich dłoni.
 Och. Jesteście, wszyscy. Zapomniałam, jaka *głośna* jest wieś.
@@ -146,7 +146,7 @@ Potrzymaj. Nie, *drugi* koniec. Jak puszczę, stoczy się w fale, a ja popłacz�
 Podpierasz na wpół zbudowany kadłub, a Maren wbija ostatni kołek.
 No. I co myślisz? | Jest piękna. | Ona ma się tak przechylać?
 Prawda? Ludzie zwykle mówią „solidna”.
-To *zawadiackie* przechylenie! ...No dobrze, poprawię to przechylenie.
+To *zawadiacki* przechył! ...No dobrze, poprawię.
 Wpadnij, jak będzie pływać. Albo jak nie będzie. Wsparcie przyda mi się tak czy tak.
 [maren_6]
 Maren siedzi na końcu pomostu z małą lampą na kolanach.
@@ -158,7 +158,7 @@ Zostajesz, aż wypali się olej.
 [rowan_2]
 Ćśś. Tam. Najwyższa gałąź. Puszczyk. Pozwala mi patrzeć, jeśli nic nie mówię.
 ...Mówię. Wszystko zepsułem. | Szepnij: „Wciąż tam jest”. | Zahucz do niej.
-No jest. I ty też.
+No jest. I ty też jesteś.
 Ona... ona ci odpowiedziała. Trzy lata, a *mnie* nie odpowiedziała nigdy!
 [rowan_6]
 Synu. Ten warsztat. Mamy. Co wiosnę szlifował go głupiec, który nie umiał powiedzieć dlaczego.
@@ -172,7 +172,7 @@ Przestały drżeć. Niezwykłe. Robisz to zawodowo? | Na polu nie mam sobie rów
 Och. Cóż. Tak. Sadzonkom byłoby miło.
 [sable_6]
 Popatrz. Nie, nad cypel. Widzisz, jak gwiazdy go omijają? Mieszkało tam kiedyś coś jasnego i niebo trzyma mu miejsce.
-Jestem samotna tak jak to niebo. Po cichu, żeby nikomu nie przeszkadzać. Od lat.
+Ja też mam takie puste miejsce. Od lat. Po cichu, żeby nikomu nie przeszkadzać.
 Weź ją za rękę. | Powiedz, że miejsce wciąż czeka.
 Masz lodowatą rękę. Ani się waż jej zabierać.
 To albo astronomia, albo wyznanie. Przyjmuję jedno i drugie.
@@ -183,7 +183,7 @@ Zjad{łeś|łaś} to. Zjad{łeś|łaś} to CAŁE. Dobrze się czujesz? Mrugnij, 
 Rozsądnie! Lubię ludzi z rozsądkiem. Ktoś taki bardzo mi się przyda.
 [toby_6]
 Mamo. Ten list z miasta. Powinienem był ci powiedzieć.
-Otworzyłam go nad parą jeszcze na wiosnę, kochanie. Ćwiczę, jak być dumną i nie płakać. Jak mi idzie?
+Otworzyłam go nad parą jeszcze na wiosnę, kochanie. Ćwiczę, żeby być dumna i nie płakać. Jak mi idzie?
 Płaczesz.
 Płaczę *z dumy*. Jedź albo zostań, haczyk z twoim imieniem i tak się stąd nie ruszy.
 Zostaję. Chcę zostać. I chcę piec z tego, co rośnie na farmie. Na jednej, bardzo konkretnej farmie.
@@ -197,7 +197,7 @@ Zrobiłam odbitkę. Ostatni wers ktoś skuł dłutem. Ktoś się nad tym *naprac
 Rachunek kamieniarza jest pisany ręką mojego ojca. Znalazłam go w teczce „Odwodnienia”.
 Bał się. | Zapytaj go o to.
 Tak. Byłam taka zła, że nie przyszło mi do głowy, że może być człowiekiem.
-Tak. Przy tobie? Przy świadkach gorzej mu idzie kłamanie.
+Tak. Pójdziesz ze mną? Przy świadkach gorzej mu idzie kłamanie.
 [caspian_2]
 Życzenia! Cokolwiek! Ballada? Skoczna? Surowe spojrzenie z podkładem muzycznym?
 Coś prawdziwego. | Piosenka o baronie!
@@ -226,7 +226,7 @@ Heh. To jest nas dwoje.
 Zawias. ...Ozdobny zawias. Z taką małą różą. Nie mów babci.
 [emeric_6]
 Źródła są dobre na oparzenia. I do myślenia. W tym drugim nie jestem za dobry.
-Robię rzeczy na długo. Zawiasy. Furtki. Nie wiem tylko, czy ktoś chciałby na długo tego, kto je robi.
+Robię rzeczy na lata. Zawiasy. Furtki. Nie wiem tylko, czy ktoś chciałby na lata mnie.
 Ja bym chcia{ł|ła}. | Podaj mu ten dobry ręcznik.
 ...No. Dobrze. Włożę teraz na chwilę głowę pod wodę.
 Ty zawsze wiesz, jakie narzędzie podać.
@@ -321,7 +321,7 @@ Jest na to formularz. Nie używałam go od trzydziestu lat. Atrament wysechł. |
 Nie. Nie, chcę tu jeszcze chwilę postać. Możesz go przynosić powoli.
 Wpuść ich. Po prostu ich WPUŚĆ. ...Wiesz, chyba tak zrobię.
 Ja wezmę linę! Mam ją! Mam... nikt tego nie widział!
-Piloci mówią, że znów tu ktoś mieszka. Wybrzeże jest długie i ciemne, proszę pani. Dobrze jest mieć dokąd płynąć.
+Piloci mówią, że w Wickmere znów ktoś mieszka. Wybrzeże jest długie i ciemne, proszę pani. Dobrze jest mieć dokąd płynąć.
 Do zmroku przy nabrzeżu stoją jeszcze dwa, a Minie skończyły się skarpetki.
 [the_flood]
 Pada od dziewięciu dni. O zmierzchu rzeka przestaje płynąć do morza i zaczyna wracać.
@@ -355,7 +355,7 @@ W tym zielonym kawałku są moje śliwki.
 I moja trawa, synu. Krowy będą chciały wiedzieć.
 Kochałem każdą drogę, jaką spotkałem. Tę byłoby mi przykro poznać.
 Podobno powinienem mieć zdanie. Miałem ich już kilka. A ty co myślisz, @? | Potrzebujemy drogi. | Potrzebujemy sadu. | A czy to musi być prosta kreska?
-Dziękuję. Wcale nie jest niemiło tak powiedzieć.
+Dziękuję. Nie ma nic złego w tym, że to mówisz.
 Hm. Masz rację. Ale ja też mam.
 Ugotuję ci coś. Ugotuję ci coś OGROMNEGO.
 To będzie potrzebny szybszy wóz. Mówię poważnie.
@@ -367,7 +367,7 @@ Trwa to cały rok i trzydzieści dziewięć listów.
 Za pastwiskiem Greta posadziła pana Plimma w wysokiej trawie. Na kolanach ma mapę, a w ręku śliwkę.
 Jedz.
 Naprawdę powinienem... to wizja lokalna, pani Stone.
-TO jest ta lokalna. Jedz.
+To jest lokalna śliwka. Jedz.
 ...Och.
 To jest moja MINA! Ja też taką miałem! Niczego tu nie sadziłem! Po prostu je znalazłem!
 Gdyby tak... to byłoby jedenaście minut dłużej. Gdyby poszła dookoła. Wzdłuż rzeki.
@@ -396,9 +396,9 @@ I Mina Penhallow. Siedemnaście. To wszystkie głosy. I to jest burmistrz.
 Pani burmistrz. To klucz do drugiej szuflady. Są w niej same herbatniki.
 BYŁY same herbatniki, skarbie. Teraz będą rury.
 To był twój głos, prawda? Był. Czemu mi to robisz? | Bo policzysz jak trzeba. | Bo będziesz to robić, nawet gdy jest nudno. | Głosowa{łem|łam} na zupę.
-Policzę. Dwa razy. Nikt mi tego jeszcze nie powiedział tak, jakby to było coś miłego.
-...To prawie zawsze jest nudne. Z tego to się składa. Och, ty naprawdę to rozumiesz.
-No to dziewięć się wyjaśniło. Zmykaj mi stąd.
+Policzę. Dwa razy. Pierwszy raz ktoś mówi o tym tak, jakby to była zaleta.
+...To prawie zawsze jest nudne. Na tym to polega. Och, ty naprawdę to rozumiesz.
+No to już wiem, skąd te dziewięć. Zmykaj mi stąd.
 [homecoming]
 Przechodzą przez most pieszo, całą trójką, z jednym kufrem na wszystkich. Mężczyzna w czapce co chwila przystaje i patrzy na rzeczy, których już nie ma.
 Witajcie w domu! Nie jestem burmistrzem. Mówię to tylko dlatego, że lubię.
@@ -416,7 +416,7 @@ Możemy pobiec? Mamo, możemy pobiec? Ja biegnę.
 Fundamenty zostawiłem. Waszego domu. Pomyślałem, że może będą komuś potrzebne.
 Tej nocy świeci się w czterech nowych oknach.
 [drought]
-Nie padało od pięćdziesięciu dni. Fontannę przykręcono, ledwie ciurka. Aż dziw, jak można tęsknić za dźwiękiem.
+Nie padało od pięćdziesięciu dni. Fontannę przykręcono, ledwie ciurka. Aż dziw, jak brakuje tego plusku.
 Pół wiadra na dom. Zwierzęta piją pierwsze. I żadnego kłócenia się. ...Nikt się nie kłóci. Wolałabym, żeby ktoś się kłócił.
 Bessamy nie narzeka. I to mnie przeraża.
 Za pustelnią jest źródło. Nigdy nie wyschło. Ledwie się sączy, a z wiadrem to długa droga w dół.
@@ -492,7 +492,7 @@ I na koniec, bo to alfabetycznie według gospodarstw. @.
 Okazuje się, że to całkiem trudne słowo.
 Tak. Tak, zdaje mi się, że tak.
 Nikt nie musi się rozglądać. Wszyscy wiedzą, gdzie stoisz.
-A więc to już wszyscy. To jest wieś.
+A więc to już wszyscy. Mamy wieś.
 Mówiłam im, że to MAŁA armata!
 Rada Wybrzeża odpisuje po miesiącu. List jest bardzo krótki. Stoi w nim: „Odnotowano”. Greta oprawia go w ramkę.
 [varley_comes]

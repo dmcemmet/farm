@@ -3,15 +3,15 @@ Jeśli chodzi o eliksir miłości, to sprzedaję zupę. Skutki są porównywalne
 Wiesz, z czego bierze się większość dolegliwości? Z niewyspania i niewysłanego listu.
 Zasłaniasz mi księżyc. Wiem, że jest dzień, ale lubię planować z wyprzedzeniem.
 Powiedz mi, wierzysz w znaki? | Oczywiście. | Dobrze. Na tamtym jest „Uwaga, bagno”. Ja bym mu uwierzyła. | Niezbyt. | Znakomicie. Ja też nie. Tylko że to szkodzi interesom.
-Wieś myśli, że o północy tańczę w lesie. O dziesięć po zwykle już śpię.
+Wieś myśli, że o północy tańczę w lesie. Dziesięć po północy zwykle już śpię.
 Zerwij grzyb, którego nie znasz, a wkrótce poznasz go aż za dobrze.
 Noc to po prostu dzień w ciemnym płaszczu. Nie ma się czego bać. Na ogół.
-Znoszę cię już od kilku tygodni i stwierdzam, że gdyby cię zabrakło, zauważyłabym.
+Znoszę cię już od kilku tygodni i stwierdzam, że twój brak rzuciłby mi się w oczy.
 Prowadzę listę osób, które mogą zapukać i nie zostać spiorunowane wzrokiem. Jesteś na niej. Jest krótka.
 Doktor Frost nazywa moją pracę „środkami ludowymi”. Ja jej pracę nazywam „zimnymi łyżkami”.
 Chcia{łbyś|łabyś} znać dzień śmierci jakiejś gwiazdy czy nie? | Wolę wiedzieć. | Ja też. Wtedy do tego dnia patrzyłabym na nią porządnie. | Wolę nie wiedzieć. | Mądrze. Można wtedy patrzeć w górę i niczego nie odliczać.
 Byłam bardzo poważnym dzieckiem. Odesłałam raz tort urodzinowy, bo nie zgadzała się liczba świeczek.
-Mam czajnik, krzesło i kota, który nie jest mój. Wolno korzystać z dwóch spośród trzech.
+Mam czajnik, krzesło i kota, który nie jest mój. Dwoma z nich chętnie się podzielę.
 Ludzie zdradzają mi swoje tajemnice z powodu kapelusza. To tylko kapelusz. Proszę im nie mówić.
 Chodź, popatrz przez szkło. Ta smużka to sto tysięcy słońc. Od razu widać, jak mało ważne jest zmywanie.
 Podobno jest mnie „za dużo”. Zawsze podejrzewałam, że to innych jest za mało.
@@ -24,7 +24,7 @@ Jeśli jestem wobec ciebie ostra, to dlatego, że się boję. Jeśli wobec kogo�
 Zostań do trzeciej gwiazdy. Potem będę udawać, że chcę, żeby cię już nie było.
 Deszcz znów przeszedł przez dach. Podstawiłam garnek. Komponuje coś.
 Wszystko kiełkuje. To nieprzyzwoite. Zaciągnęłam zasłony.
-Posadziłam przy progu księżycowe kwiaty. Dla nikogo szczególnego. To twoja droga, zdaje się.
+Posadziłam przy progu księżycowe kwiaty. Dla nikogo szczególnego. Zdaje się, że często tędy chodzisz.
 Zdjęłam dziś rano kapelusz na słońcu. Nie mów nikomu. Było cudownie.
 Za dużo dnia. Nie ufam porze roku, która nie ma nic do ukrycia.
 Noce są tak krótkie, że na gwiazdy muszę patrzeć dość szybko.
@@ -57,11 +57,11 @@ Zaproponowałabym krzesło, ale na krześle są sadzonki.
 Wejdź. Kapiesz na piołun, a on łatwo się obraża.
 Poradzono mi, żebym mówiła ludziom „dzień dobry”, więc robię próbę. Dzień dobry. ...Nie. Okropne.
 Swoją drogą, masz straszny bałagan w aurze. ...To żart. Nie widzę aur, a kto twierdzi, że widzi, ten zgaduje.
-Co widzisz, kiedy patrzysz w górę? | Możliwości. | Ile w tym nadziei. U kogoś innego by mnie to drażniło. | Pogodę. | Praktyczność do szpiku kości. Zrobię ci mapę nieba z samymi chmurami.
+Co widzisz, kiedy patrzysz w górę? | Możliwości. | Ile w tym nadziei. U kogoś innego by mnie to drażniło. | Pogodę. | Do szpiku kości praktyczna z ciebie osoba. Zrobię ci mapę nieba z samymi chmurami.
 Wyrósł mi dziś bardzo brzydki korzeń. Przywiązałam się do niego. Rozumiemy się.
 Sowa z brzeziny to plotkara. Wiem wszystko o wszystkich. Nawiasem mówiąc, masz krzywy płot.
 Południe. Najmniej ciekawa godzina. Wejdź i zaciągnij zasłony.
-Przestawiłam rzeczy na półkach tak, żeby można było ci sięgnąć po herbatę. Nie dziękuj. Będę nieznośna.
+Przestawiłam słoiki, żeby łatwiej ci było sięgnąć po herbatę. Nie dziękuj. Będę nieznośna.
 Coś, co powiedziałam, cię rozśmieszyło, i cały dzień próbuję być znowu zabawna. To upokarzające.
 Gdybym była gwiazdozbiorem, chciałabym być blisko twojego. Nie dotykać. No. Ewentualnie dotykać.
 Kiedyś sądziłam, że najbardziej lubię własne towarzystwo. Musiałam skorygować dane.
@@ -69,18 +69,18 @@ W niedziele nie wkładam kapelusza aż do południa. Bliżej szaleństwa już ni
 Zephyrine sprzedała mi szept w butelce. Była pusta. Jestem pod pewnym wrażeniem.
 To mój stołek. ...Och, no to siadaj. Są inne.
 Gdyby ktoś pytał, przywleczono mnie tu siłą.
-O piątej robi się ciemno. Wreszcie pora roku, która żyje w moich godzinach.
-Hollis ma kocicę, która sypia w moim kapeluszu. Powiedziałam jej, że to nie hotel. W odpowiedzi ugniotła mi rondo.
+O piątej robi się ciemno. Wreszcie pora roku, która chodzi spać tak jak ja.
+Hollis ma kocicę, która sypia w moim kapeluszu. Powiedziałam jej, że to nie hotel. W odpowiedzi ułożyła się na rondzie.
 Spieramy się z Ambrose'em o długość nocy. On ją mierzy. Ja przy niej nie spałam.
 Bettany powiedziała do mnie „kochanie”. Na ulicy. Byłam w połowie drogi do domu, zanim spostrzegłam, że nie zaprotestowałam.
-Zeszłam do Ruddów ze słoikiem na kaszel dla chłopca. Po prostu przechodziłam. Padał śnieg, a to ponad dwa kilometry. Człowiek przechodzi obok różnych rzeczy.
+Zeszłam do Ruddów ze słoikiem na kaszel dla chłopca. Po prostu przechodziłam. Padał śnieg, a to ponad dwa kilometry. Zdarza się tak po prostu przechodzić.
 We wtorki pijemy z Hesper herbatę. Nazywa mnie „tą zdolną dziewczynką”. Dziewczynką nie jestem od dawna. Nie poprawiam jej.
 Zaczęłam rysować każdą gwiazdę, którą stąd widać. Jeśli zbuduje tę lampę, ktoś będzie chciał wiedzieć, co mieliśmy.
 Pan Varley zapytał mnie, która gwiazda jest najjaśniejsza. Pokazałam mu. Uchylił przed nią kapelusza.
 Listy | Sable trzyma stos nieotwartych listów z Obserwatorium.
 Widzę, że listy na mojej półce, za traszkami, nie uszły twojej uwadze. Nie udawaj. Masz bardzo czytelną twarz.
 Są z Obserwatorium. Byłam tam kiedyś kimś, dopóki nie powiedziałam im, że brakuje jednej gwiazdy. Powiedzieli mi, że się mylę.
-A myliłaś się? | Nie. W tym cała trudność. O ileż łatwiej byłoby wrócić, gdybym nie miała racji.
+A myliłaś się? | Nie. W tym cała trudność. O ileż łatwiej byłoby wrócić, gdybym się myliła.
 Czemu ich nie otworzysz? | Bo póki są zamknięte, mogą być przeprosinami. Rozumiesz? To bardzo wygodny rodzaj tchórzostwa.
 Możesz nastawić wodę na herbatę. Nie jestem smutna. To ta traszka. Ma smutny wyraz pyska.
 Zimna łyżka | Sable i doktor Frost kłócą się o syrop na kaszel.

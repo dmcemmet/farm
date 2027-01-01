@@ -11,21 +11,21 @@ These are the ones that came out LEFT-HANDED. You'll see what I mean. They taste
 [hollis] hollis | hearts:3 | milk:1
 Buttercup gave a bit extra this morning and looked out toward your place while she did it. I'm only the messenger. = Buttercup dała dziś rano trochę więcej mleka i patrzyła przy tym w stronę twojej farmy. Ja tylko przekazuję.
 [emeric] emeric | hearts:3 | copper_bar:2
-Spare. Don't fuss. = Zbędne. Bez ceregieli.
+Spare. Don't fuss. = Zostały mi. Nie ma za co.
 [greta] greta | hearts:4 | geode:2
-Found these. They rattle. I like a thing that keeps its business to itself, but you go ahead. = Znalazłam. Grzechoczą. Lubię, kiedy coś trzyma swoje sprawy dla siebie, ale proszę bardzo, rozbijaj.
+Found these. They rattle. I like a thing that keeps its business to itself, but you go ahead. = Znalazłam. Grzechoczą. Ja tam cudzych tajemnic nie ruszam, ale jak chcesz, to rozbijaj.
 [maren] maren | hearts:3 | bait:10
 Dug these this morning. The gulls watched me the whole time and learned nothing. = Wykopałam je dziś rano. Mewy gapiły się cały czas i niczego się nie nauczyły.
 [edda] edda | hearts:4 | cloth:1
 This is the end of a bolt. It was too good to be a duster and too short to be a shirt. You'll find what it's for. = To końcówka beli. Za dobra na ściereczkę, za krótka na koszulę. Sama ci powie, do czego jest.
 [oswin] oswin | hearts:4 | honey:2
-The west hive wanted you to have some. They didn't say so. It was, um, in the tone of the hum. = Zachodni ul chciał cię poczęstować. Nie powiedziały tego wprost. To było, hm, w tonie brzęczenia.
+The west hive wanted you to have some. They didn't say so. It was, um, in the tone of the hum. = Zachodni ul chciał cię poczęstować. Nie powiedział tego wprost. Ale, hm, tak jakoś brzęczał.
 [linnea] linnea | hearts:3 | berry_tea:1
 Drink this. Then sit down for a quarter of an hour. I'll know if you didn't. = Wypij to. Potem posiedź kwadrans. Będę wiedzieć, jeśli tego nie zrobisz.
 [juniper] juniper | hearts:4 | -
 I have catalogued my correspondence, and there's a drawer with nothing in it but your name. Do write something. Anything. A shopping list would do. It'd be the best thing in there. = Skatalogowałam swoją korespondencję i jest szuflada, w której leży tylko karteczka z twoim imieniem. Napisz coś. Cokolwiek. Może być lista zakupów. I tak będzie tam najlepsza.
 [nettie] nettie | hearts:4 | glass_float:1
-This washed up under me window. It's come further than most folk ever do. Hang it where it can see out. = Morze wyrzuciło to pod moje okno. Przypłynęło z dalej, niż większość ludzi kiedykolwiek dotrze. Powieś, żeby miało widok.
+This washed up under me window. It's come further than most folk ever do. Hang it where it can see out. = Morze wyrzuciło to pod moje okno. Przypłynęło z tak daleka, że mało kto tam był. Powieś, żeby miało widok.
 [poppy] poppy | hearts:4 | -
 BURN THIS AFTER READING. Or keep it, it's quite good paper. I've been watching your scarecrow for a week, and it hasn't moved ONCE. It's either innocent or very, very patient. = SPAL PO PRZECZYTANIU. Albo zachowaj, to całkiem dobry papier. Od tygodnia obserwuję twojego stracha na wróble i nie poruszył się ANI RAZU. Albo jest niewinny, albo bardzo, bardzo cierpliwy.
 [sable] sable | hearts:5 | lavender:3
@@ -58,13 +58,13 @@ It's the Starfeast tomorrow, dear, in the village, from nine until four. One tab
 [thanks] - | thanks | -
 Your card came. It's on the shelf, where I can see it from the chair. Thank you for remembering. = Twoja kartka dotarła. Stoi na półce, widać ją z fotela. Dziękuję za pamięć.
 [thanks] - | thanks | -
-I've read your card three times. It's a short card, but I did it properly. Thank you. = Twoją kartkę mam już przeczytaną trzy razy. Jest krótka, ale porządnie się do tego zabieram. Dziękuję.
+I've read your card three times. It's a short card, but I did it properly. Thank you. = Twoją kartkę mam już przeczytaną trzy razy. Jest krótka, ale czytam bez pośpiechu. Dziękuję.
 [thanks] - | thanks | -
 Somebody remembered, and it was you. Thank you for the card. It made the morning. = Ktoś pamiętał i to była twoja kartka. Dziękuję. Od razu lepszy poranek.
 [thanks] - | thanks | -
 Thank you for the card. It arrived slightly chewed. I've decided that makes it more personal. = Dziękuję za kartkę. Przyszła lekko nadgryziona. Uznajmy, że to taki osobisty akcent.
 [said] - | said | -
-[happy]Your card came this morning! I didn't think anybody had the date. = [happy]Dziś rano przyszła twoja kartka! Kto by pomyślał, że ktoś zna datę.
+[happy]Your card came this morning! I didn't think anybody had the date. = [happy]Dziś rano przyszła twoja kartka! Kto by pomyślał, że ktoś pamięta.
 [said] - | said | -
 [happy]There was a card in my post, with your name in it. Thank you. I've stood it by the window. = [happy]W mojej poczcie była kartka z twoim imieniem. Dziękuję. Stoi przy oknie.
 [said] - | said | -
