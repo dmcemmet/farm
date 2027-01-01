@@ -1655,3 +1655,5 @@ Monsters: Cinderways = Potwory: Popielne Szlaki
 Mining: Lantern Ruins = Kopanie: Ruiny Latarni
 Monsters: Lantern Ruins = Potwory: Ruiny Latarni
 Every monster in the mine has been drawn again, bigger, and you can see it draw back, strike and get its breath. = Wszystkie potwory w kopalni są narysowane na nowo, większe, i widać, kiedy szykują się do ciosu, kiedy atakują i kiedy łapią oddech.
+When it's over, Torsten offers you his old silver sword, and there's no better weapon. = Gdy jest już po wszystkim, Torsten proponuje ci swój stary srebrny miecz, a lepszej broni nie ma.
+A Blanket, Six Winters = Koc i sześć zim

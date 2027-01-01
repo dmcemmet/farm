@@ -51,7 +51,7 @@ fn the_mine_gets_harder_steadily() {
         .filter_map(|b| {
             let f = (b.biome * 20 + 12).min(94);
             let k = at(f, "sword").secs / at(f, b.id).secs;
-            let top = if b.from == sim::arms::From::Gloam { 1.9 } else { 1.35 };
+            let top = if matches!(b.from, sim::arms::From::Gloam | sim::arms::From::Torsten) { 1.9 } else { 1.35 };
             (!(0.75..top).contains(&k)).then(|| format!("{} {k:.2}", b.id))
         })
         .collect();

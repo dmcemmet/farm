@@ -1,6 +1,6 @@
 //! Practice: any part of the mine, or any of its fights, straight from the title, with the right things in the bag.
 //! Nothing that comes of it is kept.
-use crate::arms::{Style, BLADES};
+use crate::arms::{From, Style, BLADES};
 use crate::data::*;
 use crate::map::MapId;
 use crate::world::*;
@@ -71,7 +71,9 @@ pub fn drill(k: usize, kit: usize, seed: u64) -> World {
     }
     w.p.health = w.p.max_health;
     let arms = |s: Style| {
-        let of = BLADES.iter().filter(|b| b.style == s && if best { b.biome == 4 } else { b.biome <= land });
+        let of = BLADES
+            .iter()
+            .filter(|b| b.style == s && if best { b.biome == 4 } else { b.biome <= land && b.from != From::Torsten });
         of.max_by_key(|b| b.biome).map(|b| b.id)
     };
     let mut bag = vec![("sword", 1), ("pick", 1)];

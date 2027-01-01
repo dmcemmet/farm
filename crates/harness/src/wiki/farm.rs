@@ -255,6 +255,7 @@ pub(super) fn mine() -> String {
                         From::Box => format!("strongboxes, floors {} to {}", b.biome * 20 + 1, (b.biome * 20 + 20).min(99)),
                         From::Smith(g, f) => format!("Emeric, {}g, once you\'ve been to floor {f}", commas(g)),
                         From::Gloam => "the end of the mine".into(),
+                        From::Torsten => "Torsten Vey, when Morwen is at rest".into(),
                     },
                     if plain { SWORD.map(|d| d.to_string()).join(", ") } else { b.dmg.to_string() },
                     1.0 / b.dur,

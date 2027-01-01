@@ -626,6 +626,8 @@ pub const SCENES: &[Scene] = &[
     ("scene_camp", || upto("hunter_name", 17.0, "They look at each other")),
     ("scene_pot", || upto("hunter_brew", 20.0, "...That's better")),
     ("scene_stair", || upto("hunter_down", 20.5, "This is your last")),
+    ("scene_silver", || upto("unsaid_end", 21.0, "It's my old one")),
+    ("fight_silver", || fight::moment(92, "old_silver", true, 26, 6)),
     ("scene_heron", || upto("hunter_goes", 8.0, "With a pie")),
     ("camp_hunter", || done(hunted(0).at(Forest, 37, 30, Dir::Left))),
     ("hush_signs", || done(hunted(2).at(Hush, 27, 29, Dir::Right))),
@@ -647,7 +649,7 @@ pub const SCENES: &[Scene] = &[
                 && s.actors.iter().any(|a| a.spin && a.swing > 0.1 && a.swing < 0.22)
         })
     }),
-    ("duel_leap", || duel(|s| s.duel.beast.as_deref() == Some("lunge") && s.actors.iter().any(|a| a.z > 11.0))),
+    ("duel_leap", || duel(|s| s.duel.beast.as_deref() == Some("lunge") && s.duel.since > 0.12)),
     ("duel_scream", || duel(|s| s.duel.beast.as_deref() == Some("scream") && s.duel.since > 0.8)),
     ("duel_cut", || duel(|s| s.duel.beast.as_deref() == Some("held") && s.actors.iter().any(|a| a.z > 40.0))),
     ("duel_split", || duel(|s| s.duel.beast.as_deref() == Some("split") && s.duel.since > 1.25)),
@@ -1086,7 +1088,7 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
         r.g.w.flags.insert("hunter_here".into());
     }
     r.g.w.start_event(id);
-    for _ in 0..2400 {
+    for _ in 0..12000 {
         if r.g.w.scene.is_none() || r.g.talk.as_ref().is_some_and(|t| t.text.starts_with(line)) {
             break;
         }

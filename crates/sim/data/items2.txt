@@ -100,6 +100,7 @@ night_glass|Night Glass|Tool|0|0|night_glass|40565c|9cd8d0|You can see the edge 
 keepers_glaive|Keeper's Glaive|Tool|0|0|keepers_glaive|e0c070|5c8c88|A lampkeeper's wick trimmer, for a very large lamp.
 hush_bell|Hush Bell|Tool|0|0|hush_bell|a88c50|6c7c78|It has no clapper. You hear it anyway.
 star_sextant|Star Sextant|Tool|0|0|star_sextant|c0a058|b8d8e0|It finds the stars even with a mountain in the way.
+old_silver|Old Silver Sword|Tool|0|0|old_silver|dce4ec|6c7480|Twenty-six years of nicks, and every one of them has been polished.
 first_light|First Light|Tool|0|0|first_light|f0e0b0|e8a850|What was left when the dark let go.
 canary_feather|Canary Feather|Quest|0|0|canary_feather|e8c040|7a5a40|While it's in your bag, ladders are easier to find.
 limpet_ring|Limpet Ring|Quest|0|0|limpet_ring|d0b898|88a8a4|While it's in your bag, blows hurt less.

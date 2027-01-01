@@ -93,6 +93,7 @@ A wide sweep each way, then a harder one. Charged, you spin and hit everything a
 | <img src="img/items/thornblade.png" alt="" width="24">&nbsp;[Thornblade](items.md#thornblade)<br>*It was a root once. It hasn't quite stopped.* | strongboxes, floors 41 to 60 | 34 | 3.3 | 10% | Roots catch at them and slow them |
 | <img src="img/items/ember_brand.png" alt="" width="24">&nbsp;[Ember Brand](items.md#ember_brand)<br>*Warm to hold, even in winter.* | strongboxes, floors 61 to 80 | 48 | 3.3 | 10% | Sets them alight |
 | <img src="img/items/first_light.png" alt="" width="24">&nbsp;[First Light](items.md#first_light)<br>*What was left when the dark let go.* | the end of the mine | 84 | 3.4 | 12% | Gloamlings can't bear its light |
+| <img src="img/items/old_silver.png" alt="" width="24">&nbsp;[Old Silver Sword](items.md#old_silver)<br>*Twenty-six years of nicks, and every one of them has been polished.* | Torsten Vey, when Morwen is at rest | 98 | 3.6 | 16% | Always telling against a monster about to strike |
 
 #### Heavy weapons
 

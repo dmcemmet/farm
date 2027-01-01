@@ -134,6 +134,8 @@ pub enum From {
     Smith(i64, u32),
     /// The end of the mine.
     Gloam,
+    /// Torsten's, until he gives it away.
+    Torsten,
 }
 
 /// The plain sword is the only weapon that Emeric can improve; the others are as they were made.
@@ -161,7 +163,7 @@ macro_rules! bl {
 pub const PLAIN: Blade = bl!("sword", Sword, 7, 0.30, 34.0, 0.05, 1.0, None, 0, From::Start);
 /// Damage of the plain sword in each metal.
 pub const SWORD: [i32; 6] = [7, 14, 23, 36, 54, 82];
-pub const BLADES: [Blade; 22] = [
+pub const BLADES: [Blade; 23] = [
     bl!("canary_knife", Knife, 8, 0.20, 28.0, 0.18, 0.5, Keen, 0, From::Box),
     bl!("pit_hammer", Heavy, 25, 0.62, 36.0, 0.05, 1.9, Stun, 0, From::Box),
     bl!("glow_wand", Staff, 14, 0.50, 120.0, 0.06, 0.6, Light, 0, From::Box),
@@ -184,6 +186,7 @@ pub const BLADES: [Blade; 22] = [
     bl!("star_sextant", Staff, 100, 0.50, 135.0, 0.08, 0.6, Seek, 4, From::Box),
     bl!("keepers_glaive", Spear, 84, 0.40, 54.0, 0.10, 1.3, Light, 4, From::Box),
     bl!("first_light", Sword, 84, 0.29, 38.0, 0.12, 1.1, Light, 4, From::Gloam),
+    bl!("old_silver", Sword, 98, 0.28, 39.0, 0.16, 1.1, Keen, 4, From::Torsten),
 ];
 /// A weapon other than the plain sword.
 pub fn blade(id: &str) -> Option<&'static Blade> {

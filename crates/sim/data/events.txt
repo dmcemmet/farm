@@ -728,8 +728,40 @@ fade in
 say torsten What's that called? Behind you. You go in through it.
 say player A door.
 say torsten [happy]Hm. Good.
+say torsten Hold on. This is for you.
+narrate He unbuckles the silver sword, and holds it out to you hilt first.
+say torsten It's my old one. I had a new one made six winters ago, and it's been rolled up in a blanket ever since. I didn't want to scratch it.
+choice torsten It's better than anything that you've got. I've looked.|Thank you. I'll take care of it.=take|I can't take your sword.=leave
+label take
+sfx harvest
+give old_silver 1
+flag silver_given
+say torsten Don't take care of it. Use it.
+goto on
+label leave
+say torsten Hm. I said that too, the first time. It'll be by my fire if you change your mind.
+label on
 heart sable 20
 flag unsaid_done
+end
+[hunter_sword]
+when=manual
+fade out
+scene forest 36 30
+place torsten 35 29 right
+place player 38 28 left
+fade in
+narrate The silver sword's leaning on the log, where you can't help seeing it. He doesn't look at it. He looks at you, and then at it.
+choice torsten Well?|All right. I'll take it.=take|Not yet.=leave
+label take
+sfx harvest
+give old_silver 1
+flag silver_given
+say torsten Don't take care of it. Use it.
+goto on
+label leave
+say torsten Hm. It isn't going anywhere. It hasn't got a horse.
+label on
 end
 [hunter_goes]
 when=map farm|flag did_hunter|hour 6-20

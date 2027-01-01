@@ -137,3 +137,17 @@ fn everything_can_be_practised() {
         }
     }
 }
+
+#[test]
+fn a_gift_that_does_not_fit_is_never_sold() {
+    let mut w = World::new(5, "F", "F", Avatar::default());
+    w.outfit();
+    w.p.inv = vec![Some(Stack::new(it("stone"), 999)); w.p.inv.len()];
+    w.give(Stack::new(it("old_silver"), 1));
+    let held = |w: &World| w.p.inv.iter().flatten().any(|s| s.id == it("old_silver"));
+    w.end_day(false);
+    assert!(!held(&w) && w.ship.len() == 1, "it waits for some room");
+    w.p.inv[3] = None;
+    w.end_day(false);
+    assert!(held(&w) && w.ship.is_empty());
+}

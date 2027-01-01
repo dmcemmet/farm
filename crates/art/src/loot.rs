@@ -406,6 +406,24 @@ pub fn blade(id: &str) -> Option<Img> {
             im.set(13, 4, rgb(0xffffff));
             im.set(11, 4, rgb(0xffffff))
         }
+        "old_silver" => {
+            let m = ramp(0xccd4e0);
+            edge(&mut im, 5, 10, 10, m);
+            im.line(6, 9, 14, 1, rgb(0xffffff));
+            // a line of old letters down the middle, and the nicks
+            for k in [0, 2, 3, 5, 7] {
+                im.set(6 + k, 10 - k, rgb(0x7888a0))
+            }
+            im.set(10, 7, rgb(0x8c98ac));
+            im.set(13, 4, rgb(0x8c98ac));
+            im.line(2, 8, 8, 14, rgb(0x485468));
+            im.line(3, 8, 8, 13, rgb(0xa8b4c4));
+            im.set(2, 7, rgb(0xe8eef4));
+            im.set(9, 14, rgb(0xe8eef4));
+            grip(&mut im, 1, 14, 3);
+            im.rect(0, 14, 2, 2, rgb(0xc8d0dc));
+            im.set(0, 14, rgb(0xffffff))
+        }
         "first_light" => {
             let m = ramp(0xf0e0b0);
             edge(&mut im, 5, 10, 10, m);

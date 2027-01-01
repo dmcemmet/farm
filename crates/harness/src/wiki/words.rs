@@ -91,7 +91,7 @@ pub const PLACES: [(&str, &str); 38] = [
 ];
 
 /// (event, what happens)
-pub const SCENES: [(&str, &str); 82] = [
+pub const SCENES: [(&str, &str); 83] = [
     ("arrival", "One wet evening at the Lost Property Office in Saltreach, a letter turns up in a sack, months late, with your name on it: your great-aunt Odile has left you a farm. Two trains and a slow cart later, Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two."),
     ("vesper_wakes", "A very large moth is in your kitchen. Vesper tells you about the Long Lantern and its four lost flames, and teaches you your first spell, Dewfall."),
     ("works_begin", "Barnaby, Bram and Hesper explain why half the town is boarded up, and ask you to help mend it. The first notice goes up."),
@@ -172,6 +172,7 @@ pub const SCENES: [(&str, &str); 82] = [
     ("hunter_brew", "A witch, a monster hunter, and one pot. You choose what it makes."),
     ("hunter_down", "What was under the Listener's seat."),
     ("unsaid_end", "What was inside the strzyga, and what you do about it."),
+    ("hunter_sword", "You change your mind about the old silver sword."),
     ("hunter_goes", "People walk with pies."),
     ("hush_hat", "Hesper has something to say to a wall, more than seventy years late."),
 ];

@@ -116,6 +116,10 @@ impl World {
         if let Some(why) = self.not_yet().filter(|_| self.stair_leg()) {
             return self.ev.push(Ev::Guest(HUNTER, why.into()));
         }
+        // whoever said no to his sword can think again, and so can anybody who was here before he thought of it
+        if self.flag("unsaid_done") && !self.flag("silver_given") {
+            return self.start_event("hunter_sword");
+        }
         let v: &[&str] = if self.flag("hunter_done") { &BACK } else { &IDLE };
         let n = self.stat("hunter_said");
         self.count("hunter_said", 1);

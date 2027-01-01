@@ -236,6 +236,17 @@ Dwadzieścia sześć lat w tym zawodzie. Piąty raz zdążyłem najpierw schowa�
 Jak to się nazywa? Za tobą. Wchodzi się przez to.
 Drzwi.
 Hm. Dobrze.
+Czekaj. To dla ciebie.
+Odpina srebrny miecz i podaje ci go rękojeścią do przodu.
+To mój stary. Sześć zim temu zamówiłem nowy i od tamtej pory leży zawinięty w koc. Szkoda mi go było porysować.
+Jest lepszy niż wszystko, co masz. Sprawdziłem. | Dziękuję. Będę o niego dbać. | Nie mogę wziąć twojego miecza.
+Nie dbaj o niego. Używaj go.
+Hm. Też tak powiedziałem, za pierwszym razem. Będzie leżał przy ognisku, gdyby co.
+[hunter_sword]
+Srebrny miecz stoi oparty o kłodę tak, że nie da się go nie zauważyć. On na miecz nie patrzy. Patrzy na ciebie, a potem na miecz.
+No i? | Dobrze. Wezmę go. | Jeszcze nie.
+Nie dbaj o niego. Używaj go.
+Hm. Nigdzie się nie wybiera. Nie ma konia.
 [hunter_goes]
 Klacz jest osiodłana. W pysku ma jabłko i nikt się nie przyznaje.
 Nie lubię pożegnań. Zwykle wyjeżdżam przed śniadaniem. Ale ona stała na drodze.

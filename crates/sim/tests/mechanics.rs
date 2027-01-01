@@ -1413,7 +1413,8 @@ fn every_attack_is_announced_and_then_leaves_an_opening() {
             // the last of them also fights from where it stands, with rings and fans of light
             struck += (k.ai == Ai::Boss && was == WIND && !matches!(m.state, WIND | STRIKE)) as i32;
             rested += (m.state == REST && was != REST) as i32;
-            winding = if m.state == WIND { winding + 1.0 / 60.0 } else { 0.0 };
+            // a shadow that follows you about and stops is a warning as well
+            winding = if matches!(m.state, WIND | GONE) { winding + 1.0 / 60.0 } else { 0.0 };
             was = m.state
         }
         assert!(rested > 2 && (struck > 2 || k.ai == Ai::Shoot), "{}: {struck} attacks, {rested} rests", k.id);
@@ -1477,7 +1478,11 @@ fn weapons_come_a_stretch_at_a_time() {
     }
     // and each stretch's best one is well ahead of the last's
     let best = |b: u32| {
-        BLADES.iter().filter(|k| k.biome == b && k.from != From::Gloam).map(|k| k.rate(k.dmg as f32)).fold(0.0, f32::max)
+        BLADES
+            .iter()
+            .filter(|k| k.biome == b && !matches!(k.from, From::Gloam | From::Torsten))
+            .map(|k| k.rate(k.dmg as f32))
+            .fold(0.0, f32::max)
     };
     for b in 1..5 {
         assert!(best(b) > best(b - 1) * 1.2, "stretch {b}: {} after {}", best(b), best(b - 1));
@@ -2403,6 +2408,38 @@ fn the_man_with_two_swords() {
     assert_eq!(w.scene.as_ref().map(|s| s.id.as_str()), Some("unsaid_end"));
     finish_scene(&mut w);
     assert!(w.p.map == MapId::Listening && w.flag("unsaid_done"));
+    // his old sword beats anything else there is, and saying no to it isn't the end of it
+    let silver = |w: &World| w.p.inv.iter().flatten().filter(|s| s.id == it("old_silver")).count();
+    assert_eq!(silver(&w), 1);
+    let rate = |b: &sim::arms::Blade, d: i32| b.rate(d as f32);
+    let old = sim::arms::blade("old_silver").unwrap();
+    for b in sim::arms::BLADES.iter().filter(|b| b.id != old.id) {
+        assert!(rate(old, old.dmg) > rate(b, b.dmg), "{} is better than the silver sword", b.id)
+    }
+    assert!(rate(old, old.dmg) > rate(&sim::arms::PLAIN, sim::arms::SWORD[5]));
+    w.p.inv.iter_mut().for_each(|s| {
+        if s.as_ref().is_some_and(|s| s.id == it("old_silver")) {
+            *s = None
+        }
+    });
+    w.flags.remove("silver_given");
+    w.scene = None;
+    w.min = 12.0 * 60.0;
+    for (pick, has) in [(1, 0), (0, 1)] {
+        let (m, at, _) = w.guest().unwrap();
+        (w.p.map, w.p.x, w.p.y) = (m, (at.0 + 1) as f32 * 16.0 + 8.0, at.1 as f32 * 16.0 + 13.0);
+        w.interact(at);
+        assert_eq!(w.scene.as_ref().map(|s| s.id.as_str()), Some("hunter_sword"));
+        for _ in 0..20000 {
+            let Some(s) = &w.scene else { break };
+            if let Some(l) = &s.line {
+                let k = if l.choices.is_empty() { 0 } else { pick };
+                w.scene_advance(k)
+            }
+            w.tick(0.05, &Control::default())
+        }
+        assert!(w.scene.is_none() && silver(&w) == has, "answer {pick}")
+    }
     w.tick(0.05, &Control::default());
     w.scene = None;
     scene_at(&mut w, "hunter_goes", MapId::Farm, 9.0);

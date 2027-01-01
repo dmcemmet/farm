@@ -101,6 +101,7 @@ Begins at your own gate, three weeks after you first see the Mausoleum, once Hes
 | **Stir Until You Are Sorry** | in [the Whisperwood](places.md#forest), during *The Man with Two Swords*, 7 pm to 2 am | A witch, a monster hunter, and one pot. You choose what it makes. |
 | **Forty-One Steps** | in [The Mausoleum](places.md#listening), during *The Man with Two Swords*, 8 pm to 2 am, when Torsten thinks that you're ready | What was under the Listener's seat. |
 | **How Are You?** | when the strzyga is beaten | What was inside the strzyga, and what you do about it. |
+| **A Blanket, Six Winters** | at his camp, if you didn't take his sword the first time | You change your mind about the old silver sword. |
 | **The Mare Likes the Clearing** | in [Wickfield Farm](places.md#farm), after *Two Swords*, 6 am to 8 pm | People walk with pies. |
 
 ### Ten years
