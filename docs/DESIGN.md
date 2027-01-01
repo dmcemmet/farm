@@ -8,9 +8,9 @@ A gentle farming game with a mystery in the middle. Days are fourteen minutes lo
 
 ## The story
 
-Odile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, together. Thirty years ago the mine flooded and the **Gloam**, a dark made of everything the village couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, then turned back to hold the door shut.
+Odile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, together. Thirty years ago the mine flooded and the **Gloam**, a dark made of everything the town couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, then turned back to hold the door shut.
 
-The village thought the lantern's light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting: nobody remembered that Isolde had ever lived. Only Odile and Vesper the moth knew, and Odile kept the farm alone until she left it to you.
+The town thought the lantern's light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting: nobody remembered that Isolde had ever lived. Only Odile and Vesper the moth knew, and Odile kept the farm alone until she left it to you.
 
 You come from Saltreach, the city up the coast. For six years you've tied tags on what other people leave on trains, at the Lost Property Office, until Barnaby's letter turns up in a sack, lost since the autumn, with your name on it. Mrs Pell, who works beside you, ties the last tag to your suitcase: *Claimed*. The game opens there (`lostoffice`, which nobody goes back to).
 
@@ -23,9 +23,9 @@ Each flame you bring back returns a piece of that night.
 | 3 | Ember | the mine and autumn |
 | 4 | Frost | winter |
 | 5 | | the hundredth floor, where Isolde is still holding the door |
-| Finale | | the whole village, one lamp each, relights the lantern |
+| Finale | | the whole town, one lamp each, relights the lantern |
 
-The Gloam is grief that nobody would share, and the ending turns on that: *share the dark, and it's small.* Isolde afterwards lives at the Lamp House, below the tower, with thirty years of gossip to catch up on. The village's own story then runs on for ten years, a chapter or so a year:
+The Gloam is grief that nobody would share, and the ending turns on that: *share the dark, and it's small.* Isolde afterwards lives at the Lamp House, below the tower, with thirty years of gossip to catch up on. The town's own story then runs on for ten years, a chapter or so a year:
 
 | Year | |
 |---|---|
@@ -42,13 +42,13 @@ The Gloam is grief that nobody would share, and the ending turns on that: *share
 
 ### Mr Varley
 
-A threat to the village that isn't a monster. Conrad Varley, of Varley Light and Power, wants Lantern Head for a factory with a lamp that never goes out, and the green, the orchard and the old graveyard for its workers' houses. He's courteous throughout, and has quietly bought up the neighbours' debts. The player learns what people think (`var_ask`), finds the deed that ties the headland to the farm (`var_deed`), sees his trial lamp nearly put Jory on the rocks (`varley_night`), and works out that the unnamed sailor in the graveyard was his father, who drowned looking for the light on the Night (`var_hat`). The village votes the factory down. Varley tears up the loans himself, and comes back on Fridays as a neighbour who builds small harbour lamps, with ten chapters of his own. Pegs, a billboard and a mast stand about the village while the matter is open (`everlight.rs`).
+A threat to the town that isn't a monster. Conrad Varley, of Varley Light and Power, wants Lantern Head for a factory with a lamp that never goes out, and the green, the orchard and the old graveyard for its workers' houses. He's courteous throughout, and has quietly bought up the neighbours' debts. The player learns what people think (`var_ask`), finds the deed that ties the headland to the farm (`var_deed`), sees his trial lamp nearly put Jory on the rocks (`varley_night`), and works out that the unnamed sailor in the graveyard was his father, who drowned looking for the light on the Night (`var_hat`). The town votes the factory down. Varley tears up the loans himself, and comes back on Fridays as a neighbour who builds small harbour lamps, with ten chapters of his own. Pegs, a billboard and a mast stand about the town while the matter is open (`everlight.rs`).
 
-Eight villagers can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding three days later.
+Eight neighbours can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding three days later.
 
 ## The town
 
-Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle. Four townhouses stand wall to wall along its north side, beside the inn: the store, the clinic, the post office and the tea room, narrow and tall, each with its own front (`art/src/build/terrace.rs`). They are the only close building in the village; everything else keeps a garden or a lawn round it, so the middle is busy and two streets away is quiet: a duck pond by the ridge road, the doctor's herb garden with its hives and sundial, a court for bowls beside the smithy. The tea room is boarded up until the player mends it, which finishes the row. Inside, the row is as narrow and deep as it looks: the shop at the front, the living room behind it, the bedrooms at the back. The other trades have plans of their own (`data/interiors.txt`): the smithy is one big hall with rooms down its side, the chandlery has a cabin on either hand, the ranch is a longhouse. Woods at the edge of a map are scattered, never a row of trunks, and carry on past the bottom edge so that only crowns show there (`Map::border`). The market and quay lie east of the square, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
+Wickmere sits between a river and the sea: farm road in from the west, ridge road north, beach road south. Streets form a grid. The square with its fountain is the social middle. Four townhouses stand wall to wall along its north side, beside the inn: the store, the clinic, the post office and the tea room, narrow and tall, each with its own front (`art/src/build/terrace.rs`). They are the only close building in the town; everything else keeps a garden or a lawn round it, so the middle is busy and two streets away is quiet: a duck pond by the ridge road, the doctor's herb garden with its hives and sundial, a court for bowls beside the smithy. The tea room is boarded up until the player mends it, which finishes the row. Inside, the row is as narrow and deep as it looks: the shop at the front, the living room behind it, the bedrooms at the back. The other trades have plans of their own (`data/interiors.txt`): the smithy is one big hall with rooms down its side, the chandlery has a cabin on either hand, the ranch is a longhouse. Woods at the edge of a map are scattered, never a row of trunks, and carry on past the bottom edge so that only crowns show there (`Map::border`). The market and quay lie east of the square, and the Long Lantern stands alone on Lantern Head in the south-east, where a lighthouse belongs. The finale is the one time everybody walks out there together.
 
 Rufus Lark keeps the post office, and lives behind it. He was the telegram boy on the Night, and ran with nine letters still in his bag. He has delivered eight. The ninth is Isolde's, so nobody can read the name on it until the lantern is lit: it's a bill for a pair of gloves, ready on Thursday.
 
@@ -56,11 +56,11 @@ Homes: the Quills' house, the inn (four lodgers and staff), the store, Gable Hou
 
 ### Evenings at the inn
 
-Most of the village eats at the Lantern Rest from about five. On Fridays there is a party: bunting, a band, dancing, and rounds you can stand. The common room follows two pages of the Fields of Mistria wiki, [the inn](https://fieldsofmistria.wiki.gg/wiki/The_Sleeping_Dragon_Inn) and [its Fridays](https://fieldsofmistria.wiki.gg/wiki/Friday_Night_at_the_Inn), for what goes on there; the room and everybody in it are our own.
+Most of the town eats at the Lantern Rest from about five. On Fridays there is a party: bunting, a band, dancing, and rounds you can stand. The common room follows two pages of the Fields of Mistria wiki, [the inn](https://fieldsofmistria.wiki.gg/wiki/The_Sleeping_Dragon_Inn) and [its Fridays](https://fieldsofmistria.wiki.gg/wiki/Friday_Night_at_the_Inn), for what goes on there; the room and everybody in it are our own.
 
 ### Talking
 
-Every villager has at least a hundred things to say, in `data/talk/<id>.txt`: everyday lines, which depend on friendship, season, weather, place, day and year, and ten chapters of their own story. A chapter waits until enough days have gone by and you're close enough, and it waits for good: nothing can be missed, and not talking to somebody never costs you anything. Answers only ever add friendship, sometimes with a third person. Nobody mentions a neighbour who hasn't moved in yet.
+Every neighbour has at least a hundred things to say, in `data/talk/<id>.txt`: everyday lines, which depend on friendship, season, weather, place, day and year, and ten chapters of their own story. A chapter waits until enough days have gone by and you're close enough, and it waits for good: nothing can be missed, and not talking to somebody never costs you anything. Answers only ever add friendship, sometimes with a third person. Nobody mentions a neighbour who hasn't moved in yet.
 
 ```
 b+rain: An everyday line, for middling friends, in the rain. | An answer > +8 > What they say back.
@@ -75,18 +75,18 @@ b+rain: An everyday line, for middling friends, in the rain. | An answer > +8 > 
 
 Neighbours pin up small jobs on four boards, once their own story has reached the right place. They never run out. The format is at the top of `errands.txt`.
 
-New villagers go at the end of `data/npcs3.txt`, since saves refer to them by position. Saves from before the town grew are fitted to the new map when loaded (`settle_into_new_maps`): belongings left in the village move to open ground nearby.
+New neighbours go at the end of `data/npcs3.txt`, since saves refer to them by position. Saves from before the town grew are fitted to the new map when loaded (`settle_into_new_maps`): belongings left in the town move to open ground nearby.
 
-### Mending the village
+### Mending the town
 
-The same winter the lantern went out, storms broke the village and families left. `sim::works` holds ten jobs, offered one at a time, each needing a town rank and a few quiet days after the last. A job goes from *broken*, to *raising* once its materials and gold are handed over (in parts, if you like), to *done* after some nights. Helping once a day costs an hour and 25 stamina and saves a day.
+The same winter the lantern went out, storms broke the town and families left. `sim::works` holds ten jobs, offered one at a time, each needing a town rank and a few quiet days after the last. A job goes from *broken*, to *raising* once its materials and gold are handed over (in parts, if you like), to *done* after some nights. Helping once a day costs an hour and 25 stamina and saves a day.
 
 - **Lamps, fountain:** the streets are dark and the basin is dry until they're mended.
 - **Tea room, school, net loft, Gable House:** boarded up. Nobody can go in, and their people don't live here, until they're done.
 - **Museum, chandlery:** open, but leaking. A mended chandlery adds 5% to everything shipped.
 - **Bakery, bandstand:** new, on empty plots. Toby moves out of the inn to bake with Nell, and Caspian plays on the green on Sundays.
 
-The farm has six jobs of its own (`works::FARM`): the farmhouse roof, floor, windows and hearth, each worth a little health or stamina, then the old coop and the old barn. The house looks better with each, down to the flowers under its windows. They're open from the first day, in any order and alongside the village's. Walk up to the building to see its plans. Bram's larger sizes come after, and his jobs put up scaffolding too.
+The farm has six jobs of its own (`works::FARM`): the farmhouse roof, floor, windows and hearth, each worth a little health or stamina, then the old coop and the old barn. The house looks better with each, down to the flowers under its windows. They're open from the first day, in any order and alongside the town's. Walk up to the building to see its plans. Bram's larger sizes come after, and his jobs put up scaffolding too.
 
 The map itself never changes: plots and houses always take up their finished space, so nothing you own is ever in the way of a building. Only the drawing, the doors and who is about depend on the stage. Drawings of ruins and scaffolding are made from the finished building (`art::ruin`): holes and tarpaulins go only where bare roof shows (`build::roof_mask`), and boards are cut to each window. Saves from before this existed keep every house and neighbour they had, and get the bakery and bandstand as new jobs. If they hadn't built a coop or barn, anything left where the ruins now stand moves to open ground nearby, and growing crops there come back as seeds.
 
@@ -149,7 +149,7 @@ Exact numbers are in the [wiki](wiki/README.md).
 - **Doors** are as tall as the people who use them.
 - **Trees:** ten wild kinds in three shapes each, plus six fruit trees, each with its own crown. Fruit sits singly or in pairs in the shaded hollows, and a bearing tree keeps its leaves green so the fruit reads. `farm::wild_tree` decides what grows where.
 - **Season, sky and weather** are small brass-rimmed medallions beside the clock. The sky one shows the sun, then the sun going down, then the moon. Rain, storm, snow and wind get one of their own next to the date; a clear day needs none.
-- **Roads:** on the farm and in the village they run straight, along the tile grid, so there are square plots to build on. Trails in the wilds bend.
+- **Roads:** on the farm and in the town they run straight, along the tile grid, so there are square plots to build on. Trails in the wilds bend.
 - **The map page** (`game::chart`) is drawn as an inked, colour-washed chart on old paper that changes with the season, your fields and your buildings. Buildings are small, each with its own mark; their names appear only when pointed at, and a red pennant flies where hands are wanted.
 - **Round things look round:** the foot of a well, barrel, pot or plinth curves like its rim.
 - **Stone:** rocks are solids cut by planes, in eight shapes. Ore runs across them in a seam. Each stretch of the mine dresses its stone (frost, moss, glowing cracks, runes) and strews its own litter on the floor.

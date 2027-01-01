@@ -11,7 +11,7 @@ start_upgrade|tutorial|A Better Edge|Have Emeric upgrade a tool.|upgrade 1|g:500
 start_animal|tutorial|Small Hooves|Mend the old coop east of the farmhouse, then buy an animal from Hollis.|animals 1|hay:20
 start_museum|tutorial|Glass Cases|Donate five things to Juniper at the museum.|museum 5|geode:3
 start_cook|tutorial|House Warming|Cook three meals in your kitchen.|cook 3|flour:3,sugar:3
-start_friends|tutorial|Known by Name|Reach 4 hearts with five villagers.|friends 5|stamina_fruit:1
+start_friends|tutorial|Known by Name|Reach 4 hearts with five neighbours.|friends 5|stamina_fruit:1
 act1|story|The Rooted Flame|Vesper needs an offering at the Whisperwood shrine: five turnips, a cabbage, a morel and a wild leek. The mine gate on the ridge may matter too.|flag flame_root|heat_scroll:1
 act2|story|The Tidal Flame|The shrine asks for the sea: a flounder, a coral, a melon and three iron bars.|flag flame_tide|heat_scroll:2
 act3|story|The Ember Flame|The shrine asks for warmth: a pumpkin, three gold bars, a ruby and a jar of honey.|flag flame_ember|heat_scroll:3
@@ -35,3 +35,5 @@ work_hearth|town|The Cold Hearth|Clear the farmhouse chimney and light the first
 work_coop|town|The Old Coop|Mend Odile's coop, east of the farmhouse.|work coop|hay:20
 work_barn|town|The Old Barn|Mend the big barn at the east end of the farm.|work barn|hay:40
 varley|town|A Brighter Tomorrow|Mr Varley wants to build a works on Lantern Head. Find out what people think of it, and what he's really after.|flag varley_over|g:2500,heart_crystal:1
+vault|town|The Lamp by the Gate|Silas won't light the lamp by the graveyard. Find out what he put in it, and who ought to have been told.|flag vault_done|g:2500,heart_crystal:1
+temple|town|The Keepers Below|There's a temple under the sixtieth floor of the mine, and Alder has waited a long time to hear about it.|flag quiet_bell|g:3000,stamina_fruit:1

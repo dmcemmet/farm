@@ -24,3 +24,10 @@ lavaeel|lava|SUFW|6|26|any|90|mixed
 ghostfish|mine|SUFW|6|26|any|50|mixed
 moonray|sea|SUF|20|26|sun|84|smooth
 anglerlight|mine|F|18|26|any|96|mixed
+grayling|river|S|6|12|any|45|dart
+crayfish|river|UF|18|26|any|30|sinker
+burbot|river,lake|W|17|26|any|62|sinker
+mackerel|sea|U|5|12|any|30|dart
+garfish|sea|S|8|20|sun|58|dart
+cod|sea|FW|6|26|any|46|sinker
+thornback|sea|SF|16|26|rain|70|mixed

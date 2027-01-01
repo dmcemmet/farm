@@ -338,7 +338,13 @@ impl View {
                 if let (Some((d, to)), false) = (a.act, a.moving) {
                     self.stir = true;
                     let sit = w.seat_at(id, (a.x / 16.0) as i32, (a.y / 16.0) as i32).is_some();
-                    let me = if matches!(d, sim::life::Doing::Dance | sim::life::Doing::Cheer) { t } else { t + i as f32 * 2.37 };
+                    let me = if d == sim::life::Doing::Light {
+                        w.lamps.climb
+                    } else if matches!(d, sim::life::Doing::Dance | sim::life::Doing::Cheer) {
+                        t
+                    } else {
+                        t + i as f32 * 2.37
+                    };
                     Self::act(c, &l, a.x, a.y, &art::life::act(d, to, sit, me), to);
                 } else {
                     Self::person(c, &l, hash_look(&l), a.x, a.y, 0.0, a.dir, pose, false, None, None)
@@ -349,7 +355,7 @@ impl View {
             }
         } else {
             for (i, n) in w.npcs.iter().enumerate() {
-                if n.map != id || w.npc_hidden(i) {
+                if n.map != id || w.npc_hidden(i) || w.private(i) {
                     continue;
                 }
                 if w.asleep(i) {

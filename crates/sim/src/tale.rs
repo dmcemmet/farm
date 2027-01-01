@@ -212,7 +212,7 @@ fn voice(me: usize, src: &str) -> Voice {
 }
 
 macro_rules! voices { ($($id:literal)*) => { &[$(($id, include_str!(concat!("../data/talk/", $id, ".txt")))),*] } }
-const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley"];
+const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley" "silas"];
 /// Everybody's words, in the order of `DATA.npcs`.
 pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| {
     DATA.npcs
@@ -288,7 +288,7 @@ pub static OUTINGS: LazyLock<Vec<Outing>> = LazyLock::new(|| {
 });
 
 impl World {
-    /// Does a tag fit this moment, and this villager?
+    /// Does a tag fit this moment, and this neighbour?
     pub fn tag(&self, i: Option<usize>, t: &str) -> bool {
         let inn = |w: &World| i.map_or(w.p.map, |i| w.npcs[i].map) == MapId::Inn && w.inn_evening();
         let h = i.map_or(0, |i| self.npcs[i].hearts());

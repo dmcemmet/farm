@@ -50,7 +50,7 @@ A session returns `Ok(())` or says what went wrong:
 - A new game showed the title screen's grass on the farmhouse floor.
 - Saving and reloading let you give someone a second present in a day.
 - Typing on the new farm page did nothing until a box was clicked.
-- What villagers said in passing was cream on cream.
+- What neighbours said in passing was cream on cream.
 
 ## Looking at the people
 

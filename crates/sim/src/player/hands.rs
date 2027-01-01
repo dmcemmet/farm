@@ -244,7 +244,7 @@ impl World {
         self.stats.insert(key, self.day + 1);
         self.tire(3.0, S_FISH);
         if self.rng.chance(0.45) {
-            let id = it(self.rng.pick(&DIVES[(self.p.map != MapId::Beach) as usize]));
+            let id = it(self.rng.pick(&DIVES[!matches!(self.p.map, MapId::Beach | MapId::Cove) as usize]));
             self.give(Stack::new(id, 1));
             self.xp(S_ARCH, 5);
         }

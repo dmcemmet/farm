@@ -1,4 +1,4 @@
-//! What Mr Varley leaves standing about the village while he waits for his answer.
+//! What Mr Varley leaves standing about the town while he waits for his answer.
 use crate::map::*;
 use crate::world::*;
 use std::sync::LazyLock;
@@ -16,7 +16,7 @@ static PEGS: LazyLock<Vec<Prop>> = LazyLock::new(|| {
 });
 
 impl World {
-    /// His pegs, his billboard and his mast: gone again as soon as the village has said no.
+    /// His pegs, his billboard and his mast: gone again as soon as the town has said no.
     pub fn pegged_out(&self, m: MapId) -> impl Iterator<Item = &Prop> {
         let here = m == MapId::Town && self.flag("varley_here") && !self.flag("varley_over");
         let mast = self.flag("varley_mast");

@@ -36,6 +36,8 @@ pub fn place(kind: &str) -> Option<&'static str> {
         "netloft" => "The Net Loft, home of the Rudds",
         "gablehouse" => "Gable House, home of the Linds",
         "lamphouse" => "The Lamp House",
+        "lodge" => "Garrow's lodge",
+        "hulk" => "The wreck",
         "bakery" => "Fennick & Fell, bakers",
         "postoffice" => "The post office",
         "bandstand" => "The bandstand",
@@ -278,7 +280,7 @@ pub fn draw(w: &World, id: MapId) -> Img {
                     marks.push((p.y + 1, p.x, Mark::Tree(1)))
                 }
             }
-            "oaktree" | "ancienttree" => marks.push((p.y + 1, p.x, Mark::Tree(0))),
+            "oaktree" | "ancienttree" | "appletree" => marks.push((p.y + 1, p.x, Mark::Tree(0))),
             "birchtree" => marks.push((p.y + 1, p.x, Mark::Tree(2))),
             "mapletree" => marks.push((p.y + 1, p.x, Mark::Tree(3))),
             "palm" => marks.push((p.y + 1, p.x, Mark::Tree(200))),
@@ -590,6 +592,24 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             im.blit(&t, cx - 5, base - 9)
         }
         "postoffice" => narrow(im, 9, 0x64746c, 0xc88468),
+        "lodge" => house(im, 9, 5, 4, 0x7c6c60, 0xc8bca4, false),
+        "hulk" => {
+            let t = Img::text(
+                &[
+                    "........#........",
+                    "........#w.......",
+                    "........#ww......",
+                    "##......#........",
+                    "#bb#....#.....###",
+                    "#bbb#########bb#.",
+                    "#bbbbbbbbbdbbbb#.",
+                    ".#bbbbbbbddbbb#..",
+                    "..############...",
+                ],
+                &[('#', INK), ('w', 0xe4dcc4), ('b', 0x9c8468), ('d', 0x4c3e38)],
+            );
+            im.blit(&t, cx - 8, base - 9)
+        }
         "lamphouse" => house(im, 12, 5, 4, 0x5a8078, 0xd8ccb8, false),
         "fountain" => {
             im.ell(cx as f32 + 0.5, base as f32 - 2.0, 4.5, 3.2, INK);

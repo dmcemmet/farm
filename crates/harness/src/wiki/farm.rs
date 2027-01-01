@@ -142,9 +142,9 @@ pub(super) fn animals() -> String {
 }
 
 const WATERS: [(&str, &str); 5] = [
-    ("river", "the river, in the village and the Whisperwood"),
+    ("river", "the river, all the way down: the ridge below the falls, the Whisperwood, the town and its mouth on the beach"),
     ("lake", "still water: your own pond, the Whisperwood pond and the tarn on the ridge"),
-    ("sea", "the beach and the village quay"),
+    ("sea", "the beach, the Teeth and the town quay"),
     ("mine", "pools in the mine"),
     ("lava", "lava in the Cinderways"),
 ];

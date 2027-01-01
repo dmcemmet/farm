@@ -12,7 +12,7 @@ b: I've knitted you something. It was going to be a hat. It may be a tea cosy. Y
 b: You always wait for me to finish my sentences. Even the ones that I've lost. That's lovely manners.
 b: I had a word this morning, and it flew off before I could use it. If you see it, it's blue, and it means 'long ago'.
 b: Shall I tell you a secret about getting old? | Yes, please. > +8 > You're still nine, inside. It's only the knees that are eighty. I still want to climb that wall. | Will I like it? > +8 > [happy]Not one bit! But you'll be in very good company, dear.
-b: I taught half of this village to knit. You can tell which half. They're the warm ones.
+b: I taught half of this town to knit. You can tell which half. They're the warm ones.
 b: Dot sends me the heel of the loaf. She thinks that I like it. I give it to the ducks. We've been doing it for eleven years, and I'd be so sorry if she stopped.
 b: You have a look of somebody. I'll get it. Don't tell me. ...No. But she was kind, whoever she was.
 b: Juniper asks me such careful questions. I tell her, 'Just ask, dear. I'm old, I'm not a vase.'

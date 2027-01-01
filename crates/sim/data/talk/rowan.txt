@@ -125,6 +125,6 @@ c: Edda told me that Dad's got some of Mum's blue in his hat. She wasn't suppose
 ? You were that boy. > +40 > I was. And somebody walked into my wood and hooted at my owl. I think about that a lot.
 == Ninety-Five :: Ten years on, the shelf behind the timber stack is empty.
 - I cleared the shelf out today. The old one, behind the timber. There's only one left on it.
-- I've given all the others away. One each. Everyone's got one on a windowsill, all down the street. When the lamps are lit it looks like the whole village is awake.
+- I've given all the others away. One each. Everyone's got one on a windowsill, all down the street. When the lamps are lit it looks like the whole town is awake.
 ? Who's the last one for? > +50 > * He puts it in your hands. It isn't an owl. It's a small wooden person in muddy boots. // - [love]It's you. It's the one I kept wanting to get right.
 ? What will you put on the shelf now? > +50 > [happy]Jam. I'm going to put jam on that shelf. I haven't got anything left to hide on it. Isn't that good?

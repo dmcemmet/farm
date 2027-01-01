@@ -34,6 +34,7 @@ impl World {
             self.give(s);
             return;
         }
+        self.touch_bell();
         if self.deepest >= 5 {
             self.ev.push(Ev::Open(Ui::Lift))
         } else {
@@ -47,7 +48,8 @@ impl World {
     }
     pub fn enter_floor(&mut self, floor: u32) {
         let floor = floor.clamp(1, 100);
-        let (map, start) = generate(self.floor_seed(), floor);
+        let holy = floor == self.temple_floor();
+        let (map, start) = if holy { temple::hall() } else { generate(self.floor_seed(), floor) };
         let mut r = Rng::mix(&[self.seed, self.day as u64, floor as u64, 9]);
         if self.p.map == MapId::Mine {
             self.sweep(48.0)
@@ -55,7 +57,9 @@ impl World {
         self.drops.retain(|d| d.map != MapId::Mine);
         self.objs.insert(MapId::Mine, Default::default());
         self.dents.retain(|k, _| k.0 != MapId::Mine);
-        let kind = if floor == 100 {
+        let kind = if holy {
+            FloorKind::Temple
+        } else if floor == 100 {
             FloorKind::Boss
         } else if floor % 5 == 0 {
             FloorKind::Lift
@@ -75,7 +79,7 @@ impl World {
         for y in 0..map.h {
             for x in 0..map.w {
                 let d = (x - start.0).abs() + (y - start.1).abs();
-                if map.at(x, y) == G::CaveFloor && d > 2 && map.warp_at(x, y).is_none() {
+                if map.at(x, y) == G::CaveFloor && !map.is_solid(x, y) && d > 2 && map.warp_at(x, y).is_none() {
                     free.push((x, y))
                 }
             }
@@ -90,7 +94,7 @@ impl World {
             }
         };
         let rocks = match kind {
-            FloorKind::Boss => 0,
+            FloorKind::Boss | FloorKind::Temple => 0,
             FloorKind::Arena | FloorKind::Treasure | FloorKind::Fountain => free.len() / 14,
             _ => free.len() / 6,
         };
@@ -134,7 +138,7 @@ impl World {
                 objs.push((p, Obj::Forage(it(r.pick(shrooms)))))
             }
         }
-        if r.chance(0.35) && kind != FloorKind::Boss {
+        if r.chance(0.35) && !matches!(kind, FloorKind::Boss | FloorKind::Temple) {
             if let Some(p) = take(&mut r, &mut free) {
                 objs.push((p, Obj::Dig))
             }
@@ -150,6 +154,11 @@ impl World {
                     objs.push((far, Obj::Ladder));
                 }
                 ladder = true;
+            }
+            FloorKind::Temple => {
+                objs.retain(|o| o.0 != (26, 6));
+                objs.push(((26, 6), Obj::Ladder));
+                ladder = true
             }
             FloorKind::Lever => objs.push((far, Obj::Lever(false))),
             FloorKind::Treasure => {
@@ -189,6 +198,13 @@ impl World {
         let n = match kind {
             FloorKind::Boss => 0,
             FloorKind::Arena => 6 + r.below(3),
+            FloorKind::Temple => {
+                if self.flag("quiet_bell") {
+                    0
+                } else {
+                    9
+                }
+            }
             FloorKind::Lift | FloorKind::Fountain => 0,
             _ if floor == 1 => 0,
             _ => 2 + r.below(4),
@@ -231,6 +247,9 @@ impl World {
         }
         if kind == FloorKind::Boss && !self.flag("isolde_free") && !self.flag("flame_frost") {
             self.toast("The dark here is immense. Without the four flames you can't end this.");
+        }
+        if kind == FloorKind::Temple {
+            self.see_temple()
         }
         self.sfx("descend");
         self.check_quests();

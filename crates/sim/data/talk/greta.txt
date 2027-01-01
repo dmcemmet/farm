@@ -99,7 +99,7 @@ f.varley_over: He came to say sorry about Tom's grave. I made him tea. It was st
 ? Tell him about your heart. > +40 +emeric:25 > I'm seventy-nine. I've never said a thing like that in my life. ...What would I even say? 'It's good'? Just that? With nothing after it? It sounds like I've been cut off.
 == I've Left Somebody :: Greta finally knows who her husband left behind.
 {lantern_lit}- That Vane woman came to see me. She stood right there and looked at Tom's gloves, and she said, 'He brought me the oil. I heard his boots.'
-{!lantern_lit}- I know who it was, now, and so does the whole village. It was Isolde Vane, down there, holding that door. And my Tom took her the oil.
+{!lantern_lit}- I know who it was, now, and so does the whole town. It was Isolde Vane, down there, holding that door. And my Tom took her the oil.
 - He went BACK. Everyone else was running up those stairs, and my Tom turned round and went down, with a can of oil. He didn't leave her. He went as far as a man could.
 ? He was a good man. > +40 > He was a great soft lump. He cried at lambs. I shouted at him for forgetting his keys. ...I'd give every hammer I own to shout at him about his keys.
 ? Now you both can rest. > +40 > Rest? I don't rest. ...But I did take his boots down off the nail. I've put them by the bed, on his side.
@@ -112,7 +112,7 @@ f.varley_over: He came to say sorry about Tom's grave. I made him tea. It was st
 - I made a nail, today. It took me from breakfast to noon. It's bent. It's the worst nail I've made since I was six.
 - I'm not a fool, I know what that was. That was the last one that I'll ever make. I put my hammer down, and I thought, 'Well. That's that, then.'
 ? What will you do with the nail? > +45 +emeric:15 > I was going to throw it in the scrap. The boy got there first. He's hung his coat on it. He's hammered it into the wall by the door, all bent, and he's hung his good coat on it. He never said a word.
-? How many did you make? > +45 > I worked it out once. A million, near enough. They're in every wall in this village. If the lot of you want to know what's holding you up, it's me.
+? How many did you make? > +45 > I worked it out once. A million, near enough. They're in every wall in this town. If the lot of you want to know what's holding you up, it's me.
 == Thirty-Nine Letters :: Greta won an argument with the Coast Council.
 - After thirty-nine letters, the Coast Council wrote back. And then they sent a man. He had a little case.
 - He said, 'Mrs Stone, we've had a lot of letters from you.' I said, 'You've had a lot of roads from you.'

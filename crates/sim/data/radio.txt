@@ -87,13 +87,13 @@ No fairs, no feasts. There's always the notice board in the square. = Żadnych j
 It's Friday. The Lantern Rest will be full by seven, and the long table is free. = Dziś piątek. O siódmej w gospodzie „Pod Latarnią” nie będzie gdzie usiąść, a długi stół jest za darmo.
 Friday night at the Lantern Rest in Wickmere: fiddle, squeezebox, and no speeches. We asked. = Piątkowy wieczór w gospodzie „Pod Latarnią”: skrzypce, harmonia i żadnych przemówień. Pytaliśmy.
 Dancing tonight at the inn in Wickmere. Bring feet. = Dziś tańce w gospodzie w Wickmere. Prosimy zabrać nogi.
-Friday again. In Wickmere the whole village goes to the inn, and so should you. = Znowu piątek. W Wickmere cała wieś idzie do gospody, wy też powinniście.
+Friday again. In Wickmere the whole town goes to the inn, and so should you. = Znowu piątek. W Wickmere całe miasteczko idzie do gospody, wy też powinniście.
 [thursday]
 Tomorrow is Friday, and Wickmere dances. Go to bed early tonight to make up for it. = Jutro piątek i Wickmere tańczy. Połóżcie się dziś wcześniej, na zapas.
 Music at the Lantern Rest tomorrow evening, from six until half past eleven. = Jutro wieczorem muzyka w gospodzie „Pod Latarnią”, od szóstej do wpół do dwunastej.
 [saturday]
 Market day in Wickmere. The travelling cart is in until seven this evening. = Dzień targowy w Wickmere. Wędrowny wóz stoi do siódmej wieczorem.
-It's Saturday, so the cart's in the village. What's on it changes. So do the prices. = Sobota, więc wóz jest we wsi. Towar się zmienia. Ceny też.
+It's Saturday, so the cart's in the town. What's on it changes. So do the prices. = Sobota, więc wóz jest w miasteczku. Towar się zmienia. Ceny też.
 Saturday market today. Buy the odd thing. The odd things don't come back. = Dziś sobotni targ. Kupujcie rzeczy dziwne. Dziwne nie wracają.
 [sunday]
 Sunday. There's a fiddler on the bandstand in Wickmere, and nobody pretends to be busy. = Niedziela. Na estradzie w Wickmere gra skrzypek i nikt nie udaje, że jest zajęty.
@@ -112,7 +112,7 @@ Winter's nearly through. Buy your spring seeds while you can still feel sensible
 A few more days of snow, then mud, then flowers. Hold on. = Jeszcze kilka dni śniegu, potem błoto, potem kwiaty. Wytrzymajcie.
 [fest.sprig]
 Straw dolls are being plaited all over Wickmere, and nobody will say where they'll be hidden. = W całym Wickmere plecie się słomiane laleczki i nikt nie chce zdradzić, gdzie będą schowane.
-Walk round the village before the Sprig Festival. It helps to know its corners. = Przed świętem przejdźcie się po wsi. Dobrze znać jej zakamarki.
+Walk round the town before the Sprig Festival. It helps to know its corners. = Przed świętem przejdźcie się po miasteczku. Dobrze znać jej zakamarki.
 Whoever finds enough dolls goes home with strawberry seeds. That's all I'm allowed to say. = Kto znajdzie dość laleczek, wraca z nasionami truskawek. Tyle mi wolno powiedzieć.
 [eve.sprig]
 It starts at nine in the morning. Run for the dolls, and wear shoes that agree with you. = Zaczyna się o dziewiątej rano. Po laleczki trzeba biec, więc włóżcie wygodne buty.
@@ -123,7 +123,7 @@ You don't need to know the steps. You need somebody who'll laugh with you. = Nie
 [eve.blossom]
 Nine o'clock in the Whisperwood. People say yes more easily to somebody they know. = O dziewiątej w Szeptoborze. Ludzie chętniej się zgadzają, gdy kogoś znają.
 [fest.tideglow]
-One pot, the whole village. Start thinking about what you'll put in it. = Jeden garnek na całą wieś. Pomyślcie już, co do niego włożycie.
+One pot, the whole town. Start thinking about what you'll put in it. = Jeden garnek na całe miasteczko. Pomyślcie już, co do niego włożycie.
 For the feast, bring something rich. A pie, say, or a cheese board. Not a boot. We remember the boot. = Na ucztę przynieście coś sytego. Zapiekankę na przykład albo deskę serów. Nie but. Pamiętamy but.
 The better your dish, the better everybody likes you. It's not fair, but it is delicious. = Im lepsze danie, tym bardziej wszyscy was lubią. To niesprawiedliwe, ale smaczne.
 [eve.tideglow]
@@ -180,7 +180,7 @@ At two in the morning somebody will carry you home, and they'll take their fee f
 Food gives back strength and health. Keep a loaf in your bag, even if you aren't hungry. Especially then. = Jedzenie przywraca siły i zdrowie. Noście w torbie bochenek, nawet bez głodu. Zwłaszcza bez głodu.
 Paving is quicker underfoot than grass. Lay a path to wherever you go most. = Po bruku chodzi się szybciej niż po trawie. Ułóżcie ścieżkę tam, dokąd chodzicie najczęściej.
 Whatever you put in the box by the house is paid for in the morning. No haggling, no queue. = Za wszystko ze skrzyni przy domu płacą rano. Bez targowania, bez kolejki.
-Shipping goods helps the village as well as you. Somebody has to keep a harbour open. = Wysyłka towarów pomaga i wam, i wsi. Ktoś musi utrzymać port.
+Shipping goods helps the town as well as you. Somebody has to keep a harbour open. = Wysyłka towarów pomaga i wam, i miasteczku. Ktoś musi utrzymać port.
 A gift a day for each friend, and no more. After that it's a bribe. = Jeden prezent dziennie dla każdego. Więcej to już łapówka.
 Most people are glad of a flower, a jewel or a cooked dinner. Hardly anybody wants a rock. = Prawie każdego ucieszy kwiat, klejnot albo ciepły obiad. Prawie nikogo nie ucieszy kamień.
 Read the notice board. The jobs are small, the pay is good, and somebody will be pleased. = Czytajcie tablicę ogłoszeń. Prace drobne, zapłata dobra i ktoś się ucieszy.

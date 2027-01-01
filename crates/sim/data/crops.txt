@@ -29,7 +29,7 @@ amaranth|Amaranth|F|1,2,2,2|0|155|75|42|1|grain|c0305a|7a1f48|An old grain the L
 chrysanth|Chrysanthemum|F|1,1,2,2|0|90|45|8|1|flower|f07a3a|ffd070|Left at doorsteps on Hollow Night.
 bokchoy|Bok Choy|F|1,1,1,1|0|82|50|25|1|head|f2f6e4|5aa84c|Crunchy at the stem, silky at the leaf.
 snowpea|Snow Pea|W|1,2,2,2|3|60|70|18|1-2|trellis|c6ecd8|7fc4b0|Grows under frost, tastes of clean air.
-winterroot|Winter Root|W|1,1,2,2|0|75|40|25|1|root|d8c8a8|8a7a9a|Keeps the whole village fed until thaw.
+winterroot|Winter Root|W|1,1,2,2|0|75|40|25|1|root|d8c8a8|8a7a9a|Keeps the whole town fed until thaw.
 frostkale|Frost Kale|W|1,2,2,2|0|120|65|34|1|head|6fb8b0|3a7a8a|Sweeter after every hard freeze.
 snowdrop|Snowdrop|W|1,1,2,1|0|68|34|8|1|flower|f4faff|9ad0a0|The first thing brave enough to bloom.
 icemelon|Glass Melon|W|2,3,3,4|0|290|130|90|1|gourd|aee4f4|e8fbff|You can see the seeds suspended inside.

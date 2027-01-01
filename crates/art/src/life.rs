@@ -95,6 +95,66 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
             a.pose = if side { hands(8, 2, 8, 4 - r) } else { hands(-4, 2 + r, 4, 3 - r) };
             stoop = Some(1)
         }
+        // `t` counts from nothing here: up the ladder, a match to the wick, and down again
+        Light => {
+            a.dir = Dir::Up;
+            let k = (t * 1.1) % 2.2;
+            a.lift = if k < 0.6 {
+                (k * 10.0) as i32
+            } else if k > 1.8 {
+                6 - ((k - 1.8) * 15.0) as i32
+            } else {
+                6
+            };
+            a.pose = if k < 0.6 || k > 1.8 {
+                if beat(6.0, 2) == 0 {
+                    hands(-4, -3, 4, 1)
+                } else {
+                    hands(-4, 1, 4, -3)
+                }
+            } else {
+                hands(-4, 0, 4, -10)
+            };
+            a.items.push(Item { kind: "ladder", f: 0, x: 0, y: a.lift - 4, z: -2 });
+            if (0.9..1.8).contains(&k) {
+                a.items.push(Item { kind: "flame", f: beat(9.0, 2) as u8, x: 4, y: -15, z: 1 })
+            }
+        }
+        Deliver => {
+            let k = t % 3.0;
+            a.pose = if k < 1.6 {
+                if side {
+                    hands(3, 4, 9, 0)
+                } else {
+                    hands(-4, 4, 4, -2)
+                }
+            } else {
+                hands(-4, 5, 2, 6)
+            };
+            a.items.push(Item {
+                kind: "letter",
+                f: 0,
+                x: if side {
+                    11
+                } else if k < 1.6 {
+                    4
+                } else {
+                    2
+                },
+                y: if k < 1.6 { -2 } else { 5 },
+                z: 1,
+            })
+        }
+        Wash => {
+            let r = beat(5.0, 2);
+            stoop = Some(1);
+            a.pose = if round(1.6, 1.0).is_some() { hands(-3, -3 + r, 3, -3 + r) } else { hands(-4, 4, 4, 4) };
+            for (x, k) in [(-6, 0.0), (6, 0.5), (1, 0.3)] {
+                a.puffs.push(Puff { kind: Bit::Drop, x, y: -4, k: (t * 1.4 + k) % 1.0 })
+            }
+        }
+        // behind a door, and nobody's business
+        Privy | Bathe => {}
         Eat => {
             a.pose = table;
             if let Some(k) = round(4.0, 2.5) {
@@ -612,6 +672,23 @@ pub fn tool(kind: &str, f: u8) -> Img {
             &[".##.##.##", "#pp#pp#pp", "#rp#pb#rp", "#pp#pp#pp", ".#pp#pp#.", "..#####.."],
             &[('p', 0xf8f0dc), ('r', 0xc84c40), ('b', 0x3a4a5a)],
         ),
+        "ladder" => {
+            let mut im = Img::new(13, 52);
+            for x in [0, 10] {
+                im.rect(x, 0, 3, 52, rgb(0x5c4028));
+                im.rect(x + 1, 0, 1, 52, rgb(0xb88c58))
+            }
+            for k in 0..9 {
+                im.rect(3, 3 + k * 5, 7, 2, rgb(0x5c4028));
+                im.rect(3, 3 + k * 5, 7, 1, rgb(0xc89c68))
+            }
+            im
+        }
+        "flame" => p(
+            if f == 0 { &[".y.", "yyo", ".o.", ".w."] } else { &["y..", ".yy", "oo.", ".w."] },
+            &[('y', 0xffe890), ('o', 0xf0983c)],
+        ),
+        "letter" => p(&["#######", "#lpppl#", "#plplp#", "#pplpp#", "#######"], &[('p', 0xf8f0dc), ('l', 0xc8b088)]),
         "fork" => p(&["s.s", "sss", ".s.", ".w.", ".w."], &[]),
         "rag" => p(&[".####.", "#rrrr#", "#rqrq#", ".####."], &[('r', 0xe8dcc4), ('q', 0xb8d0c8)]),
         "ladle" => p(&["..w", "..w", "..w", "..w", ".w.", ".w.", "###", "#s#"], &[]),

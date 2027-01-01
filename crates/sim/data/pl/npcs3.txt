@@ -154,7 +154,7 @@ Zegarmistrz na emeryturze
 Cztery minuty za wcześnie. Na co? Nie mam pojęcia. Ale za wcześnie. Ambrose Lind. Dawniej zegarmistrz.
 Zegar u Quillów to moja robota. Spóźnia się celowo. Za szybko jedli śniadanie.
 Jestem na emeryturze. Naprawiam już tylko trzy, cztery dziennie.
-Każdy zegar w tej wsi stanął kiedyś na jedną noc. Wszystkie zgubiły dokładnie tę samą godzinę. Nigdy jej nie znalazłem.
+Każdy zegar w tym miasteczku stanął kiedyś na jedną noc. Wszystkie zgubiły dokładnie tę samą godzinę. Nigdy jej nie znalazłem.
 Sunniva maluje porę dnia. Ja ją tylko mierzyłem. To ona jest lepszym zegarmistrzem.
 Światła przybywa trzy minuty na dobę. Popieram.
 Długie dni. Jest się kiedy spóźniać.
@@ -236,7 +236,7 @@ Mam sześć tuzinów bułek i bardzo stanowcze zdanie o żonglerach.
 [rufus]
 Listonosz
 Dzień dobry! Farma Wickfield, zgadza się? Już od miesiąca masz u mnie na poczcie swoją przegródkę. Rufus Lark, listonosz. Byle był adres, a doręczę.
-Pocztę przynoszę ci jeszcze po ciemku. Jak chorągiewka przy skrzynce jest podniesiona, to znaczy, że coś przyszło.
+Pocztę przynoszę ci z samego rana. Jak chorągiewka przy skrzynce jest podniesiona, to znaczy, że coś przyszło.
 Wróciłem tu osiem lat temu, żeby dokończyć jeden obchód. A następnego dnia okazało się, że jest kolejny.
 Paczkę niesie się jak kota. Pewną ręką i tak, żeby myślała, że to był jej pomysł.
 Jak ktoś ma jutro urodziny, wyślij kartkę dzisiaj. Na wczoraj już nie zdążę. A ludzie naprawdę o to pytają.
@@ -275,3 +275,25 @@ To bardzo miłe. Dziękuję.
 Dziękuję. Odłożę to do papierów.
 Komuś na pewno się przyda.
 Tyle lampionów i każdy powieszony ręcznie. Naliczyłem sześćdziesiąt dwa.
+[silas]
+Latarnik
+Uwaga na drabinę. Silas Garrow. Zapalam latarnie. Ktoś musi, a od pięćdziesięciu sześciu lat wypada na mnie.
+Zaczynam pod własnymi drzwiami, a kończę na drugim końcu miasteczka. Potem jest już ciemno i wracam przy tym, co sam zapaliłem.
+Latarni mamy trzydzieści parę. Wiem, które mają humory.
+Lampy się nie zdmuchuje. Przykręca się knot i czeka. Trochę kultury.
+Moje kolana powiedzą ci, ile szczebli ma ta drabina. Dziewięć. Przy każdej latarni dziewięć w górę i dziewięć w dół.
+Dni są coraz dłuższe. Do września będę jadł ciepłą kolację.
+Całe lato ćmy. Proszę je, żeby uważały na szkło, a one nic.
+Co tydzień muszę wychodzić wcześniej. Jakby mnie gonił ktoś bardzo powolny.
+Najpierw skuwam lód z kloszy. Ludzie myślą, że najgorszy jest mróz. Najgorsze są rękawice.
+Szczeble mokre, więc idę powoli. Deszczowi też się nie śpieszy.
+Powiedzia{łeś|łaś} mi „dobry wieczór” przez całą ulicę. Ludzie na ogół widzą tylko drabinę.
+Jednej latarni nie zapalam. Tej przy furtce na cmentarz. Knot się skończył. ...Tak w każdym razie mówię.
+Odkąd zmarła mi żona, nikogo nie miałem na kolacji. Miski mam dwie. Sprawdziłem.
+Ta wielka lampa na cyplu. Mogłem ją wtedy zapalić. Miałem drabinę i miałem zapałki. Zrobiłem, co mi kazali.
+Wysoka Latarnia odwala teraz za mnie pół roboty. I tak chodzę. Ona w zaułki nie zajrzy.
+No proszę. Z tym to ja zimę przetrzymam. Dziękuję, @.
+Miło z twojej strony. Postawię na półce, żebym miał na co patrzeć.
+Dziękuję. Znajdę na to miejsce.
+Nie bardzo wiem, co z tym zrobić. Ale dziękuję.
+Wszędzie powiesili lampiony, a ja do żadnego nie wchodziłem na drabinę. Nie wiem, co zrobić z rękami.

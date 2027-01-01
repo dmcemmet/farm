@@ -1,9 +1,9 @@
 !f.varley_over: You can't stop a lamp by disliking it. People said the same thing about the first lamp in every town I've built in.
 !f.varley_over: I'm not your enemy. I want the same thing as you do, which is for people here to be safe.
 !f.varley_over: The pegs are only pegs. Please don't pull them up. I'd have to measure everything again.
-!f.varley_over: I've walked every street in this village after dark. There are nineteen places where you can't see your own feet.
+!f.varley_over: I've walked every street in this town after dark. There are nineteen places where you can't see your own feet.
 !f.varley_over: Three hundred wages would fill every empty house on this map. Has your mayor told people that?
-!f.varley_over: What is it that you have against my works? | It would spoil the village. > +5 > Villages change. This one has been changing for thirty years, and always for the worse. I would only be the first person to do it on purpose. | It would hide the stars. > +5 > You can't eat stars, and you can't steer a wheelbarrow by them. I do understand that they're pretty.
+!f.varley_over: What is it that you have against my works? | It would spoil the town. > +5 > Towns change. This one has been changing for thirty years, and always for the worse. I would only be the first person to do it on purpose. | It would hide the stars. > +5 > You can't eat stars, and you can't steer a wheelbarrow by them. I do understand that they're pretty.
 !f.varley_over+rain: My drawings got wet. I've hung them up by the fire at the inn. People have been reading them, so that's something.
 !f.varley_over+morn: Good morning. I've been up since five. I like to see the sun come up. I like to be sure of it.
 !f.varley_over+eve: It'll be dark in an hour. I'm going indoors. I'd advise you to do the same.

@@ -248,6 +248,23 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.set(x as i32, y as i32 - 1, rgb(0xfff8f0))
             }
         }
+        "toadstool" => {
+            // a few red caps together, never in quite the same company
+            im = Img::new(18, 18);
+            for (i, (x, y, s)) in [(6, 15, 3.6f32), (11, 16, 2.6), (13, 13, 2.2)].into_iter().enumerate() {
+                if i == 2 && var % 3 == 0 {
+                    continue;
+                }
+                let t = s as i32 * 2;
+                im.rect(x - 1, y - t, 2, t, rgb(0xf0e6d0));
+                im.set(x, y - 1, rgb(0xc8b898));
+                let c = rgb(0xb8483c);
+                im.ell(x as f32, (y - t) as f32, s, s * 0.72, c);
+                im.ell(x as f32 - 0.6, (y - t) as f32 - 0.5, s * 0.7, s * 0.4, tone(c, 0.9));
+                im.set(x - 1, y - t - 1, rgb(0xf8f0e0));
+                im.set(x + 1, y - t, rgb(0xf8f0e0))
+            }
+        }
         "lilypad" => {
             im = Img::new(16, 14);
             let g = ramp(0x58a858);

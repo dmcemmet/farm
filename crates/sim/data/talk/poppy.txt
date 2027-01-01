@@ -35,7 +35,7 @@ summer+c: I taught you how to follow somebody without being seen. You were awful
 fall+a: It gets dark at five. That's when it all happens. That's when I have to be in bed.
 fall+b: On Hollow Night, everybody wears a mask. I knew all of them in four minutes. It's the shoes.
 fall+c: I left a flower for the name on the memorial. I'm not sad. I just think that somebody ought to be on her side.
-winter+a: Fresh snow! The whole village is a piece of paper, and everybody's writing on it!
+winter+a: Fresh snow! The whole town is a piece of paper, and everybody's writing on it!
 winter+b: I tracked a set of prints for an hour. They were mine. I'd gone in a circle. I've put it down as 'training'.
 winter+c: Sit by the stove. I'll read you my old cases. You can say, 'Good heavens,' in the right places.
 sun: I tidy my evidence on Sundays. I found a sandwich from the spring. It's a different kind of evidence now.
@@ -45,7 +45,7 @@ inn: I sit with my back to the wall. You've got to. Also, it's near the puddings
 inn+b: See him? He's had three. See her? She's only pretending to have one. See Dad? He's humming. That's everyone.
 party: I'm not dancing. I'm observing. ...That's just how I observe.
 party+b: I've got a new rule. On Fridays, the notebook stays in my coat. I still notice things, but I don't tell people that I have.
-dark: Why would a village have a lighthouse, and never say what it was for? I asked nine people. They all looked at their shoes.
+dark: Why would a town have a lighthouse, and never say what it was for? I asked nine people. They all looked at their shoes.
 lit: You know case number one, 'What was in the space?' It was my first ever case, and it's CLOSED! I wrote it in capitals.
 lit+b: Miss Vane read my whole file about her. She said that I'd got her height wrong. I've put in a correction.
 y2: The sailors have got tattoos! It's like being able to read people! That one loves his mum!
@@ -79,7 +79,7 @@ c: I asked Bram if he missed his wife. You're not meant to ask that. He put down
 fall+b: Tamsin and I kept watch on the tower. I did the looking, and she did the biscuits, and we saw nothing suspicious at all. It was wonderful.
 winter+b: Cass left footprints right up to the edge of the jetty, and then they stopped. I ran all the way home. He'd got in a BOAT. It's a very good lesson about boats.
 y4+b: Caspian says that I've got a 'nose for a story'. I told him that I've got a nose for the truth. He asked me, 'What's the difference?' I've been up all night.
-f.varley_here+!f.varley_over: I'm watching Mr Varley for the good of the village. So far he's had soup, looked at the sea, and been sad. I've written it all down.
+f.varley_here+!f.varley_over: I'm watching Mr Varley for the good of the town. So far he's had soup, looked at the sea, and been sad. I've written it all down.
 f.varley_over: I was right about Mr Varley. I wrote 'sad' on the first day. Nobody ever reads my notes until it's over.
 == Case Number Ten :: Poppy is investigating the blank space on the memorial.
 - I'm glad you're here, because I need somebody tall for case number ten. It's called The Empty Space.
@@ -100,7 +100,7 @@ f.varley_over: I was right about Mr Varley. I wrote 'sad' on the first day. Nobo
 ? What did you learn? > +40 > That if you only look for clues to a bad thing, you'll find them. All of the same clues were there for the good thing. I hadn't even opened that page.
 == I. V. :: Poppy is proud of what she found out, and sad about it too.
 {lantern_lit}- I. V. is real! She's Isolde Vane. I found her with a bit of charcoal, and then you went and got her. And now she's been to my HOUSE, and she ate a scone.
-{!lantern_lit}- I know the whole name now, and so does the village. It's Isolde Vane. She's the I. V. that I found with a bit of charcoal.
+{!lantern_lit}- I know the whole name now, and so does the town. It's Isolde Vane. She's the I. V. that I found with a bit of charcoal.
 - And do you know what I felt? I thought that I'd be happy. I went and I hid in the shed. Because it was the Mayor. And I like the Mayor. He gave me a badge.
 ? You can like someone who did wrong. > +40 +barnaby:10 > Can you? In the books, once you've found out who did it, they get taken away. Nobody ever says what you do if he lives next door, and he's sorry.
 ? What did you do? > +40 +barnaby:15 > I went to see him. I said, 'You didn't answer question thirty.' And he did, @. He answered it. He took his hat off to do it.

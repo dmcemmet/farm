@@ -9,6 +9,7 @@ pub mod signs;
 pub mod terrace;
 mod trim;
 mod village;
+mod wreck;
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum Wall {
@@ -1029,6 +1030,7 @@ pub fn chimney_at(kind: &str) -> Option<(i32, i32)> {
         "netloft" => (22, 12),
         "gablehouse" => (102, 10),
         "lamphouse" => (24, 12),
+        "lodge" => (70, 12),
         "school" => (132, 14),
         _ => return None,
     })
@@ -1057,6 +1059,8 @@ pub fn height(kind: &str) -> Option<i32> {
         "postoffice" => 150,
         "lamphouse" => 106,
         "hermitage" => 100,
+        "lodge" => 108,
+        "hulk" => 146,
         "coop" => 106,
         "barn" => 130,
         _ => return None,
@@ -1086,6 +1090,8 @@ fn heights_are_right() {
         "postoffice",
         "lamphouse",
         "hermitage",
+        "lodge",
+        "hulk",
         "coop",
         "barn",
     ] {
@@ -1149,6 +1155,8 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "bakery" => (8, 4, 36, 3),
         "postoffice" => (3, 5, 58, 1),
         "witchhut" => (7, 4, 50, 3),
+        "lodge" => (5, 4, 32, 2),
+        "hulk" => (11, 4, 70, 3),
         "hermitage" => (6, 4, 24, 3),
         "coop" => (6, 4, 30, 2),
         "barn" => (8, 5, 38, 3),
@@ -1177,6 +1185,8 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "postoffice" => terrace::postoffice,
         "lamphouse" => outskirts::lamphouse,
         "witchhut" => outskirts::witchhut,
+        "lodge" => outskirts::lodge,
+        "hulk" => wreck::hulk,
         "hermitage" => outskirts::hermitage,
         "coop" => farmstead::coop,
         _ => farmstead::barn,

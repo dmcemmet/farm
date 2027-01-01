@@ -365,6 +365,18 @@ impl World {
 
     /// Shops keep hours; homes are open while someone is awake. What it says on a door that's shut.
     pub fn closed(&self, to: MapId) -> Option<String> {
+        if self.back_soon(to) {
+            return Some("There's a card on the door: 'Be right back.'".into());
+        }
+        match to {
+            MapId::Crypt if !self.flag("vault_open") && self.p.count(it("vault_key")) == 0 => {
+                return Some("THE QUILLS. The bronze door is locked.".into())
+            }
+            MapId::Wreck if !self.errand_done("testament") && self.errands.get("testament").is_none_or(|e| e.0 < 2) => {
+                return Some("The tide is running in and out of the hole. You'd need a good reason to climb in.".into())
+            }
+            _ => {}
+        }
         let h = self.hour();
         let (a, b) = match to {
             MapId::Store | MapId::Smithy | MapId::Carpenter | MapId::Ranch | MapId::Clinic => (8.0, 21.0),

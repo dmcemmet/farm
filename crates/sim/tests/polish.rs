@@ -48,8 +48,8 @@ fn numbers_and_words_change_together() {
     assert_eq!(tr("12,500"), "12 500");
     assert_eq!(tr("7:10 pm"), "19:10");
     assert_eq!(
-        tr("Fall 16, 9:00 am to 4:00 pm, in Wickmere Village. In 3 days."),
-        "Jesień 16, 9:00–16:00, we wsi Wickmere. Za 3 dni."
+        tr("Fall 16, 9:00 am to 4:00 pm, in Wickmere Town. In 3 days."),
+        "Jesień 16, 9:00–16:00, w miasteczku Wickmere. Za 3 dni."
     );
     assert_eq!(tr("Today: the Tideglow Feast, on Lampwater Beach!"), "Dziś: Uczta Przypływu, na plaży Lamp!");
     assert_eq!(tr("Somebody's own words"), "Somebody's own words");

@@ -95,34 +95,28 @@ impl Fishing {
 }
 
 impl World {
+    /// What sort of water this is. The same river runs down off the ridge, through the wood and the town, and out over the beach.
+    pub fn water_at(&self, m: MapId, x: f32, y: f32) -> Option<&'static str> {
+        let (x, y) = (x / TILE, y / TILE);
+        Some(match m {
+            MapId::Town if x > 80.0 => "sea",
+            MapId::Town => "river",
+            MapId::Forest if x > 35.0 => "river",
+            MapId::Beach if x < 12.0 && y < 22.0 => "river",
+            MapId::Beach | MapId::Cove => "sea",
+            MapId::Mountain if x < 24.0 && y > 27.0 => "river",
+            MapId::Forest | MapId::Farm | MapId::Mountain => "lake",
+            MapId::Mine if biome_of(self) == 3 => "lava",
+            MapId::Mine => "mine",
+            _ => return None,
+        })
+    }
     pub fn fish_pool(&self) -> Vec<usize> {
-        let place = match self.p.map {
-            MapId::Town => {
-                if self.p.x > 80.0 * TILE {
-                    "sea"
-                } else {
-                    "river"
-                }
-            }
-            MapId::Forest => {
-                if self.p.x > 25.0 * TILE * 1.4 {
-                    "river"
-                } else {
-                    "lake"
-                }
-            }
-            MapId::Farm => "lake",
-            MapId::Beach => "sea",
-            MapId::Mountain => "lake",
-            MapId::Mine => {
-                if biome_of(self) == 3 {
-                    "lava"
-                } else {
-                    "mine"
-                }
-            }
-            _ => return vec![],
-        };
+        self.fish_in(self.water_at(self.p.map, self.p.x, self.p.y))
+    }
+    /// What swims in this water at this hour.
+    fn fish_in(&self, place: Option<&str>) -> Vec<usize> {
+        let Some(place) = place else { return vec![] };
         let (s, h) = (self.season(), self.hour());
         (0..DATA.fish.len())
             .filter(|i| {
@@ -141,8 +135,8 @@ impl World {
             .collect()
     }
 
-    fn roll_fish(&mut self) -> Option<usize> {
-        let p = self.fish_pool();
+    fn roll_fish(&mut self, x: f32, y: f32) -> Option<usize> {
+        let p = self.fish_in(self.water_at(self.p.map, x, y));
         if p.is_empty() {
             return None;
         }
@@ -176,7 +170,7 @@ impl World {
             let n = if m == MapId::Mine { water.len() / 6 } else { (water.len() / 26).min(26) };
             for _ in 0..n {
                 let (x, y) = water[self.rng.below(water.len())];
-                if let Some(f) = self.roll_fish() {
+                if let Some(f) = self.roll_fish(x as f32 * TILE + 8.0, y as f32 * TILE + 8.0) {
                     let d = DATA.fish[f].difficulty;
                     self.shadows.push(Shadow {
                         x: x as f32 * TILE + 8.0,
@@ -415,7 +409,7 @@ impl World {
                         self.shadows[i].interested = true;
                         f.fish = self.shadows[i].fish;
                         wait = 0.6 + d / 26.0;
-                    } else if let Some(k) = self.roll_fish() {
+                    } else if let Some(k) = self.roll_fish(f.bob.0, f.bob.1) {
                         f.fish = k
                     } else {
                         self.toast("Nothing seems to live here.");

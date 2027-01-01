@@ -1,4 +1,4 @@
-// usage: people out_dir [scale]   every villager's portrait (six to a sheet, moods last) and walking sprites, large
+// usage: people out_dir [scale]   every neighbour's portrait (six to a sheet, moods last) and walking sprites, large
 use art::{canvas::*, chars::*};
 use sim::*;
 fn lay(im: &mut Img, q: &Img, x: i32, y: i32) {

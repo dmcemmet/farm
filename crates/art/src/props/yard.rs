@@ -132,7 +132,7 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             blossom(&mut im, 2, 9, ww - 4, 8, season, var);
             snowy = false
         }
-        // ---- village clutter ----
+        // ---- town clutter ----
         "planter" => {
             im = Img::new(20, 28);
             cyl(&mut im, 3, 16, 14, 11, 0xa06a40);

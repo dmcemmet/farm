@@ -68,7 +68,7 @@ pub(super) fn start() -> String {
         format!("{} to {}", clock((a * 6.0).round() as u32 * 10), clock((b * 6.0).round() as u32 * 10))
     };
     let mut o = format!(
-        "![The farm as you find it](../img/farm_ruins.png)\n\nThis page gives nothing away about the story.\n\n## Who you are\n\nBefore you move in you choose a name, age, build, face, hair and clothes. Up and down go from one row to the next, and left and right change it. None of it makes the game easier or harder, and the wardrobe at home changes all of it but the names.\n\n![Choosing what to wear](../img/title_create_clothes.png)\n\n## The first week\n\n1. **Clear a patch and plant.** You have the tools and fifteen turnip seeds. Hoe, plant, water. Turnips take four days.\n2. **Meet people.** The village is east along the road. Everybody you greet counts.\n3. **Ship things.** The box by the farmhouse sells whatever is in it overnight, and every 60g of it also earns the village a point of [renown](@/rebuilding.md), up to 40 a day.\n4. **Pick wild food** on the way about. It sells, it's good to eat, and most people like it.\n5. **Mend the roof** of the farmhouse. It wants no gold, only timber, stone and fiber, and you'll sleep better.\n6. **Read the notice boards.** Neighbours want small things and pay well for them.\n7. **Get the village to rank 2** and the mine can be opened. Fish while you wait: the river in town is a good start.\n\nThe journal keeps track of all of this. The radio by the hearth has four programmes, new every morning: tomorrow's weather, what's on, tips, and letters with a story that goes on from day to day.\n\n![The radio](../img/ui_radio.png)\n\n## A day\n\nThe day runs from 6 am to 2 am and takes fourteen minutes. The clock stops while a menu is open. The game saves when you sleep.\n\n- **Midnight** is late. Go to bed after it and you wake with nine tenths of your strength.\n- **At 2 am**, or if your health runs out, you're carried home. It costs a tenth of your gold, 1000g at most, and you wake a quarter short.\n- The sun is up from {} at midsummer and {} at midwinter.\n\nA week is seven days, a season is 28, and a year is four seasons. Nothing is missed for good: festivals come round again, and people wait.\n\n",
+        "![The farm as you find it](../img/farm_ruins.png)\n\nThis page gives nothing away about the story.\n\n## Who you are\n\nBefore you move in you choose a name, age, build, face, hair and clothes. Up and down go from one row to the next, and left and right change it. None of it makes the game easier or harder, and the wardrobe at home changes all of it but the names.\n\n![Choosing what to wear](../img/title_create_clothes.png)\n\n## The first week\n\n1. **Clear a patch and plant.** You have the tools and fifteen turnip seeds. Hoe, plant, water. Turnips take four days.\n2. **Meet people.** The town is east along the road. Everybody you greet counts.\n3. **Ship things.** The box by the farmhouse sells whatever is in it overnight, and every 60g of it also earns the town a point of [renown](@/rebuilding.md), up to 40 a day.\n4. **Pick wild food** on the way about. It sells, it's good to eat, and most people like it.\n5. **Mend the roof** of the farmhouse. It wants no gold, only timber, stone and fiber, and you'll sleep better.\n6. **Read the notice boards.** Neighbours want small things and pay well for them.\n7. **Get the town to rank 2** and the mine can be opened. Fish while you wait: the river in town is a good start.\n\nThe journal keeps track of all of this. The radio by the hearth has four programmes, new every morning: tomorrow's weather, what's on, tips, and letters with a story that goes on from day to day.\n\n![The radio](../img/ui_radio.png)\n\n## A day\n\nThe day runs from 6 am to 2 am and takes fourteen minutes. The clock stops while a menu is open. The game saves when you sleep.\n\n- **Midnight** is late. Go to bed after it and you wake with nine tenths of your strength.\n- **At 2 am**, or if your health runs out, you're carried home. It costs a tenth of your gold, 1000g at most, and you wake a quarter short.\n- The sun is up from {} at midsummer and {} at midwinter.\n\nA week is seven days, a season is 28, and a year is four seasons. Nothing is missed for good: festivals come round again, and people wait.\n\n",
         sun(41),
         sun(97)
     );
@@ -79,12 +79,12 @@ pub(super) fn start() -> String {
         pic(it("stamina_fruit")),
         pic(it("mana_drop"))
     );
-    o.push_str("## Next\n\nYour [first quests](@/quests.md), what [grows this season](@/crops.md), and [who lives here](@/villagers.md), if you don't mind knowing.\n");
+    o.push_str("## Next\n\nYour [first quests](@/quests.md), what [grows this season](@/crops.md), and [who lives here](@/neighbours.md), if you don't mind knowing.\n");
     o
 }
 
 pub(super) fn calendar() -> String {
-    let mut o = String::from("Four seasons of 28 days. Every season starts on a Monday. Zephyrine's cart comes on Saturdays, and the whole village is at the inn on Fridays.\n\n");
+    let mut o = String::from("Four seasons of 28 days. Every season starts on a Monday. Zephyrine's cart comes on Saturdays, and the whole town is at the inn on Fridays.\n\n");
     for (s, name) in SEASONS.iter().enumerate() {
         let _ = writeln!(o, "## {name}\n");
         table(
@@ -260,7 +260,7 @@ pub(super) fn view(key: &str) -> &str {
     }
 }
 pub(super) fn places() -> String {
-    let mut o = String::from("![Map of the village](../img/map_town.png)\n\n");
+    let mut o = String::from("![Map of the town](../img/map_town.png)\n\n");
     let all = sim::map::STATIC_MAPS.iter().filter(|m| !matches!(m, MapId::Void | MapId::LostOffice));
     let (out, inside): (Vec<MapId>, Vec<MapId>) = all.copied().partition(|m| m.outdoor());
     for (head, v) in [("Out of doors", out), ("Indoors", inside)] {
@@ -349,7 +349,7 @@ pub(super) fn shops() -> String {
                     let _ = write!(t, ", from town rank {}", s.rank);
                 }
                 if s.item.key() == "bouquet" {
-                    t = "Once a single villager is at six hearts".into()
+                    t = "Once a single neighbour is at six hearts".into()
                 }
                 format!("{} | {} | {t}", pic(s.item), gold(s.price))
             }),
@@ -367,7 +367,7 @@ pub(super) fn shops() -> String {
 }
 
 pub(super) fn rebuilding() -> String {
-    let mut o = String::from("## Town ranks\n\nRenown is how the village is doing. When it passes one of these marks the town goes up a rank, and there's something for you in the chest by the board in the square.\n\n");
+    let mut o = String::from("## Town ranks\n\nRenown is how the town is doing. When it passes one of these marks the town goes up a rank, and there's something for you in the chest by the board in the square.\n\n");
     table(
         &mut o,
         "Rank | Name | Renown | What changes | In the chest",
@@ -404,7 +404,7 @@ pub(super) fn rebuilding() -> String {
     };
     let _ = writeln!(
         o,
-        "\n## The village\n\nThe same winter the light went out, storms broke the village and families left. The jobs come up one at a time, in this order, at least {} days apart. Materials can be handed over a little at a time. While it's being built you can lend a hand once a day, for an hour and 25 stamina, and it'll be finished a day sooner.\n\n| Before | During |\n|---|---|\n| ![The tea room in ruins](../img/ruin_tearoom.png) | ![The bakery going up](../img/raise_bakery.png) |\n",
+        "\n## The town\n\nThe same winter the light went out, storms broke the town and families left. The jobs come up one at a time, in this order, at least {} days apart. Materials can be handed over a little at a time. While it's being built you can lend a hand once a day, for an hour and 25 stamina, and it'll be finished a day sooner.\n\n| Before | During |\n|---|---|\n| ![The tea room in ruins](../img/ruin_tearoom.png) | ![The bakery going up](../img/raise_bakery.png) |\n",
         works::REST
     );
     table(
@@ -470,8 +470,8 @@ pub(super) fn museum() -> String {
 }
 
 pub(super) fn inn() -> String {
-    let mut o = String::from("Most of the village eats at the Lantern Rest. From six until half past nine, or half past eleven on Fridays, the room fills with people eating, arguing, playing cards and warming their feet. Festivals that run late replace it.\n\n![An ordinary evening](../img/inn.png)\n\n## Any evening\n\n- **Sit down** in any free chair.\n- **Talk.** People say different things of an evening, and to each other too.\n- **Ring the bell** by the bar to stand a round: 15g for everybody there, and they all like you a little better. Once a night.\n- **Stroke Ballast**, the cat.\n\n## Fridays\n\n![Friday night](../img/inn_friday.png)\n\nEverybody comes. There's bunting, Caspian's fiddle and Jory's squeezebox, and a new set takes the floor every half hour.\n\n- **Dance.** Stand on the open floor and press the button you talk with. Those dancing near you like you better for it.\n- **The long table** is free. One plate gives back 80 stamina and 30 health.\n\n## Who comes on a weeknight\n\n");
-    o.push_str("Caspian, Nettie, Toby and Jory are nearly always there. Maren, Greta and Pim mostly are. Sable, Linnea and Percival come now and then, and Alder, Hesper and Tamsin seldom. Dot and Gus are working. Everybody else comes about every other night, and the children go home at eight.\n\n## What happens here\n\nSeveral of the village's own [scenes](@/story.md) happen here, some of them only on a Friday:\n\n");
+    let mut o = String::from("Most of the town eats at the Lantern Rest. From six until half past nine, or half past eleven on Fridays, the room fills with people eating, arguing, playing cards and warming their feet. Festivals that run late replace it.\n\n![An ordinary evening](../img/inn.png)\n\n## Any evening\n\n- **Sit down** in any free chair.\n- **Talk.** People say different things of an evening, and to each other too.\n- **Ring the bell** by the bar to stand a round: 15g for everybody there, and they all like you a little better. Once a night.\n- **Stroke Ballast**, the cat.\n\n## Fridays\n\n![Friday night](../img/inn_friday.png)\n\nEverybody comes. There's bunting, Caspian's fiddle and Jory's squeezebox, and a new set takes the floor every half hour.\n\n- **Dance.** Stand on the open floor and press the button you talk with. Those dancing near you like you better for it.\n- **The long table** is free. One plate gives back 80 stamina and 30 health.\n\n## Who comes on a weeknight\n\n");
+    o.push_str("Caspian, Nettie, Toby and Jory are nearly always there. Maren, Greta and Pim mostly are. Sable, Linnea and Percival come now and then, and Alder, Hesper and Tamsin seldom. Dot and Gus are working. Everybody else comes about every other night, and the children go home at eight.\n\n## What happens here\n\nSeveral of the town's own [scenes](@/story.md) happen here, some of them only on a Friday:\n\n");
     for e in DATA.events.iter().filter(|e| e.conds.iter().any(|c| c[0] == "map" && c[1] == "inn")) {
         let _ = writeln!(o, "- [{}](@/story.md), {}", story::name(&e.id), story::when(e));
     }

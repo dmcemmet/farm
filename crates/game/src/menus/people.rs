@@ -43,7 +43,7 @@ pub(super) fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let d = &DATA.npcs[i];
     cx.well(r(x, b.y + 2, b.x2() - x - 1, b.h - 4));
     if !w.npcs[i].met {
-        cx.para(x + 8, b.y + 10, 150, "You haven't met yet. Say hello when you see them around the village.", SOFT);
+        cx.para(x + 8, b.y + 10, 150, "You haven't met yet. Say hello when you see them around the town.", SOFT);
         return Out::Stay;
     }
     let l = &w.look(i);

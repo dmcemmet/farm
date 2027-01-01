@@ -19,7 +19,7 @@ say player [happy]Somebody who was tired of carrying it, perhaps.
 say pell And this letter was right at the bottom of the sack. It's been lost since the autumn, poor thing.
 emote pell !
 say pell [surprised]Well, that's odd. It's got your name on it.
-narrate It's from the mayor of a village called Wickmere. 'I'm so sorry to write with sad news. Your great-aunt Odile has died, and she has left you her farm.'
+narrate It's from the mayor of a small town called Wickmere. 'I'm so sorry to write with sad news. Your great-aunt Odile has died, and she has left you her farm.'
 narrate 'There's a letter from her too. I'm keeping it dry for you. The house needs a roof, and the fields need somebody. Please come, if you can.'
 say player [sad]Great-aunt Odile. She sent me honey every birthday. She always wrote, 'Come and see where it's made.' And I never went.
 say pell How long have you been here now?
@@ -50,11 +50,11 @@ say barnaby [happy]There you are! Mind the thistles, mind the rake, mind the... 
 move barnaby 40 24
 say barnaby I'm Barnaby Quill, and I live by the square. Oh, and I'm the mayor. I always forget to say that.
 say barnaby Your great-aunt Odile ran this place alone for thirty years. She left it to you. She was very exact about it.
-say barnaby [sad]It has run a little wild since. The storms had the roof off the barn, and the coop, and a bit of the house. The village is much the same, if I'm honest.
+say barnaby [sad]It has run a little wild since. The storms had the roof off the barn, and the coop, and a bit of the house. The town is much the same, if I'm honest.
 say barnaby Walk up to any of the ruins when you've some timber to spare. Bram's people will do the climbing.
 narrate He presses a cold iron key and a folded letter into your hand.
 say barnaby There are tools in the chest and fifteen turnip seeds from Mina at the general store. Till, plant, water. Nature does the difficult part.
-say barnaby [happy]The village is just east. Come and meet everyone! And, ah... get to bed before two in the morning. Things get strange in the dark, these days.
+say barnaby [happy]The town is just east. Come and meet everyone! And, ah... get to bed before two in the morning. Things get strange in the dark, these days.
 move barnaby 50 24
 hide barnaby
 give odile_letter 1
@@ -98,7 +98,7 @@ place barnaby 55 44 right
 place bram 57 43 down
 place hesper 60 44 left
 say barnaby Ah, @! You've caught us arguing. We do it every spring. It's about the houses.
-say bram Half the village is boarded up. Roofs in, floors gone. You'll have seen.
+say bram Half the town is boarded up. Roofs in, floors gone. You'll have seen.
 say hesper There was a winter, thirty years back. The mine flooded, the lamp went out, and the storms took the slates off like playing cards.
 say hesper [sad]People went up the coast for a season. They meant to come back. I don't think anybody ever decided not to.
 say barnaby We always say we'll mend it next year. The truth is there were never enough hands. Now there's one more pair.
@@ -160,7 +160,7 @@ place wren 50 39 down
 place barnaby 48 40 right
 say wren You're the one who mended my roof. I had a letter about you. It was mostly timber.
 say wren I haven't got the sign back up, half my books are damp and the kettle's singing flat. We're open.
-say barnaby [happy]She's home, @! Do you know how long it's been since I had to put OUT a chair for the village meeting, and not away?
+say barnaby [happy]She's home, @! Do you know how long it's been since I had to put OUT a chair for the town meeting, and not away?
 give berry_tea 1
 heart wren 80
 heart barnaby 20
@@ -250,7 +250,7 @@ place barnaby 51 82 right
 place hesper 57 82 left
 petals
 say barnaby [happy]That's the last notice on my list. I turned it over to see if there was anything on the back.
-say hesper We thought we were waiting for the village to come back. It was only waiting to be asked.
+say hesper We thought we were waiting for the town to come back. It was only waiting to be asked.
 say caspian I've written a song about a farmer who carries planks. It has nineteen verses. I'll do four.
 narrate He does all nineteen. Nobody leaves.
 heart caspian 40
@@ -356,7 +356,7 @@ say isolde [surprised]That's what Odile always said. 'Share the dark, Izzy, and 
 label m3
 narrate You hold out the four flames. She lights her lamp from your hands.
 flash 1.0
-say isolde [happy]Oh. There you are, all of you. I'd forgotten how *loud* a village is.
+say isolde [happy]Oh. There you are, all of you. I'd forgotten how *loud* a town is.
 flag isolde_free
 quest finale
 end
@@ -387,7 +387,7 @@ place ottilie 102 83 up
 place cass 99 83 up
 place player 106 79 up
 fade in
-narrate The whole village is out on Lantern Head. Nobody arranged it. Everybody simply remembered to come.
+narrate The whole town is out on Lantern Head. Nobody arranged it. Everybody simply remembered to come.
 say hesper Isolde Vane. You've still got my hair ribbon.
 say isolde [happy]You've still got my slingshot, Hesper.
 say barnaby [sad]Miss Vane, I... we... I wrote you out of the book.
@@ -839,13 +839,13 @@ look 7 6
 say barnaby Friends. Neighbours. I've got a letter here. I've been hiding it behind a hedge.
 emote mina ?
 say mina Is it the drains?
-say barnaby [sad]I wish it were. It's from the Coast Council. It says that Wickmere's charter lapses, unless the village can prove it's alive.
+say barnaby [sad]I wish it were. It's from the Coast Council. It says that Wickmere's charter lapses, unless the town can prove it's alive.
 say greta Tell them to come here and say that.
 say barnaby They want a roll. The name of every household, signed. And then they want it signed again, in ten years' time.
 wait 0.5
 narrate Nobody says anything. You can hear the fire.
 say dot Ten years. Half of us were only waiting to see out the winter.
-choice barnaby I don't know if there's a village left to count. Is there?|Count me. I'm staying.=a|I've only just got here.=b|What happens if we don't sign?=c
+choice barnaby I don't know if there's a town left to count. Is there?|Count me. I'm staying.=a|I've only just got here.=b|What happens if we don't sign?=c
 label a
 say hesper [happy]There, dear. That's one. It's always easier to count after one.
 goto on
@@ -1234,7 +1234,7 @@ goto on
 label c
 say hollis Keep it, neighbour. You've got mouths to water. But I'll not forget you said that.
 label on
-narrate They start at dawn. The line goes from the hermitage gate to the village pump. It has fifty-two people in it, and one goat.
+narrate They start at dawn. The line goes from the hermitage gate to the town pump. It has fifty-two people in it, and one goat.
 renown 30
 look player
 wait 0.6
@@ -1479,7 +1479,7 @@ goto on
 label c
 narrate Nobody needs to look round. They all know where you're standing.
 label on
-say barnaby Then that's everybody. That's a village.
+say barnaby Then that's everybody. That's a town.
 sfx fanfare
 act all cheer
 sfx cheers
@@ -1507,11 +1507,11 @@ place varley 57 43 down
 place hesper 60 44 left
 place pim 60 46 left
 fade in
-say barnaby [happy]@! Good, you're here. This gentleman came on the morning coach. He has a plan for the village, and he's brought drawings.
+say barnaby [happy]@! Good, you're here. This gentleman came on the morning coach. He has a plan for the town, and he's brought drawings.
 say varley Conrad Varley, of Varley Light and Power. I build lamps that never go out. I'd like to build the biggest of them all here, in Wickmere.
 say varley There would be a works on Lantern Head, with a tall chimney and one great lamp. The old tower would have to come down, of course. In return there'd be light in every street, all night long, and wages for three hundred people.
 say hesper Three hundred? There are hardly forty of us, dear. Where would you put them?
-say varley In new houses, madam. For those I'd need the green, the orchard, and that old graveyard by the lower street.
+say varley In new houses, madam. For those I'd need the green, the orchard, and that old graveyard over the river.
 emote hesper !
 say hesper [sad]My husband is in that old graveyard.
 say varley He would be moved with every care. I'm not a cruel man. I only think that the living should come before stones.
@@ -1520,10 +1520,10 @@ label a
 say varley Everybody says so at first. Then they see their own street lit from end to end, and they ask me why I didn't come sooner.
 goto c
 label b
-say varley Because there's glimmer under that ridge, enough of it to light the whole coast. And because this village knows better than any other what happens when a lamp goes out.
+say varley Because there's glimmer under that ridge, enough of it to light the whole coast. And because this town knows better than any other what happens when a lamp goes out.
 label c
 say barnaby Nothing is settled! He has a letter from the council that lets him draw up his plans. When they're finished, we'll all vote on them.
-say varley You'll see some pegs with yellow ribbons about the village. They only show where things will go. Good day to you all.
+say varley You'll see some pegs with yellow ribbons about the town. They only show where things will go. Good day to you all.
 move varley 57 38
 wait 1.2
 hide varley
@@ -1624,7 +1624,7 @@ place nettie 108 81 left
 place player 106 83 up
 gather 106 85
 fade in
-narrate The whole village has come out to the tower. Nobody has brought a chair, because nobody means to stay for long.
+narrate The whole town has come out to the tower. Nobody has brought a chair, because nobody means to stay for long.
 say varley You've all seen my plans. There would be three hundred wages, and light in every street. I've bought up your loans, and I could ask for the money tomorrow. I'd rather not. All I want from you is a yes.
 say dot Then ask for mine tomorrow! I'll sell soup out of a wheelbarrow before I'll vote yes because I'm frightened.
 say alder I worked under that ridge, Mr Varley. The glimmer is what keeps the dark quiet down there. If you dig it all out, you'll find out what it was holding back.
@@ -1663,10 +1663,10 @@ end
 [varley_stone]
 when=map town|flag varley_over|after 36|hour 7-18
 fade out
-scene town 87 83
-place varley 88 83 up
-place emeric 86 83 up
-place player 87 84 up
+scene town 20 17
+place varley 21 18 up
+place emeric 19 18 up
+place player 20 18 up
 fade in
 narrate The sailor's cross has a new brass plate on it. His hat is still there, and somebody has brushed it.
 say varley 'Joseph Varley, of the Margery. He came home by the light.' Thank you. I couldn't have found the words myself.
@@ -1685,4 +1685,172 @@ give ruby 1
 heart varley 60
 renown 20
 flag varley_named
+end
+
+# What the lamplighter never told anybody. It starts once the sailor in the graveyard has his name back.
+[vault_light]
+when=map town|flag varley_named|after 40|hour 19-25
+fade out
+scene town 18 24
+place player 19 26 left
+place silas 16 26 down
+night
+fade in
+narrate Every lamp in the town is lit, except for the one by the graveyard gate. Silas is standing under it with his ladder on his shoulder.
+say silas I walk past this one every night. I've told people that it's the wick.
+say silas There's nothing wrong with the wick. I put a new one in, thirty years ago, and then I shut the glass, and I've never opened it again.
+face silas right
+say silas They've put a name on the sailor's cross. Joseph Varley. I came and read it on Tuesday. I had to sit down.
+choice silas [sad]I knew a Joseph, once. He was a week old.|Who was he?=a|What's in the lamp, Silas?=b
+label a
+say silas He belonged to the lady in the vault, over there. Miss Margery. There were only four people who ever knew that, and I'm the last one.
+goto c
+label b
+say silas Something that I didn't want to find again. So I put it in the one place where nobody would look but me. And then I stopped looking.
+label c
+say silas I've tried to say it out loud. I get as far as this gate. But I think that I could show you.
+say silas Ask Juniper who Margery Quill was, first. You ought to like her before you hear what I did. And then come back here, and look in the lamp.
+quest vault
+errand vault_key
+end
+[vault_open]
+when=map crypt|flag did_vault_key
+fade out
+scene crypt 8 5
+place player 9 7 up
+place silas 8 9 up
+fade in
+move silas 7 7
+narrate It's cold, and very dry, and somebody has swept the floor. Three of the tombs are old. The last one is Margery's, and there's an empty place beside it.
+say silas It's under the candlestick. I put it there myself.
+narrate It's a sheet of good paper, folded once. 'This is the will of Margery Quill. Silas Garrow has written it down for me, because my hands are no use tonight.'
+narrate 'The money from my ships is to buy oil for the lamps of Wickmere, and to pay the man who lights them. The families of my sailors are to have the rest.'
+narrate 'I had a son. My father sent him up the coast when he was a week old, to some people called Varley. He's the master of my best ship, and he has never known why I gave her to him.'
+narrate 'I've asked him to come home, so that I can tell him. When his time comes, I'd like him to lie beside me. There is still room.'
+wait 1.2
+say silas That was the Night. Everybody else was up at the mine. I was the only one who came when she rang.
+say silas [sad]She said, 'Is the big light burning, Silas? He'll be looking for it.' And I could see the window, and she couldn't. It was black.
+say silas [sad]I said, 'It's a good one, Miss Margery.' And she smiled, and she went to sleep. She never woke up.
+say silas In the morning Nettie found a sailor on the sand. I didn't go and look. I didn't need to.
+choice silas [sad]If I'd shown them this, I'd have had to tell them what I said to her. So I shut it in here, and I hid the key.|You were being kind to her.=a|You should have told somebody.=b
+label a
+say silas I was. It was kind that night. It was only in the morning that it turned into something else.
+goto d
+label b
+say silas I know. The lamps went out one by one, because there was no money for oil. And I knew where the money was. I walked past it with my can.
+label d
+say silas Would you take it to Barnaby? I'd come with you. But I've only got the one brave thing in me today, and I've just done it.
+give testament 1
+flag vault_open
+errand testament
+end
+[vault_family]
+when=map town|flag did_testament|hour 18-25
+fade out
+scene town 18 24
+place silas 16 26 right
+place varley 19 26 left
+place barnaby 20 27 left
+place hesper 21 26 left
+place juniper 22 27 left
+place nettie 15 27 right
+place player 18 27 up
+night
+fade in
+narrate It's getting dark. Nobody has lit the lamp by the gate. Mr Varley has his hat in his hands.
+say varley You told my grandmother that the light was burning.
+say silas [sad]I did. I'm sorry. I've been sorry every night, at about this time.
+say varley What did she say, when you told her?
+say silas She said, 'Then he'll be all right.' And she shut her eyes.
+wait 1.4
+say varley [sad]I always thought that I was the only one waiting for him. I was at my window, and I thought that there was nobody in the whole world who was looking out as well.
+say varley I'd have told her the same thing, Mr Garrow. I'd have said that it was a good one.
+say barnaby Aunt Margery's money is still in the bank. It's been there for thirty years, in the name of 'Lamps'. They wrote to us every spring, and every spring I thought that it was an advertisement.
+say barnaby [happy]There's enough for oil, and for every family that lost somebody at sea. And there's your wage, Silas. There are thirty years of it.
+say silas I don't want it. I don't deserve it.
+say hesper It isn't for you, dear. It's for your roof.
+choice varley I've been thinking about where my father ought to lie. She left a place for him.|He could lie beside her at last.=a|He's been looked after where he is.=b
+label a
+say varley I thought so, too. And then Nettie showed me that there's a primrose growing on him. I don't think that he'd like to be moved.
+goto e
+label b
+say varley Yes. Nettie chose that place, and there's a primrose growing on it. I don't think that he'd like to be moved.
+label e
+say varley So I've given her his log book. It's in the empty place, next to her. She's forty steps away from him. After such a long time, I think that's near enough.
+say nettie [happy]It's nearer than most folk get.
+narrate Silas takes the ladder off his shoulder, and hooks it on to the lamp. Then he holds out his matches to Mr Varley.
+say silas Nine rungs. Mind the third.
+sfx clink
+flag vault_done
+flash 0.3
+wait 1
+narrate The light comes down over the gate, and the path, and the cross with the hat on it. It reaches as far as the door of the vault.
+say silas [happy]It's a good one.
+act all cheer
+heart silas 120
+heart varley 60
+heart barnaby 40
+heart hesper 30
+heart nettie 30
+renown 80
+end
+
+# The temple that the old miners used to talk about.
+[temple_found]
+when=map mountain|flag temple_seen|hour 7-21
+fade out
+scene mountain 12 20
+place player 14 20 left
+place alder 9 19 right
+fade in
+move alder 12 20
+narrate Alder is coming along the path towards you, faster than you've ever seen him walk. He's looking at your boots.
+say alder [surprised]What's that on your boots? That's lime. There isn't any lime in the mine. I dug in it for nine years.
+choice alder Where have you been?|There's a temple down there.=a|In a hall with statues. They're all holding lamps.=b
+label a
+say alder A temple. ...Would you say that again, slowly?
+goto c
+label b
+say alder Two rows of them? All women, and all looking at the door?
+label c
+say alder The old miners used to tell us about it. They said that if we dug far enough, we'd break into somebody's front room. We thought that they were only trying to make us laugh.
+say alder They were called the Keepers Below. They lived down there long before anybody built a tower, and they kept a light going. Nobody knows who it was for.
+say alder [sad]I'd go myself. I've been as far as the gate twice this year, and my hand won't open it.
+say alder Did you see any writing? Would you copy it down for me? Take your time. I'll put the kettle on.
+quest temple
+errand temple
+end
+[temple_bell]
+when=map mountain|flag did_temple|hour 18-25
+fade out
+scene mountain 33 14
+place alder 33 13 down
+place greta 31 14 right
+place hesper 35 14 left
+place emeric 30 15 right
+place player 33 16 up
+night
+fade in
+narrate Somebody has brought a chair. Nobody is sitting on it. Alder is standing in front of the mine gate with the bell in his hands.
+say alder I got out of there thirty years ago, and I've been standing guard over it ever since. I thought that if I stopped listening, it would all come up again.
+say alder [sad]Nobody asked me to. And I never told anybody that I was doing it. So there was nobody who could say, 'That's enough, Alder.'
+wait 1.2
+say greta That's enough, Alder.
+wait 1.2
+say alder [happy]Thank you, Greta.
+narrate He puts the bell into her hands. She holds it for a while. Then she gives it to Hesper, and Hesper gives it to you. It's warm.
+choice alder 'We don't fight the dark. We take turns with it.' Well, I've had my turn. Whose is it now?|It's mine.=a|It's everybody's.=b
+label a
+say alder [happy]Only until Thursday. Then it's Emeric. I'll write out a list.
+goto d
+label b
+say alder [happy]Yes. I think that's what they meant. I'll write out a list.
+label d
+say greta I'll do Mondays. I'm awake in any case.
+narrate They hang the bell beside the gate. Nobody has ever heard it ring. But everybody who goes down puts a hand on it, and it's always warm.
+flag quiet_bell
+heart alder 120
+heart greta 50
+heart hesper 30
+renown 60
 end

@@ -103,7 +103,7 @@ f.varley_here+!f.varley_over: Four people have asked me for something to help th
 * There are three frogs in it. One of them is sitting on a little wooden sign that says 'Tomas'.
 ? He'd love it. > +35 > Tomas would have climbed straight in, with his shoes on. ...I've closed the notebook. I haven't put it away, you understand. I've just closed it.
 ? They look very healthy. > +35 > [happy]They're in peak condition. I examine them weekly. The big one doesn't care for me at all.
-== The Night School :: Linnea is training the village to look after one another.
+== The Night School :: Linnea is training the town to look after one another.
 - I've done the sums. There's one of me, and there are more of you every year. If I break a leg, you're all doomed.
 - So I'm teaching. Sable's helping. She says 'gruesome' far too often, and with far too much relish.
 ? Who's your best pupil? > +35 > Dot. She's got steady hands, and she doesn't faint. And Hollis can calm anyone down. He just talks to them as though they were calves.
@@ -112,10 +112,10 @@ f.varley_here+!f.varley_over: Four people have asked me for something to help th
 - [sad]I've a temperature of thirty-nine. I'd like it recorded that I'm perfectly fine. Why are there two of you?
 ? Back to bed. Now. > +40 > You can't order me about, when I'm the... oh. Oh, that's a very nice pillow. And you've brought soup? You're quite good at this.
 ? I've cancelled your patients. > +40 +sable:20 > You can't cancel my patients! Who's going to do the knees? SABLE'S doing the knees? ...All right. She's ready for it. But don't tell her that I said so.
-* She's asleep before you've closed the curtain. On the desk are nine cards from the village, and a jar of honey tonic.
+* She's asleep before you've closed the curtain. On the desk are nine cards from the town, and a jar of honey tonic.
 == Her Mother's Bag :: Linnea's mother came to visit the clinic.
 - My mother's here, and she's inspected the clinic. She even ran a finger along the top of the door, @. The TOP.
-- She's a legend, in the city. I always thought that she'd be disappointed. One village. One pond.
+- She's a legend, in the city. I always thought that she'd be disappointed. One town. One pond.
 ? What did she say? > +45 > She said, 'You know all their names.' That's all. Then she gave me her bag. The leather one. She's had it for forty years. I can't put it down.
 ? Show her the frogs. > +45 > I did show her the frogs. She sat with them for an hour, and then she said, 'I had a Tomas, too.' In all those years, she'd never told me. We both cried, very hygienically.
 == The Second Doctor :: A new doctor came to work alongside Linnea.

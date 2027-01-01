@@ -105,7 +105,7 @@ The game thinks in English. Rules, saves and scripts never see a translation; `s
 | To add | Edit | Then |
 |---|---|---|
 | a crop, fish, item, recipe | `crates/sim/data/*.txt` | `harness docs`; icons come from the item's shape and colours |
-| a villager | `npcs3.txt`: look, tastes, routine, lines | add them to the end, since saves go by position; their conversations go in `data/talk/<id>.txt` |
+| a neighbour | `npcs3.txt`: look, tastes, routine, lines | add them to the end, since saves go by position; their conversations go in `data/talk/<id>.txt` |
 | something to say | `data/talk/<id>.txt`; `_banter.txt` for what they say to each other; `_together.txt` for outings | the format is described in [Design](DESIGN.md#talking); `cargo test -p sim --test talk` proofreads it |
 | a neighbour's notice | `errands.txt` | the format is at its top |
 | a scene with dialogue | `events.txt` | commands are listed at its top |

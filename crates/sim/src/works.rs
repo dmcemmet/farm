@@ -1,4 +1,4 @@
-//! Mending Wickmere: one job at a time, the village puts itself back together, and people come home to it.
+//! Mending Wickmere: one job at a time, the town puts itself back together, and people come home to it.
 use crate::data::*;
 use crate::map::*;
 use crate::world::*;
@@ -18,7 +18,7 @@ pub struct Site {
     pub shut: Option<MapId>,
     /// There is nothing on the plot yet, not even a ruin.
     pub fresh: bool,
-    /// The notice post in the village.
+    /// The notice post in the town.
     pub sign: (i32, i32),
     pub needs: &'static [(&'static str, u32)],
     pub gold: u32,
@@ -30,7 +30,7 @@ pub struct Site {
     pub folk: &'static [&'static str],
 }
 
-/// In the order the village gets round to them.
+/// In the order the town gets round to them.
 pub const SITES: [Site; 10] = [
     Site { id: "lamps", map: MapId::Town, prop: "lamppost", title: "Lamps in the Lanes", sign: (56, 40), shut: None, fresh: false, needs: &[("wood", 30), ("stone", 20), ("fiber", 10)], gold: 0, days: 1, rank: 1, renown: 20, folk: &[],
         plea: "Every street lamp in Wickmere is dark. New posts, new wicks, and we could walk home without tripping over Pim.", news: "The street lamps are mended. Wickmere will be lit tonight." },
@@ -140,12 +140,12 @@ impl World {
     pub fn shut(&self, m: MapId) -> bool {
         SITES.iter().any(|s| s.shut == Some(m) && self.stage(s.id) != Stage::Done)
     }
-    /// Where the builders are: (the village's job, the farm's).
+    /// Where the builders are: (the town's job, the farm's).
     pub(crate) fn building_at(&self) -> (Option<&'static Site>, Option<&'static Site>) {
         let up = |s: &&Site| self.stage(s.id) == Stage::Raising;
         (SITES.iter().find(up), FARM.iter().find(up))
     }
-    /// The village's job in hand: pinned up and not finished.
+    /// The town's job in hand: pinned up and not finished.
     pub fn current_work(&self) -> Option<&'static Site> {
         SITES.iter().find(|s| self.works.get(s.id).is_some_and(|w| !w.done))
     }
@@ -280,7 +280,7 @@ impl World {
         true
     }
 
-    /// Morning: finish what is due, and pin up the next job when the village is ready for it.
+    /// Morning: finish what is due, and pin up the next job when the town is ready for it.
     pub(crate) fn works_overnight(&mut self) {
         for s in &FARM {
             if self.stage(s.id) != Stage::Raising || self.works[s.id].ready.is_none_or(|d| self.day < d) {
@@ -318,7 +318,7 @@ impl World {
             return;
         }
         self.offer_work(s);
-        self.last_summary.notes.push(format!("A notice has gone up in the village: {}.", s.title));
+        self.last_summary.notes.push(format!("A notice has gone up in the town: {}.", s.title));
     }
     pub(crate) fn offer_work(&mut self, s: &'static Site) {
         self.works.insert(s.id.into(), Work { given: vec![0; s.needs.len() + (s.gold > 0) as usize], ..Default::default() });
@@ -334,7 +334,7 @@ impl World {
         }
         self.flags.insert(format!("built_{id}"));
     }
-    /// Everything in the village standing, everybody moved in and the farmhouse snug, for old saves, pictures and tests.
+    /// Everything in the town standing, everybody moved in and the farmhouse snug, for old saves, pictures and tests.
     pub fn finish_works(&mut self, but: &[&str]) {
         self.flags.insert("works_begun".into());
         self.seen_events.insert("works_begin".into());

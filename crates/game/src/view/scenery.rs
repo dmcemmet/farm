@@ -53,7 +53,12 @@ impl View {
                     self.tree(w, c, p.x + (p.w - 1) / 2, p.y + p.h - 1, kind, 0, season, t);
                     continue;
                 }
-                // the pair on the village pond, who go somewhere warmer in winter
+                // the old orchard: in blossom, in leaf, and then hung with apples
+                "appletree" => {
+                    self.tree(w, c, p.x, p.y, 10, if season == 2 { 3 } else { 0 }, season, t);
+                    continue;
+                }
+                // the pair on the town pond, who go somewhere warmer in winter
                 "duckling" => {
                     if season == 3 {
                         continue;
@@ -102,6 +107,8 @@ impl View {
                 "counter" | "doorway" => p.w as u32,
                 "hearth" => (p.y > 1) as u32,
                 "lantern_tower" => w.flag("lantern_lit") as u32,
+                "lodge" => w.flag("vault_done") as u32,
+                "bellshrine" => w.bell_taken() as u32,
                 "mine_gate" => w.flag("mine_open") as u32,
                 "flame_shrine" => ["flame_root", "flame_tide", "flame_ember", "flame_frost"]
                     .iter()
@@ -120,11 +127,16 @@ impl View {
                 "cavelight" => m.biome,
                 "hedge" | "chair" | "armchair" | "grave" | "searock" | "anchor" | "rail" => p.var,
                 "bench" => 1,
+                "privy" | "washtub" => w.occupied(id, p.x, p.y) as u32,
                 _ => p.var % 12,
             };
+            if k == "quietbell" && !w.flag("quiet_bell") {
+                continue;
+            }
             let kh = key(k, &[]) as u32;
             // what has not been mended yet
-            let stage = w.prop_stage(id, k) as u8;
+            let (kept, burning) = if k == "lamppost" && id == MapId::Town { w.street_lamp(p.x, p.y) } else { (false, true) };
+            let stage = if kept && k == "lamppost" { 2 } else { w.prop_stage(id, k) as u8 };
             if k == "bandstand" {
                 let on = lit && stage == 2;
                 let sp = c.get("band", &[stage as u32, season as u32, on as u32], || art::ruin::bandstand(stage, season, on));
@@ -167,9 +179,9 @@ impl View {
                 self.unmended(w, c, id, k, var, (p.x, p.y, p.w, p.h), season, lit, dusk);
                 continue;
             }
-            let lit = lit && stage == 2; // broken lamps stay dark
+            let lit = if id == MapId::Mine && k == "keeper" { w.flag("quiet_bell") } else { lit && stage == 2 && burning }; // broken lamps stay dark, and so do those nobody has got round to
             if let Some(h) = art::build::height(k) {
-                let on = lit && k != "coop" && k != "barn";
+                let on = lit && !matches!(k, "coop" | "barn" | "hulk" | "crypt");
                 let sp =
                     c.get("bld", &[kh, var, season as u32, on as u32], || art::build::building(k, var, season, on).unwrap().0);
                 c.stand(sp, p.x, p.y, p.w, p.h, z, 0xffff_ffff);
@@ -201,6 +213,7 @@ impl View {
                     | "laundry"
                     | "campfire"
                     | "inncat"
+                    | "waterfall"
             );
             let fr = if k == "inncat" { slow / 2 } else { fr };
             // things that only move indoors move a little better
@@ -211,6 +224,7 @@ impl View {
                 "wallclock" | "gclock" => (t * 2.0) as u32 % 4,
                 "stove" | "candles" | "frogtank" | "quench" => slow % 4,
                 "spinwheel" => 0,
+                "waterfall" => (t * 8.0) as u32 % 4,
                 "headframe" => (t * 1.5) as u32 % 4,
                 _ => fr,
             };
@@ -241,8 +255,9 @@ impl View {
             let bob = if matches!(k, "boat" | "rowboat" | "ship" | "lilypad" | "buoy") { (slow / 2 % 2) as i32 } else { 0 };
             let z = match k {
                 "chair" | "armchair" => p.y * 16 + 2,
-                "lilypad" | "kelp" => -27000,
-                "stairs" | "mushring" | "mat" | "sill" | "tramway" => -26000,
+                "lilypad" | "kelp" | "waterfall" => -27000,
+                "puddle" | "rothole" | "chartpapers" => -26500,
+                "stairs" | "mushring" | "toadstool" | "seaweed" | "mat" | "sill" | "tramway" => -26000,
                 "rocker" => p.y * 16 + 2,
                 "logs" | "basket" => p.y * 16 + 6,
                 _ if wall_prop(k) => (p.y + 1) * 16 - 20,
@@ -269,7 +284,7 @@ impl View {
             if !id.outdoor() && z > -20000 && !wall_prop(k) && k != "doorway" {
                 c.contact(p.x, p.y, p.w, p.h)
             }
-            if k == "window" && !id.outdoor() && !lit && !w.raining() {
+            if matches!(k, "window" | "breach") && !id.outdoor() && !lit && !w.raining() {
                 // the sun comes in, and crosses the floor while the day goes by
                 let hour = w.hour();
                 let s = Sun::at(hour, w.sky(), w.sun());
@@ -413,6 +428,7 @@ impl View {
                 }
                 "mineexit" => c.light(x, y - 8, 60, 0xd8ecff, 200),
                 "window" if !dusk => c.light(x, y + 4, 34, 0xfff0d0, 60),
+                "bellshrine" => c.light(x, y - 26, 70, 0xffd890, 150),
                 "keeper" if lit => c.light(x, y - 28, 40, 0xffc468, 190),
                 "lychgate" if lit => c.light(x, y - 27, 64, 0xffc468, 200),
                 "grave" if lit && p.var % 3 == 1 => c.light(x + 6, y - 9, 22, 0xf88850, 170),

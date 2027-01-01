@@ -103,7 +103,7 @@ Chodź na tyły, coś ci pokażę. Bram wykopał mi staw, dla żab. Bardzo mały
 Są w nim trzy żaby. Jedna siedzi na drewnianej tabliczce z napisem „Tomas”.
 Byłby zachwycony. | Tomas od razu by tam wszedł, w butach. ...Zamknęłam zeszyt. Nie schowałam go, rozumiesz. Po prostu go zamknęłam.
 Wyglądają bardzo zdrowo. | Są w szczytowej formie. Badam je co tydzień. Ta duża wcale za mną nie przepada.
-Szkoła wieczorowa | Linnea uczy wieś, jak dbać o siebie nawzajem.
+Szkoła wieczorowa | Linnea uczy mieszkańców, jak dbać o siebie nawzajem.
 Policzyłam. Ja jestem jedna, a was co roku przybywa. Jeśli złamię nogę, wszyscy jesteście zgubieni.
 Więc uczę. Sable pomaga. Mówi „makabryczne” stanowczo za często i ze stanowczo zbyt wielką przyjemnością.
 Kto jest najlepszy? | Dot. Ma pewną rękę i nie mdleje. A Hollis każdego uspokoi. Mówi do ludzi po prostu jak do cieląt.
@@ -112,10 +112,10 @@ Lekarzu, ulecz się sam | Linnea zachorowała i musiała pozwolić, żeby ktoś 
 Mam trzydzieści dziewięć stopni. Proszę odnotować, że nic mi nie jest. Dlaczego widzę cię podwójnie?
 Wracaj do łóżka. Natychmiast. | Nie możesz mi rozkazywać, przecież to ja jestem... och. Och, jaka miła poduszka. A to zupa? Całkiem dobrze ci to idzie.
 Odwoła{łem|łam} twoich pacjentów. | Nie możesz odwołać mi pacjentów! Kto zrobi kolana? SABLE robi kolana? ...No dobrze. Jest na to gotowa. Ale nie mów jej, że to powiedziałam.
-Zasypia, zanim zaciągniesz zasłonę. Na biurku leży dziewięć kartek od wsi i stoi słoik miodowego toniku.
+Zasypia, zanim zaciągniesz zasłonę. Na biurku leży dziewięć kartek od sąsiadów i stoi słoik miodowego toniku.
 Torba matki | Do przychodni przyjechała matka Linnei.
 Jest tu moja matka i zrobiła w przychodni obchód. Przejechała nawet palcem po górze drzwi, @. Po GÓRZE.
-W mieście jest legendą. Zawsze myślałam, że będzie rozczarowana. Jedna wieś. Jeden staw.
+W mieście jest legendą. Zawsze myślałam, że będzie rozczarowana. Jedno miasteczko. Jeden staw.
 Co powiedziała? | Powiedziała: „Znasz ich wszystkich po imieniu”. I tyle. A potem dała mi swoją torbę. Tę skórzaną. Ma ją czterdzieści lat. Nie mogę jej odstawić.
 Pokaż jej żaby. | Pokazałam jej żaby. Przesiedziała z nimi godzinę, a potem powiedziała: „Ja też miałam swojego Tomasa”. Tyle lat, a nigdy mi o tym nie mówiła. Obie płakałyśmy, bardzo higienicznie.
 Drugi lekarz | Do pracy z Linneą przyjechał nowy lekarz.

@@ -140,7 +140,7 @@ Coś dla nas? | Rachunek i pióro mewy. Pióro bez znaczka. | To od Finna. Dawaj
 Najpierw pięta. | Tak jest, pani Stone. | Słyszałam palce.
 Jest coś? | Dziś nic, proszę pani. | To świetnie. Wejdź i nie doręczaj.
 Od kogo Wren dostała list? | Od kogoś, kto umie pisać. | To zawęża krąg.
-A jeśli zażąda pieniędzy, Barnaby? | To wszyscy się dorzucimy. Od tego jest wioska.
+A jeśli zażąda pieniędzy, Barnaby? | To wszyscy się dorzucimy. Od tego jest miasteczko.
 Rano miałam trzy paliki między śliwami. | A teraz? | Teraz mam trzy podpórki do pomidorów. Porządne drewno.
 Czy pan Varley to zły człowiek? | Jeszcze nie wiem. Źli ludzie zwykle nie dziękują za zupę.
 Zagłosujesz za fabryką, {b}? | Nie. Lubię słyszeć morze.
@@ -148,3 +148,11 @@ Trzystu nowych sąsiadów. Wyobrażasz to sobie? | Nie sposób by było zapamię
 Nie ma już żadnych palików. | Wiem. A i tak ciągle się za nimi rozglądam.
 Masz ojcowskie uszy, wiesz? | Nikt mi tego nigdy nie mówił.
 Jadłeś coś dzisiaj, kochany? | Tak, dziękuję. ...Nie. Nie jadłem.
+Spóźniasz się o cztery minuty. | To twoje słońce się śpieszy. | Porozmawiam z nim.
+Skręcisz sobie na tym kark. | Ta drabina ma na to pięćdziesiąt sześć lat. | Czeka, aż przestanę patrzeć.
+Ile ci jeszcze zostało? | Mniej, niż jak ostatnio pytałeś. | A TERAZ ile?
+Masz szalik, Silas? | Mam, pani Hesper. Nawet dwa.
+Dzień dobry! | Dobry? A ja już chciałem powiedzieć dobranoc.
+Czy Rada może coś dla ciebie zrobić? | Może potrzymać drabinę z drugiej strony.
+Z góry widzę wszystkie twoje, wiesz? | A ja twoją spod koryta.
+Zmierzyłem. Na jedną latarnię potrzebujesz dwóch minut. | O ile nikt nie powie „dobry wieczór”.

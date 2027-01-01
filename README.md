@@ -2,7 +2,7 @@
 
 ![Lantern Head at dusk](docs/img/title.png)
 
-A farming game about a village that has been getting darker for thirty years, and the person who inherits the farm at the edge of it. You grow things, make friends, go down the mine, and find out why the great lantern on the headland went out.
+A farming game about a town that has been getting darker for thirty years, and the person who inherits the farm at the edge of it. You grow things, make friends, go down the mine, and find out why the great lantern on the headland went out.
 
 It takes after *Stardew Valley* and *Fields of Mistria*, and leans towards the second: a jump button, swimming off any shore, a town that ranks up as you help it, perks bought with Essence, a little magic, and a story with a spirit in it.
 
@@ -14,7 +14,7 @@ Playable in **English and Polish** (*po polsku!*). The game follows your system'
 
 ## Contents
 
-- [Play it](#play-it) · [The story](#the-story) · [The farm](#the-farm) · [The village](#the-village) · [The wilds](#the-wilds) · [The mine](#the-mine) · [Festivals](#festivals) · [Controls](#controls) · [Easy on the battery](#easy-on-the-battery) · [For developers](#for-developers)
+- [Play it](#play-it) · [The story](#the-story) · [The farm](#the-farm) · [The town](#the-town) · [The wilds](#the-wilds) · [The mine](#the-mine) · [Festivals](#festivals) · [Controls](#controls) · [Easy on the battery](#easy-on-the-battery) · [For developers](#for-developers)
 
 ## Play it
 
@@ -72,13 +72,13 @@ Your great-aunt Odile kept Wickfield Farm alone for thirty years, and has left i
 
 On an early night a lantern-moth called Vesper wakes in the Whisperwood. The lantern had four flames. Each can be coaxed back with an offering, and each brings a memory with it. The last thing you need is at the hundredth floor of the mine.
 
-It unfolds over five acts and a finale at whatever pace you farm. Then the village has a story of its own to get on with, ten years long: ships, a flood, an election, a drought, homecomings and goodbyes, played out in animated scenes.
+It unfolds over five acts and a finale at whatever pace you farm. Then the town has a story of its own to get on with, ten years long: ships, a flood, an election, a drought, homecomings and goodbyes, played out in animated scenes.
 
 ![The night of the flood](docs/img/cut_flood.png)
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-eight villagers" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all thirty-eight neighbours" width="100%">
 
-**Thirty-eight people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+**Thirty-eight people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the neighbours' own sprites seen close up, and have six moods.
 
 **A hundred conversations each, and more.** Everybody has their own way of speaking and their own ten-chapter story, told a little at a time as you grow close: somebody is grieving, somebody is secretly in love, somebody is thinking of leaving. Your answers matter to them and to each other, there are no wrong ones, and nothing is ever missed by being busy. They gossip among themselves, go fishing together on their days off, and pin up small jobs that grow out of their own lives.
 
@@ -110,7 +110,7 @@ A farm a few good years in, through the seasons:
 
 <img src="docs/img/items.png" alt="Every item in the game" width="100%">
 
-## The village
+## The town
 
 ![The Long Lantern lit again, out on the headland](docs/img/town_lantern.png)
 
@@ -138,9 +138,9 @@ Fill requests from the board and ship goods to earn renown. Renown raises the **
 
 ### Mending it
 
-The winter the lantern went out, storms took the roofs and half the village left up the coast. You arrive to dark street lamps, a dry fountain and boarded windows. As the village grows, notices go up one at a time at ten places. Bring timber, stone and gold in whatever amounts you have, then lend a hand on the scaffolding to finish sooner.
+The winter the lantern went out, storms took the roofs and half the town left up the coast. You arrive to dark street lamps, a dry fountain and boarded windows. As the town grows, notices go up one at a time at ten places. Bring timber, stone and gold in whatever amounts you have, then lend a hand on the scaffolding to finish sooner.
 
-Mended houses bring people home: a bookseller, a schoolteacher, a fishing family, a clockmaker and a painter. Later come two things the village never had, a bakery and a bandstand. Everyone who moves in has a routine, opinions and a birthday.
+Mended houses bring people home: a bookseller, a schoolteacher, a fishing family, a clockmaker and a painter. Later come two things the town never had, a bakery and a bandstand. Everyone who moves in has a routine, opinions and a birthday.
 
 | Before | During | After |
 |---|---|---|
@@ -158,7 +158,7 @@ The museum wants one of everything you dig up. The smith improves tools, the car
 | **Your bag** | **Skills** |
 | ![The bag](docs/img/menu_bag.png) | ![The skills page](docs/img/menu_skills.png) |
 
-![The village on the map page](docs/img/map_town.png)
+![The town on the map page](docs/img/map_town.png)
 
 ## The wilds
 
@@ -198,7 +198,7 @@ Doing things well leaves **Essence**, which buys 27 perks and fuels four spells.
 
 Eight a year, each with something to do: a hunt, a dance, a shared pot, floating lamps, a judged display, a night maze, an ice-fishing derby and a secret gift. Other events come unannounced, including meteors, auroras, weddings, and a few that wait for a later year.
 
-The **[wiki](docs/wiki/README.md)** describes everything in the game: a page for each villager, every crop, fish, item and recipe, the shops, the mine, the festivals and the story. It gives everything away.
+The **[wiki](docs/wiki/README.md)** describes everything in the game: a page for each neighbour, every crop, fish, item and recipe, the shops, the mine, the festivals and the story. It gives everything away.
 
 ## Controls
 

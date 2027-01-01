@@ -21,7 +21,7 @@ Jak miło, że o mnie myślisz. Dziękuję.
 Ach. No cóż. Liczy się gest.
 Daj mi znać, kiedy zaczynamy!
 [hesper]
-Najstarsza we wsi
+Najstarsza w miasteczku
 Odile? Nie... nie, ona była niższa. Podejdź bliżej, skarbie, niech cię zobaczę. Moje oczy widzą tylko wtedy, kiedy im się chce.
 Gdy byłam mała, nocą cała dolina była złota. Nawet na farmie dało się czytać bez lampy.
 Robię na drutach, żeby ręce pamiętały różne rzeczy za mnie.
@@ -45,7 +45,7 @@ Widziałam osiemdziesiąt takich świąt. Ale w tak dobrym towarzystwie jeszcze 
 Gospodyni „Pod Latarnią”
 Wchodź, złotko, bo wieje! Jestem Dot, a to gospoda „Pod Latarnią”. Pierwsze kakao za darmo, na drugim zdzieram.
 Gorące jedzenie, ciepłe krzesła, zimne plotki. Co podać?
-W piątkowe wieczory wali tu cała wieś. Najlepsze miejsce, żeby złapać tych, których nie możesz znaleźć.
+W piątkowe wieczory wali tu całe miasteczko. Najlepsze miejsce, żeby złapać tych, których nie możesz znaleźć.
 Gus gotuje z sercem i o wiele za dużą ilością pieprzu.
 Sezon na błoto. Cztery razy myłam tę podłogę, a jest dopiero jedenasta.
 Okna otwarte, muzyka na zewnątrz, komary do środka. Lato!
@@ -225,7 +225,7 @@ Och, dotknij! No dotknij! Jaki świat jest cudowny w dotyku!
 Jakie to śliczne.
 Dziękuję, kotku.
 Zawinę to. Żeby nie patrzeć.
-Pół wsi ma na sobie moje szaliki. Wcale nie płaczę.
+Pół miasteczka ma na sobie moje szaliki. Wcale nie płaczę.
 [alder]
 Pustelnik z grani
 ...Ach. Wybacz. Od wtorku z nikim nie rozmawiałem. Pokój twoim polom. Jestem Alder.

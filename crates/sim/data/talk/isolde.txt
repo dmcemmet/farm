@@ -130,7 +130,7 @@ lit+b: Rufus knocks. Every morning. Even when there's nothing. He says, 'Nothing
 ? Where will you send it? > +50 > I read it out of your kitchen window. I hope you don't mind. You were out with the cows, so I opened it as wide as it'd go, and I read it LOUD. And I swear to you, @, somebody threw a turnip.
 == Breakfast :: Ten years on, Isolde asks you to come to breakfast.
 - Come to breakfast with us. I mean it, right now. I know that you've already eaten. Come ANYWAY.
-* The tower door is open. There's a long table, outside, on the headland, in the sun. The whole village seems to be sitting at it, and passing the jam. There are two seats left.
+* The tower door is open. There's a long table, outside, on the headland, in the sun. The whole town seems to be sitting at it, and passing the jam. There are two seats left.
 - I used to think about this. This, EXACTLY this. I had it all laid out, in my head. Who'd be next to who. Who'd burn the toast. It's what I held the door shut WITH.
 ? Is it how you imagined it? > +50 > No, it's louder. Pim's got egg on the ceiling, and we're out of doors, so we haven't got a ceiling. And Hesper's called me by the wrong name twice. [love]And somebody I hadn't even thought of is sitting in the best seat. I didn't know you, you see. I'd left a gap. I didn't know what it was for.
 ? They saved you some. > +50 > [love]They saved me some. ...Oh, look at me. I got through thirty years without a peep, and it's a boiled egg that finishes me off. Now sit DOWN, and pass me the salt. Reach right across somebody.

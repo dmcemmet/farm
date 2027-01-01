@@ -570,6 +570,22 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             im.poly(&[(15.0, 5.0), (21.0, 7.0), (15.0, 8.0)], rgb(0xe8a838));
             im.set(14, 5, rgb(0x2a2428))
         }
+        // no doormat here: daylight, and sand trodden in
+        "mat" if style == "hull" => {
+            im = Img::new(40, 18);
+            for y in 0..16 {
+                let (a, b) = ((hash(y / 4, 1, 93) % 6) as i32, (hash(y / 4, 2, 93) % 6) as i32);
+                for x in a..40 - b {
+                    let l = 0.5 - (15 - y) as f32 * 0.09 - (hash(x, y, 94) % 3) as f32 * 0.3;
+                    im.set(x, y, tone(rgb(0xe0cc98), l))
+                }
+                if y % 4 != 3 {
+                    im.rect(a - 1, y, 2, 1, rgb(0xa08c74));
+                    im.rect(39 - b, y, 2, 1, rgb(0x5c4c40))
+                }
+            }
+            return Some(im);
+        }
         "mat" => {
             im = Img::new(32, 13);
             let r = ramp(if style == "clinic" { 0x8aa8a4 } else { 0xb09468 });

@@ -213,10 +213,21 @@ impl World {
     /// Saves from before the shops were laid out afresh and the beach grew its islets: whatever was put down in them
     /// moves to the nearest open floor, clear of the doors, and nobody wakes up inside a wall.
     pub(crate) fn settle_rooms(&mut self) {
-        for id in STATIC_MAPS {
-            if id.outdoor() && id != MapId::Beach || matches!(id, MapId::Void | MapId::FarmHouse) {
-                continue;
+        let rooms = |id: &MapId| !(id.outdoor() && *id != MapId::Beach || matches!(id, MapId::Void | MapId::FarmHouse));
+        self.settle(STATIC_MAPS.into_iter().filter(rooms))
+    }
+    /// The same for the country round about, when the roads and the river have moved.
+    pub(crate) fn settle_wilds(&mut self) {
+        for id in [MapId::Forest, MapId::Mountain] {
+            let map = static_map(id);
+            if let Some(o) = self.objs.get_mut(&id) {
+                o.retain(|p, o| o.placed() || map.wild[(p.1 * map.w + p.0) as usize])
             }
+        }
+        self.settle([MapId::Beach, MapId::Forest, MapId::Mountain].into_iter())
+    }
+    fn settle(&mut self, maps: impl Iterator<Item = MapId>) {
+        for id in maps {
             let map = static_map(id);
             let door = |x: i32, y: i32| map.warps.iter().any(|w| (w.x - x).abs() <= 1 && (w.y - y).abs() <= 2);
             let bad = |x: i32, y: i32| !map.inside(x, y) || map.is_solid(x, y) || map.at(x, y) == G::Water || door(x, y);
@@ -297,9 +308,14 @@ impl World {
 
     pub(super) fn spawn_forage(&mut self) {
         let s = self.season();
-        for (id, n, cap) in
-            [(MapId::Forest, 6, 18), (MapId::Town, 3, 7), (MapId::Mountain, 3, 9), (MapId::Beach, 3, 8), (MapId::Farm, 1, 4)]
-        {
+        for (id, n, cap) in [
+            (MapId::Forest, 6, 18),
+            (MapId::Town, 3, 7),
+            (MapId::Mountain, 3, 9),
+            (MapId::Beach, 3, 8),
+            (MapId::Cove, 2, 6),
+            (MapId::Farm, 1, 4),
+        ] {
             let have =
                 self.objs.get(&id).map(|o| o.values().filter(|v| matches!(v, Obj::Forage(_) | Obj::Dig)).count()).unwrap_or(0);
             if have >= cap {
@@ -314,12 +330,12 @@ impl World {
                         continue;
                     }
                     // plants want soil, all round
-                    if id != MapId::Beach && !map.verdant(x, y) {
+                    if !matches!(id, MapId::Beach | MapId::Cove) && !map.verdant(x, y) {
                         continue;
                     }
                     let o = if self.rng.chance(0.18) {
                         Obj::Dig
-                    } else if id == MapId::Beach {
+                    } else if matches!(id, MapId::Beach | MapId::Cove) {
                         Obj::Forage(it(self.rng.pick(&SHORE)))
                     } else {
                         Obj::Forage(it(self.rng.pick(FORAGE[s])))

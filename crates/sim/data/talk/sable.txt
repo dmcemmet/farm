@@ -3,7 +3,7 @@ a: If you've come for a love potion, I sell soup. The results are comparable.
 a: Do you know what most ailments are? Lack of sleep and an unsent letter.
 a: You're standing in my moonlight. It's daytime, but I like to plan ahead.
 a: Tell me, do you believe in signs? | Of course. > +5 > Good. That one says 'Mind the bog'. I'd believe it. | Not really. > +5 > [happy]Excellent. Nor do I. It's terribly bad for business.
-a: The villagers think I dance in the woods at midnight. I'm usually asleep by ten past.
+a: People in town think I dance in the woods at midnight. I'm usually asleep by ten past.
 a: Pick a mushroom you don't know, and you'll soon know it very well indeed.
 a+eve: Night is only the day with its coat off. There's nothing to be afraid of. Mostly.
 b: I have tolerated you for some weeks now, and I find I'd notice if it stopped.
@@ -106,7 +106,7 @@ f.varley_over: Mr Varley asked me which star was the brightest. I showed him. He
 - It was my grandmother's. She'd put it on when she was scared, so that people would look at the hat.
 ? Are you scared now? > +35 > Now? No. It's odd. I put it on this morning purely because it's a good hat.
 ? It suits you. > +35 > [love]She'd have liked you. She'd have said something dreadful first, and then she'd have fed you.
-== An Apprentice, Regrettably :: Linnea and Sable are teaching the village first aid together.
+== An Apprentice, Regrettably :: Linnea and Sable are teaching the town first aid together.
 - Linnea wants us to teach a joint class, with her bandages and my herbs. I told her that I'd sooner eat the hat. ...It's on Thursday.
 - Nineteen people came to the class. NINETEEN! And one of them asked a good question. I felt something in my chest, and I believe it was joy. Ghastly.
 ? You're a good teacher. > +35 +linnea:20 > I'm frightening, and I'm accurate. It turns out that's most of teaching.

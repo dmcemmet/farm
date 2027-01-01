@@ -8,6 +8,7 @@ use std::f32::consts::{PI, TAU};
 mod fight;
 pub(crate) mod floors;
 mod minds;
+mod temple;
 use floors::spawn;
 pub use floors::TREASURE;
 
@@ -190,6 +191,8 @@ pub enum FloorKind {
     Treasure,
     Fountain,
     Boss,
+    /// The one that was built, and not dug.
+    Temple,
 }
 
 pub struct Mine {

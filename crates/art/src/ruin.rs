@@ -498,7 +498,7 @@ pub fn plot(w: i32, h: i32, season: usize) -> Img {
     im
 }
 
-/// An eight-sided shelter for the village band. 0 pegged out, 1 going up, 2 finished.
+/// An eight-sided shelter for the town band. 0 pegged out, 1 going up, 2 finished.
 pub fn bandstand(stage: u8, season: usize, lit: bool) -> Img {
     if stage == 0 {
         return plot(5, 3, season);

@@ -73,3 +73,41 @@ fn done_soil_is_left_alone() {
         w.p.act = None
     }
 }
+
+/// A bridge has water under it and a road at both ends, and street lamps stand in streets.
+#[test]
+fn bridges_lead_somewhere() {
+    for id in [MapId::Town, MapId::Forest, MapId::Mountain, MapId::Farm] {
+        let m = static_map(id);
+        let mut seen = std::collections::HashSet::new();
+        for y in 0..m.h {
+            for x in 0..m.w {
+                if m.at(x, y) != G::Plank || !seen.insert((x, y)) {
+                    continue;
+                }
+                let (mut todo, mut all) = (vec![(x, y)], vec![]);
+                while let Some(t) = todo.pop() {
+                    all.push(t);
+                    for d in [(1, 0), (-1, 0), (0, 1), (0, -1)] {
+                        let n = (t.0 + d.0, t.1 + d.1);
+                        if m.at(n.0, n.1) == G::Plank && seen.insert(n) {
+                            todo.push(n)
+                        }
+                    }
+                }
+                let (l, r) = (all.iter().map(|t| t.0).min().unwrap(), all.iter().map(|t| t.0).max().unwrap());
+                let road = |x: i32| all.iter().any(|t| matches!(m.at(x, t.1), G::Dirt | G::Cobble | G::Sand));
+                let wet = |d: i32| all.iter().any(|t| m.at(t.0, t.1 + d) == G::Water);
+                // a jetty is allowed to stop
+                assert!(road(l - 1) || road(r + 1), "{id:?}: nothing leads to the boards at {x},{y}");
+                assert!(wet(1) || wet(-1), "{id:?}: dry boards at {x},{y}");
+                if id != MapId::Town {
+                    assert!(road(l - 1) && road(r + 1), "{id:?}: the bridge at {x},{y} ends in the grass")
+                }
+            }
+        }
+    }
+    for id in sim::map::STATIC_MAPS {
+        assert!(id == MapId::Town || static_map(id).props.iter().all(|p| p.kind != "lamppost"), "{id:?} has street lamps");
+    }
+}

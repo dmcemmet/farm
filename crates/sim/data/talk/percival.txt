@@ -17,7 +17,7 @@ b: I'm a coward about a great many things, such as spiders, and heights. And poe
 b: Poppy handed in her homework with footnotes. One of them just said, 'Ask me about this in private.'
 b: Ambrose came to speak to the class about time. He finished at exactly the minute he'd said he would. They were speechless. So was I.
 b: I found an old school register. Somebody had written, 'Front row, by the window: I. Vane. Talks.' That's all it said about her. I thought that it was rather a good report.
-b: The village is the real classroom. I merely keep the coats.
+b: The town is the real classroom. I merely keep the coats.
 b: I had a dream that I was teaching, and I'd no trousers on. The children were very kind about it. Finn lent me a towel.
 b: I've a terrible fear that somebody will find out that I don't know very much. I only know where it's kept.
 c: I told the children that a friend's somebody who makes your day longer. In a good way. And they all wrote down your name. I'd only asked for an example.
@@ -46,7 +46,7 @@ inn: I've sat by the door. It's so that I can count. Everybody's here. That's su
 inn+b: She's got her book with her again, but she hasn't opened it. ...Who? Nobody. I was speaking generally, of someone.
 inn+c: I had a second cider, and I conjugated something. I don't think that anybody minded.
 party: I danced! With a person! I counted the steps out loud, but I DANCED!
-party+c: Do you see them? The whole register's here, everybody in the village, in one room, making a frightful noise. I'd not mark down a single one.
+party+c: Do you see them? The whole register's here, everybody in the town, in one room, making a frightful noise. I'd not mark down a single one.
 dark: I teach them the coast by the old map. It's got a lighthouse on it with rays coming out. They always ask me when it's going to be switched on. I say, 'After break.'
 lit: Pim put up his hand, and he said, 'Sir, is it after break now?' I couldn't answer him, so I just nodded. I nodded for quite some time.
 y2: I've got nine pupils now! NINE! I had to borrow a bench from the bandstand, and there's a waiting list for the ink!

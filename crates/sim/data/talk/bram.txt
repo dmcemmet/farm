@@ -33,7 +33,7 @@ spring+b: This is the week that I do Ilse's bench. I sand it back, and I oil it.
 spring+c: Foxgloves are out, at the edge of the wood. She used to say that they looked like they were listening. I went and looked. They do.
 summer+a: I work in the shade, and I move when it moves. My dad taught me that. It's most of what he taught me.
 summer+b: I built the boy a tree house once. He was six. He never came down until he was ten.
-summer+c: The boy and me ate our supper outside, and he told me the names of all the birds. I built this village, and I never knew what was living on it.
+summer+c: The boy and me ate our supper outside, and he told me the names of all the birds. I built this town, and I never knew what was living on it.
 fall+a: Get your timber under cover. And yourself.
 fall+b: It was the fall when she went. She took ill on the Monday, and... anyway. Mind that board when you go. It's loose.
 fall+c: I'll tell you this, because it's you. I still set the second cup out for her, and I pour it away after. I don't think there's any harm in it.

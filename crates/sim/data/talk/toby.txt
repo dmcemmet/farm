@@ -118,7 +118,7 @@ fall+b: Mister Alder has his bread with no salt, 'cause he says that he's not us
 - She says it's only her knees. I've got the bakery and I'm forty steps away, and it feels like the city all over again.
 ? She raised you to have your own door. > +40 +dot:20 > That's what she said, in those exact words! Have you two been talking about me? ...You've been talking about me.
 ? Take one evening a week. > +35 +dot:30 > Tuesdays! I'll do Tuesdays. She'll sit there and tell me I'm doing it wrong. She'll love it.
-== The Little Baker :: A child in the village wants to learn from Toby.
+== The Little Baker :: A child in the town wants to learn from Toby.
 - There's a tiny person who comes in every day and stands there. She can't see over the counter. I can only see the bow.
 - Today I looked over, and she'd made a bun out of mud. It had really good SHAPE, @.
 ? Get her a stool. > +40 > I've made her one! It's got three steps! She called my sourdough 'a bit proud'. She's six! She's RIGHT!

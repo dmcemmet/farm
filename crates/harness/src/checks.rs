@@ -73,7 +73,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         }
         Ok(())
     }),
-    ("every villager has their own face", || {
+    ("every neighbour has their own face", || {
         same(DATA.npcs.iter().map(|n| (n.id.clone(), art::bust::portrait(&n.look, "", 1))), 2500)
     }),
     ("every mood shows", || {
@@ -87,7 +87,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         }
         Ok(())
     }),
-    ("every villager has their own sprite", || {
+    ("every neighbour has their own sprite", || {
         same(DATA.npcs.iter().map(|n| (n.id.clone(), art::chars::sprite(&n.look, Dir::Down, art::chars::Pose::Walk(0)))), 200)
     }),
     ("portraits fill their frame", || {

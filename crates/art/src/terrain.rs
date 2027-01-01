@@ -404,7 +404,7 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                 G::Plank => {
                     let indoor = !outdoor;
                     let b = rgb(if indoor { 0x9a6844 } else { 0xb48450 });
-                    let run_v = m.id == sim::MapId::Beach && ty < 34;
+                    let run_v = m.id == sim::MapId::Beach && ty < 34 && tx > 20;
                     let (a, q) = if run_v || indoor { (y, x) } else { (x, y) };
                     let k = a.rem_euclid(6);
                     let v = hf(a.div_euclid(6), (q / 40) * 3, 7) - 0.5;
@@ -434,6 +434,27 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                         l -= 1.1
                     } else if slab < 0.16 && e > 0.0 {
                         l += 0.7
+                    }
+                    if m.style == "temple" {
+                        // pale slabs laid by hand, and a darker walk up the middle with a bronze line on either side
+                        let mid = (x - 15 * 16 - 8).abs();
+                        let walk = mid < 26 && y > 8 * 16;
+                        let (kx, ky) = if walk { (x % 16, y % 16) } else { ((x + (y / 24 % 2) * 16) % 32, y % 24) };
+                        let c = rgb(if walk { 0x6c7468 } else { 0x8c8474 });
+                        let slab =
+                            hf(if walk { x / 16 } else { (x + (y / 24 % 2) * 16) / 32 }, y / if walk { 16 } else { 24 }, 34);
+                        let mut l = (slab - 0.5) * 1.1 + (noise(x as f32 / 40.0, y as f32 / 30.0, 35) - 0.5) * 1.6;
+                        if kx == 0 || ky == 0 {
+                            l -= 1.5
+                        } else if kx == 1 || ky == 1 {
+                            l += 0.5
+                        }
+                        if (26..28).contains(&mid) && y > 8 * 16 {
+                            px_row[x as usize] = dt(rgb(0xa08448), l * 0.5, x, y);
+                            continue;
+                        }
+                        px_row[x as usize] = dt(c, l, x, y);
+                        continue;
                     }
                     if m.biome == 4 {
                         let (kx, ky) = ((x + (y / 16 % 2) * 8) % 16, y % 16);
@@ -889,7 +910,7 @@ fn scatter(m: &Map, season: usize, im: &mut Img, tg: &dyn Fn(i32, i32) -> G) {
         }
     }
     // reeds and lily pads along quiet banks
-    if m.id != sim::MapId::Beach {
+    if !matches!(m.id, sim::MapId::Beach | sim::MapId::Cove) {
         for tx in 0..m.w {
             for ty in 1..m.h {
                 if m.at(tx, ty) != G::Water || m.id == sim::MapId::Town && tx > 80 {
@@ -898,6 +919,10 @@ fn scatter(m: &Map, season: usize, im: &mut Img, tg: &dyn Fn(i32, i32) -> G) {
                 let k = hash(tx, ty, 207);
                 let up = m.at(tx, ty - 1);
                 let side = matches!(m.at(tx - 1, ty), G::Grass) || matches!(m.at(tx + 1, ty), G::Grass);
+                // nothing roots in a torrent
+                if (-5..6).any(|d| matches!(m.at(tx - 3, ty + d), G::Cliff) || matches!(m.at(tx + 3, ty + d), G::Cliff)) {
+                    continue;
+                }
                 if (matches!(up, G::Grass) || side) && k % 3 == 0 {
                     for i in 0..5 {
                         let x = tx * 16 + 2 + i * 3 + (k % 3) as i32;
@@ -1201,10 +1226,21 @@ fn flat(m: &Map, x: i32, y: i32) -> u32 {
     match m.style.as_str() {
         "inn" => plank(0xa8683c, 6),
         "shop" => plank(0xc89c68, 8),
-        "stone" => {
+        "hull" => {
+            let c = plank(0x75604c, 6);
+            let wet = noise(x as f32 / 23.0, y as f32 / 15.0, 91);
+            if hash(x.div_euclid(21), y.div_euclid(6), 92) % 23 == 0 && y.rem_euclid(6) > 0 {
+                rgb(0x241f20)
+            } else if wet > 0.6 {
+                mix(c, rgb(0x46503e), ((wet - 0.6) * 2.2).min(0.5))
+            } else {
+                c
+            }
+        }
+        "stone" | "vault" => {
             let (i, j) = ((x + y.div_euclid(12) % 2 * 9).div_euclid(18), y.div_euclid(12));
             let (kx, ky) = ((x + y.div_euclid(12) % 2 * 9).rem_euclid(18), y.rem_euclid(12));
-            let b = rgb(0x8c8894);
+            let b = rgb(if m.style == "vault" { 0x78767a } else { 0x8c8894 });
             if kx == 0 || ky == 0 {
                 tone(b, -1.6)
             } else if kx == 1 || ky == 1 {
@@ -1253,6 +1289,8 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
     let solid = |a: i32, b: i32| matches!(m.at(a, b), G::Wall | G::Void);
     let cap = rgb(match m.style.as_str() {
         "stone" => 0x4a4454,
+        "vault" => 0x3a383e,
+        "hull" => 0x332a28,
         "museum" => 0x3e4640,
         "witch" => 0x342a26,
         "clinic" => 0x5a7080,
@@ -1314,6 +1352,8 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         "inn" => (0xe8c890, 0x8a5434),
         "shop" => (0xc8dcb0, 0xa87848),
         "stone" => (0x9a94a0, 0x6a6474),
+        "vault" => (0x84807e, 0x5c5a5e),
+        "hull" => (0x6c5846, 0x4c3e34),
         "clinic" => (0xe8f4f4, 0x88b8c0),
         "museum" => (0xc6ceb4, 0x6e5844),
         "office" => (0xb8b898, 0x5e4c3a),
@@ -1322,7 +1362,7 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         "barn" => (0xb86848, 0x8a4a34),
         _ => (0xf4dcae, 0xa87048),
     };
-    if m.style == "stone" {
+    if matches!(m.style.as_str(), "stone" | "vault") {
         let row = y.div_euclid(7);
         let q = x + row * 5;
         let (kx, ky) = (q.rem_euclid(12), y.rem_euclid(7));
@@ -1335,6 +1375,23 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         } else {
             tone(b, v * 1.4 - if k < 3 { 0.9 } else { 0.0 })
         };
+    }
+    if m.style == "hull" {
+        // her own planks, running fore and aft, with a rib every so often
+        let b = rgb(paper);
+        if x.rem_euclid(28) < 4 {
+            return tone(rgb(wood), [1.0, 0.2, -0.4, -1.6][x.rem_euclid(28) as usize]);
+        }
+        // some have sprung, and some have gone, and the wet has got into the rest
+        let gone = hash(x.div_euclid(19), k / 5, 89) % 11 == 0 && x.rem_euclid(19) > (k / 5 % 3) && k > 4;
+        if gone {
+            return if k % 5 == 0 { tone(b, 1.4) } else { rgb(0x1c1a1e) };
+        }
+        let b = if noise(x as f32 / 11.0, k as f32 / 6.0, 90) > 0.62 { mix(b, rgb(0x54644c), 0.5) } else { b };
+        return tone(
+            b,
+            (hf(x.div_euclid(37), k / 5, 88) - 0.5) * 1.0 - (k % 5 == 0) as i32 as f32 * 1.6 - (k > 25) as i32 as f32,
+        );
     }
     if m.style == "barn" {
         let b = rgb(paper);

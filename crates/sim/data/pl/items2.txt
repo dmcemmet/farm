@@ -148,3 +148,13 @@ whetstone: Osełka | Gdy masz ją w torbie, każda broń bije mocniej.
 iron_buckler: Żelazny puklerz | Gdy masz go w torbie, ciosy bolą znacznie mniej.
 carbide_lamp: Karbidówka | Gdy masz ją w torbie, widzisz w kopalni dalej.
 recipe_card: Przepis | Przepisany starannie. Kupujesz raz, umiesz na zawsze.
+grayling: Wiosenny lipień | Płetwa jak jedwabny wachlarz. Do południa już go nie ma.
+crayfish: Rak rzeczny | Chodzi tyłem i zwykle dobrze na tym wychodzi.
+burbot: Zimowy miętus | Jedyna ryba, którą cieszy mróz.
+mackerel: Makrela | W paski jak leżak i przyjeżdża na te same tygodnie.
+garfish: Zielonooścista belona | Ma zielone ości. Nikt nie wie, kogo o to spytać.
+cod: Dorsz portowy | Pół wybrzeża żyje z niego do wiosny.
+thornback: Raja kolczasta | Płaska, zła i cała w powodach, żeby ją puścić.
+vault_key: Klucz do krypty | Żelazny, z wyciętą literą Q. Trzydzieści lat leżał w oliwie.
+testament: Testament Margery | Spisany przez kogoś, komu trzęsła się ręka.
+quiet_bell: Cichy dzwon | Nigdy nie zadzwonił. Zawsze jest ciepły.

@@ -226,7 +226,7 @@ pub enum Ui {
     Cards,
     Calendar,
     Board,
-    /// A job in the village, by its id.
+    /// A job in the town, by its id.
     Works(String),
     Ship,
     Museum,
@@ -280,6 +280,9 @@ pub struct World {
     pub day: u32,
     pub weather: Weather,
     pub tomorrow: Weather,
+    /// The street lamps, and which of them are burning.
+    #[serde(default)]
+    pub lamps: crate::lamps::Lamps,
     #[serde(default)]
     pub post: crate::post::Post,
     /// Recipes learned from somebody or off a card.
@@ -379,7 +382,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 9;
+const VERSION: u32 = 10;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -487,6 +490,7 @@ impl World {
             lifted: BTreeSet::new(),
             cleared: BTreeSet::new(),
             unread: vec![],
+            lamps: Default::default(),
             drops: vec![],
             full: false,
             breaking: ((0, 0), 0),
@@ -772,6 +776,8 @@ impl World {
         self.tick_fishing(dt, c);
         self.tick_npcs(dt);
         self.tick_life(dt);
+        self.tick_lamps(dt);
+        self.tick_post();
         self.tick_banter(dt);
         self.tick_errands();
         self.tick_animals(dt);
@@ -811,7 +817,7 @@ impl World {
             }
             self.check_events();
             if (self.min as u32) / 10 == 1090 / 10 && self.inn_party() && self.p.map != MapId::Inn {
-                self.toast("It's Friday. The whole village is off to the inn.");
+                self.toast("It's Friday. The whole town is off to the inn.");
             }
             if (self.min as u32) / 10 == 1440 / 10 {
                 self.toast("It's midnight. You should get some sleep soon.");
@@ -884,6 +890,11 @@ impl World {
         }
         if w.version < 9 {
             w.settle_rooms()
+        }
+        if w.version < 10 {
+            // the graveyard went over the river, and the river went down to the sea
+            w.settle_into_new_maps();
+            w.settle_wilds()
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

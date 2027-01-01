@@ -55,7 +55,7 @@ y10: That's five hundred Saturdays, near enough. I've got a favourite. I'm not g
 a: That bottle has a storm in it. That one has a slightly smaller storm. That one's vinegar.
 b: People think a thing's worth what you pay for it. It's worth what you'd pay to have it back.
 b: Never buy a map from a man who's lost. Buy his boots. They know where they've been.
-c: I counted my friends, on the road. I used one hand. Then I got to this village, and I had to put down the reins.
+c: I counted my friends, on the road. I used one hand. Then I got to this town, and I had to put down the reins.
 b: Juniper offered me a fair price for a very old book. I told her what was in it. She offered me more. I told her what was REALLY in it, and she had to sit down on the cheese.
 a: Mind the hen, she's stock. I've sold her nine times, but she always comes back. She likes the walk.
 b: Greta told me that my steel was soft. I told her that hers was too. It's the nicest talk that I've had in years.
@@ -106,7 +106,7 @@ y8+b: The little girl, Tilly, sold Greta a thimble. GRETA. I have to go and lie 
 ? Talk to Hollis. > +40 +hollis:20 > He put his ear on her side, and he listened for ever so long. He said, 'Ain't nothing wrong with her, ma'am. She just found out that there's grass.' And he didn't charge me. I didn't know what to do with my hands.
 ? Rest here for a few days. > +40 +hollis:10 > A few DAYS? In a ROW? I'd have to see the same moon from the same side twice! ...Is there a kettle, at the ranch?
 == Tuesday :: Zephyrine spent her first Tuesday in Wickmere.
-- So, I've had a Tuesday in your village. I stood in the middle of the square, and there was no market in it. All these years, and I didn't know that there was a square UNDERNEATH.
+- So, I've had a Tuesday in your town. I stood in the middle of the square, and there was no market in it. All these years, and I didn't know that there was a square UNDERNEATH.
 - And nobody wanted to buy anything! They just said, 'Good morning, Zephyrine.' They said it for FREE.
 ? How was it? > +40 +dot:10 > I went and sat down in the inn, and Dot put a pie in front of me that I hadn't asked for. So I said, 'What do I owe you?' And she told me, 'Nothing, love. You looked like a pie.' I've been wondering about it ever since. How does one look like a pie?
 ? Did you hate it? > +40 +dot:10 > I was in agony. I counted cobbles, and I rearranged a stranger's hedge. And then, about four o'clock, it got quiet in here. I'd always thought that the rumbling was only what the road sounded like. I think that it was me, all along.

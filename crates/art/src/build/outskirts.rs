@@ -428,3 +428,62 @@ pub(super) fn hermitage(b: &mut B, lot: &Lot) {
     b.lantern(dx + 19, h - 38);
     b.seasonal(dx, h);
 }
+
+/// The lamplighter's: crooked, patched, and hung about with lanterns that want mending. `var` 1 once it has been seen to.
+pub(super) fn lodge(b: &mut B, lot: &Lot) {
+    let &Lot { w, h, dx, x0, iw, var, lit } = lot;
+    let wall_h = 56;
+    let wy = h - wall_h;
+    let sound = var > 0;
+    b.chimney(65, 15, 26);
+    b.wall(x0 + 3, wy, iw - 6, wall_h, Wall::Plaster, if sound { 0xe4d4b4 } else { 0xc8bca4 });
+    b.corners(x0 + 3, wy, iw - 6, wall_h, 0x7c6450, false);
+    b.roof(1, 30, w - 2, wy - 28, 9, if sound { 0x8c6450 } else { 0x7c6c60 }, Tile::Slab, Pitch::Plain);
+    b.dormer(26, 34, 0xc8bca4, 0x7c6c60, 0x8c7458);
+    if !sound {
+        // slates gone and never put back: boards nailed over, a sheet of tin, and daub fallen from the laths
+        for (x, y, pw, c) in [(50, 40, 20, 0x9c8058u32), (54, 45, 18, 0x86684a), (14, 47, 15, 0xa08a64)] {
+            b.im.rect(x, y, pw, 4, rgb(c));
+            b.im.rect(x, y, pw, 1, tone(rgb(c), 1.2));
+            b.im.rect(x, y + 4, pw, 1, tone(rgb(c), -2.0));
+            b.im.set(x + 2, y + 2, rgb(0x3c343a));
+            b.im.set(x + pw - 3, y + 2, rgb(0x3c343a))
+        }
+        for y in 0..13 {
+            for x in 0..14 {
+                if ((x - 7) as f32 / 7.0).powi(2) + ((y - 6) as f32 / 6.5).powi(2)
+                    < 1.0 - (hash(x / 2, y / 2, 91) % 3) as f32 * 0.14
+                {
+                    b.im.set(x0 + 66 + x - 7, wy + 30 + y, if y % 4 == 3 { rgb(0x5c4838) } else { rgb(0x94785a) })
+                }
+            }
+        }
+    }
+    b.window(20, wy + 14, 13, 13, 0x8c7458, if sound { Some(0x5a7a6a) } else { None });
+    if !sound {
+        b.im.rect(20, wy + 22, 13, 2, rgb(0x94785a));
+        b.im.rect(20, wy + 22, 13, 1, rgb(0xb89870))
+    }
+    b.door(dx, h, if sound { 0x4f7468 } else { 0x6c6654 }, false);
+    b.lantern(dx - 7, h - 37);
+    // old lamp heads along a rail by the door, waiting their turn
+    b.im.rect(dx + 21, wy + 13, 24, 2, rgb(0x54463c));
+    for k in 0..3 {
+        let (x, y) = (dx + 22 + k * 8, wy + 15);
+        b.im.rect(x + 2, y, 1, 2, rgb(0x3c3a42));
+        b.im.rect(x, y + 2, 5, 7, rgb(0x3c3a42));
+        b.im.rect(x + 1, y + 3, 3, 5, rgb(if lit && (sound || k == 1) { 0xffd070 } else { 0x9cac9c }))
+    }
+    // the ladder leans where it has always leant
+    for (x, l) in [(74, 0.6f32), (82, -0.6)] {
+        b.im.thick(x as f32, h as f32 - 1.0, x as f32 - 4.0, wy as f32 - 8.0, 0.9, tone(rgb(0xa87c4c), l))
+    }
+    for k in 0..8 {
+        let y = h - 7 - k * 7;
+        let x = 74 - (h - 1 - y) * 4 / (wall_h + 7);
+        b.im.rect(x, y, 9, 1, rgb(0xc89c64));
+        b.im.rect(x, y + 1, 9, 1, rgb(0x6c4c30))
+    }
+    b.put("can", 0x86684c, 15, h);
+    b.seasonal(dx, h);
+}

@@ -1,0 +1,137 @@
+a: Good evening. If it isn't evening yet, then good evening for later.
+a: This ladder's older than I am. I've changed all the rungs, and I've changed both the sides. It's still the same ladder.
+a: I've got one rule about ladders. You look up, and you don't look down, and you never look at Dot.
+a: Are you any good with heights? | I'm fine with them. > +5 > Then you've not been up one in the rain with a can of oil in your teeth. | Not very. > +5 > That's sensible. The ground's got a lot to be said for it. I've been on it twice by accident.
+a: They tell me that other towns have a switch. One man, one switch, and every lamp comes on at once. What does he do with the rest of his evening?
+a: You'll get used to the smell. It's lamp oil. I've stopped noticing it, and my soup never has.
+a: I don't talk much on the round. I've got matches in my mouth.
+a: It's nine rungs up, and a wipe of the glass. Then the wick, then the match. Nobody's ever asked me to go faster, so I suppose it's all right.
+a: The house wants a new roof. So did my father's hat. He wore it for forty years.
+a+morn: You're up early. Or I'm up late. I've not been to bed in the right half of the day since I was sixteen.
+a+noon: I'm cleaning the glasses. You wouldn't think that soot has opinions.
+a+eve: You can walk along with me, if you like. Only keep off the side with the can.
+a+eve: There. That's another one. You can go home that way now, and you won't walk into the trough.
+a+rain: The lamps burn just as well in the wet. It's the matches that complain.
+b: Have you ever watched a street when a lamp comes on? | I don't think so. > +8 > Stand at the corner tonight. The doorsteps come first, then the cat. Then you can see who was waiting to cross. | I have. > +8 > Then you know. It's as if the street had been holding its breath.
+b: Each lamp's got its own way of catching. The one by the fountain goes up like a hen. The one by the school needs asking twice.
+b: I can tell who's home by the windows. I don't look in. I only count.
+b: I was sixteen when I started. Old Mr Penn gave me the matches and he said, 'Don't be clever.' That was all the training there was.
+b: I've fallen twice in fifty-six years. The first time was ice. The second time was a young woman who said good evening. I married her.
+b: My wife's name was Winnie. She used to put the kettle on when the lamp at our corner came on. She never once had to ask how long I'd be.
+b: When it's foggy, I talk to the lamps. It isn't for company. It's so that nobody walks into the ladder.
+b: If a lamp smokes, it's the wick. If it flickers, it's the draught. If it goes out for no reason, you leave it a minute and you try again. That works with people, too.
+b: I've burned through eleven hats. You lean in to look, and you forget that you're wearing one.
+b: I never learned to swim, or to dance, or to ride. I can do a ladder, though. It turns out that you only need the one thing, if people want it every night.
+b: Do you leave a light on at the farm when you go out? | Always. > +8 > That's good. It's for whoever comes home, and it's for the road as well. | I forget. > +8 > I'd leave one, if I were you. A dark window makes a long walk longer.
+b: Children always ask me if I'm a wizard. I used to say no. Then I thought, 'What does it cost me?'
+c: I've started going by your road on a clear night. There's no lamp of mine on it. I only like to see yours from the hill.
+c: I had a cough in the winter, and I did the round anyway. I got to the last one, and there was a cup of something on the wall with a saucer on top. I never found out who it was. Was it you?
+c: I've been thinking about who gets the ladder after me. It's not a cheerful thing to think about. But I've stopped minding it, since you came.
+c: Winnie would have liked you. She'd have told you that your boots were a disgrace, and then she'd have cleaned them.
+c: I'm seventy-two. I don't tell people, because then they want to hold the ladder.
+c: Shall I tell you what I'm afraid of? | Falling? > +10 > No. I know how that goes. I'm afraid of a night when I don't go out, and nobody notices. | The dark? > +10 > I've never been afraid of the dark. We've worked together for too long. I'm afraid of a night when I don't go out, and nobody notices.
+c: I talk more to you than I've talked to anybody since Winnie. I hope it isn't a nuisance. I don't always know when to stop. I'm out of practice.
+spring+a: There's a blackbird that sings from the lamp by the green. I do that one last, in the spring. It's his until he's finished.
+spring+b: I take all the glasses down in the spring and wash them in the yard. Thirty-odd glasses in the sun. It's the only time that my house looks rich.
+spring+c: Winnie planted snowdrops under the lamp at our corner. They come up every year, a bit further out. I have to put the ladder down carefully now.
+summer+a: It's hardly dark by ten, in the summer. I walk about with the ladder, and I feel like a man who's come to the wrong house.
+summer+b: On the short nights I sit on the top rung until the stars come out. Nobody can tell me to come down. I'm at work.
+summer+c: The lamp by the bridge has got a moth that comes every summer. It can't be the same one. I say hello to it anyway.
+fall+a: Leaves in the oil, and leaves in the glass, and last night a leaf in my ear. I'm not a tree.
+fall+b: It's my birthday at the end of the fall. The nights are long by then. I always thought it was good of them to give me something to do.
+fall+c: I don't sleep much around the end of the fall. It's an old thing. I get up and I polish something.
+winter+a: I do two rounds in the winter. The snow puts them out behind me. It's like buttering toast for somebody very hungry.
+winter+b: If you've got a sore hand from the cold, put it round the glass. Not ON the glass. I've explained that to Toby a few times.
+winter+c: On the longest night I light them all, and then I walk round once more just to look. I've never told anybody that. It's not really work.
+fri: I do the lamp by the inn last, on a Friday. That way I can hear the music from the ladder.
+sun: I go to see my wife on a Sunday. I tell her which lamps are playing up. She never liked the one by the school, either.
+dark: There's no light on the headland, so mine are all there is. They're small. I know that. You should see them from the hill, though.
+lit: The first night that the big light came back, I dropped my matches. I looked at it for so long that I forgot three streets.
+lit+b: Isolde came and walked the round with me. She carried the can. She said that her lamp's so big that she never gets to meet anybody by it.
+lit+c: I asked Isolde if a small lamp is any use, next to hers. She said that hers is for ships, and mine are for people who've dropped a key.
+w.lamps: They all work now, every lamp on the round. I keep the string from the old ones in a drawer. You never know.
+!f.built_lamps: Most of them are broken. I keep a few going with string. I walk past the others, too, so that they don't feel left out.
+b+!f.built_lamps: The Council hasn't bought a new wick for years. It isn't Barnaby's fault. Every time he finds the money, a roof falls in somewhere.
+a: Ambrose sets his clock by me. And I go out when I hear his clock. We've never worked out who's right.
+a: Pim asked me if he could have a go on the ladder. I said that he could when he's tall enough to carry it. He's been measuring himself every day.
+b: Greta says that I'm too old for it. She's been telling me that since I was fifty. She holds the ladder while she says it.
+b: Bettany leaves a loaf on my step on a Monday. She says that it's a spare. It's still hot. You don't get hot spares.
+b: Gus keeps my soup on the back of the stove. He puts a plate on it, and he puts a note on the plate. The note says, 'NOT YOURS, TOBY.'
+b: Hesper taught me to read when I was nineteen. She'd sit under the lamp by the school with a book, and I'd come down one rung for every word that I got right.
+b: Rufus does the mornings, and I do the evenings. We meet about twice a year. He waves the bag, and I wave the can.
+b: Emeric made me new hooks for the ladder. I said that they were too good for it. He said, 'Then it'll have something to live up to.'
+b: Sable would like me to put some of the lamps out. It's for the stars. So I turn down the one by her window for an hour. Don't tell the Council.
+b: Cass had a look at my knees. He asked me to rest them. I said, 'Which one first?'
+c: Barnaby pays me himself, when the Council can't. He thinks that I don't know. He uses the same envelope every month.
+c: Odile used to stand at her gate and wait until I'd done the last lamp on your road. She never said why. One night I asked her, and she said, 'I like to see somebody doing it.'
+y2: There are ships in again, so there are sailors about. I've been asked the way more times this month than in thirty years. I just point at the lamps.
+y3: The flood put out nineteen of them in one night. I lit them again from a boat. It's a strange thing, to step off a ladder and find the sea there.
+y4: The new road wants six more lamps, and it's got a bend in it. I'm glad of the bend. A straight row of lamps looks like a bill.
+y5: Mina asked me how much oil I use in a year. I'd never added it up. She wrote it down and she went very quiet. Then she bought me twice as much.
+y6: The Marlows' window is lit. I'd been leaving out that corner for thirty-five years. My feet went straight on, and I had to call them back.
+y7: There's been no rain for so long that I carry a bucket as well as the can. One spark, in this grass. I've never gone so carefully.
+y8: Hesper's ninety. She asked me to read to her, from the top of the ladder. I read her the whole page. I only came down once.
+y9: The young ones asked me to leave a lamp on for them while they're away. So I've picked one each. I don't put those out in the morning.
+y10: I worked it out. I've lit more than half a million lamps. And it's only ever been the same thirty-odd.
+f.varley_here+!f.varley_over: That Mr Varley told me I'd be able to put my feet up. I said, 'Where?' He hadn't thought about it.
+f.varley_over: Mr Varley came and asked how I trim a wick. I showed him. He'd sold ten thousand lamps, and he'd never lit one by hand.
+f.vault_done: I light the one by the graveyard gate every night now. I do it first. It isn't the nearest, but it's waited the longest.
+b+f.vault_done: I've got a wage. It's written down in a will, for as long as there are lamps. Margery always did think of everything. I only wish that she'd thought of knees.
+c+f.vault_done: I told one lie in my life that mattered, and I carried it for thirty years. You'd be surprised how light the ladder is without it.
+== Nine Rungs :: Silas let you climb the ladder.
+- You keep looking at it. Go on, then. Put your foot there. Not that one. That one's for decoration.
+* You climb. It creaks at every step, and each creak is different. At the top there's the glass, and the wick, and the whole of the street below you.
+- That's what I've got instead of a picture on the wall.
+? It's beautiful up here. > +25 > It is, isn't it? People ask me why I don't get a longer match. I tell them that the wind would blow it out. It's not the wind. I just like to go up.
+? I'd like to come down now. > +25 > That's all right. Take your time. Coming down is the harder half. Nobody ever claps for it.
+== Old Mr Penn :: Silas told you how he got the job.
+- I was sixteen, and I was no good at anything. I'd been tried on a boat, and I was sick. I'd been tried in the mine, and I was tall.
+- Mr Penn had the round then. He'd gone blind in one eye, and he was losing the other. He needed somebody to tell him if they were lit.
+* He holds up one hand in front of his face, and looks at it from behind the other.
+? He was a lamplighter who couldn't see? > +25 > He could feel the heat on his face. That's how he knew. He only kept me so that he'd have somebody to ask. 'Is it a good one, Silas?' And I'd say, 'It's a good one, Mr Penn.'
+? Did you always tell him the truth? > +25 > There was one night when the wick was bad, and it was hardly burning. He asked me, and I said that it was lovely. He smiled all the way home. I was sixteen. I thought, 'Well, there's no harm in that.'
+== Winnie at the Corner :: Silas told you about the night when he fell off the ladder.
+- I told you that I'd fallen off twice. The second time was at the corner by the bridge. A young woman went past, and she said, 'Good evening.' I turned round to say it back.
+- I said it from the ground.
+* He laughs, without much sound, for quite a long time.
+? What did she do then? > +30 > She said, 'You've missed a bit.' She was right. The lamp wasn't lit. So I went up again with my wrist broken, and I lit it, because she was watching. We were married by the spring.
+? You must miss her. > +30 > I still look round at that corner. Every night. It's nineteen years since she died, and my neck does it without asking me.
+== The Night of the Small Lamps :: Silas was told to put his lamps out as well.
+- You know that they put out the big light, after the mine. Everybody was afraid of it. They thought that it had called the water up.
+- Well, somebody said, 'What about the others?' They didn't say it unkindly. They were only frightened. So I went round, and I put out every lamp in the town. I'd never done the round backwards.
+* He turns his matchbox over and over in his hand.
+? How long did they stay out? > +35 > Three nights. On the fourth, Hesper came to my door with her shawl on, and she said, 'Silas, I've just walked into the trough.' She never mentioned the other thing. She only said, 'So I thought I'd better come and tell you.' And I got the ladder down.
+? It wasn't your fault. > +35 > No. But it was my hand. That's a different thing, and it took me a long time to learn it. I've not put one out early since. Not for anybody.
+== The House with the Roof :: Silas explained why his house is falling down.
+- You're very polite about my house. I've seen you look at the roof. The Council gave it to me with the job. It's called the lodge.
+- There was money for it, once. Every year a man came with slates and paint. The family that paid him stopped paying, and I never liked to ask.
+? I could help you mend it. > +35 > I know that you could. And I'd say thank you, and I'd mean it. But let me be stubborn for a bit longer. It's the only thing I do in the daytime.
+? Which family? > +35 > It was a long time ago. They had ships. ...Mind that board, it's only resting there.
+== Somebody to Carry the Can :: Silas has found himself an apprentice.
+- Somebody's been following me. I heard it on Tuesday. Two feet and a stick. When I stopped, it stopped.
+- So I said, out loud, to nobody, 'This can's very heavy tonight.' And a voice behind the barrel said, 'I could carry it.'
+* He tries hard not to smile, and it gets into his eyebrows.
+? Was it Pim? > +40 > It was. He's made himself a ladder. It's got three rungs. He did the lamp on the low wall by the school, all on his own, with me holding his coat. He shouted so loudly that two windows opened.
+? So you've got an apprentice. > +40 > I told him what Mr Penn told me. 'Don't be clever.' He thought about that, and he asked if he could be clever at the weekends.
+== Two Bowls :: You had supper with Silas.
+- It's turnip. I ought to have said that before you sat down. It's Winnie's recipe, except that she could cook.
+* The lodge has one table, one good chair and two bowls. He has given you the good chair. The soup is very hot, and it's much better than he said.
+- I've not used that bowl for nineteen years. I thought that it would be hard to get it down. But it just came down. It was only a bowl.
+? It's very good soup. > +40 > You don't have to say that. ...Have some more, then. I made enough for four. I didn't know how much two people eat. I'd forgotten.
+? Thank you for asking me. > +40 > Thank you for coming. I nearly went out and lit something, I was so nervous. Same time next week? You needn't say yes. But I've bought the turnips.
+== What the Light Is For :: Isolde asked Silas to light the Long Lantern. :: lit
+- Isolde came to my door. She said that her shoulder was sore, and would I do the big lamp for one night? There was nothing wrong with her shoulder. She'd carried a ladder there herself.
+- It's a hundred and nine steps. I counted them in nines. You run out at the top, and there's one left over.
+? What was it like? > +45 +isolde:15 > You strike the match, and it's the same match. It's the very same size as for the one by the trough. And then it catches, and it goes out over the whole sea. I had to hold on to the rail. I thought of all the years that I could've done that.
+? Were you frightened? > +45 +isolde:15 > I was. I told her so. She said, 'I was frightened every night. You light it anyway, and then you can see what you were afraid of.' I said that I'd been telling people that for fifty years. She said, 'I know. Who do you think I got it from?'
+== The New Ladder :: The town gave Silas a new ladder. :: 5
+- They've made me a new one. All of them. Rowan did the sides, and Emeric did the hooks, and everybody in the town's done one rung. Well, it's only got nine. So some of them had to share.
+* The ladder is pale and smooth. There are names on the underside of every rung, where only the person climbing would see them.
+? Will you use it? > +45 +rowan:10 > I've used it every night. You go up, and you read them. Greta, Gus, Bettany. Hesper's is very small, because she wanted to leave room for other people. You're on the top one. I've put you where you can see the street.
+? What about the old one? > +45 +rowan:10 > It's Pim's now. He's cut a bit off the bottom. I could hear him sawing. It was the oldest thing I owned, and I thought that I'd mind. [happy]I went out and held the end for him.
+== The Last Lamp of the Evening :: Ten years on, Silas gave you his matches.
+- Walk with me to the last one. I'll go slowly. I've always gone slowly, only now I've got a reason.
+* You do the whole round together. At the far end of the town he puts the ladder up, and hooks it, and then he steps back. He holds out a small tin box.
+- Mr Penn gave me that. It's only matches. I'd like you to do this one.
+? I'd be honoured. > +50 > * It catches the first time. The doorstep appears, then the cat, and then the two of you. // - Don't tell me what it looks like. Wait a minute. I've got my eyes shut. ...I can feel it on my face. [love]It's a good one, @. // - It's a very good one.
+? You're not giving it up? > +50 > - Me? No. I'm out again tomorrow. I only wanted you to have done it. So that there's always one more person in this town who knows how. // * He waits until you've struck the match, and he takes his hat off to it, the way he must have done every single night. // - [love]There. Now you can find your way home.

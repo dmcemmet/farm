@@ -3,7 +3,7 @@ a: I say a few words at the festivals. Juniper times me. My best is forty second
 a: The office door is always open. The handle's broken. Bram's been told.
 a: If something's broken, tell me. If I can't mend it, I'll know who can. That's most of the job.
 a: People expect a mayor to have a gold chain. There was one. We sold it to pay for the school stove.
-a: How do you find our village? | It's lovely. > +5 > [happy]Isn't it? Oh, I am glad. I walk round it every morning and I never get tired of it. | It's a bit run-down. > +5 > Ah. You've noticed that I walk past those empty houses rather quickly. ...Thank you for being somebody who doesn't.
+a: How do you find our town? | It's lovely. > +5 > [happy]Isn't it? Oh, I am glad. I walk round it every morning and I never get tired of it. | It's a bit run-down. > +5 > Ah. You've noticed that I walk past those empty houses rather quickly. ...Thank you for being somebody who doesn't.
 a+morn: Good morning! I've already lost my spectacles, my pen, and the agenda. So we're off to a normal start.
 a+eve: The lamps are being lit. I always stop to watch. Even just the two or three.
 a+noon: I've got a cheese sandwich, and a wall to sit on. That's lunch sorted.
@@ -36,12 +36,12 @@ summer+c: Mother and I sat out until ten last night. She told me what I was like
 fall+a: The fair's coming. I do hope nobody brings another giant marrow. The last one had to be buried.
 fall+b: I've never cared for this season. There was one year when the nights came in so fast that... no. Forgive me. How's your harvest?
 fall+c: I put out a flower on Hollow Night. I used to put it out after dark, so that nobody would ask me who it was for.
-winter+a: Snow! The one thing that makes every roof in the village look mended.
+winter+a: Snow! The one thing that makes every roof in the town look mended.
 winter+b: I lent my gloves to Pim, and my scarf to a snowman. I'm keeping my hands in my pockets.
 winter+c: Do come for supper. There's too much soup and too much quiet up at our house, and you're good at both.
 sun: I'm off duty on Sundays. I still sweep the square. I just do it more slowly.
 sat: Zephyrine sold me a key this morning. She said I'd know what it was for. I've tried it in everything but the biscuit tin. ...One moment.
-fri: Everyone will be at the inn tonight. The best council meetings in this village have always been held by accident.
+fri: Everyone will be at the inn tonight. The best council meetings in this town have always been held by accident.
 inn: I'm just here as a private citizen. Though if anyone would like a few words...
 inn+b: I've got a joke! It's about a bridge. Oh, no. I've started at the end again.
 inn+c: Look at them all, together like this. I used to spend these evenings in my office, reading a pamphlet about 'community'.
@@ -59,7 +59,7 @@ y7: Mina's given me charge of the well rota. I'm very strict. I turned myself aw
 y8: My mother's ninety! She asked me for one present. She said, 'Stop apologising to me, dear.' It's harder than you'd think.
 y9: Poppy came to say goodbye before college. She shook my hand, and told me I was cleared of all charges. I'm not ashamed to say that I wept.
 y10: They've asked me to read out the roll, with all the names on it. I've asked them if I may read hers first.
-y2: Nobody left the village last year. Not one person. I went round twice, to make sure.
+y2: Nobody left the town last year. Not one person. I went round twice, to make sure.
 b: Do you know, a sailor asked me the way to the harbour today. A SAILOR. I walked him all the way there. I'd have carried him.
 c: You needn't bring anything when you visit, though you always do. It's usually a vegetable. I must admit that I look forward to it all week.
 a: I name every pothole on the coast road. It saves having to fix them. That one's called Gerald.
@@ -79,12 +79,12 @@ y6+b: I walk past Bram's new houses. He lets me hold the end of the tape. Sixty-
 y7+b: Alder and I carry water together. He does the left, and I do the right. We've not spilled any since we stopped being polite about it.
 b: Rufus Lark brought me a letter that I'd written thirty years ago. I had very neat handwriting, and I was asking for the wrong amount.
 f.varley_here+!f.varley_over: I read Mr Varley's letter again last night. I read it to the end this time. I ought to have done that first.
-f.varley_here+!f.varley_over: I've been mayor for thirty years, and I nearly gave the village away for a new roof. Please don't let me sign anything today.
+f.varley_here+!f.varley_over: I've been mayor for thirty years, and I nearly gave the town away for a new roof. Please don't let me sign anything today.
 f.varley_over: Mr Varley shook my hand. I'd told him the worst thing that I know about myself, and he shook my hand. I've thought about it every day since.
 == A Matter of Some Delicacy :: Barnaby is hiding a letter from the Coast Council.
 - Ah! You haven't seen me. That is, you have, but I'm not hiding behind this hedge. I'm admiring it.
 - I've had a letter from the Coast Council. I've read it six times, in case I'd misunderstood, but it's the same every time.
-? What does it say? > +25 > That a village has to show it's alive. Isn't that a dreadful thing to be asked? I'll have to tell everyone. On Friday, perhaps. Or the Friday after that.
+? What does it say? > +25 > That a town has to show it's alive. Isn't that a dreadful thing to be asked? I'll have to tell everyone. On Friday, perhaps. Or the Friday after that.
 ? You don't have to carry it alone. > +30 > [surprised]I needn't? ...No, I suppose I needn't. I've got so used to carrying it that there's a dent in my shoulder. Thank you. I'll read it out to everyone. I shall. Soon.
 == The Locked Drawer :: Barnaby keeps one drawer locked, and it troubles him.
 - You're looking at the third drawer. Everyone does. It's the only one with a lock.
@@ -104,8 +104,8 @@ f.varley_over: Mr Varley shook my hand. I'd told him the worst thing that I know
 ? Put it back, Barnaby. > +40 +juniper:20 > I will. I'll paste it in, and I'll sign my name beside it. Juniper has offered to hold the ruler.
 == Out of Office :: Barnaby wonders whether he should still be mayor.
 - I've written two letters. One says that I resign, and the other says that I don't. I've been carrying them both about in case it comes to me which one to send.
-- A man who's lied to his own village. Should he be the one to look after it?
-? Ask the village. > +40 > I did ask. I stood up at the inn and told them everything. And do you know what Bram said? 'We knew you were hiding something, you great turnip. We thought that you were ill.'
+- A man who's lied to his own town. Should he be the one to look after it?
+? Ask the town. > +40 > I did ask. I stood up at the inn and told them everything. And do you know what Bram said? 'We knew you were hiding something, you great turnip. We thought that you were ill.'
 ? What would you do better now? > +40 > I'd tell them things, even the bad things. ...Especially the bad things. Oh. That would make rather a good first line for a third letter, wouldn't it?
 == An Apology, Drafted :: Barnaby wants to say sorry to Isolde and can't find the words.
 {lantern_lit}- I've been trying to write to Miss Vane. I live four streets away, and I'm writing her a letter. This is draft thirty-one.

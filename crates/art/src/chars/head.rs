@@ -141,7 +141,8 @@ fn strands(h: &mut Img, col: u32, hx: i32, hy: i32, soft: bool, side: bool) {
             let (dx, dy) = (x - hx, y - hy);
             let top = (0..5).take_while(|k| s.on(x, y - k)).count() as i32;
             let c = if soft {
-                let (u, v) = ((x + (y / 3) % 2 * 2) % 4, y % 3);
+                let (i, j) = (dx + 40, dy + 30);
+                let (u, v) = ((i + (j / 3) % 2 * 2) % 4, j % 3);
                 if !s.on(x, y + 1) || !s.on(x + 1, y) || v == 2 && u < 3 || u == 3 && v == 1 {
                     r[1]
                 } else if v == 0 && u == 1 && dx < 4 {
@@ -212,7 +213,8 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             3..=8 => 0,
             _ => jaw[y as usize - 9],
         };
-        let (a, b) = if side { (-7 + i + (y > 8) as i32 * 2, 7 - if y > 8 { (i - 1).max(0) } else { i }) } else { (-7 + i, 7 - i) };
+        let (a, b) =
+            if side { (-7 + i + (y > 8) as i32 * 2, 7 - if y > 8 { (i - 1).max(0) } else { i }) } else { (-7 + i, 7 - i) };
         for x in a..b {
             hd.set(
                 hx + x,

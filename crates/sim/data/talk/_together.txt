@@ -1,8 +1,8 @@
 # who | tags | from-to | spot (they stand side by side from it) | what they do
 maren nettie | sun | 1000-1300 | beach.pier | fish
-hollis barnaby | mon spring | 1400-1600 | town.pasture | garden
-emeric rowan | sun | 1300-1500 | forest.clearing | chat
-linnea sable | thu | 1600-1800 | town.garden | gather
+hollis barnaby | mon spring | 1700-1800 | town.pasture | garden
+emeric rowan | sun | 1700-1800 | forest.clearing | chat
+linnea sable | thu | 1700-1800 | town.garden | gather
 bettany edda | wed summer | 1430-1630 | town.garden | picnic
 oswin bram | sun | 0900-1200 | town.riverbank | fish
 wren percival | sun y2 | 1200-1400 | forest.pond | read
@@ -13,18 +13,18 @@ finn pim | sat | 1000-1200 | town.playground | catch
 poppy finn | mon | 1400-1600 | town.playground | kite
 sunniva edda | thu summer | 1400-1600 | beach.sand | paint
 greta nettie | tue | 1300-1500 | beach.sand | skim
-juniper ambrose | tue | 1100-1300 | town.lane | chat
+juniper ambrose | tue | 1700-1800 | town.lane | chat
 sable tamsin | mon | 1900-2100 | town.headland | stars
 jory nell | sun y2 | 1400-1700 | town.shore | skim
 jory nell | sun y3 | 1400-1700 | town.shore | picnic
 jory nell | sun y4 | 1400-1700 | town.shore | picnic
-bram ottilie | sat y3 | 1500-1700 | town.jetty | chat
-bram ottilie | sat y4 | 1500-1700 | town.jetty | chat
-bram ottilie | sat y5 | 1500-1700 | town.jetty | picnic
+bram ottilie | sat y3 | 1700-1815 | town.jetty | chat
+bram ottilie | sat y4 | 1700-1815 | town.jetty | chat
+bram ottilie | sat y5 | 1700-1815 | town.jetty | picnic
 hesper alder | sun f.alder_brave | 1500-1700 | town.memorial | chat
 isolde barnaby | mon lit | 1030-1200 | town.bench2 | picnic
 isolde maren | thu lit | 1300-1600 | beach.pier | fish
-caspian wren | thu | 1500-1700 | town.bridge | music
-mina bettany | sun | 1400-1600 | town.green | picnic
-toby oswin | thu | 1330-1500 | town.garden | gather
-dot mina | mon | 1100-1300 | town.square | dance
+caspian wren | thu | 1700-1800 | town.bridge | music
+mina bettany | sun | 1700-1815 | town.green | picnic
+toby oswin | thu | 1700-1800 | town.garden | gather
+dot mina | mon | 1700-1800 | town.square | dance

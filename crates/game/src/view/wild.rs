@@ -45,9 +45,9 @@ const KIN: [Kin; 7] = [
 fn native(id: MapId, kind: &str) -> bool {
     match kind {
         "bird" => true,
-        "crab" => id == MapId::Beach,
-        "rabbit" | "frog" => !matches!(id, MapId::Beach | MapId::Town),
-        _ => id != MapId::Beach,
+        "crab" => matches!(id, MapId::Beach | MapId::Cove),
+        "rabbit" | "frog" => !matches!(id, MapId::Beach | MapId::Town | MapId::Cove),
+        _ => !matches!(id, MapId::Beach | MapId::Cove),
     }
 }
 /// Who is about today, and how many. It holds for the whole day, however often you come by.
@@ -63,7 +63,7 @@ fn dwellers(id: MapId, day: u32, season: usize, phase: Daypart) -> impl Iterator
 /// Who goes over, if anybody: what, how many, how fast, and how high above their shadows. `lane` 0 is for the big ones
 /// and flocks and 1 for the small ones, and `pick`, out of twenty, says who it is this time.
 pub fn passing(id: MapId, season: usize, phase: Daypart, lane: usize, pick: u32) -> Option<(&'static str, i32, f32, i32)> {
-    let sea = matches!(id, MapId::Beach | MapId::Town);
+    let sea = matches!(id, MapId::Beach | MapId::Town | MapId::Cove);
     let kind = match (lane, phase, season, pick) {
         (0, Night, _, 0..=2) => "owl",
         (0, Night, ..) => return None,
@@ -107,9 +107,12 @@ impl View {
         let g = w.map(id).at(tx, ty);
         match kind {
             // all of a duck has to be on the water
-            "duck" => [(-1, 0), (1, 0), (0, -1), (0, 1), (0, 0)]
-                .iter()
-                .all(|d| w.map(id).inside(tx + d.0, ty + d.1) && w.map(id).at(tx + d.0, ty + d.1) == G::Water),
+            "duck" => {
+                [(-1, 0), (1, 0), (0, -1), (0, 1), (0, 0)]
+                    .iter()
+                    .all(|d| w.map(id).inside(tx + d.0, ty + d.1) && w.map(id).at(tx + d.0, ty + d.1) == G::Water)
+                    && !(-4..5).any(|d| [-3, 3].iter().any(|s| w.map(id).at(tx + s, ty + d) == G::Cliff))
+            }
             _ if w.tile_blocked(id, tx, ty, false) => false,
             "crab" => g == G::Sand,
             "bird" => g != G::Water,

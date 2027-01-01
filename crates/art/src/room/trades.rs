@@ -1,4 +1,4 @@
-//! Tools of the village trades.
+//! Tools of the town trades.
 use super::*;
 
 pub(super) fn draw(ask: &Ask) -> Option<Img> {

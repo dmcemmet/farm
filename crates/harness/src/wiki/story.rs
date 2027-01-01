@@ -39,7 +39,7 @@ pub(super) fn when(e: &EventDef) -> String {
                 "arrived" => continue,
                 "isolde_free" => format!("after *{}*", name("isolde")),
                 "lantern_lit" => "once the Lantern is lit".into(),
-                "works_begun" => "once the village has begun its repairs".into(),
+                "works_begun" => "once the town has begun its repairs".into(),
                 "varley_over" => format!("after *{}*", name("varley_vote")),
                 a if a.starts_with("did_") => format!("after *{}*", sim::errand::errand(&a[4..]).title),
                 _ => {
@@ -74,14 +74,14 @@ pub(super) fn scene_row(e: &EventDef) -> String {
 
 pub(super) fn story() -> String {
     let mut o = String::from(
-        "![Lantern Head](../img/town_lantern.png)\n\n## What happened\n\nOdile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, together. Thirty years ago the mine flooded, and the **Gloam**, a dark made of everything the village couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, and then turned back to hold the door shut.\n\nThe village thought the light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting. Nobody remembered that Isolde had ever lived, except Odile and a moth called Vesper. Odile kept the farm alone for thirty years, and then left it to you.\n\n## The four flames\n\nEach flame you bring back returns a piece of that night. Leave the offering at the shrine in the [Whisperwood](@/places.md#forest). Nothing here has a time limit.\n\n",
+        "![Lantern Head](../img/town_lantern.png)\n\n## What happened\n\nOdile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, together. Thirty years ago the mine flooded, and the **Gloam**, a dark made of everything the town couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, and then turned back to hold the door shut.\n\nThe town thought the light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting. Nobody remembered that Isolde had ever lived, except Odile and a moth called Vesper. Odile kept the farm alone for thirty years, and then left it to you.\n\n## The four flames\n\nEach flame you bring back returns a piece of that night. Leave the offering at the shrine in the [Whisperwood](@/places.md#forest). Nothing here has a time limit.\n\n",
     );
     table(
         &mut o,
         "Flame | The shrine asks for | What comes back",
         sim::town::OFFERS.iter().map(|f| format!("{} | {} | {}", pic(it(f.flame)), needs(f.items), told(f.event).2)),
     );
-    o.push_str("Then carry all four down to the hundredth floor of [the mine](@/mine.md), and go into the village after six in the evening. The Gloam is grief that nobody would share, and that's how it ends: *share the dark, and it's small.*\n\n");
+    o.push_str("Then carry all four down to the hundredth floor of [the mine](@/mine.md), and go into the town after six in the evening. The Gloam is grief that nobody would share, and that's how it ends: *share the dark, and it's small.*\n\n");
     o.push_str("![The flood](../img/cut_flood.png)\n\n## Every scene\n\nBe in the right place at the right time and they start by themselves. They wait as long as it takes, except for the two marked *before the Lantern is lit*.\n\n");
     let has = |e: &EventDef, k: &str| e.conds.iter().any(|c| c[0] == k);
     let flag = |e: &EventDef, f: &str| e.conds.iter().any(|c| c.get(1).is_some_and(|a| a.starts_with(f)));
@@ -91,7 +91,7 @@ pub(super) fn story() -> String {
         } else if has(e, "hearts") {
             "People"
         } else if flag(e, "built_") {
-            "The village mended"
+            "The town mended"
         } else if e.id == "the_night" || has(e, "after") || has(e, "seen") || has(e, "ch") {
             "Ten years"
         } else if matches!(e.id.as_str(), "wedding" | "meteor" | "aurora" | "gloam_night" | "isolde_visit" | "year3") {
@@ -102,10 +102,10 @@ pub(super) fn story() -> String {
     };
     let about = [
         ("The Lantern", "The main story, in order."),
-        ("The matter of Mr Varley", "A man with a plan for the village, and what comes of it. Each scene opens a small job, and the job opens the next scene."),
-        ("Ten years", "The village's own story goes on for ten years after you arrive."),
+        ("The matter of Mr Varley", "A man with a plan for the town, and what comes of it. Each scene opens a small job, and the job opens the next scene."),
+        ("Ten years", "The town's own story goes on for ten years after you arrive."),
         ("People", "At so many hearts."),
-        ("The village mended", "One for each job, the next time you pass by day."),
+        ("The town mended", "One for each job, the next time you pass by day."),
         ("Now and then", "A few that belong to no one in particular."),
     ];
     let mut n = 0;
@@ -116,7 +116,7 @@ pub(super) fn story() -> String {
         table(&mut o, "Scene | When | What happens", v.into_iter().map(scene_row));
     }
     assert_eq!(n, DATA.events.len());
-    o.push_str("Everybody in the village also has [ten chapters of their own](@/villagers.md).\n");
+    o.push_str("Everybody in the town also has [ten chapters of their own](@/neighbours.md).\n");
     o
 }
 

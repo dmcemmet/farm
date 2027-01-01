@@ -491,7 +491,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         // a path taken up elsewhere, or a new season, must not bring back an old drawing
         r.g.w.warp(Town, 57, 47);
         r.run(1);
-        want!(same(&r, Town), "the village kept isn't the village");
+        want!(same(&r, Town), "the town kept isn't the town");
         let path = (0..90).flat_map(|x| (0..60).map(move |y| (x, y))).find(|t| r.g.w.path_at(t.0, t.1)).ok_or("no path")?;
         r.g.w.lifted.insert(path);
         r.g.w.warp(Farm, 47, 23);

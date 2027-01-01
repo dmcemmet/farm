@@ -148,3 +148,13 @@ whetstone|Whetstone|Quest|0|0|whetstone|8c949c|c4ccd0|While it's in your bag, ev
 iron_buckler|Iron Buckler|Quest|0|0|iron_buckler|8c98a4|a87848|While it's in your bag, blows hurt a good deal less.
 carbide_lamp|Carbide Lamp|Quest|0|0|carbide_lamp|c08850|ffe090|While it's in your bag, you see further in the mine.
 recipe_card|Recipe|Quest|0|0|recipe_card|f4e8c8|b05838|Written out neatly. Buy it once and you'll know it for good.
+grayling|Lady Grayling|Fish|85|14|fish|8c90b4|f0c8b8|A fin like a silk fan. Gone by lunchtime.
+crayfish|Brook Crayfish|Fish|60|12|lobster|8c5c48|d89870|Walks backwards, and is usually right to.
+burbot|Winter Burbot|Fish|115|22|longfish|6c6048|d4c088|The only fish that's pleased to see a frost.
+mackerel|Mackerel|Fish|45|16|fish|3c7c80|e0f0e8|Striped like a deckchair, and here for the same weeks.
+garfish|Green-bone Garfish|Fish|105|15|longfish|4c9888|d8f4e0|Its bones are green. Nobody knows who to ask.
+cod|Harbour Cod|Fish|80|24|fish|9c8c64|ece4c8|Keeps half the coast alive until spring.
+thornback|Thornback Ray|Fish|150|20|flat|846c50|d8c49c|Flat, cross, and covered in reasons to let go.
+vault_key|Vault Key|Quest|0|0|vault_key|6c6460|a89c90|Iron, with a Q cut into it. It spent thirty years in lamp oil.
+testament|Margery's Will|Quest|0|0|testament|f0e4c4|a83c34|Written down by somebody whose hand was shaking.
+quiet_bell|Quiet Bell|Quest|0|0|quiet_bell|b08c48|f0d890|It has never made a sound. It's always warm.

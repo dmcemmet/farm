@@ -106,7 +106,7 @@ pub fn field() -> Img {
     o
 }
 
-/// Everything the villagers do on their feet: a second and a half of each, from the side and from the front.
+/// Everything the neighbours do on their feet: a second and a half of each, from the side and from the front.
 pub fn works() -> Img {
     use art::{chars, life};
     use sim::life::Doing::*;

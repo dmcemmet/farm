@@ -88,7 +88,7 @@ f.varley_over: Mr Varley sat with me yesterday, and he asked me about the sevent
 - I found my old mining hat in the bottom of the chest. The lamp's gone from it, but look, there's something else in the place where the lamp should be.
 * It's a pressed foxglove, brown and thin as paper.
 - I don't remember putting it there. But my hand went up, just now, to take the hat off. As if I were standing at somebody's gate.
-? Whose gate? > +30 > I can see the latch. It's got a bit of blue wool on it. And I'm happy. I can feel that I'm happy. And there's nobody's face. ...Who has blue wool, in the village?
+? Whose gate? > +30 > I can see the latch. It's got a bit of blue wool on it. And I'm happy. I can feel that I'm happy. And there's nobody's face. ...Who has blue wool, in the town?
 ? Hesper knits in blue. > +35 +hesper:10 > ...Hesper. Hesper. Oh. Say it again. No. Don't. I think that if you say it again, I'll have to do something about it.
 == Hesper's Gate :: Alder has remembered Hesper and is afraid to go down to her.
 - I remember. All of it. I walked her home on Saturdays. I was going to ask her. I'd bought a ring, and I kept it in my boot, because I was frightened that I'd lose it.

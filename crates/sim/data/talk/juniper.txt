@@ -125,7 +125,7 @@ f.varley_over: I've taken the sailor's watch off the list of things that nobody 
 - You've noticed the empty case. You've been very polite about it for years.
 - I kept it for something important. I thought that I'd find it in the ground, one day.
 ? What will you put in it? > +40 > I've decided to leave the last case empty. The label just says, 'This is for whatever you do next.' The children stand in front of it for ages.
-? What did you hope to find? > +40 > Proof that we mattered. Isn't that silly? I had a whole village of it, and it kept coming in and asking me where the toilets were.
+? What did you hope to find? > +40 > Proof that we mattered. Isn't that silly? I had a whole town of it, and it kept coming in and asking me where the toilets were.
 == Volume Two :: Ten years on, Juniper starts a new book.
 - It's done. It's printed. It's got a spine! And I went home, and I had a cup of tea, and I was utterly miserable for an entire day.
 {book_father}- Everybody's favourite is chapter nine, and that's Father's. He used two hundred and six commas in it. I didn't cut a single one.
