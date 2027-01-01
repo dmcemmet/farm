@@ -35,7 +35,7 @@ summer+a: It's too hot for the forge. The young ones all work with their shirts 
 summer+b: I sit in the mine gate when it's hot. Best draught in the county. The bats and I have an arrangement.
 summer+c: I had an ice today, a strawberry one, sitting in public with you. I've got a reputation to keep up, you know.
 fall+a: Sharpen everything now. When your hands are cold is no time to find out that it's blunt.
-fall+b: My Tom came home that night with frost on his moustache, and it was only fall. I should've asked him about it then. You always think that there'll be a better time to ask.
+fall+b: My Tom came home one evening with frost on his moustache, and it was only fall. That was weeks before the Night. I should've asked him about it then. You always think that there'll be a better time to ask.
 fall+c: I keep a lamp out on Hollow Night, and I tell people I don't know who it's for. ...I do know. It's for Tom, in case he remembers something, and he wants to come and say.
 winter+a: Shut the door! Were you born in a barn? ...Were you, though? There's no shame in it. But you can still shut the door.
 winter+b: It was winter when I taught Emeric to forge. He was only five, so I stood him on a box. The box is still there. I tell people that it's for nails.

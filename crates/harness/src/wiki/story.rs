@@ -41,6 +41,8 @@ pub(super) fn when(e: &EventDef) -> String {
                 "lantern_lit" => "once the Lantern is lit".into(),
                 "works_begun" => "once the town has begun its repairs".into(),
                 "varley_over" => format!("after *{}*", name("varley_vote")),
+                "varley_named" => format!("after *{}*", name("varley_stone")),
+                "temple_seen" => "after finding the temple".into(),
                 a if a.starts_with("did_") => format!("after *{}*", sim::errand::errand(&a[4..]).title),
                 _ => {
                     let s = a.strip_prefix("built_").and_then(sim::works::site).unwrap_or_else(|| panic!("wiki: flag {a}"));
@@ -88,6 +90,10 @@ pub(super) fn story() -> String {
     let heading = |e: &EventDef| {
         if e.id.starts_with("varley") {
             "The matter of Mr Varley"
+        } else if e.id.starts_with("vault") {
+            "The lamp by the gate"
+        } else if e.id.starts_with("temple") {
+            "The Keepers Below"
         } else if has(e, "hearts") {
             "People"
         } else if flag(e, "built_") {
@@ -103,6 +109,8 @@ pub(super) fn story() -> String {
     let about = [
         ("The Lantern", "The main story, in order."),
         ("The matter of Mr Varley", "A man with a plan for the town, and what comes of it. Each scene opens a small job, and the job opens the next scene."),
+        ("The lamp by the gate", "Begins once the sailor in the graveyard has his name. Somebody has been keeping a secret for thirty years, and it turns out to be about Mr Varley's family, and Barnaby's."),
+        ("The Keepers Below", "Begins when you find the hall under the sixtieth floor of [the mine](@/mine.md)."),
         ("Ten years", "The town's own story goes on for ten years after you arrive."),
         ("People", "At so many hearts."),
         ("The town mended", "One for each job, the next time you pass by day."),
@@ -116,18 +124,25 @@ pub(super) fn story() -> String {
         table(&mut o, "Scene | When | What happens", v.into_iter().map(scene_row));
     }
     assert_eq!(n, DATA.events.len());
-    o.push_str("Everybody in the town also has [ten chapters of their own](@/neighbours.md).\n");
+    o.push_str("Everybody in the town also has [ten chapters of their own](@/villagers.md).\n");
     o
 }
+
+const ARCS: [&str; 3] = ["varley", "vault", "temple"];
 
 pub(super) fn quests() -> String {
     let mut o = String::from("They're kept in the journal, and pay when they're done. Each also earns 20 renown.\n\n");
     for (h, t, pick) in [
         ("The story", "One leads to the next.", (|q: &QuestDef| q.story) as fn(&QuestDef) -> bool),
         ("First steps", "These come up over the first week, and once the mine is open.", |q| {
-            !q.story && !q.id.starts_with("work_") && q.id != "varley"
+            !q.story && !q.id.starts_with("work_") && !ARCS.contains(&q.id.as_str())
         }),
         ("The matter of Mr Varley", "It begins in the square, in the first spring.", |q| q.id == "varley"),
+        (
+            "Old secrets",
+            "One begins by the graveyard gate once Mr Varley has gone, and the other a long way down the mine.",
+            |q| q.id == "vault" || q.id == "temple",
+        ),
         ("Repairs", "[What each one needs](@/rebuilding.md).", |q| q.id.starts_with("work_")),
     ] {
         let _ = writeln!(o, "## {h}\n\n{t}\n");
@@ -173,7 +188,7 @@ pub(super) fn notices() -> String {
         ERRANDS.len(),
         sim::errand::PINS
     );
-    for (b, title) in BOARDS.into_iter().chain([("-", "The matter of Mr Varley")]) {
+    for (b, title) in BOARDS.into_iter().chain([("-", "Out of the story")]) {
         let _ = writeln!(o, "## {title}\n");
         if b == "-" {
             o.push_str("These aren't pinned up. Each one is handed to you by a scene in [the story](@/story.md).\n\n")
@@ -194,5 +209,198 @@ pub(super) fn notices() -> String {
             );
         }
     }
+    o
+}
+
+// ---- the map of it all ----
+
+/// Who speaks or stands about in a scene, in order of appearance.
+fn cast(e: &EventDef) -> Vec<usize> {
+    let mut v = vec![];
+    for l in &e.script {
+        let mut w = l.split_whitespace();
+        if matches!(w.next(), Some("say" | "place" | "choice")) {
+            if let Some(i) = w.next().and_then(npc_ix) {
+                if !v.contains(&i) {
+                    v.push(i)
+                }
+            }
+        }
+    }
+    v
+}
+fn stage(e: &EventDef) -> Option<MapId> {
+    let played = e.script.iter().find_map(|l| l.strip_prefix("scene ")).and_then(|l| l.split(' ').next());
+    played.or(e.conds.iter().find(|c| c[0] == "map").map(|c| c[1].as_str())).map(map)
+}
+/// Everybody a job sends you to, and everywhere.
+fn company(e: &sim::errand::Errand) -> (Vec<usize>, Vec<String>) {
+    let (mut v, mut at) = (vec![e.giver], vec![]);
+    for (k, l) in e.legs.iter().enumerate() {
+        if let Some(i) = e.with(k).filter(|i| !v.contains(i)) {
+            v.push(i)
+        }
+        if let Step::Go(p) = &l.step {
+            at.push(spot(p))
+        }
+    }
+    (v, at)
+}
+/// What leads to what: read off the scripts, so that it's always what the game does.
+fn leads() -> Vec<(String, String, String)> {
+    let mut v = vec![];
+    let scene = |id: &str| format!("s_{id}");
+    let job = |id: &str| format!("j_{id}");
+    for e in &DATA.events {
+        for l in &e.script {
+            if let Some(j) = l.strip_prefix("errand ") {
+                v.push((scene(&e.id), job(j), String::new()))
+            }
+            if let Some(f) = l.strip_prefix("flag ") {
+                for t in DATA.events.iter().filter(|t| t.id != e.id && t.conds.iter().any(|c| c[0] == "flag" && c[1] == f)) {
+                    v.push((scene(&e.id), scene(&t.id), String::new()))
+                }
+                for t in ERRANDS.iter().filter(|t| t.needs.iter().any(|n| n.strip_prefix("f.") == Some(f))) {
+                    v.push((scene(&e.id), job(&t.id), String::new()))
+                }
+            }
+        }
+        for c in &e.conds {
+            match c[0].as_str() {
+                "seen" => v.push((scene(&c[1]), scene(&e.id), String::new())),
+                "flag" => {
+                    if let Some(j) = c[1].strip_prefix("did_") {
+                        v.push((job(j), scene(&e.id), String::new()))
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    // the flames come one after another, and the last of them opens the bottom of the mine
+    for w in ["flame_root", "flame_tide", "flame_ember", "flame_frost", "isolde", "rekindling"].windows(2) {
+        v.push((scene(w[0]), scene(w[1]), String::new()))
+    }
+    v.push((scene("vesper_wakes"), scene("flame_root"), "an offering".into()));
+    v.sort();
+    v.dedup();
+    v
+}
+pub(super) fn threads() -> String {
+    let all = leads();
+    let mut o = String::from(
+        "What leads to what, who is in it, and where it happens. The pictures are drawn from the game's own scripts. Round boxes are scenes, which start by themselves; square ones are jobs, which are yours to do.\n\n## Thirty years ago\n\nEverything in the game comes out of one night.\n\n```mermaid\nflowchart TD\n",
+    );
+    for (a, b, how) in [
+        ("mine[The mine floods, and the Gloam comes up behind the water]", "isolde[Isolde goes down with a small lamp]", ""),
+        ("isolde", "miners[Seventeen miners get out. Alder is the last]", ""),
+        ("isolde", "door[She stays to hold the door. Everybody forgets her]", ""),
+        ("mine", "out[Barnaby begs Odile to put out the Long Lantern]", "the town blames the light"),
+        (
+            "out",
+            "margery[The Margery can't find the harbour. Joseph Varley sends his crew off and holds her away from the town]",
+            "",
+        ),
+        ("margery", "sailor[Nettie buries a sailor with no name]", ""),
+        ("margery", "conrad[In Saltreach, a boy of nine watches for a light]", ""),
+        ("out", "quill[Margery Quill dies asking if the light is burning. Silas says that it is, and hides her will]", ""),
+        ("quill", "oil[No money for oil. The street lamps go out one by one]", ""),
+        ("out", "leave[Families leave: the Rudds, the Linds, the Marlows, Rufus]", ""),
+        ("door", "odile[Only Odile and Vesper remember]", ""),
+        ("odile", "you[She leaves the farm to you]", ""),
+        ("conrad", "works[A man who builds lamps that never go out]", ""),
+    ] {
+        let _ = writeln!(o, "  {a} -->{} {b}", if how.is_empty() { String::new() } else { format!("|{how}|") });
+    }
+    o.push_str("```\n\n");
+    let label = |k: &str| {
+        let (kind, id) = k.split_once('_').unwrap();
+        let clean = |s: &str| s.replace('"', "'");
+        if kind == "s" {
+            format!("{k}([\"{}\"])", clean(name(id)))
+        } else {
+            format!("{k}[\"{}\"]", clean(&sim::errand::errand(id).title))
+        }
+    };
+    let arcs: [(&str, &str, &[&str]); 4] = [
+        (
+            "The Lantern",
+            "The main story. Each flame wants an offering, and gives back a piece of that night.",
+            &["s_vesper_wakes", "s_isolde"],
+        ),
+        (
+            "Mr Varley, and what Silas kept",
+            "One story runs into the other. They can be finished before or after the Lantern is lit.",
+            &["s_varley_comes"],
+        ),
+        ("The Keepers Below", "Begins when you walk into the temple, under the sixtieth floor.", &["s_temple_found"]),
+        (
+            "Ten years",
+            "The town's own story. Barnaby's letter starts it, a few weeks in.",
+            &["s_letter", "s_the_road", "s_barnaby_steps_down", "s_drought", "s_send_off"],
+        ),
+    ];
+    let mut drawn: Vec<String> = vec![];
+    for (title, about, roots) in arcs {
+        let mut in_it: Vec<String> = roots.iter().map(|r| r.to_string()).collect();
+        let mut k = 0;
+        while k < in_it.len() {
+            let here = in_it[k].clone();
+            for (a, b, _) in &all {
+                for (x, y) in [(a, b), (b, a)] {
+                    let other = arcs.iter().any(|c| c.0 != title && c.2.contains(&y.as_str()));
+                    if *x == here && !other && !in_it.contains(y) && !drawn.contains(y) {
+                        in_it.push(y.clone())
+                    }
+                }
+            }
+            k += 1
+        }
+        let _ = writeln!(o, "## {title}\n\n{about}\n\n```mermaid\nflowchart TD");
+        for n in &in_it {
+            let _ = writeln!(o, "  {}", label(n));
+        }
+        for (a, b, how) in all.iter().filter(|l| in_it.contains(&l.0) && in_it.contains(&l.1)) {
+            let _ = writeln!(o, "  {a} -->{} {b}", if how.is_empty() { String::new() } else { format!("|{how}|") });
+        }
+        o.push_str("```\n\n");
+        let _ = writeln!(o, "| | Where | Who |\n|---|---|---|");
+        for n in &in_it {
+            let (kind, id) = n.split_once('_').unwrap();
+            if kind == "s" {
+                let e = DATA.events.iter().find(|e| e.id == id).unwrap();
+                let _ = writeln!(
+                    o,
+                    "| *{}* | {} | {} |",
+                    name(id),
+                    match stage(e) {
+                        Some(MapId::LostOffice) => "Saltreach".into(),
+                        Some(m) => place(m),
+                        None => "[The mine](@/mine.md)".into(),
+                    },
+                    list(cast(e), who)
+                );
+            } else {
+                let e = sim::errand::errand(id);
+                let (v, at) = company(e);
+                let _ = writeln!(o, "| [{}](@/notices.md#{id}) | {} | {} |", e.title, at.join(", "), list(v, who));
+            }
+        }
+        o.push('\n');
+        drawn.extend(in_it)
+    }
+    o.push_str("## Who is in what\n\nScenes in italics, jobs plain. Everybody also has ten chapters of their own, which are on their page.\n\n");
+    table(
+        &mut o,
+        "Neighbour | Scenes | Jobs",
+        (0..DATA.npcs.len()).map(|i| {
+            format!(
+                "{} | {} | {}",
+                who(i),
+                list(DATA.events.iter().filter(|e| cast(e).contains(&i)), |e| format!("*{}*", name(&e.id))),
+                list(ERRANDS.iter().filter(|e| company(e).0.contains(&i)), |e| format!("[{}](@/notices.md#{})", e.title, e.id))
+            )
+        }),
+    );
     o
 }

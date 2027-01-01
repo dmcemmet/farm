@@ -7,6 +7,7 @@ pub mod folk;
 pub mod golden;
 pub mod overdraw;
 pub mod parity;
+pub mod player;
 pub mod power;
 pub mod scenarios;
 pub mod scenes;

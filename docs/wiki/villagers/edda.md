@@ -27,7 +27,7 @@ Weaves at the ranch, on a loom older than the inn. Hollis's wife. Edda is the on
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Marsh Ranch](../places.md#ranch), loom<br>**1 pm** [Wickmere Village](../places.md#town), by the pond<br>**4 pm** [Marsh Ranch](../places.md#ranch), loom<br>**6 pm** [Marsh Ranch](../places.md#ranch), table<br>**9 pm** [Marsh Ranch](../places.md#ranch), in bed |
+| Most days | **8 am** [Marsh Ranch](../places.md#ranch), loom<br>**1 pm** [Wickmere Town](../places.md#town), by the pond<br>**4 pm** [Marsh Ranch](../places.md#ranch), loom<br>**6 pm** [Marsh Ranch](../places.md#ranch), table<br>**9 pm** [Marsh Ranch](../places.md#ranch), in bed |
 | Rain, or heavy snow | **8 am** [Marsh Ranch](../places.md#ranch), loom<br>**6 pm** [Marsh Ranch](../places.md#ranch), table<br>**9 pm** [Marsh Ranch](../places.md#ranch), in bed |
 | Thursdays | **8 am** [Marsh Ranch](../places.md#ranch), loom<br>**11 am** [Penhallow's General](../places.md#store), shelf<br>**2 pm** [Lampwater Beach](../places.md#beach), on the sand<br>**6 pm** [Marsh Ranch](../places.md#ranch), table<br>**9 pm** [Marsh Ranch](../places.md#ranch), in bed |
 
@@ -35,7 +35,7 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 
 Time off with friends:
 
-- Wednesdays, in Summer, 2:30 pm to 4:30 pm: a picnic with [Bettany](../villagers/bettany.md), [Wickmere Village](../places.md#town), garden
+- Wednesdays, in Summer, 2:30 pm to 4:30 pm: a picnic with [Bettany](../villagers/bettany.md), [Wickmere Town](../places.md#town), garden
 - Thursdays, in Summer, 2 pm to 4 pm: painting with [Sunniva](../villagers/sunniva.md), [Lampwater Beach](../places.md#beach), on the sand
 
 Talks most about [Hollis](../villagers/hollis.md), [Bram](../villagers/bram.md), [Greta](../villagers/greta.md), [Ottilie](../villagers/ottilie.md).

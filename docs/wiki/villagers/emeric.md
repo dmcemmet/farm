@@ -36,7 +36,7 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 
 Time off with friends:
 
-- Sundays, 1 pm to 3 pm: talking with [Rowan](../villagers/rowan.md), [The Whisperwood](../places.md#forest), clearing
+- Sundays, 5 pm to 6 pm: talking with [Rowan](../villagers/rowan.md), [The Whisperwood](../places.md#forest), clearing
 
 Talks most about [Bram](../villagers/bram.md), [Hollis](../villagers/hollis.md).
 

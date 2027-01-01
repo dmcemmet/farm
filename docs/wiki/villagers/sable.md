@@ -35,8 +35,8 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 
 Time off with friends:
 
-- Thursdays, 4 pm to 6 pm: gathering herbs with [Linnea](../villagers/linnea.md), [Wickmere Village](../places.md#town), garden
-- Mondays, 7 pm to 9 pm: watching the stars with [Tamsin](../villagers/tamsin.md), [Wickmere Village](../places.md#town), headland
+- Thursdays, 5 pm to 6 pm: gathering herbs with [Linnea](../villagers/linnea.md), [Wickmere Town](../places.md#town), garden
+- Mondays, 7 pm to 9 pm: watching the stars with [Tamsin](../villagers/tamsin.md), [Wickmere Town](../places.md#town), headland
 
 Talks most about [Linnea](../villagers/linnea.md).
 
@@ -49,7 +49,7 @@ Talks most about [Linnea](../villagers/linnea.md).
 | 3 | **Opened** | Sable opened the letters. They weren't what she expected. | Fall 1, year 1 | 3 |
 | 4 | **The Paper** | Sable's paper on the missing star was printed. | Winter 7, year 1 | 4 |
 | 5 | **The Hat** | Sable tells you where the hat came from. | Summer 11, year 2 | 5 |
-| 6 | **An Apprentice, Regrettably** | Linnea and Sable are teaching the village first aid together. | Summer 9, year 3 | 5 |
+| 6 | **An Apprentice, Regrettably** | Linnea and Sable are teaching the town first aid together. | Summer 9, year 3 | 5 |
 | 7 | **The Professor** | Sable's old teacher came to visit. | Summer 27, year 4 | 6 |
 | 8 | **The Bad Night** | Sable had a night when the stars didn't help. | Winter 9, year 5 | 6 |
 | 9 | **The Comet Fund** | Sable is planning for a comet she may not live to see. | Winter 5, year 7 | 7 |

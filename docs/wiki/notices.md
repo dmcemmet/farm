@@ -2,11 +2,11 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-41 small jobs, each growing out of somebody's own story. A card stays up until you take it, a job waits until you've done it, and leaving either alone costs nothing. A board shows 3 at a time.
+45 small jobs, each growing out of somebody's own story. A card stays up until you take it, a job waits until you've done it, and leaving either alone costs nothing. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
-## Village Notices
+## Town Notices
 
 ### <a id="owl"></a>Offcuts
 
@@ -123,7 +123,7 @@ From [Poppy](villagers/poppy.md), after 1 chapter of Poppy's story, from Spring 
 
 > CASE No. 12. Somebody has been leaving pebbles on the memorial. Witnesses should report to P. Penhallow (Detective). Bring your own pencil.
 
-1. Look at the memorial for clues. *(Go to [Wickmere Village](places.md#town), memorial)*
+1. Look at the memorial for clues. *(Go to [Wickmere Town](places.md#town), memorial)*
 2. Ask Finn about the pebbles. *(Talk to [Finn](villagers/finn.md))*
 3. Report to Poppy. *(Talk to [Poppy](villagers/poppy.md))*
 
@@ -246,7 +246,7 @@ From [Sunniva](villagers/sunniva.md), once *Gable House* is finished, after 1 ch
 > I'm out of BLUE. This is an emergency. An aquamarine will do it. I shall grind it up. Don't tell Juniper. - Sunniva
 
 1. Bring Sunniva 1 aquamarine. *(Bring <img src="img/items/aquamarine.png" alt="" width="24">&nbsp;[Aquamarine](items.md#aquamarine) to [Sunniva](villagers/sunniva.md))*
-2. Look at the sea from the headland. *(Go to [Wickmere Village](places.md#town), headland)*
+2. Look at the sea from the headland. *(Go to [Wickmere Town](places.md#town), headland)*
 3. Tell Sunniva about the line in the sea. *(Talk to [Sunniva](villagers/sunniva.md))*
 
 **Reward:** 700g, <img src="img/items/sweet_pea.png" alt="" width="24">&nbsp;[Sweet Pea](items.md#sweet_pea) ×3
@@ -288,6 +288,18 @@ From [Rufus](villagers/rufus.md), once *The Net Loft* is finished, after 1 chapt
 
 **Reward:** <img src="img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](items.md#apple_pie), 500g
 
+### <a id="wicks"></a>Wicks Wanted
+
+From [Silas](villagers/silas.md), after 1 chapter of Silas's story, from Spring 7, year 1.
+
+> Fiber wanted for lamp wicks. The long kind, please. If I'm up the ladder, you'd better shout. - S. Garrow
+
+1. Bring Silas 15 fiber for his lamp wicks. *(Bring <img src="img/items/fiber.png" alt="" width="24">&nbsp;[Fiber](items.md#fiber) ×15 to [Silas](villagers/silas.md))*
+2. Show Hesper the wick that Silas made. *(Talk to [Hesper](villagers/hesper.md))*
+3. Tell Silas that Hesper is coming on Thursday. *(Talk to [Silas](villagers/silas.md))*
+
+**Reward:** <img src="img/items/torch.png" alt="" width="24">&nbsp;[Torch](items.md#torch) ×5, 400g
+
 ## Harbour Notices
 
 ### <a id="boat"></a>Something That Floats
@@ -321,7 +333,7 @@ From [Ottilie](villagers/ottilie.md), once *The Chandlery* is finished, after 1 
 > Under Section 9, all lamps on the quay are to have a spare wick. All lamps on the quay do not. Cloth required. - O. Crane, Harbourmaster
 
 1. Bring Ottilie 1 cloth for lamp wicks. *(Bring <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) to [Ottilie](villagers/ottilie.md))*
-2. Look at the lamp at the end of the jetty. *(Go to [Wickmere Village](places.md#town), jetty)*
+2. Look at the lamp at the end of the jetty. *(Go to [Wickmere Town](places.md#town), jetty)*
 3. Report back to Ottilie. *(Talk to [Ottilie](villagers/ottilie.md))*
 
 **Reward:** <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float), 800g
@@ -475,7 +487,7 @@ From [Brother Alder](villagers/alder.md), after 1 chapter of Brother Alder's sto
 
 **Reward:** <img src="img/items/miners_lamp.png" alt="" width="24">&nbsp;[Miner's Lamp](items.md#miners_lamp), <img src="img/items/torch.png" alt="" width="24">&nbsp;[Torch](items.md#torch) ×10
 
-## The matter of Mr Varley
+## Out of the story
 
 These aren't pinned up. Each one is handed to you by a scene in [the story](story.md).
 
@@ -483,7 +495,7 @@ These aren't pinned up. Each one is handed to you by a scene in [the story](stor
 
 From [Barnaby](villagers/barnaby.md), from Spring 2, year 1.
 
-> Barnaby would like to know what the village makes of Mr Varley.
+> Barnaby would like to know what the town makes of Mr Varley.
 
 1. Ask Sable what she thinks of Mr Varley's great lamp. *(Talk to [Sable](villagers/sable.md))*
 2. Ask Alder about the glimmer under the ridge. *(Talk to [Brother Alder](villagers/alder.md))*
@@ -517,3 +529,39 @@ From [Nettie](villagers/nettie.md), from Spring 2, year 1.
 4. Give the watch to Mr Varley. He's often on the headland or at the inn. *(Talk to [Mr Varley](villagers/varley.md))*
 
 **Reward:** 1000g, <img src="img/items/aquamarine.png" alt="" width="24">&nbsp;[Aquamarine](items.md#aquamarine)
+
+### <a id="vault_key"></a>The Lamp by the Gate
+
+From [Silas](villagers/silas.md), from Spring 2, year 1.
+
+> Silas has something to show you. He can't say it out loud.
+
+1. Ask Juniper who Margery Quill was. *(Talk to [Juniper](villagers/juniper.md))*
+2. Look inside the lamp by the graveyard gate. *(Go to [Wickmere Town](places.md#town), by the graveyard gate)*
+
+**Reward:** <img src="img/items/vault_key.png" alt="" width="24">&nbsp;[Vault Key](items.md#vault_key)
+
+### <a id="testament"></a>There Is Still Room
+
+From [Silas](villagers/silas.md), from Spring 2, year 1.
+
+> Margery Quill left a will after all. Her family ought to read it.
+
+1. Give Margery's will to Barnaby. *(Talk to [Barnaby](villagers/barnaby.md))*
+2. Ask Nettie where the Margery went down. *(Talk to [Nettie](villagers/nettie.md))*
+3. Look in the sea chest aboard the wreck on the Teeth. *(Go to [Aboard the Wreck](places.md#wreck), the sea chest)*
+4. Take the log book and the letter to Mr Varley. He's in town on Fridays. *(Talk to [Mr Varley](villagers/varley.md))*
+
+**Reward:** 2000g, <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond)
+
+### <a id="temple"></a>The Keepers Below
+
+From [Brother Alder](villagers/alder.md), from Spring 2, year 1.
+
+> There's an old temple below the sixtieth floor of the mine. Alder would like to know who built it.
+
+1. Copy the three stone tablets in the temple, somewhere below floor 60 of the mine.
+2. Defeat 8 of the monsters that have moved into the temple.
+3. Take the bell from the altar in the temple, and bring it to Alder. *(Bring <img src="img/items/quiet_bell.png" alt="" width="24">&nbsp;[Quiet Bell](items.md#quiet_bell) to [Brother Alder](villagers/alder.md))*
+
+**Reward:** <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond) ×2, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal)

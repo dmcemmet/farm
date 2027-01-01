@@ -27,15 +27,15 @@ Dot and Gus's younger boy. Collects slimes, dares and trouble. Braver than he sh
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [The Lantern Rest](../places.md#inn), table<br>**8:30 am** [Wickmere School](../places.md#school), seat<br>**1:30 pm** [Wickmere Village](../places.md#town), playground<br>**5 pm** [The Whisperwood](../places.md#forest), by the pond<br>**6:30 pm** [The Lantern Rest](../places.md#inn), table<br>**8 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
+| Most days | **8 am** [The Lantern Rest](../places.md#inn), table<br>**8:30 am** [Wickmere School](../places.md#school), seat<br>**1:30 pm** [Wickmere Town](../places.md#town), playground<br>**5 pm** [The Whisperwood](../places.md#forest), by the pond<br>**6:30 pm** [The Lantern Rest](../places.md#inn), table<br>**8 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
 | Rain, or heavy snow | **8 am** [The Lantern Rest](../places.md#inn), table<br>**8:30 am** [Wickmere School](../places.md#school), seat<br>**2 pm** [The Lantern Rest](../places.md#inn), hearth<br>**8 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
-| Saturdays | **8 am** [The Lantern Rest](../places.md#inn), table<br>**10 am** [Wickmere Village](../places.md#town), market<br>**1 pm** [Wickmere Village](../places.md#town), playground<br>**6 pm** [The Lantern Rest](../places.md#inn), table<br>**8 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
+| Saturdays | **8 am** [The Lantern Rest](../places.md#inn), table<br>**10 am** [Wickmere Town](../places.md#town), market<br>**1 pm** [Wickmere Town](../places.md#town), playground<br>**6 pm** [The Lantern Rest](../places.md#inn), table<br>**8 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Saturdays, 10 am to 12 pm: playing catch with [Finn](../villagers/finn.md), [Wickmere Village](../places.md#town), playground
+- Saturdays, 10 am to 12 pm: playing catch with [Finn](../villagers/finn.md), [Wickmere Town](../places.md#town), playground
 
 Talks most about [Percival](../villagers/percival.md), [Toby](../villagers/toby.md), [Caspian](../villagers/caspian.md), [Finn](../villagers/finn.md).
 

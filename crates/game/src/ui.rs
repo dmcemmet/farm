@@ -107,7 +107,11 @@ pub struct Cx<'a> {
 impl Focus {
     /// Where the widget called `name` was last drawn.
     pub fn place(&self, name: &str) -> Option<R> {
-        let id = key(name, &[]);
+        self.nth(name, &[])
+    }
+    /// One of a row of widgets that share a name.
+    pub fn nth(&self, name: &str, k: &[u32]) -> Option<R> {
+        let id = key(name, k);
         self.now.iter().chain(&self.prev).chain(&self.spots).find(|w| w.0 == id).map(|w| w.1)
     }
     pub fn reset(&mut self) {

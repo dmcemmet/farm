@@ -6,11 +6,11 @@ Eight a year, two each season. Come to the place during those hours, and talk to
 
 ## Sprig Festival
 
-**Spring 13**, 9 am to 3 pm, in [Wickmere Village](places.md#town). Host: [Barnaby](villagers/barnaby.md).
+**Spring 13**, 9 am to 3 pm, in [Wickmere Town](places.md#town). Host: [Barnaby](villagers/barnaby.md).
 
 > Somewhere between the river and the quay are nine straw sprig-dolls. Find as many as you can before the bell! Ready?
 
-Find nine straw dolls about the village in a minute. Four or more earn strawberry seeds. Seven or more earn the Sprig Crown, ten seeds and 1000g.
+Find nine straw dolls about the town in a minute. Four or more earn strawberry seeds. Seven or more earn the Sprig Crown, ten seeds and 1000g.
 
 ## Blossom Dance
 
@@ -26,7 +26,7 @@ Ask somebody to dance. They'll say yes at 3 hearts or more, and it brings you a 
 
 **Summer 11**, 9 am to 3 pm, on [Lampwater Beach](places.md#beach). Host: [Gus](villagers/gus.md).
 
-> One pot. Whole village. Put something in it that you're PROUD of. Ready?
+> One pot. Whole town. Put something in it that you're PROUD of. Ready?
 
 Put one dish in the pot. The better it is, the more everybody you've met likes you. Something inedible does the opposite. Rich dishes such as pies, cheese boards and risotto do best.
 
@@ -42,7 +42,7 @@ Float a lamp for everyone the sea kept. There's nothing to win, and everybody yo
 
 ## Harvest Fair
 
-**Fall 16**, 9 am to 4 pm, in [Wickmere Village](places.md#town). Host: [Barnaby](villagers/barnaby.md).
+**Fall 16**, 9 am to 4 pm, in [Wickmere Town](places.md#town). Host: [Barnaby](villagers/barnaby.md).
 
 > Pick out your nine best things and put them on the table. Shall we have a look at everybody's?
 
@@ -50,7 +50,7 @@ Your nine most valuable things are judged on price, quality and variety. 75 poin
 
 ## Hollow Night
 
-**Fall 27**, 7 pm to 1 am, in [Wickmere Village](places.md#town). Host: [Sable](villagers/sable.md).
+**Fall 27**, 7 pm to 1 am, in [Wickmere Town](places.md#town). Host: [Sable](villagers/sable.md).
 
 > Tonight we leave a flower for whoever we've forgotten. And there's a hidden prize, if you're not afraid of the dark. Ready?
 
@@ -66,7 +66,7 @@ Land as many fish as you can through the ice before the horn. Three or more win 
 
 ## Starfeast
 
-**Winter 25**, 9 am to 4 pm, in [Wickmere Village](places.md#town). Host: [Hesper](villagers/hesper.md).
+**Winter 25**, 9 am to 4 pm, in [Wickmere Town](places.md#town). Host: [Hesper](villagers/hesper.md).
 
 > One table, one gift, one secret friend. Are we ready to open them, dears?
 

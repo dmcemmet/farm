@@ -251,6 +251,22 @@ impl Map {
         }
     }
 
+    /// Wherever nobody can walk to from here stops being wild.
+    pub(super) fn tame_pockets(&mut self, from: (i32, i32)) {
+        let mut seen = vec![false; self.wild.len()];
+        let mut todo = vec![from];
+        while let Some((x, y)) = todo.pop() {
+            if !self.inside(x, y) || self.is_solid(x, y) || self.is_deep(x, y) {
+                continue;
+            }
+            if !std::mem::replace(&mut seen[(y * self.w + x) as usize], true) {
+                todo.extend([(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)])
+            }
+        }
+        for (w, s) in self.wild.iter_mut().zip(seen) {
+            *w &= s
+        }
+    }
     pub(super) fn mark_wild(&mut self, x: i32, y: i32, w: i32, h: i32) {
         for j in y..y + h {
             for i in x..x + w {

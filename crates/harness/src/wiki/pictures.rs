@@ -82,6 +82,12 @@ pub const PICTURES: &[&str] = &[
     "lamphouse",
     "bakery",
     "postoffice",
+    "teeth",
+    "aboard",
+    "vault",
+    "lodge",
+    "temple",
+    "lamplighter",
 ];
 
 const TWICE: i32 = 2;

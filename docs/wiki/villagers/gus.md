@@ -28,9 +28,9 @@ The inn's cook, washed up on the beach years ago with no memory and very good kn
 | When | Where |
 |---|---|
 | Most days | **7 am** [The Lantern Rest](../places.md#inn), kitchen<br>**1 pm** [Lampwater Beach](../places.md#beach), pier<br>**3 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**11 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
-| Wednesdays | **7 am** [The Lantern Rest](../places.md#inn), kitchen<br>**9:30 am** [Wickmere Village](../places.md#town), market<br>**11 am** [The Lantern Rest](../places.md#inn), kitchen<br>**1:30 pm** [Lampwater Beach](../places.md#beach), pier<br>**3 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**11 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
-| Sundays | **7:30 am** [The Lantern Rest](../places.md#inn), kitchen<br>**10 am** [Wickmere Village](../places.md#town), bowls<br>**12:30 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**2 pm** [Wickmere Village](../places.md#town), riverbank<br>**4 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**11 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
-| Rain, or heavy snow | **7 am** [The Lantern Rest](../places.md#inn), kitchen<br>**9:30 am** [Penhallow's General](../places.md#store), aisle<br>**11 am** [The Lantern Rest](../places.md#inn), kitchen<br>**11 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
+| Wednesdays | **7 am** [The Lantern Rest](../places.md#inn), kitchen<br>**11:40 am** [Wickmere Town](../places.md#town), market<br>**1 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**1:30 pm** [Lampwater Beach](../places.md#beach), pier<br>**3 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**11 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
+| Sundays | **7:30 am** [The Lantern Rest](../places.md#inn), kitchen<br>**11:40 am** [Wickmere Town](../places.md#town), bowls<br>**1:10 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**2 pm** [Wickmere Town](../places.md#town), riverbank<br>**4 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**11 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
+| Rain, or heavy snow | **7 am** [The Lantern Rest](../places.md#inn), kitchen<br>**11:40 am** [Penhallow's General](../places.md#store), aisle<br>**12:50 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**11 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
 
 Talks most about [Dot](../villagers/dot.md), [Nettie](../villagers/nettie.md), [Toby](../villagers/toby.md), [Pim](../villagers/pim.md), [Bram](../villagers/bram.md).
 

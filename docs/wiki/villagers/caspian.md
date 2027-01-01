@@ -27,16 +27,16 @@ A bard who stopped for a night at the inn two years ago and hasn't paid for it s
 
 | When | Where |
 |---|---|
-| Most days | **10 am** [The Lantern Rest](../places.md#inn), table<br>**12 pm** [Wickmere Village](../places.md#town), bench<br>**3 pm** [Wickmere Village](../places.md#town), bridge<br>**6 pm** [The Lantern Rest](../places.md#inn), stage<br>**11:30 pm** [The Lantern Rest](../places.md#inn), in bed |
+| Most days | **10 am** [The Lantern Rest](../places.md#inn), table<br>**12 pm** [Wickmere Town](../places.md#town), bench<br>**3 pm** [Wickmere Town](../places.md#town), bridge<br>**6 pm** [The Lantern Rest](../places.md#inn), stage<br>**11:30 pm** [The Lantern Rest](../places.md#inn), in bed |
 | Rain, or heavy snow | **10 am** [The Lantern Rest](../places.md#inn), hearth<br>**3 pm** [The Lantern Rest](../places.md#inn), table<br>**6 pm** [The Lantern Rest](../places.md#inn), stage<br>**11:30 pm** [The Lantern Rest](../places.md#inn), in bed |
 | Wednesdays | **10 am** [The Lantern Rest](../places.md#inn), table<br>**12 pm** [Lampwater Beach](../places.md#beach), on the sand<br>**5 pm** [The Lantern Rest](../places.md#inn), stage<br>**11:30 pm** [The Lantern Rest](../places.md#inn), in bed |
-| Sundays, once there's a bandstand | **10 am** [The Lantern Rest](../places.md#inn), table<br>**12 pm** [Wickmere Village](../places.md#town), green<br>**5:30 pm** [The Lantern Rest](../places.md#inn), stage<br>**11:30 pm** [The Lantern Rest](../places.md#inn), in bed |
+| Sundays, once there's a bandstand | **10 am** [The Lantern Rest](../places.md#inn), table<br>**12 pm** [Wickmere Town](../places.md#town), green<br>**5:30 pm** [The Lantern Rest](../places.md#inn), stage<br>**11:30 pm** [The Lantern Rest](../places.md#inn), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Thursdays, 3 pm to 5 pm: playing music with [Wren](../villagers/wren.md), [Wickmere Village](../places.md#town), bridge
+- Thursdays, 5 pm to 6 pm: playing music with [Wren](../villagers/wren.md), [Wickmere Town](../places.md#town), bridge
 
 Talks most about [Dot](../villagers/dot.md), [Pim](../villagers/pim.md), [Hesper](../villagers/hesper.md).
 
@@ -52,7 +52,7 @@ Talks most about [Dot](../villagers/dot.md), [Pim](../villagers/pim.md), [Hesper
 | 6 | **The Broken String** | Caspian hurt his hand and is afraid he won't play again. | Summer 9, year 3 | 5 |
 | 7 | **The Impostor** | Another bard is touring the coast under Caspian's name. | Summer 27, year 4 | 6 |
 | 8 | **An Empty Stage** | Caspian gives his evening away to someone new. | Winter 9, year 5 | 6 |
-| 9 | **The Bandstand** | The village wanted to honour Caspian, and he was appalled. | Winter 5, year 7 | 7 |
+| 9 | **The Bandstand** | The town wanted to honour Caspian, and he was appalled. | Winter 5, year 7 | 7 |
 | 10 | **One Night** | Ten years on, Caspian settles his bill. | Spring 1, year 10 | 7 |
 
 ### Scenes
@@ -60,7 +60,7 @@ Talks most about [Dot](../villagers/dot.md), [Pim](../villagers/pim.md), [Hesper
 | Scene | When | What happens |
 |---|---|---|
 | **Requests** | in [The Lantern Rest](../places.md#inn), 2 hearts with [Caspian](../villagers/caspian.md), 5 pm to 12 am | You ask Caspian for something he doesn't have ready. |
-| **A Letter from His Sister** | in [Wickmere Village](../places.md#town), 6 hearts with [Caspian](../villagers/caspian.md), 10 am to 8 pm | Caspian has been holding it since Tuesday. You open it together. |
+| **A Letter from His Sister** | in [Wickmere Town](../places.md#town), 6 hearts with [Caspian](../villagers/caspian.md), 10 am to 8 pm | Caspian has been holding it since Tuesday. You open it together. |
 
 ### Notices
 

@@ -167,6 +167,7 @@ fn sources(i: ItemId) -> Vec<String> {
             "turnip_seeds" => &["fifteen on the first day"],
             "rod" => &["Maren, who borrowed it"],
             "sword" => &["waiting at the mine gate"],
+            "quiet_bell" => &["the altar in the [temple](@/places.md#temple)"],
             _ if d.cat == Cat::Tool && blade(k).is_none() => &["yours from the first day"],
             _ => &[],
         }

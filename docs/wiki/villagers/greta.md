@@ -29,7 +29,7 @@ Ran the smithy until her hands went, and now runs everybody else. Her husband To
 |---|---|
 | Most days | **7 am** [Stone & Stone, Smiths](../places.md#smithy), table<br>**10 am** [Hollow Ridge](../places.md#mountain), mine gate<br>**2 pm** [Stone & Stone, Smiths](../places.md#smithy), anvil<br>**5 pm** [The Lantern Rest](../places.md#inn), hearth<br>**8:30 pm** [Stone & Stone, Smiths](../places.md#smithy), in bed |
 | Rain, or heavy snow | **7 am** [Stone & Stone, Smiths](../places.md#smithy), table<br>**1 pm** [Stone & Stone, Smiths](../places.md#smithy), anvil<br>**5 pm** [The Lantern Rest](../places.md#inn), hearth<br>**8:30 pm** [Stone & Stone, Smiths](../places.md#smithy), in bed |
-| Saturdays | **7 am** [Stone & Stone, Smiths](../places.md#smithy), table<br>**10 am** [Hollow Ridge](../places.md#mountain), mine gate<br>**2 pm** [Stone & Stone, Smiths](../places.md#smithy), anvil<br>**4 pm** [Wickmere Village](../places.md#town), graves<br>**6 pm** [The Lantern Rest](../places.md#inn), hearth<br>**8:30 pm** [Stone & Stone, Smiths](../places.md#smithy), in bed |
+| Saturdays | **7 am** [Stone & Stone, Smiths](../places.md#smithy), table<br>**10 am** [Hollow Ridge](../places.md#mountain), mine gate<br>**2 pm** [Stone & Stone, Smiths](../places.md#smithy), anvil<br>**4 pm** [Wickmere Town](../places.md#town), graves<br>**6 pm** [The Lantern Rest](../places.md#inn), hearth<br>**8:30 pm** [Stone & Stone, Smiths](../places.md#smithy), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 

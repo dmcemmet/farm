@@ -2,23 +2,23 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-![Map of the village](../img/map_town.png)
+![Map of the town](../img/map_town.png)
 
 ## Out of doors
 
 ### <a id="farm"></a>Wickfield Farm
 
-Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the village leaves from the east side and the path to the Whisperwood from the south.
+Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the town leaves from the east side and the path to the Whisperwood from the south.
 
 **Lives here:** [Vesper](villagers/vesper.md)
 
 ![Wickfield Farm](../img/sample_spring.png)
 
-### <a id="town"></a>Wickmere Village
+### <a id="town"></a>Wickmere Town
 
 Between the river and the sea. The square with its fountain is the middle of it, with the inn and a row of four townhouses along the north side: the shop, the clinic, the post office and the tea room. The market and quay are to the east, the school and museum on the north street, and the green in the south. The Long Lantern stands alone on Lantern Head, in the far south-east. The carpenter and the ranch are over the bridge.
 
-![Wickmere Village](../img/town_square.png)
+![Wickmere Town](../img/town_square.png)
 
 ### <a id="forest"></a>The Whisperwood
 
@@ -37,6 +37,12 @@ Sand, a long pier and tide pools. Shells, coral and sea glass wash up every day 
 Rock, thin air and a long view. The gate to the mine is here, with a quarry, hot springs, a telescope and Alder's hut.
 
 ![Hollow Ridge](../img/mountain.png)
+
+### <a id="cove"></a>The Teeth
+
+East of the beach, where the sand runs out. Black rocks, a heap of stones that everybody adds to, and an old ship with her back broken. Shells and glass wash up here too.
+
+![The Teeth](../img/teeth.png)
 
 ## Indoors
 
@@ -66,7 +72,7 @@ Cows, goats, sheep, alpacas and pigs, once there's a roof.
 
 ### <a id="inn"></a>The Lantern Rest
 
-The middle of village life: a bar, a great hearth, a small stage and a cat called Ballast. Meals by day, company from six. [More about the evenings](inn.md).
+The middle of town life: a bar, a great hearth, a small stage and a cat called Ballast. Meals by day, company from six. [More about the evenings](inn.md).
 
 **Lives here:** [Caspian](villagers/caspian.md)
 
@@ -278,9 +284,35 @@ Rufus Lark's counter and, behind it, his room. A rack of cards, a tin for the mo
 
 ![The Post Office](../img/postoffice.png)
 
+### <a id="wreck"></a>Aboard the Wreck
+
+You climb in through a hole in her side. The deck has come down into the hold, the sea runs in and out of it, and the master's sea chest is still in the cabin. There's no getting in until you have a reason to look.
+
+![Aboard the Wreck](../img/aboard.png)
+
+### <a id="crypt"></a>The Quill Vault
+
+The Quills' vault, in the graveyard over the river. Three old tombs and a newer one, with an empty place beside it. Locked; somebody in the town knows where the key is.
+
+![The Quill Vault](../img/vault.png)
+
+### <a id="lodge"></a>Garrow's Lodge
+
+One table, one good chair and two bowls. The Council gave it to Silas with the job, and hasn't been back to look at the roof.
+
+**Lives here:** [Silas](villagers/silas.md)
+
+![Garrow's Lodge](../img/lodge.png)
+
 ### <a id="mine"></a>The Underglow
 
 Under the ridge. It has [a page of its own](mine.md).
+
+### <a id="temple"></a>The temple
+
+Somewhere between the sixty-first floor of the mine and the sixty-ninth, different in every game, the rock stops and there's a hall with a floor laid by hand. Two rows of stone women hold lamps. There are three tablets to read, and an altar.
+
+![The temple](../img/temple.png)
 
 ### <a id="void"></a>Elsewhere
 

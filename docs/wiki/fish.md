@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-25 kinds.
+32 kinds.
 
 ![Fishing](../img/fishing.png)
 
@@ -42,11 +42,18 @@ Never letting the rod reach red makes for a better fish. Each level and each new
 | <img src="img/items/ghostfish.png" alt="" width="24">&nbsp;[Hollowfin](items.md#ghostfish) | mine | All year | Any | Any | 50 | every which way | 160g |
 | <img src="img/items/moonray.png" alt="" width="24">&nbsp;[Moonlit Ray](items.md#moonray) | sea | Spring, Summer, Fall | 8 pm to 2 am | Dry | 84 | steadily | 380g |
 | <img src="img/items/anglerlight.png" alt="" width="24">&nbsp;[The Last Lampfish](items.md#anglerlight) | mine, from floor 81 | Fall | 6 pm to 2 am | Any | 96 | every which way | 1500g |
+| <img src="img/items/grayling.png" alt="" width="24">&nbsp;[Lady Grayling](items.md#grayling) | river | Spring | 6 am to 12 pm | Any | 45 | in darts | 85g |
+| <img src="img/items/crayfish.png" alt="" width="24">&nbsp;[Brook Crayfish](items.md#crayfish) | river | Summer, Fall | 6 pm to 2 am | Any | 30 | low | 60g |
+| <img src="img/items/burbot.png" alt="" width="24">&nbsp;[Winter Burbot](items.md#burbot) | river, lake | Winter | 5 pm to 2 am | Any | 62 | low | 115g |
+| <img src="img/items/mackerel.png" alt="" width="24">&nbsp;[Mackerel](items.md#mackerel) | sea | Summer | 5 am to 12 pm | Any | 30 | in darts | 45g |
+| <img src="img/items/garfish.png" alt="" width="24">&nbsp;[Green-bone Garfish](items.md#garfish) | sea | Spring | 8 am to 8 pm | Dry | 58 | in darts | 105g |
+| <img src="img/items/cod.png" alt="" width="24">&nbsp;[Harbour Cod](items.md#cod) | sea | Fall, Winter | Any | Any | 46 | low | 80g |
+| <img src="img/items/thornback.png" alt="" width="24">&nbsp;[Thornback Ray](items.md#thornback) | sea | Spring, Fall | 4 pm to 2 am | Rain | 70 | every which way | 150g |
 
 ## Waters
 
-- **River**: the river, in the village and the Whisperwood
+- **River**: the river, all the way down: the ridge below the falls, the Whisperwood, the town and its mouth on the beach
 - **Lake**: still water: your own pond, the Whisperwood pond and the tarn on the ridge
-- **Sea**: the beach and the village quay
+- **Sea**: the beach, the Teeth and the town quay
 - **Mine**: pools in the mine
 - **Lava**: lava in the Cinderways

@@ -34,7 +34,7 @@ These come up over the first week, and once the mine is open.
 | **Small Hooves** | Mend the old coop east of the farmhouse, then buy an animal from Hollis. | <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) ×20 |
 | **Glass Cases** | Donate five things to Juniper at the museum. | <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) ×3 |
 | **House Warming** | Cook three meals in your kitchen. | <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) ×3, <img src="img/items/sugar.png" alt="" width="24">&nbsp;[Sugar](items.md#sugar) ×3 |
-| **Known by Name** | Reach 4 hearts with five villagers. | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
+| **Known by Name** | Reach 4 hearts with five neighbours. | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
 
 ## The matter of Mr Varley
 
@@ -43,6 +43,15 @@ It begins in the square, in the first spring.
 | Quest | What to do | Reward |
 |---|---|---|
 | **A Brighter Tomorrow** | Mr Varley wants to build a works on Lantern Head. Find out what people think of it, and what he's really after. | 2500g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
+
+## Old secrets
+
+One begins by the graveyard gate once Mr Varley has gone, and the other a long way down the mine.
+
+| Quest | What to do | Reward |
+|---|---|---|
+| **The Lamp by the Gate** | Silas won't light the lamp by the graveyard. Find out what he put in it, and who ought to have been told. | 2500g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
+| **The Keepers Below** | There's a temple under the sixtieth floor of the mine, and Alder has waited a long time to hear about it. | 3000g, <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
 
 ## Repairs
 

@@ -85,7 +85,7 @@ Teaches: <img src="img/items/walking_boots.png" alt="" width="24">&nbsp;[Walking
 | Perk | Level | Essence | What it does |
 |---|---|---|---|
 | **Gatherer** | 2 | 15 | 25% chance to forage double |
-| **Strong Swimmer** | 5 | 45 | Swim much faster |
+| **Sure-Footed** | 5 | 45 | Wade much faster |
 | **Naturalist** | 8 | 100 | Forage is always gold quality |
 
 ## Cooking

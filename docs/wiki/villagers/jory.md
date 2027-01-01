@@ -27,18 +27,18 @@ Ottilie's nephew and deckhand, who drops things. Buys far more bread than one pe
 
 | When | Where |
 |---|---|
-| Most days | **7 am** [Wickmere Village](../places.md#town), mooring<br>**11:30 am** [Wickmere Village](../places.md#town), jetty<br>**2 pm** [Wickmere Village](../places.md#town), quay<br>**5 pm** [Wickmere Village](../places.md#town), fountain<br>**7 pm** [Crane's Chandlery](../places.md#harbour), table<br>**10 pm** [Crane's Chandlery](../places.md#harbour), in bed |
+| Most days | **7 am** [Wickmere Town](../places.md#town), mooring<br>**11:30 am** [Wickmere Town](../places.md#town), jetty<br>**2 pm** [Wickmere Town](../places.md#town), quay<br>**5 pm** [Wickmere Town](../places.md#town), fountain<br>**7 pm** [Crane's Chandlery](../places.md#harbour), table<br>**10 pm** [Crane's Chandlery](../places.md#harbour), in bed |
 | Rain, or heavy snow | **8 am** [Crane's Chandlery](../places.md#harbour), desk<br>**1 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**5 pm** [The Lantern Rest](../places.md#inn), hearth<br>**10 pm** [Crane's Chandlery](../places.md#harbour), in bed |
-| Fridays | **7 am** [Wickmere Village](../places.md#town), mooring<br>**12 pm** [Wickmere Village](../places.md#town), quay<br>**4:30 pm** [The Lantern Rest](../places.md#inn), table<br>**11:30 pm** [Crane's Chandlery](../places.md#harbour), in bed |
-| Saturdays | **9 am** [Wickmere Village](../places.md#town), market<br>**1 pm** [Wickmere Village](../places.md#town), shore<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [Crane's Chandlery](../places.md#harbour), in bed |
+| Fridays | **7 am** [Wickmere Town](../places.md#town), mooring<br>**12 pm** [Wickmere Town](../places.md#town), quay<br>**4:30 pm** [The Lantern Rest](../places.md#inn), table<br>**11:30 pm** [Crane's Chandlery](../places.md#harbour), in bed |
+| Saturdays | **9 am** [Wickmere Town](../places.md#town), market<br>**1 pm** [Wickmere Town](../places.md#town), shore<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [Crane's Chandlery](../places.md#harbour), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Sundays, in year 2, 2 pm to 5 pm: skimming stones with [Nell](../villagers/nell.md), [Wickmere Village](../places.md#town), shore
-- Sundays, in year 3, 2 pm to 5 pm: a picnic with [Nell](../villagers/nell.md), [Wickmere Village](../places.md#town), shore
-- Sundays, in year 4, 2 pm to 5 pm: a picnic with [Nell](../villagers/nell.md), [Wickmere Village](../places.md#town), shore
+- Sundays, in year 2, 2 pm to 5 pm: skimming stones with [Nell](../villagers/nell.md), [Wickmere Town](../places.md#town), shore
+- Sundays, in year 3, 2 pm to 5 pm: a picnic with [Nell](../villagers/nell.md), [Wickmere Town](../places.md#town), shore
+- Sundays, in year 4, 2 pm to 5 pm: a picnic with [Nell](../villagers/nell.md), [Wickmere Town](../places.md#town), shore
 
 Talks most about [Nell](../villagers/nell.md), [Nettie](../villagers/nettie.md).
 

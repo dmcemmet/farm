@@ -79,7 +79,7 @@ pub(super) fn start() -> String {
         pic(it("stamina_fruit")),
         pic(it("mana_drop"))
     );
-    o.push_str("## Next\n\nYour [first quests](@/quests.md), what [grows this season](@/crops.md), and [who lives here](@/neighbours.md), if you don't mind knowing.\n");
+    o.push_str("## Next\n\nYour [first quests](@/quests.md), what [grows this season](@/crops.md), and [who lives here](@/villagers.md), if you don't mind knowing.\n");
     o
 }
 
@@ -256,6 +256,9 @@ pub(super) fn view(key: &str) -> &str {
         "farm" => "sample_spring",
         "town" => "town_square",
         "forest" => "forest_pond",
+        "cove" => "teeth",
+        "wreck" => "aboard",
+        "crypt" => "vault",
         k => k,
     }
 }
@@ -283,8 +286,9 @@ pub(super) fn places() -> String {
     }
     let _ = writeln!(
         o,
-        "### <a id=\"mine\"></a>{}\n\nUnder the ridge. It has [a page of its own](@/mine.md).\n\n### <a id=\"void\"></a>{}\n\n{}\n",
+        "### <a id=\"mine\"></a>{}\n\nUnder the ridge. It has [a page of its own](@/mine.md).\n\n### <a id=\"temple\"></a>The temple\n\n{}\n\n![The temple](../img/temple.png)\n\n### <a id=\"void\"></a>{}\n\n{}\n",
         MapId::Mine.title(),
+        words::find(&words::PLACES, "temple"),
         MapId::Void.title(),
         words::find(&words::PLACES, "void")
     );

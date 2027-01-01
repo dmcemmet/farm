@@ -6,7 +6,7 @@
 
 > I'm Bram Ashby. I do coops, barns and house extensions. You bring the timber, and I bring the level.
 
-Carpenter. Builds the village back up and means it literally. A widower and Rowan's father, better with oak than with words.
+Carpenter. Builds the town back up and means it literally. A widower and Rowan's father, better with oak than with words.
 
 | | |
 |---|---|
@@ -29,17 +29,17 @@ Carpenter. Builds the village back up and means it literally. A widower and Rowa
 | When | Where |
 |---|---|
 | Most days | **8 am** [Ashby Carpentry](../places.md#carpenter), counter<br>**5 pm** [Ashby Carpentry](../places.md#carpenter), table<br>**9:30 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
-| Sundays | **8 am** [Wickmere Village](../places.md#town), riverbank<br>**2 pm** [Wickmere Village](../places.md#town), graves<br>**5 pm** [Ashby Carpentry](../places.md#carpenter), table<br>**9:30 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
+| Sundays | **8 am** [Wickmere Town](../places.md#town), riverbank<br>**2 pm** [Wickmere Town](../places.md#town), graves<br>**5 pm** [Ashby Carpentry](../places.md#carpenter), table<br>**9:30 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
 | Fridays | **8 am** [Ashby Carpentry](../places.md#carpenter), counter<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Sundays, 9 am to 12 pm: fishing with [Oswin](../villagers/oswin.md), [Wickmere Village](../places.md#town), riverbank
-- Saturdays, in year 3, 3 pm to 5 pm: talking with [Ottilie](../villagers/ottilie.md), [Wickmere Village](../places.md#town), jetty
-- Saturdays, in year 4, 3 pm to 5 pm: talking with [Ottilie](../villagers/ottilie.md), [Wickmere Village](../places.md#town), jetty
-- Saturdays, in year 5, 3 pm to 5 pm: a picnic with [Ottilie](../villagers/ottilie.md), [Wickmere Village](../places.md#town), jetty
+- Sundays, 9 am to 12 pm: fishing with [Oswin](../villagers/oswin.md), [Wickmere Town](../places.md#town), riverbank
+- Saturdays, in year 3, 5 pm to 6:15 pm: talking with [Ottilie](../villagers/ottilie.md), [Wickmere Town](../places.md#town), jetty
+- Saturdays, in year 4, 5 pm to 6:15 pm: talking with [Ottilie](../villagers/ottilie.md), [Wickmere Town](../places.md#town), jetty
+- Saturdays, in year 5, 5 pm to 6:15 pm: a picnic with [Ottilie](../villagers/ottilie.md), [Wickmere Town](../places.md#town), jetty
 
 ## Their story
 

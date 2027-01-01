@@ -28,18 +28,18 @@ Harbourmaster of a harbour with no ships in it. Keeps the log anyway, as her mot
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Crane's Chandlery](../places.md#harbour), counter<br>**12:30 pm** [Wickmere Village](../places.md#town), quay<br>**1:30 pm** [Crane's Chandlery](../places.md#harbour), counter<br>**6 pm** [Crane's Chandlery](../places.md#harbour), table<br>**9 pm** [Crane's Chandlery](../places.md#harbour), in bed |
+| Most days | **8 am** [Crane's Chandlery](../places.md#harbour), counter<br>**5 pm** [Wickmere Town](../places.md#town), quay<br>**6:15 pm** [Crane's Chandlery](../places.md#harbour), table<br>**9 pm** [Crane's Chandlery](../places.md#harbour), in bed |
 | Rain, or heavy snow | **8 am** [Crane's Chandlery](../places.md#harbour), counter<br>**6 pm** [Crane's Chandlery](../places.md#harbour), table<br>**9 pm** [Crane's Chandlery](../places.md#harbour), in bed |
 | Fridays | **8 am** [Crane's Chandlery](../places.md#harbour), counter<br>**6 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [Crane's Chandlery](../places.md#harbour), in bed |
-| Sundays | **8 am** [Wickmere Village](../places.md#town), jetty<br>**12 pm** [Wickmere Village](../places.md#town), headland<br>**3 pm** [Wickmere Village](../places.md#town), quay<br>**6 pm** [Crane's Chandlery](../places.md#harbour), table<br>**9 pm** [Crane's Chandlery](../places.md#harbour), in bed |
+| Sundays | **8 am** [Wickmere Town](../places.md#town), jetty<br>**12 pm** [Wickmere Town](../places.md#town), headland<br>**3 pm** [Wickmere Town](../places.md#town), quay<br>**6 pm** [Crane's Chandlery](../places.md#harbour), table<br>**9 pm** [Crane's Chandlery](../places.md#harbour), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Saturdays, in year 3, 3 pm to 5 pm: talking with [Bram](../villagers/bram.md), [Wickmere Village](../places.md#town), jetty
-- Saturdays, in year 4, 3 pm to 5 pm: talking with [Bram](../villagers/bram.md), [Wickmere Village](../places.md#town), jetty
-- Saturdays, in year 5, 3 pm to 5 pm: a picnic with [Bram](../villagers/bram.md), [Wickmere Village](../places.md#town), jetty
+- Saturdays, in year 3, 5 pm to 6:15 pm: talking with [Bram](../villagers/bram.md), [Wickmere Town](../places.md#town), jetty
+- Saturdays, in year 4, 5 pm to 6:15 pm: talking with [Bram](../villagers/bram.md), [Wickmere Town](../places.md#town), jetty
+- Saturdays, in year 5, 5 pm to 6:15 pm: a picnic with [Bram](../villagers/bram.md), [Wickmere Town](../places.md#town), jetty
 
 Talks most about [Cass](../villagers/cass.md), [Bram](../villagers/bram.md), [Jory](../villagers/jory.md), [Maren](../villagers/maren.md), [Nettie](../villagers/nettie.md).
 
@@ -62,7 +62,7 @@ Talks most about [Cass](../villagers/cass.md), [Bram](../villagers/bram.md), [Jo
 
 | Scene | When | What happens |
 |---|---|---|
-| **Counting Ships** | in [Wickmere Village](../places.md#town), 4 hearts with [Ottilie](../villagers/ottilie.md), 9 am to 7 pm | There are none. Ottilie likes that you don't round up. |
+| **Counting Ships** | in [Wickmere Town](../places.md#town), 4 hearts with [Ottilie](../villagers/ottilie.md), 9 am to 7 pm | There are none. Ottilie likes that you don't round up. |
 
 ### Notices
 

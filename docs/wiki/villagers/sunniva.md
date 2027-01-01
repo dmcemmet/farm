@@ -28,10 +28,10 @@ Paints the sea, over and over. She is losing her sight, and is trying to look at
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Gable House](../places.md#gablehouse), table<br>**10 am** [Wickmere Village](../places.md#town), shore<br>**2 pm** [Wickmere Village](../places.md#town), headland<br>**5 pm** [Gable House](../places.md#gablehouse), table<br>**9:30 pm** [Gable House](../places.md#gablehouse), in bed |
+| Most days | **8 am** [Gable House](../places.md#gablehouse), table<br>**10 am** [Wickmere Town](../places.md#town), shore<br>**2 pm** [Wickmere Town](../places.md#town), headland<br>**5 pm** [Gable House](../places.md#gablehouse), table<br>**9:30 pm** [Gable House](../places.md#gablehouse), in bed |
 | Rain, or heavy snow | **8 am** [Gable House](../places.md#gablehouse), table<br>**12 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**4 pm** [Gable House](../places.md#gablehouse), table<br>**9:30 pm** [Gable House](../places.md#gablehouse), in bed |
 | Winter | **9 am** [Gable House](../places.md#gablehouse), table<br>**1 pm** [Wickmere Museum](../places.md#museum), shelf<br>**4 pm** [Gable House](../places.md#gablehouse), table<br>**9:30 pm** [Gable House](../places.md#gablehouse), in bed |
-| Saturdays | **9 am** [Wickmere Village](../places.md#town), market<br>**1 pm** [Wickmere Village](../places.md#town), fountain<br>**5 pm** [Gable House](../places.md#gablehouse), table<br>**9:30 pm** [Gable House](../places.md#gablehouse), in bed |
+| Saturdays | **9 am** [Wickmere Town](../places.md#town), market<br>**1 pm** [Wickmere Town](../places.md#town), fountain<br>**5 pm** [Gable House](../places.md#gablehouse), table<br>**9:30 pm** [Gable House](../places.md#gablehouse), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 

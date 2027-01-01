@@ -27,7 +27,7 @@ Mina's husband. Keeps bees and speaks softly so as not to surprise them, or anyo
 
 | When | Where |
 |---|---|
-| Most days | **7 am** [Wickmere Village](../places.md#town), garden<br>**12 pm** [Penhallow's General](../places.md#store), shelf<br>**3 pm** [The Whisperwood](../places.md#forest), clearing<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**9 pm** [Penhallow's General](../places.md#store), in bed |
+| Most days | **7 am** [Wickmere Town](../places.md#town), garden<br>**12 pm** [Penhallow's General](../places.md#store), shelf<br>**3 pm** [The Whisperwood](../places.md#forest), clearing<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**9 pm** [Penhallow's General](../places.md#store), in bed |
 | Rain, or heavy snow | **8 am** [Penhallow's General](../places.md#store), shelf<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**9 pm** [Penhallow's General](../places.md#store), in bed |
 | Winter | **8 am** [Penhallow's General](../places.md#store), shelf<br>**1 pm** [Wickmere Museum](../places.md#museum), reading<br>**5 pm** [Penhallow's General](../places.md#store), table<br>**9 pm** [Penhallow's General](../places.md#store), in bed |
 
@@ -35,8 +35,8 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 
 Time off with friends:
 
-- Sundays, 9 am to 12 pm: fishing with [Bram](../villagers/bram.md), [Wickmere Village](../places.md#town), riverbank
-- Thursdays, 1:30 pm to 3 pm: gathering herbs with [Toby](../villagers/toby.md), [Wickmere Village](../places.md#town), garden
+- Sundays, 9 am to 12 pm: fishing with [Bram](../villagers/bram.md), [Wickmere Town](../places.md#town), riverbank
+- Thursdays, 5 pm to 6 pm: gathering herbs with [Toby](../villagers/toby.md), [Wickmere Town](../places.md#town), garden
 
 Talks most about [Mina](../villagers/mina.md), [Poppy](../villagers/poppy.md).
 

@@ -111,3 +111,27 @@ fn bridges_lead_somewhere() {
         assert!(id == MapId::Town || static_map(id).props.iter().all(|p| p.kind != "lamppost"), "{id:?} has street lamps");
     }
 }
+
+/// Whatever can be read, opened or sat on has somewhere to stand in front of it.
+#[test]
+fn everything_useful_can_be_reached() {
+    use sim::world::*;
+    let w = World::new(1, "a", "b", Avatar::default());
+    let mut bad = vec![];
+    for m in sim::map::STATIC_MAPS {
+        for p in &w.map(m).props {
+            // the packet ship is for looking at from the quay
+            if sim::player::prop_hint(&p.kind).is_none() || p.kind == "ship" {
+                continue;
+            }
+            let near =
+                |x: i32, y: i32| [(0, 1), (0, -1), (1, 0), (-1, 0)].iter().any(|d| !w.tile_blocked(m, x + d.0, y + d.1, false));
+            let (x0, y0) = (p.x - 6, p.y - 8);
+            let any = (0..16 * 16).map(|k| (x0 + k % 16, y0 + k / 16)).any(|(x, y)| p.covers(x, y) && near(x, y));
+            if !any {
+                bad.push(format!("{} on {} at {},{}", p.kind, m.key(), p.x, p.y))
+            }
+        }
+    }
+    assert!(bad.is_empty(), "{bad:#?}");
+}

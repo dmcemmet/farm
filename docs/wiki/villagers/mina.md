@@ -29,15 +29,15 @@ Owns the general store and knows what everything costs. Closed on Wednesdays, fo
 | When | Where |
 |---|---|
 | Most days | **8 am** [Penhallow's General](../places.md#store), counter<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**9:30 pm** [Penhallow's General](../places.md#store), in bed |
-| Wednesdays | **9 am** [Wickmere Village](../places.md#town), bench<br>**12 pm** [Marsh Ranch](../places.md#ranch), table<br>**3 pm** [Wickmere Village](../places.md#town), garden<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**9:30 pm** [Penhallow's General](../places.md#store), in bed |
+| Wednesdays | **9 am** [Wickmere Town](../places.md#town), bench<br>**12 pm** [Marsh Ranch](../places.md#ranch), table<br>**3 pm** [Wickmere Town](../places.md#town), garden<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**9:30 pm** [Penhallow's General](../places.md#store), in bed |
 | Fridays | **8 am** [Penhallow's General](../places.md#store), counter<br>**6 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [Penhallow's General](../places.md#store), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Sundays, 2 pm to 4 pm: a picnic with [Bettany](../villagers/bettany.md), [Wickmere Village](../places.md#town), green
-- Mondays, 11 am to 1 pm: dancing with [Dot](../villagers/dot.md), [Wickmere Village](../places.md#town), square
+- Sundays, 5 pm to 6:15 pm: a picnic with [Bettany](../villagers/bettany.md), [Wickmere Town](../places.md#town), green
+- Mondays, 5 pm to 6 pm: dancing with [Dot](../villagers/dot.md), [Wickmere Town](../places.md#town), square
 
 Talks most about [Oswin](../villagers/oswin.md), [Poppy](../villagers/poppy.md), [Barnaby](../villagers/barnaby.md), [Emeric](../villagers/emeric.md).
 

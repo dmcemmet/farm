@@ -62,7 +62,13 @@ const CONTENTS: [(&str, &[(&str, &str, &str)]); 5] = [
             ("notices", "Notices", "Small jobs for the neighbours"),
         ],
     ),
-    ("The story", &[("story", "Story and scenes", "Four flames, ten years, and every scene")]),
+    (
+        "The story",
+        &[
+            ("story", "Story and scenes", "Four flames, ten years, and every scene"),
+            ("threads", "Story map", "What leads to what, who is in it, and where"),
+        ],
+    ),
 ];
 
 // ---- pieces ----
@@ -70,7 +76,7 @@ const CONTENTS: [(&str, &[(&str, &str, &str)]); 5] = [
 const MOTTO: &str = "This wiki gives everything away.";
 
 fn page(file: &str, title: &str, body: String) -> (String, String) {
-    let nav = "[Wiki home](@/README.md) · [Villagers](@/neighbours.md) · [Items](@/items.md) · [Calendar](@/calendar.md) · [Story](@/story.md)";
+    let nav = "[Wiki home](@/README.md) · [Villagers](@/villagers.md) · [Items](@/items.md) · [Calendar](@/calendar.md) · [Story](@/story.md)";
     let text = format!("# {title}\n\n{nav}\n\n{}\n", body.trim());
     // `@/` stands for the wiki's own folder, wherever the page is
     let up = "../".repeat(file.matches('/').count());
@@ -145,7 +151,7 @@ fn quest_reward(q: &QuestDef) -> Vec<(&str, u32)> {
     q.reward.split(',').map(|p| p.split_once(':').unwrap()).map(|(k, n)| (k, n.parse().unwrap())).collect()
 }
 fn who(i: usize) -> String {
-    format!("[{}](@/neighbours/{}.md)", DATA.npcs[i].first, DATA.npcs[i].id)
+    format!("[{}](@/villagers/{}.md)", DATA.npcs[i].first, DATA.npcs[i].id)
 }
 fn place(m: MapId) -> String {
     format!("[{}](@/places.md#{})", m.title(), m.key())
@@ -172,6 +178,9 @@ fn spot(s: &str) -> String {
         "lantern" => "Long Lantern".into(),
         "mine_gate" => "mine gate".into(),
         "sand" => "on the sand".into(),
+        "deadlamp" => "by the graveyard gate".into(),
+        "chest" => "the sea chest".into(),
+        "gate" | "gate2" => "graveyard gate".into(),
         "pond" => "by the pond".into(),
         "work" => "at work".into(),
         "table2b" => "table".into(),
@@ -217,9 +226,7 @@ fn home() -> String {
     }
     o.push_str("## Everybody\n\n");
     let faces: Vec<String> = (0..d.npcs.len())
-        .map(|i| {
-            format!("[{}](@/neighbours/{}.md)", img(&format!("people/{}", d.npcs[i].id), &d.npcs[i].first, 72), d.npcs[i].id)
-        })
+        .map(|i| format!("[{}](@/villagers/{}.md)", img(&format!("people/{}", d.npcs[i].id), &d.npcs[i].first, 72), d.npcs[i].id))
         .collect();
     let _ = writeln!(o, "{}\n", faces.join(" "));
     o.push_str("---\n\nWritten by `cargo run --release -p harness -- docs` from the game's own data. A test fails if it falls behind, if a link leads nowhere, or if something in the game isn't described. Change `crates/sim/data` or `crates/harness/src/wiki`, not these pages.\n");
@@ -253,12 +260,13 @@ pub fn pages() -> Pages {
             "quests" => story::quests(),
             "notices" => story::notices(),
             "story" => story::story(),
+            "threads" => story::threads(),
             x => panic!("wiki: {x} is listed but not written"),
         };
         v.push(page(f, title, body))
     }
     for i in 0..DATA.npcs.len() {
-        v.push(page(&format!("neighbours/{}", DATA.npcs[i].id), &DATA.npcs[i].name, people::person(i)))
+        v.push(page(&format!("villagers/{}", DATA.npcs[i].id), &DATA.npcs[i].name, people::person(i)))
     }
     v
 }

@@ -334,7 +334,7 @@ narrate White fire, silent as snowfall, stands up in the bowl.
 sfx flame
 flash 0.8
 narrate You see seventeen miners stumbling out into the snow. The girl with the lamp counts them, smiles, and turns back to hold the door against the dark.
-say alder [sad]Seventeen. I was the ninth. She put her own scarf on me.
+say alder [sad]Seventeen. I was the last. She put her own scarf on me.
 say vesper She is holding it still. At the hundredth floor. Bring all four flames down, @. Bring her *home*.
 flag flame_frost
 quest act5
@@ -798,21 +798,21 @@ sky storm
 hide player
 place isolde 101 80 right
 place barnaby 104 80 right
-place alder 98 79 right
+place nettie 98 79 right
 fade in
 look 106 76
 narrate Lantern Head, thirty years ago. The Night.
 say barnaby [sad]Put it out! Miss Vane, PLEASE! The water's coming to the light! Can't you see it's coming to the light?
 say isolde It isn't, Barnaby. It's coming up the mine. There are men down there.
 go isolde 103 78
-say alder [sad]Seventeen of us got out, miss. The lift's gone. Tom Stone's still at the wheel.
+say nettie [sad]There's seventeen of 'em, miss. The lift's gone, and they can't find the stairs. Tom Stone's at the wheel, and he won't leave it.
 act isolde tinker up
 wait 1.0
 say isolde Then I'll take this one with me. Somebody ought to hold a light for them.
 narrate She lifts one small lamp out of the great one. It's no bigger than a teacup.
 sfx flame
-emote alder !
-say alder You can't. Nobody could hold that door.
+emote nettie !
+say nettie Ye can't! Nobody could hold that door.
 say isolde [happy]I only have to hold it until morning. How long can a night be?
 run isolde 98 82
 wait 0.8

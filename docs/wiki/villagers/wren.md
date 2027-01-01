@@ -30,7 +30,7 @@ Has a tea room and bookshop, once there's a roof on it. Somebody keeps leaving p
 | When | Where |
 |---|---|
 | Most days | **8 am** [The Dog-Eared Page](../places.md#tearoom), counter<br>**6 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**9:30 pm** [The Dog-Eared Page](../places.md#tearoom), in bed |
-| Mondays | **9 am** [Wickmere Museum](../places.md#museum), shelf<br>**12 pm** [Wickmere Village](../places.md#town), fountain<br>**2:30 pm** [The Dog-Eared Page](../places.md#tearoom), counter<br>**6 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**9:30 pm** [The Dog-Eared Page](../places.md#tearoom), in bed |
+| Mondays | **9 am** [Wickmere Museum](../places.md#museum), shelf<br>**12 pm** [Wickmere Town](../places.md#town), fountain<br>**2:30 pm** [Wickmere Town](../places.md#town), riverbank<br>**6 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**9:30 pm** [The Dog-Eared Page](../places.md#tearoom), in bed |
 | Fridays | **8 am** [The Dog-Eared Page](../places.md#tearoom), counter<br>**5:30 pm** [The Lantern Rest](../places.md#inn), table<br>**10:30 pm** [The Dog-Eared Page](../places.md#tearoom), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
@@ -40,7 +40,7 @@ Time off with friends:
 - Sundays, in year 2, 12 pm to 2 pm: reading with [Percival](../villagers/percival.md), [The Whisperwood](../places.md#forest), by the pond
 - Sundays, in year 3, 12 pm to 2 pm: a picnic with [Percival](../villagers/percival.md), [The Whisperwood](../places.md#forest), by the pond
 - Sundays, in year 4, 12 pm to 2 pm: a picnic with [Percival](../villagers/percival.md), [The Whisperwood](../places.md#forest), by the pond
-- Thursdays, 3 pm to 5 pm: playing music with [Caspian](../villagers/caspian.md), [Wickmere Village](../places.md#town), bridge
+- Thursdays, 5 pm to 6 pm: playing music with [Caspian](../villagers/caspian.md), [Wickmere Town](../places.md#town), bridge
 
 Talks most about [Percival](../villagers/percival.md).
 

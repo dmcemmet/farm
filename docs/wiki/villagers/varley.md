@@ -6,7 +6,7 @@
 
 > Conrad Varley, of Varley Light and Power. You're the farmer. I've read a good deal about your land.
 
-Builds lamps that never go out, and wants to put the biggest of them where the Long Lantern stands. Polite, clever, and never out of doors after dark if he can help it. He arrives in the first spring, once the village has begun to mend itself.
+Builds lamps that never go out, and wants to put the biggest of them where the Long Lantern stands. Polite, clever, and never out of doors after dark if he can help it. He arrives in the first spring, once the town has begun to mend itself.
 
 | | |
 |---|---|
@@ -27,10 +27,10 @@ Builds lamps that never go out, and wants to put the biggest of them where the L
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Wickmere Village](../places.md#town), square<br>**10 am** [Wickmere Village](../places.md#town), headland<br>**1:30 pm** [Wickmere Village](../places.md#town), quay<br>**4 pm** [Wickmere Village](../places.md#town), back lane<br>**6 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** away on the road |
-| Rain, or heavy snow | **8 am** [The Lantern Rest](../places.md#inn), hearth<br>**11 am** [Wickmere Village](../places.md#town), headland<br>**3 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** away on the road |
-| Saturdays | **8 am** [Wickmere Village](../places.md#town), quay<br>**10 am** [Wickmere Village](../places.md#town), headland<br>**3 pm** [Wickmere Village](../places.md#town), market<br>**6 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** away on the road |
-| Sundays | **8 am** [Wickmere Village](../places.md#town), graves<br>**12 pm** [Wickmere Village](../places.md#town), headland<br>**4 pm** [Wickmere Village](../places.md#town), bridge<br>**6 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** away on the road |
+| Most days | **8 am** [Wickmere Town](../places.md#town), square<br>**10 am** [Wickmere Town](../places.md#town), headland<br>**1:30 pm** [Wickmere Town](../places.md#town), quay<br>**4 pm** [Wickmere Town](../places.md#town), back lane<br>**6 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** away on the road |
+| Rain, or heavy snow | **8 am** [The Lantern Rest](../places.md#inn), hearth<br>**11 am** [Wickmere Town](../places.md#town), headland<br>**3 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** away on the road |
+| Saturdays | **8 am** [Wickmere Town](../places.md#town), quay<br>**10 am** [Wickmere Town](../places.md#town), headland<br>**3 pm** [Wickmere Town](../places.md#town), market<br>**6 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** away on the road |
+| Sundays | **8 am** [Wickmere Town](../places.md#town), graves<br>**12 pm** [Wickmere Town](../places.md#town), headland<br>**4 pm** [Wickmere Town](../places.md#town), bridge<br>**6 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** away on the road |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 

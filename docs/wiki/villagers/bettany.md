@@ -28,16 +28,16 @@ Makes nets, and knots that hold. Married to Cass, mother of Finn. Says out loud 
 
 | When | Where |
 |---|---|
-| Most days | **7:30 am** [The Net Loft](../places.md#netloft), table<br>**9 am** [Wickmere Village](../places.md#town), quay<br>**1 pm** [Wickmere Village](../places.md#town), green<br>**4 pm** [The Net Loft](../places.md#netloft), table<br>**9 pm** [The Net Loft](../places.md#netloft), in bed |
+| Most days | **7:30 am** [The Net Loft](../places.md#netloft), table<br>**9 am** [Wickmere Town](../places.md#town), quay<br>**1 pm** [Wickmere Town](../places.md#town), green<br>**4 pm** [The Net Loft](../places.md#netloft), table<br>**9 pm** [The Net Loft](../places.md#netloft), in bed |
 | Rain, or heavy snow | **8 am** [The Net Loft](../places.md#netloft), table<br>**1 pm** [Penhallow's General](../places.md#store), shelf<br>**4 pm** [The Net Loft](../places.md#netloft), table<br>**9 pm** [The Net Loft](../places.md#netloft), in bed |
-| Wednesdays | **8 am** [The Net Loft](../places.md#netloft), table<br>**10 am** [Marsh Ranch](../places.md#ranch), table<br>**2 pm** [Wickmere Village](../places.md#town), garden<br>**5 pm** [The Net Loft](../places.md#netloft), table<br>**9 pm** [The Net Loft](../places.md#netloft), in bed |
+| Wednesdays | **8 am** [The Net Loft](../places.md#netloft), table<br>**10 am** [Marsh Ranch](../places.md#ranch), table<br>**2 pm** [Wickmere Town](../places.md#town), garden<br>**5 pm** [The Net Loft](../places.md#netloft), table<br>**9 pm** [The Net Loft](../places.md#netloft), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Wednesdays, in Summer, 2:30 pm to 4:30 pm: a picnic with [Edda](../villagers/edda.md), [Wickmere Village](../places.md#town), garden
-- Sundays, 2 pm to 4 pm: a picnic with [Mina](../villagers/mina.md), [Wickmere Village](../places.md#town), green
+- Wednesdays, in Summer, 2:30 pm to 4:30 pm: a picnic with [Edda](../villagers/edda.md), [Wickmere Town](../places.md#town), garden
+- Sundays, 5 pm to 6:15 pm: a picnic with [Mina](../villagers/mina.md), [Wickmere Town](../places.md#town), green
 
 Talks most about [Cass](../villagers/cass.md), [Finn](../villagers/finn.md), [Maren](../villagers/maren.md), [Edda](../villagers/edda.md).
 

@@ -35,9 +35,9 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 Time off with friends:
 
 - Tuesdays, 10 am to 12 pm: talking with [Cass](../villagers/cass.md), [Hollow Ridge](../places.md#mountain), overlook
-- Sundays, once they've met again, 3 pm to 5 pm: talking with [Hesper](../villagers/hesper.md), [Wickmere Village](../places.md#town), memorial
+- Sundays, once they've met again, 3 pm to 5 pm: talking with [Hesper](../villagers/hesper.md), [Wickmere Town](../places.md#town), memorial
 
-Talks most about [Hesper](../villagers/hesper.md), [Finn](../villagers/finn.md), [Isolde](../villagers/isolde.md), [Percival](../villagers/percival.md).
+Talks most about [Hesper](../villagers/hesper.md), [Finn](../villagers/finn.md), [Emeric](../villagers/emeric.md), [Isolde](../villagers/isolde.md), [Percival](../villagers/percival.md).
 
 ## Their story
 
@@ -57,6 +57,7 @@ Talks most about [Hesper](../villagers/hesper.md), [Finn](../villagers/finn.md),
 ### Notices
 
 - [Lights on the Ridge](../notices.md#candle): Bring Alder 12 coal.
+- [The Keepers Below](../notices.md#temple): Copy the three stone tablets in the temple, somewhere below floor 60 of the mine.
 
 ### Teaches you
 

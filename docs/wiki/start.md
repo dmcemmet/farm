@@ -15,12 +15,12 @@ Before you move in you choose a name, age, build, face, hair and clothes. Up and
 ## The first week
 
 1. **Clear a patch and plant.** You have the tools and fifteen turnip seeds. Hoe, plant, water. Turnips take four days.
-2. **Meet people.** The village is east along the road. Everybody you greet counts.
-3. **Ship things.** The box by the farmhouse sells whatever is in it overnight, and every 60g of it also earns the village a point of [renown](rebuilding.md), up to 40 a day.
+2. **Meet people.** The town is east along the road. Everybody you greet counts.
+3. **Ship things.** The box by the farmhouse sells whatever is in it overnight, and every 60g of it also earns the town a point of [renown](rebuilding.md), up to 40 a day.
 4. **Pick wild food** on the way about. It sells, it's good to eat, and most people like it.
 5. **Mend the roof** of the farmhouse. It wants no gold, only timber, stone and fiber, and you'll sleep better.
 6. **Read the notice boards.** Neighbours want small things and pay well for them.
-7. **Get the village to rank 2** and the mine can be opened. Fish while you wait: the river in town is a good start.
+7. **Get the town to rank 2** and the mine can be opened. Fish while you wait: the river in town is a good start.
 
 The journal keeps track of all of this. The radio by the hearth has four programmes, new every morning: tomorrow's weather, what's on, tips, and letters with a story that goes on from day to day.
 
@@ -44,7 +44,7 @@ More of each can be had for good: <img src="img/items/heart_crystal.png" alt="" 
 
 ## Getting about
 
-Jump over fences, crops and low rocks. Jump into any water to swim, and again to dive. Paths are quicker than grass. You can sit on any chair or bench.
+Jump over fences, crops and low rocks. Wade into any water that is pale; the dark part is too deep. Paths are quicker than grass. You can sit on any chair or bench.
 
 For keys and buttons see [Controls](../CONTROLS.md).
 

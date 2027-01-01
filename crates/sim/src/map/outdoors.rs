@@ -692,6 +692,18 @@ pub(super) fn forest() -> Map {
         ],
     );
     m.mark_wild(4, 4, 56, 48);
+    // nothing grows over the trail, or in a gap in the thicket that nobody can get into
+    for t in TRAIL.windows(2) {
+        for i in 0..=20 {
+            let at = |a: i32, b: i32| (a as f32 + (b - a) as f32 * i as f32 / 20.0).round() as i32;
+            let (x, y) = (at(t[0].0, t[1].0), at(t[0].1, t[1].1));
+            for (a, b) in [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)] {
+                let k = ((y + b) * m.w + x + a) as usize;
+                m.wild[k] = false
+            }
+        }
+    }
+    m.tame_pockets(TRAIL[0]);
     m.sound(1, &[]);
     m.clear_spots();
     m

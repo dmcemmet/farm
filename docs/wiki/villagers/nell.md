@@ -28,18 +28,18 @@ A miller whose mill was taken by a flood. She followed a flour cart forty miles 
 
 | When | Where |
 |---|---|
-| Most days | **6:30 am** [Fennick & Fell, Bakers](../places.md#bakery), oven<br>**11 am** [Wickmere Village](../places.md#town), back lane<br>**1 pm** [Wickmere Village](../places.md#town), square<br>**3 pm** [Fennick & Fell, Bakers](../places.md#bakery), oven<br>**6:30 pm** [Fennick & Fell, Bakers](../places.md#bakery), table<br>**9 pm** [Fennick & Fell, Bakers](../places.md#bakery), in bed |
+| Most days | **6:30 am** [Fennick & Fell, Bakers](../places.md#bakery), oven<br>**11 am** [Wickmere Town](../places.md#town), back lane<br>**1 pm** [Wickmere Town](../places.md#town), square<br>**3 pm** [Fennick & Fell, Bakers](../places.md#bakery), oven<br>**6:30 pm** [Fennick & Fell, Bakers](../places.md#bakery), table<br>**9 pm** [Fennick & Fell, Bakers](../places.md#bakery), in bed |
 | Rain, or heavy snow | **6:30 am** [Fennick & Fell, Bakers](../places.md#bakery), oven<br>**1 pm** [Penhallow's General](../places.md#store), shelf<br>**3 pm** [Fennick & Fell, Bakers](../places.md#bakery), oven<br>**6:30 pm** [Fennick & Fell, Bakers](../places.md#bakery), table<br>**9 pm** [Fennick & Fell, Bakers](../places.md#bakery), in bed |
-| Saturdays | **7 am** [Wickmere Village](../places.md#town), market<br>**12 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**3 pm** [Wickmere Village](../places.md#town), bridge<br>**6:30 pm** [Fennick & Fell, Bakers](../places.md#bakery), table<br>**9 pm** [Fennick & Fell, Bakers](../places.md#bakery), in bed |
-| Sundays | **9 am** [The Whisperwood](../places.md#forest), clearing<br>**2 pm** [Wickmere Village](../places.md#town), green<br>**6:30 pm** [Fennick & Fell, Bakers](../places.md#bakery), table<br>**9 pm** [Fennick & Fell, Bakers](../places.md#bakery), in bed |
+| Saturdays | **7 am** [Wickmere Town](../places.md#town), market<br>**12 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**3 pm** [Wickmere Town](../places.md#town), bridge<br>**6:30 pm** [Fennick & Fell, Bakers](../places.md#bakery), table<br>**9 pm** [Fennick & Fell, Bakers](../places.md#bakery), in bed |
+| Sundays | **9 am** [The Whisperwood](../places.md#forest), clearing<br>**2 pm** [Wickmere Town](../places.md#town), green<br>**6:30 pm** [Fennick & Fell, Bakers](../places.md#bakery), table<br>**9 pm** [Fennick & Fell, Bakers](../places.md#bakery), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Sundays, in year 2, 2 pm to 5 pm: skimming stones with [Jory](../villagers/jory.md), [Wickmere Village](../places.md#town), shore
-- Sundays, in year 3, 2 pm to 5 pm: a picnic with [Jory](../villagers/jory.md), [Wickmere Village](../places.md#town), shore
-- Sundays, in year 4, 2 pm to 5 pm: a picnic with [Jory](../villagers/jory.md), [Wickmere Village](../places.md#town), shore
+- Sundays, in year 2, 2 pm to 5 pm: skimming stones with [Jory](../villagers/jory.md), [Wickmere Town](../places.md#town), shore
+- Sundays, in year 3, 2 pm to 5 pm: a picnic with [Jory](../villagers/jory.md), [Wickmere Town](../places.md#town), shore
+- Sundays, in year 4, 2 pm to 5 pm: a picnic with [Jory](../villagers/jory.md), [Wickmere Town](../places.md#town), shore
 
 Talks most about [Toby](../villagers/toby.md), [Jory](../villagers/jory.md), [Bram](../villagers/bram.md), [Hollis](../villagers/hollis.md).
 

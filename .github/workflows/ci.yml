@@ -49,6 +49,7 @@ jobs:
           ./target/release/harness polish
           ./target/release/harness gpu
           ./target/release/harness bot --seeds 8 --frames 6000
+          ./target/release/harness live --days 14 --seeds 4 --polish
           ./target/release/harness power
           xvfb-run -a ./target/release/wickmere --smoke 8
           xvfb-run -a ./target/release/wickmere --cpu --smoke 5

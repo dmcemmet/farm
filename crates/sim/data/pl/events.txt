@@ -118,7 +118,7 @@ Pod żebrami osiada ci ciepło. Maksymalne zdrowie +25.
 [flame_frost]
 W misie staje biały ogień, cichy jak padający śnieg.
 Widzisz siedemnastu górników wytaczających się na śnieg. Dziewczyna z lampą liczy ich, uśmiecha się i wraca, by przytrzymać drzwi przed ciemnością.
-Siedemnastu. Byłem dziewiąty. Zawiązała mi własny szalik.
+Siedemnastu. Ja byłem ostatni. Zawiązała mi własny szalik.
 Ona wciąż je trzyma. Na setnym poziomie. Znieś tam wszystkie cztery płomienie, @. Sprowadź ją *do domu*.
 Znasz już zaklęcie Płomień Lampy! Rozbłysk, który parzy Pomrok. (Mana: 3)
 [isolde]
@@ -277,10 +277,10 @@ Sen nie przychodzi. Lampa na stole przygasa, a potem, choć nikt jej nie dotyka,
 Cypel Latarni, trzydzieści lat temu. Tamta Noc.
 Niech pani ją zgasi! Panno Vane, BŁAGAM! Woda idzie do światła! Nie widzi pani, że idzie do światła?
 Nie do światła, Barnaby. Podchodzi kopalnią. Tam na dole są ludzie.
-Wyszło nas siedemnastu, panienko. Windy już nie ma. Tom Stone wciąż jest przy kole.
+Jest ich siedemnastu, panienko. Winda przepadła, a schodów nie mogą znaleźć. Tom Stone stoi przy kole i nie chce odejść.
 W takim razie tę wezmę ze sobą. Ktoś powinien im poświecić.
 Wyjmuje z wielkiej lampy jedną małą. Nie większą niż filiżanka.
-Nie da rady. Nikt nie utrzyma tamtych drzwi.
+Nie da panienka rady! Nikt nie utrzyma tamtych drzwi.
 Muszę je tylko trzymać do rana. Jak długa może być jedna noc?
 Cztery po jedenastej. Za jej plecami staje każdy zegar w Wickmere i czeka.
 Budzisz się na własnym krześle. Świta. Lampa wypaliła się do końca i wciąż jest ciepła.

@@ -178,6 +178,7 @@ Wickmere, as it was meant to be. = Wickmere takie, jakie miało być.
 Wickmere is now a Rank {n} town: {}! Claim your reward by the board. = Wickmere ma teraz rangę {0}: {1}! Nagroda czeka przy tablicy.
 Wickmere, Rank {n}: {} = Wickmere, ranga {0}: {1}
 Next, {}: {} = Potem {0}: {1}
+Next, Candle: {} = Potem Świeca: {0}
 Next reward at {n} renown (now {n}). = Następna nagroda przy {0} sławy (teraz {1}).
 Wickmere has reached its brightest. = Jaśniej w Wickmere już nie będzie.
 Town Rank {n} = Ranga miasteczka {0}

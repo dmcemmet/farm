@@ -4,7 +4,7 @@
 
 ## Town ranks
 
-Renown is how the village is doing. When it passes one of these marks the town goes up a rank, and there's something for you in the chest by the board in the square.
+Renown is how the town is doing. When it passes one of these marks the town goes up a rank, and there's something for you in the chest by the board in the square.
 
 | Rank | Name | Renown | What changes | In the chest |
 |---|---|---|---|---|
@@ -29,9 +29,9 @@ What earns renown:
 - A festival joined: 20, or 40 to 60 for doing well
 - The repairs below
 
-## The village
+## The town
 
-The same winter the light went out, storms broke the village and families left. The jobs come up one at a time, in this order, at least 3 days apart. Materials can be handed over a little at a time. While it's being built you can lend a hand once a day, for an hour and 25 stamina, and it'll be finished a day sooner.
+The same winter the light went out, storms broke the town and families left. The jobs come up one at a time, in this order, at least 3 days apart. Materials can be handed over a little at a time. While it's being built you can lend a hand once a day, for an hour and 25 stamina, and it'll be finished a day sooner.
 
 | Before | During |
 |---|---|

@@ -225,6 +225,13 @@ impl Catalogue {
         if let Some(t) = clock(s) {
             return Some(t);
         }
+        // "10 Copper Bar and 2 Quartz": each of them by itself, or the first number would take the rest for its own
+        for (a, b) in [(", ", ", "), (" and ", " i ")] {
+            let counted = |x: &str| x.split_once(' ').is_some_and(|(n, t)| n.parse::<u32>().is_ok() && self.exact(t).is_some());
+            if s.contains(a) && s.split(a).all(counted) {
+                return Some(s.split(a).map(|x| self.whole(x).unwrap_or(x.into())).collect::<Vec<_>>().join(b));
+            }
+        }
         if let Some(p) = self.patterns.iter().find_map(|p| p.fit(s).map(|g| self.fill(p, &g))) {
             return Some(p);
         }

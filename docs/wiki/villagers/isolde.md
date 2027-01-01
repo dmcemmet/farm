@@ -27,13 +27,13 @@ Your great-aunt's sister, and the other keeper of the Long Lantern. She has been
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [The Lamp House](../places.md#lamphouse), table<br>**12 pm** [Wickmere Village](../places.md#town), Long Lantern<br>**5 pm** [Wickmere Village](../places.md#town), memorial<br>**8 pm** [The Lamp House](../places.md#lamphouse), table<br>**11 pm** [The Lamp House](../places.md#lamphouse), in bed |
+| Most days | **8 am** [The Lamp House](../places.md#lamphouse), table<br>**12 pm** [Wickmere Town](../places.md#town), Long Lantern<br>**5 pm** [Wickmere Town](../places.md#town), memorial<br>**8 pm** [The Lamp House](../places.md#lamphouse), table<br>**11 pm** [The Lamp House](../places.md#lamphouse), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Mondays, once the Lantern is lit, 10:30 am to 12 pm: a picnic with [Barnaby](../villagers/barnaby.md), [Wickmere Village](../places.md#town), bench
+- Mondays, once the Lantern is lit, 10:30 am to 12 pm: a picnic with [Barnaby](../villagers/barnaby.md), [Wickmere Town](../places.md#town), bench
 - Thursdays, once the Lantern is lit, 1 pm to 4 pm: fishing with [Maren](../villagers/maren.md), [Lampwater Beach](../places.md#beach), pier
 
 Talks most about [Barnaby](../villagers/barnaby.md), [Hesper](../villagers/hesper.md), [Tamsin](../villagers/tamsin.md), [Pim](../villagers/pim.md).

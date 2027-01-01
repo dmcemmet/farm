@@ -27,15 +27,15 @@ Mina and Oswin's daughter, a detective who isn't quite ten. Nobody told her that
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Penhallow's General](../places.md#store), table<br>**8:30 am** [Wickmere School](../places.md#school), seat<br>**1:30 pm** [Wickmere Village](../places.md#town), playground<br>**4:30 pm** [Wickmere Village](../places.md#town), memorial<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**8 pm** [Penhallow's General](../places.md#store), in bed |
+| Most days | **8 am** [Penhallow's General](../places.md#store), table<br>**8:30 am** [Wickmere School](../places.md#school), seat<br>**1:30 pm** [Wickmere Town](../places.md#town), playground<br>**4:30 pm** [Wickmere Town](../places.md#town), memorial<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**8 pm** [Penhallow's General](../places.md#store), in bed |
 | Rain, or heavy snow | **8 am** [Penhallow's General](../places.md#store), table<br>**8:30 am** [Wickmere School](../places.md#school), seat<br>**3 pm** [Penhallow's General](../places.md#store), shelf<br>**8 pm** [Penhallow's General](../places.md#store), in bed |
-| Saturdays | **8 am** [Penhallow's General](../places.md#store), table<br>**10 am** [Wickmere Village](../places.md#town), market<br>**1 pm** [Wickmere Village](../places.md#town), playground<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**8 pm** [Penhallow's General](../places.md#store), in bed |
+| Saturdays | **8 am** [Penhallow's General](../places.md#store), table<br>**10 am** [Wickmere Town](../places.md#town), market<br>**1 pm** [Wickmere Town](../places.md#town), playground<br>**6 pm** [Penhallow's General](../places.md#store), table<br>**8 pm** [Penhallow's General](../places.md#store), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Mondays, 2 pm to 4 pm: flying a kite with [Finn](../villagers/finn.md), [Wickmere Village](../places.md#town), playground
+- Mondays, 2 pm to 4 pm: flying a kite with [Finn](../villagers/finn.md), [Wickmere Town](../places.md#town), playground
 
 Talks most about [Juniper](../villagers/juniper.md), [Pim](../villagers/pim.md), [Bram](../villagers/bram.md), [Zephyrine](../villagers/zephyrine.md).
 

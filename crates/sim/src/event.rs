@@ -124,6 +124,21 @@ impl World {
             x => panic!("unknown event condition {x}"),
         }
     }
+    /// Scenes that only wait for the player to be somewhere at some hour: what, where, from and until when.
+    pub fn scenes_waiting(&self) -> Vec<(&'static str, MapId, f32, f32)> {
+        let mut v = vec![];
+        for e in &DATA.events {
+            let place = |c: &[String]| c[0] == "map" || c[0] == "hour";
+            if e.manual || self.seen_events.contains(&e.id) || !e.conds.iter().all(|c| place(c) || self.cond(c)) {
+                continue;
+            }
+            let get = |k: &str| e.conds.iter().find(|c| c[0] == k).map(|c| c[1].as_str());
+            let Some(m) = get("map").and_then(MapId::from_key) else { continue };
+            let (a, b) = get("hour").and_then(|h| h.split_once('-')).unwrap_or(("6", "26"));
+            v.push((e.id.as_str(), m, a.parse().unwrap(), b.parse().unwrap()))
+        }
+        v
+    }
     pub fn check_events(&mut self) {
         if self.scene.is_some() || self.fest.is_some() || self.fishing.is_some() {
             return;
