@@ -27,16 +27,16 @@ Sweeps a lighthouse that has had no light for thirty years, because somebody oug
 
 | When | Where |
 |---|---|
-| Most days | **7 am** [Wickmere Village](../places.md#town), Long Lantern<br>**12 pm** [The Lamp House](../places.md#lamphouse), table<br>**2 pm** [Wickmere Village](../places.md#town), headland<br>**5 pm** [Wickmere Village](../places.md#town), Long Lantern<br>**8 pm** [The Lamp House](../places.md#lamphouse), window<br>**10:30 pm** [The Lamp House](../places.md#lamphouse), in bed |
+| Most days | **7 am** [Wickmere Town](../places.md#town), Long Lantern<br>**12 pm** [The Lamp House](../places.md#lamphouse), table<br>**2 pm** [Wickmere Town](../places.md#town), headland<br>**5 pm** [Wickmere Town](../places.md#town), Long Lantern<br>**8 pm** [The Lamp House](../places.md#lamphouse), window<br>**10:30 pm** [The Lamp House](../places.md#lamphouse), in bed |
 | Rain, or heavy snow | **7 am** [The Lamp House](../places.md#lamphouse), table<br>**3 pm** [The Lamp House](../places.md#lamphouse), window<br>**10:30 pm** [The Lamp House](../places.md#lamphouse), in bed |
-| Wednesdays | **7 am** [Wickmere Village](../places.md#town), Long Lantern<br>**11 am** [Penhallow's General](../places.md#store), shelf<br>**1 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**5 pm** [Wickmere Village](../places.md#town), Long Lantern<br>**8 pm** [The Lamp House](../places.md#lamphouse), window<br>**10:30 pm** [The Lamp House](../places.md#lamphouse), in bed |
-| Fridays | **7 am** [Wickmere Village](../places.md#town), Long Lantern<br>**2 pm** [Wickmere Village](../places.md#town), headland<br>**5 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** [The Lamp House](../places.md#lamphouse), window<br>**11 pm** [The Lamp House](../places.md#lamphouse), in bed |
+| Wednesdays | **7 am** [Wickmere Town](../places.md#town), Long Lantern<br>**11 am** [Penhallow's General](../places.md#store), shelf<br>**1 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**5 pm** [Wickmere Town](../places.md#town), Long Lantern<br>**8 pm** [The Lamp House](../places.md#lamphouse), window<br>**10:30 pm** [The Lamp House](../places.md#lamphouse), in bed |
+| Fridays | **7 am** [Wickmere Town](../places.md#town), Long Lantern<br>**2 pm** [Wickmere Town](../places.md#town), headland<br>**5 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** [The Lamp House](../places.md#lamphouse), window<br>**11 pm** [The Lamp House](../places.md#lamphouse), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Mondays, 7 pm to 9 pm: watching the stars with [Sable](../villagers/sable.md), [Wickmere Village](../places.md#town), headland
+- Mondays, 7 pm to 9 pm: watching the stars with [Sable](../villagers/sable.md), [Wickmere Town](../places.md#town), headland
 
 Talks most about [Isolde](../villagers/isolde.md), [Greta](../villagers/greta.md), [Emeric](../villagers/emeric.md), [Nettie](../villagers/nettie.md), [Finn](../villagers/finn.md).
 
@@ -59,7 +59,7 @@ Talks most about [Isolde](../villagers/isolde.md), [Greta](../villagers/greta.md
 
 | Scene | When | What happens |
 |---|---|---|
-| **The Tally** | in [Wickmere Village](../places.md#town), 4 hearts with [Tamsin](../villagers/tamsin.md), 9 am to 9 pm, before the Lantern is lit | Tamsin finds two people's marks behind the hundred-and-first step. |
+| **The Tally** | in [Wickmere Town](../places.md#town), 4 hearts with [Tamsin](../villagers/tamsin.md), 9 am to 9 pm, before the Lantern is lit | Tamsin finds two people's marks behind the hundred-and-first step. |
 
 ### Notices
 

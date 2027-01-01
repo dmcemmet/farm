@@ -4,7 +4,7 @@
 
 ![The museum](../img/museum.png)
 
-[Juniper](villagers/juniper.md) would like one of each of these 47 things. Everything you give earns 6 renown, a little of Juniper's friendship, and experience in Archaeology.
+[Juniper](villagers/juniper.md) would like one of each of these 54 things. Everything you give earns 6 renown, a little of Juniper's friendship, and experience in Archaeology.
 
 | Given | Juniper finds you |
 |---|---|
@@ -65,7 +65,7 @@
 | <img src="img/items/catfish.png" alt="" width="24">&nbsp;[Old Whiskers](items.md#catfish) | Only stirs in the rain. |
 | <img src="img/items/eel.png" alt="" width="24">&nbsp;[Lamp Eel](items.md#eel) | A row of dim lights along its flank. |
 | <img src="img/items/sturgeon.png" alt="" width="24">&nbsp;[Lake Sturgeon](items.md#sturgeon) | Older than the lighthouse. |
-| <img src="img/items/bluegill.png" alt="" width="24">&nbsp;[Bluegill](items.md#bluegill) | Nibbles your toes if you swim. |
+| <img src="img/items/bluegill.png" alt="" width="24">&nbsp;[Bluegill](items.md#bluegill) | Nibbles your toes if you paddle. |
 | <img src="img/items/sardine.png" alt="" width="24">&nbsp;[Sardine](items.md#sardine) | Best met in large numbers. |
 | <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder) | Both eyes on you. |
 | <img src="img/items/tuna.png" alt="" width="24">&nbsp;[Skipjack](items.md#tuna) | Pure muscle and opinion. |
@@ -81,5 +81,12 @@
 | <img src="img/items/ghostfish.png" alt="" width="24">&nbsp;[Hollowfin](items.md#ghostfish) | Seen best from the corner of the eye. |
 | <img src="img/items/moonray.png" alt="" width="24">&nbsp;[Moonlit Ray](items.md#moonray) | Surfaces only on clear nights. |
 | <img src="img/items/anglerlight.png" alt="" width="24">&nbsp;[The Last Lampfish](items.md#anglerlight) | It has been carrying a light down there all along. |
+| <img src="img/items/grayling.png" alt="" width="24">&nbsp;[Lady Grayling](items.md#grayling) | A fin like a silk fan. Gone by lunchtime. |
+| <img src="img/items/crayfish.png" alt="" width="24">&nbsp;[Brook Crayfish](items.md#crayfish) | Walks backwards, and is usually right to. |
+| <img src="img/items/burbot.png" alt="" width="24">&nbsp;[Winter Burbot](items.md#burbot) | The only fish that's pleased to see a frost. |
+| <img src="img/items/mackerel.png" alt="" width="24">&nbsp;[Mackerel](items.md#mackerel) | Striped like a deckchair, and here for the same weeks. |
+| <img src="img/items/garfish.png" alt="" width="24">&nbsp;[Green-bone Garfish](items.md#garfish) | Its bones are green. Nobody knows who to ask. |
+| <img src="img/items/cod.png" alt="" width="24">&nbsp;[Harbour Cod](items.md#cod) | Keeps half the coast alive until spring. |
+| <img src="img/items/thornback.png" alt="" width="24">&nbsp;[Thornback Ray](items.md#thornback) | Flat, cross, and covered in reasons to let go. |
 
 Relics come out of cracked patches of ground, urns and packs in the mine, and the water. The ground offers something new half the time, for as long as there is anything new.

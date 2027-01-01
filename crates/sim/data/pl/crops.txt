@@ -28,7 +28,7 @@ amaranth: Amarantus | Dawne zboże, które cenili latarnicy.
 chrysanth: Chryzantema | Zostawiana na progach w Głuchą Noc.
 bokchoy: Pak choi | Łodyga chrupie, liść jest jak jedwab.
 snowpea: Śnieżny groszek | Rośnie pod szronem, smakuje czystym powietrzem.
-winterroot: Zimowy korzeń | Karmi całą wieś aż do odwilży.
+winterroot: Zimowy korzeń | Karmi całe miasteczko aż do odwilży.
 frostkale: Mroźny jarmuż | Po każdym mocnym mrozie słodszy.
 snowdrop: Przebiśnieg | Pierwszy ma odwagę zakwitnąć.
 icemelon: Szklany melon | Widać w nim zawieszone pestki.

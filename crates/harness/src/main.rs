@@ -14,10 +14,12 @@ const HELP: &str = "harness <command> [name..]
   words     the English of a data file, laid out for translating: words talk/maren.txt
   polish    the scenes in Polish, to out/polish, and whatever is still in English
   swings    every tool's swing, frame by frame, to out/swings.png
+  hands     carrying and eating, each way, to out/hands.png
   film      lay the shots of a story scene out on a sheet in out/film
   fight     how hard the mine is, floor by floor and weapon by weapon
   blows     frames of fighting to out/blows, for the weapons and monsters named
   furniture, crops, doors    sheets for checking the art
+  live      somebody plays by themselves for a while; --days, --seeds, --goal \"gold 2000\", --polish, --tell
   all       everything except shots, docs and the sheets";
 
 fn main() {
@@ -60,6 +62,7 @@ fn main() {
         "checks" => bad += list(checks::ALL, &want),
         "gpu" => bad += card(&want),
         "bot" => bad += bots(opt("--seeds", 8), opt("--frames", 6000)),
+        "live" => bad += live(&a),
         "power" => power(),
         "overdraw" => overdraw(&pat),
         "furniture" => {
@@ -83,6 +86,11 @@ fn main() {
             std::fs::create_dir_all("out").unwrap();
             doors().save_png("out/doors.png".as_ref(), 2).unwrap();
             println!("out/doors.png")
+        }
+        "hands" => {
+            std::fs::create_dir_all("out").unwrap();
+            folk::hands().save_png("out/hands.png".as_ref(), 2).unwrap();
+            println!("out/hands.png")
         }
         "swings" => {
             std::fs::create_dir_all("out").unwrap();
@@ -113,7 +121,12 @@ fn main() {
         }
         "docs" => wiki::write().unwrap(),
         "all" => {
-            bad += list(scenarios::ALL, &want) + list(checks::ALL, &want) + goldens(&want, false) + card(&want) + bots(8, 4000);
+            bad += list(scenarios::ALL, &want)
+                + list(checks::ALL, &want)
+                + goldens(&want, false)
+                + card(&want)
+                + bots(8, 4000)
+                + live(&a);
             power()
         }
         _ => {
@@ -208,6 +221,43 @@ fn bots(seeds: usize, frames: usize) -> usize {
         }
     }
     v.iter().filter(|r| r.is_err()).count()
+}
+/// `live --days 28 --seeds 2 --goal "gold 2000" --goal "met 20" [--polish] [--tell]`
+fn live(a: &[String]) -> usize {
+    use player::*;
+    let num = |k: &str, d: u64| a.iter().position(|x| x == k).and_then(|i| a.get(i + 1)?.parse().ok()).unwrap_or(d);
+    let goals: Result<Vec<_>, _> = a.windows(2).filter(|w| w[0] == "--goal").map(|w| Goal::read(&w[1])).collect();
+    let goals = match goals {
+        Ok(v) if v.is_empty() => ["day 14", "gold 600", "crops 15", "met 20", "friends 3", "scenes 6", "rank 2"]
+            .map(|s| Goal::read(s).unwrap())
+            .to_vec(),
+        Ok(v) => v,
+        Err(e) => {
+            println!("{e}");
+            return 1;
+        }
+    };
+    let has = |k: &str| a.iter().any(|x| x == k);
+    let (polish, tell) = (has("--polish"), has("--tell"));
+    let (first, n, days) = (num("--seed", 1), num("--seeds", 1), num("--days", 14) as u32);
+    let done: Vec<_> = std::thread::scope(|s| {
+        let h: Vec<_> = (first..first + n)
+            .map(|k| {
+                let g = goals.clone();
+                (k, s.spawn(move || live_report(k, days, g, polish, tell)))
+            })
+            .collect();
+        h.into_iter().map(|(k, h)| h.join().unwrap_or_else(|_| (format!("seed {k} crashed"), 1))).collect()
+    });
+    for (s, _) in &done {
+        println!("{s}")
+    }
+    done.iter().map(|d| d.1).sum()
+}
+fn live_report(seed: u64, days: u32, goals: Vec<player::Goal>, polish: bool, tell: bool) -> (String, usize) {
+    let p = player::live(seed, days, goals, polish, tell);
+    let bad = p.wrong.len() + p.goals.iter().filter(|g| !g.met(&p)).count();
+    (format!("--- seed {seed}\n{}\n\n{}", p.diary.join("\n"), p.report()), bad)
 }
 fn power() {
     println!("\n| Situation | Updates/s | Pictures drawn/s | CPU per update | Longest | CPU load (one core) |\n|---|--:|--:|--:|--:|--:|");

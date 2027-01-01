@@ -1,14 +1,14 @@
-Hej! Przepraszam za mąkę. Podałem rękę listonoszowi i teraz jest mnie dwóch.
-Pierwsza zasada chleba: cierpliwość. Druga zasada chleba: nie mam cierpliwości. Trzeciej nie ma.
+Hej! Przepraszam za mąkę. Podałem rękę listonoszowi i teraz obaj jesteśmy cali biali.
+Pierwsza zasada pieczenia chleba: cierpliwość. Druga: ja nie mam cierpliwości. Trzeciej nie zdążyłem wymyślić.
 Masz łokcie piekarza! To komplement. To naprawdę dobry komplement.
 Jakie ciasto lubisz najbardziej? | Czekoladowe. | Klasyka! Szanuję. Potrzebny mi będzie dzień, większa miska i żeby nikt nie patrzył. | Nie jem ciasta. | ...Nic mi nie jest. Wszystko w porządku! Postoję tu, aż to zrozumiem.
-Pim to mój młodszy brat. Jak coś zginie, sprawdź Pima. Jak zginie Pim, sprawdź spiżarnię.
-Nazwałem piec Gertruda. Z lewej mocniej grzeje. Nie mówimy o tym przy niej.
+Pim to mój młodszy brat. Jak coś zginie, szukaj u Pima. Jak zginie Pim, szukaj w spiżarni.
+Mój piec ma na imię Gertruda. Z lewej grzeje mocniej, ale przy niej się o tym nie mówi.
 Też na nogach! Jest taki tajny klub dla ludzi, którzy już nie śpią. To właśnie on! To my!
-Powinienem być w łóżku. Ciasto już leży. Ciasto ma więcej rozumu niż ja.
+Powinienem już spać. Ciasto śpi. Ciasto ma więcej rozumu niż ja.
 Powiedzia{łeś|łaś}, że mój żytni jest „ciekawy”, więc dwie noce siedziałem nad nowym. Spróbuj! Bez litości!
 Tata próbuje wszystkiego, co zrobię, i mówi „więcej pieprzu”. Nawet przy budyniu. ZWŁASZCZA przy budyniu.
-Mogę ci zdradzić tajemnicę? | Zawsze. | Nie lubię rodzynek. Dodaję je od lat. Dla LUDZI, @. | Czy chodzi o rodzynki? | Skąd wiesz? Widać mi po twarzy? Robię minę, prawda?
+Mogę ci zdradzić tajemnicę? | Zawsze. | Nie lubię rodzynek. Dodaję je od lat. Dla LUDZI, @. | Czy chodzi o rodzynki? | Skąd wiesz? Widać to po mnie? Robię minę, prawda?
 Jak się denerwuję, to piekę. Mamy czterdzieści bułeczek. Tak tylko wspominam.
 Mama nuci, kiedy gospoda jest pełna. Nie wie, że to robi. Piekę do tej melodii.
 Upuściłem dziś całą blachę i nikt się nie zaśmiał. Potem zaśmiał się Pim. A potem my wszyscy. To było nawet wspaniałe.
@@ -17,19 +17,19 @@ Schowałem ci piętkę. To najlepszy kawałek. Nigdy nikomu nie oddałem piętki
 Chciałbym zrobić coś, czego nikt nigdy nie jadł. To znaczy specjalnie. Niechcący robiłem to mnóstwo razy.
 Najlepiej mi się myśli, kiedy tak się opierasz o ladę. Mogłoby tak zostać na zawsze.
 Miałem paskudny ranek i pomyślałem: „@ się dowie”. I od razu było o połowę lepiej!
-Nie zawsze jestem wesoły, wiesz. Po prostu uważam, że ktoś powinien. Tobie wolno zobaczyć tę drugą część.
-Zamknij oczy i otwórz usta. | Zaufaj mu. | To nowa bułka, śliwka z miodem! Wymyśliłem ją dziś rano i nazwałem „@”. Nie możesz mnie pozwać. | Czy to jakaś sztuczka? | To CIASTO! To zawsze jest ciasto! Jakie ty mia{łeś|łaś} życie?
+Nie zawsze jestem wesoły, wiesz. Po prostu uważam, że ktoś powinien. Ty możesz mnie widzieć i takiego.
+Zamknij oczy i otwórz usta. | Zaufaj mu. | To nowa bułka, śliwka z miodem! Wymyśliłem ją dziś rano i nazwałem „@”. Nie możesz mnie pozwać. | Czy to jakaś sztuczka? | To CIASTO! To zawsze jest ciasto! Co ty się tak wszystkiego boisz?
 Wchodzisz z tego zimna, a ja zapominam o chlebie. ZAPOMINAM o CHLEBIE. Wiesz, co to znaczy?
 Mama w niedziele nakrywa też dla ciebie. Nie pytała mnie. Po prostu zaczęła.
-Kapie z ciebie! Siadaj przy Gertrudzie, napalone. Ma humory, ale jest ciepła. To nas łączy.
+Kapie z ciebie! Siadaj przy Gertrudzie, grzeje. Ma humory, ale jest ciepła. To nas łączy.
 Lubię koniec dnia, kiedy jesteśmy tylko ty, ja i ostatnia bułka. Weź ją. ...Nie, podzielmy się! ...Nie, weź całą!
-W tym miesiącu wszystko jest z jajkami. Kury się popisują.
+W tym miesiącu do wszystkiego daję jajka. Kury się rozszalały.
 Zrobiłem ci tort urodzinowy. Wiem, że nie masz urodzin. Poniosło mnie.
 Chodź, powąchaj to ciasto. Pachnie jak pierwszy dzień wakacji!
 Nie wchodź do kuchni. Roztopiłem się. Został sam fartuch.
 Próbowałem zrobić lody, ale wyszła zimna zupa. Więc tata wpisał ją do menu jako zimną zupę i poszła cała!
 Chodźmy na piknik, gdzieś, gdzie wieje. Wszystko poniosę. Już spakowałem. ...W poniedziałek spakowałem.
-Jabłka! Jabłka, jabłka, jabłka. Mam chyba kłopot z jabłkami.
+Jabłka! Jabłka, jabłka, jabłka. Chyba mam za dużo jabłek.
 Zrobiłem dyniowy bochenek z buzią. I teraz nikt nie chce go kroić. Mieszka na półce. Ma na imię Neil.
 Wcześnie robi się ciemno, a potem za oknem przechodzą twoje buty i już nie jest tak ciemno.
 Wchodź, wchodź, zamknij drzwi! Ciepło ucieka!
@@ -46,7 +46,7 @@ Marynarze zjedli wszystko. Zjedli Neila. Nie jestem jeszcze gotów rozmawiać o 
 Podczas powodzi piekłem dwa dni bez przerwy. Ręce mi odmówiły, więc Nell mnie podpierała, a ja piekłem dalej.
 Jak będzie droga, będą podróżni. Głodni! A potem myślę o sadzie i odkładam wałek.
 Dla każdego z kandydatów upiekłem tort. To nie łapówka. To trzy torty.
-Dziś jeden pan płakał w mój żytni. Powiedział, że przy pierwszym kęsie znowu miał dziewięć lat. Lepszej recenzji nigdy nie dostanę.
+Dziś jeden pan rozpłakał się nad moim żytnim. Powiedział, że przy pierwszym kęsie znowu miał dziewięć lat. Lepszej recenzji nigdy nie dostanę.
 Nie ma deszczu, więc nie ma pszenicy i pieczemy z mąki żołędziowej. Ten chleb nie jest zły! ...Nie jest DOBRY. Jest bardzo dzielny.
 Zrobiłem tort dla Hesper. Dziewięćdziesiąt świeczek! Gus musiał stać obok z wiadrem.
 Pim jest ode mnie wyższy. PIM. Spojrzałem na niego w górę, a on poklepał mnie po głowie, @.
@@ -68,7 +68,7 @@ Zdarza ci się taka radość, że trzeba iść postać w spiżarni? Właśnie wr
 Niedzielne bułki! Takie same jak poniedziałkowe, ale mam czystą koszulę!
 Dzień targowy! O dziesiątej wszystko sprzedałem, a potem brakowało mi chleba. Naprawdę za nim tęskniłem.
 Jesteś! Siadaj obok Brama, groźnie wygląda, ale dzieli się frytkami!
-Jad{łeś|łaś} coś? Wyglądasz, jakby nie! Masz placek! A tu inny placek, na po tamtym placku!
+Jad{łeś|łaś} coś? Wyglądasz, jakby nie! Masz placek! A tu drugi, na potem, jak zjesz tamten!
 Śnieg to mąka, którą niebo upuściło. Myślę tak co roku. Co roku.
 Miód Oswina, mąka Nell, masło Hollisa, twoje jajka. Ja tylko mieszam! To wcale nie jest moje ciasto! To ciasto wszystkich! Ja tylko mam miskę!
 Pan Quill jest burmistrzem, a stoi w kolejce jak każdy! I przepuszcza ludzi przed siebie! Kupno chleba zajmuje mu jakąś GODZINĘ!
@@ -104,7 +104,7 @@ Upuściłem sobie blachę na nogę. Wszystko zjadła. Ani słowa. A potem zapyta
 Co powiedziała? | „Zrobiłabym z pana sławę”. A potem: „Byłby pan nieszczęśliwy”. I kupiła jedenaście bochenków na drogę.
 Jak noga? | Fioletowa! Było warto! Nigdy nie umyję tamtego talerza!
 Za dużo | Toby za dużo pracuje i wreszcie prosi o pomoc.
-Zasnąłem całą twarzą w cieście i znalazła mnie Nell. Więc jest teraz taki mój odlew. Całkiem udany.
+Zasnąłem całą twarzą w cieście i znalazła mnie Nell. Odbiła mi się w nim cała twarz. Całkiem udany portret.
 Nie umiem ludziom odmawiać, @. Proszą o tort i wyglądają na takich szczęśliwych. Więc mówię „tak”, a potem jest trzecia w nocy.
 Poćwicz na mnie. Zapytaj mnie o coś. | Dobra. To ty poproś MNIE o tort. „...Nie”. | Och, to było straszne! Jeszcze raz! „Nie!” Ha! NIE!
 A gdyby robić mniej rzeczy? | Mniej. Tylko te dobre. Ludzie by czekali. Musieliby ze sobą rozmawiać. To przecież właściwie gospoda!
@@ -112,13 +112,13 @@ Konkurs | Toby wystartował w wielkim konkursie piekarskim i zajął czwarte mie
 CZWARTE! Na sześćdziesiąt! Jeden pan zrobił łabędzia z cukru i on się RUSZAŁ!
 Ja upiekłem chleb żytni. Po prostu żytni. Nie miałem nic do udowodnienia, więc zrobiłem to, co sam chciałbym zjeść.
 Czwarte miejsce to wspaniały wynik. | Wiem! I dostałem za to wstążkę, zieloną! Zawiesiłem ją na Gertrudzie, bo to ona odwaliła większość roboty!
-Było ci przykro? | Jakąś minutę. A potem wróciła jedna z sędzin, już bez kapelusza, i zapytała, czy coś zostało. To jest ta nagroda, prawda?
+Było ci przykro? | Jakąś minutę. A potem wróciła jedna z sędzin, już bez kapelusza, i zapytała, czy coś zostało. I to jest prawdziwa nagroda, no nie?
 Krzesło Dot | Matka Toby'ego zwalnia, a on się martwi.
 Mama usiadła w środku obiadowego tłoku, na KRZEŚLE. Nigdy wcześniej nie widziałem, żeby na jakimś siedziała.
 Mówi, że to tylko kolana. A ja mam piekarnię, jestem czterdzieści kroków dalej i czuję się, jakbym jednak wyjechał do tego miasta.
 Wychowała cię tak, żebyś miał własne drzwi. | Tak powiedziała, dokładnie tymi słowami! Rozmawiacie o mnie? ...Rozmawiacie o mnie.
 Weź jeden wieczór w tygodniu. | Wtorki! Wezmę wtorki. Będzie siedzieć i mówić mi, że robię to źle. Będzie zachwycona.
-Mała piekarka | Dziecko z wioski chce się uczyć u Toby'ego.
+Mała piekarka | Dziecko z miasteczka chce się uczyć u Toby'ego.
 Przychodzi co dzień taka malutka osoba i stoi. Nie widzi nic zza lady. Ja widzę tylko kokardę.
 Dziś się wychyliłem, a ona zrobiła bułkę z błota. Miała naprawdę dobry KSZTAŁT, @.
 Daj jej stołek. | Zrobiłem jej! Ma trzy stopnie! Powiedziała o moim zakwasie „trochę zadziera nosa”. Ma sześć lat! I ma RACJĘ!

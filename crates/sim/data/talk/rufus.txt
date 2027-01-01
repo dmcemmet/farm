@@ -1,6 +1,6 @@
 a: Morning. Or is it? I've been up since four. It all goes a bit flat after that.
 a: People ask me if I read them, and I never do. I only read the outsides. You'd be surprised how much there is on an outside.
-a: Yours is a good gate. It's got a proper latch. There are gates in this village that I've had words with.
+a: Yours is a good gate. It's got a proper latch. There are gates in this town that I've had words with.
 a: I put your post in before it's light, and I come back when it is, to see if the flag's down. I like to see a flag down.
 a: Do you get much post? | Hardly any. > +5 > It'll come. It's like birds. You have to put a box up, and then you have to not stare at it. | Mostly bills. > +5 > Ah. I bring those round last. I like people to have had their breakfast.
 a: It's twenty for the card and the stamp, and the money goes in that tin. I don't count the tin. I just lift it, and I can tell.
@@ -39,7 +39,7 @@ winter+a: Mind the step. I've put ash down. I've put rather a lot of ash down.
 winter+b: Feast cards. I've got eleven bags of feast cards, and four days, and two knees.
 winter+c: You leave a cup out for me on the wall. You think I don't know who it is. It's got your farm written on it.
 mon: Mondays are heavy. Everybody's had all Sunday to think of something to say.
-wed: Half the village posts on a Wednesday. I've never found out why. I'm frightened to ask, in case they stop.
+wed: Half the town posts on a Wednesday. I've never found out why. I'm frightened to ask, in case they stop.
 fri: The mail goes up on the Friday coach, at four. If you see me running, it's five past.
 sun: No post on a Sunday. I walk the round anyway. It's only a walk, if there's nothing in the bag.
 inn: Evening. I'm off duty. If you hand me an envelope in here, I'll put it under my hat, and it'll have to take its chance.
@@ -58,7 +58,7 @@ y6: Thirty-five years, I've had 'Marlow, gone away' on that rack. I turned the c
 y7: You can't wet a stamp in a drought. Everybody's licking. It's not dignified, but we're managing.
 y8: Ninety cards for Hesper. I counted. She had me read her every one, and then she had me start again at the beginning.
 y9: Three of them off in the world, and all three of them write home. Finn's come without any stamps on. I pay it. I'd pay it if they came in a boat.
-y10: I've been round this village more times than the clock has. And there's still one gate that I've never got the better of. I hope that I never do.
+y10: I've been round this town more times than the clock has. And there's still one gate that I've never got the better of. I hope that I never do.
 a: That one's Caspian's. You can tell. It's got a wine ring on it, and it's scented, and he only lives upstairs.
 b: Greta gives me advice on how to walk. 'Heel first.' I've been doing it for forty years. And do you know, she's right?
 b: Emeric's made me a buckle for the bag. It's got a tiny lark on it. He said, 'It needed something there.' It held perfectly well with string.
@@ -86,7 +86,7 @@ f.varley_over: There was one for Mr Varley with a kiss on the back. From his sis
 ? Whose was it? > +25 > That's what I'd like to know. It's between 'Tower' and 'Vicar'. She did them by the alphabet, my mother. So it's somebody who begins with a T, or a U, or a V. I've got that far. It's taken me eight years.
 ? Why don't you give it to someone? > +25 > I nearly did. Percival could use a second one, for the catalogues. I got as far as picking up the brush. And I thought, 'What if they come in, and they ask if there's anything for them?'
 == The Boy with the Bag :: Rufus was the telegram boy on the night the lantern went out.
-- I'll tell you why I went away, if you like. It's not a long story. I was twelve. I'd got a cap that came down over my ears, and I was the fastest thing in this village.
+- I'll tell you why I went away, if you like. It's not a long story. I was twelve. I'd got a cap that came down over my ears, and I was the fastest thing in this town.
 - It was the last round of the day. I'd nine letters in the bag. And I'd got as far as the bridge when the mine bell went.
 * He stops, and squares up a pile of envelopes that is already square.
 ? What did you do? > +30 > I ran. Everybody was running, and I ran as well, up the hill, with the bag on my back. And in the morning we were all sitting on the wall, and I looked down, and I'd still got it. Nine letters. I'd never not finished a round before.
@@ -135,6 +135,6 @@ f.varley_over: There was one for Mr Varley with a kiss on the back. From his sis
 == The Bottom of the Bag :: Ten years on, Rufus has one more letter to deliver.
 - Don't go in yet, I've got one for you. It's by hand, so there isn't a stamp on it. You'll have to let me off.
 * He takes the old bag off his shoulder and holds it open for you to reach in. There is one envelope, right down at the bottom. It has your name on it, in the best handwriting he has.
-- I've been round everybody. I thought about it, coming up the road. There's a whole village here that I've had a letter for, one time or another. From somebody who was thinking about them. And I'd never once written to the person who left the light on.
+- I've been round everybody. I thought about it, coming up the road. There's a whole town here that I've had a letter for, one time or another. From somebody who was thinking about them. And I'd never once written to the person who left the light on.
 ? What does it say? > +50 > * You open it there, at the gate. It is only one line. // * 'Dear @. There's nothing for you today. I only came to see if the flag was down. Yours, in all weathers, R. Lark.' // - [love]There. That's it delivered. And that's the bag empty. Look at that. I've never seen the bottom of it before. It's got my name in it. She must've sewn it in when I was twelve.
 ? I've got one for you, too. > +50 > * You had it in your pocket. You've had it there for a week, wondering when to give it to him. // - For ME? It's... that's my name. That's my address. You've put 'The Post Office, Home.' [love]Hang on, let me just stand here for a second before I open it. This is the good bit, when nobody knows what's in it yet. Except for you.

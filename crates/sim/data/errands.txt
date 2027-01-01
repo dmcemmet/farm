@@ -33,7 +33,7 @@ notice: Need some hardwood. For nothing much. Leave it by the bench if I'm not a
 [comet] sable town | ch:1 day:6 | Glass, for Science | mana_drop:1,g:500
 notice: The undersigned requires quartz. It must be clear. It must be cold. It need not be cheerful. - S. Wren, astronomer
 > bring quartz:3 sable :: Bring Sable 3 quartz for a new lens.
-- Hold it to the light. Do you see how it bends? Nothing else in this village has the decency to be that clear.
+- Hold it to the light. Do you see how it bends? Nothing else in this town has the decency to be that clear.
 - I can grind it, but I can't mount it. Ambrose has hands like a watch. I'd ask him myself. I owe him a pot of tea and four apologies.
 > talk ambrose :: Ask Ambrose to mount Sable's lens.
 - A brass collar, a hundredth of an inch loose, so that it can breathe in the cold. I have one here. I made it last winter. I thought she'd get round to asking.
@@ -461,9 +461,21 @@ notice: Wanted: somebody with a cloth and a bit of patience. I've a parcel here 
 - It was for Cass. From his brother. Oh, my word. And I'd had it on the shelf with the lost umbrellas.
 - [happy]Well. It's there now. I'll cross out the 'NOT HERE'. All four of them.
 
+[wicks] silas town | ch:1 day:6 | Wicks Wanted | torch:5,g:400
+notice: Fiber wanted for lamp wicks. The long kind, please. If I'm up the ladder, you'd better shout. - S. Garrow
+> bring fiber:15 silas :: Bring Silas 15 fiber for his lamp wicks.
+- That's the right sort. You twist it, and you plait it, and then you soak it overnight.
+- Hesper used to plait them for me, before her hands got stiff. I've made this one myself. Would you take it to her, and ask if it's tight enough?
+> talk hesper :: Show Hesper the wick that Silas made.
+- Silas made this? Oh, dear. It looks like something that a cat has been sorry about.
+- [happy]You'd better tell him that I'm coming on Thursday, to show him again. I don't know how he's managed it, after fifty years.
+> talk silas :: Tell Silas that Hesper is coming on Thursday.
+- On Thursday? Good. I'll get some biscuits in.
+- [happy]I can plait a wick in the dark, you know. But she'd never come and sit with me if I told her that. She'd say that she was in the way.
+
 # The matter of Mr Varley. These are handed out by scenes in events.txt and never pinned to a board, which is what `-` means.
 [var_ask] barnaby - | day:1 | What People Think | g:500,bread:3
-notice: Barnaby would like to know what the village makes of Mr Varley.
+notice: Barnaby would like to know what the town makes of Mr Varley.
 > talk sable :: Ask Sable what she thinks of Mr Varley's great lamp.
 - He showed me his figures. The lamp would be so bright that I couldn't see a single star from Wickmere. Not one.
 - I told him so. He said that nobody has ever been hurt by not seeing a star. The strange thing is that he meant it kindly.
@@ -487,7 +499,7 @@ notice: There is an old parcel at the post office, and Rufus thinks that it's fo
 * Inside there is a sheet of thick paper with a red seal, and a note. It says, 'They will tell you that it's for the best. Show this to Juniper. O. V.'
 > talk juniper :: Show Odile's sealed paper to Juniper at the museum.
 - [surprised]It's a deed! Two hundred years ago Lantern Head was given to the keepers of the light. It passes to whoever has their farm. @, that means you!
-- Wait. There's one condition. The headland is yours 'for as long as a light is kept there for those at sea.' On the day that nobody keeps one, the village may sell it.
+- Wait. There's one condition. The headland is yours 'for as long as a light is kept there for those at sea.' On the day that nobody keeps one, the town may sell it.
 - So we have to show that there's been a light up there all these years. But it doesn't say how big! Any lamp would do. You should talk to Tamsin.
 > talk tamsin :: Ask Tamsin about keeping a light on the headland.
 - A light that somebody looks after? I've put a lamp in my window every night since I came here, whether the tower was dark or not. Nobody asked me to. I just didn't like to leave the sea with nothing.
@@ -500,7 +512,7 @@ notice: There is an old parcel at the post office, and Rufus thinks that it's fo
 notice: Nettie has seen Mr Varley's face before, a long time ago.
 > talk nettie :: Ask Nettie where she has seen Mr Varley's face before.
 - It was the winter that the big lamp went out. In the mornin' I found a sailor on the sand, and it was too late to help him. He'd no papers on him. All he had was a watch, and a very good hat.
-- We buried him in the village, and we hung the hat on his cross, because we'd no name to put there. And I tell ye, @, he had that Varley's face. The very same.
+- We buried him in the town, and we hung the hat on his cross, because we'd no name to put there. And I tell ye, @, he had that Varley's face. The very same.
 - Juniper has the watch, up at the museum. Maybe it can tell us who he was.
 > talk juniper :: Ask Juniper for the drowned sailor's watch.
 - The sailor's watch? Yes, it's in this drawer. It's rusted shut, so nobody has ever seen inside. I was too afraid of breaking it.
@@ -529,3 +541,55 @@ notice: I have one small lamp left, and I'd like it to go where it's needed. Ple
 > talk jory :: Tell Jory about the lamp on the jetty.
 - He's put up a lamp for ME? I fell off that step on Tuesday. And on the Tuesday before.
 - [happy]I'll have to find some other way to get wet now. Tell him thanks. No, I'll tell him. I'll help him to hold the ladder.
+
+# What Silas kept in the lamp, and what Alder heard about from the old miners. Handed out by scenes, like the ones above.
+[vault_key] silas - | day:1 | The Lamp by the Gate | vault_key:1
+notice: Silas has something to show you. He can't say it out loud.
+> talk juniper :: Ask Juniper who Margery Quill was.
+- Great-Aunt Margery? She had five ships, and she ran them all from our front room. She wore her brother's trousers. I've always liked her.
+- She paid for the street lamps, too. And then she died, on the same night as the accident in the mine, and there wasn't a will. That never made sense to me. She kept receipts for BUTTONS.
+- There's one more thing. It's in our family Bible. Somebody has cut out a line with a penknife, very neatly. It's the line under her name.
+> go town.deadlamp :: Look inside the lamp by the graveyard gate.
+* The glass is black with dust. Behind it there's a new wick that has never been lit. Something has been pushed down into the oil beside it, wrapped in a handkerchief.
+* It's an iron key. It's as long as your hand, and there's a Q cut into the handle.
+
+[testament] silas - | day:1 | There Is Still Room | g:2000,diamond:1
+notice: Margery Quill left a will after all. Her family ought to read it.
+> talk barnaby :: Give Margery's will to Barnaby.
+* He reads it standing up. Then he reads it again, sitting down.
+- [sad]I found that piece of paper when I was ten. The line that was cut out of the Bible. It said, 'Joseph, a son.' My grandfather took it out of my hand, and he told me not to ask. So I didn't.
+- Then Conrad Varley's father was my cousin. We sat across a table from him with all those lawyers, and he was FAMILY.
+- He'll want proof. He's that sort of man. Joseph was the master of the Margery. If we only knew where she went down! Would you ask Nettie? She knows every wreck on this coast.
+> talk nettie :: Ask Nettie where the Margery went down.
+- The Margery? I've never seen her. There's that old hulk out on the Teeth, past the end of the beach. But her name's worn off. There's only an M left. I always called her the Mermaid, and...
+- [surprised]Oh, ye great daft woman. An M.
+- Her boats were gone when I first went aboard. So he'd sent his men away in them. They were picked up off Saltreach, and they told everybody that she'd sunk in deep water. But she hadn't. He'd stayed, and he held her off the town until she struck.
+- There's a hole in her side that ye can walk through. Mind the floor. The master's sea chest is in the cabin. I never opened it. It wasn't mine.
+> go wreck.chest :: Look in the sea chest aboard the wreck on the Teeth.
+* The chest has swollen shut, but the lock falls off in your hand. Inside, wrapped in oilcloth, there's a log book and a letter. They're perfectly dry.
+* The last page of the log says, 'All hands away in the boats. I can hold her off the harbour a while yet. There's no light on the Head. It must be the weather. She said that it would be lit.'
+* The letter is very short. 'Joseph, I have something to tell you, and I'd rather not write it down. Come home by the light. M.Q.'
+> talk varley :: Take the log book and the letter to Mr Varley. He's in town on Fridays.
+- That's his writing. He always made his L's like that.
+- [sad]'It must be the weather.' I've been angry on his behalf since I was nine. And he wasn't angry at all. He thought that it was the weather.
+* You give him the will. He reads it very slowly, and his lips move at the end.
+- 'There is still room.' I had a grandmother. And I hammered a peg into her lawn.
+- Would Mr Garrow see me, do you think? Ask him to come to the gate, this evening. Tell him that I'm not going to shout.
+
+[temple] alder - | day:1 | The Keepers Below | diamond:2,heart_crystal:1
+notice: There's an old temple below the sixtieth floor of the mine. Alder would like to know who built it.
+> count temple_read 3 :: Copy the three stone tablets in the temple, somewhere below floor 60 of the mine.
+- Let me see those. Where are my glasses? ...Thank you. They were on my head.
+- 'Each of us carries one lamp. When one burns low, her neighbour tips a little in. Nobody asks how much she has left.'
+- 'Whoever is tired lifts the bell. Whoever takes the bell takes her lamp.' And then, 'We don't fight the dark. We take turns with it.'
+- [sad]I dug down there for nine years, and I was frightened every day. And it was there the whole time, on the other side of the wall, written down.
+- There'll be things living in there by now. Would you clear them out? I don't suppose there's any treasure. It's only that somebody ought to sweep.
+> count temple_slain 8 :: Defeat 8 of the monsters that have moved into the temple.
+- Is it quiet? Good. I slept right through, last night. I don't do that.
+- I've been thinking about the bell. If it's still on the altar, then nobody ever took it from the last of them. She never got to put her lamp down. She's been on her turn for a thousand years.
+- Would you fetch it? I'd like to tell her that she can stop.
+> bring quiet_bell:1 alder :: Take the bell from the altar in the temple, and bring it to Alder.
+- It's so small. I thought that it would be bigger.
+* He turns it over. There's nothing inside it to make it ring, and there never was.
+- [happy]It doesn't ring! Of course it doesn't. You'd wake everybody up. You just put it in the next person's hands, and then they know.
+- Come to the mine gate this evening. Don't tell anyone. ...No. Tell Greta. She'll bring a chair.

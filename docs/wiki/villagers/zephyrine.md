@@ -28,7 +28,7 @@ Turns up with a cart on Saturdays and is gone by night. Never answers a question
 | When | Where |
 |---|---|
 | Most days | **6 am** away on the road |
-| Saturdays | **8 am** [Wickmere Village](../places.md#town), market<br>**7 pm** away on the road |
+| Saturdays | **8 am** [Wickmere Town](../places.md#town), market<br>**7 pm** away on the road |
 
 Talks most about [Barnaby](../villagers/barnaby.md), [Hollis](../villagers/hollis.md), [Poppy](../villagers/poppy.md), [Dot](../villagers/dot.md), [Mina](../villagers/mina.md).
 

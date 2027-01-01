@@ -28,7 +28,7 @@ Keeps the ranch across the river and sells you your animals. Gentle, slow and ge
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Marsh Ranch](../places.md#ranch), counter<br>**12 pm** [Wickmere Village](../places.md#town), pasture<br>**3 pm** [Marsh Ranch](../places.md#ranch), counter<br>**6 pm** [Marsh Ranch](../places.md#ranch), table<br>**9 pm** [Marsh Ranch](../places.md#ranch), in bed |
+| Most days | **6:30 am** [Wickmere Town](../places.md#town), pasture<br>**8:30 am** [Marsh Ranch](../places.md#ranch), counter<br>**5 pm** [Wickmere Town](../places.md#town), pasture<br>**6:30 pm** [Marsh Ranch](../places.md#ranch), table<br>**9 pm** [Marsh Ranch](../places.md#ranch), in bed |
 | Rain, or heavy snow | **8 am** [Marsh Ranch](../places.md#ranch), counter<br>**6 pm** [Marsh Ranch](../places.md#ranch), table<br>**9 pm** [Marsh Ranch](../places.md#ranch), in bed |
 | Fridays | **8 am** [Marsh Ranch](../places.md#ranch), counter<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [Marsh Ranch](../places.md#ranch), in bed |
 
@@ -36,7 +36,7 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 
 Time off with friends:
 
-- Mondays, in Spring, 2 pm to 4 pm: gardening with [Barnaby](../villagers/barnaby.md), [Wickmere Village](../places.md#town), pasture
+- Mondays, in Spring, 5 pm to 6 pm: gardening with [Barnaby](../villagers/barnaby.md), [Wickmere Town](../places.md#town), pasture
 
 Talks most about [Edda](../villagers/edda.md), [Oswin](../villagers/oswin.md).
 

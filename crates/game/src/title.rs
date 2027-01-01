@@ -306,7 +306,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                 let a = r(vw / 2 - 170, vh / 2 - 100, 340, 200);
                 cx.window(a, "About");
                 let mut y = a.y + 18;
-                for (t, c) in [("Lanterns of Wickmere", INK), ("A small farm, a forgetful village, and a light that went out thirty years ago.", SOFT), ("Every picture, sound and note of music is drawn or played by the program as it runs. There are no asset files.", SOFT), ("With love for Stardew Valley, by ConcernedApe, and Fields of Mistria, by NPC Studio. This is an independent work and contains nothing of theirs.", SOFT), ("Your farms are kept on this computer and nowhere else.", SOFT)] { y = cx.para(a.x + 16, y, a.w - 32, t, c) + 7 }
+                for (t, c) in [("Lanterns of Wickmere", INK), ("A small farm, a forgetful town, and a light that went out thirty years ago.", SOFT), ("Every picture, sound and note of music is drawn or played by the program as it runs. There are no asset files.", SOFT), ("With love for Stardew Valley, by ConcernedApe, and Fields of Mistria, by NPC Studio. This is an independent work and contains nothing of theirs.", SOFT), ("Your farms are kept on this computer and nowhere else.", SOFT)] { y = cx.para(a.x + 16, y, a.w - 32, t, c) + 7 }
                 if cx.button("bk", r(a.x + a.w / 2 - 40, a.y2() - 28, 80, 17), "Back") || inp.hit(Act::Back) {
                     next = Page::Main
                 }

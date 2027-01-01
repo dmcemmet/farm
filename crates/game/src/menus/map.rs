@@ -1,7 +1,7 @@
 //! The map page.
 use super::*;
 
-const AREAS: [MapId; 5] = [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain];
+const AREAS: [MapId; 6] = [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove];
 
 pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let here = AREAS.iter().position(|a| *a == w.p.map);
@@ -11,9 +11,14 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         mem.sub = 1
     }
     for (i, a) in AREAS.iter().enumerate() {
-        // laid out as a compass: mountain north, forest south, farm west, town and beach east
-        if cx.button_on(&format!("ma{i}"), r(b.x + 2, b.y + 4 + [1, 2, 3, 4, 0][i] * 20, 100, 17), a.title(), mem.area == i, true)
-        {
+        // laid out as a compass: mountain north, forest south, farm west, town, beach and the rocks east
+        if cx.button_on(
+            &format!("ma{i}"),
+            r(b.x + 2, b.y + 4 + [1, 2, 3, 4, 0, 5][i] * 18, 100, 17),
+            a.title(),
+            mem.area == i,
+            true,
+        ) {
             mem.area = i
         }
     }
@@ -106,9 +111,10 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
             );
             let t = match g.to {
                 MapId::Farm => "Farm",
-                MapId::Town => "Village",
+                MapId::Town => "Town",
                 MapId::Forest => "Whisperwood",
                 MapId::Beach => "Beach",
+                MapId::Cove => "The Teeth",
                 _ => "Hollow Ridge",
             };
             let c = 0xff7a3a2c;

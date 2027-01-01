@@ -1,8 +1,8 @@
 [boat]
 Coś, co pływa
-POSZUKUJĘ: drewna, które nigdy nie było w morzu, na coś, co tam trafi. Bez pytań. No dobrze, jedno pytanie.
+POSZUKUJĘ: drewna, które nie widziało jeszcze morza, na coś, co wkrótce je zobaczy. Bez pytań. No dobrze, jedno pytanie.
 Przynieś Maren 30 sztuk drewna na kadłub.
-Popatrz tylko. Ani jednego sęka. Masz oko.
+Popatrz tylko. Ani jednego sęka. Masz oko do drewna.
 Tylko że to na nic, dopóki ktoś mi nie powie, co robię źle. Ottilie zna wszystkie przepisy o łodziach. Zapytasz ją, co mi umknęło?
 Zapytaj Ottilie, o czym zapomniała Maren.
 Ona cię przysłała, tak? Mogła przyjść sama. To osiemdziesiąt kroków.
@@ -28,13 +28,13 @@ Pójdę trochę postać na podwórku.
 Szkło dla nauki
 Niżej podpisana potrzebuje kwarcu. Ma być przejrzysty. Ma być zimny. Nie musi być wesoły. - S. Wren, astronomka
 Przynieś Sable 3 kwarce na nową soczewkę.
-Podnieś do światła. Widzisz, jak je zagina? Nic innego w tej wsi nie ma na tyle przyzwoitości, żeby być tak przejrzyste.
-Oszlifować umiem, ale oprawić nie. Ambrose ma najpewniejszą rękę w okolicy. Zapytałabym sama, ale jestem mu winna dzbanek herbaty i czworo przeprosin.
+Podnieś do światła. Widzisz, jak je zagina? Nic innego w tym miasteczku nie jest tak przejrzyste. Zwłaszcza ludzie.
+Oszlifować umiem, ale oprawić nie. Ambrose ma najpewniejszą rękę w okolicy. Zapytałabym sama, ale jestem mu winna dzbanek herbaty i cztery przeprosiny.
 Poproś Ambrose'a, żeby oprawił soczewkę Sable.
 Mosiężny kołnierz, luźny o włos, żeby na mrozie mógł oddychać. Mam tu taki. Zrobiłem go zeszłej zimy. Myślałem, że w końcu zapyta.
 Powiedz jej, że wystarczy przeprosić trzy razy. Jedna z tych kłótni mi się podobała.
 Załóż soczewkę na teleskop na grani.
-Wsuwasz mosiężny kołnierz na miejsce. Obraca się bezszelestnie i zatrzymuje dokładnie tam, gdzie powinien.
+Wsuwasz mosiężny kołnierz na miejsce. Obraca się bezgłośnie i zatrzymuje dokładnie tam, gdzie powinien.
 Daleko nad wodą widać smużkę światła, której przedtem nie było. Może to chmura. Może nie.
 Powiedz Sable, co tam widać.
 Smużka? Nisko, na południu? Z wyraźną krawędzią?
@@ -90,13 +90,13 @@ To nie podkowa
 Potrzebne sztabki miedzi. Dwie. Nie na narzędzie. Nie pytać babci.
 Przynieś Emericowi 2 sztabki miedzi.
 Ładny kolor. Dzięki.
-To jest liść. Będzie na czymś. Nie wychodzą mi żyłki. Muszą być z prawdziwego. Sunniva rysuje liście. Poszedłbym sam, ale ona pyta, jak się czuję.
+To jest liść. Będzie na czymś. Nie wychodzą mi żyłki. Mają być jak prawdziwe. Sunniva rysuje liście. Poszedłbym sam, ale ona pyta, jak się czuję.
 Zapytaj Sunnivę, jak jest zbudowany liść.
 On chce wiedzieć, jak działa liść! Och, kochany chłopak! Powiedz mu, że to rzeka. Rzeka, która płynie wstecz, do jednego miejsca. Niech rysuje wodę i zapomni o liściu.
 A jak on się czuje?
 Powiedz Emericowi, że liść to rzeka.
 Rzeka. Która płynie wstecz.
-...Hm. To jest to. To było nie tak. Cały czas rysowałem płot.
+...Hm. O właśnie. To było nie tak. Cały czas rysowałem płot.
 Możesz jej powiedzieć, że czuję się dobrze.
 [beans]
 Sprawa publiczna (fasola)
@@ -197,7 +197,7 @@ Sprawa zamknięta. Ja też położę kamyk. Tego nie zapisuję. Nic nie widzia{�
 Drzwi do zrobienia
 Potrzebna glina. Do spoin w kominie. Nie do pogawędek. - B. Ashby
 Przynieś Bramowi 8 glin.
-Ujdzie. ...O złej robocie tak nie mówię. Tak mówię o dobrej, komuś, komu nie chcę przewrócić w głowie.
+Ujdzie. ...To nie znaczy, że źle. To znaczy, że dobrze, tylko nie chcę ci przewrócić w głowie.
 Drzwi w porcie się zacinają. Dwa razy je heblowałem. Zapytaj Ottilie, z której strony. Będzie wiedziała co do cala.
 Zapytaj Ottilie, z której strony zacinają się drzwi.
 Z lewej, jedenaście cali od dołu, i tylko przy wschodnim wietrze. Mam zapisane.
@@ -251,7 +251,7 @@ Poszukaj światełka Aldera przy kamieniołomie.
 To słoik po dżemie z ogarkiem świecy, na płaskim kamieniu. Ktoś wyciął w pokrywce małą liczbę. To 17.
 Stawiasz go prosto i odgarniasz liście.
 Powiedz Alderowi, że jego światełko wciąż stoi.
-Stoi. Dobrze. Przetrwało gorsze rzeczy niż ja.
+Stoi. Dobrze. Przeszło więcej niż ja.
 To tylko po to, żeby było do czego iść. Zdziwisz się, jak daleko człowiek zajdzie, jeśli ma do czego iść.
 [bait]
 Porządna ryba
@@ -352,12 +352,12 @@ To palec u nogi czegoś bardzo dużego i bardzo starego. Nie ma się czym martwi
 Powiedz Percivalowi, że klasa może przyjść obejrzeć resztę. Jeśli będą mieć czyste ręce. Finn może mieć czystą jedną.
 Powiedz Percivalowi o palcu.
 Palec! Będą nie do wytrzymania!
-Każę im obliczyć wielkość stopy. A potem nogi. A potem zapytam, o czym to coś myślało. To najlepsza część. Z tyłu książki nie ma odpowiedzi.
+Każę im obliczyć wielkość stopy. A potem nogi. A potem zapytam, o czym to coś myślało. To lubię najbardziej. Takich odpowiedzi nie ma na końcu podręcznika.
 [knot]
 Włókno i ktoś do słuchania
 WŁÓKNO! Czterdzieści! Skończyło się! We wtorek się skończyło! Ceruję sznurkiem! Nie chcę o tym mówić! Wejdź, to ci opowiem! - Bettany
 Przynieś Bettany 40 włókien.
-Złoto, nie człowiek. Siadaj. Nie, nie tam, to sieć. Nie, to też sieć. Po prostu stój.
+Złoty z ciebie człowiek. Siadaj. Nie, nie tam, to sieć. Nie, to też sieć. Po prostu stój.
 To dla mojego Cassa. Nowa linka, z odrobiną czerwieni, żeby widział ją na wodzie. Powie, że może być. Patrz mu na uszy. Robią się różowe.
 Zanieś Cassowi nową linkę i patrz mu na uszy.
 Może być.
@@ -379,7 +379,7 @@ Podoba mu się! Obrócił ją dwa razy! Tak robi, jak mu się PODOBA!
 Oddaj Cassowi pływak.
 To ten. Dzięki.
 Był na lince Davy'ego. ...Siedział na nim, co? Myśli, że to jajko.
-Davy by się śmiał. Nigdy by tego nie odpuścił.
+Davy by się śmiał. Do końca życia by mi to wypominał.
 [gull]
 JEDZENIE DLA MEW
 Poproszę CHLEP. To dla STADA. Lubiom SKURKE. Nie dla mnie. Troche dla mnie. FINN
@@ -395,7 +395,7 @@ TAK! Po czwartej! Obie ręce! Posadzę Budynia na GŁOWIE!
 Sprężyna do zegara
 Potrzebna: jedna sztabka żelaza na coś grubości włosa. Nie ma pośpiechu. Nigdy nie ma pośpiechu. - A. Lind
 Przynieś Ambrose'owi 1 sztabkę żelaza.
-Porządny kawałek. Siedzi w nim jakieś dziewięćset sprężyn. Trzeba go namówić, żeby został jedną.
+Porządny kawałek. Siedzi w nim jakieś dziewięćset sprężyn. Trzeba go namówić na jedną.
 Tak cienkiego drutu już nie wyciągnę. Emeric umie. Powie, że nie umie. Daj mu minutę, żeby skończył to mówić.
 Poproś Emerica, żeby wyciągnął bardzo cienki drut.
 Nie da się. To robota dla jubilera. Musiałbym... czekaj.
@@ -419,9 +419,9 @@ Sto dziewięć stopni
 Olej do lamp. Jakikolwiek. Schodami zajmuję się ja, więc wy nie musicie. Buty i tak wytrzyjcie. - T., latarnia
 Przynieś Tamsin 2 oleje.
 Dobry. To ten czysty. Nie okopci szkła.
-Potrzebuję liny do poręczy na galerii. Nie dla kogoś. Po prostu dobrze ją mieć. Najmocniejsze robi Bettany albo Nettie, jeśli ją najpierw złapiesz. Nettie zapyta po co. Nie mów jej.
+Potrzebuję liny do poręczy na galerii. Nie, nie dla mnie. Tak na wszelki wypadek. Najmocniejsze robi Bettany albo Nettie, jeśli ją najpierw złapiesz. Nettie zapyta po co. Nie mów jej.
 Poproś Nettie o mocną linę i nie mów, po co.
-Lina. Na szczyt wieży. I mówi, że nie dla kogoś.
+Lina. Na szczyt wieży. I mówi, że nie dla siebie.
 Tyle lat tam siedzi ta dziewczyna i ani razu nie podeszła do krawędzi. Myślała, że nie widzę? Mam lunetę.
 Masz. Wieloryba utrzyma. Powiedz jej, że to dla wieloryba.
 Zanieś linę Tamsin.
@@ -456,9 +456,21 @@ Popłynął za mnie, bo kichałem. ...Zatrzymam to. Dzięki, że chciało ci si�
 Powiedz Rufusowi, że paczka dotarła.
 To było dla Cassa. Od brata. Coś takiego. A u mnie leżała na półce ze zgubionymi parasolami.
 No. Teraz już jest na miejscu. Skreślę to „NIE TUTAJ”. Wszystkie cztery.
+[wicks]
+Potrzebne knoty
+Szukam włókna na knoty. Długiego. Gdybym był akurat na drabinie, proszę krzyczeć. - S. Garrow
+Przynieś Silasowi 15 włókien na knoty.
+O, takie jak trzeba. Skręcasz, zaplatasz i na noc do oliwy.
+Dawniej plotła mi je Hesper, zanim zesztywniały jej ręce. Ten zrobiłem sam. Zaniesiesz jej i zapytasz, czy nie za luźny?
+Pokaż Hesper knot, który zrobił Silas.
+To Silas zrobił? Ojej. Wygląda, jakby kot się nim bawił i sam się potem wstydził.
+Powiedz mu, że przyjdę w czwartek i pokażę mu jeszcze raz. Nie wiem, jak on sobie radził przez te pięćdziesiąt lat.
+Powiedz Silasowi, że Hesper przyjdzie w czwartek.
+W czwartek? To dobrze. Kupię jakieś ciastka.
+Ja knot zaplotę z zamkniętymi oczami. Ale gdybym jej to powiedział, toby nie przyszła posiedzieć. Uznałaby, że przeszkadza.
 [var_ask]
 Co myślą ludzie
-Barnaby chciałby wiedzieć, co wioska myśli o panu Varleyu.
+Barnaby chciałby wiedzieć, co miasteczko myśli o panu Varleyu.
 Zapytaj Sable, co sądzi o wielkiej lampie pana Varleya.
 Pokazał mi swoje obliczenia. Lampa byłaby tak jasna, że z Wickmere nie zobaczyłabym ani jednej gwiazdy. Ani jednej.
 Powiedziałam mu to. Odparł, że nikomu nie stała się krzywda od niewidzenia gwiazd. Dziwne, ale mówił to z życzliwością.
@@ -482,7 +494,7 @@ Do wczoraj nie wiedziałem, co to znaczy. No i ktoś przyszedł po cypel. Czyli 
 W środku jest arkusz grubego papieru z czerwoną pieczęcią i liścik: „Powiedzą, że tak będzie najlepiej. Pokaż to Juniper. O. V.”
 Pokaż Juniper w muzeum papier Odile z pieczęcią.
 To akt własności! Dwieście lat temu Cypel Latarni podarowano strażnikom światła. Przechodzi na każdego, kto ma ich farmę. @, czyli na ciebie!
-Chwileczkę. Jest jeden warunek. Cypel jest twój, „dopóki płonie tam światło dla tych, co na morzu”. Gdy nikt już o nie nie dba, wioska może go sprzedać.
+Chwileczkę. Jest jeden warunek. Cypel jest twój, „dopóki płonie tam światło dla tych, co na morzu”. Gdy nikt już o nie nie dba, miasteczko może go sprzedać.
 Czyli trzeba dowieść, że przez te wszystkie lata coś tam świeciło. Ale nie napisano, jak duże ma to być światło! Wystarczy zwykła lampa. Porozmawiaj z Tamsin.
 Zapytaj Tamsin o światło na cyplu.
 Światło, o które ktoś dba? Odkąd tu mieszkam, co noc stawiam lampę w oknie, bez względu na to, czy wieża świeci. Nikt mnie nie prosił. Po prostu nie chciałam zostawiać morza bez niczego.
@@ -495,7 +507,7 @@ Dobry kapelusz
 Nettie już kiedyś widziała twarz pana Varleya, dawno temu.
 Zapytaj Nettie, gdzie widziała już twarz pana Varleya.
 To było tej zimy, kiedy zgasła wielka lampa. Rano znalazłam na piasku marynarza i było już za późno na ratunek. Papierów nie miał. Tylko zegarek i bardzo dobry kapelusz.
-Pochowaliśmy go w wiosce i powiesiliśmy kapelusz na krzyżu, bo nie było nazwiska, żeby je napisać. I mówię ci, @, miał twarz tego Varleya. Identyczną.
+Pochowaliśmy go w miasteczku i powiesiliśmy kapelusz na krzyżu, bo nie było nazwiska, żeby je napisać. I mówię ci, @, miał twarz tego Varleya. Identyczną.
 Zegarek ma Juniper, w muzeum. Może z niego się dowiemy, kto to był.
 Poproś Juniper o zegarek marynarza, który utonął.
 Zegarek marynarza? Tak, jest w tej szufladzie. Zardzewiał i nie da się go otworzyć, więc nikt nie wie, co jest w środku. Bałam się, że go zniszczę.
@@ -524,3 +536,54 @@ Zamontuję ją dziś wieczorem. Powiesz o tym Jory'emu? Ottilie mówi, że to on
 Powiedz Jory'emu o lampie przy pomoście.
 Postawił lampę dla MNIE? We wtorek spadłem z tego stopnia. W poprzedni wtorek też.
 Teraz będę musiał moknąć w jakiś inny sposób. Podziękuj mu. Albo nie, sam mu podziękuję. I przytrzymam mu drabinę.
+[vault_key]
+Latarnia przy furtce
+Silas chce ci coś pokazać. Na głos nie potrafi tego powiedzieć.
+Zapytaj Juniper, kim była Margery Quill.
+Cioteczna babka Margery? Miała pięć statków i kierowała nimi z naszego salonu. Chodziła w spodniach brata. Zawsze ją lubiłam.
+Płaciła też za latarnie. A potem umarła, tej samej nocy, kiedy był wypadek w kopalni, i nie znaleziono testamentu. Nigdy tego nie rozumiałam. Ona trzymała rachunki za GUZIKI.
+I jeszcze jedno. W naszej rodzinnej Biblii ktoś wyciął scyzorykiem jedną linijkę. Bardzo równo. Akurat pod jej imieniem.
+Zajrzyj do latarni przy furtce na cmentarz.
+Szkło jest czarne od kurzu. Za nim widać nowy knot, którego nikt nigdy nie zapalił. Obok, w oliwie, tkwi coś zawiniętego w chustkę.
+To żelazny klucz, długi jak twoja dłoń. Na uchwycie ma wyciętą literę Q.
+[testament]
+Jest jeszcze miejsce
+Margery Quill jednak zostawiła testament. Powinna go przeczytać rodzina.
+Zanieś Barnaby'emu testament Margery.
+Czyta na stojąco. Potem siada i czyta jeszcze raz.
+Miałem dziesięć lat, kiedy znalazłem ten skrawek papieru. Linijkę wyciętą z Biblii. Było na nim: „Joseph, syn”. Dziadek wyjął mi go z ręki i kazał nie pytać. Więc nie pytałem.
+To znaczy, że ojciec Conrada Varleya był moim kuzynem. Siedzieliśmy naprzeciw niego z tymi wszystkimi prawnikami, a to RODZINA.
+Będzie chciał dowodu. Taki już jest. Joseph był kapitanem „Margery”. Żeby tylko wiedzieć, gdzie zatonęła! Zapytasz Nettie? Ona zna każdy wrak na tym wybrzeżu.
+Zapytaj Nettie, gdzie zatonęła „Margery”.
+„Margery”? Nigdy jej nie widziałam. Na Zębach, za końcem plaży, leży taki stary wrak. Ale nazwa się starła. Zostało samo M. Zawsze mówiłam na nią „Mewa” i...
+Och, głupia babo. M.
+Jak pierwszy raz weszłam na pokład, szalup już nie było. Czyli odesłał w nich załogę. Wyłowili ich pod Saltreach i mówili potem wszystkim, że statek poszedł na dno na głębokiej wodzie. A nie poszedł. Kapitan został i trzymał go z dala od miasteczka, aż uderzył w skały.
+W burcie jest dziura, przejdziesz bez schylania. Uważaj na podłogę. W kajucie stoi kufer kapitana. Nigdy go nie otworzyłam. Nie był mój.
+Zajrzyj do kufra na wraku przy Zębach.
+Wieko spuchło od wody, ale kłódka zostaje ci w ręce. W środku, zawinięte w ceratę, leżą dziennik pokładowy i list. Całkiem suche.
+Ostatni wpis w dzienniku: „Wszyscy odpłynęli w szalupach. Jeszcze przez jakiś czas utrzymam ją z dala od portu. Na Cyplu nie ma światła. To pewnie przez pogodę. Mówiła, że będzie się palić”.
+List jest bardzo krótki. „Josephie, mam ci coś do powiedzenia i wolę o tym nie pisać. Wróć do domu za światłem. M.Q.”
+Zanieś dziennik i list panu Varleyowi. W miasteczku bywa w piątki.
+To jego pismo. Zawsze tak pisał literę L.
+„To pewnie przez pogodę”. Złoszczę się za niego, odkąd miałem dziewięć lat. A on się wcale nie złościł. Myślał, że to przez pogodę.
+Podajesz mu testament. Czyta bardzo powoli, a przy końcu porusza ustami.
+„Jest jeszcze miejsce”. Miałem babcię. I wbiłem jej palik w trawnik.
+Myśli pan{|i}, że pan Garrow by się ze mną spotkał? Proszę go poprosić, żeby przyszedł dziś wieczorem do furtki. I powiedzieć mu, że nie będę krzyczał.
+[temple]
+Strażniczki z Dołu
+Pod sześćdziesiątym poziomem kopalni jest stara świątynia. Alder chciałby wiedzieć, kto ją zbudował.
+Przepisz trzy kamienne tablice ze świątyni. Jest gdzieś pod 60. poziomem kopalni.
+Pokaż. Gdzie ja mam okulary? ...Dziękuję. Były na głowie.
+„Każda z nas niesie jedną lampę. Kiedy którejś kończy się oliwa, sąsiadka trochę jej odlewa. Nikt nie pyta, ile sama jeszcze ma”.
+„Zmęczona podnosi dzwon. Kto weźmie dzwon, bierze jej lampę”. I dalej: „Nie walczymy z ciemnością. Mamy przy niej dyżury”.
+Dziewięć lat tam kopałem i codziennie się bałem. A to cały czas tam było, za ścianą, czarno na białym.
+Na pewno coś się tam już zalęgło. Przepędzisz to? Skarbów raczej nie będzie. Po prostu ktoś powinien tam posprzątać.
+Pokonaj 8 potworów, które zadomowiły się w świątyni.
+Cicho tam teraz? To dobrze. Dziś przespałem całą noc. Mnie się to nie zdarza.
+Myślę o tym dzwonie. Jeśli dalej leży na ołtarzu, to znaczy, że nikt go od ostatniej nie wziął. Nie miała komu oddać lampy. Od tysiąca lat ma dyżur.
+Przyniesiesz go? Chciałbym jej powiedzieć, że może już skończyć.
+Zabierz dzwon z ołtarza w świątyni i zanieś go Alderowi.
+Jaki mały. Myślałem, że będzie większy.
+Odwraca go. W środku nie ma serca i nigdy go nie było.
+On nie dzwoni! No jasne, że nie. Pobudziłby wszystkich. Wkładasz go po prostu następnej osobie w ręce i ona już wie.
+Przyjdź dziś wieczorem do bramy kopalni. Nikomu nie mów. ...Nie. Powiedz Grecie. Przyniesie krzesło.

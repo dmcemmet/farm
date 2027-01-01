@@ -53,7 +53,7 @@ y4: If there's a road, my goods come in at half the price. I've run the numbers 
 y5: So, I'm mayor. The first thing that I did was open all of the windows in that office. The second was to clear out Barnaby's drawer. It was full of biscuits.
 y6: I've got a waiting list for houses, dear. For HOUSES, in Wickmere! I read it in bed at night. It's better than a novel.
 y7: I'm rationing water, and nobody's shouted at me. That's how I know that it's serious.
-y8: The village made a profit. I didn't know what to do. I've bought a slide for the playground, and I'm calling it 'infrastructure'.
+y8: The town made a profit. I didn't know what to do. I've bought a slide for the playground, and I'm calling it 'infrastructure'.
 y9: Poppy's trunk is packed, and it's by the door. I've put my own notebook in the bottom of it, and I haven't told her. She'll find it. She finds everything.
 y10: It's been ten years, and the books balance to the penny. When I closed them, I thought, 'Well. That's a good ending.' And I ought to know.
 y5+c: People will keep calling me 'Madam Mayor'. I look round for her every time.
@@ -70,7 +70,7 @@ b: Zephyrine wrote back to my note about the buttons. She'd drawn a little cart,
 b: Percival buys chalk as other men buy flowers. He stands there and he chooses.
 b: Bettany won't take payment for my string bags. So I overpay her for the fish. She's noticed. So she's been giving me more fish. We've reached a crisis.
 b: Sable's tab is paid in jars. I've no idea what's in them. I've put them on the top shelf, with the label facing the wall.
-b: Barnaby and I go over the village books on Sundays. He brings the biscuits. I've never known a man so sorry about a decimal point.
+b: Barnaby and I go over the town books on Sundays. He brings the biscuits. I've never known a man so sorry about a decimal point.
 a: That's Hollis's account. It's mostly for ribbon, and the ribbon is for the cow. I don't ask.
 a: No, you can't feed the scale.
 c: Dot and I were girls together. She was going to go to sea. I was going to be a dancer. And look at us, with an apron each. She winked at me on Friday. She'd remembered, too.

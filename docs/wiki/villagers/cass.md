@@ -6,7 +6,7 @@
 
 > Mm. Cass. ...You're all right.
 
-Fishes alone from a boat with two oars. The second belonged to his brother Davy, who went out and didn't come back. The quietest person in the village.
+Fishes alone from a boat with two oars. The second belonged to his brother Davy, who went out and didn't come back. The quietest person in the town.
 
 | | |
 |---|---|
@@ -28,10 +28,10 @@ Fishes alone from a boat with two oars. The second belonged to his brother Davy,
 
 | When | Where |
 |---|---|
-| Most days | **6 am** [Wickmere Village](../places.md#town), jetty<br>**12 pm** [Lampwater Beach](../places.md#beach), pier<br>**3 pm** [Wickmere Village](../places.md#town), mooring<br>**6 pm** [The Net Loft](../places.md#netloft), table<br>**8:30 pm** [The Net Loft](../places.md#netloft), in bed |
-| Rain, or heavy snow | **7 am** [Wickmere Village](../places.md#town), jetty<br>**2 pm** [The Net Loft](../places.md#netloft), table<br>**8:30 pm** [The Net Loft](../places.md#netloft), in bed |
+| Most days | **6 am** [Wickmere Town](../places.md#town), jetty<br>**12 pm** [Lampwater Beach](../places.md#beach), pier<br>**3 pm** [Wickmere Town](../places.md#town), mooring<br>**6 pm** [The Net Loft](../places.md#netloft), table<br>**8:30 pm** [The Net Loft](../places.md#netloft), in bed |
+| Rain, or heavy snow | **7 am** [Wickmere Town](../places.md#town), jetty<br>**2 pm** [The Net Loft](../places.md#netloft), table<br>**8:30 pm** [The Net Loft](../places.md#netloft), in bed |
 | Winter | **8 am** [The Net Loft](../places.md#netloft), table<br>**11 am** [The Whisperwood](../places.md#forest), by the pond<br>**4 pm** [The Lantern Rest](../places.md#inn), table<br>**8:30 pm** [The Net Loft](../places.md#netloft), in bed |
-| Fridays | **6 am** [Wickmere Village](../places.md#town), jetty<br>**1 pm** [The Net Loft](../places.md#netloft), table<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [The Net Loft](../places.md#netloft), in bed |
+| Fridays | **6 am** [Wickmere Town](../places.md#town), jetty<br>**1 pm** [The Net Loft](../places.md#netloft), table<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [The Net Loft](../places.md#netloft), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 

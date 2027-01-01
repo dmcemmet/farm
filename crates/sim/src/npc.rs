@@ -256,6 +256,19 @@ impl World {
     }
     /// Where the timetable wants them at `now`, passing over houses that are still ruins.
     pub(crate) fn sched_goal(&self, i: usize, now: u32) -> Option<String> {
+        if DATA.npcs[i].id == "silas" {
+            if let Some(k) = self.next_lamp(now) {
+                return Some(format!("town.lamp{k}"));
+            }
+        }
+        let Some(g) = self.timetable(i, now) else {
+            // not out of the door yet
+            return self.habit(i, now, &DATA.npcs[i].home);
+        };
+        self.habit(i, now, &g).or(Some(g))
+    }
+    /// The same, for somebody who never needs a bath.
+    pub(crate) fn timetable(&self, i: usize, now: u32) -> Option<String> {
         // builders spend the working day on the site
         if (540..1020).contains(&now)
             && !self.raining()
@@ -291,6 +304,7 @@ impl World {
     }
 
     pub fn place_npcs_for_day(&mut self) {
+        self.light_up();
         self.greeted.clear();
         for i in 0..self.npcs.len() {
             // Before their first entry of the day people are at home.
@@ -321,10 +335,15 @@ impl World {
 
     /// Send people on their way when their schedule says so.
     pub fn schedule_npcs(&mut self) {
-        let now = self.min as u32;
         for i in 0..self.npcs.len() {
+            self.schedule_npc(i)
+        }
+    }
+    pub(crate) fn schedule_npc(&mut self, i: usize) {
+        let now = self.min as u32;
+        {
             if self.npc_hidden(i) {
-                continue;
+                return;
             }
             let mut goal = self.sched_goal(i, now);
             if self.p.spouse == Some(i) {
@@ -333,13 +352,17 @@ impl World {
                 ));
             }
             if let Some(f) = self.festival_today() {
-                if now + 90 >= f.from && now < f.to && !matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "varley") {
+                if now + 90 >= f.from
+                    && now < f.to
+                    && !matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "varley")
+                    && !goal.as_ref().is_some_and(|g| g.starts_with("town.lamp"))
+                {
                     goal = Some(format!("{}.f{}", f.map, i % RING));
                 }
             }
-            let Some(goal) = goal else { continue };
+            let Some(goal) = goal else { return };
             if self.npcs[i].goal == goal {
-                continue;
+                return;
             }
             self.npcs[i].stroll = 0;
             let to = resolve_spot(&goal).unwrap_or((MapId::Void, 1, 1));
@@ -366,7 +389,15 @@ impl World {
                 n.pause -= dt;
                 continue;
             }
-            let mut left = if n.stroll > 0 { 34.0 } else { 46.0 } * dt;
+            // the lamplighter has a long way to go before dark
+            let brisk = n.goal.starts_with("town.lamp");
+            let mut left = if n.stroll > 0 {
+                34.0
+            } else if brisk {
+                80.0
+            } else {
+                46.0
+            } * dt;
             while left > 0.0 {
                 let Some(&(m, tx, ty)) = n.path.front() else { break };
                 let (gx, gy) = (tx as f32 * TILE + 8.0, ty as f32 * TILE + 13.0);
@@ -421,7 +452,7 @@ impl World {
     pub fn add_points(&mut self, i: usize, p: i32) {
         let n = &mut self.npcs[i];
         let a = n.hearts();
-        // a single villager stops short of the last hearts until they are courting
+        // a single neighbour stops short of the last hearts until they are courting
         let cap = if DATA.npcs[i].romance && !n.dating && self.p.spouse != Some(i) { HEARTS[7] + 200 } else { 1755 };
         n.points = (n.points + p).clamp(0, cap.max(n.points));
         if n.hearts() > a {
@@ -449,6 +480,9 @@ impl World {
     pub fn talk(&mut self, i: usize) {
         if self.asleep(i) {
             return self.toast(format!("{} is fast asleep.", DATA.npcs[i].first));
+        }
+        if self.private(i) {
+            return self.toast("Somebody's in there.");
         }
         let n = &mut self.npcs[i];
         n.pause = 2.0;

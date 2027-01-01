@@ -35,7 +35,7 @@ summer+a: It's too hot for the forge. The young ones all work with their shirts 
 summer+b: I sit in the mine gate when it's hot. Best draught in the county. The bats and I have an arrangement.
 summer+c: I had an ice today, a strawberry one, sitting in public with you. I've got a reputation to keep up, you know.
 fall+a: Sharpen everything now. When your hands are cold is no time to find out that it's blunt.
-fall+b: My Tom came home that night with frost on his moustache, and it was only fall. I should've asked him about it then. You always think that there'll be a better time to ask.
+fall+b: My Tom came home one evening with frost on his moustache, and it was only fall. That was weeks before the Night. I should've asked him about it then. You always think that there'll be a better time to ask.
 fall+c: I keep a lamp out on Hollow Night, and I tell people I don't know who it's for. ...I do know. It's for Tom, in case he remembers something, and he wants to come and say.
 winter+a: Shut the door! Were you born in a barn? ...Were you, though? There's no shame in it. But you can still shut the door.
 winter+b: It was winter when I taught Emeric to forge. He was only five, so I stood him on a box. The box is still there. I tell people that it's for nails.
@@ -82,6 +82,7 @@ y6+b: That girl at the new forge has burned her other eyebrow off. So now she's 
 f.varley_here+!f.varley_over: He wants to put a chimney over the bay and a railway through the plums. Let him come and tell me so himself. I'm in every day.
 f.varley_here+!f.varley_over: Tom's grave has a peg beside it. I told Mr Varley that if it's still there in a month, I'll plant him next to it.
 f.varley_over: He came to say sorry about Tom's grave. I made him tea. It was strong, and he drank it. He'll do.
+a: I hold the ladder for Silas on a Tuesday. He's seventy-odd. He tells me that it isn't necessary, and I tell him that neither is he.
 == Soft :: Greta decides whether you are worth teaching.
 - You're going down that mine. Anybody can see it, because you've got that look, like a moth that's heard about lamps.
 - So. Tell me what you'd do if your light went out.
@@ -99,7 +100,7 @@ f.varley_over: He came to say sorry about Tom's grave. I made him tea. It was st
 ? Tell him about your heart. > +40 +emeric:25 > I'm seventy-nine. I've never said a thing like that in my life. ...What would I even say? 'It's good'? Just that? With nothing after it? It sounds like I've been cut off.
 == I've Left Somebody :: Greta finally knows who her husband left behind.
 {lantern_lit}- That Vane woman came to see me. She stood right there and looked at Tom's gloves, and she said, 'He brought me the oil. I heard his boots.'
-{!lantern_lit}- I know who it was, now, and so does the whole village. It was Isolde Vane, down there, holding that door. And my Tom took her the oil.
+{!lantern_lit}- I know who it was, now, and so does the whole town. It was Isolde Vane, down there, holding that door. And my Tom took her the oil.
 - He went BACK. Everyone else was running up those stairs, and my Tom turned round and went down, with a can of oil. He didn't leave her. He went as far as a man could.
 ? He was a good man. > +40 > He was a great soft lump. He cried at lambs. I shouted at him for forgetting his keys. ...I'd give every hammer I own to shout at him about his keys.
 ? Now you both can rest. > +40 > Rest? I don't rest. ...But I did take his boots down off the nail. I've put them by the bed, on his side.
@@ -112,7 +113,7 @@ f.varley_over: He came to say sorry about Tom's grave. I made him tea. It was st
 - I made a nail, today. It took me from breakfast to noon. It's bent. It's the worst nail I've made since I was six.
 - I'm not a fool, I know what that was. That was the last one that I'll ever make. I put my hammer down, and I thought, 'Well. That's that, then.'
 ? What will you do with the nail? > +45 +emeric:15 > I was going to throw it in the scrap. The boy got there first. He's hung his coat on it. He's hammered it into the wall by the door, all bent, and he's hung his good coat on it. He never said a word.
-? How many did you make? > +45 > I worked it out once. A million, near enough. They're in every wall in this village. If the lot of you want to know what's holding you up, it's me.
+? How many did you make? > +45 > I worked it out once. A million, near enough. They're in every wall in this town. If the lot of you want to know what's holding you up, it's me.
 == Thirty-Nine Letters :: Greta won an argument with the Coast Council.
 - After thirty-nine letters, the Coast Council wrote back. And then they sent a man. He had a little case.
 - He said, 'Mrs Stone, we've had a lot of letters from you.' I said, 'You've had a lot of roads from you.'

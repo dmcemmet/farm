@@ -82,6 +82,7 @@ b: Rufus has his supper by the door. He says it's the draught he likes. It's so 
 f.varley_here+!f.varley_over: I still give Mr Varley his soup. I'm not having anybody go hungry in my inn. But he doesn't get the good bread.
 f.varley_here+!f.varley_over: I keep adding up what I owe. It comes out the same every time. If he asks for it, I'll have to close.
 f.varley_over: [happy]I burned my half of that loan in the bread oven. Best loaf that I ever baked.
+a: You could set your clock by old Silas. When the lamp outside my door comes on, I put the soup on. And then I put his by.
 == The Empty Jug :: Dot is more tired than she lets anyone see.
 - Don't mind me, love. I'm only sitting down because the chair was there.
 - Do you know that I've not been further than the bridge in six years? I worked it out. I was doing the glasses.

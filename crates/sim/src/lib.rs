@@ -21,6 +21,8 @@ pub mod everlight;
 pub mod farm;
 pub mod festival;
 pub mod fishing;
+pub mod habits;
+pub mod lamps;
 pub mod lang;
 pub mod lessons;
 pub mod life;

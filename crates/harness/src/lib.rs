@@ -3,9 +3,11 @@
 pub mod bot;
 pub mod checks;
 pub mod fight;
+pub mod folk;
 pub mod golden;
 pub mod overdraw;
 pub mod parity;
+pub mod player;
 pub mod power;
 pub mod scenarios;
 pub mod scenes;
@@ -30,7 +32,7 @@ impl Rig {
     pub fn new(w: i32, h: i32) -> Rig {
         Rig { g: Game::new(Box::new(MemStore::default())), i: Input::new(w, h), frames: 0, still: 0, sounds: vec![], last: 0 }
     }
-    /// Have a villager the player knows wait on the tile below them. Returns who it is.
+    /// Have a neighbour the player knows wait on the tile below them. Returns who it is.
     pub fn meet(&mut self, id: &str) -> usize {
         let i = sim::data::npc_ix(id).unwrap();
         let (map, (x, y)) = (self.g.w.p.map, self.g.w.p.tile());
@@ -210,7 +212,8 @@ pub fn lived_in(w: &mut World) {
     let crops: Vec<_> = DATA.crops.iter().filter(|c| c.seasons[s]).collect();
     for y in 0..6 {
         for x in 0..9 {
-            let t = (42 + x, 24 + y);
+            // on both sides of the lane, never across it
+            let t = (42 + x, [23, 24, 25, 29, 30, 31][y as usize]);
             w.remove(MapId::Farm, t.0, t.1);
             let c = crops[(x as usize / 2 + (y as usize / 3) * 5) % crops.len()];
             let n = c.stages.len();
@@ -236,8 +239,8 @@ pub fn lived_in(w: &mut World) {
         (52, 23, "keg"),
         (54, 23, "furnace"),
         (56, 23, "preserves"),
-        (53, 27, "bee_house"),
-        (55, 27, "sprinkler2"),
+        (53, 25, "bee_house"),
+        (55, 25, "sprinkler2"),
     ] {
         if let Some(i) = sim::data::find(k) {
             w.remove(MapId::Farm, x, y);
@@ -308,7 +311,7 @@ pub fn sample_farm(w: &mut World) {
     clear(w, 20, 19, 60, 42);
     let put = |w: &mut World, x: i32, y: i32, k: &str| {
         let Some(i) = sim::data::find(k) else { panic!("no item called {k}") };
-        if w.tile_blocked(f, x, y, false) {
+        if w.tile_blocked(f, x, y, false) || matches!(map.at(x, y), sim::map::G::Dirt | sim::map::G::Cobble) {
             return;
         }
         w.put(

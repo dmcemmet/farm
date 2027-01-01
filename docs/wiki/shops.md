@@ -31,7 +31,7 @@ Ask for [Mina](villagers/mina.md), usually in from 8 am to 9:30 pm.
 | <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) | 90g | All year |
 | <img src="img/items/sugar.png" alt="" width="24">&nbsp;[Sugar](items.md#sugar) | 90g | All year |
 | <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) | 40g | All year |
-| <img src="img/items/bouquet.png" alt="" width="24">&nbsp;[Bouquet](items.md#bouquet) | 250g | Once a single villager is at six hearts |
+| <img src="img/items/bouquet.png" alt="" width="24">&nbsp;[Bouquet](items.md#bouquet) | 250g | Once a single neighbour is at six hearts |
 | <img src="img/items/recipe_card.png" alt="" width="24">&nbsp;[Recipe](items.md#recipe_card) | 400g | Some days |
 | <img src="img/items/tomato_seeds.png" alt="" width="24">&nbsp;[Tomato Seeds](items.md#tomato_seeds) | 55g | Summer |
 | <img src="img/items/corn_seeds.png" alt="" width="24">&nbsp;[Corn Seeds](items.md#corn_seeds) | 150g | Summer, Fall |
@@ -92,7 +92,7 @@ Emeric also opens geodes for 25g and [reworks tools](tools.md).
 
 ## <a id="ranch"></a>Marsh Ranch
 
-Ask for [Hollis](villagers/hollis.md), usually in from 8 am to 12 pm and 3 pm to 9 pm.
+Ask for [Hollis](villagers/hollis.md), usually in from 8:30 am to 5 pm and 6:30 pm to 9 pm.
 
 Hollis also sells [animals](animals.md).
 
@@ -103,7 +103,7 @@ Hollis also sells [animals](animals.md).
 
 ## <a id="inn"></a>The Lantern Rest
 
-Ask for [Dot](villagers/dot.md), usually in from 8 am to 2 pm and 3:30 pm to 12 am.
+Ask for [Dot](villagers/dot.md), usually in from 8 am to 10 am and 11:30 am to 12 am.
 
 One dish of the day changes every morning. In the evenings there's [more going on](inn.md).
 
@@ -156,7 +156,7 @@ One dish of the day changes every morning. In the evenings there's [more going o
 
 ## <a id="clinic"></a>Wickmere Clinic
 
-Ask for [Linnea](villagers/linnea.md), usually in from 8 am to 4 pm and 6 pm to 9:30 pm.
+Ask for [Linnea](villagers/linnea.md), usually in from 8 am to 5 pm and 6:30 pm to 9:30 pm.
 
 | For sale | Price | When |
 |---|---|---|
@@ -167,7 +167,7 @@ Ask for [Linnea](villagers/linnea.md), usually in from 8 am to 4 pm and 6 pm to 
 
 ## <a id="harbour"></a>Crane's Chandlery
 
-Ask for [Ottilie](villagers/ottilie.md), usually in from 8 am to 12:30 pm and 1:30 pm to 9 pm.
+Ask for [Ottilie](villagers/ottilie.md), usually in from 8 am to 5 pm and 6:15 pm to 9 pm.
 
 | For sale | Price | When |
 |---|---|---|
@@ -178,9 +178,12 @@ Ask for [Ottilie](villagers/ottilie.md), usually in from 8 am to 12:30 pm and 1:
 | <img src="img/items/driftwood.png" alt="" width="24">&nbsp;[Driftwood](items.md#driftwood) | 40g | All year |
 | <img src="img/items/clay.png" alt="" width="24">&nbsp;[Clay](items.md#clay) | 30g | All year |
 | <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) | 1050g | All year |
-| <img src="img/items/sardine.png" alt="" width="24">&nbsp;[Sardine](items.md#sardine) | 60g | Some days in Spring, Fall, Winter |
-| <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder) | 200g | Some days in Spring, Summer |
 | <img src="img/items/seabream.png" alt="" width="24">&nbsp;[Rosy Bream](items.md#seabream) | 170g | Some days |
+| <img src="img/items/sardine.png" alt="" width="24">&nbsp;[Sardine](items.md#sardine) | 60g | Some days in Spring, Fall, Winter |
+| <img src="img/items/garfish.png" alt="" width="24">&nbsp;[Green-bone Garfish](items.md#garfish) | 210g | Some days in Spring |
+| <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder) | 200g | Some days in Spring, Summer |
+| <img src="img/items/mackerel.png" alt="" width="24">&nbsp;[Mackerel](items.md#mackerel) | 90g | Some days in Summer |
+| <img src="img/items/cod.png" alt="" width="24">&nbsp;[Harbour Cod](items.md#cod) | 160g | Some days in Fall, Winter |
 | <img src="img/items/icefish.png" alt="" width="24">&nbsp;[Glass Icefish](items.md#icefish) | 190g | Some days in Winter |
 
 ## <a id="tearoom"></a>The Dog-Eared Page

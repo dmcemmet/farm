@@ -27,10 +27,10 @@ Builds boats on Lampwater Beach that nobody has ordered yet. Her mother sailed o
 
 | When | Where |
 |---|---|
-| Most days | **6:30 am** [Boatwright's Hut](../places.md#beachhut), table<br>**8 am** [Lampwater Beach](../places.md#beach), boat<br>**12 pm** [Lampwater Beach](../places.md#beach), pier<br>**3:30 pm** [Wickmere Village](../places.md#town), riverbank<br>**5:30 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Boatwright's Hut](../places.md#beachhut), in bed |
+| Most days | **6:30 am** [Boatwright's Hut](../places.md#beachhut), table<br>**8 am** [Lampwater Beach](../places.md#beach), boat<br>**12 pm** [Lampwater Beach](../places.md#beach), pier<br>**3:30 pm** [Wickmere Town](../places.md#town), riverbank<br>**5:30 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Boatwright's Hut](../places.md#beachhut), in bed |
 | Rain, or heavy snow | **7 am** [Boatwright's Hut](../places.md#beachhut), bench<br>**11 am** [Lampwater Beach](../places.md#beach), pier<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Boatwright's Hut](../places.md#beachhut), in bed |
-| Fridays | **7 am** [Lampwater Beach](../places.md#beach), boat<br>**1 pm** [Wickmere Village](../places.md#town), square<br>**4 pm** [The Lantern Rest](../places.md#inn), table<br>**11:30 pm** [Boatwright's Hut](../places.md#beachhut), in bed |
-| Winter | **7 am** [Boatwright's Hut](../places.md#beachhut), bench<br>**12 pm** [The Lantern Rest](../places.md#inn), table<br>**3 pm** [Wickmere Village](../places.md#town), bench<br>**5 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** [Boatwright's Hut](../places.md#beachhut), in bed |
+| Fridays | **7 am** [Lampwater Beach](../places.md#beach), boat<br>**1 pm** [Wickmere Town](../places.md#town), square<br>**4 pm** [The Lantern Rest](../places.md#inn), table<br>**11:30 pm** [Boatwright's Hut](../places.md#beachhut), in bed |
+| Winter | **7 am** [Boatwright's Hut](../places.md#beachhut), bench<br>**12 pm** [The Lantern Rest](../places.md#inn), table<br>**3 pm** [Wickmere Town](../places.md#town), bench<br>**5 pm** [The Lantern Rest](../places.md#inn), hearth<br>**9:30 pm** [Boatwright's Hut](../places.md#beachhut), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 

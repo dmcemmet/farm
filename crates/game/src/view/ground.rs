@@ -21,7 +21,7 @@ impl View {
                     3
                 } else if id == MapId::Mine {
                     2
-                } else if id == MapId::Beach || id == MapId::Town && x > 80 {
+                } else if id.sea(x, y) {
                     1
                 } else if season == 3 {
                     4

@@ -58,6 +58,7 @@ pub(super) fn farm() -> Map {
             }
         }
     }
+    m.sound(1, &[]);
     m.clear_spots();
     m
 }
@@ -66,7 +67,7 @@ pub(super) fn farm() -> Map {
 /// the middle, the quay runs down the east side, and the Long Lantern stands by itself out on Lantern Head.
 pub(super) fn town() -> Map {
     let mut m = Map::blank(Town, 120, 90, G::Grass);
-    m.path(&[(38, 0), (37, 14), (36, 30), (36, 56), (33, 72), (34, 89)], 5, G::Water);
+    m.path(&[(41, 0), (37, 14), (36, 30), (36, 56), (33, 72), (34, 89)], 5, G::Water);
     // the sea: a sandy shore, then the harbour wall, then the headland
     // the coast below the quay sits ten tiles further south than the coast above it
     let u = |y: i32| if y < 54 { y } else { (y - 10).max(53) };
@@ -158,6 +159,7 @@ pub(super) fn town() -> Map {
     m.building("netloft", 44, 66, 7, 4, 3, NetLoft);
     m.building("smithy", 73, 65, 9, 5, 4, Smithy);
     m.building("lamphouse", 95, 67, 7, 4, 3, LampHouse);
+    m.building("lodge", 52, 66, 5, 4, 2, Lodge);
     m.building("carpenter", 12, 30, 9, 5, 4, Carpenter);
     m.building("ranch", 10, 50, 9, 5, 4, Ranch);
     m.building("bakery", 73, 26, 8, 4, 3, Bakery);
@@ -259,13 +261,14 @@ pub(super) fn town() -> Map {
         (92, 43),
         (92, 54),
         (92, 64),
-        (54, 72),
+        (51, 72),
         (70, 72),
         (87, 72),
         (92, 72),
         (100, 78),
         (112, 84),
         (20, 47),
+        (17, 24),
     ] {
         m.prop("lamppost", x, y, 1, 1, true);
     }
@@ -296,10 +299,9 @@ pub(super) fn town() -> Map {
     }
     for (x, y) in [
         (5, 8),
-        (9, 14),
-        (24, 10),
+        (25, 9),
         (27, 24),
-        (8, 26),
+        (7, 27),
         (28, 34),
         (6, 36),
         (28, 50),
@@ -313,13 +315,26 @@ pub(super) fn town() -> Map {
         (42, 8),
         (60, 8),
         (78, 6),
-        (16, 20),
+        (26, 17),
         (73, 35),
         (83, 63),
     ] {
         m.prop("oaktree", x, y, 1, 1, true);
     }
-    m.graveyard(74, 77);
+    // across the river and up the hill behind the workshop, where it is quiet
+    m.graveyard(6, 13);
+    m.spot("deadlamp", 17, 25);
+    m.spot("gate", 16, 27);
+    m.spot("gate2", 20, 27);
+    m.path(&[(13, 23), (13, 26), (24, 26), (24, 41)], 2, G::Dirt);
+    // the old orchard, between the lower street and the sea
+    for (i, x) in (75..=87).step_by(4).enumerate() {
+        for (j, y) in [79, 82, 85].into_iter().enumerate() {
+            if (i + j * 2) % 7 != 5 {
+                m.prop("appletree", x, y, 1, 1, true).var = (i * 3 + j) as u32
+            }
+        }
+    }
     m.exit(0..=0, 42..=44, Farm, 78, 26);
     m.exit(57..=59, 89..=89, Beach, 30, 1);
     m.exit(69..=71, 0..=0, Mountain, 30, 46);
@@ -343,7 +358,8 @@ pub(super) fn town() -> Map {
         ("mooring", 98, 36),
         ("lane", 84, 22),
         ("green", 54, 82),
-        ("graves", 81, 82),
+        ("graves", 13, 20),
+        ("lodge", 54, 71),
         ("pond", 76, 38),
         ("herbs", 65, 68),
         ("bowls", 86, 69),
@@ -354,7 +370,13 @@ pub(super) fn town() -> Map {
     for (i, x) in [70, 74, 78, 82].iter().enumerate() {
         m.spot(&format!("market{}", i + 1), *x, 49)
     }
-    // where a notice goes up for each job in the village, and where the builders stand
+    // on the step of every door, for whoever has a letter to put through it
+    for w in m.warps.clone() {
+        if !w.to.outdoor() {
+            m.spot(&format!("at_{}", w.to.key()), w.x, w.y + 1)
+        }
+    }
+    // where a notice goes up for each job in the town, and where the builders stand
     m.building_sites(crate::works::SITES.iter());
     ring(&mut m, 58, 50, 6.0, 4.6);
     m.mark_wild(3, 3, 112, 84);
@@ -365,6 +387,7 @@ pub(super) fn town() -> Map {
                 || (41..=92).contains(&x) && (11..=76).contains(&y)
                 || (45..=67).contains(&x) && (76..=87).contains(&y)
                 || (72..=90).contains(&x) && (76..=88).contains(&y)
+                || (4..=26).contains(&x) && (11..=27).contains(&y)
                 || (6..=25).contains(&x) && (46..=74).contains(&y)
             {
                 let k = (y * m.w + x) as usize;
@@ -388,7 +411,7 @@ pub(super) fn town() -> Map {
         ("cart", 25, 55, 2, true),
         ("barrels", 83, 69, 1, true),
         ("crates", 82, 70, 2, true),
-        ("laundry", 52, 68, 3, true),
+        ("laundry", 40, 68, 3, true),
         ("nets", 42, 70, 2, true),
         ("vegbed", 64, 78, 3, false),
         ("vegbed", 64, 80, 3, false),
@@ -533,7 +556,8 @@ pub(super) fn town() -> Map {
     // no saplings pushing up beside the square, the quay or the tower, nor among the graves
     let stray = |p: &Prop| {
         (p.kind == "bush" || p.kind == "hydrangea") && (68..=87).contains(&p.x) && (53..=66).contains(&p.y)
-            || p.kind.ends_with("tree") && (73..=92).contains(&p.x) && p.y > 75
+            || p.kind.ends_with("tree") && p.kind != "appletree" && (73..=92).contains(&p.x) && p.y > 75
+            || p.kind.ends_with("tree") && (5..=22).contains(&p.x) && (12..=27).contains(&p.y)
             || p.kind.ends_with("tree")
                 && p.kind != "bigtree"
                 && ((41..=87).contains(&p.x) && (38..=66).contains(&p.y)
@@ -553,6 +577,7 @@ pub(super) fn town() -> Map {
         let at = |a: i32, b: i32| hedges.contains(&(p.x + a, p.y + b)) as u32;
         p.var = at(-1, 0) | at(1, 0) << 1 | at(0, -1) << 2 | at(0, 1) << 3 | (p.var % 16) << 4;
     }
+    m.sound(1, &[]);
     m.clear_spots();
     m
 }
@@ -593,20 +618,15 @@ pub(super) fn ring(m: &mut Map, cx: i32, cy: i32, rx: f32, ry: f32) {
 pub(super) fn forest() -> Map {
     let mut m = Map::blank(Forest, 64, 56, G::Grass);
     m.blob(18, 43, 11, 7, G::Water);
-    m.path(&[(56, 0), (55, 14), (57, 26), (54, 34)], 4, G::Water);
-    m.path(&[(54, 34), (40, 47), (28, 45)], 3, G::Water);
-    m.path(&[(41, 0), (41, 28), (46, 37), (54, 39), (63, 41)], 3, G::Dirt);
+    // the stream rises here, in a pool under the trees, and never leaves the wood
+    m.blob(55, 9, 4, 3, G::Water);
+    m.path(&[(41, 0), (41, 28), (46, 37), (50, 41), (63, 41)], 3, G::Dirt);
+    m.path(&[(55, 10), (55, 16), (57, 26), (55, 33)], 4, G::Water);
+    m.rect(54, 32, 4, 14, G::Water);
+    m.path(&[(55, 45), (50, 48), (40, 48), (28, 45)], 4, G::Water);
     m.path(&[(41, 20), (32, 18), (32, 14)], 2, G::Dirt);
-    m.path(&[(32, 18), (12, 29)], 2, G::Dirt);
-    m.path(&[(14, 28), (20, 33)], 2, G::Dirt);
     // bridge over the stream
-    for y in 36..=44 {
-        for x in 44..=54 {
-            if m.at(x, y) == G::Water && (39..=41).contains(&y) && x >= 46 {
-                m.set(x, y, G::Plank);
-            }
-        }
-    }
+    m.rect(53, 40, 6, 3, G::Plank);
     m.building("witchhut", 8, 24, 7, 4, 3, WitchHut);
     m.prop("flame_shrine", 31, 11, 3, 2, true);
     for (x, y) in [(28, 13), (36, 13), (28, 9), (36, 9)] {
@@ -633,8 +653,8 @@ pub(super) fn forest() -> Map {
         (34, 38),
         (30, 34),
         (24, 30),
-        (50, 48),
-        (36, 51),
+        (50, 52),
+        (36, 52),
         (60, 50),
         (58, 34),
         (6, 18),
@@ -642,6 +662,12 @@ pub(super) fn forest() -> Map {
         (38, 8),
     ] {
         m.prop("ancienttree", x, y, 2, 1, true);
+    }
+    // no road goes to the cottage: a thicket stands all round it, and the one way through is marked with toadstools
+    m.thicket(&[(26, 8), (25, 20), (26, 31), (18, 33), (3, 33)]);
+    m.thicket(&[(3, 21), (14, 20), (19, 23), (19, 29)]);
+    for (x, y) in TRAIL {
+        m.prop("toadstool", x, y, 1, 1, false);
     }
     m.exit(40..=42, 0..=0, Farm, 38, 54);
     m.exit(63..=63, 40..=42, Beach, 1, 14);
@@ -666,6 +692,94 @@ pub(super) fn forest() -> Map {
         ],
     );
     m.mark_wild(4, 4, 56, 48);
+    // nothing grows over the trail, or in a gap in the thicket that nobody can get into
+    for t in TRAIL.windows(2) {
+        for i in 0..=20 {
+            let at = |a: i32, b: i32| (a as f32 + (b - a) as f32 * i as f32 / 20.0).round() as i32;
+            let (x, y) = (at(t[0].0, t[1].0), at(t[0].1, t[1].1));
+            for (a, b) in [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)] {
+                let k = ((y + b) * m.w + x + a) as usize;
+                m.wild[k] = false
+            }
+        }
+    }
+    m.tame_pockets(TRAIL[0]);
+    m.sound(1, &[]);
+    m.clear_spots();
+    m
+}
+
+/// The way to the cottage in the Whisperwood, for those who look down.
+pub(super) const TRAIL: [(i32, i32); 10] =
+    [(30, 7), (27, 5), (23, 6), (20, 9), (22, 13), (21, 17), (22, 22), (22, 27), (18, 30), (13, 30)];
+
+/// East of the beach: a spit of black rocks running out to sea, below the lighthouse, and the ship that came ashore on it.
+pub(super) fn cove() -> Map {
+    let mut m = Map::blank(Cove, 52, 40, G::Sand);
+    for x in 0..52 {
+        let wob = ((x as f32 * 0.31).sin() * 1.5 + (x as f32 * 0.12).cos() * 2.0) as i32;
+        for y in 0..(11 + wob).max(14 - x / 3) {
+            m.set(x, y, G::Rock)
+        }
+        // the town's bay on the north side, and the open sea on the others
+        let bay = 6 + wob / 2 + (x - 40).max(0) / 2 + (5 - x / 3).max(0);
+        for y in 0..bay {
+            m.set(x, y, G::Water)
+        }
+        let sea = if x < 20 { 24 + wob } else { 24 + wob - (x - 20) / 4 };
+        for y in if x > 47 { 0 } else { sea }..m.h {
+            m.set(x, y, G::Water)
+        }
+    }
+    m.blob(41, 13, 5, 4, G::Rock);
+    m.blob(12, 21, 3, 2, G::Water);
+    m.blob(33, 15, 2, 1, G::Water);
+    // the reef she struck, and the bank she lies on
+    m.blob(26, 27, 10, 3, G::Sand);
+    m.blob(40, 26, 3, 2, G::Rock);
+    m.path(&[(0, 18), (9, 18)], 3, G::Dirt);
+    m.building("hulk", 20, 23, 11, 4, 3, Wreck);
+    for (x, y, v) in [
+        (38, 30, 0),
+        (42, 33, 4),
+        (34, 34, 1),
+        (46, 28, 5),
+        (28, 36, 3),
+        (16, 32, 2),
+        (6, 30, 4),
+        (48, 35, 0),
+        (22, 35, 5),
+        (7, 2, 1),
+        (19, 3, 4),
+        (31, 2, 0),
+        (40, 4, 2),
+        (47, 9, 5),
+        (50, 16, 3),
+    ] {
+        if m.at(x, y) == G::Water {
+            m.prop("searock", x, y, 1, 1, true).var = v;
+        }
+    }
+    for (x, y) in [(14, 29), (33, 31), (9, 34), (37, 36)] {
+        m.prop("kelp", x, y, 2, 1, false);
+    }
+    m.prop("cairn", 37, 13, 1, 1, true);
+    for (x, y) in [(31, 11), (18, 11), (42, 15), (8, 12), (13, 10), (24, 8), (28, 8), (36, 9)] {
+        m.prop("boulder", x, y, 2, 1, true);
+    }
+    for (k, x, y, w) in
+        [("driftwood", 8, 14, 2), ("driftwood", 34, 20, 2), ("barrels", 17, 24, 1), ("crates", 32, 24, 2), ("anchor", 17, 20, 2)]
+    {
+        m.dress(k, x, y, w, 1, true);
+    }
+    m.exit(0..=0, 17..=19, Beach, 62, 10);
+    m.border("palm", "palmbush", 1);
+    m.spot("hulk", 23, 28);
+    m.spot("pools", 14, 18);
+    m.spot("cairn", 37, 15);
+    m.landscape(461, 13, &[("beachgrass", 1, false, 10), ("driftwood", 2, true, 2), ("rocks", 1, true, 5)]);
+    m.mark_wild(2, 11, 42, 14);
+    m.sound(1, &[]);
     m.clear_spots();
     m
 }
@@ -678,18 +792,27 @@ pub(super) fn beach() -> Map {
         for y in 0..top {
             m.set(x, y, G::Grass);
         }
+        // past the town there is only the bay under the lighthouse
+        for y in 0..((x - 50) / 2).clamp(0, 5) + (hash2(x / 3, 1, 4) % 2) as i32 {
+            if x > 50 {
+                m.set(x, y, G::Water)
+            }
+        }
         let sea = 22 + ((x as f32 * 0.2).sin() * 2.0) as i32 + ((x as f32 * 0.07).cos() * 2.0) as i32;
         for y in sea..m.h {
             m.set(x, y, G::Water);
         }
     }
     m.blob(50, 16, 3, 2, G::Water);
-    // an islet with a wreck on it, and a sandbar: both are worth the swim
+    // an islet with a wreck on it, and a sandbar: a shoal runs out to each
     m.blob(14, 32, 6, 3, G::Sand);
     m.blob(13, 31, 3, 1, G::Grass);
     m.blob(52, 31, 5, 2, G::Sand);
     m.path(&[(31, 0), (31, 10)], 3, G::Dirt);
-    m.path(&[(0, 15), (6, 15)], 3, G::Dirt);
+    // the river comes out to the sea here, past the road to the woods
+    m.path(&[(7, 0), (7, 12), (8, 24)], 5, G::Water);
+    m.path(&[(0, 15), (4, 15)], 3, G::Dirt);
+    m.rect(3, 14, 10, 3, G::Plank);
     m.rect(32, 19, 3, 18, G::Plank);
     m.rect(29, 34, 9, 3, G::Plank);
     m.building("beachhut", 17, 6, 8, 4, 4, BeachHut);
@@ -698,7 +821,7 @@ pub(super) fn beach() -> Map {
     m.prop("umbrella", 42, 13, 1, 1, true);
     m.prop("umbrella", 12, 18, 1, 1, true);
     m.prop("rowboat", 38, 30, 2, 1, true);
-    for (x, y) in [(6, 8), (28, 7), (46, 7), (56, 9), (60, 14), (10, 11), (38, 8)] {
+    for (x, y) in [(2, 8), (28, 7), (46, 7), (56, 9), (60, 18), (13, 10), (38, 8)] {
         m.prop("palm", x, y, 1, 1, true);
     }
     for (x, y, v) in
@@ -718,11 +841,9 @@ pub(super) fn beach() -> Map {
     for (x, y) in [(8, 26), (19, 36), (29, 38), (46, 31), (47, 25), (58, 34), (38, 38), (57, 25), (1, 33)] {
         m.prop("kelp", x, y, 2, 1, false);
     }
-    for (x, y) in [(31, 21), (35, 21), (29, 33), (37, 33)] {
-        m.prop("lamppost", x, y, 1, 1, true);
-    }
     m.exit(30..=32, 0..=0, Town, 57, 88);
     m.exit(0..=0, 14..=16, Forest, 62, 40);
+    m.exit(63..=63, 10..=12, Cove, 1, 17);
     m.border("palm", "palmbush", 1);
     m.spot("pier", 33, 33);
     m.spot("sand", 40, 16);
@@ -748,6 +869,7 @@ pub(super) fn beach() -> Map {
     m.mark_wild(2, 7, 60, 14);
     m.mark_wild(8, 28, 13, 8);
     m.mark_wild(46, 28, 12, 6);
+    m.sound(2, &[&[(14, 23), (13, 29)], &[(52, 20), (51, 30)]]);
     m.clear_spots();
     m
 }
@@ -761,7 +883,7 @@ pub(super) fn mountain() -> Map {
     m.blob(12, 13, 9, 4, G::Rock);
     m.rect(0, 0, 64, 9, G::Cliff);
     // lower ledge
-    for x in 0..24 {
+    for x in 0..27 {
         for y in 28..31 {
             m.set(x, y, G::Cliff);
         }
@@ -771,12 +893,20 @@ pub(super) fn mountain() -> Map {
             m.set(x, y, G::Cliff);
         }
     }
-    m.blob(17, 21, 5, 2, G::Water);
+    // the springs, their stream, the fall over the ledge, and away down to the town
+    m.blob(17, 25, 5, 2, G::Water);
+    m.rect(15, 25, 4, 8, G::Water);
+    m.blob(17, 33, 4, 2, G::Water);
+    m.rect(15, 33, 4, 7, G::Water);
+    m.path(&[(16, 40), (11, 43), (3, 47)], 4, G::Water);
+    m.prop("waterfall", 15, 27, 4, 4, false);
     m.path(&[(31, 47), (31, 20), (33, 11)], 3, G::Dirt);
     m.path(&[(0, 37), (31, 37)], 3, G::Dirt);
-    m.path(&[(31, 24), (24, 25), (12, 25), (9, 18)], 2, G::Dirt);
+    m.rect(14, 36, 6, 3, G::Plank);
+    m.path(&[(31, 24), (26, 20), (12, 20), (9, 18)], 2, G::Dirt);
     m.path(&[(31, 22), (51, 16)], 2, G::Dirt);
     m.prop("mine_gate", 32, 8, 3, 2, true);
+    m.prop("quietbell", 35, 10, 1, 1, false);
     m.spot("mine_door", 33, 10);
     m.building("hermitage", 6, 13, 6, 4, 3, Hermitage);
     m.prop("telescope", 53, 14, 1, 1, true);
@@ -791,12 +921,9 @@ pub(super) fn mountain() -> Map {
     m.prop("woodpile", 43, 11, 2, 1, true);
     m.prop("campfire", 43, 14, 1, 1, true);
     m.prop("board", 24, 13, 2, 1, true);
-    for (x, y) in [(36, 13), (29, 18), (34, 26), (34, 38), (24, 35)] {
-        m.prop("lamppost", x, y, 1, 1, true);
-    }
     for (x, y) in [
         (22, 18),
-        (12, 24),
+        (10, 23),
         (4, 24),
         (40, 18),
         (46, 20),
@@ -805,8 +932,8 @@ pub(super) fn mountain() -> Map {
         (38, 40),
         (12, 41),
         (20, 43),
-        (6, 34),
-        (24, 32),
+        (5, 33),
+        (24, 33),
         (60, 18),
     ] {
         m.prop("pinetree", x, y, 1, 1, true);
@@ -818,7 +945,7 @@ pub(super) fn mountain() -> Map {
     m.exit(0..=0, 36..=38, Farm, 12, 1);
     m.border("pinetree", "bush", 2);
     m.spot("overlook", 14, 14);
-    m.spot("springs", 21, 24);
+    m.spot("springs", 21, 22);
     m.spot("quarry", 43, 30);
     m.spot("telescope", 52, 16);
     m.spot("mine_gate", 31, 14);
@@ -835,6 +962,7 @@ pub(super) fn mountain() -> Map {
         ],
     );
     m.mark_wild(3, 9, 58, 36);
+    m.sound(1, &[]);
     m.clear_spots();
     m
 }

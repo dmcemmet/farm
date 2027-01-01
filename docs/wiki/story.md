@@ -6,9 +6,9 @@
 
 ## What happened
 
-Odile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, together. Thirty years ago the mine flooded, and the **Gloam**, a dark made of everything the village couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, and then turned back to hold the door shut.
+Odile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, together. Thirty years ago the mine flooded, and the **Gloam**, a dark made of everything the town couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, and then turned back to hold the door shut.
 
-The village thought the light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting. Nobody remembered that Isolde had ever lived, except Odile and a moth called Vesper. Odile kept the farm alone for thirty years, and then left it to you.
+The town thought the light had called the flood. Barnaby, the young mayor, begged Odile to put it out, and she did. With the light gone came the forgetting. Nobody remembered that Isolde had ever lived, except Odile and a moth called Vesper. Odile kept the farm alone for thirty years, and then left it to you.
 
 ## The four flames
 
@@ -17,11 +17,11 @@ Each flame you bring back returns a piece of that night. Leave the offering at t
 | Flame | The shrine asks for | What comes back |
 |---|---|---|
 | <img src="img/items/root_flame.png" alt="" width="24">&nbsp;[Rooted Flame](items.md#root_flame) | <img src="img/items/turnip.png" alt="" width="24">&nbsp;[Turnip](items.md#turnip) ×5, <img src="img/items/cabbage.png" alt="" width="24">&nbsp;[Cabbage](items.md#cabbage), <img src="img/items/morel.png" alt="" width="24">&nbsp;[Morel](items.md#morel), <img src="img/items/wild_leek.png" alt="" width="24">&nbsp;[Wild Leek](items.md#wild_leek) | The first memory comes back: two girls laughing at a farmhouse window. You learn Quicken. |
-| <img src="img/items/tide_flame.png" alt="" width="24">&nbsp;[Tidal Flame](items.md#tide_flame) | <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder), <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral), <img src="img/items/melon.png" alt="" width="24">&nbsp;[Honeymelon](items.md#melon), <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) ×3 | The village sees the missing night, and Juniper finds a name: Isolde. |
+| <img src="img/items/tide_flame.png" alt="" width="24">&nbsp;[Tidal Flame](items.md#tide_flame) | <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder), <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral), <img src="img/items/melon.png" alt="" width="24">&nbsp;[Honeymelon](items.md#melon), <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) ×3 | The town sees the missing night, and Juniper finds a name: Isolde. |
 | <img src="img/items/ember_flame.png" alt="" width="24">&nbsp;[Ember Flame](items.md#ember_flame) | <img src="img/items/pumpkin.png" alt="" width="24">&nbsp;[Pumpkin](items.md#pumpkin), <img src="img/items/gold_bar.png" alt="" width="24">&nbsp;[Gold Bar](items.md#gold_bar) ×3, <img src="img/items/ruby.png" alt="" width="24">&nbsp;[Ruby](items.md#ruby), <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) | Barnaby sees himself asking Odile to put the light out. You learn Lampfire. |
 | <img src="img/items/frost_flame.png" alt="" width="24">&nbsp;[Frost Flame](items.md#frost_flame) | <img src="img/items/snowdrop.png" alt="" width="24">&nbsp;[Snowdrop](items.md#snowdrop), <img src="img/items/frostkale.png" alt="" width="24">&nbsp;[Frost Kale](items.md#frostkale), <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond), <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) | Alder remembers the seventeen, and who went back down. |
 
-Then carry all four down to the hundredth floor of [the mine](mine.md), and go into the village after six in the evening. The Gloam is grief that nobody would share, and that's how it ends: *share the dark, and it's small.*
+Then carry all four down to the hundredth floor of [the mine](mine.md), and go into the town after six in the evening. The Gloam is grief that nobody would share, and that's how it ends: *share the dark, and it's small.*
 
 ![The flood](../img/cut_flood.png)
 
@@ -37,49 +37,68 @@ The main story, in order.
 |---|---|---|
 | **Arrival** | at the very start | One wet evening at the Lost Property Office in Saltreach, a letter turns up in a sack, months late, with your name on it: your great-aunt Odile has left you a farm. Two trains and a slow cart later, Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two. |
 | **Vesper Wakes** | in [Farmhouse](places.md#farmhouse), from day 3 | A very large moth is in your kitchen. Vesper tells you about the Long Lantern and its four lost flames, and teaches you your first spell, Dewfall. |
-| **The Argument in the Square** | in [Wickmere Village](places.md#town), from day 2 | Barnaby, Bram and Hesper explain why half the village is boarded up, and ask you to help mend it. The first notice goes up. |
+| **The Argument in the Square** | in [Wickmere Town](places.md#town), from day 2 | Barnaby, Bram and Hesper explain why half the town is boarded up, and ask you to help mend it. The first notice goes up. |
 | **The Mine Gate** | on [Hollow Ridge](places.md#mountain), after meeting Vesper, town rank 2 | Barnaby advises against it. Greta doesn't. The gate is rusted through, and one good hit does it. |
 | **The Rooted Flame** | on offering <img src="img/items/turnip.png" alt="" width="24">&nbsp;[Turnip](items.md#turnip) ×5, <img src="img/items/cabbage.png" alt="" width="24">&nbsp;[Cabbage](items.md#cabbage), <img src="img/items/morel.png" alt="" width="24">&nbsp;[Morel](items.md#morel), <img src="img/items/wild_leek.png" alt="" width="24">&nbsp;[Wild Leek](items.md#wild_leek) | The first memory comes back: two girls laughing at a farmhouse window. You learn Quicken. |
-| **The Tidal Flame** | on offering <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder), <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral), <img src="img/items/melon.png" alt="" width="24">&nbsp;[Honeymelon](items.md#melon), <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) ×3 | The village sees the missing night, and Juniper finds a name: Isolde. |
+| **The Tidal Flame** | on offering <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder), <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral), <img src="img/items/melon.png" alt="" width="24">&nbsp;[Honeymelon](items.md#melon), <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) ×3 | The town sees the missing night, and Juniper finds a name: Isolde. |
 | **The Ember Flame** | on offering <img src="img/items/pumpkin.png" alt="" width="24">&nbsp;[Pumpkin](items.md#pumpkin), <img src="img/items/gold_bar.png" alt="" width="24">&nbsp;[Gold Bar](items.md#gold_bar) ×3, <img src="img/items/ruby.png" alt="" width="24">&nbsp;[Ruby](items.md#ruby), <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) | Barnaby sees himself asking Odile to put the light out. You learn Lampfire. |
 | **The Frost Flame** | on offering <img src="img/items/snowdrop.png" alt="" width="24">&nbsp;[Snowdrop](items.md#snowdrop), <img src="img/items/frostkale.png" alt="" width="24">&nbsp;[Frost Kale](items.md#frostkale), <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond), <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) | Alder remembers the seventeen, and who went back down. |
 | **The Hundredth Floor** | when the Gloam is beaten | The Gloam is beaten back, and Isolde is still holding the door. You tell her that it's morning. |
-| **Rekindling** | in [Wickmere Village](places.md#town), after *The Hundredth Floor*, 6 pm to 2 am | The whole village climbs Lantern Head, one lamp each, and lights the Long Lantern together. |
+| **Rekindling** | in [Wickmere Town](places.md#town), after *The Hundredth Floor*, 6 pm to 2 am | The whole town climbs Lantern Head, one lamp each, and lights the Long Lantern together. |
 
 ### The matter of Mr Varley
 
-A man with a plan for the village, and what comes of it. Each scene opens a small job, and the job opens the next scene.
+A man with a plan for the town, and what comes of it. Each scene opens a small job, and the job opens the next scene.
 
 | Scene | When | What happens |
 |---|---|---|
-| **A Gentleman with Drawings** | in [Wickmere Village](places.md#town), once the village has begun its repairs, from Spring 17, year 1, town rank 2, 9 am to 6 pm | Conrad Varley explains what he would like to build, and what would have to go. Barnaby asks you to find out what everybody thinks. |
+| **A Gentleman with Drawings** | in [Wickmere Town](places.md#town), once the town has begun its repairs, from Spring 17, year 1, town rank 2, 9 am to 6 pm | Conrad Varley explains what he would like to build, and what would have to go. Barnaby asks you to find out what everybody thinks. |
 | **Thirty Thousand** | in [Wickfield Farm](places.md#farm), after *What People Think*, from Spring 23, year 1, 6 am to 4 pm | He'd like to buy your farm, and he stops to look at your lamp. Rufus has something for you at the back of the post office. |
-| **The Wrong Light** | in [Wickmere Village](places.md#town), after *Who Owns Lantern Head*, from Summer 3, year 1, 7 pm to 1 am | A lamp goes up on the headland, and a boat steers by it. |
-| **All Those in Favour** | in [Wickmere Village](places.md#town), after *The Good Hat*, from Summer 7, year 1, 5 pm to 1 am | The whole village comes out to the tower, and Barnaby takes off his hat. |
-| **By the Light** | in [Wickmere Village](places.md#town), after *All Those in Favour*, from Summer 9, year 1, 7 am to 6 pm | A stone in the graveyard gets its name. |
+| **The Wrong Light** | in [Wickmere Town](places.md#town), after *Who Owns Lantern Head*, from Summer 3, year 1, 7 pm to 1 am | A lamp goes up on the headland, and a boat steers by it. |
+| **All Those in Favour** | in [Wickmere Town](places.md#town), after *The Good Hat*, from Summer 7, year 1, 5 pm to 1 am | The whole town comes out to the tower, and Barnaby takes off his hat. |
+| **By the Light** | in [Wickmere Town](places.md#town), after *All Those in Favour*, from Summer 9, year 1, 7 am to 6 pm | A stone in the graveyard gets its name. |
+
+### The lamp by the gate
+
+Begins once the sailor in the graveyard has his name. Somebody has been keeping a secret for thirty years, and it turns out to be about Mr Varley's family, and Barnaby's.
+
+| Scene | When | What happens |
+|---|---|---|
+| **The Lamp by the Gate** | in [Wickmere Town](places.md#town), after *By the Light*, from Summer 13, year 1, 7 pm to 1 am | Silas lights every lamp in the town but one. He can't say why, so he tells you where to look. |
+| **There Is Still Room** | in [The Quill Vault](places.md#crypt), after *The Lamp by the Gate* | A will, hidden for thirty years, and what Silas told Margery Quill on the Night. |
+| **A Good One** | in [Wickmere Town](places.md#town), after *There Is Still Room*, 6 pm to 1 am | Silas tells Mr Varley, Barnaby finds out that he has a cousin, and the last lamp is lit. |
+
+### The Keepers Below
+
+Begins when you find the hall under the sixtieth floor of [the mine](mine.md).
+
+| Scene | When | What happens |
+|---|---|---|
+| **Lime on Your Boots** | on [Hollow Ridge](places.md#mountain), after finding the temple, 7 am to 9 pm | Alder sees where you've been. The old miners used to talk about it. |
+| **That's Enough, Alder** | on [Hollow Ridge](places.md#mountain), after *The Keepers Below*, 6 pm to 1 am | The bell that doesn't ring is hung by the mine gate, and somebody else takes the next turn. |
 
 ### Ten years
 
-The village's own story goes on for ten years after you arrive.
+The town's own story goes on for ten years after you arrive.
 
 | Scene | When | What happens |
 |---|---|---|
 | **The Night** | after *The Hundredth Floor*, in [Farmhouse](places.md#farmhouse), 6 pm to 2 am | Thirty years ago, as it really happened: Barnaby at the tower door, and Isolde going down with a lamp. |
 | **Barnaby's Letter** | in [The Lantern Rest](places.md#inn), on a Friday, from Spring 12, year 1, 6 pm to 11 pm | The Coast Council means to strike Wickmere off, unless every household signs a roll now, and again in ten years. Barnaby reads it out at the inn. |
 | **Forty-One Names** | in [The Lantern Rest](places.md#inn), on a Friday, after *Barnaby's Letter*, from Fall 19, year 1, 6 pm to 11 pm | The roll is full but for one line, and it's yours. |
-| **A Ship** | in [Wickmere Village](places.md#town), from Spring 13, year 2, 9 am to 5 pm | Captain Wray brings the first trader into harbour since the Night. Nettie knows her. |
-| **The Flood** | in [Wickmere Village](places.md#town), from Summer 3, year 3, 3 pm to 1 am | The river comes over the quay. Nettie takes a boat out in the dark for the first time since the Night. By morning nobody has been lost. |
+| **A Ship** | in [Wickmere Town](places.md#town), from Spring 13, year 2, 9 am to 5 pm | Captain Wray brings the first trader into harbour since the Night. Nettie knows her. |
+| **The Flood** | in [Wickmere Town](places.md#town), from Summer 3, year 3, 3 pm to 1 am | The river comes over the quay. Nettie takes a boat out in the dark for the first time since the Night. By morning nobody has been lost. |
 | **The Straight Road** | in [The Lantern Rest](places.md#inn), on a Friday, from Spring 14, year 4, 6 pm to 11 pm | Mr Plimm of the Coast Council offers a proper road, through Gus's plum trees. |
-| **Eleven Minutes** | in [Wickmere Village](places.md#town), after *The Straight Road*, in Fall, from Fall 1, year 4, 9 am to 6 pm | Mr Plimm is given a tart. The road gets a bend in it. |
+| **Eleven Minutes** | in [Wickmere Town](places.md#town), after *The Straight Road*, in Fall, from Fall 1, year 4, 9 am to 6 pm | Mr Plimm is given a tart. The road gets a bend in it. |
 | **The Short Speech** | in [The Lantern Rest](places.md#inn), on a Friday, from Spring 14, year 5, 6 pm to 11 pm | Barnaby stops being mayor. |
-| **The Count** | in [Wickmere Village](places.md#town), after *The Short Speech*, from Summer 9, year 5, 10 am to 6 pm | Ottilie counts the votes once. Mina wins, and Nettie wants to know who the ninth was. |
-| **The Marlows** | in [Wickmere Village](places.md#town), from Spring 15, year 6, 9 am to 6 pm | A family that left after the Night comes home, and Percival still has their name on the roll. |
-| **Half a Bucket** | in [Wickmere Village](places.md#town), in Summer, from Summer 1, year 7, 9 am to 6 pm | The wells fail. Alder knows a spring, and the village makes a line. |
-| **Ordinary Grey** | in [Wickmere Village](places.md#town), after *Half a Bucket*, from Summer 23, year 7, 8 am to 8 pm | Sunniva sees the cloud first. |
+| **The Count** | in [Wickmere Town](places.md#town), after *The Short Speech*, from Summer 9, year 5, 10 am to 6 pm | Ottilie counts the votes once. Mina wins, and Nettie wants to know who the ninth was. |
+| **The Marlows** | in [Wickmere Town](places.md#town), from Spring 15, year 6, 9 am to 6 pm | A family that left after the Night comes home, and Percival still has their name on the roll. |
+| **Half a Bucket** | in [Wickmere Town](places.md#town), in Summer, from Summer 1, year 7, 9 am to 6 pm | The wells fail. Alder knows a spring, and the town makes a line. |
+| **Ordinary Grey** | in [Wickmere Town](places.md#town), after *Half a Bucket*, from Summer 23, year 7, 8 am to 8 pm | Sunniva sees the cloud first. |
 | **Hesper Is Ninety** | in [The Lantern Rest](places.md#inn), on a Friday, in Winter, from Winter 1, year 8, 6 pm to 11 pm | One line of a speech, then cake, then fireworks. |
-| **All Aboard** | in [Wickmere Village](places.md#town), from Summer 1, year 9, 8 am to 5 pm | Poppy, Pim and Finn sail off to see the world. They're home most Fridays. |
+| **All Aboard** | in [Wickmere Town](places.md#town), from Summer 1, year 9, 8 am to 5 pm | Poppy, Pim and Finn sail off to see the world. They're home most Fridays. |
 | **One and One** | in [Wickmere Museum](places.md#museum), from year 5, after 8 chapters with [Wren](villagers/wren.md), after 5 chapters with [Percival](villagers/percival.md), 9 am to 7 pm | Wren and Percival are married in the museum, with footnotes. |
-| **The Roll, Again** | in [Wickmere Village](places.md#town), after *Barnaby's Letter*, from Summer 5, year 10, 4 pm to 12 am | Ten years on, Barnaby reads the names. Isolde answers to hers. |
+| **The Roll, Again** | in [Wickmere Town](places.md#town), after *Barnaby's Letter*, from Summer 5, year 10, 4 pm to 12 am | Ten years on, Barnaby reads the names. Isolde answers to hers. |
 
 ### People
 
@@ -96,34 +115,34 @@ At so many hearts.
 | **Char Loaf** | in [The Lantern Rest](places.md#inn), 2 hearts with [Toby](villagers/toby.md), 6 am to 8 pm | Toby burns something, and you eat it. |
 | **The City Letter** | in [The Lantern Rest](places.md#inn), 6 hearts with [Toby](villagers/toby.md), 2 pm to 12 am | Toby tells Dot about the letter. Dot steamed it open in spring. |
 | **Goblet or Egg Cup** | in [Wickmere Museum](places.md#museum), 2 hearts with [Juniper](villagers/juniper.md), 8 am to 6 pm | Juniper wants a second opinion on a very small relic. |
-| **The Bottom Line** | in [Wickmere Village](places.md#town), 6 hearts with [Juniper](villagers/juniper.md), 5 pm to 12 am | Juniper finds out who had the memorial's last line chiselled off. |
+| **The Bottom Line** | in [Wickmere Town](places.md#town), 6 hearts with [Juniper](villagers/juniper.md), 5 pm to 12 am | Juniper finds out who had the memorial's last line chiselled off. |
 | **Requests** | in [The Lantern Rest](places.md#inn), 2 hearts with [Caspian](villagers/caspian.md), 5 pm to 12 am | You ask Caspian for something he doesn't have ready. |
-| **A Letter from His Sister** | in [Wickmere Village](places.md#town), 6 hearts with [Caspian](villagers/caspian.md), 10 am to 8 pm | Caspian has been holding it since Tuesday. You open it together. |
+| **A Letter from His Sister** | in [Wickmere Town](places.md#town), 6 hearts with [Caspian](villagers/caspian.md), 10 am to 8 pm | Caspian has been holding it since Tuesday. You open it together. |
 | **Most of a Fence** | in [Wickmere Clinic](places.md#clinic), 2 hearts with [Linnea](villagers/linnea.md), 8 am to 6 pm | Linnea takes a splinter out of you. |
 | **Somebody Makes the Doctor Tea** | in [Wickmere Clinic](places.md#clinic), 6 hearts with [Linnea](villagers/linnea.md), 4 pm to 12 am | Linnea falls asleep at her desk, and you stay. |
 | **Fancy Hinge** | in [Stone & Stone, Smiths](places.md#smithy), 2 hearts with [Emeric](villagers/emeric.md), 8 am to 6 pm | You hold the tongs, and Emeric shows you a rose. |
 | **The Hot Springs** | on [Hollow Ridge](places.md#mountain), 6 hearts with [Emeric](villagers/emeric.md), 2 pm to 10 pm | Emeric says more than three sentences. |
-| **Counting Ships** | in [Wickmere Village](places.md#town), 4 hearts with [Ottilie](villagers/ottilie.md), 9 am to 7 pm | There are none. Ottilie likes that you don't round up. |
-| **The Noise** | in [Wickmere Village](places.md#town), 4 hearts with [Finn](villagers/finn.md), 1 pm to 6 pm | To join the flock you have to do the noise. |
-| **The Tally** | in [Wickmere Village](places.md#town), 4 hearts with [Tamsin](villagers/tamsin.md), 9 am to 9 pm, before the Lantern is lit | Tamsin finds two people's marks behind the hundred-and-first step. |
+| **Counting Ships** | in [Wickmere Town](places.md#town), 4 hearts with [Ottilie](villagers/ottilie.md), 9 am to 7 pm | There are none. Ottilie likes that you don't round up. |
+| **The Noise** | in [Wickmere Town](places.md#town), 4 hearts with [Finn](villagers/finn.md), 1 pm to 6 pm | To join the flock you have to do the noise. |
+| **The Tally** | in [Wickmere Town](places.md#town), 4 hearts with [Tamsin](villagers/tamsin.md), 9 am to 9 pm, before the Lantern is lit | Tamsin finds two people's marks behind the hundred-and-first step. |
 
-### The village mended
+### The town mended
 
 One for each job, the next time you pass by day.
 
 | Scene | When | What happens |
 |---|---|---|
 | **The Barn Stands** | in [Wickfield Farm](places.md#farm), once *The Old Barn* is finished | Hollis remembers dancing in it, the summer before the flood. |
-| **Lamps Lit** | in [Wickmere Village](places.md#town), once *Lamps in the Lanes* is finished | The street lamps come on for the first time in years. |
-| **Water in the Square** | in [Wickmere Village](places.md#town), once *The Dry Fountain* is finished | The fountain runs again. |
-| **Wren Comes Home** | in [Wickmere Village](places.md#town), once *The Dog-Eared Page* is finished | Wren arrives with nine crates of books. |
-| **The School Bell** | in [Wickmere Village](places.md#town), once *The Schoolhouse* is finished | Percival rings it. Pim can't believe that anybody mended a school on purpose. |
-| **The Rudds Come Home** | in [Wickmere Village](places.md#town), once *The Net Loft* is finished | Bettany, Cass and Finn move back into the Net Loft. |
-| **No More Buckets** | in [Wickmere Village](places.md#town), once *The Museum Roof* is finished | Juniper shows off a dry ceiling. |
-| **Open for Ships** | in [Wickmere Village](places.md#town), once *The Chandlery* is finished | Ottilie opens the mended chandlery. |
-| **The Shutters Open** | in [Wickmere Village](places.md#town), once *Gable House* is finished | Ambrose and Sunniva Lind come back to Gable House. |
-| **First Loaves** | in [Wickmere Village](places.md#town), once *A Bakery of Their Own* is finished | Toby moves out of the inn, and Nell arrives with the flour. |
-| **First Music** | in [Wickmere Village](places.md#town), once *The Bandstand* is finished | Caspian tries out the bandstand. The village tries out the grass. |
+| **Lamps Lit** | in [Wickmere Town](places.md#town), once *Lamps in the Lanes* is finished | The street lamps come on for the first time in years. |
+| **Water in the Square** | in [Wickmere Town](places.md#town), once *The Dry Fountain* is finished | The fountain runs again. |
+| **Wren Comes Home** | in [Wickmere Town](places.md#town), once *The Dog-Eared Page* is finished | Wren arrives with nine crates of books. |
+| **The School Bell** | in [Wickmere Town](places.md#town), once *The Schoolhouse* is finished | Percival rings it. Pim can't believe that anybody mended a school on purpose. |
+| **The Rudds Come Home** | in [Wickmere Town](places.md#town), once *The Net Loft* is finished | Bettany, Cass and Finn move back into the Net Loft. |
+| **No More Buckets** | in [Wickmere Town](places.md#town), once *The Museum Roof* is finished | Juniper shows off a dry ceiling. |
+| **Open for Ships** | in [Wickmere Town](places.md#town), once *The Chandlery* is finished | Ottilie opens the mended chandlery. |
+| **The Shutters Open** | in [Wickmere Town](places.md#town), once *Gable House* is finished | Ambrose and Sunniva Lind come back to Gable House. |
+| **First Loaves** | in [Wickmere Town](places.md#town), once *A Bakery of Their Own* is finished | Toby moves out of the inn, and Nell arrives with the flour. |
+| **First Music** | in [Wickmere Town](places.md#town), once *The Bandstand* is finished | Caspian tries out the bandstand. The town tries out the grass. |
 
 ### Now and then
 
@@ -131,11 +150,11 @@ A few that belong to no one in particular.
 
 | Scene | When | What happens |
 |---|---|---|
-| **The Wedding** | when the day comes | Three days after the pendant, the whole village turns out. |
+| **The Wedding** | when the day comes | Three days after the pendant, the whole town turns out. |
 | **Falling Star** | in [Wickfield Farm](places.md#farm), after meeting Vesper, in Summer, from the 15th, 8 pm to 2 am | Something lands in your field. It's glimmerite. |
 | **Northern Lights** | in [Wickfield Farm](places.md#farm), in Winter, from the 16th, 7 pm to 2 am | The winter sky unrolls in green over the farm, and your mana comes back. |
 | **The Dark at the End of the Lane** | in [Wickfield Farm](places.md#farm), in Fall, from the 20th, 9 pm to 2 am, before the Lantern is lit, after meeting Vesper | The Gloam comes up as far as the windows and looks in. |
 | **Isolde Visits** | in [Wickfield Farm](places.md#farm), once the Lantern is lit, from year 2, 8 am to 6 pm | She sits in her sister's chair and complains about your fences. |
 | **Something in the Attic** | in [Farmhouse](places.md#farmhouse), from year 3 | Vesper gives you what Odile left for this very day: twelve lanternbloom seeds. |
 
-Everybody in the village also has [ten chapters of their own](villagers.md).
+Everybody in the town also has [ten chapters of their own](villagers.md).

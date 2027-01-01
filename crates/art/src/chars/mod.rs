@@ -1,6 +1,6 @@
 //! People: walking sprites (32x48) and three-quarter dialogue portraits (96x96).
 //! Build, face shape, eye shape and signature garments all come from tags on `Look::acc`,
-//! so each villager has their own silhouette rather than a recoloured template.
+//! so each neighbour has their own silhouette rather than a recoloured template.
 use crate::canvas::*;
 use sim::data::Look;
 use sim::Dir;
@@ -36,7 +36,7 @@ pub enum Pose {
 }
 
 pub(crate) fn feminine(l: &Look) -> bool {
-    // the player says; for a villager it goes by the hair and clothes
+    // the player says; for a neighbour it goes by the hair and clothes
     if l.has("fem") || l.has("masc") {
         return l.has("fem");
     }

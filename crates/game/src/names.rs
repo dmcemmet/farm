@@ -76,7 +76,7 @@ pub fn pool(i: usize, she: Option<bool>) -> Vec<&'static str> {
         if !polish {
             add(EITHER)
         }
-        // the village has its own people already
+        // the town has its own people already
         v.retain(|n| !sim::DATA.npcs.iter().any(|p| p.name.split(' ').next() == Some(n)))
     }
     v.sort_unstable();

@@ -6,7 +6,7 @@
 
 > In out of the wind, love! I'm Dot. This is the Lantern Rest. First cocoa's free, second's extortion.
 
-Keeps the Lantern Rest, and with it most of the village. Married to Gus, mother of Toby and Pim, and more tired than she lets on.
+Keeps the Lantern Rest, and with it most of the town. Married to Gus, mother of Toby and Pim, and more tired than she lets on.
 
 | | |
 |---|---|
@@ -28,12 +28,12 @@ Keeps the Lantern Rest, and with it most of the village. Married to Gus, mother 
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [The Lantern Rest](../places.md#inn), counter<br>**2 pm** [Penhallow's General](../places.md#store), shelf<br>**3:30 pm** [The Lantern Rest](../places.md#inn), counter<br>**12 am** [Upstairs at the Inn](../places.md#inn_up), in bed |
-| Mondays | **8 am** [The Lantern Rest](../places.md#inn), counter<br>**11 am** [Wickmere Village](../places.md#town), square<br>**1 pm** [Wickmere Village](../places.md#town), bench<br>**3 pm** [The Lantern Rest](../places.md#inn), counter<br>**12 am** [Upstairs at the Inn](../places.md#inn_up), in bed |
+| Most days | **8 am** [The Lantern Rest](../places.md#inn), counter<br>**10 am** [Penhallow's General](../places.md#store), shelf<br>**11:30 am** [The Lantern Rest](../places.md#inn), counter<br>**12 am** [Upstairs at the Inn](../places.md#inn_up), in bed |
+| Mondays | **8 am** [The Lantern Rest](../places.md#inn), counter<br>**9:30 am** [Wickmere Town](../places.md#town), square<br>**11 am** [Wickmere Town](../places.md#town), bench<br>**12:30 pm** [The Lantern Rest](../places.md#inn), counter<br>**12 am** [Upstairs at the Inn](../places.md#inn_up), in bed |
 
 Time off with friends:
 
-- Mondays, 11 am to 1 pm: dancing with [Mina](../villagers/mina.md), [Wickmere Village](../places.md#town), square
+- Mondays, 5 pm to 6 pm: dancing with [Mina](../villagers/mina.md), [Wickmere Town](../places.md#town), square
 
 Talks most about [Gus](../villagers/gus.md), [Pim](../villagers/pim.md), [Toby](../villagers/toby.md), [Caspian](../villagers/caspian.md), [Nettie](../villagers/nettie.md).
 

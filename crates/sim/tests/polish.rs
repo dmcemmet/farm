@@ -48,8 +48,8 @@ fn numbers_and_words_change_together() {
     assert_eq!(tr("12,500"), "12 500");
     assert_eq!(tr("7:10 pm"), "19:10");
     assert_eq!(
-        tr("Fall 16, 9:00 am to 4:00 pm, in Wickmere Village. In 3 days."),
-        "Jesień 16, 9:00–16:00, we wsi Wickmere. Za 3 dni."
+        tr("Fall 16, 9:00 am to 4:00 pm, in Wickmere Town. In 3 days."),
+        "Jesień 16, 9:00–16:00, w miasteczku Wickmere. Za 3 dni."
     );
     assert_eq!(tr("Today: the Tideglow Feast, on Lampwater Beach!"), "Dziś: Uczta Przypływu, na plaży Lamp!");
     assert_eq!(tr("Somebody's own words"), "Somebody's own words");
@@ -87,4 +87,122 @@ fn the_radio_always_has_something_new() {
     // in one year nearly everything that was written gets read out
     let spoken = SCRIPT.iter().flat_map(|s| &s.1).filter(|l| heard.contains(**l)).count();
     assert!(spoken * 100 > total * 90, "{spoken} of {total}")
+}
+
+/// Everything that neighbours are overheard saying to each other, over some days in the town and at the inn.
+#[test]
+fn what_is_overheard_is_in_polish() {
+    use sim::data::DATA;
+    use sim::map::MapId;
+    use sim::world::*;
+    set(Lang::Polish, true);
+    let names: Vec<&str> = DATA.npcs.iter().map(|n| n.first.as_str()).collect();
+    // a name fits any hole, so it is put back before looking
+    let bare = |s: &str| names.iter().fold(s.to_string(), |s, n| s.replace(n, "#"));
+    let english: std::collections::HashSet<String> = POLISH
+        .pairs()
+        .filter(|p| p.0 != p.1)
+        .map(|p| bare(&p.0.replace("{a}", "#").replace("{b}", "#").replace("{}", "#")))
+        .collect();
+    let mut heard = std::collections::BTreeSet::new();
+    let mut w = World::new(9, "Tess", "Wickfield", Avatar::default());
+    for e in &DATA.events {
+        w.seen_events.insert(e.id.clone());
+    }
+    w.finish_works(&[]);
+    for day in 1..9 {
+        w.day = day;
+        for (m, x, y, from) in [
+            (MapId::Town, 56, 42, 480.0),
+            (MapId::Town, 40, 40, 700.0),
+            (MapId::Town, 56, 52, 1000.0),
+            (MapId::Inn, 14, 8, 1150.0),
+        ] {
+            w.min = from;
+            w.p.map = m;
+            (w.p.x, w.p.y) = (x as f32 * 16.0, y as f32 * 16.0);
+            w.place_npcs_for_day();
+            for _ in 0..900 {
+                w.tick(0.1, &Control::default());
+                (w.scene, w.chat) = (None, None);
+                for b in &w.bubbles {
+                    heard.insert(b.text.clone());
+                }
+            }
+        }
+    }
+    set(Lang::English, false);
+    let bad: Vec<_> = heard.iter().filter(|s| bare(s).contains(char::is_alphabetic) && english.contains(&bare(s))).collect();
+    assert!(heard.len() > 60, "only {} things overheard", heard.len());
+    assert!(bad.is_empty(), "{bad:#?}");
+}
+
+/// Sentences written in the code itself: each needs an entry in `pl/ui.txt`.
+#[test]
+fn nothing_in_the_code_is_left_in_english() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut files = vec![];
+    let mut dirs = vec![root.join("src"), root.join("../game/src")];
+    while let Some(d) = dirs.pop() {
+        for e in std::fs::read_dir(d).unwrap().flatten() {
+            let p = e.path();
+            if p.is_dir() {
+                dirs.push(p)
+            } else if p.extension().is_some_and(|x| x == "rs") && !p.ends_with("names.rs") && !p.ends_with("lang.rs") {
+                files.push(p)
+            }
+        }
+    }
+    // names, and sentences whose holes are only ever filled with words that have entries of their own
+    const KNOWN: [&str; 17] = [
+        "Steam Deck",
+        "Lives in the {}.",
+        "The {} flame asks for:",
+        "Lanterns of",
+        "CHANGELOG.md has",
+        "Plant in {}.",
+        "Ada Marlow",
+        "Elsie Marlow",
+        "Thomas Marlow",
+        "Tom Stone",
+        "Bram finished work",
+        "You found {score}",
+        "You followed {score}",
+        "The horn sounds! You landed",
+        "{}You remembered",
+        "A card on the counter: 'Closed on",
+        "Mend the old {}",
+    ];
+    set(Lang::Polish, true);
+    let mut bad = vec![];
+    for f in files {
+        let s = std::fs::read_to_string(&f).unwrap().replace("\\\"", "\u{1}");
+        for l in s.split('"').skip(1).step_by(2) {
+            if !l.contains(' ') || !l.starts_with(|c: char| c.is_ascii_uppercase() || c == '{' || c == '\'') {
+                continue;
+            }
+            let l = l.replace('\u{1}', "\"").replace("\\n", "\n");
+            let (mut t, mut rest, mut n) = (String::new(), l.as_str(), 7);
+            while let Some((a, b)) = rest.find('{').and_then(|a| Some((a, a + rest[a..].find('}')?))) {
+                t += &format!("{}{n}", &rest[..a]);
+                n += 1;
+                rest = &rest[b + 1..]
+            }
+            t += rest;
+            let word = |w: &str| w.len() > 1 && w.chars().all(|c| c.is_ascii_alphabetic() || ".,!?':".contains(c));
+            if t.split(' ').filter(|w| word(w)).count() > 1 && tr(&t) == t && !KNOWN.iter().any(|k| l.starts_with(k)) {
+                bad.push(format!("{}: {l}", f.file_name().unwrap().to_string_lossy()))
+            }
+        }
+    }
+    set(Lang::English, false);
+    assert!(bad.is_empty(), "{bad:#?}");
+}
+
+#[test]
+fn a_list_of_so_many_of_each_is_translated_through() {
+    set(Lang::Polish, false);
+    let t = tr("A lampkeeper's seal bars the way down. It asks for 10 Copper Bar and 2 Quartz.\n\nStill needed: 10 Copper Bar, 2 Quartz.");
+    assert!(!t.contains("Quartz") && !t.contains("Copper") && t.contains(" i Kwarc (2)"), "{t}");
+    set(Lang::English, false);
 }

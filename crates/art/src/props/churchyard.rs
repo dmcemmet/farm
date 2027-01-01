@@ -1,4 +1,4 @@
-//! The Quiet Acre: where the village keeps the people it has lost.
+//! The Quiet Acre: where the town keeps the people it has lost.
 use super::*;
 
 const STONE: [u32; 4] = [0xa8a298, 0x98948f, 0xb0a594, 0x8f9390];

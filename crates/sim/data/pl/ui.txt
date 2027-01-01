@@ -3,6 +3,7 @@
 # {0?dzień|dni|dni} a word that agrees with it, {0:g} a name in a case (n g d a i l), {he|she} depends on the player.
 
 # names: English, then nominative genitive dative accusative instrumental locative
+@ Silas Silas Silasa Silasowi Silasa Silasem Silasie
 @ Maren Maren Maren Maren Maren Maren Maren
 @ Rowan Rowan Rowana Rowanowi Rowana Rowanem Rowanie
 @ Sable Sable Sable Sable Sable Sable Sable
@@ -46,7 +47,7 @@ Mr Plimm = Pan Plimm
 Mrs Pell = Pani Pell
 The Lost Property Office = Biuro Rzeczy Znalezionych
 A new game opens in the city, with the letter that brings you to Wickmere. = Nowa gra zaczyna się w mieście, od listu, który sprowadza cię do Wickmere.
-The village has a proper centre: four townhouses in a row on the square, beside the inn. = Wieś ma prawdziwe centrum: cztery kamieniczki w rzędzie przy rynku, obok gospody.
+The town has a proper centre: four townhouses in a row on the square, beside the inn. = Miasteczko ma prawdziwe centrum: cztery kamieniczki w rzędzie przy rynku, obok gospody.
 The shop, the clinic, the post office and the tea room have moved into them. = Wprowadziły się do nich sklep, przychodnia, poczta i herbaciarnia.
 There's a duck pond, a herb garden and a court for bowls where they used to be. = Na ich dawnym miejscu jest staw z kaczkami, ogródek ziołowy i plac do gry w bule.
 
@@ -74,7 +75,7 @@ Sun {n} = Nd {0}
 Today: the {}, {}! = Dziś: {0}, {1}!
 It's {}'s birthday. = Dziś urodziny {0:g}.
 {} has come to Wickmere. = Nowa pora roku w Wickmere: {0}.
-It's Friday. The whole village is off to the inn. = Jest piątek. Cała wieś idzie do gospody.
+It's Friday. The whole town is off to the inn. = Jest piątek. Całe miasteczko idzie do gospody.
 It's midnight. You should get some sleep soon. = Jest północ. Pora się położyć.
 It's {}. Turn in for the night? = Jest {0}. Idziemy spać?
 
@@ -136,8 +137,8 @@ Deep Roots = Głębokie korzenie
 25% chance soil stays wet overnight = 25% szans, że ziemia nie wyschnie przez noc
 Gatherer = Zbieracz
 25% chance to forage double = 25% szans na podwójny zbiór
-Strong Swimmer = Dobry pływak
-Swim much faster = Znacznie szybsze pływanie
+Sure-Footed = Pewny krok
+Wade much faster = Znacznie szybsze brodzenie
 Naturalist = Przyrodnik
 Forage is always gold quality = Dary lasu są zawsze złotej jakości
 Gourmand = Smakosz
@@ -177,6 +178,7 @@ Wickmere, as it was meant to be. = Wickmere takie, jakie miało być.
 Wickmere is now a Rank {n} town: {}! Claim your reward by the board. = Wickmere ma teraz rangę {0}: {1}! Nagroda czeka przy tablicy.
 Wickmere, Rank {n}: {} = Wickmere, ranga {0}: {1}
 Next, {}: {} = Potem {0}: {1}
+Next, Candle: {} = Potem Świeca: {0}
 Next reward at {n} renown (now {n}). = Następna nagroda przy {0} sławy (teraz {1}).
 Wickmere has reached its brightest. = Jaśniej w Wickmere już nie będzie.
 Town Rank {n} = Ranga miasteczka {0}
@@ -189,12 +191,12 @@ Wickfield Farm = Farma Wickfield
 Farmhouse = Dom
 Coop = Kurnik
 Barn = Stodoła
-Wickmere Village = Wieś Wickmere
+Wickmere Town = Miasteczko Wickmere
 The Whisperwood = Szeptobór
 Whisperwood = Szeptobór
 Lampwater Beach = Plaża Lamp
 Hollow Ridge = Pusta Grań
-in Wickmere Village = we wsi Wickmere
+in Wickmere Town = w miasteczku Wickmere
 in the Whisperwood = w Szeptoborze
 on Lampwater Beach = na plaży Lamp
 on Hollow Ridge = na Pustej Grani
@@ -250,7 +252,7 @@ An empty plot = Pusta działka
 An empty house = Pusty dom
 {}: being built = {0}: w budowie
 {}: materials needed = {0}: brakuje materiałów
-Village = Wieś
+Town = Miasteczko
 Beach = Plaża
 Farm = Farma
 Upper Hollows = Górne Pustki
@@ -423,7 +425,7 @@ Ask someone to dance = Poproś kogoś do tańca
 You don't know anybody well enough yet. = Nikogo jeszcze nie znasz na tyle dobrze.
 Add to the pot = Dorzuć do kotła
 Choose a gift = Wybierz prezent
-What will you share with the whole village? = Czym podzielisz się z całą wsią?
+What will you share with the whole town? = Czym podzielisz się z całym miasteczkiem?
 Your secret friend this year is {}! = W tym roku obdarowujesz w sekrecie: {0}!
 Found {n}  Left {n}  {n}s = Znalezione {0}  Zostało {1}  {2} s
 Landed {n}   {n}s = Złowione {0}   {1} s
@@ -521,7 +523,7 @@ Sweethearts = Chodzicie ze sobą
 Single = Serce wolne
 Gifts you've learned about = Poznane upodobania
 None yet. = Na razie nic.
-You haven't met yet. Say hello when you see them around the village. = Jeszcze się nie znacie. Przywitaj się, gdy spotkacie się we wsi.
+You haven't met yet. Say hello when you see them around the town. = Jeszcze się nie znacie. Przywitaj się, gdy spotkacie się w miasteczku.
 My {}! You're a marvel, @. Here, {}g, as promised. = Jest! {0}! @, jesteś cudem. Proszę, {1=} zł, tak jak {*obiecałem|obiecałam}.
 It's for a surprise. Please don't ask. = To na niespodziankę. Proszę, nie pytaj.
 I'd get it myself, but my knees have resigned. = Poszłoby się samemu, ale kolana złożyły wypowiedzenie.
@@ -530,7 +532,7 @@ You'd be doing me a real kindness. = To byłaby wielka przysługa.
 Good coin, and my undying gratitude. = Dobra zapłata i dozgonna wdzięczność.
 
 # things to press
-Dive = Nurkuj
+Search the Water = Przeszukaj wodę
 Talk to {} = Porozmawiaj: {0}
 Pet {} = Pogłaszcz: {0}
 See the Plans = Zobacz plany
@@ -626,7 +628,7 @@ Someone's left a cup of tea and a crossword. Four across is wrong. = Ktoś zosta
 Clipped with a spirit level, by the look of it. = Wygląda na przycięty z poziomicą.
 North: Hollow Ridge. South: Lampwater Beach. West: Wickfield Farm. East: mind the edge. = Północ: Pusta Grań. Południe: Plaża Lamp. Zachód: farma Wickfield. Wschód: uwaga na krawędź.
 Cold and clear. Something glints at the bottom. = Zimna i czysta. Coś błyszczy na dnie.
-East: Wickmere Village = Wschód: Wieś Wickmere
+East: Wickmere = Wschód: Wickmere
 South: The Whisperwood = Południe: Szeptobór
 
 # shops and builders
@@ -704,7 +706,7 @@ The line went slack. It got away! = Żyłka zwiotczała. Uciekła!
 Perfect catch! = Idealny połów!
 
 # notices
-Village Notices = Ogłoszenia we wsi
+Town Notices = Ogłoszenia w miasteczku
 Harbour Notices = Ogłoszenia w porcie
 Pinned Up at the Inn = Przypięte w gospodzie
 Notices at the Mine Gate = Ogłoszenia przy bramie kopalni
@@ -799,7 +801,7 @@ The coop is standing again, with room for chickens, ducks and rabbits. = Kurnik 
 The Old Barn = Stara stodoła
 The frame has stood two hundred years and can stand two hundred more, if somebody keeps the rain off it. = Szkielet stoi dwieście lat i postoi drugie tyle, jeśli ktoś osłoni go przed deszczem.
 The barn is standing again, with room for cows, sheep and friends. = Stodoła znów stoi. Jest miejsce dla krów, owiec i reszty.
-A notice has gone up in the village: {}. = We wsi zawisło ogłoszenie: {0}.
+A notice has gone up in the town: {}. = W miasteczku zawisło ogłoszenie: {0}.
 
 # menus
 Bag = Plecak
@@ -889,7 +891,6 @@ Walk = Chodzenie
 Walk slowly = Powolny chód
 Use, place, plant = Użyj, postaw, posadź
 Talk, open, pick up = Mów, otwórz, podnieś
-Jump, dive = Skok, nurkowanie
 Choose from the hotbar = Wybór z paska
 Cast a spell = Rzuć zaklęcie
 Change spell = Zmień zaklęcie
@@ -970,7 +971,7 @@ Your farms = Twoje farmy
 Sure? = Na pewno?
 Erase = Usuń
 Empty = Puste
-A small farm, a forgetful village, and a light that went out thirty years ago. = Mała farma, zapominalska wieś i światło, które zgasło trzydzieści lat temu.
+A small farm, a forgetful town, and a light that went out thirty years ago. = Mała farma, zapominalskie miasteczko i światło, które zgasło trzydzieści lat temu.
 Every picture, sound and note of music is drawn or played by the program as it runs. There are no asset files. = Każdy obrazek, dźwięk i nutę tworzy na bieżąco sam program. Nie ma żadnych plików z zasobami.
 With love for Stardew Valley, by ConcernedApe, and Fields of Mistria, by NPC Studio. This is an independent work and contains nothing of theirs. = Z miłości do Stardew Valley (ConcernedApe) i Fields of Mistria (NPC Studio). To niezależna gra i nie zawiera niczego z tamtych.
 Your farms are kept on this computer and nowhere else. = Twoje farmy są tylko na tym komputerze i nigdzie indziej.
@@ -1096,9 +1097,9 @@ In {n} days: {}. = Za {0} dni: {1}.
 {} has a birthday today. = Urodziny obchodzi dziś {0}.
 {} has a birthday tomorrow. = Urodziny obchodzi jutro {0}.
 {} has a birthday in {n} days. = Za {1} dni urodziny obchodzi {0}.
-A mailbox on the farm, and a post office in the village to send birthday cards from. = Skrzynka na listy na farmie i poczta w miasteczku, z której można wysyłać kartki urodzinowe.
+A mailbox on the farm, and a post office in the town to send birthday cards from. = Skrzynka na listy na farmie i poczta w miasteczku, z której można wysyłać kartki urodzinowe.
 Rufus Lark, the postman, with a round, a room behind the counter and a story of his own. = Rufus Lark, listonosz, ze swoim obchodem, pokojem za ladą i własną historią.
-Everyone in the village now finishes a thought before starting the next one. = Każdy w wiosce kończy teraz jedną myśl, zanim zacznie następną.
+Everyone in the town now finishes a thought before starting the next one. = Każdy w miasteczku kończy teraz jedną myśl, zanim zacznie następną.
 Rooms have a wall all the way round, and nothing indoors is drawn over it. = Pokoje mają ściany z każdej strony i nic ich już nie zasłania.
 A calendar of the birthdays you know and the festivals you've heard of. = Kalendarz ze znanymi ci urodzinami i świętami, o których ci mówiono.
 Menus show keys or mouse buttons, whichever you're using, and both always work. = Menu pokazuje klawisze albo przyciski myszy, zależnie od tego, czego używasz, a działają zawsze oba.
@@ -1111,7 +1112,7 @@ Rabbits, squirrels, hedgehogs, frogs, ducks and crabs live around the valley, an
 Birds pass overhead, different ones in each season, and bats and owls come out at night. = Nad głową przelatują ptaki, inne w każdej porze roku, a nocą budzą się nietoperze i sowy.
 Leaves fall from the trees in autumn, spring brings far more flowers, and snow drifts down all winter. = Jesienią z drzew spadają liście, wiosną kwitnie o wiele więcej kwiatów, a zimą prószy śnieg.
 Snow lies on roofs, paths and paving in winter, and nothing flowers outside the houses. = Zimą śnieg leży na dachach, ścieżkach i bruku, a przed domami nic nie kwitnie.
-The streets run right through the village square, with a round terrace about the fountain. = Ulice biegną przez cały rynek, a wokół fontanny leży okrągły taras.
+The streets run right through the town square, with a round terrace about the fountain. = Ulice biegną przez cały rynek, a wokół fontanny leży okrągły taras.
 Swings with every tool have been drawn afresh: they wind up, bite and spring back. = Każdy zamach narzędziem jest narysowany od nowa: bierze rozmach, wgryza się i odskakuje.
 Every third blow at the same tree or rock hits twice as hard, and the damage shows. = Co trzecie uderzenie w to samo drzewo lub skałę jest dwa razy mocniejsze, a ślady widać.
 Better metal makes a tool quicker as well as stronger. = Lepszy metal sprawia, że narzędzie jest nie tylko mocniejsze, ale i szybsze.
@@ -1125,7 +1126,7 @@ The scythe and the axe clear every shrub and flower on the farm, too. = Kosa i s
 Walking into another part of the valley no longer makes the game pause. = Przejście do innej części doliny nie zatrzymuje już gry na chwilę.
 The game does about half the work while you stand still in autumn and winter. = Gdy stoisz w miejscu jesienią i zimą, gra wykonuje o połowę mniej pracy.
 Menus are less work for the graphics card. = Menu mniej obciążają kartę graficzną.
-Mr Varley comes to town with a plan for a factory, and it is up to you to see him off. = Do wioski przyjeżdża pan Varley z planem fabryki. Tylko ty możesz go powstrzymać.
+Mr Varley comes to town with a plan for a factory, and it is up to you to see him off. = Do miasteczka przyjeżdża pan Varley z planem fabryki. Tylko ty możesz go powstrzymać.
 Your neighbours have an opinion about Mr Varley, and he talks to you like anyone else. = Sąsiedzi mają swoje zdanie o panu Varleyu, a z nim samym też można porozmawiać.
 The Polish has been gone through line by line, and people talk more naturally. = Polskie teksty są poprawione linijka po linijce i brzmią naturalniej.
 The game keeps an even pace all the time, and follows screens of 90 and 120 hertz. = Gra cały czas działa równo, także na ekranach 90 i 120 Hz.
@@ -1143,7 +1144,7 @@ The mine has a stone gateway, a winding wheel, a cart track and heaps of ore. = 
 The health, energy and magic badges stand in one straight column. = Znaczki zdrowia, energii i magii stoją w jednej równej kolumnie.
 Everything in the bag has a dark outline, small pictures of machines too. = Wszystko w plecaku ma ciemny kontur, także małe obrazki maszyn.
 The witch's cottage is a log cabin now, grown over with moss and vines. = Chatka wiedźmy to teraz dom z bali, porośnięty mchem i pnączami.
-The village has a graveyard south of the lower road, and you can read the stones. = Wioska ma cmentarz na południe od dolnej drogi, a napisy na nagrobkach można czytać.
+The town has a graveyard south of the lower road, and you can read the stones. = Miasteczko ma cmentarz na południe od dolnej drogi, a napisy na nagrobkach można czytać.
 Greta and Bram each go there once a week. = Greta i Bram chodzą tam raz w tygodniu.
 Roofs differ from house to house: thatch, clay, slate, boards and patterned tiles. = Każdy dom ma inny dach: strzechę, glinę, łupek, deski albo wzorzyste dachówki.
 Log piles are neatly stacked between posts. = Drewno leży równo ułożone między słupkami.
@@ -1182,7 +1183,7 @@ There is a wiki with everything in it. = Powstała wiki, w której jest wszystko
 
 # fighting
 Use, plant, strike = Użyj, posadź, uderz
-Jump, dive, leap aside = Skok, nurkowanie, unik
+Jump, leap aside = Skok, unik
 Hold the button, then let go, for a charged blow. = Przytrzymaj przycisk i puść, by uderzyć z całej siły.
 Jump as you walk to leap clear. = Skocz w biegu, by uniknąć ciosu.
 Hold: dash through them, untouched = Przytrzymaj: przebiegasz przez nich bez szwanku
@@ -1362,3 +1363,69 @@ The 'Patient Annie', out of Wickmere. She has been waiting for the tide since be
 Warm straw, and a hen who would like some privacy. = Ciepła słoma i kura, która prosi o odrobinę prywatności.
 The Polish in the opening scenes and first greetings sounds the way people talk. = Pierwsze sceny i powitania po polsku brzmią tak, jak mówią ludzie.
 Fences have proper corners, and their sides are joined up from post to post. = Płoty mają porządne narożniki, a ich boki łączą się od słupka do słupka.
+
+# new shores, the vault, the temple, and the card on the door
+Garrow's Lodge = Stróżówka Silasa
+Garrow's lodge = Stróżówka Silasa
+The wreck = Wrak
+The Teeth = Zęby
+Aboard the Wreck = Na wraku
+The Quill Vault = Krypta Quillów
+'Each of us carries one lamp. When one burns low, her neighbour tips a little in. Nobody asks how much she has left.' = „Każda z nas niesie jedną lampę. Kiedy którejś kończy się oliwa, sąsiadka trochę jej odlewa. Nikt nie pyta, ile sama jeszcze ma”.
+'Whoever is tired lifts the bell. Whoever takes the bell takes her lamp.' = „Zmęczona podnosi dzwon. Kto weźmie dzwon, bierze jej lampę”.
+'We don't fight the dark. We take turns with it.' = „Nie walczymy z ciemnością. Mamy przy niej dyżury”.
+The rock stops. In front of you there's a wide hall, with a floor that somebody laid by hand.\n\nTwo rows of stone women are looking at you. Every one of them is holding a lamp. = Skała się kończy. Dalej jest wielka sala z posadzką, którą ktoś ułożył własnymi rękami.\n\nPatrzą na ciebie dwa rzędy kamiennych kobiet. Każda trzyma lampę.
+Somebody cut these letters very carefully. You can't make them out, but there may be somebody who can. = Ktoś bardzo starannie wykuł te litery. Nie umiesz ich odczytać, ale może ktoś inny będzie umiał.
+There's a round mark in the dust, where the bell used to be. = Po dzwonie został w kurzu okrągły ślad.
+A small bronze bell. It doesn't feel right to take it without knowing whose it is. = Mały dzwon z brązu. Głupio go zabierać, nie wiedząc, czyj jest.
+You lift the bell. It doesn't make a sound, and it's warm. = Podnosisz dzwon. Nie wydaje żadnego dźwięku i jest ciepły.
+The bell is warm under your hand. +15 health, +15 stamina = Dzwon pod twoją ręką jest ciepły. +15 zdrowia, +15 sił
+Somebody's in there. = Zajęte.
+JOSEPH VARLEY, of the Margery. 'He came home by the light.' The hat has been brushed. = JOSEPH VARLEY, z „Margery”. „Wrócił do domu za światłem”. Kapelusz jest wyczyszczony.
+A peg with a yellow ribbon. It has a number on it, and nobody asked you about the number. = Palik z żółtą wstążką. Ma numer, a ciebie nikt o ten numer nie pytał.
+THE EVERLIGHT WORKS. Varley Light and Power will build here. 'You need never be in the dark again.' = ZAKŁADY „WIECZNE ŚWIATŁO”. Tu będzie budować spółka Varley Światło i Energia. „Nigdy więcej ciemności”.
+A steel mast with a lamp as wide as a cart wheel. The handle has been taken off. = Stalowy maszt z lampą wielką jak koło od wozu. Ktoś zdjął z niego dźwignię.
+A Quill, and his wife, and a stone dog. The dog has been patted until it shines. = Jeden z Quillów, jego żona i kamienny pies. Pies aż się świeci od głaskania.
+MARGERY QUILL. 'She paid for the light.' In the empty place beside her there's a ship's log book, tied up with blue ribbon. = MARGERY QUILL. „To ona płaciła za światło”. W pustym miejscu obok niej leży dziennik pokładowy, przewiązany niebieską wstążką.
+MARGERY QUILL. 'She paid for the light.' There's an empty place beside her, and no name on it. = MARGERY QUILL. „To ona płaciła za światło”. Obok niej jest puste miejsce, bez nazwiska.
+Names and dates. Somebody has dusted them every Sunday. = Imiona i daty. Ktoś w każdą niedzielę ściera z nich kurz.
+The Margery. She was held off the harbour until the last of her boats was away. = „Margery”. Ktoś trzymał ją z dala od portu, aż odpłynęła ostatnia szalupa.
+An old ship, with her back broken on the rocks. The name has worn off. There's only an M left. = Stary statek, przełamany na skałach. Nazwa się starła. Zostało samo M.
+A heap of flat stones. Everybody who comes this way puts one more on top. = Stosik płaskich kamieni. Kto tędy przechodzi, dokłada jeden na wierzch.
+A sea chest. The lid has swollen shut. = Kufer marynarski. Wieko spuchło od wody i nie puszcza.
+It's empty now, except for the smell of tar. = Jest już pusty. Został tylko zapach smoły.
+Charts of this coast. The Head is marked with a small, careful star. = Mapy tego wybrzeża. Przy Cyplu ktoś starannie narysował małą gwiazdkę.
+It has never rung. It's always warm. = Nigdy nie zadzwonił. Zawsze jest ciepły.
+A woman made of stone. She's holding her lamp out to the next one. = Kobieta z kamienia. Podaje lampę następnej.
+There's a card on the door: 'Be right back.' = Kartka na drzwiach: „Zaraz wracam”.
+THE QUILLS. The bronze door is locked. = QUILLOWIE. Drzwi z brązu są zamknięte na klucz.
+The tide is running in and out of the hole. You'd need a good reason to climb in. = Przez dziurę przelewają się fale. Bez dobrego powodu lepiej tam nie włazić.
+The postman's been. There's something in your mailbox. = Był listonosz. Masz coś w skrzynce.
+A card on the counter: 'Closed on Mondays.' = Kartka na ladzie: „Nieczynne w poniedziałki”.
+A card on the counter: 'Closed on Tuesdays.' = Kartka na ladzie: „Nieczynne we wtorki”.
+A card on the counter: 'Closed on Wednesdays.' = Kartka na ladzie: „Nieczynne w środy”.
+A card on the counter: 'Closed on Thursdays.' = Kartka na ladzie: „Nieczynne w czwartki”.
+A card on the counter: 'Closed on Fridays.' = Kartka na ladzie: „Nieczynne w piątki”.
+A card on the counter: 'Closed on Saturdays.' = Kartka na ladzie: „Nieczynne w soboty”.
+A card on the counter: 'Closed on Sundays.' = Kartka na ladzie: „Nieczynne w niedziele”.
+
+# what is new in 0.3.0
+An old lamplighter, Silas, goes round the town at dusk. Each lamp comes on when he lights it. = Stary latarnik Silas obchodzi miasteczko o zmierzchu. Każda latarnia zapala się dopiero wtedy, gdy on ją zapali.
+The graveyard is over the river now. It has a locked vault, and somebody knows where the key is. = Cmentarz leży teraz za rzeką. Jest na nim zamknięta krypta, a ktoś wie, gdzie jest klucz.
+Deep in the mine there's an old temple. Brother Alder would like to hear about it. = Głęboko w kopalni jest stara świątynia. Brat Alder chętnie o niej posłucha.
+There's a new shore east of the beach, with a shipwreck on the rocks. = Na wschód od plaży jest nowy brzeg, a na skałach leży wrak statku.
+The river runs on from one map to the next, with its springs and a waterfall on the ridge. = Rzeka płynie dalej z mapy na mapę, a na grani ma źródła i wodospad.
+Sable's hut is harder to find. Look for the toadstools. = Chatę Sable trudniej znaleźć. Szukaj muchomorów.
+There are seven new fish, and rivers and the sea each have their own. = Przybyło siedem ryb, a rzeki i morze mają teraz własne.
+Neighbours go home to eat, wash and sleep, and shopkeepers stay in their shops. = Sąsiedzi wracają do domów jeść, myć się i spać, a sklepikarze pilnują swoich sklepów.
+Now and then there's a card on a shop door: 'Be right back.' = Czasem na drzwiach sklepu wisi kartka: „Zaraz wracam”.
+Letters arrive when the postman brings them, and you can meet him on his round. = Listy przychodzą, kiedy przyniesie je listonosz, a jego samego można spotkać w drodze.
+Everybody has been drawn again from the side. = Wszyscy są na nowo narysowani z profilu.
+You stop at a locked door, and no longer walk through it and back. = Przed zamkniętymi drzwiami stajesz, a nie wchodzisz w nie i wracasz.
+You can wade in the shallows, but no longer walk into deep water. = Można brodzić po płyciźnie, ale na głęboką wodę już nie wejdziesz.
+What you carry is held in your hands, not over your head. = To, co niesiesz, trzymasz w rękach, a nie nad głową.
+The notice board at the inn can be read again. The fireplace was in the way. = Tablicę w gospodzie znów da się przeczytać. Zasłaniał ją kominek.
+All the Polish has been read through again, and neighbours greet each other in Polish too. = Cały polski tekst jest przeczytany od nowa, a sąsiedzi witają się ze sobą po polsku.
+
+# a friendship that grew by a heart; the number is drawn by itself
+{} ♥ = {0} ♥

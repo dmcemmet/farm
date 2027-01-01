@@ -10,7 +10,7 @@ The oldest person in Wickmere, Barnaby's mother and Juniper's grandmother. Some 
 
 | | |
 |---|---|
-| **Work** | Eldest of the village |
+| **Work** | Eldest of the town |
 | **Birthday** | Winter 20 |
 | **Home** | [The Quills' House](../places.md#manor) |
 | **Can be courted** | no |
@@ -27,7 +27,7 @@ The oldest person in Wickmere, Barnaby's mother and Juniper's grandmother. Some 
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [The Quills' House](../places.md#manor), parlor<br>**11 am** [Wickmere Village](../places.md#town), garden<br>**3 pm** [Wickmere Village](../places.md#town), memorial<br>**5 pm** [The Quills' House](../places.md#manor), parlor<br>**8 pm** [The Quills' House](../places.md#manor), in bed |
+| Most days | **8 am** [The Quills' House](../places.md#manor), parlor<br>**11 am** [Wickmere Town](../places.md#town), garden<br>**3 pm** [Wickmere Town](../places.md#town), memorial<br>**5 pm** [The Quills' House](../places.md#manor), parlor<br>**8 pm** [The Quills' House](../places.md#manor), in bed |
 | Rain, or heavy snow | **8 am** [The Quills' House](../places.md#manor), parlor<br>**8 pm** [The Quills' House](../places.md#manor), in bed |
 | Winter | **8 am** [The Quills' House](../places.md#manor), parlor<br>**12 pm** [The Lantern Rest](../places.md#inn), hearth<br>**5 pm** [The Quills' House](../places.md#manor), parlor<br>**8 pm** [The Quills' House](../places.md#manor), in bed |
 
@@ -35,7 +35,7 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 
 Time off with friends:
 
-- Sundays, once they've met again, 3 pm to 5 pm: talking with [Brother Alder](../villagers/alder.md), [Wickmere Village](../places.md#town), memorial
+- Sundays, once they've met again, 3 pm to 5 pm: talking with [Brother Alder](../villagers/alder.md), [Wickmere Town](../places.md#town), memorial
 
 Talks most about [Barnaby](../villagers/barnaby.md), [Juniper](../villagers/juniper.md).
 

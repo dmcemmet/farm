@@ -10,7 +10,7 @@ use std::borrow::Cow;
 const MARK: &str = "\n---moment ";
 const HERE: &str = env!("CARGO_PKG_VERSION");
 
-/// Where a villager is, which way they face, where they are going, and how.
+/// Where a neighbour is, which way they face, where they are going, and how.
 type Whereabouts = (MapId, (f32, f32), Dir, Vec<(MapId, i32, i32)>, String, (u32, u8, f32, f32));
 
 #[derive(Serialize, Deserialize)]

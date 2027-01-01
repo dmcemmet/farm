@@ -116,7 +116,14 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             blossom(&mut im, 1, 6, 14, 9, season, var);
             snowy = false
         }
-        "rail" => im = fence(var as u8, 0xc8a078),
+        // drawn with its own line, where it needs one
+        "rail" => {
+            im = fence(var as u8, 0xc8a078);
+            if season == 3 {
+                snow(&mut im, 2)
+            }
+            return Some(im);
+        }
         "oaktree" | "birchtree" | "mapletree" | "bigtree" | "pinetree" | "ancienttree" => unreachable!("drawn as trees"),
         "bush" => {
             im = Img::new(26, 24);
@@ -239,6 +246,23 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.rect(x as i32, y as i32, 2, 4, rgb(0xf4ead8));
                 im.ell(x + 1.0, y, 2.8, 2.0, rgb([0xd84848, 0xe8a060, 0xb070c0][(var as usize + i) % 3]));
                 im.set(x as i32, y as i32 - 1, rgb(0xfff8f0))
+            }
+        }
+        "toadstool" => {
+            // a few red caps together, never in quite the same company
+            im = Img::new(18, 18);
+            for (i, (x, y, s)) in [(6, 15, 3.6f32), (11, 16, 2.6), (13, 13, 2.2)].into_iter().enumerate() {
+                if i == 2 && var % 3 == 0 {
+                    continue;
+                }
+                let t = s as i32 * 2;
+                im.rect(x - 1, y - t, 2, t, rgb(0xf0e6d0));
+                im.set(x, y - 1, rgb(0xc8b898));
+                let c = rgb(0xb8483c);
+                im.ell(x as f32, (y - t) as f32, s, s * 0.72, c);
+                im.ell(x as f32 - 0.6, (y - t) as f32 - 0.5, s * 0.7, s * 0.4, tone(c, 0.9));
+                im.set(x - 1, y - t - 1, rgb(0xf8f0e0));
+                im.set(x + 1, y - t, rgb(0xf8f0e0))
             }
         }
         "lilypad" => {

@@ -7,7 +7,7 @@ Nasza latarnia? Och, stoi już tylko dla ozdoby. Może porozmawiamy o czymś inn
 Święto Gałązki jest trzynastego! Ubierz się tak, żeby dało się chodzić na czworakach. Chowam laleczki, a potem sam nie pamiętam gdzie.
 Jedenastego Uczta Przypływu. Każdy przynosi coś do kotła. Ja zmywam.
 Szesnastego Dożynki. Wybierz dziewięć najlepszych rzeczy. Stoły już rozstawiłem.
-Dwudziestego piątego jest Gwiezdna Uczta i każdy daje jeden sekretny prezent. Uwielbiam sekrety. To znaczy te *miłe*.
+Dwudziestego piątego jest Gwiezdna Uczta i każdy daje jeden sekretny prezent. Uwielbiam tajemnice. To znaczy te *miłe*.
 Dla upraw świetnie. Dla chorągiewek na rynku trochę gorzej.
 Dobrze, że tu jesteś. Zapomniałem już, jak wygląda światło w oknie na tej farmie.
 Masz czasem wrażenie, że zgubiło ci się coś bardzo ważnego? ...Nieważne. Uwaga na stopień.
@@ -18,10 +18,10 @@ Twój drugi rok! Mamy dla ciebie własne krzesło na zebrania. No, właściwie t
 Dla mnie? Och, uwielbiam to! Idę z tym prosto do domu, na fotel.
 Och, jak miło z twojej strony. Na pewno się nie zmarnuje.
 Jak miło, że o mnie myślisz. Dziękuję.
-Ach. No cóż. Liczy się pamięć.
+Ach. No cóż. Liczy się gest.
 Daj mi znać, kiedy zaczynamy!
 [hesper]
-Najstarsza we wsi
+Najstarsza w miasteczku
 Odile? Nie... nie, ona była niższa. Podejdź bliżej, skarbie, niech cię zobaczę. Moje oczy widzą tylko wtedy, kiedy im się chce.
 Gdy byłam mała, nocą cała dolina była złota. Nawet na farmie dało się czytać bez lampy.
 Robię na drutach, żeby ręce pamiętały różne rzeczy za mnie.
@@ -29,7 +29,7 @@ Przynieś mi coś słodkiego, a powiem ci coś prawdziwego. Taka tu zawsze była
 Groszek pachnący przy płocie. Ktoś mi go kiedyś zrywał. Kto to był?
 Posiedź ze mną trochę w cieniu. Praca poczeka. Praca jeszcze nikomu nie uciekła.
 W Głuchą Noc połóż na progu chryzantemę. Ktoś się ucieszy, nawet jeśli nie wiesz kto.
-Urodziłam się w śnieżycy. Wszystko, co było potem, wydaje mi się dość łagodne.
+Urodziłam się w śnieżycy. Potem już nic nie zrobiło na mnie wrażenia.
 Deszcz na szybie. Zawsze brzmi, jakby ktoś miał zaraz wejść.
 Masz ręce Odile. Zawsze sięgają po to, co trzeba naprawić.
 W Wickfield były dwie dziewczynki. Odile i... i... mam to na końcu języka od trzydziestu lat.
@@ -40,12 +40,12 @@ Och, mój skarbie. Och, tylko popatrz. Siadaj, siadaj, musisz zostać na herbat�
 Ależ z ciebie kochane stworzenie.
 Dziękuję, skarbie. Połóż obok wełny.
 Za moich czasów wrzuciłoby się to z powrotem.
-Widziałam osiemdziesiąt takich świąt. Na tym jest najlepsze towarzystwo.
+Widziałam osiemdziesiąt takich świąt. Ale w tak dobrym towarzystwie jeszcze nie.
 [dot]
 Gospodyni „Pod Latarnią”
 Wchodź, złotko, bo wieje! Jestem Dot, a to gospoda „Pod Latarnią”. Pierwsze kakao za darmo, na drugim zdzieram.
 Gorące jedzenie, ciepłe krzesła, zimne plotki. Co podać?
-W piątkowe wieczory wali tu cała wieś. Najlepsze miejsce, żeby złapać tych, których nie możesz znaleźć.
+W piątkowe wieczory wali tu całe miasteczko. Najlepsze miejsce, żeby złapać tych, których nie możesz znaleźć.
 Gus gotuje z sercem i o wiele za dużą ilością pieprzu.
 Sezon na błoto. Cztery razy myłam tę podłogę, a jest dopiero jedenasta.
 Okna otwarte, muzyka na zewnątrz, komary do środka. Lato!
@@ -55,12 +55,12 @@ Powieś płaszcz przy ogniu. Nie, nie NA ogniu. Pim tak zrobił.
 Przybiłam haczyk z twoim imieniem. Na płaszcz. Tylko bez ceregieli.
 Toby myśli, że nie wiem o liście z miasta. Matka wie. Matka też niechcący go otworzyła.
 Nazwaliśmy się „Pod Latarnią”, gdy latarnia świeciła jeszcze na nasze drzwi. Nie miałam serca zamalować szyldu.
-Ludzie siedzą dłużej. Dłużej rozmawiają. Jakby sobie przypomnieli, jak się to robi.
+Ludzie siedzą dłużej. Dłużej rozmawiają. Jakby sobie przypomnieli, jak to się robi.
 Och, chodź no tu! Dostaniesz uścisk i placek, i nie chcę słyszeć ani słowa!
 Cudownie! To idzie do dzisiejszego menu.
 Dzięki, złotko.
 Wyniosę... to na tyły.
-Zjedz coś! Same łokcie z ciebie zostały!
+Zjedz coś! Skóra i kości z ciebie zostały!
 [gus]
 Kucharz w gospodzie
 To ty jesteś z farmy? No to sprawa prosta! Ty hodujesz, ja gotuję, a wszyscy płaczą ze szczęścia. Jestem Gus!
@@ -84,7 +84,7 @@ Zawodowe utrapienie
 To ty masz farmę? A masz miecz? A mogę go zobaczyć? A masz DWA miecze? ...Jestem Pim.
 Umiem przeskoczyć cały płot. Ty też możesz! Po prostu skacz! To nie jest zabronione, sprawdzałem.
 Poppy mówi, że śluzy nie mają uczuć. Mam śluza i on ma TRZY uczucia.
-Pani Juniper pozwala mi odkurzać szkielety. Tajemnica jest taka, że nawet nie są nawiedzone.
+Pani Juniper pozwala mi odkurzać szkielety. Powiem ci w tajemnicy, że wcale nie są nawiedzone.
 Już prawie Święto Gałązki! Co roku znajduję najwięcej laleczek, bo jestem mały ORAZ podstępny.
 Wstrzymałem oddech na STO sekund. Poppy liczyła. Poppy liczy powoli.
 W Głuchą Noc będę śluzem. Tylko nie mów śluzowi.
@@ -109,9 +109,9 @@ Borówki, skarbie. Przy zbieraniu będziesz kląć, przy liczeniu błogosławić
 Dyniom potrzebny jest każdy dzień. Sadź wcześnie!
 Ludzie myślą, że zimą nic nie rośnie, a jest śnieżny groszek i mroźny jarmuż. Nie mów im, bo będę musiała podnieść ceny.
 Przestałam liczyć twoje pieniądze dwa razy. Potraktuj to jako komplement, bo to komplement.
-Prowadzę też księgi miasteczka. Rachunki Barnaby'ego to rodzaj poezji.
+Prowadzę też księgi miasteczka. Rachunki Barnaby'ego to czysta poezja.
 W księdze matki jest stara faktura na czterdzieści beczek oleju do lamp, których nikt nie odebrał. Podpis: „O. i I. Vane”. To dwa imiona, skarbie. A ja znam tylko jedno.
-No proszę! Zapytałabym, ile za to dano, ale staram się być wytworna.
+No proszę! Zapytałabym, ile to kosztowało, ale nie wypada.
 Och, to bardzo dobry towar.
 Dziękuję, skarbie.
 Nie sprzedałabym tego nawet za pół ceny.
@@ -121,12 +121,12 @@ Pszczelarz
 Oj! Uwaga na pszczoły. Stój chwilę spokojnie, tylko cię sprawdzają. No już, podobasz im się. Jestem Oswin.
 Postaw ul przy kwiatach, a miód będzie nimi pachniał. Po miodzie zawsze poznasz, skąd pszczoły brały nektar.
 Znam z imienia wszystkie ule. Ule. Nie pszczoły. To byłoby dziwne.
-Mina zajmuje się liczbami. Ja kwiatami. To bardzo trwały układ.
+Mina zajmuje się liczbami. Ja kwiatami. To bardzo dobry układ.
 Posłuchaj! Jak brzęczą! Obudziły się!
 Miód lawendowy. Smakuje jak popołudniowa drzemka.
 Otulam ule na zimę. Małe słomiane kubraczki.
 Przykładam ucho do ula, a one wciąż śpiewają, cichutko. Całą zimę trzymają jedną ciepłą nutę.
-Chcesz potrzymać trutnia? Nie żądlą. Głównie się martwią.
+Chcesz potrzymać trutnia? Nie żądlą. Głównie się wszystkim przejmują.
 Pszczoły nie wylatują po zmroku za port. Kiedyś trafiały do domu dzięki latarni.
 Latają nocą, @. Maleńkie złote iskry, wszystkie, tam i z powrotem.
 Och, dziewczyny będą o tym opowiadać tygodniami!
@@ -141,7 +141,7 @@ Pracuję nad sprawą numer dziewięć: kto zjadł polakierowany bochenek. Podejr
 Prowadzę notatki o wszystkich. Ty jesteś na stronie czterdziestej. Głównie „idzie do domu, coś podlewa”.
 Na pomniku przy północnej drodze jest puste miejsce. Wszyscy przechodzą obok i NIKT nie patrzy. To podejrzane.
 Ślady stóp w całym błocie. Najlepszy miesiąc na śledztwa.
-Przesłuchuję ludzi nad rzeką. To praca. Z pływaniem.
+Przesłuchuję ludzi nad rzeką. To służbowo. Pływanie też.
 W Głuchą Noc przebieram się za szkło powiększające.
 Sprawa numer trzydzieści: kto jest moim sekretnym przyjacielem na Gwiezdną Ucztę. Dowiem się. Zawsze się dowiaduję.
 Oczyszczono cię ze wszystkich zarzutów. Proszę tu podpisać.
@@ -158,7 +158,7 @@ Jestem Bram Ashby. Robię kurniki, stodoły i rozbudowy domów. Ty przynosisz dr
 Najpierw kurnik, potem stodoła. Zwierzę musi mieć dach nad głową. Na głaskanie przyjdzie czas.
 Jak w domu brakuje kuchni, idzie się do mnie. Każdemu zawsze brakuje kuchni.
 Chłopak rzeźbi sowy. Dobre sowy. Powinienem mu to powiedzieć.
-Drewno mokre. Daj mu miesiąc, zanim zażądasz, żeby było proste.
+Drewno mokre. Daj mu miesiąc, zanim zaczniesz z niego coś budować.
 Dobra pogoda na budowę. Zła dla pleców, dobra dla rachunków.
 Jak ci cieknie dach, mów teraz. Nie w śniegu. TERAZ.
 Nie da się kopać fundamentów w zmarzniętej ziemi, ale i tak kopię. Uparty jestem.
@@ -193,7 +193,7 @@ Za moich czasów na święcie była bójka. Brakuje mi jej.
 [hollis]
 Hodowca
 Czołem! Hollis Marsh. Wszystko, co ma cztery nogi albo dziób, mogę ci sprzedać. A potem będę za tym tęsknił.
-Pogłaskać, nakarmić, pogadać. Na tym polega cała robota. Mleko dają z wdzięczności.
+Pogłaskać, nakarmić, pogadać. To cała robota. A one ci z wdzięczności dają mleko.
 Jak zwierzak cię lubi i dostanie przysmak od serca, to czasem są z tego małe. A raz na jakiś czas trafi się naprawdę rzadkie umaszczenie.
 Kiedy sucho, niech się pasą. Siano trzymaj na deszcz i zimę.
 Wszędzie jagnięta. Nie śpię w ogóle. Nigdy nie byłem szczęśliwszy.
@@ -213,27 +213,27 @@ Tkaczka
 Dzień dobry, jestem Edda. Ten twój sweter na pewno *gryzie*. Daj dotknąć. Oj nie, tak nie może być.
 Wełna idzie na krosno i wychodzi płótno. Płacą za nie cztery razy lepiej, a robota milsza niż liczenie owiec.
 Farbuję tym, co da las. Czarny bez, łupiny cebuli, jedna niefortunna żaba.
-Hollis rozmawia z krowami. Ja rozmawiam z Hollisem. Wszystko się układa.
-Strzyżenie. W maśle są kłaczki.
+Hollis rozmawia z krowami. Ja rozmawiam z Hollisem. I jakoś się dogadujemy.
+Strzyżemy owce. Nawet w maśle są kłaczki.
 Tkam na ganku, a frędzle plącze mi wiatr.
 Nagle wszyscy naraz chcą szalików, jakby zimno było niespodzianką.
 Wejdź i przymierz to dla mnie. Stój spokojnie, poprawię kołnierz. Och, od razu wyglądasz cieplej.
 Zaczęłam coś dla ciebie. Ma rękawy. Więcej nie powiem.
 U Quillów wisi stary gobelin z ćmą i dwiema dziewczynkami. Jedną ktoś wypruł, nitka po nitce.
 Wplatam ją z powrotem, z rudymi włosami. Hesper mi powiedziała, że były rude. Była zupełnie pewna.
-Och, dotknij! No dotknij! Czy świat nie ma cudownej faktury?
+Och, dotknij! No dotknij! Jaki świat jest cudowny w dotyku!
 Jakie to śliczne.
 Dziękuję, kotku.
 Zawinę to. Żeby nie patrzeć.
-Pół wsi ma na sobie moje szaliki. Wcale nie płaczę.
+Pół miasteczka ma na sobie moje szaliki. Wcale nie płaczę.
 [alder]
 Pustelnik z grani
 ...Ach. Wybacz. Od wtorku z nikim nie rozmawiałem. Pokój twoim polom. Jestem Alder.
-Cisza nie jest pusta. Jest pełna rzeczy, które nie dotyczą ciebie.
+Cisza nie jest pusta. Jest pełna rzeczy, które obywają się bez nas.
 Kapliczka w Szeptoborze chce czterech płomieni. Jest cierpliwa. Ja mniej.
 Zanim stała się kopalnią, była schodami. Ktoś chciał zejść, popatrzeć na mrok i być wobec niego uprzejmy.
 Góra zrzuca płaszcz.
-Źródła są ciepłe. Nawet pustelnicy mają kolana.
+Źródła są ciepłe. Pustelników też bolą kolana.
 Drzewa tak dobrze umieją odpuszczać. Ćwiczę.
 Jeden ślad na świeżym śniegu. Potem drugi. I na tym wszystko polega.
 Mówisz do mnie jak do sąsiada. Chyba nim jestem. To niepokojące.
@@ -242,7 +242,7 @@ To nie było szczęście. To była dziewczyna z lampą. Trzydzieści lat siedzę
 Pomrok trzyma to, czego my nie chcieliśmy. Mów do niego łagodnie.
 Chyba zejdę na kolację. Jeśli jest miejsce.
 To... to wielka dobroć. Brak mi słów.
-Dobry, prosty dar. Najlepszy rodzaj.
+Dobry, prosty dar. Takie są najlepsze.
 Jestem wdzięczny.
 Wyrzekłem się posiadania. Tego akurat wyrzekam się wyjątkowo łatwo.
 Tylu ludzi. Jaka głośna jest wasza radość. Nie, nie przestawajcie.
@@ -282,7 +282,7 @@ Posłuchaj. Nie, posłuchaj. Tak brzmi dolina, która sobie przypomina.
 Dla mnie? Świeci! Zrobi{łeś|łaś} coś, co *świeci*!
 Jaki świat bywa czasem miękki.
 Położę to przy innych moich zagadkach.
-To przedmiot z gatunku tych, co gaszą lampy.
+Od takich rzeczy to lampy gasną.
 Będę patrzeć spod okapu.
 [zephyrine]
 Wędrowna handlarka
@@ -309,9 +309,9 @@ Wciąż budzę się, zapierając się o drzwi. Potem słyszę gospodę i opuszcz
 Tamsin zatrzymała mój haczyk na płaszcz. Nawet nie wiedziała, czyj jest. Po prostu go zatrzymała.
 Hesper jest mi winna wstążkę do włosów. Ja jej procę. Ogłosiłyśmy rozejm.
 Odile pisała do mnie list każdej zimy. Vesper wszystkie zachowała. Jestem przy dziewiątym.
-Mrok nie zniknął, wiesz. Po prostu niesie go więcej osób. Niczego innego nigdy nie chciał.
+Mrok nie zniknął, wiesz. Po prostu niesiemy go teraz razem. Niczego innego nigdy nie chciał.
 Och! Duch by się popłakał.
 Śliczne. Proste. Doskonałe.
 Dziękuję. W tej chwili wszystko jest dla mnie nowością.
-Tego, hm, już się napatrzyłam.
+Tego to już się, hm, napatrzyłam.
 Nie tańczyłam od trzydziestu lat. Odsuń się.

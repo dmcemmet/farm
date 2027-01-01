@@ -1,4 +1,4 @@
-//! Pixel portraits: a villager's own walking sprite, cropped to the bust and doubled,
+//! Pixel portraits: a neighbour's own walking sprite, cropped to the bust and doubled,
 //! with the face, hair, cloth and moods painted in at the finer grid.
 
 use crate::canvas::*;

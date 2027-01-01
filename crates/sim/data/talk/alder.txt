@@ -80,6 +80,8 @@ winter+b: Greta sends me a scarf every winter, and a letter telling me I don't d
 y5+b: Barnaby came up here, after he'd stopped being mayor. We sat. He said, 'What do you DO all day?' I said, 'You're doing it.' He was rather good at it by sundown.
 f.varley_here+!f.varley_over: I've met men like Varley before. They look at a mountain, and they see a number. The mountain doesn't care for it.
 f.varley_over: Mr Varley sat with me yesterday, and he asked me about the seventeen. He wrote down their names. He didn't write down anything else.
+b: The old miners had a story about a temple, a long way down. They said that you'd know it by the floor. I never saw it. I used to knock on the wall, though, in case.
+f.quiet_bell: It was my turn with the bell last night. I sat by the gate until ten, and nothing happened at all. It was wonderful. Then I gave it to Emeric and I went home.
 == What the Mountain Is For :: Alder says that he came up the mountain to get away from something.
 - This is the fourth time that you've come up. The others only ever came once. They wanted wisdom, and when I gave them soup instead, they went away.
 ? Why do you live up here? > +25 > ...I used to say, 'To listen.' It's a fine answer. It has a robe on. The true answer is that I was hiding. And then I'd been hiding for so long that people called it holy.
@@ -88,7 +90,7 @@ f.varley_over: Mr Varley sat with me yesterday, and he asked me about the sevent
 - I found my old mining hat in the bottom of the chest. The lamp's gone from it, but look, there's something else in the place where the lamp should be.
 * It's a pressed foxglove, brown and thin as paper.
 - I don't remember putting it there. But my hand went up, just now, to take the hat off. As if I were standing at somebody's gate.
-? Whose gate? > +30 > I can see the latch. It's got a bit of blue wool on it. And I'm happy. I can feel that I'm happy. And there's nobody's face. ...Who has blue wool, in the village?
+? Whose gate? > +30 > I can see the latch. It's got a bit of blue wool on it. And I'm happy. I can feel that I'm happy. And there's nobody's face. ...Who has blue wool, in the town?
 ? Hesper knits in blue. > +35 +hesper:10 > ...Hesper. Hesper. Oh. Say it again. No. Don't. I think that if you say it again, I'll have to do something about it.
 == Hesper's Gate :: Alder has remembered Hesper and is afraid to go down to her.
 - I remember. All of it. I walked her home on Saturdays. I was going to ask her. I'd bought a ring, and I kept it in my boot, because I was frightened that I'd lose it.

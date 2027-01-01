@@ -31,7 +31,7 @@ pub struct Errand {
 }
 
 pub const BOARDS: [(&str, &str); 4] = [
-    ("town", "Village Notices"),
+    ("town", "Town Notices"),
     ("harbour", "Harbour Notices"),
     ("inn", "Pinned Up at the Inn"),
     ("mine", "Notices at the Mine Gate"),
@@ -167,7 +167,7 @@ impl World {
             _ => (0, 1),
         }
     }
-    /// A job that this villager is waiting to hear about, and that is ready to be told.
+    /// A job that this neighbour is waiting to hear about, and that is ready to be told.
     pub fn errand_with(&self, i: usize) -> Option<&str> {
         self.errands
             .iter()

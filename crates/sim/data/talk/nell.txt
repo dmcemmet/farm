@@ -6,7 +6,7 @@ a: You a crust or a middle? | Crust. > +5 > Good. It means you're not afraid of 
 a: I don't do small loaves. I don't see what they're for.
 a: If it's not nailed down, I've probably lifted it. It's not a boast. It's just a nervous habit.
 a+morn: First batch is out. That smell's free. I'd charge for it if I could get it in a bag.
-a+noon: Half the bread's gone, and it's only noon. Whole village must have hollow legs.
+a+noon: Half the bread's gone, and it's only noon. Whole town must have hollow legs.
 a+eve: I'll bank the ovens, and then I'll sit down. If I sit down first, there's no ovens.
 a+rain: Keep the door shut! That's my flour you're letting the weather into!
 b: Toby does the pretty ones, and I do the ones you could stand on.

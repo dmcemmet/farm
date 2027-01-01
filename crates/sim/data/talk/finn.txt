@@ -65,7 +65,7 @@ a: What's that on your boot? It's MOVING. Can I have it?
 b: I've got a stone that looks like an egg. I've been keeping it warm just in case.
 b: If you're quiet for long enough, everything comes out. Dad taught me that one. He's really good at it.
 c: I taught you how to scree. That makes me your teacher. You've got to bring me an apple. That's how it works. Ask Mister Thorne.
-b: The Mayor asked me what I want for the village. I said, 'More edges.' He wrote it down.
+b: The Mayor asked me what I want for the town. I said, 'More edges.' He wrote it down.
 a: You've got to hold bread flat. If you hold it in your fingers, they think it's ALL bread.
 c: I'm not going to migrate this year. I've got too many people to shout at.
 b: Miss Greta said I'd catch my death. I said, 'Which one's mine?' She laughed. She's got a really small laugh. It's like a hinge.
@@ -107,7 +107,7 @@ y4+b: Captain Nettie's taught me nine flags. I sent one to Mum, off the roof. It
 ? You've written notes. > +40 +sunniva:15 > I write it down so I don't forget. 'Wind from there. Ate a hat.' And Mister Ambrose says I've got to put the time on, or else it isn't science, it's gossip. So I do.
 == The Oil on the Water :: Finn found some gulls in trouble.
 - Something's wrong. There's black stuff. It came off a ship. They're all stuck together. They can't... they don't know what it IS. They're just looking at me.
-? Get everybody. Now. > +45 +linnea:10 > * It takes the whole village two days, with warm water, soap, and every towel in the inn. Finn doesn't sleep. He holds every gull himself, and he talks to them the whole time, in gull. // - We got a hundred and nine of them out. I've written them all down.
+? Get everybody. Now. > +45 +linnea:10 > * It takes the whole town two days, with warm water, soap, and every towel in the inn. Finn doesn't sleep. He holds every gull himself, and he talks to them the whole time, in gull. // - We got a hundred and nine of them out. I've written them all down.
 ? I'll help. Show me how to hold them. > +45 +linnea:10 > * You wash birds until your hands are raw. At dawn, Finn opens his arms and a clean white gull walks off along the sand, stops, and looks back at him. // - It said thank you. It DID. It's a really short word, and it's got a lot of spit in it.
 == Going the Other Way :: Finn wants to go where the gulls go. :: 8
 - They go north in the summer. But I looked it up, and it just says 'north', and nobody knows WHERE. Mister Thorne says that nobody's ever gone to see.

@@ -2,6 +2,25 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.3.0
+
+- An old lamplighter, Silas, goes round the town at dusk. Each lamp comes on when he lights it.
+- The graveyard is over the river now. It has a locked vault, and somebody knows where the key is.
+- Deep in the mine there's an old temple. Brother Alder would like to hear about it.
+- There's a new shore east of the beach, with a shipwreck on the rocks.
+- The river runs on from one map to the next, with its springs and a waterfall on the ridge.
+- Sable's hut is harder to find. Look for the toadstools.
+- There are seven new fish, and rivers and the sea each have their own.
+- Neighbours go home to eat, wash and sleep, and shopkeepers stay in their shops.
+- Now and then there's a card on a shop door: 'Be right back.'
+- Letters arrive when the postman brings them, and you can meet him on his round.
+- Everybody has been drawn again from the side.
+- You stop at a locked door, and no longer walk through it and back.
+- You can wade in the shallows, but no longer walk into deep water.
+- What you carry is held in your hands, not over your head.
+- The notice board at the inn can be read again. The fireplace was in the way.
+- All the Polish has been read through again, and neighbours greet each other in Polish too.
+
 ## 0.2.7
 
 - The Polish in the opening scenes and first greetings sounds the way people talk.
@@ -20,7 +39,7 @@ One plain line for each thing a player would notice; the game shows them, so kee
 ## 0.2.5
 
 - A new game opens in the city, with the letter that brings you to Wickmere.
-- The village has a proper centre: four townhouses in a row on the square, beside the inn.
+- The town has a proper centre: four townhouses in a row on the square, beside the inn.
 - The shop, the clinic, the post office and the tea room have moved into them.
 - There's a duck pond, a herb garden and a court for bowls where they used to be.
 
@@ -58,7 +77,7 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - The health, energy and magic badges stand in one straight column.
 - Everything in the bag has a dark outline, small pictures of machines too.
 - The witch's cottage is a log cabin now, grown over with moss and vines.
-- The village has a graveyard south of the lower road, and you can read the stones.
+- The town has a graveyard south of the lower road, and you can read the stones.
 - Greta and Bram each go there once a week.
 - Roofs differ from house to house: thatch, clay, slate, boards and patterned tiles.
 - Log piles are neatly stacked between posts.
@@ -98,7 +117,7 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - Birds pass overhead, different ones in each season, and bats and owls come out at night.
 - Leaves fall from the trees in autumn, spring brings far more flowers, and snow drifts down all winter.
 - Snow lies on roofs, paths and paving in winter, and nothing flowers outside the houses.
-- The streets run right through the village square, with a round terrace about the fountain.
+- The streets run right through the town square, with a round terrace about the fountain.
 - Swings with every tool have been drawn afresh: they wind up, bite and spring back.
 - Every third blow at the same tree or rock hits twice as hard, and the damage shows.
 - Better metal makes a tool quicker as well as stronger.
@@ -122,9 +141,9 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - Say who you are: your age, build, face, hair and clothes. The wardrobe at home changes it later.
 - With a pointer, things can be put down up to four tiles away. Footsteps are silent.
 - A radio at home with the forecast, what's on, tips, letters and a serial, new every day.
-- A mailbox on the farm, and a post office in the village to send birthday cards from.
+- A mailbox on the farm, and a post office in the town to send birthday cards from.
 - Rufus Lark, the postman, with a round, a room behind the counter and a story of his own.
-- Everyone in the village now finishes a thought before starting the next one.
+- Everyone in the town now finishes a thought before starting the next one.
 - Rooms have a wall all the way round, and nothing indoors is drawn over it.
 - A calendar of the birthdays you know and the festivals you've heard of.
 - Menus show keys or mouse buttons, whichever you're using, and both always work.

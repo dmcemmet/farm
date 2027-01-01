@@ -1,7 +1,7 @@
 # id|Name|season|day|map|from|to|kind|host|intro
 sprig|Sprig Festival|spring|13|town|900|1500|hunt|barnaby|Somewhere between the river and the quay are nine straw sprig-dolls. Find as many as you can before the bell! Ready?
 blossom|Blossom Dance|spring|24|forest|900|1500|dance|mina|The petals are falling just right. Find a partner you're fond of, and we'll strike up the band.
-tideglow|Tideglow Feast|summer|11|beach|900|1500|potluck|gus|One pot. Whole village. Put something in it that you're PROUD of. Ready?
+tideglow|Tideglow Feast|summer|11|beach|900|1500|potluck|gus|One pot. Whole town. Put something in it that you're PROUD of. Ready?
 lanterns|Drifting Lights|summer|28|beach|1900|2500|lights|nettie|We float a lamp for everyone the sea kept. Shall we send 'em out?
 fair|Harvest Fair|fall|16|town|900|1600|fair|barnaby|Pick out your nine best things and put them on the table. Shall we have a look at everybody's?
 hollow|Hollow Night|fall|27|town|1900|2500|maze|sable|Tonight we leave a flower for whoever we've forgotten. And there's a hidden prize, if you're not afraid of the dark. Ready?

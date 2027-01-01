@@ -232,7 +232,7 @@ bram: No. Nor was I.
 [bram ottilie] y6
 bram: You've let your hair down.
 ottilie: It's a pilot scheme.
-bram: It's a good one.
+bram: And a good one.
 [toby rowan]
 toby: If your owl was a cake, what sort of cake would it be?
 rowan: ...Quiet. With nuts.
@@ -627,7 +627,7 @@ rufus: Somebody who can write.
 dot: That narrows it down.
 [dot barnaby] f.varley_here !f.varley_over
 a: What if he asks for the money, Barnaby?
-b: Then we'll all pay a little. That's what a village is for.
+b: Then we'll all pay a little. That's what a town is for.
 [greta emeric] f.varley_here !f.varley_over
 a: Three pegs in my plums this morning.
 b: And now?
@@ -650,3 +650,31 @@ b: Nobody has ever told me that before.
 [hesper varley] f.varley_over
 a: Have you eaten today, dear?
 b: I have, thank you. ...No. I haven't.
+# --- the lamplighter
+[silas ambrose]
+silas: You're four minutes slow.
+ambrose: Your sun is four minutes fast.
+silas: I'll have a word with it.
+[silas greta]
+greta: You'll break your neck on that thing.
+silas: It's had fifty-six years to do it.
+greta: It's waiting until I'm not looking.
+[silas pim]
+pim: How many have you got left?
+silas: Fewer than when you last asked.
+pim: How many NOW?
+[silas hesper]
+hesper: Have you got your scarf on, Silas?
+silas: Yes, Miss Hesper. Both of them.
+[silas rufus]
+rufus: Good morning!
+silas: Is it? I was just going to say good night.
+[silas barnaby]
+barnaby: Is there anything that the Council can do for you?
+silas: It could stand on the other side of the ladder.
+[silas isolde] lit
+isolde: I can see all of yours from the top, you know.
+silas: And I can see yours from the trough.
+[silas varley] f.varley_over
+varley: I timed it. You need two minutes for a lamp.
+silas: That's if nobody says good evening.

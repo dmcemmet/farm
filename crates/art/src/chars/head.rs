@@ -89,6 +89,12 @@ fn comb(h: &mut Img, hs: &str, dir: Dir, hx: i32, hy: i32, col: u32) {
     let v = |s: &str, i: usize| s.as_bytes().get(i).and_then(|c| (*c as char).to_digit(16)).map(|d| d as i32);
     for i in 0..16 {
         if let (Some(t), Some(e)) = (v(t, i), v(e, i)) {
+            // turned to the side, the near eye looks out from under the fringe
+            let e = match i {
+                6 if dir == Dir::Right => e.min(7),
+                7..=14 if dir == Dir::Right => e.min(5),
+                _ => e,
+            };
             h.rect(hx - 8 + i as i32, hy + 4 - t, 1, e - (4 - t) + 1, col)
         }
     }
@@ -120,7 +126,7 @@ pub(super) fn tresses(h: &mut Img, hs: &str, hx: i32, hy: i32, len: i32, side: b
 }
 
 /// Light the flat hair shape: a soft band over the crown, strands between the locks, shade on the right.
-fn strands(h: &mut Img, col: u32, hx: i32, hy: i32, soft: bool) {
+fn strands(h: &mut Img, col: u32, hx: i32, hy: i32, soft: bool, side: bool) {
     let r = ramp(col);
     let base = rgb(col);
     // on near-black hair the strands catch light instead of holding shade
@@ -135,7 +141,8 @@ fn strands(h: &mut Img, col: u32, hx: i32, hy: i32, soft: bool) {
             let (dx, dy) = (x - hx, y - hy);
             let top = (0..5).take_while(|k| s.on(x, y - k)).count() as i32;
             let c = if soft {
-                let (u, v) = ((x + (y / 3) % 2 * 2) % 4, y % 3);
+                let (i, j) = (dx + 40, dy + 30);
+                let (u, v) = ((i + (j / 3) % 2 * 2) % 4, j % 3);
                 if !s.on(x, y + 1) || !s.on(x + 1, y) || v == 2 && u < 3 || u == 3 && v == 1 {
                     r[1]
                 } else if v == 0 && u == 1 && dx < 4 {
@@ -154,6 +161,15 @@ fn strands(h: &mut Img, col: u32, hx: i32, hy: i32, soft: bool) {
                     mix(r[3], r[4], 0.5)
                 } else {
                     r[3]
+                }
+            } else if side && dy > 2 && dx < -1 {
+                // combed back from the brow, in long curves
+                if (dx + dy / 3 + 80) % 4 == 0 {
+                    groove
+                } else if dx < -6 {
+                    r[1]
+                } else {
+                    base
                 }
             } else if dy > 2 && (dx * 7 + 70) % 3 == 0 {
                 groove
@@ -197,7 +213,8 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             3..=8 => 0,
             _ => jaw[y as usize - 9],
         };
-        let (a, b) = if side { (-7 + i, 7 - if y > 9 { i - 1 } else { i }) } else { (-7 + i, 7 - i) };
+        let (a, b) =
+            if side { (-7 + i + (y > 8) as i32 * 2, 7 - if y > 8 { (i - 1).max(0) } else { i }) } else { (-7 + i, 7 - i) };
         for x in a..b {
             hd.set(
                 hx + x,
@@ -277,32 +294,40 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
         let plain = pose == Pose::Bust;
         if plain {
         } else if side {
-            hd.set(hx + 7, hy + 8, skin[2]);
-            if has("bignose") {
-                hd.set(hx + 7, hy + 7, skin[2])
-            }
-            hd.set(hx + 6, hy + 9, skin[1]);
-            hd.rect(hx + 1, hy + 9, 2, 1, blush);
-            eye(&mut hd, hx + 3, if fem { -1 } else { 1 });
-            let lip = mix(skin[0], rgb(0xb04048), 0.45);
-            if has("grin") || has("sunny") {
-                hd.rect(hx + 3, hy + 10, 3, 1, 0xffff_ffff);
-                hd.set(hx + 2, hy + 9, lip);
-                hd.rect(hx + 3, hy + 11, 2, 1, lip)
+            // three quarters on: the near eye whole, a sliver of the far one, and the nose between them
+            hd.rect(hx - 2, hy + 9, 2, 1, blush);
+            hd.set(hx + 5, hy + 9, mix(blush, skin[1], 0.3));
+            eye(&mut hd, hx, -1);
+            if pose == Pose::Blink {
+                hd.set(hx + 5, ey + 2, ink)
             } else {
-                hd.rect(hx + 4, hy + 10, 2, 1, lip);
+                hd.set(hx + 5, ey, ink);
+                hd.set(hx + 5, ey + 1, deep);
+                hd.set(hx + 5, ey + 2, if sleepy { deep } else { iris })
+            }
+            hd.set(hx + 4, hy + 8, skin[1]);
+            if has("bignose") {
+                hd.rect(hx + 3, hy + 8, 2, 1, skin[1]);
+                hd.set(hx + 3, hy + 7, skin[3])
+            }
+            let lip = mix(skin[0], rgb(0xb04048), if fem { 0.6 } else { 0.35 });
+            if has("grin") || has("sunny") {
+                hd.rect(hx + 1, hy + 10, 4, 1, lip);
+                hd.rect(hx + 2, hy + 10, 2, 1, 0xffff_ffff);
+                hd.rect(hx + 2, hy + 11, 2, 1, lip)
+            } else {
+                hd.rect(hx + 2, hy + 10, 2, 1, lip);
                 if has("smirk") || has("soft") || has("bold") {
-                    hd.set(hx + 3, hy + 9, mix(lip, skin[2], 0.35))
+                    hd.set(hx + 1, hy + 9, mix(lip, skin[2], 0.35))
                 }
                 if has("stern") {
-                    hd.set(hx + 3, hy + 10, lip);
-                    hd.rect(hx + 3, ey - 2, 2, 1, brow);
-                    hd.set(hx + 5, ey - 1, brow)
+                    hd.set(hx + 1, hy + 10, lip);
+                    hd.set(hx + 2, ey - 1, brow)
                 }
             }
-            if thick {
-                hd.rect(hx + 3, ey - 2, 3, 1, brow)
-            }
+            let b = if thick { brow } else { mix(brow, skin[2], 0.45) };
+            hd.rect(hx - 1, ey - 2, if thick { 3 } else { 2 }, 1, b);
+            hd.set(hx + 5, ey - 2, b);
         } else {
             eye(&mut hd, hx - 4, -1);
             eye(&mut hd, hx + 2, 1);
@@ -372,9 +397,10 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
         }
         // ears, where the hair leaves them showing
         if side {
-            hd.rect(hx - 2, hy + 6, 2, 3, skin[2]);
-            hd.set(hx - 1, hy + 7, skin[1]);
-            hd.set(hx - 2, hy + 8, skin[1])
+            hd.rect(hx - 5, hy + 6, 2, 3, skin[3]);
+            hd.set(hx - 4, hy + 7, skin[1]);
+            hd.set(hx - 5, hy + 8, skin[1]);
+            hd.rect(hx - 3, hy + 6, 1, 3, skin[1])
         } else {
             hd.rect(hx - 8, hy + 6, 1, 3, skin[2]);
             hd.rect(hx + 7, hy + 6, 1, 3, skin[1])
@@ -384,7 +410,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             hd.set(hx + 5, hy + 9, skin[4])
         }
         if !plain && has("bandaid") {
-            hd.rect(hx + if side { 5 } else { -1 }, hy + 8, 3, 1, rgb(0xf8e4bc))
+            hd.rect(hx + if side { 2 } else { -1 }, hy + 8, 3, 1, rgb(0xf8e4bc))
         }
         if !plain && has("tattoo") {
             hd.set(hx + 1, hy + 12, rgb(0x3a6078));
@@ -401,7 +427,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             }
         }
         if !plain && has("soot") {
-            hd.rect(hx + if side { 1 } else { -6 }, hy + 9, 2, 1, mix(skin[1], ink, 0.4));
+            hd.rect(hx + if side { -2 } else { -6 }, hy + 9, 2, 1, mix(skin[1], ink, 0.4));
             hd.set(hx + 2, hy + 4, mix(skin[1], ink, 0.3))
         }
         if has("beard") || has("longbeard") {
@@ -425,16 +451,16 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
                     17 => 2,
                     _ => 1,
                 };
-                let (a, b) = if side {
+                let (a, b): (i32, i32) = if side {
                     (
                         if y < 10 {
-                            -1
+                            -4
                         } else if y < 12 {
-                            0
+                            -3
                         } else {
-                            2 - (last > 13) as i32
+                            -w + 2
                         },
-                        if y < 9 { 1 } else { (w + 1).min(7) },
+                        if y < 9 { -2 } else { (w + 1).min(6) },
                     )
                 } else {
                     (-w, w)
@@ -443,7 +469,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
                     if !side && (y < 9 && x.abs() < 6 && x != -7 || y == 9 && (x < -2 || x > 1) && (-5..5).contains(&x)) {
                         continue;
                     }
-                    if side && y == 9 && (1..3).contains(&x) {
+                    if side && y == 9 && (-1..5).contains(&x) {
                         continue;
                     }
                     hd.set(
@@ -462,7 +488,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
                 }
             }
             if side {
-                hd.rect(hx + 5, hy + 10, 2, 1, mix(skin[0], r[0], 0.5))
+                hd.rect(hx + 2, hy + 10, 2, 1, mix(skin[1], r[0], 0.4))
             } else {
                 hd.rect(hx - 1, hy + 10, 2, 1, mix(skin[1], r[0], 0.4));
                 hd.set(hx - 3, hy + 10, r[1]);
@@ -472,8 +498,9 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
         if !plain && has("mustache") {
             let r = if hs == "balding" && !has("you") { ramp(0xf0f0f4) } else { r };
             if side {
-                hd.rect(hx + 3, hy + 9, 4, 1, r[2]);
-                hd.set(hx + 2, hy + 8, r[2])
+                hd.rect(hx - 1, hy + 9, 7, 1, r[2]);
+                hd.set(hx - 2, hy + 8, r[3]);
+                hd.set(hx + 3, hy + 9, r[1])
             } else {
                 hd.rect(hx - 4, hy + 9, 8, 1, r[2]);
                 hd.set(hx - 5, hy + 8, r[3]);
@@ -502,8 +529,11 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
                 }
             };
             if side {
-                lens(&mut hd, hx + 2);
-                hd.rect(hx - 2, ey, 3, 1, g)
+                lens(&mut hd, hx - 1);
+                hd.rect(hx - 5, ey, 3, 1, g);
+                hd.rect(hx + 4, ey - 1, 2, 1, g);
+                hd.rect(hx + 4, ey + 3, 2, 1, g);
+                hd.rect(hx + 6, ey, 1, 3, g)
             } else {
                 lens(&mut hd, hx - 5);
                 lens(&mut hd, hx + 1);
@@ -512,7 +542,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             }
         }
         if !plain && has("monocle") {
-            let x = hx + if side { 2 } else { 1 };
+            let x = hx + if side { -1 } else { 1 };
             let g = rgb(0xe8b83c);
             for k in 0..4 {
                 hd.set(x + k, ey - 1, g);
@@ -527,12 +557,13 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             }
         }
         if !plain && has("eyepatch") {
-            let x = hx + if side { 3 } else { 2 };
+            let x = hx + if side { -1 } else { 2 };
             hd.rect(x, ey, 3, 3, ink);
             hd.set(x, ey, rgb(0x4a4054));
             let k = mix(ink, skin[1], 0.35);
             if side {
-                hd.line(hx - 4, ey - 1, x, ey, k)
+                hd.line(hx - 6, ey - 1, x, ey, k);
+                hd.line(x + 3, ey, hx + 6, ey - 2, k)
             } else {
                 hd.line(hx - 6, ey - 2, x, ey - 1, k);
                 hd.line(x + 3, ey, hx + 6, ey, k)
@@ -695,7 +726,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
             }
         }
     }
-    strands(&mut h, l.haircol, hx, hy, soft);
+    strands(&mut h, l.haircol, hx, hy, soft, side);
     // clipped close at the sides, so that the skin shows through
     if matches!(hs, "buzz" | "quiff" | "undercut" | "flattop" | "topknot" | "curltop") {
         for y in 0..12 {
@@ -835,7 +866,7 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
     if has("earrings") && !back {
         let g = rgb(0xffd050);
         if side {
-            hd.rect(hx - 1, hy + 9, 1, 2, g)
+            hd.rect(hx - 4, hy + 9, 1, 2, g)
         } else {
             hd.rect(hx - 8, hy + 9, 1, 2, g);
             hd.rect(hx + 7, hy + 9, 1, 2, g)

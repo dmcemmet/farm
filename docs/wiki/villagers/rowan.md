@@ -27,7 +27,7 @@ Bram's son, who carves owls and hides them. His mother Ilse made fiddles, and ne
 
 | When | Where |
 |---|---|
-| Most days | **7 am** [Ashby Carpentry](../places.md#carpenter), bench<br>**10 am** [The Whisperwood](../places.md#forest), clearing<br>**2 pm** [The Whisperwood](../places.md#forest), stump<br>**4:30 pm** [Wickmere Village](../places.md#town), bench<br>**6 pm** [Ashby Carpentry](../places.md#carpenter), table<br>**9:30 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
+| Most days | **7 am** [Ashby Carpentry](../places.md#carpenter), bench<br>**10 am** [The Whisperwood](../places.md#forest), clearing<br>**2 pm** [The Whisperwood](../places.md#forest), stump<br>**4:30 pm** [Wickmere Town](../places.md#town), bench<br>**6 pm** [Ashby Carpentry](../places.md#carpenter), table<br>**9:30 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
 | Rain, or heavy snow | **7 am** [Ashby Carpentry](../places.md#carpenter), bench<br>**1 pm** [Wickmere Museum](../places.md#museum), reading<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
 | Fridays | **7 am** [Ashby Carpentry](../places.md#carpenter), bench<br>**12 pm** [The Whisperwood](../places.md#forest), clearing<br>**4 pm** [The Lantern Rest](../places.md#inn), stage<br>**11 pm** [Ashby Carpentry](../places.md#carpenter), in bed |
 
@@ -35,7 +35,7 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 
 Time off with friends:
 
-- Sundays, 1 pm to 3 pm: talking with [Emeric](../villagers/emeric.md), [The Whisperwood](../places.md#forest), clearing
+- Sundays, 5 pm to 6 pm: talking with [Emeric](../villagers/emeric.md), [The Whisperwood](../places.md#forest), clearing
 
 ## Their story
 

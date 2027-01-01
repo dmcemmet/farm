@@ -2,7 +2,7 @@
 
 ![Lantern Head at dusk](docs/img/title.png)
 
-A farming game about a village that has been getting darker for thirty years, and the person who inherits the farm at the edge of it. You grow things, make friends, go down the mine, and find out why the great lantern on the headland went out.
+A farming game about a town that has been getting darker for thirty years, and the person who inherits the farm at the edge of it. You grow things, make friends, go down the mine, and find out why the great lantern on the headland went out.
 
 It takes after *Stardew Valley* and *Fields of Mistria*, and leans towards the second: a jump button, swimming off any shore, a town that ranks up as you help it, perks bought with Essence, a little magic, and a story with a spirit in it.
 
@@ -14,7 +14,7 @@ Playable in **English and Polish** (*po polsku!*). The game follows your system'
 
 ## Contents
 
-- [Play it](#play-it) · [The story](#the-story) · [The farm](#the-farm) · [The village](#the-village) · [The wilds](#the-wilds) · [The mine](#the-mine) · [Festivals](#festivals) · [Controls](#controls) · [Easy on the battery](#easy-on-the-battery) · [For developers](#for-developers)
+- [Play it](#play-it) · [The story](#the-story) · [The farm](#the-farm) · [The town](#the-town) · [The wilds](#the-wilds) · [The mine](#the-mine) · [Festivals](#festivals) · [Controls](#controls) · [Easy on the battery](#easy-on-the-battery) · [For developers](#for-developers)
 
 ## Play it
 
@@ -28,7 +28,7 @@ It installs into your home folder without a password, adds a menu entry, and off
 
 **Windows.** Take the zip from the [latest release](https://github.com/dmcemmet/farm/releases/latest). The program isn't signed, so Windows asks before the first start.
 
-**macOS.** Version 0.2.0 has no Mac download. Until the next release, [build it from source](#from-source).
+**macOS.** The last version with a Mac download is [0.2.3](https://github.com/dmcemmet/farm/releases/tag/v0.2.3). For anything newer, [build it from source](#from-source).
 
 Released versions look for a newer one once a day, fetch it while you play, and start it the next time. *Settings → Updates* can make it ask first or turn it off; the *Updates* page there checks on the spot, says what is new and restarts into it.
 
@@ -72,13 +72,15 @@ Your great-aunt Odile kept Wickfield Farm alone for thirty years, and has left i
 
 On an early night a lantern-moth called Vesper wakes in the Whisperwood. The lantern had four flames. Each can be coaxed back with an offering, and each brings a memory with it. The last thing you need is at the hundredth floor of the mine.
 
-It unfolds over five acts and a finale at whatever pace you farm. Then the village has a story of its own to get on with, ten years long: ships, a flood, an election, a drought, homecomings and goodbyes, played out in animated scenes.
+It unfolds over five acts and a finale at whatever pace you farm. Then the town has a story of its own to get on with, ten years long: ships, a flood, an election, a drought, homecomings and goodbyes, played out in animated scenes.
+
+There are older things to find, too: a lamp that the lamplighter walks past, a ship on the rocks with one letter left of her name, and a hall under the sixtieth floor of the mine where somebody kept a light long before anybody built a tower.
 
 ![The night of the flood](docs/img/cut_flood.png)
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-eight villagers" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all thirty-nine neighbours" width="100%">
 
-**Thirty-eight people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the villagers' own sprites seen close up, and have six moods.
+**Thirty-nine people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the neighbours' own sprites seen close up, and have six moods.
 
 **A hundred conversations each, and more.** Everybody has their own way of speaking and their own ten-chapter story, told a little at a time as you grow close: somebody is grieving, somebody is secretly in love, somebody is thinking of leaving. Your answers matter to them and to each other, there are no wrong ones, and nothing is ever missed by being busy. They gossip among themselves, go fishing together on their days off, and pin up small jobs that grow out of their own lives.
 
@@ -110,11 +112,11 @@ A farm a few good years in, through the seasons:
 
 <img src="docs/img/items.png" alt="Every item in the game" width="100%">
 
-## The village
+## The town
 
 ![The Long Lantern lit again, out on the headland](docs/img/town_lantern.png)
 
-Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are sixteen buildings to walk into, among them a post office that sends birthday cards, a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
+Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are seventeen buildings to walk into, among them a post office that sends birthday cards, a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
 
 | The square | The quay |
 |---|---|
@@ -128,7 +130,7 @@ Wickmere is a harbour town. Straight streets run from the river to the quay, rou
 | **By the river** | **Supper at the inn** |
 | ![The river at dusk](docs/img/town_river_dusk.png) | ![The Lantern Rest](docs/img/inn.png) |
 
-The light changes through the day, shadows turn with the sun, and summer evenings are long while winter ones aren't.
+At dusk an old man with a ladder goes round and lights the lamps one at a time. The light changes through the day, shadows turn with the sun, and summer evenings are long while winter ones aren't.
 
 | Dusk in summer | The same hour in winter |
 |---|---|
@@ -138,9 +140,9 @@ Fill requests from the board and ship goods to earn renown. Renown raises the **
 
 ### Mending it
 
-The winter the lantern went out, storms took the roofs and half the village left up the coast. You arrive to dark street lamps, a dry fountain and boarded windows. As the village grows, notices go up one at a time at ten places. Bring timber, stone and gold in whatever amounts you have, then lend a hand on the scaffolding to finish sooner.
+The winter the lantern went out, storms took the roofs and half the town left up the coast. You arrive to dark street lamps, a dry fountain and boarded windows. As the town grows, notices go up one at a time at ten places. Bring timber, stone and gold in whatever amounts you have, then lend a hand on the scaffolding to finish sooner.
 
-Mended houses bring people home: a bookseller, a schoolteacher, a fishing family, a clockmaker and a painter. Later come two things the village never had, a bakery and a bandstand. Everyone who moves in has a routine, opinions and a birthday.
+Mended houses bring people home: a bookseller, a schoolteacher, a fishing family, a clockmaker and a painter. Later come two things the town never had, a bakery and a bandstand. Everyone who moves in has a routine, opinions and a birthday.
 
 | Before | During | After |
 |---|---|---|
@@ -158,7 +160,7 @@ The museum wants one of everything you dig up. The smith improves tools, the car
 | **Your bag** | **Skills** |
 | ![The bag](docs/img/menu_bag.png) | ![The skills page](docs/img/menu_skills.png) |
 
-![The village on the map page](docs/img/map_town.png)
+![The town on the map page](docs/img/map_town.png)
 
 ## The wilds
 
@@ -167,6 +169,10 @@ The museum wants one of everything you dig up. The smith improves tools, the car
 | ![A witch's hut in the woods](docs/img/forest_hut.png) | ![The beach](docs/img/beach.png) |
 | **Hollow Ridge** | **Fishing** |
 | ![The mine gate on the ridge](docs/img/mountain.png) | ![Reeling in a fish](docs/img/fishing.png) |
+
+| The Teeth | The lamplighter |
+|---|---|
+| ![A shipwreck on black rocks](docs/img/teeth.png) | ![An old man on a ladder, lighting a street lamp](docs/img/lamplighter.png) |
 
 ![Willows round the witch's pond in autumn](docs/img/forest_pond.png)
 
@@ -198,7 +204,7 @@ Doing things well leaves **Essence**, which buys 27 perks and fuels four spells.
 
 Eight a year, each with something to do: a hunt, a dance, a shared pot, floating lamps, a judged display, a night maze, an ice-fishing derby and a secret gift. Other events come unannounced, including meteors, auroras, weddings, and a few that wait for a later year.
 
-The **[wiki](docs/wiki/README.md)** describes everything in the game: a page for each villager, every crop, fish, item and recipe, the shops, the mine, the festivals and the story. It gives everything away.
+The **[wiki](docs/wiki/README.md)** describes everything in the game: a page for each neighbour, every crop, fish, item and recipe, the shops, the mine, the festivals and the story. It gives everything away.
 
 ## Controls
 
@@ -261,4 +267,4 @@ The harness plays the real game with synthetic keys, clicks, gestures and sticks
 | `crates/app` | The window, controllers and speakers. |
 | `crates/harness` | Plays, looks, compares, measures. |
 
-Further reading: [Architecture](docs/ARCHITECTURE.md) · [Design and story](docs/DESIGN.md) · [Controls](docs/CONTROLS.md) · [Harness](docs/HARNESS.md) · [Wiki](docs/wiki/README.md) · [Releasing](docs/RELEASING.md) · [Status](docs/STATUS.md)
+Further reading: [Architecture](docs/ARCHITECTURE.md) · [Design and story](docs/DESIGN.md) · [Controls](docs/CONTROLS.md) · [Writing](docs/WRITING.md) · [Harness](docs/HARNESS.md) · [Wiki](docs/wiki/README.md) · [Releasing](docs/RELEASING.md) · [Status](docs/STATUS.md)

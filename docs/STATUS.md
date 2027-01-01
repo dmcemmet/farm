@@ -1,6 +1,6 @@
 # Status
 
-Version 0.2: a playable prototype. All systems, places and people are in, and the story can be finished.
+Version 0.3: a playable prototype. All systems, places and people are in, and the story can be finished.
 
 ## Tested, and how
 
@@ -10,7 +10,8 @@ Version 0.2: a playable prototype. All systems, places and people are in, and th
 | Keyboard, mouse, trackpad, controller logic | Scripted play with synthetic input |
 | Graphics card renderer | Every scene compared with the reference, on Mesa's software Vulkan driver |
 | Real window on Linux | Smoke test on a virtual X display, both renderers |
-| Windows and macOS | Built and tested by GitHub on every change, without a window. Nobody has played on them yet |
+| Long play | `harness live`: four towns played for a year each by a player with no hands on them, in Polish, checking the world every game hour |
+| Windows and macOS | Built and tested by GitHub on every change, without a window |
 | Polish | Every scene is drawn in Polish and any English left over fails the build; every line read through, then spell-checked. No other native reader has been over it |
 
 ## Not tested yet
@@ -34,4 +35,6 @@ These need hardware the project hasn't been near:
 
 ## Installing and updating
 
-The installer and the updater are tested on Linux against make-believe releases: good files, damaged ones, ones that won't start, rolling back and removing. A full update has been run in a real window: found, fetched, put in place, restarted into, and its news read. **Nothing has been released yet, so there is nothing for a player's copy to find.** The release workflow, the Windows and macOS packages, and "Add to Steam" on a real Deck **have not been run yet**.
+Releases are on [GitHub](https://github.com/dmcemmet/farm/releases), for Windows and Linux. Macs have 0.2.3, and get nothing newer for now because there is no build machine to be had for them.
+
+The installer and the updater are also tested on Linux against make-believe releases: good files, damaged ones, ones that won't start, rolling back and removing. "Add to Steam" on a real Deck **has not been run yet**.

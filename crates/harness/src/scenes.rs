@@ -31,7 +31,7 @@ fn menu(m: Menu) -> Rig {
     r.open(m);
     r
 }
-/// The village as it is found: nothing mended yet.
+/// The town as it is found: nothing mended yet.
 fn ruins(w: &mut World) {
     w.works.clear();
     w.flags.retain(|f| !f.starts_with("built_"));
@@ -90,7 +90,7 @@ fn opening(words: &str) -> Rig {
     let mut r = Rig::new(1440, 810);
     r.g.start(World::new(5, "Robin", "Wickfield", Avatar::default()), 0);
     for _ in 0..200 {
-        for _ in 0..900 {
+        for _ in 0..3000 {
             r.step();
             if r.g.talk.is_some() {
                 break;
@@ -544,9 +544,59 @@ pub const SCENES: &[Scene] = &[
             }
         }))
     }),
-    ("graveyard", || done(Rig::world(0, 9, 11.0).at(Town, 82, 81, Dir::Up))),
-    ("graveyard_night", || done(Rig::world(2, 9, 21.0).at(Town, 81, 80, Dir::Up))),
-    ("graveyard_snow", || done(Rig::world(3, 9, 14.0).at(Town, 81, 80, Dir::Up))),
+    ("graveyard", || done(Rig::world(0, 9, 11.0).at(Town, 13, 20, Dir::Up))),
+    ("teeth", || done(Rig::world(1, 9, 11.0).at(Cove, 26, 22, Dir::Up))),
+    ("teeth_bay", || done(Rig::world(0, 9, 11.0).at(Cove, 24, 12, Dir::Up))),
+    ("teeth_night", || done(Rig::world(2, 9, 21.0).at(Cove, 38, 16, Dir::Left))),
+    ("aboard", || done(Rig::world(1, 9, 11.0).at(Wreck, 9, 8, Dir::Up))),
+    ("lamplighter", || {
+        // halfway round, at dusk, with the lamps behind him burning; then beside him, and on to the next lamp he climbs
+        let mut r = Rig::world(2, 9, 18.6).at(Town, 54, 74, Dir::Up).with(lived_in);
+        r.g.w.schedule_npcs();
+        let silas = sim::data::npc_ix("silas").unwrap();
+        let mut by = false;
+        for _ in 0..6000 {
+            r.step();
+            if r.g.w.lamps.climb > 1.1 {
+                let n = &r.g.w.npcs[silas];
+                let (x, y) = n.tile();
+                let free = sim::map::static_map(Town);
+                if by {
+                    break;
+                }
+                if let Some(d) = [3, -3, 2, -2].into_iter().find(|d| !free.is_solid(x + d, y + 1)) {
+                    r = r.at(Town, x + d, y + 1, if d > 0 { Dir::Left } else { Dir::Right });
+                    by = true
+                }
+            }
+        }
+        r
+    }),
+    ("vault_light", || upto("vault_light", 20.5, "They've put a name")),
+    ("vault_will", || upto("vault_open", 11.0, "'I had a son")),
+    ("vault_family", || upto("vault_family", 19.5, "I don't want it")),
+    ("temple_found", || upto("temple_found", 11.0, "The old miners")),
+    ("temple_bell", || upto("temple_bell", 19.5, "He puts the bell")),
+    ("temple", || {
+        let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
+            w.flags.insert("temple_seen".into());
+            w.enter_floor(w.temple_floor())
+        });
+        (r.g.w.p.x, r.g.w.p.y) = (15.5 * 16.0, 11.0 * 16.0);
+        r.g.w.p.dir = Dir::Up;
+        r.run(30);
+        r
+    }),
+    ("vault", || done(Rig::world(1, 9, 11.0).at(Crypt, 9, 11, Dir::Up))),
+    ("lodge", || done(Rig::world(0, 9, 11.0).at(Lodge, 5, 10, Dir::Up))),
+    ("lodge_outside", || done(Rig::world(0, 9, 11.0).at(Town, 54, 71, Dir::Up))),
+    ("orchard", || done(Rig::world(0, 9, 11.0).at(Town, 81, 81, Dir::Up))),
+    ("river_mouth", || done(Rig::world(1, 9, 11.0).at(Beach, 11, 15, Dir::Left))),
+    ("waterfall", || done(Rig::world(0, 9, 11.0).at(Mountain, 22, 33, Dir::Left))),
+    ("toadstools", || done(Rig::world(0, 9, 11.0).at(Forest, 23, 14, Dir::Down))),
+    ("hidden_cottage", || done(Rig::world(0, 9, 11.0).at(Forest, 15, 30, Dir::Up))),
+    ("graveyard_night", || done(Rig::world(2, 9, 21.0).at(Town, 13, 19, Dir::Up))),
+    ("graveyard_snow", || done(Rig::world(3, 9, 14.0).at(Town, 13, 19, Dir::Up))),
     ("mountain_springs", || done(Rig::world(1, 9, 10.0).at(Mountain, 19, 24, Dir::Up))),
     ("mountain_hermitage", || done(Rig::world(3, 9, 10.0).at(Mountain, 9, 19, Dir::Up))),
     ("inn", || evening(2, 19.0, 14, 8)),
@@ -676,6 +726,12 @@ pub const SCENES: &[Scene] = &[
     }),
     ("map_beach", || {
         let mut r = Rig::world(1, 9, 11.0).at(Beach, 38, 15, Dir::Down).with(lived_in);
+        r.settle();
+        r.open(Menu::Bag(Tab::Map));
+        r
+    }),
+    ("map_cove", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Cove, 26, 22, Dir::Down).with(lived_in);
         r.settle();
         r.open(Menu::Bag(Tab::Map));
         r

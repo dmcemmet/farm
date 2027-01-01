@@ -590,6 +590,44 @@ pub fn charm(id: &str) -> Option<Img> {
             im.rect(3, 4, 5, 3, c[3]);
             im.line(3, 3, 5, 1, c[1])
         }
+        "vault_key" => {
+            let c = ramp(0x6c6460);
+            im.ell(4.5, 5.0, 3.6, 3.6, c[3]);
+            im.ell(4.5, 5.0, 1.6, 1.6, rgb(0x2c2828));
+            im.line(6, 7, 13, 14, c[2]);
+            im.line(7, 7, 14, 14, c[4]);
+            im.line(11, 14, 13, 12, c[2]);
+            im.line(9, 12, 11, 10, c[2])
+        }
+        "testament" => {
+            im.poly(&[(2.0, 2.0), (13.0, 1.0), (14.0, 14.0), (3.0, 15.0)], rgb(0xf0e4c4));
+            for y in [4, 6, 8] {
+                im.line(4, y, 11 - (y == 8) as i32 * 3, y, rgb(0x9c8c6c))
+            }
+            im.line(3, 10, 13, 9, rgb(0xd0c09c));
+            im.ball(10.0, 12.0, 2.4, 2.4, 0xa83c34)
+        }
+        "quiet_bell" => {
+            let c = ramp(0xb08c48);
+            for (j, half) in [1, 2, 3, 3, 4, 4, 4, 5, 5, 6].into_iter().enumerate() {
+                for i in -half..=half {
+                    im.set(
+                        8 + i,
+                        4 + j as i32,
+                        c[if i < -half / 2 {
+                            4
+                        } else if i > half / 2 {
+                            1
+                        } else {
+                            3
+                        }],
+                    )
+                }
+            }
+            im.rect(2, 12, 13, 1, c[1]);
+            im.ell(8.0, 3.0, 1.8, 1.8, c[2]);
+            im.set(6, 7, rgb(0xfff4cc))
+        }
         "recipe_card" => {
             im.poly(&[(2.0, 3.0), (12.0, 1.0), (14.0, 13.0), (4.0, 15.0)], rgb(0xf4e8c8));
             im.line(4, 5, 11, 4, rgb(0xb05838));

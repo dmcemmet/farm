@@ -24,7 +24,7 @@ impl Map {
 
     /// Polyline of the given width.
     pub fn path(&mut self, pts: &[(i32, i32)], w: i32, g: G) {
-        // roads on the farm and in the village run dead straight, which leaves square plots to build on
+        // roads on the farm and in the town run dead straight, which leaves square plots to build on
         let bent = if matches!(self.id, Farm | Town) && g != G::Water { pts.to_vec() } else { wander(pts, g) };
         let pts = &bent[..];
         for p in pts.windows(2) {
@@ -86,23 +86,24 @@ impl Map {
         self.warps.extend(to.map(|w| Warp { x, ..w }))
     }
 
-    /// The graveyard: sixteen tiles by ten inside its railings, with a roofed gate in the middle of the north side.
+    /// The graveyard: sixteen tiles by eleven inside its railings, with a roofed gate in the middle of the south side
+    /// and the Quills' vault at the head of the path.
     pub(super) fn graveyard(&mut self, x: i32, y: i32) {
-        self.rect(x, y, 16, 10, G::Grass);
-        self.rect(x + 7, y - 1, 2, 8, G::Dirt);
-        for i in (0..6).chain(10..16) {
+        self.rect(x, y, 16, 11, G::Grass);
+        self.rect(x + 7, y + 3, 2, 8, G::Dirt);
+        for i in 0..16 {
             self.prop("railing", x + i, y, 1, 1, true);
         }
-        for i in 0..16 {
-            self.prop("railing", x + i, y + 9, 1, 1, true);
+        for i in (0..6).chain(10..16) {
+            self.prop("railing", x + i, y + 10, 1, 1, true);
         }
-        for j in 1..9 {
+        for j in 1..10 {
             self.prop("hedge", x, y + j, 1, 1, true);
             self.prop("hedge", x + 15, y + j, 1, 1, true);
         }
-        self.prop("lychgate", x + 6, y, 4, 1, false);
+        self.prop("lychgate", x + 6, y + 10, 4, 1, false);
         for i in [6, 9] {
-            self.solid[(y * self.w + x + i) as usize] = true
+            self.solid[((y + 10) * self.w + x + i) as usize] = true
         }
         // side by side, two and two, with room to walk between
         for (i, (gx, gy)) in [
@@ -111,24 +112,55 @@ impl Map {
             (1, 1),
             (12, 1),
             (3, 1),
-            (10, 1),
+            (10, 4),
             (1, 7),
             (1, 4),
             (14, 1),
-            (5, 1),
+            (3, 7),
             (12, 4),
             (14, 4),
-            (3, 7),
-            (5, 7),
-            (10, 4),
+            (12, 7),
+            (10, 7),
+            (14, 7),
         ]
         .into_iter()
         .enumerate()
         {
             self.prop("grave", x + gx, y + gy, 1, 2, true).var = i as u32
         }
-        self.prop("keeper", x + 7, y + 7, 2, 1, true);
-        self.prop("crypt", x + 11, y + 7, 3, 2, true);
+        self.prop("keeper", x + 5, y + 8, 2, 1, true);
+        self.building("crypt", x + 6, y + 1, 3, 2, 1, Crypt);
+    }
+
+    /// A belt of trees and brambles too thick to push through, two tiles deep, along a line.
+    pub(super) fn thicket(&mut self, pts: &[(i32, i32)]) {
+        for k in pts.windows(2) {
+            let ((ax, ay), (bx, by)) = (k[0], k[1]);
+            let n = (bx - ax).abs().max((by - ay).abs()).max(1);
+            for i in 0..=n {
+                let (x, y) = (ax + (bx - ax) * i / n, ay + (by - ay) * i / n);
+                for (a, b) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
+                    let (x, y) = (x + a, y + b);
+                    // whoever set out the toadstools kept a way open between them
+                    let way = outdoors::TRAIL.windows(2).any(|t| {
+                        (0..=10).any(|i| {
+                            let at = |a: i32, b: i32| a as f32 + (b - a) as f32 * i as f32 / 10.0;
+                            (at(t[0].0, t[1].0) - x as f32).abs() < 1.6 && (at(t[0].1, t[1].1) - y as f32).abs() < 1.6
+                        })
+                    });
+                    let clear = !way && matches!(self.at(x, y), G::Grass | G::Meadow) && !self.is_solid(x, y);
+                    if !clear {
+                        continue;
+                    }
+                    let kind = match hash2(x, y, 57) % 7 {
+                        0 | 1 if a == 0 => "bigtree",
+                        2 => "fern",
+                        _ => "bush",
+                    };
+                    self.prop(kind, x, y, 1, 1, true);
+                }
+            }
+        }
     }
 
     /// Woods all the way round, too thick to walk through: trees here and there, and scrub between them.
@@ -182,6 +214,25 @@ impl Map {
         }
     }
 
+    /// Water further than `reach` from a bank is too deep to stand in, except along the `shoals`.
+    pub(super) fn sound(&mut self, reach: i32, shoals: &[&[(i32, i32)]]) {
+        let near = -reach..=reach;
+        let bank = |g: G| !matches!(g, G::Water | G::Plank | G::Void | G::Cliff | G::Cobble);
+        let shelf: Vec<(i32, i32)> = shoals
+            .iter()
+            .flat_map(|s| s.windows(2))
+            .flat_map(|k| (0..=8).map(move |i| (k[0].0 + (k[1].0 - k[0].0) * i / 8, k[0].1 + (k[1].1 - k[0].1) * i / 8)))
+            .collect();
+        self.deep = (0..self.w * self.h)
+            .map(|i| {
+                let (x, y) = (i % self.w, i / self.w);
+                self.at(x, y) == G::Water
+                    && !near.clone().any(|a| near.clone().any(|b| bank(self.at(x + a, y + b))))
+                    && !shelf.iter().any(|s| (s.0 - x).abs() <= 1 && (s.1 - y).abs() <= 1)
+            })
+            .collect()
+    }
+
     pub(super) fn exit(
         &mut self,
         xs: std::ops::RangeInclusive<i32>,
@@ -200,6 +251,22 @@ impl Map {
         }
     }
 
+    /// Wherever nobody can walk to from here stops being wild.
+    pub(super) fn tame_pockets(&mut self, from: (i32, i32)) {
+        let mut seen = vec![false; self.wild.len()];
+        let mut todo = vec![from];
+        while let Some((x, y)) = todo.pop() {
+            if !self.inside(x, y) || self.is_solid(x, y) || self.is_deep(x, y) {
+                continue;
+            }
+            if !std::mem::replace(&mut seen[(y * self.w + x) as usize], true) {
+                todo.extend([(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)])
+            }
+        }
+        for (w, s) in self.wild.iter_mut().zip(seen) {
+            *w &= s
+        }
+    }
     pub(super) fn mark_wild(&mut self, x: i32, y: i32, w: i32, h: i32) {
         for j in y..y + h {
             for i in x..x + w {
@@ -277,7 +344,7 @@ impl Map {
         }
     }
 
-    /// Keep a clear radius around every named spot so villagers never get walled in.
+    /// Keep a clear radius around every named spot so neighbours never get walled in.
     pub(super) fn clear_spots(&mut self) {
         let s: Vec<_> = self.spots.values().copied().collect();
         for (sx, sy) in s {
@@ -286,6 +353,16 @@ impl Map {
                     if self.inside(x, y) {
                         let k = (y * self.w + x) as usize;
                         self.wild[k] = false;
+                    }
+                }
+            }
+        }
+        // nor does anything take root beside a waterfall
+        for p in self.props.clone().iter().filter(|p| p.kind == "waterfall") {
+            for y in p.y - 3..p.y + p.h + 7 {
+                for x in p.x - 4..p.x + p.w + 4 {
+                    if self.inside(x, y) {
+                        self.wild[(y * self.w + x) as usize] = false
                     }
                 }
             }

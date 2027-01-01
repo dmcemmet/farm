@@ -1,9 +1,9 @@
 Słychać było w nocy ten wiatr? | To nie był wiatr. To Gus śpiewał.
 Jak kolano? | Mówi, że będzie padać. | Wczoraj też tak mówiło. | To bardzo cierpliwe kolano.
-Wcześnie na nogach, {b}. | Tylko nogi wstały. Reszta śpi.
+Wcześnie na nogach, {b}. | Tylko nogi wstały. Reszta jeszcze śpi.
 Długi dzień? | Taki jak zawsze. Tylko bardziej dał się we znaki.
 Myślisz, że przestanie? | Do tej pory zawsze przestawało.
-Zmarzły ci palce u nóg? | Trudno powiedzieć. Straciliśmy kontakt.
+Zmarzły ci palce u nóg? | Trudno powiedzieć. Od rana się nie odzywają.
 Gorąco jest czy tylko mnie się zdaje? | Gorąco. Nic ci nie jest.
 Coś ładnie pachnie. | To wiosna. Jest za darmo. Bierz, ile chcesz.
 Liście lecą. | Co roku! Mogłyby się w końcu nauczyć.
@@ -22,10 +22,10 @@ Dalej co wieczór na nią patrzę. | Ja też. We wtorek skończyło się to na f
 Noce są coraz ciemniejsze, nie sądzisz? | Zawsze tak mówią. ...Ale tak. Sądzę, że tak.
 Sucho już u ciebie w piwnicy? | Prawie. Była w niej ryba. | I co potem? | Porozmawialiśmy. Musiała iść.
 Przydałaby ci się kąpiel. | Tobie też. | To może oboje staniemy trochę dalej?
-Dziesięć lat. Gdzie one się podziały? | Chyba je zużyliśmy. I chyba niewiele się zmarnowało.
+Dziesięć lat. Gdzie one się podziały? | Chyba je zużyliśmy. I mało co się zmarnowało.
 Siedź prosto. | Jestem dorosły, babciu. | To miałeś mnóstwo czasu na ćwiczenia.
 Ktoś z farmy na ciebie patrzy. | Na placek. | Nikt tak nie patrzy na placek. No. Gus tak patrzy.
-To prawda, że rozmawia pani z nietoperzami? | To one rozmawiają ze mną. Ja jestem tylko uprzejma. | Co mówią? | Głównie: „Gdzie to jest?” Nie są zbyt głębokie.
+To prawda, że rozmawia pani z nietoperzami? | To one rozmawiają ze mną. Ja jestem tylko uprzejma. | Co mówią? | Głównie: „Gdzie to jest?” Nie są to głębokie rozmowy.
 Przestałaś patrzeć na drzwi. | Tak? | Siadałaś tam, skąd widać dwór. Teraz siadasz tam, skąd widać izbę. | ...Hm. Podaj chrupki.
 Twoja łódź dopłynie do końca mapy? | Tam się tylko kończy papier. | No o to właśnie PYTAM!
 Potrzebuję czterdziestu gwoździ. | Po co? | Na łódź. | A dokąd płynie? | Donikąd. Po prostu lubię ten hałas. | ...Pięćdziesiąt. Dziesięć zawsze gubisz.
@@ -66,14 +66,14 @@ Jaki kolor ma ta książka? | Brązowy. | Wcale NIE. Powiedz jeszcze raz, tylko 
 Twoja kolej, panie Thorne. | Właśnie się zastanawiałem. | Zastanawiasz się cztery minuty i dziewięć sekund. Proszę się nie śpieszyć.
 Czy ty nigdy nie przegrywasz, Ambrose? | Przegrałem z żoną, w roku, w którym się poznaliśmy. | W karty? | We wszystko.
 Cały wieczór nic nie mówisz, kochanie. | Chciałem. Zasłaniałaś. | ...Cass Rudd, czy to był ŻART?
-Mamo, mogę frytkę? | Masz swoje frytki. | Twoje mają lepszą opiekę.
+Mamo, mogę frytkę? | Masz swoje frytki. | Twoje są smaczniejsze.
 Chodź z nami w niedzielę. Nic nie będziemy robić. | O której? | Na nicnierobienie nie umawia się na godzinę, kochanie.
 Haczyk się trzyma? | Mhm. | Dobrze. | Dobry haczyk. | ...Dobrze.
 Zostawiłem ci rybę. | Znalazłem. A ja ci zostawiłem kamień. | Leży na parapecie. | To dobry kamień.
 DOT! GDZIE MOJA CHOCHLA? | Masz ją w RĘCE, Gus! | ...DZIĘKUJĘ, KOCHANA!
 Czy to normalna ilość pieprzu? | Jest piątek! | Nie o to pytałam.
 Jadłeś coś? | Jestem PIEKARZEM, mamo. | Nie o to pytałam.
-Mógłbyś coś zapłacić za pokój, złotko. | Płacę atmosferą. | Atmosfery mamy dosyć. Nie mamy nowego mopa. | ...Kupię ci mopa. Kupię ci WSPANIAŁEGO mopa.
+Mógłbyś coś zapłacić za pokój, złotko. | Płacę atmosferą. | Atmosfery mamy pod dostatkiem. Brakuje nam mopa. | ...Kupię ci mopa. Kupię ci WSPANIAŁEGO mopa.
 W takt, drogi chłopcze. W TAKT. | A który to takt? | Ten, w który ciągle nie trafiasz. | A, TEN!
 Tato, mogę wsypać pieprz? | Troszkę! Nie... to nie... HA! Mój CHŁOPAK!
 Tu nie zamiecione. | Gdzie? | Tam. Nie. Tam. Poczekam. | Dziękuję, Greto. Całą noc bym nie spał.
@@ -87,7 +87,7 @@ Tymianek pomógł dziewięciu na dziesięciu. | A dziesiąty? | Zjadł etykietę
 Jest prosto? | Nie. | Gdzie jest krzywo? | Nigdzie. Po prostu lubię patrzeć, jak sprawdzasz.
 Cicho tu. | Było. | ...Przepraszam. | Nie. Było za cicho. Siadaj.
 Pokaż ręce. | W porządku są. | Ta dymi. | Ona tak ma.
-Często pan tu bywa? | Zaczynam. | Bardzo się przy panu odpoczywa. Czy my się znamy? | ...Myślę, że tak. Chętnie poznam cię jeszcze raz.
+Często pan tu bywa? | Zaczynam. | Tak się przy panu dobrze siedzi. Czy my się znamy? | ...Myślę, że tak. Chętnie poznam cię jeszcze raz.
 Spóźniłeś się. | Tylko trochę. | Trzydzieści lat, skarbie. Herbata mi wystygła. | Nastawię czajnik.
 Babciu, kto posadził tamten cis? | Nikt, skarbie. Po prostu któregoś dnia tam stał i wyglądał na obrażonego.
 Dziadek zawsze mówił, że byłeś utrapieniem. | Ciągle mi to powtarzasz. | Wsadziłeś nauczycielowi kurę do biurka. | ...A jaką kurę? | Naprawdę dobrą.
@@ -105,7 +105,7 @@ Chcesz opowieść czy krzesło? | Krzesło. ...I może bardzo krótką opowieś�
 Skończyłam tę o wielorybie. | I co myślisz? | Trzeba go było zostawić w spokoju. On był tylko wielorybem.
 Gdzie masz kapelusz? | Który? | Ten z dzisiejszego ranka. | Wypłynął w morze, ciociu!
 Masz mąkę na nosie. | Przecież nie byłem w piekarni! | Ty nie. Ja byłam. Właśnie go dotknęłam.
-Mam dla ciebie kamień! Ma dziurkę! | Do czego jest? | Popatrzyłem przez nią i zobaczyłem twoje okno! | ...Daj no. Idzie na półkę.
+Mam dla ciebie kamień! Ma dziurkę! | A do czego? | Popatrzyłem przez nią i zobaczyłem twoje okno! | ...Daj no. Idzie na półkę.
 Tu zawsze jest tak cicho? | Było. | ...O! To był ŻART! Cass zrobił ŻART!
 Pani kapitan, proszę o pozwolenie na bycie mewą. | Masz. Ino uważaj na moje frytki.
 Czy to już mewa? | Prawie. Czekam, aż na mnie popatrzy.
@@ -124,14 +124,14 @@ To z kwiatu lipy. Pasuje do czegoś prostego. | Kruche ciasteczka? | ...Kruche c
 Zjadłeś bułkę w kształcie kowadła? | Nie. | Stwardnieje! | To kowadło.
 Ma pani jakieś życzenia? | Coś, do czego kiedyś tańczyłam. | A jak to szło? | Głównie w kółko.
 Zrymowałem „serce” z „szewcem”. | I jak się z tym czujesz? | Zawstydzony. Ale to bardzo dobry szewc.
-Zrobisz mi stojak na lutnię? | A podłoga ci źle? | Brak jej dramatyzmu. | ...Zrobię jeden zawijas. Jeden.
+Zrobisz mi stojak na lutnię? | A podłoga ci źle? | Za mało na niej efektownie. | ...Zrobię jeden zawijas. Jeden.
 Węzeł ci się ślizga. | Ma się ślizgać. | Ano. Twojej mamie też się ślizgał. Żadnej łodzi przez to nie straciła.
 W tej zupie jest but. | To grzyb! | Ma SZNURÓWKI, Gus.
 Śmierdzisz rybą. | A ty węglem. | No to się posuń.
 Ile lat ma ta łyżka? | A ile byś chciała? | PRAWDZIWE. | Ach. Za to się dopłaca.
 Sprzedajesz moje guziki. | Sprzedaję JEDEN guzik, kochanie. Ma przeszłość. | Wiem. Sama ci go sprzedałam.
 Sen o ciastkach za ciastko? | O ciastkach śnię za darmo! | To jesteś najbogatszym człowiekiem na targu.
-Dodałaś soli. | Tylko szczyptę. | Smakuje, jakby ktoś zaprosił mnie do środka.
+Dodałaś soli. | Tylko szczyptę. | Smakuje, jakby mnie ktoś zaprosił do domu.
 Chodź tu. Kołnierz. | Mamo, mam siwe włosy. | I dalej krzywy kołnierz, skarbie.
 I co on POWIEDZIAŁ? | „Mhm”. | Nie gadaj! | NAPRAWDĘ! Przy wszystkich!
 Klasa chciałaby, żebyś był królem, który przegrywa. | Z przyjemnością. Dostanę konia? | Dostaniesz Pima.
@@ -140,7 +140,7 @@ Coś dla nas? | Rachunek i pióro mewy. Pióro bez znaczka. | To od Finna. Dawaj
 Najpierw pięta. | Tak jest, pani Stone. | Słyszałam palce.
 Jest coś? | Dziś nic, proszę pani. | To świetnie. Wejdź i nie doręczaj.
 Od kogo Wren dostała list? | Od kogoś, kto umie pisać. | To zawęża krąg.
-A jeśli zażąda pieniędzy, Barnaby? | To wszyscy się dorzucimy. Od tego jest wioska.
+A jeśli zażąda pieniędzy, Barnaby? | To wszyscy się dorzucimy. Od tego jest miasteczko.
 Rano miałam trzy paliki między śliwami. | A teraz? | Teraz mam trzy podpórki do pomidorów. Porządne drewno.
 Czy pan Varley to zły człowiek? | Jeszcze nie wiem. Źli ludzie zwykle nie dziękują za zupę.
 Zagłosujesz za fabryką, {b}? | Nie. Lubię słyszeć morze.
@@ -148,3 +148,11 @@ Trzystu nowych sąsiadów. Wyobrażasz to sobie? | Nie sposób by było zapamię
 Nie ma już żadnych palików. | Wiem. A i tak ciągle się za nimi rozglądam.
 Masz ojcowskie uszy, wiesz? | Nikt mi tego nigdy nie mówił.
 Jadłeś coś dzisiaj, kochany? | Tak, dziękuję. ...Nie. Nie jadłem.
+Spóźniasz się o cztery minuty. | To twoje słońce się śpieszy. | Porozmawiam z nim.
+Skręcisz sobie na tym kark. | Ta drabina ma na to pięćdziesiąt sześć lat. | Czeka, aż przestanę patrzeć.
+Ile ci jeszcze zostało? | Mniej, niż jak ostatnio pytałeś. | A TERAZ ile?
+Masz szalik, Silas? | Mam, pani Hesper. Nawet dwa.
+Dzień dobry! | Dobry? A ja już chciałem powiedzieć dobranoc.
+Czy Rada może coś dla ciebie zrobić? | Może potrzymać drabinę z drugiej strony.
+Z góry widzę wszystkie twoje, wiesz? | A ja twoją spod koryta.
+Zmierzyłem. Na jedną latarnię potrzebujesz dwóch minut. | O ile nikt nie powie „dobry wieczór”.

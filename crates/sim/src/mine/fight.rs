@@ -127,6 +127,9 @@ impl World {
         self.sfx("monsterdie");
         self.xp(S_COMBAT, k.xp);
         self.count("slain", 1);
+        if self.mine.as_ref().is_some_and(|m| m.kind == FloorKind::Temple) {
+            self.count("temple_slain", 1)
+        }
         *self.stats.entry(format!("slain_{}", k.id)).or_default() += 1;
         let luck = self.luck();
         if self.rng.chance(0.55 + luck) {

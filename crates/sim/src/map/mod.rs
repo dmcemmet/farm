@@ -41,6 +41,14 @@ pub enum MapId {
     PostOffice,
     /// In the city, where the story begins. Nobody ever goes back.
     LostOffice,
+    /// The rocks east of the beach, and the ship on them.
+    Cove,
+    /// Her after cabin.
+    Wreck,
+    /// Under the graveyard.
+    Crypt,
+    /// The lamplighter's.
+    Lodge,
 }
 
 use MapId::*;
@@ -53,10 +61,10 @@ use interior::*;
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 30] = [
+pub const STATIC_MAPS: [MapId; 34] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
-    LostOffice,
+    LostOffice, Cove, Wreck, Crypt, Lodge,
 ];
 
 impl MapId {
@@ -93,6 +101,10 @@ impl MapId {
             Bakery => "bakery",
             PostOffice => "postoffice",
             LostOffice => "lostoffice",
+            Cove => "cove",
+            Wreck => "wreck",
+            Crypt => "crypt",
+            Lodge => "lodge",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -104,7 +116,7 @@ impl MapId {
             FarmHouse => "Farmhouse",
             Coop => "Coop",
             Barn => "Barn",
-            Town => "Wickmere Village",
+            Town => "Wickmere Town",
             Forest => "The Whisperwood",
             Beach => "Lampwater Beach",
             Mountain => "Hollow Ridge",
@@ -131,6 +143,10 @@ impl MapId {
             Bakery => "Fennick & Fell, Bakers",
             PostOffice => "The Post Office",
             LostOffice => "The Lost Property Office",
+            Cove => "The Teeth",
+            Wreck => "Aboard the Wreck",
+            Crypt => "The Quill Vault",
+            Lodge => "Garrow's Lodge",
         }
     }
     /// Where something happens: `in the Whisperwood`.
@@ -139,11 +155,21 @@ impl MapId {
             Forest => "in the Whisperwood".into(),
             Beach => "on Lampwater Beach".into(),
             Mountain => "on Hollow Ridge".into(),
+            Cove => "at the Teeth".into(),
             m => format!("in {}", m.title()),
         }
     }
+    /// Whether water on this tile belongs to the sea, and not to the river or a pond.
+    pub fn sea(self, x: i32, y: i32) -> bool {
+        match self {
+            Town => x > 80 || x > 64 && y > 76,
+            Beach => x > 11 || y > 21,
+            Cove => true,
+            _ => false,
+        }
+    }
     pub fn outdoor(self) -> bool {
-        matches!(self, Farm | Town | Forest | Beach | Mountain)
+        matches!(self, Farm | Town | Forest | Beach | Mountain | Cove)
     }
 }
 
@@ -235,6 +261,8 @@ pub struct Map {
     pub low: Vec<bool>,
     /// Tiles where wild objects (trees, forage, debris) may appear.
     pub wild: Vec<bool>,
+    /// Water over your head: nobody goes in there. Empty where all of it can be waded.
+    pub deep: Vec<bool>,
     pub props: Vec<Prop>,
     pub spots: HashMap<String, (i32, i32)>,
     pub warps: Vec<Warp>,
@@ -254,6 +282,7 @@ impl Map {
             solid: vec![false; n],
             low: vec![false; n],
             wild: vec![false; n],
+            deep: vec![],
             props: vec![],
             spots: HashMap::new(),
             warps: vec![],
@@ -285,6 +314,10 @@ impl Map {
         !self.inside(x, y) || self.solid[(y * self.w + x) as usize] || self.at(x, y).solid()
     }
 
+    pub fn is_deep(&self, x: i32, y: i32) -> bool {
+        self.inside(x, y) && self.deep.get((y * self.w + x) as usize) == Some(&true)
+    }
+
     pub fn is_wild(&self, x: i32, y: i32) -> bool {
         self.inside(x, y) && self.wild[(y * self.w + x) as usize] && !self.is_solid(x, y)
     }
@@ -311,13 +344,14 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
                 Forest => forest(),
                 Beach => beach(),
                 Mountain => mountain(),
+                Cove => cove(),
                 _ => interior(id),
             },
         );
     }
     // Interior doors lead back to the tile below the matching outdoor door.
     let mut back: Vec<(MapId, MapId, i32, i32)> = vec![];
-    for o in [Farm, Town, Forest, Beach, Mountain] {
+    for o in [Farm, Town, Forest, Beach, Mountain, Cove] {
         for w in &m[&o].warps {
             if !w.to.outdoor() {
                 back.push((w.to, o, w.x, w.y + 1));
@@ -360,6 +394,11 @@ pub fn resolve_spot(s: &str) -> Option<(MapId, i32, i32)> {
     };
     let (m, p) = s.split_once('.')?;
     let id = if p == "room_caspian" { InnUp } else { MapId::from_key(m)? };
+    // the lamps are numbered by the round that is made of them
+    if let Some(k) = p.strip_prefix("lamp").filter(|_| id == Town).and_then(|k| k.parse::<usize>().ok()) {
+        let (x, y) = crate::lamps::foot(k);
+        return Some((id, x, y));
+    }
     let (x, y) = *static_map(id).spots.get(p)?;
     Some((id, x + k, y))
 }

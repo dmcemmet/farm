@@ -1,5 +1,6 @@
 //! The post: letters to the farm, birthday cards from it, and the calendar that says when to send one.
 use crate::data::*;
+use crate::map::MapId;
 use crate::npc::split_mood;
 use crate::world::*;
 use serde::{Deserialize, Serialize};
@@ -91,6 +92,9 @@ pub struct Card {
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Post {
     pub mail: Vec<Mail>,
+    /// Written, stamped, and still in the postman's bag.
+    #[serde(default)]
+    bag: Vec<Mail>,
     pub cards: Vec<Card>,
     /// Letters that only ever come once, and have.
     came: std::collections::BTreeSet<String>,
@@ -175,10 +179,10 @@ impl World {
             self.post.mail.remove(k);
         }
     }
-    /// The morning's round: cards to the village, and letters to the farm.
+    /// The morning's round: cards to the town, and letters to the farm.
     pub(crate) fn postman(&mut self) {
         let before = self.post.mail.len();
-        let (today, was) = (self.day, self.unread());
+        let today = self.day;
         for c in self.post.cards.clone() {
             let name = &DATA.npcs[c.to].first;
             if c.day == today {
@@ -207,13 +211,38 @@ impl World {
                 self.letter(l.id, 0, from)
             }
         }
-        if self.unread() > was || self.post.mail.len() > before {
-            self.last_summary.notes.push("There's post in your mailbox.".into())
+        // all of it goes in the bag, until he gets here
+        let new = self.post.mail.split_off(before.min(self.post.mail.len()));
+        self.post.bag.extend(new)
+    }
+    /// The postman has got as far as the box, or is so late that it must have come while nobody was looking.
+    pub(crate) fn tick_post(&mut self) {
+        if self.post.bag.is_empty() {
+            return;
+        }
+        let here = npc_ix("rufus").is_some_and(|i| {
+            let n = &self.npcs[i];
+            n.goal == "farm.mailbox" && n.map == MapId::Farm && n.path.is_empty()
+        });
+        if here || self.min > 570.0 {
+            self.deliver();
+            if here {
+                self.sfx("page");
+                self.toast("The postman's been. There's something in your mailbox.")
+            }
+        }
+    }
+    fn deliver(&mut self) {
+        let bag = std::mem::take(&mut self.post.bag);
+        self.post.mail.extend(bag);
+        while self.post.mail.len() > KEPT {
+            self.post.mail.remove(0);
         }
     }
     /// The morning's round on its own, for pictures and tests.
     pub fn morning_post(&mut self) {
-        self.postman()
+        self.postman();
+        self.deliver()
     }
     /// What somebody says on their birthday, if your card came.
     pub(crate) fn thanks_for_card(&mut self, i: usize) -> Option<&'static str> {

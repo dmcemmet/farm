@@ -27,7 +27,7 @@ spring+a: The river throws all sorts at me in spring. Yesterday it was a chair.
 spring+b: I scrape the winter off the hulls today. Fancy an awful job with good company?
 spring+c: [happy]It's the first warm morning, so I ran straight into the sea! I regretted it straight away. Your turn.
 summer+a: Swim before noon. After noon the jellyfish hold a meeting.
-summer+b: I sleep on the deck in summer. You can hear the whole village breathing out.
+summer+b: I sleep on the deck in summer. You can hear the whole town breathing out.
 summer+c: Let's take the skiff out tonight. No reason. The best reason is no reason.
 fall+a: Storm season soon. If you hear a bell, that's me, telling everybody to get off the water.
 fall+b: It was this time of year that my mum sailed. I'm all right. I just hammer a bit louder.

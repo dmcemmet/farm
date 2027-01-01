@@ -27,7 +27,7 @@ Runs the museum, and is looking for one night that has been cut out of the town 
 
 | When | Where |
 |---|---|
-| Most days | **7 am** [The Quills' House](../places.md#manor), table<br>**9 am** [Wickmere Museum](../places.md#museum), desk<br>**1 pm** [Wickmere Museum](../places.md#museum), reading<br>**3 pm** [Wickmere Museum](../places.md#museum), desk<br>**6 pm** [Wickmere Village](../places.md#town), memorial<br>**7:30 pm** [The Quills' House](../places.md#manor), parlor<br>**10 pm** [The Quills' House](../places.md#manor), in bed |
+| Most days | **7 am** [The Quills' House](../places.md#manor), table<br>**9 am** [Wickmere Museum](../places.md#museum), desk<br>**1 pm** [Wickmere Museum](../places.md#museum), reading<br>**2 pm** [Wickmere Museum](../places.md#museum), desk<br>**6 pm** [Wickmere Town](../places.md#town), memorial<br>**7:30 pm** [The Quills' House](../places.md#manor), parlor<br>**10 pm** [The Quills' House](../places.md#manor), in bed |
 | Sundays | **9 am** [Hollow Ridge](../places.md#mountain), quarry<br>**3 pm** [Wickmere Museum](../places.md#museum), shelf<br>**7 pm** [The Quills' House](../places.md#manor), parlor<br>**10 pm** [The Quills' House](../places.md#manor), in bed |
 | Fridays | **7 am** [The Quills' House](../places.md#manor), table<br>**9 am** [Wickmere Museum](../places.md#museum), desk<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10:30 pm** [The Quills' House](../places.md#manor), in bed |
 
@@ -35,7 +35,7 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 
 Time off with friends:
 
-- Tuesdays, 11 am to 1 pm: talking with [Ambrose](../villagers/ambrose.md), [Wickmere Village](../places.md#town), back lane
+- Tuesdays, 5 pm to 6 pm: talking with [Ambrose](../villagers/ambrose.md), [Wickmere Town](../places.md#town), back lane
 
 ## Their story
 
@@ -57,7 +57,7 @@ Time off with friends:
 | Scene | When | What happens |
 |---|---|---|
 | **Goblet or Egg Cup** | in [Wickmere Museum](../places.md#museum), 2 hearts with [Juniper](../villagers/juniper.md), 8 am to 6 pm | Juniper wants a second opinion on a very small relic. |
-| **The Bottom Line** | in [Wickmere Village](../places.md#town), 6 hearts with [Juniper](../villagers/juniper.md), 5 pm to 12 am | Juniper finds out who had the memorial's last line chiselled off. |
+| **The Bottom Line** | in [Wickmere Town](../places.md#town), 6 hearts with [Juniper](../villagers/juniper.md), 5 pm to 12 am | Juniper finds out who had the memorial's last line chiselled off. |
 
 ### Notices
 

@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-Most of the village eats at the Lantern Rest. From six until half past nine, or half past eleven on Fridays, the room fills with people eating, arguing, playing cards and warming their feet. Festivals that run late replace it.
+Most of the town eats at the Lantern Rest. From six until half past nine, or half past eleven on Fridays, the room fills with people eating, arguing, playing cards and warming their feet. Festivals that run late replace it.
 
 ![An ordinary evening](../img/inn.png)
 
@@ -28,7 +28,7 @@ Caspian, Nettie, Toby and Jory are nearly always there. Maren, Greta and Pim mos
 
 ## What happens here
 
-Several of the village's own [scenes](story.md) happen here, some of them only on a Friday:
+Several of the town's own [scenes](story.md) happen here, some of them only on a Friday:
 
 - [Char Loaf](story.md), in [The Lantern Rest](places.md#inn), 2 hearts with [Toby](villagers/toby.md), 6 am to 8 pm
 - [The City Letter](story.md), in [The Lantern Rest](places.md#inn), 6 hearts with [Toby](villagers/toby.md), 2 pm to 12 am

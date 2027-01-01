@@ -27,16 +27,16 @@ Mayor for longer than anyone wanted the job, and kinder than he is brave. He was
 
 | When | Where |
 |---|---|
-| Most days | **7 am** [The Quills' House](../places.md#manor), table<br>**8:30 am** [Wickmere Village](../places.md#town), square<br>**11 am** [Wickmere Village](../places.md#town), board<br>**12:30 pm** [The Quills' House](../places.md#manor), table<br>**2 pm** [Wickmere Village](../places.md#town), garden<br>**4 pm** [The Quills' House](../places.md#manor), study<br>**6 pm** [The Quills' House](../places.md#manor), table<br>**9:30 pm** [The Quills' House](../places.md#manor), in bed |
+| Most days | **7 am** [The Quills' House](../places.md#manor), table<br>**8:30 am** [Wickmere Town](../places.md#town), square<br>**11 am** [Wickmere Town](../places.md#town), board<br>**12:30 pm** [The Quills' House](../places.md#manor), table<br>**2 pm** [Wickmere Town](../places.md#town), garden<br>**4 pm** [The Quills' House](../places.md#manor), study<br>**6 pm** [The Quills' House](../places.md#manor), table<br>**9:30 pm** [The Quills' House](../places.md#manor), in bed |
 | Rain, or heavy snow | **7 am** [The Quills' House](../places.md#manor), table<br>**9 am** [The Quills' House](../places.md#manor), study<br>**1 pm** [Penhallow's General](../places.md#store), shelf<br>**3 pm** [The Quills' House](../places.md#manor), study<br>**9:30 pm** [The Quills' House](../places.md#manor), in bed |
-| Fridays | **7 am** [The Quills' House](../places.md#manor), table<br>**8:30 am** [Wickmere Village](../places.md#town), square<br>**11 am** [Wickmere Village](../places.md#town), board<br>**2 pm** [The Quills' House](../places.md#manor), study<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [The Quills' House](../places.md#manor), in bed |
+| Fridays | **7 am** [The Quills' House](../places.md#manor), table<br>**8:30 am** [Wickmere Town](../places.md#town), square<br>**11 am** [Wickmere Town](../places.md#town), board<br>**2 pm** [The Quills' House](../places.md#manor), study<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**10 pm** [The Quills' House](../places.md#manor), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Mondays, in Spring, 2 pm to 4 pm: gardening with [Hollis](../villagers/hollis.md), [Wickmere Village](../places.md#town), pasture
-- Mondays, once the Lantern is lit, 10:30 am to 12 pm: a picnic with [Isolde](../villagers/isolde.md), [Wickmere Village](../places.md#town), bench
+- Mondays, in Spring, 5 pm to 6 pm: gardening with [Hollis](../villagers/hollis.md), [Wickmere Town](../places.md#town), pasture
+- Mondays, once the Lantern is lit, 10:30 am to 12 pm: a picnic with [Isolde](../villagers/isolde.md), [Wickmere Town](../places.md#town), bench
 
 Talks most about [Bram](../villagers/bram.md), [Juniper](../villagers/juniper.md), [Mina](../villagers/mina.md).
 

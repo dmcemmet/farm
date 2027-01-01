@@ -3,10 +3,12 @@
 use crate::canvas::*;
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 
+mod aboard;
 mod byre;
 mod furniture;
 mod keepsakes;
 mod trades;
+mod vaults;
 mod walls;
 
 const OAK: u32 = 0xb07c48;
@@ -124,6 +126,9 @@ pub fn hung(k: &str) -> bool {
         "window"
             | "wallclock"
             | "calendar"
+            | "epitaph"
+            | "porthole"
+            | "breach"
             | "pigeonholes"
             | "hooks"
             | "pans"
@@ -165,7 +170,8 @@ fn cloth(style: &str) -> u32 {
         "inn" => 0xb85850,
         "manor" => 0x5a7c80,
         "witch" => 0x6c7c50,
-        "stone" => 0x9a6448,
+        "stone" | "vault" => 0x9a6448,
+        "hull" => 0x5c7474,
         "clinic" => 0x78a4a8,
         "shop" => 0x5c8a64,
         "museum" => 0x4c7464,
@@ -846,6 +852,25 @@ pub const KINDS: &[&str] = &[
     "lostrack",
     "umbrellas",
     "trunks",
+    "tomb",
+    "margery",
+    "epitaph",
+    "porthole",
+    "bunk",
+    "seachest",
+    "privy",
+    "washtub",
+    "breach",
+    "fallenbeam",
+    "rothole",
+    "sanddrift",
+    "puddle",
+    "seaweed",
+    "upturned",
+    "wrecked_bunk",
+    "chartpapers",
+    "deckpost",
+    "hammock",
 ];
 
 /// Which piece, and how it should look just now.
@@ -873,5 +898,7 @@ pub fn piece(kind: &str, var: u32, season: usize, f: u8, lit: bool, style: &str)
         .or_else(|| byre::draw(&ask))
         .or_else(|| walls::draw(&ask))
         .or_else(|| trades::draw(&ask))
+        .or_else(|| vaults::draw(&ask))
+        .or_else(|| aboard::draw(&ask))
         .or_else(|| keepsakes::draw(&ask))
 }

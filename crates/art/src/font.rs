@@ -181,7 +181,7 @@ pub fn raw_w(s: &str) -> i32 {
 pub fn wrap(s: &str, w: i32) -> Vec<String> {
     fold(&sim::lang::tr(s), w)
 }
-/// The same for words that have been translated already, such as anything a villager says.
+/// The same for words that have been translated already, such as anything a neighbour says.
 pub fn fold(s: &str, w: i32) -> Vec<String> {
     let mut out = vec![];
     for para in s.split('\n') {

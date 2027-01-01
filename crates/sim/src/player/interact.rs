@@ -27,7 +27,7 @@ impl World {
     pub fn hint(&self, t: (i32, i32)) -> Option<String> {
         let m = self.p.map;
         if self.p.swim {
-            return Some("Dive".into());
+            return Some("Search the Water".into());
         }
         if let Some(n) = self.npc_near(t) {
             return Some(format!("Talk to {}", DATA.npcs[n].first));
@@ -204,6 +204,38 @@ impl World {
             )),
             "mast" => self.toast("A steel mast with a lamp as wide as a cart wheel. The handle has been taken off."),
             "crypt" => self.ev.push(Ev::Note("THE QUILLS. Under that, in smaller letters: 'There is still room.'".into())),
+            "tomb" => self.toast("A Quill, and his wife, and a stone dog. The dog has been patted until it shines."),
+            "margery" => self.ev.push(Ev::Note(
+                if self.flag("vault_done") {
+                    "MARGERY QUILL. 'She paid for the light.' In the empty place beside her there's a ship's log book, tied up with blue ribbon."
+                } else {
+                    "MARGERY QUILL. 'She paid for the light.' There's an empty place beside her, and no name on it."
+                }
+                .into(),
+            )),
+            "epitaph" => self.toast("Names and dates. Somebody has dusted them every Sunday."),
+            "hulk" => self.ev.push(Ev::Note(
+                if self.flag("vault_open") {
+                    "The Margery. She was held off the harbour until the last of her boats was away."
+                } else {
+                    "An old ship, with her back broken on the rocks. The name has worn off. There's only an M left."
+                }
+                .into(),
+            )),
+            "cairn" => self.toast("A heap of flat stones. Everybody who comes this way puts one more on top."),
+            "seachest" => self.toast(if self.errand_done("testament") {
+                "It's empty now, except for the smell of tar."
+            } else {
+                "A sea chest. The lid has swollen shut."
+            }),
+            "chartpapers" => self.toast("Charts of this coast. The Head is marked with a small, careful star."),
+            "tablet" => {
+                let k = self.map(m).props.iter().find(|p| p.covers(x, y)).map_or(0, |p| p.var);
+                self.read_tablet(k as usize)
+            }
+            "bellshrine" => self.touch_altar(),
+            "quietbell" if self.flag("quiet_bell") => self.toast("It has never rung. It's always warm."),
+            "keeper" if m == MapId::Mine => self.toast("A woman made of stone. She's holding her lamp out to the next one."),
             "keeper" => self.ev.push(Ev::Note(
                 "A stone woman with a lantern. The candle in it is a real one, and somebody lights it every night.".into(),
             )),
@@ -284,31 +316,20 @@ impl World {
             }
             "nestbox" => self.toast("Warm straw, and a hen who would like some privacy."),
             "well" => self.toast("Cold and clear. Something glints at the bottom."),
-            "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere Village" } else { "South: The Whisperwood" }.into())),
+            "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere" } else { "South: The Whisperwood" }.into())),
             _ => {}
         }
     }
 
     pub(super) fn use_counter(&mut self, m: MapId) {
-        if m == MapId::PostOffice {
-            return self.ev.push(Ev::Open(Ui::Cards));
-        }
-        let keeper = match m {
-            MapId::Store => "mina",
-            MapId::Inn => "dot",
-            MapId::Smithy => "emeric",
-            MapId::Carpenter => "bram",
-            MapId::Ranch => "hollis",
-            MapId::Clinic => "linnea",
-            MapId::Museum => "juniper",
-            MapId::Tearoom => "wren",
-            MapId::Harbour => "ottilie",
-            MapId::Bakery => "toby",
-            _ => return,
-        };
-        let n = &self.npcs[npc_ix(keeper).unwrap()];
-        if n.map != m || !n.path.is_empty() {
-            return self.toast(format!("Nobody at the counter. {} must be out.", DATA.npcs[npc_ix(keeper).unwrap()].first));
+        let Some(t) = crate::habits::trade(m) else { return };
+        let here = |k: &&str| npc_ix(k).is_some_and(|i| self.npcs[i].map == m && self.npcs[i].path.is_empty() && !self.asleep(i));
+        if !t.keepers.iter().any(here) {
+            if t.off == Some(self.weekday()) {
+                let day = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"][self.weekday()];
+                return self.toast(format!("A card on the counter: 'Closed on {day}.'"));
+            }
+            return self.toast(format!("Nobody at the counter. {} must be out.", DATA.npcs[npc_ix(t.keepers[0]).unwrap()].first));
         }
         self.ev.push(Ev::Open(match m {
             MapId::Smithy => Ui::Smith,
@@ -320,6 +341,7 @@ impl World {
             MapId::Tearoom => Ui::Shop("tearoom".into()),
             MapId::Harbour => Ui::Shop("harbour".into()),
             MapId::Bakery => Ui::Shop("bakery".into()),
+            MapId::PostOffice => Ui::Cards,
             _ => Ui::Shop("clinic".into()),
         }));
     }
@@ -397,7 +419,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "roundbell" => "Ring the Bell",
         "buffet" => "Help Yourself",
         "stall" => "Browse",
-        "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" => "Read",
+        "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" | "tablet" | "epitaph" | "margery" => "Read",
+        "tomb" | "hulk" | "cairn" | "seachest" | "chartpapers" | "bellshrine" | "quietbell" => "Look",
         "keeper" | "peg" | "mast" => "Look",
         "lantern_tower" => "Look",
         "bookcase" => "Read",

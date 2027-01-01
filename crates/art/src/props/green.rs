@@ -1,4 +1,4 @@
-//! What stands on the village's small greens: the herb garden's beds, hives and sundial, and the bowls on the court.
+//! What stands on the town's small greens: the herb garden's beds, hives and sundial, and the bowls on the court.
 use super::*;
 
 pub(super) fn draw(ask: &Ask) -> Option<Img> {

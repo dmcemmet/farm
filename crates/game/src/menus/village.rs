@@ -1,4 +1,4 @@
-//! The notice board, village projects, the museum and the shrine.
+//! The notice board, town projects, the museum and the shrine.
 use super::*;
 
 pub(super) fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
@@ -127,7 +127,7 @@ pub(super) fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
     foot(cx, a, b, &[(Act::Back, "Leave")])
 }
 
-/// The notice at a job in the village: what it will be, what it still needs, and who is waiting to come.
+/// The notice at a job in the town: what it will be, what it still needs, and who is waiting to come.
 pub(super) fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
     use sim::works::*;
     let Some(s) = site(id) else { return Out::Close };

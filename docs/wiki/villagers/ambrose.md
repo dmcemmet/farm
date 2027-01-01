@@ -28,7 +28,7 @@ A clockmaker who retired and forgot to stop. Fifty-one clocks, one lost hour, an
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Gable House](../places.md#gablehouse), desk<br>**11:30 am** [Wickmere Village](../places.md#town), back lane<br>**1 pm** [Wickmere Village](../places.md#town), bench<br>**4 pm** [Gable House](../places.md#gablehouse), desk<br>**7 pm** [Gable House](../places.md#gablehouse), table<br>**9 pm** [Gable House](../places.md#gablehouse), in bed |
+| Most days | **8 am** [Gable House](../places.md#gablehouse), desk<br>**11:30 am** [Wickmere Town](../places.md#town), back lane<br>**1 pm** [Wickmere Town](../places.md#town), bench<br>**4 pm** [Gable House](../places.md#gablehouse), desk<br>**7 pm** [Gable House](../places.md#gablehouse), table<br>**9 pm** [Gable House](../places.md#gablehouse), in bed |
 | Rain, or heavy snow | **8 am** [Gable House](../places.md#gablehouse), desk<br>**7 pm** [Gable House](../places.md#gablehouse), table<br>**9 pm** [Gable House](../places.md#gablehouse), in bed |
 | Thursdays | **9 am** [Stone & Stone, Smiths](../places.md#smithy), table<br>**12 pm** [The Dog-Eared Page](../places.md#tearoom), table<br>**4 pm** [Gable House](../places.md#gablehouse), desk<br>**7 pm** [Gable House](../places.md#gablehouse), table<br>**9 pm** [Gable House](../places.md#gablehouse), in bed |
 
@@ -36,7 +36,7 @@ From about six they may be [at the inn](../inn.md) instead, and on Fridays they 
 
 Time off with friends:
 
-- Tuesdays, 11 am to 1 pm: talking with [Juniper](../villagers/juniper.md), [Wickmere Village](../places.md#town), back lane
+- Tuesdays, 5 pm to 6 pm: talking with [Juniper](../villagers/juniper.md), [Wickmere Town](../places.md#town), back lane
 
 Talks most about [Sunniva](../villagers/sunniva.md), [Emeric](../villagers/emeric.md), [Linnea](../villagers/linnea.md), [Greta](../villagers/greta.md), [Barnaby](../villagers/barnaby.md).
 
@@ -44,7 +44,7 @@ Talks most about [Sunniva](../villagers/sunniva.md), [Emeric](../villagers/emeri
 
 | | Chapter | | From | Hearts |
 |---|---|---|---|---|
-| 1 | **The Lost Hour** | Every clock in the village lost the same hour, once. | Spring 4, year 1 | 1 |
+| 1 | **The Lost Hour** | Every clock in the town lost the same hour, once. | Spring 4, year 1 | 1 |
 | 2 | **The Oil Can** | Ambrose has a secret appointment once a month. | Spring 25, year 1 | 2 |
 | 3 | **What Sunniva Can't See** | Ambrose has noticed something about his wife's eyes. | Fall 1, year 1 | 3 |
 | 4 | **A Clock by Touch** | Ambrose is building his wife a clock that she can read with her fingers. | Winter 7, year 1 | 4 |

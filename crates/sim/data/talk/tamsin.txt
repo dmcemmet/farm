@@ -17,7 +17,7 @@ b: Greta told me that this tower's a disgrace. Then she went up it. All of it. A
 b: The boy Finn comes up to look at the gulls. I hold on to the back of his jumper. He's never noticed that I'm shaking.
 b: I went to Bettany's for tea. I'd meant to stay for ten minutes. I'd forgotten what my own voice sounds like when it's having a nice time.
 b: My mother wanted me to go into shops. I'm not good with people who want things.
-b: You can hear the whole village from up there. Not the words. Just the sort of hum it makes. I can tell what day it is.
+b: You can hear the whole town from up there. Not the words. Just the sort of hum it makes. I can tell what day it is.
 b: I like a job that's got a top and a bottom. You know where you are.
 b: There's a mark on the wall, on the hundredth step. It's just where your hand goes, if you're tired. Somebody else's hand wore that. It fits mine.
 c: I was thinking of you on the stairs. Somewhere about seventy. It got me to ninety without noticing.
@@ -114,7 +114,7 @@ f.varley_here+!f.varley_over: He told me that a lamp shouldn't need anybody. I'v
 - I've something to tell you. I've been up those stairs every day for more than ten years, and I don't like heights. I've never once looked down. I look at the horizon, or I look at my feet.
 - I didn't tell Izzy. She found out. She'd seen my knuckles.
 ? What did she say? > +50 +isolde:15 > She said, 'I don't like the dark.' As if it was a swap. So we've got an arrangement. She holds my hand at the top. And I hold hers at the bottom. We meet about halfway, and we both feel quite silly.
-? Have you looked down yet? > +50 +isolde:15 > This morning. She counted me in. 'One. Two. Mind your head.' And I looked. And it was all THERE. It was the whole village, with its chimneys on. I'd been listening to it for years. I'd never known that it was such a nice SHAPE.
+? Have you looked down yet? > +50 +isolde:15 > This morning. She counted me in. 'One. Two. Mind your head.' And I looked. And it was all THERE. It was the whole town, with its chimneys on. I'd been listening to it for years. I'd never known that it was such a nice SHAPE.
 == The Third Hook :: Tamsin has put something new by the lighthouse door.
 - We've had a bit of an addition, here by the door. Emeric made it, and he put a little wave on it. See what you think.
 * Next to the two old hooks, bright and new, there is a third.
@@ -122,7 +122,7 @@ f.varley_here+!f.varley_over: He told me that a lamp shouldn't need anybody. I'v
 ? Is it for me? > +50 > You don't need a hook, you've got a key, and you just drop your coat on Gerald. ...It's for whoever's next. There's a girl called Marrow, who turned up in the rain. She doesn't hang her coat up, and she doesn't throw it. She just holds on to it. So we're waiting, and we've got the kettle on.
 == That's You Done :: Ten years on, you climb the tower with Tamsin at dusk.
 - Come up with me. It's nearly time. I'd like to have you there for it.
-* A hundred and nine steps. She doesn't count them. At the top the four flames are turning, and the last of the sun is going, and window by window the village is putting on its lamps.
+* A hundred and nine steps. She doesn't count them. At the top the four flames are turning, and the last of the sun is going, and window by window the town is putting on its lamps.
 - I used to come up here, and say good night to something that wasn't there. I'd no idea that I was only early.
 ? Say it now. > +50 > * She puts her hand flat on the warm brass. // - I say, 'That's you done.' ...No, wait. I've had that wrong, all these years. That's not what I say to the LAMP. [love]All that time, the lamp was saying it to ME. 'That's you done, Tamsin. You can stop now. You can go down, and have your tea.'
 ? You kept it ready. > +50 > It's not hard, sweeping. Anybody could've done it. ...That's what I used to say. But they didn't, did they? It was me. [love]I did a hundred and nine steps, every day, for a light that I'd never seen. And I'm quite proud of that. ...There, I've said it. Now mind the third step.

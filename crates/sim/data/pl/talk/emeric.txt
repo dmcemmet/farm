@@ -1,8 +1,8 @@
 Uwaga na iskry. One na ciebie nie uważają.
 Nie gawędzę. Robię gwoździe.
 Ma być ostre, proste czy mocne? Dwa naraz tanio. Wszystkie trzy kosztują.
-Ciężkie, co? Po tym poznać, że cię nie oszukuje.
-Zdarzyło ci się kuć gorące żelazo? | Nie. | Jak raz spróbujesz, inaczej spojrzysz na łyżki. | Tak. | Hm. Czyli wiesz. Dobrze. Przysuń sobie beczkę.
+Ciężkie, co? Czyli porządne.
+Zdarzyło ci się kuć gorące żelazo? | Nie. | Jak raz spróbujesz, inaczej spojrzysz na zwykłą łyżkę. | Tak. | Hm. Czyli wiesz. Dobrze. Przysuń sobie beczkę.
 Ta blizna? Wiadro. ...Ludziom mówię, że niedźwiedź.
 Nie jestem zły. Mam taką twarz. Od mrużenia oczu.
 Ogień jeszcze nie wstał. Daj mu godzinę. Mnie też.
@@ -18,21 +18,21 @@ Rowan dał mi sowę. Stoi na półce, nad kowadłem. Widziała już to i owo.
 Podkowa to najprzyjaźniejsza rzecz, jaką robię. Nikt nigdy nikogo podkową nie skrzywdził. Oprócz Jory'ego.
 Ludzie myślą, że kowale lubią ogień. Ognia się nie lubi, ogień się szanuje. Z babcią jest tak samo.
 Babcia zawsze pakuje mi teraz dwa placki. Mówi, że ten drugi jest „dla towarzystwa”. Kiedyś tak nie robiła.
-Skończyłbym godzinę temu. Ciągle patrzyłem na drzwi.
-Słabo mi idzie ze słowami. Zrobiłem ci łopatkę. Czytaj z łopatki.
+Skończyłbym godzinę temu. Ciągle zerkałem na drzwi.
+Słabo mi idzie ze słowami. Zrobiłem ci łopatkę. To chyba mówi samo za siebie.
 Wchodzisz, a ja walę się w kciuk. Czwarty raz w tym tygodniu. Kończą mi się kciuki.
-Chcesz wiedzieć, o czym myślę? | Tak. | Że jak tu jesteś, to w mojej głowie jest ciszej. Normalnie jest tam głośno. Tyle. | O żelazie. | ...No, trochę o żelazie myślałem. I o tobie, mniej więcej po równo. Jak na żelazo to dużo.
+Chcesz wiedzieć, o czym myślę? | Tak. | Że jak tu jesteś, to w mojej głowie jest ciszej. Normalnie jest tam głośno. Tyle. | O żelazie. | ...No, trochę o żelazie. I trochę o tobie. Mniej więcej po równo. Żelazo rzadko ma taką konkurencję.
 Babcia powiedziała: „Bierz się za to wreszcie”. Ja na to: „Za co?” Rzuciła we mnie rękawicą.
 Masz sadzę na twarzy. Nie, tam. Nie ruszaj się, zetrę. ...Teraz jest gorzej. Przepraszam. Ale pasuje ci.
 Zszedłbym z tobą do tej kopalni. Narzekałbym całą drogę. Ale zszedłbym.
 Siadaj przy palenisku. Trzyma ciepło do północy. Ja też, jak jesteś obok.
 W tym miesiącu same pługi, motyki i zawiasy. Wszyscy naraz odkrywają, co im się zepsuło przez zimę.
-W kominie jest gniazdo, więc wygasiłem małe palenisko. Przez to jestem do tyłu z robotą, ale trudno.
+W kominie jest gniazdo, więc wygasiłem małe palenisko. Przez to robota stoi, ale trudno.
 Poszedłem na grań tylko po to, żeby popatrzeć na kwiaty. Nie mów nikomu. ...Następnym razem możesz iść ze mną.
 Gorąco. ...I tyle. Nic więcej nie mam.
 W południe wkładam głowę do końskiego poidła. Koń już się przyzwyczaił.
 Latem nocą przy źródłach jest cicho. Chodzę tam. Jest miejsce.
-Dobre powietrze do roboty, więc przynoś wszystko, co się stępiło. Ciebie to nie dotyczy. Ty masz ostry dowcip.
+Dobre powietrze do roboty, więc przynoś wszystko, co się stępiło. Dowcip możesz zostawić. Ten masz ostry.
 Noże do dyń to moja robota. Myślę o tym w każdą Głuchą Noc. Tyle małych buziek.
 Zrobiłem ci skrobaczkę do butów w kształcie kota. Ma głupią minę. Ściągnąłem ją od Pima.
 Możesz postać przy ogniu. Nie musisz nic kupować. Nikt nie kupuje.
@@ -59,7 +59,7 @@ Minęło dziesięć lat, a twoja pierwsza motyka dalej wisi na tym gwoździu. To
 W czwartki przychodzi Ambrose i siada przy imadle. Mało mówi, ale w zeszłym tygodniu zrobił kółko wielkości soczewicy. Zapomniałem oddychać.
 Robię poręcz dla Barnaby'ego. Hesper chciała na niej lwy, ale lwów nie umiem, więc zrobiłem bardzo poważne koty.
 Bettany sprawdza moje haczyki na kciuku. Tym razem powiedziała: „Mogą być, kochanie”. Cały dzień się cieszyłem.
-Pim chciał miecz. Dałem mu grabie. Dużo liści już poległo.
+Pim chciał miecz. Dałem mu grabie. Już położył trupem sporo liści.
 Sable zamówiła furtkę, która „wygląda, jakby myślała”. Lekko ją wygiąłem. Sable stała przed nią godzinę. Zapłaciła podwójnie.
 Oswin przyszedł po dłuto do uli. Wszystko mi opowiedział o pszczołach. Nic nie zrozumiałem. Po prostu miło było patrzeć, jaki jest szczęśliwy.
 Drzwi od pieca Dot. Zawias. Robię go raz w roku. Płaci mi plackiem i myśli, że jej się upiekło.
@@ -88,7 +88,7 @@ Babcia wie | Greta znalazła kwiaty wnuka.
 Babcia znalazła szufladę. Wszystko wyjęła. Ustawiła na kowadle w rządku. Przez godzinę nic nie mówiła.
 Potem powiedziała: „Łodygi za grube”. I poszła spać.
 Chciała pomóc. | Zrobiłem jeden z cienką łodygą i zostawiłem przy jej kubku. Rano go nie było. Nie pytałem jej o to.
-A są za grube? | ...No. Były. Ma rację. Ona zawsze ma, psiakrew, rację. Teraz wyglądają dużo lepiej.
+A są za grube? | ...No. Były. Ma rację. Ona zawsze ma, psiakrew, rację. Z cieńszymi jest dużo lepiej.
 Brama | Emeric chce zrobić coś dla pomnika.
 Pomnik przy północnej drodze. Nie ma bramy. Wchodzi się tam tak jakby niechcący. To nie w porządku.
 Chcę zrobić bramę. Porządną, z kwiatem dla każdego. Tylko że musiałbym chodzić i pytać ludzi, jaki jest ich kwiat.
@@ -108,7 +108,7 @@ Odmów. | Stracę pieniądze. ...Ale wolę róże. Dobra. Ty napisz list, a ja d
 Niech każda będzie inna. | Nigdy nie zauważy. ...JA zauważę. Sto różnych róż na jednych schodach. To dobre. To jest naprawdę dobre. Podaj młot.
 Rękawice Grety | Greta nie może już pracować, a Emeric nie wie, co powiedzieć.
 Babcia nie może już zacisnąć lewej ręki. Robiła gwóźdź. Jeden gwóźdź. Zajął jej całe rano.
-Udałem, że nie widzę, jak płacze, ale ona wiedziała, że widzę. Nie umiem w takie rzeczy, @. Co się z tym robi?
+Udałem, że nie widzę, jak płacze, ale ona wiedziała, że widzę. Nie znam się na tym, @. Co się wtedy robi?
 Poproś, żeby cię czegoś nauczyła. | Zapytałem o stary sposób składania stali. Mówiła trzy godziny. Ruszałem rękami tylko wtedy, gdy kazała. Jakby miała z powrotem swoje.
 Powiedz po prostu, że widziałeś. | Powiedziałem: „Widziałem”. Ona na to: „Wiem”. I położyła mi tę chorą rękę na ramieniu, i patrzyliśmy trochę w ogień. To było w porządku. To wystarczyło.
 Złe żelazo | Pękł jeden z zawiasów Emerica i o mało nie ucierpiał człowiek.

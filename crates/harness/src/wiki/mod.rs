@@ -43,7 +43,7 @@ const CONTENTS: [(&str, &[(&str, &str, &str)]); 5] = [
         ],
     ),
     (
-        "The village",
+        "The town",
         &[
             ("villagers", "Villagers", "Everybody, with a page each"),
             ("friendship", "Friendship and marriage", "Hearts, gifts and moth pendants"),
@@ -62,7 +62,13 @@ const CONTENTS: [(&str, &[(&str, &str, &str)]); 5] = [
             ("notices", "Notices", "Small jobs for the neighbours"),
         ],
     ),
-    ("The story", &[("story", "Story and scenes", "Four flames, ten years, and every scene")]),
+    (
+        "The story",
+        &[
+            ("story", "Story and scenes", "Four flames, ten years, and every scene"),
+            ("threads", "Story map", "What leads to what, who is in it, and where"),
+        ],
+    ),
 ];
 
 // ---- pieces ----
@@ -172,6 +178,9 @@ fn spot(s: &str) -> String {
         "lantern" => "Long Lantern".into(),
         "mine_gate" => "mine gate".into(),
         "sand" => "on the sand".into(),
+        "deadlamp" => "by the graveyard gate".into(),
+        "chest" => "the sea chest".into(),
+        "gate" | "gate2" => "graveyard gate".into(),
         "pond" => "by the pond".into(),
         "work" => "at work".into(),
         "table2b" => "table".into(),
@@ -202,7 +211,7 @@ fn plural(n: usize, s: &str) -> String {
 fn home() -> String {
     let d = &*DATA;
     let mut o = format!(
-        "# The Wickmere wiki\n\nEverything in *Lanterns of Wickmere*: {} villagers, {} crops, {} fish, {} items, {} recipes, {} notices and {} scenes.\n\n> **Spoilers.** {MOTTO} If you haven't lit the Long Lantern yet, [Getting started](@/start.md) and [Crops](@/crops.md) are safe.\n\n![The village square](../img/town_square.png)\n\n",
+        "# The Wickmere wiki\n\nEverything in *Lanterns of Wickmere*: {} neighbours, {} crops, {} fish, {} items, {} recipes, {} notices and {} scenes.\n\n> **Spoilers.** {MOTTO} If you haven't lit the Long Lantern yet, [Getting started](@/start.md) and [Crops](@/crops.md) are safe.\n\n![The town square](../img/town_square.png)\n\n",
         d.npcs.len(),
         d.crops.len(),
         d.fish.len(),
@@ -251,6 +260,7 @@ pub fn pages() -> Pages {
             "quests" => story::quests(),
             "notices" => story::notices(),
             "story" => story::story(),
+            "threads" => story::threads(),
             x => panic!("wiki: {x} is listed but not written"),
         };
         v.push(page(f, title, body))

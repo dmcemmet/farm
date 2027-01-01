@@ -5,7 +5,7 @@ Dziś mamy jedenaście parasoli i puzon. Jak można zgubić puzon?
 Może komuś znudziło się go dźwigać.
 A ten list leżał na samym dnie worka. Zawieruszył się jeszcze jesienią, biedak.
 A to dopiero! Przecież to list do ciebie.
-Pisze burmistrz wsi Wickmere. „Z wielkim smutkiem zawiadamiam, że zmarła Odile, twoja cioteczna babka. Swoją farmę zapisała tobie”.
+Pisze burmistrz miasteczka Wickmere. „Z wielkim smutkiem zawiadamiam, że zmarła Odile, twoja cioteczna babka. Swoją farmę zapisała tobie”.
 „Zostawiła też dla ciebie list. Trzymam go u siebie, żeby nie zamókł. Dom potrzebuje nowego dachu, a pola dobrej ręki. Przyjedź, jeśli tylko możesz”.
 Cioteczna babka Odile. Co roku przysyłała mi na urodziny miód i dopisywała: „Przyjedź zobaczyć, skąd się bierze”. A ja zawsze odkłada{łem|łam} to na później.
 Długo już tu pracujesz?
@@ -19,11 +19,11 @@ Potem są dwa pociągi i jedna bardzo powolna furmanka, aż wreszcie droga końc
 No, jesteś nareszcie! Uwaga na osty. I na grabie. I... właściwie to na wszystko. Witaj na farmie Wickfield!
 Nazywam się Barnaby Quill, mieszkam przy rynku. A, i jestem tu burmistrzem. Wiecznie zapominam o tym powiedzieć.
 Twoja cioteczna babka Odile gospodarzyła tu sama przez trzydzieści lat. Farmę zapisała właśnie tobie i bardzo pilnowała, żeby nikt tego nie pomylił.
-Odkąd jej nie ma, wszystko trochę zarosło. Wichury zerwały dach ze stodoły i z kurnika, a w domu też brakuje kawałka. We wsi, szczerze mówiąc, wcale nie jest lepiej.
+Odkąd jej nie ma, wszystko trochę zarosło. Wichury zerwały dach ze stodoły i z kurnika, a w domu też brakuje kawałka. W miasteczku, szczerze mówiąc, wcale nie jest lepiej.
 Jak uzbierasz trochę drewna, podejdź do którejś z tych ruin i zobacz, czego tam trzeba. Na dach wejdą już ludzie Brama.
 Burmistrz wciska ci w dłoń zimny żelazny klucz i złożony list.
 W skrzyni znajdziesz narzędzia i piętnaście nasion rzepy od Miny ze sklepu. Spulchnij ziemię, posiej i podlej. Resztą zajmie się natura.
-Do wsi idzie się prosto na wschód. Wpadnij, poznasz wszystkich! Aha, i kładź się spać przed drugą. Po nocach dzieją się tu ostatnio dziwne rzeczy.
+Do miasteczka idzie się prosto na wschód. Wpadnij, poznasz wszystkich! Aha, i kładź się spać przed drugą. Po nocach dzieją się tu ostatnio dziwne rzeczy.
 [vesper_wakes]
 Budzisz się po północy. Między drzewami porusza się światło.
 Och! Och. Ty mnie widzisz? Patrzysz prosto *na* mnie. Nie przeze mnie. Na mnie!
@@ -36,7 +36,7 @@ Kiedy o coś dbasz, na dłoniach zostaje ci Esencja. Przynieś ją do mojej kapl
 Znasz już zaklęcie Rosa! Podlewa ziemię wokół ciebie. (Mana: 2)
 [works_begin]
 O, @! Trafiasz w sam środek kłótni. Co roku na wiosnę to samo. Chodzi o domy.
-Pół wsi stoi zabite deskami. Dachy się pozapadały, podłóg nie ma. Wystarczy się rozejrzeć.
+Pół miasteczka stoi zabite deskami. Dachy się pozapadały, podłóg nie ma. Wystarczy się rozejrzeć.
 Trzydzieści lat temu przyszła taka jedna zima. Zalało kopalnię, latarnia zgasła, a wichury zrywały dachówki jedną po drugiej.
 Ludzie wyjechali na północ, tylko na parę miesięcy. Wszyscy mieli wrócić. Nikt chyba nie postanowił, że nie wróci. Po prostu tak wyszło.
 Co roku obiecujemy sobie, że za rok się za to weźmiemy. Tylko że zawsze brakowało rąk do pracy. No, a teraz mamy o jedną parę więcej.
@@ -47,11 +47,11 @@ Przy każdej kolejnej budowie wywieszę ogłoszenie. Materiały przynoś, jak co
 Zacznijcie od latarni, skarbie. Chciałabym widzieć, z kim rozmawiam.
 [built_barn]
 Tańczyłem w tej stodole latem przed powodzią. Odile zapowiadała kroki ze stryszku. Większość pomyliła.
-Dwieście lat ma ta belka. My jej tylko dotrzymaliśmy towarzystwa.
+Dwieście lat ma ta belka. My ją tylko podparliśmy.
 Pachnie samymi trocinami. Tak nie może być. Przyjdź do mnie w sprawie krowy.
 [built_lamps]
 Wszedłem na TRZY. Te nowe nawet się nie chwieją!
-Raz, dwa, trzy... Zapomniałam już, ile ich było. Można po nich doliczyć się do domu.
+Raz, dwa, trzy... Zapomniałam już, ile ich było. Teraz trafię po nich do domu.
 [built_fountain]
 Posłuchajcie tylko! Nigdy nie mogłam dojść, czego brakuje w tych porankach.
 Mam już dziewięć życzeń. Osiem z nich to to samo życzenie.
@@ -85,7 +85,7 @@ Jestem Nell. Słyszałam, że jest piekarnia bez młynarza, to przyszłam. Było
 Pierwszy nowy dom od trzydziestu lat i pachnie chlebem. Wpadaj o każdej porze. Mówię serio. O czwartej rano. Nie śpię.
 [built_bandstand]
 To ostatnie ogłoszenie z mojej listy. Odwróciłem ją, żeby sprawdzić, czy nie ma czegoś z tyłu.
-Myśleliśmy, że czekamy, aż wieś wróci. A ona czekała tylko, aż ktoś ją poprosi.
+Myśleliśmy, że trzeba czekać, aż miasteczko samo odżyje. A wystarczyło je poprosić.
 Napisałem piosenkę o kimś, kto nosi deski. Ma dziewiętnaście zwrotek. Zaśpiewam cztery.
 Śpiewa wszystkie dziewiętnaście. Nikt nie wychodzi.
 [mine_opens]
@@ -98,7 +98,7 @@ Winda staje co pięć poziomów, jak już tam dotrzesz. Weź miecz. Skałom się
 Z misy kapliczki wspina się zielony ogień i wcale jej nie pali.
 Płomień Korzeni! Och, on wciąż pachnie deszczem!
 W jego świetle widzisz okno wiejskiego domu. Wychylają się z niego dwie roześmiane dziewczynki. Jedna to Odile. Druga ma rude włosy.
-Też ją widzisz. Dobrze. Trzymaj się tego, @. To chce się wymknąć.
+Też ją widzisz. Dobrze. Zapamiętaj to, @. Łatwo to zgubić.
 Znasz już zaklęcie Przyśpieszenie! Pogania twoje uprawy. (Mana: 4)
 [flame_tide]
 O brzegi misy obija się niebieski ogień, jak mały przypływ.
@@ -118,19 +118,19 @@ Pod żebrami osiada ci ciepło. Maksymalne zdrowie +25.
 [flame_frost]
 W misie staje biały ogień, cichy jak padający śnieg.
 Widzisz siedemnastu górników wytaczających się na śnieg. Dziewczyna z lampą liczy ich, uśmiecha się i wraca, by przytrzymać drzwi przed ciemnością.
-Siedemnastu. Byłem dziewiąty. Zawiązała mi własny szalik.
+Siedemnastu. Ja byłem ostatni. Zawiązała mi własny szalik.
 Ona wciąż je trzyma. Na setnym poziomie. Znieś tam wszystkie cztery płomienie, @. Sprowadź ją *do domu*.
 Znasz już zaklęcie Płomień Lampy! Rozbłysk, który parzy Pomrok. (Mana: 3)
 [isolde]
 Ciemność składa się do środka, coraz mniejsza i mniejsza, aż zostaje z niej kobieta w starym płaszczu latarniczki, siedząca na ziemi, bardzo zmęczona.
 ...Czy już rano? Powiedziałam im, że będę je trzymać do rana.
 Jej lampa jest pusta od bardzo dawna. | Już rano. Możesz puścić. | Nie musisz trzymać sama.
-Mogę? Jeśli puszczę, pójdzie w górę. Do domów. Jest zrobiona ze wszystkiego, czego nie potrafili unieść.
+Mogę? Jeśli puszczę, pójdzie w górę. Do domów. Zebrało się w niej wszystko, czego nie potrafili unieść.
 Odile zawsze tak mówiła. „Podziel się ciemnością, Izzy, a zrobi się mała”. Myślałam, że to poezja.
 Wyciągasz przed siebie cztery płomienie. Zapala swoją lampę od twoich dłoni.
-Och. Jesteście, wszyscy. Zapomniałam, jaka *głośna* jest wieś.
+Och. Jesteście, wszyscy. Zapomniałam, jakie *głośne* jest miasteczko.
 [rekindling]
-Cała wieś stoi na Cyplu Latarni. Nikt tego nie organizował. Po prostu wszyscy pamiętali, żeby przyjść.
+Całe miasteczko stoi na Cyplu Latarni. Nikt tego nie organizował. Po prostu wszyscy pamiętali, żeby przyjść.
 Isolde Vane. Wciąż masz moją wstążkę do włosów.
 A ty wciąż masz moją procę, Hesper.
 Panno Vane, ja... my... ja wymazałem panią z księgi.
@@ -146,7 +146,7 @@ Potrzymaj. Nie, *drugi* koniec. Jak puszczę, stoczy się w fale, a ja popłacz�
 Podpierasz na wpół zbudowany kadłub, a Maren wbija ostatni kołek.
 No. I co myślisz? | Jest piękna. | Ona ma się tak przechylać?
 Prawda? Ludzie zwykle mówią „solidna”.
-To *zawadiackie* przechylenie! ...No dobrze, poprawię to przechylenie.
+To *zawadiacki* przechył! ...No dobrze, poprawię.
 Wpadnij, jak będzie pływać. Albo jak nie będzie. Wsparcie przyda mi się tak czy tak.
 [maren_6]
 Maren siedzi na końcu pomostu z małą lampą na kolanach.
@@ -158,7 +158,7 @@ Zostajesz, aż wypali się olej.
 [rowan_2]
 Ćśś. Tam. Najwyższa gałąź. Puszczyk. Pozwala mi patrzeć, jeśli nic nie mówię.
 ...Mówię. Wszystko zepsułem. | Szepnij: „Wciąż tam jest”. | Zahucz do niej.
-No jest. I ty też.
+No jest. I ty też jesteś.
 Ona... ona ci odpowiedziała. Trzy lata, a *mnie* nie odpowiedziała nigdy!
 [rowan_6]
 Synu. Ten warsztat. Mamy. Co wiosnę szlifował go głupiec, który nie umiał powiedzieć dlaczego.
@@ -172,7 +172,7 @@ Przestały drżeć. Niezwykłe. Robisz to zawodowo? | Na polu nie mam sobie rów
 Och. Cóż. Tak. Sadzonkom byłoby miło.
 [sable_6]
 Popatrz. Nie, nad cypel. Widzisz, jak gwiazdy go omijają? Mieszkało tam kiedyś coś jasnego i niebo trzyma mu miejsce.
-Jestem samotna tak jak to niebo. Po cichu, żeby nikomu nie przeszkadzać. Od lat.
+Ja też mam takie puste miejsce. Od lat. Po cichu, żeby nikomu nie przeszkadzać.
 Weź ją za rękę. | Powiedz, że miejsce wciąż czeka.
 Masz lodowatą rękę. Ani się waż jej zabierać.
 To albo astronomia, albo wyznanie. Przyjmuję jedno i drugie.
@@ -183,7 +183,7 @@ Zjad{łeś|łaś} to. Zjad{łeś|łaś} to CAŁE. Dobrze się czujesz? Mrugnij, 
 Rozsądnie! Lubię ludzi z rozsądkiem. Ktoś taki bardzo mi się przyda.
 [toby_6]
 Mamo. Ten list z miasta. Powinienem był ci powiedzieć.
-Otworzyłam go nad parą jeszcze na wiosnę, kochanie. Ćwiczę, jak być dumną i nie płakać. Jak mi idzie?
+Otworzyłam go nad parą jeszcze na wiosnę, kochanie. Ćwiczę, żeby być dumna i nie płakać. Jak mi idzie?
 Płaczesz.
 Płaczę *z dumy*. Jedź albo zostań, haczyk z twoim imieniem i tak się stąd nie ruszy.
 Zostaję. Chcę zostać. I chcę piec z tego, co rośnie na farmie. Na jednej, bardzo konkretnej farmie.
@@ -197,7 +197,7 @@ Zrobiłam odbitkę. Ostatni wers ktoś skuł dłutem. Ktoś się nad tym *naprac
 Rachunek kamieniarza jest pisany ręką mojego ojca. Znalazłam go w teczce „Odwodnienia”.
 Bał się. | Zapytaj go o to.
 Tak. Byłam taka zła, że nie przyszło mi do głowy, że może być człowiekiem.
-Tak. Przy tobie? Przy świadkach gorzej mu idzie kłamanie.
+Tak. Pójdziesz ze mną? Przy świadkach gorzej mu idzie kłamanie.
 [caspian_2]
 Życzenia! Cokolwiek! Ballada? Skoczna? Surowe spojrzenie z podkładem muzycznym?
 Coś prawdziwego. | Piosenka o baronie!
@@ -226,7 +226,7 @@ Heh. To jest nas dwoje.
 Zawias. ...Ozdobny zawias. Z taką małą różą. Nie mów babci.
 [emeric_6]
 Źródła są dobre na oparzenia. I do myślenia. W tym drugim nie jestem za dobry.
-Robię rzeczy na długo. Zawiasy. Furtki. Nie wiem tylko, czy ktoś chciałby na długo tego, kto je robi.
+Robię rzeczy na lata. Zawiasy. Furtki. Nie wiem tylko, czy ktoś chciałby na lata mnie.
 Ja bym chcia{ł|ła}. | Podaj mu ten dobry ręcznik.
 ...No. Dobrze. Włożę teraz na chwilę głowę pod wodę.
 Ty zawsze wiesz, jakie narzędzie podać.
@@ -277,10 +277,10 @@ Sen nie przychodzi. Lampa na stole przygasa, a potem, choć nikt jej nie dotyka,
 Cypel Latarni, trzydzieści lat temu. Tamta Noc.
 Niech pani ją zgasi! Panno Vane, BŁAGAM! Woda idzie do światła! Nie widzi pani, że idzie do światła?
 Nie do światła, Barnaby. Podchodzi kopalnią. Tam na dole są ludzie.
-Wyszło nas siedemnastu, panienko. Windy już nie ma. Tom Stone wciąż jest przy kole.
+Jest ich siedemnastu, panienko. Winda przepadła, a schodów nie mogą znaleźć. Tom Stone stoi przy kole i nie chce odejść.
 W takim razie tę wezmę ze sobą. Ktoś powinien im poświecić.
 Wyjmuje z wielkiej lampy jedną małą. Nie większą niż filiżanka.
-Nie da rady. Nikt nie utrzyma tamtych drzwi.
+Nie da panienka rady! Nikt nie utrzyma tamtych drzwi.
 Muszę je tylko trzymać do rana. Jak długa może być jedna noc?
 Cztery po jedenastej. Za jej plecami staje każdy zegar w Wickmere i czeka.
 Budzisz się na własnym krześle. Świta. Lampa wypaliła się do końca i wciąż jest ciepła.
@@ -288,12 +288,12 @@ Budzisz się na własnym krześle. Świta. Lampa wypaliła się do końca i wci�
 Ktoś stuka łyżką w szklankę. Trochę to trwa. To bardzo uprzejme stukanie.
 Kochani. Sąsiedzi. Mam tu list. Chowałem go za żywopłotem.
 Czy to w sprawie rur?
-Chciałbym. To od Rady Wybrzeża. Piszą, że przywilej Wickmere wygasa, chyba że wieś udowodni, że żyje.
+Chciałbym. To od Rady Wybrzeża. Piszą, że przywilej Wickmere wygasa, chyba że miasteczko udowodni, że żyje.
 Powiedz im, żeby przyjechali tu i to powtórzyli.
 Chcą spisu. Nazwisko z każdego domu, z podpisem. A potem jeszcze raz, za dziesięć lat.
 Nikt się nie odzywa. Słychać ogień.
 Dziesięć lat. Połowa z nas chciała tylko przeczekać zimę.
-Nie wiem, czy została jeszcze wieś, którą można policzyć. Została? | Licz mnie. Zostaję. | Dopiero co tu przyjecha{łem|łam}. | A co będzie, jeśli nie podpiszemy?
+Nie wiem, czy zostało jeszcze miasteczko, które można policzyć. Zostało? | Licz mnie. Zostaję. | Dopiero co tu przyjecha{łem|łam}. | A co będzie, jeśli nie podpiszemy?
 No widzisz, skarbie. To już jest jeden. Po jednym zawsze liczy się łatwiej.
 Najlepszy czas na podpis! Zanim się przeczyta!
 Wtedy usuną nazwę z mapy. Domy zostaną. Znika tylko nazwa. Chyba wolałbym, żeby to były domy.
@@ -303,7 +303,7 @@ Ja! Ja podpiszę! Potrzebne pióro? Przyniosę WSZYSTKIE pióra!
 Spis będzie leżał otwarty na barze, aż każdy znajdzie chwilę. Nie ma pośpiechu. O to w tym właściwie chodzi.
 [roll_signed]
 Czterdzieści nazwisk. Liczyłem dwa razy. Został jeden wiersz, a w tej sali tylko jedna osoba jeszcze się nie podpisała.
-Miała dużo pracy, skarbie. Naprawiała nam wieś.
+Miała dużo pracy, skarbie. Naprawiała nam miasteczko.
 Kolejność jest alfabetyczna, według gospodarstw. Dlatego Wickfield jest na końcu. Mam nadzieję, że się nie gniewasz.
 Podpisujesz. Atrament nad twoim nazwiskiem jest jeszcze mokry. Malutkimi literami stoi tam „Vesper”, a obok odcisk nóżki.
 Czterdzieści jeden. Gdy byłam dziewczynką, nazwiska nie mieściły się na jednej stronie.
@@ -321,7 +321,7 @@ Jest na to formularz. Nie używałam go od trzydziestu lat. Atrament wysechł. |
 Nie. Nie, chcę tu jeszcze chwilę postać. Możesz go przynosić powoli.
 Wpuść ich. Po prostu ich WPUŚĆ. ...Wiesz, chyba tak zrobię.
 Ja wezmę linę! Mam ją! Mam... nikt tego nie widział!
-Piloci mówią, że znów tu ktoś mieszka. Wybrzeże jest długie i ciemne, proszę pani. Dobrze jest mieć dokąd płynąć.
+Piloci mówią, że w Wickmere znów ktoś mieszka. Wybrzeże jest długie i ciemne, proszę pani. Dobrze jest mieć dokąd płynąć.
 Do zmroku przy nabrzeżu stoją jeszcze dwa, a Minie skończyły się skarpetki.
 [the_flood]
 Pada od dziewięciu dni. O zmierzchu rzeka przestaje płynąć do morza i zaczyna wracać.
@@ -355,7 +355,7 @@ W tym zielonym kawałku są moje śliwki.
 I moja trawa, synu. Krowy będą chciały wiedzieć.
 Kochałem każdą drogę, jaką spotkałem. Tę byłoby mi przykro poznać.
 Podobno powinienem mieć zdanie. Miałem ich już kilka. A ty co myślisz, @? | Potrzebujemy drogi. | Potrzebujemy sadu. | A czy to musi być prosta kreska?
-Dziękuję. Wcale nie jest niemiło tak powiedzieć.
+Dziękuję. Nie ma nic złego w tym, że to mówisz.
 Hm. Masz rację. Ale ja też mam.
 Ugotuję ci coś. Ugotuję ci coś OGROMNEGO.
 To będzie potrzebny szybszy wóz. Mówię poważnie.
@@ -367,7 +367,7 @@ Trwa to cały rok i trzydzieści dziewięć listów.
 Za pastwiskiem Greta posadziła pana Plimma w wysokiej trawie. Na kolanach ma mapę, a w ręku śliwkę.
 Jedz.
 Naprawdę powinienem... to wizja lokalna, pani Stone.
-TO jest ta lokalna. Jedz.
+To jest lokalna śliwka. Jedz.
 ...Och.
 To jest moja MINA! Ja też taką miałem! Niczego tu nie sadziłem! Po prostu je znalazłem!
 Gdyby tak... to byłoby jedenaście minut dłużej. Gdyby poszła dookoła. Wzdłuż rzeki.
@@ -396,9 +396,9 @@ I Mina Penhallow. Siedemnaście. To wszystkie głosy. I to jest burmistrz.
 Pani burmistrz. To klucz do drugiej szuflady. Są w niej same herbatniki.
 BYŁY same herbatniki, skarbie. Teraz będą rury.
 To był twój głos, prawda? Był. Czemu mi to robisz? | Bo policzysz jak trzeba. | Bo będziesz to robić, nawet gdy jest nudno. | Głosowa{łem|łam} na zupę.
-Policzę. Dwa razy. Nikt mi tego jeszcze nie powiedział tak, jakby to było coś miłego.
-...To prawie zawsze jest nudne. Z tego to się składa. Och, ty naprawdę to rozumiesz.
-No to dziewięć się wyjaśniło. Zmykaj mi stąd.
+Policzę. Dwa razy. Pierwszy raz ktoś mówi o tym tak, jakby to była zaleta.
+...To prawie zawsze jest nudne. Na tym to polega. Och, ty naprawdę to rozumiesz.
+No to już wiem, skąd te dziewięć. Zmykaj mi stąd.
 [homecoming]
 Przechodzą przez most pieszo, całą trójką, z jednym kufrem na wszystkich. Mężczyzna w czapce co chwila przystaje i patrzy na rzeczy, których już nie ma.
 Witajcie w domu! Nie jestem burmistrzem. Mówię to tylko dlatego, że lubię.
@@ -416,7 +416,7 @@ Możemy pobiec? Mamo, możemy pobiec? Ja biegnę.
 Fundamenty zostawiłem. Waszego domu. Pomyślałem, że może będą komuś potrzebne.
 Tej nocy świeci się w czterech nowych oknach.
 [drought]
-Nie padało od pięćdziesięciu dni. Fontannę przykręcono, ledwie ciurka. Aż dziw, jak można tęsknić za dźwiękiem.
+Nie padało od pięćdziesięciu dni. Fontannę przykręcono, ledwie ciurka. Aż dziw, jak brakuje tego plusku.
 Pół wiadra na dom. Zwierzęta piją pierwsze. I żadnego kłócenia się. ...Nikt się nie kłóci. Wolałabym, żeby ktoś się kłócił.
 Bessamy nie narzeka. I to mnie przeraża.
 Za pustelnią jest źródło. Nigdy nie wyschło. Ledwie się sączy, a z wiadrem to długa droga w dół.
@@ -426,7 +426,7 @@ Trzeba by wielu rąk. | Będę nosić. | A gdyby stanąć w szeregu? Z ręki do 
 Czyli jest nas dwoje. Pójdziemy powoli. Kto się śpieszy, ten rozlewa.
 Jak książki. Podczas powodzi. ...PIM! Leć zapukać do wszystkich drzwi!
 Zatrzymaj ją. Masz własne pyski do napojenia. Ale nie zapomnę, że to powiedzia{łeś|łaś}.
-Zaczynają o świcie. Szereg ciągnie się od furtki pustelni aż do pompy we wsi. Są w nim pięćdziesiąt dwie osoby i jedna koza.
+Zaczynają o świcie. Szereg ciągnie się od furtki pustelni aż do pompy w miasteczku. Są w nim pięćdziesiąt dwie osoby i jedna koza.
 [rain_comes]
 Hesper postawiła na brzegu fontanny czystą szklankę. Robi to co wieczór. Siada obok i czeka.
 Cicho! CICHO, wszyscy! Jaki to kolor?
@@ -492,22 +492,22 @@ I na koniec, bo to alfabetycznie według gospodarstw. @.
 Okazuje się, że to całkiem trudne słowo.
 Tak. Tak, zdaje mi się, że tak.
 Nikt nie musi się rozglądać. Wszyscy wiedzą, gdzie stoisz.
-A więc to już wszyscy. To jest wieś.
+A więc to już wszyscy. Mamy miasteczko.
 Mówiłam im, że to MAŁA armata!
 Rada Wybrzeża odpisuje po miesiącu. List jest bardzo krótki. Stoi w nim: „Odnotowano”. Greta oprawia go w ramkę.
 [varley_comes]
-@! Dobrze, że jesteś. Ten pan przyjechał porannym dyliżansem. Ma plan dla wioski i przywiózł rysunki.
+@! Dobrze, że jesteś. Ten pan przyjechał porannym dyliżansem. Ma plan dla miasteczka i przywiózł rysunki.
 Conrad Varley, firma Varley Światło i Energia. Buduję lampy, które nigdy nie gasną. Największą z nich chciałbym postawić tutaj, w Wickmere.
 Na Cyplu Latarni stanęłaby fabryka z wysokim kominem i jedną wielką lampą. Starą wieżę trzeba by oczywiście rozebrać. W zamian na każdej ulicy świeciłoby się przez całą noc, a trzysta osób miałoby pracę.
 Trzysta? Nas jest ledwie czterdzieścioro, kochany. Gdzie ich pan pomieści?
-W nowych domach, proszę pani. Potrzebowałbym na nie błoni, sadu i tego starego cmentarza przy dolnej ulicy.
+W nowych domach, proszę pani. Potrzebowałbym na nie błoni, sadu i tego starego cmentarza za rzeką.
 Na tym starym cmentarzu leży mój mąż.
 Zostałby przeniesiony z całą troską. Nie jestem okrutny. Uważam tylko, że żywi są ważniejsi od kamieni.
 To ty prowadzisz teraz farmę, prawda? Co o tym sądzisz? | Nie potrzebujemy fabryki. | Dlaczego akurat tutaj?
 Na początku wszyscy tak mówią. A potem widzą swoją ulicę oświetloną od końca do końca i pytają, czemu nie przyjechałem wcześniej.
-Bo pod tą górą leży migot, i to tyle, że wystarczy na oświetlenie całego wybrzeża. I dlatego, że ta wioska wie najlepiej, co się dzieje, kiedy lampa gaśnie.
+Bo pod tą górą leży migot, i to tyle, że wystarczy na oświetlenie całego wybrzeża. I dlatego, że to miasteczko wie najlepiej, co się dzieje, kiedy lampa gaśnie.
 Nic nie jest postanowione! Ma od rady pismo, które pozwala mu przygotować plany. Kiedy będą gotowe, wszyscy nad nimi zagłosujemy.
-Zobaczycie w wiosce paliki z żółtymi wstążkami. Pokazują tylko, co gdzie stanie. Życzę wszystkim miłego dnia.
+Zobaczycie w miasteczku paliki z żółtymi wstążkami. Pokazują tylko, co gdzie stanie. Życzę wszystkim miłego dnia.
 Był bardzo uprzejmy. Ale ani razu nie zapytał, czy my tego chcemy.
 Myślałem, że chodzi o nowe dachy, @. Podpisałem pismo, zanim doczytałem je do końca. Zapytasz ludzi, co o nim myślą? Tobie powiedzą rzeczy, których mnie by nie powiedzieli.
 [varley_offer]
@@ -540,7 +540,7 @@ Nie wtedy, kiedy stoi w złym miejscu, chłopcze. Wtedy jest gorsze niż żadne.
 Tak. Jeden mi powiedział, dawno temu. ...Dobranoc.
 Widzisz, @? Ja już kiedyś widziałam taką twarz. Miał ją człowiek, którego trzydzieści lat temu znalazłam na plaży. Przyjdź do mnie, jak będzie chwila.
 [varley_vote]
-Pod wieżę przyszła cała wioska. Nikt nie przyniósł krzesła, bo nikt nie zamierza zostać długo.
+Pod wieżę przyszło całe miasteczko. Nikt nie przyniósł krzesła, bo nikt nie zamierza zostać długo.
 Wszyscy widzieliście plany. Trzysta miejsc pracy i światło na każdej ulicy. Wykupiłem wasze długi i mógłbym jutro zażądać zwrotu. Wolałbym tego nie robić. Chcę od was tylko jednego słowa: tak.
 To proszę żądać ode mnie! Prędzej będę sprzedawać zupę z taczki, niż zagłosuję na tak ze strachu.
 Pracowałem pod tą górą, panie Varley. To migot trzyma tam ciemność w spokoju. Kto wykopie go do końca, ten się dowie, co powstrzymywał.
@@ -568,3 +568,71 @@ Nie bardzo wiem, jak się z tym miejscem pożegnać. | To proszę się nie żegn
 Bardzo bym chciał. Mógłbym przyjeżdżać piątkowym dyliżansem, jeśli Dot sprzeda mi jeszcze miskę zupy.
 Chyba małe lampy. Po jednej dla każdego portu, we właściwym miejscu. I tym razem najpierw zapytam marynarza. Przyjadę piątkowym dyliżansem i opowiem, jak idzie.
 Daje ci czerwony kamień, przejrzysty jak woda. Miał trafić do wielkiej lampy. Mówi, że teraz to tylko ładny kamień i że bardzo go to cieszy.
+[vault_light]
+W całym miasteczku palą się latarnie, tylko nie ta przy furtce na cmentarz. Stoi pod nią Silas z drabiną na ramieniu.
+Co wieczór koło niej przechodzę. Ludziom mówię, że to przez knot.
+Knotowi nic nie jest. Trzydzieści lat temu założyłem nowy, zamknąłem szkło i więcej tam nie zajrzałem.
+Na krzyżu marynarza jest teraz nazwisko. Joseph Varley. We wtorek przyszedłem przeczytać. Musiałem usiąść.
+Znałem kiedyś jednego Josepha. Miał tydzień. | Kto to był? | Silas, co jest w tej latarni?
+Syn pani, która leży tam, w krypcie. Panny Margery. Wiedziały o tym cztery osoby. Zostałem tylko ja.
+Coś, czego nie chciałem więcej znaleźć. Więc schowałem tam, gdzie poza mną nikt nie zagląda. I sam też przestałem zaglądać.
+Próbowałem powiedzieć to na głos. Dochodzę do tej furtki i dalej nie mogę. Ale chyba potrafię ci pokazać.
+Zapytaj najpierw Juniper, kim była Margery Quill. Polub ją, zanim usłyszysz, co zrobiłem. A potem wróć tu i zajrzyj do latarni.
+[vault_open]
+Zimno tu i bardzo sucho, a ktoś zamiótł podłogę. Trzy grobowce są stare. Ostatni należy do Margery, a obok niego jest puste miejsce.
+Jest pod świecznikiem. Sam to tam położyłem.
+Kartka dobrego papieru, złożona na pół. „Oto testament Margery Quill. Spisał go za mnie Silas Garrow, bo moje ręce do niczego się dziś nie nadają”.
+„Za pieniądze z moich statków ma być kupowana oliwa do latarń w Wickmere i z nich ma być płacona pensja latarnika. Resztę dostaną rodziny moich marynarzy”.
+„Miałam syna. Kiedy skończył tydzień, ojciec odesłał go na północ wybrzeża, do ludzi nazwiskiem Varley. Jest kapitanem mojego najlepszego statku i nie wie, dlaczego właśnie jemu go dałam”.
+„Poprosiłam, żeby wrócił do domu, bo chcę mu to powiedzieć. Kiedy przyjdzie jego czas, niech leży obok mnie. Jest jeszcze miejsce”.
+To było tamtej Nocy. Wszyscy pobiegli do kopalni. Dzwoniła po kogoś i przyszedłem tylko ja.
+Zapytała: „Silas, czy wielkie światło się pali? On będzie go szukał”. Ja widziałem okno, a ona nie. Było czarne.
+Powiedziałem: „Dobrze się pali, panno Margery”. Uśmiechnęła się i zasnęła. Już się nie obudziła.
+Rano Nettie znalazła na piasku marynarza. Nie poszedłem zobaczyć. Nie musiałem.
+Gdybym im to pokazał, musiałbym też powiedzieć, co jej odpowiedziałem. Więc zamknąłem to tutaj i schowałem klucz. | Zrobiłeś to z dobroci. | Trzeba było komuś powiedzieć.
+Tak. Tamtej nocy to była dobroć. Dopiero rano zrobiło się z tego coś innego.
+Wiem. Latarnie gasły jedna po drugiej, bo nie było za co kupić oliwy. A ja wiedziałem, gdzie są pieniądze. Przechodziłem koło nich z bańką.
+Zaniesiesz to Barnaby'emu? Poszedłbym z tobą. Ale odwagi starczyło mi dziś na jedną rzecz i właśnie ją zrobiłem.
+[vault_family]
+Zmierzcha. Latarni przy furtce nikt jeszcze nie zapalił. Pan Varley trzyma kapelusz w rękach.
+Powiedział pan mojej babci, że światło się pali.
+Powiedziałem. Przepraszam. Żałuję tego co wieczór, mniej więcej o tej porze.
+A co ona na to?
+Powiedziała: „To nic mu nie będzie”. I zamknęła oczy.
+Zawsze myślałem, że tylko ja na niego czekam. Stałem w oknie i wydawało mi się, że na całym świecie nikt inny go nie wypatruje.
+Odpowiedziałbym jej tak samo, panie Garrow. Że dobrze się pali.
+Pieniądze ciotki Margery ciągle są w banku. Od trzydziestu lat, na koncie „Latarnie”. Co roku na wiosnę przysyłali nam list, a ja co roku brałem go za reklamę.
+Wystarczy na oliwę i dla każdej rodziny, która kogoś straciła na morzu. I jest twoja pensja, Silas. Za trzydzieści lat.
+Nie chcę jej. Nie zasłużyłem.
+To nie dla ciebie, kochany. To na dach.
+Myślałem o tym, gdzie powinien leżeć mój ojciec. Zostawiła dla niego miejsce. | Mógłby wreszcie leżeć obok niej. | Tam, gdzie jest, dobrze o niego dbano.
+Też tak myślałem. A potem Nettie pokazała mi, że rośnie na nim pierwiosnek. Chyba by nie chciał, żeby go ruszać.
+Tak. To miejsce wybrała Nettie i rośnie tam pierwiosnek. Chyba by nie chciał, żeby go ruszać.
+Dlatego dałem jej jego dziennik pokładowy. Leży w tym pustym miejscu, obok niej. Dzieli ich czterdzieści kroków. Po tylu latach to chyba wystarczająco blisko.
+Bliżej niż większość ludzi.
+Silas zdejmuje z ramienia drabinę i zaczepia ją o latarnię. Potem podaje panu Varleyowi zapałki.
+Dziewięć szczebli. Na trzeci proszę uważać.
+Światło spływa na furtkę, na ścieżkę i na krzyż z kapeluszem. Sięga aż do drzwi krypty.
+Dobrze się pali.
+[temple_found]
+Alder idzie ścieżką w twoją stronę. Nigdy jeszcze nie szedł tak szybko. Patrzy na twoje buty.
+Co ty masz na butach? Przecież to wapno. W kopalni nie ma wapna. Kopałem tam dziewięć lat.
+Gdzie cię poniosło? | Tam na dole jest świątynia. | Do sali z posągami. Każdy trzyma lampę.
+Świątynia. ...Powiesz to jeszcze raz, powoli?
+W dwóch rzędach? Same kobiety i wszystkie patrzą na drzwi?
+Starzy górnicy nam o tym opowiadali. Że jak będziemy kopać dość głęboko, wejdziemy komuś prosto do salonu. Myśleliśmy, że chcą nas tylko rozśmieszyć.
+Nazywali je Strażniczkami z Dołu. Żyły tam, zanim ktokolwiek zbudował wieżę, i pilnowały światła. Dla kogo, tego nikt nie wie.
+Sam bym poszedł. Dwa razy w tym roku doszedłem do bramy i ręka nie chce jej otworzyć.
+Były tam jakieś napisy? Przepiszesz mi je? Nie śpiesz się. Ja nastawię wodę.
+[temple_bell]
+Ktoś przyniósł krzesło. Nikt na nim nie siedzi. Alder stoi przed bramą kopalni i trzyma w rękach dzwon.
+Wyszedłem stamtąd trzydzieści lat temu i od tej pory trzymam wartę. Myślałem, że jak przestanę nasłuchiwać, to wszystko znowu wyjdzie na górę.
+Nikt mnie o to nie prosił. I nikomu o tym nie mówiłem. Więc nie miał mi kto powiedzieć: „Wystarczy, Alder”.
+Wystarczy, Alder.
+Dziękuję, Greto.
+Wkłada jej dzwon w ręce. Greta trzyma go przez chwilę, potem oddaje Hesper, a Hesper podaje go tobie. Jest ciepły.
+„Nie walczymy z ciemnością. Mamy przy niej dyżury”. No, ja swój już odstałem. Czyj jest teraz? | Mój. | Nas wszystkich.
+Tylko do czwartku. Potem Emerica. Rozpiszę grafik.
+Tak. Chyba o to im chodziło. Rozpiszę grafik.
+Biorę poniedziałki. I tak nie śpię.
+Wieszają dzwon obok bramy. Nikt nigdy nie słyszał, żeby zadzwonił. Ale każdy, kto schodzi na dół, kładzie na nim rękę i zawsze jest ciepły.

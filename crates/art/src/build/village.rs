@@ -1,4 +1,4 @@
-//! The village proper: the inn, the bakery and the public buildings.
+//! The town proper: the inn, the bakery and the public buildings.
 use super::*;
 
 pub(super) fn inn(b: &mut B, lot: &Lot) {

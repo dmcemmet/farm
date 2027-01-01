@@ -244,6 +244,7 @@ fn what_comes_loose_waits_until_there_is_room() {
     }
     (w.p.x, w.p.y) = (45.5 * 16.0, 25.6 * 16.0);
     w.pick(45, 24, 0, false);
+    w.drops.truncate(1); // only ever room for one kind of thing
     let lying: u32 = w.drops.iter().map(|d| d.what.n).sum();
     assert!(lying >= 1);
     let stand = |w: &mut World| {
@@ -764,7 +765,7 @@ fn the_village_mends_itself_one_job_at_a_time() {
     assert!(folk.len() >= 7 && folk.iter().all(|i| w.npc_hidden(*i)));
     let door = |m: MapId| static_map(MapId::Town).warps.iter().find(|k| k.to == m).map(|k| (k.x, k.y)).unwrap();
     for s in &SITES {
-        // held back until the village has grown enough
+        // held back until the town has grown enough
         w.renown = RANKS[s.rank as usize - 1].1;
         for _ in 0..=REST {
             w.end_day(false)
@@ -958,7 +959,7 @@ fn the_square_is_square_and_open_on_every_side() {
     }
 }
 
-/// Follow every villager through whole weeks, step by step, and check that they really go where their day says.
+/// Follow every neighbour through whole weeks, step by step, and check that they really go where their day says.
 #[test]
 fn everyone_keeps_to_their_day_for_weeks_on_end() {
     let mut trouble: Vec<String> = vec![];
@@ -1093,9 +1094,9 @@ fn neighbours_jobs_can_all_be_finished() {
     for i in 0..w.npcs.len() {
         w.stats.insert(format!("tale_{i}"), 1);
     }
-    // one each, and three that belong to the matter of Mr Varley
+    // one each, and those that belong to somebody's story
     assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len());
-    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 3);
+    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 6);
     for i in 0..DATA.npcs.len() {
         assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id)
     }
@@ -1133,6 +1134,10 @@ fn neighbours_jobs_can_all_be_finished() {
             if let Some(i) = e.with(k) {
                 w.min = 700.0;
                 w.place_npcs_for_day();
+                while w.private(i) {
+                    w.min += 10.0;
+                    w.place_npcs_for_day()
+                }
                 w.npcs[i].met = true;
                 w.talk(i);
             } else {
@@ -1689,7 +1694,12 @@ fn nothing_stands_in_a_doorway() {
             let r: Vec<char> = r.chars().collect();
             for (x, _) in r.iter().enumerate().filter(|(_, c)| **c == '=') {
                 for k in [x - 1, x + 1] {
-                    assert!(matches!(r[k], '.' | 'r'), "{:?}: {} is in the way at {k},{y}", d.id, r[k])
+                    assert!(
+                        matches!(r[k], '.' | 'r') || d.spots.iter().any(|s| s.0 == r[k] && s.1 == "wc"),
+                        "{:?}: {} is in the way at {k},{y}",
+                        d.id,
+                        r[k]
+                    )
                 }
             }
         }
@@ -1826,6 +1836,10 @@ fn the_matter_of_mr_varley_can_be_seen_through() {
             w.p.map = MapId::FarmHouse;
             w.min = 700.0;
             w.place_npcs_for_day();
+            while w.private(i) {
+                w.min += 10.0;
+                w.place_npcs_for_day()
+            }
             w.npcs[i].met = true;
             w.talk(i);
             for _ in 0..30 {
@@ -1916,4 +1930,119 @@ fn an_empty_bed_goes_back_to_grass() {
         let kept = w.soil.iter().filter(|s| s.1.wild == 0 && (season == 3 || s.0 .0 < 44)).count();
         assert_eq!(kept, if season == 3 { 48 } else { 12 }, "season {season}");
     }
+}
+
+fn scene_at(w: &mut World, id: &str, map: MapId, hour: f32) {
+    w.p.map = map;
+    w.min = hour * 60.0;
+    w.scene = None;
+    w.check_events();
+    assert_eq!(w.scene.as_ref().map(|s| s.id.clone()).as_deref(), Some(id), "on day {}", w.day);
+    finish_scene(w);
+}
+/// Say what there is to say to whoever this step is with.
+fn hear(w: &mut World, id: &str) {
+    let k = w.errands[id].0 as usize;
+    if let Some(i) = sim::errand::errand(id).with(k) {
+        while w.npc_hidden(i) {
+            next_day(w);
+            w.scene = None
+        }
+        w.p.map = MapId::FarmHouse;
+        w.min = 700.0;
+        w.place_npcs_for_day();
+        while w.private(i) {
+            w.min += 10.0;
+            w.place_npcs_for_day()
+        }
+        w.npcs[i].met = true;
+        w.talk(i)
+    } else {
+        w.tick(0.05, &Control::default())
+    }
+    assert!(w.chat.as_ref().is_some_and(|c| c.errand.as_deref() == Some(id)), "{id} step {k}");
+    for _ in 0..30 {
+        if w.chat.is_some() {
+            w.chat_advance(0)
+        }
+    }
+    assert_ne!(w.errands.get(id).map(|e| e.0 as usize), Some(k), "{id} is stuck at {k}");
+}
+fn stand_at(w: &mut World, spot: &str) {
+    let (m, x, y) = resolve_spot(spot).unwrap();
+    w.p.map = m;
+    (w.p.x, w.p.y) = (x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 12.0);
+}
+fn late(flags: &[&str]) -> World {
+    let mut w = world();
+    for e in &DATA.events {
+        if !e.id.starts_with("vault_") && !e.id.starts_with("temple_") {
+            w.seen_events.insert(e.id.clone());
+        }
+    }
+    for f in ["arrived", "vesper_met", "works_begun", "mine_open", "got_sword"].iter().chain(flags) {
+        w.flags.insert(f.to_string());
+    }
+    w.finish_works(&[]);
+    w.day = 41;
+    w
+}
+
+#[test]
+fn what_silas_kept_in_the_lamp() {
+    let mut w = late(&["varley_here", "varley_over", "varley_named"]);
+    assert!(w.closed(MapId::Crypt).is_some() && w.closed(MapId::Wreck).is_some());
+    assert!(!w.street_lamp(17, 24).1);
+    scene_at(&mut w, "vault_light", MapId::Town, 20.0);
+    hear(&mut w, "vault_key");
+    stand_at(&mut w, "town.deadlamp");
+    hear(&mut w, "vault_key");
+    assert!(w.p.count(it("vault_key")) == 1 && w.closed(MapId::Crypt).is_none());
+    scene_at(&mut w, "vault_open", MapId::Crypt, 11.0);
+    assert!(w.p.count(it("testament")) == 1 && w.closed(MapId::Wreck).is_some());
+    hear(&mut w, "testament");
+    hear(&mut w, "testament");
+    assert!(w.closed(MapId::Wreck).is_none());
+    stand_at(&mut w, "wreck.chest");
+    hear(&mut w, "testament");
+    hear(&mut w, "testament");
+    scene_at(&mut w, "vault_family", MapId::Town, 19.0);
+    assert!(w.quests_done.contains("vault") && w.flag("vault_done"));
+    w.min = 1290.0;
+    w.place_npcs_for_day();
+    assert!(w.street_lamp(17, 24).1, "it burns with the others now");
+}
+
+#[test]
+fn the_temple_below() {
+    let mut w = late(&[]);
+    let f = w.temple_floor();
+    w.enter_floor(f);
+    assert!(w.flag("temple_seen") && w.mine.as_ref().is_some_and(|m| m.ladder && m.mons.len() >= 8));
+    let tablets: Vec<(i32, i32)> = w.map(MapId::Mine).props.iter().filter(|p| p.kind == "tablet").map(|p| (p.x, p.y)).collect();
+    w.interact(tablets[0]);
+    assert_eq!(w.stat("temple_read"), 0, "nobody has asked for it yet");
+    scene_at(&mut w, "temple_found", MapId::Mountain, 11.0);
+    w.enter_floor(f);
+    for t in &tablets {
+        w.interact(*t);
+        w.interact(*t)
+    }
+    assert_eq!(w.leg_progress("temple"), (3, 3));
+    hear(&mut w, "temple");
+    w.enter_floor(f);
+    for i in 0..8 {
+        w.hurt_mon(i, 9999, false, (0.0, 0.0))
+    }
+    hear(&mut w, "temple");
+    w.enter_floor(f);
+    w.interact((15, 7));
+    assert!(w.bell_taken());
+    hear(&mut w, "temple");
+    scene_at(&mut w, "temple_bell", MapId::Mountain, 19.0);
+    assert!(w.quests_done.contains("temple"));
+    w.p.health = 50.0;
+    w.p.map = MapId::Mountain;
+    w.enter_mine_gate();
+    assert!(w.p.health > 60.0, "the bell is warm");
 }

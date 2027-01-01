@@ -12,7 +12,7 @@ b: I've knitted you something. It was going to be a hat. It may be a tea cosy. Y
 b: You always wait for me to finish my sentences. Even the ones that I've lost. That's lovely manners.
 b: I had a word this morning, and it flew off before I could use it. If you see it, it's blue, and it means 'long ago'.
 b: Shall I tell you a secret about getting old? | Yes, please. > +8 > You're still nine, inside. It's only the knees that are eighty. I still want to climb that wall. | Will I like it? > +8 > [happy]Not one bit! But you'll be in very good company, dear.
-b: I taught half of this village to knit. You can tell which half. They're the warm ones.
+b: I taught half of this town to knit. You can tell which half. They're the warm ones.
 b: Dot sends me the heel of the loaf. She thinks that I like it. I give it to the ducks. We've been doing it for eleven years, and I'd be so sorry if she stopped.
 b: You have a look of somebody. I'll get it. Don't tell me. ...No. But she was kind, whoever she was.
 b: Juniper asks me such careful questions. I tell her, 'Just ask, dear. I'm old, I'm not a vase.'
@@ -80,6 +80,7 @@ b: Constance Lark's boy brings the post. He still runs the last bit, up to the g
 f.varley_here+!f.varley_over: That Mr Varley is too thin, and he never sits with his back to a window. Somebody frightened that man when he was small.
 f.varley_here+!f.varley_over: There's a yellow ribbon by my husband's grave. I haven't touched it. I've just planted some pansies very close to it.
 f.varley_over: Mr Varley comes to supper when he's here. He asks if he may turn the lamp down a little, for my eyes. I think that's very good of him.
+b: Silas comes by at dusk, and he always tips his cap to the lamp before he lights it. I taught him to read under that one. He was nineteen, and he was so cross with the letter G.
 == What's Your Name, Dear? :: Hesper has good days and bad days.
 - Hello, dear. Now, I do know you, so don't tell me. You're the one with the... oh, bother it.
 ? I'm @. From the farm. > +25 > @. Yes! Of course. @, from the farm, with the kind hands. I'll put you by the kettle. That's where I keep the things I want to find again.

@@ -1,4 +1,4 @@
-//! Street furniture and the things on the village square.
+//! Street furniture and the things on the town square.
 use super::*;
 
 pub(super) fn draw(ask: &Ask) -> Option<Img> {
@@ -633,7 +633,7 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
     Some(finish(im, season == 3))
 }
 
-/// The village square: the street's own cobbles run right through it, with a round terrace of pale flags set into them
+/// The town square: the street's own cobbles run right through it, with a round terrace of pale flags set into them
 /// about the fountain.
 fn plaza(season: usize) -> Img {
     let n = 17 * 16;

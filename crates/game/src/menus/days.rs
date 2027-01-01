@@ -97,7 +97,7 @@ pub(super) fn pick(cx: &mut Cx, w: &mut World, p: &Pick) -> Out {
             cx.window(a, if pot { "Add to the pot" } else { "Choose a gift" });
             let b = a.inset(12);
             let s = if pot {
-                "What will you share with the whole village?".to_string()
+                "What will you share with the whole town?".to_string()
             } else {
                 format!("Your secret friend this year is {}!", DATA.npcs[w.secret_friend()].first)
             };

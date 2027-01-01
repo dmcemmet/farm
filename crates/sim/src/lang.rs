@@ -225,6 +225,13 @@ impl Catalogue {
         if let Some(t) = clock(s) {
             return Some(t);
         }
+        // "10 Copper Bar and 2 Quartz": each of them by itself, or the first number would take the rest for its own
+        for (a, b) in [(", ", ", "), (" and ", " i ")] {
+            let counted = |x: &str| x.split_once(' ').is_some_and(|(n, t)| n.parse::<u32>().is_ok() && self.exact(t).is_some());
+            if s.contains(a) && s.split(a).all(counted) {
+                return Some(s.split(a).map(|x| self.whole(x).unwrap_or(x.into())).collect::<Vec<_>>().join(b));
+            }
+        }
         if let Some(p) = self.patterns.iter().find_map(|p| p.fit(s).map(|g| self.fill(p, &g))) {
             return Some(p);
         }
@@ -331,7 +338,7 @@ const FILES: &[(&str, Kind, &str, &str)] = files![
     "talk/pim.txt" Kind::Talk, "talk/mina.txt" Kind::Talk, "talk/oswin.txt" Kind::Talk, "talk/poppy.txt" Kind::Talk, "talk/bram.txt" Kind::Talk, "talk/greta.txt" Kind::Talk,
     "talk/hollis.txt" Kind::Talk, "talk/edda.txt" Kind::Talk, "talk/alder.txt" Kind::Talk, "talk/nettie.txt" Kind::Talk, "talk/vesper.txt" Kind::Talk, "talk/zephyrine.txt" Kind::Talk,
     "talk/isolde.txt" Kind::Talk, "talk/ottilie.txt" Kind::Talk, "talk/jory.txt" Kind::Talk, "talk/wren.txt" Kind::Talk, "talk/percival.txt" Kind::Talk, "talk/bettany.txt" Kind::Talk,
-    "talk/cass.txt" Kind::Talk, "talk/finn.txt" Kind::Talk, "talk/ambrose.txt" Kind::Talk, "talk/sunniva.txt" Kind::Talk, "talk/tamsin.txt" Kind::Talk, "talk/nell.txt" Kind::Talk, "talk/rufus.txt" Kind::Talk, "talk/varley.txt" Kind::Talk,
+    "talk/cass.txt" Kind::Talk, "talk/finn.txt" Kind::Talk, "talk/ambrose.txt" Kind::Talk, "talk/sunniva.txt" Kind::Talk, "talk/tamsin.txt" Kind::Talk, "talk/nell.txt" Kind::Talk, "talk/rufus.txt" Kind::Talk, "talk/varley.txt" Kind::Talk, "talk/silas.txt" Kind::Talk,
 ];
 
 /// A line of speech, cut the way the game cuts it, without its moods.

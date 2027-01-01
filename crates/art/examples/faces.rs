@@ -1,4 +1,4 @@
-// usage: faces out.png [mood]   every villager on one sheet
+// usage: faces out.png [mood]   every neighbour on one sheet
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let mood = a.get(1).cloned().unwrap_or_default();

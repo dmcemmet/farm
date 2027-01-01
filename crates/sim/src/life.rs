@@ -16,6 +16,8 @@ Doing:
     Fish, Water, Rake, Gather, Feed,
     // time off
     Read, Knit, Paint, Carve, Skim, Play, Pray, Spyglass, Picnic, Kite, Catch,
+    // looking after oneself, and after the lamps and the letters
+    Wash, Bathe, Privy, Light, Deliver,
 }
 use Doing::*;
 impl Doing {
@@ -31,6 +33,13 @@ impl Doing {
 
 /// Who does what where. The first line that fits wins; `*` is anybody.
 const LIVES: &[(&str, &str, Doing)] = &[
+    ("*", ".wc", Privy),
+    ("*", ".bath", Bathe),
+    ("*", ".wash", Wash),
+    ("silas", "town.lamp", Light),
+    ("*", "town.at_", Deliver),
+    ("rufus", "farm.mailbox", Deliver),
+    ("silas", "lodge.table", Tinker),
     // the inn by day
     ("*", "inn.kitchen", Knead),
     ("*", "inn.kitchen2", Cook),
@@ -167,7 +176,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
 
 // ---------------------------------------------------------------- evenings at the Lantern Rest
 /// Everybody's own chair.
-pub const SEATS: [(&str, i32, i32); 32] = [
+pub const SEATS: [(&str, i32, i32); 33] = [
     // along the bar, and either side of the fire
     ("greta", 22, 6),
     ("emeric", 23, 6),
@@ -180,6 +189,7 @@ pub const SEATS: [(&str, i32, i32); 32] = [
     ("oswin", 5, 11),
     ("poppy", 3, 10),
     ("barnaby", 4, 10),
+    ("silas", 3, 12),
     // the long table
     ("hollis", 11, 11),
     ("bram", 19, 11),
@@ -224,7 +234,7 @@ impl World {
         }
         Some((1080, if self.weekday() == FRIDAY { 1410 } else { 1290 }))
     }
-    /// The village is in for supper.
+    /// The town is in for supper.
     pub fn inn_evening(&self) -> bool {
         self.inn_hours().is_some_and(|(a, b)| (a..b).contains(&(self.min as u32)))
     }
@@ -296,7 +306,7 @@ impl World {
             .map(|p| if p.kind == "bench" { Dir::Down } else { [Dir::Down, Dir::Right, Dir::Left, Dir::Up][p.var as usize % 4] })
     }
 
-    /// What a villager is busy with, and which way they face to do it. Nothing while they walk or sleep.
+    /// What a neighbour is busy with, and which way they face to do it. Nothing while they walk or sleep.
     pub fn doing(&self, i: usize) -> Option<(Doing, Dir)> {
         let n = &self.npcs[i];
         if n.moving || !n.path.is_empty() && n.stroll == 0 || self.asleep(i) {
@@ -338,6 +348,12 @@ impl World {
         if n.goal.ends_with(".table") && ((7.0..9.0).contains(&h) || (12.0..13.0).contains(&h) || (18.0..19.5).contains(&h)) {
             d = Eat
         }
+        if n.goal.contains(".table")
+            && crate::habits::trade(n.map).is_some_and(|t| t.keepers[0] == id)
+            && (12.0..14.0).contains(&h)
+        {
+            d = Eat
+        }
         if self.p.map.outdoor() && self.raining() && matches!(d, Read | Paint | Write | Knit | Strum | Learn | Carve) {
             d = Idle
         }
@@ -376,6 +392,13 @@ impl World {
             if matches!(d, Paint | Chop | Dig | Rake | Sweep | Water | Feed | Knit | Net) {
                 return if (i + t.0 as usize) % 2 == 0 { Dir::Right } else { Dir::Left };
             }
+            if d == Light {
+                let lamp = n.goal.strip_prefix("town.lamp").and_then(|k| k.parse::<usize>().ok()).map(|k| crate::lamps::ROUTE[k]);
+                return lamp.map_or(Dir::Up, |l| Dir::of((l.0 - t.0) as f32, (l.1 - t.1) as f32));
+            }
+            if matches!(d, Deliver | Wash) {
+                return if n.map == MapId::Farm { Dir::Left } else { Dir::Up };
+            }
             let solid = |x: i32, y: i32| m.is_solid(t.0 + x, t.1 + y);
             if n.map.outdoor() && !n.goal.contains(".work_") {
                 return Dir::Down;
@@ -401,7 +424,7 @@ impl World {
             if self.cheer_in <= 0.0 {
                 self.raise_glasses()
             }
-            // the best chair in the village
+            // the best chair in the town
             if self.p.seat.is_some() && self.p.stamina < self.p.max_stamina && self.stat("rested") < (self.day + 1) * 1000 + 60 {
                 let was = self.stat("rested").max((self.day + 1) * 1000);
                 self.p.rest += dt;

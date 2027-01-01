@@ -1,4 +1,4 @@
-//! The villagers: an index, a page each, and how to get on with them.
+//! The neighbours: an index, a page each, and how to get on with them.
 use super::*;
 use sim::life::Doing;
 use sim::tale::*;
@@ -75,7 +75,7 @@ pub(super) fn friendship() -> String {
     let _ = writeln!(o, "{} can be courted.\n", list(DATA.npcs.iter().enumerate().filter(|n| n.1.romance), |(i, _)| who(i)));
     let _ = writeln!(
         o,
-        "1. Single villagers stop at eight hearts until you're a couple. Each has a scene of their own at two hearts and another at six.\n2. Once somebody is at six hearts, Mina stocks the {}. Give it at seven hearts or more.\n3. At ten hearts, give them a {} from Zephyrine's cart ({}g). Your farmhouse needs to have been made bigger once.\n4. The wedding is three days later, on the farm road, and everybody comes. They move in with you, and still go to the inn on Fridays.\n",
+        "1. Single neighbours stop at eight hearts until you're a couple. Each has a scene of their own at two hearts and another at six.\n2. Once somebody is at six hearts, Mina stocks the {}. Give it at seven hearts or more.\n3. At ten hearts, give them a {} from Zephyrine's cart ({}g). Your farmhouse needs to have been made bigger once.\n4. The wedding is three days later, on the farm road, and everybody comes. They move in with you, and still go to the inn on Fridays.\n",
         pic(it("bouquet")),
         pic(it("moth_pendant")),
         *village::PENDANT

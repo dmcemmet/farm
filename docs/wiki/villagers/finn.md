@@ -28,17 +28,17 @@ Bettany and Cass's boy, and at present a gull. It's going very well.
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Wickmere School](../places.md#school), seat<br>**1:30 pm** [Wickmere Village](../places.md#town), playground<br>**4 pm** [Wickmere Village](../places.md#town), quay<br>**6 pm** [The Net Loft](../places.md#netloft), table<br>**8 pm** [The Net Loft](../places.md#netloft), in bed |
+| Most days | **8 am** [Wickmere School](../places.md#school), seat<br>**1:30 pm** [Wickmere Town](../places.md#town), playground<br>**4 pm** [Wickmere Town](../places.md#town), quay<br>**6 pm** [The Net Loft](../places.md#netloft), table<br>**8 pm** [The Net Loft](../places.md#netloft), in bed |
 | Rain, or heavy snow | **8 am** [Wickmere School](../places.md#school), seat<br>**3 pm** [The Net Loft](../places.md#netloft), table<br>**8 pm** [The Net Loft](../places.md#netloft), in bed |
-| Saturdays | **9 am** [Wickmere Village](../places.md#town), jetty<br>**12 pm** [Wickmere Village](../places.md#town), shore<br>**4 pm** [Wickmere Village](../places.md#town), fountain<br>**6 pm** [The Net Loft](../places.md#netloft), table<br>**8 pm** [The Net Loft](../places.md#netloft), in bed |
-| Sundays | **9 am** [Lampwater Beach](../places.md#beach), tidepool<br>**1 pm** [Wickmere Village](../places.md#town), playground<br>**5 pm** [The Net Loft](../places.md#netloft), table<br>**8 pm** [The Net Loft](../places.md#netloft), in bed |
+| Saturdays | **9 am** [Wickmere Town](../places.md#town), jetty<br>**12 pm** [Wickmere Town](../places.md#town), shore<br>**4 pm** [Wickmere Town](../places.md#town), fountain<br>**6 pm** [The Net Loft](../places.md#netloft), table<br>**8 pm** [The Net Loft](../places.md#netloft), in bed |
+| Sundays | **9 am** [Lampwater Beach](../places.md#beach), tidepool<br>**1 pm** [Wickmere Town](../places.md#town), playground<br>**5 pm** [The Net Loft](../places.md#netloft), table<br>**8 pm** [The Net Loft](../places.md#netloft), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Saturdays, 10 am to 12 pm: playing catch with [Pim](../villagers/pim.md), [Wickmere Village](../places.md#town), playground
-- Mondays, 2 pm to 4 pm: flying a kite with [Poppy](../villagers/poppy.md), [Wickmere Village](../places.md#town), playground
+- Saturdays, 10 am to 12 pm: playing catch with [Pim](../villagers/pim.md), [Wickmere Town](../places.md#town), playground
+- Mondays, 2 pm to 4 pm: flying a kite with [Poppy](../villagers/poppy.md), [Wickmere Town](../places.md#town), playground
 
 Talks most about [Percival](../villagers/percival.md), [Sunniva](../villagers/sunniva.md), [Poppy](../villagers/poppy.md), [Ambrose](../villagers/ambrose.md), [Tamsin](../villagers/tamsin.md).
 
@@ -61,7 +61,7 @@ Talks most about [Percival](../villagers/percival.md), [Sunniva](../villagers/su
 
 | Scene | When | What happens |
 |---|---|---|
-| **The Noise** | in [Wickmere Village](../places.md#town), 4 hearts with [Finn](../villagers/finn.md), 1 pm to 6 pm | To join the flock you have to do the noise. |
+| **The Noise** | in [Wickmere Town](../places.md#town), 4 hearts with [Finn](../villagers/finn.md), 1 pm to 6 pm | To join the flock you have to do the noise. |
 
 ### Notices
 

@@ -49,7 +49,7 @@ Everybody has at least a hundred things to say, depending on how well they know 
 
 [Maren](villagers/maren.md), [Rowan](villagers/rowan.md), [Sable](villagers/sable.md), [Toby](villagers/toby.md), [Juniper](villagers/juniper.md), [Caspian](villagers/caspian.md), [Linnea](villagers/linnea.md), [Emeric](villagers/emeric.md) can be courted.
 
-1. Single villagers stop at eight hearts until you're a couple. Each has a scene of their own at two hearts and another at six.
+1. Single neighbours stop at eight hearts until you're a couple. Each has a scene of their own at two hearts and another at six.
 2. Once somebody is at six hearts, Mina stocks the <img src="img/items/bouquet.png" alt="" width="24">&nbsp;[Bouquet](items.md#bouquet). Give it at seven hearts or more.
 3. At ten hearts, give them a <img src="img/items/moth_pendant.png" alt="" width="24">&nbsp;[Moth Pendant](items.md#moth_pendant) from Zephyrine's cart (5000g). Your farmhouse needs to have been made bigger once.
 4. The wedding is three days later, on the farm road, and everybody comes. They move in with you, and still go to the inn on Fridays.

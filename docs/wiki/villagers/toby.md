@@ -28,16 +28,16 @@ Dot and Gus's elder son, up at four every morning to bake. A grand bakery in the
 
 | When | Where |
 |---|---|
-| Most days | **6 am** [The Lantern Rest](../places.md#inn), kitchen<br>**10:30 am** [Wickmere Village](../places.md#town), market<br>**1:30 pm** [Wickmere Village](../places.md#town), square<br>**3:30 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**8 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
+| Most days | **6 am** [The Lantern Rest](../places.md#inn), kitchen<br>**10:30 am** [Wickmere Town](../places.md#town), market<br>**1:30 pm** [Wickmere Town](../places.md#town), square<br>**3:30 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**8 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
 | Rain, or heavy snow | **6 am** [The Lantern Rest](../places.md#inn), kitchen<br>**2 pm** [Penhallow's General](../places.md#store), shelf<br>**3:30 pm** [The Lantern Rest](../places.md#inn), kitchen<br>**8 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
 | Fridays | **6 am** [The Lantern Rest](../places.md#inn), kitchen<br>**5 pm** [The Lantern Rest](../places.md#inn), counter<br>**11:30 pm** [Upstairs at the Inn](../places.md#inn_up), in bed |
-| After moving into the bakery | **6 am** [Fennick & Fell, Bakers](../places.md#bakery), oven<br>**9 am** [Fennick & Fell, Bakers](../places.md#bakery), counter<br>**5 pm** [Wickmere Village](../places.md#town), fountain<br>**6:30 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Fennick & Fell, Bakers](../places.md#bakery), in bed |
+| After moving into the bakery | **6 am** [Fennick & Fell, Bakers](../places.md#bakery), oven<br>**9 am** [Fennick & Fell, Bakers](../places.md#bakery), counter<br>**5 pm** [Wickmere Town](../places.md#town), fountain<br>**6:30 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Fennick & Fell, Bakers](../places.md#bakery), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Thursdays, 1:30 pm to 3 pm: gathering herbs with [Oswin](../villagers/oswin.md), [Wickmere Village](../places.md#town), garden
+- Thursdays, 5 pm to 6 pm: gathering herbs with [Oswin](../villagers/oswin.md), [Wickmere Town](../places.md#town), garden
 
 Talks most about [Nell](../villagers/nell.md), [Hesper](../villagers/hesper.md), [Pim](../villagers/pim.md).
 
@@ -53,7 +53,7 @@ Talks most about [Nell](../villagers/nell.md), [Hesper](../villagers/hesper.md),
 | 6 | **Too Much** | Toby works too hard and finally asks for help. | Summer 9, year 3 | 5 |
 | 7 | **The Competition** | Toby entered a grand baking contest and came fourth. | Summer 27, year 4 | 6 |
 | 8 | **Dot's Chair** | Toby's mother is slowing down, and he's worried. | Winter 9, year 5 | 6 |
-| 9 | **The Little Baker** | A child in the village wants to learn from Toby. | Winter 5, year 7 | 7 |
+| 9 | **The Little Baker** | A child in the town wants to learn from Toby. | Winter 5, year 7 | 7 |
 | 10 | **Until the Light Comes Round** | Ten years on, Toby wrote a new line on the recipe card. | Spring 1, year 10 | 7 |
 
 ### Scenes

@@ -10,7 +10,7 @@ a+noon: There's soup. There's always soup. It's the same soup. I just keep putti
 a+eve: He'll be in soon. I don't need a clock. The floorboards sort of brace themselves.
 a+rain: I've washing on every chair in the house. We're having our tea standing up.
 b: Cass said eleven words at breakfast. I counted. I nearly wrote to his mother.
-b: Edda and me sit on a Wednesday. She weaves, and I knot, and we put the whole village right by four o'clock.
+b: Edda and me sit on a Wednesday. She weaves, and I knot, and we put the whole town right by four o'clock.
 b: You know what's funny about a net? You can undo every knot in it but one, and it'd still be a net. A bit daft, but still a net.
 b: Did your mum teach you anything useful? | A few things. > +8 > Mine taught me to knot, and to never go to bed cross. I've had some very late nights. | I'm still working it out. > +8 > Aren't we all, love? I was thirty before I found out that she'd been making it up.
 b: Finn's got a loose tooth. He wants to give it to a crab. He says that the crab's got more use for it.
@@ -77,6 +77,7 @@ c: Maren's never had a mum to tell her that her coat's done up wrong. So I tell 
 fall+b: Mina and me are in a war. She overpays me, and I over-fish her. I sent up eleven mackerel on Tuesday. That'll teach her.
 winter+b: Sable knocked on the door, in the snow, with a jar for Finn's chest. She wouldn't stop. She said she was 'passing'. It's a mile and a half. In that HAT.
 y6+c: One of the new lasses said, 'How do you know everybody?' I said, 'I just did up their buttons, love.'
+a: I leave a loaf on old Silas's step of a Monday. He thinks it's a spare. I've never had a spare in my life, with that lot to feed!
 == The Cup :: Bettany once packed to leave Wickmere and changed her mind.
 - See that cup, the one with the chip? That's the cup that I told you about, from when I was going to leave.
 - We were off. Up the coast. There was a job in the rope works. I'd got everything in boxes. I came down to get the last one. And there's Cass, sitting on the floor, with this cup in his hand. He'd unpacked it. He'd made me a tea.

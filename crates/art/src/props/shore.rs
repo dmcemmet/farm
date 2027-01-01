@@ -262,7 +262,7 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             return Some(im);
         }
         "lantern_tower" => {
-            // the tallest thing in the village: a garden and three slate steps, a tapering shaft, a gallery, the lamp room
+            // the tallest thing in the town: a garden and three slate steps, a tapering shaft, a gallery, the lamp room
             im = Img::new(100, 244);
             let cx = 50.0f32;
             let g = ramp([0x5a9a48, 0x4c8c40, 0x9a8a40, 0xc8d4dc][season]);
@@ -515,6 +515,52 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             }
             im.ell(14.0, 21.0, 4.0, 2.0, g[0]);
             return Some(im.outlined());
+        }
+        "cairn" => {
+            im = Img::new(24, 30);
+            for (i, (y, r)) in [(25.0f32, 9.0f32), (19.5, 7.2), (14.5, 5.6), (10.0, 4.0), (6.0, 2.6)].into_iter().enumerate() {
+                let c = [0x8c8a86u32, 0x9c968c, 0x848890, 0xa49c8c, 0x908c88][i];
+                im.ball(12.0 + [0.0, 0.8, -0.6, 0.5, 0.0][i], y, r, r * 0.52, c)
+            }
+        }
+        "waterfall" => {
+            // four tiles wide, over a ledge, and a smoke of spray where it lands
+            im = Img::new(78, 70);
+            let f = frame as i32;
+            for y in 4..62 {
+                for x in 7..71 {
+                    let edge = (x - 7).min(70 - x);
+                    if edge < (hash(y / 5, (x > 25) as i32, 11) % 3) as i32 {
+                        continue;
+                    }
+                    let fall = (y * 2 - f * 8 + (hash(x / 3, 0, 12) % 16) as i32).rem_euclid(16);
+                    let l = if fall < 3 {
+                        1.5
+                    } else if fall < 6 {
+                        0.7
+                    } else {
+                        0.0
+                    } + if x % 7 == 3 { -0.5 } else { 0.0 }
+                        - if edge < 3 { 0.6 } else { 0.0 }
+                        + if y < 9 { 0.9 } else { 0.0 };
+                    im.set(x, y, tone(rgb(if season == 3 { 0x9cc0d4 } else { 0x6aacd0 }), l))
+                }
+            }
+            // the rock it has worn smooth on either side
+            for s in [0, 1] {
+                for k in 0..7 {
+                    let y = 8.0 + k as f32 * 8.2;
+                    let r = 4.2 + (hash(k, s, 15) % 3) as f32 * 0.7;
+                    let x = if s == 0 { 5.0 } else { 72.0 };
+                    im.ball(x, y, r, r * 1.1, if k == 0 { 0x6c8c50 } else { [0x84776a, 0x776c62, 0x8c8074][k as usize % 3] })
+                }
+            }
+            for i in 0..26 {
+                let x = 9 + (hash(i, f / 2, 13) % 60) as i32;
+                let y = 57 + (hash(i, f / 2, 14) % 9) as i32;
+                im.ell(x as f32, y as f32, 2.6, 1.6, 0xd0f0f8fc)
+            }
+            return Some(im);
         }
         "searock" => return Some(skerry(var % 6, season, o)),
         "wreck" => {

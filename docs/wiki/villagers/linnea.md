@@ -6,7 +6,7 @@
 
 > Doctor Frost. Linnea, when I'm off duty, which I'm told will happen one day. Are you eating properly?
 
-The village doctor. Looks after everybody and forgets that she counts. Disapproves of Sable's tonics, mostly because they work.
+The town doctor. Looks after everybody and forgets that she counts. Disapproves of Sable's tonics, mostly because they work.
 
 | | |
 |---|---|
@@ -28,15 +28,15 @@ The village doctor. Looks after everybody and forgets that she counts. Disapprov
 
 | When | Where |
 |---|---|
-| Most days | **8 am** [Wickmere Clinic](../places.md#clinic), counter<br>**1 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**4 pm** [Wickmere Village](../places.md#town), herbs<br>**6 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**9:30 pm** [Wickmere Clinic](../places.md#clinic), in bed |
-| Tuesdays | **8 am** [Wickmere Clinic](../places.md#clinic), counter<br>**12 pm** [The Quills' House](../places.md#manor), parlor<br>**3 pm** [Lampwater Beach](../places.md#beach), tidepool<br>**6 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**9:30 pm** [Wickmere Clinic](../places.md#clinic), in bed |
+| Most days | **8 am** [Wickmere Clinic](../places.md#clinic), counter<br>**1 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**3 pm** [Wickmere Clinic](../places.md#clinic), counter<br>**5 pm** [Wickmere Town](../places.md#town), herbs<br>**6:30 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**9:30 pm** [Wickmere Clinic](../places.md#clinic), in bed |
+| Tuesdays | **8 am** [Wickmere Clinic](../places.md#clinic), counter<br>**5 pm** [The Quills' House](../places.md#manor), parlor<br>**6:30 pm** [Wickmere Clinic](../places.md#clinic), desk<br>**9:30 pm** [Wickmere Clinic](../places.md#clinic), in bed |
 | Fridays | **8 am** [Wickmere Clinic](../places.md#clinic), counter<br>**5 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Wickmere Clinic](../places.md#clinic), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
 
 Time off with friends:
 
-- Thursdays, 4 pm to 6 pm: gathering herbs with [Sable](../villagers/sable.md), [Wickmere Village](../places.md#town), garden
+- Thursdays, 5 pm to 6 pm: gathering herbs with [Sable](../villagers/sable.md), [Wickmere Town](../places.md#town), garden
 
 Talks most about [Sable](../villagers/sable.md), [Dot](../villagers/dot.md), [Barnaby](../villagers/barnaby.md), [Oswin](../villagers/oswin.md), [Bram](../villagers/bram.md).
 
@@ -49,7 +49,7 @@ Talks most about [Sable](../villagers/sable.md), [Dot](../villagers/dot.md), [Ba
 | 3 | **The City Hospital** | Linnea has been offered an important post in the city. | Fall 1, year 1 | 3 |
 | 4 | **The Answer** | Linnea turned the city down and explained why. | Winter 7, year 1 | 4 |
 | 5 | **Tomas's Frogs** | Linnea did something to remember her patient. | Summer 11, year 2 | 5 |
-| 6 | **The Night School** | Linnea is training the village to look after one another. | Summer 9, year 3 | 5 |
+| 6 | **The Night School** | Linnea is training the town to look after one another. | Summer 9, year 3 | 5 |
 | 7 | **Doctor, Heal Thyself** | Linnea fell ill and had to let herself be looked after. | Summer 27, year 4 | 6 |
 | 8 | **Her Mother's Bag** | Linnea's mother came to visit the clinic. | Winter 9, year 5 | 6 |
 | 9 | **The Second Doctor** | A new doctor came to work alongside Linnea. | Winter 5, year 7 | 7 |

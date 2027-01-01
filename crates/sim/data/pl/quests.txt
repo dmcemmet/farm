@@ -3,7 +3,7 @@ start_plant: Pierwsze rzędy | Posadź i zbierz pięć plonów.
 start_talk: Dobrzy sąsiedzi | Przedstaw się dziesięciu osobom w Wickmere.
 start_board: Wiele rąk | Osiągnij 2. rangę miasteczka: sprzedawaj towary i spełniaj prośby.
 start_rod: Pożyczona wędka | Odile pożyczyła wędkę Maren, szkutniczce, i wędka nigdy nie wróciła. Zapytaj o nią na molo.
-start_fish: Na ryby | Złów trzy ryby. Rzeka we wsi to dobry początek.
+start_fish: Na ryby | Złów trzy ryby. Rzeka w miasteczku to dobry początek.
 start_smelt: Gorący metal | Wytop w piecu sztabkę miedzi.
 start_upgrade: Lepsze ostrze | Zleć Emericowi ulepszenie narzędzia.
 start_animal: Małe kopytka | Napraw stary kurnik na wschód od domu, a potem kup zwierzę od Hollisa.
@@ -33,3 +33,5 @@ work_hearth: Zimne palenisko | Oczyść komin i rozpal pierwszy ogień od lat.
 work_coop: Stary kurnik | Napraw kurnik Odile na wschód od domu.
 work_barn: Stara stodoła | Napraw wielką stodołę na wschodnim końcu farmy.
 varley: Świetlana przyszłość | Pan Varley chce zbudować fabrykę na Cyplu Latarni. Dowiedz się, co myślą o tym ludzie i o co mu naprawdę chodzi.
+vault: Latarnia przy furtce | Silas nie chce zapalać latarni przy cmentarzu. Dowiedz się, co w niej schował i komu trzeba było o tym powiedzieć.
+temple: Strażniczki z Dołu | Pod sześćdziesiątym poziomem kopalni jest świątynia. Alder długo czekał, żeby o niej usłyszeć.
