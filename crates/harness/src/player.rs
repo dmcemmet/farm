@@ -547,8 +547,8 @@ impl Player {
                 self.swing();
                 if self.w().soil.get(&t).is_some_and(|s| s.water) {
                     self.did("watered")
-                } else if self.w().p.tile() == t {
-                    // slid on to it while turning: step off and try again
+                } else if self.w().target_tile(None) != t {
+                    // slid on to it or past it while turning: step off and try again
                     self.wait(4)
                 } else {
                     self.wrong.insert(format!("the can misses {t:?} from {:?}", self.w().p.tile()));

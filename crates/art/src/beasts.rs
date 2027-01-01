@@ -514,11 +514,11 @@ fn jelly(im: &mut Img, a: u32, b: u32, p: P) {
     // fine stinging threads, and four thick frilled arms in front of them
     for i in 0..9 {
         let x0 = C - rx * 0.85 + i as f32 * rx * 0.21;
-        let n = 17 + (i * 5 % 7) as i32;
+        let n = 17 + (i * 5 % 7);
         for j in 0..n {
             let v = j as f32;
             let x = x0 + (p.t + v * 0.28 + i as f32).sin() * (v * 0.16) + (x0 - C) * v * 0.012 * (1.0 + p.hit * 2.0);
-            im.set(x as i32, (y + 2.0 + v) as i32, if (j + i as i32) % 4 == 0 { rb[4] } else { ra[1] })
+            im.set(x as i32, (y + 2.0 + v) as i32, if (j + i) % 4 == 0 { rb[4] } else { ra[1] })
         }
     }
     for i in 0..4 {

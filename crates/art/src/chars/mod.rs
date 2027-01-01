@@ -183,19 +183,20 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             im.rect(c + 8, ty - 8, 3, 2, ramp(0x7a4a30)[1])
         }
     }
-    // two scabbards on the back, with their hilts up over the right shoulder
+    // two scabbards crossed on the back, with a hilt up over each shoulder
     let blades = |im: &mut Img| {
         for (k, (wrap, steel)) in [(0x6a4630u32, 0xd8dce0u32), (0x3c3430, 0x9c9488)].into_iter().enumerate() {
             let k = k as i32;
-            let (dx, dy) = if side { (-6 - k * 3, k * 2) } else { (k * 3 - back as i32 * k * 6, k * 2) };
+            let (dx, dy) = if side { (-6 - k * 3, k * 2) } else { (0, 0) };
+            let over = |x: i32| if k == 1 { 2 * c - 2 - x } else { x };
             let at = |t: i32| {
                 let y = ty - 7 + dy + t;
                 if side {
                     (c + dx - t / 7 + 1, y)
                 } else if back {
-                    (c + 10 - t * 3 / 4 + dx, y - 1)
+                    (over(c + 10 - t * 4 / 5), y - 1)
                 } else {
-                    (c - 12 + t / 2 - dx, y - 1)
+                    (over(c - 12 + t / 2), y - 1)
                 }
             };
             let long = if back {

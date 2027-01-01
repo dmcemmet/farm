@@ -163,7 +163,10 @@ impl View {
                     let u = (t * 0.55 + i as f32 / 12.0 + k as f32 * 0.07).fract();
                     let s = smooth(u);
                     let wave = (u * 9.0 + k as f32 * 2.0).sin() * 9.0 * (1.0 - u);
-                    let p = (bx + (at.0 as f32 - bx) * s, by + (at.1 as f32 + 6.0 - by) * s - (u * 3.14).sin() * 22.0 + wave);
+                    let p = (
+                        bx + (at.0 as f32 - bx) * s,
+                        by + (at.1 as f32 + 6.0 - by) * s - (u * std::f32::consts::PI).sin() * 22.0 + wave,
+                    );
                     let n = if i % 3 == 0 { 3 } else { 2 };
                     c.push(
                         15000,

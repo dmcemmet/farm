@@ -482,15 +482,16 @@ pub fn bust(l: &Look, mood: &str) -> Img {
         im.line(c + 8, t + 18, c + 7, t + 20, skin[4])
     }
     if has("twoswords") {
-        // the hilts, side by side, up over his right shoulder and behind everything
+        // crossed on his back, so there is a hilt over each shoulder
         let over = im.clone();
         let (ax, ay) = (-0.42f32, -0.91f32);
         for (k, (wrap, steel)) in [(0x3c3430u32, 0xa09c90u32), (0x6a4630, 0xdce2e8)].into_iter().enumerate() {
             let (w, g, case) = (ramp(wrap), ramp(steel), ramp(0x54423a));
-            let (bx, by) = (14.0 + k as f32 * 6.5, shoulder as f32 + 8.0 - k as f32 * 3.0);
+            let (bx, by) = (14.5, shoulder as f32 + 7.0);
             for y in 0..N {
-                for x in 0..N {
-                    let (dx, dy) = (x as f32 + 0.5 - bx, y as f32 + 0.5 - by);
+                for side in 0..N {
+                    let x = if k == 1 { side } else { N - 1 - side };
+                    let (dx, dy) = (side as f32 + 0.5 - bx, y as f32 + 0.5 - by);
                     // how far along it, and how far off to the side
                     let (u, v) = (dx * ax + dy * ay, dy * ax - dx * ay);
                     let lit = |wide: f32| {

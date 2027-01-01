@@ -515,7 +515,7 @@ fn head(im: &mut Img, g: &Rig, t: f32, at: (f32, f32), neck: (f32, f32), s: &[u3
         for i in 0..n {
             let q = i as f32 / (n - 1) as f32;
             let a = PI * (0.86 + q * 1.28);
-            let r = [21.0, 17.0, 13.0][ring] * lerp(0.84, 1.1, g.hackle) + (hash(i as i32, ring as i32, 3) % 4) as f32;
+            let r = [21.0, 17.0, 13.0][ring] * lerp(0.84, 1.1, g.hackle) + (hash(i, ring as i32, 3) % 4) as f32;
             let w = (t + i as f32 * 1.3).sin() * 0.05;
             let (x, y) = ((a + w).cos(), (a + w).sin());
             let droop = (1.0 - g.hackle) * 4.0 * x.abs();
