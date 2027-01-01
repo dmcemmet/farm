@@ -404,7 +404,7 @@ impl World {
                 for (j, o) in spots.iter().enumerate() {
                     let (dx, dy) = (m.x - o.0, m.y - o.1);
                     let l = (dx * dx + dy * dy).sqrt();
-                    if j != i && o.2 && l < 17.0 {
+                    if j != i && o.2 && l < 25.0 {
                         let (ux, uy) = if l < 0.5 { (if j < i { 1.0 } else { -1.0 }, 0.0) } else { (dx / l, dy / l) };
                         (mv.0, mv.1) = (mv.0 + ux * 45.0, mv.1 + uy * 45.0)
                     }

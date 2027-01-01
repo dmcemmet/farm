@@ -115,6 +115,14 @@ Three weeks after the Mausoleum is found (`since hush_day:21`), Torsten Vey ride
 
 She fights in `mine/strzyga.rs`. At two thirds and at one third of her health her temper changes, with a burst, and she gets quicker and repeats herself more. Her attacks are claws, quills, a swoop on to her own shadow, a scream in rings with one gap, and a meal from the bowls that mends her unless it is spilt. Outside her openings a blow does two fifths of its harm. Her health follows the best blade in the bag, and Torsten does about one part in 130 at a time. `tests/strzyga.rs` plays the fight with a careful player and a careless one, and both the difficulty and the fairness are checked there. She is drawn from joints (`art/strzyga.rs`): seventeen moods of eight pictures each. The fight can be tried again each night. Then `unsaid_end` takes over: a duel staged with the orders in `duel.rs` (`dash`, `leap`, `cut`, `volley`, `beast`, `zoom`, `pace`, `gloom`), and a last choice about what to say to whoever is inside. He comes back for a week every fall.
 
+### Monsters, drawn
+
+`art/beasts.rs` draws everything else that lives in the mine from five numbers: where it is in its stride, and how far it is into drawing back, striking, resting and being hurt. That makes five moods of eight pictures each, chosen in `view/fight.rs` from what the monster is doing. Tells have to be readable from the shape alone.
+
+### Practice
+
+*Practice* on the title screen (`sim::drill`) starts any stretch of the mine or any big fight with a bag to match: what somebody would have who has just got that far, or the best there is. Nothing is saved, and leaving the mine goes back to the list.
+
 ### Watching the scenes again
 
 *Cutscenes* on the title screen lists every scene by the part of the story it belongs to. `sim::reel` has their names and makes up a world for each one to play in; nothing that happens there is saved. `harness film` uses the same worlds.

@@ -464,17 +464,29 @@ impl View {
             }
             let boss = k.ai == Ai::Boss;
             let reeling = q.reel > 0.0;
-            let f = match q.state {
-                _ if q.dead => 1,
-                HID => 9,
-                _ if reeling => 1,
-                // still while it draws back, quick when it comes
-                WIND if !matches!(k.ai, Ai::Fly | Ai::Boss) => 3,
-                STRIKE => ((t * 12.0 + q.anim) as u32) % 4,
-                _ => ((t * if q.slow > 0.0 { 3.0 } else { 6.0 } + q.anim) as u32) % 4,
+            use art::beasts::{beast, FRAMES};
+            let cycle = |fps: f32| (q.anim * fps) as u32 % FRAMES;
+            let once = |u: f32| ((u * FRAMES as f32) as u32).min(FRAMES - 1);
+            let (mood, f) = match q.state {
+                _ if q.dead || reeling => ("hurt", (t * 10.0) as u32 % FRAMES),
+                HID => ("hid", 0),
+                WIND => ("wind", once(q.part())),
+                // a hop goes up once; everything else keeps moving for as long as it takes
+                STRIKE if k.ai == Ai::Hop && q.what == 9 => ("move", cycle(14.0)),
+                STRIKE if k.ai == Ai::Hop => ("strike", once(q.part())),
+                STRIKE => ("strike", cycle(16.0)),
+                REST => ("rest", cycle(8.0)),
+                _ => ("move", cycle(if boss { 6.0 } else { 10.0 })),
             };
             let wind = if q.state == WIND && !reeling { q.part() } else { 0.0 };
-            let sp = c.get("mon", &[q.kind as u32, f], || art::critters::monster(k.id, f as u8));
+            let nth = art::beasts::MOODS.iter().position(|m| *m == mood).unwrap_or(9) as u32;
+            let sp = c.get("mon", &[q.kind as u32, nth, f], || {
+                if mood == "hid" {
+                    art::critters::monster(k.id, 9)
+                } else {
+                    beast(k.id, mood, f)
+                }
+            });
             let (w, h) = (sp.w as i32, sp.h as i32);
             let fly = if matches!(k.ai, Ai::Fly | Ai::Shade) { 8 } else { 0 };
             if q.state == GONE {
@@ -489,20 +501,13 @@ impl View {
                 }
                 continue;
             }
-            if f != 9 {
-                c.pool(x, y + 2, if boss { 40 } else { 12 })
+            if mood != "hid" {
+                c.pool(x, y + 2, if boss { 48 } else { 17 })
             }
-            // drawn together before it strikes, stretched out as it goes, squashed when it's hit
+            // it shakes before it strikes, and squashes when it's hit
             let (mut sx, mut sy) = (0, 0);
-            if wind > 0.0 {
-                let d = (smooth(wind * 1.6) * if boss { 5.0 } else { 3.5 }) as i32;
-                (sx, sy) = (d, -d);
-                if wind > 0.45 {
-                    x += ((t * 30.0) as i32 % 2) * 2 - 1
-                }
-            } else if q.state == STRIKE && !boss && q.what != 9 {
-                let d = if k.ai == Ai::Hop { (-2, 3) } else { (3, -1) };
-                (sx, sy) = d
+            if wind > 0.45 {
+                x += ((t * 30.0) as i32 % 2) * 2 - 1
             }
             if q.flash > 0.08 {
                 (sx, sy) = (3, -3)
@@ -536,11 +541,11 @@ impl View {
             }
             let wh = c.a.white;
             if wind > 0.0 {
-                let head = my - if boss { 70 } else { 30 } - (wind < 0.2) as i32 * 2;
+                let head = my - if boss { 104 } else { 46 } - (wind < 0.2) as i32 * 2;
                 if matches!(k.ai, Ai::Shoot) || boss && q.what < 2 {
                     // what it is about to throw
                     let r = 2.0 + wind * if boss { 9.0 } else { 5.0 };
-                    let oy = if boss { my - 24 } else { my - 8 };
+                    let oy = if boss { my - 36 } else { my - 16 };
                     raster(c, y + 1, x - 13, oy - 13, 26, 26, |px, py| {
                         let e = ((px - x as f32).powi(2) + (py - oy as f32).powi(2)).sqrt();
                         if e < r * 0.55 {
@@ -563,7 +568,7 @@ impl View {
             if reeling {
                 for i in 0..3 {
                     let a = t * 7.0 + i as f32 * TAU / 3.0;
-                    let (sx, sy) = (x + (a.cos() * 9.0) as i32, my - if boss { 58 } else { 26 } + (a.sin() * 3.0) as i32);
+                    let (sx, sy) = (x + (a.cos() * 11.0) as i32, my - if boss { 88 } else { 40 } + (a.sin() * 3.0) as i32);
                     c.push(y + if a.sin() > 0.0 { 2 } else { -1 }, quad(wh, sx - 1, sy).size(3, 1).flat(0xffffe08c));
                     c.push(y + if a.sin() > 0.0 { 2 } else { -1 }, quad(wh, sx, sy - 1).size(1, 3).flat(0xffffe08c))
                 }
@@ -575,7 +580,7 @@ impl View {
                     let (dx, s) = ((i * 5 % 17) - 8, if u < 0.5 { 2 } else { 1 });
                     c.push(
                         y + 1,
-                        quad(wh, x + dx, my - 4 - (u * 18.0) as i32 - i % 3 * 3).size(s, s).flat(rgb(cols[i as usize % 3])),
+                        quad(wh, x + dx, my - 6 - (u * 24.0) as i32 - i % 3 * 5).size(s, s).flat(rgb(cols[i as usize % 3])),
                     )
                 }
                 if !q.burn.2 {
@@ -583,18 +588,18 @@ impl View {
                 }
             }
             if q.guarded() && (t * 1.3 + q.anim).fract() < 0.12 {
-                c.push(y + 1, quad(wh, x - 5, my - 15).size(4, 1).flat(0xffffffff));
-                c.push(y + 1, quad(wh, x - 6, my - 14).size(2, 1).flat(0xffffe8c8))
+                c.push(y + 1, quad(wh, x - 7, my - 17).size(4, 1).flat(0xffffffff));
+                c.push(y + 1, quad(wh, x - 8, my - 16).size(2, 1).flat(0xffffe8c8))
             }
             if q.hp < q.max && !boss {
                 c.push(y + 60, quad(wh, x - 9, y + 3).size(18, 3).flat(0xff201028));
                 c.push(y + 60, quad(wh, x - 8, y + 4).size((16 * q.hp / q.max).max(1), 1).flat(0xffd86048))
             }
             if matches!(k.id, "ember" | "magslime" | "cinderbat") {
-                c.light(x, y - 10, 36, 0xff8040, 150)
+                c.light(x, my - 16, 46, 0xff8040, 160)
             }
             if matches!(k.id, "crab" | "bonelamp" | "jelly") {
-                c.light(x, y - 12, 34, k.col.1, 130)
+                c.light(x, my - 20, 46, k.col.1, 150)
             }
         }
         for s in &m.shots {
