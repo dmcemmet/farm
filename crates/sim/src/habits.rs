@@ -81,8 +81,9 @@ impl World {
         }
         // a bath every other evening, as soon as they are in for the night
         let soak = |from: u32| {
-            let inside =
-                (1080..1560).step_by(10).find(|t| self.timetable(i, *t).is_some_and(|g| g.starts_with(&format!("{home}."))));
+            let inside = (if d.id == "silas" { 1300 } else { 1080 }..1560)
+                .step_by(10)
+                .find(|t| self.timetable(i, *t).is_some_and(|g| g.starts_with(&format!("{home}."))));
             inside.is_some_and(|t| (if t >= 1380 { t + 5 } else { t + 15 + turn * 35 }..).take(30).any(|t| t == from))
         };
         // anybody who is off before sunrise washes when they come in

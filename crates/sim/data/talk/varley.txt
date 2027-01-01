@@ -76,6 +76,8 @@ f.varley_over+y6: I'm told that I've started to say 'we' when I mean Wickmere. N
 f.varley_over+y7: A dry year. I sent the firm's water carts. It's good to own something large that people are pleased to see.
 f.varley_over+y8: A young man asked me how to become rich. I told him how. Then I told him what it cost, and he went fishing.
 f.varley_over+y9: I've handed the firm over to my foreman. He asks far better questions than I ever did.
+f.vault_done: I have a cousin who's a mayor. He shook my hand, and he didn't let go of it for about a minute. I've signed contracts that were shorter.
+f.vault_done: Mr Garrow lets me do the lamp by the gate, when I'm here. He says that I hold the match like a banker.
 == The Window :: Mr Varley told you about the window where he used to wait for his father.
 - We lived in Saltreach, up on the hill. From my bed I could see right down the coast. When the weather was clear, there was one small light at the very end of it. That was yours.
 - My father told me that he could see it too, from the other side. So when I said goodnight to it, I was saying goodnight to him.

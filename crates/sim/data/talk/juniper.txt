@@ -76,6 +76,7 @@ winter+b: Edda lent me a blanket for the good chair, and I found a scrap of the 
 y7+b: Alder walks down with the water, and then he stops in. He tells me one thing about the old days, and he drinks one cup of tea. I live for ten o'clock.
 f.varley_here+!f.varley_over: Have you seen his map? He's written 'empty' over the graveyard. There are fifteen graves in it! I counted them for him, out loud.
 f.varley_over: I've taken the sailor's watch off the list of things that nobody knows about. It's the shortest that list has ever been.
+b: I've got a page in my ledger for the wreck on the Teeth, and there's nothing on it except the letter M. I don't like a page with one letter on it.
 == A Night Without a Page :: Juniper is looking for a night that's missing from the records.
 - May I show you something? This is the town ledger. It's got every day for two hundred years in it, with the weather, the births and the lost pigs.
 * She turns to a page. The stub of another page sticks up beside it, cut very cleanly.

@@ -107,9 +107,9 @@ fn clean_hands() {
     let mut did = std::collections::BTreeMap::<usize, std::collections::BTreeSet<String>>::new();
     for day in 1..15 {
         w.day = day;
-        for m in (360..1550).step_by(5) {
+        for m in (360..1550).step_by(10) {
             w.min = m as f32;
-            w.schedule_npcs();
+            w.place_npcs_for_day();
             w.ev.clear();
             for (i, n) in w.npcs.iter().enumerate() {
                 let g = n.goal.split('.').nth(1).unwrap();

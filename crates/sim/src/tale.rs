@@ -607,6 +607,7 @@ impl World {
                         _ => "And to you!".into(),
                     };
                     let (ax, ay, bx, by) = (a.x, a.y, b.x, b.y);
+                    let (hello, back) = (self.speak(&DATA.npcs[*i].id, &hello), self.speak(&DATA.npcs[*j].id, &back));
                     self.npcs[*i].dir = Dir::of(bx - ax, by - ay);
                     self.npcs[*j].dir = Dir::of(ax - bx, ay - by);
                     for k in [*i, *j] {

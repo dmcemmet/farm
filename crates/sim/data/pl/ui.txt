@@ -3,6 +3,7 @@
 # {0?dzień|dni|dni} a word that agrees with it, {0:g} a name in a case (n g d a i l), {he|she} depends on the player.
 
 # names: English, then nominative genitive dative accusative instrumental locative
+@ Silas Silas Silasa Silasowi Silasa Silasem Silasie
 @ Maren Maren Maren Maren Maren Maren Maren
 @ Rowan Rowan Rowana Rowanowi Rowana Rowanem Rowanie
 @ Sable Sable Sable Sable Sable Sable Sable
@@ -1361,3 +1362,48 @@ The 'Patient Annie', out of Wickmere. She has been waiting for the tide since be
 Warm straw, and a hen who would like some privacy. = Ciepła słoma i kura, która prosi o odrobinę prywatności.
 The Polish in the opening scenes and first greetings sounds the way people talk. = Pierwsze sceny i powitania po polsku brzmią tak, jak mówią ludzie.
 Fences have proper corners, and their sides are joined up from post to post. = Płoty mają porządne narożniki, a ich boki łączą się od słupka do słupka.
+
+# new shores, the vault, the temple, and the card on the door
+Garrow's Lodge = Stróżówka Silasa
+Garrow's lodge = Stróżówka Silasa
+The wreck = Wrak
+The Teeth = Zęby
+Aboard the Wreck = Na wraku
+The Quill Vault = Krypta Quillów
+'Each of us carries one lamp. When one burns low, her neighbour tips a little in. Nobody asks how much she has left.' = „Każda z nas niesie jedną lampę. Kiedy którejś kończy się oliwa, sąsiadka trochę jej odlewa. Nikt nie pyta, ile sama jeszcze ma”.
+'Whoever is tired lifts the bell. Whoever takes the bell takes her lamp.' = „Zmęczona podnosi dzwon. Kto weźmie dzwon, bierze jej lampę”.
+'We don't fight the dark. We take turns with it.' = „Nie walczymy z ciemnością. Mamy przy niej dyżury”.
+The rock stops. In front of you there's a wide hall, with a floor that somebody laid by hand.\n\nTwo rows of stone women are looking at you. Every one of them is holding a lamp. = Skała się kończy. Dalej jest wielka sala z posadzką, którą ktoś ułożył własnymi rękami.\n\nPatrzą na ciebie dwa rzędy kamiennych kobiet. Każda trzyma lampę.
+Somebody cut these letters very carefully. You can't make them out, but there may be somebody who can. = Ktoś bardzo starannie wykuł te litery. Nie umiesz ich odczytać, ale może ktoś inny będzie umiał.
+There's a round mark in the dust, where the bell used to be. = Po dzwonie został w kurzu okrągły ślad.
+A small bronze bell. It doesn't feel right to take it without knowing whose it is. = Mały dzwon z brązu. Głupio go zabierać, nie wiedząc, czyj jest.
+You lift the bell. It doesn't make a sound, and it's warm. = Podnosisz dzwon. Nie wydaje żadnego dźwięku i jest ciepły.
+The bell is warm under your hand. +15 health, +15 stamina = Dzwon pod twoją ręką jest ciepły. +15 zdrowia, +15 sił
+Somebody's in there. = Zajęte.
+JOSEPH VARLEY, of the Margery. 'He came home by the light.' The hat has been brushed. = JOSEPH VARLEY, z „Margery”. „Wrócił do domu za światłem”. Kapelusz jest wyczyszczony.
+A peg with a yellow ribbon. It has a number on it, and nobody asked you about the number. = Palik z żółtą wstążką. Ma numer, a ciebie nikt o ten numer nie pytał.
+THE EVERLIGHT WORKS. Varley Light and Power will build here. 'You need never be in the dark again.' = ZAKŁADY „WIECZNE ŚWIATŁO”. Tu będzie budować spółka Varley Światło i Energia. „Nigdy więcej ciemności”.
+A steel mast with a lamp as wide as a cart wheel. The handle has been taken off. = Stalowy maszt z lampą wielką jak koło od wozu. Ktoś zdjął z niego dźwignię.
+A Quill, and his wife, and a stone dog. The dog has been patted until it shines. = Jeden z Quillów, jego żona i kamienny pies. Pies aż się świeci od głaskania.
+MARGERY QUILL. 'She paid for the light.' In the empty place beside her there's a ship's log book, tied up with blue ribbon. = MARGERY QUILL. „To ona płaciła za światło”. W pustym miejscu obok niej leży dziennik pokładowy, przewiązany niebieską wstążką.
+MARGERY QUILL. 'She paid for the light.' There's an empty place beside her, and no name on it. = MARGERY QUILL. „To ona płaciła za światło”. Obok niej jest puste miejsce, bez nazwiska.
+Names and dates. Somebody has dusted them every Sunday. = Imiona i daty. Ktoś w każdą niedzielę ściera z nich kurz.
+The Margery. She was held off the harbour until the last of her boats was away. = „Margery”. Ktoś trzymał ją z dala od portu, aż odpłynęła ostatnia szalupa.
+An old ship, with her back broken on the rocks. The name has worn off. There's only an M left. = Stary statek, przełamany na skałach. Nazwa się starła. Zostało samo M.
+A heap of flat stones. Everybody who comes this way puts one more on top. = Stosik płaskich kamieni. Kto tędy przechodzi, dokłada jeden na wierzch.
+A sea chest. The lid has swollen shut. = Kufer marynarski. Wieko spuchło od wody i nie puszcza.
+It's empty now, except for the smell of tar. = Jest już pusty. Został tylko zapach smoły.
+Charts of this coast. The Head is marked with a small, careful star. = Mapy tego wybrzeża. Przy Cyplu ktoś starannie narysował małą gwiazdkę.
+It has never rung. It's always warm. = Nigdy nie zadzwonił. Zawsze jest ciepły.
+A woman made of stone. She's holding her lamp out to the next one. = Kobieta z kamienia. Podaje lampę następnej.
+There's a card on the door: 'Be right back.' = Kartka na drzwiach: „Zaraz wracam”.
+THE QUILLS. The bronze door is locked. = QUILLOWIE. Drzwi z brązu są zamknięte na klucz.
+The tide is running in and out of the hole. You'd need a good reason to climb in. = Przez dziurę przelewają się fale. Bez dobrego powodu lepiej tam nie włazić.
+The postman's been. There's something in your mailbox. = Był listonosz. Masz coś w skrzynce.
+A card on the counter: 'Closed on Mondays.' = Kartka na ladzie: „Nieczynne w poniedziałki”.
+A card on the counter: 'Closed on Tuesdays.' = Kartka na ladzie: „Nieczynne we wtorki”.
+A card on the counter: 'Closed on Wednesdays.' = Kartka na ladzie: „Nieczynne w środy”.
+A card on the counter: 'Closed on Thursdays.' = Kartka na ladzie: „Nieczynne w czwartki”.
+A card on the counter: 'Closed on Fridays.' = Kartka na ladzie: „Nieczynne w piątki”.
+A card on the counter: 'Closed on Saturdays.' = Kartka na ladzie: „Nieczynne w soboty”.
+A card on the counter: 'Closed on Sundays.' = Kartka na ladzie: „Nieczynne w niedziele”.

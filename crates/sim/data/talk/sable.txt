@@ -77,6 +77,7 @@ winter+b: I walked down to the Rudds' with a jar for the boy's chest. I was simp
 y6+b: Hesper and I take tea on Tuesdays. She calls me 'that clever girl'. I'm quite old enough to be somebody's clever aunt. I've not corrected her.
 f.varley_here+!f.varley_over: I've started to draw every star that I can see from here. If he builds that lamp, somebody will want to know what we had.
 f.varley_over: Mr Varley asked me which star was the brightest. I showed him. He took his hat off to it.
+b: The lamplighter turns down the one below my window for an hour. He thinks that I haven't noticed. I've named a small star after him. He hasn't noticed that, either.
 == The Letters :: Sable is keeping a pile of unopened letters from the Observatory.
 - You've seen the letters on my shelf, behind the newts. Don't pretend that you haven't. You've a very readable face.
 - They're from the Observatory. I was something there once, until I told them that a star was missing. They told me that I was mistaken.

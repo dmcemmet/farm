@@ -38,7 +38,7 @@ fn main() {
         }
     }
     p.save_png(format!("{}/moods.png", a[0]).as_ref(), 1).unwrap();
-    for part in 0..4 {
+    for part in 0..n.len().div_ceil(9) {
         let mut o = Img::new(CW * 9, 9 * (CH + 2));
         o.px.fill(rgb(0x7ab858));
         for r in 0..9 {

@@ -80,6 +80,8 @@ winter+b: Rowan carved me a whale. It's got a look on its face. How'd he know ab
 y5+b: Mina banned me cannon. In writin'. It's the nicest letter I've ever had. It says, 'with the greatest affection' and 'on pain of a fine'.
 f.varley_here+!f.varley_over: He's never been to sea, that Varley. Ye can tell. He looks at the water as if it owed him money.
 f.varley_over: Thirty years I looked after that hat. I'd always hoped somebody would come for it. I never thought he'd come to knock the place down first.
+b: There's a ship on the Teeth, past the end o' the sand. She came in on a black night, thirty years ago, with all her boats gone and nobody at the wheel. The name's worn off her. I call her the Mermaid. She's never said no.
+a: Silas lights the lamp at the top o' the harbour steps last of all. So when I see that one, I know that it's time I was in.
 == Salt :: Nettie warns you about the sea, and stops halfway through.
 - Sit. I'll tell ye the only rule there is. If ye hear somebody callin' from the water, ye go. Ye don't think. Ye don't look at the sky. Ye go.
 - I've broken it once.
