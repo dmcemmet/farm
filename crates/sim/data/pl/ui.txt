@@ -1426,3 +1426,6 @@ You can wade in the shallows, but no longer walk into deep water. = Można brodz
 What you carry is held in your hands, not over your head. = To, co niesiesz, trzymasz w rękach, a nie nad głową.
 The notice board at the inn can be read again. The fireplace was in the way. = Tablicę w gospodzie znów da się przeczytać. Zasłaniał ją kominek.
 All the Polish has been read through again, and neighbours greet each other in Polish too. = Cały polski tekst jest przeczytany od nowa, a sąsiedzi witają się ze sobą po polsku.
+
+# a friendship that grew by a heart; the number is drawn by itself
+{} ♥ = {0} ♥
