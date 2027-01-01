@@ -51,6 +51,13 @@ pub fn foot(k: usize) -> (i32, i32) {
         .unwrap_or((x, y + 1))
 }
 
+impl Lamps {
+    /// As they were in a save, which goes on from this minute.
+    pub(crate) fn at(self, min: f32) -> Lamps {
+        Lamps { last: min, ..self }
+    }
+}
+
 impl World {
     /// Whether he has this one on his round tonight.
     fn on_round(&self, k: usize) -> bool {

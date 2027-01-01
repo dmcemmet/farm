@@ -900,6 +900,7 @@ impl World {
         w.version = w.version.max(VERSION);
         // back to where the hour finds them, remembering who has been spoken to today
         let seen: Vec<_> = w.npcs.iter().map(|n| (n.talked, n.gifted)).collect();
+        let lamps = w.lamps.clone();
         w.place_npcs_for_day();
         for (n, s) in w.npcs.iter_mut().zip(seen) {
             (n.talked, n.gifted) = s
@@ -907,6 +908,9 @@ impl World {
         w.place_animals();
         // and on with whatever was going on
         let on = moment.is_some_and(|m| w.resume(m));
+        if on {
+            w.lamps = lamps.at(w.min)
+        }
         if w.p.map == MapId::Mine && w.mine.is_none() || w.p.map == MapId::Void && !on {
             w.p.map = MapId::FarmHouse;
             w.p.x = 4.5 * TILE;

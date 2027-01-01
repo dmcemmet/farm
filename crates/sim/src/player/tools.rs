@@ -97,12 +97,10 @@ impl World {
         if matches!(tool.key(), "hoe" | "can") && self.soil_done(tool.key(), target, charge) {
             return;
         }
-        if tool.key() == "can" {
-            if self.p.water == 0 {
-                self.toast("The can is empty. Fill it at the well, or at any water.");
-                self.sfx("deny");
-                return;
-            }
+        if tool.key() == "can" && self.p.water == 0 {
+            self.toast("The can is empty. Fill it at the well, or at any water.");
+            self.sfx("deny");
+            return;
         }
         if self.p.stamina <= 0.0 {
             self.toast("You're exhausted. Eat something or get some rest.");

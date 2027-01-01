@@ -549,12 +549,24 @@ pub const SCENES: &[Scene] = &[
     ("teeth_night", || done(Rig::world(2, 9, 21.0).at(Cove, 38, 16, Dir::Left))),
     ("aboard", || done(Rig::world(1, 9, 11.0).at(Wreck, 9, 8, Dir::Up))),
     ("lamplighter", || {
-        let mut r = Rig::world(2, 9, 16.2).at(Town, 54, 74, Dir::Up).with(lived_in);
+        // halfway round, at dusk, with the lamps behind him burning; then beside him, and on to the next lamp he climbs
+        let mut r = Rig::world(2, 9, 18.6).at(Town, 54, 74, Dir::Up).with(lived_in);
         r.g.w.schedule_npcs();
-        for _ in 0..4000 {
+        let silas = sim::data::npc_ix("silas").unwrap();
+        let mut by = false;
+        for _ in 0..6000 {
             r.step();
             if r.g.w.lamps.climb > 1.1 {
-                break;
+                let n = &r.g.w.npcs[silas];
+                let (x, y) = n.tile();
+                let free = sim::map::static_map(Town);
+                if by {
+                    break;
+                }
+                if let Some(d) = [3, -3, 2, -2].into_iter().find(|d| !free.is_solid(x + d, y + 1)) {
+                    r = r.at(Town, x + d, y + 1, if d > 0 { Dir::Left } else { Dir::Right });
+                    by = true
+                }
             }
         }
         r
