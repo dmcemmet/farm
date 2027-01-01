@@ -501,6 +501,28 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.set(x as i32 + 1, y as i32, rgb(0x3a2828))
             }
         }
+        "blooms" => {
+            // a zinc bucket on a crate, with whatever is out this month standing in it
+            im = Img::new(22, 36);
+            let w = ramp(OAK);
+            im.rect(2, 27, 18, 8, w[2]);
+            im.rect(2, 27, 18, 1, w[4]);
+            im.rect(2, 31, 18, 1, w[0]);
+            im.rect(2, 34, 18, 1, w[1]);
+            for x in [2, 18] {
+                im.rect(x, 27, 2, 8, w[3])
+            }
+            let z = ramp([0x8c9aa0, 0x7c9484, 0xb08460][var as usize % 3]);
+            for y in 0..10 {
+                let e = y / 4;
+                im.rect(5 + e, 19 + y, 12 - e * 2, 1, z[2]);
+                im.rect(5 + e, 19 + y, 2, 1, z[4]);
+                im.rect(15 - e, 19 + y, 2, 1, z[1])
+            }
+            im.rect(4, 18, 14, 1, z[4]);
+            im.rect(5, 23, 12, 1, z[1]);
+            bunch(&mut im, 11, 18, var as usize, ask.season)
+        }
         "oilcans" => {
             im = Img::new(22, 25);
             for (x, y, c) in [(1, 7, 0xb87848u32), (11, 10, 0x6c8c84)] {
@@ -560,4 +582,23 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
         _ => return None,
     }
     Some(edged(im))
+}
+
+/// What stands in a florist's bucket, `v` choosing between three for each season. `x`, `y` is the middle of the rim.
+pub fn bunch(im: &mut Img, x: i32, y: i32, v: usize, season: usize) {
+    let (id, a, b) = [
+        [("ranunculus", 0xf09c5cu32, 0x8a9a48u32), ("hyacinth", 0xd8708c, 0xf8d4dc), ("cowslip", 0xf0cc44, 0x9cb868)],
+        [("rose", 0xc83c4c, 0xf0b8a8), ("oxeye", 0xfbf8f0, 0xe8b430), ("zinnia", 0xe4643c, 0xf4d050)],
+        [("rudbeckia", 0xf0b030, 0x4c3428), ("cosmos", 0xe49cb4, 0xecb83c), ("gladiolus", 0xdc6854, 0xfbe4b8)],
+        [("pansy", 0xe8b83c, 0x7c3440), ("winter_jasmine", 0xf4d848, 0x7c9448), ("cyclamen", 0xd85878, 0xf8dce4)],
+    ][season % 4][v % 3];
+    let g = ramp(0x4f8a48);
+    let heads = [(-6, -5), (6, -6), (-3, -10), (4, -11), (0, -14), (0, -6)];
+    for (i, (dx, dy)) in heads.into_iter().enumerate() {
+        im.line(x + dx / 3, y, x + dx, y + dy, g[1 + i % 2]);
+        im.ell((x + dx) as f32 * 0.5 + x as f32 * 0.5 + 1.0, y as f32 - 2.5, 2.4, 1.6, g[2 + i % 2])
+    }
+    for (i, (dx, dy)) in heads.into_iter().enumerate() {
+        crate::blooms::head(im, id, (x + dx) as f32, (y + dy) as f32, if i % 2 == 0 { 0.62 } else { 0.54 }, a, b);
+    }
 }

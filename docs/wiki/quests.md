@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-They're kept in the journal, and pay when they're done. Each also earns 20 renown.
+They're kept in the journal, and when one is done there's a button there to collect what it pays. Story quests that are over have a page to themselves, with a summary of what happened. Each also earns 20 renown.
 
 ## The story
 
@@ -23,17 +23,17 @@ These come up over the first week, and once the mine is open.
 
 | Quest | What to do | Reward |
 |---|---|---|
-| **Break Ground** | Use your hoe to till six patches of soil. | <img src="img/items/turnip_seeds.png" alt="" width="24">&nbsp;[Turnip Seeds](items.md#turnip_seeds) ×5 |
-| **First Rows** | Plant and harvest five crops. | <img src="img/items/potato_seeds.png" alt="" width="24">&nbsp;[Potato Seeds](items.md#potato_seeds) ×5, 100g |
-| **Good Neighbours** | Introduce yourself to ten people in Wickmere. | 300g, <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×3 |
+| **Break Ground** | Use your hoe to till five patches of soil. | <img src="img/items/turnip_seeds.png" alt="" width="24">&nbsp;[Turnip Seeds](items.md#turnip_seeds) ×5 |
+| **First Rows** | Plant seeds there, water them, and harvest five crops. | <img src="img/items/potato_seeds.png" alt="" width="24">&nbsp;[Potato Seeds](items.md#potato_seeds) ×5, 100g |
+| **Good Neighbours** | Introduce yourself to five people in Wickmere. | 300g, <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread) ×3 |
 | **Many Hands** | Reach Town Rank 2 by shipping goods and filling requests. | 500g |
 | **The Borrowed Rod** | Odile lent her fishing rod to Maren the boatbuilder, and it never came home. Ask her, down at the pier. | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×10 |
-| **Gone Fishing** | Catch three fish. The river in town is a good start. | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×20 |
+| **Gone Fishing** | Catch five fish. The river in town is a good start. | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×20 |
 | **Hot Metal** | Smelt a copper bar in a furnace. | <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×10 |
 | **A Better Edge** | Have Emeric upgrade a tool. | 500g |
 | **Small Hooves** | Mend the old coop east of the farmhouse, then buy an animal from Hollis. | <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) ×20 |
 | **Glass Cases** | Donate five things to Juniper at the museum. | <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) ×3 |
-| **House Warming** | Cook three meals in your kitchen. | <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) ×3, <img src="img/items/sugar.png" alt="" width="24">&nbsp;[Sugar](items.md#sugar) ×3 |
+| **House Warming** | Cook five meals in your kitchen. | <img src="img/items/flour.png" alt="" width="24">&nbsp;[Flour](items.md#flour) ×3, <img src="img/items/sugar.png" alt="" width="24">&nbsp;[Sugar](items.md#sugar) ×3 |
 | **Known by Name** | Reach 4 hearts with five neighbours. | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
 
 ## The matter of Mr Varley
@@ -46,12 +46,14 @@ It begins in the square, in the first spring.
 
 ## Old secrets
 
-One begins by the graveyard gate once Mr Varley has gone, and the other a long way down the mine.
+One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, one in the Whisperwood, in the second summer, and one with a knock at your gate, some weeks after that.
 
 | Quest | What to do | Reward |
 |---|---|---|
 | **The Lamp by the Gate** | Silas won't light the lamp by the graveyard. Find out what he put in it, and who ought to have been told. | 2500g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
 | **The Keepers Below** | There's a temple under the sixtieth floor of the mine, and Alder has waited a long time to hear about it. | 3000g, <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
+| **What the Wood Was Keeping** | The Whisperwood has gone quiet. Something behind Sable's cottage used to listen, and now it's waiting. | 2500g, <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
+| **The Man with Two Swords** | People are losing words, one at a time. Torsten Vey thinks that something has woken up under the Mausoleum, and he'd like to find out what it is before he draws anything. | 3000g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
 
 ## Repairs
 

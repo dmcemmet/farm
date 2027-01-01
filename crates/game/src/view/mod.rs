@@ -13,6 +13,7 @@ use std::f32::consts::{PI, TAU};
 mod angling;
 mod animals;
 mod bits;
+mod duel;
 mod fight;
 mod ground;
 mod light;
@@ -533,12 +534,15 @@ impl View {
         if out && (!night || w.scene.as_ref().is_some_and(|s| s.sky.is_some())) {
             weather::draw(w, c.a, f, (cx, cy), season, self.even(t))
         }
-        let amb = ambient(w, hour, night);
+        let gloom = w.scene.as_ref().map_or(0.0, |s| s.duel.gloom);
+        let amb = mix(ambient(w, hour, night), 0xff2c_3448, gloom);
         f.ambient = amb & 0xffffff;
         let bright = (amb >> 16 & 255) + (amb >> 8 & 255) + (amb & 255);
         if bright < 640 {
             let (px, py) = (w.p.x as i32, w.p.y as i32 - 12);
-            if id == MapId::Mine {
+            if id == MapId::Mine && gloom > 0.3 {
+                c.light(px, py, 46, 0xffd8a0, 110)
+            } else if id == MapId::Mine {
                 c.light(px, py, if w.charm("carbide_lamp") { 158 } else { 118 }, 0xffd8a0, 190)
             } else if bright < 480 {
                 c.light(px, py, 54, 0xffd8a0, 90)
@@ -546,6 +550,9 @@ impl View {
         }
         if bright < 700 || id == MapId::Mine {
             f.lights = std::mem::take(&mut c.lights)
+        }
+        if let Some(s) = w.scene.as_ref().filter(|s| s.duel.zoom > 1.0) {
+            self.closer(f, s.duel.zoom, s.duel.focus)
         }
         if self.flash > 0.0 {
             let wh = c.a.white;

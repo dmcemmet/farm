@@ -148,6 +148,12 @@ pub(super) fn draw(d: &ItemDef, im: &mut Img) -> bool {
             im.rect(10, 6, 1, 6, ra[1]);
             im.rect(4, 14, 8, 1, ra[0])
         }
+        "hatpin" => {
+            im.line(3, 14, 11, 5, ra[1]);
+            im.line(4, 14, 12, 5, ra[3]);
+            im.ell(11.5, 4.5, 3.2, 3.2, rb[3]);
+            im.ell(13.0, 3.4, 2.6, 2.6, 0)
+        }
         "ring" => {
             for i in 0..24 {
                 let t = i as f32 / 24.0 * TAU;

@@ -129,7 +129,7 @@ impl World {
     }
 
     pub fn place_animals(&mut self) {
-        let out = self.weather == Weather::Sun || self.weather == Weather::Wind;
+        let out = matches!(self.weather, Weather::Sun | Weather::Wind | Weather::Heat);
         let outside = out && self.season() != 3 && self.hour() < self.sun().1 - 1.0;
         let (mut c, mut b) = (0, 0);
         for a in &mut self.animals {

@@ -547,6 +547,9 @@ impl Player {
                 self.swing();
                 if self.w().soil.get(&t).is_some_and(|s| s.water) {
                     self.did("watered")
+                } else if self.w().p.tile() == t {
+                    // slid on to it while turning: step off and try again
+                    self.wait(4)
                 } else {
                     self.wrong.insert(format!("the can misses {t:?} from {:?}", self.w().p.tile()));
                     break;
@@ -913,6 +916,32 @@ impl Player {
 
     // ---- the day ----------------------------------------------------------------------------------------------
 
+    /// Open the journal and collect what the day's work pays.
+    fn get_paid(&mut self) {
+        for _ in 0..12 {
+            let n = self.w().rewards.len();
+            if n == 0 {
+                return;
+            }
+            self.attend();
+            self.tap(Act::Journal);
+            self.wait_for_menu();
+            self.step();
+            if self.r.g.menu.is_none() {
+                // too late in the night for paperwork
+                let w = self.w();
+                self.note(format!("no journal at {:.1}, scene {}, talk {}", w.hour(), w.scene.is_some(), w.chat.is_some()));
+                return;
+            }
+            let hit = self.click("collect", &[]);
+            self.attend();
+            if !hit || self.w().rewards.len() == n {
+                self.wrong.insert(format!("the journal won't pay for {:?}", self.w().rewards));
+                return;
+            }
+            self.did("paid")
+        }
+    }
     fn sleep(&mut self) {
         for k in 0..3 {
             self.attend();
@@ -1070,6 +1099,7 @@ impl Player {
             self.skip.insert(name);
         }
         if self.w().day == self.day {
+            self.get_paid();
             self.sleep()
         }
         self.write_up(gold, &scenes)

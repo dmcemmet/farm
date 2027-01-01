@@ -331,6 +331,7 @@ impl World {
             return;
         }
         self.tick_bolts(dt);
+        self.tick_friend(dt);
         let Some(mut mine) = self.mine.take() else { return };
         let (px, py, pz) = (self.p.x, self.p.y, self.p.z);
         let mut hits: Vec<(i32, (f32, f32))> = vec![];

@@ -44,6 +44,12 @@ East of the beach, a spit of sand and black rocks with the sea on three sides: a
 
 ![The Teeth](../img/teeth.png)
 
+### <a id="hush"></a>The Hush
+
+A clearing west of the Whisperwood, at the end of an old road: a broken court, a pool, and stone people with a hand behind one ear. Thorns have grown across the way in, behind Sable's cottage, and nobody gets past them in the first year.
+
+![The Hush](../img/hush_court.png)
+
 ## Indoors
 
 ### <a id="farmhouse"></a>Farmhouse
@@ -303,6 +309,36 @@ One table, one good chair and two bowls. The Council gave it to Silas with the j
 **Lives here:** [Silas](villagers/silas.md)
 
 ![Garrow's Lodge](../img/lodge.png)
+
+### <a id="florist"></a>In Season, Flowers
+
+Magnus lives over the shop and the flowers live in it. Buckets stand outside in spring, summer and fall, and small firs in winter.
+
+**Lives here:** [Magnus](villagers/magnus.md)
+
+**Shop:** [what's for sale](shops.md#florist)
+
+<img src="img/houses/florist.png" alt="In Season, Flowers from outside" width="260">
+
+![In Season, Flowers](../img/florist.png)
+
+### <a id="tent"></a>Gideon's Tent
+
+A camp bed, a great many drawings, and jars that you shouldn't open. In the first year there's only a bramble patch here.
+
+**Lives here:** [Gideon](villagers/gideon.md)
+
+<img src="img/houses/tent.png" alt="Gideon's Tent from outside" width="260">
+
+![Gideon's Tent](../img/tent.png)
+
+### <a id="listening"></a>The Mausoleum
+
+One room, with bowls all along the walls and no lock on the door. When its story is told, one of the bowls will take 40 stamina's worth of tiredness off you, once a day, and on Thursdays somebody sits behind the wall.
+
+<img src="img/houses/listening.png" alt="The Mausoleum from outside" width="260">
+
+![The Mausoleum](../img/listening.png)
 
 ### <a id="mine"></a>The Underglow
 

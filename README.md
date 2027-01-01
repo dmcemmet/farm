@@ -74,13 +74,15 @@ On an early night a lantern-moth called Vesper wakes in the Whisperwood. The lan
 
 It unfolds over five acts and a finale at whatever pace you farm. Then the town has a story of its own to get on with, ten years long: ships, a flood, an election, a drought, homecomings and goodbyes, played out in animated scenes.
 
-There are older things to find, too: a lamp that the lamplighter walks past, a ship on the rocks with one letter left of her name, and a hall under the sixtieth floor of the mine where somebody kept a light long before anybody built a tower.
+There are older things to find, too: a lamp that the lamplighter walks past, a ship on the rocks with one letter left of her name, a hall under the sixtieth floor of the mine where somebody kept a light long before anybody built a tower, and, past the thorns behind the witch's cottage, a place that the Whisperwood is named after. That one keeps you waiting for a year.
+
+![An old stone house in a clearing, with a figure on either side of the door](docs/img/hush_court.png)
 
 ![The night of the flood](docs/img/cut_flood.png)
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-nine neighbours" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all forty-one neighbours" width="100%">
 
-**Thirty-nine people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the neighbours' own sprites seen close up, and have six moods.
+**Forty-one people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the neighbours' own sprites seen close up, and have six moods.
 
 **A hundred conversations each, and more.** Everybody has their own way of speaking and their own ten-chapter story, told a little at a time as you grow close: somebody is grieving, somebody is secretly in love, somebody is thinking of leaving. Your answers matter to them and to each other, there are no wrong ones, and nothing is ever missed by being busy. They gossip among themselves, go fishing together on their days off, and pin up small jobs that grow out of their own lives.
 
@@ -116,7 +118,7 @@ A farm a few good years in, through the seasons:
 
 ![The Long Lantern lit again, out on the headland](docs/img/town_lantern.png)
 
-Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are seventeen buildings to walk into, among them a post office that sends birthday cards, a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
+Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are eighteen buildings to walk into, among them a florist who only wants what is in season, a post office that sends birthday cards, a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
 
 | The square | The quay |
 |---|---|

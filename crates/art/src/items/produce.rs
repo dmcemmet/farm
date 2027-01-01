@@ -325,6 +325,7 @@ pub(super) fn draw(d: &ItemDef, im: &mut Img) -> bool {
                     }
                     im.ell(8.0, 6.4, 1.2, 1.2, rb[3])
                 }
+                id if crate::blooms::head(im, id, 8.0, if crate::blooms::spiked(id) { 6.0 } else { 6.3 }, 1.0, d.a, d.b) => {}
                 _ => {
                     for i in 0..6 {
                         let t = i as f32 / 6.0 * TAU;

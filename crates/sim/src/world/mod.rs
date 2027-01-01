@@ -171,7 +171,12 @@ pub enum Weather {
     Storm,
     Snow,
     Wind,
+    /// A scorching day, in summer: working outside wears you out.
+    Heat,
 }
+
+/// What a scorching day does to the price of every job outside.
+pub const HEAT: f32 = 1.5;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Request {
@@ -180,7 +185,14 @@ pub struct Request {
     pub n: u32,
     pub gold: i64,
     pub renown: u32,
+    /// The last day it can be taken or, once it has been, brought.
     pub until: u32,
+    /// How many days there are to do it in, once it has been taken.
+    #[serde(default)]
+    pub days: u32,
+    /// The day it was first thought of.
+    #[serde(default)]
+    pub born: u32,
     pub text: String,
     /// The player has said they'll see to it.
     #[serde(default)]
@@ -192,6 +204,10 @@ pub struct Request {
 pub enum Ev {
     Sfx(&'static str),
     Toast(String),
+    /// A job is done, and whether its pay is waiting in the journal.
+    Finished(String, bool),
+    /// There is something new on somebody's page.
+    Learned(usize),
     Got(Stack),
     Level(usize, u32),
     Fx(&'static str, MapId, f32, f32),
@@ -208,6 +224,8 @@ pub enum Ev {
         text: String,
     },
     Note(String),
+    /// A line from somebody who is only passing through.
+    Guest(&'static str, String),
     Open(Ui),
     Warp,
     Emote(usize, char),
@@ -300,10 +318,27 @@ pub struct World {
     pub renown: u32,
     pub rank_claimed: u32,
     pub requests: Vec<Request>,
+    /// Cards that came down with nobody taking them, until they are tried again.
+    #[serde(default)]
+    pub shelf: Vec<Request>,
+    /// When each of the neighbours' notices last went up.
+    #[serde(default)]
+    pub pins: BTreeMap<String, u32>,
     pub flags: BTreeSet<String>,
     pub stats: BTreeMap<String, u32>,
     pub quests: Vec<String>,
     pub quests_done: BTreeSet<String>,
+    /// What has been written down about people, and whose page has something new on it.
+    #[serde(default)]
+    pub noted: BTreeSet<String>,
+    #[serde(default)]
+    pub fresh: BTreeSet<usize>,
+    /// Finished jobs whose pay hasn't been collected yet.
+    #[serde(default)]
+    pub rewards: Vec<String>,
+    /// The job being followed, which shows on the screen and the map.
+    #[serde(default)]
+    pub follow: Option<String>,
     pub seen_events: BTreeSet<String>,
     pub museum: BTreeSet<String>,
     pub collection: BTreeMap<String, u32>,
@@ -382,7 +417,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 10;
+const VERSION: u32 = 11;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -469,10 +504,16 @@ impl World {
             renown: 0,
             rank_claimed: 1,
             requests: vec![],
+            shelf: vec![],
+            pins: Default::default(),
             flags: BTreeSet::new(),
             stats: BTreeMap::new(),
             quests: vec![],
             quests_done: BTreeSet::new(),
+            noted: BTreeSet::new(),
+            fresh: BTreeSet::new(),
+            rewards: vec![],
+            follow: None,
             seen_events: BTreeSet::new(),
             museum: BTreeSet::new(),
             collection: BTreeMap::new(),
@@ -564,6 +605,11 @@ impl World {
     /// The weather to be seen: a story scene can bring its own.
     pub fn sky(&self) -> Weather {
         self.scene.as_ref().and_then(|s| s.sky).unwrap_or(self.weather)
+    }
+
+    /// Is it scorching out here? Under a roof, or under the ground, it isn't.
+    pub fn scorching(&self) -> bool {
+        self.sky() == Weather::Heat && self.p.map.outdoor() && (8.0..20.0).contains(&self.hour())
     }
 
     pub fn raining(&self) -> bool {
@@ -715,6 +761,12 @@ impl World {
         if map.is_solid(tx, ty) && !(m == MapId::Farm && self.cleared.contains(&(tx, ty))) {
             return !(air && map.low[(ty * map.w + tx) as usize]);
         }
+        if self.camp_blocks(m, (tx, ty)) {
+            return true;
+        }
+        if m == MapId::Forest && !self.flag("hush_open") && (2..=3).contains(&tx) && (29..=31).contains(&ty) {
+            return true;
+        }
         if m == MapId::Town && (self.work_sign(m, tx, ty) || map.warp_at(tx, ty).is_some_and(|w| self.shut(w.to))) {
             return true;
         }
@@ -754,6 +806,9 @@ impl World {
         if self.scene.is_some() {
             self.tick_scene(dt);
             return;
+        }
+        if self.chat.is_none() && (self.min * 2.0) as u32 != ((self.min - dt / SEC_PER_MIN) * 2.0) as u32 {
+            self.note_down()
         }
         self.warp_cool = (self.warp_cool - dt).max(0.0);
         if !self.freeze_time && self.fest.as_ref().is_none_or(|f| f.active.is_none()) {
@@ -895,6 +950,16 @@ impl World {
             // the graveyard went over the river, and the river went down to the sea
             w.settle_into_new_maps();
             w.settle_wilds()
+        }
+        if w.version < 11 {
+            w.settle_into_new_maps();
+            w.settle_trees();
+            w.scatter(&[MapId::Hush]);
+            // what was heard before there was a page for it
+            w.note_down();
+            w.fresh.clear();
+            w.ev.clear();
+            w.pin_notices()
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

@@ -1,40 +1,213 @@
 //! The bag, and the pieces every screen with an inventory shares.
 use super::*;
 
+/// The tabs along the top of the menu: one family of little pictures, lit from the top left.
 pub(super) fn tab_icon(i: usize) -> Img {
-    use art::items::*;
-    match i {
-        0 => icon(it("chest")),
-        1 => tool("axe", 1),
-        2 => icon(it("mana_drop")),
-        3 => icon(it("bouquet")),
-        4 => icon(it("heat_scroll")),
-        5 => icon(it("amethyst")),
-        6 => {
-            let mut m = Img::new(16, 16);
-            m.rect(1, 3, 14, 11, rgb(0xf0dca8));
-            m.rect(1, 3, 5, 11, rgb(0x88c868));
-            m.rect(10, 6, 5, 8, rgb(0x68b0e0));
-            m.line(2, 12, 7, 7, rgb(0xc04038));
-            m.line(7, 7, 12, 5, rgb(0xc04038));
-            m.rect(11, 4, 2, 2, rgb(0xc04038));
-            m.outline();
-            m
-        }
-        _ => {
-            let mut m = Img::new(16, 16);
-            let g = ramp(0x98a0b4);
-            for k in 0..8 {
-                let a = k as f32 * FRAC_PI_4;
-                m.thick(8.0, 8.0, 8.0 + a.cos() * 5.6, 8.0 + a.sin() * 5.6, 1.1, g[2])
-            }
-            m.ell(7.5, 7.5, 4.6, 4.6, g[2]);
-            m.ell(7.0, 7.0, 3.6, 3.6, g[3]);
-            m.ell(7.5, 7.5, 1.8, 1.8, rgb(0x5a4050));
-            m.outline();
-            m
-        }
-    }
+    type Art = (&'static [&'static str], &'static [(char, u32)]);
+    let (rows, cols): Art = match i {
+        // a satchel
+        0 => (
+            &[
+                "....hhhhhh....",
+                "...h......h...",
+                "..LLLLLLLLLL..",
+                ".LLmmmmmmmmmm.",
+                ".Lmmmmmmmmmmm.",
+                ".mmmmmmmmmmmd.",
+                ".ddmmmGgmmmdd.",
+                ".mmddmggmddmm.",
+                ".LmmmdggdmmmD.",
+                ".LmmmmmmmmmdD.",
+                ".mmmmmmmmmddD.",
+                "..DDDDDDDDDD..",
+            ],
+            &[
+                ('h', 0x7c4a30),
+                ('L', 0xdca468),
+                ('m', 0xb87c48),
+                ('d', 0x945a34),
+                ('D', 0x744228),
+                ('G', 0xfff0b0),
+                ('g', 0xe8b848),
+            ],
+        ),
+        // a hammer, and a nail for it
+        1 => (
+            &[
+                "....SSs.......",
+                "...SSsss......",
+                "..SSsssss.....",
+                "..ssssssdd....",
+                "...ssssddd....",
+                "....ssdWw.....",
+                ".....d.wWo....",
+                ".nnn....wWo...",
+                "..n......wWo..",
+                "..n.......wWo.",
+                "..n........wo.",
+                "..n...........",
+            ],
+            &[
+                ('S', 0xe4e8e8),
+                ('s', 0xacb4b8),
+                ('d', 0x788088),
+                ('W', 0xe0b078),
+                ('w', 0xb8804c),
+                ('o', 0x8c5834),
+                ('n', 0xc8ccc8),
+            ],
+        ),
+        // a star
+        2 => (
+            &[
+                "......Yy......",
+                "......Yy......",
+                ".....YYyy.....",
+                ".....Yyyy.....",
+                ".YYYYYyyyyyyo.",
+                "..Yyyyyyyyyo..",
+                "...Yyyyyyyo...",
+                "...Yyyyyyyo...",
+                "...Yyyyyyyo...",
+                "..Yyyyooyyyo..",
+                "..Yyo....oyo..",
+                "..oo......oo..",
+            ],
+            &[('Y', 0xfff0a8), ('y', 0xf0c048), ('o', 0xc88830)],
+        ),
+        // two neighbours
+        3 => (
+            &[
+                "..hhhh........",
+                ".hhhhhh..kkkk.",
+                ".hhfffh.kkkkkk",
+                ".hfefeh.kkfffk",
+                "..ffff..kfefek",
+                "...ff...k.ff.k",
+                ".Ggggg....ff..",
+                "Ggggggg.Rrrrr.",
+                "Gggcggg.Rrrrrr",
+                "Ggggggt.Rrcrrd",
+                "Ggggggt.Rrrrrd",
+                "gggggtt.rrrrdd",
+            ],
+            &[
+                ('h', 0xa8683c),
+                ('k', 0xe0b860),
+                ('f', 0xf0c49c),
+                ('e', 0x4c3430),
+                ('G', 0x9cc48c),
+                ('g', 0x6c9c6c),
+                ('t', 0x4c7854),
+                ('R', 0xe89478),
+                ('r', 0xcc6450),
+                ('d', 0xa04840),
+                ('c', 0xf4ecd8),
+            ],
+        ),
+        // the journal: something wants doing
+        4 => (
+            &[
+                "..BBBBBBBBBB..",
+                ".sBbbbbbbbbbp.",
+                ".sBbbbGgbbbbp.",
+                ".sBbbbGgbbbbp.",
+                ".sBbbbGgbbbbp.",
+                ".sBbbbGgbbbbp.",
+                ".sBbbbggbbbbp.",
+                ".sBbbbbbbbbbp.",
+                ".sBbbbGgbbbbp.",
+                ".sbbbbbbbbbbp.",
+                ".sPPPPPPPrPPp.",
+                "..ssssssrrrs..",
+            ],
+            &[
+                ('B', 0x7caca0),
+                ('b', 0x4c8078),
+                ('s', 0x345850),
+                ('G', 0xfff0b0),
+                ('g', 0xe8b848),
+                ('P', 0xf8f0dc),
+                ('p', 0xd8c8a4),
+                ('r', 0xd05844),
+            ],
+        ),
+        // what you have found
+        5 => (
+            &[
+                ".oo........oo.",
+                "oYYo.k..k.oYYo",
+                "oYyyo.kk.oyyyo",
+                "oYyyyokkoyyyyo",
+                "oyyyyykkyyyyyo",
+                ".oyywykkywyyo.",
+                "..oooykkyooo..",
+                ".oRRrokkorrro.",
+                ".oRrrokkorrro.",
+                ".orro.kk.orro.",
+                "..oo..kk..oo..",
+                "......k.......",
+            ],
+            &[
+                ('o', 0x8c4428),
+                ('Y', 0xffd888),
+                ('y', 0xf0a040),
+                ('w', 0xfff4dc),
+                ('R', 0xf0906c),
+                ('r', 0xd86848),
+                ('k', 0x54403c),
+            ],
+        ),
+        // a folded map
+        6 => (
+            &[
+                "....qqqqq.....",
+                "PpppqqqqqPppp.",
+                "PGGpqqqqqPbbb.",
+                "PGGGqqgqqPbbb.",
+                "PpGpqrrqqPpbb.",
+                "Pppprqqrqpppb.",
+                "PprpqqqqrPppp.",
+                "PrppqqqqqrpXpX",
+                "PpppqqqqqPppX.",
+                "PppgGqqqqPpXpX",
+                "PpggGqqqqPppp.",
+                "....qqqqq.....",
+            ],
+            &[
+                ('P', 0xfcf0cc),
+                ('p', 0xecd8a8),
+                ('q', 0xd0b480),
+                ('G', 0x88b068),
+                ('g', 0x6c9858),
+                ('b', 0x6cacc0),
+                ('r', 0xa8603c),
+                ('X', 0xc84030),
+            ],
+        ),
+        // a cog
+        _ => (
+            &[
+                ".....SSss.....",
+                ".Ss..Ssss..ss.",
+                ".SSsSssssssss.",
+                "..Sssssssssd..",
+                "..Sss....ssd..",
+                "SSss......sddd",
+                "Ssss......sddd",
+                "..sss....ssd..",
+                "..sssssssddd..",
+                ".sssssssdsddd.",
+                ".ss..sddd..dd.",
+                ".....dddd.....",
+            ],
+            &[('S', 0xe8d8b0), ('s', 0xc4a878), ('d', 0x947850)],
+        ),
+    };
+    let mut m = Img::new(16, 14);
+    m.blit(&Img::text(rows, cols), 1, 1);
+    m.outline();
+    m
 }
 
 pub(super) fn inv_grid(cx: &mut Cx, w: &World, x: i32, y: i32, dim: &dyn Fn(&Stack) -> bool) -> Option<(usize, bool)> {

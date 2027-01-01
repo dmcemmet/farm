@@ -158,3 +158,21 @@ thornback|Thornback Ray|Fish|150|20|flat|846c50|d8c49c|Flat, cross, and covered 
 vault_key|Vault Key|Quest|0|0|vault_key|6c6460|a89c90|Iron, with a Q cut into it. It spent thirty years in lamp oil.
 testament|Margery's Will|Quest|0|0|testament|f0e4c4|a83c34|Written down by somebody whose hand was shaking.
 quiet_bell|Quiet Bell|Quest|0|0|quiet_bell|b08c48|f0d890|It has never made a sound. It's always warm.
+cowslip|Cowslip|Forage|40|8|flower|f0cc44|9cb868|A bunch of small keys. Nobody's found the door.
+forget_me_not|Forget-Me-Not|Forage|44|4|flower|84b0d8|f4dc70|Small enough to overlook. That's what the name is for.
+oxeye|Oxeye Daisy|Forage|38|5|flower|fbf8f0|e8b430|It shuts its eye at night and opens it again at breakfast.
+honeysuckle|Honeysuckle|Forage|52|12|flower|f8e0a8|e08c70|Smells strongest in the evening, when you've time for it.
+meadow_saffron|Meadow Saffron|Forage|58|-20|flower|d8a0b8|f0b040|It comes up with no leaves on, and isn't the least embarrassed.
+goldenrod|Goldenrod|Forage|42|6|flower|e8b838|8c9c48|People blame it for their sneezes. It's innocent.
+coltsfoot|Coltsfoot|Forage|48|10|flower|f0c430|b87038|The first yellow of the year, by the side of the worst road.
+winter_jasmine|Winter Jasmine|Forage|64|6|flower|f4d848|7c9448|Yellow stars on a bare twig. It didn't want to wait for leaves.
+slime_pearl|Slime Pearl|Monster|140|0|orb|a8e8b0|ffffff|One slime in thirty swallows something it likes, and keeps it.
+echo_bone|Echo Bone|Monster|170|0|fang|e8dcc8|9c8878|The bone a bat listens with. Hold it up, and the room gets bigger.
+clod_eye|Clod's Eye|Monster|210|0|orb|f0b048|5c4434|They do have one. They just don't often open it.
+blue_claw|Blue Claw|Monster|260|0|shell|5c98b8|c8e4ec|Most of them are red. Nobody has asked this one why it isn't.
+queen_spore|Queen Spore|Monster|320|0|shroom|d8a048|fff0c0|It hums, if you put it next to other mushrooms.
+ember_heart|Ember Heart|Monster|420|0|orb|f06030|ffe080|Warm as a teapot, and it beats about once a minute.
+gold_tooth|Gold Tooth|Monster|520|0|fang|f0c848|a87828|Somebody was very proud of this, once.
+gloam_eye|Gloam Eye|Monster|700|0|orb|4c4450|f0c070|It's shut. You get the feeling that it's only being polite.
+hatpin|Silver Hatpin|Quest|0|0|hatpin|d8dce0|fff8f0|Long, and very sharp. There's a tiny moon on the end.
+heron_medal|Heron Medal|Quest|0|0|heron_medal|c8ccd0|6c7480|It shivers just before something jumps. While it's in your bag, more of your blows tell.

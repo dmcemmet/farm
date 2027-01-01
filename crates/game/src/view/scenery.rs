@@ -108,6 +108,7 @@ impl View {
                 "hearth" => (p.y > 1) as u32,
                 "lantern_tower" => w.flag("lantern_lit") as u32,
                 "lodge" => w.flag("vault_done") as u32,
+                "tent" | "camp_fire" | "camp_seat" | "camp_line" => w.camp() as u32,
                 "bellshrine" => w.bell_taken() as u32,
                 "mine_gate" => w.flag("mine_open") as u32,
                 "flame_shrine" => ["flame_root", "flame_tide", "flame_ember", "flame_frost"]
@@ -194,6 +195,9 @@ impl View {
                 }
                 continue;
             }
+            if w.unseen(k, p.var) {
+                continue;
+            }
             if k == "board_chest" && w.rank() <= w.rank_claimed && p.var % 2 > 5 {
                 continue;
             }
@@ -212,6 +216,9 @@ impl View {
                     | "fountain"
                     | "laundry"
                     | "campfire"
+                    | "hunterfire"
+                    | "camp_fire"
+                    | "camp_line"
                     | "inncat"
                     | "waterfall"
             );
@@ -224,6 +231,7 @@ impl View {
                 "wallclock" | "gclock" => (t * 2.0) as u32 % 4,
                 "stove" | "candles" | "frogtank" | "quench" => slow % 4,
                 "spinwheel" => 0,
+                "mare" => (t * 0.22) as u32 % 2,
                 "waterfall" => (t * 8.0) as u32 % 4,
                 "headframe" => (t * 1.5) as u32 % 4,
                 _ => fr,
@@ -245,7 +253,7 @@ impl View {
                             | "stall"
                     )
                 || matches!(k, "lamp")
-                || lit && k == "campfire"
+                || lit && (matches!(k, "campfire" | "hunterfire") || k == "camp_fire" && w.camp())
                 || k == "buffet" && w.inn_party()
                 || k == "table" && id == MapId::Inn && p.var == 1;
             let st = key(&m.style, &[]) as u32;
@@ -437,7 +445,7 @@ impl View {
                         c.light(x + dx, y - 42, 50, 0xffc060, 190)
                     }
                 }
-                "campfire" if lit => c.light(x, y - 8, 64 + fr as i32 * 2, 0xff9848, 210),
+                "campfire" | "hunterfire" | "camp_fire" if plit => c.light(x, y - 8, 64 + fr as i32 * 2, 0xff9848, 210),
                 "stall" if lit => c.light(x, y - 24, 40, 0xffc870, 120),
                 _ => {}
             }
@@ -672,10 +680,11 @@ impl View {
         // the mine floor is strewn with rubble, bones, pools and lost tools
         if id == MapId::Mine {
             let m = w.map(id);
+            let swept = w.mine.as_ref().is_some_and(|m| m.kind == sim::mine::FloorKind::Under);
             for y in c.cy / 16 - 1..(c.cy + c.h) / 16 + 2 {
                 for x in c.cx / 16 - 1..(c.cx + c.w) / 16 + 2 {
                     let v = hash(x, y, 91 + m.biome);
-                    if v % 7 != 0 || m.is_solid(x, y) || m.at(x, y) == sim::map::G::Water || objs.contains_key(&(x, y)) {
+                    if v % 7 != 0 || m.is_solid(x, y) || m.at(x, y) == sim::map::G::Water || objs.contains_key(&(x, y)) || swept {
                         continue;
                     }
                     let k = [0, 1, 2, 0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 2][(v / 7 % 14) as usize];

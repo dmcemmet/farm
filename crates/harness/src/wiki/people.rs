@@ -158,6 +158,7 @@ pub(super) fn person(i: usize) -> String {
                     "default" => "Most days".to_string(),
                     "rain" => "Rain, or heavy snow".into(),
                     "bakery" => "After moving into the bakery".into(),
+                    "listening" => "Thursdays, once she has a seat in the Hush".into(),
                     "bandstand" => "Sundays, once there's a bandstand".into(),
                     k => when(&[k.to_string()]).replace("in ", ""),
                 };

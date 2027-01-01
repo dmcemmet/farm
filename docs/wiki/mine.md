@@ -60,6 +60,7 @@ Each one hits harder towards the bottom of its stretch.
 | <img src="img/monsters/shade.png" alt="" width="64"> | **Gloamling** | 81 to 100 | 340 | 17 to 23 | <img src="img/items/gloam_wisp.png" alt="" width="24">&nbsp;[Gloam Wisp](items.md#gloam_wisp) | Fades out and comes back beside you. Lampfire and weapons of light hurt it twice as much. |
 | <img src="img/monsters/ghostbat.png" alt="" width="64"> | **Pale Flit** | 81 to 100 | 310 | 15 to 21 | <img src="img/items/gloam_wisp.png" alt="" width="24">&nbsp;[Gloam Wisp](items.md#gloam_wisp) | Very pale, and dives twice. |
 | <img src="img/monsters/gloam.png" alt="" width="64"> | **The Gloam** | 100 | 4500 | 15 | <img src="img/items/gloam_wisp.png" alt="" width="24">&nbsp;[Gloam Wisp](items.md#gloam_wisp) | On the hundredth floor, once. It can't be ended without the four flames. Watch the light in its chest: rings, fans of light, long charges, and Gloamlings. Below half its health it hurries. Lampfire hurts it twice as much. |
+| <img src="img/monsters/unsaid.png" alt="" width="64"> | **The Unsaid** | Under the Mausoleum | 1500 | 12 |  | In the cellar of the Mausoleum, once. It fights as the Gloam does, but Torsten fights beside you, and it's only as tough as your best weapon makes it. If you faint, he'll be there again the next evening. |
 
 ## Things left behind
 

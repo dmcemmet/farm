@@ -20,7 +20,7 @@ pub(super) fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
             if cards.is_empty() && mine.is_empty() {
                 "Nothing pinned up here just now."
             } else {
-                "From your neighbours. There's never any hurry."
+                "Each card is up for two days. If nobody takes it, it'll be back before long."
             },
             SOFT,
         );
@@ -39,6 +39,10 @@ pub(super) fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
             cx.text(c.x + 36, c.y + 4, &e.title, INK);
             for (k, l) in font::wrap(&e.notice, c.w - 126).iter().take(4).enumerate() {
                 cx.raw(c.x + 36, c.y + 14 + k as i32 * 8, l, SOFT);
+            }
+            if !taken {
+                let last = w.last_day(e);
+                cx.text(c.x2() - 74, c.y + 33, if last { "Last day" } else { "Until tomorrow" }, if last { RED } else { SOFT });
             }
             if cx.button_on(
                 &format!("er{i}"),
@@ -93,7 +97,12 @@ pub(super) fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
         cx.icon(q.item, x + 27, y + 4);
         cx.text(x + 45, y + 4, &format!("{} x{}", q.item.def().name, q.n), INK);
         cx.gold(x + 45, y + 15, q.gold, GOLD);
-        cx.text(x + 90, y + 15, &format!("by {}", date(q.until)), SOFT);
+        // how long it can be taken for, and then how long there is to do it
+        match (q.taken, q.until == w.day) {
+            (true, _) => cx.text(x + 90, y + 15, &format!("by {}", date(q.until)), SOFT),
+            (_, true) => cx.text(x + 90, y + 15, "Last day", RED),
+            _ => cx.text(x + 90, y + 15, "Until tomorrow", SOFT),
+        };
         for (k, l) in font::wrap(&q.text, c.w - 12).iter().take(2).enumerate() {
             cx.raw(x + 6, y + 28 + k as i32 * 9, l, SOFT);
         }

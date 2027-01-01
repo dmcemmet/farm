@@ -16,6 +16,36 @@ pub struct Actor {
     pub speed: f32,
     /** What they are busy with, if anything. */
     pub act: Option<(crate::life::Doing, Dir)>,
+    /// Off the ground, how high a leap goes and how far, and whether it is quick, or backwards.
+    pub z: f32,
+    pub hop: (f32, f32),
+    pub swift: bool,
+    pub back: bool,
+    /// What is left of a cut, and whether it goes all the way round.
+    pub swing: f32,
+    pub spin: bool,
+}
+impl Actor {
+    fn at(id: String, x: f32, y: f32, dir: Dir) -> Self {
+        Actor {
+            id,
+            x,
+            y,
+            dir,
+            to: None,
+            walk: 0.0,
+            moving: false,
+            emote: None,
+            speed: 48.0,
+            act: None,
+            z: 0.0,
+            hop: (0.0, 1.0),
+            swift: false,
+            back: false,
+            swing: 0.0,
+            spin: false,
+        }
+    }
 }
 /// Scenery that only exists for the length of a scene.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -28,7 +58,7 @@ pub struct Extra {
 }
 
 /// People who pass through a story without moving in.
-pub const STRANGERS: [(&str, &str, &str); 8] = [
+pub const STRANGERS: [(&str, &str, &str); 10] = [
     ("pell", "Mrs Pell", "skin:e4bc9c hair:bun haircol:b8b0a8 eye:5a6a5a top:vest topcol:9a6a44 under:f0e8d4 bottom:4a4644 acc:glasses,square,wrinkles,pencil,tilt-2,soft build:stout"),
     ("captain", "Captain Wray", "skin:a8704c hair:braid haircol:c8c4bc eye:4a6a6a top:coat topcol:6a3a34 under:f0e8d8 bottom:3a3a3c acc:hat_captain,earrings,square,keen,wrinkles,tilt2,smirk build:tall"),
     ("surveyor", "Mr Plimm", "skin:f0d0b4 hair:swept haircol:6a5a4a eye:5a6a6a top:coat topcol:6a6e68 under:f4f0e4 bottom:4a4a48 acc:glasses,bowtie,pencil,long,tilt-2,shy build:lanky"),
@@ -36,6 +66,8 @@ pub const STRANGERS: [(&str, &str, &str); 8] = [
     ("elsie", "Elsie Marlow", "skin:e0b494 hair:pigtails haircol:a87a48 eye:4a6a5a top:dress topcol:c87850 under:f4ecd8 bottom:c87850 acc:freckles,gaptooth,roundeyes,round,tilt-4,grin build:child"),
     ("thomas", "Thomas Marlow", "skin:d8a888 hair:balding haircol:b0a898 eye:5a6a5a top:vest topcol:7a6a4a under:f0e8d4 bottom:4a4440 acc:beard,hat_flat,round,bignose,tilt2,soft build:stout"),
     ("marta", "Marta", "skin:8a5a3c hair:ponytail haircol:2e2420 eye:6a5a3a top:shirt topcol:b89048 under:f4ecd8 bottom:4a5a5a acc:neckerchief,badge,round,keen,tilt3,grin build:petite"),
+    ("torsten", "Torsten Vey", "skin:e4c4a8 hair:tied haircol:e8e6e0 eye:e0a428 top:coat topcol:3c3836 under:5c4a3c bottom:34302e acc:twoswords,slash,stubble,square,thickbrow,keen,stern,tallboots,tilt4,masc build:broad"),
+    ("listener", "The First Listener", "skin:d8d0c4 hair:flow haircol:e4e0dc eye:8a9890 top:robe topcol:a8a298 under:dcd6c8 bottom:a8a298 acc:long,wrinkles,tilt-3,wistful,fem build:adult"),
     ("tom", "Tom Stone", "skin:d0a078 hair:crew haircol:5a4638 eye:5a5a4a top:vest topcol:7a5a40 under:e8dcc4 bottom:4a4440 acc:hat_flat,neckerchief,round,thickbrow,rosy,tilt-3,grin build:broad"),
 ];
 pub fn stranger(id: &str) -> Option<&'static (&'static str, &'static str, &'static str)> {
@@ -78,6 +110,7 @@ pub struct Scene {
     pub past: bool,
     /** The player is only watching. */
     pub absent: bool,
+    pub duel: crate::duel::Duel,
 }
 
 fn dir(s: Option<&str>) -> Dir {
@@ -99,6 +132,15 @@ impl World {
             "ch" => {
                 let (n, k) = a.split_once(':').unwrap();
                 self.tales_heard(npc_ix(n).unwrap()) as u32 >= k.parse::<u32>().unwrap()
+            }
+            // so many days after a scene made a note of the date
+            "since" => {
+                let (k, n) = a.split_once(':').unwrap();
+                self.stats.get(k).is_some_and(|d| self.day >= d + n.parse::<u32>().unwrap())
+            }
+            "leg" => {
+                let (e, k) = a.split_once(':').unwrap();
+                self.errands.get(e).is_some_and(|v| v.0 == k.parse::<u32>().unwrap())
             }
             "seen" => self.seen_events.contains(a),
             "flag" => self.flag(a),
@@ -192,6 +234,7 @@ impl World {
             fireworks: false,
             past: false,
             absent: false,
+            duel: Default::default(),
         });
     }
     fn who(&self, s: &str) -> String {
@@ -215,9 +258,12 @@ impl World {
 
     pub(crate) fn tick_scene(&mut self, dt: f32) {
         let Some(mut s) = self.scene.take() else { return };
+        let dt = dt * s.duel.pace;
+        s.duel.tick(dt);
         s.fade += (s.fade_to - s.fade).clamp(-dt * 2.2, dt * 2.2);
         for a in &mut s.actors {
             a.moving = false;
+            a.swing = (a.swing - dt).max(0.0);
             if let Some((_, t)) = &mut a.emote {
                 *t -= dt;
                 if *t <= 0.0 {
@@ -232,9 +278,14 @@ impl World {
                 if d <= st {
                     a.x = tx;
                     a.y = ty;
-                    a.to = None
+                    a.to = None;
+                    (a.z, a.swift, a.back) = (0.0, false, false)
                 } else {
-                    a.dir = Dir::of(dx, dy);
+                    if !a.back {
+                        a.dir = Dir::of(dx, dy)
+                    }
+                    let u = (1.0 - d / a.hop.1).clamp(0.0, 1.0);
+                    a.z = a.hop.0 * 4.0 * u * (1.0 - u);
                     a.x += dx / d * st;
                     a.y += dy / d * st;
                     a.walk += st;
@@ -324,18 +375,7 @@ impl World {
                         self.p.dir = d
                     } else {
                         s.actors.retain(|a| a.id != id);
-                        s.actors.push(Actor {
-                            id,
-                            x,
-                            y,
-                            dir: d,
-                            to: None,
-                            walk: 0.0,
-                            moving: false,
-                            emote: None,
-                            speed: 48.0,
-                            act: None,
-                        });
+                        s.actors.push(Actor::at(id, x, y, d));
                     }
                 }
                 // `move` waits for them to arrive; `go` and `run` let the script carry on until something else waits
@@ -346,6 +386,7 @@ impl World {
                         s.walk = Some(t)
                     } else if let Some(a) = s.actors.iter_mut().find(|a| a.id == id) {
                         a.to = Some(t);
+                        a.hop.0 = 0.0;
                         a.act = None;
                         a.speed = if cmd == "run" { 92.0 } else { 48.0 }
                     }
@@ -385,13 +426,20 @@ impl World {
                         e.speed = v
                     }
                 }
-                "clear" => s.extras.retain(|e| e.kind != w[0]),
+                "clear" => {
+                    s.extras.retain(|e| e.kind != w[0]);
+                    s.actors.retain(|a| a.id != w[0])
+                }
+                "mark" => _ = self.stats.insert(w[0].into(), self.day),
+                "camp" => self.pitch_camp(),
+                "under" => self.go_under(),
                 "sky" => {
                     s.sky = Some(match w[0] {
                         "rain" => Weather::Rain,
                         "storm" => Weather::Storm,
                         "snow" => Weather::Snow,
                         "wind" => Weather::Wind,
+                        "heat" => Weather::Heat,
                         _ => Weather::Sun,
                     })
                 }
@@ -463,18 +511,8 @@ impl World {
                             if (x + y) % 3 == 0 { crate::life::Doing::Eat } else { crate::life::Doing::Drink },
                             if y < 7 { Dir::Up } else { Dir::Down },
                         ));
-                        s.actors.push(Actor {
-                            id: n.into(),
-                            x: x as f32 * TILE + 8.0,
-                            y: y as f32 * TILE + 13.0,
-                            dir: Dir::Down,
-                            to: None,
-                            walk: 0.0,
-                            moving: false,
-                            emote: None,
-                            speed: 48.0,
-                            act,
-                        });
+                        s.actors
+                            .push(Actor { act, ..Actor::at(n.into(), x as f32 * TILE + 8.0, y as f32 * TILE + 13.0, Dir::Down) });
                     }
                 }
                 // everybody who isn't on yet, in rows round a spot, looking up at it
@@ -495,18 +533,7 @@ impl World {
                             if taken || self.map(self.p.map).is_solid(x, y) || self.map(self.p.map).at(x, y) == G::Water {
                                 continue;
                             }
-                            s.actors.push(Actor {
-                                id: n.id.clone(),
-                                x: x as f32 * TILE + 8.0,
-                                y: y as f32 * TILE + 13.0,
-                                dir: Dir::Up,
-                                to: None,
-                                walk: 0.0,
-                                moving: false,
-                                emote: None,
-                                speed: 48.0,
-                                act: None,
-                            });
+                            s.actors.push(Actor::at(n.id.clone(), x as f32 * TILE + 8.0, y as f32 * TILE + 13.0, Dir::Up));
                             break;
                         }
                     }
@@ -592,7 +619,11 @@ impl World {
                     // Carry on after the big ones wherever the script left us.
                     return;
                 }
-                x => panic!("unknown event command {x} in {}", s.id),
+                x => match self.direct(&mut s, x, &w) {
+                    Some(true) => break,
+                    Some(false) => {}
+                    None => panic!("unknown event command {x} in {}", s.id),
+                },
             }
         }
         if s.pc >= s.script.len() && s.line.is_none() && s.wait <= 0.0 {

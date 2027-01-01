@@ -1237,10 +1237,25 @@ fn flat(m: &Map, x: i32, y: i32) -> u32 {
                 c
             }
         }
-        "stone" | "vault" => {
+        // a groundsheet, in strips, with the grass making lumps in it
+        "tent" => {
+            let lump = noise(x as f32 / 9.0, y as f32 / 7.0, 93) - 0.5;
+            let seam = y.rem_euclid(30);
+            tone(
+                rgb(0xa08c68),
+                lump * 1.5 - (seam == 0) as i32 as f32 * 1.5
+                    + (seam == 1) as i32 as f32 * 0.7
+                    + (hash(x, y, 94) % 5) as f32 * 0.06,
+            )
+        }
+        "stone" | "vault" | "hollow" => {
             let (i, j) = ((x + y.div_euclid(12) % 2 * 9).div_euclid(18), y.div_euclid(12));
             let (kx, ky) = ((x + y.div_euclid(12) % 2 * 9).rem_euclid(18), y.rem_euclid(12));
-            let b = rgb(if m.style == "vault" { 0x78767a } else { 0x8c8894 });
+            let b = rgb(match m.style.as_str() {
+                "vault" => 0x78767a,
+                "hollow" => 0x9c8c70,
+                _ => 0x8c8894,
+            });
             if kx == 0 || ky == 0 {
                 tone(b, -1.6)
             } else if kx == 1 || ky == 1 {
@@ -1290,7 +1305,9 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
     let cap = rgb(match m.style.as_str() {
         "stone" => 0x4a4454,
         "vault" => 0x3a383e,
+        "hollow" => 0x54483a,
         "hull" => 0x332a28,
+        "tent" => 0x6c6044,
         "museum" => 0x3e4640,
         "witch" => 0x342a26,
         "clinic" => 0x5a7080,
@@ -1353,7 +1370,9 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         "shop" => (0xc8dcb0, 0xa87848),
         "stone" => (0x9a94a0, 0x6a6474),
         "vault" => (0x84807e, 0x5c5a5e),
+        "hollow" => (0xb4a488, 0x7c6c54),
         "hull" => (0x6c5846, 0x4c3e34),
+        "tent" => (0xd8c69c, 0x8c6c48),
         "clinic" => (0xe8f4f4, 0x88b8c0),
         "museum" => (0xc6ceb4, 0x6e5844),
         "office" => (0xb8b898, 0x5e4c3a),
@@ -1362,7 +1381,7 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         "barn" => (0xb86848, 0x8a4a34),
         _ => (0xf4dcae, 0xa87048),
     };
-    if matches!(m.style.as_str(), "stone" | "vault") {
+    if matches!(m.style.as_str(), "stone" | "vault" | "hollow") {
         let row = y.div_euclid(7);
         let q = x + row * 5;
         let (kx, ky) = (q.rem_euclid(12), y.rem_euclid(7));
@@ -1375,6 +1394,17 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         } else {
             tone(b, v * 1.4 - if k < 3 { 0.9 } else { 0.0 })
         };
+    }
+    if m.style == "tent" {
+        // canvas hung from a pole every two tiles, slack in between
+        let u = x.rem_euclid(32) as f32 / 32.0;
+        let sag = (u * std::f32::consts::PI).sin();
+        if x.rem_euclid(32) < 3 {
+            return tone(rgb(wood), [1.0, 0.0, -1.4][x.rem_euclid(32) as usize]);
+        }
+        let fold = ((u * 19.0 + k as f32 * 0.05).sin()) * 0.45 * (0.4 + sag);
+        let hem = k == 3 || k == 24;
+        return tone(rgb(paper), fold - 0.5 * sag - (k < 3) as i32 as f32 * 1.2 - hem as i32 as f32 * 0.9);
     }
     if m.style == "hull" {
         // her own planks, running fore and aft, with a rib every so often

@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-45 small jobs, each growing out of somebody's own story. A card stays up until you take it, a job waits until you've done it, and leaving either alone costs nothing. A board shows 3 at a time.
+50 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -300,6 +300,30 @@ From [Silas](villagers/silas.md), after 1 chapter of Silas's story, from Spring 
 
 **Reward:** <img src="img/items/torch.png" alt="" width="24">&nbsp;[Torch](items.md#torch) ×5, 400g
 
+### <a id="posy"></a>A Pot for Every Sill
+
+From [Magnus](villagers/magnus.md), after 1 chapter of Magnus's story, from Spring 6, year 1.
+
+> I need clay for some flowerpots. They don't have to be straight. The windowsill they're going to isn't, either. - Magnus Sorrel
+
+1. Bring Magnus 12 clay for his flowerpots. *(Bring <img src="img/items/clay.png" alt="" width="24">&nbsp;[Clay](items.md#clay) ×12 to [Magnus](villagers/magnus.md))*
+2. Ask Linnea which window at the clinic gets the sun. *(Talk to [Linnea](villagers/linnea.md))*
+3. Tell Magnus about the east window. *(Talk to [Magnus](villagers/magnus.md))*
+
+**Reward:** <img src="img/items/sunflower_seeds.png" alt="" width="24">&nbsp;[Sunflower Seeds](items.md#sunflower_seeds) ×5, 500g
+
+### <a id="bestiary"></a>Something for Page Ninety
+
+From [Gideon](villagers/gideon.md), from Spring 3, year 2.
+
+> WANTED: one bat wing, in one piece. Will pay. Will also explain, at length, whether you ask or not. - T. Marrick, the tent by the river
+
+1. Bring Gideon 2 bat wings. *(Bring <img src="img/items/bat_wing.png" alt="" width="24">&nbsp;[Bat Wing](items.md#bat_wing) ×2 to [Gideon](villagers/gideon.md))*
+2. Ask Greta what a cave bat sounds like. *(Talk to [Greta](villagers/greta.md))*
+3. Tell Gideon what Greta said. *(Talk to [Gideon](villagers/gideon.md))*
+
+**Reward:** <img src="img/items/cheese.png" alt="" width="24">&nbsp;[Cheese](items.md#cheese) ×3, 900g
+
 ## Harbour Notices
 
 ### <a id="boat"></a>Something That Floats
@@ -565,3 +589,48 @@ From [Brother Alder](villagers/alder.md), from Spring 2, year 1.
 3. Take the bell from the altar in the temple, and bring it to Alder. *(Bring <img src="img/items/quiet_bell.png" alt="" width="24">&nbsp;[Quiet Bell](items.md#quiet_bell) to [Brother Alder](villagers/alder.md))*
 
 **Reward:** <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond) ×2, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal)
+
+### <a id="hush_way"></a>Past the Back Door
+
+From [Sable](villagers/sable.md), from Spring 2, year 1.
+
+> The Whisperwood has stopped whispering. Sable would like to know what's behind the thorns at the back of her cottage.
+
+1. Ask Juniper what used to be beyond Sable's cottage. *(Talk to [Juniper](villagers/juniper.md))*
+2. Ask Alder how people used to get through the thorns. *(Talk to [Brother Alder](villagers/alder.md))*
+3. Tell Sable what was written on the sign. *(Talk to [Sable](villagers/sable.md))*
+
+**Reward:** 800g, <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) ×2
+
+### <a id="whispers"></a>Three Without a Lid
+
+From [Sable](villagers/sable.md), from Spring 2, year 1.
+
+> There are three bowls in the Mausoleum that nobody put a lid on.
+
+1. Put your ear to the three open bowls in the Mausoleum, past the thorns in the Whisperwood.
+2. Tell Barnaby what you heard about the harvest cake. *(Talk to [Barnaby](villagers/barnaby.md))*
+3. Tell Oswin that you've brought something of his back. *(Talk to [Oswin](villagers/oswin.md))*
+4. Ask Nettie if a girl ever tried to swim to the Teeth. *(Talk to [Nettie](villagers/nettie.md))*
+5. Ask Hesper if she remembers a girl who wanted to see mermaids. *(Talk to [Hesper](villagers/hesper.md))*
+6. Tell Sable about the lady in the wall, and her hat. *(Talk to [Sable](villagers/sable.md))*
+
+**Reward:** 1200g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal)
+
+### <a id="hunter"></a>Two Swords
+
+From [Sable](villagers/sable.md), from Spring 2, year 1.
+
+> A man with two swords has come to town, about something under the Mausoleum.
+
+1. Warn Sable that a man with two swords is coming. *(Talk to [Sable](villagers/sable.md))*
+2. Talk to Torsten at his camp, in the clearing in the Whisperwood.
+3. Look for three things that have gone quiet outside the Mausoleum, and tell Sable.
+4. Tell Torsten about the three signs.
+5. Ask Hesper what the last Listener used to say about the cellar. *(Talk to [Hesper](villagers/hesper.md))*
+6. Bring Sable a silver bar for the oil. *(Bring <img src="img/items/silver_bar.png" alt="" width="24">&nbsp;[Silver Bar](items.md#silver_bar) to [Sable](villagers/sable.md))*
+7. Bring Sable 3 bat wings for the draught. *(Bring <img src="img/items/bat_wing.png" alt="" width="24">&nbsp;[Bat Wing](items.md#bat_wing) ×3 to [Sable](villagers/sable.md))*
+8. Go to the Whisperwood after dark, and help Sable and Torsten with the pot.
+9. Meet Torsten in the Mausoleum after eight in the evening. Bring a weapon.
+
+**Reward:** 1200g, <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×3

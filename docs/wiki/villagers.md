@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-39 people. ♥ marks the 8 who can be courted. Nine of them don't live here until [something has been mended](rebuilding.md), Vesper shows herself on the third morning, and Isolde comes home at the end of the story.
+41 people. ♥ marks the 8 who can be courted. Nine of them don't live here until [something has been mended](rebuilding.md), Vesper shows herself on the third morning, and Isolde comes home at the end of the story.
 
 | | Name | What they do | Birthday | Loves |
 |---|---|---|---|---|
@@ -45,6 +45,8 @@
 | <img src="img/people/rufus.png" alt="" width="64"> | **[Rufus Lark](villagers/rufus.md)** | Postman | Summer 26 | <img src="img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](items.md#apple_pie), <img src="img/items/hot_cocoa.png" alt="" width="24">&nbsp;[Hot Cocoa](items.md#hot_cocoa), <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey), <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) |
 | <img src="img/people/varley.png" alt="" width="64"> | **[Conrad Varley](villagers/varley.md)** | Builder of great lamps | Winter 5 | <img src="img/items/glimmer_bar.png" alt="" width="24">&nbsp;[Glimmerite Bar](items.md#glimmer_bar), <img src="img/items/miners_lamp.png" alt="" width="24">&nbsp;[Miner's Lamp](items.md#miners_lamp), <img src="img/items/ruby.png" alt="" width="24">&nbsp;[Ruby](items.md#ruby), <img src="img/items/hot_cocoa.png" alt="" width="24">&nbsp;[Hot Cocoa](items.md#hot_cocoa) |
 | <img src="img/people/silas.png" alt="" width="64"> | **[Silas Garrow](villagers/silas.md)** | Lamplighter | Fall 27 | <img src="img/items/oil.png" alt="" width="24">&nbsp;[Oil](items.md#oil), <img src="img/items/hot_cocoa.png" alt="" width="24">&nbsp;[Hot Cocoa](items.md#hot_cocoa), <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey), <img src="img/items/turnip_soup.png" alt="" width="24">&nbsp;[Turnip Soup](items.md#turnip_soup) |
+| <img src="img/people/magnus.png" alt="" width="64"> | **[Magnus Sorrel](villagers/magnus.md)** | Florist | Spring 15 | <img src="img/items/cowslip.png" alt="" width="24">&nbsp;[Cowslip](items.md#cowslip), <img src="img/items/pansy.png" alt="" width="24">&nbsp;[Winter Pansy](items.md#pansy), <img src="img/items/sunflower.png" alt="" width="24">&nbsp;[Sunflower](items.md#sunflower), <img src="img/items/candied_violets.png" alt="" width="24">&nbsp;[Candied Violets](items.md#candied_violets), <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) |
+| <img src="img/people/gideon.png" alt="" width="64"> | **[Gideon Marrick](villagers/gideon.md)** | Wandering naturalist | Fall 9 | <img src="img/items/slime_pearl.png" alt="" width="24">&nbsp;[Slime Pearl](items.md#slime_pearl), <img src="img/items/gloam_eye.png" alt="" width="24">&nbsp;[Gloam Eye](items.md#gloam_eye), <img src="img/items/echo_bone.png" alt="" width="24">&nbsp;[Echo Bone](items.md#echo_bone), <img src="img/items/cheese.png" alt="" width="24">&nbsp;[Cheese](items.md#cheese), <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) |
 
 ## Families and households
 
@@ -72,7 +74,9 @@
 | [Fennick & Fell, Bakers](places.md#bakery) | [Nell](villagers/nell.md) |
 | [The Post Office](places.md#postoffice) | [Rufus](villagers/rufus.md) |
 | [Garrow's Lodge](places.md#lodge) | [Silas](villagers/silas.md) |
+| [In Season, Flowers](places.md#florist) | [Magnus](villagers/magnus.md) |
+| [Gideon's Tent](places.md#tent) | [Gideon](villagers/gideon.md) |
 
 ## Passing through
 
-These turn up in the story and don't stay: Mrs Pell, Captain Wray, Mr Plimm, Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Tom Stone.
+These turn up in the story and don't stay: Mrs Pell, Captain Wray, Mr Plimm, Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Torsten Vey, The First Listener, Tom Stone.

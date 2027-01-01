@@ -79,6 +79,7 @@ sun+b: I like a Sunday round. You see people's front doors without them expectin
 y6+b: The families that went away used to send cards every feast, and every year there'd be one or two fewer. This year there are three more. I counted them twice. I thought that somebody was having a joke.
 f.varley_here+!f.varley_over: Mr Varley gets forty letters a week, and not one of them is from a friend. You can tell from the envelopes.
 f.varley_over: There was one for Mr Varley with a kiss on the back. From his sister. I ran all the way to the coach with it.
+hot: Every letter's come with a damp thumbprint on it. They're all mine. I'm so sorry.
 == The Rack :: There is a pigeonhole in the post office with no name on it.
 - You're not supposed to, but come round this side, and have a look at the rack. There's a hole for everybody in Wickmere. My mother painted all those name cards. I've only touched them up.
 * Fifty little wooden holes, each with a name in neat black paint. Third row, on the end, there is one where the card is blank.

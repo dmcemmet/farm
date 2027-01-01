@@ -1,0 +1,135 @@
+a: You've got mine dust on your boots. Don't move! ...Sorry. Carry on. I only wanted to see what colour it was.
+a: It's a good pitch, this. There's water, there's wood, and there's an inn close enough to smell. I've slept in far worse. I've slept in a cow. It's a long story.
+a: I'm not living in a tent because I'm poor. I'm living in a tent because you can see who's coming.
+a: What's the worst thing you've ever met, down there? | Something with teeth. > +5 > How many? In rows, or all over? You didn't count. Nobody ever counts. | The dark. > +5 > That's not a monster. That's only where they keep them. But I know what you mean.
+a: I pay for parts. Claws, shells, the odd eye. I like them clean, but I won't insist. Look on the board in the square.
+a: I've drawn two hundred and six monsters, and I've only been bitten by nine. One of those was a goose.
+a: Careful where you sit. That's a stool, that's a stool, and that's a skull.
+a: I was once chased up a tree by something that turned out to be a hedgehog. In the dark, it's all in the breathing.
+a: I don't carry a sword. I carry three pencils and a very loud whistle.
+a+morn: There's tea in that tin. There's always tea in that tin. Don't drink out of the other one. That's turpentine.
+a+noon: It's the best light of the day. Talk if you like, only don't stand in it.
+a+eve: I'll have the fire going in a minute. Pull up a stool. Not that one.
+a+rain: Listen to that, on the canvas. People pay for a roof so that they can't hear it. I'll never understand that.
+b: Do you want to know how I draw a thing that I've never seen? | Very much. > +8 > You start with the foot. The foot tells you how heavy it was. Then the tooth tells you what it ate. After that it's only joining things up, and being honest about the ears. | You make it up? > +8 > I do not! ...I make up the ears. Nobody ever brings me an ear.
+b: I've crossed the Grey Fells four times. The first time was for the view, and the other three were because I'd left something on the far side.
+b: I can cook eleven things, and nine of them are beans.
+b: You'll hear it said that I wrestled a bear in Coldwater. That's an exaggeration. It was sitting on my coat, and I pulled.
+b: The secret of a good camp is to put the kettle on before you put the tent up. If it all goes wrong after that, at least there's tea.
+b: There are people who'd call them vermin. I've looked at a slime through a glass for a whole afternoon. You can see its dinner. You can see that it's pleased about it.
+b: Do you get lonely, on the farm? | Sometimes. > +8 > Talk to the kettle. It answers, if you give it long enough. ...I'm joking. Come down here instead. | Not any more. > +8 > No. You wouldn't. I walked through this town on my first evening, and nine people told me where you lived.
+b: I've got a scar for every country. This one's from a tin-opener, but I tell people that it was a wyvern.
+b: I always pitch the door to face the water. If you wake up frightened, you want something in front of you that goes on for a long way.
+b: I had a mule once. She left me for a circus. I went to see her, and she was very good.
+b: Nobody tells you that an adventure's mostly socks. Wet ones, and looking for the other one.
+b: I've noticed something about the ones from deep down. They've all got big eyes, or no eyes. Nobody down there is just managing.
+c: I've started leaving the second cup out for you. I hope that's all right. It used to be somebody else's.
+c: When you go down the mine, I look at the time. I don't mean to. I do it when you come up again, too.
+c: I ought to have moved on by now. I usually go when I know the dog's name. I know the names of all the chickens here.
+c: Would you go, if you could? Just get up one day, and walk until you ran out of road? | I might. > +10 > Then go in the spring, and take two pairs of socks, and come back. I never worked out that last bit. | I like it here. > +10 > I know. It's very annoying. I keep looking at your chimney, and I think, 'That looks warm.'
+c: I tell a lot of stories. You'll have noticed. The true ones are shorter.
+c: I made you a map. It's of the whole of the mine, from what you've told me. I've put in where the crabs are, and I've put 'WELL DONE' at the bottom.
+c: I slept right through last night. I woke up, and it was light, and I thought that I'd died. I was very cross about it. Then I smelled the bread.
+spring+a: Everything's hatching. I've been on my stomach by the river since five. I've got mud in places that I can't talk about.
+spring+b: It's walking weather. I get an itch in my feet, in the spring. I've put them in the river, and that seems to help.
+spring+c: I counted the pegs this morning. I always do it in the spring, before I go. They're all here. So am I.
+summer+a: I'm sleeping outside. The tent's for the drawings. They don't like the dew.
+summer+b: You can hear the mine breathe, on a still night. The cold air comes down the valley from the gate. It smells of pennies.
+summer+c: I've been teaching Finn to whistle. I've had to move my bed twice.
+fall+a: The best drawings are done in the fall. The flies have gone, and your fingers still work.
+fall+b: I've sewn another blanket inside the tent. It's very snug. I can't stand up in it any more, but I never did much standing.
+fall+c: The leaves come down on the canvas all night long, one at a time. I lie there and I think that it's somebody walking up. It never used to be a nice thought.
+winter+a: Everybody asks if I'm cold. I've got a stove, four blankets and a hat with ears. YOU'RE cold. Come in.
+winter+b: Ink freezes. I keep the bottle in my armpit. Don't tell Percival, he borrowed some.
+winter+c: Somebody's been putting logs by my tent, every night. There are never any footprints. I think that it's the whole town, and that they've worked out a list.
+fri: I do the dragon story on a Friday. Everybody's heard it. They tell me when I go wrong.
+sun: I wash on a Sunday. Both shirts.
+dark: A lighthouse with no light in it. I walked past that on my way in, and I thought, 'There's a town with something on its mind.'
+lit: I saw your light from the top of the Fells, when I was coming down. It was three days' walk away. I'd been going to turn left.
+b+lit: I've asked Isolde what it was like to be a story. She said that the worst of it's the people who tell it wrong. I've crossed out a page.
+a: Juniper lets me use the big table at the museum. She has one rule. I'm not allowed to bring anything that's still wet.
+a: Dot sends down a bowl of whatever's left. I've told her that I can look after myself. She sent down a bigger bowl.
+a: The lamplighter goes past and he says good evening. He's the only man I've ever met with fewer questions than me.
+b: Poppy's my assistant. She told me so. She gets a bean a day, and she's asked for a pension.
+b: Nettie and I had a contest, for who'd been the most nearly dead. She won. It was the whale that did it.
+b: I asked Alder what lives at the bottom of the mine. He said, 'Draughts, mostly.' I think that he was being kind to me.
+b: Magnus brought me a flower for the tent. I said that I'd only a boot to put it in. He went very quiet, and then he said that a boot's the best there is.
+b: Emeric looked at my kettle, and he took it away without a word. It came back with a new spout. I think that that's how he talks.
+b: Linnea wants to look at my bite marks. She calls it research. I said that she could have the goose, but the eel's private.
+b: Sable and I sit out at night, and we don't talk. She looks up, and I look down. Between us, we've got most of it covered.
+b: Wren says that she'll put my book on the front table when it's done. I said, 'When's that?' She said, 'I was going to ask you.'
+c: Maren asked me if I'd ever thought of a boat. I said that I like to be able to get off. She gave me such a look. She said, 'So do I. That's why I build them.'
+c: Greta told me about her Tom. She didn't know why she was telling me. I did. You can tell who else has stood outside.
+y2: I was only stopping for the night. I only wanted to see what came out of the mine. And then you came out of it.
+y3: I had two feet of river in the tent, in the flood. I stood on the stove and I held the drawings over my head. Somebody rowed past, and asked me if I was all right. I said that I was CAMPING.
+y4: They want to build a road right over the Fells. You'd be across in a day, asleep. I don't know whether to be pleased, or to sit down in front of it.
+y5: I've filled in the census form. Under 'Address' I put 'River, left bank, mind the rope.' Barnaby says that he'll allow it.
+y6: I've lived here longer than I've ever lived anywhere. I worked it out on my fingers, and I ran out of hands.
+y7: The river's so low that I found my good spoon. I dropped it in two years ago. It's been a terrible year for everybody else, so I've been keeping quiet about it.
+y8: I drew Hesper for her ninetieth. She said that I'd put her in with the monsters. I said, 'Only on the cover.'
+y9: The young ones came to ask me what to take with them. I said socks, and a whistle, and somebody to write to. They'd already got the whistles. I'm sorry about that.
+y10: I've patched this tent so often that there's none of the old one left. It's the first one I've ever worn out by staying.
+w.bandstand: I sat in the bandstand in the rain, yesterday. It's got a roof and no walls. I think that I could get used to that.
+b+f.varley_over: Mr Varley asked me what I'm afraid of. Just like that, over the soup. I told him, too. He's got one of those faces.
+hot: I've been in a desert. This is worse. In a desert nobody asks you if it's hot enough for you.
+a+hot: It's like an oven, in that tent. I know what I'm talking about. I've camped in an oven. It was a large one, and it was off.
+b+hot: The river's nearly warm. I'm sitting in it with my hat on, and I'm calling it fieldwork.
+c+hot: There's a cold breath coming off the mine today. I went up and stood in it. Not IN it. Near it. You'd have been proud of me.
+f.hunter_here: We compared scars. I won on the arms, and he won on everything else. He's seen a wyvern, @. A real one. He said that it was 'all right'.
+f.hunter_done: I asked Torsten how to draw the Unsaid. He took the pencil, and he drew a woman sitting down. I've left the page like that.
+== The Field Guide :: Gideon showed you the book that he's making.
+- You can look at it, if your hands are dry. 'A Field Guide to What Lives Underneath.' It's not finished. It's got two hundred and six in it, and I've left the back open.
+* Every page has a creature on it, drawn so finely that you could count the hairs. Round the edges there are little notes. 'Shy.' 'Likes cheese.' 'Do NOT whistle.'
+- I do them from bits. You bring me a claw, and I'll tell you who it belonged to, and what sort of day they were having.
+? These are beautiful. > +25 > They are, aren't they? [happy]I know, I'm supposed to say, 'Oh, this old thing.' But they ARE. Look at his little face.
+? There are two sorts of handwriting. > +25 > ...You've got good eyes. Most people don't get that far. They look at the teeth. Yes, there are. Do you want some tea?
+== The Dragon of Coldwater :: Gideon told you what really happened with the dragon.
+- You've heard the dragon, have you? At the inn? Forty feet long, and I held it off with a toasting fork?
+- It was a newt.
+* He waits to see what you'll do.
+? A newt? > +25 > A very big one! It had got into the village well, and nobody dared to draw water. So I went down on a rope, and I came up with it in my hat. [happy]They gave me a parade. I thought, 'I can't show them a newt. Look at them. They've made FLAGS.'
+? I like that one better. > +25 > Do you? It's the only time I've ever been down a well. I was younger. [sad]I didn't mind going down things, then.
+== Two Cups :: Gideon always makes tea for two.
+* There are two tin cups by the fire. He fills both of them, and he's drinking from one before he sees you looking at the other.
+- That's just how much the kettle holds. It's a two-cup kettle. I'm not going to go and buy another kettle.
+? Who's the other one for? > +30 > You, today. Go on, it's getting cold. ...That one's got a dent that fits your thumb. It didn't get there by itself. I'll tell you about that another time.
+? I'd love some tea. > +30 > [happy]There, you see? If I'd only made the one, we'd be in a right mess.
+== As Far As the Gate :: Gideon walked up to the mine with you, and stopped.
+- I thought that I'd come up with you today. To the mine. I've got my boots on. I've got my good pencil. I've been writing about that hole for months, it's ridiculous that I've never put my head in.
+* He talks all the way up the ridge. Twenty steps from the gate he stops talking. Ten steps from it, he stops.
+- I've just remembered. I left the kettle on.
+? We can stay here for a bit. > +35 > * So you do. It's a nice day. You can hear water dripping, a long way in. // - It's the air. It comes out at you as if somebody had just stopped talking. [sad]...Would you bring me the things, and I'll do the drawing? I think that's how we'd better do it.
+? You don't have to go in. > +35 > I've told four hundred people that I've been down a hundred mines. I've been down one. And I was carried out of the way when... No. I left the kettle on. Walk me down?
+== Hal :: Gideon told you about his brother.
+- The other handwriting's Hal's. My brother. 'Marrick and Marrick.' He went in, and I stayed at the top and drew. He'd come out covered in muck, and he'd say, 'You won't believe this one,' and I'd have the pencil ready.
+- It was in the Grey Fells. An old lead working. I was doing a beetle. I heard it. It wasn't even very loud. It was like somebody putting down a sack.
+* The fire ticks. He has hold of the cup with the dent in it.
+? I'm so sorry. > +35 > They dug for six days. I made tea for everybody. I kept making his. And I've never been able to sleep with anything over my head that weighs more than a blanket. [sad]That's it. That's the short one. I told you that the true ones were short.
+? What was he like? > +35 > [happy]He was AWFUL. He whistled. He put cheese in his pockets for the slimes. He'd have been down your mine on the first morning, in his socks, and he'd have come up engaged to somebody. ...Nobody ever asks me that. Thank you.
+== Likes Cheese :: Gideon found out that his brother had been right about something.
+- I've a confession. There's a note in Hal's hand, on the page with the slimes. 'Likes cheese.' I've always thought that he made it up. We had a row about it. I said, 'You can't put that in a serious book.'
+- So yesterday Poppy went and stood at the gate with half a pound of cheddar on a string.
+? And what happened? > +40 > THREE of them! They came right up to the light! They ate the cheese, and they ate the string, and one of them had a go at the hat! [happy]He was RIGHT, @. Nine years I've been telling people about my brother who made things up!
+? You let Poppy do that? > +40 > She had a whistle, and a rope round her middle, and Mina on the other end of it. It was very well run. Poppy's drawn up a chart. I said that it can go in the book, next to his.
+== One Floor :: Gideon went into the mine.
+- Don't talk to me. If you talk to me, I'll make a joke, and then I'll go home.
+* He's holding on to your sleeve. You go through the gate, and down the first steps, as far as the lamp. It takes a long time. Then you both stand there.
+- It's only a room.
+? It's just a room. > +40 > It's got a puddle in it. [happy]Look at that. And there's moss. He never said that there was moss. All this time I've been drawing it black.
+? Do you want to go back up? > +40 > In a minute. I've brought something. // * He takes a bit of cheese out of his pocket, and puts it down on a flat stone, very neatly. // - There you are, you horrible boy. [sad]Right. NOW I want to go back up.
+== The Night of the Roof :: Gideon slept indoors.
+- The wind took the tent, on Wednesday night. It went up over the river like a big bat, with my other shirt in it. I was standing there in my blanket, and Dot came down the road with a lantern.
+- She didn't say, 'Come inside.' She'd have lost me. She said, 'I need somebody to sit with the bread.'
+? And did you? > +45 +dot:10 > By the oven, with the back door open. I watched the ceiling for two hours. It didn't do anything. Then I thought that I'd just put my head down on the flour sack. [happy]And it was ten o'clock, and there was a child looking up my nose.
+? What about the tent? > +45 +dot:10 > Hollis's goats had it. I've sewn it up. Dot says that the bread needs watching every time it blows. I said, 'Does it?' And she said, 'From now on, it does.'
+== Marrick and Marrick :: Gideon's book has been printed.
+* He holds it out to you in both hands. It's small and thick, with a green cover. There's a slime on the front, and it looks pleased about something.
+- Two hundred and forty. Thirty-four of them are yours. I had to write a page about who'd found what. Turn to the front.
+? 'For Hal, who went in, and for @, who came out.' > +45 +wren:10 > I wrote nine others. They were all very clever. [sad]That one's just what happened. Wren's put it in the window. Mr Varley bought four.
+? You left his notes in! > +45 +wren:10 > Every one. 'Likes cheese.' 'Do NOT whistle.' The printer wrote to ask if they were mistakes. I said, 'No. That's the good bit.'
+== Six Pegs :: Gideon gave you his tent pegs.
+- Sit down. Not on that one. ...All right, sit on that one. I've sat on it myself. He doesn't mind.
+- Every spring, I count my pegs. Six. When I've counted them, I pull them up, and I go. I've done that since I was nineteen. And for all these years I've counted them, here, and put the kettle on instead.
+* He puts something in your lap. It's six iron pegs, polished with use, and tied up in a bit of ribbon from the flower shop.
+? What's holding up the tent? > +50 > Bram. Well. Bram's put a post in, and another post. He says that it's still a tent, legally. [love]There's going to be a shelf. I've never had a shelf, @. I'm going to put both the cups on it.
+? You're staying. > +50 > [love]I'm staying. Keep those somewhere that I can't find them. If I come and ask you for them, some spring, give me a cup of tea first. // * He thinks about it. // - And then give me another one.

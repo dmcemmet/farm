@@ -1,21 +1,21 @@
-start_till: Pierwsza bruzda | Spulchnij motyką sześć pól ziemi.
-start_plant: Pierwsze rzędy | Posadź i zbierz pięć plonów.
-start_talk: Dobrzy sąsiedzi | Przedstaw się dziesięciu osobom w Wickmere.
+start_till: Pierwsza bruzda | Spulchnij motyką pięć pól ziemi.
+start_plant: Pierwsze rzędy | Posadź tam nasiona, podlewaj je i zbierz pięć plonów.
+start_talk: Dobrzy sąsiedzi | Przedstaw się pięciu osobom w Wickmere.
 start_board: Wiele rąk | Osiągnij 2. rangę miasteczka: sprzedawaj towary i spełniaj prośby.
 start_rod: Pożyczona wędka | Odile pożyczyła wędkę Maren, szkutniczce, i wędka nigdy nie wróciła. Zapytaj o nią na molo.
-start_fish: Na ryby | Złów trzy ryby. Rzeka w miasteczku to dobry początek.
+start_fish: Na ryby | Złów pięć ryb. Rzeka w miasteczku to dobry początek.
 start_smelt: Gorący metal | Wytop w piecu sztabkę miedzi.
 start_upgrade: Lepsze ostrze | Zleć Emericowi ulepszenie narzędzia.
 start_animal: Małe kopytka | Napraw stary kurnik na wschód od domu, a potem kup zwierzę od Hollisa.
 start_museum: Szklane gabloty | Podaruj Juniper pięć rzeczy do muzeum.
-start_cook: Parapetówka | Ugotuj trzy posiłki we własnej kuchni.
+start_cook: Parapetówka | Ugotuj pięć posiłków we własnej kuchni.
 start_friends: Znajomi z imienia | Zdobądź 4 serca u pięciorga mieszkańców.
-act1: Płomień Korzeni | Vesper potrzebuje daru w kapliczce w Szeptoborze: pięć rzep, kapusta, smardz i dziki por. Brama kopalni na grani też może mieć znaczenie.
-act2: Płomień Przypływu | Kapliczka prosi o morze: flądra, koral, melon i trzy sztabki żelaza.
-act3: Płomień Żaru | Kapliczka prosi o ciepło: dynia, trzy sztabki złota, rubin i słoik miodu.
-act4: Płomień Mrozu | Kapliczka prosi o ciszę: przebiśnieg, mroźny jarmuż, diament i płótno.
-act5: Setny poziom | Zanieś cztery płomienie na dno Podblasku. Ona wciąż trzyma drzwi.
-finale: Rozniecenie | Przyjdź do Wickmere po szóstej wieczorem. Wszyscy idą do latarni morskiej.
+act1: Płomień Korzeni | Vesper potrzebuje daru w kapliczce w Szeptoborze: pięć rzep, kapusta, smardz i dziki por. Brama kopalni na grani też może mieć znaczenie. | {Nakarmiłeś|Nakarmiłaś} kapliczkę i w misie stanął zielony płomień. W jego blasku było okno domu na farmie, a w nim dwie roześmiane dziewczyny. Jedna to Odile. Druga miała rude włosy i nikt w miasteczku nie umiał powiedzieć, kim była.
+act2: Płomień Przypływu | Kapliczka prosi o morze: flądra, koral, melon i trzy sztabki żelaza. | Błękitny płomień pokazał ci noc, kiedy zalało kopalnię, i rudą dziewczynę, która schodziła w dół, gdy wszyscy inni uciekali na górę. Juniper też to widziała i znała jej imię: Isolde, siostra Odile. A potem zapytała, czemu nie ma tu jej grobu.
+act3: Płomień Żaru | Kapliczka prosi o ciepło: dynia, trzy sztabki złota, rubin i słoik miodu. | W pomarańczowym ogniu stał młody burmistrz bez płaszcza i błagał Odile, żeby zgasiła Wysoką Latarnię. To był Barnaby. Ludzie myśleli, że to światło sprowadziło powódź, a potem zapomnieli całą tamtą noc. Był za to wdzięczny.
+act4: Płomień Mrozu | Kapliczka prosi o ciszę: przebiśnieg, mroźny jarmuż, diament i płótno. | Biały płomień pokazał ci siedemnastu górników wychodzących na śnieg i Isolde, która ich liczyła. Alder był ostatni. Oddała mu swój szalik i wróciła trzymać drzwi. Trzyma je do dziś.
+act5: Setny poziom | Zanieś cztery płomienie na dno Podblasku. Ona wciąż trzyma drzwi. | {Zniosłeś|Zniosłaś} cztery płomienie na setny poziom i tam była Isolde, bardzo zmęczona, z lampą od dawna pustą. Zapaliła ją od płomieni w twoich rękach. Obiecała przecież tylko, że wytrzyma do rana.
+finale: Rozniecenie | Przyjdź do Wickmere po szóstej wieczorem. Wszyscy idą do latarni morskiej. | Całe miasteczko przyszło na Cypel Latarni, choć nikt nikogo nie wołał. Razem włożyliście cztery płomienie do Wysokiej Latarni i po trzydziestu latach znowu zapłonęła. To nigdy nie miało być światło jednej osoby.
 work_lamps: Lampy w uliczkach | Nowe słupy i knoty do latarni. Ogłoszenie wisi przed gospodą.
 work_fountain: Sucha fontanna | Kamień i glina na naprawę misy na rynku.
 work_tearoom: „Pod Oślim Uchem” | Napraw dach starej księgarni przy rynku, a Wren Halloway do niej wróci.
@@ -32,6 +32,8 @@ work_windows: Zabite okna | Szkło, firanki i w domu znów będzie poranek.
 work_hearth: Zimne palenisko | Oczyść komin i rozpal pierwszy ogień od lat.
 work_coop: Stary kurnik | Napraw kurnik Odile na wschód od domu.
 work_barn: Stara stodoła | Napraw wielką stodołę na wschodnim końcu farmy.
-varley: Świetlana przyszłość | Pan Varley chce zbudować fabrykę na Cyplu Latarni. Dowiedz się, co myślą o tym ludzie i o co mu naprawdę chodzi.
-vault: Latarnia przy furtce | Silas nie chce zapalać latarni przy cmentarzu. Dowiedz się, co w niej schował i komu trzeba było o tym powiedzieć.
-temple: Strażniczki z Dołu | Pod sześćdziesiątym poziomem kopalni jest świątynia. Alder długo czekał, żeby o niej usłyszeć.
+varley: Świetlana przyszłość | Pan Varley chce zbudować fabrykę na Cyplu Latarni. Dowiedz się, co myślą o tym ludzie i o co mu naprawdę chodzi. | Pan Varley chciał wykopać z cypla cały migot i oświetlić nim wybrzeże. Był też chłopcem, którego ojciec utonął, szukając naszego światła. {Przyniosłeś|Przyniosłaś} mu zegarek ojca, Barnaby powiedział mu prawdę i nikt nie musiał go stąd wyganiać.
+vault: Latarnia przy furtce | Silas nie chce zapalać latarni przy cmentarzu. Dowiedz się, co w niej schował i komu trzeba było o tym powiedzieć. | Tamtej Nocy Silas powiedział Margery Quill, że Wysoka Latarnia się pali. Umarła, wierząc w to, a on ukrył jej testament, żeby nikt nie pytał. {Zaniosłeś|Zaniosłaś} go tym, do których należał. Pan Varley okazał się jej wnukiem i lampę przy bramie zapalili we dwóch.
+temple: Strażniczki z Dołu | Pod sześćdziesiątym poziomem kopalni jest świątynia. Alder długo czekał, żeby o niej usłyszeć. | Pod sześćdziesiątym poziomem kobiety strzegły światła na długo przed tym, nim stanęła wieża. Zapisały, jak to znosiły: na zmianę. Alder trzymał straż sam przez trzydzieści lat. Teraz dzwon wisi przy bramie, a obok niego lista dyżurów.
+hush: Co trzymał las | Szeptobór ucichł. Za domkiem Sable coś kiedyś słuchało, a teraz czeka. | Dawniej ludzie szli całymi dniami, żeby powiedzieć kamiennej czarce to, czego nie mogli powiedzieć nikomu. Ostatnia Słuchaczka złamała jedyną zasadę, jaką miała, żeby dziecko nie utonęło, i nikt już więcej nie przyszedł. Tym dzieckiem była Hesper. Słuchaczką była babka Sable. Hesper opowiedziała jej, jak to się skończyło, i las znowu zaczął mówić.
+hunter: Człowiek z dwoma mieczami | Ludzie gubią słowa, jedno po drugim. Torsten Vey uważa, że pod Mauzoleum coś się obudziło, i zanim cokolwiek wyciągnie, chce wiedzieć co. | Każda Słuchaczka nosiła w sobie to, co mówili jej inni, i nie miała tego gdzie odłożyć. Przez trzysta lat to coś wstało i nauczyło się chodzić. Torsten wiedział, czym jest, Sable zrobiła to, czego potrzebował, a po czterdziestu jeden schodach poszliście we dwoje. Słowa wróciły. On też obiecał wrócić, jesienią, bo klacz lubi tę polanę.

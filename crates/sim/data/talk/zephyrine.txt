@@ -81,6 +81,8 @@ summer+b: Barnaby bought back a key from me. He'd sold it to me himself, thirty 
 fall+c: Ottilie logs my cart as if it were a ship. 'Arrived, Saturday. Departed, dusk.' It's the only proof there is that I was ever anywhere.
 winter+c: Dot's put a brick in the oven for my feet. For the road. She's got a drawer for me. It has a spoon in it, and it has my NAME on it.
 y8+b: The little girl, Tilly, sold Greta a thimble. GRETA. I have to go and lie down in the cart.
+hot: Too hot for silk, and too hot to haggle. Make me an offer, and I'll be too tired to be insulted.
+rare+!f.hush_open: I used to sell lids in this town. Very small ones. I can't think what anybody wanted them for.
 == The Hat :: Zephyrine will tell you one true thing about herself each time.
 - I'll make a bargain with you. You're good company, and I've got nothing left to sell you. So each time that I know you a little better, I'll give you one thing that's true. They're very rare. I don't carry many.
 ? What's the first one? > +25 > The first one is that I'm tired. ...You see? You'd expected dragons. They're never what you'd expect. That's how you can tell.

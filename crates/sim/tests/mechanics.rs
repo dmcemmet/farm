@@ -1090,13 +1090,14 @@ fn neighbours_jobs_can_all_be_finished() {
         w.flags.insert(f.into());
     }
     w.finish_works(&[]);
-    w.day = 32; // a Friday, with everybody about
+    w.day = 144; // a Friday in the second year, with everybody about
     for i in 0..w.npcs.len() {
         w.stats.insert(format!("tale_{i}"), 1);
     }
+    w.pin_notices();
     // one each, and those that belong to somebody's story
     assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len());
-    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 6);
+    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 9);
     for i in 0..DATA.npcs.len() {
         assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id)
     }
@@ -1129,6 +1130,7 @@ fn neighbours_jobs_can_all_be_finished() {
                     w.p.x = x as f32 * 16.0 + 8.0;
                     w.p.y = y as f32 * 16.0 + 12.0;
                 }
+                Step::Flag(f) => _ = w.flags.insert(f.clone()),
                 Step::Talk(_) => {}
             }
             if let Some(i) = e.with(k) {
@@ -1142,6 +1144,11 @@ fn neighbours_jobs_can_all_be_finished() {
                 w.talk(i);
             } else {
                 w.tick(0.05, &Control::default());
+            }
+            // something that happens in a scene is over as soon as it has
+            if matches!(e.legs[k].step, Step::Flag(_)) {
+                assert!(w.errands.get(&e.id).is_none_or(|s| s.0 as usize == k + 1), "{} step {k}", e.id);
+                continue;
             }
             assert!(w.chat.as_ref().is_some_and(|c| c.errand.as_deref() == Some(&e.id)), "{} step {k}", e.id);
             for _ in 0..20 {
@@ -1295,7 +1302,7 @@ fn the_long_story_keeps_its_order() {
     for _ in 0..260 {
         let was = got.len();
         for h in [9.5f32, 16.5, 19.0, 21.0] {
-            for m in [MapId::Town, MapId::Inn, MapId::Farm] {
+            for m in [MapId::Town, MapId::Inn, MapId::Farm, MapId::Forest] {
                 w.min = h * 60.0;
                 w.p.map = m;
                 let (x, y) = if m == MapId::Town { (56.5, 60.5) } else { (12.5, 12.5) };
@@ -1976,7 +1983,7 @@ fn stand_at(w: &mut World, spot: &str) {
 fn late(flags: &[&str]) -> World {
     let mut w = world();
     for e in &DATA.events {
-        if !e.id.starts_with("vault_") && !e.id.starts_with("temple_") {
+        if !e.id.starts_with("vault_") && !e.id.starts_with("temple_") && !e.id.starts_with("hush_") && e.id != "wood_quiet" {
             w.seen_events.insert(e.id.clone());
         }
     }
@@ -2045,4 +2052,372 @@ fn the_temple_below() {
     w.p.map = MapId::Mountain;
     w.enter_mine_gate();
     assert!(w.p.health > 60.0, "the bell is warm");
+}
+
+#[test]
+fn a_finished_job_waits_to_be_collected() {
+    let mut w = World::new(7, "a", "b", Avatar::default());
+    let (gold, id) = (w.p.gold, "start_talk".to_string());
+    w.stats.insert("talk".into(), 5);
+    w.check_quests();
+    assert!(w.quests_done.contains(&id) && w.rewards.contains(&id) && w.p.gold == gold);
+    assert!(w.ev.iter().any(|e| matches!(e, Ev::Finished(_, true))));
+    assert!(w.jobs()[0].ready && w.finished(false).iter().all(|j| j.id != id));
+    // it is still there tomorrow, and pays once
+    let mut w = World::load(&w.save().unwrap()).unwrap();
+    assert!(w.collect(&id) && !w.collect(&id));
+    assert!(w.p.gold == gold + 300 && w.p.count(it("bread")) >= 3);
+    assert!(w.finished(false).iter().any(|j| j.id == id));
+}
+
+#[test]
+fn a_long_story_keeps_its_steps_together() {
+    let mut w = World::new(7, "a", "b", Avatar::default());
+    w.quests.push("varley".into());
+    w.errands.insert("var_ask".into(), (0, 0));
+    w.errands.insert("boat".into(), (0, 0));
+    let v = w.jobs();
+    assert!(v.iter().any(|j| j.id == "errand_boat") && v.iter().all(|j| j.id != "errand_var_ask"));
+    assert!(v.iter().find(|j| j.id == "varley").unwrap().parts.iter().any(|p| !p.done));
+    w.quests.clear();
+    w.quests_done.insert("varley".into());
+    let t = &w.finished(true)[0];
+    assert!(t.text.contains("his father's watch") && w.jobs().iter().all(|j| j.id != "varley"));
+    // every story has something to look back on, and every job can be shown on a map without trouble
+    for q in &DATA.quests {
+        assert_eq!(q.story, !q.told.is_empty(), "{}", q.id);
+        w.job_at(&q.id);
+    }
+    for e in sim::errand::ERRANDS.iter() {
+        for k in 0..e.legs.len() {
+            w.errands.insert(e.id.clone(), (k as u32, 0));
+            let at = w.job_at(&format!("errand_{}", e.id));
+            assert!(at.is_none_or(|a| a.0.outdoor()), "{} {k} {at:?}", e.id)
+        }
+    }
+}
+
+#[test]
+fn what_you_find_out_about_people_is_written_down() {
+    let mut w = world();
+    let (i, s) = (sim::data::npc_ix("maren").unwrap(), sim::data::npc_ix("silas").unwrap());
+    (w.npcs[i].met, w.npcs[s].met) = (true, true);
+    assert!(w.story_of(i).is_empty());
+    w.stats.insert(format!("tale_{i}"), 2);
+    let told = |w: &mut World| {
+        for _ in 0..120 {
+            w.tick(0.05, &Control::default());
+        }
+        let n = w.ev.iter().filter(|e| matches!(e, Ev::Learned(_))).count();
+        w.ev.clear();
+        n
+    };
+    // said once, however much there is, until the page has been read
+    assert_eq!((told(&mut w), told(&mut w), w.story_of(i).len()), (1, 0, 2));
+    // out of order: what happened to Silas before he has told you anything
+    w.flags.insert("vault_done".into());
+    assert!(told(&mut w) == 1 && w.story_of(s).len() == 1 && w.story_of(s)[0].contains("Margery Quill"));
+    // everybody has a line for each of their ten chapters, and whatever can come first says who it is about
+    for (k, n) in DATA.npcs.iter().enumerate() {
+        let v: Vec<_> = sim::known::KNOWN.iter().filter(|f| f.who == k).collect();
+        for c in 1..=10 {
+            assert!(v.iter().any(|f| f.id == format!("{}.{c}", n.id)), "{} {c}", n.id);
+        }
+        assert!(
+            v[0].text.contains(n.first.split(' ').next_back().unwrap()) || v[0].text.contains("red hair"),
+            "{}: {}",
+            n.id,
+            v[0].text
+        );
+    }
+}
+
+#[test]
+fn a_notice_is_up_for_two_days_and_comes_back() {
+    let mut w = World::new(11, "T", "F", Avatar::default());
+    for e in &DATA.events {
+        w.seen_events.insert(e.id.clone());
+    }
+    for f in ["arrived", "vesper_met", "works_begun", "lantern_lit"] {
+        w.flags.insert(f.into());
+    }
+    w.finish_works(&[]);
+    w.set_date(1, 1, 3);
+    for i in 0..w.npcs.len() {
+        w.npcs[i].met = true;
+        w.stats.insert(format!("tale_{i}"), 1);
+    }
+    w.pins.clear();
+    w.pin_notices();
+    let first: Vec<_> = w.pinned("town").iter().map(|e| e.id.clone()).collect();
+    assert_eq!(first.len(), sim::errand::PINS);
+    let (taken, left) = (first[0].clone(), first[1].clone());
+    w.take_errand(&taken);
+    let up = |w: &World, id: &str| w.pinned("town").iter().any(|e| e.id == id);
+    next_day(&mut w);
+    assert!(up(&w, &left), "gone after one night");
+    next_day(&mut w);
+    assert!(!up(&w, &left), "still up on the third day");
+    assert!(w.errands.contains_key(&taken), "what you have taken is yours to finish");
+    let back = (0..40).find(|_| {
+        next_day(&mut w);
+        up(&w, &left)
+    });
+    assert!(back.is_some_and(|d| d >= 2), "never pinned up again: {back:?}");
+}
+
+#[test]
+fn the_florist_wants_only_what_is_in_season() {
+    let mut w = World::new(12, "T", "F", Avatar::default());
+    w.flags.insert("arrived".into());
+    let m = sim::data::npc_ix("magnus").unwrap();
+    for n in &mut w.npcs {
+        n.met = true;
+    }
+    for season in 0..4 {
+        w.requests.clear();
+        w.set_date(1, season, 2);
+        let (wild, grown) = (sim::orders::wild_flowers(season as usize), sim::orders::grown_flowers(season as usize));
+        assert!(wild.len() >= 4 && grown.len() >= 4, "season {season}: {} wild, {} grown", wild.len(), grown.len());
+        let (mut seen, mut a, mut b) = (0, 0, 0);
+        for _ in 0..24 {
+            next_day(&mut w);
+            for q in w.requests.iter().filter(|q| q.npc == m) {
+                let g = grown.iter().any(|c| c.item == q.item);
+                assert!(g || wild.contains(&q.item), "{} in season {season}", q.item.def().name);
+                seen += 1;
+                a += g as i32;
+                b += !g as i32
+            }
+        }
+        assert!(seen > 6 && a > 0 && b > 0, "season {season}: {a} grown, {b} wild")
+    }
+}
+
+#[test]
+fn the_tent_comes_in_the_second_year() {
+    let mut w = World::new(13, "T", "F", Avatar::default());
+    w.flags.insert("arrived".into());
+    let t = sim::data::npc_ix("gideon").unwrap();
+    w.set_date(1, 3, 27);
+    assert!(w.npc_hidden(t) && !w.camp() && w.shut(MapId::Tent));
+    w.set_date(2, 0, 1);
+    assert!(!w.npc_hidden(t) && w.camp() && !w.shut(MapId::Tent));
+    // he asks for what you could have met, and never for what is deeper than you have been
+    w.npcs[t].met = true;
+    w.deepest = 12;
+    w.stats.insert("slain_slime".into(), 3);
+    let mut n = 0;
+    for _ in 0..40 {
+        next_day(&mut w);
+        for q in w.requests.iter().filter(|q| q.npc == t) {
+            assert_eq!(q.item, it("slime_pearl"));
+            n += 1
+        }
+    }
+    assert!(n > 2)
+}
+
+#[test]
+fn a_scorching_day_wears_you_out_but_not_down_the_mine() {
+    let cost = |sky: Weather, map: MapId| {
+        let mut w = world();
+        w.set_date(1, 1, 9);
+        w.weather = sky;
+        w.min = 12.0 * 60.0;
+        w.p.map = map;
+        if map == MapId::Mine {
+            w.enter_floor(3)
+        }
+        let (x, y) = (w.p.tile().0 + 1, w.p.tile().1);
+        w.put(map, x, y, Obj::Rock { kind: 0, hp: 9 });
+        let was = w.p.stamina;
+        w.perform(it("pick"), (x, y), 0);
+        was - w.p.stamina
+    };
+    let (sun, hot) = (cost(Weather::Sun, MapId::Farm), cost(Weather::Heat, MapId::Farm));
+    assert!(sun > 0.0 && (hot / sun - HEAT).abs() < 0.01, "{sun} on a fine day, {hot} on a hot one");
+    assert_eq!(cost(Weather::Sun, MapId::Mine), cost(Weather::Heat, MapId::Mine));
+    // they come every summer, and only then
+    let mut w = world();
+    let mut n = [0; 4];
+    for _ in 0..112 {
+        w.end_day(false);
+        w.scene = None;
+        n[w.season()] += (w.weather == Weather::Heat) as i32
+    }
+    assert!(n[1] >= 2 && n[0] + n[2] + n[3] == 0, "{n:?}")
+}
+
+#[test]
+fn what_the_wood_was_keeping() {
+    let mut w = late(&[]);
+    let thorns = |w: &World| w.tile_blocked(MapId::Forest, 2, 30, false);
+    assert!(thorns(&w), "nobody gets past a hedge like that");
+    // not in the first year, whatever the season
+    w.p.map = MapId::Forest;
+    w.set_date(1, 3, 20);
+    w.min = 11.0 * 60.0;
+    w.tick(0.05, &Control::default());
+    assert!(w.scene.is_none() && !w.errands.contains_key("hush_way"));
+    w.set_date(2, 2, 5);
+    scene_at(&mut w, "wood_quiet", MapId::Forest, 11.0);
+    for _ in 0..3 {
+        hear(&mut w, "hush_way")
+    }
+    assert!(w.errand_done("hush_way") && thorns(&w));
+    scene_at(&mut w, "hush_opens", MapId::Forest, 11.0);
+    assert!(!thorns(&w) && w.flag("hush_open"));
+    let (wood, clearing) = (sim::map::static_map(MapId::Forest), sim::map::static_map(MapId::Hush));
+    let on_foot =
+        |w: &World, m: &sim::map::Map, a, b| sim::npc::astar(m, &|x, y| w.tile_blocked(m.id, x, y, false), a, b).is_some();
+    assert!(on_foot(&w, wood, (41, 30), (1, 30)) && on_foot(&w, clearing, (44, 21), (20, 14)));
+    scene_at(&mut w, "hush_found", MapId::Hush, 12.0);
+    w.p.map = MapId::Listening;
+    let bowls: Vec<(i32, i32)> =
+        w.map(MapId::Listening).props.iter().filter(|p| p.kind == "whisperbowl").map(|p| (p.x, p.y)).collect();
+    assert_eq!(bowls.len(), 4);
+    w.ev.clear();
+    w.interact(bowls[3]);
+    assert!(!w.flag("odile_heard"), "that one keeps its lid on for now");
+    for b in &bowls[..3] {
+        w.interact(*b);
+        w.interact(*b)
+    }
+    assert_eq!(w.leg_progress("whispers"), (3, 3));
+    for _ in 0..6 {
+        hear(&mut w, "whispers")
+    }
+    assert!(w.errand_done("whispers"));
+    scene_at(&mut w, "hush_hat", MapId::Listening, 15.0);
+    assert!(w.flag("hush_done") && w.quests_done.contains("hush"));
+    // the last bowl first says what it has for you, and from then on it takes a little off your hands each day
+    w.p.map = MapId::Listening;
+    w.ev.clear();
+    w.interact(bowls[3]);
+    assert!(w.ev.iter().any(|e| matches!(e, Ev::Note(s) if s.contains(&w.p.name))));
+    w.p.stamina = 10.0;
+    w.interact(bowls[3]);
+    assert!(w.p.stamina > 40.0);
+    w.p.stamina = 10.0;
+    w.interact(bowls[3]);
+    assert!(w.p.stamina < 11.0, "once a day");
+}
+
+#[test]
+fn the_man_with_two_swords() {
+    let mut w = late(&["hush_open", "hush_done"]);
+    w.seen_events.retain(|e| !e.starts_with("hunter_") && e != "unsaid_end");
+    w.seen_events.insert("hush_found".into());
+    w.set_date(2, 2, 2);
+    w.stats.insert("hush_day".into(), w.day);
+    (w.p.map, w.min) = (MapId::Farm, 9.0 * 60.0);
+    w.day += 20;
+    w.check_events();
+    assert!(w.scene.as_ref().is_none_or(|s| s.id != "hunter_comes"), "three weeks, and not a day less");
+    w.scene = None;
+    assert!(w.guest().is_none());
+    w.day += 1;
+    w.weather = Weather::Sun;
+    scene_at(&mut w, "hunter_comes", MapId::Farm, 9.0);
+    assert!(w.guest().is_some_and(|g| g.0 == MapId::Forest) && w.errands.contains_key("hunter"));
+    hear(&mut w, "hunter");
+    let call = |w: &mut World, id: &str| {
+        let (m, at, _) = w.guest().unwrap();
+        w.p.map = m;
+        (w.p.x, w.p.y) = ((at.0 + 1) as f32 * 16.0 + 8.0, at.1 as f32 * 16.0 + 13.0);
+        w.interact(at);
+        assert_eq!(w.scene.as_ref().map(|s| s.id.as_str()), Some(id), "step {:?}", w.hunter_leg());
+        finish_scene(w);
+        w.p.map = MapId::FarmHouse;
+        w.tick(0.05, &Control::default());
+        w.scene = None
+    };
+    call(&mut w, "hunter_fire");
+    assert_eq!(w.hunter_leg(), Some(2));
+    w.p.map = MapId::Hush;
+    let signs: Vec<_> =
+        sim::map::static_map(MapId::Hush).props.iter().filter(|p| p.kind == "quietsign").map(|p| (p.x, p.y)).collect();
+    assert_eq!(signs.len(), 3);
+    for s in &signs {
+        w.interact(*s);
+        w.interact(*s)
+    }
+    assert_eq!(w.stat("signs_read"), 3, "each of them only once");
+    hear(&mut w, "hunter");
+    assert_eq!(w.hunter_leg(), Some(3));
+    call(&mut w, "hunter_name");
+    hear(&mut w, "hunter");
+    for (k, n) in [("silver_bar", 1), ("bat_wing", 3)] {
+        w.give(Stack::new(it(k), n));
+        hear(&mut w, "hunter")
+    }
+    assert_eq!(w.hunter_leg(), Some(7));
+    scene_at(&mut w, "hunter_brew", MapId::Forest, 20.0);
+    assert_eq!(["hunter_oil", "hunter_ward", "hunter_draught"].iter().filter(|f| w.flag(f)).count(), 1, "one pot, one thing");
+    w.p.map = MapId::FarmHouse;
+    w.tick(0.05, &Control::default());
+    assert_eq!(w.hunter_leg(), Some(8));
+    // by day he is at his fire, and after eight at the top of the stair
+    w.min = 12.0 * 60.0;
+    assert!(w.guest().unwrap().0 == MapId::Forest);
+    w.give(Stack::new(it("sword"), 1));
+    scene_at(&mut w, "hunter_down", MapId::Listening, 20.5);
+    assert!(w.p.map == MapId::Mine && w.mine.as_ref().is_some_and(|m| m.friend.is_some()), "{:?}", w.p.map);
+    // a save made down there comes back to the same room
+    let mut again = World::load(&w.save().unwrap()).unwrap();
+    again.tick(0.05, &Control::default());
+    assert_eq!(again.mine.as_ref().map(|m| m.kind), Some(sim::mine::FloorKind::Under));
+    // losing isn't the end of it: he is there the next night
+    w.p.map = MapId::FarmHouse;
+    w.mine = None;
+    w.day += 1;
+    w.min = 21.0 * 60.0;
+    let (m, at, _) = w.guest().unwrap();
+    assert_eq!(m, MapId::Listening);
+    w.p.map = m;
+    (w.p.x, w.p.y) = ((at.0 + 1) as f32 * 16.0 + 8.0, at.1 as f32 * 16.0 + 13.0);
+    w.interact(at);
+    assert!(w.p.map == MapId::Mine && w.scene.is_none(), "no speech the second time");
+    // he does a good part of it himself, but he leaves the last of it to you
+    let full = w.mine.as_ref().unwrap().mons[0].hp;
+    for _ in 0..1200 {
+        w.p.health = w.p.max_health;
+        w.tick(0.05, &Control::default())
+    }
+    let left = w.mine.as_ref().unwrap().mons[0].hp;
+    assert!(left < full && left > 0, "{left} of {full}");
+    w.mine.as_mut().unwrap().mons[0].hp = 1;
+    for _ in 0..4000 {
+        if w.scene.is_some() {
+            break;
+        }
+        w.p.health = w.p.max_health;
+        let (x, y) = w.mine.as_ref().map(|m| (m.mons[0].x, m.mons[0].y)).unwrap();
+        (w.p.x, w.p.y) = (x, y + 20.0);
+        w.p.sel = w.p.inv.iter().position(|s| s.as_ref().is_some_and(|s| s.id == it("sword"))).unwrap();
+        w.tick(0.05, &Control { use_pressed: true, aim: Some((x, y)), ..Default::default() })
+    }
+    assert_eq!(w.scene.as_ref().map(|s| s.id.as_str()), Some("unsaid_end"));
+    finish_scene(&mut w);
+    assert!(w.p.map == MapId::Listening && w.flag("unsaid_done"));
+    w.tick(0.05, &Control::default());
+    w.scene = None;
+    scene_at(&mut w, "hunter_goes", MapId::Farm, 9.0);
+    assert!(
+        w.p.inv.iter().flatten().any(|s| s.id == it("heron_medal")) && w.quests_done.contains("hunter") && w.guest().is_none()
+    );
+    w.set_date(3, 2, 10);
+    assert!(w.guest().is_some(), "he passes through every fall");
+}
+
+#[test]
+fn every_scene_can_be_put_on_by_itself() {
+    for e in &DATA.events {
+        sim::reel::title(&e.id);
+        assert!(sim::reel::PARTS.contains(&sim::reel::part(e)));
+        let mut w = sim::reel::stage(&e.id);
+        assert!(w.scene.as_ref().is_some_and(|s| s.id == e.id), "{}", e.id);
+        finish_scene(&mut w)
+    }
 }

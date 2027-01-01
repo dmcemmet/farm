@@ -229,6 +229,8 @@ impl World {
         }
     }
     pub fn blade_crit(&self, b: &Blade) -> f32 {
-        b.crit * if self.p.perk("keen") { 3.0 } else { 1.0 } + if self.charm("keepers_lens") { 0.08 } else { 0.0 }
+        b.crit * if self.p.perk("keen") { 3.0 } else { 1.0 }
+            + if self.charm("keepers_lens") { 0.08 } else { 0.0 }
+            + if self.charm("heron_medal") { 0.06 } else { 0.0 }
     }
 }

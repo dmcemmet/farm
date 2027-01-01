@@ -17,7 +17,7 @@ pub struct Trade {
 const fn t(map: MapId, keepers: &'static [&'static str], from: u32, to: u32, off: Option<usize>) -> Trade {
     Trade { map, keepers, from, to, off }
 }
-pub const TRADES: [Trade; 11] = [
+pub const TRADES: [Trade; 12] = [
     t(MapId::Store, &["mina"], 540, 1020, Some(2)),
     t(MapId::Inn, &["dot", "gus", "toby"], 540, 1380, None),
     t(MapId::Smithy, &["emeric"], 540, 1020, None),
@@ -28,6 +28,7 @@ pub const TRADES: [Trade; 11] = [
     t(MapId::Tearoom, &["wren"], 540, 1020, Some(0)),
     t(MapId::Harbour, &["ottilie"], 540, 1020, Some(6)),
     t(MapId::Bakery, &["toby"], 540, 1020, None),
+    t(MapId::Florist, &["magnus"], 540, 1020, Some(6)),
     t(MapId::PostOffice, &["rufus"], 600, 1020, Some(6)),
 ];
 pub fn trade(m: MapId) -> Option<&'static Trade> {

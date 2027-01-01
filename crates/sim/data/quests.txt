@@ -1,39 +1,42 @@
-# id|kind|title|description|goal|reward
+# id|kind|title|description|goal|reward|what happened, for the journal once it is over (stories)
+# kinds: story, the main one; tale, the longer stories beside it; town; tutorial
 # goals: work id | ship n | item id:n(,..) | talk n | flag f | floor n | catch n | rank n | harvest n | animals n | museum n | till n | water n | smelt n | cook n | upgrade n | friends n
-start_till|tutorial|Break Ground|Use your hoe to till six patches of soil.|till 6|turnip_seeds:5
-start_plant|tutorial|First Rows|Plant and harvest five crops.|harvest 5|potato_seeds:5,g:100
-start_talk|tutorial|Good Neighbours|Introduce yourself to ten people in Wickmere.|talk 10|g:300,bread:3
-start_board|tutorial|Many Hands|Reach Town Rank 2 by shipping goods and filling requests.|rank 2|g:500
-start_rod|tutorial|The Borrowed Rod|Odile lent her fishing rod to Maren the boatbuilder, and it never came home. Ask her, down at the pier.|flag got_rod|bait:10
-start_fish|tutorial|Gone Fishing|Catch three fish. The river in town is a good start.|catch 3|bait:20
-start_smelt|tutorial|Hot Metal|Smelt a copper bar in a furnace.|smelt 1|coal:10
-start_upgrade|tutorial|A Better Edge|Have Emeric upgrade a tool.|upgrade 1|g:500
-start_animal|tutorial|Small Hooves|Mend the old coop east of the farmhouse, then buy an animal from Hollis.|animals 1|hay:20
-start_museum|tutorial|Glass Cases|Donate five things to Juniper at the museum.|museum 5|geode:3
-start_cook|tutorial|House Warming|Cook three meals in your kitchen.|cook 3|flour:3,sugar:3
-start_friends|tutorial|Known by Name|Reach 4 hearts with five neighbours.|friends 5|stamina_fruit:1
-act1|story|The Rooted Flame|Vesper needs an offering at the Whisperwood shrine: five turnips, a cabbage, a morel and a wild leek. The mine gate on the ridge may matter too.|flag flame_root|heat_scroll:1
-act2|story|The Tidal Flame|The shrine asks for the sea: a flounder, a coral, a melon and three iron bars.|flag flame_tide|heat_scroll:2
-act3|story|The Ember Flame|The shrine asks for warmth: a pumpkin, three gold bars, a ruby and a jar of honey.|flag flame_ember|heat_scroll:3
-act4|story|The Frost Flame|The shrine asks for stillness: a snowdrop, a frost kale, a diamond and a cloth.|flag flame_frost|heat_scroll:4
-act5|story|The Hundredth Floor|Carry the four flames to the bottom of the Underglow. She is still holding the door.|flag isolde_free|starlight_jelly:3
-finale|story|Rekindling|Go into Wickmere after six in the evening. Everyone is heading for the lighthouse.|flag lantern_lit|g:10000
-work_lamps|town|Lamps in the Lanes|New posts and wicks for the street lamps. The notice is outside the inn.|work lamps|g:200
-work_fountain|town|The Dry Fountain|Stone and clay to mend the basin in the square.|work fountain|g:300
-work_tearoom|town|The Dog-Eared Page|Mend the roof of the old bookshop on the square, and Wren Halloway will come back to it.|work tearoom|berry_tea:2
-work_school|town|The Schoolhouse|New slates and a stove for the school on the north street. There's a teacher waiting to come back.|work school|geode:3
-work_netloft|town|The Net Loft|A floor and a roof for the loft on the south street, so the Rudds can come home.|work netloft|bait:50
-work_museum|town|The Museum Roof|Juniper is running out of buckets. The notice is by the museum steps.|work museum|quartz:5
-work_harbour|town|The Chandlery|Put the harbour's shop to rights, and more ships will call.|work harbour|glass_float:1
-work_gablehouse|town|Gable House|Open up the shuttered house at the end of the north street for the Linds.|work gablehouse|heart_crystal:1
-work_bakery|town|A Bakery of Their Own|Help raise the first new house in thirty years, on the plot beside the ridge road.|work bakery|fruit_tart:3
-work_bandstand|town|The Bandstand|A roof for the music, on the green by the south street.|work bandstand|starlight_jelly:2
-work_roof|town|The Farmhouse Roof|Bring timber, stone and fiber to your own front wall and get the roof mended.|work roof|bread:3
-work_floor|town|The Rotten Floor|Timber and stone for the soft boards by your own front door.|work floor|bread:3
-work_windows|town|Boarded Windows|Glass and curtains, and there will be morning in the farmhouse.|work windows|fried_egg:2
-work_hearth|town|The Cold Hearth|Clear the farmhouse chimney and light the first fire in years.|work hearth|coal:20
-work_coop|town|The Old Coop|Mend Odile's coop, east of the farmhouse.|work coop|hay:20
-work_barn|town|The Old Barn|Mend the big barn at the east end of the farm.|work barn|hay:40
-varley|town|A Brighter Tomorrow|Mr Varley wants to build a works on Lantern Head. Find out what people think of it, and what he's really after.|flag varley_over|g:2500,heart_crystal:1
-vault|town|The Lamp by the Gate|Silas won't light the lamp by the graveyard. Find out what he put in it, and who ought to have been told.|flag vault_done|g:2500,heart_crystal:1
-temple|town|The Keepers Below|There's a temple under the sixtieth floor of the mine, and Alder has waited a long time to hear about it.|flag quiet_bell|g:3000,stamina_fruit:1
+start_till|tutorial|Break Ground|Use your hoe to till five patches of soil.|till 5|turnip_seeds:5|
+start_plant|tutorial|First Rows|Plant seeds there, water them, and harvest five crops.|harvest 5|potato_seeds:5,g:100|
+start_talk|tutorial|Good Neighbours|Introduce yourself to five people in Wickmere.|talk 5|g:300,bread:3|
+start_board|tutorial|Many Hands|Reach Town Rank 2 by shipping goods and filling requests.|rank 2|g:500|
+start_rod|tutorial|The Borrowed Rod|Odile lent her fishing rod to Maren the boatbuilder, and it never came home. Ask her, down at the pier.|flag got_rod|bait:10|
+start_fish|tutorial|Gone Fishing|Catch five fish. The river in town is a good start.|catch 5|bait:20|
+start_smelt|tutorial|Hot Metal|Smelt a copper bar in a furnace.|smelt 1|coal:10|
+start_upgrade|tutorial|A Better Edge|Have Emeric upgrade a tool.|upgrade 1|g:500|
+start_animal|tutorial|Small Hooves|Mend the old coop east of the farmhouse, then buy an animal from Hollis.|animals 1|hay:20|
+start_museum|tutorial|Glass Cases|Donate five things to Juniper at the museum.|museum 5|geode:3|
+start_cook|tutorial|House Warming|Cook five meals in your kitchen.|cook 5|flour:3,sugar:3|
+start_friends|tutorial|Known by Name|Reach 4 hearts with five neighbours.|friends 5|stamina_fruit:1|
+act1|story|The Rooted Flame|Vesper needs an offering at the Whisperwood shrine: five turnips, a cabbage, a morel and a wild leek. The mine gate on the ridge may matter too.|flag flame_root|heat_scroll:1|You fed the shrine, and green fire stood up in the bowl. In its light there was a farmhouse window with two girls laughing in it. One was Odile. The other had red hair, and nobody in the town could tell you who she was.
+act2|story|The Tidal Flame|The shrine asks for the sea: a flounder, a coral, a melon and three iron bars.|flag flame_tide|heat_scroll:2|The blue fire showed you the night the mine flooded, and a red-haired girl walking down while everybody else ran up. Juniper saw it too, and she had a name for her: Isolde, Odile's sister. Then she asked why there was no grave.
+act3|story|The Ember Flame|The shrine asks for warmth: a pumpkin, three gold bars, a ruby and a jar of honey.|flag flame_ember|heat_scroll:3|In the orange fire stood a young mayor without a coat, begging Odile to put the Long Lantern out. It was Barnaby. The town had thought that the light called the flood, and then it forgot the whole night. He had been grateful for that.
+act4|story|The Frost Flame|The shrine asks for stillness: a snowdrop, a frost kale, a diamond and a cloth.|flag flame_frost|heat_scroll:4|The white fire showed you seventeen miners coming out into the snow, and Isolde counting them. Alder was the last. She gave him her scarf, and went back to hold the door. She has been holding it ever since.
+act5|story|The Hundredth Floor|Carry the four flames to the bottom of the Underglow. She is still holding the door.|flag isolde_free|starlight_jelly:3|You carried the four flames down a hundred floors and found Isolde there, very tired, with her lamp long empty. She lit it again from your hands. She had only promised to hold on until morning.
+finale|story|Rekindling|Go into Wickmere after six in the evening. Everyone is heading for the lighthouse.|flag lantern_lit|g:10000|The whole town came out to Lantern Head without being asked. You put the four flames into the Long Lantern together, and it burned again after thirty years. It was never meant to be one person's light.
+work_lamps|town|Lamps in the Lanes|New posts and wicks for the street lamps. The notice is outside the inn.|work lamps|g:200|
+work_fountain|town|The Dry Fountain|Stone and clay to mend the basin in the square.|work fountain|g:300|
+work_tearoom|town|The Dog-Eared Page|Mend the roof of the old bookshop on the square, and Wren Halloway will come back to it.|work tearoom|berry_tea:2|
+work_school|town|The Schoolhouse|New slates and a stove for the school on the north street. There's a teacher waiting to come back.|work school|geode:3|
+work_netloft|town|The Net Loft|A floor and a roof for the loft on the south street, so the Rudds can come home.|work netloft|bait:50|
+work_museum|town|The Museum Roof|Juniper is running out of buckets. The notice is by the museum steps.|work museum|quartz:5|
+work_harbour|town|The Chandlery|Put the harbour's shop to rights, and more ships will call.|work harbour|glass_float:1|
+work_gablehouse|town|Gable House|Open up the shuttered house at the end of the north street for the Linds.|work gablehouse|heart_crystal:1|
+work_bakery|town|A Bakery of Their Own|Help raise the first new house in thirty years, on the plot beside the ridge road.|work bakery|fruit_tart:3|
+work_bandstand|town|The Bandstand|A roof for the music, on the green by the south street.|work bandstand|starlight_jelly:2|
+work_roof|town|The Farmhouse Roof|Bring timber, stone and fiber to your own front wall and get the roof mended.|work roof|bread:3|
+work_floor|town|The Rotten Floor|Timber and stone for the soft boards by your own front door.|work floor|bread:3|
+work_windows|town|Boarded Windows|Glass and curtains, and there will be morning in the farmhouse.|work windows|fried_egg:2|
+work_hearth|town|The Cold Hearth|Clear the farmhouse chimney and light the first fire in years.|work hearth|coal:20|
+work_coop|town|The Old Coop|Mend Odile's coop, east of the farmhouse.|work coop|hay:20|
+work_barn|town|The Old Barn|Mend the big barn at the east end of the farm.|work barn|hay:40|
+varley|tale|A Brighter Tomorrow|Mr Varley wants to build a works on Lantern Head. Find out what people think of it, and what he's really after.|flag varley_over|g:2500,heart_crystal:1|Mr Varley wanted to dig the glimmer out of the headland and light the whole coast with it. He was also the boy whose father drowned looking for our lamp. You brought him his father's watch, Barnaby told him the truth, and nobody had to send him away.
+vault|tale|The Lamp by the Gate|Silas won't light the lamp by the graveyard. Find out what he put in it, and who ought to have been told.|flag vault_done|g:2500,heart_crystal:1|On the Night, Silas told Margery Quill that the Long Lantern was burning. She died believing it, and he hid her will so that nobody would ask. You took it to the people it belonged to. Mr Varley turned out to be her grandson, and the two of them lit the lamp by the gate together.
+temple|tale|The Keepers Below|There's a temple under the sixtieth floor of the mine, and Alder has waited a long time to hear about it.|flag quiet_bell|g:3000,stamina_fruit:1|Under the sixtieth floor, women kept a light long before there was a tower. They wrote down how they bore it: they took turns. Alder had been standing guard alone for thirty years. Now the bell hangs by the gate, and there's a list.
+hush|tale|What the Wood Was Keeping|The Whisperwood has gone quiet. Something behind Sable's cottage used to listen, and now it's waiting.|flag hush_done|g:2500,stamina_fruit:1|People once walked for days to tell a stone bowl what they couldn't tell anybody. The last Listener broke the only rule she had, to keep a child from drowning, and nobody ever came again. The child was Hesper. The Listener was Sable's grandmother. Hesper told her how it turned out, and the wood began to talk.
+hunter|tale|The Man with Two Swords|People are losing words, one at a time. Torsten Vey thinks that something has woken up under the Mausoleum, and he'd like to find out what it is before he draws anything.|flag hunter_done|g:3000,heart_crystal:1|Every Listener carried what other people told her, and had nowhere to put it down. In three hundred years it had got up and learned to walk. Torsten knew what it was, Sable made what he needed, and you went down the forty-one steps with him. The words came back. He's promised to come back too, in the fall, because the mare likes the clearing.

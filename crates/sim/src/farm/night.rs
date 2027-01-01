@@ -212,7 +212,7 @@ impl World {
                     let o = if map.at(x, y) == G::Rock {
                         Obj::Rock { kind: if self.rng.chance(0.15) { 1 } else { 0 }, hp: 2 }
                     } else {
-                        match self.rng.below(4) {
+                        match self.rng.below(if map.verdant(x, y) { 4 } else { 3 }) {
                             0 => Obj::Twig,
                             1 => Obj::Weed(self.rng.below(3) as u8),
                             2 => Obj::Grass(self.rng.below(3) as u8),
@@ -351,6 +351,8 @@ impl World {
                     Weather::Rain
                 } else if r < 0.2 {
                     Weather::Storm
+                } else if r < 0.42 && dom > 3 {
+                    Weather::Heat
                 } else {
                     Weather::Sun
                 }
@@ -389,6 +391,10 @@ impl World {
         self.place_npcs_for_day();
         self.place_animals();
         self.roll_requests();
+        self.pin_notices();
+        if self.weather == Weather::Heat {
+            self.last_summary.notes.push("It's scorching today. Anything you do outside will tire you faster.".into())
+        }
         if let Some(f) = self.festival_today() {
             self.hear_of(&f.id);
             self.last_summary.notes.push(format!("Today: the {}, {}!", f.name, MapId::from_key(&f.map).unwrap().whereabouts()));

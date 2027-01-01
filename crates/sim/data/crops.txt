@@ -50,3 +50,14 @@ chicory|Red Chicory|W|1,2,2,2|0|105|55|22|1|head|a83850|f4e4e4|Bitter in a grown
 sprouts|Winter Sprouts|W|2,2,3,3|5|72|95|24|2-3|stalks|8cc060|5a9048|Bram loves them. Nobody has got to the bottom of it.
 frostberry|Snowcap Berry|W|1,2,3,3|4|66|125|22|2|bush|a8c8dc|f4fbff|Tastes the way new snow sounds.
 hellebore|Winter Rose|W|1,2,2,2|0|96|46|8|1|flower|e8dcd0|8a9c58|Not a rose. It's too well mannered to say so.
+hyacinth|Hyacinth|S|1,1,2,2|0|52|26|8|1|flower|d8708c|f8d4dc|You smell it before you see it, and for an hour after.
+ranunculus|Ranunculus|S|1,2,2,2|0|66|32|8|1|flower|f09c5c|8a9a48|Somebody folded all those petals by hand, surely.
+rose|Garden Rose|U|2,2,3,3|0|168|84|8|1|flower|c83c4c|f0b8a8|It knows what it's worth, and so do its thorns.
+zinnia|Zinnia|U|1,1,1,2|0|54|26|10|1|flower|e4643c|f4d050|Loud, cheerful, and no trouble at all.
+larkspur|Larkspur|U|1,1,2,2|0|70|34|8|1|flower|5c88c8|f4f0e4|Taller than the fence by the end of the week.
+cosmos|Cosmos|F|1,1,1,2|0|60|28|8|1|flower|e49cb4|ecb83c|It nods at everybody who goes past.
+rudbeckia|Black-Eyed Susan|F|1,1,2,2|0|76|36|8|1|flower|f0b030|4c3428|Nobody knows who Susan was. She must have been fun.
+gladiolus|Gladiolus|F|1,2,2,2|0|98|46|8|1|flower|dc6854|fbe4b8|It opens from the bottom up, like good news.
+cyclamen|Cyclamen|W|1,1,2,2|0|82|40|8|1|flower|d85878|f8dce4|Its petals blow back as if it were running somewhere.
+pansy|Winter Pansy|W|1,1,1,2|0|58|28|10|1|flower|e8b83c|7c3440|It has a face, and the face has an opinion.
+winter_iris|Winter Iris|W|1,2,2,2|0|90|44|8|1|flower|6c98c8|f0cc48|Three inches high. It comes up through the snow as if it had an appointment.

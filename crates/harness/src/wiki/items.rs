@@ -120,6 +120,10 @@ fn sources(i: ItemId) -> Vec<String> {
     if !m.is_empty() {
         v.push(format!("left by {}", m.join(", ")))
     }
+    if let Some(r) = sim::mine::RARE.iter().find(|r| r.1 == k) {
+        let m: Vec<_> = sim::mine::MONSTERS.iter().filter(|m| m.loot == r.0).map(|m| m.name).collect();
+        v.push(format!("once in a long while, left by {}", m.join(", ")))
+    }
     if let Some(b) = GEMS.iter().position(|g| has(g)) {
         v.push(format!("[mined](@/mine.md) from floor {}", b * 20 + 1))
     }
@@ -167,6 +171,8 @@ fn sources(i: ItemId) -> Vec<String> {
             "turnip_seeds" => &["fifteen on the first day"],
             "rod" => &["Maren, who borrowed it"],
             "sword" => &["waiting at the mine gate"],
+            "heron_medal" => &["Torsten Vey, when he leaves"],
+            "hatpin" => &["the seat behind the wall in [the Mausoleum](@/places.md#listening)"],
             "quiet_bell" => &["the altar in the [temple](@/places.md#temple)"],
             _ if d.cat == Cat::Tool && blade(k).is_none() => &["yours from the first day"],
             _ => &[],

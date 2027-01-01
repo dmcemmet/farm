@@ -42,6 +42,7 @@ fn cut(hs: &str, dir: Dir) -> (&'static str, &'static str) {
             "swept" => ("2456778889989742", "8855545443443578"),
             "wild" => ("3576776777677653", "dd965545455459dd"),
             "sidecut" => ("2456666666666531", "9976554433322355"),
+            "tied" => ("1245666666665421", "9843222222223489"),
             "long" | "flow" => (DOME, "cc865432223568cc"),
             "wavy" => (DOME, "cb765543345567bc"),
             "bob" => (DOME, "bb955455554559bb"),
@@ -71,6 +72,7 @@ fn cut(hs: &str, dir: Dir) -> (&'static str, &'static str) {
             "swept" => ("245666777889a8..", "8aaa98557454454."),
             "wild" => ("356767767776542.", "dddddcb97455455."),
             "sidecut" => ("245666666666542.", "8aa9866555545553"),
+            "tied" => ("234566666666531.", "ccba864443222222"),
             "long" | "flow" | "locs" => (SIDE, "cccccba97433222."),
             "wavy" => (SIDE, "ccccccba8554334."),
             "bob" => (SIDE, "bbbbbbba8555555."),
@@ -408,6 +410,16 @@ pub(super) fn head(l: &Look, dir: Dir, pose: Pose, hx: i32, hy: i32, sw: i32, bl
         if !plain && has("scar") {
             hd.set(hx + 5, hy + 4, skin[4]);
             hd.set(hx + 5, hy + 9, skin[4])
+        }
+        if !plain && has("slash") && !side {
+            // right down through one eye
+            let c = mix(skin[0], rgb(0xb04848), 0.4);
+            for y in [3, 4, 9, 10] {
+                hd.set(hx + 3, hy + y, c)
+            }
+        } else if !plain && has("slash") {
+            hd.set(hx + 1, hy + 3, mix(skin[0], rgb(0xb04848), 0.4));
+            hd.set(hx, hy + 9, mix(skin[0], rgb(0xb04848), 0.4))
         }
         if !plain && has("bandaid") {
             hd.rect(hx + if side { 2 } else { -1 }, hy + 8, 3, 1, rgb(0xf8e4bc))

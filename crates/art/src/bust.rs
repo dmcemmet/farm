@@ -68,7 +68,10 @@ pub fn bust(l: &Look, mood: &str) -> Img {
             }
             let hairy = r[1..4].contains(&p)
                 && (y < neck
-                    || matches!(hs, "long" | "flow" | "wild" | "wavy" | "locs" | "braid" | "ponytail" | "pigtails" | "bob")
+                    || matches!(
+                        hs,
+                        "long" | "tied" | "flow" | "wild" | "wavy" | "locs" | "braid" | "ponytail" | "pigtails" | "bob"
+                    )
                     || has("longbeard"));
             let mut q = p;
             if hairy && soft {
@@ -151,7 +154,9 @@ pub fn bust(l: &Look, mood: &str) -> Img {
     let blush = mix(
         skin[2],
         rgb(0xe85a5c),
-        if has("rosy") || has("sunburn") || mood == "love" {
+        if has("slash") {
+            0.05
+        } else if has("rosy") || has("sunburn") || mood == "love" {
             0.5
         } else if fem || child {
             0.34
@@ -475,6 +480,46 @@ pub fn bust(l: &Look, mood: &str) -> Img {
     if has("scar") {
         im.line(c + 11, t + 7, c + 8, t + 11, skin[4]);
         im.line(c + 8, t + 18, c + 7, t + 20, skin[4])
+    }
+    if has("twoswords") {
+        // the hilts, up over his right shoulder and behind everything
+        for (k, (wrap, steel)) in [(0x6a4630u32, 0xdce2e8u32), (0x3c3430, 0xa09c90)].into_iter().enumerate() {
+            let k = k as i32;
+            let (w, g) = (ramp(wrap), ramp(steel));
+            for i in 0..22 {
+                let (x, y) = (c - 31 + k * -5 + i / 2, shoulder - 20 + k * 7 + i);
+                for q in 0..4 {
+                    let p = match i {
+                        0..=2 => g[3 - (q > 1) as usize],
+                        14..=15 => continue,
+                        3..=13 => w[if i % 3 == 0 { 1 } else { 3 - (q > 1) as usize }],
+                        _ => ramp(0x54423a)[2 - (q > 1) as usize],
+                    };
+                    if !im.on(x + q, y) {
+                        im.set(x + q, y, p)
+                    }
+                }
+                if i == 14 {
+                    for q in -3..8 {
+                        for v in 0..2 {
+                            if !im.on(x + q, y + v - q / 4) {
+                                im.set(x + q, y + v - q / 4, g[3 - v as usize])
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if has("slash") {
+        let d = mix(skin[0], rgb(0xa84444), 0.35);
+        for (y0, y1) in [(5, 11), (18, 23)] {
+            for y in y0..y1 {
+                let x = c + 9 - (y - 5) / 6;
+                im.set(x, t + y, d);
+                im.set(x - 1, t + y, skin[3])
+            }
+        }
     }
     if has("bandaid") {
         im.rect(c - 4, t + 16, 8, 2, rgb(0xf8dca8));

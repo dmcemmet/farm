@@ -135,3 +135,33 @@ fn everything_useful_can_be_reached() {
     }
     assert!(bad.is_empty(), "{bad:#?}");
 }
+
+/// Trees grow out of soil, with soil all round them. Palms may have sand.
+#[test]
+fn trees_have_somewhere_to_root() {
+    use sim::world::*;
+    let mut w = World::new(1, "a", "b", Avatar::default());
+    for _ in 0..12 {
+        w.end_day(false)
+    }
+    let mut bad = vec![];
+    for id in sim::map::STATIC_MAPS.into_iter().filter(|m| m.outdoor()) {
+        let m = static_map(id);
+        for p in m.props.iter().filter(|p| m.inside(p.x, p.y)) {
+            let ok = match p.kind.as_str() {
+                "palm" => matches!(m.at(p.x, p.y), G::Sand | G::Grass),
+                k if k.ends_with("tree") => m.verdant(p.x, p.y),
+                _ => true,
+            };
+            if !ok {
+                bad.push(format!("{} on {id:?} at {},{} in {:?}", p.kind, p.x, p.y, m.at(p.x, p.y)))
+            }
+        }
+        for ((x, y), o) in w.objs.get(&id).into_iter().flatten() {
+            if matches!(o, Obj::Tree { .. }) && !m.verdant(*x, *y) {
+                bad.push(format!("a wild tree on {id:?} at {x},{y}"))
+            }
+        }
+    }
+    assert!(bad.is_empty(), "{bad:#?}");
+}

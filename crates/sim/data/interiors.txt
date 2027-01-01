@@ -504,3 +504,59 @@ style=hull
 ########DD##########
 use W=porthole J=breach:0*2 K=wallmap*2 R=lifering B=wrecked_bunk*3 O=seachest*2 P=deckpost u=barrel:1 x=crates:3 X=ropecoil S=sanddrift*3 F=fishcrate g=puddle:0*2~ b=puddle:1*2~ s=seaweed~ q=rothole:1*2 f=chartpapers*2~ H=hammock*3 U=upturned*2 d=fallenbeam*4 z=seaweed:1~
 spots 0=chest 1=table
+[florist]
+style=shop
+######################
+##w##N##w##w##P##w####
+#0.V.....#.a..b.Y.####
+#........#........####
+#..rrrr..#.rrrrr..####
+#..rrrr..#.rrrrr..####
+####__#####__####w####
+##o#__##E##__#M##$..!#
+#...............=@&.^#
+#....cttc......p#.%..#
+#....1ttc..rrr..######
+#p.........rrrZ.######
+##########__##########
+##L##T#h##__#w#h######
+#F..............######
+#G.......3.....F######
+#H.....CCCC....H######
+#..5............######
+#.F..G......H.F.######
+#..............7######
+#.G..H......F.G.######
+#p.............p######
+#######DD#############
+use F=blooms:0 G=blooms:1 H=blooms:2 L=wallshelf T=toolboard*2 E=dresser*2 M=mirror P=portrait:1 N=herbs*2 a=armchair:1 b=armchair:2 V=drawers:1 Y=sidetable:0 Z=bookpile $=privy %=washtub*2 !=washstand
+spots 0=bed_magnus:b 1=table:c 3=counter 5=buckets 7=bench @=wc &=bath ^=wash
+[tent]
+style=tent
+##################
+##J##P##N#########
+#0.......Z.#$..!##
+#..rrrr....=@&.^##
+#..rrrr..1t#.%..##
+#L.rrrr..tt######
+#p.......x.#
+#....DD....#
+use J=lamp P=papers N=papers L=logs Z=trunks $=privy %=washtub*2 !=washstand
+spots 0=bed_gideon:b 1=table:c @=wc &=bath ^=wash
+[listening]
+style=hollow
+#######################
+####n#n##n#n#n#n#n#n###
+#.3..W................#
+#.5..W...0...1...2....#
+#....W................#
+#....W................#
+#O........rrrrr...4..O#
+#.........rrrrr.......#
+#.........rrrrr.......#
+#.S................S..#
+#.....................#
+#.....................#
+##########DD###########
+use n=niches O=candles 0=whisperbowl:0 1=whisperbowl:1 2=whisperbowl:2 4=whisperbowl:3 3=hearseat S=stonebench W=hearwall
+spots 5=seat

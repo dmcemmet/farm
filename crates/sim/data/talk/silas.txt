@@ -78,6 +78,7 @@ f.varley_over: Mr Varley came and asked how I trim a wick. I showed him. He'd so
 f.vault_done: I light the one by the graveyard gate every night now. I do it first. It isn't the nearest, but it's waited the longest.
 b+f.vault_done: I've got a wage. It's written down in a will, for as long as there are lamps. Margery always did think of everything. I only wish that she'd thought of knees.
 c+f.vault_done: I told one lie in my life that mattered, and I carried it for thirty years. You'd be surprised how light the ladder is without it.
+hot: I don't light them until nine, in this. The ladder's too hot to hold.
 == Nine Rungs :: Silas let you climb the ladder.
 - You keep looking at it. Go on, then. Put your foot there. Not that one. That one's for decoration.
 * You climb. It creaks at every step, and each creak is different. At the top there's the glass, and the wick, and the whole of the street below you.

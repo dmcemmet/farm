@@ -9,13 +9,13 @@ use art::font;
 use sim::data::*;
 use sim::town::*;
 use sim::*;
-use std::f32::consts::FRAC_PI_4;
 
 mod bag;
 mod craft;
 mod days;
+mod journal;
 mod map;
-mod people;
+pub(crate) mod people;
 mod post;
 mod progress;
 mod system;
@@ -24,6 +24,7 @@ mod village;
 use bag::*;
 use craft::*;
 use days::*;
+use journal::*;
 use map::*;
 use people::*;
 use post::*;
@@ -299,7 +300,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings, u
         Tab::Craft => recipes(cx, w, false, mem, Some(b)),
         Tab::Skills => skills(cx, w, b),
         Tab::People => people(cx, w, b, mem),
-        Tab::Journal => journal(cx, w, b),
+        Tab::Journal => journal(cx, w, b, mem),
         Tab::Finds => finds(cx, w, b, mem),
         Tab::Map => map(cx, w, b, mem),
         Tab::System => system(cx, b, st, up, true),

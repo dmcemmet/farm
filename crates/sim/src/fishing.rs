@@ -104,7 +104,7 @@ impl World {
             MapId::Forest if x > 35.0 => "river",
             MapId::Beach => "river",
             MapId::Mountain if x < 24.0 && y > 27.0 => "river",
-            MapId::Forest | MapId::Farm | MapId::Mountain => "lake",
+            MapId::Forest | MapId::Farm | MapId::Mountain | MapId::Hush => "lake",
             MapId::Mine if biome_of(self) == 3 => "lava",
             MapId::Mine => "mine",
             _ => return None,
@@ -389,6 +389,7 @@ impl World {
                         return;
                     }
                     let cost = (4.0 - self.p.level(S_FISH) as f32 * 0.1).max(2.0);
+                    let cost = if self.scorching() { cost * HEAT } else { cost };
                     self.p.stamina = (self.p.stamina - cost).max(0.0);
                     self.ev.push(Ev::Fx("splash", self.p.map, f.bob.0, f.bob.1));
                     self.sfx("plop");

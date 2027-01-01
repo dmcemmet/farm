@@ -473,6 +473,30 @@ notice: Fiber wanted for lamp wicks. The long kind, please. If I'm up the ladder
 - On Thursday? Good. I'll get some biscuits in.
 - [happy]I can plait a wick in the dark, you know. But she'd never come and sit with me if I told her that. She'd say that she was in the way.
 
+[posy] magnus town | ch:1 day:5 | A Pot for Every Sill | sunflower_seeds:5,g:500
+notice: I need clay for some flowerpots. They don't have to be straight. The windowsill they're going to isn't, either. - Magnus Sorrel
+> bring clay:12 magnus :: Bring Magnus 12 clay for his flowerpots.
+- That's good clay. It's got some weight to it. I'll have these fired by tonight. Emeric lets me use the back of the forge.
+- They're for the clinic. There's four beds in there, and all that you can see from any of them is the coal shed. Would you ask Linnea which window gets the sun?
+> talk linnea :: Ask Linnea which window at the clinic gets the sun.
+- The east one, until ten. I could give you the angle, if it helps.
+- [happy]Tell him yes. Tell him that my patients with a window go home a day sooner. I've kept a record of it. I've been waiting for somebody to ask.
+> talk magnus :: Tell Magnus about the east window.
+- A whole day sooner? For a flower?
+- [happy]I spent nine days looking at a hospital wall, once. I knew that there was something wrong with it.
+
+[bestiary] gideon town | day:114 | Something for Page Ninety | cheese:3,g:900
+notice: WANTED: one bat wing, in one piece. Will pay. Will also explain, at length, whether you ask or not. - T. Marrick, the tent by the river
+> bring bat_wing:2 gideon :: Bring Gideon 2 bat wings.
+- Two! So I can see if they match! They don't, you know. He's been favouring the left.
+- I've got the wing, but I can't get the noise. I only know it from a long way off. Would you ask somebody who used to hear it every day? They say that Greta was down there for years.
+> talk greta :: Ask Greta what a cave bat sounds like.
+- What sort of a question's that? It sounds like a hinge.
+- ...No. It's not that. It sounds like a hinge in a house where somebody's trying not to wake you. That's it. I've not thought about that for thirty years.
+> talk gideon :: Tell Gideon what Greta said.
+- 'A hinge in a house where somebody's trying not to wake you.' Say it again. I want to get it down.
+- [happy]Two hundred and six drawings, and that's the best line in the book. I'm putting her name under it. She'll be furious.
+
 # The matter of Mr Varley. These are handed out by scenes in events.txt and never pinned to a board, which is what `-` means.
 [var_ask] barnaby - | day:1 | What People Think | g:500,bread:3
 notice: Barnaby would like to know what the town makes of Mr Varley.
@@ -593,3 +617,73 @@ notice: There's an old temple below the sixtieth floor of the mine. Alder would 
 * He turns it over. There's nothing inside it to make it ring, and there never was.
 - [happy]It doesn't ring! Of course it doesn't. You'd wake everybody up. You just put it in the next person's hands, and then they know.
 - Come to the mine gate this evening. Don't tell anyone. ...No. Tell Greta. She'll bring a chair.
+[hush_way] sable - | day:1 | Past the Back Door | g:800,berry_tea:2
+notice: The Whisperwood has stopped whispering. Sable would like to know what's behind the thorns at the back of her cottage.
+> talk juniper :: Ask Juniper what used to be beyond Sable's cottage.
+- Beyond the cottage? There isn't a beyond. The map stops there. ...Hold on. It doesn't stop. Somebody has glued a picture of a cow over it.
+* She slides a knife under the cow. There's a road beneath it, and a round court, and a very small drawing of an ear.
+- [surprised]'The Mausoleum.' Not for people. For what people couldn't say. They came to lay it to rest, from all down the coast. You'd sit, and you'd say the thing that you couldn't say, and there was a Listener behind a wall. And she'd never tell.
+- That's why it's called the Whisperwood! It was never the trees! ...Who'd cover that up? And with a COW? Alder knows about old roads. Ask him how you got in.
+> talk alder :: Ask Alder how people used to get through the thorns.
+- My gran walked there once, and back. Two days. She said that she'd gone about a cough. She never had a cough.
+- You don't cut them. They'll only grow. It was always on the sign at the start of the road. 'Bring them what you have never told anybody.'
+- It isn't a password. Any old truth will do. It just has to be one that costs you something.
+> talk sable :: Tell Sable what was written on the sign.
+- What I've never told anybody? Out loud? In front of a HEDGE?
+- [sad]...I see. Yes. I can think of something.
+- Meet me by the thorns. Give me time to find my hat.
+
+[whispers] sable - | day:1 | Three Without a Lid | g:1200,heart_crystal:1
+notice: There are three bowls in the Mausoleum that nobody put a lid on.
+> count bowls_heard 3 :: Put your ear to the three open bowls in the Mausoleum, past the thorns in the Whisperwood.
+- They're still IN there? The voices? After all that time?
+- So the wood was never whispering. It was only passing things on. And now it has run out of wall to keep them in.
+- I think that they ought to go home, don't you? You've got two names. Start with those. We'll find the girl.
+> talk barnaby :: Tell Barnaby what you heard about the harvest cake.
+- ...I beg your pardon? What about the cake? I've no idea what you... It was more than fifty years ago!
+- [sad]Biscuit was a very good dog. He looked at me all night. I've never eaten a harvest cake since. I say that it's the raisins.
+- [happy]Do you know, I feel a stone lighter. I'm going to go and tell Mother. She'll say that she knew. She always says that she knew.
+> talk oswin :: Tell Oswin that you've brought something of his back.
+- Oh. ...You heard that?
+- I was seven. I'd walked there by myself, because I'd thought of somebody to tell. And there wasn't anybody in. I told it anyway.
+- [happy]Could you put something in the bowl, if you go back? Say that it's from Oswin. Say, 'You didn't come out wrong. It gets quieter. There's a girl called Mina.'
+> talk nettie :: Ask Nettie if a girl ever tried to swim to the Teeth.
+- To the TEETH? From the beach? There's a rip off that second rock that'd have the boots off ye!
+- No child's gone in there in my time, and I'd know. Ye'd best ask somebody who was here afore me. There's only the one.
+> talk hesper :: Ask Hesper if she remembers a girl who wanted to see mermaids.
+- [surprised]Who told you about that?
+- ...I did, didn't I? It was me. I told the lady in the wall. I made her promise, and she broke it, and that's why I'm here to have my tea.
+- I never told a soul why she went away. I ought to have. [sad]She had such a big hat, dear. It had a silver pin in it, with a moon.
+> talk sable :: Tell Sable about the lady in the wall, and her hat.
+- A pointed hat? With a moon on the pin?
+* She takes hers off. She turns it round, until you can see the two small holes where a pin used to go.
+- [sad]...She told me that she'd lost it at work.
+- Would you ask Hesper to come? I'll bring a chair. I think that there are two people who ought to be introduced.
+
+[hunter] sable - | day:1 | Two Swords | g:1200,honey:3
+notice: A man with two swords has come to town, about something under the Mausoleum.
+> talk sable :: Warn Sable that a man with two swords is coming.
+- Two? What does he do when he meets a third person?
+- I've read about his kind. They turn up, and they frown, and they send you a bill. And then there's nobody left to ask what it wanted.
+- [sad]...But I couldn't think of the kettle's name this morning. I had to call it 'you'. I've had that kettle for eleven years.
+- Go and hear what he's got to say. I shan't come. Tell him that I'm busy. With something dangerous.
+> flag hunter_asked :: Talk to Torsten at his camp, in the clearing in the Whisperwood.
+> count signs_read 3 :: Look for three things that have gone quiet outside the Mausoleum, and tell Sable.
+- Snails, and a hand, and a pool that keeps the splash.
+- I've been sitting on top of it. Every Thursday. I took it a CUSHION.
+- [sad]Tell the man with the swords. Don't tell him that I was frightened. Tell him that I was thorough.
+> flag hunter_named :: Tell Torsten about the three signs.
+> talk hesper :: Ask Hesper what the last Listener used to say about the cellar.
+- There wasn't a cellar, dear. There was a bowl. It was under the floor, where she sat. She used to rest her feet on the lid.
+- I asked her whose it was. She said, 'That one isn't yours, poppet. That one's ours.' I thought that she meant hers and mine.
+- [sad]She meant the Listeners, didn't she? Everybody told them everything. And where were THEY supposed to put it?
+> bring silver_bar:1 sable :: Bring Sable a silver bar for the oil.
+- It's got to be 'as fine as flour'. I asked him which flour. He said, 'Hm.'
+- There's goose fat in it. GOOSE fat. I asked him where he'd studied. He said, 'On a hill.'
+> bring bat_wing:3 sable :: Bring Sable 3 bat wings for the draught.
+- His recipe says, 'Boil it until it stops objecting.' That isn't an instruction. That's a mood.
+- It would kill you or me, and it only gives him a headache. I've watered yours down nine times, and put honey in.
+- [happy]He tried it. He said that it was the best he'd ever had. Then he went behind the hedge and was sick. I think that he meant it.
+- Come here after dark, when you're ready. Bring a coat.
+> flag hunter_brewed :: Go to the Whisperwood after dark, and help Sable and Torsten with the pot.
+> flag unsaid_done :: Meet Torsten in the Mausoleum after eight in the evening. Bring a weapon.

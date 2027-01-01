@@ -8,6 +8,7 @@ mod churchyard;
 mod everlight;
 mod green;
 mod ground;
+mod hush;
 mod indoors;
 mod machines;
 mod pit;
@@ -46,6 +47,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
         .or_else(|| pit::draw(&ask))
         .or_else(|| churchyard::draw(&ask))
         .or_else(|| temple::draw(&ask))
+        .or_else(|| hush::draw(&ask))
         .or_else(|| everlight::draw(&ask))
         .or_else(|| wild::draw(&ask))
         .or_else(|| indoors::draw(&ask))

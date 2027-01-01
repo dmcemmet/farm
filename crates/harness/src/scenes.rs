@@ -19,6 +19,25 @@ fn done(mut r: Rig) -> Rig {
     r.settle();
     r
 }
+/// The second summer, with the thorns out of the way.
+fn hush() -> Rig {
+    let mut r = Rig::world(1, 14, 11.0);
+    r.g.w.day += 112;
+    r.g.w.flags.insert("hush_open".into());
+    r
+}
+/// Torsten is about, and his business has got as far as this.
+fn hunted(leg: u32) -> Rig {
+    let mut r = hush();
+    let w = &mut r.g.w;
+    w.flags.extend(["hush_done", "hunter_here"].map(String::from));
+    w.errands.insert("hunter".into(), (leg, 0));
+    r
+}
+fn hot(mut r: Rig) -> Rig {
+    r.g.w.weather = Weather::Heat;
+    done(r)
+}
 fn friends(w: &mut World) {
     for i in 0..w.npcs.len() {
         w.npcs[i].met = true;
@@ -336,6 +355,7 @@ pub const SCENES: &[Scene] = &[
         r.settle();
         r
     }),
+    ("title_scenes", || title(Page::Scenes)),
     ("title_credits", || title(Page::Credits)),
     ("opening", || opening("find it a shelf")),
     ("opening_letter", || opening("your name")),
@@ -589,6 +609,53 @@ pub const SCENES: &[Scene] = &[
     }),
     ("vault", || done(Rig::world(1, 9, 11.0).at(Crypt, 9, 11, Dir::Up))),
     ("lodge", || done(Rig::world(0, 9, 11.0).at(Lodge, 5, 10, Dir::Up))),
+    ("heat_farm", || hot(Rig::world(1, 9, 13.0).at(Farm, 40, 26, Dir::Down))),
+    ("heat_town", || hot(Rig::world(1, 9, 12.0).at(Town, 57, 40, Dir::Down))),
+    ("florist_outside", || done(Rig::world(1, 9, 11.0).at(Town, 69, 64, Dir::Up))),
+    ("florist_outside_winter", || done(Rig::world(3, 9, 11.0).at(Town, 69, 64, Dir::Up))),
+    ("florist", || done(Rig::world(0, 9, 11.0).at(Florist, 9, 19, Dir::Up))),
+    ("camp", || done(Rig::world(4, 9, 7.5).at(Town, 45, 65, Dir::Up))),
+    ("camp_night", || done(Rig::world(6, 9, 19.0).at(Town, 45, 65, Dir::Up))),
+    ("camp_before", || done(Rig::world(0, 9, 11.0).at(Town, 45, 65, Dir::Up))),
+    ("scene_wood", || upto("wood_quiet", 11.0, "This wood has talked")),
+    ("scene_thorns", || upto("hush_opens", 11.0, "'Bring them")),
+    ("scene_hush", || upto("hush_found", 11.0, "There isn't a lock")),
+    ("scene_hat", || upto("hush_hat", 15.0, "And there was this HAT")),
+    ("scene_swords", || upto("hunter_comes", 11.0, "Torsten Vey.")),
+    ("scene_camp", || upto("hunter_name", 17.0, "They look at each other")),
+    ("scene_pot", || upto("hunter_brew", 20.0, "...That's better")),
+    ("scene_stair", || upto("hunter_down", 20.5, "This is your last")),
+    ("scene_heron", || upto("hunter_goes", 8.0, "With a pie")),
+    ("camp_hunter", || done(hunted(0).at(Forest, 37, 30, Dir::Left))),
+    ("hush_signs", || done(hunted(2).at(Hush, 27, 29, Dir::Right))),
+    ("under", || {
+        let mut r = under();
+        r.g.w.p.y -= 50.0;
+        r.run(60);
+        r
+    }),
+    ("duel_spin", || {
+        duel(|s| {
+            s.pc > 0
+                && s.duel.beast.as_deref() == Some("rear")
+                && s.actors.iter().any(|a| a.spin && a.swing > 0.1 && a.swing < 0.22)
+        })
+    }),
+    ("duel_leap", || duel(|s| s.duel.beast.as_deref() == Some("lunge") && s.actors.iter().any(|a| a.z > 11.0))),
+    ("duel_scream", || duel(|s| s.duel.beast.as_deref() == Some("scream") && s.duel.since > 0.8)),
+    ("duel_cut", || duel(|s| s.duel.beast.as_deref() == Some("held") && s.actors.iter().any(|a| a.z > 40.0))),
+    ("duel_split", || duel(|s| s.duel.beast.as_deref() == Some("split") && s.duel.since > 1.25)),
+    ("briar", || done(Rig::world(1, 14, 11.0).at(Forest, 6, 30, Dir::Left))),
+    ("hush_road", || done(hush().at(Hush, 37, 21, Dir::Left))),
+    ("hush_court", || done(hush().at(Hush, 20, 17, Dir::Up))),
+    ("hush_south", || done(hush().at(Hush, 25, 27, Dir::Down))),
+    ("hush_winter", || {
+        let mut r = hush();
+        r.g.w.day = 112 + 3 * 28 + 9;
+        done(r.at(Hush, 20, 17, Dir::Up))
+    }),
+    ("listening", || done(hush().at(Listening, 11, 7, Dir::Up))),
+    ("tent", || done(Rig::world(4, 9, 22.0).at(Tent, 8, 7, Dir::Up))),
     ("lodge_outside", || done(Rig::world(0, 9, 11.0).at(Town, 54, 71, Dir::Up))),
     ("orchard", || done(Rig::world(0, 9, 11.0).at(Town, 81, 81, Dir::Up))),
     ("river_mouth", || done(Rig::world(1, 9, 11.0).at(Beach, 11, 15, Dir::Left))),
@@ -736,6 +803,12 @@ pub const SCENES: &[Scene] = &[
         r.open(Menu::Bag(Tab::Map));
         r
     }),
+    ("map_hush", || {
+        let mut r = hush().at(Hush, 20, 17, Dir::Up).with(lived_in);
+        r.settle();
+        r.open(Menu::Bag(Tab::Map));
+        r
+    }),
     ("map_mountain", || {
         let mut r = Rig::world(3, 9, 11.0).at(Mountain, 33, 16, Dir::Down).with(lived_in);
         r.settle();
@@ -777,6 +850,40 @@ pub const SCENES: &[Scene] = &[
         let mut r = Rig::world(0, 20, 11.0).at(Inn, 17, 2, Dir::Up).with(friends);
         r.settle();
         r.open(Menu::Of(Ui::Board));
+        r
+    }),
+    ("quests_story", || quests(1, 0)),
+    ("quests_reward", || quests(0, 0)),
+    ("people_story", || known(&[("maren", 6), ("silas", 3)], "maren")),
+    ("people_story_gaps", || known(&[("silas", 4), ("barnaby", 0)], "silas")),
+    ("people_new", || {
+        let mut r = known(&[("maren", 2)], "maren");
+        r.g.mem.sub = 0;
+        r.run(3);
+        r
+    }),
+    ("people_card", || {
+        let mut r = known(&[("maren", 2)], "maren");
+        r.g.menu = None;
+        r.g.w.stats.insert(format!("tale_{}", sim::data::npc_ix("maren").unwrap()), 3);
+        r.run(140);
+        r
+    }),
+    ("quests_told", || quests(5, 1)),
+    ("quests_follow", || {
+        let mut r = quests(0, 0);
+        r.g.menu = None;
+        r.run(20);
+        r
+    }),
+    ("quests_done_card", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Town, 57, 50, Dir::Down).with(lived_in);
+        r.g.w.quests.clear();
+        r.g.w.rewards.clear();
+        r.g.w.quests.push("start_till".into());
+        r.g.w.stats.insert("till".into(), 9);
+        r.g.w.check_quests();
+        r.run(60);
         r
     }),
     ("ui_errands", || {
@@ -969,6 +1076,9 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
     for f in ["varley_here", "varley_mast"].iter().take(if id == "varley_comes" { 0 } else { 2 }) {
         r.g.w.flags.insert(f.to_string());
     }
+    if id.starts_with("hunter") && id != "hunter_comes" {
+        r.g.w.flags.insert("hunter_here".into());
+    }
     r.g.w.start_event(id);
     for _ in 0..2400 {
         if r.g.w.scene.is_none() || r.g.talk.as_ref().is_some_and(|t| t.text.starts_with(line)) {
@@ -980,5 +1090,78 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
         r.step();
     }
     r.run(90);
+    r
+}
+
+/// Down the stair with Torsten, and the thing already awake.
+pub fn under() -> Rig {
+    let mut r = hunted(8);
+    let w = &mut r.g.w;
+    w.p.inv[3] = Some(Stack::new(it("keepers_glaive"), 1));
+    w.seen_events.insert("hunter_down".into());
+    w.min = 20.5 * 60.0;
+    w.p.map = Listening;
+    w.interact(sim::hunter::STAIR);
+    r.run(150);
+    r.g.w.p.health = r.g.w.p.max_health;
+    r
+}
+/// The last fight, stopped at the moment asked for.
+fn duel(when: fn(&sim::event::Scene) -> bool) -> Rig {
+    let mut r = under();
+    if let Some(m) = &mut r.g.w.mine {
+        m.mons.clear()
+    }
+    r.g.w.start_event("unsaid_end");
+    for _ in 0..4000 {
+        if r.g.w.scene.as_ref().is_none_or(when) {
+            break;
+        }
+        if r.g.talk.is_some() {
+            r.tap(Act::Interact)
+        }
+        r.step()
+    }
+    r
+}
+
+/// The journal of somebody in the thick of things, open at a page and a line.
+fn quests(page: usize, sel: usize) -> Rig {
+    let mut r = Rig::world(1, 9, 11.0).at(Town, 57, 50, Dir::Down).with(lived_in);
+    let w = &mut r.g.w;
+    w.quests = ["act3", "vault", "work_bakery", "start_cook", "start_museum"].map(String::from).to_vec();
+    w.quests_done.extend(["act1", "act2", "varley", "start_till", "errand_owl"].map(String::from));
+    w.quests_done.remove("vault");
+    w.errands.clear();
+    for e in ["boat", "neil"] {
+        w.errands.insert(e.into(), (0, 0));
+    }
+    w.errands.insert("testament".into(), (1, 0));
+    w.quests_done.insert("errand_vault_key".into());
+    w.rewards = vec!["act2".into(), "errand_owl".into()];
+    w.follow = Some("errand_boat".into());
+    for (k, n) in [("pumpkin", 1), ("wood", 18), ("gold_bar", 2)] {
+        w.p.give(sim::world::Stack::new(sim::data::it(k), n));
+    }
+    w.ev.clear();
+    r.settle();
+    r.open(Menu::Bag(Tab::Journal));
+    r.g.mem.sub = page;
+    r.g.mem.sel = sel;
+    r.run(3);
+    r
+}
+
+/// The neighbours' page, some way into a few of their stories.
+fn known(chapters: &[(&str, u32)], open: &str) -> Rig {
+    let mut r = Rig::world(1, 9, 11.0).at(Town, 57, 50, Dir::Down).with(lived_in);
+    for (who, n) in chapters {
+        r.g.w.stats.insert(format!("tale_{}", sim::data::npc_ix(who).unwrap()), *n);
+    }
+    r.g.w.flags.extend(["vault_done", "varley_over", "varley_here"].map(String::from));
+    r.settle();
+    r.open(Menu::Bag(Tab::People));
+    r.g.mem.sub = sim::data::npc_ix(open).unwrap() + 1;
+    r.run(3);
     r
 }

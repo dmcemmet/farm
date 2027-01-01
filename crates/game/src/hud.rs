@@ -9,6 +9,18 @@ use sim::fishing::*;
 use sim::*;
 use std::f32::consts::{PI, TAU};
 
+/// Something worth stopping for: a job that has just been finished, or something new about a neighbour.
+#[derive(Clone, Debug)]
+pub struct Card {
+    pub head: &'static str,
+    pub title: String,
+    pub line: &'static str,
+    pub who: Option<usize>,
+    pub t: f32,
+}
+/// How long it stays up, in seconds.
+pub const CARD: f32 = 6.0;
+
 #[derive(Clone, Debug)]
 pub struct Toast {
     pub text: String,
@@ -102,6 +114,7 @@ fn weather_icon(w: Weather, night: bool) -> Option<Img> {
         (Weather::Rain, _) => (0x56687c, 0x8a9ca8),
         (Weather::Storm, _) => (0x3c4454, 0x6c7480),
         (Weather::Snow, _) => (0x8498ac, 0xc4d0d8),
+        (Weather::Heat, _) => (0xd07038, 0xf4c868),
     };
     Some(medal(top, foot, |m| {
         let cloud = |m: &mut Img, x: i32, y: i32, c: u32| {
@@ -128,6 +141,16 @@ fn weather_icon(w: Weather, night: bool) -> Option<Img> {
                 cloud(m, 4, 4, 0xe8eef2);
                 for (x, y) in [(5, 9), (8, 10), (11, 9), (6, 12), (10, 12), (8, 13)] {
                     m.set(x, y, 0xffff_ffff)
+                }
+            }
+            Weather::Heat => {
+                // a big sun, and the air over the road
+                m.ell(8.0, 6.0, 3.2, 3.2, rgb(0xfff0a8));
+                m.ell(7.6, 5.6, 2.0, 2.0, 0xffff_ffff);
+                for x in [4, 8, 12] {
+                    for (y, d) in [(10, 0), (11, 1), (12, 1), (13, 0)] {
+                        m.set(x + d - 1, y, rgb(0xa83c20))
+                    }
                 }
             }
             Weather::Wind => {
@@ -183,6 +206,7 @@ pub fn draw(
     w: &World,
     gots: &[Got],
     banner: Option<&Banner>,
+    card: Option<&Card>,
     hint: Option<(&str, &str)>,
     spell: usize,
     idle: f32,
@@ -262,6 +286,36 @@ pub fn draw(
             weather_icon(w.weather, night).unwrap_or_else(|| Img::new(1, 1))
         });
         cx.put(wi, c.x + 58, c.y + 4)
+    }
+    // the job being followed, and whatever is waiting to be collected
+    let mut y = c.y2() + 7;
+    if !quiet && up == 0 {
+        let x2 = vw - 8;
+        if !w.rewards.is_empty() {
+            let t = format!("Rewards: {}", w.rewards.len());
+            let wd = font::text_w(&t) + 27;
+            cx.dark(r(x2 - wd, y, wd, 15));
+            let k = cx.inp.device.icon(Act::Journal);
+            cx.button_icon(x2 - wd + 4, y + 1, k);
+            cx.text(x2 - wd + 21, y + 3, &t, GOLD);
+            y += 18
+        }
+        if let Some(j) = w.follow.as_ref().and_then(|id| w.job(id)).filter(|j| !j.done) {
+            let now = j.parts.iter().find(|p| !p.done);
+            let mut lines = font::wrap(now.map_or(&j.text, |p| &p.text), 130);
+            lines.truncate(3);
+            let title = sim::lang::tr(&j.title).into_owned();
+            let of = now.and_then(|p| p.of).or(j.of).map(|(h, n)| format!("{h}/{n}")).unwrap_or_default();
+            let wd =
+                lines.iter().map(|l| font::raw_w(l)).max().unwrap_or(0).max(font::raw_w(&title) + font::text_w(&of) + 8).min(146)
+                    + 12;
+            cx.dark(r(x2 - wd, y, wd, lines.len() as i32 * 10 + 17));
+            cx.text_fit(x2 - wd + 6, y + 4, wd - 16 - font::text_w(&of), &j.title, GOLD);
+            cx.text_r(x2 - 5, y + 4, &of, CREAM);
+            for (i, l) in lines.iter().enumerate() {
+                cx.raw(x2 - wd + 6, y + 14 + i as i32 * 10, l, CREAM);
+            }
+        }
     }
     let mut pick = None;
     // everything along the bottom gives way to whoever is talking
@@ -376,10 +430,15 @@ pub fn draw(
     // place name and mine floor
     if let Some(m) = &w.mine {
         if w.p.map == MapId::Mine {
-            cx.text_out(8, 8, &format!("Floor {}  {}", m.floor, sim::mine::BIOMES[sim::mine::biome(m.floor) as usize]), CREAM);
+            let place = if m.kind == sim::mine::FloorKind::Under {
+                "Under the Mausoleum".to_string()
+            } else {
+                format!("Floor {}  {}", m.floor, sim::mine::BIOMES[sim::mine::biome(m.floor) as usize])
+            };
+            cx.text_out(8, 8, &place, CREAM);
             if let Some(b) = m.mons.iter().find(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead) {
                 let bw = 190;
-                cx.text_out((vw - 60) / 2, 10, "The Gloam", 0xfff0d8b0);
+                cx.text_out((vw - 60) / 2, 10, b.k().name, 0xfff0d8b0);
                 let a = r((vw - bw) / 2, 22, bw, 9);
                 cx.fill(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xff1c1414);
                 cx.bar(a, b.hp as f32 / b.max as f32, 0xc06838)
@@ -410,6 +469,22 @@ pub fn draw(
         cx.stack(w, &Stack { n: 1, ..g.s.clone() }, 9 - slide, y + 1);
         cx.text(28 - slide, y + 5, &n, CREAM);
         cx.text(28 - slide + font::text_w(&n) + 3, y + 5, &format!("x{}", g.s.n), 0xfff0c860);
+    }
+    if let Some(c) = card.filter(|_| banner.is_none()) {
+        // it drops in from the top edge, and goes back the same way
+        let k = (c.t * 4.0).min(1.0).min((CARD - c.t).max(0.0) * 4.0);
+        let wd = font::text_w(&c.title).max(font::text_w(c.line) + 20).max(font::text_w(c.head)) + 50;
+        let a = r((vw - wd) / 2, 8 - ((1.0 - k) * 60.0) as i32, wd, 48);
+        cx.panel_small(a);
+        match c.who {
+            Some(i) => crate::menus::people::face(cx, w, i, a.x + 6, a.y + 13),
+            None => cx.icon(it("heat_scroll"), a.x + 9, a.y + 15),
+        }
+        let x = a.x + 32;
+        cx.text(x, a.y + 7, c.head, GREEN);
+        cx.text(x, a.y + 18, &c.title, GOLD);
+        let e = if c.who.is_none() { cx.button_icon(x, a.y + 29, cx.inp.device.icon(Act::Journal)) + 4 } else { x };
+        cx.text(e, a.y + 31, c.line, INK);
     }
     if let Some(b) = banner {
         let k = (b.t * 5.0).min(1.0).min((3.0 - b.t).max(0.0) * 4.0);

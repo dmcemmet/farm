@@ -29,6 +29,7 @@ Lives alone in the Whisperwood with herbs, a telescope and very little patience.
 |---|---|
 | Most days | **9 am** [Sable's Cottage](../places.md#witchhut), cauldron<br>**12 pm** [The Whisperwood](../places.md#forest), by the pond<br>**3 pm** [Sable's Cottage](../places.md#witchhut), books<br>**6 pm** [Hollow Ridge](../places.md#mountain), telescope<br>**10:45 pm** [Sable's Cottage](../places.md#witchhut), in bed |
 | Rain, or heavy snow | **9 am** [Sable's Cottage](../places.md#witchhut), books<br>**3 pm** [Wickmere Museum](../places.md#museum), shelf<br>**7 pm** [Sable's Cottage](../places.md#witchhut), cauldron<br>**12 am** [Sable's Cottage](../places.md#witchhut), in bed |
+| Thursdays, once she has a seat in the Hush | **9 am** [Sable's Cottage](../places.md#witchhut), cauldron<br>**11 am** [The Mausoleum](../places.md#listening), seat<br>**5 pm** [Sable's Cottage](../places.md#witchhut), books<br>**7 pm** [Hollow Ridge](../places.md#mountain), telescope<br>**10:45 pm** [Sable's Cottage](../places.md#witchhut), in bed |
 | Fridays | **9 am** [Sable's Cottage](../places.md#witchhut), cauldron<br>**2 pm** [The Whisperwood](../places.md#forest), by the pond<br>**6 pm** [The Lantern Rest](../places.md#inn), table<br>**9:30 pm** [Hollow Ridge](../places.md#mountain), telescope<br>**11 pm** [Sable's Cottage](../places.md#witchhut), in bed |
 
 From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
@@ -65,6 +66,9 @@ Talks most about [Linnea](../villagers/linnea.md).
 ### Notices
 
 - [Glass, for Science](../notices.md#comet): Bring Sable 3 quartz for a new lens.
+- [Past the Back Door](../notices.md#hush_way): Ask Juniper what used to be beyond Sable's cottage.
+- [Three Without a Lid](../notices.md#whispers): Put your ear to the three open bowls in the Mausoleum, past the thorns in the Whisperwood.
+- [Two Swords](../notices.md#hunter): Warn Sable that a man with two swords is coming.
 
 ### Teaches you
 

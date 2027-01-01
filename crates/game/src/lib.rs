@@ -49,6 +49,8 @@ pub struct Game {
     /// Quit, then start again.
     pub restart: bool,
     pub screen: Screen,
+    /// Only watching a scene: nothing is saved, and it goes back to the list.
+    pub reel: bool,
     pub w: World,
     pub view: view::View,
     pub atlas: Atlas,
@@ -63,6 +65,8 @@ pub struct Game {
     pub gots: Vec<Got>,
     pub banner: Option<Banner>,
     banners: VecDeque<Banner>,
+    /// Jobs just finished, shown one at a time.
+    pub cards: VecDeque<hud::Card>,
     pub settings: Settings,
     /// The language of the computer, as far as the shell can tell.
     pub speaks: sim::lang::Lang,
@@ -132,6 +136,7 @@ impl Game {
             shown: None,
             restart: false,
             screen: Screen::Title(title::Page::Main),
+            reel: false,
             w: title::backdrop(),
             view: Default::default(),
             atlas: Atlas::new(),
@@ -146,6 +151,7 @@ impl Game {
             gots: vec![],
             banner: None,
             banners: VecDeque::new(),
+            cards: VecDeque::new(),
             settings,
             speaks: sim::lang::now(),
             store,
@@ -207,6 +213,7 @@ impl Game {
         self.gots.clear();
         self.banner = None;
         self.banners.clear();
+        self.cards.clear();
         self.focus.reset();
         self.fade = 1.0;
         self.path.clear();
@@ -236,7 +243,7 @@ impl Game {
     }
     /// Save everything as it stands, down to the line somebody is in the middle of. At `dawn` a second copy is put by.
     pub fn keep(&mut self, dawn: bool) {
-        if !matches!(self.screen, Screen::Play) {
+        if !matches!(self.screen, Screen::Play) || self.reel {
             return;
         }
         // what you had hold of in the bag goes back in it
@@ -300,6 +307,9 @@ impl Game {
             match s.music.as_deref() {
                 Some("lantern") => return "lantern",
                 Some("wedding") => return "wedding",
+                Some("hunt") => return "hunt",
+                Some("reckoning") => return "reckoning",
+                Some("none") => return "",
                 _ => {}
             }
             if s.night {
@@ -311,7 +321,11 @@ impl Game {
         }
         if w.p.map == MapId::Mine {
             return if w.mine.as_ref().is_some_and(|m| m.mons.iter().any(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead)) {
-                "boss"
+                if w.mine.as_ref().is_some_and(|m| m.kind == sim::mine::FloorKind::Under) {
+                    "hunt"
+                } else {
+                    "boss"
+                }
             } else if w.mine.as_ref().is_some_and(|m| m.map.biome >= 3) {
                 "deep"
             } else {
@@ -398,6 +412,9 @@ impl Game {
         }
         if matches!(self.screen, Screen::Title(_)) {
             title::run(self, &inp, ptr)
+        } else if self.reel && (self.w.scene.is_none() && self.talk.is_none() || inp.hit(Act::Menu) || inp.hit(Act::Back)) {
+            // the same press would close the list as well, so it only shows from the next picture on
+            self.stop_watching()
         } else {
             self.play(&inp, ptr)
         }
@@ -603,6 +620,7 @@ impl Game {
                     &self.w,
                     &self.gots,
                     self.banner.as_ref(),
+                    self.cards.front().filter(|_| self.menu.is_none()),
                     hint.as_ref().map(|h| (h.0.as_str(), h.1)),
                     self.spell,
                     self.idle,
@@ -780,6 +798,17 @@ impl Game {
             t.t += dt
         }
         self.gots.retain(|t| t.t < 2.6);
+        // a finished job waits until there is somebody to look at it, and the journal says it all
+        if matches!(self.menu, Some(Menu::Bag(Tab::Journal))) {
+            self.cards.clear()
+        } else if self.w.scene.is_none() && self.talk.is_none() && self.menu.is_none() {
+            if let Some(c) = self.cards.front_mut() {
+                c.t += dt;
+                if c.t > hud::CARD {
+                    self.cards.pop_front();
+                }
+            }
+        }
         if let Some(b) = &mut self.banner {
             b.t += dt;
             if b.t > 3.0 {
@@ -789,6 +818,24 @@ impl Game {
         if self.banner.is_none() {
             self.banner = self.banners.pop_front()
         }
+    }
+    /// Put one scene on, in a world made up for it.
+    pub fn watch(&mut self, id: &str) {
+        self.w = sim::reel::stage(id);
+        self.enter();
+        self.reel = true
+    }
+    fn stop_watching(&mut self) {
+        self.reel = false;
+        (self.talk, self.menu, self.banner) = (None, None, None);
+        self.queue.clear();
+        self.later.clear();
+        self.toasts.clear();
+        self.gots.clear();
+        self.banners.clear();
+        self.cards.clear();
+        self.show_title();
+        self.screen = Screen::Title(title::Page::Scenes)
     }
     fn show_title(&mut self) {
         self.screen = Screen::Title(title::Page::Main);
@@ -1090,6 +1137,20 @@ impl Game {
                     }
                 }
                 Ev::Toast(s) => self.toast(s),
+                Ev::Finished(title, pay) => self.cards.push_back(hud::Card {
+                    head: "Finished!",
+                    title,
+                    line: if pay { "Collect your reward" } else { "Read about it" },
+                    who: None,
+                    t: 0.0,
+                }),
+                Ev::Learned(i) => self.cards.push_back(hud::Card {
+                    head: "You've found something out",
+                    title: DATA.npcs[i].first.clone(),
+                    line: "It's under Neighbours.",
+                    who: Some(i),
+                    t: 0.0,
+                }),
                 Ev::Got(s) => {
                     if let Some(g) = self.gots.iter_mut().find(|g| g.s.same(&s) && g.t < 1.8) {
                         g.s.n += s.n;
@@ -1148,6 +1209,7 @@ impl Game {
                 Ev::Say { npc, mood, text } => {
                     self.queue.push_back(Talk { who: Some(DATA.npcs[npc].id.clone()), mood, text, ..Default::default() })
                 }
+                Ev::Guest(who, text) => self.queue.push_back(Talk { who: Some(who.into()), text, ..Default::default() }),
                 Ev::Note(s) => self.later.push_back(Menu::Note(s)),
                 Ev::Open(u) => {
                     if u == Ui::DaySummary {

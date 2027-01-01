@@ -76,6 +76,7 @@ winter+b: Tamsin and I have a signal. If her lamp's in the west window, she's al
 y2+b: Nettie wept on a captain. I've entered it as 'light rain'.
 f.varley_here+!f.varley_over: Coal ships. That's what he wants in my harbour. Six a day, and black water up to the steps. I've told him that there's no berth free.
 f.varley_over: Mr Varley's harbour lamp came on Tuesday. He'd sent a form with it, asking where I would like it. A form! With a space for remarks!
+hot: The chocolate has melted into the envelopes. I'm selling it as one thing.
 == Eleven Berths :: Ottilie keeps an empty harbour ready for ships.
 - You'll have noticed that I sweep all eleven. People have mentioned it. They think that it's sad.
 ? I think it's hopeful. > +25 > It's neither. It's MAINTENANCE. If one came in, and there was weed on the ladder, what would that say about us? ...You may have a point. I'll allow 'hopeful'. In pencil.

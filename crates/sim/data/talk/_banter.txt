@@ -678,3 +678,68 @@ silas: And I can see yours from the trough.
 [silas varley] f.varley_over
 varley: I timed it. You need two minutes for a lamp.
 silas: That's if nobody says good evening.
+# --- the florist, and the tent by the river
+[magnus greta]
+greta: Best of three.
+magnus: I've got to do a wedding with this arm.
+greta: Use the other one.
+[magnus barnaby]
+barnaby: Is it a little bright, for a budget meeting?
+magnus: It's the brightest one I've got.
+barnaby: Excellent.
+[magnus oswin]
+oswin: They've been in again, haven't they?
+magnus: They tried the asters. They send their regards.
+[magnus silas]
+magnus: Somebody's weeded your snowdrops, I hear.
+silas: Yes. Somebody with very big boots.
+[magnus finn]
+finn: Could you lift a cow?
+magnus: Why, where does it need to be?
+[magnus gideon]
+gideon: How's my boot?
+magnus: It wants fresh water, and a bit less foot.
+[magnus hesper]
+hesper: What have we today, dear?
+magnus: One that you've never had.
+hesper: At my age! How exciting.
+[gideon poppy]
+poppy: I've found a footprint!
+gideon: How many toes?
+poppy: It's got a heel.
+[gideon nettie]
+nettie: Did I tell ye about the squid?
+gideon: Twice. It's grown.
+nettie: They do.
+[gideon sable]
+sable: There's a bear up there. And a serpent.
+gideon: How many legs?
+sable: It depends on the cloud.
+[gideon linnea]
+linnea: Is that bite new?
+gideon: That? No. That's breakfast.
+[gideon gus]
+gus: You can't live on beans!
+gideon: I've buried four people who told me that.
+[gideon hollis]
+hollis: Your shirt's on my goat.
+gideon: Is it? It suits her.
+[gideon varley] f.varley_over
+varley: Aren't you cold, in that tent?
+gideon: Aren't you cold, in that hat?
+# --- hot days
+[ambrose sunniva] hot
+ambrose: It's ninety-one degrees.
+sunniva: It's orange, is what it is.
+[barnaby hesper] hot
+hesper: Have you got your hat, Barnaby?
+barnaby: It's on order, Mother.
+[pim poppy] hot
+pim: Race you to the sea!
+poppy: I've been in since breakfast. This is my break.
+[* *] hot
+a: Hot enough for you?
+b: Don't.
+[* *] hot
+a: I'm not moving until six.
+b: Move over, then.

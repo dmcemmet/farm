@@ -81,7 +81,7 @@ impl B {
         self.im.rect(x - 2, y - 2, w + 4, 1, tone(rgb(stone), -1.4))
     }
     /// A shop window over a panelled stall riser.
-    fn front(&mut self, x: i32, h: i32, w: i32, wood: u32) {
+    pub(super) fn front(&mut self, x: i32, h: i32, w: i32, wood: u32) {
         self.im.rect(x - 2, h - 40, w + 4, 40, rgb(wood));
         self.im.rect(x - 2, h - 40, 1, 40, tone(rgb(wood), 1.2));
         self.im.rect(x + w + 1, h - 40, 1, 40, tone(rgb(wood), -1.4));

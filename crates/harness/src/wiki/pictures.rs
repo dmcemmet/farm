@@ -88,6 +88,14 @@ pub const PICTURES: &[&str] = &[
     "lodge",
     "temple",
     "lamplighter",
+    "florist",
+    "florist_outside",
+    "camp",
+    "tent",
+    "hush_court",
+    "listening",
+    "heat_farm",
+    "scene_hat",
 ];
 
 const TWICE: i32 = 2;

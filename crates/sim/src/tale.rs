@@ -212,7 +212,7 @@ fn voice(me: usize, src: &str) -> Voice {
 }
 
 macro_rules! voices { ($($id:literal)*) => { &[$(($id, include_str!(concat!("../data/talk/", $id, ".txt")))),*] } }
-const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley" "silas"];
+const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley" "silas" "magnus" "gideon"];
 /// Everybody's words, in the order of `DATA.npcs`.
 pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| {
     DATA.npcs
@@ -304,6 +304,9 @@ impl World {
             }
             "rain" => self.raining(),
             "dry" => !self.raining(),
+            // something they only let slip now and then
+            "rare" => Rng::mix(&[self.seed, self.day as u64, i.unwrap_or(99) as u64, 0x5e1]).below(9) == 0,
+            "hot" => self.sky() == Weather::Heat && (8.0..20.0).contains(&self.hour()),
             "morn" => hour < 11.0,
             "noon" => (11.0..14.0).contains(&hour),
             "eve" => hour >= 17.0,
@@ -390,6 +393,7 @@ impl World {
                         "inn" => 14,
                         "party" => 30,
                         "married" => 9,
+                        "hot" => 7,
                         "rain" | "fri" | "sat" | "sun" | "dating" => 5,
                         t if t.starts_with('y') => 6,
                         _ => 3,

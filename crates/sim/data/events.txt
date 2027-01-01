@@ -35,6 +35,8 @@ label c
 say pell [happy]They've waited this long. They can wait for me. Go on with you.
 label d
 narrate She writes out one more tag and ties it to your suitcase. It says 'Claimed'.
+move player 7 5
+move player 7 7
 move player 11 9
 sfx door
 fade out
@@ -151,6 +153,561 @@ say dot [happy]Listen to that! I could never think what was missing from the mor
 say pim I've made nine wishes. Eight of them were the same wish.
 heart dot 40
 heart pim 20
+end
+[gideon_comes]
+when=map town|year>= 2|hour 6-20
+scene town 47 64
+place player 50 64 left
+place gideon 47 62 down
+place barnaby 44 62 right
+say barnaby And is it... will you be needing an address?
+say gideon I've got one. It's 'the tent by the river'.
+say barnaby I walked past here on Friday, @. There was a bramble patch. I had my hat taken off by it, every spring, for forty years.
+say gideon [happy]Good brambles, those. They've boiled the kettle twice.
+face gideon right
+say gideon You're the one who goes down that mine. No, nobody told me. You're standing like somebody who checks the ceiling.
+say gideon Gideon Marrick. I draw monsters for a living. If you come across anything odd, or a bit of anything odd, bring it to me before you wash it.
+say barnaby [happy]He's only stopping for a night or two.
+say gideon That's what I said. I've put the washing line up, though, haven't I?
+heart gideon 40
+end
+[wood_quiet]
+when=map forest|after 150|hour 8-20
+fade out
+scene forest 10 29
+place player 12 30 left
+place sable 9 29 left
+fade in
+narrate It takes you a moment to work out what's wrong. There's a breeze, and the leaves are moving, and they aren't making a sound.
+say sable You hear it too. Or rather, you don't.
+say sable This wood has talked in its sleep for as long as I've lived in it. Last night it stopped, in the middle of a word.
+face sable right
+say sable I've always supposed that it was the wind. One does. But the wind is still here.
+choice sable [sad]I came out to shout at it. I find I can't. It would be like shouting in a sickroom.|What's behind the thorns?=a|What did it use to say?=b
+label a
+say sable I've no idea. I've lived beside them for eleven years, and I've never once asked myself. Isn't that odd? I ask about everything.
+goto c
+label b
+say sable Nothing that you could catch. It was like people talking in the next room. I used to fall asleep to it.
+label c
+narrate She holds her hand up in front of the thorns. They lean towards it, a little.
+say sable It stopped HERE. I walked round until I found the edge. Something in there used to be listening, and now it's waiting.
+say sable Juniper's got a map for everything. Ask her what used to be past my back door. I'll stay and keep an eye on the hedge.
+quest hush
+errand hush_way
+end
+[hush_opens]
+when=map forest|flag did_hush_way|hour 7-22
+fade out
+scene forest 8 30
+place player 8 30 left
+place sable 6 29 left
+fade in
+narrate Sable has put her hat on. She takes it off again, and holds it in front of her with both hands.
+say sable 'Bring them what you have never told anybody.' I've thought about it all night. I made a list. I'm ashamed of how long it was.
+say sable [sad]...I'm not brave. Everybody thinks that I live out here because I'm not frightened of anything. I live out here so that nobody will see.
+wait 1.2
+narrate Nothing happens. And then, a long way in, something lets go.
+choice sable Well, don't stand there. It's your turn.|I'm afraid that I'll wake up in Saltreach.=a|I still haven't read all of Odile's letters.=b|I like the thistles.=c
+label a
+narrate You say it out loud. It sounds smaller than it did inside.
+goto d
+label b
+narrate You say it out loud. There are four left. You've been saving them, because after that there won't be any more.
+goto d
+label c
+narrate You say it out loud. It's perfectly true, and you've never told a single farmer.
+label d
+sfx clink
+flag hush_open
+flash 0.3
+narrate The thorns draw back like somebody moving their feet out of the way. Behind them there's a road.
+say sable [surprised]...All it wanted was manners.
+heart sable 60
+say sable You go first. I'll be right behind you. I'll be a good long way behind you.
+errand whispers
+end
+[hush_found]
+when=map hush|flag hush_open
+fade out
+scene hush 38 21
+place player 42 21 left
+fade in
+move player 34 21
+narrate It's so quiet that you can hear your own sleeves.
+narrate There was a court here, with a walk all the way round it. Two stone people are still standing by the door. Each of them has a hand behind one ear.
+look 20 15
+wait 1.6
+narrate There isn't a lock on the door. There isn't even a handle. Whoever built this wanted it to be easy to come in.
+look player
+mark hush_day
+end
+[hush_hat]
+when=map listening|flag did_whispers|hour 8-25
+fade out
+scene listening 10 6
+place player 11 8 up
+place sable 8 7 left
+place hesper 12 6 left
+fade in
+narrate Somebody has brought Hesper a chair. She isn't using it. She's looking at the wall with the holes in it.
+say hesper It's smaller. They do that, when you turn your back on them.
+say hesper I was nine. I told her about the mermaids, and I made her promise. And the next morning I got as far as the second rock, and my legs wouldn't go any more.
+say hesper [sad]And there was this HAT, coming along the sand. She couldn't swim either. She walked in up to her neck, with her hat on, and she got hold of my plait.
+say sable She'd put it on when she was scared. She told me so. I thought that she meant parties.
+say hesper She took me home, and she told my mother. She was never to tell. It was the only rule. And after that, nobody came here. Not one. They'd all got something in a bowl.
+say hesper [sad]She'd gone by the winter. I've thought for more than seventy years that it was my fault.
+wait 1.2
+narrate Sable has found something, on the other side of the wall, at the height of somebody sitting down. It's been scratched into the stone with a pin.
+say sable 'I told. I would tell again. I hope she is tall.'
+wait 1.6
+choice sable [sad]She never said a word about it to me. She only told me that she used to have a job where she sat down a great deal.|She'd want to know how it turned out.=a|You should tell her, Hesper.=b
+label a
+say hesper [happy]Then I'd better say. She'll be wondering.
+goto c
+label b
+say hesper [happy]Yes. I think that I've kept her waiting long enough.
+label c
+narrate Hesper goes up to the nearest bowl. She has to stand on her toes.
+say hesper I'm not very tall. I'm five foot one. I had a boy, and they made him mayor. I'm past eighty, and I've had a lovely time. Thank you for telling.
+wait 1.4
+sfx magic
+flash 0.3
+narrate And outside, all at once, the leaves begin to talk.
+say sable [surprised]Oh. There you are.
+say sable There ought to be somebody behind that wall. Not to keep everything. That was the mistake. To know which ones to keep.
+choice sable I suppose that it runs in the family. I could do Thursdays.|You'd be good at it.=d|Wear the hat.=e
+label d
+say sable I'd be dreadful at it. But I'd be there. I've come to think that's most of it.
+goto f
+label e
+say sable [happy]Naturally I'll wear the hat. I'll be terrified.
+label f
+flag hush_done
+heart sable 120
+heart hesper 120
+renown 60
+end
+[hunter_comes]
+when=map farm|seen hush_found|since hush_day:21|flag hush_done|hour 6-20
+camp
+fade out
+scene farm 39 24
+place player 39 24 right
+place poppy 50 24 left
+fade in
+run poppy 41 24
+wait 1.9
+say poppy [surprised]There's a man in the square, and he's got TWO SWORDS! On his BACK! Both at once!
+say poppy He's reading the notices! He's been reading them for ten minutes! Mr Quill's pretending to be a bush! Come ON!
+run poppy 52 24
+wait 0.6
+fade out
+hour 11
+scene town 65 43
+place player 63 45 up
+place poppy 61 44 right
+place torsten 65 42 up
+place barnaby 69 43 left
+extra mare 58 42
+fade in
+narrate A grey mare is eating the town's flowers. In front of the board stands a man in black leather. His hair's as white as salt, and there's a scar right down through one eye.
+say torsten 'Wanted: thirty wood.' 'Wanted: a sunflower.' Hm.
+say torsten Where do you put the ones about monsters?
+say barnaby We... haven't got any. There's one about a goat.
+face torsten down
+say torsten Torsten Vey. I find old things, and I stop them. It's a trade. Don't mind the eyes. They're from the medicine.
+narrate His eyes are yellow, like a cat's.
+say poppy Why have you got two?
+say torsten One's silver. That's for monsters.
+say poppy And the other one?
+say torsten Bread, mostly.
+say barnaby I'm sure that it's very interesting work, but I do think you've come to the wrong... oh, what's the word? You go in through it. It's got a handle.
+say poppy A door?
+say barnaby Door! Thank you. I don't know what's the matter with me. Yesterday I lost 'Tuesday'.
+wait 0.8
+say torsten ...How many of you have been losing words?
+narrate Nobody answers. Then, all round the square, people begin to put their hands up.
+choice torsten There's a stone house west of here, in a wood that talks. There's no lock on the door. Somebody's been in.|That was me.=a|Why do you want to know?=b
+label a
+say torsten Hm. You don't look like the end of the world. They never do.
+goto c
+label b
+say torsten Because there's something under it. It was asleep, and it was fed. And now nobody's feeding it.
+label c
+say torsten You let the voices out. I'd have done the same. But something's been living on them for three hundred years, and it's woken up hungry. It starts with the small words.
+say barnaby [surprised]And... er... what do you charge?
+choice torsten What have you got?|A fair price.=d|A bed and a hot supper.=e|Nothing, until it's done.=f
+label d
+say torsten The last time that somebody said 'fair', I was paid in turnips. ...All right.
+goto g
+label e
+say torsten That's the best offer that I've had since the spring.
+goto g
+label f
+say torsten You've done this before. Good.
+label g
+say torsten I work slowly. First I find out what it is. Then I find out what it wants. People always want me to start with the sword.
+say torsten Who knows that wood?
+say poppy [happy]SABLE! She's a WITCH!
+say torsten Is she any good?
+say poppy She's got a HAT.
+say torsten ...Somebody had better tell her that I'm coming. I've learned not to surprise them. I'll be at the clearing in the wood. The mare's called Minnow. Don't give her an apple. You'll never get rid of her.
+flag hunter_here
+quest hunter
+errand hunter
+end
+[hunter_fire]
+when=manual
+fade out
+scene forest 36 30
+place torsten 35 29 right
+place player 38 28 left
+fade in
+narrate He's kneeling by the fire with his eyes shut. The mare looks at you. He doesn't.
+say torsten You walk like a farmer. Heel first. Sit down.
+say player Sable says that she's busy.
+say torsten With something dangerous?
+say player She did say that.
+say torsten They always do.
+choice torsten Well? Ask.|What's down there?=a|Are you going to kill it?=b
+label a
+say torsten I don't know yet. I've got a list. It's bad to be wrong about a monster. I was wrong once. I still send flowers.
+goto c
+label b
+say torsten I might. But half of what I'm paid to kill only wants burying properly. Somebody has to say its name, and dig. Nobody ever offers to pay for the shovel.
+label c
+say torsten I've read three hundred years of parish books to get here. Every so often, on this coast, a whole village stops talking for a winter. Nobody's hurt. They can't find the words. And in the spring nobody can say what happened. Of course they can't.
+say torsten It leaves signs. I've been up there, but I don't know what's ordinary. You do.
+say torsten Look for three things that have gone quiet. One near the door, one by the broken columns, one by the water. Don't touch them.
+say torsten And then tell your witch. She'll want to know before I do. They don't like being second.
+flag hunter_asked
+end
+[hunter_name]
+when=manual
+fade out
+scene forest 36 30
+place torsten 35 29 right
+place player 38 28 left
+fade in
+narrate You tell him about the snails, and the hand, and the splash that never came. He stops sharpening.
+say torsten It isn't a ghost, then. A ghost wants something to be said. This one wants it NOT to be.
+say torsten I've only ever read about it. The old books call it the Unsaid.
+say torsten Everybody puts something down, and one person picks it all up. For her whole life. And she's not allowed to tell. You'd think that it'd fade, when she's gone. It doesn't. It gets up.
+choice torsten [sad]Hm.|So it used to be a person?=a|How do you fight it?=b
+label a
+say torsten A lot of them, one after another. That's the kind that I like least.
+goto c
+label b
+say torsten With oil on the blade, and something nasty in the blood. And you keep your head down when it puts its arms out.
+label c
+say torsten I've got the recipes. I haven't got a kitchen.
+place sable 41 30 left
+move sable 40 31
+narrate Sable's standing at the edge of the firelight, with her hat on and her arms folded.
+say sable Your horse has been eating my foxgloves.
+say torsten She knows which ones.
+say sable ...She's left the poisonous ones. [surprised]Who taught her that?
+say torsten She taught me.
+narrate They look at each other like two cats on one wall.
+say sable Give me the list. I'll tell you what's wrong with it.
+say sable And somebody ought to ask Hesper what my grandmother used to say about that cellar. She'll have said something. We can never stop halfway.
+heart sable 20
+flag hunter_named
+end
+[hunter_brew]
+when=map forest|leg hunter:7|hour 19-26
+fade out
+scene forest 11 30
+place sable 10 30 right
+place torsten 14 30 left
+place player 12 32 up
+extra brewpot 12 30
+night
+fade in
+narrate There's a pot on the fire outside the cottage. It's the wrong colour, and it's humming.
+say sable It's stopped objecting.
+say torsten It's pretending. Give it a minute.
+say sable In my grandmother's book it says, 'Stir until you are sorry.'
+say torsten ...That's better than mine. Can I write that down?
+wait 0.8
+say torsten The old woman's right. Every Listener put her own in the same place, because there wasn't another. Three hundred years of them, and not one was ever asked how she was.
+say sable [sad]My grandmother ran away. She took her hat, and she ran. I've always thought that it was because she was ashamed.
+say torsten She's the only one who got out.
+wait 1.4
+narrate Sable takes her hat off, and looks into it for a while, and puts it back on.
+choice torsten There's only enough in here to do one thing properly. You choose.|Oil for the blade.=a|The draught.=b|A sign to stand in.=c
+label a
+flag hunter_oil
+say torsten Silver and goose fat. Your blade will go in deeper. Wipe it before you cut any bread.
+goto d
+label b
+flag hunter_draught
+say torsten You'll heal while you're still swearing. And everything's going to taste of pennies until Sunday.
+goto d
+label c
+flag hunter_ward
+say torsten It goes where you go. You'll still get hit. It'll just be a pillow with a brick in it, and not a brick.
+label d
+sfx magic
+flash 0.25
+say sable And this is for you, @. It's a scarf. No, it doesn't do anything. It's COLD down there.
+say torsten Is there one for me?
+say sable Certainly not.
+narrate She's holding another one behind her back. Everybody can see it.
+say torsten After eight, then. In the stone house. Tomorrow, or whenever you're ready. Bring the best thing you've got with an edge on it. And have your supper first.
+heart sable 30
+flag hunter_brewed
+end
+[hunter_down]
+when=map listening|leg hunter:8|hour 20-26
+fade out
+scene listening 5 6
+place torsten 4 5 down
+place player 7 9 up
+fade in
+move player 6 8
+face player left
+narrate He's moved the Listener's seat to one side. There's a flagstone under it, and there are two hollows worn in it, where somebody used to rest her feet.
+say torsten This is your last chance to be somewhere else.
+wait 0.8
+say torsten No? Hm. Good.
+say torsten It'll go quiet when we get close. You won't hear me, so listen now. When it draws itself up, move. When it rests, hit it. I'll be on the other side.
+choice torsten Ready?|What if it talks?=a|After you.=b
+label a
+say torsten It won't. That's the whole trouble with it.
+goto c
+label b
+say torsten It always is.
+label c
+sfx door
+fade out
+narrate There are forty-one steps. You count them. Somewhere around thirty you find that you've forgotten what comes next, and you go down the rest without.
+under
+fade in
+end
+[unsaid_end]
+when=manual
+music hunt
+look 15 10
+place player 13 15 up
+place torsten 17 15 up
+beast low 15 8
+wait 0.9
+narrate It goes down. And then, very slowly, it gets up again.
+beast rise
+shake 0.6
+fx hush 15 9
+wait 1.3
+say torsten That was only the wrapping. Get behind the bowl. This part's mine.
+move player 11 17
+face player up
+gloom 0.62
+wait 0.6
+zoom 2 17 15
+wait 0.7
+draw
+stance ready
+wait 0.9
+say torsten Hm.
+zoom 1
+wait 0.4
+beast rear
+wait 0.5
+volley 18
+wait 0.45
+cut torsten spin
+parry
+wait 0.45
+strike
+wait 0.25
+dash torsten 12 11
+cut torsten
+strike
+wait 0.16
+dash torsten 19 8
+cut torsten
+strike
+wait 0.16
+dash torsten 11 8
+cut torsten
+strike
+wait 0.14
+dash torsten 16 12
+cut torsten spin
+strike
+shake 0.5
+wait 0.5
+beast rear
+wait 0.45
+leap torsten 16 16 14
+beast lunge 15 13 260
+wait 0.35
+fx slam 15 14
+shake 0.9
+wait 0.6
+volley 7 torsten
+wait 0.2
+leap torsten 20 13 20
+wait 0.15
+cut torsten
+wait 0.5
+beast rear 15 9 90
+wait 0.9
+beast scream
+music none
+gloom 0.78
+fx hush 15 9
+shake 0.5
+wait 0.6
+fx hush 15 9
+wait 0.5
+narrate Every lid in the room lifts at once. There isn't a sound. You can see him shout, and there isn't a sound.
+fx hush 15 9
+shake 0.8
+fling torsten 21 15 10
+stance low
+shake 0.4
+wait 0.5
+zoom 2 19 12.4
+beast loom 18 12 30
+wait 1.5
+narrate He's down on one knee, and it's nearly on him. You try to call his name, and there's nothing there to call it with.
+choice player ...|Ring the bowl.=x1|Throw him your lamp.=x2
+label x1
+zoom 2 11 16
+wait 0.6
+sfx bell
+fx hush 11 16
+shake 0.3
+wait 0.2
+narrate One clear note. It's the first thing that anybody has said down here for three hundred years.
+goto x3
+label x2
+zoom 1
+sfx whoosh
+wait 0.3
+fx flare 18 14
+sfx flame
+narrate It goes over and over through the dark like a small star. He doesn't catch it. He doesn't need to. He only needed to see.
+label x3
+zoom 2 18 12
+beast rear
+gloom 0.6
+stance ready
+fx flare 17 13
+beast held
+music reckoning
+wait 1.5
+say torsten ...There you are.
+zoom 2 16 10.6
+pace 0.35
+leap torsten 13 9 46
+pace 1
+cut torsten spin
+strike
+shake 1
+stance low
+beast split
+wait 1.3
+zoom 1
+gloom 0.8
+wait 0.5
+volley 26
+fx blast 17 12
+flash 0.9
+beast gone
+shake 1
+gloom 0
+music deep
+wait 1.2
+stance up
+move player 15 14
+move torsten 13 11
+face player up
+face torsten right
+place listener 15 11 down
+narrate It comes apart like wet paper, in layers and layers. And in the middle of it, sitting on the floor with both hands over her mouth, there's a woman.
+say torsten That's the first of them. She built this place.
+wait 0.8
+narrate He's turned the silver sword round in his hand, so that it'll be quick.
+choice torsten If we leave her, it'll get up again. I can end it. She won't feel it. It's your town. You say.|End it. She's tired.=a|Ask her how she is.=b
+label a
+narrate He doesn't do it standing up. He kneels first, and he puts his mouth to her ear, and he says something. Then there's only some dust, and a very old lamp.
+clear listener
+sfx magic
+flash 0.35
+wait 1
+say player What did you tell her?
+say torsten That somebody came. It's all that I ever tell them.
+flag unsaid_ended
+goto c
+label b
+say torsten ...Nobody's ever asked for that one. You do it. I'm no good at it.
+narrate It takes you three tries. The words keep going out, like matches in the wind.
+say player How are you?
+wait 1.4
+narrate Her hands come down. It's been three hundred years, and it takes her some time to remember how.
+say listener [sad]...I'm so tired.
+say listener There was a man who let his brother drown. There was a mother who couldn't love the little one. I've got every one of them. I never said a word. I was so GOOD at it.
+choice listener But who do I tell?|You can tell me.=d|You can put it down now.=d
+label d
+narrate She tells you. It takes most of the night. You sit on the floor, and so does he, with the sword across his knees, and neither of you says that it's getting late.
+say listener [happy]...And that's all. That's really all.
+say listener What a nice scarf.
+clear listener
+sfx magic
+flash 0.35
+wait 1.4
+sheathe
+wait 0.6
+say torsten Twenty-six years, I've been doing this. That's the fifth time that I've got to put the sword away first.
+flag unsaid_heard
+label c
+sheathe
+fade out
+scene listening 11 9
+place player 10 10 right
+place torsten 12 10 left
+fade in
+say torsten What's that called? Behind you. You go in through it.
+say player A door.
+say torsten [happy]Hm. Good.
+heart sable 20
+flag unsaid_done
+end
+[hunter_goes]
+when=map farm|flag did_hunter|hour 6-20
+fade out
+scene farm 42 24
+place player 40 24 right
+place torsten 43 24 left
+place sable 41 27 up
+extra mare 46 25
+fade in
+narrate The mare's saddled. There's an apple in her mouth, and nobody's saying how it got there.
+say torsten I don't like goodbyes. I generally go before breakfast. But she was standing in the road.
+say sable I was out for a walk.
+say torsten With a pie.
+say sable People walk with pies.
+say torsten Your mayor paid me. He counted it out, and he didn't lose a single number. Then he said 'Tuesday' eleven times.
+say sable There's a chapter in my book about your kind. It's wrong from beginning to end. I've crossed it out. I'll need somebody to check the new one.
+wait 0.8
+say torsten ...I come back over the hills in the fall. I could stop for a week. The mare likes that clearing.
+say sable The mare does.
+say torsten The mare.
+face torsten left
+say torsten This is for you. It's a heron. It shivers when something's about to jump on you. The man who taught me gave it to me, and he said, 'Pass it on to somebody who asks first.'
+give heron_medal 1
+go torsten 54 24
+sail mare 57 25 48
+wait 2.4
+say sable He's wearing the scarf.
+say sable [happy]Don't look at me like that. It's a perfectly ordinary scarf.
+unflag hunter_here
+flag hunter_done
+heart sable 100
+renown 60
 end
 [built_tearoom]
 when=map town|flag built_tearoom|hour 6-22
@@ -944,7 +1501,7 @@ place ottilie 59 58 down
 place cass 56 60 down
 place maren 60 60 down
 place nettie 61 59 down
-place mina 55 58 right
+place mina 55 59 right
 fade in
 look 58 64
 narrate It has rained for nine days. At dusk the river stops going down to the sea, and starts coming back.
@@ -956,7 +1513,7 @@ flood 65
 wait 1.5
 say barnaby I... I'm no good in a boat. What can I do? Just tell me where to stand.
 say mina Stand at the inn door. Count them in. You're good at names.
-run barnaby 57 48
+run barnaby 55 48
 say nettie [sad]I've not taken a boat out in the dark. Not since. I've told ye all that it was me knees.
 choice nettie It wasn't me knees.|I'll row with you.=a|You know these waters better than anyone.=b|Maren can go. You don't have to.=c
 label a
@@ -1123,7 +1680,7 @@ when=map town|seen barnaby_steps_down|after 484|hour 10-18
 fade out
 scene town 58 53
 place ottilie 58 47 down
-place mina 55 48 right
+place mina 54 47 right
 place hollis 61 48 left
 place nettie 62 49 left
 place barnaby 54 49 right
@@ -1174,9 +1731,9 @@ look 52 45
 place thomas 41 44 right
 place ada 40 43 right
 place elsie 39 44 right
-go thomas 53 45
-go ada 53 44
-go elsie 52 46
+go thomas 53 44
+go ada 53 43
+go elsie 52 44
 wait 2.0
 narrate They come over the bridge on foot, all three of them, with one trunk between them. The man in the cap keeps stopping to look at things that aren't there any more.
 say barnaby Welcome home! I'm not the mayor. I only say it because I like to.
@@ -1339,13 +1896,13 @@ fade out
 scene town 90 50
 place pim 92 48 left
 place poppy 93 49 left
-place finn 94 47 left
+place finn 94 48 left
 place dot 90 48 right
 place gus 89 48 right
-place toby 89 46 right
+place toby 90 46 right
 place mina 91 50 right
 place oswin 89 50 right
-place bettany 92 46 right
+place bettany 93 46 right
 place cass 91 45 right
 place jory 98 48 left
 place percival 88 47 right
@@ -1399,15 +1956,15 @@ end
 [wren_percival]
 when=map museum|year>= 5|ch wren:8|ch percival:5|hour 9-19
 fade out
-scene museum 17 11
+scene museum 18 11
 petals
 place wren 14 8 right
 place percival 16 8 left
 place juniper 15 7 down
 place ambrose 11 9 right
 place sunniva 12 9 right
-place pim 12 11 up
-place finn 13 11 up
+place pim 13 10 up
+place finn 14 10 up
 place poppy 11 11 up
 place mina 19 9 left
 place caspian 20 10 left
@@ -1663,10 +2220,10 @@ end
 [varley_stone]
 when=map town|flag varley_over|after 36|hour 7-18
 fade out
-scene town 20 17
-place varley 21 18 up
-place emeric 19 18 up
-place player 20 18 up
+scene town 19 19
+place varley 20 19 up
+place emeric 19 19 up
+place player 18 19 up
 fade in
 narrate The sailor's cross has a new brass plate on it. His hat is still there, and somebody has brushed it.
 say varley 'Joseph Varley, of the Margery. He came home by the light.' Thank you. I couldn't have found the words myself.

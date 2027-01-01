@@ -468,6 +468,30 @@ Powiedz mu, że przyjdę w czwartek i pokażę mu jeszcze raz. Nie wiem, jak on 
 Powiedz Silasowi, że Hesper przyjdzie w czwartek.
 W czwartek? To dobrze. Kupię jakieś ciastka.
 Ja knot zaplotę z zamkniętymi oczami. Ale gdybym jej to powiedział, toby nie przyszła posiedzieć. Uznałaby, że przeszkadza.
+[posy]
+Doniczka na każdy parapet
+Potrzebuję gliny na doniczki. Nie muszą być proste. Parapet, na którym staną, też nie jest. - Magnus Sorrel
+Przynieś Magnusowi 12 brył gliny na doniczki.
+Dobra glina. Ma swoją wagę. Do wieczora je wypalę. Emeric pozwala mi korzystać z tyłu paleniska.
+To do lecznicy. Są tam cztery łóżka i z żadnego nie widać nic oprócz składziku na węgiel. Zapytasz Linneę, do którego okna zagląda słońce?
+Zapytaj Linneę, do którego okna w lecznicy zagląda słońce.
+Do wschodniego, do dziesiątej. Mogę podać kąt, jeśli to pomoże.
+Powiedz mu, że tak. I że pacjenci z oknem wracają do domu o dzień wcześniej. Prowadzę zapiski. Czekałam, aż ktoś o to zapyta.
+Powiedz Magnusowi o wschodnim oknie.
+O cały dzień wcześniej? Przez kwiatek?
+Kiedyś dziewięć dni patrzyłem na szpitalną ścianę. Czułem, że coś z nią jest nie tak.
+[bestiary]
+Coś na stronę dziewięćdziesiątą
+POSZUKIWANE: skrzydło nietoperza, w jednym kawałku. Płacę. Chętnie też opowiem, po co mi ono, i to długo. - T. Marrick, namiot nad rzeką
+Przynieś Gideonowi 2 skrzydła nietoperza.
+Dwa! Mogę sprawdzić, czy są takie same! Nie są. Oszczędzał prawe.
+Skrzydło mam, ale nie mam dźwięku. Znam go tylko z daleka. Zapytasz kogoś, kto słyszał go codziennie? Podobno Greta pracowała tam latami.
+Zapytaj Gretę, jaki dźwięk wydaje jaskiniowy nietoperz.
+Co to za pytanie? Skrzypi jak zawias.
+...Nie. Nie tak. Jak zawias w domu, w którym ktoś próbuje cię nie obudzić. O, właśnie. Trzydzieści lat o tym nie myślałam.
+Powtórz Gideonowi, co powiedziała Greta.
+„Jak zawias w domu, w którym ktoś próbuje cię nie obudzić”. Jeszcze raz. Muszę to zapisać.
+Dwieście sześć rysunków, a najlepsze zdanie w książce jest jej. Podpiszę ją pod spodem. Będzie wściekła.
 [var_ask]
 Co myślą ludzie
 Barnaby chciałby wiedzieć, co miasteczko myśli o panu Varleyu.
@@ -587,3 +611,74 @@ Jaki mały. Myślałem, że będzie większy.
 Odwraca go. W środku nie ma serca i nigdy go nie było.
 On nie dzwoni! No jasne, że nie. Pobudziłby wszystkich. Wkładasz go po prostu następnej osobie w ręce i ona już wie.
 Przyjdź dziś wieczorem do bramy kopalni. Nikomu nie mów. ...Nie. Powiedz Grecie. Przyniesie krzesło.
+[hush_way]
+Za tylnymi drzwiami
+Szeptobór przestał szeptać. Sable chce wiedzieć, co jest za cierniami na tyłach jej domku.
+Zapytaj Juniper, co kiedyś było za domkiem Sable.
+Za domkiem? Nie ma żadnego „za”. Tam się kończy mapa. ...Chwila. Wcale się nie kończy. Ktoś nakleił na to obrazek krowy.
+Wsuwa nóż pod krowę. Jest tam droga, okrągły dziedziniec i maleńki rysunek ucha.
+„Mauzoleum”. Nie dla ludzi. Dla tego, czego ludzie nie umieli powiedzieć. Przychodzili to pochować, z całego wybrzeża. Człowiek siadał i mówił to, czego nie umiał powiedzieć, a za ścianą siedziała Słuchaczka. I nigdy nikomu nie powtarzała.
+To dlatego Szeptobór! To nigdy nie były drzewa! ...Kto by to zaklejał? I to KROWĄ? Alder zna się na starych drogach. Zapytaj go, jak się tam wchodziło.
+Zapytaj Aldera, jak dawniej przechodziło się przez ciernie.
+Moja babka raz tam poszła. Dwa dni w obie strony. Mówiła, że w sprawie kaszlu. Nigdy nie miała kaszlu.
+Nie tnij ich. Tylko bardziej urosną. Na początku drogi zawsze był napis: „Przynieś to, czego nikomu nie mówiłeś”.
+To nie hasło. Każda prawda się nada. Byle cię trochę kosztowała.
+Powiedz Sable, co było napisane na początku drogi.
+Czego nikomu nie mówiłam? Na głos? Przed ŻYWOPŁOTEM?
+...Rozumiem. Tak. Coś by się znalazło.
+Spotkajmy się przy cierniach. Muszę najpierw znaleźć kapelusz.
+[whispers]
+Trzy bez przykrywki
+W Mauzoleum są trzy czarki, których nikt nie przykrył.
+Przyłóż ucho do trzech otwartych czarek w Mauzoleum, za cierniami w Szeptoborze.
+One dalej tam SĄ? Te głosy? Po tylu latach?
+Czyli las nigdy nie szeptał. Tylko podawał dalej. A teraz skończyła mu się ściana, w której je trzymał.
+Chyba powinny wrócić do domu, prawda? Dwa imiona już masz. Zacznij od nich. Dziewczynkę znajdziemy.
+Powiedz Barnaby'emu, co słychać o placku dożynkowym.
+...Słucham? Jaki placek? Nie mam pojęcia, o czym... To było ponad pięćdziesiąt lat temu!
+Biszkopt to był bardzo dobry pies. Patrzył na mnie całą noc. Od tamtej pory nie tknąłem placka dożynkowego. Mówię, że to przez rodzynki.
+Wiesz, jakby mi kamień spadł z serca. Pójdę i powiem mamie. Powie, że wiedziała. Zawsze mówi, że wiedziała.
+Powiedz Oswinowi, że masz coś, co do niego należy.
+Oj. ...Słychać mnie tam?
+Miałem siedem lat. Poszedłem tam sam, bo wymyśliłem, komu mogę powiedzieć. I nikogo nie było. I tak powiedziałem.
+Mógłbyś{|Mogłabyś} coś tam zostawić, jak będziesz wracać? Powiedz, że od Oswina. Powiedz: „Wszystko jest z tobą w porządku. Z czasem robi się ciszej. Jest taka dziewczyna, Mina”.
+Zapytaj Nettie, czy jakaś dziewczynka próbowała kiedyś dopłynąć do Zębów.
+Do ZĘBÓW? Z plaży? Za drugą skałą jest taki prąd, że buty z nóg zrywa!
+Za moich czasów żadne dziecko tam nie weszło, a wiedziałabym. Spytaj kogoś, kto tu był przede mną. Jest tylko jedna taka.
+Zapytaj Hesper, czy pamięta dziewczynkę, która chciała zobaczyć syreny.
+Kto ci o tym powiedział?
+...Ja, prawda? To byłam ja. Powiedziałam pani w ścianie. Obiecała, że nie powtórzy, i nie dotrzymała. I dlatego siedzę tu dziś i piję herbatę.
+Nikomu nie powiedziałam, dlaczego odeszła. A powinnam. | Miała taki wielki kapelusz, złotko. I srebrną szpilę, z księżycem.
+Opowiedz Sable o pani w ścianie i jej kapeluszu.
+Spiczasty kapelusz? Z księżycem na szpili?
+Zdejmuje swój. Obraca go, aż widać dwie małe dziurki, w których kiedyś tkwiła szpila.
+...Mówiła mi, że zgubiła ją w pracy.
+Poprosisz Hesper, żeby przyszła? Przyniosę krzesło. Chyba trzeba kogoś z kimś poznać.
+[hunter]
+Dwa miecze
+W miasteczku zjawił się człowiek z dwoma mieczami. Chodzi mu o coś, co jest pod Mauzoleum.
+Uprzedź Sable, że idzie do niej człowiek z dwoma mieczami.
+Dwa? A co robi, jak spotka trzecią osobę?
+Czytałam o takich. Przychodzą, marszczą czoło i wystawiają rachunek. A potem nie ma już kogo zapytać, czego chciał.
+...Tylko że dziś rano nie mogłam sobie przypomnieć, jak się nazywa czajnik. Musiałam mówić do niego „ty”. Mam go od jedenastu lat.
+Idź i posłuchaj, co ma do powiedzenia. Ja nie pójdę. Powiedz mu, że jestem zajęta. Czymś niebezpiecznym.
+Porozmawiaj z Torstenem w jego obozie, na polanie w Szeptoborze.
+Znajdź przed Mauzoleum trzy rzeczy, które ucichły, i powiedz o nich Sable.
+Ślimaki, dłoń i staw, który zatrzymuje plusk dla siebie.
+A ja na tym siedziałam. W każdy czwartek. Przyniosłam temu PODUSZKĘ.
+Powiedz temu od mieczy. Nie mów, że się przestraszyłam. Powiedz, że byłam dokładna.
+Opowiedz Torstenowi o trzech znakach.
+Zapytaj Hesper, co ostatnia Słuchaczka mówiła o piwnicy.
+Piwnicy nie było, kochanie. Była czarka. Pod podłogą, tam, gdzie siadała. Opierała nogi na pokrywce.
+Zapytałam, czyja to. A ona: „Ta nie jest twoja, skarbie. Ta jest nasza”. Myślałam, że jej i moja.
+Chodziło jej o Słuchaczki, prawda? Wszyscy mówili im wszystko. A gdzie ONE miały to odłożyć?
+Przynieś Sable sztabkę srebra na olej.
+Ma być „drobne jak mąka”. Zapytałam, jaka mąka. Powiedział: „Hm”.
+Dodaje się do tego gęsi smalec. GĘSI. Zapytałam, gdzie studiował. Powiedział: „Na górce”.
+Przynieś Sable 3 skrzydła nietoperza na wywar.
+Ma w przepisie: „Gotować, aż przestanie protestować”. To nie jest instrukcja. To jest nastrój.
+Ciebie albo mnie by to zabiło, a jego tylko boli głowa. Twój rozcieńczyłam dziewięć razy i dałam miodu.
+Spróbował. Powiedział, że lepszego w życiu nie pił. Potem poszedł za żywopłot i zwymiotował. Chyba mówił szczerze.
+Przyjdź tu po zmroku, kiedy będziesz w formie. Weź coś ciepłego.
+Idź po zmroku do Szeptoboru i pomóż Sable i Torstenowi przy garnku.
+Spotkaj się z Torstenem w Mauzoleum po ósmej wieczorem. Weź broń.

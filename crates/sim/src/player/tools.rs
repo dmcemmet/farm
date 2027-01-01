@@ -150,8 +150,11 @@ impl World {
         }
     }
 
-    pub(super) fn tire(&mut self, base: f32, skill: usize) {
-        let c = (base - self.p.level(skill) as f32 * 0.1).max(0.5) * if self.charm("work_gloves") { 0.8 } else { 1.0 };
+    /// What a job takes out of you. A scorching day takes half as much again.
+    pub(crate) fn tire(&mut self, base: f32, skill: usize) {
+        let c = (base - self.p.level(skill) as f32 * 0.1).max(0.5)
+            * if self.charm("work_gloves") { 0.8 } else { 1.0 }
+            * if self.scorching() { HEAT } else { 1.0 };
         self.p.stamina = (self.p.stamina - c).max(0.0);
         if self.p.stamina == 0.0 {
             self.toast("You're worn out...")

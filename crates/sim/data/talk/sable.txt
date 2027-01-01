@@ -46,7 +46,7 @@ y2: There's a second pair of footprints on the path to my telescope. I'm having 
 y3: The flood took half my jars. And do you know who came round with soup and a mop? Doctor Frost! I was speechless. I've since recovered.
 y4: If they put a road past my door, people will drop in. DROP IN, @. Without a letter!
 y5: I was asked to stand for mayor. I laughed for so long that they withdrew the question.
-y6: One of the returned families had a bottle with my grandmother's label. I'd no idea she ever came here. I'd no idea about anything, it seems.
+y6+!f.hush_done: One of the returned families had a bottle with my grandmother's label. I'd no idea she ever came here. I'd no idea about anything, it seems.
 y7: No rain, and the clearest skies in living memory. I feel guilty every night, and I look up anyway.
 y8: Hesper asked me to read her stars. I told her they were excellent. For once, I didn't make it up.
 y9: Poppy asked to borrow my telescope. I said no. Then I built her one.
@@ -78,6 +78,11 @@ y6+b: Hesper and I take tea on Tuesdays. She calls me 'that clever girl'. I'm qu
 f.varley_here+!f.varley_over: I've started to draw every star that I can see from here. If he builds that lamp, somebody will want to know what we had.
 f.varley_over: Mr Varley asked me which star was the brightest. I showed him. He took his hat off to it.
 b: The lamplighter turns down the one below my window for an hour. He thinks that I haven't noticed. I've named a small star after him. He hasn't noticed that, either.
+hot: The Wood's holding its breath. It's cooler under the trees, if you don't mind them listening.
+rare+!f.hush_open: The wood was talkative last night. I nearly caught a word. I believe that it was 'cake'.
+f.hush_done: Eleven people came on Thursday. I kept ten of them. The eleventh I walked over to Linnea's, and held his coat.
+f.hunter_here: That man boiled an egg in my second-best cauldron. He did it perfectly. I was so angry that I ate it.
+f.hunter_done: I go down to the cellar on Thursdays now, when everybody has gone. I tell it about MY week. It's only fair.
 == The Letters :: Sable is keeping a pile of unopened letters from the Observatory.
 - You've seen the letters on my shelf, behind the newts. Don't pretend that you haven't. You've a very readable face.
 - They're from the Observatory. I was something there once, until I told them that a star was missing. They told me that I was mistaken.

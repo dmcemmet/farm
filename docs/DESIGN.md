@@ -89,7 +89,33 @@ b+rain: An everyday line, for middling friends, in the rain. | An answer > +8 > 
 
 ### Notices
 
-Neighbours pin up small jobs on four boards, once their own story has reached the right place. They never run out. The format is at the top of `errands.txt`.
+Neighbours pin up small jobs on four boards, once their own story has reached the right place. They never run out. A card is up for two days, and if nobody takes it, it comes back some days later. The format is at the top of `errands.txt`.
+
+Anything finished, a notice or a quest, waits in the journal with a button to collect what it pays (`World::rewards`). Story quests that are over move to a page of their own, with a few lines on how they went (`told` in `quests.txt`).
+
+### What you know about people
+
+The neighbours page writes down each person's story as you find it out (`known.txt`: one or two lines to a chapter). Lines appear in the order of the story with gaps left where something hasn't been heard, and a note tells you when a page has something new.
+
+### Two who ask for things
+
+`orders.rs` gives two people wants of their own. **Magnus Sorrel**, the florist, asks for flowers that are in season on that very day, wild or grown, and takes his cards down when the season turns. **Gideon Marrick** pitches a tent by the river in the second spring and asks for the rarest parts of monsters you have already met; those drop three times in a hundred, and more often while he is asking.
+
+### Scorching days
+
+About one summer day in five, after the first three, is too hot (`Weather::Heat`). Tools and casting cost half as much again out of doors, and the usual amount under a roof or in the mine. The radio warns of it the night before, the air shimmers, and everybody has something to say about it.
+
+### The Hush
+
+West of Sable's cottage an old road ends in thorns. Until the second summer there is nothing but a stray remark now and then: lines tagged `rare` turn up about one day in nine for each of six people. Then the wood goes quiet, and a quest leads past the thorns to the Mausoleum (`map/outdoors.rs` `hush`, `hush.rs`), where people once told a stone bowl what they could tell nobody. The Keepers Below kept a light going; the Listeners kept secrets, and the story is about the one time it was right to break one.
+
+### The man with two swords
+
+Three weeks after the Mausoleum is found (`since hush_day:21`), Torsten Vey rides into town. His first scene opens at the player's own gate the next time they are on the farm by day, so it can't be missed. He is an homage to the monster hunters of fantasy, and the joke and the point are the same: he would rather read about a thing than kill it. He camps in the Whisperwood while his quest runs (`hunter.rs`), reads three signs with you, and brews one of three things with Sable: an oil (harder blows), a ward (softer ones) or a draught (slow healing). After eight in the evening he waits in the Mausoleum. The fight below is the player's to win, with him beside them, and it can be tried again each night. It is scaled to the best blade in the bag. Then `unsaid_end` takes over: a duel staged with the orders in `duel.rs` (`dash`, `leap`, `cut`, `volley`, `beast`, `zoom`, `pace`, `gloom`), and a last choice about what to say to whoever is inside. He comes back for a week every fall.
+
+### Watching the scenes again
+
+*Cutscenes* on the title screen lists every scene by the part of the story it belongs to. `sim::reel` has their names and makes up a world for each one to play in; nothing that happens there is saved. `harness film` uses the same worlds.
 
 New neighbours go at the end of `data/npcs3.txt`, since saves refer to them by position. Saves from before the town grew are fitted to the new map when loaded (`settle_into_new_maps`): belongings left in the town move to open ground nearby.
 
