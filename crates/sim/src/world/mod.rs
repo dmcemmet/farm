@@ -417,6 +417,9 @@ pub struct World {
     /// Torsten, while he lives at the inn.
     #[serde(skip)]
     pub lodger: Option<crate::stay::Stay>,
+    /// And Morwen, in the next room.
+    #[serde(skip)]
+    pub ward: Option<crate::stay::Stay>,
     #[serde(skip)]
     pub warp_cool: f32,
 }
@@ -552,6 +555,7 @@ impl World {
             cheer: 0.0,
             cheer_in: 9.0,
             lodger: None,
+            ward: None,
             shadows: vec![],
             shadow_map: None,
             acc_min: 0.0,
@@ -818,7 +822,7 @@ impl World {
             self.note_down()
         }
         self.warp_cool = (self.warp_cool - dt).max(0.0);
-        if !self.freeze_time && self.fest.as_ref().is_none_or(|f| f.active.is_none()) {
+        if !self.freeze_time && !self.is_under() && self.fest.as_ref().is_none_or(|f| f.active.is_none()) {
             self.pass_time(dt / SEC_PER_MIN);
             if self.scene.is_some() {
                 return;
@@ -862,15 +866,7 @@ impl World {
             b.left -= minutes;
         }
         self.p.buffs.retain(|b| b.left > 0.0);
-        for m in self.objs.values_mut() {
-            for o in m.values_mut() {
-                if let Obj::Machine { input, left, .. } = o {
-                    if input.is_some() && *left > 0.0 {
-                        *left -= minutes
-                    }
-                }
-            }
-        }
+        self.run_machines(minutes);
         if self.acc_min >= 10.0 {
             self.acc_min -= 10.0;
             self.schedule_npcs();
@@ -885,6 +881,26 @@ impl World {
             if (self.min as u32) / 10 == 1440 / 10 {
                 self.toast("It's midnight. You should get some sleep soon.");
             }
+        }
+    }
+
+    fn run_machines(&mut self, minutes: f32) {
+        for m in self.objs.values_mut() {
+            for o in m.values_mut() {
+                if let Obj::Machine { input, left, .. } = o {
+                    if input.is_some() && *left > 0.0 {
+                        *left -= minutes
+                    }
+                }
+            }
+        }
+    }
+    /// Sit and wait until so late. What you ate beforehand keeps.
+    pub(crate) fn wait_until(&mut self, min: f32) {
+        if self.min < min {
+            self.run_machines(min - self.min);
+            self.min = min;
+            self.schedule_npcs()
         }
     }
 

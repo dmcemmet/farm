@@ -87,6 +87,7 @@ rare+!f.hush_open: There used to be a road past Sable's. My gran took it once, a
 f.hush_done: I walked out to the Mausoleum. I told it about my cough.
 f.hunter_here: He sits very well, that one. I've been trying to sit like that for thirty years. I think it's the knees.
 f.hunter_stays: He comes up to sit with me. Neither of us says a thing. We've become very close.
+f.hunter_stays: The princess came up to sit. I do it to be quiet, and she does it to be loud. She sang to the valley for an hour. I've never sat better.
 == What the Mountain Is For :: Alder says that he came up the mountain to get away from something.
 - This is the fourth time that you've come up. The others only ever came once. They wanted wisdom, and when I gave them soup instead, they went away.
 ? Why do you live up here? > +25 > ...I used to say, 'To listen.' It's a fine answer. It has a robe on. The true answer is that I was hiding. And then I'd been hiding for so long that people called it holy.

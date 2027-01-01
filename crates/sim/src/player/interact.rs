@@ -32,6 +32,9 @@ impl World {
         if let Some(n) = self.npc_near(t) {
             return Some(format!("Talk to {}", DATA.npcs[n].first));
         }
+        if self.ward_near(t) && !self.guest_at(t) {
+            return Some("Talk to Morwen".into());
+        }
         if self.guest_near(t) || self.friend_near(t) {
             return Some("Talk to Torsten".into());
         }
@@ -113,6 +116,9 @@ impl World {
         }
         if let Some(n) = self.npc_near(t) {
             return self.talk(n);
+        }
+        if self.ward_near(t) && !self.guest_at(t) {
+            return self.meet_ward();
         }
         if self.guest_near(t) {
             return self.meet_guest();
@@ -242,6 +248,11 @@ impl World {
             "mare" if !self.unseen("mare", 0) => self.toast("Minnow breathes down your neck. She smells of apples."),
             "briar" if !self.flag("hush_open") => self.toast("Thorns, as thick as your wrist. They've grown into each other, and an axe only makes them cross."),
             "harker" => self.toast("Somebody made of stone, with a hand behind one ear. Moss has grown in the ear, and it seems to help."),
+            "stairdown" => self.toast(if self.flag("unsaid_done") {
+                "Forty-one steps. It's quiet down there, and it's only the ordinary kind of quiet now."
+            } else {
+                "Forty-one steps, and no light at the bottom. Not without Torsten."
+            }),
             "waitseat" => self.toast("A long stone seat. It's worn into hollows, where people sat and waited for their turn."),
             "niches" => self.toast("Rows and rows of small bowls, each with its lid on. Somebody's. It wouldn't be right."),
             "hearseat" => self.hear_seat(),
@@ -450,8 +461,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" | "tablet" | "epitaph" | "margery" => "Read",
         "whisperbowl" => "Listen",
         "mare" => "Stroke Minnow",
-        "quietsign" | "briar" | "harker" | "waitseat" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn" | "seachest"
-        | "chartpapers" | "bellshrine" | "quietbell" => "Look",
+        "quietsign" | "briar" | "harker" | "waitseat" | "stairdown" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn"
+        | "seachest" | "chartpapers" | "bellshrine" | "quietbell" => "Look",
         "keeper" | "peg" | "mast" => "Look",
         "lantern_tower" => "Look",
         "bookcase" => "Read",

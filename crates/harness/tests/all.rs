@@ -31,7 +31,7 @@ fn the_mine_gets_harder_steadily() {
     use fight::*;
     let clad = |floor, arm, armour: Option<u8>| {
         let (tier, level) = fair(floor);
-        fight(Kit { floor, arm, tier, level, armour: armour.unwrap_or(tier) }, 24)
+        fight(Kit { floor, arm, tier, level, armour: armour.unwrap_or(tier), hired: false }, 24)
     };
     let at = |floor, arm| clad(floor, arm, None);
     let mean = |b: u32| {

@@ -18,6 +18,8 @@ pub struct Kit {
     pub level: usize,
     /// Metal of the armour: 0 for none, 6 for the best there is.
     pub armour: u8,
+    /// With Torsten along.
+    pub hired: bool,
 }
 /// How it went, on average.
 #[derive(Clone, Copy, Default, Debug)]
@@ -40,6 +42,10 @@ fn arena(k: Kit, seed: u64) -> World {
         of.max_by_key(|a| a.guard).map(|a| it(a.id))
     });
     w.deepest = 100;
+    if k.hired {
+        w.flags.insert("hunter_stays".into());
+        w.stats.insert("hunter_hired".into(), w.day + 1);
+    }
     w.flags.insert("fighting".into());
     w.enter_floor(k.floor);
     w.objs.insert(MapId::Mine, Default::default());
@@ -67,6 +73,9 @@ fn bout(k: Kit, seed: u64) -> (f32, f32, bool) {
     let boss = k.floor == 100;
     if !boss {
         w.set_monsters(4, &mut r)
+    }
+    if k.hired {
+        w.find_company()
     }
     let n = if boss { 1 } else { 4 };
     let b = arm(k.arm).unwrap();
@@ -172,16 +181,23 @@ pub fn fair(floor: u32) -> (u8, usize) {
     (tier, [0, 1, 2, 2, 3, 4, 5, 5, 6, 7, 8][(floor / 10) as usize])
 }
 
+/// The same fight alone and with Torsten, in fair gear.
+pub fn helped(floor: u32, trials: u64) -> (Bout, Bout) {
+    let (tier, level) = fair(floor);
+    let go = |hired| fight(Kit { floor, arm: "sword", tier, level, armour: tier, hired }, trials);
+    (go(false), go(true))
+}
+
 /// The tables, for looking at.
 pub fn report() {
     let trials = 40;
     let row = |floor: u32, arm: &'static str| {
         let (tier, level) = fair(floor);
-        fight(Kit { floor, arm, tier, level, armour: 0 }, trials)
+        fight(Kit { floor, arm, tier, level, armour: 0, hired: false }, trials)
     };
     let clad = |floor: u32, armour: u8| {
         let (tier, level) = fair(floor);
-        fight(Kit { floor, arm: "sword", tier, level, armour }, trials)
+        fight(Kit { floor, arm: "sword", tier, level, armour, hired: false }, trials)
     };
     println!(
         "the plain sword, kept up with\n{:>5} {:>6} {:>6} {:>5} | {:>12} | {:>12}",
@@ -203,6 +219,18 @@ pub fn report() {
                 t.fell * 100.0
             )
         }
+    });
+    println!("\nalone, and with Torsten hired\n{:>5} {:>11} {:>13}", "floor", "secs", "lost");
+    std::thread::scope(|s| {
+        let fl = [5, 14, 28, 34, 48, 54, 68, 74, 88, 94];
+        let v: Vec<_> = fl.map(|f| s.spawn(move || helped(f, trials))).into_iter().collect();
+        let (mut secs, mut lost) = (0.0, 0.0);
+        for (f, h) in fl.iter().zip(v) {
+            let (a, b) = h.join().unwrap();
+            println!("{f:>5} {:>5.1} {:>5.1} {:>6.0} {:>6.0}", a.secs, b.secs, a.lost, b.lost);
+            (secs, lost) = (secs + b.secs / a.secs / 10.0, lost + b.lost / a.lost / 10.0)
+        }
+        println!("with him, {:.0}% of the time and {:.0}% of the harm", secs * 100.0, lost * 100.0)
     });
     println!("\nweapons in the middle of where they are found, and at the start of the next stretch");
     std::thread::scope(|s| {
@@ -239,7 +267,7 @@ pub fn frames(what: &str) -> art::canvas::Img {
     let floor = blade.map_or(1, |b| b.biome * 20 + 3).max(kind.map_or(1, |k| MONSTERS[k].biome.min(4) * 20 + 3));
     let (cw, ch, cols, rows) = (150, 116, 8, if kind.is_some() { 5 } else { 6 });
     let mut out = art::canvas::Img::new(cw * cols, ch * rows);
-    let k = Kit { floor, arm: blade.map_or("sword", |b| b.id), tier: 3, level: 5, armour: 0 };
+    let k = Kit { floor, arm: blade.map_or("sword", |b| b.id), tier: 3, level: 5, armour: 0, hired: false };
     for row in 0..rows {
         let mut r = Rig::world(1, 9, 13.0);
         r.g.w = arena(k, 4);
@@ -310,7 +338,7 @@ pub fn frames(what: &str) -> art::canvas::Img {
 /// A moment out of a fight on `floor`, `at` steps after the button went down, or came up after a charge.
 pub fn moment(floor: u32, arm: &'static str, charged: bool, at: usize, seed: u64) -> crate::Rig {
     let mut r = crate::Rig::world(1, 9, 13.0);
-    r.g.w = arena(Kit { floor, arm, tier: 3, level: 5, armour: 0 }, 4);
+    r.g.w = arena(Kit { floor, arm, tier: 3, level: 5, armour: 0, hired: false }, 4);
     r.g.w.min = 780.0;
     let (px, py) = (r.g.w.p.x, r.g.w.p.y);
     if floor < 100 {

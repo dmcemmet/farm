@@ -17,6 +17,16 @@ fn facing(d: Dir) -> f32 {
     }
 }
 
+/// A silver sword in somebody's hand, and what the hand is doing. `left` is how much of a cut is still to come, from 1 to 0.
+pub(super) struct Held {
+    pub at: (f32, f32, f32),
+    pub dir: Dir,
+    pub left: f32,
+    pub spin: bool,
+    pub down: bool,
+    pub ready: bool,
+}
+
 impl View {
     /// Lean in: everything in the world grows about a spot, and the spot moves to the middle.
     pub(super) fn closer(&self, f: &mut Frame, z: f32, at: (f32, f32)) {
@@ -46,7 +56,7 @@ impl View {
     /// Somebody with a sword out. False if the ordinary drawing will do.
     pub(super) fn duellist(&mut self, c: &mut Dc, s: &Scene, a: &Actor, l: &Look) -> bool {
         let d = &s.duel;
-        if d.beast.is_none() && !d.armed || a.id == "listener" {
+        if d.beast.is_none() && !d.armed || a.id == "princess" {
             return false;
         }
         self.stir = true;
@@ -82,22 +92,23 @@ impl View {
             Self::cats_eyes(c, l, (x, y, a.z), a.dir, pose, from)
         }
         if d.armed {
-            self.silver(c, a, down, d.stance == "ready")
+            let ready = d.stance == "ready" || a.moving;
+            self.silver(c, Held { at: (x, y, a.z), dir: a.dir, left: a.swing / CUT, spin: a.spin, down, ready })
         }
         true
     }
 
-    fn silver(&mut self, c: &mut Dc, a: &Actor, down: bool, ready: bool) {
-        let (x, y, yi) = (a.x, a.y - 14.0 - a.z, a.y as i32);
+    pub(super) fn silver(&mut self, c: &mut Dc, a: Held) {
+        let (x, y, yi) = (a.at.0, a.at.1 - 14.0 - a.at.2, a.at.1 as i32);
         let f = facing(a.dir);
         let flip = if a.dir == Dir::Left { -1.0 } else { 1.0 };
-        let angle = if a.swing > 0.0 {
-            let u = 1.0 - a.swing / CUT;
+        let angle = if a.left > 0.0 {
+            let u = 1.0 - a.left;
             let u = 1.0 - (1.0 - u) * (1.0 - u);
             let (from, span) = if a.spin { (f, TAU) } else { (f - 1.9 * flip, 3.6 * flip) };
             let now = from + span * u;
             // what it has swept through, bright at the edge
-            let fade = (a.swing / CUT * 1.6).min(1.0);
+            let fade = (a.left * 1.6).min(1.0);
             let back = if a.spin { now - (4.6 * u).min(4.6) } else { from };
             for (r, t, k) in [(34.0, 11.0, 1.0), (40.0, 3.0, 0.55)] {
                 fight::slash(c, yi + 3, x, y + 2.0, r, t, back, now, SILVER, fade * k)
@@ -110,11 +121,11 @@ impl View {
                 (fade * 230.0) as i32,
             );
             now
-        } else if down {
+        } else if a.down {
             PI / 2.0 - 0.9 * flip
-        } else if a.z > 2.0 {
+        } else if a.at.2 > 2.0 {
             f - 2.2 * flip
-        } else if ready || a.moving {
+        } else if a.ready {
             f - 0.9 * flip
         } else {
             PI / 2.0 + 0.5 * flip
@@ -127,8 +138,8 @@ impl View {
             let t = i as f32;
             let (px, py) = ((hx + ux * t) as i32, (hy + uy * t) as i32);
             let col = match i {
-                -3..=-1 => 0xff4a3428,
-                0 => 0xffb8a070,
+                -3..=-1 => 0xff6a4630,
+                0 => 0xffd8dce0,
                 18..=20 => 0xffffffff,
                 i if i % 2 == 0 => 0xffeef4f8,
                 _ => 0xffc4d0dc,
@@ -139,7 +150,7 @@ impl View {
         // it gives back whatever light there is
         c.light((hx + ux * 14.0) as i32, (hy + uy * 14.0) as i32, 34, 0xc0d4e8, 150);
         let q = (self.now * 0.9) % 1.0;
-        if q < 0.5 && a.swing <= 0.0 {
+        if q < 0.5 && a.left <= 0.0 {
             let t = q * 2.0 * 19.0;
             let (px, py) = ((hx + ux * t) as i32, (hy + uy * t) as i32);
             c.push(z + 1, quad(wh, px - 1, py - 1).size(3, 3).flat(0xffffffff))

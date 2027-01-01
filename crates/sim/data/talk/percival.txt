@@ -74,6 +74,7 @@ c: Cass came to the back of the class, and he stood there with his hat in his ha
 c: Rowan's hands talk, if you watch. I put the shyest children next to him. They come home chattering like starlings, and he's not said a word.
 c: Barnaby comes in to be the dunce, when we do history. He puts on the paper hat. The children adore correcting him. I think that he rather needs it.
 f.hunter_stays: The children want him to come and give a talk. I asked him. He said, 'What about?' I said, 'Something cheerful.' He's still thinking.
+f.hunter_stays: I've taught her father's reign for thirty years. She came to the lesson. She put her hand up eleven times.
 spring+b: Oswin's lent us a glass hive. The children do their sums by it. Finn says that they're the only ones who never stop for break.
 fall+b: Sable came to tell the children about the stars. She said, 'You're all made out of them.' There was a silence. And then Pim asked, 'Which bit?'
 winter+b: Wren's lent me her own copy of something. It's got her pencil in the margins. I've read the margins three times. I couldn't tell you what the book's about.

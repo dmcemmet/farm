@@ -265,7 +265,7 @@ impl View {
                 "chair" | "armchair" => p.y * 16 + 2,
                 "lilypad" | "kelp" | "waterfall" => -27000,
                 "puddle" | "rothole" | "chartpapers" => -26500,
-                "stairs" | "mushring" | "toadstool" | "seaweed" | "mat" | "sill" | "tramway" => -26000,
+                "stairs" | "stairup" | "stairdown" | "mushring" | "toadstool" | "seaweed" | "mat" | "sill" | "tramway" => -26000,
                 "rocker" => p.y * 16 + 2,
                 "logs" | "basket" => p.y * 16 + 6,
                 _ if wall_prop(k) => (p.y + 1) * 16 - 20,
@@ -435,6 +435,7 @@ impl View {
                     c.light(x, y - 8, 52, [0xffb84a, 0x60e0f8, 0xa0f070, 0xff7838, 0xf0d898][m.biome.min(4) as usize], 190)
                 }
                 "mineexit" => c.light(x, y - 8, 60, 0xd8ecff, 200),
+                "stairup" => c.light(x + 8, y, 64, 0xffc898, 110),
                 "window" if !dusk => c.light(x, y + 4, 34, 0xfff0d0, 60),
                 "bellshrine" => c.light(x, y - 26, 70, 0xffd890, 150),
                 "keeper" if lit => c.light(x, y - 28, 40, 0xffc468, 190),

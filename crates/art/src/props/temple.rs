@@ -52,6 +52,109 @@ fn column(broken: bool) -> Img {
     im
 }
 
+/// An archway cut in the rock, with wide steps going up through it, away from you and into the dark.
+fn stair_up() -> Img {
+    let (w, h) = (50, 66);
+    let mut im = Img::new(w, h);
+    let (mid, foot) = (w as f32 / 2.0 - 0.5, h - 1);
+    for y in 0..foot {
+        for x in 0..w {
+            let off = (x as f32 - mid).abs();
+            // round at the top: inside the opening, in the ring of stones, or out in the rock
+            let r = if y < 24 { (off * off + (24.0 - y as f32).powi(2)).sqrt() } else { off };
+            if r > 24.0 {
+                continue;
+            }
+            if r > 17.0 {
+                let seam = if y < 24 {
+                    let a = (24.0 - y as f32).atan2(x as f32 - mid);
+                    (a * 24.0) as i32 % 8 == 0
+                } else {
+                    (y - 24) % 9 == 8
+                };
+                let side = if x as f32 > mid { -0.5 } else { 0.4 };
+                let l = if seam {
+                    -1.2
+                } else if r > 23.0 {
+                    1.0
+                } else if r < 18.2 {
+                    -1.5
+                } else {
+                    side
+                };
+                im.set(x, y, tone(rgb(LIME), l + worn(x, y)));
+                continue;
+            }
+            // seven steps, each narrower in the eye and darker than the one below it
+            let mut low = foot;
+            let mut p = rgb(0x0e080c);
+            for k in 0..8 {
+                let (rise, tread) = (4 - k / 4, 3 - k / 4);
+                let dim = k as f32 * 0.52;
+                let d = low - 1 - y;
+                if d < rise + tread {
+                    let wear = if off < 6.0 { 0.3 } else { 0.0 };
+                    let l = if d < rise {
+                        // the front of it, with a shadow along the foot
+                        -1.1 - (d == 0) as i32 as f32 * 0.9 - ((x + k * 7) % 15 == 0) as i32 as f32 * 0.6
+                    } else if d == rise {
+                        1.5
+                    } else {
+                        0.5 + wear
+                    };
+                    let edge = if off > 14.5 { 0.9 } else { 0.0 };
+                    p = mix(tone(rgb(LIME), l - dim - edge + worn(x, y) * 0.6), rgb(0x0e080c), k as f32 * 0.115);
+                    break;
+                }
+                low -= rise + tread
+            }
+            im.set(x, y, p)
+        }
+    }
+    im
+}
+
+/// A hole in the floor with steps in it, going down to the left and out of the light.
+fn stair_down() -> Img {
+    let floor = rgb(0xa2946f);
+    let mut im = Img::new(48, 32);
+    for y in 0..32 {
+        for x in 0..48 {
+            // the cut edge of the floor, and how thick it is on the far side
+            if y < 1 || x > 46 || y > 29 || x < 1 {
+                im.set(x, y, tone(floor, if y > 30 { -1.3 } else { 0.9 } + worn(x, y) * 0.5));
+                continue;
+            }
+            if y < 5 {
+                im.set(x, y, tone(floor, -1.3 - (y == 4) as i32 as f32 - ((x % 12) == 5) as i32 as f32 * 0.6));
+                continue;
+            }
+            // each step is lower than the last, so more of the wall behind it shows
+            let k = (46 - x) / 9;
+            let u = (46 - x) % 9;
+            let down = 6 + k * 3;
+            let dim = k as f32 * 0.78;
+            let p = if y < down {
+                tone(floor, -2.2 - dim - ((y + k) % 5 == 0) as i32 as f32 * 0.5)
+            } else if u > 6 {
+                // the drop to the next one
+                tone(floor, -2.4 - dim)
+            } else if u == 6 {
+                tone(floor, 1.0 - dim)
+            } else if y == down {
+                tone(floor, -1.1 - dim)
+            } else {
+                // worn in the middle, by one pair of feet after another
+                let way = ((y - down) as f32 / (29 - down) as f32 - 0.5).abs();
+                tone(floor, -0.2 - dim - if way < 0.22 { 0.45 } else { 0.0 } + worn(x, y) * 0.5)
+            };
+            // and the near edge throws its own shadow
+            im.set(x, y, mix(p, rgb(0x0e0a0c), if y > 27 { 0.35 } else { (k as f32 * 0.13).min(0.7) }))
+        }
+    }
+    im
+}
+
 fn tablet(k: u32) -> Img {
     let mut im = Img::new(34, 42);
     for y in 2..36 {
@@ -151,6 +254,8 @@ fn hung() -> Img {
 pub(super) fn draw(a: &Ask) -> Option<Img> {
     let im = match a.kind {
         "column" => column(a.var % 12 == 1),
+        "stairup" => stair_up(),
+        "stairdown" => stair_down(),
         "tablet" => tablet(a.var % 3),
         "bellshrine" => shrine(a.var == 1),
         "quietbell" => hung(),

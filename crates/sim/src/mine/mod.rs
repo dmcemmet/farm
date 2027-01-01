@@ -38,6 +38,14 @@ pub struct MonKind {
 }
 
 impl MonKind {
+    /// How much it can take, on a floor.
+    pub fn life(&self, floor: u32) -> i32 {
+        if self.ai == Ai::Boss {
+            self.hp
+        } else {
+            self.hp + self.hp * ((floor - 1) % 20) as i32 / 30
+        }
+    }
     /// What a hit from one takes off you, with nothing on. They bite harder towards the bottom of each stretch, and the
     /// further down they live, the more they reckon with armour.
     pub fn bite(&self, floor: u32) -> i32 {

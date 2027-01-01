@@ -470,7 +470,7 @@ place player 7 9 up
 fade in
 move player 6 8
 face player left
-narrate He's moved the Listener's seat to one side. There's a flagstone under it, and there are two hollows worn in it, where somebody used to rest her feet.
+narrate He's taken up the floor beside the Listener's seat. There are steps under it, going down, and every one of them is worn in the middle, where somebody used to carry the bowls.
 say torsten This is your last chance to be somewhere else.
 wait 0.8
 say torsten No? Hm. Good.
@@ -484,6 +484,7 @@ say torsten It always is.
 label c
 sfx door
 fade out
+narrate He won't go down before midnight. She isn't all there until then, he says, and he isn't going to wake half of her. So you sit on the floor and share a pie, and neither of you looks at the hole.
 lit on
 narrate He drinks something out of a little black bottle. When he looks up, his eyes aren't yellow any more. They're green, and they're shining.
 narrate There are forty-one steps. You count them. Somewhere around thirty you find that you've forgotten what comes next, and you go down the rest without.
@@ -683,53 +684,48 @@ move player 15 14
 move torsten 13 11
 face player up
 face torsten right
-place listener 15 11 down
-narrate She comes apart in feathers, hundreds and hundreds of them. And where she was, sitting on the floor with both hands over her mouth, there's a woman.
-say torsten That's Morwen. The first Listener. She built this place.
-wait 0.8
-narrate He's turned the silver sword round in his hand, so that it'll be quick.
-choice torsten If we leave her, she'll get up again. I can end it. She won't feel it. It's your town. You say.|End it. She's tired.=a|Ask her how she is.=b
+place princess 15 11 down
+narrate She comes apart in feathers, hundreds and hundreds of them. And where she was, sitting on the floor with both hands over her mouth, there's a young woman. She's wearing a green velvet gown, and a thin gold crown, and it's on crooked.
+say torsten ...Hm.
+narrate He's turned the silver sword round in his hand, so that it'll be quick. He looks at it, and he looks at her, and he doesn't seem to know where to put it.
+say torsten That's not a second soul. That's a curse. I've read about those. I've never seen one come off.
+choice torsten She's alive. They're never alive. ...You say something. I'm no good at it.|Ask her how she is.=a|Give her your scarf.=b
 label a
-narrate He doesn't do it standing up. He kneels first, and he puts his mouth to her ear, and he says something. Then there's only some dust, and a very old lamp.
-clear listener
-sfx magic
-flash 0.35
-wait 1
-say player What did you tell her?
-say torsten That somebody came. It's all that I ever tell them.
-flag unsaid_ended
-goto c
-label b
-say torsten ...Nobody's ever asked for that one. You do it. I'm no good at it.
 narrate It takes you three tries. The words keep going out, like matches in the wind.
 say player How are you?
 wait 1.4
 narrate Her hands come down. It's been three hundred years, and it takes her some time to remember how.
-say listener [sad]...I'm so tired.
-say listener There was a man who let his brother drown. There was a mother who couldn't love the little one. I've got every one of them. I never said a word. I was so GOOD at it.
-choice listener But who do I tell?|You can tell me.=d|You can put it down now.=d
+goto c
+label b
+narrate You put Sable's scarf round her neck. She takes hold of the end of it with one hand, and then with the other, and so there's nothing over her mouth.
+say princess What a nice scarf.
+label c
+say princess [sad]...I'm so tired.
+say princess I'm Morwen. My father's the king. There was a man at court who told me something, and then he was sorry that he had. He said some words over me, so that I'd never tell it. And then I couldn't say anything at all.
+say princess And people kept coming. They sat up there, over my head, and they told me things. There was a man who let his brother drown. There was a mother who couldn't love the little one. I've got every one of them. I never said a word. I was so GOOD at it.
+say torsten They built the house on top of her. Three hundred years of it. Every Listener thought that she was putting it in a bowl.
+choice princess But who do I tell?|You can tell me.=d|You can put it down now.=d
 label d
 narrate She tells you. It takes most of the night. You sit on the floor, and so does he, with the sword across his knees, and neither of you says that it's getting late.
-say listener [happy]...And that's all. That's really all.
-say listener What a nice scarf.
-clear listener
-sfx magic
-flash 0.35
-wait 1.4
+say princess [happy]...And that's all. That's really all.
+say princess Is it very late? My father will have sent somebody.
+wait 1
+narrate You look at Torsten. Torsten looks at the ceiling. It's the first time that you've ever seen him frightened.
+say torsten It's a bit late.
 sheathe
 wait 0.6
-say torsten Twenty-six years, I've been doing this. That's the fifth time that I've got to put the sword away first.
+say torsten Twenty-six years, I've been doing this. That's the fifth time that I've got to put the sword away first. It's the first time that anybody's got up afterwards.
 flag unsaid_heard
-label c
-sheathe
 fade out
 scene listening 11 9
 place player 10 10 right
 place torsten 12 10 left
+place princess 14 9 left
 fade in
 say torsten What's that called? Behind you. You go in through it.
 say player A door.
 say torsten [happy]Hm. Good.
+say princess [happy]We had those!
 say torsten Hold on. This is for you.
 narrate He unbuckles the silver sword, and holds it out to you hilt first.
 say torsten It's my old one. I had a new one made six winters ago, and it's been rolled up in a blanket ever since. I didn't want to scratch it.
@@ -743,9 +739,15 @@ goto on
 label leave
 say torsten Hm. I said that too, the first time. It'll be by my fire if you change your mind.
 label on
+say torsten I'll take her to the inn. They've got soup.
+say princess Is it far? I've only got the one pair of slippers.
+narrate It's getting light outside. Nobody has slept. Morwen yawns, and looks surprised, and does it again to see if it was an accident.
+say torsten Bed. All of us.
 heart sable 20
 flag unsaid_done
-end
+fade out
+narrate You don't remember much of the walk home. The birds had started. You lay down for a moment with your boots on.
+rest
 [hunter_sword]
 when=manual
 fade out
@@ -753,6 +755,8 @@ unless hunter_stays camp
 scene inn 33 14
 place torsten 32 14 left
 act torsten eat left
+place morwen 31 13 down
+act morwen eat down
 place player 33 14 left
 company
 look 30 18
@@ -782,6 +786,7 @@ scene farm 42 24
 place player 40 24 right
 place torsten 43 24 left
 place sable 41 27 up
+place morwen 43 22 up
 extra mare 46 25
 fade in
 narrate The mare's saddled. So far, she's the only one of them who seems sure about it.
@@ -791,7 +796,12 @@ say torsten With a pie.
 say sable People walk with pies.
 say torsten Your mayor paid me. He counted it out, and he didn't lose a single number. Then he said 'Tuesday' eleven times.
 say torsten The woman at the inn says that there's a room at the end of the passage, and that it's mine until spring. I told her that I don't stop anywhere. She said that the sheets were already on.
+say torsten The room next to it's for her. Somebody has to keep an eye on her until the thaw. She's three hundred years behind.
+narrate Morwen's standing at your mailbox, in somebody's sweater and somebody else's boots. She opens the little door, and shuts it, and opens it again.
+say morwen [surprised]There's nobody in it! How do the letters KNOW?
+say torsten Yesterday she found the bath taps. We lost the whole afternoon.
 wait 0.8
+face morwen down
 say sable There's a chapter in my book about your kind. It's wrong from beginning to end. I've crossed it out. I'll need somebody to check the new one.
 say torsten That could take all winter.
 say sable It's a long chapter.
@@ -811,6 +821,8 @@ fade out
 scene inn 33 14
 place torsten 32 14 left
 act torsten eat left
+place morwen 31 13 down
+act morwen eat down
 place player 33 14 left
 company
 look 30 18
@@ -826,6 +838,7 @@ say torsten Hm. Not that one. That one's for the swords.
 label on
 narrate Across the room, Barnaby lifts his glass about an inch. Torsten lifts his about half of one.
 say torsten That's the third night running. We're practically married.
+say morwen [happy]Congratulations!
 end
 [hunter_talk2]
 when=manual
@@ -833,6 +846,8 @@ fade out
 scene inn 33 14
 place torsten 32 14 left
 act torsten eat left
+place morwen 31 13 down
+act morwen eat down
 place player 33 14 left
 company
 look 30 18
@@ -854,6 +869,8 @@ fade out
 scene inn 33 14
 place torsten 32 14 left
 act torsten eat left
+place morwen 31 13 down
+act morwen eat down
 place player 33 14 left
 company
 look 30 18
@@ -876,6 +893,8 @@ fade out
 scene inn 33 14
 place torsten 32 14 left
 act torsten eat left
+place morwen 31 13 down
+act morwen eat down
 place player 33 14 left
 company
 look 30 18
@@ -888,9 +907,138 @@ say torsten I like it when somebody argues with me and doesn't want anything kil
 goto on
 label b
 say torsten It's a terrible book. There's a griffin in it that gives advice. ...I've asked her to read me that part twice.
+say morwen He cried at the griffin.
 label on
 wait 0.8
 say torsten I don't stop anywhere, you know. I only say it so that one of us does.
+end
+[morwen_talk1]
+when=manual
+fade out
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place morwen 31 13 down
+place player 33 14 left
+company
+look 30 18
+fade in
+narrate The radio's on behind the bar. Morwen has turned her chair round, so that she can see it.
+say morwen There's a man in that box. He's been in there since supper. I asked him if he was a prisoner, and he said that it'd be cloudy later.
+choice morwen [sad]Is he a prisoner?|He isn't in there. It's only his voice.=a|He likes it in there.=b
+label a
+say morwen [surprised]Only his VOICE? ...Somebody took it out of him?
+say torsten He gets it back every night, when he goes home.
+say morwen [happy]Oh! That's a much better arrangement than mine was.
+goto on
+label b
+say morwen [happy]Then I shan't interfere. I've taken him some soup.
+narrate There's a bowl of soup in front of the radio. It's gone cold. Nobody at the bar has liked to mention it.
+label on
+say torsten She says goodnight to him. I've started doing it, too.
+end
+[morwen_talk2]
+when=manual
+fade out
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place morwen 31 13 down
+place player 33 14 left
+company
+look 30 18
+fade in
+say morwen [happy]I've had four baths today.
+say morwen It comes out HOT. Out of the WALL. Nobody carried it up, and nobody was cross. When I was a girl, a bath was eleven people and a horse.
+choice morwen What do you all DO with the time?|We complain about the weather.=a|I've got a farm. There isn't any.=b
+label a
+say morwen [happy]So did we! Oh, I AM glad. I was afraid that everything had gone.
+goto on
+label b
+say morwen [surprised]And nobody does it for you? You get up in the dark, and you do it YOURSELF?
+say morwen ...And they say that I was cursed.
+label on
+say torsten Dot's asked me to have a word with her about the boiler. I've fought things with more heads. They were easier to talk to.
+end
+[morwen_talk3]
+when=manual
+fade out
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place morwen 31 13 down
+place player 33 14 left
+company
+look 30 18
+fade in
+say morwen They've got my comb in the museum. It's in a glass box, with a lamp on it. The card says, 'Ladle, or possibly a weapon.'
+choice morwen It was a present from my aunt.|Did you tell Juniper?=a|Do you want it back?=b
+label a
+say morwen Yes. She went quite white. Then she asked me to say it all again, slowly, so that she could write it down. And then she asked what we'd used for ladles.
+say morwen [happy]I said, 'Ladles.' She had to sit down.
+goto on
+label b
+narrate She thinks about it for a long time.
+say morwen No. It's got a lamp on it. Nobody ever put a lamp on it when it was mine.
+label on
+wait 0.8
+say torsten There's a painting of her father there, too. She told it about the bath taps.
+end
+[morwen_talk4]
+when=manual
+fade out
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place morwen 31 13 down
+place player 33 14 left
+company
+look 30 18
+fade in
+narrate There are four coins in a row on the table. She's washed them.
+say morwen Those are mine. I peeled potatoes for Gus, and he gave me those, and he said, 'There you go, Princess!' He says it to everybody. He said it to the coalman.
+say morwen I had a whole county once. I never BOUGHT anything. Did you know that you can walk into a shop, and point, and then it's yours?
+choice morwen What should I get?|Some boots that fit.=a|Nothing. Keep them for a while.=b
+label a
+narrate She looks down at her boots. One of them is Bram's, and the other one is Nettie's.
+say morwen But then I'd have to give these back. They LENT me them. Nobody's ever lent me anything.
+goto on
+label b
+say morwen That's what he said. I think I'll keep these four for ever. The county was only my father's.
+label on
+narrate Torsten puts a fifth coin down at the end of the row, and looks out of the window.
+end
+[morwen_talk5]
+when=manual
+fade out
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place morwen 31 13 down
+place player 33 14 left
+company
+look 30 18
+fade in
+sfx clink
+gloom 0.8
+wait 0.8
+narrate The lights go out, all at once, and the radio goes with them. Somebody laughs. Somebody drops a glass. And then for a moment there isn't a sound.
+say torsten It's only the fuse.
+narrate Morwen has got both hands over her mouth.
+choice player ...|How are you?=a|Tell her what you had for lunch.=b
+label a
+say morwen [sad]Frightened.
+say morwen [surprised]...I said it. I said it, and nothing happened!
+goto on
+label b
+narrate It wasn't an interesting lunch. She listens to it as if it were news from the front. And one at a time, her hands come down.
+say morwen Is there any more?
+label on
+narrate Then Dot says from the bar that she had soup. Barnaby had half a pie. All round the room, in the dark, people are telling her what they had for lunch.
+gloom 0
+wait 0.6
+say torsten I didn't have any.
+say morwen [happy]That's the saddest one yet!
 end
 [hunter_hire]
 when=manual
@@ -911,6 +1059,7 @@ scene farm 42 24
 place player 40 24 right
 place torsten 43 24 left
 place sable 41 27 up
+place morwen 44 22 down
 extra mare 46 25
 fade in
 narrate The thaw's come. The mare's saddled. There's an apple in her mouth, and nobody's saying how it got there.
@@ -919,15 +1068,22 @@ say sable I've brought a pie.
 say torsten You're not out for a walk, then.
 say sable No.
 wait 0.8
+say morwen [happy]I've got a coat, and a toothbrush, and forty gold, and I EARNED it. I peeled every potato in the valley.
+say torsten She's coming with me as far as the city. There's a library there with a whole room about her father. She wants to tell them what they've got wrong.
+say morwen It's nearly all of it.
 say torsten The chapter's nearly right. It's only the griffin.
 say sable I know. I've left him wrong. Somebody will have to come back and argue about it.
 say torsten ...I come back over the hills in the fall. I could stop for a week. The mare likes that clearing.
 say sable The mare does.
 say torsten The mare.
+say morwen @? You asked me how I was, once, and I didn't do it very well. I'd like to have another go.
+say morwen [happy]I'm very well, thank you. How are YOU?
+narrate It takes you a moment. She waits. She's the best there ever was at it, and now she's doing it on purpose.
 face torsten left
 say torsten This is for you. It's a heron. It shivers when something's about to jump on you. The man who taught me gave it to me, and he said, 'Pass it on to somebody who asks first.'
 give heron_medal 1
 go torsten 54 24
+go morwen 55 25
 sail mare 57 25 48
 wait 2.4
 say sable He's wearing the scarf.

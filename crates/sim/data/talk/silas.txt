@@ -77,6 +77,7 @@ f.varley_here+!f.varley_over: That Mr Varley told me I'd be able to put my feet 
 f.varley_over: Mr Varley came and asked how I trim a wick. I showed him. He'd sold ten thousand lamps, and he'd never lit one by hand.
 f.vault_done: I light the one by the graveyard gate every night now. I do it first. It isn't the nearest, but it's waited the longest.
 f.hunter_stays: He's out when I do my round. We nod. Some nights I find a lamp that's been lit already, low down, where the children walk.
+f.hunter_stays: She walks the round with me some evenings. She says good evening to every lamp. It does make you light them straighter.
 b+f.vault_done: I've got a wage. It's written down in a will, for as long as there are lamps. Margery always did think of everything. I only wish that she'd thought of knees.
 c+f.vault_done: I told one lie in my life that mattered, and I carried it for thirty years. You'd be surprised how light the ladder is without it.
 hot: I don't light them until nine, in this. The ladder's too hot to hold.

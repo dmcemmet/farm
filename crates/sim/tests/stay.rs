@@ -228,3 +228,93 @@ fn his_evenings() {
         say(&mut w, 1)
     }
 }
+
+#[test]
+fn he_draws_for_a_fight_and_puts_it_away() {
+    let mut w = world(3);
+    w.freeze_time = true;
+    w.deepest = 12;
+    w.stats.insert("hunter_hired".into(), w.day + 1);
+    w.enter_floor(12);
+    assert!(!w.sword_out(), "there is nothing to draw it for yet");
+    let m = w.mine.as_mut().unwrap();
+    let f = m.friend.as_ref().unwrap();
+    (m.mons[0].x, m.mons[0].y) = (f.x, f.y + 30.0);
+    let mut out = 0;
+    for _ in 0..60 * 30 {
+        w.p.health = w.p.max_health;
+        w.tick(1.0 / 30.0, &Control::default());
+        let swings = w.mine.as_ref().and_then(|m| m.friend.as_ref()).is_some_and(|f| f.swing > 0.0);
+        assert!(!swings || w.sword_out(), "he hits with what is in his hand");
+        out += w.sword_out() as u32
+    }
+    assert!(out > 0);
+    w.mine.as_mut().unwrap().mons.clear();
+    run(&mut w, 3.0);
+    assert!(!w.sword_out())
+}
+
+#[test]
+fn she_has_a_day_too() {
+    let mut saw = std::collections::HashSet::new();
+    let mut greeted = 0;
+    for day in 0..14 {
+        let mut w = world(4);
+        w.day = day;
+        w.min = 400.0;
+        (w.p.map, w.p.x, w.p.y) = (MapId::Town, 50.0 * 16.0, 46.0 * 16.0);
+        w.freeze_time = true;
+        run(&mut w, 0.1);
+        assert!(w.ward().is_none(), "she's asleep");
+        while w.min < 1420.0 {
+            w.pass_time(10.0);
+            run(&mut w, 5.0);
+            greeted += w.ev.drain(..).filter(|e| matches!(e, Ev::Emote(_, '♥'))).count();
+            let Some(n) = w.ward() else { continue };
+            let t = n.tile();
+            assert!(!static_map(n.map).is_solid(t.0, t.1), "day {day}, {}: she stands in something at {:?} {t:?}", w.min, n.map);
+            if n.map == MapId::Town && n.path.is_empty() {
+                saw.extend(SIGHTS.iter().position(|k| k.0 == t))
+            }
+            if n.path.is_empty() && (1260.0..1420.0).contains(&w.min) {
+                assert_eq!((n.map, t), (CHAIR.0, (CHAIR.1, CHAIR.2)), "day {day}, {}", w.min)
+            }
+        }
+    }
+    assert_eq!(saw.len(), SIGHTS.len(), "{saw:?}");
+    assert!(greeted > 8, "{greeted} good mornings")
+}
+
+#[test]
+fn what_she_says() {
+    let mut w = world(4);
+    w.freeze_time = true;
+    // by each thing that she looks at, once, and then whatever comes into her head
+    for (k, (at, _, line)) in SIGHTS.iter().enumerate() {
+        for said in [true, false] {
+            w.min = 600.0;
+            (w.p.map, w.p.x, w.p.y) = (MapId::Town, at.0 as f32 * 16.0 + 24.0, at.1 as f32 * 16.0 + 13.0);
+            w.ward = None;
+            run(&mut w, 0.1);
+            let s = w.ward.as_mut().unwrap();
+            (s.n.map, s.n.x, s.n.y) = (MapId::Town, at.0 as f32 * 16.0 + 8.0, at.1 as f32 * 16.0 + 13.0);
+            s.n.path.clear();
+            w.ev.clear();
+            w.interact(*at);
+            let heard = w.ev.iter().any(|e| matches!(e, Ev::Guest(WARD, t) if t == line));
+            assert_eq!(heard, said, "sight {k}")
+        }
+    }
+    // and five evenings of her own
+    w.seen_events.retain(|e| !e.starts_with("morwen_talk"));
+    for (day, talk) in [(1, Some(1)), (1, None), (5, Some(2)), (10, Some(3)), (15, Some(4)), (23, Some(5)), (24, None)] {
+        w.day = day;
+        w.min = 1200.0;
+        w.ward = None;
+        (w.p.map, w.p.x, w.p.y) = (CHAIR.0, CHAIR.1 as f32 * 16.0 - 8.0, CHAIR.2 as f32 * 16.0 + 13.0);
+        run(&mut w, 0.2);
+        w.interact((CHAIR.1, CHAIR.2));
+        assert_eq!(w.scene.as_ref().map(|s| s.id.clone()), talk.map(|k| format!("morwen_talk{k}")), "day {day}");
+        say(&mut w, 1)
+    }
+}

@@ -14,6 +14,8 @@ pub const MARE: (i32, i32) = (32, 27);
 pub const CAMP: (i32, i32) = (35, 29);
 /// By the hole in the floor, behind the wall with holes in it.
 pub const STAIR: (i32, i32) = (4, 5);
+/// The corner of the hole in the floor beside it, three squares by two, with the steps in it.
+pub const HOLE: (i32, i32) = (1, 4);
 
 /// The bowls in the cellar, where they filled them themselves.
 pub const BOWLS: [(i32, i32); 6] = [(11, 5), (18, 5), (5, 11), (25, 11), (11, 16), (19, 16)];
@@ -56,6 +58,8 @@ pub struct Friend {
     /// Seconds until the next go at it, and what is left of this one.
     pub next: f32,
     pub swing: f32,
+    /// How long he keeps the silver sword in his hand, after the last thing worth drawing it for.
+    pub out: f32,
     pub part: crate::stay::Part,
     /// How many he has finished off on this floor, and how many he means to.
     pub fell: u32,
@@ -66,7 +70,17 @@ pub struct Friend {
     pub think: f32,
 }
 
+/// Seconds from the end of a fight until he puts his sword away.
+pub const OUT: f32 = 2.0;
+
 impl World {
+    /// The silver sword is in his hand, and so it isn't on his back.
+    pub fn sword_out(&self) -> bool {
+        match &self.scene {
+            Some(s) => s.duel.armed,
+            None => self.mine.as_ref().and_then(|m| m.friend.as_ref()).is_some_and(|f| f.out > 0.0),
+        }
+    }
     /// Which step of his story is in hand.
     pub fn hunter_leg(&self) -> Option<usize> {
         self.errands.get(TALE).map(|e| e.0 as usize)
@@ -91,6 +105,12 @@ impl World {
         }
         Some((MapId::Forest, CAMP, Dir::Right))
     }
+    /// Right where you are pointing, and not only next to it.
+    pub(crate) fn guest_at(&self, t: (i32, i32)) -> bool {
+        let Some(h) = self.guest().filter(|g| g.0 == self.p.map).map(|g| g.1) else { return false };
+        let far = |a: (i32, i32)| (a.0 - t.0).pow(2) + (a.1 - t.1).pow(2);
+        self.ward().is_none_or(|n| far(h) < far(n.tile())) && far(h) <= 2
+    }
     pub fn guest_near(&self, t: (i32, i32)) -> bool {
         self.guest().is_some_and(|(m, at, _)| m == self.p.map && (at.0 - t.0).abs() <= 1 && (at.1 - t.1).abs() <= 1)
     }
@@ -98,12 +118,21 @@ impl World {
     pub fn unseen(&self, kind: &str, var: u32) -> bool {
         match kind {
             "hunterfire" | "mare" => !self.camped(),
+            // the floor is whole until he has lifted it
+            "stairdown" => {
+                let now = self.scene.as_ref().is_some_and(|s| s.id == "hunter_down");
+                !now && !self.seen_events.contains("hunter_down") && !self.flag("unsaid_done")
+            }
             "quietsign" => self.hunter_leg() != Some(2) || self.flag(&format!("sign{var}")),
             "briar" => self.flag("hush_open"),
             _ => false,
         }
     }
     pub(crate) fn camp_blocks(&self, m: MapId, t: (i32, i32)) -> bool {
+        let in_hole = (HOLE.0..HOLE.0 + 3).contains(&t.0) && (HOLE.1..HOLE.1 + 2).contains(&t.1);
+        if m == MapId::Listening && in_hole {
+            return !self.unseen("stairdown", 0);
+        }
         m == MapId::Forest && self.camped() && (t == FIRE || t.1 == MARE.1 && (MARE.0..MARE.0 + 2).contains(&t.0))
     }
     pub(crate) fn pitch_camp(&mut self) {
@@ -177,6 +206,8 @@ impl World {
         if let Some(why) = self.not_yet() {
             return self.ev.push(Ev::Guest(HUNTER, why.into()));
         }
+        // she isn't all there before midnight; and then the night lasts for as long as it takes
+        self.wait_until(1440.0);
         let (map, start) = undercroft();
         let mut r = self.rng;
         let kind = MONSTERS.iter().position(|m| m.id == "unsaid").unwrap();
@@ -203,12 +234,15 @@ impl World {
         }));
         self.warp(MapId::Mine, start.0, start.1);
         self.warp_cool = 0.8;
-        self.p.dir = Dir::Up;
+        self.p.dir = Dir::Left;
         self.sfx("descend")
+    }
+    pub fn is_under(&self) -> bool {
+        self.mine.as_ref().is_some_and(|m| m.kind == FloorKind::Under)
     }
     /// What the three things that he and Sable can make are worth.
     pub(crate) fn readied(&self, what: &str) -> bool {
-        self.mine.as_ref().is_some_and(|m| m.kind == FloorKind::Under) && self.flag(what)
+        self.is_under() && self.flag(what)
     }
     pub(crate) fn tick_friend(&mut self, dt: f32) {
         if self.readied("hunter_draught") {
@@ -222,8 +256,10 @@ impl World {
         let Some(f) = &mut mine.friend else { return };
         let Some((i, m)) = mine.mons.iter().enumerate().find(|(_, m)| m.there() && m.k().id == "unsaid") else {
             f.moving = false;
+            f.out -= dt;
             return;
         };
+        f.out = OUT;
         let (bx, by) = (m.x, m.y);
         f.next -= dt;
         f.swing = (f.swing - dt).max(0.0);
@@ -273,11 +309,12 @@ pub(crate) fn beside(start: (i32, i32)) -> Friend {
     Friend {
         x: start.0 as f32 * TILE + 32.0,
         y: start.1 as f32 * TILE + 12.0,
-        dir: Dir::Up,
+        dir: Dir::Left,
         walk: 0.0,
         moving: false,
         next: 3.0,
         swing: 0.0,
+        out: 0.0,
         part: crate::stay::Part::Under,
         fell: 0,
         may: 0,
@@ -296,10 +333,13 @@ pub(crate) fn undercroft() -> (Map, (i32, i32)) {
         let in_by = ((y as f32 - 11.0).abs() * 0.42 - 0.6).max(0.0).powi(2) as i32;
         m.rect(4 + in_by, y, 23 - in_by * 2, 1, G::CaveFloor)
     }
-    let start = (15, 17);
-    m.rect(15, 19, 1, 1, G::CaveFloor);
-    m.warps.push(Warp { x: 15, y: 19, to: MapId::Listening, tx: 5, ty: 6 });
-    m.prop("mineexit", 15, 19, 1, 1, false);
+    // the steps come down through the rock, in a corner of their own on the right
+    let start = (24, 10);
+    m.rect(26, 8, 4, 4, G::CaveFloor);
+    for x in 27..29 {
+        m.warps.push(Warp { x, y: 8, to: MapId::Listening, tx: 4, ty: 6 })
+    }
+    m.prop("stairup", 27, 8, 2, 1, false);
     for (k, (x, y)) in [(8, 8), (22, 8), (8, 14), (22, 14)].into_iter().enumerate() {
         m.prop("column", x, y, 1, 1, true).var = (k == 3) as u32
     }

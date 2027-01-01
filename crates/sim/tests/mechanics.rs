@@ -2387,6 +2387,9 @@ fn the_man_with_two_swords() {
     (w.p.x, w.p.y) = ((at.0 + 1) as f32 * 16.0 + 8.0, at.1 as f32 * 16.0 + 13.0);
     w.interact(at);
     assert!(w.p.map == MapId::Mine && w.scene.is_none(), "no speech the second time");
+    // it is midnight down there for as long as it takes
+    assert_eq!(w.min, 1440.0);
+    let day = w.day;
     // he does a good part of it himself, but he leaves the last of it to you
     let full = w.mine.as_ref().unwrap().mons[0].hp;
     for _ in 0..1200 {
@@ -2395,6 +2398,7 @@ fn the_man_with_two_swords() {
     }
     let left = w.mine.as_ref().unwrap().mons[0].hp;
     assert!(left < full && left > 0, "{left} of {full}");
+    assert_eq!(w.min, 1440.0);
     w.mine.as_mut().unwrap().mons[0].hp = 1;
     for _ in 0..4000 {
         if w.scene.is_some() {
@@ -2408,7 +2412,10 @@ fn the_man_with_two_swords() {
     }
     assert_eq!(w.scene.as_ref().map(|s| s.id.as_str()), Some("unsaid_end"));
     finish_scene(&mut w);
-    assert!(w.p.map == MapId::Listening && w.flag("unsaid_done"));
+    // it took all night, so the day is over, and everybody has gone to bed
+    assert!(w.p.map == MapId::FarmHouse && w.flag("unsaid_done") && w.mine.is_none());
+    assert!(w.day == day + 1 && w.min < 400.0, "day {} {}", w.day, w.min);
+    assert!(w.p.stamina >= w.p.max_stamina, "a night's rest like any other");
     // his old sword beats anything else there is, and saying no to it isn't the end of it
     let silver = |w: &World| w.p.inv.iter().flatten().filter(|s| s.id == it("old_silver")).count();
     assert_eq!(silver(&w), 1);

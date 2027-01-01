@@ -80,6 +80,8 @@ b: I've got a page in my ledger for the wreck on the Teeth, and there's nothing 
 hot: The museum has stone walls two feet thick. I've had eleven visitors. Not one of them has looked at anything.
 rare+!f.hush_open: There's a cow on my oldest map, west of the Whisperwood. It's a bit large. It'd be about four hundred yards long.
 f.hush_done: I've taken the cow off the map. I've framed it. It did its job for seventy years.
+f.hunter_stays: Everything I know about that reign is wrong, and I've got a PRIMARY SOURCE, and she eats toast! I haven't slept since Monday!
+f.hunter_done: I've changed the card. It says, 'Comb. Lent by Morwen, who'd like it to keep its lamp.'
 == A Night Without a Page :: Juniper is looking for a night that's missing from the records.
 - May I show you something? This is the town ledger. It's got every day for two hundred years in it, with the weather, the births and the lost pigs.
 * She turns to a page. The stub of another page sticks up beside it, cut very cleanly.

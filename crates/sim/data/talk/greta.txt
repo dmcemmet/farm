@@ -86,6 +86,7 @@ a: I hold the ladder for Silas on a Tuesday. He's seventy-odd. He tells me that 
 hot: If you've any sense, you'll go down the mine today. It's the same down there in August as it is at Christmas. Out here you'll be flat on your back by noon.
 f.hunter_here: I had a look at those swords of his. The silver one's too soft for anything but show. I told him so. He said, 'It isn't for cutting.' I've been thinking about that.
 f.hunter_stays: The swordsman holds doors for me. I let him. I'm seventy-nine, I'm not proud. And I like to have him where I can see him.
+f.hunter_stays: That girl asked me how I was, and then she WAITED. I told her about my hip. I told her about all of last winter. I've never felt so well.
 == Soft :: Greta decides whether you are worth teaching.
 - You're going down that mine. Anybody can see it, because you've got that look, like a moth that's heard about lamps.
 - So. Tell me what you'd do if your light went out.

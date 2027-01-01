@@ -1,5 +1,6 @@
 //! Torsten Vey stays at the inn until spring. By day he walks the Whisperwood, or goes down the mine on business of his
-//! own, and he'll come down with anybody who can pay him.
+//! own, and he'll come down with anybody who can pay him. Morwen has the room next to his: three hundred years behind, and
+//! in a hurry to catch up.
 use crate::data::*;
 use crate::hunter::{beside, Friend, HUNTER};
 use crate::map::*;
@@ -10,6 +11,44 @@ use crate::world::*;
 
 /// His chair at the inn: the last one in the corner, with nobody behind it.
 pub const CORNER: (MapId, i32, i32) = (MapId::Inn, 32, 14);
+/// Hers, across the corner of the table from him.
+pub const CHAIR: (MapId, i32, i32) = (MapId::Inn, 31, 13);
+pub const WARD: &str = "morwen";
+const HERS: (MapId, i32, i32) = (MapId::InnUp, 22, 9);
+/// Where she spends a wet day, or one when nobody is free to go out with her.
+const WARM: (MapId, i32, i32) = (MapId::Inn, 16, 5);
+/// The things in the town that she goes to look at: where she stands, where he does, and what she makes of it.
+pub const SIGHTS: [((i32, i32), (i32, i32), &str); 6] = [
+    ((47, 40), (45, 41), "You put a letter in the mouth, and it goes to somebody else's house. And nobody on the way reads it? ...Not even the king?"),
+    ((57, 19), (59, 19), "It's a horse with no horse. Percival showed me. He went all the way to the corner. [happy]He FELL OFF! And he got back on!"),
+    ((51, 30), (53, 31), "We had one of these. It's the same handle! I've been holding it for a while. I think that it remembers."),
+    ((58, 52), (60, 53), "It's water, and it's only for looking at. Anybody can look. I've been here for an hour, and nobody's sent me in."),
+    ((66, 42), (68, 42), "'Wanted: six turnips.' In my day, when they put up a notice, it was somebody's head."),
+    ((46, 55), (48, 56), "They go up so that they can come down. There isn't any other reason. I've asked. I've been up four times."),
+];
+/// What she has to say for herself, one after another.
+const WOKE: [&str; 20] = [
+    "Good morning! I've said it to nineteen people. Every one of them said it BACK.",
+    "I've learned eleven new words today. 'Zip' is the best one. Zip!",
+    "There's a switch on the wall, and when I push it, it's day. I did it forty times. Dot's put a piece of tape over it.",
+    "Mr Vey says that I'm to ask him before I touch anything with a wire. I've asked him about everything with a wire.",
+    "I dreamed that I was under the floor. And then I woke up, and I said so, out loud, to the whole passage. It was four in the morning. They were very kind about it.",
+    "Nobody here knows who my father was. I thought that I'd mind. I slept like a log.",
+    "You can have soup on a Tuesday. You can have it again on a Wednesday! There isn't a rule.",
+    "I asked Dot who rules the land now. She said, 'Oh, some people in an office.' She didn't know their names. Isn't that WONDERFUL?",
+    "These are called pockets. They're in everything. I've got a spoon in this one, and a snail in this one.",
+    "I still find feathers. There was one in my tea. I've kept it. It was a good wing, whatever else it was.",
+    "Somebody told me a secret yesterday. I said, 'Are you sure?' And then I told them one of mine. So we're even.",
+    "They take your picture, and it doesn't take three weeks, and you needn't sit with a dog. I miss the dog.",
+    "I can't do bread. I can't do buttons. I can speak to a bishop in four languages. Have you got a bishop?",
+    "Mr Vey walks behind me, in case of horses. There aren't any horses. There's his horse. She likes me.",
+    "I keep the window open at night. You can hear a dog, and the sea, and Gus. I don't want any of them to stop.",
+    "I'm sorry about the cellar. I do remember it. It's like remembering being very hungry, a long time ago.",
+    "How are you? ...No. I mean it. I've got all day. I've got ALL day!",
+    "I've seen the map. Somebody's moved the border. Somebody's moved the SEA.",
+    "A boy in the square called me 'missus'. I've been 'Your Royal Highness', and I've been 'AAAAGH', and I like 'missus' best.",
+    "Mr Vey says that we'll go in the spring. I said, 'Where?' He said, 'Anywhere you like.' I had to go and lie down.",
+];
 const ROOM: (MapId, i32, i32) = (MapId::InnUp, 26, 9);
 const BOARD: (MapId, i32, i32) = (MapId::Town, 68, 42);
 const GATE: (MapId, i32, i32) = (MapId::Mountain, 31, 14);
@@ -17,14 +56,17 @@ const GATE: (MapId, i32, i32) = (MapId::Mountain, 31, 14);
 pub const WOODS: [(i32, i32); 6] = [(41, 31), (36, 31), (21, 34), (32, 17), (46, 36), (28, 24)];
 
 /// What he says when he isn't asked, one after another.
-const STAY: [&str; 20] = [
+const STAY: [&str; 24] = [
     "There's a room here with a bed in it. I lay on it. I've been told that's the idea.",
     "I walked the wood last night. Nothing in it wanted to kill me. I didn't know what to do with my hands.",
+    "She's asked me what a sandwich is for. I've eaten them for forty years. I didn't know what to say.",
     "The mare's in with Hollis's goats. She's teaching them to bite.",
+    "I've guarded kings. They were less trouble. None of them ever wanted to see inside the toaster.",
     "People stop talking when I come in. Then they start again, about the weather. You've got a lot of weather here.",
     "Nobody's asked me to leave. I keep waiting for it. It's very tiring.",
     "There's a fox in your wood that isn't afraid of me. We've agreed not to mention it.",
     "The baker gave me a loaf, and then he ran. It was a good loaf.",
+    "She told me how her day was. It took as long as the day.",
     "I don't mind them being afraid. It's when they're not that somebody gets hurt.",
     "Somebody's left a pair of socks outside my door. They fit. That's what worries me.",
     "I found a print by the pond. Three toes and a heel. It was a heron. I followed it all morning, to be sure.",
@@ -33,6 +75,7 @@ const STAY: [&str; 20] = [
     "There's nothing in this wood older than that shrine. I said good morning to it. You should, too.",
     "A boy's asked me to teach him the sword. I showed him how to clean one. He hasn't been back.",
     "I had a bath on a Wednesday. Nobody had died. It felt like stealing.",
+    "She isn't afraid of me. She's been worse than me. It's very restful.",
     "I've been a whole week without blood on my coat. The doctor asked me if I was ill.",
     "Your mine's odd. Most holes get worse as you go down. That one gets sadder.",
     "I don't sit with my back to a door. Here they've moved the table for me. Nobody said anything about it.",
@@ -73,14 +116,24 @@ pub enum Part {
 pub struct Stay {
     pub n: Npc,
     to: (MapId, i32, i32),
-    /// Who has lately got out of his way.
+    /// Who has lately got out of his way, or said good morning to her.
     shy: Vec<(usize, f32)>,
+}
+impl Stay {
+    fn at(to: (MapId, i32, i32)) -> Stay {
+        let mut n = crate::npc::spawn_all().swap_remove(0);
+        (n.map, n.x, n.y) = (to.0, to.1 as f32 * TILE + 8.0, to.2 as f32 * TILE + 13.0);
+        Stay { n, to, shy: vec![] }
+    }
 }
 
 /// In his chair.
 pub fn seated(n: &Npc) -> bool {
-    n.path.is_empty() && (n.map, n.tile().0, n.tile().1) == CORNER
+    n.path.is_empty() && [CORNER, CHAIR].contains(&(n.map, n.tile().0, n.tile().1))
 }
+
+/// How much more of a beating monsters take when there are two of you, so that he is a help and no more than that.
+pub const BRACED: f32 = 1.12;
 
 impl World {
     pub fn staying(&self) -> bool {
@@ -116,6 +169,11 @@ impl World {
         match m {
             m if !(480.0..1470.0).contains(&m) => (ROOM, true),
             m if m < 570.0 => (CORNER, false),
+            // somebody has to go round with her
+            m if m < 720.0 && self.out_today() => {
+                let (_, (x, y), _) = SIGHTS[self.sight_of_day()];
+                ((MapId::Town, x, y), false)
+            }
             m if m < 1050.0 => {
                 let (x, y) = WOODS[((m as usize - 570) / 50 + self.day as usize) % WOODS.len()];
                 ((MapId::Forest, x, y), false)
@@ -130,19 +188,43 @@ impl World {
         let (to, gone) = self.post();
         (!(gone && s.n.path.is_empty() && s.to == to)).then_some(&s.n)
     }
-    pub(crate) fn tick_lodger(&mut self, dt: f32) {
-        if !self.staying() {
-            return self.lodger = None;
-        }
-        let (to, _) = self.post();
-        let mut s = match self.lodger.take() {
-            Some(s) => s,
-            None => {
-                let mut n = crate::npc::spawn_all().swap_remove(0);
-                (n.map, n.x, n.y) = (to.0, to.1 as f32 * TILE + 8.0, to.2 as f32 * TILE + 13.0);
-                Stay { n, to, shy: vec![] }
+    /// Dry enough to go and look at things.
+    fn out_today(&self) -> bool {
+        matches!(self.weather, Weather::Sun | Weather::Wind | Weather::Heat | Weather::Snow)
+    }
+    fn sight_of_day(&self) -> usize {
+        (self.day as usize * 3 + ((self.min - 570.0).max(0.0) / 60.0) as usize) % SIGHTS.len()
+    }
+    /// The same for her.
+    fn her_post(&self) -> ((MapId, i32, i32), bool) {
+        let alone = self.hired() || self.hunts_today();
+        match self.min {
+            m if !(500.0..1430.0).contains(&m) => (HERS, true),
+            m if m < 570.0 => (CHAIR, false),
+            m if m < 720.0 && !alone && self.out_today() => {
+                let ((x, y), ..) = SIGHTS[self.sight_of_day()];
+                ((MapId::Town, x, y), false)
             }
-        };
+            // the children look after her, of an afternoon
+            m if (900.0..1050.0).contains(&m) && self.out_today() => {
+                let ((x, y), ..) = SIGHTS[5];
+                ((MapId::Town, x, y), false)
+            }
+            m if m < 1140.0 => (WARM, false),
+            _ => (CHAIR, false),
+        }
+    }
+    /// Her, if she can be seen.
+    pub fn ward(&self) -> Option<&Npc> {
+        let s = self.ward.as_ref().filter(|_| self.staying())?;
+        let (to, gone) = self.her_post();
+        (!(gone && s.n.path.is_empty() && s.to == to)).then_some(&s.n)
+    }
+    pub fn ward_near(&self, t: (i32, i32)) -> bool {
+        self.ward().is_some_and(|n| n.map == self.p.map && (n.tile().0 - t.0).abs() <= 1 && (n.tile().1 - t.1).abs() <= 1)
+    }
+    /// One of them goes about the day.
+    fn walk_lodger(&mut self, s: &mut Stay, to: (MapId, i32, i32), sits: Dir, dt: f32) {
         if s.to != to {
             s.to = to;
             let t = s.n.tile();
@@ -156,24 +238,88 @@ impl World {
         }
         s.n.moving = false;
         let (dx, dy) = (self.p.x - s.n.x, self.p.y - s.n.y);
-        let here = s.n.map == self.p.map;
-        if here && dx * dx + dy * dy < 30.0 * 30.0 {
-            // he waits to hear what you want
-            s.n.dir = if seated(&s.n) { Dir::Left } else { Dir::of(dx, dy) }
+        let near = if s.n.map == self.p.map { dx.hypot(dy) } else { 999.0 };
+        if near < 30.0 {
+            // waiting to hear what you want
+            s.n.dir = Dir::of(dx, dy)
         } else {
-            step_along(&mut s.n, 44.0 * dt);
-            if seated(&s.n) {
-                s.n.dir = Dir::Left
-            }
+            step_along(&mut s.n, 44.0 * dt)
+        }
+        if seated(&s.n) {
+            s.n.dir = sits
+        } else if s.n.path.is_empty() && near > 30.0 && SIGHTS.iter().any(|k| MapId::Town == s.n.map && k.0 == s.n.tile()) {
+            // everything worth looking at is in front of her
+            s.n.dir = Dir::Up
         }
         s.shy.retain_mut(|k| {
             k.1 -= dt;
             k.1 > 0.0
-        });
-        if here && self.scene.is_none() {
+        })
+    }
+    pub(crate) fn tick_lodger(&mut self, dt: f32) {
+        if !self.staying() {
+            (self.lodger, self.ward) = (None, None);
+            return;
+        }
+        let (to, hers) = (self.post().0, self.her_post().0);
+        let mut s = self.lodger.take().unwrap_or_else(|| Stay::at(to));
+        self.walk_lodger(&mut s, to, Dir::Left, dt);
+        if s.n.map == self.p.map && self.scene.is_none() {
             self.make_way(&mut s)
         }
-        self.lodger = Some(s)
+        self.lodger = Some(s);
+        let mut s = self.ward.take().unwrap_or_else(|| Stay::at(hers));
+        self.walk_lodger(&mut s, hers, Dir::Down, dt);
+        if s.n.map == self.p.map && self.scene.is_none() {
+            self.greet(&mut s)
+        }
+        self.ward = Some(s)
+    }
+    /// Everybody has a good morning for her. They stop, and they turn round, and she says it back.
+    fn greet(&mut self, s: &mut Stay) {
+        for i in 0..self.npcs.len() {
+            let n = &self.npcs[i];
+            let (dx, dy) = (s.n.x - n.x, s.n.y - n.y);
+            if n.map != s.n.map || dx * dx + dy * dy > 40.0 * 40.0 || s.shy.iter().any(|k| k.0 == i) {
+                continue;
+            }
+            if self.npc_hidden(i) || self.asleep(i) || self.private(i) {
+                continue;
+            }
+            let t = n.tile();
+            let at = self.seat_at(n.map, t.0, t.1).is_some();
+            s.shy.push((i, 60.0));
+            self.ev.push(Ev::Emote(i, '♥'));
+            if !at {
+                let n = &mut self.npcs[i];
+                n.dir = Dir::of(dx, dy);
+                n.pause = n.pause.max(1.6)
+            }
+            if s.n.path.is_empty() && !seated(&s.n) {
+                s.n.dir = Dir::of(-dx, -dy)
+            }
+        }
+    }
+    /// She has something to say, and she means to say it.
+    pub(crate) fn meet_ward(&mut self) {
+        let Some(n) = self.ward() else { return };
+        let (map, t) = (n.map, n.tile());
+        let days = (self.day + 1).saturating_sub(self.stat("hunter_stay_day"));
+        for (k, d) in [1, 4, 9, 14, 22].into_iter().enumerate() {
+            let id = format!("morwen_talk{}", k + 1);
+            let evening = map == MapId::Inn && self.hour() >= 19.0;
+            if evening && days >= d && !self.seen_events.contains(&id) && self.stat("morwen_talked") != self.day + 1 {
+                self.stats.insert("morwen_talked".into(), self.day + 1);
+                return self.start_event(&id);
+            }
+        }
+        let here = SIGHTS.iter().position(|k| map == MapId::Town && k.0 == t);
+        if let Some(k) = here.filter(|k| self.flags.insert(format!("morwen_saw{k}"))) {
+            return self.ev.push(Ev::Guest(WARD, SIGHTS[k].2.into()));
+        }
+        let n = self.stat("morwen_said");
+        self.count("morwen_said", 1);
+        self.ev.push(Ev::Guest(WARD, WOKE[n as usize % WOKE.len()].into()))
     }
     /// Nobody minds him being here. All the same, they would rather he were over there.
     fn make_way(&mut self, s: &mut Stay) {
@@ -244,7 +390,7 @@ impl World {
     }
     /// Every night: once the winter's over, he packs.
     pub(crate) fn hunter_night(&mut self) {
-        self.lodger = None;
+        (self.lodger, self.ward) = (None, None);
         if !self.staying() || self.season() != 0 || self.year() <= self.stat("hunter_stay_year") {
             return;
         }
@@ -268,7 +414,7 @@ impl World {
             && Rng::mix(&[self.seed, self.day as u64, floor as u64, 92]).chance(0.3)
     }
     /// The floor is ready: is there anybody on it besides you?
-    pub(crate) fn find_company(&mut self) {
+    pub fn find_company(&mut self) {
         let Some(m) = &self.mine else { return };
         let (floor, kind, start) = (m.floor, m.kind, m.start);
         let part = match kind {
@@ -306,7 +452,16 @@ impl World {
             ..beside(start)
         };
         if let Some(m) = &mut self.mine {
-            m.friend = Some(f)
+            m.friend = Some(f);
+            if part == Part::Hired {
+                // two of you, and they know it; a floor that is come back to is as it was
+                for o in &mut m.mons {
+                    let max = (o.k().life(floor) as f32 * BRACED) as i32;
+                    if o.max < max {
+                        (o.hp, o.max) = (o.hp * max / o.max.max(1), max)
+                    }
+                }
+            }
         }
         if part == Part::Met {
             self.toast("Somebody's fighting down here.");
@@ -344,6 +499,11 @@ impl World {
         let mons = &self.mine.as_ref().unwrap().mons;
         let up = |m: &Mon| m.there() && m.state != HID && m.k().ai != Ai::Boss;
         let live = mons.iter().filter(|m| !m.dead).count();
+        // he draws when there is something near enough to be worth it
+        f.out -= dt;
+        if f.swing > 0.0 || mons.iter().any(|m| up(m) && d2((m.x, m.y), me) < 110.0 * 110.0) {
+            f.out = crate::hunter::OUT
+        }
         // the last one standing is yours, and so is anything he has had his share of
         let mine_to_take = f.fell < f.may && live > 1;
         let low = |m: &Mon| m.hp * 10 <= m.max * 3;
@@ -404,7 +564,7 @@ impl World {
             self.ev.push(Ev::Fx("hit", MapId::Mine, x, y));
             if danger.is_some() {
                 // turned aside
-                f.guard = 6.0;
+                f.guard = 9.0;
                 let m = &mut self.mine.as_mut().unwrap().mons[i];
                 (m.state, m.t, m.reel) = (REST, 0.9, 0.9)
             }

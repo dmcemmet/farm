@@ -86,6 +86,7 @@ hot: Ye call this hot? I was once becalmed off the Salt Isles for nine days. We 
 rare+!f.hush_open: Me old captain had a word for that wood. He'd never say what it was. He'd only take his hat off.
 f.hush_done: I went and told that bowl the whale. The real one. It never laughed.
 f.hunter_stays: I've sailed with worse. I've sailed with MUCH worse. I still sleep with the boat hook.
+f.hunter_stays: She's got my left boot, that princess. Or my right one. I said that she could have the pair. She said that it wouldn't be fair on Bram.
 == Salt :: Nettie warns you about the sea, and stops halfway through.
 - Sit. I'll tell ye the only rule there is. If ye hear somebody callin' from the water, ye go. Ye don't think. Ye don't look at the sky. Ye go.
 - I've broken it once.

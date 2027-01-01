@@ -186,7 +186,7 @@ fn sources(i: ItemId) -> Vec<String> {
             "rod" => &["Maren, who borrowed it"],
             "sword" => &["waiting at the mine gate"],
             "first_light" => &["the end of [the mine](@/mine.md)"],
-            "old_silver" => &["Torsten Vey, when Morwen is at rest"],
+            "old_silver" => &["Torsten Vey, when Morwen is herself again"],
             "heron_medal" => &["Torsten Vey, when he leaves"],
             "hatpin" => &["the seat behind the wall in [the Mausoleum](@/places.md#listening)"],
             "quiet_bell" => &["the altar in the [temple](@/places.md#temple)"],

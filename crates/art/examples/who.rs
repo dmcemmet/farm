@@ -1,9 +1,13 @@
-// usage: who name out.png   a passer-by from every side, mid-step, and close up
+// usage: who name out.png [mark]   a passer-by from every side, mid-step; with `onesword`, as Torsten is in a fight
 use art::{canvas::*, chars::*};
 use sim::*;
 fn main() {
     let a: Vec<String> = std::env::args().collect();
-    let l = sim::data::parse_look(sim::event::stranger(&a[1]).expect("a stranger").2);
+    let mut l = sim::data::parse_look(sim::event::stranger(&a[1]).expect("a stranger").2);
+    if let Some(m) = a.get(3) {
+        l.acc.retain(|x| x != "twoswords");
+        l.acc.push(m.clone())
+    }
     let mut o = Img::new(CW * 9, 60);
     o.px.fill(rgb(0xb8c8a0));
     for (i, (d, p)) in [

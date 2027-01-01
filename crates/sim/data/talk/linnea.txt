@@ -76,6 +76,7 @@ y5+b: Mina's put a railing on the clinic steps. I'd asked Barnaby for one every 
 y9+b: Poppy wants to know how to read a bruise, for the law, so I taught her. I wish that nobody needed to know it. But if somebody must, I'm very glad that it'll be her.
 f.varley_here+!f.varley_over: Four people have asked me for something to help them sleep since Mr Varley bought those loans. I can't cure a loan.
 f.hunter_stays: I asked to look at his scars. He asked me which ones I wanted to start with. I've cleared my Thursday.
+f.hunter_stays: Three hundred years old, and there's nothing wrong with her but her teeth. I showed her the toothbrush. She'd been doing her boots with it.
 hot: If you work outside in this, you'll tire twice as fast. Drink before you're thirsty. And if the field starts to spin, it isn't the field.
 == The Case Notes :: Linnea writes about a patient she couldn't save.
 - So you saw the grey notebook. I don't usually leave it out.

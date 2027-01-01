@@ -13,6 +13,12 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - Your neighbours like him well enough, but they'd rather he sat over there.
 - Pay Torsten to come down the mine with you for a day. The deeper you've been, the more he asks.
 - Now and then you'll meet him down there, in the middle of a fight of his own.
+- When it's over, Morwen turns back into what she was: a king's daughter, three hundred years late.
+- She lives at the inn until spring, learns about taps and radios, and has five evenings of her own.
+- Everybody has a good morning for her, and something to say about her. In spring they leave together.
+- The fight under the Mausoleum is at midnight now. It can take all night, and then everybody goes to bed.
+- Proper stairs lead down from the Mausoleum now, and back up again.
+- When Torsten fights, the sword is in his hand and not on his back.
 
 ## 0.5.0
 

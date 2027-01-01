@@ -82,6 +82,7 @@ y4+b: Nell let me turn the big millstone. I got it round ONCE, and then I had to
 f.varley_here+!f.varley_over: Mr Varley gave me a penny to not touch his pegs. So I've got a penny, and Finn's got some pegs.
 f.varley_over: Mr Varley let me try on his tall hat! I couldn't see ANYTHING! It was brilliant!
 f.hunter_stays: I asked him if he's ever been scared. He said, 'Every time.' EVERY TIME! And he's got TWO SWORDS!
+f.hunter_stays: I asked her what it was like, being a monster. She said, 'Lonely.' So I've said that she can be in our gang.
 a: Silas can go up a ladder with no hands! He's got the oil in one and the matches in the other! That's ALL his hands!
 hot: You can fry an egg on the slide! It was MY egg, so it's allowed! Linnea says I have to scrub it.
 == The Slime :: Pim is hiding a slime under his bed.

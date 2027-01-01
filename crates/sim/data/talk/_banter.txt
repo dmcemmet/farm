@@ -761,3 +761,19 @@ b: So do I. Is he looking?
 [* *] f.hunter_stays
 a: He's very well-mannered.
 b: So's the cat. I still wouldn't be a mouse.
+[dot gus] f.hunter_stays
+dot: She's in the bath again.
+gus: GOOD! More soup!
+[poppy pim] f.hunter_stays
+poppy: She's three hundred. Do we have to say 'ma'am'?
+pim: She said we could say 'Mo'.
+[percival juniper] f.hunter_stays
+percival: She says that the Battle of the Ford was an argument about a goat.
+juniper: I've got a whole ROOM about that battle!
+[* *] f.hunter_stays
+a: The princess asked me how I was.
+b: What did you say?
+a: 'Fine.' She didn't believe me. It took till supper.
+[* *] f.hunter_stays
+a: Do we bow to her, or not?
+b: I nodded. She nodded. It went on for a while.

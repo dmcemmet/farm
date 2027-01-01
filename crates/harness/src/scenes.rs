@@ -640,6 +640,29 @@ pub const SCENES: &[Scene] = &[
     ("scene_heron", || upto("hunter_goes", 8.0, "No.")),
     ("scene_lodger", || upto("hunter_stays", 9.0, "With a pie")),
     ("scene_dumplings", || upto("hunter_talk1", 20.0, "The other tables")),
+    ("scene_princess", || {
+        duel(|s| {
+            s.actors.iter().any(|a| a.id == "princess") && s.line.as_ref().is_some_and(|l| l.text.starts_with("I'm Morwen."))
+        })
+    }),
+    ("scene_mailbox", || upto("hunter_stays", 9.0, "There's nobody in it")),
+    ("scene_box", || upto("morwen_talk1", 20.0, "There's a man")),
+    ("scene_fuse", || upto("morwen_talk5", 21.0, "...")),
+    ("scene_goodbye", || upto("hunter_goes", 8.0, "I'm very well")),
+    ("town_morwen", || {
+        let mut r = lodging(9.9).at(Town, 46, 42, Dir::Right);
+        // on the first morning that she's out with him
+        r.settle();
+        while r.g.w.ward().is_none_or(|n| n.map != Town) {
+            r.g.w.day += 1;
+            r.g.w.weather = Weather::Sun;
+            (r.g.w.lodger, r.g.w.ward) = (None, None);
+            r.settle()
+        }
+        let (x, y) = r.g.w.ward().map(|n| (n.x, n.y)).unwrap();
+        (r.g.w.p.x, r.g.w.p.y) = (x - 30.0, y + 20.0);
+        done(r)
+    }),
     ("inn_torsten", || done(lodging(20.5).at(Inn, 33, 15, Dir::Left))),
     ("wood_torsten", || {
         // on the first day that he isn't down the mine
@@ -664,7 +687,7 @@ pub const SCENES: &[Scene] = &[
         for _ in 0..900 {
             r.g.w.p.health = r.g.w.p.max_health;
             r.step();
-            if r.g.w.mine.as_ref().is_some_and(|m| m.friend.as_ref().is_some_and(|f| f.swing > 0.12)) {
+            if r.g.w.mine.as_ref().is_some_and(|m| m.friend.as_ref().is_some_and(|f| (0.06..0.18).contains(&f.swing))) {
                 break;
             }
         }
@@ -672,6 +695,18 @@ pub const SCENES: &[Scene] = &[
     }),
     ("camp_hunter", || done(hunted(0).at(Forest, 37, 30, Dir::Left))),
     ("hush_signs", || done(hunted(2).at(Hush, 27, 29, Dir::Right))),
+    ("hole_stairs", || {
+        let mut r = hunted(8);
+        r.g.w.flags.insert("unsaid_done".into());
+        r.g.w.min = 800.0;
+        done(r.at(Listening, 5, 6, Dir::Left))
+    }),
+    ("under_stairs", || {
+        let mut r = under();
+        (r.g.w.p.x, r.g.w.p.y) = (24.5 * 16.0, 10.5 * 16.0);
+        r.run(4);
+        r
+    }),
     ("morwen_claws", || bout(0, 2, 0.2, 90)),
     ("morwen_quills", || bout(1, 1, 0.9, 50)),
     ("morwen_swoop", || bout(2, 5, 0.8, 50)),

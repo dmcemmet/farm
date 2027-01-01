@@ -256,7 +256,7 @@ pub(super) fn mine() -> String {
                         From::Smith(g, f) => format!("Emeric, {}g, once you\'ve been to floor {f}", commas(g)),
                         From::Gloam => "the end of the mine".into(),
                         From::Anvil => "[your own anvil](@/crafting.md)".into(),
-                        From::Torsten => "Torsten Vey, when Morwen is at rest".into(),
+                        From::Torsten => "Torsten Vey, when Morwen is herself again".into(),
                     },
                     if plain { SWORD.map(|d| d.to_string()).join(", ") } else { b.dmg.to_string() },
                     1.0 / b.dur,

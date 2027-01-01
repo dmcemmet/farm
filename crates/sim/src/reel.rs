@@ -5,7 +5,7 @@ use crate::world::*;
 use crate::*;
 
 /// What each scene is called.
-pub const TITLES: [(&str, &str); 91] = [
+pub const TITLES: [(&str, &str); 96] = [
     ("arrival", "Arrival"),
     ("vesper_wakes", "Vesper Wakes"),
     ("works_begin", "The Argument in the Square"),
@@ -93,6 +93,11 @@ pub const TITLES: [(&str, &str); 91] = [
     ("hunter_talk2", "Eleven Swords"),
     ("hunter_talk3", "A Good Step"),
     ("hunter_talk4", "Page Two Hundred"),
+    ("morwen_talk1", "The Man in the Box"),
+    ("morwen_talk2", "Out of the Wall"),
+    ("morwen_talk3", "Ladle, or Possibly a Weapon"),
+    ("morwen_talk4", "Four Coins, Washed"),
+    ("morwen_talk5", "What We Had for Lunch"),
     ("hunter_hire", "Until You Sleep"),
     ("hush_hat", "I Hope She Is Tall"),
     ("wren_percival", "One and One"),
@@ -126,7 +131,7 @@ pub fn part(e: &EventDef) -> &'static str {
         "The Keepers Below"
     } else if e.id.starts_with("hush") || e.id == "wood_quiet" {
         "What the wood was keeping"
-    } else if e.id.starts_with("hunter") || e.id == "unsaid_end" {
+    } else if e.id.starts_with("hunter") || e.id.starts_with("morwen") || e.id == "unsaid_end" {
         "The man with two swords"
     } else if has(e, "hearts") {
         "People"
@@ -165,7 +170,9 @@ pub fn stage(id: &str) -> World {
     w.day = match num("after") {
         Some(d) => d + 1,
         None => {
-            let late = num("year>=").unwrap_or(1).max(if e.id.starts_with("hu") || e.id == "unsaid_end" { 2 } else { 1 });
+            let late = num("year>=")
+                .unwrap_or(1)
+                .max(if e.id.starts_with("hu") || e.id.starts_with("morwen") || e.id == "unsaid_end" { 2 } else { 1 });
             (late - 1) * 112 + season as u32 * 28 + num("day>=").unwrap_or(9).max(9)
         }
     };
@@ -205,6 +212,7 @@ pub fn stage(id: &str) -> World {
     w.place_npcs_for_day();
     w.schedule_npcs();
     w.ev.clear();
+    w.freeze_time = true;
     w.start_event(id);
     w
 }

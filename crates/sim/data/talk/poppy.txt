@@ -85,6 +85,7 @@ hot: I'm measuring how long a puddle lives. That one was called Gerald.
 f.hunter_here: He let me HOLD the bread one! It's so HEAVY! I can't feel my arm!
 f.hunter_done: When I grow up I'm going to have two swords. Pim can have the bread one.
 f.hunter_stays: I'm not scared of Mr Torsten. I'm only standing behind Pim because it's sunny.
+f.hunter_stays: She's a REAL princess, and she doesn't know how to do a zip! I've been teaching her. She's nearly as good as me.
 == Case Number Ten :: Poppy is investigating the blank space on the memorial.
 - I'm glad you're here, because I need somebody tall for case number ten. It's called The Empty Space.
 - The memorial's got a gap in the names, and you can feel with your finger that someone took one OFF. But why would you put a name up, and then take it off again?

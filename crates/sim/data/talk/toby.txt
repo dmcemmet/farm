@@ -75,6 +75,7 @@ b: Mister Quill's the mayor, and he still queues up like everybody else! He lets
 b: Tamsin came in, and she looked at the cinnamon buns as if they'd said her name. So I put one in her pocket, and I ran away!
 c: Emeric fixed my peel, and he wouldn't take any money. So I made him a bun shaped like an anvil. He's not eaten it. He's put it on a SHELF.
 f.hunter_stays: I gave him a loaf, and I said, 'Good morning', and then I was in the back with the door shut. I don't remember the middle bit.
+f.hunter_stays: She told me that my bread's better than the palace bread. I said, 'Thank you, Your Majesty.' Then I said it to the next four customers.
 fall+b: Mister Alder has his bread with no salt, 'cause he says that he's not used to it. So I put a tiny bit in, and a bit more every week. I'm bringing him home by the TONGUE.
 hot: The bread rose in ten minutes, and then it kept going. I've had to shut the door on it.
 == Up Since Four :: Toby isn't sleeping, and it isn't because of the bread.

@@ -481,11 +481,13 @@ pub fn bust(l: &Look, mood: &str) -> Img {
         im.line(c + 11, t + 7, c + 8, t + 11, skin[4]);
         im.line(c + 8, t + 18, c + 7, t + 20, skin[4])
     }
-    if has("twoswords") {
+    if has("twoswords") || has("onesword") {
         // crossed on his back, so there is a hilt over each shoulder
         let over = im.clone();
         let (ax, ay) = (-0.42f32, -0.91f32);
-        for (k, (wrap, steel)) in [(0x3c3430u32, 0xa09c90u32), (0x6a4630, 0xdce2e8)].into_iter().enumerate() {
+        for (k, (wrap, steel)) in
+            [(0x3c3430u32, 0xa09c90u32), (0x6a4630, 0xdce2e8)].into_iter().enumerate().take(if has("onesword") { 1 } else { 2 })
+        {
             let (w, g, case) = (ramp(wrap), ramp(steel), ramp(0x54423a));
             let (bx, by) = (14.5, shoulder as f32 + 7.0);
             for y in 0..N {

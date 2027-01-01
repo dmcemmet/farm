@@ -565,7 +565,7 @@ impl World {
 
 pub(crate) fn spawn(kind: usize, p: (i32, i32), floor: u32, r: &mut Rng) -> Mon {
     let k = &MONSTERS[kind];
-    let hp = if k.ai == Ai::Boss { k.hp } else { k.hp + k.hp * ((floor - 1) % 20) as i32 / 30 };
+    let hp = k.life(floor);
     Mon {
         kind,
         x: p.0 as f32 * TILE + 8.0,

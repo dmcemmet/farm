@@ -288,6 +288,26 @@ pub(super) fn wear(hd: &mut Img, l: &Look, dir: Dir, hx: i32, hy: i32) {
             hd.rect(hx - 10, hy + 5, 2, 2, accent[1])
         }
     }
+    if has("circlet") {
+        // a thin gold crown with a green stone, and it never sits quite straight
+        let gold = ramp(0xe0b048);
+        for x in -8..8 {
+            let y = hy + 1 + (x < -5) as i32 + (x > 4) as i32 - back as i32 + (x > 0 && !back) as i32;
+            if hd.on(hx + x, y) {
+                hd.set(hx + x, y, if x > 3 { gold[2] } else { gold[4] });
+                hd.set(hx + x, y + 1, gold[1]);
+                if x.rem_euclid(4) == 1 {
+                    hd.set(hx + x, y - 1, gold[3]);
+                    hd.set(hx + x, y - 2, gold[4])
+                }
+            }
+        }
+        if !back {
+            let at = if side { hx + 4 } else { hx - 1 };
+            hd.rect(at, hy, 2, 2, rgb(0x58c890));
+            hd.set(at, hy, rgb(0xc8f8dc))
+        }
+    }
     if has("goggles") {
         let y = hy + 1;
         hd.rect(hx - 7, y + 1, 14, 1, rgb(0x4a3028));

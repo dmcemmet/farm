@@ -91,7 +91,7 @@ pub const PLACES: [(&str, &str); 38] = [
 ];
 
 /// (event, what happens)
-pub const SCENES: [(&str, &str); 89] = [
+pub const SCENES: [(&str, &str); 94] = [
     ("arrival", "One wet evening at the Lost Property Office in Saltreach, a letter turns up in a sack, months late, with your name on it: your great-aunt Odile has left you a farm. Two trains and a slow cart later, Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two."),
     ("vesper_wakes", "A very large moth is in your kitchen. Vesper tells you about the Long Lantern and its four lost flames, and teaches you your first spell, Dewfall."),
     ("works_begin", "Barnaby, Bram and Hesper explain why half the town is boarded up, and ask you to help mend it. The first notice goes up."),
@@ -171,13 +171,18 @@ pub const SCENES: [(&str, &str); 89] = [
     ("hunter_name", "Torsten knows what it's called, and Sable comes to complain about the horse."),
     ("hunter_brew", "A witch, a monster hunter, and one pot. You choose what it makes."),
     ("hunter_down", "What was under the Listener's seat."),
-    ("unsaid_end", "What was inside the strzyga, and what you do about it."),
+    ("unsaid_end", "What was inside the strzyga: a king's daughter, three hundred years late."),
     ("hunter_sword", "You change your mind about the old silver sword."),
     ("hunter_stays", "Torsten's mare is saddled, but the sheets at the inn are already on."),
-    ("hunter_talk1", "Torsten has supper, and a table to himself."),
+    ("hunter_talk1", "Torsten has supper, and there's always a chair free."),
     ("hunter_talk2", "Poppy has asked a monster hunter about monsters."),
     ("hunter_talk3", "Torsten had a house once."),
     ("hunter_talk4", "Torsten has been listening to Sable's book."),
+    ("morwen_talk1", "Morwen is worried about the man in the radio."),
+    ("morwen_talk2", "Morwen has found the hot water."),
+    ("morwen_talk3", "There's something of Morwen's in the museum."),
+    ("morwen_talk4", "Morwen has earned some money."),
+    ("morwen_talk5", "The lights go out, and it's quiet."),
     ("hunter_hire", "Torsten Vey will go down the mine with you, for a price."),
     ("hunter_goes", "The thaw has come, and somebody has brought a pie."),
     ("hush_hat", "Hesper has something to say to a wall, more than seventy years late."),
