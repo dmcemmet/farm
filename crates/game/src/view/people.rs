@@ -290,6 +290,9 @@ impl View {
             let bob =
                 if matches!(e.kind.as_str(), "boat" | "rowboat" | "ship") { ((t * 1.3).sin() * 1.4).round() as i32 } else { 0 };
             c.push(e.y as i32 + 2, quad(sp, e.x as i32 - sp.w as i32 / 2, e.y as i32 + 3 - sp.h as i32 + bob));
+            if e.kind == "mare" {
+                c.shadow(e.x as i32 - 2, e.y as i32, 44)
+            }
             if matches!(e.kind.as_str(), "campfire" | "brewpot") {
                 c.light(e.x as i32, e.y as i32 - 10, 70, 0xffa050, 220)
             }
@@ -402,7 +405,26 @@ impl View {
                 }
             }
         } else {
-            if let Some((_, at, dir)) = w.guest().filter(|g| g.0 == id) {
+            let living = [(w.lodger(), sim::hunter::HUNTER), (w.ward(), sim::stay::WARD)];
+            for (k, (n, who)) in living.into_iter().enumerate() {
+                let Some(n) = n.filter(|n| n.map == id) else { continue };
+                let l = look_of(w, who);
+                self.stir |= n.moving;
+                let pose = match n.moving {
+                    true => Pose::Walk(step(n.walk)),
+                    _ if blink(3 + k as u32 * 4) && n.dir == Dir::Down => Pose::Blink,
+                    _ => Pose::Walk(0),
+                };
+                if sim::stay::seated(n) {
+                    self.stir = true;
+                    let doing = art::life::act(sim::life::Doing::Eat, n.dir, true, t + k as f32 * 1.7);
+                    Self::act(c, &l, n.x, n.y, &doing, n.dir)
+                } else {
+                    Self::person(c, &l, hash_look(&l), n.x, n.y, 0.0, n.dir, pose, false, None, None)
+                }
+            }
+            if w.lodger().is_some() {
+            } else if let Some((_, at, dir)) = w.guest().filter(|g| g.0 == id) {
                 let l = look_of(w, sim::hunter::HUNTER);
                 let near = (w.p.x - at.0 as f32 * 16.0 - 8.0, w.p.y - at.1 as f32 * 16.0 - 12.0);
                 let dir = match near {
@@ -444,28 +466,23 @@ impl View {
                     Pose::Swing(((0.3 - f.swing) * 10.0) as u8 % 3)
                 } else if f.moving {
                     Pose::Walk(step(f.walk))
+                } else if f.out > 0.0 {
+                    Pose::Work(0, 3, 4, 7, 2)
                 } else {
                     Pose::Walk(0)
                 };
                 Self::person(c, &l, hash_look(&l), f.x, f.y, 0.0, f.dir, pose, false, None, None);
                 Self::cats_eyes(c, &l, (f.x, f.y, 0.0), f.dir, pose, (0.0, 0.0));
-                if f.swing > 0.0 {
-                    // the silver one, coming round
-                    let a = (0.3 - f.swing) / 0.3 * 2.4 - 1.2
-                        + match f.dir {
-                            Dir::Right => 0.0,
-                            Dir::Down => std::f32::consts::FRAC_PI_2,
-                            Dir::Left => std::f32::consts::PI,
-                            Dir::Up => -std::f32::consts::FRAC_PI_2,
-                        };
-                    for i in 0..9 {
-                        let r = 7.0 + i as f32 * 2.0;
-                        let (x, y) = (f.x + a.cos() * r, f.y - 13.0 + a.sin() * r * 0.8);
-                        c.push(
-                            f.y as i32 + 1,
-                            quad(c.a.white, x as i32, y as i32).size(2, 2).flat(if i < 2 { 0xff5a4634 } else { 0xffe8f0f4 }),
-                        )
-                    }
+                if f.out > 0.0 {
+                    let held = super::duel::Held {
+                        at: (f.x, f.y, 0.0),
+                        dir: f.dir,
+                        left: f.swing / 0.3,
+                        spin: false,
+                        down: false,
+                        ready: true,
+                    };
+                    self.silver(c, held)
                 }
             }
             for (i, n) in w.npcs.iter().enumerate() {
@@ -768,9 +785,17 @@ pub(super) fn hash_look(l: &Look) -> u32 {
 const LIT: [u32; 2] = [0x3cff6c, 0xe0a428];
 
 pub fn look_of(w: &World, id: &str) -> Look {
-    if id == sim::hunter::HUNTER && w.hunting() {
+    if id == sim::hunter::HUNTER {
         let mut l = sim::data::parse_look(sim::event::stranger(id).unwrap().2);
-        l.eye = LIT[0];
+        if w.hunting() {
+            l.eye = LIT[0]
+        }
+        // one sword or the other is in his hand or on his back, never both
+        if w.sword_out() {
+            for a in l.acc.iter_mut().filter(|a| *a == "twoswords") {
+                *a = "onesword".into()
+            }
+        }
         return l;
     }
     if id == "player" {

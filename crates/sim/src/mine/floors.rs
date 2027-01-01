@@ -243,10 +243,12 @@ impl World {
             ladder,
             start,
             friend: None,
+            spared: false,
         }));
         self.warp(MapId::Mine, start.0, start.1);
         self.warp_cool = 0.8;
         self.p.dir = Dir::Down;
+        self.find_company();
         let company = self.mine.as_ref().is_some_and(|m| !m.mons.is_empty());
         if company && self.flags.insert("fighting".into()) {
             self.toast("Hold the button, then let go, for a charged blow.");
@@ -563,7 +565,7 @@ impl World {
 
 pub(crate) fn spawn(kind: usize, p: (i32, i32), floor: u32, r: &mut Rng) -> Mon {
     let k = &MONSTERS[kind];
-    let hp = if k.ai == Ai::Boss { k.hp } else { k.hp + k.hp * ((floor - 1) % 20) as i32 / 30 };
+    let hp = k.life(floor);
     Mon {
         kind,
         x: p.0 as f32 * TILE + 8.0,

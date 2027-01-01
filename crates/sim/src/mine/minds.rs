@@ -1,5 +1,6 @@
 //! What the monsters do. Every attack is announced first, and followed by a moment when they can be hit freely.
 use super::*;
+use crate::wear::Trick;
 
 /// What one monster wants to happen, beyond moving itself.
 #[derive(Default)]
@@ -339,6 +340,8 @@ impl World {
         let Some(mut mine) = self.mine.take() else { return };
         let (px, py, pz) = (self.p.x, self.p.y, self.p.z);
         let mut hits: Vec<(i32, (f32, f32))> = vec![];
+        let (glass, hush) = (self.p.has_trick(Trick::Glass), self.p.has_trick(Trick::Hush));
+        let mut pricked = vec![];
         let mut spawns = vec![];
         let floor = mine.floor;
         let block = |w: &World, map: &Map, x: f32, y: f32| -> bool {
@@ -372,7 +375,7 @@ impl World {
                 m.z = (m.z - 60.0 * dt).max(if fly { 3.0 } else { 0.0 })
             } else {
                 let was = m.state;
-                m.t -= own;
+                m.t -= if hush && was == ROAM && k.ai != Ai::Boss { own * 0.6 } else { own };
                 let mut out = Out::default();
                 mv = think(m, (dx, dy), busy < room, &mut self.rng, &mut out);
                 busy += (m.state == WIND && was != WIND) as usize;
@@ -444,6 +447,9 @@ impl World {
             let (dx, dy) = (px - m.x, py - m.y);
             // hopping over a ground monster avoids the hit, and so does one passing over your head
             if harm && !high && dx * dx + dy * dy < r * r && (pz < 6.0 || fly) {
+                if self.p.hurt <= 0.0 && self.p.safe <= 0.0 {
+                    pricked.push(i)
+                }
                 hits.push((k.bite(floor), (m.x, m.y)))
             }
         }
@@ -456,11 +462,12 @@ impl World {
             }
             let clear = self.p.hurt > 0.0 || self.p.safe > 0.0 || pz >= 8.0;
             if (s.x - px).abs() < 7.0 && (s.y - (py - 9.0)).abs() < 10.0 && !clear {
-                hits.push((s.dmg, (s.x, s.y)));
+                hits.push((if glass { (s.dmg + 1) / 2 } else { s.dmg }, (s.x, s.y)));
                 s.life = 0.0;
             }
         }
         mine.shots.retain(|s| s.life > 0.0);
+        let pricked: Vec<(f32, f32)> = pricked.into_iter().map(|i| (mine.mons[i].x, mine.mons[i].y)).collect();
         mine.mons.retain(|m| !m.dead || m.flash > 0.0);
         for (x, y) in spawns {
             if mine.mons.iter().filter(|m| !m.dead).count() < 4 {
@@ -472,6 +479,17 @@ impl World {
         self.mine = Some(mine);
         for (d, f) in hits {
             self.hurt_player(d, f)
+        }
+        if self.p.has_trick(Trick::Thorns) {
+            for (x, y) in pricked {
+                let at = self.mine.as_ref().and_then(|m| m.mons.iter().position(|m| m.there() && (m.x, m.y) == (x, y)));
+                if let Some(i) = at {
+                    self.hurt_mon(i, 12 + self.p.level(S_COMBAT) as i32 * 7, false, (0.0, 0.0))
+                }
+            }
+        }
+        if self.p.has_trick(Trick::Mend) {
+            self.p.health = (self.p.health + dt * 0.35).min(self.p.max_health)
         }
         if self.charm("root_knot") {
             self.p.health = (self.p.health + dt * 0.35).min(self.p.max_health)

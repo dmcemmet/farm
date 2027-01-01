@@ -192,7 +192,10 @@ impl World {
     pub fn hunting(&self) -> bool {
         match &self.scene {
             Some(s) => s.duel.lit || self.p.map == MapId::Mine && s.duel.beast.is_some(),
-            None => self.p.map == MapId::Mine && self.mine.as_ref().is_some_and(|m| m.friend.is_some()),
+            None => {
+                self.p.map == MapId::Mine
+                    && self.mine.as_ref().is_some_and(|m| m.kind == crate::mine::FloorKind::Under && m.friend.is_some())
+            }
         }
     }
     /// A fight is on, and the words have stopped.

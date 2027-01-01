@@ -385,6 +385,8 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
             map.warps.push(Warp { x: dx + i, y: dy, to: out, tx: x, ty: y });
         }
     }
+    let (x, y) = crate::hunter::HOLE;
+    m.get_mut(&Listening).unwrap().prop("stairdown", x, y, 3, 2, false);
     // Caspian's rented room hangs off the inn.
     let (dx, dy) = interior_door(InnUp);
     let up = m.get_mut(&InnUp).unwrap();

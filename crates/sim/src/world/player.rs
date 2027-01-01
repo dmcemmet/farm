@@ -94,6 +94,9 @@ pub struct Player {
     pub gold: i64,
     pub inv: Vec<Option<Stack>>,
     pub sel: usize,
+    /// On the head, on the body and on the feet.
+    #[serde(default)]
+    pub worn: [Option<ItemId>; 3],
     pub xp: [u32; 9],
     pub perks: BTreeSet<String>,
     pub spells: Vec<String>,

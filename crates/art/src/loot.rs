@@ -406,6 +406,22 @@ pub fn blade(id: &str) -> Option<Img> {
             im.set(13, 4, rgb(0xffffff));
             im.set(11, 4, rgb(0xffffff))
         }
+        "copper_broadsword" | "iron_broadsword" | "silver_broadsword" | "gold_broadsword" | "glimmer_broadsword" => {
+            let b = sim::arms::blade(id).unwrap();
+            let m = ramp(crate::items::TIER_COL[b.biome as usize + 1]);
+            // broad, with a groove down the middle
+            for k in 0..10 {
+                im.set(4 + k, 9 - k, m[4]);
+                im.set(5 + k, 9 - k, m[3]);
+                im.set(5 + k, 10 - k, if k < 7 { m[1] } else { m[3] });
+                im.set(6 + k, 10 - k, m[2]);
+                im.set(6 + k, 11 - k, m[1])
+            }
+            im.line(2, 8, 8, 14, m[0]);
+            im.line(3, 8, 8, 13, m[3]);
+            grip(&mut im, 1, 14, 3);
+            im.rect(0, 14, 2, 2, m[2])
+        }
         "old_silver" => {
             let m = ramp(0xccd4e0);
             edge(&mut im, 5, 10, 10, m);

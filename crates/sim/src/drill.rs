@@ -89,6 +89,11 @@ pub fn drill(k: usize, kit: usize, seed: u64) -> World {
         w.p.inv[i] = Some(Stack::new(it(id), n))
     }
     w.p.sel = 0;
+    for (i, (slot, _)) in crate::wear::SLOTS.iter().enumerate() {
+        let of =
+            crate::wear::WEAR.iter().filter(|x| x.slot == *slot && (best || x.biome == land && x.by == crate::wear::By::Anvil));
+        w.p.worn[i] = of.max_by_key(|x| x.guard).map(|x| it(x.id))
+    }
     match what {
         Dig(f) => w.enter_floor(f),
         Crowd(f) => {

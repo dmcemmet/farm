@@ -10,6 +10,11 @@ use crate::world::*;
 pub const CHARMS: [(&str, u32); 5] =
     [("canary_feather", 0), ("limpet_ring", 1), ("root_knot", 2), ("cinder_bead", 3), ("keepers_lens", 4)];
 
+/// Things to wear that strongboxes hold, and where.
+pub fn boxed() -> impl Iterator<Item = (&'static str, u32)> + Clone {
+    crate::wear::WEAR.iter().filter(|w| w.by == crate::wear::By::Box).map(|w| (w.id, w.biome))
+}
+
 /// Equipment to make at home, which works the same way.
 pub const KIT: [&str; 8] =
     ["work_gloves", "walking_boots", "gather_basket", "cork_float", "silk_line", "whetstone", "iron_buckler", "carbide_lamp"];
@@ -98,7 +103,7 @@ impl World {
                 // something nobody has found yet, from here or from the floors above
                 let blades = BLADES.iter().filter(|k| k.from == From::Box).map(|k| (k.id, k.biome));
                 let mut new: Vec<(&str, u32)> =
-                    blades.clone().chain(CHARMS).filter(|k| k.1 <= b && !self.found_before(k.0)).collect();
+                    blades.clone().chain(CHARMS).chain(boxed()).filter(|k| k.1 <= b && !self.found_before(k.0)).collect();
                 // the certain ones always hold a weapon while there is one from here still to find
                 if first {
                     let sure: Vec<_> = blades.filter(|k| k.1 == b && !self.found_before(k.0)).collect();
@@ -113,7 +118,8 @@ impl World {
                         .iter()
                         .copied()
                         .filter(|n| {
-                            BLADES.iter().any(|k| k.id == *n && k.biome == b) || CHARMS.iter().any(|k| k.0 == *n && k.1 == b)
+                            BLADES.iter().any(|k| k.id == *n && k.biome == b)
+                                || CHARMS.into_iter().chain(boxed()).any(|k| k == (*n, b))
                         })
                         .collect();
                     let id = if here.is_empty() { r.pick(&new) } else { r.pick(&here) };

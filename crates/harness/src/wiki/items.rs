@@ -12,7 +12,16 @@ pub(super) fn crafting() -> String {
         "Makes | From | Learned",
         DATA.recipes
             .iter()
-            .filter(|r| !r.cooking)
+            .filter(|r| !r.cooking && !r.forge)
+            .map(|r| format!("{} | {} | {}", some(r.out, r.n), made_from(r), unlock(&r.unlock))),
+    );
+    o.push_str("## At the anvil\n\nMake an anvil, and set it down on the farm. It's for swords and armour: see [the mine](@/mine.md#armour).\n\n");
+    table(
+        &mut o,
+        "Makes | From | Learned",
+        DATA.recipes
+            .iter()
+            .filter(|r| r.forge)
             .map(|r| format!("{} | {} | {}", some(r.out, r.n), made_from(r), unlock(&r.unlock))),
     );
     o.push_str("## Machines\n\nSet one down on the farm, indoors or out, hold what it takes and use it. Machines keep working while you sleep. An axe or a pickaxe picks them up again.\n\n");
@@ -109,6 +118,8 @@ fn sources(i: ItemId) -> Vec<String> {
     v.extend(DATA.recipes.iter().filter(|r| r.out == i).map(|r| {
         if r.cooking {
             "[cooked](@/cooking.md)".into()
+        } else if r.forge {
+            "[forged at an anvil](@/crafting.md)".into()
         } else {
             "[crafted](@/crafting.md)".into()
         }
@@ -142,7 +153,7 @@ fn sources(i: ItemId) -> Vec<String> {
     if let Some(From::Smith(g, f)) = BLADES.iter().find(|b| b.id == k).map(|b| b.from) {
         v.push(format!("Emeric, {}g, once you've been to floor {f} of [the mine](@/mine.md)", game::ui::commas(g)))
     }
-    if BLADES.iter().any(|b| b.id == k && b.from == From::Box) || CHARMS.iter().any(|c| c.0 == k) {
+    if BLADES.iter().any(|b| b.id == k && b.from == From::Box) || CHARMS.into_iter().chain(boxed()).any(|c| c.0 == k) {
         v.push("[strongboxes](@/mine.md) in the mine".into())
     }
     if sim::mine::TREASURE.iter().any(|t| t.0 == k) {
@@ -175,7 +186,7 @@ fn sources(i: ItemId) -> Vec<String> {
             "rod" => &["Maren, who borrowed it"],
             "sword" => &["waiting at the mine gate"],
             "first_light" => &["the end of [the mine](@/mine.md)"],
-            "old_silver" => &["Torsten Vey, when Morwen is at rest"],
+            "old_silver" => &["Torsten Vey, when Morwen is herself again"],
             "heron_medal" => &["Torsten Vey, when he leaves"],
             "hatpin" => &["the seat behind the wall in [the Mausoleum](@/places.md#listening)"],
             "quiet_bell" => &["the altar in the [temple](@/places.md#temple)"],

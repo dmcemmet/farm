@@ -79,4 +79,21 @@
 
 ## Passing through
 
-These turn up in the story and don't stay: Mrs Pell, Captain Wray, Mr Plimm, Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Torsten Vey, The First Listener, Tom Stone.
+These turn up in the story and don't stay: Mrs Pell, Captain Wray, Mr Plimm, Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Torsten Vey, Morwen, Tom Stone.
+
+### The lodgers at the inn
+
+Once [the man with two swords](story.md) has done what he came for, Torsten and Morwen live at the inn until the next spring.
+
+Torsten has breakfast and supper at the corner table, and walks the Whisperwood by day. About one day in three he goes down [the mine](mine.md), and you can run into him there. For a price he'll go down with you for a day: talk to him. People like him, but they'd rather not stand too close.
+
+Morwen sits at the same table. On dry mornings he shows her the town, and in the afternoon she's at the playground. Everybody says good morning to her. Each of them has evenings when there's something they want to tell you, a week or so apart.
+
+| Something new to Morwen | What she makes of it |
+|---|---|
+| The postbox | You put a letter in the mouth, and it goes to somebody else's house. And nobody on the way reads it? ...Not even the king? |
+| A bicycle | It's a horse with no horse. Percival showed me. He went all the way to the corner. He FELL OFF! And he got back on! |
+| The pump | We had one of these. It's the same handle! I've been holding it for a while. I think that it remembers. |
+| The fountain | It's water, and it's only for looking at. Anybody can look. I've been here for an hour, and nobody's sent me in. |
+| The notice board | 'Wanted: six turnips.' In my day, when they put up a notice, it was somebody's head. |
+| The slide | They go up so that they can come down. There isn't any other reason. I've asked. I've been up four times. |

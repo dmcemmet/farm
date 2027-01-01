@@ -91,7 +91,7 @@ Begins in the Whisperwood in the second summer. Until then a few people let some
 
 ### The man with two swords
 
-Begins at your own gate, three weeks after you first see the Mausoleum, once Hesper has talked to the wall. You can't miss it. Whichever of the three things you have Sable and Torsten make, it's yours for the fight; and what you say at the end of it is up to you.
+Begins at your own gate, three weeks after you first see the Mausoleum, once Hesper has talked to the wall. You can't miss it. Whichever of the three things you have Sable and Torsten make, it's yours for the fight; and how you speak to her at the end of it is up to you. After that, the inn has [two lodgers](villagers.md) until spring.
 
 | Scene | When | What happens |
 |---|---|---|
@@ -100,9 +100,20 @@ Begins at your own gate, three weeks after you first see the Mausoleum, once Hes
 | **Two Cats on One Wall** | at his camp, when you have read the three signs | Torsten knows what it's called, and Sable comes to complain about the horse. |
 | **Stir Until You Are Sorry** | in [the Whisperwood](places.md#forest), during *The Man with Two Swords*, 7 pm to 2 am | A witch, a monster hunter, and one pot. You choose what it makes. |
 | **Forty-One Steps** | in [The Mausoleum](places.md#listening), during *The Man with Two Swords*, 8 pm to 2 am, when Torsten thinks that you're ready | What was under the Listener's seat. |
-| **How Are You?** | when the strzyga is beaten | What was inside the strzyga, and what you do about it. |
-| **A Blanket, Six Winters** | at his camp, if you didn't take his sword the first time | You change your mind about the old silver sword. |
-| **The Mare Likes the Clearing** | in [Wickfield Farm](places.md#farm), after *Two Swords*, 6 am to 8 pm | People walk with pies. |
+| **How Are You?** | when the strzyga is beaten | What was inside the strzyga: a king's daughter, three hundred years late. |
+| **A Blanket, Six Winters** | at his camp or at the inn, if you didn't take his sword the first time | You change your mind about the old silver sword. |
+| **The Sheets Were Already On** | in [Wickfield Farm](places.md#farm), after *Two Swords*, 6 am to 8 pm | Torsten's mare is saddled, but the sheets at the inn are already on. |
+| **Always a Chair Free** | in the evening at the inn, while Torsten lives there | Torsten has supper, and there's always a chair free. |
+| **Eleven Swords** | in the evening at the inn, while Torsten lives there | Poppy has asked a monster hunter about monsters. |
+| **A Good Step** | in the evening at the inn, while Torsten lives there | Torsten had a house once. |
+| **Page Two Hundred** | in the evening at the inn, while Torsten lives there | Torsten has been listening to Sable's book. |
+| **The Man in the Box** | in the evening at the inn, while Morwen lives there | Morwen is worried about the man in the radio. |
+| **Out of the Wall** | in the evening at the inn, while Morwen lives there | Morwen has found the hot water. |
+| **Ladle, or Possibly a Weapon** | in the evening at the inn, while Morwen lives there | There's something of Morwen's in the museum. |
+| **Four Coins, Washed** | in the evening at the inn, while Morwen lives there | Morwen has earned some money. |
+| **What We Had for Lunch** | in the evening at the inn, while Morwen lives there | The lights go out, and it's quiet. |
+| **Until You Sleep** | talk to Torsten while he lives at the inn | Torsten Vey will go down the mine with you, for a price. |
+| **The Mare Likes the Clearing** | in [Wickfield Farm](places.md#farm), on the first morning of the next spring, 6 am to 8 pm | The thaw has come, and somebody has brought a pie. |
 
 ### Ten years
 

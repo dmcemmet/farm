@@ -76,6 +76,8 @@ a: If you see a sheep in a cardigan, that's Gladys. She felt the cold.
 c: Linnea sat down on that stool, and shut her eyes, and put both her hands in the wool. She stayed like that for ten minutes. I didn't say a word. I only moved the lamp, so that it wasn't in her face.
 c: Greta gave me her Tom's old waistcoat to mend, and there was nothing the matter with it. I think that she just wanted somebody else to have held it.
 c: Bram brought me one of Ilse's dresses. He said, 'Can it be something?' I made a cushion for Rowan's chair, and I made a lining for his own hat. He's not told Rowan about the hat.
+f.hunter_stays: I'm mending the man's coat. I've counted thirty-one holes. I've stopped wondering what made them.
+f.hunter_stays: I've still got her gown to mend. There's more feather in it than velvet. She's told me to keep what's left over for a cushion.
 fall+b: Rowan brings me bark. For dyeing. Then he stands there, until I tell him what colour it came out. He nods as if I'd told him how the tree was.
 winter+b: Jory can't keep a hat. So I've knitted him one with a string on it that goes right through his coat, and round his ankle. We'll see.
 y6+b: Tilly, that new girl who's always with Zephyrine, wants to buy my mistakes. She says people will pay more for them. The cheek! She's right!

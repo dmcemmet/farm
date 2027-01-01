@@ -942,7 +942,7 @@ impl<'a> Cx<'a> {
         // going from slot to slot without a pointer, the ones around must stay in sight
         if let (false, Some(g)) = (self.focus.mouse, self.tip_grid.map(|i| self.grids[i])) {
             // low down there are button hints on the left
-            x = if g.y2() * 5 > self.h() * 3 { g.x2() - w } else { (x - 24).min(g.x2() - w).max(g.x) };
+            x = if g.y2() * 5 > self.h() * 3 { (g.x2() - w).max(4) } else { (x - 24).min(g.x2() - w).max(g.x) };
             y = if g.y2() + 4 + h <= self.h() - 4 { g.y2() + 4 } else { g.y - 4 - h }
         }
         let x = if x + w > self.w() - 4 { (x - w - 26).max(4) } else { x };
@@ -1023,6 +1023,13 @@ pub fn describe(s: &Stack, w: &World) -> (String, String) {
                 b += "\n";
                 b += l
             }
+        }
+    }
+    if let Some(k) = sim::wear::wear(s.id.key()) {
+        b += &format!("\nBlows do {}% less harm", k.guard);
+        if !k.trick.about().is_empty() {
+            b += "\n";
+            b += k.trick.about()
         }
     }
     let e = s.energy();

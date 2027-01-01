@@ -112,6 +112,7 @@ Ktoś powinien siedzieć za tą ścianą. Nie po to, żeby wszystko zatrzymywać
 To chyba rodzinne. Mogłabym brać czwartki. | Będziesz w tym dobra. | Włóż kapelusz.
 Będę w tym okropna. Ale będę. Coraz bardziej mi się wydaje, że głównie o to chodzi.
 Oczywiście, że włożę kapelusz. Będę przerażona.
+Na półce za ścianą stoi para kapci. Są zielone jak mech i na nikogo nie pasują, tylko na ciebie.
 [hunter_comes]
 Na rynku jest człowiek, który ma DWA MIECZE! Na PLECACH! Oba naraz!
 Czyta ogłoszenia! Od dziesięciu minut! Pan Quill udaje krzak! No CHODŹ!
@@ -194,15 +195,16 @@ A to dla ciebie, @. Szalik. Nie, nic nie robi. Tam na dole jest ZIMNO.
 A dla mnie jest?
 Oczywiście, że nie.
 Trzyma drugi za plecami. Wszyscy go widzą.
-No to po ósmej. W kamiennym domu. Jutro albo kiedy będziesz w formie. Weź złoty miecz albo coś równie dobrego. Ona zabije każdego, kto nie ma w tym wprawy, więc jak powiem „nie”, to znaczy „nie”. I weź dużo jedzenia.
+No to po ósmej. W kamiennym domu. Jutro albo kiedy będziesz w formie. Weź złoty miecz i włóż srebrną zbroję albo coś równie dobrego. Ona zabije każdego, kto nie ma w tym wprawy, więc jak powiem „nie”, to znaczy „nie”. I weź dużo jedzenia.
 [hunter_down]
-Odsunął siedzenie Słuchaczki. Pod nim jest płyta, a w niej dwa wytarte dołki. Ktoś opierał tu nogi.
+Rozebrał podłogę obok siedzenia Słuchaczki. Pod spodem są schody, a każdy stopień jest wytarty pośrodku. Ktoś nosił tędy misy.
 Ostatnia szansa, żeby być gdzie indziej.
 Nie? Hm. Dobrze.
 Jak podejdziemy bliżej, zrobi się cicho. Nie usłyszysz mnie, więc słuchaj teraz. Pióra ma jak dachówki, szkoda na nie ręki. Kiedy się pręży, uciekaj. Kiedy łapie oddech, bij. Jak jej nie widzisz, patrz na podłogę. A jak zacznie jeść, nie daj jej skończyć.
 Możemy? | A jeśli zacznie mówić? | Ty pierwszy.
 Nie zacznie. Na tym polega cały kłopot.
 Jak zawsze.
+Nie chce schodzić przed północą. Mówi, że do tego czasu nie ma jej całej, a on nie będzie budził połowy. Siedzicie więc na podłodze i dzielicie się zapiekanką. Żadne z was nie patrzy w dziurę.
 Wypija coś z małej czarnej buteleczki. Kiedy podnosi głowę, oczy nie są już żółte. Są zielone i świecą.
 Czterdzieści jeden schodów. Liczysz. Gdzieś koło trzydziestu zapominasz, co jest dalej, i resztę schodzisz bez liczenia.
 [unsaid_end]
@@ -215,49 +217,164 @@ Klęczy na jedno kolano, a ona jest już prawie przy nim. Chcesz zawołać go po
 Jeden czysty dźwięk. Od trzystu lat nikt niczego tu na dole nie powiedział.
 Leci przez ciemność i koziołkuje jak mała gwiazda. On jej nie łapie. Nie musi. Chciał tylko widzieć.
 ...Tu jesteś.
-Rozsypuje się w pióra, w całe setki piór. A tam, gdzie stała, na podłodze siedzi kobieta i obiema rękami zakrywa usta.
-To Morwena. Pierwsza Słuchaczka. Ona to zbudowała.
-Obrócił srebrny miecz w dłoni, żeby poszło szybko.
-Jak ją zostawimy, znowu wstanie. Mogę to zakończyć. Nic nie poczuje. To twoje miasteczko. Ty decyduj. | Zakończ to. Jest zmęczona. | Zapytaj, jak się czuje.
-Nie robi tego na stojąco. Najpierw klęka, przysuwa się do jej ucha i coś mówi. A potem jest tylko trochę kurzu i bardzo stara lampa.
-Co jej powiedziałeś?
-Że ktoś przyszedł. Nigdy nie mówię im nic innego.
-...Tego jeszcze nikt nie chciał. Ty zapytaj. Ja tego nie umiem.
+Rozsypuje się w pióra, w całe setki piór. A tam, gdzie stała, na podłodze siedzi młoda kobieta i obiema rękami zakrywa usta. Ma na sobie suknię z zielonego aksamitu i cienką złotą koronę. Przekrzywioną.
+...Hm.
+Obrócił srebrny miecz w dłoni, żeby poszło szybko. Patrzy na miecz, patrzy na nią i chyba nie wie, co z nim zrobić.
+To nie druga dusza. To klątwa. Czytałem o takich. Nigdy nie widziałem, żeby któraś puściła.
+Ona żyje. One nigdy nie żyją. ...Powiedz coś. Ja tego nie umiem. | Zapytaj, jak się czuje. | Daj jej swój szalik.
 Udaje się za trzecim razem. Słowa gasną jak zapałki na wietrze.
-Jak się pani czuje?
+Jak się czujesz?
 Opuszcza ręce. Minęło trzysta lat i musi sobie przypomnieć, jak to się robi.
+Owijasz jej szyję szalikiem od Sable. Łapie jego koniec jedną ręką, potem drugą i już nic nie zakrywa jej ust.
+Jaki ładny szalik.
 ...Jestem taka zmęczona.
-Był człowiek, który pozwolił utonąć bratu. Była matka, która nie umiała pokochać najmłodszego. Mam ich wszystkich. Nie powiedziałam ani słowa. Byłam w tym taka DOBRA.
+Jestem Morwena. Mój ojciec jest królem. Pewien człowiek na dworze coś mi powiedział, a potem tego pożałował. Wypowiedział nade mną jakieś słowa, żebym nigdy tego nie zdradziła. I od tej pory nie mogłam powiedzieć już nic.
+A ludzie ciągle przychodzili. Siadali tam, nad moją głową, i mi opowiadali. Był człowiek, który pozwolił utonąć bratu. Była matka, która nie umiała pokochać najmłodszego. Mam ich wszystkich. Nie powiedziałam ani słowa. Byłam w tym taka DOBRA.
+Postawili na niej dom. Trzysta lat temu. I każda Słuchaczka myślała, że chowa to wszystko w czarce.
 Ale komu ja mam powiedzieć? | Mnie. | Można to już odłożyć.
 Opowiada. Trwa to prawie całą noc. Siedzisz na podłodze, on też, z mieczem na kolanach, i żadne z was nie mówi, że robi się późno.
 ...I to już wszystko. Naprawdę wszystko.
-Jaki ładny szalik.
-Dwadzieścia sześć lat w tym zawodzie. Piąty raz zdążyłem najpierw schować miecz.
+Czy jest bardzo późno? Ojciec na pewno kogoś po mnie posłał.
+Patrzysz na Torstena. Torsten patrzy w sufit. Pierwszy raz widzisz, że się boi.
+Trochę późno.
+Dwadzieścia sześć lat w tym zawodzie. Piąty raz zdążyłem najpierw schować miecz. I pierwszy raz ktoś potem wstał.
 Jak to się nazywa? Za tobą. Wchodzi się przez to.
 Drzwi.
 Hm. Dobrze.
+To my też mieliśmy!
 Czekaj. To dla ciebie.
 Odpina srebrny miecz i podaje ci go rękojeścią do przodu.
 To mój stary. Sześć zim temu zamówiłem nowy i od tamtej pory leży zawinięty w koc. Szkoda mi go było porysować.
 Jest lepszy niż wszystko, co masz. Sprawdziłem. | Dziękuję. Będę o niego dbać. | Nie mogę wziąć twojego miecza.
 Nie dbaj o niego. Używaj go.
 Hm. Też tak powiedziałem, za pierwszym razem. Będzie leżał przy ognisku, gdyby co.
+Zabiorę ją do gospody. Mają tam zupę.
+Czy to daleko? Mam tylko te jedne pantofelki.
+Na dworze robi się jasno. Nikt nie spał. Morwena ziewa, dziwi się i ziewa jeszcze raz, żeby sprawdzić, czy to nie był przypadek.
+Do łóżek. Wszyscy.
+Drogę do domu pamiętasz jak przez mgłę. Ptaki już śpiewały. Kładziesz się tylko na chwilę, w butach.
 [hunter_sword]
-Srebrny miecz stoi oparty o kłodę tak, że nie da się go nie zauważyć. On na miecz nie patrzy. Patrzy na ciebie, a potem na miecz.
+Srebrny miecz stoi tak, że nie da się go nie zauważyć. On na miecz nie patrzy. Patrzy na ciebie, a potem na miecz.
 No i? | Dobrze. Wezmę go. | Jeszcze nie.
 Nie dbaj o niego. Używaj go.
 Hm. Nigdzie się nie wybiera. Nie ma konia.
-[hunter_goes]
-Klacz jest osiodłana. W pysku ma jabłko i nikt się nie przyznaje.
+[hunter_stays]
+Klacz jest osiodłana. Na razie tylko ona wygląda na przekonaną.
 Nie lubię pożegnań. Zwykle wyjeżdżam przed śniadaniem. Ale ona stała na drodze.
 Byłam na spacerze.
 Z ciastem.
 Ludzie spacerują z ciastami.
 Wasz burmistrz mi zapłacił. Odliczył wszystko i nie zgubił ani jednej liczby. A potem jedenaście razy powiedział „wtorek”.
+Gospodyni mówi, że na końcu korytarza jest pokój i że do wiosny jest mój. Powiedziałem, że ja się nigdzie nie zatrzymuję. Ona na to, że pościel już założona.
+Pokój obok jest dla niej. Ktoś musi na nią uważać, dopóki nie puszczą lody. Ma trzysta lat zaległości.
+Morwena stoi przy twojej skrzynce na listy, w czyimś swetrze i w butach kogoś innego. Otwiera drzwiczki, zamyka i znowu otwiera.
+Nikogo w niej nie ma! To skąd listy WIEDZĄ?
+Wczoraj odkryła kran w wannie. Straciliśmy całe popołudnie.
 W mojej księdze jest rozdział o takich jak pan. Od początku do końca bzdury. Skreśliłam go. Ktoś będzie musiał sprawdzić nowy.
+To może zająć całą zimę.
+To długi rozdział.
+Klacz zaczęła zjadać twoje kwiaty. Nikt jej nie przeszkadza.
+...No to do wiosny. Pochodzę po waszych lasach. Siedzenie mi nie idzie.
+A ta dziura w waszej górze ma sto pięter i na każdym jest co robić. Jeśli chcesz, żebym zszedł tam z tobą, powiedz. Jestem dobry i nie jestem tani.
+[hunter_talk1]
+Dot postawiła przed nim drugą miskę klusek. Patrzy na nią tak, jak inni patrzą na zachód słońca.
+Nie pyta, czy chcę jeszcze. Patrzy na mój płaszcz i wzdycha.
+Przy innych stołach nie ma już miejsca. Przy tym zawsze jest wolne krzesło. | Trochę się ciebie boją. | To ja tu usiądę.
+I dobrze. Dzięki temu żyją. ...Tylko kolacja się dłuży.
+Hm. Nie na tym. To jest dla mieczy.
+Po drugiej stronie sali Barnaby unosi kufel o jakiś centymetr. Torsten swój może o pół.
+Trzeci wieczór z rzędu. Jesteśmy praktycznie małżeństwem.
+Gratulacje!
+[hunter_talk2]
+Na stole leży rysunek. Jest na nim człowiek z bardzo dużym nosem i jedenastoma mieczami.
+Poppy narysowała. Chciała wiedzieć, czy potwory rodzą się złe.
+Co byś jej powiedzia{ł|ła}? | Nie. Coś im się stało. | Niektóre są po prostu głodne.
+To samo jej powiedziałem. A ona: „To ktoś powinien je o to zapytać”. Znam takich, którym dojście do tego zajęło trzydzieści lat.
+Przeważnie o to chodzi. Powiedziała, że w takim razie powinienem nosić ze sobą kanapki.
+Składa rysunek na czworo i chowa go pod płaszcz, tam, gdzie podszewka ma najwięcej łat.
+[hunter_talk3]
+Miałem kiedyś dom. Był przy nim schodek. Siadywałem na nim.
+Dobry schodek. | Co się stało z domem? | Brakuje ci go?
+Nic. Na tym polegał kłopot. On stał, a ja ciągle od niego odjeżdżałem. W końcu oddałem go komuś, kto umie siedzieć w domu.
+Schodka. Brakuje mi schodka.
+Ty też masz schodek. Zauważyłem pierwszego dnia. Przebiegasz po nim ze czterdzieści razy od śniadania do zmroku.
+Usiądź na nim od czasu do czasu. Po to jest.
+[hunter_talk4]
+Sable jest na dwusetnej stronie. Czyta mi, ja mówię, co jest źle, a ona idzie i zapisuje to źle, tylko inaczej.
+Schodzi na to prawie cały wieczór. | Lubisz ją. | Podoba ci się ta książka.
+Tak długo patrzy w kufel, że zaczynasz się zastanawiać, co w nim jest.
+Lubię, kiedy ktoś się ze mną kłóci, a potem nie chce, żebym kogoś zabił.
+Okropna książka. Jest w niej gryf, który udziela rad. ...Ten kawałek kazałem sobie przeczytać dwa razy.
+Przy gryfie płakał.
+Ja się nigdzie nie zatrzymuję, wiesz. Mówię to tylko po to, żeby choć jedno z nas to robiło.
+[morwen_talk1]
+Za barem gra radio. Morwena obróciła krzesło, żeby je widzieć.
+W tej skrzynce jest człowiek. Siedzi tam od kolacji. Zapytałam, czy jest więźniem, a on na to, że później się zachmurzy.
+Czy on jest więźniem? | Nie ma go tam. To tylko jego głos. | Jemu tam dobrze.
+Tylko GŁOS? ...Ktoś mu go zabrał?
+Codziennie wieczorem dostaje go z powrotem, jak idzie do domu.
+Aha! To jest o wiele lepiej urządzone niż u mnie.
+To nie będę się wtrącać. Zaniosłam mu zupę.
+Przed radiem stoi miska zupy. Już wystygła. Nikt przy barze nie miał odwagi nic powiedzieć.
+Mówi mu dobranoc. Ja też już zacząłem.
+[morwen_talk2]
+Kąpałam się dzisiaj cztery razy.
+Leci GORĄCA. Ze ŚCIANY. Nikt jej nie wnosił i nikt się nie złościł. Kiedy byłam mała, do kąpieli trzeba było jedenastu ludzi i konia.
+I co wy ROBICIE z tym całym czasem? | Narzekamy na pogodę. | Mam farmę. Nie ma żadnego czasu.
+My też! Och, jak się cieszę. Bałam się, że nic już nie zostało.
+I nikt tego za ciebie nie robi? Wstajesz po ciemku i SAM{|A} to robisz?
+...A podobno to ja byłam przeklęta.
+Dot prosiła, żebym z nią porozmawiał o bojlerze. Walczyłem z takimi, co miały więcej głów. Łatwiej się z nimi gadało.
+[morwen_talk3]
+Mają w muzeum mój grzebień. Leży w szklanym pudełku i świeci na niego lampka. Na karteczce jest napisane: „Chochla albo broń”.
+Dostałam go od ciotki. | Juniper o tym wie? | Chcesz go z powrotem?
+Tak. Zrobiła się całkiem biała. Potem prosiła, żebym powtórzyła wszystko jeszcze raz, powoli, bo chce zapisać. A potem zapytała, czego używaliśmy zamiast chochli.
+Powiedziałam, że chochli. Musiał usiąść.
+Długo się zastanawia.
+Nie. Ma swoją lampkę. Kiedy był mój, nikt mu nie świecił.
+Wisi tam też portret jej ojca. Opowiedziała mu o kranach.
+[morwen_talk4]
+Na stole leżą cztery monety, równo w rzędzie. Umyła je.
+To moje. Obierałam Gusowi ziemniaki, a on mi je dał i powiedział: „Proszę bardzo, księżniczko!”. On tak mówi do wszystkich. Do węglarza też.
+Miałam kiedyś całe hrabstwo. Ale nigdy nic nie KUPIŁAM. Wiesz, że można wejść do sklepu, pokazać palcem i to już jest twoje?
+Co mam sobie kupić? | Buty, które pasują. | Nic. Potrzymaj je trochę.
+Patrzy na swoje buty. Jeden jest Brama, a drugi Nettie.
+Ale wtedy musiałabym oddać te. POŻYCZYLI mi je. Nikt mi nigdy nic nie pożyczył.
+On też tak powiedział. Te cztery chyba zatrzymam na zawsze. Hrabstwo było tylko ojca.
+Torsten kładzie na końcu rzędu piątą monetę i patrzy w okno.
+[morwen_talk5]
+Światło gaśnie, wszędzie naraz, a razem z nim radio. Ktoś się śmieje. Ktoś upuszcza szklankę. A potem przez chwilę nic nie słychać.
+To tylko bezpiecznik.
+Morwena zakrywa usta obiema rękami.
+... | Jak się czujesz? | Powiedz jej, co było na obiad.
+Boję się.
+...Powiedziałam to. Powiedziałam i nic się nie stało!
+To nie był ciekawy obiad. Ona słucha, jakby to były wieści z frontu. A potem opuszcza ręce, najpierw jedną, później drugą.
+Jest coś dalej?
+Wtedy od baru odzywa się Dot, że jadła zupę. Barnaby zjadł pół zapiekanki. W całej sali, po ciemku, ludzie opowiadają jej, co mieli na obiad.
+Ja nic nie jadłem.
+To na razie najsmutniejszy ze wszystkich!
+[hunter_hire]
+{remark} | Zejdź dziś ze mną do kopalni. ({fee} zł) | Chcę się tylko przywitać.
+No to dopóki nie pójdziesz spać. Będę przy bramie przed tobą.
+To kosztuje {fee} zł. Nie masz tyle. Wziąłbym mniej, ale muszę wykarmić klacz, a ona jest wybredna.
+[hunter_goes]
+Puściły lody. Klacz jest osiodłana. W pysku ma jabłko i nikt się nie przyznaje.
+Dalej nie lubię pożegnań. Miałem całą zimę, żeby poćwiczyć.
+Przyniosłam ciasto.
+Czyli to nie spacer.
+Nie.
+Mam płaszcz, szczoteczkę do zębów i czterdzieści złotych, i sama je ZAROBIŁAM. Obrałam wszystkie ziemniaki w dolinie.
+Jedzie ze mną do miasta. Jest tam biblioteka, a w niej cała sala o jej ojcu. Chce im powiedzieć, co pomylili.
+Prawie wszystko.
+Rozdział jest już prawie dobry. Został tylko gryf.
+Wiem. Zostawiłam go źle. Ktoś będzie musiał wrócić i się o niego pokłócić.
 ...Jesienią wracam przez góry. Mógłbym się zatrzymać na tydzień. Klacz lubi tę polanę.
 Klacz.
 Klacz.
+@? Kiedyś było pytanie, jak się czuję, i nie najlepiej mi poszło. Chciałabym spróbować jeszcze raz.
+Bardzo dobrze, dziękuję. A TY?
+Przez chwilę nie wiesz, co powiedzieć. Ona czeka. Nikt nigdy nie umiał tego lepiej, a teraz robi to, bo chce.
 To dla ciebie. Czapla. Drży, kiedy coś ma na ciebie skoczyć. Dostałem ją od człowieka, który mnie uczył. Powiedział: „Oddaj ją komuś, kto najpierw pyta”.
 Ma na szyi szalik.
 Nie patrz tak na mnie. To zupełnie zwyczajny szalik.
@@ -841,4 +958,5 @@ Wkłada jej dzwon w ręce. Greta trzyma go przez chwilę, potem oddaje Hesper, a
 Tylko do czwartku. Potem Emerica. Rozpiszę grafik.
 Tak. Chyba o to im chodziło. Rozpiszę grafik.
 Biorę poniedziałki. I tak nie śpię.
+W poniedziałki mi się nie przyda. Przez trzydzieści lat chronił mnie od przeciągów. I nie tylko od przeciągów.
 Wieszają dzwon obok bramy. Nikt nigdy nie słyszał, żeby zadzwonił. Ale każdy, kto schodzi na dół, kładzie na nim rękę i zawsze jest ciepły.

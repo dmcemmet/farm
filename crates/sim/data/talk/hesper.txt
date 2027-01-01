@@ -85,6 +85,7 @@ hot: Walk on the shady side, dear. Nobody's in a hurry on the shady side.
 rare+!f.hush_open: Don't play near the thorns, dear. ...Now, why did I say that? You're a grown farmer.
 f.hush_done: I've been back to see her wall, dear. I told it about the soup. There's no need for it to be a big thing.
 f.hunter_done: I hope that somebody made that poor woman a cup of tea. Three hundred years, dear. I can't get through a morning.
+f.hunter_stays: She was under my grandmother's feet all that time, dear, and nobody offered her a biscuit. I've taken her a tin. I've taken her two.
 == What's Your Name, Dear? :: Hesper has good days and bad days.
 - Hello, dear. Now, I do know you, so don't tell me. You're the one with the... oh, bother it.
 ? I'm @. From the farm. > +25 > @. Yes! Of course. @, from the farm, with the kind hands. I'll put you by the kettle. That's where I keep the things I want to find again.

@@ -40,6 +40,7 @@ craft|silk_line|1|fiber:25,slime_goo:5,sap:3|fishing:4
 craft|whetstone|1|stone:30,quartz:2|combat:2
 craft|iron_buckler|1|iron_bar:3,wood:20,sap:4|combat:3
 craft|carbide_lamp|1|copper_bar:2,quartz:1,coal:5|mining:2
+craft|anvil|1|iron_bar:4,stone:40,wood:15|mining:3
 cook|fried_egg|1|egg:1|start
 cook|porridge|1|wheat:2,milk:1|start
 cook|turnip_soup|1|turnip:2|start
@@ -96,6 +97,26 @@ cook|hedgerow_salad|1|primrose:1,dandelion:1,wild_leek:1|foraging:2
 cook|rowan_relish|1|rowan_berry:3,garlic:1|heart:hollis:5
 cook|frost_sorbet|1|frost_berry:3,sugar:1,milk:1|card:market:900
 cook|lavender_shortbread|1|lavender:1,flour:1,sugar:1|heart:wren:2
+forge|copper_broadsword|1|copper_bar:5,wood:10,coal:3|combat:1
+forge|copper_helm|1|copper_bar:3,sap:4|combat:1
+forge|copper_mail|1|copper_bar:6,sap:6,fiber:10|combat:1
+forge|copper_boots|1|copper_bar:2,sap:4,fiber:10|combat:1
+forge|iron_broadsword|1|iron_bar:5,wood:15,coal:5|combat:3
+forge|iron_helm|1|iron_bar:3,sap:6|combat:3
+forge|iron_mail|1|iron_bar:6,sap:8,fiber:20|combat:3
+forge|iron_boots|1|iron_bar:2,sap:6,fiber:15|combat:3
+forge|silver_broadsword|1|silver_bar:5,hardwood:3,coal:8|combat:5
+forge|silver_helm|1|silver_bar:3,sap:8|combat:5
+forge|silver_mail|1|silver_bar:6,sap:10,fiber:30|combat:5
+forge|silver_boots|1|silver_bar:2,sap:8,fiber:20|combat:5
+forge|gold_broadsword|1|gold_bar:5,hardwood:5,coal:10|combat:6
+forge|gold_helm|1|gold_bar:3,sap:10|combat:6
+forge|gold_mail|1|gold_bar:6,sap:12,fiber:40|combat:6
+forge|gold_boots|1|gold_bar:2,sap:10,fiber:25|combat:6
+forge|glimmer_broadsword|1|glimmer_bar:3,hardwood:8,ember_ash:5|combat:8
+forge|glimmer_helm|1|glimmer_bar:2,sap:12|combat:8
+forge|glimmer_mail|1|glimmer_bar:4,sap:14,fiber:50|combat:8
+forge|glimmer_boots|1|glimmer_bar:1,sap:12,fiber:30|combat:8
 # process: machine|output|count|input|minutes
 furnace|copper_bar|1|copper_ore:5,coal:1|30
 furnace|iron_bar|1|iron_ore:5,coal:1|90

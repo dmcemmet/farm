@@ -58,7 +58,7 @@ pub struct Extra {
 }
 
 /// People who pass through a story without moving in.
-pub const STRANGERS: [(&str, &str, &str); 10] = [
+pub const STRANGERS: [(&str, &str, &str); 11] = [
     ("pell", "Mrs Pell", "skin:e4bc9c hair:bun haircol:b8b0a8 eye:5a6a5a top:vest topcol:9a6a44 under:f0e8d4 bottom:4a4644 acc:glasses,square,wrinkles,pencil,tilt-2,soft build:stout"),
     ("captain", "Captain Wray", "skin:a8704c hair:braid haircol:c8c4bc eye:4a6a6a top:coat topcol:6a3a34 under:f0e8d8 bottom:3a3a3c acc:hat_captain,earrings,square,keen,wrinkles,tilt2,smirk build:tall"),
     ("surveyor", "Mr Plimm", "skin:f0d0b4 hair:swept haircol:6a5a4a eye:5a6a6a top:coat topcol:6a6e68 under:f4f0e4 bottom:4a4a48 acc:glasses,bowtie,pencil,long,tilt-2,shy build:lanky"),
@@ -67,7 +67,9 @@ pub const STRANGERS: [(&str, &str, &str); 10] = [
     ("thomas", "Thomas Marlow", "skin:d8a888 hair:balding haircol:b0a898 eye:5a6a5a top:vest topcol:7a6a4a under:f0e8d4 bottom:4a4440 acc:beard,hat_flat,round,bignose,tilt2,soft build:stout"),
     ("marta", "Marta", "skin:8a5a3c hair:ponytail haircol:2e2420 eye:6a5a3a top:shirt topcol:b89048 under:f4ecd8 bottom:4a5a5a acc:neckerchief,badge,round,keen,tilt3,grin build:petite"),
     ("torsten", "Torsten Vey", "skin:e4c4a8 hair:tied haircol:e8e6e0 eye:e0a428 top:coat topcol:3c3836 under:5c4a3c bottom:34302e acc:twoswords,slash,stubble,square,thickbrow,keen,stern,tallboots,tilt4,masc build:broad"),
-    ("listener", "The First Listener", "skin:d8d0c4 hair:flow haircol:e4e0dc eye:8a9890 top:robe topcol:a8a298 under:dcd6c8 bottom:a8a298 acc:long,wrinkles,tilt-3,wistful,fem build:adult"),
+    // out of the feathers, and then in what her neighbours could spare
+    ("princess", "Morwen", "skin:f0d2bc hair:flow haircol:a86a3c eye:4a8a66 top:dress topcol:2e6a50 under:e0c070 bottom:2e6a50 acc:circlet,gown,pearls,long,roundeyes,freckles,tilt-3,wistful,fem build:adult"),
+    ("morwen", "Morwen", "skin:f0d2bc hair:braid haircol:a86a3c eye:4a8a66 top:sweater topcol:c08a48 under:f0e6d0 bottom:5c5648 acc:skirt,tallboots,long,roundeyes,freckles,tilt-3,soft,fem build:adult"),
     ("tom", "Tom Stone", "skin:d0a078 hair:crew haircol:5a4638 eye:5a5a4a top:vest topcol:7a5a40 under:e8dcc4 bottom:4a4440 acc:hat_flat,neckerchief,round,thickbrow,rosy,tilt-3,grin build:broad"),
 ];
 pub fn stranger(id: &str) -> Option<&'static (&'static str, &'static str, &'static str)> {
@@ -495,6 +497,24 @@ impl World {
                     break;
                 }
                 "label" => {}
+                // next to you, or wherever he is standing already
+                "beside" => {
+                    let (x, y) = (self.p.x, self.p.y);
+                    let n = self.lodger().filter(|n| n.map == self.p.map && (n.x - x).abs() + (n.y - y).abs() < 60.0);
+                    let (ax, ay) = n.map_or((x + 24.0, y), |n| (n.x, n.y));
+                    s.actors.push(Actor::at(w[0].into(), ax, ay, Dir::of(x - ax, y - ay)));
+                    self.p.dir = Dir::of(ax - x, ay - y)
+                }
+                "lodge" => {
+                    self.stats.insert("hunter_stay_day".into(), self.day + 1);
+                    self.stats.insert("hunter_stay_year".into(), self.year());
+                }
+                "hire" => {
+                    if !self.hire() {
+                        let l = format!("label {}", w[0]);
+                        s.pc = s.script.iter().position(|x| *x == l).unwrap_or_else(|| panic!("no {l} in {}", s.id))
+                    }
+                }
                 "unless" => {
                     if !self.flag(w[0]) {
                         let l = format!("label {}", w[1]);
@@ -594,6 +614,15 @@ impl World {
                 }
                 "mana" => self.p.mana = (self.p.mana + w[0].parse::<f32>().unwrap()).min(self.p.max_mana),
                 "renown" => self.add_renown(w[0].parse().unwrap()),
+                // everybody to bed: the day is over, as if you had gone by yourself
+                "rest" => {
+                    self.check_quests();
+                    if !self.freeze_time {
+                        self.min = self.min.min(1439.0);
+                        self.end_day(false)
+                    }
+                    return;
+                }
                 "end" => {
                     self.check_quests();
                     if self.p.map == MapId::Mine && self.mine.is_none() {

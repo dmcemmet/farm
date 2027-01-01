@@ -396,6 +396,7 @@ impl World {
             }
         }
         self.works_overnight();
+        self.hunter_night();
         self.place_npcs_for_day();
         self.place_animals();
         self.roll_requests();

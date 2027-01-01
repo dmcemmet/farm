@@ -105,6 +105,7 @@ impl World {
                 ladder: f.ladder,
                 start,
                 friend,
+                spared: false,
             })
         });
         for (n, (map, at, dir, path, goal, (line_no, stroll, wait, pause))) in self.npcs.iter_mut().zip(m.folk) {
@@ -118,6 +119,7 @@ impl World {
         self.dents = m.dents.into_iter().collect();
         self.breaking = m.breaking;
         (self.p.swim, self.p.seat, self.acc_min) = (m.swim, m.seat, m.acc_min);
+        self.find_company();
         true
     }
 }

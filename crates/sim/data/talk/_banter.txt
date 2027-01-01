@@ -743,3 +743,37 @@ b: Don't.
 [* *] hot
 a: I'm not moving until six.
 b: Move over, then.
+[barnaby dot] f.hunter_stays
+barnaby: Is he in his corner?
+dot: He's been waving at you, love.
+[gus dot] f.hunter_stays
+gus: TEN dumplings today!
+dot: Then make twelve tomorrow. He's too polite to ask.
+[mina toby] f.hunter_stays
+mina: You could say good morning to him.
+toby: I did. From the cellar.
+[pim poppy] f.hunter_stays
+pim: Go and touch the sword.
+poppy: YOU go and touch the sword.
+[* *] f.hunter_stays
+a: I feel a good deal safer with him about.
+b: So do I. Is he looking?
+[* *] f.hunter_stays
+a: He's very well-mannered.
+b: So's the cat. I still wouldn't be a mouse.
+[dot gus] f.hunter_stays
+dot: She's in the bath again.
+gus: GOOD! More soup!
+[poppy pim] f.hunter_stays
+poppy: She's three hundred. Do we have to say 'ma'am'?
+pim: She said we could say 'Mo'.
+[percival juniper] f.hunter_stays
+percival: She says that the Battle of the Ford was an argument about a goat.
+juniper: I've got a whole ROOM about that battle!
+[* *] f.hunter_stays
+a: The princess asked me how I was.
+b: What did you say?
+a: 'Fine.' She didn't believe me. It took till supper.
+[* *] f.hunter_stays
+a: Do we bow to her, or not?
+b: I nodded. She nodded. It went on for a while.

@@ -82,6 +82,8 @@ y5+b: Ottilie sent me her congratulations. It said, 'Adequate.' I've read it to 
 y2+b: Jory paid for a hat. Then he paid for another hat. I've given him a card. After nine hats, he gets a string.
 f.varley_here+!f.varley_over: I checked Mr Varley's figures. The three hundred wages are real. But the smoke would ruin every crop within five miles, and he hasn't written that down anywhere.
 f.varley_over: Mr Varley pays for everything in full, and he waits for his receipt. He's my favourite customer. Don't tell the others.
+f.hunter_stays: He pays in old coins, and he never asks for change. He's my best customer. I do wish he'd make a noise when he comes in.
+f.hunter_stays: Morwen's been in. She wanted to know what everything was for. It took three hours, and I found out that I don't know about the thing on the third shelf, either.
 hot: I've sold every fan in the shop. I'm down to selling people the paper bags and letting them wave those.
 == Closed on Wednesdays :: Mina disappears every Wednesday and won't say where.
 - We're closed on Wednesdays. When people ask me why, I tell them that it's stocktaking. It isn't stocktaking.

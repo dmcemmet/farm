@@ -75,6 +75,8 @@ hot: Everything's in the back with its feet in cold water. Me as well. That's wh
 a+hot: Cut them before the sun's up, today. By nine o'clock they've all got their heads down. I know how they feel.
 b+hot: I carried Hesper's shopping home. And then I carried Hesper. She says that it was the heat. She was waving at people.
 c+hot: Don't go back out to that field until four. I mean it. Sit in here with the ferns. They like somebody to breathe on them.
+f.hunter_stays: I sold him a posy. I didn't ask who it's for, and my hands shook so much that I gave him two. He's brought one back.
+f.hunter_stays: She asked me which flower means 'sorry that it took so long'. There isn't one. We've decided on the snowdrop.
 == One Good Bunch :: Magnus taught you how to tie a bunch of flowers.
 - Hold your hand out. Like that, in a ring. That's your vase. Now put one in, and then lay the next one across it. Always the same way round.
 * His hands are as big as plates, and there are old white lines across all the knuckles. He puts a stem between your fingers as if it were asleep.

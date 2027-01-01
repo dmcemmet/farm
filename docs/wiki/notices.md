@@ -322,7 +322,7 @@ From [Gideon](villagers/gideon.md), from Spring 3, year 2.
 2. Ask Greta what a cave bat sounds like. *(Talk to [Greta](villagers/greta.md))*
 3. Tell Gideon what Greta said. *(Talk to [Gideon](villagers/gideon.md))*
 
-**Reward:** <img src="img/items/cheese.png" alt="" width="24">&nbsp;[Cheese](items.md#cheese) ×3, 900g
+**Reward:** <img src="img/items/trophy_helm.png" alt="" width="24">&nbsp;[Page Ninety](items.md#trophy_helm), <img src="img/items/cheese.png" alt="" width="24">&nbsp;[Cheese](items.md#cheese) ×3, 900g
 
 ## Harbour Notices
 
@@ -631,6 +631,6 @@ From [Sable](villagers/sable.md), from Spring 2, year 1.
 6. Bring Sable a silver bar for the oil. *(Bring <img src="img/items/silver_bar.png" alt="" width="24">&nbsp;[Silver Bar](items.md#silver_bar) to [Sable](villagers/sable.md))*
 7. Bring Sable 3 bat wings for the draught. *(Bring <img src="img/items/bat_wing.png" alt="" width="24">&nbsp;[Bat Wing](items.md#bat_wing) ×3 to [Sable](villagers/sable.md))*
 8. Go to the Whisperwood after dark, and help Sable and Torsten with the pot.
-9. Meet Torsten in the Mausoleum after eight in the evening. He wants combat level 6, and a gold sword or something as good.
+9. Meet Torsten in the Mausoleum after eight in the evening. He wants combat level 6, a gold sword and silver armour, or something as good.
 
 **Reward:** 1200g, <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×3

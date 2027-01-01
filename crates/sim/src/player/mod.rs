@@ -248,6 +248,9 @@ impl World {
                 sp *= 1.15
             }
             sp *= 1.0 + self.p.buff("speed") as f32 * 0.12 + if self.charm("walking_boots") { 0.08 } else { 0.0 };
+            if self.trick(crate::wear::Trick::Swift) {
+                sp *= 1.12
+            }
             if self.p.stamina <= 0.0 {
                 sp *= 0.6
             }

@@ -37,7 +37,27 @@ pub(super) fn everybody() -> String {
     }
     table(&mut o, "House | Who lives there", homes.iter().map(|(m, v)| format!("{} | {}", place(*m), list(v, |i| who(*i)))));
     o.push_str("## Passing through\n\nThese turn up in the story and don't stay: ");
-    let _ = writeln!(o, "{}.", list(&sim::event::STRANGERS, |s| s.1.to_string()));
+    let mut names: Vec<_> = sim::event::STRANGERS.iter().map(|s| s.1).collect();
+    names.dedup();
+    let _ = writeln!(o, "{}.\n", list(&names, |s| s.to_string()));
+    o.push_str(
+        "### The lodgers at the inn\n\nOnce [the man with two swords](@/story.md) has done what he came for, Torsten and Morwen live at the inn until the \
+         next spring.\n\nTorsten has breakfast and supper at the corner table, and walks the Whisperwood by day. About one day in three he goes down \
+         [the mine](@/mine.md), and you can run into him there. For a price he'll go down with you for a day: talk to him. People like him, but they'd \
+         rather not stand too close.\n\nMorwen sits at the same table. On dry mornings he shows her the town, and in the afternoon she's at the playground. \
+         Everybody says good morning to her. Each of them has evenings when there's something they want to tell you, a week or so apart.\n\n",
+    );
+    table(
+        &mut o,
+        "Something new to Morwen | What she makes of it",
+        sim::stay::SIGHTS
+            .iter()
+            .zip(["The postbox", "A bicycle", "The pump", "The fountain", "The notice board", "The slide"])
+            .map(|(s, n)| {
+                let t = s.2.replace("[happy]", "");
+                format!("{n} | {t}")
+            }),
+    );
     o
 }
 fn home_of(n: &NpcDef) -> MapId {

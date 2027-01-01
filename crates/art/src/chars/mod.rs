@@ -183,11 +183,19 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             im.rect(c + 8, ty - 8, 3, 2, ramp(0x7a4a30)[1])
         }
     }
-    // two scabbards crossed on the back, with a hilt up over each shoulder
+    // two scabbards crossed on the back, with a hilt up over each shoulder; only the plain one when the silver is out
+    let drawn = has("onesword");
     let blades = |im: &mut Img| {
-        for (k, (wrap, steel)) in [(0x6a4630u32, 0xd8dce0u32), (0x3c3430, 0x9c9488)].into_iter().enumerate() {
+        for (k, (wrap, steel)) in [(0x6a4630u32, 0xd8dce0u32), (0x3c3430, 0x9c9488)].into_iter().enumerate().skip(drawn as usize)
+        {
             let k = k as i32;
-            let (dx, dy) = if side { (-6 - k * 3, k * 2) } else { (0, 0) };
+            let (dx, dy) = if side && !drawn {
+                (-6 - k * 3, k * 2)
+            } else if side {
+                (-7, 1)
+            } else {
+                (0, 0)
+            };
             let over = |x: i32| if k == 1 { 2 * c - 2 - x } else { x };
             let at = |t: i32| {
                 let y = ty - 7 + dy + t;
@@ -218,7 +226,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             }
         }
     };
-    if has("twoswords") && !back && pose != Pose::Bust {
+    if (drawn || has("twoswords")) && !back && pose != Pose::Bust {
         blades(&mut im)
     }
     let blen = match hs {
@@ -365,9 +373,10 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     }
     let (wl, wr) = half(th - 1);
     if robe {
-        let hem = gy - if l.top == "robe" { 1 } else { 4 };
+        let hem = gy - if l.top == "robe" || has("gown") { 1 } else { 4 };
+        let flare = if has("gown") { 4 } else { 3 };
         for y in ly - 2..hem {
-            let k = (y - ly + 2) * 3 / 10;
+            let k = (y - ly + 2) * flare / 10;
             let sw = if step && y > hem - 5 {
                 if f == 1 {
                     1
@@ -682,7 +691,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         im.rect(c - 4, ty + 6, 2, 3, w[3]);
         im.rect(c - 1, ty + 5, 1, 6, w[1]);
     }
-    if has("twoswords") && back {
+    if (drawn || has("twoswords")) && back {
         blades(&mut im)
     }
     if has("wings") && back {

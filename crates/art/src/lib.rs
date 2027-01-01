@@ -1,4 +1,5 @@
 //! Procedural 16-bit style artwork. Nothing is loaded from disk: every sprite is drawn by code.
+pub mod armour;
 pub mod beasts;
 pub mod blooms;
 pub mod build;

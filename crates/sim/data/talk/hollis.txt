@@ -83,6 +83,8 @@ winter+b: Tamsin came down in this weather to borrow some hay! It's for her swal
 y5+c: I voted for Mina. Don't tell Mina. She'd say that it was a poor business decision.
 f.varley_here+!f.varley_over: Mr Varley owns my loan now, so I guess he owns half a barn. He didn't want to meet the cows. I didn't care for that.
 f.varley_over: The barn's all mine again! I told the cows. They took it well.
+f.hunter_stays: His mare's in with my goats. Nice manners on her. I don't ask him about his. The dogs go under the porch when he comes.
+f.hunter_stays: Morwen came to see the cows. She curtsied. Bluebell did something back. I'm not saying that it was a curtsy.
 hot: I've hosed the cows. Now they won't let me stop.
 == The Spare Room :: Hollis and Edda have a room that nobody uses.
 - Now, don't you go telling Edda that I showed you this. It's just a room. It gets the sun of a morning.

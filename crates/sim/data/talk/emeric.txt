@@ -77,6 +77,7 @@ y4+c: Ambrose left me his tools. In his way. He just moved the box a bit closer 
 b: Rufus tied his bag up with string for eight years. I couldn't watch it any more. It's only a buckle.
 f.varley_here+!f.varley_over: He wanted iron for his chimney. I said I was busy. I'm not.
 f.varley_over: That watch. I'd like to get it going one day. Don't tell him.
+f.hunter_stays: He brought me a sword to sharpen. It didn't need it. I think that he wanted to sit by the fire. ...I locked the door after. I don't know why.
 hot: It's cooler by the forge. That's how hot it is.
 == The Bottom Drawer :: Emeric makes delicate things in secret.
 - Don't open that. That's... you've opened it.

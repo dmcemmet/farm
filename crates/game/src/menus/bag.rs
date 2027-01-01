@@ -230,16 +230,18 @@ pub(super) fn items(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let gx = b.x + (b.w - 252) / 2;
     let hit = inv_grid(cx, w, gx, b.y + 2, &|_| false);
     if let Some((i, alt)) = hit {
-        click_stack(&mut w.p.inv[i], &mut mem.hand, alt);
-        cx.sfx.push("ui_ok")
+        if !(alt && mem.hand.is_none() && w.put_on(i)) {
+            click_stack(&mut w.p.inv[i], &mut mem.hand, alt);
+            cx.sfx.push("ui_ok")
+        }
     }
     let y = b.y + 76;
     // the farmer
     cx.well(r(b.x + 2, y, 72, 118));
-    let l = w.p.avatar.look();
-    cx.face(&l, "happy", b.x + 4 - 15, y + 2, false);
+    cx.face(&w.p.avatar.look(), "happy", b.x + 4 - 15, y + 2, false);
+    worn(cx, w, mem, b.x + 77, y);
     cx.text_mid(b.x + 38, y + 102, &w.p.name.clone(), INK);
-    let x = b.x + 82;
+    let x = b.x + 104;
     cx.text(x, y + 2, &format!("{} Farm", w.p.farm), INK);
     cx.text(x, y + 14, &format!("{} {}, Year {}", SEASONS[w.season()], w.dom(), w.year()), SOFT);
     cx.gold(x, y + 27, w.p.gold, INK);
@@ -290,6 +292,42 @@ pub(super) fn items(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         cx.stack(w, &h, px, py);
     }
     Out::Stay
+}
+
+/// What you have on: a place each for the head, the body and the feet.
+fn worn(cx: &mut Cx, w: &mut World, mem: &mut Mem, x: i32, y: i32) {
+    use sim::wear::*;
+    for (i, (slot, name)) in SLOTS.into_iter().enumerate() {
+        let s = w.p.worn[i].map(|i| Stack::new(i, 1));
+        let yy = y + i as i32 * 24;
+        let q = cx.slot(w, key("worn", &[i as u32]), x, yy, s.as_ref(), false, false);
+        if s.is_none() {
+            // what would go here, faintly
+            let g = it(["iron_helm", "iron_mail", "iron_boots"][i]);
+            let g = cx.sprite("item", &[g.0 as u32], || art::items::icon(g));
+            cx.f.ui.push(quad(g, x + 2, yy + 2).flat(0x30d8c8a8));
+            if q.hot {
+                cx.tip = Some((name.into(), String::new()))
+            }
+        }
+        if q.alt && mem.hand.is_none() {
+            w.take_off(slot);
+        } else if q.click {
+            match &mem.hand {
+                None => mem.hand = w.p.worn[i].take().map(|i| Stack::new(i, 1)),
+                Some(h) if h.n == 1 && wear(h.id.key()).is_some_and(|k| k.slot == slot) => {
+                    let new = h.id;
+                    mem.hand = w.p.worn[i].replace(new).map(|i| Stack::new(i, 1));
+                    cx.sfx.push("clank")
+                }
+                _ => cx.sfx.push("deny"),
+            }
+        }
+    }
+    let g = w.p.guard();
+    if g > 0 {
+        cx.text_mid(x + 10, y + 74, &format!("-{g}%"), GREEN)
+    }
 }
 
 pub fn click_stack(slot: &mut Option<Stack>, hand: &mut Option<Stack>, alt: bool) {
