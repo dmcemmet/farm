@@ -138,7 +138,11 @@ impl World {
     }
     /// The house is still a ruin, or not there at all.
     pub fn shut(&self, m: MapId) -> bool {
-        SITES.iter().any(|s| s.shut == Some(m) && self.stage(s.id) != Stage::Done)
+        SITES.iter().any(|s| s.shut == Some(m) && self.stage(s.id) != Stage::Done) || m == MapId::Tent && !self.camp()
+    }
+    /// Has somebody pitched a tent by the river? He comes over the hills in the second spring.
+    pub fn camp(&self) -> bool {
+        self.year() >= 2
     }
     /// Where the builders are: (the town's job, the farm's).
     pub(crate) fn building_at(&self) -> (Option<&'static Site>, Option<&'static Site>) {
@@ -153,6 +157,9 @@ impl World {
         // he is somebody to be on terms with only once it is all over
         if npc == "varley" {
             return !self.flag("varley_named");
+        }
+        if npc == "gideon" {
+            return !self.camp();
         }
         SITES.iter().any(|s| s.folk.contains(&npc) && self.stage(s.id) != Stage::Done)
     }

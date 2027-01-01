@@ -78,6 +78,7 @@ spring+b: Barnaby brings me a clock that's 'a little behind'. I tell him that it
 fall+b: Jory wanted a watch that floats. I've made one. It tells the time perfectly. It's only that you have to go and get it.
 winter+b: Percival and I are marking the shadow on the school wall, once a week, for a year. The children think that it's science. It's really just two men who enjoy a line.
 y5+c: Poppy asked me how I know that a clock isn't lying. I said, 'You ask another clock.' She said, 'So it's a jury.' I've repeated that to everyone.
+hot: Metal swells in this. Every clock in town's a minute out, and each of them thinks that it's the others.
 == The Lost Hour :: Every clock in the town lost the same hour, once.
 - I should like to show you my worst failure. It's in this book, where I write down every clock that I've ever mended, and what was wrong with it.
 * He turns to a page thirty years old. There are nineteen clocks on it. Against each one he has written: 'Stopped 11.04. Restarted 12.04. No fault found.'

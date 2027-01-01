@@ -73,6 +73,7 @@ party+a: Farmer! Get in here! Nobody sits down before nine on a Friday!
 winter: Snow on the sea's a funny thing. It never settles. I respect that.
 b: Bettany still does my buttons up in the street. I'm a grown woman, and I've got my own boat, and I just stand there and let her.
 f.varley_here+!f.varley_over: You need the dark to sail at night. Your eyes get used to it. One lamp like his, and you're blind for half an hour.
+hot: The pitch has gone soft in the seams. I can't work, she can't float, so we're both just sitting here.
 == The One to Leave In :: Maren is building a boat that could take her away for good.
 - This boat's different from the others. She's got a proper keel and a dry locker, so you could take her anywhere. Even a long way.
 - I've not told people that part. They'd all get kind about it.

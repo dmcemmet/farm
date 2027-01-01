@@ -401,3 +401,23 @@ zephyrine.7: Dziewczyna imieniem Tilly zapytała, czemu brzydki wazon stoi z prz
 zephyrine.8: To ona jest na rysunku w muzeum, tym sprzed dwustu lat. Droga nie liczy dni, dopóki się nią jedzie.
 zephyrine.9: Bez powodu zatrzymała wóz nad rzeką, zdjęła buty i szuflada zrobiła klik.
 zephyrine.10: Wóz ma teraz Tilly. Zephyrine kupiła krzesło i powiedziała: „Do zobaczenia jutro”.
+magnus.1: Magnus pokazał ci, jak wiązać bukiet. Kwiaty stoją, bo opierają się o siebie.
+magnus.2: Przez szesnaście lat walczył na jarmarkach i nazywali go Ściana. Wygrał sześćdziesiąt jeden razy. Dziś liczy to inaczej: sześćdziesiąt jeden osób, które leżały.
+magnus.3: Ostatni, którego uderzył, to Danny Crewe. Nie budził się dziewięć dni. Magnus przyniósł mu białe lilie, a pielęgniarka powiedziała, do czego są.
+magnus.4: Stara kwiaciarka, pani Abel, kazała mu przynosić to, co rośnie na dworze, żeby śpiący wiedział, jaki jest dzień. Od tamtej pory sprzedaje tylko to, co kwitnie.
+magnus.5: Trzyma zeszyt z nazwiskami wszystkich sześćdziesięciu jeden ludzi, z którymi walczył. Każdy dostaje na urodziny kwiaty. Bez karteczki.
+magnus.6: Do gospody przyszedł marynarz, który chciał się bić ze Ścianą. Magnus zapytał go, jaki kwiat lubi jego mama. Cała sala stanęła po stronie Magnusa.
+magnus.7: W niedziele zanosi kwiaty na groby, na które nikt nie chodzi. Ty zajmujesz się tym z napisem „Ukochana”.
+magnus.8: Danny Crewe też przysłał kwiaty, z karteczką: „Słyszałem cię”.
+magnus.9: Danny przyjechał w odwiedziny. Zły był tylko o te trzydzieści sekund. Magnus nauczył go trzymać łodygę.
+magnus.10: W tygodniu, w którym przyjecha{łeś|łaś} do Wickmere, posiał lilię, która kwitnie raz w życiu. Czekał na nią dziesięć lat i dał ją tobie.
+gideon.1: Gideon pisze atlas potworów. Rysuje je z kawałków, które ludzie mu przynoszą. Dopiski na marginesach zrobił ktoś inny.
+gideon.2: Smok z Coldwater był traszką. Ludzie mieli już chorągiewki, więc nic im nie powiedział.
+gideon.3: Jego czajnik jest na dwa kubki i zawsze nalewa do obu, nawet kiedy jest sam.
+gideon.4: Poszedł z tobą pod kopalnię, ale nie mógł wejść. Opowiada ludziom, że był w stu kopalniach. Był w jednej.
+gideon.5: Jego brat Hal schodził do kopalni, a on zostawał na górze i rysował to, co Hal znalazł. Hal zginął w Szarych Turniach. Pod dachem Gideon nie zaśnie.
+gideon.6: Przy śluzach jego brat dopisał: „Lubi ser”. Gideon zawsze myślał, że to zmyślone. Poppy udowodniła, że Hal miał rację.
+gideon.7: Wszedł do kopalni, trzymając cię za rękaw, aż do pierwszej lampy. Zostawił tam dla brata kawałek sera.
+gideon.8: Wiatr porwał mu namiot, a Dot poprosiła, żeby popilnował chleba. Spał pod dachem, do dziesiątej rano.
+gideon.9: Książka wyszła drukiem. Na okładce jest „Marrick i Marrick”. Dla Hala, który wchodził, i dla ciebie, bo wracasz.
+gideon.10: Co wiosnę liczył śledzie od namiotu i ruszał w drogę. Teraz dał ci je do schowania, a Bram robi mu półkę.

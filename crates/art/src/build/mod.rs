@@ -4,6 +4,7 @@ use crate::canvas::*;
 use std::f32::consts::PI;
 
 mod farmstead;
+mod flowers;
 mod outskirts;
 pub mod signs;
 pub mod terrace;
@@ -1031,6 +1032,7 @@ pub fn chimney_at(kind: &str) -> Option<(i32, i32)> {
         "gablehouse" => (102, 10),
         "lamphouse" => (24, 12),
         "lodge" => (70, 12),
+        "florist" => (84, 12),
         "school" => (132, 14),
         _ => return None,
     })
@@ -1060,6 +1062,8 @@ pub fn height(kind: &str) -> Option<i32> {
         "lamphouse" => 106,
         "hermitage" => 100,
         "lodge" => 108,
+        "florist" => 112,
+        "tent" => 74,
         "hulk" => 146,
         "coop" => 106,
         "barn" => 130,
@@ -1091,6 +1095,8 @@ fn heights_are_right() {
         "lamphouse",
         "hermitage",
         "lodge",
+        "florist",
+        "tent",
         "hulk",
         "coop",
         "barn",
@@ -1156,6 +1162,8 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "postoffice" => (3, 5, 58, 1),
         "witchhut" => (7, 4, 50, 3),
         "lodge" => (5, 4, 32, 2),
+        "florist" => (6, 4, 36, 2),
+        "tent" => (4, 3, 14, 1),
         "hulk" => (11, 4, 70, 3),
         "hermitage" => (6, 4, 24, 3),
         "coop" => (6, 4, 30, 2),
@@ -1186,6 +1194,8 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "lamphouse" => outskirts::lamphouse,
         "witchhut" => outskirts::witchhut,
         "lodge" => outskirts::lodge,
+        "florist" => flowers::florist,
+        "tent" => flowers::tent,
         "hulk" => wreck::hulk,
         "hermitage" => outskirts::hermitage,
         "coop" => farmstead::coop,

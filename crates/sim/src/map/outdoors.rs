@@ -127,6 +127,9 @@ pub(super) fn town() -> Map {
     {
         m.path(&[(x, y0), (x, y1)], 2, G::Cobble)
     }
+    // the flower shop, between the rose garden and the street
+    m.path(&[(61, 62), (71, 62)], 2, G::Cobble);
+    m.rect(59, 62, 3, 2, G::Cobble);
     // the duck pond, the doctor's herb garden and the bowls court
     m.blob(78, 35, 3, 2, G::Water);
     m.rect(65, 67, 1, 6, G::Dirt);
@@ -163,6 +166,12 @@ pub(super) fn town() -> Map {
     m.building("carpenter", 12, 30, 9, 5, 4, Carpenter);
     m.building("ranch", 10, 50, 9, 5, 4, Ranch);
     m.building("bakery", 73, 26, 8, 4, 3, Bakery);
+    m.building("florist", 66, 58, 6, 4, 2, Florist);
+    // brambles, until somebody clears them and camps there
+    m.building("tent", 41, 59, 4, 3, 1, Tent);
+    m.prop("camp_fire", 46, 62, 1, 1, true);
+    m.prop("camp_seat", 48, 62, 1, 1, true);
+    m.prop("camp_line", 47, 59, 3, 1, true);
     m.prop("bandstand", 51, 77, 5, 3, true);
     m.prop("lantern_tower", 104, 74, 5, 3, true);
     m.prop("fountain", 57, 49, 3, 2, true);
@@ -245,7 +254,7 @@ pub(super) fn town() -> Map {
         (65, 46),
         (51, 56),
         (65, 56),
-        (60, 63),
+        (60, 64),
         (56, 83),
         (60, 84),
         (75, 53),
@@ -364,6 +373,8 @@ pub(super) fn town() -> Map {
         ("herbs", 65, 68),
         ("bowls", 86, 69),
         ("shore", 98, 20),
+        ("roses", 78, 56),
+        ("camp", 47, 62),
     ] {
         m.spot(n, x, y)
     }

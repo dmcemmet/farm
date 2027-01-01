@@ -39,6 +39,63 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.blob(&[(12.0, 8.0 - f), (14.5, 14.0), (13.0, 18.0), (10.5, 18.0), (9.5, 13.0)], rgb(0xffe070))
             }
         }
+        // the camp by the river: brambles until there is one
+        "camp_fire" | "camp_seat" | "camp_line" if var == 0 => {
+            if kind == "camp_line" {
+                im = Img::new(50, 26);
+                for (k, x) in [0, 12, 24].into_iter().enumerate() {
+                    im.blit(&draw(&Ask { kind: "bush", var: k as u32 * 7 + 2, ..*ask })?, x, 1)
+                }
+                return Some(im);
+            }
+            return draw(&Ask { kind: "bush", var: if kind == "camp_fire" { 5 } else { 11 }, ..*ask });
+        }
+        "camp_fire" => {
+            // the kettle hangs over it from three sticks
+            im = Img::new(28, 38);
+            im.blit(&draw(&Ask { kind: "campfire", season: 0, ..*ask })?, 2, 12);
+            for (x0, x1) in [(3, 13), (25, 15), (14, 14)] {
+                im.line(x0, if x0 == 14 { 24 } else { 35 }, x1, 2, rgb(0x7c5c40));
+                im.line(x0 + 1, if x0 == 14 { 24 } else { 35 }, x1 + 1, 2, rgb(0x54402f))
+            }
+            im.line(14, 4, 14, 12, rgb(0x3c3a42));
+            im.ball(14.0, 16.0, 4.6, 3.8, 0x5c6468);
+            im.rect(12, 11, 5, 1, rgb(0x34363c));
+            im.line(18, 16, 21, 13, rgb(0x5c6468));
+            snowy = false
+        }
+        "camp_seat" => {
+            // a folding stool with a sketchbook on it
+            im = Img::new(18, 20);
+            for (a, b) in [(3, 14), (14, 3)] {
+                im.thick(a as f32, 18.0, b as f32, 8.0, 0.9, w[1])
+            }
+            im.rect(2, 7, 14, 3, rgb(0xa85c48));
+            im.rect(2, 7, 14, 1, rgb(0xcc8068));
+            im.poly(&[(4.0, 5.0), (12.0, 4.0), (14.0, 7.0), (5.0, 8.0)], rgb(0xf4ecd8));
+            im.line(7, 6, 11, 6, rgb(0x6c5c50))
+        }
+        "camp_line" => {
+            // both shirts
+            im = Img::new(50, 34);
+            for x in [2, 46] {
+                im.rect(x, 4, 2, 29, w[2]);
+                im.rect(x, 4, 1, 29, w[3])
+            }
+            for x in 3..47 {
+                let y = 6 + ((x - 25) * (x - 25) - 484) / -150;
+                im.set(x, y, rgb(0xe8dcc0))
+            }
+            for (x, c) in [(9, 0xc8a868u32), (27, 0x8a9c84)] {
+                let r = ramp(c);
+                let y = 9 + (frame as i32 % 2);
+                im.rect(x, y, 13, 4, r[3]);
+                im.rect(x + 2, y, 9, 14, r[2]);
+                im.rect(x + 2, y, 2, 14, r[3]);
+                im.rect(x + 9, y, 2, 14, r[1]);
+                im.rect(x + 5, y, 3, 2, r[0])
+            }
+        }
         "wildflowers" => {
             im = Img::new(18, 20);
             blossom(&mut im, 1, 5, 16, 11, season, var);
@@ -389,6 +446,9 @@ pub fn gathered(d: &sim::data::ItemDef, look: u32) -> Option<Img> {
                     }
                 } else {
                     let (x, y) = (x as f32, top as f32);
+                    if crate::blooms::head(&mut im, &d.id, x, y, if i < 2 { 0.62 } else { 0.52 }, d.a, d.b) {
+                        continue;
+                    }
                     im.ell(x, y + 0.6, 2.7, 2.2, ra[1]);
                     im.ell(x - 0.2, y, 2.6, 2.0, ra[2]);
                     im.set(x as i32 - 2, y as i32 - 1, ra[4]);

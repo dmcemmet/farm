@@ -226,3 +226,16 @@ pub fn seal_cost(floor: u32) -> Option<[(&'static str, u32); 2]> {
         _ => return None,
     })
 }
+/// What one in a good many of them has about it, by what the rest leave behind.
+pub const RARE: [(&str, &str); 8] = [
+    ("slime_goo", "slime_pearl"),
+    ("bat_wing", "echo_bone"),
+    ("clod_core", "clod_eye"),
+    ("crab_shell", "blue_claw"),
+    ("spore_cap", "queen_spore"),
+    ("ember_ash", "ember_heart"),
+    ("bone_shard", "gold_tooth"),
+    ("gloam_wisp", "gloam_eye"),
+];
+/// How often, and how often when somebody has asked for one.
+pub const RARELY: (f32, f32) = (0.03, 0.15);

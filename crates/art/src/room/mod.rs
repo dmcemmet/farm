@@ -7,6 +7,7 @@ mod aboard;
 mod byre;
 mod furniture;
 mod keepsakes;
+pub use keepsakes::bunch;
 mod trades;
 mod vaults;
 mod walls;
@@ -844,6 +845,7 @@ pub const KINDS: &[&str] = &[
     "canvases",
     "clocks",
     "oilcans",
+    "blooms",
     "lute",
     "cookbooks",
     "frogtank",

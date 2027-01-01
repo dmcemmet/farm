@@ -158,3 +158,19 @@ thornback: Raja kolczasta | Płaska, zła i cała w powodach, żeby ją puścić
 vault_key: Klucz do krypty | Żelazny, z wyciętą literą Q. Trzydzieści lat leżał w oliwie.
 testament: Testament Margery | Spisany przez kogoś, komu trzęsła się ręka.
 quiet_bell: Cichy dzwon | Nigdy nie zadzwonił. Zawsze jest ciepły.
+cowslip: Kluczyki | Pęk małych kluczyków. Drzwi jeszcze nikt nie znalazł.
+forget_me_not: Niezapominajka | Łatwo ją przeoczyć. Po to ma taką nazwę.
+oxeye: Złocień | Na noc przymyka oko, a przy śniadaniu znów je otwiera.
+honeysuckle: Wiciokrzew | Najmocniej pachnie wieczorem, kiedy jest na to czas.
+meadow_saffron: Zimowit | Wychodzi z ziemi bez jednego listka i wcale się nie wstydzi.
+goldenrod: Nawłoć | Ludzie zwalają na nią swoje kichanie. Jest niewinna.
+coltsfoot: Podbiał | Pierwsza żółć w roku, i to na poboczu najgorszej drogi.
+winter_jasmine: Jaśmin zimowy | Żółte gwiazdki na gołej gałązce. Nie chciało mu się czekać na liście.
+slime_pearl: Perła śluzu | Raz na trzydzieści śluzów któryś połknie coś, co mu się podoba, i już nie odda.
+echo_bone: Kostka echa | Tą kostką nietoperz słucha. Podnieś ją do ucha, a pokój zrobi się większy.
+clod_eye: Oko głaza | Mają jedno. Rzadko je otwierają.
+blue_claw: Niebieskie szczypce | Zwykle są czerwone. Nikt nie zapytał tego kraba, dlaczego on nie.
+queen_spore: Królewski zarodnik | Mruczy, jeśli położyć go obok innych grzybów.
+ember_heart: Żarzące serce | Ciepłe jak imbryk. Bije mniej więcej raz na minutę.
+gold_tooth: Złoty ząb | Ktoś był z niego kiedyś bardzo dumny.
+gloam_eye: Oko Pomroku | Zamknięte. Ma się wrażenie, że tylko z grzeczności.

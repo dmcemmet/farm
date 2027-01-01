@@ -136,6 +136,12 @@ impl World {
             let n = self.rng.range(1, 2) as u32;
             self.drop_px(x, y, Stack::new(it(k.loot), n))
         }
+        if let Some((_, part)) = RARE.iter().find(|r| r.0 == k.loot) {
+            let asked = self.requests.iter().any(|q| q.taken && q.item.key() == *part && self.p.count(q.item) < q.n);
+            if self.rng.chance(if asked { RARELY.1 } else { RARELY.0 }) {
+                self.drop_px(x, y, Stack::new(it(part), 1))
+            }
+        }
         if self.rng.chance(0.012) {
             self.drop_px(x, y, Stack::new(it("mana_drop"), 1))
         }

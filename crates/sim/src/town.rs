@@ -275,6 +275,20 @@ impl World {
                 ]);
                 add(pie, it(pie).def().price as i64 * 3 / 2);
             }
+            // nothing that isn't growing outside at this moment
+            "florist" => {
+                for c in crate::orders::grown_flowers(self.season()) {
+                    add(c.seeds.key(), c.seed_price as i64)
+                }
+                let mut r = Rng::mix(&[self.seed, self.day as u64, 71]);
+                let v = crate::orders::wild_flowers(self.season());
+                let f = v[r.below(v.len())];
+                add(f.key(), f.def().price as i64 * 3);
+                add("flower_pot", 240);
+                if self.npcs.iter().zip(&DATA.npcs).any(|(n, d)| d.romance && n.hearts() >= 6) {
+                    add("bouquet", 220)
+                }
+            }
             "smith" => {
                 for (i, p) in [("copper_ore", 45), ("iron_ore", 90), ("coal", 80)] {
                     add(i, p)
@@ -607,81 +621,13 @@ impl World {
     }
 
     // ---- requests & quests ----
-    pub fn roll_requests(&mut self) {
-        let day = self.day;
-        self.requests.retain(|r| r.until >= day);
-        let mut r = Rng::mix(&[self.seed, day as u64, 51]);
-        let want = if day == 0 {
-            2
-        } else if self.requests.len() < 3 && r.chance(0.65) {
-            1
-        } else {
-            0
-        };
-        let season = self.season();
-        for _ in 0..want {
-            let mut pool: Vec<(ItemId, u32)> = vec![(it("wood"), 15), (it("stone"), 15), (it("fiber"), 10)];
-            for c in DATA.crops.iter().filter(|c| c.seasons[season] && c.days() <= 9 && c.seed_price > 0 && day % 28 >= 5) {
-                pool.push((c.item, 3))
-            }
-            for f in DATA.fish.iter().filter(|f| f.seasons[season] && f.difficulty < 50 && !f.places.iter().any(|p| p == "mine"))
-            {
-                pool.push((f.item, 1))
-            }
-            let forage: &[&str] = [
-                &["wild_leek", "dandelion", "violet", "primrose", "wild_strawberry"],
-                &["wild_grape", "sweet_pea", "spiceberry", "bilberry", "field_poppy"],
-                &["hazelnut", "blackberry", "elderberry", "rose_hip", "crab_apple"],
-                &["winter_fern", "frost_berry", "crocus", "rowan_berry", "witch_hazel"],
-            ][season];
-            for f in forage {
-                pool.push((it(f), 2))
-            }
-            if self.deepest > 5 {
-                pool.push((it("copper_ore"), 8));
-                pool.push((it("slime_goo"), 5))
-            }
-            if self.deepest > 22 {
-                pool.push((it("iron_bar"), 1))
-            }
-            let (item, n) = r.pick(&pool);
-            let npcs: Vec<usize> = (0..DATA.npcs.len())
-                .filter(|i| {
-                    !matches!(DATA.npcs[*i].id.as_str(), "vesper" | "isolde" | "zephyrine" | "varley")
-                        && !self.not_arrived(&DATA.npcs[*i].id)
-                })
-                .filter(|i| !self.requests.iter().any(|q| q.npc == *i))
-                .collect();
-            let npc = r.pick(&npcs);
-            let mut gold = (item.def().price.max(4) as i64 * n as i64 * 5 / 2).max(80) + 40;
-            if self.rank() >= 7 {
-                gold = gold * 5 / 4
-            }
-            let said = [
-                "It's for a surprise. Please don't ask.",
-                "I'd get it myself, but my knees have resigned.",
-                "Dinner depends on it. No pressure. Some pressure.",
-                "You'd be doing me a real kindness.",
-                "Good coin, and my undying gratitude.",
-            ];
-            let fresh: Vec<&str> = said.into_iter().filter(|s| !self.requests.iter().any(|q| q.text == *s)).collect();
-            let text = r.pick(if fresh.is_empty() { &said[..] } else { &fresh });
-            self.requests.push(Request {
-                npc,
-                item,
-                n,
-                gold,
-                renown: 20,
-                until: day + 3 + r.below(3) as u32,
-                text: text.into(),
-                taken: false,
-            });
-        }
-    }
     /// Say yes to a card, with or without the goods in the bag. It goes into the journal.
     pub fn take_request(&mut self, i: usize) {
+        let day = self.day;
         let Some(r) = self.requests.get_mut(i).filter(|r| !r.taken) else { return };
         r.taken = true;
+        // from now on it's a matter of when it is wanted
+        r.until = day + r.days.max(2);
         let t = format!("Taken down: {}", r.item.def().name);
         self.toast(t);
         self.sfx("quest")
@@ -806,6 +752,7 @@ pub fn shop_name(id: &str) -> &'static str {
         "ranch" => "Hollis's Ranch",
         "tearoom" => "The Dog-Eared Page",
         "harbour" => "Crane's Chandlery",
+        "florist" => "In Season",
         _ => "Zephyrine's Cart",
     }
 }

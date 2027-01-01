@@ -1,8 +1,9 @@
 //! Small jobs the neighbours pin up, each one growing out of somebody's own story. `data/errands.txt`.
 //!
-//! A card waits until it is taken, a job waits until it is done, and leaving either alone costs nothing.
+//! A card stays up for two days. One that nobody takes goes up again later; a job in hand waits until it is done. Nothing is ever lost.
 use crate::data::*;
 use crate::map::*;
+use crate::orders::{REST, UP};
 use crate::tale::*;
 use crate::world::*;
 use std::sync::LazyLock;
@@ -121,9 +122,32 @@ impl World {
                 _ => self.tag(None, n),
             })
     }
-    /// What is pinned to a board: the oldest few that nobody has taken.
+    /// What is pinned to a board today.
     pub fn pinned(&self, board: &str) -> Vec<&'static Errand> {
-        ERRANDS.iter().filter(|e| e.board == board && self.errand_open(e)).take(PINS).collect()
+        ERRANDS.iter().filter(|e| e.board == board && self.up(e) && self.errand_open(e)).collect()
+    }
+    fn up(&self, e: &Errand) -> bool {
+        self.pins.get(&e.id).is_some_and(|d| d + UP > self.day)
+    }
+    /// Is this the last day that a notice can be taken?
+    pub fn last_day(&self, e: &Errand) -> bool {
+        self.pins.get(&e.id).is_some_and(|d| d + UP == self.day + 1)
+    }
+    /// Every morning: fill the gaps on each board, first with what has never been up, then with what has been down the longest.
+    pub fn pin_notices(&mut self) {
+        for (board, _) in BOARDS {
+            let room = PINS.saturating_sub(self.pinned(board).len());
+            let mut v: Vec<(u32, &Errand)> = ERRANDS
+                .iter()
+                .filter(|e| e.board == board && !self.up(e) && self.errand_open(e))
+                .map(|e| (self.pins.get(&e.id).map_or(0, |d| d + 1), e))
+                .filter(|(d, _)| *d == 0 || d - 1 + UP + REST <= self.day)
+                .collect();
+            v.sort_by_key(|x| x.0);
+            for (_, e) in v.into_iter().take(room) {
+                self.pins.insert(e.id.clone(), self.day);
+            }
+        }
     }
     /// The board the player is standing at.
     pub fn board_here(&self) -> &'static str {

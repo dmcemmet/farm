@@ -66,6 +66,13 @@ It'll snow tomorrow. The hills have gone quiet, which is how they tell you. = Ju
 Snow tomorrow, deep enough to lose a boot in and find it in spring. = Jutro tyle śniegu, że można zgubić but i znaleźć go wiosną.
 Tomorrow: snow, soft and steady. Somebody will build a man. Somebody always does. = Jutro śnieg, miękki i równy. Ktoś ulepi bałwana. Zawsze ktoś lepi.
 Snowfall tomorrow. I can recommend a window and a chair. = Jutro opady śniegu. Polecam okno i krzesło.
+[heat]
+Scorching tomorrow. Anything you do outside will take half as much again out of you. Do it early, or do it underground. = Jutro skwar. Każda praca na dworze zmęczy was o połowę bardziej. Zróbcie ją rano albo pod ziemią.
+A very hot day tomorrow. Drink water, find shade, and let the field shout. = Jutro wielki upał. Pijcie wodę, szukajcie cienia, a pole niech sobie woła.
+Tomorrow: heat. The kind that wobbles. Don't try to be brave with a hoe. = Jutro upał. Taki, że powietrze faluje. Z motyką nie ma co zgrywać bohatera.
+Blazing tomorrow, from eight until eight. Anglers, take a hat and something to eat. You'll tire. = Jutro żar od ósmej do ósmej. Wędkarze, weźcie kapelusz i coś do jedzenia. Zmęczycie się.
+It'll be scorching tomorrow. They tell me that the mine is the same as ever, and I've never been so jealous of a bat. = Jutro będzie skwar. Podobno w kopalni jest jak zawsze. Jeszcze nigdy tak nie zazdrościłam nietoperzom.
+Hot tomorrow, and I mean hot. I'll be reading this from inside the cupboard. It's a stone cupboard. = Jutro gorąco, naprawdę gorąco. Będę to czytać ze spiżarni. Spiżarnia jest kamienna.
 [wind]
 Windy tomorrow, but dry. Hats at your own risk. = Jutro wietrznie, ale sucho. Kapelusze na własną odpowiedzialność.
 A stiff wind tomorrow. You'll still need to water, and it will still blow in your face. = Jutro silny wiatr. Podlać i tak trzeba, a wiatr i tak będzie wiał w twarz.

@@ -114,6 +114,7 @@ fn weather_icon(w: Weather, night: bool) -> Option<Img> {
         (Weather::Rain, _) => (0x56687c, 0x8a9ca8),
         (Weather::Storm, _) => (0x3c4454, 0x6c7480),
         (Weather::Snow, _) => (0x8498ac, 0xc4d0d8),
+        (Weather::Heat, _) => (0xd07038, 0xf4c868),
     };
     Some(medal(top, foot, |m| {
         let cloud = |m: &mut Img, x: i32, y: i32, c: u32| {
@@ -140,6 +141,16 @@ fn weather_icon(w: Weather, night: bool) -> Option<Img> {
                 cloud(m, 4, 4, 0xe8eef2);
                 for (x, y) in [(5, 9), (8, 10), (11, 9), (6, 12), (10, 12), (8, 13)] {
                     m.set(x, y, 0xffff_ffff)
+                }
+            }
+            Weather::Heat => {
+                // a big sun, and the air over the road
+                m.ell(8.0, 6.0, 3.2, 3.2, rgb(0xfff0a8));
+                m.ell(7.6, 5.6, 2.0, 2.0, 0xffff_ffff);
+                for x in [4, 8, 12] {
+                    for (y, d) in [(10, 0), (11, 1), (12, 1), (13, 0)] {
+                        m.set(x + d - 1, y, rgb(0xa83c20))
+                    }
                 }
             }
             Weather::Wind => {

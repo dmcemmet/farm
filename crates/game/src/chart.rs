@@ -37,6 +37,8 @@ pub fn place(kind: &str) -> Option<&'static str> {
         "gablehouse" => "Gable House, home of the Linds",
         "lamphouse" => "The Lamp House",
         "lodge" => "Garrow's lodge",
+        "florist" => "In Season, flowers",
+        "tent" => "Gideon's tent",
         "hulk" => "The wreck",
         "bakery" => "Fennick & Fell, bakers",
         "postoffice" => "The post office",
@@ -592,6 +594,17 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             im.blit(&t, cx - 5, base - 9)
         }
         "postoffice" => narrow(im, 9, 0x64746c, 0xc88468),
+        "florist" => {
+            house(im, 12, 5, 5, 0x6c8a74, 0xf0e8d8, true);
+            mark(im, &[".w.", "wyw", ".w."], &[('w', 0xf4ead0), ('y', 0xe8b430)], 9)
+        }
+        "tent" => {
+            let t = Img::text(
+                &["....#....", "...#c#...", "...#c#...", "..#ccd#..", ".#cc#dd#.", ".#c###d#.", "#cc###dd#"],
+                &[('#', INK), ('c', 0xe4d0a0), ('d', 0xb89c6c)],
+            );
+            im.blit(&t, cx - 4, base - 7)
+        }
         "lodge" => house(im, 9, 5, 4, 0x7c6c60, 0xc8bca4, false),
         "hulk" => {
             let t = Img::text(

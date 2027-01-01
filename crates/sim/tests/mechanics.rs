@@ -1090,10 +1090,11 @@ fn neighbours_jobs_can_all_be_finished() {
         w.flags.insert(f.into());
     }
     w.finish_works(&[]);
-    w.day = 32; // a Friday, with everybody about
+    w.day = 144; // a Friday in the second year, with everybody about
     for i in 0..w.npcs.len() {
         w.stats.insert(format!("tale_{i}"), 1);
     }
+    w.pin_notices();
     // one each, and those that belong to somebody's story
     assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len());
     assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 6);
@@ -2116,6 +2117,128 @@ fn what_you_find_out_about_people_is_written_down() {
         for c in 1..=10 {
             assert!(v.iter().any(|f| f.id == format!("{}.{c}", n.id)), "{} {c}", n.id);
         }
-        assert!(v[0].text.contains(n.first.split(' ').next_back().unwrap()) || v[0].text.contains("red hair"), "{}: {}", n.id, v[0].text);
+        assert!(
+            v[0].text.contains(n.first.split(' ').next_back().unwrap()) || v[0].text.contains("red hair"),
+            "{}: {}",
+            n.id,
+            v[0].text
+        );
     }
+}
+
+#[test]
+fn a_notice_is_up_for_two_days_and_comes_back() {
+    let mut w = World::new(11, "T", "F", Avatar::default());
+    for e in &DATA.events {
+        w.seen_events.insert(e.id.clone());
+    }
+    for f in ["arrived", "vesper_met", "works_begun", "lantern_lit"] {
+        w.flags.insert(f.into());
+    }
+    w.finish_works(&[]);
+    w.set_date(1, 1, 3);
+    for i in 0..w.npcs.len() {
+        w.npcs[i].met = true;
+        w.stats.insert(format!("tale_{i}"), 1);
+    }
+    w.pins.clear();
+    w.pin_notices();
+    let first: Vec<_> = w.pinned("town").iter().map(|e| e.id.clone()).collect();
+    assert_eq!(first.len(), sim::errand::PINS);
+    let (taken, left) = (first[0].clone(), first[1].clone());
+    w.take_errand(&taken);
+    let up = |w: &World, id: &str| w.pinned("town").iter().any(|e| e.id == id);
+    next_day(&mut w);
+    assert!(up(&w, &left), "gone after one night");
+    next_day(&mut w);
+    assert!(!up(&w, &left), "still up on the third day");
+    assert!(w.errands.contains_key(&taken), "what you have taken is yours to finish");
+    let back = (0..40).find(|_| {
+        next_day(&mut w);
+        up(&w, &left)
+    });
+    assert!(back.is_some_and(|d| d >= 2), "never pinned up again: {back:?}");
+}
+
+#[test]
+fn the_florist_wants_only_what_is_in_season() {
+    let mut w = World::new(12, "T", "F", Avatar::default());
+    w.flags.insert("arrived".into());
+    let m = sim::data::npc_ix("magnus").unwrap();
+    for n in &mut w.npcs {
+        n.met = true;
+    }
+    for season in 0..4 {
+        w.requests.clear();
+        w.set_date(1, season, 2);
+        let (wild, grown) = (sim::orders::wild_flowers(season as usize), sim::orders::grown_flowers(season as usize));
+        assert!(wild.len() >= 4 && grown.len() >= 4, "season {season}: {} wild, {} grown", wild.len(), grown.len());
+        let (mut seen, mut a, mut b) = (0, 0, 0);
+        for _ in 0..24 {
+            next_day(&mut w);
+            for q in w.requests.iter().filter(|q| q.npc == m) {
+                let g = grown.iter().any(|c| c.item == q.item);
+                assert!(g || wild.contains(&q.item), "{} in season {season}", q.item.def().name);
+                seen += 1;
+                a += g as i32;
+                b += !g as i32
+            }
+        }
+        assert!(seen > 6 && a > 0 && b > 0, "season {season}: {a} grown, {b} wild")
+    }
+}
+
+#[test]
+fn the_tent_comes_in_the_second_year() {
+    let mut w = World::new(13, "T", "F", Avatar::default());
+    w.flags.insert("arrived".into());
+    let t = sim::data::npc_ix("gideon").unwrap();
+    w.set_date(1, 3, 27);
+    assert!(w.npc_hidden(t) && !w.camp() && w.shut(MapId::Tent));
+    w.set_date(2, 0, 1);
+    assert!(!w.npc_hidden(t) && w.camp() && !w.shut(MapId::Tent));
+    // he asks for what you could have met, and never for what is deeper than you have been
+    w.npcs[t].met = true;
+    w.deepest = 12;
+    w.stats.insert("slain_slime".into(), 3);
+    let mut n = 0;
+    for _ in 0..40 {
+        next_day(&mut w);
+        for q in w.requests.iter().filter(|q| q.npc == t) {
+            assert_eq!(q.item, it("slime_pearl"));
+            n += 1
+        }
+    }
+    assert!(n > 2)
+}
+
+#[test]
+fn a_scorching_day_wears_you_out_but_not_down_the_mine() {
+    let cost = |sky: Weather, map: MapId| {
+        let mut w = world();
+        w.set_date(1, 1, 9);
+        w.weather = sky;
+        w.min = 12.0 * 60.0;
+        w.p.map = map;
+        if map == MapId::Mine {
+            w.enter_floor(3)
+        }
+        let (x, y) = (w.p.tile().0 + 1, w.p.tile().1);
+        w.put(map, x, y, Obj::Rock { kind: 0, hp: 9 });
+        let was = w.p.stamina;
+        w.perform(it("pick"), (x, y), 0);
+        was - w.p.stamina
+    };
+    let (sun, hot) = (cost(Weather::Sun, MapId::Farm), cost(Weather::Heat, MapId::Farm));
+    assert!(sun > 0.0 && (hot / sun - HEAT).abs() < 0.01, "{sun} on a fine day, {hot} on a hot one");
+    assert_eq!(cost(Weather::Sun, MapId::Mine), cost(Weather::Heat, MapId::Mine));
+    // they come every summer, and only then
+    let mut w = world();
+    let mut n = [0; 4];
+    for _ in 0..112 {
+        w.end_day(false);
+        w.scene = None;
+        n[w.season()] += (w.weather == Weather::Heat) as i32
+    }
+    assert!(n[1] >= 2 && n[0] + n[2] + n[3] == 0, "{n:?}")
 }

@@ -81,6 +81,7 @@ f.varley_here+!f.varley_over: That Mr Varley is too thin, and he never sits with
 f.varley_here+!f.varley_over: There's a yellow ribbon by my husband's grave. I haven't touched it. I've just planted some pansies very close to it.
 f.varley_over: Mr Varley comes to supper when he's here. He asks if he may turn the lamp down a little, for my eyes. I think that's very good of him.
 b: Silas comes by at dusk, and he always tips his cap to the lamp before he lights it. I taught him to read under that one. He was nineteen, and he was so cross with the letter G.
+hot: Walk on the shady side, dear. Nobody's in a hurry on the shady side.
 == What's Your Name, Dear? :: Hesper has good days and bad days.
 - Hello, dear. Now, I do know you, so don't tell me. You're the one with the... oh, bother it.
 ? I'm @. From the farm. > +25 > @. Yes! Of course. @, from the farm, with the kind hands. I'll put you by the kettle. That's where I keep the things I want to find again.

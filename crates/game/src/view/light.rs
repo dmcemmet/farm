@@ -174,6 +174,7 @@ pub fn daylight(h: f32, w: Weather, day: (f32, f32)) -> u32 {
         Weather::Rain => 0xb8c4dcu32,
         Weather::Storm => 0x98a4c4,
         Weather::Snow => 0xe8ecfc,
+        Weather::Heat => 0xfff2da,
         _ => 0xffffff,
     };
     let f = |k: u32| ((c >> k & 255) * (m >> k & 255) / 255) << k;

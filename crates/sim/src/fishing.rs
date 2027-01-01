@@ -389,6 +389,7 @@ impl World {
                         return;
                     }
                     let cost = (4.0 - self.p.level(S_FISH) as f32 * 0.1).max(2.0);
+                    let cost = if self.scorching() { cost * HEAT } else { cost };
                     self.p.stamina = (self.p.stamina - cost).max(0.0);
                     self.ev.push(Ev::Fx("splash", self.p.map, f.bob.0, f.bob.1));
                     self.sfx("plop");

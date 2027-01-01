@@ -40,6 +40,14 @@ const LIVES: &[(&str, &str, Doing)] = &[
     ("*", "town.at_", Deliver),
     ("rufus", "farm.mailbox", Deliver),
     ("silas", "lodge.table", Tinker),
+    ("magnus", "florist.buckets", Water),
+    ("magnus", "florist.bench", Tend),
+    ("*", ".roses", Tend),
+    ("gideon", ".camp", Cook),
+    ("gideon", "tent.table", Write),
+    ("gideon", ".mine_gate", Paint),
+    ("gideon", ".riverbank", Paint),
+    ("gideon", "museum.reading", Write),
     // the inn by day
     ("*", "inn.kitchen", Knead),
     ("*", "inn.kitchen2", Cook),
@@ -176,7 +184,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
 
 // ---------------------------------------------------------------- evenings at the Lantern Rest
 /// Everybody's own chair.
-pub const SEATS: [(&str, i32, i32); 33] = [
+pub const SEATS: [(&str, i32, i32); 35] = [
     // along the bar, and either side of the fire
     ("greta", 22, 6),
     ("emeric", 23, 6),
@@ -213,6 +221,8 @@ pub const SEATS: [(&str, i32, i32); 33] = [
     ("cass", 26, 14),
     ("finn", 24, 13),
     ("rufus", 25, 13),
+    ("magnus", 30, 13),
+    ("gideon", 29, 14),
 ];
 /// The card table's top left corner.
 pub const CARDS: (i32, i32) = (30, 10);

@@ -83,6 +83,7 @@ f.varley_here+!f.varley_over: He wants to put a chimney over the bay and a railw
 f.varley_here+!f.varley_over: Tom's grave has a peg beside it. I told Mr Varley that if it's still there in a month, I'll plant him next to it.
 f.varley_over: He came to say sorry about Tom's grave. I made him tea. It was strong, and he drank it. He'll do.
 a: I hold the ladder for Silas on a Tuesday. He's seventy-odd. He tells me that it isn't necessary, and I tell him that neither is he.
+hot: If you've any sense, you'll go down the mine today. It's the same down there in August as it is at Christmas. Out here you'll be flat on your back by noon.
 == Soft :: Greta decides whether you are worth teaching.
 - You're going down that mine. Anybody can see it, because you've got that look, like a moth that's heard about lamps.
 - So. Tell me what you'd do if your light went out.

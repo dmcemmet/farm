@@ -404,3 +404,23 @@ zephyrine.7|A girl called Tilly asked her why the ugly vase goes at the front. S
 zephyrine.8|She is the woman in the drawing at the museum, the one from two hundred years ago. The road doesn't count the days as long as you're on it.
 zephyrine.9|She stopped the cart by the river for no reason, and took off her boots, and the drawer went click.
 zephyrine.10|Tilly has the cart now. Zephyrine bought a chair, and said, 'I'll see you tomorrow.'
+magnus.1|Magnus showed you how to tie a bunch of flowers. They stand up because they lean on each other.
+magnus.2|He fought at fairs for sixteen years, and they called him the Wall. He won sixty-one times, and now he counts it as sixty-one people knocked down.
+magnus.3|The last man he hit was Danny Crewe, and Danny didn't wake up for nine days. Magnus took him white lilies, and a nurse told him what they were for.
+magnus.4|An old flower seller called Mrs Abel told him to bring what was growing outside, so that a man asleep would know what day it was. He's never sold anything out of season since.
+magnus.5|He keeps a book with the names of all sixty-one men that he fought. Each of them gets flowers on his birthday, and no card.
+magnus.6|A sailor came to the inn to fight the Wall. Magnus asked him what his mother's favourite flower was. The whole room had moved to stand on Magnus's side.
+magnus.7|On Sundays he puts flowers on the graves that nobody visits. You did the one that only says 'Beloved'.
+magnus.8|Danny Crewe sent flowers back, with a card. 'I could hear you.'
+magnus.9|Danny came to visit. He's only ever been cross about the thirty seconds, and Magnus taught him how to hold a stem.
+magnus.10|In the week that you came to Wickmere, he sowed a lily that flowers once. It took ten years, and he gave it to you.
+gideon.1|Gideon is writing a field guide to monsters. He draws them from the pieces that people bring him. The notes round the edges are in somebody else's hand.
+gideon.2|The dragon of Coldwater was a newt. They'd already made the flags, so he never told them.
+gideon.3|His kettle holds two cups, and he always fills both of them, even when he's by himself.
+gideon.4|He walked up to the mine with you, and couldn't go in. He has told people that he's been down a hundred. He's been down one.
+gideon.5|His brother Hal went into the mines, and Gideon stayed at the top and drew what Hal found. Hal was lost in the Grey Fells. Gideon can't sleep under a roof.
+gideon.6|His brother wrote 'Likes cheese' next to the slimes, and Gideon always thought that Hal had made it up. Poppy proved that he hadn't.
+gideon.7|He went into the mine, holding your sleeve, as far as the first lamp. He left a piece of cheese there for his brother.
+gideon.8|The wind took his tent, and Dot asked him to sit with the bread. He slept indoors, until ten in the morning.
+gideon.9|The book is printed. It says 'Marrick and Marrick' on the cover. It's for Hal, who went in, and for you, who came out.
+gideon.10|Every spring he used to count his tent pegs and go. He gave you the pegs to hide, and Bram is putting up a shelf.

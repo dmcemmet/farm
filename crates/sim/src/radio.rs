@@ -42,6 +42,7 @@ impl World {
                     Weather::Storm => &["storm"],
                     Weather::Snow => &["snow"],
                     Weather::Wind => &["wind"],
+                    Weather::Heat => &["heat"],
                 };
                 vec![nth(&["hello"], day), nth(sky, day)]
             }

@@ -3,6 +3,8 @@
 # {0?dzień|dni|dni} a word that agrees with it, {0:g} a name in a case (n g d a i l), {he|she} depends on the player.
 
 # names: English, then nominative genitive dative accusative instrumental locative
+@ Magnus Magnus Magnusa Magnusowi Magnusa Magnusem Magnusie
+@ Gideon Gideon Gideona Gideonowi Gideona Gideonem Gideonie
 @ Silas Silas Silasa Silasowi Silasa Silasem Silasie
 @ Maren Maren Maren Maren Maren Maren Maren
 @ Rowan Rowan Rowana Rowanowi Rowana Rowanem Rowanie
@@ -526,6 +528,21 @@ None yet. = Na razie nic.
 You haven't met yet. Say hello when you see them around the town. = Jeszcze się nie znacie. Przywitaj się, gdy spotkacie się w miasteczku.
 My {}! You're a marvel, @. Here, {}g, as promised. = Jest! {0}! @, jesteś cudem. Proszę, {1=} zł, tak jak {*obiecałem|obiecałam}.
 It's for a surprise. Please don't ask. = To na niespodziankę. Proszę, nie pytaj.
+They're growing all over, and they're better than anything I could order. Only leave some for next year. = Rosną wszędzie i są ładniejsze niż wszystko, co można zamówić. Tylko zostaw trochę na przyszły rok.
+A christening on Sunday. The grandmother asked for whatever was by the road on the day that she was born. = W niedzielę chrzciny. Babcia prosi o to, co rosło przy drodze w dniu, kiedy sama się urodziła.
+Somebody asked me for a bunch like the one that their dad used to pick. So it can't come out of a garden. = Ktoś chce taki bukiet, jaki zrywał jego tata. Więc z ogródka odpada.
+Mine came up with one leaf between them. If you've got the ground for it, I've got the vase. = Moje wzeszły z jednym listkiem na spółkę. Jeśli masz na to ziemię, ja mam wazon.
+For the window. I'd like people to walk past and remember what month it is. = Na wystawę. Niech ludzie przechodzą i przypominają sobie, jaki mamy miesiąc.
+There's time to grow them, if you start this week. I've never minded waiting for a flower. = Zdążą wyrosnąć, jeśli posiejesz w tym tygodniu. Na kwiaty zawsze mogę poczekać.
+I've drawn everything round the edges of it. There's a hole in the middle of the page, and it's this shape. = Narysowałem już wszystko dookoła. Na środku strony została dziura, i to akurat w tym kształcie.
+One in thirty has one, and the other twenty-nine look at you as if you were mad. Don't get bitten for it. = Ma to jeden na trzydzieści, a pozostałe patrzą na człowieka jak na wariata. Tylko nie daj się za to ugryźć.
+Any condition. I can draw it clean from a dirty one. Wrap it in something that you don't like. = Stan dowolny. Z brudnego też narysuję czyste. Zawiń w coś, czego ci nie szkoda.
+It's scorching today. Anything you do outside will tire you faster. = Dziś skwar. Praca na dworze zmęczy cię szybciej.
+In Season, Flowers = Kwiaciarnia „W sezonie”
+In Season = W sezonie
+Gideon's Tent = Namiot Gideona
+Gideon's tent = Namiot Gideona
+In Season, flowers = Kwiaciarnia „W sezonie”
 I'd get it myself, but my knees have resigned. = Poszłoby się samemu, ale kolana złożyły wypowiedzenie.
 Dinner depends on it. No pressure. Some pressure. = Zależy od tego obiad. Bez nacisków. No, z lekkim naciskiem.
 You'd be doing me a real kindness. = To byłaby wielka przysługa.
@@ -719,7 +736,9 @@ Quest complete: {}! = Zadanie ukończone: {0}!
 {n}s = {0} s
 Odd jobs = Zlecenia
 Nothing pinned up here just now. = Nic tu teraz nie wisi.
-From your neighbours. There's never any hurry. = Od sąsiadów. Nigdy się nie pali.
+Each card is up for two days. If nobody takes it, it'll be back before long. = Każda kartka wisi dwa dni. Jeśli nikt jej nie weźmie, niedługo wróci.
+Last day = Ostatni dzień
+Until tomorrow = Do jutra
 People pin things up once they know you. Stop and talk to them, listen to what's on their minds, and look here again. = Ludzie zostawiają kartki, gdy już cię poznają. Porozmawiaj z nimi, posłuchaj, co im leży na sercu, i zajrzyj tu znowu.
 In hand = W toku
 I'll help = Pomogę

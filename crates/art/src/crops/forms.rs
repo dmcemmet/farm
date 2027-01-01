@@ -487,6 +487,15 @@ pub(super) fn flower(p: &mut Plant, row: &Row) {
                 p.im.ell(fx, fy + 0.5, 1.0, 0.9, rgb(b));
                 p.im.set(fx as i32, fy as i32, rgb(0xf0e090))
             }
+            id if crate::blooms::head(
+                &mut p.im,
+                id,
+                fx,
+                if crate::blooms::spiked(id) { fy + 1.5 } else { fy },
+                if k == 0 { 0.66 } else { 0.56 },
+                c,
+                b,
+            ) => {}
             _ => {
                 for q in 0..5 {
                     let an = q as f32 * 1.256 - FRAC_PI_2;

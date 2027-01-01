@@ -473,6 +473,30 @@ notice: Fiber wanted for lamp wicks. The long kind, please. If I'm up the ladder
 - On Thursday? Good. I'll get some biscuits in.
 - [happy]I can plait a wick in the dark, you know. But she'd never come and sit with me if I told her that. She'd say that she was in the way.
 
+[posy] magnus town | ch:1 day:5 | A Pot for Every Sill | sunflower_seeds:5,g:500
+notice: I need clay for some flowerpots. They don't have to be straight. The windowsill they're going to isn't, either. - Magnus Sorrel
+> bring clay:12 magnus :: Bring Magnus 12 clay for his flowerpots.
+- That's good clay. It's got some weight to it. I'll have these fired by tonight. Emeric lets me use the back of the forge.
+- They're for the clinic. There's four beds in there, and all that you can see from any of them is the coal shed. Would you ask Linnea which window gets the sun?
+> talk linnea :: Ask Linnea which window at the clinic gets the sun.
+- The east one, until ten. I could give you the angle, if it helps.
+- [happy]Tell him yes. Tell him that my patients with a window go home a day sooner. I've kept a record of it. I've been waiting for somebody to ask.
+> talk magnus :: Tell Magnus about the east window.
+- A whole day sooner? For a flower?
+- [happy]I spent nine days looking at a hospital wall, once. I knew that there was something wrong with it.
+
+[bestiary] gideon town | day:114 | Something for Page Ninety | cheese:3,g:900
+notice: WANTED: one bat wing, in one piece. Will pay. Will also explain, at length, whether you ask or not. - T. Marrick, the tent by the river
+> bring bat_wing:2 gideon :: Bring Gideon 2 bat wings.
+- Two! So I can see if they match! They don't, you know. He's been favouring the left.
+- I've got the wing, but I can't get the noise. I only know it from a long way off. Would you ask somebody who used to hear it every day? They say that Greta was down there for years.
+> talk greta :: Ask Greta what a cave bat sounds like.
+- What sort of a question's that? It sounds like a hinge.
+- ...No. It's not that. It sounds like a hinge in a house where somebody's trying not to wake you. That's it. I've not thought about that for thirty years.
+> talk gideon :: Tell Gideon what Greta said.
+- 'A hinge in a house where somebody's trying not to wake you.' Say it again. I want to get it down.
+- [happy]Two hundred and six drawings, and that's the best line in the book. I'm putting her name under it. She'll be furious.
+
 # The matter of Mr Varley. These are handed out by scenes in events.txt and never pinned to a board, which is what `-` means.
 [var_ask] barnaby - | day:1 | What People Think | g:500,bread:3
 notice: Barnaby would like to know what the town makes of Mr Varley.

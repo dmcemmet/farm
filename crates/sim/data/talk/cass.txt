@@ -76,6 +76,7 @@ c: Linnea told me it's all right to be sad and not know why. I said I do know wh
 c: Gus fed me. He never said a word. I've never heard a man be so quiet so loudly.
 winter+b: Alder's up on that hill on his own. I take him a fish. He can't have anybody at his door every day. But he can have a fish.
 y6+c: Jory's dad came home. He stood on the quay, and he didn't know how to walk up it. So I walked up it with him. It's not far.
+hot: Too hot for fish. They're all at the bottom, and they've got the right idea.
 == The Second Oar :: Cass rows a boat with one oar that nobody uses.
 - There's two oars in the boat, and I only need the one pair. You'll have seen the other one. It's got a D on it.
 ? Who's D? > +25 > That's Davy, my brother. He rowed bow, and he was rubbish at it, because he'd stop to look at things. ...I still leave a gap, for when he'd stop.

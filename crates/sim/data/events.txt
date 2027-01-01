@@ -154,6 +154,23 @@ say pim I've made nine wishes. Eight of them were the same wish.
 heart dot 40
 heart pim 20
 end
+[gideon_comes]
+when=map town|year>= 2|hour 6-20
+scene town 47 64
+place player 50 64 left
+place gideon 47 62 down
+place barnaby 44 62 right
+say barnaby And is it... will you be needing an address?
+say gideon I've got one. It's 'the tent by the river'.
+say barnaby I walked past here on Friday, @. There was a bramble patch. I had my hat taken off by it, every spring, for forty years.
+say gideon [happy]Good brambles, those. They've boiled the kettle twice.
+face gideon right
+say gideon You're the one who goes down that mine. No, nobody told me. You're standing like somebody who checks the ceiling.
+say gideon Gideon Marrick. I draw monsters for a living. If you come across anything odd, or a bit of anything odd, bring it to me before you wash it.
+say barnaby [happy]He's only stopping for a night or two.
+say gideon That's what I said. I've put the washing line up, though, haven't I?
+heart gideon 40
+end
 [built_tearoom]
 when=map town|flag built_tearoom|hour 6-22
 scene town 50 41

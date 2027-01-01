@@ -49,3 +49,14 @@ chicory: Czerwona cykoria | Gorzka w taki dorosły sposób.
 sprouts: Zimowa brukselka | Bram ją uwielbia. Nikt nie doszedł dlaczego.
 frostberry: Śnieżynka | Smakuje tak, jak brzmi świeży śnieg.
 hellebore: Zimowa róża | To nie róża. Jest zbyt dobrze wychowana, żeby o tym mówić.
+hyacinth: Hiacynt | Najpierw go czuć, potem widać. A potem czuć jeszcze przez godzinę.
+ranunculus: Jaskier ogrodowy | Ktoś chyba poskładał te płatki ręcznie.
+rose: Róża ogrodowa | Zna swoją wartość. Jej kolce też.
+zinnia: Cynia | Krzykliwa, wesoła i zupełnie bezproblemowa.
+larkspur: Ostróżka | Pod koniec tygodnia jest już wyższa od płotu.
+cosmos: Kosmos | Kiwa głową każdemu, kto przechodzi.
+rudbeckia: Rudbekia | Żółte płatki, ciemne oko i świetny humor do późnej jesieni.
+gladiolus: Mieczyk | Otwiera się od dołu do góry, jak dobra wiadomość.
+cyclamen: Cyklamen | Płatki ma odrzucone do tyłu, jakby dokądś biegł.
+pansy: Zimowy bratek | Ma twarz, a na tej twarzy wypisane własne zdanie.
+winter_iris: Irys zimowy | Niższy od kubka. Wychodzi spod śniegu, jakby był z kimś umówiony.

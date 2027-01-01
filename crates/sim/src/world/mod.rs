@@ -171,7 +171,12 @@ pub enum Weather {
     Storm,
     Snow,
     Wind,
+    /// A scorching day, in summer: working outside wears you out.
+    Heat,
 }
+
+/// What a scorching day does to the price of every job outside.
+pub const HEAT: f32 = 1.5;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Request {
@@ -180,7 +185,14 @@ pub struct Request {
     pub n: u32,
     pub gold: i64,
     pub renown: u32,
+    /// The last day it can be taken or, once it has been, brought.
     pub until: u32,
+    /// How many days there are to do it in, once it has been taken.
+    #[serde(default)]
+    pub days: u32,
+    /// The day it was first thought of.
+    #[serde(default)]
+    pub born: u32,
     pub text: String,
     /// The player has said they'll see to it.
     #[serde(default)]
@@ -304,6 +316,12 @@ pub struct World {
     pub renown: u32,
     pub rank_claimed: u32,
     pub requests: Vec<Request>,
+    /// Cards that came down with nobody taking them, until they are tried again.
+    #[serde(default)]
+    pub shelf: Vec<Request>,
+    /// When each of the neighbours' notices last went up.
+    #[serde(default)]
+    pub pins: BTreeMap<String, u32>,
     pub flags: BTreeSet<String>,
     pub stats: BTreeMap<String, u32>,
     pub quests: Vec<String>,
@@ -484,6 +502,8 @@ impl World {
             renown: 0,
             rank_claimed: 1,
             requests: vec![],
+            shelf: vec![],
+            pins: Default::default(),
             flags: BTreeSet::new(),
             stats: BTreeMap::new(),
             quests: vec![],
@@ -583,6 +603,11 @@ impl World {
     /// The weather to be seen: a story scene can bring its own.
     pub fn sky(&self) -> Weather {
         self.scene.as_ref().and_then(|s| s.sky).unwrap_or(self.weather)
+    }
+
+    /// Is it scorching out here? Under a roof, or under the ground, it isn't.
+    pub fn scorching(&self) -> bool {
+        self.sky() == Weather::Heat && self.p.map.outdoor() && (8.0..20.0).contains(&self.hour())
     }
 
     pub fn raining(&self) -> bool {
@@ -924,7 +949,8 @@ impl World {
             // what was heard before there was a page for it
             w.note_down();
             w.fresh.clear();
-            w.ev.clear()
+            w.ev.clear();
+            w.pin_notices()
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

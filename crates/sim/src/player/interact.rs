@@ -341,6 +341,7 @@ impl World {
             MapId::Tearoom => Ui::Shop("tearoom".into()),
             MapId::Harbour => Ui::Shop("harbour".into()),
             MapId::Bakery => Ui::Shop("bakery".into()),
+            MapId::Florist => Ui::Shop("florist".into()),
             MapId::PostOffice => Ui::Cards,
             _ => Ui::Shop("clinic".into()),
         }));

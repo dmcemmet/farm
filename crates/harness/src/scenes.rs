@@ -19,6 +19,10 @@ fn done(mut r: Rig) -> Rig {
     r.settle();
     r
 }
+fn hot(mut r: Rig) -> Rig {
+    r.g.w.weather = Weather::Heat;
+    done(r)
+}
 fn friends(w: &mut World) {
     for i in 0..w.npcs.len() {
         w.npcs[i].met = true;
@@ -589,6 +593,15 @@ pub const SCENES: &[Scene] = &[
     }),
     ("vault", || done(Rig::world(1, 9, 11.0).at(Crypt, 9, 11, Dir::Up))),
     ("lodge", || done(Rig::world(0, 9, 11.0).at(Lodge, 5, 10, Dir::Up))),
+    ("heat_farm", || hot(Rig::world(1, 9, 13.0).at(Farm, 40, 26, Dir::Down))),
+    ("heat_town", || hot(Rig::world(1, 9, 12.0).at(Town, 57, 40, Dir::Down))),
+    ("florist_outside", || done(Rig::world(1, 9, 11.0).at(Town, 69, 64, Dir::Up))),
+    ("florist_outside_winter", || done(Rig::world(3, 9, 11.0).at(Town, 69, 64, Dir::Up))),
+    ("florist", || done(Rig::world(0, 9, 11.0).at(Florist, 9, 19, Dir::Up))),
+    ("camp", || done(Rig::world(4, 9, 7.5).at(Town, 45, 65, Dir::Up))),
+    ("camp_night", || done(Rig::world(6, 9, 19.0).at(Town, 45, 65, Dir::Up))),
+    ("camp_before", || done(Rig::world(0, 9, 11.0).at(Town, 45, 65, Dir::Up))),
+    ("tent", || done(Rig::world(4, 9, 22.0).at(Tent, 8, 7, Dir::Up))),
     ("lodge_outside", || done(Rig::world(0, 9, 11.0).at(Town, 54, 71, Dir::Up))),
     ("orchard", || done(Rig::world(0, 9, 11.0).at(Town, 81, 81, Dir::Up))),
     ("river_mouth", || done(Rig::world(1, 9, 11.0).at(Beach, 11, 15, Dir::Left))),

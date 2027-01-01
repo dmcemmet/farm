@@ -392,6 +392,7 @@ impl World {
                         "storm" => Weather::Storm,
                         "snow" => Weather::Snow,
                         "wind" => Weather::Wind,
+                        "heat" => Weather::Heat,
                         _ => Weather::Sun,
                     })
                 }

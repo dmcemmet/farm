@@ -468,6 +468,30 @@ Powiedz mu, że przyjdę w czwartek i pokażę mu jeszcze raz. Nie wiem, jak on 
 Powiedz Silasowi, że Hesper przyjdzie w czwartek.
 W czwartek? To dobrze. Kupię jakieś ciastka.
 Ja knot zaplotę z zamkniętymi oczami. Ale gdybym jej to powiedział, toby nie przyszła posiedzieć. Uznałaby, że przeszkadza.
+[posy]
+Doniczka na każdy parapet
+Potrzebuję gliny na doniczki. Nie muszą być proste. Parapet, na którym staną, też nie jest. - Magnus Sorrel
+Przynieś Magnusowi 12 brył gliny na doniczki.
+Dobra glina. Ma swoją wagę. Do wieczora je wypalę. Emeric pozwala mi korzystać z tyłu paleniska.
+To do lecznicy. Są tam cztery łóżka i z żadnego nie widać nic oprócz składziku na węgiel. Zapytasz Linneę, do którego okna zagląda słońce?
+Zapytaj Linneę, do którego okna w lecznicy zagląda słońce.
+Do wschodniego, do dziesiątej. Mogę podać kąt, jeśli to pomoże.
+Powiedz mu, że tak. I że pacjenci z oknem wracają do domu o dzień wcześniej. Prowadzę zapiski. Czekałam, aż ktoś o to zapyta.
+Powiedz Magnusowi o wschodnim oknie.
+O cały dzień wcześniej? Przez kwiatek?
+Kiedyś dziewięć dni patrzyłem na szpitalną ścianę. Czułem, że coś z nią jest nie tak.
+[bestiary]
+Coś na stronę dziewięćdziesiątą
+POSZUKIWANE: skrzydło nietoperza, w jednym kawałku. Płacę. Chętnie też opowiem, po co mi ono, i to długo. - T. Marrick, namiot nad rzeką
+Przynieś Gideonowi 2 skrzydła nietoperza.
+Dwa! Mogę sprawdzić, czy są takie same! Nie są. Oszczędzał prawe.
+Skrzydło mam, ale nie mam dźwięku. Znam go tylko z daleka. Zapytasz kogoś, kto słyszał go codziennie? Podobno Greta pracowała tam latami.
+Zapytaj Gretę, jaki dźwięk wydaje jaskiniowy nietoperz.
+Co to za pytanie? Skrzypi jak zawias.
+...Nie. Nie tak. Jak zawias w domu, w którym ktoś próbuje cię nie obudzić. O, właśnie. Trzydzieści lat o tym nie myślałam.
+Powtórz Gideonowi, co powiedziała Greta.
+„Jak zawias w domu, w którym ktoś próbuje cię nie obudzić”. Jeszcze raz. Muszę to zapisać.
+Dwieście sześć rysunków, a najlepsze zdanie w książce jest jej. Podpiszę ją pod spodem. Będzie wściekła.
 [var_ask]
 Co myślą ludzie
 Barnaby chciałby wiedzieć, co miasteczko myśli o panu Varleyu.

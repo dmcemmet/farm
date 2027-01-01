@@ -55,6 +55,15 @@ Raz, dwa, trzy... Zapomniałam już, ile ich było. Teraz trafię po nich do dom
 [built_fountain]
 Posłuchajcie tylko! Nigdy nie mogłam dojść, czego brakuje w tych porankach.
 Mam już dziewięć życzeń. Osiem z nich to to samo życzenie.
+[gideon_comes]
+A czy... będzie pan potrzebował adresu?
+Adres mam. „Namiot nad rzeką”.
+Szedłem tędy w piątek, @. Były jeżyny. Czterdzieści lat co wiosnę zdejmowały mi kapelusz.
+Dobre jeżyny. Dwa razy zagotowały czajnik.
+To ty schodzisz do tej kopalni. Nie, nikt mi nie mówił. Stoisz jak ktoś, kto najpierw patrzy na sufit.
+Gideon Marrick. Żyję z rysowania potworów. Jak trafisz na coś dziwnego albo na kawałek czegoś dziwnego, przynieś mi, zanim to umyjesz.
+Pan zostaje tylko na noc czy dwie.
+Tak powiedziałem. Ale sznur na pranie już rozwiesiłem, prawda?
 [built_tearoom]
 To ty naprawi{łeś|łaś} mi dach. Dostałam o tobie list. Głównie o drewnie.
 Szyld jeszcze nie wisi, połowa książek jest wilgotna, a czajnik fałszuje. Otwarte.

@@ -108,6 +108,7 @@ impl View {
                 "hearth" => (p.y > 1) as u32,
                 "lantern_tower" => w.flag("lantern_lit") as u32,
                 "lodge" => w.flag("vault_done") as u32,
+                "tent" | "camp_fire" | "camp_seat" | "camp_line" => w.camp() as u32,
                 "bellshrine" => w.bell_taken() as u32,
                 "mine_gate" => w.flag("mine_open") as u32,
                 "flame_shrine" => ["flame_root", "flame_tide", "flame_ember", "flame_frost"]
@@ -212,6 +213,8 @@ impl View {
                     | "fountain"
                     | "laundry"
                     | "campfire"
+                    | "camp_fire"
+                    | "camp_line"
                     | "inncat"
                     | "waterfall"
             );
@@ -245,7 +248,7 @@ impl View {
                             | "stall"
                     )
                 || matches!(k, "lamp")
-                || lit && k == "campfire"
+                || lit && (k == "campfire" || k == "camp_fire" && w.camp())
                 || k == "buffet" && w.inn_party()
                 || k == "table" && id == MapId::Inn && p.var == 1;
             let st = key(&m.style, &[]) as u32;
@@ -437,7 +440,7 @@ impl View {
                         c.light(x + dx, y - 42, 50, 0xffc060, 190)
                     }
                 }
-                "campfire" if lit => c.light(x, y - 8, 64 + fr as i32 * 2, 0xff9848, 210),
+                "campfire" | "camp_fire" if plit => c.light(x, y - 8, 64 + fr as i32 * 2, 0xff9848, 210),
                 "stall" if lit => c.light(x, y - 24, 40, 0xffc870, 120),
                 _ => {}
             }

@@ -49,6 +49,8 @@ pub enum MapId {
     Crypt,
     /// The lamplighter's.
     Lodge,
+    Florist,
+    Tent,
 }
 
 use MapId::*;
@@ -61,10 +63,10 @@ use interior::*;
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 34] = [
+pub const STATIC_MAPS: [MapId; 36] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
-    LostOffice, Cove, Wreck, Crypt, Lodge,
+    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent,
 ];
 
 impl MapId {
@@ -105,6 +107,8 @@ impl MapId {
             Wreck => "wreck",
             Crypt => "crypt",
             Lodge => "lodge",
+            Florist => "florist",
+            Tent => "tent",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -147,6 +151,8 @@ impl MapId {
             Wreck => "Aboard the Wreck",
             Crypt => "The Quill Vault",
             Lodge => "Garrow's Lodge",
+            Florist => "In Season, Flowers",
+            Tent => "Gideon's Tent",
         }
     }
     /// Where something happens: `in the Whisperwood`.

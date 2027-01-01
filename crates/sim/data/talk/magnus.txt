@@ -1,0 +1,133 @@
+a: Come in, mind the buckets. Everything in the room came up this week.
+a: If it isn't growing outside, I haven't got it. People argue with me about that. Nobody's ever argued with a daffodil.
+a: Go on, smell it. That's free. It's the looking at it for a week that costs money.
+a: What do you say to somebody, with a flower? | That I like them. > +5 > Then you don't need many. Three will do. Ten looks as if you've done something. | That I'm sorry. > +5 > Then bring them yourself, and stay on the step until the door opens. The flowers only do half of it.
+a: I do a lot with these hands. You'd think that I'd break things. I used to.
+a: Cut the stem on a slant, under water if you can. And take off any leaf that would sit in the vase. That's the whole trade. The rest is string.
+a: I open at nine, but I'm up at five. Flowers drink in the morning, and I like the company.
+a: Everybody ducks when I lift my arm to get the ribbon. It's all right. I'm used to it.
+a: There are two sorts of flower. There's the sort that you sow, and there's the sort that doesn't ask you. I'll buy either.
+a+morn: Mind the wet floor. I've just done the water. Forty buckets, and every one of them wanted to go first.
+a+noon: I eat standing up, over there by the sink. If I sit down, somebody's wedding comes in.
+a+eve: These ones won't last until tomorrow. I put them on the step at closing time. Anybody can take them. They're always gone.
+a+rain: It's good for them, and it's bad for the till. People don't buy flowers with an umbrella in their hand.
+b: Do you grow any flowers up at the farm? | A few. > +8 > Keep one row for yourself. Don't sell it, and don't give it away. Only walk past it. I mean it, it's good for you. | Only things I can eat. > +8 > That's sensible. But nobody ever stopped at a gate to look at a turnip. Put something by the gate.
+b: I ask for what's in season because it's honest. If you get a bunch from me, you know exactly when it was. You could find the week, years later, by what's pressed in the book.
+b: People come in, and they whisper. I've never known why. It isn't a church. It's a shed with a good floor.
+b: A man came in for something to say that he was glad his brother was coming home. He didn't know what to ask for. So we stood there and we smelled everything. He took stocks. He was crying, but it was the good kind.
+b: I don't do black ribbon. If they've died, they had a favourite colour. I ask what it was.
+b: I was nineteen before I owned a vase. It was a boot.
+b: The trick with a big hand is to use the ends of it. I hold a stem the way that you'd hold somebody's spectacles.
+b: Have you ever given anybody the wrong flowers? | Once or twice. > +8 > So have I. It was as wrong as you can get. I'll tell you about it some day, when I've had my tea. | Is there a wrong kind? > +8 > There is. I found that out in a hospital. Not today, though. I've got a wedding to do.
+b: I had an apprentice once. He was a nice lad. He said that it was too quiet. I thought, 'That's what I came for.'
+b: Nobody sends flowers to a big man. I don't say it to be pitied. It's just a hole in the market.
+b: If you want to know what a person's like, give them a flower with a broken stem. Some throw it out. Some look for a shorter glass.
+b: I can't sing, and I can't dance, and I lose at cards. But I can tell you what's going to open tomorrow.
+c: You don't duck. When I go for the ribbon. I've only just noticed. You never have.
+c: I kept one of the flowers that you brought me. It's in the big book, under the letter W. I hadn't got anything for W.
+c: I used to count doors. In every room, I'd see how many there were and how fast I could get to one. I came in here this morning and I couldn't have told you. I think that's you. You and the people like you.
+c: If I ever shut the shop for a day, and there's no card on the door, would you come and knock? | Of course I'd knock. > +10 > Good. I won't be ill. It's only nice to know which door somebody would knock on. | What would be wrong? > +10 > Probably nothing. I'd have gone for a walk and forgotten what time it was. But I'd like somebody to be cross about it.
+c: My mother said I'd hands like shovels. I told her last week, in my head, 'Well, Mam, I got a garden to go with them.'
+c: I've been thinking that I ought to teach somebody. Not a proper apprentice. Just how to tie one good bunch. Then there'd always be somebody in the town who could.
+c: You look tired. Sit there, by the door. You don't have to say anything. I'll be over here doing leaves.
+spring+a: Everything's up at once. I've got hyacinths in the bath.
+spring+b: I like a tulip on its fifth day. It's given up on being tidy, and it leans right over to see what you're reading.
+spring+c: Cowslips were my mother's. She'd carry them home in her apron. I can't put them in the window. I keep them at the back, where I work.
+summer+a: I've got wet sacks over the door, and it's still too hot for the roses. I keep apologising to them.
+summer+b: Honeysuckle doesn't smell of anything until the evening. Then it does the whole street. I like something that waits until people have finished work.
+summer+c: I went and sat in the rose garden last night, with my boots off. Nobody saw me. Well. Poppy saw me. She's written it down.
+fall+a: People say that it's the end of the flowers. It isn't. It's the end of the easy ones.
+fall+b: I like an aster. It turns up when the party's over, and it starts stacking the chairs.
+fall+c: There's a week in the fall that I don't like. It's when the fairs used to be. I keep busy, and I go to bed early, and then it's over.
+winter+a: You can have four kinds today. In the city they'd sell you forty. They'd all have come in on a train, and they'd all be dead by Sunday.
+winter+b: A winter flower's small, and it's nearly always yellow or white. It hasn't got the strength to show off. You have to get down on your knees to look at it. I think that that's the idea.
+winter+c: I put one pot of something in every window that's dark at midwinter. I don't knock. I've got quiet feet, for my size. It was part of the job.
+fri: They bring me a pint on a Friday, and they put it down very carefully. I've never broken a thing in that inn.
+sun: I do the graves on a Sunday. Only the ones that nobody does. It's whatever's left from the week. They don't seem to mind.
+dark: They say that there used to be a light on the headland you could read by. I came too late for it. I'd like to have seen what it did to white flowers.
+lit: White flowers look blue in that lamp, just for a second, when it goes round. I stood out there with a bucket and watched them all night.
+b+lit: Isolde came in and she stood in front of the snow-white ones for a long while. She said that she'd forgotten how many colours white was.
+w.fountain: They've got the fountain going. I go and look at it, in the mornings. I take a bucket with me. It's very good water.
+a: Oswin's bees come in as soon as I open the door. They look round, and they leave again. I don't think that they approve of string.
+a: Barnaby has a fresh one for his buttonhole every morning. He always says that it's for the office. He means the office of mayor. He's very serious about it.
+a: Poppy wanted to know if I'd a criminal past. I said that I'd once picked a rose in a park. She's looking into it.
+b: Greta's the only person in the town who's ever asked me to arm-wrestle. I lost. I want you to know that I was trying.
+b: Linnea sends me the ones that are getting better, to be out in the air. They sit by the door and sort petals. She says that it's medicine. I say that it's free labour.
+b: Edda takes my dead heads for her dye pots. I give her a sack of brown rubbish on a Tuesday, and on a Thursday she walks past in the colour of a sunset.
+b: Silas's wife has snowdrops under a lamp, near the bridge. He thinks that nobody's noticed. I go and weed them. Don't tell him.
+b: Gus wanted edible ones, for the top of a cake. He ate four while I was wrapping them. He said that they wanted salt.
+b: Nettie told me that in all her years at sea, she never once got a bunch of flowers. So I sent her one. She's been round to ask who she has to fight.
+b: Bram built me this counter. I said that I'd like it strong. He looked at me, and he used the wood that he uses for bridges.
+c: Juniper showed me a flower that was pressed two hundred years ago. It was a cowslip. It looked as if somebody had shut the book on it last week. I had to go outside.
+c: Hesper has the same order every week. One stem, and it's never the same kind. She says that she's ninety-odd to go, and she doesn't want to miss one.
+b+f.varley_over: Mr Varley comes in on a Friday, and he buys the same thing for two graves. He said, 'I'm forty years behind.' I said that you can't be behind with flowers. You just start.
+b+f.vault_done: I did the flowers for the vault, when they opened it. I asked what colour she liked. Nobody was left who knew, except Silas. He said yellow. He didn't even have to think.
+y2: I've done the window for a whole year now with somebody else's flowers in it. Yours. People have started to ask me who grows them.
+y3: The flood took every bucket that I had. They floated off down the street in a line, with the flowers still standing up in them. Everybody came out to look. It was the best advertisement I've ever had.
+y4: If they build that road, I can have flowers from the city by lunchtime. I've told them not to put a stop outside my door.
+y5: I've had so many weddings this year that I've run out of white ribbon. I've been using Linnea's bandages. Don't worry, they're clean.
+y6: I thought that I'd mind getting old in this. But nobody wants a fast florist.
+y7: There's been no rain, and half of my buckets are empty. I've been giving people one flower instead of a bunch. And do you know, they look at it more.
+y8: Ninety flowers for Hesper, and no two of them the same. It took me since the spring. She named every one of them. She got one wrong, and I didn't say so.
+y9: The young ones are off to see the world. I gave each of them a packet of seeds from here. You can be homesick at a window box. It helps.
+y10: I looked through the big book last night. There's ten years in there that I could find my way about by smell. Most of it's from your farm.
+hot: Everything's in the back with its feet in cold water. Me as well. That's why I'm walking like this.
+a+hot: Cut them before the sun's up, today. By nine o'clock they've all got their heads down. I know how they feel.
+b+hot: I carried Hesper's shopping home. And then I carried Hesper. She says that it was the heat. She was waving at people.
+c+hot: Don't go back out to that field until four. I mean it. Sit in here with the ferns. They like somebody to breathe on them.
+== One Good Bunch :: Magnus taught you how to tie a bunch of flowers.
+- Hold your hand out. Like that, in a ring. That's your vase. Now put one in, and then lay the next one across it. Always the same way round.
+* His hands are as big as plates, and there are old white lines across all the knuckles. He puts a stem between your fingers as if it were asleep.
+- There. Turn it as you go. Now let go of it, and stand it on the table.
+? It's standing up on its own! > +25 > It is! They hold each other up. That's all that the crossing's for. You can't do it with one, and you can't do it with all of them facing the same way.
+? It's a bit crooked. > +25 > So's every bunch that was ever picked by somebody who meant it. I can do you a straight one. You'd walk right past it.
+== The Wall :: Magnus told you that he used to fight at fairs.
+- You've been looking at my knuckles. It's all right. Everybody does, and then they ask me if it was an accident with a cart.
+- I fought at fairs, for money. Sixteen years. You paid a penny to come into the tent, and if you were still standing after three minutes with me, you got a pound. They called me the Wall.
+? Were you good at it? > +25 > Sixty-one of them, and I never lost one. I used to think that that was something. Then I counted it up one night the other way round. It was sixty-one people that I'd knocked down.
+? Did you like it? > +25 > I liked that it was the one thing nobody told me I was too big for. You'll do a lot, for that. ...Would you hand me the green string? Thanks.
+== White Lilies :: Magnus told you about the last man he ever hit.
+- His name was Danny Crewe. He was twenty-two, and he'd come to the fair with his girl, and she told him not to. He lasted two minutes and a half. He was doing well. Then he went down, and he didn't get up.
+- He was asleep in the hospital at Saltreach for nine days. I went every one of them. I didn't know what you take. So on the first day I took him white lilies, because they were the most expensive.
+* He's been tying the same knot for some time.
+- The nurse took them off me at the door. She said, 'Do you know what these are for? These are for a coffin.'
+? Did he wake up? > +35 > On the tenth day. He asked for toast. I was in the corridor with a bunch of asters, and I sat down on the floor. They had to fetch two porters to move me.
+? You couldn't have known. > +35 > About the lilies? No. About the other thing, I think that I could. Sixty times I'd been lucky, and I'd called it being good at it. He woke up, @. I'd want you to know that. He woke up.
+== What the Hothouse Sold :: Magnus explained why he only sells what's in season.
+- There was an old woman with a barrow, outside the hospital. Mrs Abel. I'd walked past her with those lilies, and on the second day she grabbed my sleeve. She said, 'Not those again. Come here.'
+- She sold me a bunch of asters for a penny. They were growing on the railway bank. She said, 'Tell him what day it is. He's missing it.'
+? So you took him the season. > +30 > Every morning. I'd say, 'The asters are out, Danny. It's been raining.' I don't know if he could hear me. Then in the winter, when he was home, I bought him roses from the big glasshouse. They had no smell, and they were dead in the morning. I felt as if I'd told him a lie.
+? And you stayed with her? > +30 > I asked if she wanted somebody to push the barrow. She looked me up and down, and she said, 'I want somebody to stand on the windy side.' I stood on the windy side for five years. This was her knife.
+== Sixty-One Names :: Magnus showed you the book that he keeps under the counter.
+* It's a thick account book with a strap round it. He puts it on the counter, and then he puts his hand on top of it, as if it might open by itself.
+- That's all of them. Everybody that I fought. I'd only ever known about half the names. It took me four years to find the others.
+- I send them a bunch, on their birthday. There's no card in it. I don't want them to have to do anything about it.
+? Has anybody ever found out? > +35 > A baker in Coldwater wrote to the shop. He said, 'I don't know who you are, but my wife thinks that I've got an admirer, and she's been much nicer to me.' I've got that one framed, in the back.
+? It must cost a fortune. > +35 > It does. Mrs Abel saw the book once. She didn't say anything. She just started to put the price up for people in fur coats.
+== The Man Who Wanted a Go :: Somebody came to the inn to fight Magnus.
+- There was a sailor in the inn, on Friday. He was a big lad. He'd heard about the Wall, from his dad. He put his money on the table, and he took his coat off, and everything went quiet.
+- I thought about it. I won't tell you that I didn't. My feet moved, all on their own. They went to where they used to go.
+? What did you say to him? > +40 > I said, 'What's your mother's favourite flower?' He hadn't got an answer ready for that. He stood there with his sleeves rolled up. Then he said, 'Sweet peas.' And then he said that he'd not written to her since March.
+? I'm glad that you didn't. > +40 > So am I. Gus had picked up a ladle. Silas had got hold of a chair leg. Fifty-odd people in that room, and every one of them had moved to stand on my side. I've never had that. In the tent, they were always all on the other one.
+== The Graves That Nobody Does :: Magnus took you with him on a Sunday.
+* He has a bucket in each hand, with a bit of everything in them. He walks between the stones without having to look for the way.
+- This one's a tinker. He was only passing through. This one's got no name, just 'Beloved'. I always wonder who by. I give her the best that's left.
+? Why do you do it? > +40 > Because I sat by a bed for nine days, and I thought, 'If he goes, somebody has to come every week.' And then he didn't go. But I'd already promised. I thought that it'd be a waste of a promise.
+? Can I do one? > +40 > You can do Beloved. Put them in yourself. No, don't straighten them. [happy]She's had me for years, she'll be glad of the change.
+== A Card in the Bunch :: Danny Crewe has written back.
+- One of them came back. A bunch. I thought that it was the wrong address. Then I saw that they weren't my flowers. Somebody had sent me some.
+* They're asters, a bit squashed, and tied with kitchen string. He has put them in the best vase in the shop, in the middle of the window.
+- There's a card in it. It says, 'I could hear you. Danny.' That's all that it says.
+? What are you going to write back? > +45 > I've been at it for a week. I've got as far as 'Dear Danny, the crocuses are out.' Or the daffodils, or whatever it was on that day. I keep having to change it.
+? All that time, he knew. > +45 > Nine days. I told him about the rain, and the railway bank, and what Mrs Abel said about the vicar. [sad]I said that I was sorry, every time, before I went. I thought that I was only saying it to the wall.
+== Danny Takes the Good Chair :: Danny Crewe came to see Magnus.
+- He came on the Tuesday coach. I'd scrubbed the shop twice. I knew him straight away, and he walked right past me. He's only ever seen me from underneath.
+- He's deaf on one side. That was me. He told me so, and he said, 'It's my wife's side. She says that it saved the marriage.'
+? Did he forgive you? > +45 > I asked him. I'd practised it. He looked at me as if I'd asked him if he'd forgiven the weather. He said, 'Magnus, I'd a pound on me lasting three minutes. I've been cross about those thirty seconds for years. That's all I've been cross about.'
+? What did you do all day? > +45 > We did the buckets. He's got no idea how to hold a stem. I showed him. I had hold of his hand, to put his fingers right, and I thought, 'There. That's what it's for.'
+== The Seven-Year Lily :: Magnus gave you something that he'd been growing since you came.
+- Come round the back. Shut your eyes. No, open them, there's a step. Now shut them.
+* Behind the shop, against the wall, there's a plant that's taller than he is. At the top of it there are white trumpets, each of them as long as your arm. The whole yard smells of it.
+- It flowers once. You sow it, and it sits there looking like a cabbage for years. Then it does that, and it dies. I sowed it in the week that you got here. I wanted to see which of you would stay.
+? They're white lilies. > +50 > They are. I've not touched one since the hospital. I thought that it was about time somebody was given them for being alive. [love]They're yours. Happy everything, @.
+? We both stayed. > +50 > You did. [happy]And look, it's dropped seeds already, all over the path. That's another ten years that I'll have to hang about for. Well. There's a chair.
