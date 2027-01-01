@@ -124,7 +124,8 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
         Menu::Of(u) => match u {
             Ui::Shop(s) => shop(cx, w, s, mem),
             Ui::Chest(m, x, y) => chest(cx, w, (*m, *x, *y)),
-            Ui::Cook => recipes(cx, w, true, mem, None),
+            Ui::Cook => recipes(cx, w, At::Stove, mem, None),
+            Ui::Forge => recipes(cx, w, At::Anvil, mem, None),
             Ui::Mail => mail(cx, w, mem),
             Ui::Cards => cards(cx, w, mem),
             Ui::Calendar => calendar(cx, w, mem),
@@ -297,7 +298,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings, u
     let b = a.inset(10);
     let out = match tab {
         Tab::Items => items(cx, w, b, mem),
-        Tab::Craft => recipes(cx, w, false, mem, Some(b)),
+        Tab::Craft => recipes(cx, w, At::Bag, mem, Some(b)),
         Tab::Skills => skills(cx, w, b),
         Tab::People => people(cx, w, b, mem),
         Tab::Journal => journal(cx, w, b, mem),

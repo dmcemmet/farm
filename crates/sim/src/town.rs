@@ -531,8 +531,11 @@ impl World {
             self.sfx("sizzle");
         } else {
             self.give(out);
-            self.xp(S_WOOD, 2);
+            self.xp(if r.forge { S_COMBAT } else { S_WOOD }, if r.forge { 10 } else { 2 });
             self.count("craft", 1);
+            if r.forge {
+                self.count("forged", 1)
+            }
             self.sfx("craft");
         }
         self.check_quests();

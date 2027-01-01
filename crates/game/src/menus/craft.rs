@@ -1,17 +1,26 @@
 //! Crafting and cooking.
 use super::*;
 
-pub(super) fn recipes(cx: &mut Cx, w: &mut World, cooking: bool, mem: &mut Mem, at: Option<R>) -> Out {
+/// Where things are made, and so which of them can be.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum At {
+    Bag,
+    Stove,
+    Anvil,
+}
+
+pub(super) fn recipes(cx: &mut Cx, w: &mut World, place: At, mem: &mut Mem, at: Option<R>) -> Out {
+    let cooking = place == At::Stove;
     let (b, own) = match at {
         Some(b) => (b, None),
         None => {
             let a = mid(cx, 380, 196);
-            cx.window(a, "Kitchen");
+            cx.window(a, if cooking { "Kitchen" } else { "Anvil" });
             (a.inset(10), Some(a))
         }
     };
     let list: Vec<&Recipe> = {
-        let mut v: Vec<&Recipe> = DATA.recipes.iter().filter(|r| r.cooking == cooking).collect();
+        let mut v: Vec<&Recipe> = DATA.recipes.iter().filter(|r| (r.cooking, r.forge) == (cooking, place == At::Anvil)).collect();
         v.sort_by_key(|r| (!w.unlocked(r), !w.can_make(r)));
         v
     };
@@ -62,6 +71,14 @@ pub(super) fn recipes(cx: &mut Cx, w: &mut World, cooking: bool, mem: &mut Mem, 
             cx.raw(x + 26, b.y + 6 + k as i32 * 10, l, INK);
         }
         let mut y = cx.para(x + 7, b.y + 29, iw, &rc.out.def().desc, SOFT) + 3;
+        if place == At::Anvil {
+            // what it does, without having to make it first
+            let t = crate::ui::describe(&Stack::new(rc.out, 1), w).1;
+            for l in t.lines().skip(1) {
+                y = cx.para(x + 7, y, iw, l, GREEN)
+            }
+            y += 4
+        }
         if cooking {
             let s = Stack::new(rc.out, 1);
             cx.text(x + 7, y, &format!("+{} stamina, {}g", s.energy(), s.price()), GREEN);
@@ -84,7 +101,21 @@ pub(super) fn recipes(cx: &mut Cx, w: &mut World, cooking: bool, mem: &mut Mem, 
         let t = w.unlock_text(rc);
         cx.para(x + 7, b.y + 24, iw, &format!("Needs {t}."), SOFT);
     }
-    cx.prompts(b.x + 4, b.y2() - 9, &[(Act::Interact, if cooking { "Cook" } else { "Craft" }), (Act::Alt, "Make five")]);
+    cx.prompts(
+        b.x + 4,
+        b.y2() - 9,
+        &[
+            (
+                Act::Interact,
+                match place {
+                    At::Stove => "Cook",
+                    At::Bag => "Craft",
+                    At::Anvil => "Forge",
+                },
+            ),
+            (Act::Alt, "Make five"),
+        ],
+    );
     if let Some(a) = own {
         if close_x(cx, a) {
             return Out::Close;

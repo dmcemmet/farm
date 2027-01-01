@@ -1,6 +1,7 @@
 //! Blows given and taken.
 use super::*;
 use crate::arms::Knack;
+use crate::wear::Trick;
 
 impl World {
     pub(crate) fn lamp_burst(&mut self) {
@@ -143,7 +144,7 @@ impl World {
         }
         *self.stats.entry(format!("slain_{}", k.id)).or_default() += 1;
         let luck = self.luck();
-        if !k.loot.is_empty() && self.rng.chance(0.55 + luck) {
+        if !k.loot.is_empty() && self.rng.chance(0.55 + luck + if self.p.has_trick(Trick::Trophy) { 0.25 } else { 0.0 }) {
             let n = self.rng.range(1, 2) as u32;
             self.drop_px(x, y, Stack::new(it(k.loot), n))
         }
@@ -205,9 +206,19 @@ impl World {
             + if self.charm("iron_buckler") { 4 } else { 0 };
         // no armour is proof against her
         let least = if self.mine.as_ref().is_some_and(|m| m.kind == FloorKind::Under) { d / 2 } else { 1 };
-        let d = (d - def).max(least);
+        let d = ((d - def).max(1) as f32 * (1.0 - self.p.guard() as f32 / 100.0)).round() as i32;
+        let d = d.max(least);
         let d = if self.readied("hunter_ward") { (d as f32 * 0.6).ceil() as i32 } else { d };
         self.p.health -= d as f32;
+        if self.p.health <= 0.0 && self.p.has_trick(Trick::Spare) {
+            if let Some(m) = self.mine.as_mut().filter(|m| !m.spared) {
+                m.spared = true;
+                (self.p.health, self.p.safe) = (1.0, 1.6);
+                self.ev.push(Ev::Flash(0.5));
+                self.sfx("magic");
+                self.toast("The lamp in your chest flares. Not yet.")
+            }
+        }
         self.p.hurt = 0.9;
         self.p.act = None;
         (self.p.power, self.p.follow, self.p.queued) = (0.0, 0.0, false);

@@ -11,6 +11,7 @@ fn below(seed: u64, tier: u8, xp: u32) -> World {
     w.p.tiers.insert("sword".into(), tier);
     w.give(Stack::new(it("sword"), 1));
     w.p.sel = w.p.inv.iter().position(|s| s.as_ref().is_some_and(|s| s.id == it("sword"))).unwrap();
+    w.p.worn = ["silver_helm", "silver_mail", "silver_boots"].map(|i| Some(it(i)));
     w.min = 20.5 * 60.0;
     w.p.map = MapId::Listening;
     (w.p.x, w.p.y) = (5.0 * 16.0 + 8.0, 5.0 * 16.0 + 13.0);
@@ -92,6 +93,9 @@ fn he_only_takes_you_down_when_you_are_ready() {
             assert!(w.scene.is_none(), "and the stair stays shut")
         }
     }
+    let mut w = below(5, 5, 15000);
+    w.p.worn[1] = None;
+    assert!(w.not_yet().is_some_and(|s| s.contains("shirt")));
 }
 
 #[test]

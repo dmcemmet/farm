@@ -74,6 +74,7 @@ a: You smell that? That's garlic, saying hello.
 c: Cass sat in my kitchen for two hours, and he didn't talk. And I didn't talk either! ME! I just fed him, and he got up, and he washed his plate. I think that we're brothers now.
 c: Tamsin comes down with nothing on her but dust. Nobody feeds a woman who climbs that many stairs! I send her home with a pot. It's got a lid. It's got a hat, that pot.
 c: Percival counts the children, and I count the plates. The other day we caught each other at it, and we both just nodded.
+f.hunter_stays: He eats like a winter! Nine dumplings! And then he says 'Thank you' so quietly that I drop the pan!
 spring+b: Wren asked for a sandwich that you can eat with one hand and no crumbs. I worked on it for a WEEK. She said it was 'well plotted'.
 summer+b: Alder came down, and he ate four bowls. He said that he'd forgotten about salt. How do you forget about SALT? I gave him a bag to take home.
 fall+b: Nettie and me race crabs, for buttons. Mine's called Butter. He's slow, but he's delicious. ...DEDICATED. I meant dedicated.

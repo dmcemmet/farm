@@ -184,6 +184,10 @@ impl World {
                     self.interact(t);
                     return;
                 }
+                if crate::wear::wear(s.id.key()).is_some() {
+                    self.put_on(self.p.sel);
+                    return;
+                }
                 match s.id.key() {
                     "heart_crystal" => { self.p.take_held(1); self.p.max_health += 15.0; self.p.health += 15.0; self.sfx("levelup"); self.toast("Maximum health +15") }
                     "mana_drop" => { self.p.take_held(1); self.p.max_mana += 1.0; self.p.mana += 1.0; self.sfx("levelup"); self.toast("Maximum mana +1") }

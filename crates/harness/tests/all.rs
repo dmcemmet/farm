@@ -29,10 +29,11 @@ fn wiki_is_current_and_its_links_lead_somewhere() {
 #[test]
 fn the_mine_gets_harder_steadily() {
     use fight::*;
-    let at = |floor, arm| {
+    let clad = |floor, arm, armour: Option<u8>| {
         let (tier, level) = fair(floor);
-        fight(Kit { floor, arm, tier, level }, 24)
+        fight(Kit { floor, arm, tier, level, armour: armour.unwrap_or(tier) }, 24)
     };
+    let at = |floor, arm| clad(floor, arm, None);
     let mean = |b: u32| {
         let v = [4, 9, 14, 18].map(|f| at(b * 20 + f, "sword"));
         (v.iter().map(|x| x.lost).sum::<f32>() / 4.0, v.iter().map(|x| x.secs).sum::<f32>() / 4.0)
@@ -46,6 +47,15 @@ fn the_mine_gets_harder_steadily() {
         assert!(w[1].0 > w[0].0 + 1.0 && w[1].0 < w[0].0 + 28.0, "health lost and seconds a monster: {v:?}")
     }
     assert!(v.iter().all(|x| (1.2..4.5).contains(&x.1)), "{v:?}");
+    // armour is worth its metal, going without it isn't the end, and the best of it doesn't make the bottom a stroll
+    let deep = |a| [88, 94, 99].map(|f| clad(f, "sword", a)).iter().map(|b| b.lost).sum::<f32>() / 3.0;
+    let (bare, fair, best) = (deep(Some(0)), deep(None), deep(Some(6)));
+    assert!(
+        bare < 105.0 && fair < bare * 0.8 && best < fair && best > 40.0,
+        "{bare} bare, {fair} in plain armour, {best} in the best"
+    );
+    let end = clad(100, "sword", Some(6));
+    assert!(end.lost > 100.0, "{end:?}");
     let slow: Vec<String> = sim::arms::BLADES
         .iter()
         .filter_map(|b| {

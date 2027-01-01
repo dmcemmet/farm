@@ -34,6 +34,15 @@ fn hunted(leg: u32) -> Rig {
     w.errands.insert("hunter".into(), (leg, 0));
     r
 }
+/// Torsten living at the inn.
+fn lodging(hour: f32) -> Rig {
+    let mut r = Rig::world(2, 10, hour);
+    let w = &mut r.g.w;
+    w.flags.extend(["hunter_stays", "unsaid_done", "silver_given"].map(String::from));
+    w.stats.insert("hunter_stay_day".into(), w.day);
+    w.stats.insert("hunter_stay_year".into(), w.year());
+    r
+}
 fn hot(mut r: Rig) -> Rig {
     r.g.w.weather = Weather::Heat;
     done(r)
@@ -628,7 +637,39 @@ pub const SCENES: &[Scene] = &[
     ("scene_stair", || upto("hunter_down", 20.5, "This is your last")),
     ("scene_silver", || upto("unsaid_end", 21.0, "It's my old one")),
     ("fight_silver", || fight::moment(92, "old_silver", true, 26, 6)),
-    ("scene_heron", || upto("hunter_goes", 8.0, "With a pie")),
+    ("scene_heron", || upto("hunter_goes", 8.0, "No.")),
+    ("scene_lodger", || upto("hunter_stays", 9.0, "With a pie")),
+    ("scene_dumplings", || upto("hunter_talk1", 20.0, "The other tables")),
+    ("inn_torsten", || done(lodging(20.5).at(Inn, 33, 15, Dir::Left))),
+    ("wood_torsten", || {
+        // on the first day that he isn't down the mine
+        let mut r = lodging(13.0).at(Forest, 36, 30, Dir::Left);
+        r.settle();
+        while r.g.w.lodger().is_none() {
+            r.g.w.day += 1;
+            r.g.w.lodger = None;
+            r.settle()
+        }
+        let n = r.g.w.lodger().unwrap();
+        let (x, y) = (n.x, n.y);
+        (r.g.w.p.x, r.g.w.p.y) = (x - 40.0, y + 8.0);
+        done(r)
+    }),
+    ("mine_torsten", || {
+        let mut r = lodging(13.0);
+        r.g.w.stats.insert("hunter_hired".into(), r.g.w.day + 1);
+        r.g.w.flags.insert("fighting".into());
+        r.g.w.deepest = 50;
+        r.g.w.enter_floor(47);
+        for _ in 0..900 {
+            r.g.w.p.health = r.g.w.p.max_health;
+            r.step();
+            if r.g.w.mine.as_ref().is_some_and(|m| m.friend.as_ref().is_some_and(|f| f.swing > 0.12)) {
+                break;
+            }
+        }
+        r
+    }),
     ("camp_hunter", || done(hunted(0).at(Forest, 37, 30, Dir::Left))),
     ("hush_signs", || done(hunted(2).at(Hush, 27, 29, Dir::Right))),
     ("morwen_claws", || bout(0, 2, 0.2, 90)),
@@ -764,6 +805,20 @@ pub const SCENES: &[Scene] = &[
     ("festival_lights", || fest(Rig::world(1, 28, 20.5).at(Beach, 41, 17, Dir::Down))),
     ("festival_starfeast", || fest(Rig::world(3, 25, 13.0).at(Town, 58, 47, Dir::Up))),
     ("menu_bag", || tab(Tab::Items)),
+    ("menu_armour", || {
+        let mut r = tab(Tab::Items);
+        for (i, id) in ["bell_helm", "silver_mail", "cinder_boots"].into_iter().enumerate() {
+            r.g.w.p.worn[i] = Some(it(id))
+        }
+        for id in ["gold_helm", "bark_mail", "moss_slippers", "gold_broadsword", "pale_hood"] {
+            r.g.w.p.give(Stack::new(it(id), 1));
+        }
+        for _ in 0..3 {
+            r.tap(Act::Down)
+        }
+        r.run(20);
+        r
+    }),
     ("menu_craft", || tab(Tab::Craft)),
     ("menu_skills", || tab(Tab::Skills)),
     ("menu_people", || tab(Tab::People)),
@@ -826,6 +881,18 @@ pub const SCENES: &[Scene] = &[
     ("menu_system", || tab(Tab::System)),
     ("ui_shop", || ui(Ui::Shop("store".into()))),
     ("ui_cook", || ui(Ui::Cook)),
+    ("ui_forge", || {
+        let mut r = ui(Ui::Forge);
+        r.g.w.p.xp[sim::data::S_COMBAT] = 3300;
+        for (k, n) in [("silver_bar", 12), ("coal", 30), ("sap", 40), ("fiber", 60), ("hardwood", 9)] {
+            r.g.w.p.give(Stack::new(it(k), n));
+        }
+        for _ in 0..3 {
+            r.tap(Act::Right)
+        }
+        r.run(20);
+        r
+    }),
     ("ui_mail", || {
         let mut r = ui(Ui::Radio).with(friends).with(letters);
         r.open(Menu::Of(Ui::Mail));
@@ -1107,6 +1174,7 @@ pub fn under() -> Rig {
     let w = &mut r.g.w;
     w.p.xp[sim::data::S_COMBAT] = 3300;
     w.p.inv[3] = Some(Stack::new(it("keepers_glaive"), 1));
+    w.p.worn = ["silver_helm", "silver_mail", "silver_boots"].map(|i| Some(it(i)));
     w.seen_events.insert("hunter_down".into());
     w.min = 20.5 * 60.0;
     w.p.map = Listening;

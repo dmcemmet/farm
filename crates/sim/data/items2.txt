@@ -177,3 +177,33 @@ gold_tooth|Gold Tooth|Monster|520|0|fang|f0c848|a87828|Somebody was very proud o
 gloam_eye|Gloam Eye|Monster|700|0|orb|4c4450|f0c070|It's shut. You get the feeling that it's only being polite.
 hatpin|Silver Hatpin|Quest|0|0|hatpin|d8dce0|fff8f0|Long, and very sharp. There's a tiny moon on the end.
 heron_medal|Heron Medal|Quest|0|0|heron_medal|c8ccd0|6c7480|It shivers just before something jumps. While it's in your bag, more of your blows tell.
+copper_broadsword|Copper Broadsword|Tool|0|0|copper_broadsword|c8703c|f0a870|Heavier than it looks, and it looks heavy.
+iron_broadsword|Iron Broadsword|Tool|0|0|iron_broadsword|8c94a8|c8d0e0|It hums a little if you hit it with a spoon.
+silver_broadsword|Silver Broadsword|Tool|0|0|silver_broadsword|c4d0e4|f6faff|Bright enough to shave in, if you hold still.
+gold_broadsword|Gold Broadsword|Tool|0|0|gold_broadsword|e8b430|fff08c|Soft metal, hard edge. It took you three goes.
+glimmer_broadsword|Glimmerite Broadsword|Tool|0|0|glimmer_broadsword|58d8c8|d0fff4|It was cold before you forged it, and it still is.
+copper_helm|Copper Helm|Quest|0|0|copper_helm|c8703c|f0a870|It smells of pennies.
+iron_helm|Iron Helm|Quest|0|0|iron_helm|8c94a8|c8d0e0|It rings when it rains.
+silver_helm|Silver Helm|Quest|0|0|silver_helm|c4d0e4|f6faff|You can see the whole room in it, upside down.
+gold_helm|Gold Helm|Quest|0|0|gold_helm|e8b430|fff08c|Nobody will mistake you for anybody else.
+glimmer_helm|Glimmerite Helm|Quest|0|0|glimmer_helm|58d8c8|d0fff4|Your thoughts sound further away in it.
+copper_mail|Copper Breastplate|Quest|0|0|copper_mail|c8703c|f0a870|You hammered every dent out of it. The mine will put them back.
+iron_mail|Iron Breastplate|Quest|0|0|iron_mail|8c94a8|c8d0e0|Plates on leather, with room for a sandwich.
+silver_mail|Silver Breastplate|Quest|0|0|silver_mail|c4d0e4|f6faff|Light, for what it is. Loud, for what it is.
+gold_mail|Gold Breastplate|Quest|0|0|gold_mail|e8b430|fff08c|Barnaby asked whether he could borrow it for the fair.
+glimmer_mail|Glimmerite Breastplate|Quest|0|0|glimmer_mail|58d8c8|d0fff4|It glows a little when you breathe out.
+copper_boots|Copper Boots|Quest|0|0|copper_boots|c8703c|f0a870|They go green if you leave them by the door.
+iron_boots|Iron Boots|Quest|0|0|iron_boots|8c94a8|c8d0e0|Stub your toe on anything that you like.
+silver_boots|Silver Boots|Quest|0|0|silver_boots|c4d0e4|f6faff|The soles are still leather. You have to sleep some time.
+gold_boots|Gold Boots|Quest|0|0|gold_boots|e8b430|fff08c|Left and right are marked inside. It took a while.
+glimmer_boots|Glimmerite Boots|Quest|0|0|glimmer_boots|58d8c8|d0fff4|They leave a faint light where you have trodden.
+canary_cap|Canary Cap|Quest|0|0|canary_cap|e8c040|7a5a40|A miner's cap with a yellow feather in it. The lamp on it has never gone out.
+bell_helm|Diving Bell Helm|Quest|0|0|bell_helm|b08848|90c8d0|Somebody walked along the bottom of the sea in this, and back.
+bark_mail|Bark Mail|Quest|0|0|bark_mail|8a6840|90c858|It's still growing. Trim it at the elbows.
+cinder_boots|Cinder Boots|Quest|0|0|cinder_boots|6c4038|ff9040|The floor's a little too hot for them. They'd rather not touch it.
+lantern_mail|Lantern Mail|Quest|0|0|lantern_mail|c8a050|ffe0a0|There's a small lamp behind the breastbone. It isn't your turn yet.
+pale_hood|Pale Hood|Quest|0|0|pale_hood|c8d0d4|58d8c8|From inside it, you can see where everything hurts.
+moss_slippers|Listener's Slippers|Quest|0|0|moss_slippers|6c8c50|c0d090|They found them behind the wall. They're just your size, which is odd.
+trophy_helm|Page Ninety|Quest|0|0|trophy_helm|a89878|e8dcc8|Gideon made it out of everything that wouldn't fit in the book.
+keepers_mantle|Keeper's Mantle|Quest|0|0|keepers_mantle|4c6478|e8c060|Alder wore it for thirty years. He says that it does better when it isn't worn alone.
+anvil|Anvil|Machine|300|0|anvil|666474|a8a8b8|Make your own swords and armour on it.

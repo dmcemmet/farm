@@ -72,6 +72,7 @@ a: There's a cat on the biographies. You're welcome to read round him.
 a: I can recommend a book to anybody except Barnaby, because he only wants the ones about drains. He takes notes. I think it's rather sweet.
 c: Linnea sat in that chair from three until it was dark. I asked her what she thought of the book. She said, 'I haven't opened it. It's lovely.'
 c: Juniper and I found a love letter in an old atlas. We ought to have catalogued it. We read it aloud instead, very badly, by candle. And then we put it back where he'd hidden it.
+f.hunter_stays: He's read all my books on monsters, and he's put a small, polite note in each of them. They all say, 'No.'
 spring+b: Tamsin borrows the thick ones. One a month. She reads them on the stairs. She told me that she's up to step sixty in the one about the whale.
 fall+b: Caspian and I fought a duel in couplets, over the last scone. He won it, but I'd already eaten the scone.
 winter+b: Poppy says that she can tell how any book ends by page ten. So I gave her one that's missing its last page. I'm not proud of it. She's been magnificent.

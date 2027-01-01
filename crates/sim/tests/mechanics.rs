@@ -2369,6 +2369,7 @@ fn the_man_with_two_swords() {
     w.give(Stack::new(it("sword"), 1));
     w.p.xp[sim::data::S_COMBAT] = 3300;
     w.p.tiers.insert("sword".into(), 3);
+    w.p.worn = ["silver_helm", "silver_mail", "silver_boots"].map(|i| Some(it(i)));
     scene_at(&mut w, "hunter_down", MapId::Listening, 20.5);
     assert!(w.p.map == MapId::Mine && w.mine.as_ref().is_some_and(|m| m.friend.is_some()), "{:?}", w.p.map);
     // a save made down there comes back to the same room
@@ -2442,6 +2443,13 @@ fn the_man_with_two_swords() {
     }
     w.tick(0.05, &Control::default());
     w.scene = None;
+    // he means to go, and he stays until the thaw
+    scene_at(&mut w, "hunter_stays", MapId::Farm, 9.0);
+    assert!(w.staying() && !w.seen_events.contains("hunter_goes"));
+    w.scene = None;
+    w.set_date(w.year() + 1, 0, 1);
+    w.end_day(false);
+    assert!(w.flag("hunter_packs"));
     scene_at(&mut w, "hunter_goes", MapId::Farm, 9.0);
     assert!(
         w.p.inv.iter().flatten().any(|s| s.id == it("heron_medal")) && w.quests_done.contains("hunter") && w.guest().is_none()

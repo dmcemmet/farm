@@ -283,6 +283,8 @@ goto f
 label e
 say sable [happy]Naturally I'll wear the hat. I'll be terrified.
 label f
+narrate There's a pair of slippers on the ledge behind the wall. They're as green as moss, and nobody's feet are small enough but yours.
+give moss_slippers 1
 flag hush_done
 heart sable 120
 heart hesper 120
@@ -455,7 +457,7 @@ say sable And this is for you, @. It's a scarf. No, it doesn't do anything. It's
 say torsten Is there one for me?
 say sable Certainly not.
 narrate She's holding another one behind her back. Everybody can see it.
-say torsten After eight, then. In the stone house. Tomorrow, or whenever you're ready. Bring a gold sword, or something as good. She'll kill anybody who hasn't done a lot of this, so if I say no, I mean it. And bring plenty to eat.
+say torsten After eight, then. In the stone house. Tomorrow, or whenever you're ready. Bring a gold sword, or something as good, and wear silver or better. She'll kill anybody who hasn't done a lot of this, so if I say no, I mean it. And bring plenty to eat.
 heart sable 30
 flag hunter_brewed
 end
@@ -747,11 +749,21 @@ end
 [hunter_sword]
 when=manual
 fade out
+unless hunter_stays camp
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place player 33 14 left
+company
+look 30 18
+goto on0
+label camp
 scene forest 36 30
 place torsten 35 29 right
 place player 38 28 left
+label on0
 fade in
-narrate The silver sword's leaning on the log, where you can't help seeing it. He doesn't look at it. He looks at you, and then at it.
+narrate The silver sword's leaning where you can't help seeing it. He doesn't look at it. He looks at you, and then at it.
 choice torsten Well?|All right. I'll take it.=take|Not yet.=leave
 label take
 sfx harvest
@@ -763,7 +775,7 @@ label leave
 say torsten Hm. It isn't going anywhere. It hasn't got a horse.
 label on
 end
-[hunter_goes]
+[hunter_stays]
 when=map farm|flag did_hunter|hour 6-20
 fade out
 scene farm 42 24
@@ -772,14 +784,143 @@ place torsten 43 24 left
 place sable 41 27 up
 extra mare 46 25
 fade in
-narrate The mare's saddled. There's an apple in her mouth, and nobody's saying how it got there.
+narrate The mare's saddled. So far, she's the only one of them who seems sure about it.
 say torsten I don't like goodbyes. I generally go before breakfast. But she was standing in the road.
 say sable I was out for a walk.
 say torsten With a pie.
 say sable People walk with pies.
 say torsten Your mayor paid me. He counted it out, and he didn't lose a single number. Then he said 'Tuesday' eleven times.
-say sable There's a chapter in my book about your kind. It's wrong from beginning to end. I've crossed it out. I'll need somebody to check the new one.
+say torsten The woman at the inn says that there's a room at the end of the passage, and that it's mine until spring. I told her that I don't stop anywhere. She said that the sheets were already on.
 wait 0.8
+say sable There's a chapter in my book about your kind. It's wrong from beginning to end. I've crossed it out. I'll need somebody to check the new one.
+say torsten That could take all winter.
+say sable It's a long chapter.
+narrate The mare has begun to eat your flowerbed. Nobody stops her.
+say torsten ...Until spring, then. I'll walk your woods. I don't sit well.
+face torsten left
+say torsten And there's a hole in your hill with a hundred floors of work in it. If you want me down there with you, ask. I'm good, and I'm not cheap.
+unflag hunter_here
+flag hunter_stays
+lodge
+heart sable 60
+renown 40
+end
+[hunter_talk1]
+when=manual
+fade out
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place player 33 14 left
+company
+look 30 18
+fade in
+narrate Dot has put a second bowl of dumplings in front of him. He looks at it the way other people look at a sunset.
+say torsten She doesn't ask if I want more. She looks at my coat, and she sighs.
+choice torsten The other tables are full. There's always a chair free at this one.|They're a bit afraid of you.=a|I'll sit here.=b
+label a
+say torsten Good. It keeps people alive. ...It makes for a long supper, though.
+goto on
+label b
+say torsten Hm. Not that one. That one's for the swords.
+label on
+narrate Across the room, Barnaby lifts his glass about an inch. Torsten lifts his about half of one.
+say torsten That's the third night running. We're practically married.
+end
+[hunter_talk2]
+when=manual
+fade out
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place player 33 14 left
+company
+look 30 18
+fade in
+narrate There's a drawing on the table. It's of a man with a very big nose and eleven swords.
+say torsten Poppy made it. She wanted to know if monsters are born bad.
+choice torsten What would you have said?|No. Something happens to them.=a|Some of them are only hungry.=b
+label a
+say torsten That's what I told her. She said, 'Then somebody ought to ask them.' I've known men who took thirty years to get that far.
+goto on
+label b
+say torsten That's most of it. She said that in that case I should bring sandwiches.
+label on
+narrate He folds the drawing in four, and he puts it inside his coat, where the lining's been mended most.
+end
+[hunter_talk3]
+when=manual
+fade out
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place player 33 14 left
+company
+look 30 18
+fade in
+say torsten I had a house once. It had a step. I used to sit on it.
+choice torsten It was a good step.|What happened to the house?=a|Do you miss it?=b
+label a
+say torsten Nothing. That was the trouble. It stood there, and I kept riding away from it. In the end I gave it to somebody who'd stay in.
+goto on
+label b
+say torsten The step. I miss the step.
+label on
+wait 0.8
+say torsten You've got one. I noticed it the first day. You run over it forty times between breakfast and dark.
+say torsten Sit on it now and then. That's what it's for.
+end
+[hunter_talk4]
+when=manual
+fade out
+scene inn 33 14
+place torsten 32 14 left
+act torsten eat left
+place player 33 14 left
+company
+look 30 18
+fade in
+say torsten Sable's on page two hundred. She reads it to me, and I tell her what's wrong, and she goes away and writes it down wrong in a different way.
+choice torsten It takes up most of an evening.|You like her.=a|You like the book.=b
+label a
+narrate He looks into his mug for so long that you begin to wonder what's in it.
+say torsten I like it when somebody argues with me and doesn't want anything killed afterwards.
+goto on
+label b
+say torsten It's a terrible book. There's a griffin in it that gives advice. ...I've asked her to read me that part twice.
+label on
+wait 0.8
+say torsten I don't stop anywhere, you know. I only say it so that one of us does.
+end
+[hunter_hire]
+when=manual
+beside torsten
+choice torsten {remark}|Come down the mine with me today. ({fee}g)=hire|I only came to say hello.=no
+label hire
+hire poor
+say torsten Until you sleep, then. I'll be at the gate before you are.
+goto no
+label poor
+say torsten It's {fee}g. You haven't got it. I'd do it for less, but I've a mare to feed, and she's a snob.
+label no
+end
+[hunter_goes]
+when=map farm|flag hunter_packs|hour 6-20
+fade out
+scene farm 42 24
+place player 40 24 right
+place torsten 43 24 left
+place sable 41 27 up
+extra mare 46 25
+fade in
+narrate The thaw's come. The mare's saddled. There's an apple in her mouth, and nobody's saying how it got there.
+say torsten I still don't like goodbyes. I've had all winter to practise.
+say sable I've brought a pie.
+say torsten You're not out for a walk, then.
+say sable No.
+wait 0.8
+say torsten The chapter's nearly right. It's only the griffin.
+say sable I know. I've left him wrong. Somebody will have to come back and argue about it.
 say torsten ...I come back over the hills in the fall. I could stop for a week. The mare likes that clearing.
 say sable The mare does.
 say torsten The mare.
@@ -791,7 +932,8 @@ sail mare 57 25 48
 wait 2.4
 say sable He's wearing the scarf.
 say sable [happy]Don't look at me like that. It's a perfectly ordinary scarf.
-unflag hunter_here
+unflag hunter_stays
+unflag hunter_packs
 flag hunter_done
 heart sable 100
 renown 60
@@ -2491,6 +2633,8 @@ label b
 say alder [happy]Yes. I think that's what they meant. I'll write out a list.
 label d
 say greta I'll do Mondays. I'm awake in any case.
+say alder I shan't need this on Mondays. It kept the draught off for thirty years. It's kept other things off, too.
+give keepers_mantle 1
 narrate They hang the bell beside the gate. Nobody has ever heard it ring. But everybody who goes down puts a hand on it, and it's always warm.
 flag quiet_bell
 heart alder 120

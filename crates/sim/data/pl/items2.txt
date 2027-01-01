@@ -177,3 +177,33 @@ gold_tooth: Złoty ząb | Ktoś był z niego kiedyś bardzo dumny.
 gloam_eye: Oko Pomroku | Zamknięte. Ma się wrażenie, że tylko z grzeczności.
 hatpin: Srebrna szpila | Długa i bardzo ostra. Na końcu ma malutki księżyc.
 heron_medal: Medalion z czaplą | Drży tuż przed tym, jak coś skoczy. Gdy masz go w torbie, więcej twoich ciosów trafia w czuły punkt.
+copper_broadsword: Miedziany szeroki miecz | Cięższy, niż wygląda, a wygląda na ciężki.
+iron_broadsword: Żelazny szeroki miecz | Trochę brzęczy, kiedy stuknąć go łyżką.
+silver_broadsword: Srebrny szeroki miecz | Można się w nim przejrzeć przy goleniu, byle się nie ruszać.
+gold_broadsword: Złoty szeroki miecz | Miękki metal, twarde ostrze. Udało się za trzecim razem.
+glimmer_broadsword: Migotytowy szeroki miecz | Przed kuciem był zimny i dalej taki jest.
+copper_helm: Miedziany hełm | Pachnie drobnymi.
+iron_helm: Żelazny hełm | Dzwoni, kiedy pada.
+silver_helm: Srebrny hełm | Widać w nim cały pokój do góry nogami.
+gold_helm: Złoty hełm | Nikt cię z nikim nie pomyli.
+glimmer_helm: Migotytowy hełm | Myśli brzmią w nim jakby z daleka.
+copper_mail: Miedziany napierśnik | Każde wgniecenie jest wyklepane. Kopalnia zrobi nowe.
+iron_mail: Żelazny napierśnik | Blachy na skórze, a pod spodem miejsce na kanapkę.
+silver_mail: Srebrny napierśnik | Lekka jak na zbroję. I głośna jak na zbroję.
+gold_mail: Złoty napierśnik | Barnaby pytał, czy może ją pożyczyć na jarmark.
+glimmer_mail: Migotytowy napierśnik | Trochę świeci, kiedy wypuszczasz powietrze.
+copper_boots: Miedziane buty | Zielenieją, kiedy stoją pod drzwiami.
+iron_boots: Żelazne buty | Możesz kopnąć, co tylko chcesz.
+silver_boots: Srebrne buty | Podeszwy dalej są skórzane. Kiedyś trzeba spać.
+gold_boots: Złote buty | Lewy i prawy są podpisane w środku. Trochę to trwało.
+glimmer_boots: Migotytowe buty | Zostawiają blady ślad tam, gdzie staniesz.
+canary_cap: Kanarkowa czapka | Górnicza czapka z żółtym piórkiem. Lampka na niej jeszcze nigdy nie zgasła.
+bell_helm: Hełm nurka | Ktoś przeszedł się w nim po dnie morza. I wrócił.
+bark_mail: Zbroja z kory | Ciągle rośnie. Trzeba ją przycinać w łokciach.
+cinder_boots: Buty z popiołu | Podłoga jest dla nich trochę za gorąca. Wolą jej nie dotykać.
+lantern_mail: Zbroja z latarnią | Za mostkiem pali się mała lampka. Jeszcze nie twoja kolej.
+pale_hood: Blady kaptur | Od środka widać, co kogo boli.
+moss_slippers: Kapcie Słuchacza | Znalazły się za ścianą. Pasują na ciebie, co jest dziwne.
+trophy_helm: Strona dziewięćdziesiąta | Gideon zrobił go ze wszystkiego, co nie zmieściło się w książce.
+keepers_mantle: Płaszcz strażnika | Alder nosił go trzydzieści lat. Mówi, że najlepiej się go nosi nie w pojedynkę.
+anvil: Kowadło | Wykujesz na nim własne miecze i zbroje.

@@ -70,6 +70,42 @@ pub fn spawn_all() -> Vec<Npc> {
         .collect()
 }
 
+/// So many pixels further along the way.
+pub(crate) fn step_along(n: &mut Npc, mut left: f32) {
+    while left > 0.0 {
+        let Some(&(m, tx, ty)) = n.path.front() else { break };
+        let (gx, gy) = (tx as f32 * TILE + 8.0, ty as f32 * TILE + 13.0);
+        if m != n.map {
+            n.map = m;
+            n.x = gx;
+            n.y = gy;
+            n.path.pop_front();
+            continue;
+        }
+        let (dx, dy) = (gx - n.x, gy - n.y);
+        let d = (dx * dx + dy * dy).sqrt();
+        n.moving = true;
+        if d > 0.5 {
+            n.dir = Dir::of(dx, dy)
+        }
+        if d <= left {
+            n.x = gx;
+            n.y = gy;
+            n.walk += d;
+            left -= d.max(0.01);
+            n.path.pop_front();
+            if n.path.is_empty() {
+                n.dir = Dir::Down
+            }
+        } else {
+            n.x += dx / d * left;
+            n.y += dy / d * left;
+            n.walk += left;
+            left = 0.0;
+        }
+    }
+}
+
 /// Cumulative points for each heart, between Mistria's gentle curve and Stardew's flat 250.
 pub const HEARTS: [i32; 10] = [80, 180, 290, 420, 570, 750, 950, 1180, 1440, 1755];
 impl Npc {
@@ -396,45 +432,14 @@ impl World {
             }
             // the lamplighter has a long way to go before dark
             let brisk = n.goal.starts_with("town.lamp");
-            let mut left = if n.stroll > 0 {
+            let step = if n.stroll > 0 {
                 34.0
             } else if brisk {
                 80.0
             } else {
                 46.0
             } * dt;
-            while left > 0.0 {
-                let Some(&(m, tx, ty)) = n.path.front() else { break };
-                let (gx, gy) = (tx as f32 * TILE + 8.0, ty as f32 * TILE + 13.0);
-                if m != n.map {
-                    n.map = m;
-                    n.x = gx;
-                    n.y = gy;
-                    n.path.pop_front();
-                    continue;
-                }
-                let (dx, dy) = (gx - n.x, gy - n.y);
-                let d = (dx * dx + dy * dy).sqrt();
-                n.moving = true;
-                if d > 0.5 {
-                    n.dir = Dir::of(dx, dy)
-                }
-                if d <= left {
-                    n.x = gx;
-                    n.y = gy;
-                    n.walk += d;
-                    left -= d.max(0.01);
-                    n.path.pop_front();
-                    if n.path.is_empty() {
-                        n.dir = Dir::Down
-                    }
-                } else {
-                    n.x += dx / d * left;
-                    n.y += dy / d * left;
-                    n.walk += left;
-                    left = 0.0;
-                }
-            }
+            step_along(n, step)
         }
     }
 
@@ -474,7 +479,14 @@ impl World {
 
     /// Written words made ready to be read: in the player's language, with the player's name in them.
     pub(crate) fn speak(&self, who: &str, s: &str) -> String {
-        crate::lang::voiced(crate::lang::tr(s.trim()).into_owned(), who).replace('@', &self.p.name)
+        let mut t = crate::lang::tr(s.trim()).into_owned();
+        if t.contains("{fee}") {
+            t = t.replace("{fee}", &self.hire_price().to_string())
+        }
+        if t.contains("{remark}") {
+            t = t.replace("{remark}", &crate::lang::tr(self.remark()))
+        }
+        crate::lang::voiced(t, who).replace('@', &self.p.name)
     }
     pub fn say(&mut self, i: usize, text: &str) {
         let (mood, body) = split_mood(text);

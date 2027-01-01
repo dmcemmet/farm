@@ -495,6 +495,24 @@ impl World {
                     break;
                 }
                 "label" => {}
+                // next to you, or wherever he is standing already
+                "beside" => {
+                    let (x, y) = (self.p.x, self.p.y);
+                    let n = self.lodger().filter(|n| n.map == self.p.map && (n.x - x).abs() + (n.y - y).abs() < 60.0);
+                    let (ax, ay) = n.map_or((x + 24.0, y), |n| (n.x, n.y));
+                    s.actors.push(Actor::at(w[0].into(), ax, ay, Dir::of(x - ax, y - ay)));
+                    self.p.dir = Dir::of(ax - x, ay - y)
+                }
+                "lodge" => {
+                    self.stats.insert("hunter_stay_day".into(), self.day + 1);
+                    self.stats.insert("hunter_stay_year".into(), self.year());
+                }
+                "hire" => {
+                    if !self.hire() {
+                        let l = format!("label {}", w[0]);
+                        s.pc = s.script.iter().position(|x| *x == l).unwrap_or_else(|| panic!("no {l} in {}", s.id))
+                    }
+                }
                 "unless" => {
                     if !self.flag(w[0]) {
                         let l = format!("label {}", w[1]);

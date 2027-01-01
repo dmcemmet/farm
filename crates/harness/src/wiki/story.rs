@@ -18,7 +18,9 @@ pub(super) fn when(e: &EventDef) -> String {
             "wedding" => "when the day comes".into(),
             "hunter_fire" => "at his camp in the Whisperwood, the first time".into(),
             "hunter_name" => "at his camp, when you have read the three signs".into(),
-            "hunter_sword" => "at his camp, if you didn't take his sword the first time".into(),
+            "hunter_sword" => "at his camp or at the inn, if you didn't take his sword the first time".into(),
+            "hunter_hire" => "talk to Torsten while he lives at the inn".into(),
+            x if x.starts_with("hunter_talk") => "in the evening at the inn, while Torsten lives there".into(),
             "unsaid_end" => "when the strzyga is beaten".into(),
             id => {
                 let o = sim::town::OFFERS.iter().find(|o| o.event == id).unwrap_or_else(|| panic!("wiki: when is {id}?"));
@@ -52,6 +54,8 @@ pub(super) fn when(e: &EventDef) -> String {
                 "varley_named" => format!("after *{}*", name("varley_stone")),
                 "hush_done" => format!("after *{}*", name("hush_hat")),
                 "hush_open" => format!("after *{}*", name("hush_opens")),
+                "hunter_packs" => "on the first morning of the next spring".into(),
+                "hunter_stays" => format!("after *{}*", name("hunter_stays")),
                 "temple_seen" => "after finding the temple".into(),
                 a if a.starts_with("did_") => format!("after *{}*", sim::errand::errand(&a[4..]).title),
                 _ => {

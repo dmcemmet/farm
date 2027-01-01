@@ -134,6 +134,8 @@ pub enum From {
     Smith(i64, u32),
     /// The end of the mine.
     Gloam,
+    /// You make it yourself, at an anvil.
+    Anvil,
     /// Torsten's, until he gives it away.
     Torsten,
 }
@@ -163,7 +165,12 @@ macro_rules! bl {
 pub const PLAIN: Blade = bl!("sword", Sword, 7, 0.30, 34.0, 0.05, 1.0, None, 0, From::Start);
 /// Damage of the plain sword in each metal.
 pub const SWORD: [i32; 6] = [7, 14, 23, 36, 54, 82];
-pub const BLADES: [Blade; 23] = [
+pub const BLADES: [Blade; 28] = [
+    bl!("copper_broadsword", Sword, 18, 0.38, 38.0, 0.05, 1.4, None, 0, From::Anvil),
+    bl!("iron_broadsword", Sword, 30, 0.38, 38.0, 0.05, 1.4, None, 1, From::Anvil),
+    bl!("silver_broadsword", Sword, 46, 0.38, 39.0, 0.06, 1.4, None, 2, From::Anvil),
+    bl!("gold_broadsword", Sword, 68, 0.38, 39.0, 0.06, 1.4, None, 3, From::Anvil),
+    bl!("glimmer_broadsword", Sword, 104, 0.38, 40.0, 0.07, 1.4, None, 4, From::Anvil),
     bl!("canary_knife", Knife, 8, 0.20, 28.0, 0.18, 0.5, Keen, 0, From::Box),
     bl!("pit_hammer", Heavy, 25, 0.62, 36.0, 0.05, 1.9, Stun, 0, From::Box),
     bl!("glow_wand", Staff, 14, 0.50, 120.0, 0.06, 0.6, Light, 0, From::Box),
@@ -235,5 +242,6 @@ impl World {
         b.crit * if self.p.perk("keen") { 3.0 } else { 1.0 }
             + if self.charm("keepers_lens") { 0.08 } else { 0.0 }
             + if self.charm("heron_medal") { 0.06 } else { 0.0 }
+            + if self.p.has_trick(crate::wear::Trick::Eye) { 0.1 } else { 0.0 }
     }
 }

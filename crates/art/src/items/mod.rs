@@ -57,14 +57,17 @@ fn sealed(mut im: Img) -> Img {
 
 pub fn icon(id: ItemId) -> Img {
     let d = id.def();
+    if let Some(w) = sim::wear::wear(&d.id) {
+        return sealed(crate::armour::icon(w));
+    }
     if let Some(im) = crate::loot::blade(&d.shape).or_else(|| crate::loot::charm(&d.shape)) {
         return sealed(im);
     }
     let mut im = Img::new(16, 16);
     match d.shape.as_str() {
         "hoe" | "axe" | "pick" | "sword" | "scythe" | "rod" | "can" => return tool(&d.id, 0),
-        "chest" | "furnace" | "crock" | "barrel" | "press" | "loom" | "beehouse" | "sprinkler" | "scarecrow" | "torch"
-        | "lamppost" | "fence" | "pathtile" | "pot" | "bench" | "statue" => {
+        "chest" | "furnace" | "anvil" | "crock" | "barrel" | "press" | "loom" | "beehouse" | "sprinkler" | "scarecrow"
+        | "torch" | "lamppost" | "fence" | "pathtile" | "pot" | "bench" | "statue" => {
             // the thing itself, made small, with a line of its own
             let t = shrunk(&crate::props::machine(&d.id, 0, false), 14.0);
             im.blit(&t, (16 - t.w) / 2, 16 - t.h);

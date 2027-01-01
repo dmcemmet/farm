@@ -86,6 +86,7 @@ hot: I've declared a state of... well, of hats. Everybody's to wear one. I left 
 f.hush_done: I've put up a stone for Biscuit. It says, 'It was not the dog.'
 f.hunter_here: I went to buy some... some... It's yellow, and it comes from cows. I came home with a lamp.
 f.hunter_done: Butter! Butter, butter, butter. You don't know what you've got until it's been eaten by something in a cellar.
+f.hunter_stays: I drink to Mr Vey's health every evening, from the other side of the room. He drinks to mine. We've never said a word.
 == A Matter of Some Delicacy :: Barnaby is hiding a letter from the Coast Council.
 - Ah! You haven't seen me. That is, you have, but I'm not hiding behind this hedge. I'm admiring it.
 - I've had a letter from the Coast Council. I've read it six times, in case I'd misunderstood, but it's the same every time.

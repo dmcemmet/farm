@@ -8,6 +8,7 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
     let w = ramp(WOOD);
     let o = (frame % 2) as i32;
     match id {
+        "anvil" => return crate::props::prop("anvil", 0, 0, 0, false, ""),
         "chest" => {
             let c = Coffer { w: 18, lid: 10, body: 10, wood: 0xb07840, metal: 0x8a8e98, bands: &[3, 13], lock: Some(0xe4b844) };
             c.draw(&mut im, 0, 9)

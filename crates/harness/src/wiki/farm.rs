@@ -255,6 +255,7 @@ pub(super) fn mine() -> String {
                         From::Box => format!("strongboxes, floors {} to {}", b.biome * 20 + 1, (b.biome * 20 + 20).min(99)),
                         From::Smith(g, f) => format!("Emeric, {}g, once you\'ve been to floor {f}", commas(g)),
                         From::Gloam => "the end of the mine".into(),
+                        From::Anvil => "[your own anvil](@/crafting.md)".into(),
                         From::Torsten => "Torsten Vey, when Morwen is at rest".into(),
                     },
                     if plain { SWORD.map(|d| d.to_string()).join(", ") } else { b.dmg.to_string() },
@@ -265,6 +266,27 @@ pub(super) fn mine() -> String {
             }),
         );
     }
+    o.push_str("### Armour\n\nThere's a place each for your head, your body and your feet, in your bag. What it takes off each blow is added up. Plain pieces are made at [an anvil](@/crafting.md); the ones that do something else have to be found or given.\n\n");
+    table(
+        &mut o,
+        "Armour | Worn on the | From | Off each blow | What else it does",
+        sim::wear::WEAR.iter().map(|k| {
+            use sim::wear::By;
+            format!(
+                "{}<br>*{}* | {} | {} | {}% | {}",
+                pic(it(k.id)),
+                it(k.id).def().desc,
+                sim::wear::SLOTS[k.slot as usize].1.to_lowercase(),
+                match k.by {
+                    By::Anvil => "[your own anvil](@/crafting.md)".into(),
+                    By::Box => format!("strongboxes, floors {} to {}", k.biome * 20 + 1, (k.biome * 20 + 20).min(99)),
+                    By::Gift => "[a gift](@/items.md)".into(),
+                },
+                k.guard,
+                k.trick.about()
+            )
+        }),
+    );
     o.push_str("### Charms\n\nThey work for as long as they're in your bag.\n\n");
     table(
         &mut o,

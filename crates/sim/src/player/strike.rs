@@ -44,7 +44,7 @@ impl World {
         if self.p.map == MapId::Mine && l > 0.15 && self.p.cool <= 0.0 {
             self.p.kick = (c.mx / l * 330.0, c.my / l * 330.0);
             self.p.safe = 0.32;
-            self.p.cool = 0.75;
+            self.p.cool = if self.trick(crate::wear::Trick::Spring) { 0.45 } else { 0.75 };
             self.sfx("whoosh");
             self.ev.push(Ev::Fx("dust", self.p.map, self.p.x, self.p.y))
         }

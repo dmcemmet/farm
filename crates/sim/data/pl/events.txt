@@ -112,6 +112,7 @@ Ktoś powinien siedzieć za tą ścianą. Nie po to, żeby wszystko zatrzymywać
 To chyba rodzinne. Mogłabym brać czwartki. | Będziesz w tym dobra. | Włóż kapelusz.
 Będę w tym okropna. Ale będę. Coraz bardziej mi się wydaje, że głównie o to chodzi.
 Oczywiście, że włożę kapelusz. Będę przerażona.
+Na półce za ścianą stoi para kapci. Są zielone jak mech i na nikogo nie pasują, tylko na ciebie.
 [hunter_comes]
 Na rynku jest człowiek, który ma DWA MIECZE! Na PLECACH! Oba naraz!
 Czyta ogłoszenia! Od dziesięciu minut! Pan Quill udaje krzak! No CHODŹ!
@@ -194,7 +195,7 @@ A to dla ciebie, @. Szalik. Nie, nic nie robi. Tam na dole jest ZIMNO.
 A dla mnie jest?
 Oczywiście, że nie.
 Trzyma drugi za plecami. Wszyscy go widzą.
-No to po ósmej. W kamiennym domu. Jutro albo kiedy będziesz w formie. Weź złoty miecz albo coś równie dobrego. Ona zabije każdego, kto nie ma w tym wprawy, więc jak powiem „nie”, to znaczy „nie”. I weź dużo jedzenia.
+No to po ósmej. W kamiennym domu. Jutro albo kiedy będziesz w formie. Weź złoty miecz i włóż srebrną zbroję albo coś równie dobrego. Ona zabije każdego, kto nie ma w tym wprawy, więc jak powiem „nie”, to znaczy „nie”. I weź dużo jedzenia.
 [hunter_down]
 Odsunął siedzenie Słuchaczki. Pod nim jest płyta, a w niej dwa wytarte dołki. Ktoś opierał tu nogi.
 Ostatnia szansa, żeby być gdzie indziej.
@@ -243,18 +244,65 @@ Jest lepszy niż wszystko, co masz. Sprawdziłem. | Dziękuję. Będę o niego d
 Nie dbaj o niego. Używaj go.
 Hm. Też tak powiedziałem, za pierwszym razem. Będzie leżał przy ognisku, gdyby co.
 [hunter_sword]
-Srebrny miecz stoi oparty o kłodę tak, że nie da się go nie zauważyć. On na miecz nie patrzy. Patrzy na ciebie, a potem na miecz.
+Srebrny miecz stoi tak, że nie da się go nie zauważyć. On na miecz nie patrzy. Patrzy na ciebie, a potem na miecz.
 No i? | Dobrze. Wezmę go. | Jeszcze nie.
 Nie dbaj o niego. Używaj go.
 Hm. Nigdzie się nie wybiera. Nie ma konia.
-[hunter_goes]
-Klacz jest osiodłana. W pysku ma jabłko i nikt się nie przyznaje.
+[hunter_stays]
+Klacz jest osiodłana. Na razie tylko ona wygląda na przekonaną.
 Nie lubię pożegnań. Zwykle wyjeżdżam przed śniadaniem. Ale ona stała na drodze.
 Byłam na spacerze.
 Z ciastem.
 Ludzie spacerują z ciastami.
 Wasz burmistrz mi zapłacił. Odliczył wszystko i nie zgubił ani jednej liczby. A potem jedenaście razy powiedział „wtorek”.
+Gospodyni mówi, że na końcu korytarza jest pokój i że do wiosny jest mój. Powiedziałem, że ja się nigdzie nie zatrzymuję. Ona na to, że pościel już założona.
 W mojej księdze jest rozdział o takich jak pan. Od początku do końca bzdury. Skreśliłam go. Ktoś będzie musiał sprawdzić nowy.
+To może zająć całą zimę.
+To długi rozdział.
+Klacz zaczęła zjadać twoje kwiaty. Nikt jej nie przeszkadza.
+...No to do wiosny. Pochodzę po waszych lasach. Siedzenie mi nie idzie.
+A ta dziura w waszej górze ma sto pięter i na każdym jest co robić. Jeśli chcesz, żebym zszedł tam z tobą, powiedz. Jestem dobry i nie jestem tani.
+[hunter_talk1]
+Dot postawiła przed nim drugą miskę klusek. Patrzy na nią tak, jak inni patrzą na zachód słońca.
+Nie pyta, czy chcę jeszcze. Patrzy na mój płaszcz i wzdycha.
+Przy innych stołach nie ma już miejsca. Przy tym zawsze jest wolne krzesło. | Trochę się ciebie boją. | To ja tu usiądę.
+I dobrze. Dzięki temu żyją. ...Tylko kolacja się dłuży.
+Hm. Nie na tym. To jest dla mieczy.
+Po drugiej stronie sali Barnaby unosi kufel o jakiś centymetr. Torsten swój może o pół.
+Trzeci wieczór z rzędu. Jesteśmy praktycznie małżeństwem.
+[hunter_talk2]
+Na stole leży rysunek. Jest na nim człowiek z bardzo dużym nosem i jedenastoma mieczami.
+Poppy narysowała. Chciała wiedzieć, czy potwory rodzą się złe.
+Co byś jej powiedzia{ł|ła}? | Nie. Coś im się stało. | Niektóre są po prostu głodne.
+To samo jej powiedziałem. A ona: „To ktoś powinien je o to zapytać”. Znam takich, którym dojście do tego zajęło trzydzieści lat.
+Przeważnie o to chodzi. Powiedziała, że w takim razie powinienem nosić ze sobą kanapki.
+Składa rysunek na czworo i chowa go pod płaszcz, tam, gdzie podszewka ma najwięcej łat.
+[hunter_talk3]
+Miałem kiedyś dom. Był przy nim schodek. Siadywałem na nim.
+Dobry schodek. | Co się stało z domem? | Brakuje ci go?
+Nic. Na tym polegał kłopot. On stał, a ja ciągle od niego odjeżdżałem. W końcu oddałem go komuś, kto umie siedzieć w domu.
+Schodka. Brakuje mi schodka.
+Ty też masz schodek. Zauważyłem pierwszego dnia. Przebiegasz po nim ze czterdzieści razy od śniadania do zmroku.
+Usiądź na nim od czasu do czasu. Po to jest.
+[hunter_talk4]
+Sable jest na dwusetnej stronie. Czyta mi, ja mówię, co jest źle, a ona idzie i zapisuje to źle, tylko inaczej.
+Schodzi na to prawie cały wieczór. | Lubisz ją. | Podoba ci się ta książka.
+Tak długo patrzy w kufel, że zaczynasz się zastanawiać, co w nim jest.
+Lubię, kiedy ktoś się ze mną kłóci, a potem nie chce, żebym kogoś zabił.
+Okropna książka. Jest w niej gryf, który udziela rad. ...Ten kawałek kazałem sobie przeczytać dwa razy.
+Ja się nigdzie nie zatrzymuję, wiesz. Mówię to tylko po to, żeby choć jedno z nas to robiło.
+[hunter_hire]
+{remark} | Zejdź dziś ze mną do kopalni. ({fee} zł) | Chcę się tylko przywitać.
+No to dopóki nie pójdziesz spać. Będę przy bramie przed tobą.
+To kosztuje {fee} zł. Nie masz tyle. Wziąłbym mniej, ale muszę wykarmić klacz, a ona jest wybredna.
+[hunter_goes]
+Puściły lody. Klacz jest osiodłana. W pysku ma jabłko i nikt się nie przyznaje.
+Dalej nie lubię pożegnań. Miałem całą zimę, żeby poćwiczyć.
+Przyniosłam ciasto.
+Czyli to nie spacer.
+Nie.
+Rozdział jest już prawie dobry. Został tylko gryf.
+Wiem. Zostawiłam go źle. Ktoś będzie musiał wrócić i się o niego pokłócić.
 ...Jesienią wracam przez góry. Mógłbym się zatrzymać na tydzień. Klacz lubi tę polanę.
 Klacz.
 Klacz.
@@ -841,4 +889,5 @@ Wkłada jej dzwon w ręce. Greta trzyma go przez chwilę, potem oddaje Hesper, a
 Tylko do czwartku. Potem Emerica. Rozpiszę grafik.
 Tak. Chyba o to im chodziło. Rozpiszę grafik.
 Biorę poniedziałki. I tak nie śpię.
+W poniedziałki mi się nie przyda. Przez trzydzieści lat chronił mnie od przeciągów. I nie tylko od przeciągów.
 Wieszają dzwon obok bramy. Nikt nigdy nie słyszał, żeby zadzwonił. Ale każdy, kto schodzi na dół, kładzie na nim rękę i zawsze jest ciepły.

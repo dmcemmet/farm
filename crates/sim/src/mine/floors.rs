@@ -243,10 +243,12 @@ impl World {
             ladder,
             start,
             friend: None,
+            spared: false,
         }));
         self.warp(MapId::Mine, start.0, start.1);
         self.warp_cool = 0.8;
         self.p.dir = Dir::Down;
+        self.find_company();
         let company = self.mine.as_ref().is_some_and(|m| !m.mons.is_empty());
         if company && self.flags.insert("fighting".into()) {
             self.toast("Hold the button, then let go, for a charged blow.");

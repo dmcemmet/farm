@@ -85,6 +85,7 @@ f.varley_over: [happy]I burned my half of that loan in the bread oven. Best loaf
 a: You could set your clock by old Silas. When the lamp outside my door comes on, I put the soup on. And then I put his by.
 hot: Sit down before you fall down, love. There's a jug of water on the bar, and it's free, and I'll be watching you drink it.
 f.hunter_here: He's had four dinners, love. He sat in the corner with his back to the wall, and he cried at the dumplings. I didn't say that I'd seen.
+f.hunter_stays: He makes his own bed, and he sweeps. I've told everybody that he's as good as gold. They all say, 'Yes, Dot,' and they sit by the door.
 == The Empty Jug :: Dot is more tired than she lets anyone see.
 - Don't mind me, love. I'm only sitting down because the chair was there.
 - Do you know that I've not been further than the bridge in six years? I worked it out. I was doing the glasses.

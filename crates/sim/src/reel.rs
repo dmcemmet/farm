@@ -5,7 +5,7 @@ use crate::world::*;
 use crate::*;
 
 /// What each scene is called.
-pub const TITLES: [(&str, &str); 85] = [
+pub const TITLES: [(&str, &str); 91] = [
     ("arrival", "Arrival"),
     ("vesper_wakes", "Vesper Wakes"),
     ("works_begin", "The Argument in the Square"),
@@ -88,6 +88,12 @@ pub const TITLES: [(&str, &str); 85] = [
     ("unsaid_end", "How Are You?"),
     ("hunter_sword", "A Blanket, Six Winters"),
     ("hunter_goes", "The Mare Likes the Clearing"),
+    ("hunter_stays", "The Sheets Were Already On"),
+    ("hunter_talk1", "Always a Chair Free"),
+    ("hunter_talk2", "Eleven Swords"),
+    ("hunter_talk3", "A Good Step"),
+    ("hunter_talk4", "Page Two Hundred"),
+    ("hunter_hire", "Until You Sleep"),
     ("hush_hat", "I Hope She Is Tall"),
     ("wren_percival", "One and One"),
     ("roll_again", "The Roll, Again"),

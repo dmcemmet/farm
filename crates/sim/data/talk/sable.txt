@@ -83,6 +83,7 @@ rare+!f.hush_open: The wood was talkative last night. I nearly caught a word. I 
 f.hush_done: Eleven people came on Thursday. I kept ten of them. The eleventh I walked over to Linnea's, and held his coat.
 f.hunter_here: That man boiled an egg in my second-best cauldron. He did it perfectly. I was so angry that I ate it.
 f.hunter_done: I go down to the cellar on Thursdays now, when everybody has gone. I tell it about MY week. It's only fair.
+f.hunter_stays: Torsten says that my griffin is anatomically unsound. I said that so is he. It's the best conversation I've had since the spring.
 == The Letters :: Sable is keeping a pile of unopened letters from the Observatory.
 - You've seen the letters on my shelf, behind the newts. Don't pretend that you haven't. You've a very readable face.
 - They're from the Observatory. I was something there once, until I told them that a star was missing. They told me that I was mistaken.

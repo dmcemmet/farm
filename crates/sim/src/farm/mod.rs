@@ -98,6 +98,9 @@ impl World {
         let m = self.p.map;
         let Some(Obj::Machine { id, input, out, left }) = self.obj(m, x, y).cloned() else { return };
         let key = id.key();
+        if key == "anvil" {
+            return self.ev.push(Ev::Open(Ui::Forge));
+        }
         if let Some(o) = &out {
             if left <= 0.0 {
                 if !self.p.has_room(o) {

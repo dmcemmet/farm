@@ -38,10 +38,11 @@ pub struct MonKind {
 }
 
 impl MonKind {
-    /// What a hit from one takes off you. They bite harder towards the bottom of each stretch.
+    /// What a hit from one takes off you, with nothing on. They bite harder towards the bottom of each stretch, and the
+    /// further down they live, the more they reckon with armour.
     pub fn bite(&self, floor: u32) -> i32 {
         let way = if self.ai == Ai::Boss { 0.5 } else { ((floor.max(1) - 1) % 20) as f32 / 19.0 };
-        (self.dmg as f32 * (0.85 + way * 0.3)).round() as i32
+        (self.dmg as f32 * (0.85 + way * 0.3) * [1.0, 1.05, 1.1, 1.15, 1.2][self.biome.min(4) as usize]).round() as i32
     }
 }
 
@@ -223,6 +224,8 @@ pub struct Mine {
     pub ladder: bool,
     pub start: (i32, i32),
     pub friend: Option<crate::hunter::Friend>,
+    /// The lamp in the breastplate has done what it can on this floor.
+    pub spared: bool,
 }
 
 pub const BIOMES: [&str; 5] = ["Upper Hollows", "Tidal Caves", "Deeproot", "Cinderways", "Lantern Ruins"];

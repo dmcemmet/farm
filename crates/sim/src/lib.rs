@@ -42,8 +42,10 @@ pub mod quests;
 pub mod radio;
 pub mod reel;
 pub mod rng;
+pub mod stay;
 pub mod tale;
 pub mod town;
+pub mod wear;
 pub mod works;
 pub mod world;
 

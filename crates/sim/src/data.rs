@@ -108,6 +108,8 @@ pub enum Unlock {
 #[derive(Debug, Clone)]
 pub struct Recipe {
     pub cooking: bool,
+    /// Made at an anvil, and nowhere else.
+    pub forge: bool,
     pub out: ItemId,
     pub n: u32,
     pub needs: Vec<Ingr>,
@@ -392,7 +394,7 @@ fn load() -> Data {
     for l in lines(include_str!("../data/recipes.txt")) {
         let f: Vec<&str> = l.split('|').collect();
         assert_eq!(f.len(), 5, "bad recipe: {l}");
-        if f[0] == "craft" || f[0] == "cook" {
+        if matches!(f[0], "craft" | "cook" | "forge") {
             let u: Vec<&str> = f[4].split(':').collect();
             let unlock = match u[0] {
                 "start" => Unlock::Start,
@@ -404,7 +406,14 @@ fn load() -> Data {
                     num(u[1]),
                 ),
             };
-            recipes.push(Recipe { cooking: f[0] == "cook", out: g(f[1]), n: num(f[2]), needs: ingr(f[3]), unlock });
+            recipes.push(Recipe {
+                cooking: f[0] == "cook",
+                forge: f[0] == "forge",
+                out: g(f[1]),
+                n: num(f[2]),
+                needs: ingr(f[3]),
+                unlock,
+            });
         } else {
             let i = ingr(f[3]);
             let get = |x: &Ingr| if let Ingr::Item(a, n) = x { (*a, *n) } else { panic!("process input") };

@@ -402,7 +402,21 @@ impl View {
                 }
             }
         } else {
-            if let Some((_, at, dir)) = w.guest().filter(|g| g.0 == id) {
+            if let Some(n) = w.lodger().filter(|n| n.map == id) {
+                let l = look_of(w, sim::hunter::HUNTER);
+                self.stir |= n.moving;
+                let pose = match n.moving {
+                    true => Pose::Walk(step(n.walk)),
+                    _ if blink(3) && n.dir == Dir::Down => Pose::Blink,
+                    _ => Pose::Walk(0),
+                };
+                if sim::stay::seated(n) {
+                    self.stir = true;
+                    Self::act(c, &l, n.x, n.y, &art::life::act(sim::life::Doing::Eat, n.dir, true, t), n.dir)
+                } else {
+                    Self::person(c, &l, hash_look(&l), n.x, n.y, 0.0, n.dir, pose, false, None, None)
+                }
+            } else if let Some((_, at, dir)) = w.guest().filter(|g| g.0 == id) {
                 let l = look_of(w, sim::hunter::HUNTER);
                 let near = (w.p.x - at.0 as f32 * 16.0 - 8.0, w.p.y - at.1 as f32 * 16.0 - 12.0);
                 let dir = match near {

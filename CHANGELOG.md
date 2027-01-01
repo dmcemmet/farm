@@ -2,6 +2,18 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.6.0
+
+- You can wear armour: something for the head, the body and the feet. Your bag has a place for each.
+- Make an anvil, set it down on your farm, and forge your own swords and armour in five metals.
+- Six pieces of armour with a trick to them are hidden in the mine, and three more are given by people.
+- Monsters further down hit a little harder, now that there's armour to stop them.
+- Torsten won't take you down to Morwen without silver armour, or something as good.
+- Torsten stays at the inn until spring. He walks the woods, and he has plenty to say in the evenings.
+- Your neighbours like him well enough, but they'd rather he sat over there.
+- Pay Torsten to come down the mine with you for a day. The deeper you've been, the more he asks.
+- Now and then you'll meet him down there, in the middle of a fight of his own.
+
 ## 0.5.0
 
 - A strzyga lives under the Mausoleum now: Morwen o' the Hush. She has three tempers.

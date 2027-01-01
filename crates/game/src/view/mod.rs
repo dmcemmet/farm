@@ -322,7 +322,11 @@ impl View {
             py += (b.y - 40.0 - py).clamp(-150.0, 60.0) * 0.45
         }
         if let Some((x, y)) = w.scene.as_ref().and_then(|s| s.look) {
-            (px, py) = (x, y - 12.0)
+            (px, py) = (x, y - 12.0);
+            // a scene may look past the bottom of a room, so that the talk doesn't hide anybody
+            if !w.p.map.outdoor() && mh > vh as f32 {
+                return (f(px, vw as f32, mw), py.max(vh as f32 / 2.0));
+            }
         }
         // the way out of a room is at the bottom of it, so rooms are kept clear of the toolbar
         let bar = if w.p.map.outdoor() || w.p.map == MapId::Mine { 0.0 } else { BAR };
@@ -550,7 +554,13 @@ impl View {
             if id == MapId::Mine && gloom > 0.3 {
                 c.light(px, py, 46, 0xffd8a0, 110)
             } else if id == MapId::Mine {
-                c.light(px, py, if w.charm("carbide_lamp") { 158 } else { 118 }, 0xffd8a0, 190)
+                c.light(
+                    px,
+                    py,
+                    if w.charm("carbide_lamp") { 158 } else { 118 } + if w.trick(sim::wear::Trick::Lamp) { 40 } else { 0 },
+                    0xffd8a0,
+                    190,
+                )
             } else if bright < 480 {
                 c.light(px, py, 54, 0xffd8a0, 90)
             }

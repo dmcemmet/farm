@@ -37,7 +37,7 @@ Time off with friends:
 
 - Mondays, 2 pm to 4 pm: flying a kite with [Finn](../villagers/finn.md), [Wickmere Town](../places.md#town), playground
 
-Talks most about [Juniper](../villagers/juniper.md), [Pim](../villagers/pim.md), [Bram](../villagers/bram.md), [Zephyrine](../villagers/zephyrine.md).
+Talks most about [Pim](../villagers/pim.md), [Juniper](../villagers/juniper.md), [Bram](../villagers/bram.md), [Zephyrine](../villagers/zephyrine.md).
 
 ## Their story
 

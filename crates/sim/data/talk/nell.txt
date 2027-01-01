@@ -74,6 +74,7 @@ a: Pim's not allowed in the flour. If you see a white one, that's him.
 a: Watch the step. It's been worn down by hungry people.
 c: Bettany sat with me, the night that it rained hard. I'd not told anybody about me and water. She'd just looked at my face. She brought her knitting, and she talked until it was light.
 c: Tamsin says that she can smell my ovens from the top of the tower, and it gets her up the last twenty steps. So I put an extra tray in for her now, by the window.
+f.hunter_stays: He carried two sacks up my stairs, one in each hand, and he wasn't even breathing hard. I said thank you from the next floor.
 fall+b: Hollis says that my mill sounds like a cow who's had good news.
 winter+b: Greta comes in to put her hands on the oven wall. She says that she's checking the bricks. I put a chair there. She said, 'What's that for?' I said, 'The bricks.'
 hot: I've got ices! I did have ices. I've got three sticks and a pink puddle.

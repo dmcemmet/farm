@@ -20,6 +20,8 @@ pub const BOWLS: [(i32, i32); 6] = [(11, 5), (18, 5), (5, 11), (25, 11), (11, 16
 /// The combat level he asks for, and how much harm a weapon has to do in a second: a gold sword in that hand, or as good.
 pub const SEASONED: u32 = 6;
 pub const KEEN: f32 = 115.0;
+/// How much of a blow has to stop at what you are wearing: a set of silver, or as good.
+pub const CLAD: i32 = 20;
 
 /// What has gone quiet outside: by the door, by the broken walk, and by the water.
 pub const SIGNS: [&str; 3] = [
@@ -54,6 +56,14 @@ pub struct Friend {
     /// Seconds until the next go at it, and what is left of this one.
     pub next: f32,
     pub swing: f32,
+    pub part: crate::stay::Part,
+    /// How many he has finished off on this floor, and how many he means to.
+    pub fell: u32,
+    pub may: u32,
+    /// Until he can get in the way of something again.
+    pub guard: f32,
+    pub path: Vec<(i32, i32)>,
+    pub think: f32,
 }
 
 impl World {
@@ -62,13 +72,17 @@ impl World {
         self.errands.get(TALE).map(|e| e.0 as usize)
     }
     fn camped(&self) -> bool {
-        self.flag("hunter_here") || self.flag("hunter_done") && self.season() == 2 && (8..=14).contains(&self.dom())
+        self.flag("hunter_here")
+            || !self.staying() && self.flag("hunter_done") && self.season() == 2 && (8..=14).contains(&self.dom())
     }
     fn stair_leg(&self) -> bool {
         self.hunter_leg().is_some_and(|k| k + 1 == errand(TALE).legs.len())
     }
     /// Where he is to be found, if he is here at all.
     pub fn guest(&self) -> Option<(MapId, (i32, i32), Dir)> {
+        if let Some(n) = self.lodger() {
+            return Some((n.map, n.tile(), n.dir));
+        }
         if !self.camped() {
             return None;
         }
@@ -99,6 +113,9 @@ impl World {
     }
     pub(crate) fn meet_guest(&mut self) {
         let Some((m, ..)) = self.guest() else { return };
+        if self.staying() {
+            return self.meet_lodger();
+        }
         if m == MapId::Listening {
             if let Some(why) = self.not_yet() {
                 return self.ev.push(Ev::Guest(HUNTER, why.into()));
@@ -149,6 +166,8 @@ impl World {
             Some("No. I've seen how you hold that. She'd have your head off before you'd lifted it. Go down the mine until you've fought your way to combat level 6. I'll wait.")
         } else if blade < KEEN {
             Some("Your arm's good enough. That thing in your hand isn't. She's got skin like a boot. Get Greta to make you a gold sword, or find something that's as good.")
+        } else if self.p.guard() < CLAD {
+            Some("You can't go down there in a shirt. I've seen what's left of a shirt. Put on silver, head to foot, or something that's as good.")
         } else {
             None
         }
@@ -180,6 +199,7 @@ impl World {
             ladder: true,
             start,
             friend: Some(beside(start)),
+            spared: false,
         }));
         self.warp(MapId::Mine, start.0, start.1);
         self.warp_cool = 0.8;
@@ -193,6 +213,9 @@ impl World {
     pub(crate) fn tick_friend(&mut self, dt: f32) {
         if self.readied("hunter_draught") {
             self.p.health = (self.p.health + 1.6 * dt).min(self.p.max_health)
+        }
+        if self.mine.as_ref().and_then(|m| m.friend.as_ref()).is_some_and(|f| f.part != crate::stay::Part::Under) {
+            return self.tick_hand(dt);
         }
         let (px, py) = (self.p.x, self.p.y);
         let Some(mine) = &mut self.mine else { return };
@@ -255,6 +278,12 @@ pub(crate) fn beside(start: (i32, i32)) -> Friend {
         moving: false,
         next: 3.0,
         swing: 0.0,
+        part: crate::stay::Part::Under,
+        fell: 0,
+        may: 0,
+        guard: 0.0,
+        path: vec![],
+        think: 0.0,
     }
 }
 

@@ -32,7 +32,7 @@ impl World {
         if let Some(n) = self.npc_near(t) {
             return Some(format!("Talk to {}", DATA.npcs[n].first));
         }
-        if self.guest_near(t) {
+        if self.guest_near(t) || self.friend_near(t) {
             return Some("Talk to Torsten".into());
         }
         if let Some(a) = self.animal_near(t) {
@@ -116,6 +116,9 @@ impl World {
         }
         if self.guest_near(t) {
             return self.meet_guest();
+        }
+        if self.friend_near(t) {
+            return self.meet_friend();
         }
         if let Some(a) = self.animal_near(t) {
             return self.pet_animal(a);

@@ -485,7 +485,7 @@ notice: I need clay for some flowerpots. They don't have to be straight. The win
 - A whole day sooner? For a flower?
 - [happy]I spent nine days looking at a hospital wall, once. I knew that there was something wrong with it.
 
-[bestiary] gideon town | day:114 | Something for Page Ninety | cheese:3,g:900
+[bestiary] gideon town | day:114 | Something for Page Ninety | trophy_helm:1,cheese:3,g:900
 notice: WANTED: one bat wing, in one piece. Will pay. Will also explain, at length, whether you ask or not. - T. Marrick, the tent by the river
 > bring bat_wing:2 gideon :: Bring Gideon 2 bat wings.
 - Two! So I can see if they match! They don't, you know. He's been favouring the left.
@@ -686,4 +686,4 @@ notice: A man with two swords has come to town, about something under the Mausol
 - [happy]He tried it. He said that it was the best he'd ever had. Then he went behind the hedge and was sick. I think that he meant it.
 - Come here after dark, when you're ready. Bring a coat.
 > flag hunter_brewed :: Go to the Whisperwood after dark, and help Sable and Torsten with the pot.
-> flag unsaid_done :: Meet Torsten in the Mausoleum after eight in the evening. He wants combat level 6, and a gold sword or something as good.
+> flag unsaid_done :: Meet Torsten in the Mausoleum after eight in the evening. He wants combat level 6, a gold sword and silver armour, or something as good.

@@ -236,6 +236,8 @@ pub enum Ui {
     Shop(String),
     Chest(MapId, i32, i32),
     Cook,
+    /// The anvil on your own farm.
+    Forge,
     Wardrobe,
     Radio,
     /// The mailbox on the farm.
@@ -412,6 +414,9 @@ pub struct World {
     pub acc_min: f32,
     #[serde(skip)]
     pub freeze_time: bool,
+    /// Torsten, while he lives at the inn.
+    #[serde(skip)]
+    pub lodger: Option<crate::stay::Stay>,
     #[serde(skip)]
     pub warp_cool: f32,
 }
@@ -461,6 +466,7 @@ impl World {
                 gold: 500,
                 inv,
                 sel: 0,
+                worn: [None; 3],
                 xp: [0; 9],
                 perks: BTreeSet::new(),
                 spells: vec![],
@@ -545,6 +551,7 @@ impl World {
             greeted: BTreeSet::new(),
             cheer: 0.0,
             cheer_in: 9.0,
+            lodger: None,
             shadows: vec![],
             shadow_map: None,
             acc_min: 0.0,
@@ -830,6 +837,7 @@ impl World {
         }
         self.tick_fishing(dt, c);
         self.tick_npcs(dt);
+        self.tick_lodger(dt);
         self.tick_life(dt);
         self.tick_lamps(dt);
         self.tick_post();

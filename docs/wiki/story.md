@@ -101,8 +101,14 @@ Begins at your own gate, three weeks after you first see the Mausoleum, once Hes
 | **Stir Until You Are Sorry** | in [the Whisperwood](places.md#forest), during *The Man with Two Swords*, 7 pm to 2 am | A witch, a monster hunter, and one pot. You choose what it makes. |
 | **Forty-One Steps** | in [The Mausoleum](places.md#listening), during *The Man with Two Swords*, 8 pm to 2 am, when Torsten thinks that you're ready | What was under the Listener's seat. |
 | **How Are You?** | when the strzyga is beaten | What was inside the strzyga, and what you do about it. |
-| **A Blanket, Six Winters** | at his camp, if you didn't take his sword the first time | You change your mind about the old silver sword. |
-| **The Mare Likes the Clearing** | in [Wickfield Farm](places.md#farm), after *Two Swords*, 6 am to 8 pm | People walk with pies. |
+| **A Blanket, Six Winters** | at his camp or at the inn, if you didn't take his sword the first time | You change your mind about the old silver sword. |
+| **The Sheets Were Already On** | in [Wickfield Farm](places.md#farm), after *Two Swords*, 6 am to 8 pm | Torsten's mare is saddled, but the sheets at the inn are already on. |
+| **Always a Chair Free** | in the evening at the inn, while Torsten lives there | Torsten has supper, and a table to himself. |
+| **Eleven Swords** | in the evening at the inn, while Torsten lives there | Poppy has asked a monster hunter about monsters. |
+| **A Good Step** | in the evening at the inn, while Torsten lives there | Torsten had a house once. |
+| **Page Two Hundred** | in the evening at the inn, while Torsten lives there | Torsten has been listening to Sable's book. |
+| **Until You Sleep** | talk to Torsten while he lives at the inn | Torsten Vey will go down the mine with you, for a price. |
+| **The Mare Likes the Clearing** | in [Wickfield Farm](places.md#farm), on the first morning of the next spring, 6 am to 8 pm | The thaw has come, and somebody has brought a pie. |
 
 ### Ten years
 
