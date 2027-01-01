@@ -77,7 +77,7 @@ pub const PLACES: [(&str, &str); 34] = [
     ("lamphouse", "The keepers' cottage below the tower. Two beds, two hooks by the door."),
     ("bakery", "The first new house in thirty years. Toby bakes, Nell mills, and there's a different pie each day."),
     ("postoffice", "Rufus Lark's counter and, behind it, his room. A rack of cards, a tin for the money and a hole for everybody's letters. Send a card the day before a birthday."),
-    ("cove", "East of the beach, where the sand runs out. Black rocks, a heap of stones that everybody adds to, and an old ship with her back broken. Shells and glass wash up here too."),
+    ("cove", "East of the beach, a spit of sand and black rocks with the sea on three sides: a heap of stones that everybody adds to, and an old ship with her back broken. Shells and glass wash up here too."),
     ("wreck", "You climb in through a hole in her side. The deck has come down into the hold, the sea runs in and out of it, and the master's sea chest is still in the cabin. There's no getting in until you have a reason to look."),
     ("crypt", "The Quills' vault, in the graveyard over the river. Three old tombs and a newer one, with an empty place beside it. Locked; somebody in the town knows where the key is."),
     ("lodge", "One table, one good chair and two bowls. The Council gave it to Silas with the job, and hasn't been back to look at the roof."),

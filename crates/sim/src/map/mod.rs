@@ -159,6 +159,15 @@ impl MapId {
             m => format!("in {}", m.title()),
         }
     }
+    /// Whether water on this tile belongs to the sea, and not to the river or a pond.
+    pub fn sea(self, x: i32, y: i32) -> bool {
+        match self {
+            Town => x > 80 || x > 64 && y > 76,
+            Beach => x > 11 || y > 21,
+            Cove => true,
+            _ => false,
+        }
+    }
     pub fn outdoor(self) -> bool {
         matches!(self, Farm | Town | Forest | Beach | Mountain | Cove)
     }

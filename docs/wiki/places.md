@@ -40,7 +40,7 @@ Rock, thin air and a long view. The gate to the mine is here, with a quarry, hot
 
 ### <a id="cove"></a>The Teeth
 
-East of the beach, where the sand runs out. Black rocks, a heap of stones that everybody adds to, and an old ship with her back broken. Shells and glass wash up here too.
+East of the beach, a spit of sand and black rocks with the sea on three sides: a heap of stones that everybody adds to, and an old ship with her back broken. Shells and glass wash up here too.
 
 ![The Teeth](../img/teeth.png)
 

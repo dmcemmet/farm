@@ -99,11 +99,10 @@ impl World {
     pub fn water_at(&self, m: MapId, x: f32, y: f32) -> Option<&'static str> {
         let (x, y) = (x / TILE, y / TILE);
         Some(match m {
-            MapId::Town if x > 80.0 => "sea",
+            _ if m.sea(x as i32, y as i32) => "sea",
             MapId::Town => "river",
             MapId::Forest if x > 35.0 => "river",
-            MapId::Beach if x < 12.0 && y < 22.0 => "river",
-            MapId::Beach | MapId::Cove => "sea",
+            MapId::Beach => "river",
             MapId::Mountain if x < 24.0 && y > 27.0 => "river",
             MapId::Forest | MapId::Farm | MapId::Mountain => "lake",
             MapId::Mine if biome_of(self) == 3 => "lava",

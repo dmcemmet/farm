@@ -713,24 +713,25 @@ pub(super) fn forest() -> Map {
 pub(super) const TRAIL: [(i32, i32); 10] =
     [(30, 7), (27, 5), (23, 6), (20, 9), (22, 13), (21, 17), (22, 22), (22, 27), (18, 30), (13, 30)];
 
-/// East of the beach: black rocks, and the ship that came ashore on them.
+/// East of the beach: a spit of black rocks running out to sea, below the lighthouse, and the ship that came ashore on it.
 pub(super) fn cove() -> Map {
     let mut m = Map::blank(Cove, 52, 40, G::Sand);
     for x in 0..52 {
         let wob = ((x as f32 * 0.31).sin() * 1.5 + (x as f32 * 0.12).cos() * 2.0) as i32;
-        for y in 0..7 + wob / 2 {
-            m.set(x, y, G::Cliff)
-        }
-        for y in 7 + wob / 2..11 + wob {
+        for y in 0..(11 + wob).max(14 - x / 3) {
             m.set(x, y, G::Rock)
         }
+        // the town's bay on the north side, and the open sea on the others
+        let bay = 6 + wob / 2 + (x - 40).max(0) / 2 + (5 - x / 3).max(0);
+        for y in 0..bay {
+            m.set(x, y, G::Water)
+        }
         let sea = if x < 20 { 24 + wob } else { 24 + wob - (x - 20) / 4 };
-        for y in sea..m.h {
+        for y in if x > 47 { 0 } else { sea }..m.h {
             m.set(x, y, G::Water)
         }
     }
-    m.rect(45, 0, 7, 24, G::Cliff);
-    m.blob(41, 12, 4, 4, G::Rock);
+    m.blob(41, 13, 5, 4, G::Rock);
     m.blob(12, 21, 3, 2, G::Water);
     m.blob(33, 15, 2, 1, G::Water);
     // the reef she struck, and the bank she lies on
@@ -738,9 +739,23 @@ pub(super) fn cove() -> Map {
     m.blob(40, 26, 3, 2, G::Rock);
     m.path(&[(0, 18), (9, 18)], 3, G::Dirt);
     m.building("hulk", 20, 23, 11, 4, 3, Wreck);
-    for (x, y, v) in
-        [(38, 30, 0), (42, 33, 4), (34, 34, 1), (46, 28, 5), (28, 36, 3), (16, 32, 2), (6, 30, 4), (48, 35, 0), (22, 35, 5)]
-    {
+    for (x, y, v) in [
+        (38, 30, 0),
+        (42, 33, 4),
+        (34, 34, 1),
+        (46, 28, 5),
+        (28, 36, 3),
+        (16, 32, 2),
+        (6, 30, 4),
+        (48, 35, 0),
+        (22, 35, 5),
+        (7, 2, 1),
+        (19, 3, 4),
+        (31, 2, 0),
+        (40, 4, 2),
+        (47, 9, 5),
+        (50, 16, 3),
+    ] {
         if m.at(x, y) == G::Water {
             m.prop("searock", x, y, 1, 1, true).var = v;
         }
@@ -749,7 +764,7 @@ pub(super) fn cove() -> Map {
         m.prop("kelp", x, y, 2, 1, false);
     }
     m.prop("cairn", 37, 13, 1, 1, true);
-    for (x, y) in [(31, 11), (18, 11), (42, 17)] {
+    for (x, y) in [(31, 11), (18, 11), (42, 15), (8, 12), (13, 10), (24, 8), (28, 8), (36, 9)] {
         m.prop("boulder", x, y, 2, 1, true);
     }
     for (k, x, y, w) in
@@ -776,6 +791,12 @@ pub(super) fn beach() -> Map {
         let top = 5 + (hash2(x / 4, 0, 4) % 3) as i32;
         for y in 0..top {
             m.set(x, y, G::Grass);
+        }
+        // past the town there is only the bay under the lighthouse
+        for y in 0..((x - 50) / 2).clamp(0, 5) + (hash2(x / 3, 1, 4) % 2) as i32 {
+            if x > 50 {
+                m.set(x, y, G::Water)
+            }
         }
         let sea = 22 + ((x as f32 * 0.2).sin() * 2.0) as i32 + ((x as f32 * 0.07).cos() * 2.0) as i32;
         for y in sea..m.h {

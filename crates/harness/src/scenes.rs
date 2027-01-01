@@ -546,6 +546,7 @@ pub const SCENES: &[Scene] = &[
     }),
     ("graveyard", || done(Rig::world(0, 9, 11.0).at(Town, 13, 20, Dir::Up))),
     ("teeth", || done(Rig::world(1, 9, 11.0).at(Cove, 26, 22, Dir::Up))),
+    ("teeth_bay", || done(Rig::world(0, 9, 11.0).at(Cove, 24, 12, Dir::Up))),
     ("teeth_night", || done(Rig::world(2, 9, 21.0).at(Cove, 38, 16, Dir::Left))),
     ("aboard", || done(Rig::world(1, 9, 11.0).at(Wreck, 9, 8, Dir::Up))),
     ("lamplighter", || {
@@ -725,6 +726,12 @@ pub const SCENES: &[Scene] = &[
     }),
     ("map_beach", || {
         let mut r = Rig::world(1, 9, 11.0).at(Beach, 38, 15, Dir::Down).with(lived_in);
+        r.settle();
+        r.open(Menu::Bag(Tab::Map));
+        r
+    }),
+    ("map_cove", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Cove, 26, 22, Dir::Down).with(lived_in);
         r.settle();
         r.open(Menu::Bag(Tab::Map));
         r

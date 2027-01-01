@@ -913,7 +913,7 @@ fn scatter(m: &Map, season: usize, im: &mut Img, tg: &dyn Fn(i32, i32) -> G) {
     if !matches!(m.id, sim::MapId::Beach | sim::MapId::Cove) {
         for tx in 0..m.w {
             for ty in 1..m.h {
-                if m.at(tx, ty) != G::Water || m.id == sim::MapId::Town && tx > 80 {
+                if m.at(tx, ty) != G::Water || m.id.sea(tx, ty) {
                     continue;
                 }
                 let k = hash(tx, ty, 207);
