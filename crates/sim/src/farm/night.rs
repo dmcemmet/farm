@@ -8,6 +8,14 @@ impl World {
         let mut by: std::collections::BTreeMap<String, (u32, i64)> = Default::default();
         let mult = 1.0 + if self.rank() >= 9 { 0.05 } else { 0.0 } + if self.flag("built_harbour") { 0.05 } else { 0.0 };
         for s in std::mem::take(&mut self.ship) {
+            // a gift that didn't fit in the bag ends up here; nobody buys those, so it comes back, or waits
+            if matches!(s.id.def().cat, Cat::Tool | Cat::Quest) {
+                let n = self.p.give(s.clone());
+                if n > 0 {
+                    self.ship.push(Stack { n, ..s })
+                }
+                continue;
+            }
             let pk = match s.id.def().cat {
                 Cat::Crop | Cat::Flower | Cat::Fruit if self.p.perk("tiller") => 1.1,
                 Cat::Animal if self.p.perk("rancher") => 1.2,

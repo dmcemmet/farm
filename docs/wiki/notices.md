@@ -631,6 +631,6 @@ From [Sable](villagers/sable.md), from Spring 2, year 1.
 6. Bring Sable a silver bar for the oil. *(Bring <img src="img/items/silver_bar.png" alt="" width="24">&nbsp;[Silver Bar](items.md#silver_bar) to [Sable](villagers/sable.md))*
 7. Bring Sable 3 bat wings for the draught. *(Bring <img src="img/items/bat_wing.png" alt="" width="24">&nbsp;[Bat Wing](items.md#bat_wing) ×3 to [Sable](villagers/sable.md))*
 8. Go to the Whisperwood after dark, and help Sable and Torsten with the pot.
-9. Meet Torsten in the Mausoleum after eight in the evening. Bring a weapon.
+9. Meet Torsten in the Mausoleum after eight in the evening. He wants combat level 6, and a gold sword or something as good.
 
 **Reward:** 1200g, <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×3

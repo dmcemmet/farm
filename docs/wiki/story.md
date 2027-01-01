@@ -99,8 +99,9 @@ Begins at your own gate, three weeks after you first see the Mausoleum, once Hes
 | **Heel First** | at his camp in the Whisperwood, the first time | Torsten Vey tells you how he works. It's mostly reading. |
 | **Two Cats on One Wall** | at his camp, when you have read the three signs | Torsten knows what it's called, and Sable comes to complain about the horse. |
 | **Stir Until You Are Sorry** | in [the Whisperwood](places.md#forest), during *The Man with Two Swords*, 7 pm to 2 am | A witch, a monster hunter, and one pot. You choose what it makes. |
-| **Forty-One Steps** | in [The Mausoleum](places.md#listening), during *The Man with Two Swords*, 8 pm to 2 am | What was under the Listener's seat. |
-| **How Are You?** | when the Unsaid is beaten | What was inside the Unsaid, and what you do about it. |
+| **Forty-One Steps** | in [The Mausoleum](places.md#listening), during *The Man with Two Swords*, 8 pm to 2 am, when Torsten thinks that you're ready | What was under the Listener's seat. |
+| **How Are You?** | when the strzyga is beaten | What was inside the strzyga, and what you do about it. |
+| **A Blanket, Six Winters** | at his camp, if you didn't take his sword the first time | You change your mind about the old silver sword. |
 | **The Mare Likes the Clearing** | in [Wickfield Farm](places.md#farm), after *Two Swords*, 6 am to 8 pm | People walk with pies. |
 
 ### Ten years

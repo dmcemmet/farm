@@ -20,6 +20,7 @@ mod light;
 mod people;
 mod plots;
 mod scenery;
+mod strzyga;
 mod tools;
 mod weather;
 mod wild;
@@ -313,6 +314,12 @@ impl View {
                 px = (px + a.x) / 2.0;
                 py = (py + a.y - 12.0) / 2.0
             }
+        }
+        // the one worth watching is kept in the picture, as tall as she is
+        let boss = w.mine.as_ref().filter(|m| w.p.map == MapId::Mine && m.kind == sim::mine::FloorKind::Under);
+        if let Some(b) = boss.and_then(|m| m.mons.first()).filter(|_| w.scene.is_none()) {
+            px += (b.x - px).clamp(-150.0, 150.0) * 0.4;
+            py += (b.y - 40.0 - py).clamp(-150.0, 60.0) * 0.45
         }
         if let Some((x, y)) = w.scene.as_ref().and_then(|s| s.look) {
             (px, py) = (x, y - 12.0)

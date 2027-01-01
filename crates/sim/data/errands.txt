@@ -686,4 +686,4 @@ notice: A man with two swords has come to town, about something under the Mausol
 - [happy]He tried it. He said that it was the best he'd ever had. Then he went behind the hedge and was sick. I think that he meant it.
 - Come here after dark, when you're ready. Bring a coat.
 > flag hunter_brewed :: Go to the Whisperwood after dark, and help Sable and Torsten with the pot.
-> flag unsaid_done :: Meet Torsten in the Mausoleum after eight in the evening. Bring a weapon.
+> flag unsaid_done :: Meet Torsten in the Mausoleum after eight in the evening. He wants combat level 6, and a gold sword or something as good.

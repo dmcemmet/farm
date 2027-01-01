@@ -2,6 +2,50 @@
 use super::*;
 
 impl View {
+    /// Only his eyes, shining over everything, and a streak of them behind him when he's quick.
+    pub(super) fn cats_eyes(c: &mut Dc, l: &Look, (x, y, z): (f32, f32, f32), dir: Dir, pose: Pose, to: (f32, f32)) {
+        if dir == Dir::Up || l.eye != LIT[0] {
+            return;
+        }
+        // whatever changes with the colour of them is an eye
+        let n = if let Pose::Walk(f) = pose { f as u32 } else { 90 + matches!(pose, Pose::Swing(_)) as u32 };
+        let mut dull = l.clone();
+        dull.eye = LIT[1];
+        let sp = c.get("glint", &[hash_look(l), dir as u32, n], || {
+            let (a, b) = (art::chars::sprite(l, dir, pose), art::chars::sprite(&dull, dir, pose));
+            let mut o = Img::new(a.w, a.h);
+            for y in 0..a.h {
+                for x in 0..a.w {
+                    if a.get(x, y) != b.get(x, y) {
+                        for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
+                            if a.get(x + dx, y + dy) == b.get(x + dx, y + dy) {
+                                o.set(x + dx, y + dy, 0x6040e868)
+                            }
+                        }
+                        o.set(x, y, 0xffb8ffb0)
+                    }
+                }
+            }
+            o
+        });
+        let (px, py) = (x.round() as i32 - 16 + art::chars::set_back(dir, pose), y.round() as i32 - 45 - z as i32);
+        c.push(y as i32 + 1, quad(sp, px, py));
+        let far = (to.0 * to.0 + to.1 * to.1).sqrt();
+        if far > 1.0 {
+            for k in 1..9 {
+                let b = k as f32 * 4.0;
+                let at = (px - (to.0 / far * b) as i32, py - (to.1 / far * b) as i32);
+                c.push(y as i32 + 1, quad(sp, at.0, at.1).flat((200 - k as u32 * 22) << 24 | 0x50f078))
+            }
+        }
+        let side = match dir {
+            Dir::Left => -5,
+            Dir::Right => 5,
+            _ => 0,
+        };
+        c.light(x as i32 + side, y as i32 - 29 - z as i32, 11, 0x48ff70, 70)
+    }
+
     pub(super) fn person(
         c: &mut Dc,
         l: &Look,
@@ -404,6 +448,7 @@ impl View {
                     Pose::Walk(0)
                 };
                 Self::person(c, &l, hash_look(&l), f.x, f.y, 0.0, f.dir, pose, false, None, None);
+                Self::cats_eyes(c, &l, (f.x, f.y, 0.0), f.dir, pose, (0.0, 0.0));
                 if f.swing > 0.0 {
                     // the silver one, coming round
                     let a = (0.3 - f.swing) / 0.3 * 2.4 - 1.2
@@ -719,7 +764,15 @@ pub(super) fn hash_look(l: &Look) -> u32 {
     (k ^ k >> 32) as u32
 }
 
+/// What is in the little black bottle turns his eyes green, and they shine.
+const LIT: [u32; 2] = [0x3cff6c, 0xe0a428];
+
 pub fn look_of(w: &World, id: &str) -> Look {
+    if id == sim::hunter::HUNTER && w.hunting() {
+        let mut l = sim::data::parse_look(sim::event::stranger(id).unwrap().2);
+        l.eye = LIT[0];
+        return l;
+    }
     if id == "player" {
         return w.p.avatar.look();
     }

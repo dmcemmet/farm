@@ -139,7 +139,10 @@ fn sources(i: ItemId) -> Vec<String> {
     if d.cat == Cat::Artifact {
         v.push("[digging](@/trees.md)".into())
     }
-    if BLADES.iter().any(|b| b.id == k) || CHARMS.iter().any(|c| c.0 == k) {
+    if let Some(From::Smith(g, f)) = BLADES.iter().find(|b| b.id == k).map(|b| b.from) {
+        v.push(format!("Emeric, {}g, once you've been to floor {f} of [the mine](@/mine.md)", game::ui::commas(g)))
+    }
+    if BLADES.iter().any(|b| b.id == k && b.from == From::Box) || CHARMS.iter().any(|c| c.0 == k) {
         v.push("[strongboxes](@/mine.md) in the mine".into())
     }
     if sim::mine::TREASURE.iter().any(|t| t.0 == k) {
@@ -171,6 +174,8 @@ fn sources(i: ItemId) -> Vec<String> {
             "turnip_seeds" => &["fifteen on the first day"],
             "rod" => &["Maren, who borrowed it"],
             "sword" => &["waiting at the mine gate"],
+            "first_light" => &["the end of [the mine](@/mine.md)"],
+            "old_silver" => &["Torsten Vey, when Morwen is at rest"],
             "heron_medal" => &["Torsten Vey, when he leaves"],
             "hatpin" => &["the seat behind the wall in [the Mausoleum](@/places.md#listening)"],
             "quiet_bell" => &["the altar in the [temple](@/places.md#temple)"],

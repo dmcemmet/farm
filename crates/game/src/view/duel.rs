@@ -1,5 +1,6 @@
-//! Stage fighting, drawn: the silver sword, the thing under the Mausoleum, and everything that flies off it.
+//! Stage fighting, drawn: the silver sword, the strzyga under the Mausoleum, and everything that flies off her.
 use super::fight::smooth;
+use super::strzyga::{nth, once, quill, round, silence, Look2};
 use super::*;
 use sim::duel::CUT;
 use sim::event::{Actor, Scene};
@@ -76,6 +77,10 @@ impl View {
             }
         }
         Self::person(c, l, h, x, y, a.z, a.dir, pose, false, None, None);
+        if a.id == sim::hunter::HUNTER {
+            let from = a.to.filter(|_| a.swift).map_or((0.0, 0.0), |(tx, ty)| (tx - x, ty - y));
+            Self::cats_eyes(c, l, (x, y, a.z), a.dir, pose, from)
+        }
         if d.armed {
             self.silver(c, a, down, d.stance == "ready")
         }
@@ -141,131 +146,113 @@ impl View {
         }
     }
 
-    /// The Unsaid, on a stage of its own.
+    /// Morwen, on a stage of her own.
     pub(super) fn horror(&mut self, c: &mut Dc, s: &Scene, t: f32) {
         let d = &s.duel;
         let wh = c.a.white;
         for r in &d.rags {
-            let u = d.clock * 9.0 + r.vx;
-            let z = r.y as i32 + 16;
-            for k in 0..7 {
-                let b = k as f32 * 0.016;
-                let (x, y) = (r.x - r.vx * b, r.y - r.vy * b + (u - k as f32 * 0.8).sin() * 2.6);
-                let fade = (r.life * 3.0).min(1.0) * (1.0 - k as f32 * 0.1);
-                let col = if k == 0 {
-                    0xfff8e8
-                } else if k % 2 == 0 {
-                    0xd8ccbc
-                } else {
-                    0xa89c90
-                };
-                c.push(z, quad(wh, x as i32 - 2, y as i32 - 1).size(4, 3).flat(((fade * 250.0) as u32) << 24 | col))
-            }
+            quill(c, r.x, r.y, (r.vx, r.vy), r.life * 3.0, d.clock)
         }
         let Some(mood) = d.beast.as_deref() else { return };
-        self.stir = true;
         let (x, y) = (d.at.0 as i32, d.at.1 as i32);
-        let fast = matches!(mood, "rear" | "scream" | "lunge");
-        let f = (t * if mood == "held" {
-            1.0
-        } else if fast {
-            12.0
-        } else {
-            5.0
-        }) as u32
-            % 4;
-        let sp = c.get("beast", &[f], || art::critters::monster("unsaid", f as u8));
-        let (w, h) = (sp.w as i32, sp.h as i32);
         let up = |secs: f32| smooth((d.since / secs).clamp(0.0, 1.0));
+        let on = |secs: f32| once(d.since / secs);
         let shiver = |n: i32| ((t * 34.0) as i32 % 2 * 2 - 1) * n;
-        let bob = ((t * 2.2).sin() * 2.5) as i32;
-        // how wide and how tall, and how far it has been pushed about
-        let (ww, hh, ox, lift) = match mood {
-            "low" => (w + 16, h * 2 / 5, 0, 0),
-            "rise" => {
-                let u = up(1.2);
-                (w + 16 - (u * 16.0) as i32, h * 2 / 5 + (u * h as f32 * 0.75) as i32, shiver(1), (u * 6.0) as i32)
-            }
-            "rear" => {
-                let u = up(0.35);
-                (w - (u * 6.0) as i32, h + (u * 18.0) as i32, shiver(1), 8)
-            }
-            "lunge" => (w + 24, h - 12, 0, 2),
-            "scream" => {
-                let u = up(0.5);
-                (w + (u * 14.0) as i32, h + (u * 14.0) as i32, shiver(2), 10)
-            }
-            "held" => (w - 4, h + 8, shiver(1), 6),
-            "split" => (w, h + 8, 0, 4),
-            _ => (w + 4, h + 10, 0, 6 + bob),
+        // what she looks like for each thing that the script can ask of her
+        let (pic, f, lift, dx) = match mood {
+            "low" => ("heap", round(t, 5.0), 0, 0),
+            "rise" => ("rise", on(1.5), 0, 0),
+            "twist" => ("twist", on(1.3), 0, 0),
+            "rear" => ("spread", on(0.4), 0, shiver((d.since > 0.3) as i32)),
+            "throw" => ("loose", on(0.35), 0, 0),
+            "lunge" => ("pounce", round(t, 14.0), 5, 0),
+            "claw" | "backclaw" if d.since < 0.16 => ("raise", on(0.16), 0, 0),
+            "claw" | "backclaw" => ("rake", once((d.since - 0.16) / 0.3), 0, 0),
+            "crouch" => ("coil", on(0.35), 0, 0),
+            "leap" => ("leap", on(0.3), (d.since.powi(2) * 900.0) as i32, 0),
+            "dive" => ("dive", round(t, 16.0), ((0.22 - d.since).max(0.0) * 1000.0) as i32, 0),
+            "feed" => ("feed", round(t, 7.0), 0, 0),
+            "pant" => ("pant", round(t, 8.0), 0, 0),
+            "scream" => ("scream", round(t, 14.0), 0, shiver(1)),
+            "held" | "split" => ("reel", round(t, if mood == "held" { 8.0 } else { 2.0 }), 2, shiver(1)),
+            _ => ("prowl", round(t, 8.0), 0, 0),
         };
-        c.pool(x, y + 2, 46);
-        let top = y - hh + 4 - lift;
+        let high = (lift as f32 / 170.0).min(1.0);
+        c.pool(x, y + 2, 50 - (high * 26.0) as i32);
+        if lift > 230 {
+            return;
+        }
+        let back = mood == "backclaw";
+        if matches!(mood, "lunge" | "claw" | "backclaw") && d.to.is_some() || mood == "dive" && lift > 0 {
+            let (tx, ty) = d.to.map_or((d.at.0, d.at.1 + 1.0), |t| (t.0, t.1));
+            let (vx, vy) = (tx - d.at.0, ty - d.at.1);
+            let l = (vx * vx + vy * vy).sqrt().max(1.0);
+            let sp = c.get("morwen", &[nth(pic), f], || art::strzyga::strzyga(pic, f));
+            let z = art::strzyga::SIZE;
+            for k in 1..5 {
+                let b = k as f32 * 11.0;
+                let (gx, gy) = if mood == "dive" { (x, y - k * 18) } else { (x - (vx / l * b) as i32, y - (vy / l * b) as i32) };
+                let g = quad(sp, gx - z / 2, gy + 6 - z - lift).flip(back);
+                c.push(y - k, g.flat((100 - k as u32 * 20) << 24 | 0xb8a890))
+            }
+        }
+        let hot = if d.gloom_to > 0.7 || mood == "held" { 2 } else { (d.gloom_to > 0.5) as u8 };
+        let veil = (d.sore > 0.0).then_some(0xd0fffaf0);
         if mood == "split" {
-            // cut clean through on the slant: the top half slides, and what was inside comes out
+            // the cut is only a line of light, and she comes undone from it, a feather at a time
             let u = up(1.5);
-            let half = h / 2;
-            let (a, b) = (Sp { h: half as _, ..sp }, Sp { y: sp.y + half as i16, h: (h - half) as _, ..sp });
-            let gap = (u * 9.0) as i32;
-            c.push(y, quad(b, x - w / 2 - gap / 2, top + half + gap / 2));
-            c.push(y + 1, quad(a, x - w / 2 + gap, top - gap / 2));
+            self.morwen(
+                c,
+                Look2 { mood: pic, f, lift, flip: false, hot: 0 },
+                x + dx,
+                y,
+                t,
+                Some(((u * 200.0) as u32) << 24 | 0xfff0c8),
+            );
+            let mid = y - 44;
             let pulse = (t * 20.0).sin() * 0.15 + 0.85;
-            for i in 0..11 {
-                // beams
-                let a = i as f32 / 11.0 * TAU + t * 0.25;
-                let len = u * (70.0 + (i * 37 % 50) as f32);
+            for i in 0..13 {
+                let a = i as f32 / 13.0 * TAU + t * 0.25;
+                let len = u * (80.0 + (i * 37 % 60) as f32);
                 for k in 3..(len / 3.0) as i32 {
                     let r = k as f32 * 3.0;
                     let n = 1 + k / 6;
                     let fade = ((1.0 - r / len.max(1.0)) * 150.0 * pulse) as u32;
-                    c.push(
-                        y + 3,
-                        quad(wh, x + (a.cos() * r) as i32 - n / 2, top + half + (a.sin() * r * 0.8) as i32 - n / 2)
-                            .size(n + 1, n + 1)
-                            .flat(fade << 24 | 0xfff0c8),
-                    )
+                    let p = (x + (a.cos() * r) as i32 - n / 2, mid + (a.sin() * r * 0.8) as i32 - n / 2);
+                    c.push(y + 3, quad(wh, p.0, p.1).size(n + 1, n + 1).flat(fade << 24 | 0xfff0c8))
                 }
             }
-            for k in -26..27i32 {
-                let n = ((1.0 - (k as f32 / 27.0).powi(2)).max(0.0).sqrt() * (2.0 + u * 7.0)) as i32;
-                c.push(y + 2, quad(wh, x + k, top + half - n / 2 - k / 6).size(1, n.max(1)).flat(0xfffff4d8))
+            for i in 0..90i32 {
+                let a = art::canvas::hash(i, 1, 77) as i32 & 0xffff;
+                let q = (d.since * 0.6 + (i * 29 % 90) as f32 / 90.0) % 1.0;
+                let (ox, oy) = ((a % 70 - 35) as f32, (a / 64 % 84) as f32);
+                let px = x as f32 + ox * (1.0 + q * 2.2) + (q * 9.0 + i as f32).sin() * 6.0;
+                let py = y as f32 - oy - q * 60.0 * u;
+                let fade = (u * 2.0).min(1.0) * (1.0 - q);
+                let col = [0x74604e, 0xc4ac8c, 0xf4ecd8][(a / 7 % 3) as usize];
+                let (w, h) = if (q * 6.0 + i as f32).sin() > 0.0 { (6, 2) } else { (2, 6) };
+                c.push(y + 4, quad(wh, px as i32, py as i32).size(w, h).flat(((fade * 255.0) as u32) << 24 | col))
             }
-            c.light(x, top + half, 60 + (u * 130.0) as i32, 0xffe8b8, 240);
+            for k in -30..31i32 {
+                let n = ((1.0 - (k as f32 / 31.0).powi(2)).max(0.0).sqrt() * (2.0 + u * 7.0)) as i32;
+                c.push(y + 2, quad(wh, x + k, mid - n / 2 - k / 3).size(1, n.max(1)).flat(0xfffff4d8))
+            }
+            c.light(x, mid, 60 + (u * 130.0) as i32, 0xffe8b8, 240);
             return;
         }
-        if mood == "lunge" && d.to.is_some() {
-            for k in 1..4 {
-                c.push(y - k, quad(sp, x - ww / 2, top - k * 12).size(ww, hh).flat((90 - k as u32 * 22) << 24 | 0xc8bcb0))
-            }
+        let at = self.morwen(c, Look2 { mood: pic, f, lift, flip: back, hot }, x + dx, y, t, veil);
+        if pic == "rake" {
+            let to = s.actors.iter().find(|a| a.id == "torsten").map_or((d.at.0, d.at.1 + 20.0), |a| (a.x, a.y));
+            let a = (to.1 - d.at.1).atan2(to.0 - d.at.0);
+            self.rakes(c, d.at.0, d.at.1 - 26.0, a, ((d.since - 0.16) / 0.36).min(1.0), back)
         }
-        let q = quad(sp, x - ww / 2 + ox, top).size(ww, hh);
-        c.push(y, q);
-        if d.sore > 0.0 {
-            c.push(y, q.flat(0xd0fffaf0))
-        }
-        let eyes = top + hh * 11 / h;
-        c.light(x, eyes, if fast { 62 } else { 40 }, 0xf0d898, if fast { 230 } else { 170 });
         if mood == "scream" {
-            // nothing comes out of it, in rings
-            for k in 0..3 {
-                let u = (d.since * 0.9 + k as f32 / 3.0) % 1.0;
-                let r = 14.0 + u * 130.0;
-                for i in 0..90 {
-                    let a = i as f32 / 90.0 * TAU;
-                    let p = (x + (a.cos() * r) as i32, eyes + 8 + (a.sin() * r * 0.7) as i32);
-                    c.push(
-                        16000,
-                        quad(wh, p.0, p.1)
-                            .size(3, 3)
-                            .flat((((1.0 - u) * 170.0) as u32) << 24 | if k == 1 { 0x181214 } else { 0xe8dcc8 }),
-                    )
-                }
-            }
+            silence(c, at, t, 150.0)
         }
         if mood == "held" {
             // his sign, drawn on the floor in light
             let u = up(0.5);
-            for (r, n, turn) in [(40.0, 72, 1.0), (31.0, 54, -1.0)] {
+            for (r, n, turn) in [(46.0, 84, 1.0), (36.0, 62, -1.0)] {
                 for i in 0..n {
                     let v = i as f32 / n as f32;
                     if v > u {
@@ -278,11 +265,11 @@ impl View {
             }
             for i in 0..8 {
                 let a = i as f32 / 8.0 * TAU + t * 0.5;
-                let p = (x + (a.cos() * 36.0) as i32, y - 2 + (a.sin() * 16.0) as i32);
+                let p = (x + (a.cos() * 41.0) as i32, y - 2 + (a.sin() * 18.0) as i32);
                 let tall = (u * (16.0 + (t * 6.0 + i as f32).sin() * 5.0)) as i32;
                 c.push(p.1 + 2, quad(wh, p.0, p.1 - tall).size(2, tall).flat(0x90ffd070))
             }
-            c.light(x, y - 6, 84, 0xffc860, 220)
+            c.light(x, y - 6, 90, 0xffc860, 220)
         }
     }
 }

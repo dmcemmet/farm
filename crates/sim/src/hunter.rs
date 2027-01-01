@@ -1,7 +1,7 @@
 //! Torsten Vey, who finds old things and stops them, and what was under the Mausoleum.
 use crate::errand::{errand, Step};
 use crate::map::*;
-use crate::mine::{FloorKind, Mine, MONSTERS};
+use crate::mine::{strzyga, FloorKind, Mine, MONSTERS};
 use crate::world::*;
 
 pub const HUNTER: &str = "torsten";
@@ -14,6 +14,12 @@ pub const MARE: (i32, i32) = (32, 27);
 pub const CAMP: (i32, i32) = (35, 29);
 /// By the hole in the floor, behind the wall with holes in it.
 pub const STAIR: (i32, i32) = (4, 5);
+
+/// The bowls in the cellar, where they filled them themselves.
+pub const BOWLS: [(i32, i32); 6] = [(11, 5), (18, 5), (5, 11), (25, 11), (11, 16), (19, 16)];
+/// The combat level he asks for, and how much harm a weapon has to do in a second: a gold sword in that hand, or as good.
+pub const SEASONED: u32 = 6;
+pub const KEEN: f32 = 115.0;
 
 /// What has gone quiet outside: by the door, by the broken walk, and by the water.
 pub const SIGNS: [&str; 3] = [
@@ -94,6 +100,9 @@ impl World {
     pub(crate) fn meet_guest(&mut self) {
         let Some((m, ..)) = self.guest() else { return };
         if m == MapId::Listening {
+            if let Some(why) = self.not_yet() {
+                return self.ev.push(Ev::Guest(HUNTER, why.into()));
+            }
             if !self.seen_events.contains("hunter_down") {
                 return self.start_event("hunter_down");
             }
@@ -103,6 +112,13 @@ impl World {
             if matches!(f.as_str(), "hunter_asked" | "hunter_named") {
                 return self.start_event(if f == "hunter_asked" { "hunter_fire" } else { "hunter_name" });
             }
+        }
+        if let Some(why) = self.not_yet().filter(|_| self.stair_leg()) {
+            return self.ev.push(Ev::Guest(HUNTER, why.into()));
+        }
+        // whoever said no to his sword can think again, and so can anybody who was here before he thought of it
+        if self.flag("unsaid_done") && !self.flag("silver_given") {
+            return self.start_event("hunter_sword");
         }
         let v: &[&str] = if self.flag("hunter_done") { &BACK } else { &IDLE };
         let n = self.stat("hunter_said");
@@ -118,28 +134,38 @@ impl World {
         self.sfx("page");
         self.ev.push(Ev::Note(SIGNS[k as usize % 3].into()))
     }
-    /// The hardest that anything in the bag can hit.
-    fn best_blade(&self) -> Option<i32> {
+    /// The most that anything in the bag can do in a second.
+    fn best_blade(&self) -> f32 {
         let v = self.p.inv.iter().flatten().filter(|s| crate::arms::is_weapon(s.id.key()));
-        v.map(|s| self.blade_damage(s.id.key())).max()
+        v.map(|s| self.blade_damage(s.id.key()) as f32 / crate::arms::blade(s.id.key()).map_or(crate::arms::PLAIN.dur, |b| b.dur))
+            .fold(0.0, f32::max)
+    }
+    /// Why he won't take you down there yet.
+    pub fn not_yet(&self) -> Option<&'static str> {
+        let blade = self.best_blade();
+        if blade <= 0.0 {
+            Some("Your hands are empty. I'm good, but I'm not that good. Bring something with an edge on it.")
+        } else if self.p.level(crate::data::S_COMBAT) < SEASONED {
+            Some("No. I've seen how you hold that. She'd have your head off before you'd lifted it. Go down the mine until you've fought your way to combat level 6. I'll wait.")
+        } else if blade < KEEN {
+            Some("Your arm's good enough. That thing in your hand isn't. She's got skin like a boot. Get Greta to make you a gold sword, or find something that's as good.")
+        } else {
+            None
+        }
     }
     /// Down the forty-one steps.
     pub(crate) fn go_under(&mut self) {
-        let Some(best) = self.best_blade() else {
-            self.ev.push(Ev::Guest(
-                HUNTER,
-                "Your hands are empty. I'm good, but I'm not that good. Bring something with an edge on it.".into(),
-            ));
-            return;
-        };
+        if let Some(why) = self.not_yet() {
+            return self.ev.push(Ev::Guest(HUNTER, why.into()));
+        }
         let (map, start) = undercroft();
         let mut r = self.rng;
         let kind = MONSTERS.iter().position(|m| m.id == "unsaid").unwrap();
         let mut m = crate::mine::floors::spawn(kind, (15, 8), UNDER, &mut r);
-        // as long a fight for a farmer with a plain sword as for one who has been to the bottom
-        m.hp = (best * 20).clamp(480, 3200);
+        // as long a fight for somebody with a gold sword as for one who has been to the bottom
+        m.hp = ((self.best_blade() * 34.0) as i32).clamp(4000, 12000);
         m.max = m.hp;
-        m.t = 2.0;
+        (m.t, m.len) = (strzyga::WAKE, strzyga::WAKE);
         self.drops.retain(|d| d.map != MapId::Mine);
         self.objs.insert(MapId::Mine, Default::default());
         self.mine = Some(Box::new(Mine {
@@ -207,7 +233,7 @@ impl World {
         };
         if f.next <= 0.0 && dx * dx + dy * dy < 44.0 * 44.0 {
             (f.next, f.swing) = (3.4, 0.3);
-            let hit = (m.max / 36).max(1).min(m.hp - 1);
+            let hit = (m.max / 130).max(1).min(m.hp - 1);
             self.sfx("hit");
             self.ev.push(Ev::Fx("hit", MapId::Mine, bx, by - 14.0));
             // the last of it is yours
@@ -248,7 +274,7 @@ pub(crate) fn undercroft() -> (Map, (i32, i32)) {
     for (k, (x, y)) in [(8, 8), (22, 8), (8, 14), (22, 14)].into_iter().enumerate() {
         m.prop("column", x, y, 1, 1, true).var = (k == 3) as u32
     }
-    for (k, (x, y)) in [(11, 5), (18, 5), (5, 11), (25, 11), (11, 16), (19, 16)].into_iter().enumerate() {
+    for (k, (x, y)) in BOWLS.into_iter().enumerate() {
         m.prop("whisperbowl", x, y, 1, 1, true).var = 4 + k as u32
     }
     (m, start)

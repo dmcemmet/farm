@@ -438,10 +438,18 @@ pub fn draw(
             cx.text_out(8, 8, &place, CREAM);
             if let Some(b) = m.mons.iter().find(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead) {
                 let bw = 190;
-                cx.text_out((vw - 60) / 2, 10, b.k().name, 0xfff0d8b0);
-                let a = r((vw - bw) / 2, 22, bw, 9);
+                // under her feet, and not over her face
+                let top = if b.k().id == "unsaid" { vh - 64 } else { 10 };
+                cx.text_out((vw - font::text_w(b.k().name)) / 2, top, b.k().name, 0xfff0d8b0);
+                let a = r((vw - bw) / 2, top + 12, bw, 9);
                 cx.fill(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xff1c1414);
-                cx.bar(a, b.hp as f32 / b.max as f32, 0xc06838)
+                cx.bar(a, b.hp as f32 / b.max as f32, 0xc06838);
+                if b.k().id == "unsaid" {
+                    // where her temper goes
+                    for k in 1..3 {
+                        cx.fill(r(a.x + a.w * k / 3, a.y, 1, a.h), 0xff1c1414)
+                    }
+                }
             }
         }
     }

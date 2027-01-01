@@ -60,7 +60,7 @@ Each one hits harder towards the bottom of its stretch.
 | <img src="img/monsters/shade.png" alt="" width="64"> | **Gloamling** | 81 to 100 | 340 | 17 to 23 | <img src="img/items/gloam_wisp.png" alt="" width="24">&nbsp;[Gloam Wisp](items.md#gloam_wisp) | Fades out and comes back beside you. Lampfire and weapons of light hurt it twice as much. |
 | <img src="img/monsters/ghostbat.png" alt="" width="64"> | **Pale Flit** | 81 to 100 | 310 | 15 to 21 | <img src="img/items/gloam_wisp.png" alt="" width="24">&nbsp;[Gloam Wisp](items.md#gloam_wisp) | Very pale, and dives twice. |
 | <img src="img/monsters/gloam.png" alt="" width="64"> | **The Gloam** | 100 | 4500 | 15 | <img src="img/items/gloam_wisp.png" alt="" width="24">&nbsp;[Gloam Wisp](items.md#gloam_wisp) | On the hundredth floor, once. It can't be ended without the four flames. Watch the light in its chest: rings, fans of light, long charges, and Gloamlings. Below half its health it hurries. Lampfire hurts it twice as much. |
-| <img src="img/monsters/unsaid.png" alt="" width="64"> | **The Unsaid** | Under the Mausoleum | 1500 | 12 |  | In the cellar of the Mausoleum, once. It fights as the Gloam does, but Torsten fights beside you, and it's only as tough as your best weapon makes it. If you faint, he'll be there again the next evening. |
+| <img src="img/monsters/unsaid.png" alt="" width="64"> | **Morwen o' the Hush** | Under the Mausoleum | 6000 | 34 |  | A strzyga: born with two souls and two rows of teeth, and one of the souls never left. She's in the cellar of the Mausoleum, once. Torsten won't take you down below combat level 6, or without a gold sword or something as good. She has three tempers. Each one begins with a burst of feathers and brings more tricks. Most of a blow is lost on her feathers, unless she's getting her breath, reeling or eating. She rakes with her claws, throws quills, and screams in rings that have one gap in them. She flies up, and comes down where her shadow is, so jump. When she's hurt she eats from the bowls to mend: hit her hard, and she's left reeling. Bring food. If you faint, Torsten will be there again the next evening. |
 
 ## Things left behind
 
@@ -93,6 +93,7 @@ A wide sweep each way, then a harder one. Charged, you spin and hit everything a
 | <img src="img/items/thornblade.png" alt="" width="24">&nbsp;[Thornblade](items.md#thornblade)<br>*It was a root once. It hasn't quite stopped.* | strongboxes, floors 41 to 60 | 34 | 3.3 | 10% | Roots catch at them and slow them |
 | <img src="img/items/ember_brand.png" alt="" width="24">&nbsp;[Ember Brand](items.md#ember_brand)<br>*Warm to hold, even in winter.* | strongboxes, floors 61 to 80 | 48 | 3.3 | 10% | Sets them alight |
 | <img src="img/items/first_light.png" alt="" width="24">&nbsp;[First Light](items.md#first_light)<br>*What was left when the dark let go.* | the end of the mine | 84 | 3.4 | 12% | Gloamlings can't bear its light |
+| <img src="img/items/old_silver.png" alt="" width="24">&nbsp;[Old Silver Sword](items.md#old_silver)<br>*Twenty-six years of nicks, and every one of them has been polished.* | Torsten Vey, when Morwen is at rest | 98 | 3.6 | 16% | Always telling against a monster about to strike |
 
 #### Heavy weapons
 

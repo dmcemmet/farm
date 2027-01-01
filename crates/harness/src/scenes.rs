@@ -355,6 +355,7 @@ pub const SCENES: &[Scene] = &[
         r.settle();
         r
     }),
+    ("title_drill", || title(Page::Drill)),
     ("title_scenes", || title(Page::Scenes)),
     ("title_credits", || title(Page::Credits)),
     ("opening", || opening("find it a shelf")),
@@ -625,9 +626,16 @@ pub const SCENES: &[Scene] = &[
     ("scene_camp", || upto("hunter_name", 17.0, "They look at each other")),
     ("scene_pot", || upto("hunter_brew", 20.0, "...That's better")),
     ("scene_stair", || upto("hunter_down", 20.5, "This is your last")),
+    ("scene_silver", || upto("unsaid_end", 21.0, "It's my old one")),
+    ("fight_silver", || fight::moment(92, "old_silver", true, 26, 6)),
     ("scene_heron", || upto("hunter_goes", 8.0, "With a pie")),
     ("camp_hunter", || done(hunted(0).at(Forest, 37, 30, Dir::Left))),
     ("hush_signs", || done(hunted(2).at(Hush, 27, 29, Dir::Right))),
+    ("morwen_claws", || bout(0, 2, 0.2, 90)),
+    ("morwen_quills", || bout(1, 1, 0.9, 50)),
+    ("morwen_swoop", || bout(2, 5, 0.8, 50)),
+    ("morwen_scream", || bout(3, 1, 0.95, 20)),
+    ("morwen_feed", || bout(4, 2, 0.3, 50)),
     ("under", || {
         let mut r = under();
         r.g.w.p.y -= 50.0;
@@ -637,11 +645,11 @@ pub const SCENES: &[Scene] = &[
     ("duel_spin", || {
         duel(|s| {
             s.pc > 0
-                && s.duel.beast.as_deref() == Some("rear")
+                && matches!(s.duel.beast.as_deref(), Some("rear" | "throw"))
                 && s.actors.iter().any(|a| a.spin && a.swing > 0.1 && a.swing < 0.22)
         })
     }),
-    ("duel_leap", || duel(|s| s.duel.beast.as_deref() == Some("lunge") && s.actors.iter().any(|a| a.z > 11.0))),
+    ("duel_leap", || duel(|s| s.duel.beast.as_deref() == Some("lunge") && s.duel.since > 0.12)),
     ("duel_scream", || duel(|s| s.duel.beast.as_deref() == Some("scream") && s.duel.since > 0.8)),
     ("duel_cut", || duel(|s| s.duel.beast.as_deref() == Some("held") && s.actors.iter().any(|a| a.z > 40.0))),
     ("duel_split", || duel(|s| s.duel.beast.as_deref() == Some("split") && s.duel.since > 1.25)),
@@ -1080,7 +1088,7 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
         r.g.w.flags.insert("hunter_here".into());
     }
     r.g.w.start_event(id);
-    for _ in 0..2400 {
+    for _ in 0..12000 {
         if r.g.w.scene.is_none() || r.g.talk.as_ref().is_some_and(|t| t.text.starts_with(line)) {
             break;
         }
@@ -1097,6 +1105,7 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
 pub fn under() -> Rig {
     let mut r = hunted(8);
     let w = &mut r.g.w;
+    w.p.xp[sim::data::S_COMBAT] = 3300;
     w.p.inv[3] = Some(Stack::new(it("keepers_glaive"), 1));
     w.seen_events.insert("hunter_down".into());
     w.min = 20.5 * 60.0;
@@ -1104,6 +1113,19 @@ pub fn under() -> Rig {
     w.interact(sim::hunter::STAIR);
     r.run(150);
     r.g.w.p.health = r.g.w.p.max_health;
+    r
+}
+/// The fight itself, with her in the middle of something and so far gone in temper.
+fn bout(what: u8, state: u8, part: f32, left: i32) -> Rig {
+    let mut r = under();
+    let w = &mut r.g.w;
+    (w.p.x, w.p.y) = (15.5 * 16.0, 14.0 * 16.0);
+    let m = &mut w.mine.as_mut().unwrap().mons[0];
+    let len = if what == sim::mine::strzyga::SCREAM { 2.0 } else { 0.8 };
+    (m.what, m.state, m.t, m.len) = (what, state, len * (1.0 - part), len);
+    (m.hp, m.mood, m.held) = (m.max * left / 100, 2, m.max * left / 100);
+    (m.x, m.y, m.vx, m.vy) = (15.5 * 16.0, 10.5 * 16.0, 0.0, 120.0);
+    r.run(if what == sim::mine::strzyga::SCREAM { 70 } else { 8 });
     r
 }
 /// The last fight, stopped at the moment asked for.

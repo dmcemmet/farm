@@ -100,6 +100,7 @@ night_glass: Nocne szkło | Krawędź widać tylko w ruchu.
 keepers_glaive: Glewia latarnika | Szczypce do knota, tyle że od bardzo dużej lampy.
 hush_bell: Dzwon ciszy | Nie ma serca, a i tak go słychać.
 star_sextant: Gwiezdny sekstans | Znajduje gwiazdy, nawet gdy zasłania je góra.
+old_silver: Stary srebrny miecz | Dwadzieścia sześć lat wyszczerbień i każde wypolerowane.
 first_light: Pierwsze światło | To, co zostało, gdy ciemność puściła.
 canary_feather: Kanarkowe pióro | Gdy leży w plecaku, łatwiej znaleźć drabinę.
 limpet_ring: Pierścień z czareczki | Gdy leży w plecaku, ciosy mniej bolą.

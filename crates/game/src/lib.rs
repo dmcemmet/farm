@@ -51,6 +51,8 @@ pub struct Game {
     pub screen: Screen,
     /// Only watching a scene: nothing is saved, and it goes back to the list.
     pub reel: bool,
+    /// Only practising: nothing is saved, and the way out of the mine leads back to the list.
+    pub drill: bool,
     pub w: World,
     pub view: view::View,
     pub atlas: Atlas,
@@ -137,6 +139,7 @@ impl Game {
             restart: false,
             screen: Screen::Title(title::Page::Main),
             reel: false,
+            drill: false,
             w: title::backdrop(),
             view: Default::default(),
             atlas: Atlas::new(),
@@ -243,7 +246,7 @@ impl Game {
     }
     /// Save everything as it stands, down to the line somebody is in the middle of. At `dawn` a second copy is put by.
     pub fn keep(&mut self, dawn: bool) {
-        if !matches!(self.screen, Screen::Play) || self.reel {
+        if !matches!(self.screen, Screen::Play) || self.reel || self.drill {
             return;
         }
         // what you had hold of in the bag goes back in it
@@ -415,6 +418,9 @@ impl Game {
         } else if self.reel && (self.w.scene.is_none() && self.talk.is_none() || inp.hit(Act::Menu) || inp.hit(Act::Back)) {
             // the same press would close the list as well, so it only shows from the next picture on
             self.stop_watching()
+        } else if self.drill && self.w.p.map != sim::MapId::Mine && self.w.scene.is_none() && self.talk.is_none() {
+            self.stop_watching();
+            self.screen = Screen::Title(title::Page::Drill)
         } else {
             self.play(&inp, ptr)
         }
@@ -825,6 +831,12 @@ impl Game {
         self.enter();
         self.reel = true
     }
+    /// Try out one of the things in `sim::drill`.
+    pub fn drill(&mut self, k: usize, kit: usize) {
+        self.w = sim::drill::drill(k, kit, 7 + (self.clock * 1000.0) as u64 % 9973);
+        self.enter();
+        self.drill = true
+    }
     fn stop_watching(&mut self) {
         self.reel = false;
         (self.talk, self.menu, self.banner) = (None, None, None);
@@ -838,6 +850,7 @@ impl Game {
         self.screen = Screen::Title(title::Page::Scenes)
     }
     fn show_title(&mut self) {
+        self.drill = false;
         self.screen = Screen::Title(title::Page::Main);
         self.w = title::backdrop();
         self.view = self.view.fresh();

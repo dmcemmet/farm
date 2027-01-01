@@ -3,18 +3,21 @@ use super::*;
 
 /// What one monster wants to happen, beyond moving itself.
 #[derive(Default)]
-struct Out {
-    shots: Vec<Shot>,
+pub(super) struct Out {
+    pub shots: Vec<Shot>,
+    /// Something to see, and how far round her the floor shook.
+    pub fx: Vec<(&'static str, f32, f32)>,
+    pub thump: Option<f32>,
     spawn: bool,
-    sfx: Option<&'static str>,
+    pub sfx: Option<&'static str>,
 }
 impl Out {
-    fn shot(&mut self, m: &Mon, a: f32, speed: f32, life: f32) {
+    pub fn shot(&mut self, m: &Mon, a: f32, speed: f32, life: f32) {
         let up = if m.k().ai == Ai::Boss { 14.0 } else { 8.0 };
         let (vx, vy) = (a.cos() * speed, a.sin() * speed);
         self.shots.push(Shot { x: m.x, y: m.y - up, vx, vy, life, dmg: m.k().dmg, col: m.k().col.1 })
     }
-    fn ring(&mut self, m: &Mon, n: usize, turn: f32, speed: f32, life: f32) {
+    pub fn ring(&mut self, m: &Mon, n: usize, turn: f32, speed: f32, life: f32) {
         for j in 0..n {
             self.shot(m, (j as f32 + turn) / n as f32 * TAU, speed, life)
         }
@@ -257,6 +260,7 @@ fn think(m: &mut Mon, d: (f32, f32), free: bool, r: &mut Rng, out: &mut Out) -> 
                 _ => {}
             }
         }
+        Ai::Boss if k.id == "unsaid" => return strzyga::hunt(m, d, r, out),
         Ai::Boss => {
             m.z = 6.0 + (m.anim * 2.0).sin() * 3.0;
             let rage = m.hp * 2 < m.max;
@@ -373,7 +377,17 @@ impl World {
                 mv = think(m, (dx, dy), busy < room, &mut self.rng, &mut out);
                 busy += (m.state == WIND && was != WIND) as usize;
                 for s in &mut out.shots {
-                    s.dmg = k.bite(floor)
+                    s.dmg = k.bite(floor) * if k.id == "unsaid" { 7 } else { 10 } / 10
+                }
+                for (f, x, y) in out.fx.drain(..) {
+                    self.ev.push(Ev::Fx(f, MapId::Mine, x, y))
+                }
+                if let Some(far) = out.thump {
+                    // jump, or be somewhere else
+                    self.ev.push(Ev::Shake(0.7));
+                    if dx * dx + dy * dy < far * far && pz < 6.0 {
+                        hits.push((k.bite(floor), (m.x, m.y)))
+                    }
                 }
                 mine.shots.append(&mut out.shots);
                 if out.spawn {
@@ -390,7 +404,7 @@ impl World {
                 for (j, o) in spots.iter().enumerate() {
                     let (dx, dy) = (m.x - o.0, m.y - o.1);
                     let l = (dx * dx + dy * dy).sqrt();
-                    if j != i && o.2 && l < 17.0 {
+                    if j != i && o.2 && l < 25.0 {
                         let (ux, uy) = if l < 0.5 { (if j < i { 1.0 } else { -1.0 }, 0.0) } else { (dx / l, dy / l) };
                         (mv.0, mv.1) = (mv.0 + ux * 45.0, mv.1 + uy * 45.0)
                     }
@@ -417,11 +431,15 @@ impl World {
                 }
             }
             let r = match k.ai {
+                // her arms are as long as she is
+                Ai::Boss if k.id == "unsaid" && m.state == STRIKE && m.what == strzyga::CLAWS => 32.0,
                 Ai::Boss => 20.0,
                 _ if m.state == STRIKE => 11.0,
                 _ => 9.0,
             };
-            let harm = m.reel <= 0.0 && !matches!(m.state, REST | HID | GONE);
+            let harm = m.reel <= 0.0
+                && !matches!(m.state, REST | HID | GONE)
+                && (k.id != "unsaid" || m.state == STRIKE && m.what == strzyga::CLAWS);
             let high = m.z > 12.0 && k.ai != Ai::Boss;
             let (dx, dy) = (px - m.x, py - m.y);
             // hopping over a ground monster avoids the hit, and so does one passing over your head

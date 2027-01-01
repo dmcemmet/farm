@@ -2,6 +2,15 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.5.0
+
+- A strzyga lives under the Mausoleum now: Morwen o' the Hush. She has three tempers.
+- Torsten only takes you down to her at combat level 6, with a gold sword or something as good.
+- The scene after the fight is longer, and Torsten's eyes shine green.
+- When it's over, Torsten offers you his old silver sword, and there's no better weapon.
+- Every monster in the mine is bigger and drawn again, and you can see it draw back, strike and rest.
+- Practice, on the title screen, takes you straight to any part of the mine or any big fight, well equipped.
+
 ## 0.4.0
 
 - There's a florist by the rose garden, who wants flowers from you: wild or grown, but only what's in season.

@@ -1,4 +1,5 @@
 //! Procedural 16-bit style artwork. Nothing is loaded from disk: every sprite is drawn by code.
+pub mod beasts;
 pub mod blooms;
 pub mod build;
 pub mod bust;
@@ -17,6 +18,7 @@ pub mod loot;
 pub mod props;
 pub mod room;
 pub mod ruin;
+pub mod strzyga;
 pub mod terrain;
 pub mod tools;
 pub mod wild;

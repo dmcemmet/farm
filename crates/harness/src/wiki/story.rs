@@ -18,7 +18,8 @@ pub(super) fn when(e: &EventDef) -> String {
             "wedding" => "when the day comes".into(),
             "hunter_fire" => "at his camp in the Whisperwood, the first time".into(),
             "hunter_name" => "at his camp, when you have read the three signs".into(),
-            "unsaid_end" => "when the Unsaid is beaten".into(),
+            "hunter_sword" => "at his camp, if you didn't take his sword the first time".into(),
+            "unsaid_end" => "when the strzyga is beaten".into(),
             id => {
                 let o = sim::town::OFFERS.iter().find(|o| o.event == id).unwrap_or_else(|| panic!("wiki: when is {id}?"));
                 format!("on offering {}", needs(o.items))
@@ -38,6 +39,7 @@ pub(super) fn when(e: &EventDef) -> String {
             }
             "seen" if a == "hush_found" => continue,
             "seen" => format!("after *{}*", name(a)),
+            "ready" => "when Torsten thinks that you're ready".into(),
             "since" => "three weeks after finding the Mausoleum".into(),
             "leg" => format!("during *{}*", sim::quests::quest("hunter").unwrap().title),
             "flag" => match a {

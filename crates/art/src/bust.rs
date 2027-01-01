@@ -482,30 +482,40 @@ pub fn bust(l: &Look, mood: &str) -> Img {
         im.line(c + 8, t + 18, c + 7, t + 20, skin[4])
     }
     if has("twoswords") {
-        // the hilts, up over his right shoulder and behind everything
-        for (k, (wrap, steel)) in [(0x6a4630u32, 0xdce2e8u32), (0x3c3430, 0xa09c90)].into_iter().enumerate() {
-            let k = k as i32;
-            let (w, g) = (ramp(wrap), ramp(steel));
-            for i in 0..22 {
-                let (x, y) = (c - 31 + k * -5 + i / 2, shoulder - 20 + k * 7 + i);
-                for q in 0..4 {
-                    let p = match i {
-                        0..=2 => g[3 - (q > 1) as usize],
-                        14..=15 => continue,
-                        3..=13 => w[if i % 3 == 0 { 1 } else { 3 - (q > 1) as usize }],
-                        _ => ramp(0x54423a)[2 - (q > 1) as usize],
-                    };
-                    if !im.on(x + q, y) {
-                        im.set(x + q, y, p)
-                    }
-                }
-                if i == 14 {
-                    for q in -3..8 {
-                        for v in 0..2 {
-                            if !im.on(x + q, y + v - q / 4) {
-                                im.set(x + q, y + v - q / 4, g[3 - v as usize])
-                            }
+        // crossed on his back, so there is a hilt over each shoulder
+        let over = im.clone();
+        let (ax, ay) = (-0.42f32, -0.91f32);
+        for (k, (wrap, steel)) in [(0x3c3430u32, 0xa09c90u32), (0x6a4630, 0xdce2e8)].into_iter().enumerate() {
+            let (w, g, case) = (ramp(wrap), ramp(steel), ramp(0x54423a));
+            let (bx, by) = (14.5, shoulder as f32 + 7.0);
+            for y in 0..N {
+                for side in 0..N {
+                    let x = if k == 1 { side } else { N - 1 - side };
+                    let (dx, dy) = (side as f32 + 0.5 - bx, y as f32 + 0.5 - by);
+                    // how far along it, and how far off to the side
+                    let (u, v) = (dx * ax + dy * ay, dy * ax - dx * ay);
+                    let lit = |wide: f32| {
+                        if v < -wide * 0.3 {
+                            3
+                        } else if v < wide * 0.4 {
+                            2
+                        } else {
+                            1
                         }
+                    };
+                    let p = if (0.0..11.0).contains(&u) && v.abs() < 2.4 {
+                        case[lit(2.4)]
+                    } else if (11.0..13.2).contains(&u) && v.abs() < 4.6 {
+                        g[lit(4.6)]
+                    } else if (13.2..24.0).contains(&u) && v.abs() < 1.8 {
+                        w[if (u + v * 0.6) as i32 % 3 == 0 { 0 } else { lit(1.8) }]
+                    } else if (24.0..27.2).contains(&u) && v.abs() < 2.5 {
+                        g[lit(2.5)]
+                    } else {
+                        continue;
+                    };
+                    if !over.on(x, y) {
+                        im.set(x, y, p)
                     }
                 }
             }
