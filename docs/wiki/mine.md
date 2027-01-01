@@ -6,9 +6,14 @@ The Underglow lies under Hollow Ridge: a hundred floors, dug afresh every day. T
 
 ![In the mine](../img/mine_1.png)
 
+![A rift in the Lantern Ruins](../img/mine_deep.png)
+
 ## Getting down
 
 - Break rocks until a ladder turns up. The fewer are left, the better the odds. Fallen monsters sometimes leave one too.
+- On some floors somebody has left a ladder already. It's at the far end.
+- The floors are big, and no two are alike: caves, winding passages, lakes, rivers and, far down, rooms that were built. You can walk everywhere that matters. Look for the planks.
+- Mind the **chasms**. Jump as you walk to leap a narrow one. If you drop in, it hurts a little, and you land one to three floors further down, never past the next lift.
 - The lift stops at every fifth floor you've reached.
 - Some floors are different: a **sealed arena** opens when every monster is gone, a **lever** has to be found, a **treasure** floor has one thing set out for you, and a **fountain** gives back 20 health and stamina.
 - On floors 20, 40, 60 and 80 a lampkeeper's seal wants an offering, once.
