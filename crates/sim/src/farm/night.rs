@@ -219,7 +219,8 @@ impl World {
                 if map.is_wild(x, y)
                     && !map.reading(x, y)
                     && self.obj(id, x, y).is_none()
-                    && self.objs.get(&id).map(|o| o.len()).unwrap_or(0) < 420 {
+                    && self.objs.get(&id).map(|o| o.len()).unwrap_or(0) < 420
+                {
                     let o = if map.at(x, y) == G::Rock {
                         Obj::Rock { kind: if self.rng.chance(0.15) { 1 } else { 0 }, hp: 2 }
                     } else {
