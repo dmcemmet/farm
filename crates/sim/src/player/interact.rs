@@ -27,7 +27,7 @@ impl World {
     pub fn hint(&self, t: (i32, i32)) -> Option<String> {
         let m = self.p.map;
         if self.p.swim {
-            return Some("Dive".into());
+            return Some("Search the Water".into());
         }
         if let Some(n) = self.npc_near(t) {
             return Some(format!("Talk to {}", DATA.npcs[n].first));

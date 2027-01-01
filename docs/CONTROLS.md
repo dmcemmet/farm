@@ -12,7 +12,7 @@ Keys go by position, so WASD is a cross on any layout.
 | Shift | walk slowly | |
 | E, F, Enter | talk, open, pick up, harvest | choose |
 | C | use what you're holding; with a weapon, press to strike, hold and let go for a charged blow | |
-| Space | jump; dive while swimming; while walking in the mine, leap clear | |
+| Space | jump; while walking in the mine, leap clear | |
 | 1 to 0, `[` `]` | hotbar | |
 | Tab, I | bag | close the bag |
 | M, J | map, journal | go to that tab; again to close |
@@ -59,7 +59,7 @@ Xbox names; PlayStation pads show their own.
 | Left stick, D-pad | walk | move the highlight |
 | A | talk, open, pick up | choose |
 | X, right trigger | use | half a stack, five at a time |
-| B | jump, dive | back |
+| B | jump | back |
 | Y | bag | close |
 | LB, RB | hotbar | tabs |
 | Right stick, flick | hotbar | |

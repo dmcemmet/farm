@@ -96,7 +96,7 @@ The two games' wikis were read for how their systems fit together. Names, text, 
 
 | System | In Wickmere | Closer to |
 |---|---|---|
-| Moving | jump over low things, swim off any shore, dive | Mistria |
+| Moving | jump over low things, wade off any shore and search the bottom | Mistria |
 | Town | renown from shipping and requests, ten ranks | Mistria |
 | Friendship | ten hearts; a small gift every day (+20 liked, +40 loved, ×4 on birthdays) | Mistria |
 | Skills | nine, each with perks bought with Essence | Mistria |

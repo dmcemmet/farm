@@ -235,6 +235,8 @@ pub struct Map {
     pub low: Vec<bool>,
     /// Tiles where wild objects (trees, forage, debris) may appear.
     pub wild: Vec<bool>,
+    /// Water over your head: nobody goes in there. Empty where all of it can be waded.
+    pub deep: Vec<bool>,
     pub props: Vec<Prop>,
     pub spots: HashMap<String, (i32, i32)>,
     pub warps: Vec<Warp>,
@@ -254,6 +256,7 @@ impl Map {
             solid: vec![false; n],
             low: vec![false; n],
             wild: vec![false; n],
+            deep: vec![],
             props: vec![],
             spots: HashMap::new(),
             warps: vec![],
@@ -283,6 +286,10 @@ impl Map {
 
     pub fn is_solid(&self, x: i32, y: i32) -> bool {
         !self.inside(x, y) || self.solid[(y * self.w + x) as usize] || self.at(x, y).solid()
+    }
+
+    pub fn is_deep(&self, x: i32, y: i32) -> bool {
+        self.inside(x, y) && self.deep.get((y * self.w + x) as usize) == Some(&true)
     }
 
     pub fn is_wild(&self, x: i32, y: i32) -> bool {

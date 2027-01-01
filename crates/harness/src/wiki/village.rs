@@ -74,7 +74,7 @@ pub(super) fn start() -> String {
     );
     let _ = writeln!(
         o,
-        "## Strength\n\nYou start with 100 stamina, 100 health and 4 mana. Tools use stamina only when they do something, and less as you get better with them. Food gives back both; [mana](@/skills.md) comes back overnight.\n\nMore of each can be had for good: {} (+15 health), {} (+15 stamina), {} (+1 mana), and by [mending the farmhouse](@/rebuilding.md).\n\n## Getting about\n\nJump over fences, crops and low rocks. Jump into any water to swim, and again to dive. Paths are quicker than grass. You can sit on any chair or bench.\n\nFor keys and buttons see [Controls](@/../CONTROLS.md).\n",
+        "## Strength\n\nYou start with 100 stamina, 100 health and 4 mana. Tools use stamina only when they do something, and less as you get better with them. Food gives back both; [mana](@/skills.md) comes back overnight.\n\nMore of each can be had for good: {} (+15 health), {} (+15 stamina), {} (+1 mana), and by [mending the farmhouse](@/rebuilding.md).\n\n## Getting about\n\nJump over fences, crops and low rocks. Wade into any water that is pale; the dark part is too deep. Paths are quicker than grass. You can sit on any chair or bench.\n\nFor keys and buttons see [Controls](@/../CONTROLS.md).\n",
         pic(it("heart_crystal")),
         pic(it("stamina_fruit")),
         pic(it("mana_drop"))

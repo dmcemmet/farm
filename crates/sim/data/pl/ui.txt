@@ -136,8 +136,8 @@ Deep Roots = Głębokie korzenie
 25% chance soil stays wet overnight = 25% szans, że ziemia nie wyschnie przez noc
 Gatherer = Zbieracz
 25% chance to forage double = 25% szans na podwójny zbiór
-Strong Swimmer = Dobry pływak
-Swim much faster = Znacznie szybsze pływanie
+Sure-Footed = Pewny krok
+Wade much faster = Znacznie szybsze brodzenie
 Naturalist = Przyrodnik
 Forage is always gold quality = Dary lasu są zawsze złotej jakości
 Gourmand = Smakosz
@@ -530,7 +530,7 @@ You'd be doing me a real kindness. = To byłaby wielka przysługa.
 Good coin, and my undying gratitude. = Dobra zapłata i dozgonna wdzięczność.
 
 # things to press
-Dive = Nurkuj
+Search the Water = Przeszukaj wodę
 Talk to {} = Porozmawiaj: {0}
 Pet {} = Pogłaszcz: {0}
 See the Plans = Zobacz plany
@@ -889,7 +889,6 @@ Walk = Chodzenie
 Walk slowly = Powolny chód
 Use, place, plant = Użyj, postaw, posadź
 Talk, open, pick up = Mów, otwórz, podnieś
-Jump, dive = Skok, nurkowanie
 Choose from the hotbar = Wybór z paska
 Cast a spell = Rzuć zaklęcie
 Change spell = Zmień zaklęcie
@@ -1182,7 +1181,7 @@ There is a wiki with everything in it. = Powstała wiki, w której jest wszystko
 
 # fighting
 Use, plant, strike = Użyj, posadź, uderz
-Jump, dive, leap aside = Skok, nurkowanie, unik
+Jump, leap aside = Skok, unik
 Hold the button, then let go, for a charged blow. = Przytrzymaj przycisk i puść, by uderzyć z całej siły.
 Jump as you walk to leap clear. = Skocz w biegu, by uniknąć ciosu.
 Hold: dash through them, untouched = Przytrzymaj: przebiegasz przez nich bez szwanku

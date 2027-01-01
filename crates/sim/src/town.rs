@@ -38,7 +38,7 @@ pub const PERKS: [Perk; 27] = [
     pk!("keen", 5, 5, 45, "Keen Edge", "Critical hits three times as often"),
     pk!("dew", 5, 8, 100, "Deep Roots", "25% chance soil stays wet overnight"),
     pk!("gatherer", 6, 2, 15, "Gatherer", "25% chance to forage double"),
-    pk!("swimmer", 6, 5, 45, "Strong Swimmer", "Swim much faster"),
+    pk!("swimmer", 6, 5, 45, "Sure-Footed", "Wade much faster"),
     pk!("naturalist", 6, 8, 100, "Naturalist", "Forage is always gold quality"),
     pk!("gourmand", 7, 2, 15, "Gourmand", "Dishes restore 20% more"),
     pk!("connoisseur", 7, 5, 45, "Connoisseur", "Artisan goods and dishes sell for 20% more"),

@@ -906,7 +906,7 @@ impl Game {
         }
         c.quick = self.held_use && self.pressed_at.is_none();
         if let Some(t) = on.filter(|_| self.w.fishing.is_none() && self.w.scene.is_none()) {
-            let plain = |h: &String| h != "Shake" && h != "Dive";
+            let plain = |h: &String| h != "Shake" && h != "Search the Water";
             let fight = self.fighting();
             if left && self.plain(t) {
                 self.held_pick = self.w.hint(t).is_some_and(|h| h.starts_with("Harvest"));
@@ -982,7 +982,7 @@ impl Game {
     fn clickable(&self, t: (i32, i32)) -> bool {
         self.away(t) <= STROLL
             && !self.fighting()
-            && (self.w.npc_near(t).is_some() || self.w.hint(t).is_some_and(|h| h != "Dive") || self.w.useful(t))
+            && (self.w.npc_near(t).is_some() || self.w.hint(t).is_some_and(|h| h != "Search the Water") || self.w.useful(t))
     }
     /// For the keys, the pointer only counts when it is on something within reach. Lying anywhere else, it is
     /// where you are looking that matters.
@@ -1000,7 +1000,7 @@ impl Game {
     fn plain(&self, t: (i32, i32)) -> bool {
         let held = |f: &dyn Fn(&sim::Stack) -> bool| self.w.p.held().is_some_and(f);
         let gift = held(&|s| s.giftable()) && self.w.npc_near(t).is_some();
-        self.beside(t) && !gift && !self.fighting() && self.w.hint(t).is_some_and(|h| h != "Shake" && h != "Dive")
+        self.beside(t) && !gift && !self.fighting() && self.w.hint(t).is_some_and(|h| h != "Shake" && h != "Search the Water")
     }
     /// The button that does what the hint says. On a trackpad that is the fewest fingers that will.
     fn hint_button(&self, device: Device, aim: Option<(f32, f32)>, t: (i32, i32)) -> &'static str {

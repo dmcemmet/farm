@@ -705,6 +705,9 @@ impl World {
         if !map.inside(tx, ty) {
             return true;
         }
+        if map.is_deep(tx, ty) && self.obj(m, tx, ty).is_none() {
+            return true;
+        }
         if map.is_solid(tx, ty) && !(m == MapId::Farm && self.cleared.contains(&(tx, ty))) {
             return !(air && map.low[(ty * map.w + tx) as usize]);
         }

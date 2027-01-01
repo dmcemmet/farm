@@ -102,7 +102,7 @@ pub(super) fn trees() -> String {
     let _ = writeln!(o, "On the beach, all year: {}. Mushrooms grow in the mine as well.\n", list(shore, |k| pic(it(k))));
     let _ = writeln!(
         o,
-        "## Digging and diving\n\nA cracked patch of ground is worth a stroke of the hoe. Half the time it hides something the [museum](@/museum.md) hasn't got.\n\nJump into any water and press jump again to dive. Each stretch of water has something to find once a day at most. From the sea: {}. From rivers and lakes: {}.\n",
+        "## Digging and wading\n\nA cracked patch of ground is worth a stroke of the hoe. Half the time it hides something the [museum](@/museum.md) hasn't got.\n\nWhere the water is pale you can wade in and feel about on the bottom; where it is dark it is too deep. Each stretch of water has something to find once a day at most. From the sea: {}. From rivers and lakes: {}.\n",
         list(&DIVES[0], |k| pic(it(k))),
         list(&DIVES[1], |k| pic(it(k)))
     );

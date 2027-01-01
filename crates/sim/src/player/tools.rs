@@ -78,14 +78,26 @@ impl World {
         }
     }
 
+    /// Nothing in front of the hoe or the can but beds that have had it.
+    fn soil_done(&self, key: &str, t: (i32, i32), charge: u8) -> bool {
+        self.p.map == MapId::Farm
+            && charge_area(charge.min(self.p.tier(key)), t, self.p.dir)
+                .into_iter()
+                .all(|t| self.soil.get(&t).is_some_and(|s| key == "hoe" && s.wild == 0 || key == "can" && s.water))
+    }
+
     pub fn swing(&mut self, tool: ItemId, target: (i32, i32), charge: u8) {
         if self.p.act.is_some() {
             return;
         }
+        if tool.key() == "can" && self.can_fill(target) {
+            return self.fill_can(target);
+        }
+        // the bed is wet, or turned over, already
+        if matches!(tool.key(), "hoe" | "can") && self.soil_done(tool.key(), target, charge) {
+            return;
+        }
         if tool.key() == "can" {
-            if self.can_fill(target) {
-                return self.fill_can(target);
-            }
             if self.p.water == 0 {
                 self.toast("The can is empty. Fill it at the well, or at any water.");
                 self.sfx("deny");

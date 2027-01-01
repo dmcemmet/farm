@@ -525,6 +525,17 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                         }
                     }
                 }
+                // where you can stand, the bottom shows through; the edge of it wanders like everything else
+                let shelf = !m.deep.is_empty() && {
+                    let wob = |s: u32| {
+                        (noise(x as f32 / 19.0, y as f32 / 19.0, s) - 0.5) * 18.0
+                            + (noise(x as f32 / 5.0, y as f32 / 5.0, s + 2) - 0.5) * 6.0
+                            + bayer(x, y) * 3.0
+                    };
+                    let (a, b) = (wob(111), wob(112));
+                    let (sx, sy) = ((x + a as i32) / 16, (y + b as i32) / 16);
+                    !m.is_deep(sx, sy)
+                };
                 let near = near.min((d - bank).max(1) as f32) + (noise(x as f32 / 6.0, y as f32 / 6.0, 47) - 0.5) * 2.5;
                 let th = bayer(x, y) * 3.0;
                 px[i] = if g == G::Lava {
@@ -541,6 +552,8 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                     0x58e8fcff
                 } else if near + th < 9.0 {
                     0x3cc8f4f4
+                } else if shelf {
+                    0x22c8ecdc
                 } else if near - th > 10.5 {
                     0x30102868
                 } else {

@@ -182,6 +182,25 @@ impl Map {
         }
     }
 
+    /// Water further than `reach` from a bank is too deep to stand in, except along the `shoals`.
+    pub(super) fn sound(&mut self, reach: i32, shoals: &[&[(i32, i32)]]) {
+        let near = -reach..=reach;
+        let bank = |g: G| !matches!(g, G::Water | G::Plank | G::Void | G::Cliff | G::Cobble);
+        let shelf: Vec<(i32, i32)> = shoals
+            .iter()
+            .flat_map(|s| s.windows(2))
+            .flat_map(|k| (0..=8).map(move |i| (k[0].0 + (k[1].0 - k[0].0) * i / 8, k[0].1 + (k[1].1 - k[0].1) * i / 8)))
+            .collect();
+        self.deep = (0..self.w * self.h)
+            .map(|i| {
+                let (x, y) = (i % self.w, i / self.w);
+                self.at(x, y) == G::Water
+                    && !near.clone().any(|a| near.clone().any(|b| bank(self.at(x + a, y + b))))
+                    && !shelf.iter().any(|s| (s.0 - x).abs() <= 1 && (s.1 - y).abs() <= 1)
+            })
+            .collect()
+    }
+
     pub(super) fn exit(
         &mut self,
         xs: std::ops::RangeInclusive<i32>,

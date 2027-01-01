@@ -58,6 +58,7 @@ pub(super) fn farm() -> Map {
             }
         }
     }
+    m.sound(1, &[]);
     m.clear_spots();
     m
 }
@@ -553,6 +554,7 @@ pub(super) fn town() -> Map {
         let at = |a: i32, b: i32| hedges.contains(&(p.x + a, p.y + b)) as u32;
         p.var = at(-1, 0) | at(1, 0) << 1 | at(0, -1) << 2 | at(0, 1) << 3 | (p.var % 16) << 4;
     }
+    m.sound(1, &[]);
     m.clear_spots();
     m
 }
@@ -666,6 +668,7 @@ pub(super) fn forest() -> Map {
         ],
     );
     m.mark_wild(4, 4, 56, 48);
+    m.sound(1, &[]);
     m.clear_spots();
     m
 }
@@ -684,7 +687,7 @@ pub(super) fn beach() -> Map {
         }
     }
     m.blob(50, 16, 3, 2, G::Water);
-    // an islet with a wreck on it, and a sandbar: both are worth the swim
+    // an islet with a wreck on it, and a sandbar: a shoal runs out to each
     m.blob(14, 32, 6, 3, G::Sand);
     m.blob(13, 31, 3, 1, G::Grass);
     m.blob(52, 31, 5, 2, G::Sand);
@@ -718,7 +721,7 @@ pub(super) fn beach() -> Map {
     for (x, y) in [(8, 26), (19, 36), (29, 38), (46, 31), (47, 25), (58, 34), (38, 38), (57, 25), (1, 33)] {
         m.prop("kelp", x, y, 2, 1, false);
     }
-    for (x, y) in [(31, 21), (35, 21), (29, 33), (37, 33)] {
+    for (x, y) in [(32, 21), (34, 27), (29, 34), (37, 34)] {
         m.prop("lamppost", x, y, 1, 1, true);
     }
     m.exit(30..=32, 0..=0, Town, 57, 88);
@@ -748,6 +751,7 @@ pub(super) fn beach() -> Map {
     m.mark_wild(2, 7, 60, 14);
     m.mark_wild(8, 28, 13, 8);
     m.mark_wild(46, 28, 12, 6);
+    m.sound(2, &[&[(14, 23), (13, 29)], &[(52, 20), (51, 30)]]);
     m.clear_spots();
     m
 }
@@ -835,6 +839,7 @@ pub(super) fn mountain() -> Map {
         ],
     );
     m.mark_wild(3, 9, 58, 36);
+    m.sound(1, &[]);
     m.clear_spots();
     m
 }

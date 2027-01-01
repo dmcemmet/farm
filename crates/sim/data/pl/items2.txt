@@ -7,7 +7,7 @@ pike: Szczupak trzcinowy | Same zęby, zero manier.
 catfish: Stary Wąsacz | Rusza się tylko w deszczu.
 eel: Węgorz lampowy | Rząd przygaszonych lampek wzdłuż boku.
 sturgeon: Jesiotr jeziorny | Starszy niż latarnia morska.
-bluegill: Bass błękitny | Podgryza palce u nóg, gdy pływasz.
+bluegill: Bass błękitny | Podgryza palce u nóg, kiedy brodzisz.
 sardine: Sardynka | Najlepiej poznawać je w dużych grupach.
 flounder: Flądra | Patrzy na ciebie obojgiem oczu.
 tuna: Tuńczyk pasiasty | Same mięśnie i własne zdanie.

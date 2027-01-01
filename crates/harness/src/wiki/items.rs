@@ -98,7 +98,7 @@ fn sources(i: ItemId) -> Vec<String> {
     }
     for (w, f) in ["the sea", "rivers and lakes"].iter().zip(&DIVES) {
         if has(f) {
-            v.push(format!("diving in {w}"))
+            v.push(format!("the bottom of {w}"))
         }
     }
     for a in &ANIMALS {

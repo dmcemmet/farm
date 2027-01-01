@@ -40,9 +40,10 @@ impl View {
         let left = xi - 16 + art::chars::set_back(dir, pose);
         let mut q = quad(sp, left, yi - 45 - z as i32);
         if swim {
-            q.sh = 33;
-            q.h = 33;
-            q.y += 11
+            // wading: up to the thighs
+            q.sh = 39;
+            q.h = 39;
+            q.y += 6
         } else {
             if c.deep {
                 c.pool(xi, yi + 1, 12)
@@ -503,9 +504,33 @@ impl View {
             let k = (a.t / a.dur).clamp(0.0, 0.999);
             match &a.kind {
                 ActKind::Eat(i) | ActKind::Hold(i) => {
-                    pose = if k < 0.5 || matches!(a.kind, ActKind::Hold(_)) { Pose::Hold } else { Pose::Blink };
                     let sp = c.get("item", &[i.0 as u32], || art::items::icon(*i));
-                    held = Some((sp, -8, if k < 0.5 { -54 - high } else { -34 - high }, false, 2))
+                    if matches!(a.kind, ActKind::Hold(_)) {
+                        pose = Pose::Hold;
+                        held = Some((sp, -8, -54 - high, false, 2))
+                    } else {
+                        // up to the mouth, two bites and a swallow
+                        let bites = [0, 1, 2, 3][(k * 4.0) as usize % 4];
+                        let up = [0, 6, 5, 6][bites];
+                        let (q, x, y) = carry(p.dir, None, up);
+                        pose = q;
+                        let left = Sp { h: (sp.h as i32 - bites as i32 * 4).max(4) as _, y: sp.y + (bites * 4) as i16, ..sp };
+                        if bites < 3 {
+                            held = Some((left, x, y - high + bites as i32 * 4, false, if p.dir == Dir::Up { -1 } else { 2 }))
+                        } else {
+                            pose = if p.dir == Dir::Down { Pose::Blink } else { Pose::Walk(0) }
+                        }
+                        if bites > 0 && p.dir != Dir::Up {
+                            self.stir = true;
+                            let wh = c.a.white;
+                            let m = if p.dir == Dir::Down { 0 } else { p.dir.v().0 * 6 };
+                            for n in 0..3 {
+                                let q = (k * 4.0 + n as f32 * 0.33).fract();
+                                let (cx, cy) = (p.x as i32 + m + (n - 1) * 3, p.y as i32 - 26 - high + (q * 14.0) as i32);
+                                c.push(p.y as i32 + 3, quad(wh, cx, cy).size(1, 1).flat(0xffe8d0a0))
+                            }
+                        }
+                    }
                 }
                 ActKind::Strike(..) | ActKind::Swing(_) => {}
                 ActKind::Spell => pose = Pose::Hold,
@@ -521,15 +546,16 @@ impl View {
             };
             if let (Phase::Caught, Some(s)) = (&fi.phase, &fi.got) {
                 let sp = c.get("item", &[s.id.0 as u32], || art::items::icon(s.id));
-                held = Some((sp, -8, -54, false, 2))
+                held = Some((sp, -8, -54 - high, false, 2))
             }
         } else if let Some(h) = p.held().filter(|_| p.charge <= 0.0) {
             if h.id.def().cat != Cat::Tool && !p.swim && w.scene.is_none() && !(p.z > 0.0) && h.giftable() {
                 let sp = c.get("item", &[h.id.0 as u32], || art::items::icon(h.id));
-                pose = if p.moving { pose } else { Pose::Hold };
-                if !p.moving {
-                    held = Some((sp, -8, -52 - high, false, 1))
-                }
+                // in both hands, in front of you
+                let (q, x, y) = carry(p.dir, p.moving.then(|| step(p.walk)), 0);
+                pose = q;
+                let bob = (p.moving && step(p.walk) % 2 == 1) as i32;
+                held = Some((sp, x, y - high - bob, false, if p.dir == Dir::Up { -1 } else { 1 }))
             }
         }
         // down to a plant and up again, or a hand held out over the furrow
@@ -596,6 +622,21 @@ impl View {
         }
         self.pets(w, c, t)
     }
+}
+
+/// Something held in both hands before the chest, `up` pixels higher on its way to the mouth: the pose, and where its
+/// picture goes from the feet of somebody of middling height.
+fn carry(dir: Dir, step: Option<u8>, up: i32) -> (Pose, i32, i32) {
+    let y = (8 - up) as i8;
+    let (l, r, x) = match dir {
+        Dir::Left | Dir::Right => ((6, y), (7, y), if dir == Dir::Right { -1 } else { -15 }),
+        _ => ((-4, y), (5, y), -8),
+    };
+    let pose = match step {
+        Some(f) => Pose::Stride(f, l.0, l.1, r.0, r.1),
+        None => Pose::Reach(false, l.0, l.1, r.0, r.1),
+    };
+    (pose, x, -23 - up)
 }
 
 pub(super) fn hash_look(l: &Look) -> u32 {

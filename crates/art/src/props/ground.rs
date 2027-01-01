@@ -460,59 +460,49 @@ pub fn fence_ties(on: impl Fn(i32, i32) -> bool) -> u8 {
     [(-1, 0), (1, 0), (0, -1), (0, 1)].iter().enumerate().map(|(n, d)| (on(d.0, d.1) as u8) << n).sum()
 }
 
+/// A line under and to the right of light timber, and no more: drawn all round, it would be thicker than the rails.
+fn undercut(im: &mut Img) {
+    let s = im.clone();
+    for (x, y) in (0..s.h).flat_map(|y| (0..s.w).map(move |x| (x, y))).filter(|p| !s.on(p.0, p.1)) {
+        for (dx, dy) in [(0, -1), (-1, 0)] {
+            if s.on(x + dx, y + dy) {
+                im.set(x, y, tone(s.get(x + dx, y + dy), if dy < 0 { -2.4 } else { -1.6 }));
+                break;
+            }
+        }
+    }
+}
+
 /// The rails that run from a post to the next one up the screen, seen from their end. They go behind this post and in front of the other.
 pub fn fence_run(col: u32) -> Img {
     let mut im = Img::new(5, 22);
     let r = ramp(col);
-    for (y, h) in [(1, 14), (15, 6)] {
-        beam(&mut im, 1, y, 3, h, col);
-        im.rect(1, y + h - 1, 3, 1, r[0]);
+    for (x, y, h) in [(1, 1, 20), (3, 1, 20)] {
+        im.rect(x, y, 1, h, r[if x == 1 { 3 } else { 1 }]);
     }
-    im.set(2, 6, r[1]);
-    im.set(2, 11, r[1]);
-    im.outline();
+    im.rect(2, 1, 1, 20, r[2]);
     im
 }
 
 /// One post with its rails to the sides; see [`fence_ties`]. Where the fence turns, the post is a stouter one with a cap.
 pub fn fence(mask: u8, col: u32) -> Img {
     let mut im = Img::new(18, 22);
-    let c = col;
-    for y in [9, 15] {
-        if mask & 1 != 0 {
-            beam(&mut im, 0, y, 9, 3, c)
-        }
-        if mask & 2 != 0 {
-            beam(&mut im, 9, y, 9, 3, c)
-        }
-    }
-    if mask & 3 != 0 && mask & 12 != 0 {
-        beam(&mut im, 6, 5, 6, 16, c);
-        beam(&mut im, 5, 3, 8, 2, c);
-        im.rect(5, 3, 8, 1, ramp(c)[4]);
-        im.rect(7, 2, 4, 1, ramp(c)[3]);
-    } else {
-        beam(&mut im, 7, 5, 4, 16, c);
-        im.rect(7, 4, 4, 1, ramp(c)[4]);
-        im.rect(8, 3, 2, 1, ramp(c)[3]);
-    }
-    let l = mask & 1 != 0;
-    let r = mask & 2 != 0;
-    im.outline();
-    if l {
-        for y in 0..22 {
-            if y < 8 || y > 18 {
-                im.set(0, y, 0)
+    let r = ramp(col);
+    for y in [8, 14] {
+        for (bit, x) in [(1, 0), (2, 9)] {
+            if mask & bit != 0 {
+                im.rect(x, y, 9, 1, r[3]);
+                im.rect(x, y + 1, 9, 1, r[2]);
             }
         }
     }
-    if r {
-        for y in 0..22 {
-            if y < 8 || y > 18 {
-                im.set(17, y, 0)
-            }
-        }
-    }
+    let (x, w) = if mask & 3 != 0 && mask & 12 != 0 { (6, 5) } else { (7, 4) };
+    im.rect(x, 4, w, 17, r[2]);
+    im.rect(x, 4, 1, 17, r[3]);
+    im.rect(x + w - 1, 4, 1, 17, r[1]);
+    im.rect(x, 3, w, 1, r[4]);
+    im.rect(x, 20, w, 1, r[1]);
+    undercut(&mut im);
     im
 }
 

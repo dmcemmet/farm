@@ -14,6 +14,7 @@ const HELP: &str = "harness <command> [name..]
   words     the English of a data file, laid out for translating: words talk/maren.txt
   polish    the scenes in Polish, to out/polish, and whatever is still in English
   swings    every tool's swing, frame by frame, to out/swings.png
+  hands     carrying and eating, each way, to out/hands.png
   film      lay the shots of a story scene out on a sheet in out/film
   fight     how hard the mine is, floor by floor and weapon by weapon
   blows     frames of fighting to out/blows, for the weapons and monsters named
@@ -83,6 +84,11 @@ fn main() {
             std::fs::create_dir_all("out").unwrap();
             doors().save_png("out/doors.png".as_ref(), 2).unwrap();
             println!("out/doors.png")
+        }
+        "hands" => {
+            std::fs::create_dir_all("out").unwrap();
+            folk::hands().save_png("out/hands.png".as_ref(), 2).unwrap();
+            println!("out/hands.png")
         }
         "swings" => {
             std::fs::create_dir_all("out").unwrap();

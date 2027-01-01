@@ -7,7 +7,7 @@ pike|Reed Pike|Fish|110|18|longfish|6a8a50|c8d8a0|All teeth, no manners.
 catfish|Old Whiskers|Fish|190|22|fish|5a5868|a8a8b8|Only stirs in the rain.
 eel|Lamp Eel|Fish|100|20|eel|4a5a48|f0e060|A row of dim lights along its flank.
 sturgeon|Lake Sturgeon|Fish|220|25|longfish|707888|c0c8d0|Older than the lighthouse.
-bluegill|Bluegill|Fish|50|12|fish|4a80c0|f0a850|Nibbles your toes if you swim.
+bluegill|Bluegill|Fish|50|12|fish|4a80c0|f0a850|Nibbles your toes if you paddle.
 sardine|Sardine|Fish|30|8|fish|80a0c0|e0f0ff|Best met in large numbers.
 flounder|Flounder|Fish|100|15|flat|b09870|e8dcb8|Both eyes on you.
 tuna|Skipjack|Fish|120|20|fish|3a5890|c8d8f0|Pure muscle and opinion.

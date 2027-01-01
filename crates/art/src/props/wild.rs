@@ -116,7 +116,14 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             blossom(&mut im, 1, 6, 14, 9, season, var);
             snowy = false
         }
-        "rail" => im = fence(var as u8, 0xc8a078),
+        // drawn with its own line, where it needs one
+        "rail" => {
+            im = fence(var as u8, 0xc8a078);
+            if season == 3 {
+                snow(&mut im, 2)
+            }
+            return Some(im);
+        }
         "oaktree" | "birchtree" | "mapletree" | "bigtree" | "pinetree" | "ancienttree" => unreachable!("drawn as trees"),
         "bush" => {
             im = Img::new(26, 24);

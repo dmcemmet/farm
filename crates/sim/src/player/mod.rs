@@ -265,6 +265,16 @@ impl World {
                 self.p.dir = Dir::of(c.mx, c.my)
             }
             let air = self.p.z > 0.0;
+            // a door that won't open stops you like the wall it's in
+            let locked = self.locked_ahead(self.p.x + dx, self.p.y + dy);
+            if let Some(why) = &locked {
+                if self.warp_cool <= 0.0 {
+                    self.toast(why.clone());
+                    self.sfx("locked")
+                }
+                self.warp_cool = self.warp_cool.max(0.6)
+            }
+            let dy = if locked.is_some() { 0.0 } else { dy };
             let stuck = self.box_blocked(m, self.p.x, self.p.y, air);
             let (ox, oy) = (self.p.x, self.p.y);
             if stuck || !self.box_blocked(m, self.p.x + dx, self.p.y, air) {
@@ -307,15 +317,10 @@ impl World {
                 }
             }
             if let Some(w) = self.map(m).warp_at(tx, ty).cloned() {
-                if self.can_enter(w.to) {
-                    if !w.to.outdoor() || !m.outdoor() {
-                        self.sfx("door")
-                    }
-                    self.warp(w.to, w.tx, w.ty);
-                } else {
-                    self.p.y += 6.0;
-                    self.warp_cool = 0.5;
+                if !w.to.outdoor() || !m.outdoor() {
+                    self.sfx("door")
                 }
+                self.warp(w.to, w.tx, w.ty);
             }
         }
     }
@@ -345,22 +350,33 @@ impl World {
         }
     }
 
-    /// Shops keep hours; homes are open while someone is awake.
-    pub(super) fn can_enter(&mut self, to: MapId) -> bool {
+    /// Why the door at the end of this step won't open, if there is one and it won't.
+    fn locked_ahead(&self, x: f32, y: f32) -> Option<String> {
+        let map = self.map(self.p.map);
+        if !map.id.outdoor() || y >= self.p.y {
+            return None;
+        }
+        let door = |x: f32| {
+            let t = tile_at(x, y - 6.0);
+            map.warp_at(t.0, t.1).filter(|w| !w.to.outdoor())
+        };
+        door(x - 5.0).or(door(x + 4.9)).and_then(|w| self.closed(w.to))
+    }
+
+    /// Shops keep hours; homes are open while someone is awake. What it says on a door that's shut.
+    pub fn closed(&self, to: MapId) -> Option<String> {
         let h = self.hour();
         let (a, b) = match to {
             MapId::Store | MapId::Smithy | MapId::Carpenter | MapId::Ranch | MapId::Clinic => (8.0, 21.0),
             MapId::Museum => (8.0, 19.0),
             MapId::Manor | MapId::BeachHut | MapId::WitchHut | MapId::Hermitage => (7.0, 23.0),
-            _ => return true,
+            _ => return None,
         };
         if h >= a && h < b {
-            return true;
+            return None;
         }
         let f = |x: f32| format!("{}{}", if x > 12.0 { x - 12.0 } else { x } as u32, if x >= 12.0 { "pm" } else { "am" });
-        self.toast(format!("{} is open {} to {}.", to.title(), f(a), f(b)));
-        self.sfx("locked");
-        false
+        Some(format!("{} is open {} to {}.", to.title(), f(a), f(b)))
     }
 
     pub(super) fn tick_use(&mut self, dt: f32, c: &Control) {
