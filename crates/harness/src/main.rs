@@ -228,7 +228,7 @@ fn live(a: &[String]) -> usize {
     let num = |k: &str, d: u64| a.iter().position(|x| x == k).and_then(|i| a.get(i + 1)?.parse().ok()).unwrap_or(d);
     let goals: Result<Vec<_>, _> = a.windows(2).filter(|w| w[0] == "--goal").map(|w| Goal::read(&w[1])).collect();
     let goals = match goals {
-        Ok(v) if v.is_empty() => ["day 14", "gold 600", "crops 15", "met 20", "friends 3", "scenes 6", "errands 1"]
+        Ok(v) if v.is_empty() => ["day 14", "gold 600", "crops 15", "met 20", "friends 3", "scenes 6", "rank 2"]
             .map(|s| Goal::read(s).unwrap())
             .to_vec(),
         Ok(v) => v,

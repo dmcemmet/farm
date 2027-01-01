@@ -2,6 +2,25 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.3.0
+
+- An old lamplighter, Silas, goes round the town at dusk. Each lamp comes on when he lights it.
+- The graveyard is over the river now. It has a locked vault, and somebody knows where the key is.
+- Deep in the mine there's an old temple. Brother Alder would like to hear about it.
+- There's a new shore east of the beach, with a shipwreck on the rocks.
+- The river runs on from one map to the next, with its springs and a waterfall on the ridge.
+- Sable's hut is harder to find. Look for the toadstools.
+- There are seven new fish, and rivers and the sea each have their own.
+- Neighbours go home to eat, wash and sleep, and shopkeepers stay in their shops.
+- Now and then there's a card on a shop door: 'Be right back.'
+- Letters arrive when the postman brings them, and you can meet him on his round.
+- Everybody has been drawn again from the side.
+- You stop at a locked door, and no longer walk through it and back.
+- You can wade in the shallows, but no longer walk into deep water.
+- What you carry is held in your hands, not over your head.
+- The notice board at the inn can be read again. The fireplace was in the way.
+- All the Polish has been read through again, and neighbours greet each other in Polish too.
+
 ## 0.2.7
 
 - The Polish in the opening scenes and first greetings sounds the way people talk.

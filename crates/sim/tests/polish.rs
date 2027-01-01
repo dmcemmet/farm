@@ -204,7 +204,7 @@ fn a_list_of_so_many_of_each_is_translated_through() {
     set(Lang::Polish, false);
     for s in ["A lampkeeper's seal bars the way down. It asks for 10 Copper Bar and 2 Quartz.\n\nStill needed: 10 Copper Bar, 2 Quartz."] {
         let t = tr(s);
-        assert!(!t.contains("Quartz") && !t.contains("Copper") && t.contains(" i 2"), "{t}");
+        assert!(!t.contains("Quartz") && !t.contains("Copper") && t.contains(" i Kwarc (2)"), "{t}");
     }
     set(Lang::English, false);
 }

@@ -1408,3 +1408,21 @@ A card on the counter: 'Closed on Thursdays.' = Kartka na ladzie: „Nieczynne w
 A card on the counter: 'Closed on Fridays.' = Kartka na ladzie: „Nieczynne w piątki”.
 A card on the counter: 'Closed on Saturdays.' = Kartka na ladzie: „Nieczynne w soboty”.
 A card on the counter: 'Closed on Sundays.' = Kartka na ladzie: „Nieczynne w niedziele”.
+
+# what is new in 0.3.0
+An old lamplighter, Silas, goes round the town at dusk. Each lamp comes on when he lights it. = Stary latarnik Silas obchodzi miasteczko o zmierzchu. Każda latarnia zapala się dopiero wtedy, gdy on ją zapali.
+The graveyard is over the river now. It has a locked vault, and somebody knows where the key is. = Cmentarz leży teraz za rzeką. Jest na nim zamknięta krypta, a ktoś wie, gdzie jest klucz.
+Deep in the mine there's an old temple. Brother Alder would like to hear about it. = Głęboko w kopalni jest stara świątynia. Brat Alder chętnie o niej posłucha.
+There's a new shore east of the beach, with a shipwreck on the rocks. = Na wschód od plaży jest nowy brzeg, a na skałach leży wrak statku.
+The river runs on from one map to the next, with its springs and a waterfall on the ridge. = Rzeka płynie dalej z mapy na mapę, a na grani ma źródła i wodospad.
+Sable's hut is harder to find. Look for the toadstools. = Chatę Sable trudniej znaleźć. Szukaj muchomorów.
+There are seven new fish, and rivers and the sea each have their own. = Przybyło siedem ryb, a rzeki i morze mają teraz własne.
+Neighbours go home to eat, wash and sleep, and shopkeepers stay in their shops. = Sąsiedzi wracają do domów jeść, myć się i spać, a sklepikarze pilnują swoich sklepów.
+Now and then there's a card on a shop door: 'Be right back.' = Czasem na drzwiach sklepu wisi kartka: „Zaraz wracam”.
+Letters arrive when the postman brings them, and you can meet him on his round. = Listy przychodzą, kiedy przyniesie je listonosz, a jego samego można spotkać w drodze.
+Everybody has been drawn again from the side. = Wszyscy są na nowo narysowani z profilu.
+You stop at a locked door, and no longer walk through it and back. = Przed zamkniętymi drzwiami stajesz, a nie wchodzisz w nie i wracasz.
+You can wade in the shallows, but no longer walk into deep water. = Można brodzić po płyciźnie, ale na głęboką wodę już nie wejdziesz.
+What you carry is held in your hands, not over your head. = To, co niesiesz, trzymasz w rękach, a nie nad głową.
+The notice board at the inn can be read again. The fireplace was in the way. = Tablicę w gospodzie znów da się przeczytać. Zasłaniał ją kominek.
+All the Polish has been read through again, and neighbours greet each other in Polish too. = Cały polski tekst jest przeczytany od nowa, a sąsiedzi witają się ze sobą po polsku.

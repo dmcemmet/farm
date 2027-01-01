@@ -28,7 +28,7 @@ It installs into your home folder without a password, adds a menu entry, and off
 
 **Windows.** Take the zip from the [latest release](https://github.com/dmcemmet/farm/releases/latest). The program isn't signed, so Windows asks before the first start.
 
-**macOS.** Version 0.2.0 has no Mac download. Until the next release, [build it from source](#from-source).
+**macOS.** The last version with a Mac download is [0.2.3](https://github.com/dmcemmet/farm/releases/tag/v0.2.3). For anything newer, [build it from source](#from-source).
 
 Released versions look for a newer one once a day, fetch it while you play, and start it the next time. *Settings → Updates* can make it ask first or turn it off; the *Updates* page there checks on the spot, says what is new and restarts into it.
 
@@ -74,11 +74,13 @@ On an early night a lantern-moth called Vesper wakes in the Whisperwood. The lan
 
 It unfolds over five acts and a finale at whatever pace you farm. Then the town has a story of its own to get on with, ten years long: ships, a flood, an election, a drought, homecomings and goodbyes, played out in animated scenes.
 
+There are older things to find, too: a lamp that the lamplighter walks past, a ship on the rocks with one letter left of her name, and a hall under the sixtieth floor of the mine where somebody kept a light long before anybody built a tower.
+
 ![The night of the flood](docs/img/cut_flood.png)
 
-<img src="docs/img/cast.png" alt="Portraits of all thirty-eight neighbours" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all thirty-nine neighbours" width="100%">
 
-**Thirty-eight people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the neighbours' own sprites seen close up, and have six moods.
+**Thirty-nine people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the neighbours' own sprites seen close up, and have six moods.
 
 **A hundred conversations each, and more.** Everybody has their own way of speaking and their own ten-chapter story, told a little at a time as you grow close: somebody is grieving, somebody is secretly in love, somebody is thinking of leaving. Your answers matter to them and to each other, there are no wrong ones, and nothing is ever missed by being busy. They gossip among themselves, go fishing together on their days off, and pin up small jobs that grow out of their own lives.
 
@@ -114,7 +116,7 @@ A farm a few good years in, through the seasons:
 
 ![The Long Lantern lit again, out on the headland](docs/img/town_lantern.png)
 
-Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are sixteen buildings to walk into, among them a post office that sends birthday cards, a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
+Wickmere is a harbour town. Straight streets run from the river to the quay, round a paved square with a fountain at its centre, a hedged rose garden on one side and a playground on the other. There are seventeen buildings to walk into, among them a post office that sends birthday cards, a tea room full of books, a schoolroom, a chandlery that sells bait and the morning's catch, and the lamp-keeper's house below the lighthouse. Fish the river at one end of town and the sea at the other.
 
 | The square | The quay |
 |---|---|
@@ -128,7 +130,7 @@ Wickmere is a harbour town. Straight streets run from the river to the quay, rou
 | **By the river** | **Supper at the inn** |
 | ![The river at dusk](docs/img/town_river_dusk.png) | ![The Lantern Rest](docs/img/inn.png) |
 
-The light changes through the day, shadows turn with the sun, and summer evenings are long while winter ones aren't.
+At dusk an old man with a ladder goes round and lights the lamps one at a time. The light changes through the day, shadows turn with the sun, and summer evenings are long while winter ones aren't.
 
 | Dusk in summer | The same hour in winter |
 |---|---|
@@ -167,6 +169,10 @@ The museum wants one of everything you dig up. The smith improves tools, the car
 | ![A witch's hut in the woods](docs/img/forest_hut.png) | ![The beach](docs/img/beach.png) |
 | **Hollow Ridge** | **Fishing** |
 | ![The mine gate on the ridge](docs/img/mountain.png) | ![Reeling in a fish](docs/img/fishing.png) |
+
+| The Teeth | The lamplighter |
+|---|---|
+| ![A shipwreck on black rocks](docs/img/teeth.png) | ![An old man on a ladder, lighting a street lamp](docs/img/lamplighter.png) |
 
 ![Willows round the witch's pond in autumn](docs/img/forest_pond.png)
 
@@ -261,4 +267,4 @@ The harness plays the real game with synthetic keys, clicks, gestures and sticks
 | `crates/app` | The window, controllers and speakers. |
 | `crates/harness` | Plays, looks, compares, measures. |
 
-Further reading: [Architecture](docs/ARCHITECTURE.md) · [Design and story](docs/DESIGN.md) · [Controls](docs/CONTROLS.md) · [Harness](docs/HARNESS.md) · [Wiki](docs/wiki/README.md) · [Releasing](docs/RELEASING.md) · [Status](docs/STATUS.md)
+Further reading: [Architecture](docs/ARCHITECTURE.md) · [Design and story](docs/DESIGN.md) · [Controls](docs/CONTROLS.md) · [Writing](docs/WRITING.md) · [Harness](docs/HARNESS.md) · [Wiki](docs/wiki/README.md) · [Releasing](docs/RELEASING.md) · [Status](docs/STATUS.md)

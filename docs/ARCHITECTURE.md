@@ -26,7 +26,7 @@
 | | `player/` | walking, `tools`, what is in the player's `hands`, and what they `interact` with |
 | | `map/` | tiles and doors, the `outdoors` maps, the `interior` reader, and the brushes that `paint` them |
 | | `mine/` | how `floors` are dug, the `fight` on them, and the `minds` of the monsters |
-| | `npc`, `life`, `tale`, `errand`, `event`, `festival` | where people go, what they do there, what they say, and the story |
+| | `npc`, `life`, `habits`, `lamps`, `tale`, `errand`, `event`, `festival` | where people go, what they do there, how they get through a day, what they say, and the story |
 | `art` | `props/`, `room/` | scenery outdoors and furniture indoors, by theme; both look a piece up by name |
 | | `build/`, `ruin` | houses, one function each, and how they look broken |
 | | `chars/`, `bust`, `life` | walking sprites with `head` and `hats`, portraits, and people at work |
@@ -98,14 +98,14 @@ A save has two parts. The first is `World`: everything that lasts, such as quest
 
 The game thinks in English. Rules, saves and scripts never see a translation; `sim::lang::tr` swaps words at the moment they are drawn. Whole strings are looked up in a catalogue, and strings with something filled in are matched against patterns such as `You need {n} {}.`
 
-`sim/data/pl` mirrors the English data files line for line, so new English text needs a new line there; `ui.txt` holds everything else as `English = Polish`. `{łeś|łaś}` picks by the player, `{*łem|łam}` by the speaker, and `{1?dzień|dni|dni}` by number. The settings page asks which form the player prefers.
+`sim/data/pl` mirrors the English data files line for line, so new English text needs a new line there; `ui.txt` holds everything else as `English = Polish`. `{łeś|łaś}` picks by the player, `{*łem|łam}` by the speaker, and `{1?dzień|dni|dni}` by number. The settings page asks which form the player prefers. Translate before filling in, never after. [Writing](WRITING.md) has the rules for both languages.
 
 ## Adding things
 
 | To add | Edit | Then |
 |---|---|---|
 | a crop, fish, item, recipe | `crates/sim/data/*.txt` | `harness docs`; icons come from the item's shape and colours |
-| a neighbour | `npcs3.txt`: look, tastes, routine, lines | add them to the end, since saves go by position; their conversations go in `data/talk/<id>.txt` |
+| a neighbour | `npcs3.txt`: look, tastes, routine, lines | add them to the end, since saves go by position; their conversations go in `data/talk/<id>.txt`, listed in `tale.rs` and `lang.rs`; a page in `harness/src/wiki/words.rs` |
 | something to say | `data/talk/<id>.txt`; `_banter.txt` for what they say to each other; `_together.txt` for outings | the format is described in [Design](DESIGN.md#talking); `cargo test -p sim --test talk` proofreads it |
 | a neighbour's notice | `errands.txt` | the format is at its top |
 | a scene with dialogue | `events.txt` | commands are listed at its top |

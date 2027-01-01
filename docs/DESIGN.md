@@ -44,6 +44,18 @@ The Gloam is grief that nobody would share, and the ending turns on that: *share
 
 A threat to the town that isn't a monster. Conrad Varley, of Varley Light and Power, wants Lantern Head for a factory with a lamp that never goes out, and the green, the orchard and the old graveyard for its workers' houses. He's courteous throughout, and has quietly bought up the neighbours' debts. The player learns what people think (`var_ask`), finds the deed that ties the headland to the farm (`var_deed`), sees his trial lamp nearly put Jory on the rocks (`varley_night`), and works out that the unnamed sailor in the graveyard was his father, who drowned looking for the light on the Night (`var_hat`). The town votes the factory down. Varley tears up the loans himself, and comes back on Fridays as a neighbour who builds small harbour lamps, with ten chapters of his own. Pegs, a billboard and a mast stand about the town while the matter is open (`everlight.rs`).
 
+### What Silas kept
+
+Silas Garrow has lit the street lamps for fifty-six years, one at a time, with a ladder (`lamps.rs`): a lamp burns only once he has climbed up to it. He leaves out the one by the graveyard gate. Once the sailor has his name back, he shows you why (`vault_light`). On the Night he sat with Margery Quill, who paid for the lamps, while she waited for her lost son, and he told her that the Long Lantern was burning. It was a kindness for one evening. By morning it was a lie with a drowned man in it, and he hid her will, and the key to the vault, rather than say so. The will leads from Barnaby to Nettie, to the wreck on the Teeth, and to Mr Varley, whose grandmother Margery was. So the man who came to buy the town is a Quill, and the lamps that went out for want of oil had money in the bank the whole time.
+
+It is the same story as Barnaby's and as Isolde's, a third time: somebody carried a thing alone because saying it aloud seemed worse.
+
+### The Keepers Below
+
+Between floors 61 and 69 the mine breaks into a hall where women kept a light long before there was a tower (`mine/temple.rs`). Brother Alder, who got out on the Night and has stood guard at the gate ever since without telling anybody, learns from their tablets how they bore it: *we don't fight the dark, we take turns with it.* The bell that is handed from one to the next makes no sound. It hangs by the gate afterwards, and other people take their turn.
+
+The [story map](wiki/threads.md) shows how all of it hangs together: what leads to what, who is in it and where.
+
 Eight neighbours can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding three days later.
 
 ## The town
@@ -52,11 +64,15 @@ Wickmere sits between a river and the sea: farm road in from the west, ridge roa
 
 Rufus Lark keeps the post office, and lives behind it. He was the telegram boy on the Night, and ran with nine letters still in his bag. He has delivered eight. The ninth is Isolde's, so nobody can read the name on it until the lantern is lit: it's a bill for a pair of gloves, ready on Thursday.
 
-Homes: the Quills' house, the inn (four lodgers and staff), the store, Gable House (a clockmaker and a painter), the schoolhouse, the tea room, the chandlery (harbourmaster and nephew), the Net Loft (a fishing family), the clinic, the smithy, the Lamp House, and the carpenter and ranch across the river.
+Homes: the Quills' house, the lodge (Silas), the inn (four lodgers and staff), the store, Gable House (a clockmaker and a painter), the schoolhouse, the tea room, the chandlery (harbourmaster and nephew), the Net Loft (a fishing family), the clinic, the smithy, the Lamp House, and the carpenter and ranch across the river.
 
 ### Evenings at the inn
 
 Most of the town eats at the Lantern Rest from about five. On Fridays there is a party: bunting, a band, dancing, and rounds you can stand. The common room follows two pages of the Fields of Mistria wiki, [the inn](https://fieldsofmistria.wiki.gg/wiki/The_Sleeping_Dragon_Inn) and [its Fridays](https://fieldsofmistria.wiki.gg/wiki/Friday_Night_at_the_Inn), for what goes on there; the room and everybody in it are our own.
+
+### An ordinary day
+
+Everybody gets up, washes, eats, works, goes home to the lavatory, has a bath every other evening and sleeps (`habits.rs`). Whoever keeps a shop stays in it for its hours; once or twice a day they slip out for ten minutes, and the door says *Be right back*. Outings with friends wait until after work. A test walks through several days and checks that the shops are kept, the lamps get lit and hands get washed. The postman brings the letters: one that was written yesterday is in your box only after he has been.
 
 ### Talking
 
@@ -156,3 +172,24 @@ Exact numbers are in the [wiki](wiki/README.md).
 - **The Gloam** wears warm charcoal, with every light it has swallowed burning behind its ribs.
 
 Reading that shaped the art: Slynyrd on [projection](https://www.slynyrd.com/blog/2018/3/14/pixelblog-3-graphical-projections-1) and [top-down objects](https://www.slynyrd.com/blog/2019/9/18/pixelblog-21-top-down-objects), Lospec on [coloured outlines](https://lospec.com/articles/pixel-art-outlines-part-2-using-color).
+
+## Where it could go
+
+Thought about, in order of how much they would add for the work. None of it is promised.
+
+**To the story**
+
+1. **A turn of your own.** Once the bell hangs by the gate, Alder's list could be real: one evening in a fortnight is yours, half an hour at the gate, and whoever is next comes to relieve you. It would turn the theme of the game into something you do.
+2. **Margery's ships.** She had five. The Margery is on the Teeth; the other four could be told in letters found in the sea, and end with one that is still sailing.
+3. **What the town owes.** Nobody has ever asked Nettie how many people she has pulled out of the sea. A chapter in the later years where the town finds out the number.
+4. **Odile's voice.** She is the one person who knew everything, and she is only in other people's memories. A journal hidden in the farmhouse repairs, one page to each, would let her speak.
+5. **Year two needs a middle.** The ships come back, and then it is quiet until the flood. A small comic story for the whole town (a missing cat, a rival fair, a play) would carry it.
+
+**To the days**
+
+1. **Rounds with Silas.** Carry the ladder for an evening: four lamps, a minute each, and he talks between them. It uses what is there.
+2. **A tide.** Low water twice a day uncovers the sandbar, the wreck and things to gather, and gives the beach a clock.
+3. **The temple as a floor of your own.** After the bell is taken it stays quiet; it could be swept, lit lamp by lamp, and give a place to plant what grows in the dark.
+4. **Cooking for somebody.** Invite a neighbour to supper; what you serve and who else is there decides what they talk about.
+5. **A busier winter.** A player who plays by themselves (`harness live`) earns almost nothing in winter and goes down the mine instead. Mushrooms in the cellar, ice to cut, or something to mend indoors would give farmers a reason to get up.
+6. **Shorter early floors.** The same player gets through about twenty floors in a year, because breaking rock uses up the day's strength by the fifteenth stone. Either more ladders above floor 10, or a cheaper swing.
