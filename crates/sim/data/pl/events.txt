@@ -64,6 +64,54 @@ To ty schodzisz do tej kopalni. Nie, nikt mi nie mówił. Stoisz jak ktoś, kto 
 Gideon Marrick. Żyję z rysowania potworów. Jak trafisz na coś dziwnego albo na kawałek czegoś dziwnego, przynieś mi, zanim to umyjesz.
 Pan zostaje tylko na noc czy dwie.
 Tak powiedziałem. Ale sznur na pranie już rozwiesiłem, prawda?
+[wood_quiet]
+Dopiero po chwili rozumiesz, co jest nie tak. Wieje wiatr, liście się ruszają i nie wydają żadnego dźwięku.
+Też to słyszysz. A raczej nie słyszysz.
+Odkąd tu mieszkam, ten las gada przez sen. Ostatniej nocy przestał, w pół słowa.
+Zawsze myślałam, że to wiatr. Tak się przecież myśli. Ale wiatr jest dalej.
+Wyszłam, żeby na niego nakrzyczeć. I nie umiem. To jak krzyczeć przy chorym. | Co jest za tymi cierniami? | Co dawniej mówił?
+Nie mam pojęcia. Jedenaście lat mieszkam obok i ani razu się nad tym nie zastanowiłam. Dziwne, prawda? Zwykle pytam o wszystko.
+Nic, co dałoby się złapać. Jakby ludzie rozmawiali w pokoju obok. Zasypiałam przy tym.
+Podnosi dłoń do cierni. Lekko się ku niej pochylają.
+Ucichło TUTAJ. Chodziłam w kółko, aż znalazłam to miejsce. Coś tam dawniej słuchało, a teraz czeka.
+Juniper na wszystko ma mapę. Zapytaj ją, co kiedyś było za moimi tylnymi drzwiami. Ja zostanę i popilnuję cierni.
+[hush_opens]
+Sable włożyła kapelusz. Zdejmuje go i trzyma przed sobą w obu rękach.
+„Przynieś to, czego nikomu nie mówiłeś”. Całą noc o tym myślałam. Zrobiłam listę. Wstyd, jaka wyszła długa.
+...Nie jestem odważna. Wszyscy myślą, że mieszkam tu, bo niczego się nie boję. Mieszkam tu, żeby nikt tego nie widział.
+Nic się nie dzieje. A potem, gdzieś daleko w głębi, coś puszcza.
+No, nie stój tak. Twoja kolej. | Boję się, że obudzę się w Saltreach. | Nie przeczytałem{|am} jeszcze wszystkich listów Odile. | Lubię osty.
+Mówisz to na głos. Brzmi mniej groźnie niż w środku.
+Mówisz to na głos. Zostały cztery. Oszczędzasz je, bo więcej już nie będzie.
+Mówisz to na głos. Najprawdziwsza prawda, a żaden rolnik jej od ciebie nie słyszał.
+Ciernie cofają się, jak ktoś, kto zabiera nogi z przejścia. Za nimi jest droga.
+...Wystarczyło być uprzejmym.
+Idź pierwsz{y|a}. Będę tuż za tobą. Dość daleko za tobą.
+[hush_found]
+Jest tak cicho, że słychać szelest twoich rękawów.
+Był tu dziedziniec, obudowany dookoła krużgankiem. Przy drzwiach dalej stoją dwie kamienne postacie. Każda trzyma dłoń za uchem.
+Drzwi nie mają zamka. Nie mają nawet klamki. Ktoś, kto to zbudował, chciał, żeby łatwo było wejść.
+[hush_hat]
+Ktoś przyniósł dla Hesper krzesło. Ona nie siada. Patrzy na ścianę z otworami.
+Mniejsze to. Zawsze tak jest, kiedy człowiek na chwilę się odwróci.
+Miałam dziewięć lat. Powiedziałam jej o syrenach i kazałam obiecać, że nikomu ani słowa. A rano dopłynęłam do drugiej skały i nogi odmówiły mi posłuszeństwa.
+I nagle przez plażę idzie KAPELUSZ. Ona też nie umiała pływać. Weszła do wody po szyję, w kapeluszu, i złapała mnie za warkocz.
+Wkładała go, kiedy się bała. Mówiła mi o tym. Myślałam, że chodzi o przyjęcia.
+Odprowadziła mnie do domu i powiedziała mamie. A miała nie mówić nikomu. To była jedyna zasada. I potem już nikt tu nie przyszedł. Ani jedna osoba. Wszyscy mieli coś w którejś czarce.
+Przed zimą już jej nie było. Od ponad siedemdziesięciu lat myślę, że to przeze mnie.
+Po drugiej stronie ściany, na wysokości kogoś, kto siedzi, Sable coś znalazła. Ktoś wydrapał to w kamieniu szpilką.
+„Powiedziałam. Powiedziałabym jeszcze raz. Mam nadzieję, że jest wysoka”.
+Nigdy mi o tym nie wspomniała. Mówiła tylko, że miała kiedyś pracę, przy której dużo się siedziało. | Chciałaby wiedzieć, jak to się skończyło. | Hesper, powiedz jej.
+To powiem. Na pewno się zastanawia.
+Tak. Chyba dość już się naczekała.
+Hesper podchodzi do najbliższej czarki. Musi stanąć na palcach.
+Wysoka to ja nie jestem. Metr pięćdziesiąt pięć. Miałam synka, zrobili go burmistrzem. Jestem po osiemdziesiątce i było mi tu cudownie. Dziękuję, że pani powiedziała.
+I nagle na dworze, wszystkie naraz, liście zaczynają mówić.
+O. Jesteście.
+Ktoś powinien siedzieć za tą ścianą. Nie po to, żeby wszystko zatrzymywać. Na tym polegał błąd. Po to, żeby wiedzieć, co zatrzymać.
+To chyba rodzinne. Mogłabym brać czwartki. | Będziesz w tym dobra. | Włóż kapelusz.
+Będę w tym okropna. Ale będę. Coraz bardziej mi się wydaje, że głównie o to chodzi.
+Oczywiście, że włożę kapelusz. Będę przerażona.
 [built_tearoom]
 To ty naprawi{łeś|łaś} mi dach. Dostałam o tobie list. Głównie o drewnie.
 Szyld jeszcze nie wisi, połowa książek jest wilgotna, a czajnik fałszuje. Otwarte.

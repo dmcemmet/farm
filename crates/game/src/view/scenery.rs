@@ -195,6 +195,9 @@ impl View {
                 }
                 continue;
             }
+            if k == "briar" && w.flag("hush_open") {
+                continue;
+            }
             if k == "board_chest" && w.rank() <= w.rank_claimed && p.var % 2 > 5 {
                 continue;
             }

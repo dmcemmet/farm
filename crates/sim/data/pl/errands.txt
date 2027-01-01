@@ -611,3 +611,46 @@ Jaki mały. Myślałem, że będzie większy.
 Odwraca go. W środku nie ma serca i nigdy go nie było.
 On nie dzwoni! No jasne, że nie. Pobudziłby wszystkich. Wkładasz go po prostu następnej osobie w ręce i ona już wie.
 Przyjdź dziś wieczorem do bramy kopalni. Nikomu nie mów. ...Nie. Powiedz Grecie. Przyniesie krzesło.
+[hush_way]
+Za tylnymi drzwiami
+Szeptobór przestał szeptać. Sable chce wiedzieć, co jest za cierniami na tyłach jej domku.
+Zapytaj Juniper, co kiedyś było za domkiem Sable.
+Za domkiem? Nie ma żadnego „za”. Tam się kończy mapa. ...Chwila. Wcale się nie kończy. Ktoś nakleił na to obrazek krowy.
+Wsuwa nóż pod krowę. Jest tam droga, okrągły dziedziniec i maleńki rysunek ucha.
+„Słuchalnica”. Ludzie szli tam z całego wybrzeża. Człowiek siadał i mówił to, czego nie umiał powiedzieć, a za ścianą siedziała Słuchaczka. I nigdy nikomu nie powtarzała.
+To dlatego Szeptobór! To nigdy nie były drzewa! ...Kto by to zaklejał? I to KROWĄ? Alder zna się na starych drogach. Zapytaj go, jak się tam wchodziło.
+Zapytaj Aldera, jak dawniej przechodziło się przez ciernie.
+Moja babka raz tam poszła. Dwa dni w obie strony. Mówiła, że w sprawie kaszlu. Nigdy nie miała kaszlu.
+Nie tnij ich. Tylko bardziej urosną. Na początku drogi zawsze był napis: „Przynieś to, czego nikomu nie mówiłeś”.
+To nie hasło. Każda prawda się nada. Byle cię trochę kosztowała.
+Powiedz Sable, co było napisane na początku drogi.
+Czego nikomu nie mówiłam? Na głos? Przed ŻYWOPŁOTEM?
+...Rozumiem. Tak. Coś by się znalazło.
+Spotkajmy się przy cierniach. Muszę najpierw znaleźć kapelusz.
+[whispers]
+Trzy bez przykrywki
+W Słuchalnicy są trzy czarki, których nikt nie przykrył.
+Przyłóż ucho do trzech otwartych czarek w Słuchalnicy, za cierniami w Szeptoborze.
+One dalej tam SĄ? Te głosy? Po tylu latach?
+Czyli las nigdy nie szeptał. Tylko podawał dalej. A teraz skończyła mu się ściana, w której je trzymał.
+Chyba powinny wrócić do domu, prawda? Dwa imiona już masz. Zacznij od nich. Dziewczynkę znajdziemy.
+Powiedz Barnaby'emu, co słychać o placku dożynkowym.
+...Słucham? Jaki placek? Nie mam pojęcia, o czym... To było ponad pięćdziesiąt lat temu!
+Biszkopt to był bardzo dobry pies. Patrzył na mnie całą noc. Od tamtej pory nie tknąłem placka dożynkowego. Mówię, że to przez rodzynki.
+Wiesz, jakby mi kamień spadł z serca. Pójdę i powiem mamie. Powie, że wiedziała. Zawsze mówi, że wiedziała.
+Powiedz Oswinowi, że masz coś, co do niego należy.
+Oj. ...Słychać mnie tam?
+Miałem siedem lat. Poszedłem tam sam, bo wymyśliłem, komu mogę powiedzieć. I nikogo nie było. I tak powiedziałem.
+Mógłbyś{|Mogłabyś} coś tam zostawić, jak będziesz wracać? Powiedz, że od Oswina. Powiedz: „Wszystko jest z tobą w porządku. Z czasem robi się ciszej. Jest taka dziewczyna, Mina”.
+Zapytaj Nettie, czy jakaś dziewczynka próbowała kiedyś dopłynąć do Zębów.
+Do ZĘBÓW? Z plaży? Za drugą skałą jest taki prąd, że buty z nóg zrywa!
+Za moich czasów żadne dziecko tam nie weszło, a wiedziałabym. Spytaj kogoś, kto tu był przede mną. Jest tylko jedna taka.
+Zapytaj Hesper, czy pamięta dziewczynkę, która chciała zobaczyć syreny.
+Kto ci o tym powiedział?
+...Ja, prawda? To byłam ja. Powiedziałam pani w ścianie. Obiecała, że nie powtórzy, i nie dotrzymała. I dlatego siedzę tu dziś i piję herbatę.
+Nikomu nie powiedziałam, dlaczego odeszła. A powinnam. | Miała taki wielki kapelusz, złotko. I srebrną szpilę, z księżycem.
+Opowiedz Sable o pani w ścianie i jej kapeluszu.
+Spiczasty kapelusz? Z księżycem na szpili?
+Zdejmuje swój. Obraca go, aż widać dwie małe dziurki, w których kiedyś tkwiła szpila.
+...Mówiła mi, że zgubiła ją w pracy.
+Poprosisz Hesper, żeby przyszła? Przyniosę krzesło. Chyba trzeba kogoś z kimś poznać.

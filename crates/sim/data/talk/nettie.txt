@@ -83,6 +83,8 @@ f.varley_over: Thirty years I looked after that hat. I'd always hoped somebody w
 b: There's a ship on the Teeth, past the end o' the sand. She came in on a black night, thirty years ago, with all her boats gone and nobody at the wheel. The name's worn off her. I call her the Mermaid. She's never said no.
 a: Silas lights the lamp at the top o' the harbour steps last of all. So when I see that one, I know that it's time I was in.
 hot: Ye call this hot? I was once becalmed off the Salt Isles for nine days. We boiled an egg in the bilge. ...Aye, all right. It's hot.
+rare+!f.hush_open: Me old captain had a word for that wood. He'd never say what it was. He'd only take his hat off.
+f.hush_done: I went and told that bowl the whale. The real one. It never laughed.
 == Salt :: Nettie warns you about the sea, and stops halfway through.
 - Sit. I'll tell ye the only rule there is. If ye hear somebody callin' from the water, ye go. Ye don't think. Ye don't look at the sky. Ye go.
 - I've broken it once.

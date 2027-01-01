@@ -220,6 +220,11 @@ impl World {
                 return s;
             }
         }
+        if d.id == "sable" && self.weekday() == 3 && self.flag("hush_done") {
+            if let Some(s) = get("listening") {
+                return s;
+            }
+        }
         if d.id == "caspian" && self.weekday() == 6 && !self.raining() && self.flag("built_bandstand") {
             if let Some(s) = get("bandstand") {
                 return s;

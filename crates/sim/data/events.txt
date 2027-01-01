@@ -171,6 +171,122 @@ say barnaby [happy]He's only stopping for a night or two.
 say gideon That's what I said. I've put the washing line up, though, haven't I?
 heart gideon 40
 end
+[wood_quiet]
+when=map forest|after 150|hour 8-20
+fade out
+scene forest 10 29
+place player 12 30 left
+place sable 9 29 left
+fade in
+narrate It takes you a moment to work out what's wrong. There's a breeze, and the leaves are moving, and they aren't making a sound.
+say sable You hear it too. Or rather, you don't.
+say sable This wood has talked in its sleep for as long as I've lived in it. Last night it stopped, in the middle of a word.
+face sable right
+say sable I've always supposed that it was the wind. One does. But the wind is still here.
+choice sable [sad]I came out to shout at it. I find I can't. It would be like shouting in a sickroom.|What's behind the thorns?=a|What did it use to say?=b
+label a
+say sable I've no idea. I've lived beside them for eleven years, and I've never once asked myself. Isn't that odd? I ask about everything.
+goto c
+label b
+say sable Nothing that you could catch. It was like people talking in the next room. I used to fall asleep to it.
+label c
+narrate She holds her hand up in front of the thorns. They lean towards it, a little.
+say sable It stopped HERE. I walked round until I found the edge. Something in there used to be listening, and now it's waiting.
+say sable Juniper's got a map for everything. Ask her what used to be past my back door. I'll stay and keep an eye on the hedge.
+quest hush
+errand hush_way
+end
+[hush_opens]
+when=map forest|flag did_hush_way|hour 7-22
+fade out
+scene forest 8 30
+place player 8 30 left
+place sable 6 29 left
+fade in
+narrate Sable has put her hat on. She takes it off again, and holds it in front of her with both hands.
+say sable 'Bring them what you have never told anybody.' I've thought about it all night. I made a list. I'm ashamed of how long it was.
+say sable [sad]...I'm not brave. Everybody thinks that I live out here because I'm not frightened of anything. I live out here so that nobody will see.
+wait 1.2
+narrate Nothing happens. And then, a long way in, something lets go.
+choice sable Well, don't stand there. It's your turn.|I'm afraid that I'll wake up in Saltreach.=a|I still haven't read all of Odile's letters.=b|I like the thistles.=c
+label a
+narrate You say it out loud. It sounds smaller than it did inside.
+goto d
+label b
+narrate You say it out loud. There are four left. You've been saving them, because after that there won't be any more.
+goto d
+label c
+narrate You say it out loud. It's perfectly true, and you've never told a single farmer.
+label d
+sfx clink
+flag hush_open
+flash 0.3
+narrate The thorns draw back like somebody moving their feet out of the way. Behind them there's a road.
+say sable [surprised]...All it wanted was manners.
+heart sable 60
+say sable You go first. I'll be right behind you. I'll be a good long way behind you.
+errand whispers
+end
+[hush_found]
+when=map hush|flag hush_open
+fade out
+scene hush 38 21
+place player 42 21 left
+fade in
+move player 34 21
+narrate It's so quiet that you can hear your own sleeves.
+narrate There was a court here, with a walk all the way round it. Two stone people are still standing by the door. Each of them has a hand behind one ear.
+look 20 15
+wait 1.6
+narrate There isn't a lock on the door. There isn't even a handle. Whoever built this wanted it to be easy to come in.
+look player
+end
+[hush_hat]
+when=map listening|flag did_whispers|hour 8-25
+fade out
+scene listening 10 6
+place player 11 8 up
+place sable 8 7 left
+place hesper 12 6 left
+fade in
+narrate Somebody has brought Hesper a chair. She isn't using it. She's looking at the wall with the holes in it.
+say hesper It's smaller. They do that, when you turn your back on them.
+say hesper I was nine. I told her about the mermaids, and I made her promise. And the next morning I got as far as the second rock, and my legs wouldn't go any more.
+say hesper [sad]And there was this HAT, coming along the sand. She couldn't swim either. She walked in up to her neck, with her hat on, and she got hold of my plait.
+say sable She'd put it on when she was scared. She told me so. I thought that she meant parties.
+say hesper She took me home, and she told my mother. She was never to tell. It was the only rule. And after that, nobody came here. Not one. They'd all got something in a bowl.
+say hesper [sad]She'd gone by the winter. I've thought for more than seventy years that it was my fault.
+wait 1.2
+narrate Sable has found something, on the other side of the wall, at the height of somebody sitting down. It's been scratched into the stone with a pin.
+say sable 'I told. I would tell again. I hope she is tall.'
+wait 1.6
+choice sable [sad]She never said a word about it to me. She only told me that she used to have a job where she sat down a great deal.|She'd want to know how it turned out.=a|You should tell her, Hesper.=b
+label a
+say hesper [happy]Then I'd better say. She'll be wondering.
+goto c
+label b
+say hesper [happy]Yes. I think that I've kept her waiting long enough.
+label c
+narrate Hesper goes up to the nearest bowl. She has to stand on her toes.
+say hesper I'm not very tall. I'm five foot one. I had a boy, and they made him mayor. I'm past eighty, and I've had a lovely time. Thank you for telling.
+wait 1.4
+sfx magic
+flash 0.3
+narrate And outside, all at once, the leaves begin to talk.
+say sable [surprised]Oh. There you are.
+say sable There ought to be somebody behind that wall. Not to keep everything. That was the mistake. To know which ones to keep.
+choice sable I suppose that it runs in the family. I could do Thursdays.|You'd be good at it.=d|Wear the hat.=e
+label d
+say sable I'd be dreadful at it. But I'd be there. I've come to think that's most of it.
+goto f
+label e
+say sable [happy]Naturally I'll wear the hat. I'll be terrified.
+label f
+flag hush_done
+heart sable 120
+heart hesper 120
+renown 60
+end
 [built_tearoom]
 when=map town|flag built_tearoom|hour 6-22
 scene town 50 41

@@ -43,7 +43,7 @@ pub struct Job {
 
 /// Longer stories whose steps are jobs of their own.
 pub const PARTS: &[(&str, &[&str])] =
-    &[("varley", &["var_ask", "var_deed", "var_hat"]), ("vault", &["vault_key", "testament"]), ("temple", &["temple"])];
+    &[("varley", &["var_ask", "var_deed", "var_hat"]), ("vault", &["vault_key", "testament"]), ("temple", &["temple"]), ("hush", &["hush_way", "whispers"])];
 
 pub fn quest(id: &str) -> Option<&'static QuestDef> {
     DATA.quests.iter().find(|q| q.id == id)

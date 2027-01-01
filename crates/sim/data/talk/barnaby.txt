@@ -83,6 +83,7 @@ f.varley_here+!f.varley_over: I've been mayor for thirty years, and I nearly gav
 f.varley_over: Mr Varley shook my hand. I'd told him the worst thing that I know about myself, and he shook my hand. I've thought about it every day since.
 b: I've never once had to ask Silas if the lamps were lit. I only have to look out of the window. I wish that everything else I'm responsible for was like that.
 hot: I've declared a state of... well, of hats. Everybody's to wear one. I left mine at home.
+f.hush_done: I've put up a stone for Biscuit. It says, 'It was not the dog.'
 == A Matter of Some Delicacy :: Barnaby is hiding a letter from the Coast Council.
 - Ah! You haven't seen me. That is, you have, but I'm not hiding behind this hedge. I'm admiring it.
 - I've had a letter from the Coast Council. I've read it six times, in case I'd misunderstood, but it's the same every time.

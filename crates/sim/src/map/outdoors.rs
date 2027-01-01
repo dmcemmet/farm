@@ -675,11 +675,16 @@ pub(super) fn forest() -> Map {
         m.prop("ancienttree", x, y, 2, 1, true);
     }
     // no road goes to the cottage: a thicket stands all round it, and the one way through is marked with toadstools
-    m.thicket(&[(26, 8), (25, 20), (26, 31), (18, 33), (3, 33)]);
+    m.thicket(&[(26, 8), (25, 20), (26, 31), (18, 33), (13, 36), (3, 36)]);
     m.thicket(&[(3, 21), (14, 20), (19, 23), (19, 29)]);
     for (x, y) in TRAIL {
         m.prop("toadstool", x, y, 1, 1, false);
     }
+    // the end of an old road, behind the cottage, with thorns grown right across it
+    m.path(&[(0, 30), (10, 30)], 3, G::Dirt);
+    m.rect(0, 29, 3, 3, G::Dirt);
+    m.prop("briar", 2, 29, 2, 3, false);
+    m.exit(0..=0, 29..=31, Hush, 44, 20);
     m.exit(40..=42, 0..=0, Farm, 38, 54);
     m.exit(63..=63, 40..=42, Beach, 1, 14);
     m.border("bigtree", "bush", 3);
@@ -973,6 +978,69 @@ pub(super) fn mountain() -> Map {
         ],
     );
     m.mark_wild(3, 9, 58, 36);
+    m.sound(1, &[]);
+    m.clear_spots();
+    m
+}
+/// Past the thorns behind the cottage: the clearing that the Whisperwood is named after, and what is left in it.
+pub(super) fn hush() -> Map {
+    let mut m = Map::blank(Hush, 46, 40, G::Grass);
+    // the road that people walked when they had something to say, and the floor they waited on
+    m.path(&[(45, 21), (34, 21), (27, 23), (21, 22)], 3, G::Dirt);
+    m.blob(20, 20, 9, 4, G::Cobble);
+    m.path(&[(20, 21), (20, 14)], 4, G::Cobble);
+    for (x, y, w, h) in [(13, 19, 2, 2), (26, 20, 2, 2), (17, 22, 2, 1), (23, 17, 1, 2), (24, 22, 2, 1), (15, 21, 1, 1)] {
+        m.rect(x, y, w, h, G::Grass)
+    }
+    m.blob(33, 31, 5, 3, G::Water);
+    for (x, y) in [(30, 31), (34, 30), (36, 32), (32, 32)] {
+        m.prop("lilypad", x, y, 1, 1, false);
+    }
+    m.building("listening", 15, 9, 11, 5, 5, Listening);
+    // columns that used to hold up a walk round the court, and people made of stone with a hand behind one ear
+    for (k, (x, y)) in [(11, 17), (29, 17), (10, 21), (30, 24), (13, 25), (26, 26)].into_iter().enumerate() {
+        m.prop("column", x, y, 1, 1, true).var = (k % 3 != 0) as u32
+    }
+    for (x, y) in [(17, 15), (23, 15)] {
+        m.prop("harker", x, y, 1, 1, true).var = (x > 20) as u32
+    }
+    m.prop("drum", 31, 18, 2, 1, true);
+    m.prop("drum", 8, 24, 2, 1, true);
+    for (x, y) in [(16, 25), (22, 26)] {
+        m.prop("waitseat", x, y, 2, 1, true);
+    }
+    for (x, y) in [(6, 8), (11, 6), (28, 5), (34, 10), (39, 14), (6, 17), (5, 30), (14, 33), (24, 33), (40, 27), (38, 35), (36, 5)] {
+        m.prop("ancienttree", x, y, 2, 1, true);
+    }
+    for (x, y) in [(12, 29), (30, 13), (20, 29), (8, 12)] {
+        m.prop("mushring", x, y, 1, 1, false);
+    }
+    m.exit(45..=45, 20..=22, Forest, 1, 29);
+    m.border("bigtree", "bush", 3);
+    m.spot("court", 20, 17);
+    m.spot("pool", 28, 30);
+    m.landscape(
+        733,
+        6,
+        &[
+            ("birchtree", 1, true, 2),
+            ("bush", 1, true, 4),
+            ("rocks", 1, true, 3),
+            ("log", 2, true, 2),
+            ("fern", 1, false, 26),
+            ("tallgrass", 1, false, 12),
+            ("wildflowers", 1, false, 18),
+            ("shrooms", 1, false, 8),
+        ],
+    );
+    m.mark_wild(4, 4, 38, 32);
+    // the way up to the door stays open, and the stone people can be seen
+    for y in 9..19 {
+        for x in 13..29 {
+            m.wild[(y * m.w + x) as usize] = false
+        }
+    }
+    m.tame_pockets((20, 17));
     m.sound(1, &[]);
     m.clear_spots();
     m

@@ -31,6 +31,7 @@ pub mod loot;
 pub mod map;
 pub mod mine;
 pub mod npc;
+pub mod hush;
 pub mod orders;
 pub mod player;
 pub mod post;

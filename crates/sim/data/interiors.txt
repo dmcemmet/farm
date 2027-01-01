@@ -543,3 +543,20 @@ style=tent
 #....DD....#
 use J=lamp P=papers N=papers L=logs Z=trunks $=privy %=washtub*2 !=washstand
 spots 0=bed_gideon:b 1=table:c @=wc &=bath ^=wash
+[listening]
+style=hollow
+#######################
+####n#n##n#n#n#n#n#n###
+#.3..W................#
+#.5..W...0...1...2....#
+#....W................#
+#....W................#
+#O........rrrrr...4..O#
+#.........rrrrr.......#
+#.........rrrrr.......#
+#.S................S..#
+#.....................#
+#.....................#
+##########DD###########
+use n=niches O=candles 0=whisperbowl:0 1=whisperbowl:1 2=whisperbowl:2 4=whisperbowl:3 3=hearseat S=stonebench W=hearwall
+spots 5=seat

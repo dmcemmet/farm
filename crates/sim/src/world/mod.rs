@@ -759,6 +759,9 @@ impl World {
         if map.is_solid(tx, ty) && !(m == MapId::Farm && self.cleared.contains(&(tx, ty))) {
             return !(air && map.low[(ty * map.w + tx) as usize]);
         }
+        if m == MapId::Forest && !self.flag("hush_open") && (2..=3).contains(&tx) && (29..=31).contains(&ty) {
+            return true;
+        }
         if m == MapId::Town && (self.work_sign(m, tx, ty) || map.warp_at(tx, ty).is_some_and(|w| self.shut(w.to))) {
             return true;
         }

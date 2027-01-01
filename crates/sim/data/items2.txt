@@ -174,3 +174,4 @@ queen_spore|Queen Spore|Monster|320|0|shroom|d8a048|fff0c0|It hums, if you put i
 ember_heart|Ember Heart|Monster|420|0|orb|f06030|ffe080|Warm as a teapot, and it beats about once a minute.
 gold_tooth|Gold Tooth|Monster|520|0|fang|f0c848|a87828|Somebody was very proud of this, once.
 gloam_eye|Gloam Eye|Monster|700|0|orb|4c4450|f0c070|It's shut. You get the feeling that it's only being polite.
+hatpin|Silver Hatpin|Quest|0|0|hatpin|d8dce0|fff8f0|Long, and very sharp. There's a tiny moon on the end.

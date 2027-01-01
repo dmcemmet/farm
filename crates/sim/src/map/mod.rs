@@ -51,6 +51,8 @@ pub enum MapId {
     Lodge,
     Florist,
     Tent,
+    Hush,
+    Listening,
 }
 
 use MapId::*;
@@ -63,10 +65,11 @@ use interior::*;
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 36] = [
+pub const STATIC_MAPS: [MapId; 38] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
     LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent,
+    Hush, Listening,
 ];
 
 impl MapId {
@@ -109,6 +112,8 @@ impl MapId {
             Lodge => "lodge",
             Florist => "florist",
             Tent => "tent",
+            Hush => "hush",
+            Listening => "listening",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -153,6 +158,8 @@ impl MapId {
             Lodge => "Garrow's Lodge",
             Florist => "In Season, Flowers",
             Tent => "Gideon's Tent",
+            Hush => "The Hush",
+            Listening => "The Listening House",
         }
     }
     /// Where something happens: `in the Whisperwood`.
@@ -162,6 +169,7 @@ impl MapId {
             Beach => "on Lampwater Beach".into(),
             Mountain => "on Hollow Ridge".into(),
             Cove => "at the Teeth".into(),
+            Hush => "in the Hush".into(),
             m => format!("in {}", m.title()),
         }
     }
@@ -175,7 +183,7 @@ impl MapId {
         }
     }
     pub fn outdoor(self) -> bool {
-        matches!(self, Farm | Town | Forest | Beach | Mountain | Cove)
+        matches!(self, Farm | Town | Forest | Beach | Mountain | Cove | Hush)
     }
 }
 
@@ -351,6 +359,7 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
                 Beach => beach(),
                 Mountain => mountain(),
                 Cove => cove(),
+                Hush => hush(),
                 _ => interior(id),
             },
         );
@@ -360,7 +369,7 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
     }
     // Interior doors lead back to the tile below the matching outdoor door.
     let mut back: Vec<(MapId, MapId, i32, i32)> = vec![];
-    for o in [Farm, Town, Forest, Beach, Mountain, Cove] {
+    for o in [Farm, Town, Forest, Beach, Mountain, Cove, Hush] {
         for w in &m[&o].warps {
             if !w.to.outdoor() {
                 back.push((w.to, o, w.x, w.y + 1));

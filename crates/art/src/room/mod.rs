@@ -6,6 +6,7 @@ use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 mod aboard;
 mod byre;
 mod furniture;
+mod hearing;
 mod keepsakes;
 pub use keepsakes::bunch;
 mod trades;
@@ -128,6 +129,7 @@ pub fn hung(k: &str) -> bool {
             | "wallclock"
             | "calendar"
             | "epitaph"
+            | "niches"
             | "porthole"
             | "breach"
             | "pigeonholes"
@@ -172,6 +174,7 @@ fn cloth(style: &str) -> u32 {
         "manor" => 0x5a7c80,
         "witch" => 0x6c7c50,
         "stone" | "vault" => 0x9a6448,
+        "hollow" => 0x6c7c5c,
         "hull" => 0x5c7474,
         "clinic" => 0x78a4a8,
         "shop" => 0x5c8a64,
@@ -873,6 +876,11 @@ pub const KINDS: &[&str] = &[
     "chartpapers",
     "deckpost",
     "hammock",
+    "niches",
+    "whisperbowl",
+    "hearseat",
+    "stonebench",
+    "hearwall",
 ];
 
 /// Which piece, and how it should look just now.
@@ -903,4 +911,5 @@ pub fn piece(kind: &str, var: u32, season: usize, f: u8, lit: bool, style: &str)
         .or_else(|| vaults::draw(&ask))
         .or_else(|| aboard::draw(&ask))
         .or_else(|| keepsakes::draw(&ask))
+        .or_else(|| hearing::draw(&ask))
 }

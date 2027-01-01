@@ -43,6 +43,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
     ("magnus", "florist.buckets", Water),
     ("magnus", "florist.bench", Tend),
     ("*", ".roses", Tend),
+    ("sable", "listening.seat", Read),
     ("gideon", ".camp", Cook),
     ("gideon", "tent.table", Write),
     ("gideon", ".mine_gate", Paint),

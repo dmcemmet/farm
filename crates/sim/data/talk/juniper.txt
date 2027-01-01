@@ -78,6 +78,8 @@ f.varley_here+!f.varley_over: Have you seen his map? He's written 'empty' over t
 f.varley_over: I've taken the sailor's watch off the list of things that nobody knows about. It's the shortest that list has ever been.
 b: I've got a page in my ledger for the wreck on the Teeth, and there's nothing on it except the letter M. I don't like a page with one letter on it.
 hot: The museum has stone walls two feet thick. I've had eleven visitors. Not one of them has looked at anything.
+rare+!f.hush_open: There's a cow on my oldest map, west of the Whisperwood. It's a bit large. It'd be about four hundred yards long.
+f.hush_done: I've taken the cow off the map. I've framed it. It did its job for seventy years.
 == A Night Without a Page :: Juniper is looking for a night that's missing from the records.
 - May I show you something? This is the town ledger. It's got every day for two hundred years in it, with the weather, the births and the lost pigs.
 * She turns to a page. The stub of another page sticks up beside it, cut very cleanly.

@@ -1,7 +1,8 @@
 //! The map page.
 use super::*;
 
-const AREAS: [MapId; 6] = [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove];
+const AREAS: [MapId; 7] =
+    [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove, MapId::Hush];
 
 /// Which page of the map shows this place.
 pub(super) fn area_of(m: MapId) -> usize {
@@ -16,10 +17,14 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         mem.sub = 1
     }
     for (i, a) in AREAS.iter().enumerate() {
+        // nobody has drawn what is past the thorns until somebody has been there
+        if *a == MapId::Hush && !w.flag("hush_open") {
+            continue;
+        }
         // laid out as a compass: mountain north, forest south, farm west, town, beach and the rocks east
         if cx.button_on(
             &format!("ma{i}"),
-            r(b.x + 2, b.y + 4 + [1, 2, 3, 4, 0, 5][i] * 18, 100, 17),
+            r(b.x + 2, b.y + 4 + [1, 2, 3, 4, 0, 5, 6][i] * 18, 100, 17),
             a.title(),
             mem.area == i,
             true,
@@ -106,7 +111,7 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     // where the roads go
     let mut seen = vec![];
     for g in &m.warps {
-        if g.to.outdoor() && !seen.contains(&g.to) {
+        if g.to.outdoor() && !seen.contains(&g.to) && (g.to != MapId::Hush || w.flag("hush_open")) {
             seen.push(g.to);
             let v: Vec<_> = m.warps.iter().filter(|o| o.to == g.to).collect();
             let n = v.len() as f32;
@@ -120,6 +125,7 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
                 MapId::Forest => "Whisperwood",
                 MapId::Beach => "Beach",
                 MapId::Cove => "The Teeth",
+                MapId::Hush => "The Hush",
                 _ => "Hollow Ridge",
             };
             let c = 0xff7a3a2c;
@@ -170,7 +176,7 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         cx.put(pin, x - 3, y - 9 - up);
     }
     // who is about, as far as you know them
-    let mut y = b.y + 112;
+    let mut y = b.y + if w.flag("hush_open") { 134 } else { 112 };
     let about: Vec<usize> = (0..w.npcs.len()).filter(|i| w.npcs[*i].map == id && w.npcs[*i].met && !w.npc_hidden(*i)).collect();
     cx.text(b.x + 4, y, if about.is_empty() { "Nobody you know is here" } else { "Round here now" }, SOFT);
     y += 11;

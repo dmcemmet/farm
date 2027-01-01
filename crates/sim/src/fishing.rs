@@ -104,7 +104,7 @@ impl World {
             MapId::Forest if x > 35.0 => "river",
             MapId::Beach => "river",
             MapId::Mountain if x < 24.0 && y > 27.0 => "river",
-            MapId::Forest | MapId::Farm | MapId::Mountain => "lake",
+            MapId::Forest | MapId::Farm | MapId::Mountain | MapId::Hush => "lake",
             MapId::Mine if biome_of(self) == 3 => "lava",
             MapId::Mine => "mine",
             _ => return None,

@@ -222,6 +222,15 @@ impl World {
                 }
                 .into(),
             )),
+            "briar" if !self.flag("hush_open") => self.toast("Thorns, as thick as your wrist. They've grown into each other, and an axe only makes them cross."),
+            "harker" => self.toast("Somebody made of stone, with a hand behind one ear. Moss has grown in the ear, and it seems to help."),
+            "waitseat" => self.toast("A long stone seat. It's worn into hollows, where people sat and waited for their turn."),
+            "niches" => self.toast("Rows and rows of small bowls, each with its lid on. Somebody's. It wouldn't be right."),
+            "hearseat" => self.hear_seat(),
+            "whisperbowl" => {
+                let k = self.map(m).props.iter().find(|p| p.covers(x, y)).map_or(0, |p| p.var);
+                self.hear_bowl(k as usize)
+            }
             "cairn" => self.toast("A heap of flat stones. Everybody who comes this way puts one more on top."),
             "seachest" => self.toast(if self.errand_done("testament") {
                 "It's empty now, except for the smell of tar."
@@ -421,7 +430,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "buffet" => "Help Yourself",
         "stall" => "Browse",
         "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" | "tablet" | "epitaph" | "margery" => "Read",
-        "tomb" | "hulk" | "cairn" | "seachest" | "chartpapers" | "bellshrine" | "quietbell" => "Look",
+        "whisperbowl" => "Listen",
+        "briar" | "harker" | "waitseat" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn" | "seachest" | "chartpapers" | "bellshrine" | "quietbell" => "Look",
         "keeper" | "peg" | "mast" => "Look",
         "lantern_tower" => "Look",
         "bookcase" => "Read",

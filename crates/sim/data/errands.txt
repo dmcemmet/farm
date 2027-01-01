@@ -617,3 +617,45 @@ notice: There's an old temple below the sixtieth floor of the mine. Alder would 
 * He turns it over. There's nothing inside it to make it ring, and there never was.
 - [happy]It doesn't ring! Of course it doesn't. You'd wake everybody up. You just put it in the next person's hands, and then they know.
 - Come to the mine gate this evening. Don't tell anyone. ...No. Tell Greta. She'll bring a chair.
+[hush_way] sable - | day:1 | Past the Back Door | g:800,berry_tea:2
+notice: The Whisperwood has stopped whispering. Sable would like to know what's behind the thorns at the back of her cottage.
+> talk juniper :: Ask Juniper what used to be beyond Sable's cottage.
+- Beyond the cottage? There isn't a beyond. The map stops there. ...Hold on. It doesn't stop. Somebody has glued a picture of a cow over it.
+* She slides a knife under the cow. There's a road beneath it, and a round court, and a very small drawing of an ear.
+- [surprised]'The Listening House.' People went there from all down the coast. You'd sit, and you'd say the thing that you couldn't say, and there was a Listener behind a wall. And she'd never tell.
+- That's why it's called the Whisperwood! It was never the trees! ...Who'd cover that up? And with a COW? Alder knows about old roads. Ask him how you got in.
+> talk alder :: Ask Alder how people used to get through the thorns.
+- My gran walked there once, and back. Two days. She said that she'd gone about a cough. She never had a cough.
+- You don't cut them. They'll only grow. It was always on the sign at the start of the road. 'Bring them what you have never told anybody.'
+- It isn't a password. Any old truth will do. It just has to be one that costs you something.
+> talk sable :: Tell Sable what was written on the sign.
+- What I've never told anybody? Out loud? In front of a HEDGE?
+- [sad]...I see. Yes. I can think of something.
+- Meet me by the thorns. Give me time to find my hat.
+
+[whispers] sable - | day:1 | Three Without a Lid | g:1200,heart_crystal:1
+notice: There are three bowls in the Listening House that nobody put a lid on.
+> count bowls_heard 3 :: Put your ear to the three open bowls in the Listening House, past the thorns in the Whisperwood.
+- They're still IN there? The voices? After all that time?
+- So the wood was never whispering. It was only passing things on. And now it has run out of wall to keep them in.
+- I think that they ought to go home, don't you? You've got two names. Start with those. We'll find the girl.
+> talk barnaby :: Tell Barnaby what you heard about the harvest cake.
+- ...I beg your pardon? What about the cake? I've no idea what you... It was more than fifty years ago!
+- [sad]Biscuit was a very good dog. He looked at me all night. I've never eaten a harvest cake since. I say that it's the raisins.
+- [happy]Do you know, I feel a stone lighter. I'm going to go and tell Mother. She'll say that she knew. She always says that she knew.
+> talk oswin :: Tell Oswin that you've brought something of his back.
+- Oh. ...You heard that?
+- I was seven. I'd walked there by myself, because I'd thought of somebody to tell. And there wasn't anybody in. I told it anyway.
+- [happy]Could you put something in the bowl, if you go back? Say that it's from Oswin. Say, 'You didn't come out wrong. It gets quieter. There's a girl called Mina.'
+> talk nettie :: Ask Nettie if a girl ever tried to swim to the Teeth.
+- To the TEETH? From the beach? There's a rip off that second rock that'd have the boots off ye!
+- No child's gone in there in my time, and I'd know. Ye'd best ask somebody who was here afore me. There's only the one.
+> talk hesper :: Ask Hesper if she remembers a girl who wanted to see mermaids.
+- [surprised]Who told you about that?
+- ...I did, didn't I? It was me. I told the lady in the wall. I made her promise, and she broke it, and that's why I'm here to have my tea.
+- I never told a soul why she went away. I ought to have. [sad]She had such a big hat, dear. It had a silver pin in it, with a moon.
+> talk sable :: Tell Sable about the lady in the wall, and her hat.
+- A pointed hat? With a moon on the pin?
+* She takes hers off. She turns it round, until you can see the two small holes where a pin used to go.
+- [sad]...She told me that she'd lost it at work.
+- Would you ask Hesper to come? I'll bring a chair. I think that there are two people who ought to be introduced.

@@ -19,6 +19,13 @@ fn done(mut r: Rig) -> Rig {
     r.settle();
     r
 }
+/// The second summer, with the thorns out of the way.
+fn hush() -> Rig {
+    let mut r = Rig::world(1, 14, 11.0);
+    r.g.w.day += 112;
+    r.g.w.flags.insert("hush_open".into());
+    r
+}
 fn hot(mut r: Rig) -> Rig {
     r.g.w.weather = Weather::Heat;
     done(r)
@@ -601,6 +608,20 @@ pub const SCENES: &[Scene] = &[
     ("camp", || done(Rig::world(4, 9, 7.5).at(Town, 45, 65, Dir::Up))),
     ("camp_night", || done(Rig::world(6, 9, 19.0).at(Town, 45, 65, Dir::Up))),
     ("camp_before", || done(Rig::world(0, 9, 11.0).at(Town, 45, 65, Dir::Up))),
+    ("scene_wood", || upto("wood_quiet", 11.0, "This wood has talked")),
+    ("scene_thorns", || upto("hush_opens", 11.0, "'Bring them")),
+    ("scene_hush", || upto("hush_found", 11.0, "There isn't a lock")),
+    ("scene_hat", || upto("hush_hat", 15.0, "And there was this HAT")),
+    ("briar", || done(Rig::world(1, 14, 11.0).at(Forest, 6, 30, Dir::Left))),
+    ("hush_road", || done(hush().at(Hush, 37, 21, Dir::Left))),
+    ("hush_court", || done(hush().at(Hush, 20, 17, Dir::Up))),
+    ("hush_south", || done(hush().at(Hush, 25, 27, Dir::Down))),
+    ("hush_winter", || {
+        let mut r = hush();
+        r.g.w.day = 112 + 3 * 28 + 9;
+        done(r.at(Hush, 20, 17, Dir::Up))
+    }),
+    ("listening", || done(hush().at(Listening, 11, 7, Dir::Up))),
     ("tent", || done(Rig::world(4, 9, 22.0).at(Tent, 8, 7, Dir::Up))),
     ("lodge_outside", || done(Rig::world(0, 9, 11.0).at(Town, 54, 71, Dir::Up))),
     ("orchard", || done(Rig::world(0, 9, 11.0).at(Town, 81, 81, Dir::Up))),
@@ -745,6 +766,12 @@ pub const SCENES: &[Scene] = &[
     }),
     ("map_cove", || {
         let mut r = Rig::world(1, 9, 11.0).at(Cove, 26, 22, Dir::Down).with(lived_in);
+        r.settle();
+        r.open(Menu::Bag(Tab::Map));
+        r
+    }),
+    ("map_hush", || {
+        let mut r = hush().at(Hush, 20, 17, Dir::Up).with(lived_in);
         r.settle();
         r.open(Menu::Bag(Tab::Map));
         r

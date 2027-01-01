@@ -90,6 +90,7 @@ dislikes=fried_egg,stone,corn
 hates=bread
 sched default=900 witchhut.cauldron | 1200 forest.pond | 1500 witchhut.books | 1800 mountain.telescope | 2245 witchhut.bed_sable
 sched rain=900 witchhut.books | 1500 museum.shelf | 1900 witchhut.cauldron | 2400 witchhut.bed_sable
+sched listening=900 witchhut.cauldron | 1100 listening.seat | 1700 witchhut.books | 1900 mountain.telescope | 2245 witchhut.bed_sable
 sched fri=900 witchhut.cauldron | 1400 forest.pond | 1800 inn.table5 | 2130 mountain.telescope | 2300 witchhut.bed_sable
 intro=You have dirt on your nose, and a moth on your shoulder. No? Then look again in a month. I'm Sable, and I'm usually early.
 any=I'm not a witch. I'm a herbalist with a good hat. The distinction matters at tax time.

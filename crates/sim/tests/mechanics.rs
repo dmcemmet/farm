@@ -1097,7 +1097,7 @@ fn neighbours_jobs_can_all_be_finished() {
     w.pin_notices();
     // one each, and those that belong to somebody's story
     assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len());
-    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 6);
+    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 8);
     for i in 0..DATA.npcs.len() {
         assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id)
     }
@@ -1296,7 +1296,7 @@ fn the_long_story_keeps_its_order() {
     for _ in 0..260 {
         let was = got.len();
         for h in [9.5f32, 16.5, 19.0, 21.0] {
-            for m in [MapId::Town, MapId::Inn, MapId::Farm] {
+            for m in [MapId::Town, MapId::Inn, MapId::Farm, MapId::Forest] {
                 w.min = h * 60.0;
                 w.p.map = m;
                 let (x, y) = if m == MapId::Town { (56.5, 60.5) } else { (12.5, 12.5) };
@@ -1977,7 +1977,7 @@ fn stand_at(w: &mut World, spot: &str) {
 fn late(flags: &[&str]) -> World {
     let mut w = world();
     for e in &DATA.events {
-        if !e.id.starts_with("vault_") && !e.id.starts_with("temple_") {
+        if !e.id.starts_with("vault_") && !e.id.starts_with("temple_") && !e.id.starts_with("hush_") && e.id != "wood_quiet" {
             w.seen_events.insert(e.id.clone());
         }
     }
@@ -2241,4 +2241,55 @@ fn a_scorching_day_wears_you_out_but_not_down_the_mine() {
         n[w.season()] += (w.weather == Weather::Heat) as i32
     }
     assert!(n[1] >= 2 && n[0] + n[2] + n[3] == 0, "{n:?}")
+}
+
+#[test]
+fn what_the_wood_was_keeping() {
+    let mut w = late(&[]);
+    let thorns = |w: &World| w.tile_blocked(MapId::Forest, 2, 30, false);
+    assert!(thorns(&w), "nobody gets past a hedge like that");
+    // not in the first year, whatever the season
+    w.p.map = MapId::Forest;
+    w.set_date(1, 3, 20);
+    w.min = 11.0 * 60.0;
+    w.tick(0.05, &Control::default());
+    assert!(w.scene.is_none() && !w.errands.contains_key("hush_way"));
+    w.set_date(2, 2, 5);
+    scene_at(&mut w, "wood_quiet", MapId::Forest, 11.0);
+    for _ in 0..3 {
+        hear(&mut w, "hush_way")
+    }
+    assert!(w.errand_done("hush_way") && thorns(&w));
+    scene_at(&mut w, "hush_opens", MapId::Forest, 11.0);
+    assert!(!thorns(&w) && w.flag("hush_open"));
+    scene_at(&mut w, "hush_found", MapId::Hush, 12.0);
+    w.p.map = MapId::Listening;
+    let bowls: Vec<(i32, i32)> =
+        w.map(MapId::Listening).props.iter().filter(|p| p.kind == "whisperbowl").map(|p| (p.x, p.y)).collect();
+    assert_eq!(bowls.len(), 4);
+    w.ev.clear();
+    w.interact(bowls[3]);
+    assert!(!w.flag("odile_heard"), "that one keeps its lid on for now");
+    for b in &bowls[..3] {
+        w.interact(*b);
+        w.interact(*b)
+    }
+    assert_eq!(w.leg_progress("whispers"), (3, 3));
+    for _ in 0..6 {
+        hear(&mut w, "whispers")
+    }
+    assert!(w.errand_done("whispers"));
+    scene_at(&mut w, "hush_hat", MapId::Listening, 15.0);
+    assert!(w.flag("hush_done") && w.quests_done.contains("hush"));
+    // the last bowl first says what it has for you, and from then on it takes a little off your hands each day
+    w.p.map = MapId::Listening;
+    w.ev.clear();
+    w.interact(bowls[3]);
+    assert!(w.ev.iter().any(|e| matches!(e, Ev::Note(s) if s.contains(&w.p.name))));
+    w.p.stamina = 10.0;
+    w.interact(bowls[3]);
+    assert!(w.p.stamina > 40.0);
+    w.p.stamina = 10.0;
+    w.interact(bowls[3]);
+    assert!(w.p.stamina < 11.0, "once a day");
 }

@@ -5,6 +5,7 @@ use std::f32::consts::PI;
 
 mod farmstead;
 mod flowers;
+mod listening;
 mod outskirts;
 pub mod signs;
 pub mod terrace;
@@ -1064,6 +1065,7 @@ pub fn height(kind: &str) -> Option<i32> {
         "lodge" => 108,
         "florist" => 112,
         "tent" => 74,
+        "listening" => 136,
         "hulk" => 146,
         "coop" => 106,
         "barn" => 130,
@@ -1097,6 +1099,7 @@ fn heights_are_right() {
         "lodge",
         "florist",
         "tent",
+        "listening",
         "hulk",
         "coop",
         "barn",
@@ -1164,6 +1167,7 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "lodge" => (5, 4, 32, 2),
         "florist" => (6, 4, 36, 2),
         "tent" => (4, 3, 14, 1),
+        "listening" => (11, 5, 44, 5),
         "hulk" => (11, 4, 70, 3),
         "hermitage" => (6, 4, 24, 3),
         "coop" => (6, 4, 30, 2),
@@ -1196,6 +1200,7 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "lodge" => outskirts::lodge,
         "florist" => flowers::florist,
         "tent" => flowers::tent,
+        "listening" => listening::listening,
         "hulk" => wreck::hulk,
         "hermitage" => outskirts::hermitage,
         "coop" => farmstead::coop,
