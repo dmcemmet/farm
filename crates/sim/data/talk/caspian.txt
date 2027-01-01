@@ -76,6 +76,8 @@ y5+b: Mina's had the bandstand roof fixed, and it only took two days. I'd been s
 y9+b: Pim's going off with my second lute. I told him it was my second-best. It wasn't.
 f.varley_here+!f.varley_over: I've written a song about Mr Varley. It rhymes 'chimney' with nothing, because nothing rhymes with it. That's how I know it's a bad idea.
 hot: The lute's gone flat, the strings are sweating, and so am I. I'm calling the piece 'Help'.
+f.hunter_here: Four words have gone out of my best song. I hum them. It's getting more applause than it used to.
+f.hunter_done: I've written a ballad about him. 'Throw a coin to the man with the mare.' He's asked me, very politely, never to sing it.
 == The Verse That Won't Come :: Caspian has a song about Wickmere that he can't finish.
 - I'll confess something. I have a song about this town. It's got a first verse, a second verse, and a hole.
 - It's been two years. I've never been stuck for two years. I once wrote a ballad while falling down a well.

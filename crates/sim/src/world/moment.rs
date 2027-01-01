@@ -91,7 +91,8 @@ impl World {
         self.chat = m.chat.map(Cow::into_owned);
         self.fest = m.fest.map(Cow::into_owned);
         self.mine = m.mine.map(|f| {
-            let (map, start) = floors::generate(self.floor_seed(), f.floor);
+            let (map, start) = self.floor_plan(f.kind, f.floor);
+            let friend = (f.kind == FloorKind::Under).then(|| crate::hunter::beside(start));
             Box::new(Mine {
                 floor: f.floor,
                 map,
@@ -103,6 +104,7 @@ impl World {
                 kind: f.kind,
                 ladder: f.ladder,
                 start,
+                friend,
             })
         });
         for (n, (map, at, dir, path, goal, (line_no, stroll, wait, pause))) in self.npcs.iter_mut().zip(m.folk) {

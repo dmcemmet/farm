@@ -175,3 +175,4 @@ ember_heart: Żarzące serce | Ciepłe jak imbryk. Bije mniej więcej raz na min
 gold_tooth: Złoty ząb | Ktoś był z niego kiedyś bardzo dumny.
 gloam_eye: Oko Pomroku | Zamknięte. Ma się wrażenie, że tylko z grzeczności.
 hatpin: Srebrna szpila | Długa i bardzo ostra. Na końcu ma malutki księżyc.
+heron_medal: Medalion z czaplą | Drży tuż przed tym, jak coś skoczy. Gdy masz go w torbie, więcej twoich ciosów trafia w czuły punkt.

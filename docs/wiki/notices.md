@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-49 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
+50 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -616,3 +616,21 @@ From [Sable](villagers/sable.md), from Spring 2, year 1.
 6. Tell Sable about the lady in the wall, and her hat. *(Talk to [Sable](villagers/sable.md))*
 
 **Reward:** 1200g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal)
+
+### <a id="hunter"></a>Two Swords
+
+From [Sable](villagers/sable.md), from Spring 2, year 1.
+
+> A man with two swords has come to town, about something under the Mausoleum.
+
+1. Warn Sable that a man with two swords is coming. *(Talk to [Sable](villagers/sable.md))*
+2. Talk to Torsten at his camp, in the clearing in the Whisperwood.
+3. Look for three things that have gone quiet outside the Mausoleum, and tell Sable.
+4. Tell Torsten about the three signs.
+5. Ask Hesper what the last Listener used to say about the cellar. *(Talk to [Hesper](villagers/hesper.md))*
+6. Bring Sable a silver bar for the oil. *(Bring <img src="img/items/silver_bar.png" alt="" width="24">&nbsp;[Silver Bar](items.md#silver_bar) to [Sable](villagers/sable.md))*
+7. Bring Sable 3 bat wings for the draught. *(Bring <img src="img/items/bat_wing.png" alt="" width="24">&nbsp;[Bat Wing](items.md#bat_wing) ×3 to [Sable](villagers/sable.md))*
+8. Go to the Whisperwood after dark, and help Sable and Torsten with the pot.
+9. Meet Torsten in the Mausoleum after eight in the evening. Bring a weapon.
+
+**Reward:** 1200g, <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×3

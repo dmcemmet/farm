@@ -239,13 +239,14 @@ impl View {
     pub(super) fn staging(&mut self, w: &World, s: &sim::event::Scene, c: &mut Dc, season: usize, t: f32) {
         let wh = c.a.white;
         let fr = (t * 5.0) as u32 % 2;
+        self.horror(c, s, t);
         for e in &s.extras {
             let k = key(&e.kind, &[]) as u32;
             let sp = c.get("prop", &[k, 0, season as u32, fr, 1, 0], || art::props::prop(&e.kind, 0, season, fr as u8, true, ""));
             let bob =
                 if matches!(e.kind.as_str(), "boat" | "rowboat" | "ship") { ((t * 1.3).sin() * 1.4).round() as i32 } else { 0 };
             c.push(e.y as i32 + 2, quad(sp, e.x as i32 - sp.w as i32 / 2, e.y as i32 + 3 - sp.h as i32 + bob));
-            if e.kind == "campfire" {
+            if matches!(e.kind.as_str(), "campfire" | "brewpot") {
                 c.light(e.x as i32, e.y as i32 - 10, 70, 0xffa050, 220)
             }
         }
@@ -328,6 +329,9 @@ impl View {
         if let Some(s) = &w.scene {
             for (i, a) in s.actors.iter().enumerate() {
                 let l = look_of(w, &a.id);
+                if self.duellist(c, s, a, &l) {
+                    continue;
+                }
                 let pose = if a.moving {
                     Pose::Walk(step(a.walk))
                 } else if blink(i as u32) && a.dir == Dir::Down {
@@ -354,6 +358,71 @@ impl View {
                 }
             }
         } else {
+            if let Some((_, at, dir)) = w.guest().filter(|g| g.0 == id) {
+                let l = look_of(w, sim::hunter::HUNTER);
+                let near = (w.p.x - at.0 as f32 * 16.0 - 8.0, w.p.y - at.1 as f32 * 16.0 - 12.0);
+                let dir = match near {
+                    (x, y) if x * x + y * y > 48.0 * 48.0 => dir,
+                    (x, y) if x.abs() > y.abs() => {
+                        if x > 0.0 {
+                            Dir::Right
+                        } else {
+                            Dir::Left
+                        }
+                    }
+                    (_, y) => {
+                        if y > 0.0 {
+                            Dir::Down
+                        } else {
+                            Dir::Up
+                        }
+                    }
+                };
+                let pose = if blink(3) && dir == Dir::Down { Pose::Blink } else { Pose::Walk(0) };
+                Self::person(
+                    c,
+                    &l,
+                    hash_look(&l),
+                    at.0 as f32 * 16.0 + 8.0,
+                    at.1 as f32 * 16.0 + 12.0,
+                    0.0,
+                    dir,
+                    pose,
+                    false,
+                    None,
+                    None,
+                )
+            }
+            if let Some(f) = w.mine.as_ref().filter(|_| id == MapId::Mine).and_then(|m| m.friend.as_ref()) {
+                self.stir = true;
+                let l = look_of(w, sim::hunter::HUNTER);
+                let pose = if f.swing > 0.0 {
+                    Pose::Swing(((0.3 - f.swing) * 10.0) as u8 % 3)
+                } else if f.moving {
+                    Pose::Walk(step(f.walk))
+                } else {
+                    Pose::Walk(0)
+                };
+                Self::person(c, &l, hash_look(&l), f.x, f.y, 0.0, f.dir, pose, false, None, None);
+                if f.swing > 0.0 {
+                    // the silver one, coming round
+                    let a = (0.3 - f.swing) / 0.3 * 2.4 - 1.2
+                        + match f.dir {
+                            Dir::Right => 0.0,
+                            Dir::Down => std::f32::consts::FRAC_PI_2,
+                            Dir::Left => std::f32::consts::PI,
+                            Dir::Up => -std::f32::consts::FRAC_PI_2,
+                        };
+                    for i in 0..9 {
+                        let r = 7.0 + i as f32 * 2.0;
+                        let (x, y) = (f.x + a.cos() * r, f.y - 13.0 + a.sin() * r * 0.8);
+                        c.push(
+                            f.y as i32 + 1,
+                            quad(c.a.white, x as i32, y as i32).size(2, 2).flat(if i < 2 { 0xff5a4634 } else { 0xffe8f0f4 }),
+                        )
+                    }
+                }
+            }
             for (i, n) in w.npcs.iter().enumerate() {
                 if n.map != id || w.npc_hidden(i) || w.private(i) {
                     continue;

@@ -109,6 +109,14 @@ About one summer day in five, after the first three, is too hot (`Weather::Heat`
 
 West of Sable's cottage an old road ends in thorns. Until the second summer there is nothing but a stray remark now and then: lines tagged `rare` turn up about one day in nine for each of six people. Then the wood goes quiet, and a quest leads past the thorns to the Mausoleum (`map/outdoors.rs` `hush`, `hush.rs`), where people once told a stone bowl what they could tell nobody. The Keepers Below kept a light going; the Listeners kept secrets, and the story is about the one time it was right to break one.
 
+### The man with two swords
+
+Three weeks after the Mausoleum is found (`since hush_day:21`), Torsten Vey rides into town. His first scene opens at the player's own gate the next time they are on the farm by day, so it can't be missed. He is an homage to the monster hunters of fantasy, and the joke and the point are the same: he would rather read about a thing than kill it. He camps in the Whisperwood while his quest runs (`hunter.rs`), reads three signs with you, and brews one of three things with Sable: an oil (harder blows), a ward (softer ones) or a draught (slow healing). After eight in the evening he waits in the Mausoleum. The fight below is the player's to win, with him beside them, and it can be tried again each night. It is scaled to the best blade in the bag. Then `unsaid_end` takes over: a duel staged with the orders in `duel.rs` (`dash`, `leap`, `cut`, `volley`, `beast`, `zoom`, `pace`, `gloom`), and a last choice about what to say to whoever is inside. He comes back for a week every fall.
+
+### Watching the scenes again
+
+*Cutscenes* on the title screen lists every scene by the part of the story it belongs to. `sim::reel` has their names and makes up a world for each one to play in; nothing that happens there is saved. `harness film` uses the same worlds.
+
 New neighbours go at the end of `data/npcs3.txt`, since saves refer to them by position. Saves from before the town grew are fitted to the new map when loaded (`settle_into_new_maps`): belongings left in the town move to open ground nearby.
 
 ### Mending the town

@@ -414,21 +414,8 @@ fn furniture() -> art::canvas::Img {
 fn film(id: &str) -> art::canvas::Img {
     use art::canvas::Img;
     use game::input::Act;
-    use sim::*;
-    let e = DATA.events.iter().find(|e| e.id == id).unwrap();
-    let get = |k: &str| e.conds.iter().find(|c| c[0] == k).map(|c| c[1].clone());
     let mut r = Rig::world(1, 9, 19.0);
-    r.g.w.day = get("after")
-        .and_then(|d| d.parse().ok())
-        .unwrap_or_else(|| get("year>=").and_then(|y| y.parse::<u32>().ok()).unwrap_or(1) * 112 - 90);
-    if let Some(h) = get("hour") {
-        r.g.w.min = h.split('-').next().unwrap().parse::<f32>().unwrap() * 60.0 + 60.0
-    }
-    for f in ["lantern_lit", "vesper_met"] {
-        r.g.w.flags.insert(f.into());
-    }
-    r.g.w.weather = Weather::Sun;
-    r.g.w.start_event(id);
+    r.g.watch(id);
     let mut stills = vec![];
     let mut quiet = 0;
     for _ in 0..9000 {
@@ -448,7 +435,8 @@ fn film(id: &str) -> art::canvas::Img {
         } else {
             r.step();
             quiet += 1;
-            if quiet % 60 == 45 {
+            let often = if r.g.w.scene.as_ref().is_some_and(|s| s.duel.armed) { 12 } else { 60 };
+            if quiet % often == often * 3 / 4 {
                 stills.push(r.picture())
             }
         }

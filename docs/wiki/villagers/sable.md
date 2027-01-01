@@ -68,6 +68,7 @@ Talks most about [Linnea](../villagers/linnea.md).
 - [Glass, for Science](../notices.md#comet): Bring Sable 3 quartz for a new lens.
 - [Past the Back Door](../notices.md#hush_way): Ask Juniper what used to be beyond Sable's cottage.
 - [Three Without a Lid](../notices.md#whispers): Put your ear to the three open bowls in the Mausoleum, past the thorns in the Whisperwood.
+- [Two Swords](../notices.md#hunter): Warn Sable that a man with two swords is coming.
 
 ### Teaches you
 

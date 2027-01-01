@@ -17,6 +17,9 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - Nobody walks through the furniture in scenes any more.
 - Trees no longer grow out of bare rock and sand.
 - The tabs in the menu have new pictures.
+- Three weeks after the Mausoleum is found, a man with two swords comes looking for what is under it.
+- The fight below has its own music: drums, fiddles and a choir.
+- All the cutscenes can be watched from the title screen.
 - Everybody stands up straight when you see them from the side.
 
 ## 0.3.0

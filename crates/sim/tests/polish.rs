@@ -154,7 +154,7 @@ fn nothing_in_the_code_is_left_in_english() {
         }
     }
     // names, and sentences whose holes are only ever filled with words that have entries of their own
-    const KNOWN: [&str; 17] = [
+    const KNOWN: [&str; 18] = [
         "Steam Deck",
         "Lives in the {}.",
         "The {} flame asks for:",
@@ -165,6 +165,7 @@ fn nothing_in_the_code_is_left_in_english() {
         "Elsie Marlow",
         "Thomas Marlow",
         "Tom Stone",
+        "Torsten Vey",
         "Bram finished work",
         "You found {score}",
         "You followed {score}",

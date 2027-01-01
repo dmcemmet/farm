@@ -80,7 +80,7 @@ Settings → Power use: *Automatic* (steady in play, 6 in menus at rest), *Full 
 
 ## Sound
 
-`game::audio` is a synthesiser. Effects are short recipes of tones and filtered noise, rendered once and kept. The fourteen pieces of music are written as scale degrees and played by a sequencer; a four-note figure, the lantern theme, runs through most of them. The audio callback receives messages over a channel and takes no locks.
+`game::audio` is a synthesiser. Effects are short recipes of tones and filtered noise, rendered once and kept. The pieces of music are written as scale degrees and played by a sequencer, all but one: the fight under the Mausoleum is arranged part by part in `audio/hunt.rs`, in twelves, with drums, a hurdy-gurdy, fiddles and a choir made of sawtooth waves put through two resonances; a four-note figure, the lantern theme, runs through most of them. The audio callback receives messages over a channel and takes no locks.
 
 ## Beds left empty, and wild things
 

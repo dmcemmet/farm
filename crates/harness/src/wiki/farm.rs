@@ -224,6 +224,7 @@ pub(super) fn mine() -> String {
         MONSTERS.iter().map(|m| {
             let floors = match m.biome {
                 b if b < 5 => format!("{} to {}", b * 20 + 1, b * 20 + 20),
+                _ if m.id == "unsaid" => "Under the Mausoleum".into(),
                 _ => "100".into(),
             };
             format!(
@@ -232,7 +233,7 @@ pub(super) fn mine() -> String {
                 m.name,
                 m.hp,
                 bites(m),
-                pic(it(m.loot)),
+                if m.loot.is_empty() { String::new() } else { pic(it(m.loot)) },
                 words::find(&words::MONSTERS, m.id)
             )
         }),

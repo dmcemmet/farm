@@ -112,6 +112,143 @@ Ktoś powinien siedzieć za tą ścianą. Nie po to, żeby wszystko zatrzymywać
 To chyba rodzinne. Mogłabym brać czwartki. | Będziesz w tym dobra. | Włóż kapelusz.
 Będę w tym okropna. Ale będę. Coraz bardziej mi się wydaje, że głównie o to chodzi.
 Oczywiście, że włożę kapelusz. Będę przerażona.
+[hunter_comes]
+Na rynku jest człowiek, który ma DWA MIECZE! Na PLECACH! Oba naraz!
+Czyta ogłoszenia! Od dziesięciu minut! Pan Quill udaje krzak! No CHODŹ!
+Siwa klacz zjada miejskie kwiatki. Przed tablicą stoi człowiek w czarnej skórze. Włosy ma białe jak sól, a przez jedno oko biegnie mu blizna.
+„Potrzebne: trzydzieści kawałków drewna”. „Potrzebny: słonecznik”. Hm.
+A te o potworach gdzie wieszacie?
+Nie... nie mamy takich. Jest jedno o kozie.
+Torsten Vey. Szukam starych rzeczy i je powstrzymuję. Zawód jak zawód. Oczami się nie przejmujcie. To od leków.
+Oczy ma żółte jak kot.
+A po co panu dwa?
+Jeden jest srebrny. Ten na potwory.
+A drugi?
+Głównie do chleba.
+To na pewno ciekawa praca, ale chyba pomylił pan... no, jak to się nazywa? Wchodzi się przez to. Ma klamkę.
+Drzwi?
+Drzwi! Dziękuję. Nie wiem, co się ze mną dzieje. Wczoraj zgubiłem „wtorek”.
+...Ilu z was gubi słowa?
+Nikt nie odpowiada. A potem na całym rynku ludzie zaczynają podnosić ręce.
+Na zachód stąd, w lesie, który mówi, stoi kamienny dom bez zamka w drzwiach. Ktoś tam wszedł. | To ja. | A czemu pan pyta?
+Hm. Nie wyglądasz na koniec świata. Nigdy nie wyglądają.
+Bo coś pod nim jest. Spało i było najedzone. A teraz nikt go nie karmi.
+Głosy poszły do domu. Sam bym je wypuścił. Ale coś żywiło się nimi przez trzysta lat i obudziło się głodne. Zaczyna od małych słów.
+A... ten... ile pan bierze?
+A co macie? | Uczciwą cenę. | Łóżko i ciepłą kolację. | Nic, dopóki nie będzie zrobione.
+Ostatnim razem „uczciwie” znaczyło rzepę. ...Niech będzie.
+Lepszej oferty nie miałem od wiosny.
+To nie twój pierwszy raz. Dobrze.
+Pracuję powoli. Najpierw sprawdzam, co to jest. Potem, czego chce. Ludzie zawsze chcą, żebym zaczynał od miecza.
+Kto zna ten las?
+SABLE! Ona jest CZAROWNICĄ!
+Dobrą?
+Ma KAPELUSZ.
+...Niech ktoś jej powie, że przyjdę. Nauczyłem się ich nie zaskakiwać. Będę w lesie, na polanie. Klacz nazywa się Uklejka. Nie dawaj jej jabłka. Już się od ciebie nie odczepi.
+[hunter_fire]
+Klęczy przy ogniu z zamkniętymi oczami. Klacz na ciebie patrzy. On nie.
+Chodzisz jak ktoś od roli. Na pięcie. Siadaj.
+Sable mówi, że jest zajęta.
+Czymś niebezpiecznym?
+Tak powiedziała.
+Zawsze tak mówią.
+No? Pytaj. | Co tam jest? | Zabijesz to?
+Jeszcze nie wiem. Mam listę. Z potworami źle jest się pomylić. Raz się pomyliłem. Do dziś posyłam kwiaty.
+Może. Ale połowę z tego, za co mi płacą, wystarczyłoby porządnie pochować. Powiedzieć, jak się nazywało, i wykopać dół. Za łopatę nikt mi jeszcze nie zapłacił.
+Żeby tu trafić, przeczytałem trzysta lat ksiąg parafialnych. Co jakiś czas na tym wybrzeżu cała wieś milknie na zimę. Nikomu nic się nie dzieje. Nie mogą znaleźć słów. A wiosną nikt nie potrafi powiedzieć, co się stało. No pewnie, że nie.
+To zostawia ślady. Byłem tam, ale nie wiem, co jest zwyczajne. Ty wiesz.
+Poszukaj trzech rzeczy, które ucichły. Jednej przy drzwiach, jednej przy połamanych kolumnach, jednej nad wodą. Nie dotykaj ich.
+A potem powiedz swojej czarownicy. Będzie chciała wiedzieć przede mną. One nie lubią być drugie.
+[hunter_name]
+Opowiadasz mu o ślimakach, o dłoni i o plusku, którego nie było. Przestaje ostrzyć.
+Czyli nie duch. Duch chce, żeby coś powiedzieć. A to chce, żeby NIE mówić.
+Tylko o tym czytałem. W starych księgach nazywa się Przemilczane.
+Każdy coś zostawia, a jedna osoba to wszystko zbiera. Przez całe życie. I nikomu nie wolno jej powiedzieć. Można by myśleć, że po niej to zniknie. Nie znika. Wstaje.
+Hm. | Czyli to był kiedyś człowiek? | Jak się z tym walczy?
+Wielu, jeden po drugim. Takich lubię najmniej.
+Z olejem na ostrzu i czymś paskudnym we krwi. A kiedy rozkłada ręce, chowasz głowę.
+Przepisy mam. Kuchni nie mam.
+Na skraju światła stoi Sable. Ma na głowie kapelusz i założone ręce.
+Pana koń zjada moje naparstnice.
+Wie, które można.
+...Zostawiła te trujące. Kto ją tego nauczył?
+To ona nauczyła mnie.
+Patrzą na siebie jak dwa koty na jednym murku.
+Proszę mi dać tę listę. Powiem panu, co w niej jest nie tak.
+I niech ktoś zapyta Hesper, co moja babka mówiła o tej piwnicy. Na pewno coś mówiła. My nigdy nie umiemy przerwać w połowie.
+[hunter_brew]
+Przed domkiem na ogniu stoi garnek. Ma nie taki kolor, jak trzeba, i mruczy.
+Przestał protestować.
+Udaje. Daj mu chwilę.
+W księdze mojej babki jest napisane: „Mieszać, aż pożałujesz”.
+...Lepsze niż u mnie. Mogę to zapisać?
+Staruszka ma rację. Każda Słuchaczka odkładała swoje w to samo miejsce, bo innego nie było. Trzysta lat, i ani jednej nikt nie zapytał, jak się czuje.
+Moja babka uciekła. Wzięła kapelusz i uciekła. Zawsze myślałam, że ze wstydu.
+Tylko ona się stamtąd wydostała.
+Sable zdejmuje kapelusz, chwilę patrzy do środka i zakłada go z powrotem.
+Tego wystarczy, żeby jedną rzecz zrobić porządnie. Wybieraj. | Olej na ostrze. | Wywar. | Znak ochronny.
+Srebro i gęsi smalec. Ostrze wejdzie głębiej. Wytrzyj je, zanim pokroisz chleb.
+Rany zagoją się, zanim skończysz kląć. Za to do niedzieli wszystko będzie smakować miedziakami.
+Chodzi tam, gdzie ty. Dalej będziesz obrywać. Ale poduszką z cegłą w środku, a nie samą cegłą.
+A to dla ciebie, @. Szalik. Nie, nic nie robi. Tam na dole jest ZIMNO.
+A dla mnie jest?
+Oczywiście, że nie.
+Trzyma drugi za plecami. Wszyscy go widzą.
+No to po ósmej. W kamiennym domu. Jutro albo kiedy będziesz w formie. Weź najlepsze, co masz ostrego. I najpierw zjedz kolację.
+[hunter_down]
+Odsunął siedzenie Słuchaczki. Pod nim jest płyta, a w niej dwa wytarte dołki. Ktoś opierał tu nogi.
+Ostatnia szansa, żeby być gdzie indziej.
+Nie? Hm. Dobrze.
+Jak podejdziemy bliżej, zrobi się cicho. Nie usłyszysz mnie, więc słuchaj teraz. Kiedy się pręży, uciekaj. Kiedy odpoczywa, bij. Ja będę po drugiej stronie.
+Możemy? | A jeśli zacznie mówić? | Ty pierwszy.
+Nie zacznie. Na tym polega cały kłopot.
+Jak zawsze.
+Czterdzieści jeden schodów. Liczysz. Gdzieś koło trzydziestu zapominasz, co jest dalej, i resztę schodzisz bez liczenia.
+[unsaid_end]
+Pada. A potem powoli, bardzo powoli, wstaje.
+To było tylko opakowanie. Schowaj się za czarką. Teraz ja.
+Hm.
+Wszystkie pokrywki podnoszą się naraz. Nic nie słychać. Widzisz, że krzyczy, i nic nie słychać.
+Klęczy na jedno kolano, a to jest już prawie przy nim. Chcesz zawołać go po imieniu, ale nie masz czym.
+... | Uderz w czarkę. | Rzuć mu swoją lampę.
+Jeden czysty dźwięk. Od trzystu lat nikt niczego tu na dole nie powiedział.
+Leci przez ciemność i koziołkuje jak mała gwiazda. On jej nie łapie. Nie musi. Chciał tylko widzieć.
+...Tu jesteś.
+Rozpada się jak mokry papier, warstwa po warstwie. A w samym środku, na podłodze, siedzi kobieta i obiema rękami zakrywa usta.
+To pierwsza z nich. Ona to zbudowała.
+Obrócił srebrny miecz w dłoni, żeby poszło szybko.
+Jak ją zostawimy, znowu wstanie. Mogę to zakończyć. Nic nie poczuje. To twoje miasteczko. Ty decyduj. | Zakończ to. Jest zmęczona. | Zapytaj, jak się czuje.
+Nie robi tego na stojąco. Najpierw klęka, przysuwa się do jej ucha i coś mówi. A potem jest tylko trochę kurzu i bardzo stara lampa.
+Co jej powiedziałeś?
+Że ktoś przyszedł. Nigdy nie mówię im nic innego.
+...Tego jeszcze nikt nie chciał. Ty zapytaj. Ja tego nie umiem.
+Udaje się za trzecim razem. Słowa gasną jak zapałki na wietrze.
+Jak się pani czuje?
+Opuszcza ręce. Minęło trzysta lat i musi sobie przypomnieć, jak to się robi.
+...Jestem taka zmęczona.
+Był człowiek, który pozwolił utonąć bratu. Była matka, która nie umiała pokochać najmłodszego. Mam ich wszystkich. Nie powiedziałam ani słowa. Byłam w tym taka DOBRA.
+Ale komu ja mam powiedzieć? | Mnie. | Można to już odłożyć.
+Opowiada. Trwa to prawie całą noc. Siedzisz na podłodze, on też, z mieczem na kolanach, i żadne z was nie mówi, że robi się późno.
+...I to już wszystko. Naprawdę wszystko.
+Jaki ładny szalik.
+Dwadzieścia sześć lat w tym zawodzie. Piąty raz zdążyłem najpierw schować miecz.
+Jak to się nazywa? Za tobą. Wchodzi się przez to.
+Drzwi.
+Hm. Dobrze.
+[hunter_goes]
+Klacz jest osiodłana. W pysku ma jabłko i nikt się nie przyznaje.
+Nie lubię pożegnań. Zwykle wyjeżdżam przed śniadaniem. Ale ona stała na drodze.
+Byłam na spacerze.
+Z ciastem.
+Ludzie spacerują z ciastami.
+Wasz burmistrz mi zapłacił. Odliczył wszystko i nie zgubił ani jednej liczby. A potem jedenaście razy powiedział „wtorek”.
+W mojej księdze jest rozdział o takich jak pan. Od początku do końca bzdury. Skreśliłam go. Ktoś będzie musiał sprawdzić nowy.
+...Jesienią wracam przez góry. Mógłbym się zatrzymać na tydzień. Klacz lubi tę polanę.
+Klacz.
+Klacz.
+To dla ciebie. Czapla. Drży, kiedy coś ma na ciebie skoczyć. Dostałem ją od człowieka, który mnie uczył. Powiedział: „Oddaj ją komuś, kto najpierw pyta”.
+Ma na szyi szalik.
+Nie patrz tak na mnie. To zupełnie zwyczajny szalik.
 [built_tearoom]
 To ty naprawi{łeś|łaś} mi dach. Dostałam o tobie list. Głównie o drewnie.
 Szyld jeszcze nie wisi, połowa książek jest wilgotna, a czajnik fałszuje. Otwarte.

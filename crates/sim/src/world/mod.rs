@@ -224,6 +224,8 @@ pub enum Ev {
         text: String,
     },
     Note(String),
+    /// A line from somebody who is only passing through.
+    Guest(&'static str, String),
     Open(Ui),
     Warp,
     Emote(usize, char),
@@ -758,6 +760,9 @@ impl World {
         }
         if map.is_solid(tx, ty) && !(m == MapId::Farm && self.cleared.contains(&(tx, ty))) {
             return !(air && map.low[(ty * map.w + tx) as usize]);
+        }
+        if self.camp_blocks(m, (tx, ty)) {
+            return true;
         }
         if m == MapId::Forest && !self.flag("hush_open") && (2..=3).contains(&tx) && (29..=31).contains(&ty) {
             return true;

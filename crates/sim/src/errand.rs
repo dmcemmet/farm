@@ -14,6 +14,8 @@ pub enum Step {
     Talk(usize),
     Go(String),
     Count(String, u32),
+    /// Something that a scene sees to.
+    Flag(String),
 }
 pub struct Leg {
     pub step: Step,
@@ -82,6 +84,7 @@ pub static ERRANDS: LazyLock<Vec<Errand>> = LazyLock::new(|| {
                     Step::Go(w[1].into())
                 }
                 "count" => Step::Count(w[1].into(), w[2].parse().unwrap()),
+                "flag" => Step::Flag(w[1].into()),
                 x => panic!("errands: unknown step {x}"),
             };
             e.legs.push(Leg { step, journal: journal.into(), beats: vec![] });
@@ -102,7 +105,7 @@ impl Errand {
         match self.legs.get(k)?.step {
             Step::Bring(_, _, n) | Step::Talk(n) => Some(n),
             Step::Count(..) => Some(self.giver),
-            Step::Go(_) => None,
+            Step::Go(_) | Step::Flag(_) => None,
         }
     }
 }
@@ -252,7 +255,11 @@ impl World {
         let (m, t) = (self.p.map, self.p.tile());
         let here = self.errands.iter().find(|(id, v)| matches!(&errand(id).legs[v.0 as usize].step, Step::Go(s) if resolve_spot(s).is_some_and(|(a, x, y)| a == m && (x - t.0).abs() <= 2 && (y - t.1).abs() <= 2))).map(|x| x.0.clone());
         if let Some(id) = here {
-            self.start_leg_chat(&id)
+            return self.start_leg_chat(&id);
+        }
+        let over = |id: &str, k: u32| matches!(&errand(id).legs[k as usize].step, Step::Flag(f) if self.flag(f));
+        if let Some(id) = self.errands.iter().find(|(id, v)| over(id, v.0)).map(|x| x.0.clone()) {
+            self.finish_leg(&id)
         }
     }
 }

@@ -3,11 +3,11 @@ use super::*;
 use sim::errand::{Step, BOARDS, ERRANDS};
 use sim::tale::Beat;
 
-fn told(id: &str) -> &'static (&'static str, &'static str, &'static str) {
-    words::SCENES.iter().chain(&words::LATE).find(|s| s.0 == id).unwrap_or_else(|| panic!("wiki: scene {id} isn't described"))
+fn told(id: &str) -> &'static str {
+    words::SCENES.iter().chain(&words::LATE).find(|s| s.0 == id).unwrap_or_else(|| panic!("wiki: scene {id} isn't described")).1
 }
 pub(super) fn name(id: &str) -> &'static str {
-    told(id).1
+    sim::reel::title(id)
 }
 /// What a scene waits for, in words.
 pub(super) fn when(e: &EventDef) -> String {
@@ -16,6 +16,9 @@ pub(super) fn when(e: &EventDef) -> String {
             "arrival" => "at the very start".into(),
             "isolde" => "when the Gloam is beaten".into(),
             "wedding" => "when the day comes".into(),
+            "hunter_fire" => "at his camp in the Whisperwood, the first time".into(),
+            "hunter_name" => "at his camp, when you have read the three signs".into(),
+            "unsaid_end" => "when the Unsaid is beaten".into(),
             id => {
                 let o = sim::town::OFFERS.iter().find(|o| o.event == id).unwrap_or_else(|| panic!("wiki: when is {id}?"));
                 format!("on offering {}", needs(o.items))
@@ -33,7 +36,10 @@ pub(super) fn when(e: &EventDef) -> String {
                 let (n, k) = a.split_once(':').unwrap();
                 format!("after {k} chapters with {}", who(npc_ix(n).unwrap()))
             }
+            "seen" if a == "hush_found" => continue,
             "seen" => format!("after *{}*", name(a)),
+            "since" => "three weeks after finding the Mausoleum".into(),
+            "leg" => format!("during *{}*", sim::quests::quest("hunter").unwrap().title),
             "flag" => match a {
                 "vesper_met" => "after meeting Vesper".into(),
                 "arrived" => continue,
@@ -42,6 +48,7 @@ pub(super) fn when(e: &EventDef) -> String {
                 "works_begun" => "once the town has begun its repairs".into(),
                 "varley_over" => format!("after *{}*", name("varley_vote")),
                 "varley_named" => format!("after *{}*", name("varley_stone")),
+                "hush_done" => format!("after *{}*", name("hush_hat")),
                 "hush_open" => format!("after *{}*", name("hush_opens")),
                 "temple_seen" => "after finding the temple".into(),
                 a if a.starts_with("did_") => format!("after *{}*", sim::errand::errand(&a[4..]).title),
@@ -72,7 +79,7 @@ pub(super) fn when(e: &EventDef) -> String {
     v.join(", ")
 }
 pub(super) fn scene_row(e: &EventDef) -> String {
-    format!("**{}** | {} | {}", name(&e.id), when(e), told(&e.id).2)
+    format!("**{}** | {} | {}", name(&e.id), when(e), told(&e.id))
 }
 
 pub(super) fn story() -> String {
@@ -82,39 +89,17 @@ pub(super) fn story() -> String {
     table(
         &mut o,
         "Flame | The shrine asks for | What comes back",
-        sim::town::OFFERS.iter().map(|f| format!("{} | {} | {}", pic(it(f.flame)), needs(f.items), told(f.event).2)),
+        sim::town::OFFERS.iter().map(|f| format!("{} | {} | {}", pic(it(f.flame)), needs(f.items), told(f.event))),
     );
     o.push_str("Then carry all four down to the hundredth floor of [the mine](@/mine.md), and go into the town after six in the evening. The Gloam is grief that nobody would share, and that's how it ends: *share the dark, and it's small.*\n\n");
     o.push_str("![The flood](../img/cut_flood.png)\n\n## Every scene\n\nBe in the right place at the right time and they start by themselves. They wait as long as it takes, except for the two marked *before the Lantern is lit*.\n\n");
-    let has = |e: &EventDef, k: &str| e.conds.iter().any(|c| c[0] == k);
-    let flag = |e: &EventDef, f: &str| e.conds.iter().any(|c| c.get(1).is_some_and(|a| a.starts_with(f)));
-    let heading = |e: &EventDef| {
-        if e.id.starts_with("varley") {
-            "The matter of Mr Varley"
-        } else if e.id.starts_with("vault") {
-            "The lamp by the gate"
-        } else if e.id.starts_with("temple") {
-            "The Keepers Below"
-        } else if e.id.starts_with("hush") || e.id == "wood_quiet" {
-            "What the wood was keeping"
-        } else if has(e, "hearts") {
-            "People"
-        } else if flag(e, "built_") {
-            "The town mended"
-        } else if e.id == "the_night" || has(e, "after") || has(e, "seen") || has(e, "ch") {
-            "Ten years"
-        } else if matches!(e.id.as_str(), "wedding" | "meteor" | "aurora" | "gloam_night" | "isolde_visit" | "year3") {
-            "Now and then"
-        } else {
-            "The Lantern"
-        }
-    };
     let about = [
         ("The Lantern", "The main story, in order."),
         ("The matter of Mr Varley", "A man with a plan for the town, and what comes of it. Each scene opens a small job, and the job opens the next scene."),
         ("The lamp by the gate", "Begins once the sailor in the graveyard has his name. Somebody has been keeping a secret for thirty years, and it turns out to be about Mr Varley's family, and Barnaby's."),
         ("The Keepers Below", "Begins when you find the hall under the sixtieth floor of [the mine](@/mine.md)."),
         ("What the wood was keeping", "Begins in the Whisperwood in the second summer. Until then a few people let something slip, now and then."),
+        ("The man with two swords", "Begins at your own gate, three weeks after you first see the Mausoleum, once Hesper has talked to the wall. You can't miss it. Whichever of the three things you have Sable and Torsten make, it's yours for the fight; and what you say at the end of it is up to you."),
         ("Ten years", "The town's own story goes on for ten years after you arrive."),
         ("People", "At so many hearts."),
         ("The town mended", "One for each job, the next time you pass by day."),
@@ -122,7 +107,7 @@ pub(super) fn story() -> String {
     ];
     let mut n = 0;
     for (h, t) in about {
-        let v: Vec<_> = DATA.events.iter().filter(|e| heading(e) == h).collect();
+        let v: Vec<_> = DATA.events.iter().filter(|e| sim::reel::part(e) == h).collect();
         n += v.len();
         let _ = writeln!(o, "### {h}\n\n{t}\n");
         table(&mut o, "Scene | When | What happens", v.into_iter().map(scene_row));
@@ -132,7 +117,7 @@ pub(super) fn story() -> String {
     o
 }
 
-const ARCS: [&str; 4] = ["varley", "vault", "temple", "hush"];
+const ARCS: [&str; 5] = ["varley", "vault", "temple", "hush", "hunter"];
 
 pub(super) fn quests() -> String {
     let mut o = String::from("They're kept in the journal, and when one is done there's a button there to collect what it pays. Story quests that are over have a page to themselves, with a summary of what happened. Each also earns 20 renown.\n\n");
@@ -144,8 +129,8 @@ pub(super) fn quests() -> String {
         ("The matter of Mr Varley", "It begins in the square, in the first spring.", |q| q.id == "varley"),
         (
             "Old secrets",
-            "One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, and one in the Whisperwood, in the second summer.",
-            |q| matches!(q.id.as_str(), "vault" | "temple" | "hush"),
+            "One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, one in the Whisperwood, in the second summer, and one with a knock at your gate, some weeks after that.",
+            |q| matches!(q.id.as_str(), "vault" | "temple" | "hush" | "hunter"),
         ),
         ("Repairs", "[What each one needs](@/rebuilding.md).", |q| q.id.starts_with("work_")),
     ] {
@@ -165,7 +150,7 @@ fn step(s: &Step) -> String {
         Step::Bring(i, n, w) => format!("Bring {} to {}", some(*i, *n), who(*w)),
         Step::Talk(w) => format!("Talk to {}", who(*w)),
         Step::Go(p) => format!("Go to {}", spot(p)),
-        Step::Count(..) => String::new(),
+        Step::Count(..) | Step::Flag(_) => String::new(),
     }
 }
 fn waits(e: &sim::errand::Errand) -> String {

@@ -47,6 +47,7 @@ pub const PARTS: &[(&str, &[&str])] = &[
     ("vault", &["vault_key", "testament"]),
     ("temple", &["temple"]),
     ("hush", &["hush_way", "whispers"]),
+    ("hunter", &["hunter"]),
 ];
 
 pub fn quest(id: &str) -> Option<&'static QuestDef> {

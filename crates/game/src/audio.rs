@@ -5,6 +5,8 @@ use std::collections::HashMap;
 use std::f32::consts::TAU;
 use std::sync::Arc;
 
+mod hunt;
+
 #[derive(Copy, Clone, PartialEq)]
 enum W {
     Sin,
@@ -305,7 +307,7 @@ const DOR: [i32; 7] = [0, 2, 3, 5, 7, 9, 10];
 const MIN: [i32; 7] = [0, 2, 3, 5, 7, 8, 10];
 const PHR: [i32; 7] = [0, 1, 3, 5, 7, 8, 10];
 /// The lantern theme, "5 3 6 5", turns up in most of these: whole at the title, minor below ground.
-const SCORE: [Piece; 16] = [
+const SCORE: [Piece; 18] = [
     Piece {
         name: "title",
         bpm: 84.0,
@@ -525,6 +527,31 @@ const SCORE: [Piece; 16] = [
         drum: 3,
         pad: 0.6,
     },
+    // written out in `hunt.rs`
+    Piece {
+        name: "hunt",
+        bpm: hunt::BPM,
+        key: 50,
+        scale: MIN,
+        chords: &[1],
+        tune: &["........"],
+        lead: V::Reed,
+        arp: 0,
+        drum: 0,
+        pad: 0.0,
+    },
+    Piece {
+        name: "reckoning",
+        bpm: hunt::BPM,
+        key: 50,
+        scale: MIN,
+        chords: &[1],
+        tune: &["........"],
+        lead: V::Reed,
+        arp: 0,
+        drum: 0,
+        pad: 0.0,
+    },
     Piece {
         name: "",
         bpm: 60.0,
@@ -538,9 +565,24 @@ const SCORE: [Piece; 16] = [
         pad: 0.0,
     },
 ];
-pub const TRACKS: [&str; 15] = [
-    "title", "lantern", "wedding", "spring", "summer", "fall", "winter", "rain", "night", "inn", "festival", "party", "mine",
-    "deep", "boss",
+pub const TRACKS: [&str; 17] = [
+    "title",
+    "lantern",
+    "wedding",
+    "spring",
+    "summer",
+    "fall",
+    "winter",
+    "rain",
+    "night",
+    "inn",
+    "festival",
+    "party",
+    "mine",
+    "deep",
+    "boss",
+    "hunt",
+    "reckoning",
 ];
 
 #[derive(Copy, Clone)]
@@ -554,6 +596,8 @@ struct Note {
     v: f32,
     pan: f32,
     lp: f32,
+    /// Two resonances, each with a past.
+    res: [f32; 4],
     seed: u32,
 }
 struct Shot {
@@ -585,6 +629,17 @@ fn hz(m: i32) -> f32 {
     440.0 * 2f32.powf((m - 69) as f32 / 12.0)
 }
 
+/// A mouth, or the body of a fiddle: what goes in rings at two pitches, given in turns a sample.
+fn vowel(s: &mut [f32; 4], x: f32, a: f32, b: f32) -> f32 {
+    let mut ring = |i: usize, f: f32, damp: f32| {
+        let g = (TAU * f).min(0.9);
+        s[i] += g * s[i + 1];
+        s[i + 1] += g * (x - s[i] - damp * s[i + 1]);
+        s[i + 1] * damp
+    };
+    ring(0, a, 0.28) + ring(2, b, 0.2) * 0.8
+}
+
 impl Mixer {
     pub fn new(rate: u32) -> Mixer {
         let none = SCORE.len() - 1;
@@ -592,7 +647,7 @@ impl Mixer {
             rate: rate as f32,
             cache: HashMap::new(),
             shots: Vec::with_capacity(24),
-            notes: Vec::with_capacity(64),
+            notes: Vec::with_capacity(72),
             piece: none,
             next: none,
             eighth: 0,
@@ -637,15 +692,30 @@ impl Mixer {
     }
 
     fn note(&mut self, kind: u8, m: i32, len: f32, v: f32, pan: f32) {
-        if self.notes.len() >= 48 {
+        if self.notes.len() >= 64 {
             return;
         }
         self.seed = self.seed.wrapping_mul(1664525).wrapping_add(1013904223);
-        self.notes.push(Note { kind, f: hz(m) / self.rate, p: 0.0, q: 0.0, t: 0.0, len, v, pan, lp: 0.0, seed: self.seed | 1 });
+        self.notes.push(Note {
+            kind,
+            f: hz(m) / self.rate,
+            p: 0.0,
+            q: 0.0,
+            t: 0.0,
+            len,
+            v,
+            pan,
+            lp: 0.0,
+            res: [0.0; 4],
+            seed: self.seed | 1,
+        });
     }
     /// Queue whatever starts on this eighth note.
     fn beat(&mut self) {
         let p = &SCORE[self.piece];
+        if matches!(p.name, "hunt" | "reckoning") {
+            return self.hunt();
+        }
         let e8 = 30.0 / p.bpm;
         let (bar, k) = (self.eighth / 8, self.eighth % 8);
         let deg = |d: i32| p.key + p.scale[(d - 1).rem_euclid(7) as usize] + (d - 1).div_euclid(7) * 12;
@@ -738,16 +808,18 @@ impl Mixer {
         for fr in out.chunks_mut(channels.max(1)) {
             // change of track: fade, then start over
             if self.next != self.piece {
-                self.fade -= dt * 0.9;
+                // out of silence, straight in
+                self.fade -= if SCORE[self.piece].name.is_empty() { 1.0 } else { dt * 0.9 };
                 if self.fade <= 0.0 {
                     self.piece = self.next;
-                    self.eighth = 0;
+                    self.eighth = if SCORE[self.piece].name == "reckoning" { hunt::RECKONING } else { 0 };
                     self.wait = 0.25;
                     self.notes.clear();
                     self.fade = 0.0
                 }
             } else if self.fade < 1.0 {
-                self.fade = (self.fade + dt * 0.8).min(1.0)
+                let rise = if SCORE[self.piece].bpm == hunt::BPM { 5.0 } else { 0.8 };
+                self.fade = (self.fade + dt * rise).min(1.0)
             }
             let (mut l, mut r) = (0.0f32, 0.0f32);
             if self.music > 0.0 {
@@ -795,6 +867,75 @@ impl Mixer {
                             let x = n.seed as f32 / u32::MAX as f32 * 2.0 - 1.0;
                             n.lp += (x - n.lp) * 0.5;
                             (x - n.lp, (-t / n.len * 2.0).exp())
+                        }
+                        // a wheel on gut strings: two of them not quite agreeing, through a small wooden box
+                        9 => {
+                            n.q = (n.q + n.f * 1.006).fract();
+                            let x = osc(Saw, n.p) + osc(Saw, n.q);
+                            n.lp += (x - n.lp) * 0.16;
+                            let y = vowel(&mut n.res, n.lp, 620.0 * dt, 1500.0 * dt);
+                            (n.lp * 0.5 + y * 0.7, (t * 30.0).min(1.0) * rel(n.len, 0.06))
+                        }
+                        // a fiddle, dug into
+                        10 => {
+                            let vib = (t * 36.0).sin() * 0.006 * ((t - 0.12) * 5.0).clamp(0.0, 1.0);
+                            n.p = (n.p + n.f * vib).fract();
+                            let x = osc(Saw, n.p) * (1.0 + 0.5 * (-t * 22.0).exp());
+                            n.lp += (x - n.lp) * 0.42;
+                            let y = vowel(&mut n.res, n.lp, 1100.0 * dt, 2600.0 * dt);
+                            (n.lp * 0.55 + y * 0.6, (t * 55.0).min(1.0) * rel(n.len, 0.07))
+                        }
+                        // the big drum: a skin as wide as a table
+                        11 => {
+                            n.seed ^= n.seed << 13;
+                            n.seed ^= n.seed >> 17;
+                            n.seed ^= n.seed << 5;
+                            let x = n.seed as f32 / u32::MAX as f32 * 2.0 - 1.0;
+                            n.lp += (x - n.lp) * 0.09;
+                            let body = ((n.f / dt * 0.85 * t - 1.9 * (-t * 22.0).exp()) * TAU).sin();
+                            (body + n.lp * 2.2 * (-t * 30.0).exp(), (t * 700.0).min(1.0) * (-t / n.len * 3.4).exp())
+                        }
+                        // a smaller one, hit with a stick
+                        12 => {
+                            n.seed ^= n.seed << 13;
+                            n.seed ^= n.seed >> 17;
+                            n.seed ^= n.seed << 5;
+                            let x = n.seed as f32 / u32::MAX as f32 * 2.0 - 1.0;
+                            n.lp += (x - n.lp) * 0.35;
+                            let body = ((n.f / dt * t - 1.1 * (-t * 40.0).exp()) * TAU).sin();
+                            (body * 0.9 + n.lp * (-t * 60.0).exp(), (-t / n.len * 3.6).exp())
+                        }
+                        // brass, opening as it swells
+                        13 => {
+                            n.q = (n.q + n.f * 1.003).fract();
+                            let x = osc(Saw, n.p) + osc(Saw, n.q);
+                            n.lp += (x - n.lp) * (0.05 + 0.16 * (t * 7.0).min(1.0) * (-t * 1.6).exp());
+                            (n.lp, (t * 26.0).min(1.0) * rel(n.len, 0.12))
+                        }
+                        // iron
+                        14 => {
+                            n.q = (n.q + n.f * 1.414).fract();
+                            let x = osc(Sin, n.p + osc(Sin, n.q) * 0.7 * (-t * 1.2).exp());
+                            (x, (-t * 2.4).exp())
+                        }
+                        // voices from the chest: a bright open vowel, arrived at from just underneath
+                        15 => {
+                            let scoop = -0.035 * (-t * 16.0).exp();
+                            let vib = (t * 33.0).sin() * 0.007 * ((t - 0.25) * 3.0).clamp(0.0, 1.0);
+                            n.p = (n.p + n.f * (scoop + vib)).fract();
+                            n.q = (n.q + n.f * (1.005 + scoop + vib * 0.6)).fract();
+                            let x = osc(Saw, n.p) + osc(Saw, n.q);
+                            n.lp += (x - n.lp) * 0.3;
+                            let y = vowel(&mut n.res, n.lp, 820.0 * dt, 1350.0 * dt);
+                            (y * 0.95 + n.lp * 0.16, (t * 16.0).min(1.0) * rel(n.len, 0.16))
+                        }
+                        // and a shout
+                        16 => {
+                            n.p = (n.p + n.f * 0.25 * (-t * 9.0).exp()).fract();
+                            let x = osc(Saw, n.p) * 2.0;
+                            n.lp += (x - n.lp) * 0.4;
+                            let y = vowel(&mut n.res, n.lp, 560.0 * dt, (1900.0 - 1500.0 * t) * dt);
+                            (y * 1.2, (t * 60.0).min(1.0) * rel(n.len, 0.09))
                         }
                         _ => (((60.0 * t - 26.0 * (-t * 30.0).exp()) * TAU).sin(), (-t * 16.0).exp()),
                     };

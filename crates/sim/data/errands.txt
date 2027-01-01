@@ -659,3 +659,31 @@ notice: There are three bowls in the Mausoleum that nobody put a lid on.
 * She takes hers off. She turns it round, until you can see the two small holes where a pin used to go.
 - [sad]...She told me that she'd lost it at work.
 - Would you ask Hesper to come? I'll bring a chair. I think that there are two people who ought to be introduced.
+
+[hunter] sable - | day:1 | Two Swords | g:1200,honey:3
+notice: A man with two swords has come to town, about something under the Mausoleum.
+> talk sable :: Warn Sable that a man with two swords is coming.
+- Two? What does he do when he meets a third person?
+- I've read about his kind. They turn up, and they frown, and they send you a bill. And then there's nobody left to ask what it wanted.
+- [sad]...But I couldn't think of the kettle's name this morning. I had to call it 'you'. I've had that kettle for eleven years.
+- Go and hear what he's got to say. I shan't come. Tell him that I'm busy. With something dangerous.
+> flag hunter_asked :: Talk to Torsten at his camp, in the clearing in the Whisperwood.
+> count signs_read 3 :: Look for three things that have gone quiet outside the Mausoleum, and tell Sable.
+- Snails, and a hand, and a pool that keeps the splash.
+- I've been sitting on top of it. Every Thursday. I took it a CUSHION.
+- [sad]Tell the man with the swords. Don't tell him that I was frightened. Tell him that I was thorough.
+> flag hunter_named :: Tell Torsten about the three signs.
+> talk hesper :: Ask Hesper what the last Listener used to say about the cellar.
+- There wasn't a cellar, dear. There was a bowl. It was under the floor, where she sat. She used to rest her feet on the lid.
+- I asked her whose it was. She said, 'That one isn't yours, poppet. That one's ours.' I thought that she meant hers and mine.
+- [sad]She meant the Listeners, didn't she? Everybody told them everything. And where were THEY supposed to put it?
+> bring silver_bar:1 sable :: Bring Sable a silver bar for the oil.
+- It's got to be 'as fine as flour'. I asked him which flour. He said, 'Hm.'
+- There's goose fat in it. GOOSE fat. I asked him where he'd studied. He said, 'On a hill.'
+> bring bat_wing:3 sable :: Bring Sable 3 bat wings for the draught.
+- His recipe says, 'Boil it until it stops objecting.' That isn't an instruction. That's a mood.
+- It would kill you or me, and it only gives him a headache. I've watered yours down nine times, and put honey in.
+- [happy]He tried it. He said that it was the best he'd ever had. Then he went behind the hedge and was sick. I think that he meant it.
+- Come here after dark, when you're ready. Bring a coat.
+> flag hunter_brewed :: Go to the Whisperwood after dark, and help Sable and Torsten with the pot.
+> flag unsaid_done :: Meet Torsten in the Mausoleum after eight in the evening. Bring a weapon.

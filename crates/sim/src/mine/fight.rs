@@ -44,6 +44,9 @@ impl World {
             self.ev.push(Ev::Fx("spark", MapId::Mine, x, y));
             return self.hurt_mon(i, (d * 0.25).round().max(1.0) as i32, false, (b.push.0 * 0.4, b.push.1 * 0.4));
         }
+        if kind.id == "unsaid" && self.readied("hunter_oil") {
+            d *= 1.3
+        }
         let d = d.round().max(1.0) as i32;
         self.sfx(if crit { "crit" } else { "hit" });
         self.ev.push(Ev::Bits(x, y, kind.col.0, if crit { 7 } else { 3 }));
@@ -132,7 +135,7 @@ impl World {
         }
         *self.stats.entry(format!("slain_{}", k.id)).or_default() += 1;
         let luck = self.luck();
-        if self.rng.chance(0.55 + luck) {
+        if !k.loot.is_empty() && self.rng.chance(0.55 + luck) {
             let n = self.rng.range(1, 2) as u32;
             self.drop_px(x, y, Stack::new(it(k.loot), n))
         }
@@ -164,7 +167,9 @@ impl World {
                 m.shots.clear();
                 m.bolts.clear()
             }
-            if self.flag("flame_frost") {
+            if k.id == "unsaid" {
+                self.start_event("unsaid_end")
+            } else if self.flag("flame_frost") {
                 self.give(Stack::new(it("first_light"), 1));
                 self.start_event("isolde")
             } else {
@@ -191,6 +196,7 @@ impl World {
             + if self.charm("limpet_ring") { 3 } else { 0 }
             + if self.charm("iron_buckler") { 4 } else { 0 };
         let d = (d - def).max(1);
+        let d = if self.readied("hunter_ward") { (d as f32 * 0.6).ceil() as i32 } else { d };
         self.p.health -= d as f32;
         self.p.hurt = 0.9;
         self.p.act = None;

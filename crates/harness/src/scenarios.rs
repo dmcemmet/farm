@@ -768,6 +768,42 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(r.g.store.read("save1").as_deref() == Some("rubbish"), "the second is gone");
         Ok(())
     }),
+    ("any scene can be watched from the title, and nothing is saved", || {
+        let mut r = Rig::new(1280, 720);
+        r.run(30);
+        r.click_on("scenes");
+        r.run(5);
+        want!(r.g.screen == Screen::Title(Page::Scenes), "it goes to {:?}", r.g.screen);
+        r.g.watch("sable_2");
+        r.run(60);
+        want!(r.g.w.scene.is_some(), "nothing is on");
+        for _ in 0..4000 {
+            if r.g.screen != Screen::Play {
+                break;
+            }
+            if r.g.talk.as_ref().is_some_and(|t| !t.choices.is_empty()) {
+                // the mouse was last, so the first press of a key only shows where you are
+                r.tap(Act::Down)
+            }
+            if r.g.talk.is_some() {
+                r.tap(Act::Interact)
+            }
+            r.step()
+        }
+        want!(
+            r.g.screen == Screen::Title(Page::Scenes),
+            "it doesn't come back to the list: {:?}, {:?}",
+            r.g.w.scene.as_ref().map(|s| (&s.id, s.pc, s.wait)),
+            r.g.talk.as_ref().map(|t| &t.text)
+        );
+        r.g.watch("the_flood");
+        r.run(60);
+        r.tap(Act::Back);
+        r.run(5);
+        want!(r.g.screen == Screen::Title(Page::Scenes), "there's no way out");
+        want!((0..3).all(|i| r.g.store.read(&format!("save{i}")).is_none()), "it saved something");
+        Ok(())
+    }),
     ("a damaged save falls back to the start of the day", || {
         let dir = std::env::temp_dir().join(format!("wickmere-test-{}", std::process::id()));
         let mut r = Rig::world(0, 9, 10.0).at(Farm, 44, 23, Dir::Down);

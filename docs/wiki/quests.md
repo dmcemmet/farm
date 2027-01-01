@@ -46,13 +46,14 @@ It begins in the square, in the first spring.
 
 ## Old secrets
 
-One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, and one in the Whisperwood, in the second summer.
+One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, one in the Whisperwood, in the second summer, and one with a knock at your gate, some weeks after that.
 
 | Quest | What to do | Reward |
 |---|---|---|
 | **The Lamp by the Gate** | Silas won't light the lamp by the graveyard. Find out what he put in it, and who ought to have been told. | 2500g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
 | **The Keepers Below** | There's a temple under the sixtieth floor of the mine, and Alder has waited a long time to hear about it. | 3000g, <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
 | **What the Wood Was Keeping** | The Whisperwood has gone quiet. Something behind Sable's cottage used to listen, and now it's waiting. | 2500g, <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
+| **The Man with Two Swords** | People are losing words, one at a time. Torsten Vey thinks that something has woken up under the Mausoleum, and he'd like to find out what it is before he draws anything. | 3000g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
 
 ## Repairs
 

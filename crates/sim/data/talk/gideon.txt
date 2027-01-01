@@ -75,6 +75,8 @@ hot: I've been in a desert. This is worse. In a desert nobody asks you if it's h
 a+hot: It's like an oven, in that tent. I know what I'm talking about. I've camped in an oven. It was a large one, and it was off.
 b+hot: The river's nearly warm. I'm sitting in it with my hat on, and I'm calling it fieldwork.
 c+hot: There's a cold breath coming off the mine today. I went up and stood in it. Not IN it. Near it. You'd have been proud of me.
+f.hunter_here: We compared scars. I won on the arms, and he won on everything else. He's seen a wyvern, @. A real one. He said that it was 'all right'.
+f.hunter_done: I asked Torsten how to draw the Unsaid. He took the pencil, and he drew a woman sitting down. I've left the page like that.
 == The Field Guide :: Gideon showed you the book that he's making.
 - You can look at it, if your hands are dry. 'A Field Guide to What Lives Underneath.' It's not finished. It's got two hundred and six in it, and I've left the back open.
 * Every page has a creature on it, drawn so finely that you could count the hairs. Round the edges there are little notes. 'Shy.' 'Likes cheese.' 'Do NOT whistle.'

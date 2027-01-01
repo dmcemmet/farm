@@ -89,6 +89,20 @@ Begins in the Whisperwood in the second summer. Until then a few people let some
 | **No Handle** | in [the Hush](places.md#hush), after *All It Wanted Was Manners* | An old court in the trees, and a door that was made to be easy to open. |
 | **I Hope She Is Tall** | in [The Mausoleum](places.md#listening), after *Three Without a Lid*, 8 am to 1 am | Hesper has something to say to a wall, more than seventy years late. |
 
+### The man with two swords
+
+Begins at your own gate, three weeks after you first see the Mausoleum, once Hesper has talked to the wall. You can't miss it. Whichever of the three things you have Sable and Torsten make, it's yours for the fight; and what you say at the end of it is up to you.
+
+| Scene | When | What happens |
+|---|---|---|
+| **Bread, Mostly** | in [Wickfield Farm](places.md#farm), three weeks after finding the Mausoleum, after *I Hope She Is Tall*, 6 am to 8 pm | A man with yellow eyes reads every card on the board, and can't find the ones about monsters. |
+| **Heel First** | at his camp in the Whisperwood, the first time | Torsten Vey tells you how he works. It's mostly reading. |
+| **Two Cats on One Wall** | at his camp, when you have read the three signs | Torsten knows what it's called, and Sable comes to complain about the horse. |
+| **Stir Until You Are Sorry** | in [the Whisperwood](places.md#forest), during *The Man with Two Swords*, 7 pm to 2 am | A witch, a monster hunter, and one pot. You choose what it makes. |
+| **Forty-One Steps** | in [The Mausoleum](places.md#listening), during *The Man with Two Swords*, 8 pm to 2 am | What was under the Listener's seat. |
+| **How Are You?** | when the Unsaid is beaten | What was inside the Unsaid, and what you do about it. |
+| **The Mare Likes the Clearing** | in [Wickfield Farm](places.md#farm), after *Two Swords*, 6 am to 8 pm | People walk with pies. |
+
 ### Ten years
 
 The town's own story goes on for ten years after you arrive.

@@ -82,6 +82,8 @@ y4+b: Caspian says that I've got a 'nose for a story'. I told him that I've got 
 f.varley_here+!f.varley_over: I'm watching Mr Varley for the good of the town. So far he's had soup, looked at the sea, and been sad. I've written it all down.
 f.varley_over: I was right about Mr Varley. I wrote 'sad' on the first day. Nobody ever reads my notes until it's over.
 hot: I'm measuring how long a puddle lives. That one was called Gerald.
+f.hunter_here: He let me HOLD the bread one! It's so HEAVY! I can't feel my arm!
+f.hunter_done: When I grow up I'm going to have two swords. Pim can have the bread one.
 == Case Number Ten :: Poppy is investigating the blank space on the memorial.
 - I'm glad you're here, because I need somebody tall for case number ten. It's called The Empty Space.
 - The memorial's got a gap in the names, and you can feel with your finger that someone took one OFF. But why would you put a name up, and then take it off again?

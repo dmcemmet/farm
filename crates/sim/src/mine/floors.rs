@@ -46,10 +46,18 @@ impl World {
     pub(crate) fn floor_seed(&self) -> u64 {
         self.seed ^ (self.day as u64) << 20
     }
+    /// The same floor again, for as long as the day lasts.
+    pub(crate) fn floor_plan(&self, kind: FloorKind, floor: u32) -> (Map, (i32, i32)) {
+        match kind {
+            FloorKind::Temple => temple::hall(),
+            FloorKind::Under => crate::hunter::undercroft(),
+            _ => generate(self.floor_seed(), floor),
+        }
+    }
     pub fn enter_floor(&mut self, floor: u32) {
         let floor = floor.clamp(1, 100);
         let holy = floor == self.temple_floor();
-        let (map, start) = if holy { temple::hall() } else { generate(self.floor_seed(), floor) };
+        let (map, start) = self.floor_plan(if holy { FloorKind::Temple } else { FloorKind::Normal }, floor);
         let mut r = Rng::mix(&[self.seed, self.day as u64, floor as u64, 9]);
         if self.p.map == MapId::Mine {
             self.sweep(48.0)
@@ -223,8 +231,19 @@ impl World {
         if kind == FloorKind::Boss && !self.flag("isolde_free") {
             mons.push(spawn(15, (13, 7), floor, &mut r));
         }
-        self.mine =
-            Some(Box::new(Mine { floor, map, mons, shots: vec![], bolts: vec![], count: 0, stop: 0.0, kind, ladder, start }));
+        self.mine = Some(Box::new(Mine {
+            floor,
+            map,
+            mons,
+            shots: vec![],
+            bolts: vec![],
+            count: 0,
+            stop: 0.0,
+            kind,
+            ladder,
+            start,
+            friend: None,
+        }));
         self.warp(MapId::Mine, start.0, start.1);
         self.warp_cool = 0.8;
         self.p.dir = Dir::Down;
@@ -542,7 +561,7 @@ impl World {
     }
 }
 
-pub(super) fn spawn(kind: usize, p: (i32, i32), floor: u32, r: &mut Rng) -> Mon {
+pub(crate) fn spawn(kind: usize, p: (i32, i32), floor: u32, r: &mut Rng) -> Mon {
     let k = &MONSTERS[kind];
     let hp = if k.ai == Ai::Boss { k.hp } else { k.hp + k.hp * ((floor - 1) % 20) as i32 / 30 };
     Mon {

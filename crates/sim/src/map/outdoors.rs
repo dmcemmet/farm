@@ -684,6 +684,10 @@ pub(super) fn forest() -> Map {
     m.path(&[(0, 30), (10, 30)], 3, G::Dirt);
     m.rect(0, 29, 3, 3, G::Dirt);
     m.prop("briar", 2, 29, 2, 3, false);
+    // somewhere for a man with a horse to stop
+    let (f, h) = (crate::hunter::FIRE, crate::hunter::MARE);
+    m.prop("hunterfire", f.0, f.1, 1, 1, false);
+    m.prop("mare", h.0, h.1, 2, 1, false);
     m.exit(0..=0, 29..=31, Hush, 44, 20);
     m.exit(40..=42, 0..=0, Farm, 38, 54);
     m.exit(63..=63, 40..=42, Beach, 1, 14);
@@ -1019,6 +1023,9 @@ pub(super) fn hush() -> Map {
     }
     m.exit(45..=45, 20..=22, Forest, 1, 29);
     m.border("bigtree", "bush", 3);
+    for (k, (x, y)) in [(18, 14), (30, 18), (29, 30)].into_iter().enumerate() {
+        m.prop("quietsign", x, y, 1, 1, false).var = k as u32
+    }
     m.spot("court", 20, 17);
     m.spot("pool", 28, 30);
     m.landscape(

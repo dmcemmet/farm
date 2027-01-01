@@ -463,6 +463,18 @@ pub fn charm(id: &str) -> Option<Img> {
             im.line(6, 7, 7, 12, c[3]);
             im.line(11, 8, 9, 13, c[1])
         }
+        "heron_medal" => {
+            let c = ramp(0xb8bcc4);
+            im.line(3, 0, 7, 5, c[1]);
+            im.line(12, 0, 8, 5, c[1]);
+            im.ell(7.5, 10.0, 5.4, 5.2, c[1]);
+            im.ell(7.5, 10.0, 4.4, 4.2, c[3]);
+            im.ell(7.5, 10.4, 3.4, 3.2, c[2]);
+            // neck, beak, wing and one leg
+            for (x, y, w, h) in [(6, 7, 2, 1), (4, 8, 3, 1), (7, 8, 1, 2), (7, 10, 4, 2), (8, 12, 2, 1), (8, 13, 1, 1)] {
+                im.rect(x, y, w, h, rgb(0x3c4450))
+            }
+        }
         "limpet_ring" => {
             let c = ramp(0x88a8a4);
             im.ell(8.0, 10.5, 5.0, 4.4, c[2]);

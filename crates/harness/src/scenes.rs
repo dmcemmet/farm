@@ -26,6 +26,14 @@ fn hush() -> Rig {
     r.g.w.flags.insert("hush_open".into());
     r
 }
+/// Torsten is about, and his business has got as far as this.
+fn hunted(leg: u32) -> Rig {
+    let mut r = hush();
+    let w = &mut r.g.w;
+    w.flags.extend(["hush_done", "hunter_here"].map(String::from));
+    w.errands.insert("hunter".into(), (leg, 0));
+    r
+}
 fn hot(mut r: Rig) -> Rig {
     r.g.w.weather = Weather::Heat;
     done(r)
@@ -347,6 +355,7 @@ pub const SCENES: &[Scene] = &[
         r.settle();
         r
     }),
+    ("title_scenes", || title(Page::Scenes)),
     ("title_credits", || title(Page::Credits)),
     ("opening", || opening("find it a shelf")),
     ("opening_letter", || opening("your name")),
@@ -612,6 +621,30 @@ pub const SCENES: &[Scene] = &[
     ("scene_thorns", || upto("hush_opens", 11.0, "'Bring them")),
     ("scene_hush", || upto("hush_found", 11.0, "There isn't a lock")),
     ("scene_hat", || upto("hush_hat", 15.0, "And there was this HAT")),
+    ("scene_swords", || upto("hunter_comes", 11.0, "Torsten Vey.")),
+    ("scene_camp", || upto("hunter_name", 17.0, "They look at each other")),
+    ("scene_pot", || upto("hunter_brew", 20.0, "...That's better")),
+    ("scene_stair", || upto("hunter_down", 20.5, "This is your last")),
+    ("scene_heron", || upto("hunter_goes", 8.0, "With a pie")),
+    ("camp_hunter", || done(hunted(0).at(Forest, 37, 30, Dir::Left))),
+    ("hush_signs", || done(hunted(2).at(Hush, 27, 29, Dir::Right))),
+    ("under", || {
+        let mut r = under();
+        r.g.w.p.y -= 50.0;
+        r.run(60);
+        r
+    }),
+    ("duel_spin", || {
+        duel(|s| {
+            s.pc > 0
+                && s.duel.beast.as_deref() == Some("rear")
+                && s.actors.iter().any(|a| a.spin && a.swing > 0.1 && a.swing < 0.22)
+        })
+    }),
+    ("duel_leap", || duel(|s| s.duel.beast.as_deref() == Some("lunge") && s.actors.iter().any(|a| a.z > 11.0))),
+    ("duel_scream", || duel(|s| s.duel.beast.as_deref() == Some("scream") && s.duel.since > 0.8)),
+    ("duel_cut", || duel(|s| s.duel.beast.as_deref() == Some("held") && s.actors.iter().any(|a| a.z > 40.0))),
+    ("duel_split", || duel(|s| s.duel.beast.as_deref() == Some("split") && s.duel.since > 1.25)),
     ("briar", || done(Rig::world(1, 14, 11.0).at(Forest, 6, 30, Dir::Left))),
     ("hush_road", || done(hush().at(Hush, 37, 21, Dir::Left))),
     ("hush_court", || done(hush().at(Hush, 20, 17, Dir::Up))),
@@ -1043,6 +1076,9 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
     for f in ["varley_here", "varley_mast"].iter().take(if id == "varley_comes" { 0 } else { 2 }) {
         r.g.w.flags.insert(f.to_string());
     }
+    if id.starts_with("hunter") && id != "hunter_comes" {
+        r.g.w.flags.insert("hunter_here".into());
+    }
     r.g.w.start_event(id);
     for _ in 0..2400 {
         if r.g.w.scene.is_none() || r.g.talk.as_ref().is_some_and(|t| t.text.starts_with(line)) {
@@ -1054,6 +1090,38 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
         r.step();
     }
     r.run(90);
+    r
+}
+
+/// Down the stair with Torsten, and the thing already awake.
+pub fn under() -> Rig {
+    let mut r = hunted(8);
+    let w = &mut r.g.w;
+    w.p.inv[3] = Some(Stack::new(it("keepers_glaive"), 1));
+    w.seen_events.insert("hunter_down".into());
+    w.min = 20.5 * 60.0;
+    w.p.map = Listening;
+    w.interact(sim::hunter::STAIR);
+    r.run(150);
+    r.g.w.p.health = r.g.w.p.max_health;
+    r
+}
+/// The last fight, stopped at the moment asked for.
+fn duel(when: fn(&sim::event::Scene) -> bool) -> Rig {
+    let mut r = under();
+    if let Some(m) = &mut r.g.w.mine {
+        m.mons.clear()
+    }
+    r.g.w.start_event("unsaid_end");
+    for _ in 0..4000 {
+        if r.g.w.scene.as_ref().is_none_or(when) {
+            break;
+        }
+        if r.g.talk.is_some() {
+            r.tap(Act::Interact)
+        }
+        r.step()
+    }
     r
 }
 

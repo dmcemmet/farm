@@ -430,10 +430,15 @@ pub fn draw(
     // place name and mine floor
     if let Some(m) = &w.mine {
         if w.p.map == MapId::Mine {
-            cx.text_out(8, 8, &format!("Floor {}  {}", m.floor, sim::mine::BIOMES[sim::mine::biome(m.floor) as usize]), CREAM);
+            let place = if m.kind == sim::mine::FloorKind::Under {
+                "Under the Mausoleum".to_string()
+            } else {
+                format!("Floor {}  {}", m.floor, sim::mine::BIOMES[sim::mine::biome(m.floor) as usize])
+            };
+            cx.text_out(8, 8, &place, CREAM);
             if let Some(b) = m.mons.iter().find(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead) {
                 let bw = 190;
-                cx.text_out((vw - 60) / 2, 10, "The Gloam", 0xfff0d8b0);
+                cx.text_out((vw - 60) / 2, 10, b.k().name, 0xfff0d8b0);
                 let a = r((vw - bw) / 2, 22, bw, 9);
                 cx.fill(r(a.x - 1, a.y - 1, a.w + 2, a.h + 2), 0xff1c1414);
                 cx.bar(a, b.hp as f32 / b.max as f32, 0xc06838)

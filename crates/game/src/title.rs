@@ -14,6 +14,8 @@ pub enum Page {
     Options,
     Erase(usize),
     Credits,
+    /// Every scene in the story, to watch again or to check.
+    Scenes,
     Controls,
     /// Whether to go back to the settings afterwards.
     Updates(bool),
@@ -38,6 +40,8 @@ pub struct TitleMem {
     pub controls: usize,
     /** Controls were opened from the front page. */
     pub straight: bool,
+    /// Which part of the story the list of scenes is open at.
+    pub part: usize,
     /// There is a place left for another farm.
     pub room: bool,
 }
@@ -230,6 +234,9 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                         }
                     }
                 }
+                if cx.button("scenes", r(vw - 96, vh - 24, 90, 18), "Cutscenes") {
+                    next = Page::Scenes
+                }
                 cx.text_out(6, vh - 14, concat!("v", env!("CARGO_PKG_VERSION")), CREAM);
             }
             Page::Load | Page::Erase(_) => {
@@ -311,6 +318,11 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                     next = Page::Main
                 }
             }
+            Page::Scenes => {
+                if let Some(i) = scenes(cx, &mut tm.part, &mut next) {
+                    act = Some((4, i))
+                }
+            }
             Page::Create => create(cx, tm, &mut g.settings.she, &mut next, &mut act),
         }
         cx.draw_tip();
@@ -329,6 +341,10 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
             g.store.remove(&format!("save{i}"));
             g.title.refresh(g.store.as_ref());
             next = if g.title.saves.iter().any(|s| s.is_some()) { Page::Load } else { Page::Main }
+        }
+        Some((4, i)) => {
+            g.watch(&sim::DATA.events[i].id);
+            return;
         }
         Some((3, _)) => g.toast("There's room for three farms. Remove one to start another.".into()),
         Some((2, _)) => {
@@ -366,4 +382,38 @@ fn create(cx: &mut Cx, tm: &mut TitleMem, she: &mut bool, next: &mut Page, act: 
     if cx.button("go", r(b.x2() - 130, b.y2() - 17, 130, 18), "Move to Wickmere") {
         *act = Some((2, 0))
     }
+}
+
+/// The parts of the story down the left, and the scenes in one of them on the right.
+fn scenes(cx: &mut Cx, part: &mut usize, next: &mut Page) -> Option<usize> {
+    use sim::reel;
+    let a = r(cx.w() / 2 - 196, cx.h() / 2 - 107, 392, 214);
+    cx.window(a, "Cutscenes");
+    let b = a.inset(11);
+    for (i, t) in reel::PARTS.iter().enumerate() {
+        let row = r(b.x, b.y + 7 + i as i32 * 17, 146, 16);
+        let q = cx.row(key("part", &[i as u32]), row);
+        if q.click {
+            *part = i
+        }
+        if *part == i && !q.hot {
+            cx.fill(row, 0x28d8c8a4)
+        }
+        cx.text_fit(row.x + 6, row.y + 4, row.w - 12, t, if *part == i { INK } else { SOFT })
+    }
+    let v: Vec<_> = sim::DATA.events.iter().enumerate().filter(|e| reel::part(e.1) == reel::PARTS[*part]).collect();
+    let la = r(b.x + 156, b.y + 7, b.w - 158, 170);
+    let mut pick = None;
+    let s = cx.list(&format!("sc{part}"), la, v.len(), 10);
+    for (k, (i, e)) in v.iter().enumerate().skip(s).take(10) {
+        let row = r(la.x, la.y + (k - s) as i32 * 17, la.w - 8, 16);
+        if cx.row(key(&format!("sc{part}"), &[k as u32]), row).click {
+            pick = Some(*i)
+        }
+        cx.text_fit(row.x + 6, row.y + 4, row.w - 12, reel::title(&e.id), INK)
+    }
+    if cx.button("bk", r(b.x + b.w / 2 - 40, b.y2() - 15, 80, 17), "Back") || cx.inp.hit(Act::Back) {
+        *next = Page::Main
+    }
+    pick
 }

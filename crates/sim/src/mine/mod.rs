@@ -50,7 +50,7 @@ macro_rules! mk {
     };
 }
 
-pub const MONSTERS: [MonKind; 16] = [
+pub const MONSTERS: [MonKind; 17] = [
     mk!("slime", "Moss Slime", Hop, 24, 8, 78.0, 4, "slime_goo", 0, (0x68c860, 0xc0ffb0)),
     mk!("bat", "Cave Bat", Fly, 18, 9, 62.0, 5, "bat_wing", 0, (0x6e5860, 0xb89a98)),
     mk!("clod", "Rock Clod", Ambush, 36, 10, 48.0, 7, "clod_core", 0, (0x9aa0ac, 0xf0a870)),
@@ -67,6 +67,7 @@ pub const MONSTERS: [MonKind; 16] = [
     mk!("shade", "Gloamling", Shade, 340, 20, 84.0, 28, "gloam_wisp", 4, (0x4c4250, 0xf0c070)),
     mk!("ghostbat", "Pale Flit", Fly, 310, 18, 88.0, 24, "gloam_wisp", 4, (0xb8c0c8, 0xffffff)),
     mk!("gloam", "The Gloam", Boss, 4500, 15, 40.0, 500, "gloam_wisp", 9, (0x443844, 0xf0b058)),
+    mk!("unsaid", "The Unsaid", Boss, 1500, 12, 40.0, 150, "", 9, (0xb4aca0, 0xe8d8a8)),
 ];
 
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -193,6 +194,8 @@ pub enum FloorKind {
     Boss,
     /// The one that was built, and not dug.
     Temple,
+    /// The cellar of the Mausoleum.
+    Under,
 }
 
 pub struct Mine {
@@ -208,6 +211,7 @@ pub struct Mine {
     pub kind: FloorKind,
     pub ladder: bool,
     pub start: (i32, i32),
+    pub friend: Option<crate::hunter::Friend>,
 }
 
 pub const BIOMES: [&str; 5] = ["Upper Hollows", "Tidal Caves", "Deeproot", "Cinderways", "Lantern Ruins"];

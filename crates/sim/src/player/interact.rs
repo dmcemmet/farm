@@ -32,6 +32,9 @@ impl World {
         if let Some(n) = self.npc_near(t) {
             return Some(format!("Talk to {}", DATA.npcs[n].first));
         }
+        if self.guest_near(t) {
+            return Some("Talk to Torsten".into());
+        }
         if let Some(a) = self.animal_near(t) {
             return Some(format!("Pet {}", self.animals[a].name));
         }
@@ -84,7 +87,11 @@ impl World {
     }
 
     pub fn prop_at(&self, m: MapId, x: i32, y: i32) -> Option<&Prop> {
-        self.map(m).props.iter().chain(self.pegged_out(m)).find(|p| p.covers(x, y) && prop_hint(&p.kind).is_some())
+        self.map(m)
+            .props
+            .iter()
+            .chain(self.pegged_out(m))
+            .find(|p| p.covers(x, y) && !self.unseen(&p.kind, p.var) && prop_hint(&p.kind).is_some())
     }
 
     /// With the can along and room in it: at a well or a pump, or by any water with the can in hand.
@@ -106,6 +113,9 @@ impl World {
         }
         if let Some(n) = self.npc_near(t) {
             return self.talk(n);
+        }
+        if self.guest_near(t) {
+            return self.meet_guest();
         }
         if let Some(a) = self.animal_near(t) {
             return self.pet_animal(a);
@@ -222,6 +232,11 @@ impl World {
                 }
                 .into(),
             )),
+            "quietsign" => {
+                let k = self.map(m).props.iter().find(|p| p.covers(x, y)).map_or(0, |p| p.var);
+                self.read_sign(k)
+            }
+            "mare" if !self.unseen("mare", 0) => self.toast("Minnow breathes down your neck. She smells of apples."),
             "briar" if !self.flag("hush_open") => self.toast("Thorns, as thick as your wrist. They've grown into each other, and an axe only makes them cross."),
             "harker" => self.toast("Somebody made of stone, with a hand behind one ear. Moss has grown in the ear, and it seems to help."),
             "waitseat" => self.toast("A long stone seat. It's worn into hollows, where people sat and waited for their turn."),
@@ -431,8 +446,9 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "stall" => "Browse",
         "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" | "tablet" | "epitaph" | "margery" => "Read",
         "whisperbowl" => "Listen",
-        "briar" | "harker" | "waitseat" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn" | "seachest" | "chartpapers"
-        | "bellshrine" | "quietbell" => "Look",
+        "mare" => "Stroke Minnow",
+        "quietsign" | "briar" | "harker" | "waitseat" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn" | "seachest"
+        | "chartpapers" | "bellshrine" | "quietbell" => "Look",
         "keeper" | "peg" | "mast" => "Look",
         "lantern_tower" => "Look",
         "bookcase" => "Read",

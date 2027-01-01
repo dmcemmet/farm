@@ -183,9 +183,47 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             im.rect(c + 8, ty - 8, 3, 2, ramp(0x7a4a30)[1])
         }
     }
+    // two scabbards on the back, with their hilts up over the right shoulder
+    let blades = |im: &mut Img| {
+        for (k, (wrap, steel)) in [(0x6a4630u32, 0xd8dce0u32), (0x3c3430, 0x9c9488)].into_iter().enumerate() {
+            let k = k as i32;
+            let (dx, dy) = if side { (-6 - k * 3, k * 2) } else { (k * 3 - back as i32 * k * 6, k * 2) };
+            let at = |t: i32| {
+                let y = ty - 7 + dy + t;
+                if side {
+                    (c + dx - t / 7 + 1, y)
+                } else if back {
+                    (c + 10 - t * 3 / 4 + dx, y - 1)
+                } else {
+                    (c - 12 + t / 2 - dx, y - 1)
+                }
+            };
+            let long = if back {
+                19
+            } else if side {
+                20
+            } else {
+                6
+            };
+            for t in 0..long {
+                let (x, y) = at(t);
+                let col = match t {
+                    0 => rgb(steel),
+                    1..=4 => rgb(wrap),
+                    5 => rgb(steel),
+                    _ => tone(rgb(0x4a3a30), if t % 5 == 0 { -0.9 } else { 0.2 }),
+                };
+                im.rect(x - (t == 5) as i32, y, 2 + (t == 5) as i32 * 2, 1, col)
+            }
+        }
+    };
+    if has("twoswords") && !back && pose != Pose::Bust {
+        blades(&mut im)
+    }
     let blen = match hs {
         "long" | "flow" => 21,
         "wild" => 19,
+        "tied" => 17,
         "wavy" => 14,
         "locs" => 16,
         "bob" => 12,
@@ -642,6 +680,9 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         im.ell(x - 0.6, y + 0.6, 3.6, 3.2, w[2]);
         im.rect(c - 4, ty + 6, 2, 3, w[3]);
         im.rect(c - 1, ty + 5, 1, 6, w[1]);
+    }
+    if has("twoswords") && back {
+        blades(&mut im)
     }
     if has("wings") && back {
         wings(&mut im, ty, false)
