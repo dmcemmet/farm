@@ -15,6 +15,7 @@ pub(crate) use named;
 
 pub mod arms;
 pub mod data;
+pub mod drill;
 pub mod duel;
 pub mod errand;
 pub mod event;

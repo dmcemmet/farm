@@ -392,14 +392,14 @@ place player 38 28 left
 fade in
 narrate You tell him about the snails, and the hand, and the splash that never came. He stops sharpening.
 say torsten It isn't a ghost, then. A ghost wants something to be said. This one wants it NOT to be.
-say torsten I've only ever read about it. The old books call it the Unsaid.
-say torsten Everybody puts something down, and one person picks it all up. For her whole life. And she's not allowed to tell. You'd think that it'd fade, when she's gone. It doesn't. It gets up.
+say torsten It's a strzyga. In the parish book they call her Morwen o' the Hush.
+say torsten Now and then somebody's born with two souls, and two rows of teeth. When she dies, one of them goes. The other one stays, and it's hungry. This one was fed on secrets for her whole life. So that's what she eats. Words.
 choice torsten [sad]Hm.|So it used to be a person?=a|How do you fight it?=b
 label a
-say torsten A lot of them, one after another. That's the kind that I like least.
+say torsten They always did. That's the kind that I like least.
 goto c
 label b
-say torsten With oil on the blade, and something nasty in the blood. And you keep your head down when it puts its arms out.
+say torsten With oil on the blade, and something nasty in the blood. And you keep your head down when she puts her arms out.
 label c
 say torsten I've got the recipes. I haven't got a kitchen.
 place sable 41 30 left
@@ -431,7 +431,7 @@ say torsten It's pretending. Give it a minute.
 say sable In my grandmother's book it says, 'Stir until you are sorry.'
 say torsten ...That's better than mine. Can I write that down?
 wait 0.8
-say torsten The old woman's right. Every Listener put her own in the same place, because there wasn't another. Three hundred years of them, and not one was ever asked how she was.
+say torsten The old woman's right. Every Listener took her own down there, because there wasn't anywhere else. They fed her for three hundred years, and they never knew. And nobody ever asked one of them how she was.
 say sable [sad]My grandmother ran away. She took her hat, and she ran. I've always thought that it was because she was ashamed.
 say torsten She's the only one who got out.
 wait 1.4
@@ -455,12 +455,12 @@ say sable And this is for you, @. It's a scarf. No, it doesn't do anything. It's
 say torsten Is there one for me?
 say sable Certainly not.
 narrate She's holding another one behind her back. Everybody can see it.
-say torsten After eight, then. In the stone house. Tomorrow, or whenever you're ready. Bring the best thing you've got with an edge on it. And have your supper first.
+say torsten After eight, then. In the stone house. Tomorrow, or whenever you're ready. Bring a gold sword, or something as good. She'll kill anybody who hasn't done a lot of this, so if I say no, I mean it. And bring plenty to eat.
 heart sable 30
 flag hunter_brewed
 end
 [hunter_down]
-when=map listening|leg hunter:8|hour 20-26
+when=map listening|leg hunter:8|hour 20-26|ready
 fade out
 scene listening 5 6
 place torsten 4 5 down
@@ -472,16 +472,18 @@ narrate He's moved the Listener's seat to one side. There's a flagstone under it
 say torsten This is your last chance to be somewhere else.
 wait 0.8
 say torsten No? Hm. Good.
-say torsten It'll go quiet when we get close. You won't hear me, so listen now. When it draws itself up, move. When it rests, hit it. I'll be on the other side.
-choice torsten Ready?|What if it talks?=a|After you.=b
+say torsten It'll go quiet when we get close. You won't hear me, so listen now. Her feathers are like slates. Don't waste your arm on them. When she draws herself up, move. When she's getting her breath, hit her. If you can't see her, look at the floor. And if she starts to eat, don't let her finish.
+choice torsten Ready?|What if she talks?=a|After you.=b
 label a
-say torsten It won't. That's the whole trouble with it.
+say torsten She won't. That's the whole trouble with her.
 goto c
 label b
 say torsten It always is.
 label c
 sfx door
 fade out
+lit on
+narrate He drinks something out of a little black bottle. When he looks up, his eyes aren't yellow any more. They're green, and they're shining.
 narrate There are forty-one steps. You count them. Somewhere around thirty you find that you've forgotten what comes next, and you go down the rest without.
 under
 fade in
@@ -494,16 +496,18 @@ place player 13 15 up
 place torsten 17 15 up
 beast low 15 8
 wait 0.9
-narrate It goes down. And then, very slowly, it gets up again.
+narrate She goes down. And then, very slowly, she gets up again.
 beast rise
 shake 0.6
+wait 1.6
+beast twist
 fx hush 15 9
-wait 1.3
-say torsten That was only the wrapping. Get behind the bowl. This part's mine.
+wait 1.5
 move player 11 17
 face player up
 gloom 0.62
-wait 0.6
+say torsten That's what the second soul's for. Get behind the bowl. This part's mine.
+wait 0.3
 zoom 2 17 15
 wait 0.7
 draw
@@ -514,12 +518,14 @@ zoom 1
 wait 0.4
 beast rear
 wait 0.5
+beast throw
 volley 18
 wait 0.45
 cut torsten spin
 parry
 wait 0.45
 strike
+beast held
 wait 0.25
 dash torsten 12 11
 cut torsten
@@ -537,15 +543,64 @@ dash torsten 16 12
 cut torsten spin
 strike
 shake 0.5
-wait 0.5
-beast rear
+wait 0.4
+beast crouch
+wait 0.35
+beast leap
+sfx whoosh
+shake 0.3
+wait 0.6
+gloom 0.72
+face torsten down
+wait 0.35
+face torsten up
 wait 0.45
-leap torsten 16 16 14
+dash torsten 20 14
+beast dive 16 12
+wait 0.22
+fx slam 16 12
+shake 1
+beast pant
+wait 0.3
+volley 10
+wait 0.3
+cut torsten spin
+parry
+wait 0.5
+zoom 2 18 13
+beast claw 18 13 190
+wait 0.3
+cut torsten
+fx crit 19 13
+sfx clang
+shake 0.4
+wait 0.22
+beast backclaw
+wait 0.3
+cut torsten
+fx crit 19 13
+sfx clang
+shake 0.4
+wait 0.22
+beast claw
+wait 0.26
+pace 0.4
+leap torsten 15 14 34
+pace 1
+cut torsten spin
+strike
+beast held
+wait 0.4
+zoom 1
+beast rear 14 9 150
+wait 0.6
+leap torsten 20 16 24
 beast lunge 15 13 260
 wait 0.35
 fx slam 15 14
 shake 0.9
 wait 0.6
+beast throw
 volley 7 torsten
 wait 0.2
 leap torsten 20 13 20
@@ -561,8 +616,8 @@ fx hush 15 9
 shake 0.5
 wait 0.6
 fx hush 15 9
-wait 0.5
 narrate Every lid in the room lifts at once. There isn't a sound. You can see him shout, and there isn't a sound.
+wait 0.5
 fx hush 15 9
 shake 0.8
 fling torsten 21 15 10
@@ -572,7 +627,7 @@ wait 0.5
 zoom 2 19 12.4
 beast loom 18 12 30
 wait 1.5
-narrate He's down on one knee, and it's nearly on him. You try to call his name, and there's nothing there to call it with.
+narrate He's down on one knee, and she's nearly on him. You try to call his name, and there's nothing there to call it with.
 choice player ...|Ring the bowl.=x1|Throw him your lamp.=x2
 label x1
 zoom 2 11 16
@@ -627,11 +682,11 @@ move torsten 13 11
 face player up
 face torsten right
 place listener 15 11 down
-narrate It comes apart like wet paper, in layers and layers. And in the middle of it, sitting on the floor with both hands over her mouth, there's a woman.
-say torsten That's the first of them. She built this place.
+narrate She comes apart in feathers, hundreds and hundreds of them. And where she was, sitting on the floor with both hands over her mouth, there's a woman.
+say torsten That's Morwen. The first Listener. She built this place.
 wait 0.8
 narrate He's turned the silver sword round in his hand, so that it'll be quick.
-choice torsten If we leave her, it'll get up again. I can end it. She won't feel it. It's your town. You say.|End it. She's tired.=a|Ask her how she is.=b
+choice torsten If we leave her, she'll get up again. I can end it. She won't feel it. It's your town. You say.|End it. She's tired.=a|Ask her how she is.=b
 label a
 narrate He doesn't do it standing up. He kneels first, and he puts his mouth to her ear, and he says something. Then there's only some dust, and a very old lamp.
 clear listener

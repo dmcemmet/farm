@@ -16,6 +16,8 @@ pub enum Page {
     Credits,
     /// Every scene in the story, to watch again or to check.
     Scenes,
+    /// Any part of the mine, with the right things in the bag.
+    Drill,
     Controls,
     /// Whether to go back to the settings afterwards.
     Updates(bool),
@@ -42,6 +44,8 @@ pub struct TitleMem {
     pub straight: bool,
     /// Which part of the story the list of scenes is open at.
     pub part: usize,
+    /// What is in the bag for practice.
+    pub kit: usize,
     /// There is a place left for another farm.
     pub room: bool,
 }
@@ -234,6 +238,9 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                         }
                     }
                 }
+                if cx.button("drill", r(vw - 96, vh - 45, 90, 18), "Practice") {
+                    next = Page::Drill
+                }
                 if cx.button("scenes", r(vw - 96, vh - 24, 90, 18), "Cutscenes") {
                     next = Page::Scenes
                 }
@@ -323,6 +330,11 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
                     act = Some((4, i))
                 }
             }
+            Page::Drill => {
+                if let Some(i) = drills(cx, &mut tm.kit, &mut next) {
+                    act = Some((5, i))
+                }
+            }
             Page::Create => create(cx, tm, &mut g.settings.she, &mut next, &mut act),
         }
         cx.draw_tip();
@@ -344,6 +356,10 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
         }
         Some((4, i)) => {
             g.watch(&sim::DATA.events[i].id);
+            return;
+        }
+        Some((5, i)) => {
+            g.drill(i, g.title.kit);
             return;
         }
         Some((3, _)) => g.toast("There's room for three farms. Remove one to start another.".into()),
@@ -411,6 +427,42 @@ fn scenes(cx: &mut Cx, part: &mut usize, next: &mut Page) -> Option<usize> {
             pick = Some(*i)
         }
         cx.text_fit(row.x + 6, row.y + 4, row.w - 12, reel::title(&e.id), INK)
+    }
+    if cx.button("bk", r(b.x + b.w / 2 - 40, b.y2() - 15, 80, 17), "Back") || cx.inp.hit(Act::Back) {
+        *next = Page::Main
+    }
+    pick
+}
+
+/// Which of them to try, or nothing yet.
+fn drills(cx: &mut Cx, kit: &mut usize, next: &mut Page) -> Option<usize> {
+    use sim::drill::*;
+    let a = r(cx.w() / 2 - 196, cx.h() / 2 - 107, 392, 214);
+    cx.window(a, "Practice");
+    let b = a.inset(11);
+    cx.text(b.x + 6, b.y + 11, "What's in the bag", SOFT);
+    for (i, (t, _)) in KITS.iter().enumerate() {
+        let row = r(b.x, b.y + 26 + i as i32 * 19, 146, 17);
+        let q = cx.row(key("kit", &[i as u32]), row);
+        if q.click {
+            *kit = i
+        }
+        if *kit == i && !q.hot {
+            cx.fill(row, 0x28d8c8a4)
+        }
+        cx.text_fit(row.x + 6, row.y + 5, row.w - 12, t, if *kit == i { INK } else { SOFT })
+    }
+    let y = cx.para(b.x + 6, b.y + 72, 138, KITS[*kit].1, SOFT);
+    cx.para(b.x + 6, y + 8, 138, "Nothing that happens here is saved. Climb out of the mine to come back.", SOFT);
+    let la = r(b.x + 156, b.y + 7, b.w - 158, 170);
+    let mut pick = None;
+    let s = cx.list("dr", la, DRILLS.len(), 10);
+    for (k, (t, _)) in DRILLS.iter().enumerate().skip(s).take(10) {
+        let row = r(la.x, la.y + (k - s) as i32 * 17, la.w - 8, 16);
+        if cx.row(key("dr", &[k as u32]), row).click {
+            pick = Some(k)
+        }
+        cx.text_fit(row.x + 6, row.y + 4, row.w - 12, t, INK)
     }
     if cx.button("bk", r(b.x + b.w / 2 - 40, b.y2() - 15, 80, 17), "Back") || cx.inp.hit(Act::Back) {
         *next = Page::Main

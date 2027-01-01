@@ -142,6 +142,7 @@ impl World {
                 let (e, k) = a.split_once(':').unwrap();
                 self.errands.get(e).is_some_and(|v| v.0 == k.parse::<u32>().unwrap())
             }
+            "ready" => self.not_yet().is_none(),
             "seen" => self.seen_events.contains(a),
             "flag" => self.flag(a),
             "noflag" => !self.flag(a),

@@ -2362,6 +2362,8 @@ fn the_man_with_two_swords() {
     w.min = 12.0 * 60.0;
     assert!(w.guest().unwrap().0 == MapId::Forest);
     w.give(Stack::new(it("sword"), 1));
+    w.p.xp[sim::data::S_COMBAT] = 3300;
+    w.p.tiers.insert("sword".into(), 3);
     scene_at(&mut w, "hunter_down", MapId::Listening, 20.5);
     assert!(w.p.map == MapId::Mine && w.mine.as_ref().is_some_and(|m| m.friend.is_some()), "{:?}", w.p.map);
     // a save made down there comes back to the same room

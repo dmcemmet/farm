@@ -5,7 +5,7 @@ use crate::world::*;
 use crate::TILE;
 use std::f32::consts::{FRAC_PI_2, TAU};
 
-/// A strip of winding, thrown.
+/// A feather, thrown.
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
 pub struct Rag {
     pub x: f32,
@@ -37,6 +37,9 @@ pub struct Duel {
     pub zoom: f32,
     pub zoom_to: f32,
     pub focus: (f32, f32),
+    /// He has drunk what he drinks before a fight.
+    #[serde(default)]
+    pub lit: bool,
 }
 impl Default for Duel {
     fn default() -> Self {
@@ -56,6 +59,7 @@ impl Default for Duel {
             zoom: 1.0,
             zoom_to: 1.0,
             focus: (0.0, 0.0),
+            lit: false,
         }
     }
 }
@@ -111,6 +115,7 @@ impl World {
                 d.armed = true;
                 self.sfx("clang")
             }
+            "lit" => d.lit = w[0] == "on",
             "sheathe" => d.armed = false,
             // beast what [x y [speed]]
             "beast" => {
@@ -147,7 +152,7 @@ impl World {
                 (d.sore, d.since) = (0.2, d.since);
                 let (x, y) = d.at;
                 self.ev.push(Ev::Fx("crit", self.p.map, x, y - 26.0));
-                self.ev.push(Ev::Bits(x, y - 20.0, 0xc8c0b4, 12));
+                self.ev.push(Ev::Bits(x, y - 20.0, 0x74604e, 14));
                 self.ev.push(Ev::Shake(0.3));
                 self.sfx("hit")
             }
@@ -182,6 +187,13 @@ impl World {
             _ => return None,
         }
         Some(false)
+    }
+    /// His eyes are shining: from the bottle until it's over.
+    pub fn hunting(&self) -> bool {
+        match &self.scene {
+            Some(s) => s.duel.lit || self.p.map == MapId::Mine && s.duel.beast.is_some(),
+            None => self.p.map == MapId::Mine && self.mine.as_ref().is_some_and(|m| m.friend.is_some()),
+        }
     }
     /// A fight is on, and the words have stopped.
     pub fn duelling(&self) -> bool {

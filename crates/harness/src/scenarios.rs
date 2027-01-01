@@ -804,6 +804,30 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!((0..3).all(|i| r.g.store.read(&format!("save{i}")).is_none()), "it saved something");
         Ok(())
     }),
+    ("the mine can be practised from the title, and nothing is saved", || {
+        let mut r = Rig::new(1280, 720);
+        r.run(30);
+        r.click_on("drill");
+        r.run(5);
+        want!(r.g.screen == Screen::Title(Page::Drill), "it goes to {:?}", r.g.screen);
+        for k in 0..sim::drill::DRILLS.len() {
+            r.g.drill(k, k % 2);
+            r.run(40);
+            want!(r.g.screen == Screen::Play && r.g.w.p.map == sim::MapId::Mine, "{} doesn't start", sim::drill::DRILLS[k].0);
+            r.g.keep(false)
+        }
+        // knocked out, or up the ladder, it goes back to the list
+        r.g.w.p.health = 0.0;
+        for _ in 0..600 {
+            if r.g.screen != Screen::Play {
+                break;
+            }
+            r.step()
+        }
+        want!(r.g.screen == Screen::Title(Page::Drill), "there's no way out");
+        want!((0..3).all(|i| r.g.store.read(&format!("save{i}")).is_none()), "it saved something");
+        Ok(())
+    }),
     ("a damaged save falls back to the start of the day", || {
         let dir = std::env::temp_dir().join(format!("wickmere-test-{}", std::process::id()));
         let mut r = Rig::world(0, 9, 10.0).at(Farm, 44, 23, Dir::Down);

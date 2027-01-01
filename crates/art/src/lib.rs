@@ -17,6 +17,7 @@ pub mod loot;
 pub mod props;
 pub mod room;
 pub mod ruin;
+pub mod strzyga;
 pub mod terrain;
 pub mod tools;
 pub mod wild;

@@ -8,6 +8,7 @@ use std::f32::consts::{PI, TAU};
 mod fight;
 pub(crate) mod floors;
 mod minds;
+pub mod strzyga;
 mod temple;
 use floors::spawn;
 pub use floors::TREASURE;
@@ -67,7 +68,7 @@ pub const MONSTERS: [MonKind; 17] = [
     mk!("shade", "Gloamling", Shade, 340, 20, 84.0, 28, "gloam_wisp", 4, (0x4c4250, 0xf0c070)),
     mk!("ghostbat", "Pale Flit", Fly, 310, 18, 88.0, 24, "gloam_wisp", 4, (0xb8c0c8, 0xffffff)),
     mk!("gloam", "The Gloam", Boss, 4500, 15, 40.0, 500, "gloam_wisp", 9, (0x443844, 0xf0b058)),
-    mk!("unsaid", "The Unsaid", Boss, 1500, 12, 40.0, 150, "", 9, (0xb4aca0, 0xe8d8a8)),
+    mk!("unsaid", "Morwen o' the Hush", Boss, 6000, 34, 58.0, 400, "", 9, (0x74604e, 0xc4ac8c)),
 ];
 
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -99,6 +100,16 @@ pub struct Mon {
     pub burn: (f32, i32, bool),
     /// The last flying thing that went through it.
     pub by: u32,
+    /// How many more times it will do what it's doing.
+    #[serde(default)]
+    pub more: u8,
+    /// The temper it was last seen in, what it had when it sat down to eat, and seconds until it is hungry again.
+    #[serde(default)]
+    pub mood: u8,
+    #[serde(default)]
+    pub held: i32,
+    #[serde(default)]
+    pub fed: f32,
 }
 
 /// What a monster is doing.

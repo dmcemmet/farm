@@ -22,7 +22,7 @@ impl World {
     pub(crate) fn blow(&mut self, i: usize, b: Blow) {
         let Some(m) = self.mine.as_ref().and_then(|m| m.mons.get(i)).filter(|m| m.there()) else { return };
         let (x, y, kind) = (m.x, m.y - 6.0, m.k());
-        let (state, reeling, guarded) = (m.state, m.reel > 0.0, m.guarded());
+        let (state, reeling, guarded, braced) = (m.state, m.reel > 0.0, m.guarded(), !strzyga::open(m));
         let mut d = b.dmg * (0.85 + self.rng.f() * 0.3);
         let sure = b.knack == Knack::Keen && (state == WIND || reeling);
         let crit = sure || self.rng.chance(b.crit);
@@ -44,8 +44,16 @@ impl World {
             self.ev.push(Ev::Fx("spark", MapId::Mine, x, y));
             return self.hurt_mon(i, (d * 0.25).round().max(1.0) as i32, false, (b.push.0 * 0.4, b.push.1 * 0.4));
         }
-        if kind.id == "unsaid" && self.readied("hunter_oil") {
-            d *= 1.3
+        if kind.id == "unsaid" {
+            if self.readied("hunter_oil") {
+                d *= 1.3
+            }
+            if braced {
+                // her arms are in front of her, and the feathers on them are like slates
+                d *= 0.4;
+                self.sfx("clank");
+                self.ev.push(Ev::Fx("spark", MapId::Mine, x, y - 14.0))
+            }
         }
         let d = d.round().max(1.0) as i32;
         self.sfx(if crit { "crit" } else { "hit" });
@@ -195,7 +203,9 @@ impl World {
             + if self.p.perk("ironhide") { 4 } else { 0 }
             + if self.charm("limpet_ring") { 3 } else { 0 }
             + if self.charm("iron_buckler") { 4 } else { 0 };
-        let d = (d - def).max(1);
+        // no armour is proof against her
+        let least = if self.mine.as_ref().is_some_and(|m| m.kind == FloorKind::Under) { d / 2 } else { 1 };
+        let d = (d - def).max(least);
         let d = if self.readied("hunter_ward") { (d as f32 * 0.6).ceil() as i32 } else { d };
         self.p.health -= d as f32;
         self.p.hurt = 0.9;

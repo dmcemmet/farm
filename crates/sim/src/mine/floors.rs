@@ -586,5 +586,9 @@ pub(crate) fn spawn(kind: usize, p: (i32, i32), floor: u32, r: &mut Rng) -> Mon 
         cold: false,
         burn: (0.0, 0, false),
         by: 0,
+        more: 0,
+        mood: 0,
+        held: 0,
+        fed: 0.0,
     }
 }

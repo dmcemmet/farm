@@ -171,7 +171,7 @@ pub const SCENES: [(&str, &str); 82] = [
     ("hunter_name", "Torsten knows what it's called, and Sable comes to complain about the horse."),
     ("hunter_brew", "A witch, a monster hunter, and one pot. You choose what it makes."),
     ("hunter_down", "What was under the Listener's seat."),
-    ("unsaid_end", "What was inside the Unsaid, and what you do about it."),
+    ("unsaid_end", "What was inside the strzyga, and what you do about it."),
     ("hunter_goes", "People walk with pies."),
     ("hush_hat", "Hesper has something to say to a wall, more than seventy years late."),
 ];
@@ -210,7 +210,7 @@ pub const MONSTERS: [(&str, &str); 17] = [
     ("shade", "Fades out and comes back beside you. Lampfire and weapons of light hurt it twice as much."),
     ("ghostbat", "Very pale, and dives twice."),
     ("gloam", "On the hundredth floor, once. It can't be ended without the four flames. Watch the light in its chest: rings, fans of light, long charges, and Gloamlings. Below half its health it hurries. Lampfire hurts it twice as much."),
-    ("unsaid", "In the cellar of the Mausoleum, once. It fights as the Gloam does, but Torsten fights beside you, and it's only as tough as your best weapon makes it. If you faint, he'll be there again the next evening."),
+    ("unsaid", "A strzyga: born with two souls and two rows of teeth, and one of the souls never left. She's in the cellar of the Mausoleum, once. Torsten won't take you down below combat level 6, or without a gold sword or something as good. She has three tempers. Each one begins with a burst of feathers and brings more tricks. Most of a blow is lost on her feathers, unless she's getting her breath, reeling or eating. She rakes with her claws, throws quills, and screams in rings that have one gap in them. She flies up, and comes down where her shadow is, so jump. When she's hurt she eats from the bowls to mend: hit her hard, and she's left reeling. Bring food. If you faint, Torsten will be there again the next evening."),
 ];
 
 pub const FIGHTING: &str = "## Fighting

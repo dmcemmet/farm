@@ -453,11 +453,15 @@ impl View {
     pub(super) fn monsters(&mut self, m: &Mine, c: &mut Dc, t: f32) {
         for q in &m.mons {
             let (mut x, y) = (q.x as i32, q.y as i32);
-            if !c.seen(x - 40, y - 76, 80, 80) {
+            if !c.seen(x - 60, y - 270, 120, 280) {
                 continue;
             }
             self.busy = true;
             let k = q.k();
+            if k.id == "unsaid" {
+                self.strzyga(c, q, t);
+                continue;
+            }
             let boss = k.ai == Ai::Boss;
             let reeling = q.reel > 0.0;
             let f = match q.state {
@@ -596,6 +600,10 @@ impl View {
         for s in &m.shots {
             self.busy = true;
             let (x, y) = (s.x as i32, s.y as i32);
+            if m.kind == sim::mine::FloorKind::Under {
+                super::strzyga::quill(c, s.x, s.y, (s.vx, s.vy), s.life * 3.0, t);
+                continue;
+            }
             let f = (t * 8.0) as u32 % 2;
             if s.vx == 0.0 && s.vy == 0.0 {
                 // a lick of flame left on the floor

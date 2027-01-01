@@ -162,11 +162,11 @@ A potem powiedz swojej czarownicy. Będzie chciała wiedzieć przede mną. One n
 [hunter_name]
 Opowiadasz mu o ślimakach, o dłoni i o plusku, którego nie było. Przestaje ostrzyć.
 Czyli nie duch. Duch chce, żeby coś powiedzieć. A to chce, żeby NIE mówić.
-Tylko o tym czytałem. W starych księgach nazywa się Przemilczane.
-Każdy coś zostawia, a jedna osoba to wszystko zbiera. Przez całe życie. I nikomu nie wolno jej powiedzieć. Można by myśleć, że po niej to zniknie. Nie znika. Wstaje.
+To strzyga. W księdze parafialnej zapisali ją jako Morwenę z Zacisza.
+Czasem ktoś rodzi się z dwiema duszami i dwoma rzędami zębów. Kiedy umiera, jedna dusza odchodzi. Druga zostaje i jest głodna. Tę przez całe życie karmiono sekretami. Więc to właśnie je. Słowa.
 Hm. | Czyli to był kiedyś człowiek? | Jak się z tym walczy?
-Wielu, jeden po drugim. Takich lubię najmniej.
-Z olejem na ostrzu i czymś paskudnym we krwi. A kiedy rozkłada ręce, chowasz głowę.
+One wszystkie nimi były. Takich lubię najmniej.
+Z olejem na ostrzu i czymś paskudnym we krwi. A kiedy ona rozkłada ręce, chowasz głowę.
 Przepisy mam. Kuchni nie mam.
 Na skraju światła stoi Sable. Ma na głowie kapelusz i założone ręce.
 Pana koń zjada moje naparstnice.
@@ -182,7 +182,7 @@ Przestał protestować.
 Udaje. Daj mu chwilę.
 W księdze mojej babki jest napisane: „Mieszać, aż pożałujesz”.
 ...Lepsze niż u mnie. Mogę to zapisać?
-Staruszka ma rację. Każda Słuchaczka odkładała swoje w to samo miejsce, bo innego nie było. Trzysta lat, i ani jednej nikt nie zapytał, jak się czuje.
+Staruszka ma rację. Każda Słuchaczka zanosiła swoje na dół, bo nie miała gdzie indziej. Karmiły ją przez trzysta lat i nic o tym nie wiedziały. I żadnej z nich nikt nie zapytał, jak się czuje.
 Moja babka uciekła. Wzięła kapelusz i uciekła. Zawsze myślałam, że ze wstydu.
 Tylko ona się stamtąd wydostała.
 Sable zdejmuje kapelusz, chwilę patrzy do środka i zakłada go z powrotem.
@@ -194,28 +194,29 @@ A to dla ciebie, @. Szalik. Nie, nic nie robi. Tam na dole jest ZIMNO.
 A dla mnie jest?
 Oczywiście, że nie.
 Trzyma drugi za plecami. Wszyscy go widzą.
-No to po ósmej. W kamiennym domu. Jutro albo kiedy będziesz w formie. Weź najlepsze, co masz ostrego. I najpierw zjedz kolację.
+No to po ósmej. W kamiennym domu. Jutro albo kiedy będziesz w formie. Weź złoty miecz albo coś równie dobrego. Ona zabije każdego, kto nie ma w tym wprawy, więc jak powiem „nie”, to znaczy „nie”. I weź dużo jedzenia.
 [hunter_down]
 Odsunął siedzenie Słuchaczki. Pod nim jest płyta, a w niej dwa wytarte dołki. Ktoś opierał tu nogi.
 Ostatnia szansa, żeby być gdzie indziej.
 Nie? Hm. Dobrze.
-Jak podejdziemy bliżej, zrobi się cicho. Nie usłyszysz mnie, więc słuchaj teraz. Kiedy się pręży, uciekaj. Kiedy odpoczywa, bij. Ja będę po drugiej stronie.
+Jak podejdziemy bliżej, zrobi się cicho. Nie usłyszysz mnie, więc słuchaj teraz. Pióra ma jak dachówki, szkoda na nie ręki. Kiedy się pręży, uciekaj. Kiedy łapie oddech, bij. Jak jej nie widzisz, patrz na podłogę. A jak zacznie jeść, nie daj jej skończyć.
 Możemy? | A jeśli zacznie mówić? | Ty pierwszy.
 Nie zacznie. Na tym polega cały kłopot.
 Jak zawsze.
+Wypija coś z małej czarnej buteleczki. Kiedy podnosi głowę, oczy nie są już żółte. Są zielone i świecą.
 Czterdzieści jeden schodów. Liczysz. Gdzieś koło trzydziestu zapominasz, co jest dalej, i resztę schodzisz bez liczenia.
 [unsaid_end]
 Pada. A potem powoli, bardzo powoli, wstaje.
-To było tylko opakowanie. Schowaj się za czarką. Teraz ja.
+Od tego ma drugą duszę. Schowaj się za czarką. Teraz ja.
 Hm.
 Wszystkie pokrywki podnoszą się naraz. Nic nie słychać. Widzisz, że krzyczy, i nic nie słychać.
-Klęczy na jedno kolano, a to jest już prawie przy nim. Chcesz zawołać go po imieniu, ale nie masz czym.
+Klęczy na jedno kolano, a ona jest już prawie przy nim. Chcesz zawołać go po imieniu, ale nie masz czym.
 ... | Uderz w czarkę. | Rzuć mu swoją lampę.
 Jeden czysty dźwięk. Od trzystu lat nikt niczego tu na dole nie powiedział.
 Leci przez ciemność i koziołkuje jak mała gwiazda. On jej nie łapie. Nie musi. Chciał tylko widzieć.
 ...Tu jesteś.
-Rozpada się jak mokry papier, warstwa po warstwie. A w samym środku, na podłodze, siedzi kobieta i obiema rękami zakrywa usta.
-To pierwsza z nich. Ona to zbudowała.
+Rozsypuje się w pióra, w całe setki piór. A tam, gdzie stała, na podłodze siedzi kobieta i obiema rękami zakrywa usta.
+To Morwena. Pierwsza Słuchaczka. Ona to zbudowała.
 Obrócił srebrny miecz w dłoni, żeby poszło szybko.
 Jak ją zostawimy, znowu wstanie. Mogę to zakończyć. Nic nie poczuje. To twoje miasteczko. Ty decyduj. | Zakończ to. Jest zmęczona. | Zapytaj, jak się czuje.
 Nie robi tego na stojąco. Najpierw klęka, przysuwa się do jej ucha i coś mówi. A potem jest tylko trochę kurzu i bardzo stara lampa.
