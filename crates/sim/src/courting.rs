@@ -267,7 +267,7 @@ impl World {
         told(&mut v, part(&format!("date.{id}.{}", k + 1)));
         v.extend(
             [
-                "CHOICE|Tell them about your day.=d1|Share what's in your bag.=d2|Say nothing, and hold hands.=d3",
+                "answer|Tell them about your day.=d1|Share what's in your bag.=d2|Say nothing, and hold hands.=d3",
                 "label d1",
                 "narrate You tell them all of it, and the bit with the goose twice. They want to know the goose's name.",
                 "goto d4",
@@ -280,8 +280,8 @@ impl World {
             ]
             .map(String::from),
         );
-        for l in v.iter_mut().filter(|l| l.starts_with("CHOICE")) {
-            *l = l.replacen("CHOICE", &format!("choice {id} [happy]And you? It's your turn."), 1)
+        for l in v.iter_mut().filter(|l| l.starts_with("answer")) {
+            *l = l.replacen("answer", &format!("choice {id} [happy]And you? It's your turn."), 1)
         }
         v.push(format!("emote {id} ♥"));
         told(&mut v, part(&format!("end.{}", (self.stat("dates") + 3) % 4 + 1)));
