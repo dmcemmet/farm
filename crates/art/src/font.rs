@@ -141,6 +141,7 @@ pub static GLYPHS: LazyLock<HashMap<char, Img>> = LazyLock::new(|| {
     }
     m
 });
+/// From one line of words to the next.
 pub const LINE: i32 = 11;
 /// How far above the line a letter starts: capitals with an accent need the room.
 pub fn lift(c: char) -> i32 {
@@ -151,6 +152,7 @@ pub fn lift(c: char) -> i32 {
     }
 }
 
+/// The plain letter for one the font hasn't got.
 pub fn norm(c: char) -> char {
     match c {
         '’' | '‘' => '\'',

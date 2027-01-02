@@ -69,6 +69,7 @@ pub fn spare(m: &Map, t: Spot) -> bool {
     (0..8).filter(|&i| on[i] && !on[(i + 7) % 8]).count() <= 1
 }
 
+/// Digs a floor, and the spot where you come in. It tries until it gets one that can be finished.
 pub(crate) fn generate(seed: u64, floor: u32, kind: FloorKind) -> (Map, Spot) {
     for attempt in 0..60 {
         let mut r = Rng::mix(&[seed, floor as u64, attempt, 5]);
@@ -222,6 +223,7 @@ fn brush(m: &mut Map, x: f32, y: f32, wide: f32, g: G) {
     }
 }
 
+/// Chambers joined by winding passages.
 fn warren(m: &mut Map, r: &mut Rng) {
     let mut rooms: Vec<Spot> = vec![];
     for _ in 0..200 {

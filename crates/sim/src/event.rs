@@ -3,15 +3,19 @@ use crate::data::*;
 use crate::map::*;
 use crate::world::*;
 
+/// Somebody in a scene. They stand in for the real person, who is put back when it's over.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Actor {
     pub id: String,
     pub x: f32,
     pub y: f32,
     pub dir: Dir,
+    /// Where they are walking to.
     pub to: Option<(f32, f32)>,
+    /// How far through a step they are, for the drawing.
     pub walk: f32,
     pub moving: bool,
+    /// A sign over their head, and the seconds it has left.
     pub emote: Option<(char, f32)>,
     pub speed: f32,
     /** What they are busy with, if anything. */
@@ -80,22 +84,29 @@ pub fn stranger(id: &str) -> Option<&'static (&'static str, &'static str, &'stat
     STRANGERS.iter().find(|s| s.0 == id)
 }
 
+/// What is being said, or told, and the answers you may give.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Line {
+    /// Nobody, if it is told and not said.
     pub who: Option<String>,
     pub mood: String,
     pub text: String,
+    /// What the answer says, and the label in the script it goes to.
     pub choices: Vec<(String, String)>,
 }
 
+/// A scene while it plays. The commands a script may use are listed at the top of `events.txt`.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Scene {
     pub id: String,
     pub script: Vec<String>,
+    /// The next line of the script.
     pub pc: usize,
+    /// Seconds before going on.
     pub wait: f32,
     pub actors: Vec<Actor>,
     pub line: Option<Line>,
+    /// How dark it is, from 0 to 1, and how dark it is getting.
     pub fade: f32,
     pub fade_to: f32,
     pub night: bool,
@@ -124,6 +135,7 @@ impl Scene {
     pub fn seat_at(&self, t: (i32, i32)) -> bool {
         self.extras.iter().any(|e| e.kind == "bench" && tile_at(e.x, e.y) == t)
     }
+    /// A scene with its script, before anything has happened.
     pub(crate) fn new(id: &str, script: Vec<String>) -> Scene {
         Scene {
             id: id.into(),
@@ -162,6 +174,7 @@ fn dir(s: Option<&str>) -> Dir {
 }
 
 impl World {
+    /// Does a scene's condition hold?
     fn cond(&self, c: &[String]) -> bool {
         let a = c.get(1).map(|s| s.as_str()).unwrap_or("");
         match c[0].as_str() {
@@ -233,6 +246,7 @@ impl World {
         }
         v
     }
+    /// Starts the first scene whose conditions all hold. At most one begins at a time.
     pub fn check_events(&mut self) {
         if self.scene.is_some() || self.fest.is_some() || self.fishing.is_some() {
             return;
@@ -262,6 +276,7 @@ impl World {
             self.start_event("wedding");
         }
     }
+    /// Starts a scene, whatever its conditions say, and counts it as seen.
     pub fn start_event(&mut self, id: &str) {
         let e = DATA.events.iter().find(|e| e.id == id).unwrap_or_else(|| panic!("event {id}"));
         self.seen_events.insert(id.into());
@@ -278,6 +293,7 @@ impl World {
         }
     }
 
+    /// The player has read the line, or picked an answer.
     pub fn scene_advance(&mut self, choice: usize) {
         let Some(s) = &mut self.scene else { return };
         if let Some(l) = s.line.take() {
@@ -289,6 +305,7 @@ impl World {
         }
     }
 
+    /// Moves everybody on, then runs the script until it has to wait for something.
     pub(crate) fn tick_scene(&mut self, dt: f32) {
         let Some(mut s) = self.scene.take() else { return };
         let dt = dt * s.duel.pace;

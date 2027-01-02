@@ -5,8 +5,10 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::f32::consts::{PI, TAU};
 use std::sync::LazyLock;
+/// Pixels to a tile. Positions of people are in pixels, and everything that stands still is in tiles.
 pub const TILE: f32 = 16.0;
 
+/// A place. Saves store the name, so the order doesn't matter.
 #[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug, Serialize, Deserialize)]
 pub enum MapId {
     Farm,
@@ -82,6 +84,7 @@ pub use interior::{farmhouse_shell, interior_entry};
 pub use outdoors::RING;
 use outdoors::*;
 
+/// Every place that is always the same. The mine isn't here: its floors are dug as you go.
 pub const STATIC_MAPS: [MapId; 48] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
@@ -90,6 +93,7 @@ pub const STATIC_MAPS: [MapId; 48] = [
 ];
 
 impl MapId {
+    /// What the data files call it, as in `town.square`.
     pub fn key(self) -> &'static str {
         match self {
             Farm => "farm",
@@ -146,6 +150,7 @@ impl MapId {
     pub fn from_key(s: &str) -> Option<MapId> {
         STATIC_MAPS.iter().copied().chain([Mine]).find(|m| m.key() == s)
     }
+    /// What the player sees.
     pub fn title(self) -> &'static str {
         match self {
             Farm => "Wickfield Farm",
@@ -226,6 +231,7 @@ impl MapId {
     }
 }
 
+/// What the ground is made of.
 #[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]
 pub enum G {
     Grass,
@@ -254,6 +260,7 @@ impl G {
     }
 }
 
+/// A piece of scenery. The rules know it by its name, and so does the code that draws it.
 #[derive(Clone, Debug)]
 pub struct Prop {
     pub kind: String,
@@ -262,7 +269,9 @@ pub struct Prop {
     pub y: i32,
     pub w: i32,
     pub h: i32,
+    /// You can't walk through it.
     pub solid: bool,
+    /// Which one of its kind: usually a version of the drawing, and sometimes which post or which wheel it is.
     pub var: u32,
     /// The set a piece of your own furniture belongs to, by its place in `home::SUITES`. Everything else is 0.
     pub suite: u8,
@@ -298,6 +307,7 @@ pub fn nearest(at: (i32, i32), rings: std::ops::Range<i32>, will_do: impl Fn(i32
     })
 }
 
+/// Stepping on this tile takes you to that one.
 #[derive(Clone, Debug)]
 pub struct Warp {
     pub x: i32,
@@ -307,6 +317,7 @@ pub struct Warp {
     pub ty: i32,
 }
 
+/// A place, with its ground tile by tile, row after row.
 #[derive(Clone)]
 pub struct Map {
     pub id: MapId,
@@ -321,8 +332,10 @@ pub struct Map {
     /// Water over your head: nobody goes in there. Empty where all of it can be waded.
     pub deep: Vec<bool>,
     pub props: Vec<Prop>,
+    /// Places with a name, for people's days and for scenes.
     pub spots: HashMap<String, (i32, i32)>,
     pub warps: Vec<Warp>,
+    /// How the walls and the floor are done indoors.
     pub style: String,
     /// Mine biome 0..4, otherwise 0
     pub biome: u32,
@@ -339,6 +352,7 @@ impl Map {
     pub fn stops(&self, x: i32, y: i32) -> bool {
         self.is_solid(x, y) && !matches!(self.at(x, y), G::Lava | G::Chasm)
     }
+    /// Nothing but one sort of ground.
     pub fn blank(id: MapId, w: i32, h: i32, g: G) -> Map {
         let n = (w * h) as usize;
         Map {

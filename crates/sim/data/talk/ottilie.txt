@@ -76,7 +76,7 @@ winter+b: Tamsin and I have a signal. If her lamp's in the west window, she's al
 y2+b: Nettie wept on a captain. I've entered it as 'light rain'.
 f.varley_here+!f.varley_over: Coal ships. That's what he wants in my harbour. Six a day, and black water up to the steps. I've told him that there's no berth free.
 f.varley_over: Mr Varley's harbour lamp came on Tuesday. He'd sent a form with it, asking where I would like it. A form! With a space for remarks!
-hot: The chocolate has melted into the envelopes. I'm selling it as one thing.
+hot: The tar's gone soft at berth seven, so I've roped it off. Three people have stuck to it. One of them was my nephew.
 thx.like: [happy]Accepted. No duty to pay.
 thx.like: [happy]That beats anything that's come in by ship this week.
 thx.love: [love]I've logged ten thousand cargoes. That's the first with my name on it.

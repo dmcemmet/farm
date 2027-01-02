@@ -210,6 +210,7 @@ pub(super) fn tab_icon(i: usize) -> Img {
     m
 }
 
+/// The bag, three rows of twelve. Gives back the slot that was pressed, and whether with the other button.
 pub(super) fn inv_grid(cx: &mut Cx, w: &World, x: i32, y: i32, dim: &dyn Fn(&Stack) -> bool) -> Option<(usize, bool)> {
     let mut hit = None;
     for i in 0..INV_SIZE {
@@ -226,6 +227,7 @@ pub(super) fn inv_grid(cx: &mut Cx, w: &World, x: i32, y: i32, dim: &dyn Fn(&Sta
     hit
 }
 
+/// The bag's page, with the farmer and what they are wearing.
 pub(super) fn items(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let gx = b.x + (b.w - 252) / 2;
     let hit = inv_grid(cx, w, gx, b.y + 2, &|_| false);
@@ -330,6 +332,7 @@ fn worn(cx: &mut Cx, w: &mut World, mem: &mut Mem, x: i32, y: i32) {
     }
 }
 
+/// Picks a stack up, puts it down, or swaps it for the one in hand. `alt` takes half, or puts down one.
 pub fn click_stack(slot: &mut Option<Stack>, hand: &mut Option<Stack>, alt: bool) {
     match (hand.take(), slot.take()) {
         (None, Some(mut s)) => {
@@ -379,6 +382,7 @@ pub fn sort_inv(inv: &mut [Option<Stack>]) {
     }
 }
 
+/// A chest, with the bag below it.
 pub(super) fn chest(cx: &mut Cx, w: &mut World, at: (MapId, i32, i32)) -> Out {
     let a = mid(cx, 284, 200);
     cx.window(a, "Chest");
@@ -440,6 +444,7 @@ pub(super) fn chest(cx: &mut Cx, w: &mut World, at: (MapId, i32, i32)) -> Out {
     foot(cx, a, b, &[(Act::Interact, "Move"), (Act::Alt, "Half"), (Act::Back, "Close")])
 }
 
+/// The shipping bin. What is in it can be taken back until you go to bed.
 pub(super) fn ship(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 330, 186);
     cx.window(a, "Shipping Bin");

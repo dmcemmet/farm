@@ -5,6 +5,7 @@ use crate::data::*;
 use crate::map::MapId;
 use crate::world::*;
 
+/// What a practice is for.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum What {
     /// A floor as it comes, with rocks, ore and whatever lives there.
@@ -16,6 +17,7 @@ pub enum What {
     Morwen,
 }
 use What::*;
+/// The practices on the title page.
 pub const DRILLS: [(&str, What); 13] = [
     ("Morwen o' the Hush", Morwen),
     ("The Gloam", Gloam),
@@ -37,6 +39,7 @@ pub const KITS: [(&str, &str); 2] = [
     ("The best", "The best tools and weapons there are, and every skill at its highest."),
 ];
 
+/// A world set up for a practice: the `k`th of `DRILLS` with the `kit`th of `KITS`. It is never saved.
 pub fn drill(k: usize, kit: usize, seed: u64) -> World {
     let what = DRILLS[k].1;
     let mut w = World::new(seed, "Robin", "Wickfield", Avatar::default());

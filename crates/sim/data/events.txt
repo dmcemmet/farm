@@ -4230,7 +4230,7 @@ label b
 say thomas I could do that. I've got a good grip. I was in haulage.
 label c
 fade out
-narrate There are a hundred and thirty steps. You can hear her counting them, out loud, the whole way up. She gets a hundred and twenty-eight.
+narrate There are a hundred and nine steps. You can hear her counting them, out loud, the whole way up. She gets a hundred and seven.
 night
 look 107 74
 fade in

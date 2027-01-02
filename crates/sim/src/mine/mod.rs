@@ -15,6 +15,7 @@ mod temple;
 use floors::spawn;
 pub use floors::TREASURE;
 
+/// How a monster behaves.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Ai {
     Hop,
@@ -29,6 +30,7 @@ pub enum Ai {
     Boss,
 }
 
+/// A kind of monster, as it is on the first floor it lives on.
 pub struct MonKind {
     pub id: &'static str,
     pub name: &'static str,
@@ -36,8 +38,10 @@ pub struct MonKind {
     pub hp: i32,
     pub dmg: i32,
     pub speed: f32,
+    /// Combat experience for getting the better of it.
     pub xp: u32,
     pub loot: &'static str,
+    /// The stretch of the mine it lives in. 9 never turns up by itself.
     pub biome: u32,
     pub col: (u32, u32),
 }
@@ -68,6 +72,7 @@ macro_rules! mk {
 /// What lives in the drains is found nowhere else.
 pub const DRAIN: u32 = 8;
 
+/// Every monster. The columns are the fields of `MonKind`, in order, and the code goes by position.
 pub const MONSTERS: [MonKind; 21] = [
     mk!("slime", "Moss Slime", Hop, 24, 8, 78.0, 4, "slime_goo", 0, (0x68c860, 0xc0ffb0)),
     mk!("bat", "Cave Bat", Fly, 18, 9, 62.0, 5, "bat_wing", 0, (0x6e5860, 0xb89a98)),
@@ -92,8 +97,10 @@ pub const MONSTERS: [MonKind; 21] = [
     mk!("eel", "The Bellkeeper", Boss, 3000, 22, 92.0, 350, "", 9, (0x485448, 0xb8b088)),
 ];
 
+/// A monster on this floor.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Mon {
+    /// Its place in `MONSTERS`.
     pub kind: usize,
     pub x: f32,
     pub y: f32,
@@ -101,9 +108,13 @@ pub struct Mon {
     pub vy: f32,
     pub hp: i32,
     pub max: i32,
+    /// Seconds left of what it is doing.
     pub t: f32,
+    /// `ROAM`, `WIND`, `STRIKE`, `REST`, `HID` or `GONE`.
     pub state: u8,
+    /// Seconds left of showing white, where it has been hit.
     pub flash: f32,
+    /// How far off the ground.
     pub z: f32,
     pub anim: f32,
     pub dead: bool,
@@ -115,7 +126,9 @@ pub struct Mon {
     pub kick: (f32, f32),
     /// Seconds of reeling left.
     pub reel: f32,
+    /// Seconds left of being slowed.
     pub slow: f32,
+    /// It is the cold that slows it, and not roots.
     pub cold: bool,
     /// Seconds left, damage each half second, and whether it is spores and not fire.
     pub burn: (f32, i32, bool),
@@ -142,6 +155,7 @@ pub struct Mon {
 pub const ROAM: u8 = 0;
 /// About to strike. The time to hit it, or to get out of the way.
 pub const WIND: u8 = 1;
+/// Striking. This is when touching it hurts most.
 pub const STRIKE: u8 = 2;
 /// Getting its breath back. It does no harm.
 pub const REST: u8 = 3;
@@ -158,12 +172,12 @@ impl Mon {
     pub fn there(&self) -> bool {
         !self.dead && self.state != GONE
     }
-    /// How big it is, from the middle.
     /// Near enough, or angry enough, to be what this is all about.
     pub fn looms(&self, p: (f32, f32)) -> bool {
         let near = (self.x - p.0).abs() < 190.0 && (self.y - p.1).abs() < 170.0;
         self.k().ai == Ai::Boss && !self.dead && (near || self.k().id != "eel")
     }
+    /// How big it is, from the middle, in pixels.
     pub fn girth(&self) -> f32 {
         if self.fed > 0.0 && self.k().id == "eel" {
             30.0
@@ -216,6 +230,7 @@ pub struct Bolt {
     pub id: u32,
 }
 
+/// Something a monster has thrown. What you throw is a `Bolt`.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Shot {
     pub x: f32,
@@ -227,11 +242,15 @@ pub struct Shot {
     pub col: u32,
 }
 
+/// What sort of floor it is, and so what has to be done to get off it.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, serde::Serialize, serde::Deserialize)]
 pub enum FloorKind {
     Normal,
+    /// Every fifth floor. The lift stops here from now on.
     Lift,
+    /// The way down opens once nothing is left alive.
     Arena,
+    /// The way down is sealed until the lever is paid for.
     Lever,
     Treasure,
     Fountain,
@@ -244,6 +263,7 @@ pub enum FloorKind {
     Sluice,
 }
 
+/// The floor you are on. Only one exists at a time.
 pub struct Mine {
     pub floor: u32,
     pub map: Map,
@@ -255,13 +275,17 @@ pub struct Mine {
     /// A held breath, when a blow tells.
     pub stop: f32,
     pub kind: FloorKind,
+    /// The way down has been found.
     pub ladder: bool,
+    /// Where you came in.
     pub start: (i32, i32),
+    /// Torsten, if he is with you.
     pub friend: Option<crate::hunter::Friend>,
     /// The lamp in the breastplate has done what it can on this floor.
     pub spared: bool,
 }
 
+/// The five stretches of the mine, twenty floors each.
 pub const BIOMES: [&str; 5] = ["Upper Hollows", "Tidal Caves", "Deeproot", "Cinderways", "Lantern Ruins"];
 
 pub fn biome(floor: u32) -> u32 {

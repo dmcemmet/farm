@@ -67,6 +67,7 @@ struct Smoke {
 }
 
 impl App {
+    /// One update: gathers what was pressed, runs the game, plays its sounds, and asks for a new picture if it changed.
     fn tick(&mut self, el: &ActiveEventLoop) {
         let now = Instant::now();
         let dt = (now - self.last).as_secs_f32();
@@ -195,6 +196,7 @@ impl App {
 }
 
 impl ApplicationHandler<pads::Event> for App {
+    /// Opens the window. Some systems only allow it once the program is under way.
     fn resumed(&mut self, el: &ActiveEventLoop) {
         if self.win.is_some() {
             return;
@@ -236,6 +238,7 @@ impl ApplicationHandler<pads::Event> for App {
             self.poke = true
         }
     }
+    /// Turns what the window reports into `Input`. Nothing is decided here but when to draw and when to stop.
     fn window_event(&mut self, el: &ActiveEventLoop, _: WindowId, e: WindowEvent) {
         match e {
             WindowEvent::CloseRequested => {

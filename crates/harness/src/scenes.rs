@@ -3,6 +3,7 @@ use crate::*;
 use game::title::Page;
 use MapId::*;
 
+/// A name, and what sets it up.
 pub type Scene = (&'static str, fn() -> Rig);
 fn fest(r: Rig) -> Rig {
     done(r.with(|w| w.pass_time(10.0)))
@@ -281,6 +282,7 @@ fn opening(words: &str) -> Rig {
     r.run(400);
     r
 }
+/// A floor of the mine, with you standing near something that lives there.
 fn floor(n: u32) -> Rig {
     let mut r = Rig::world(1, 9, 13.0).with(lived_in).with(|w| {
         w.p.sel = 5;
@@ -334,6 +336,7 @@ fn bridge(from: u32, over: G) -> Rig {
     r
 }
 
+/// Every picture that `shots` and `golden` can take.
 pub const SCENES: &[Scene] = &[
     ("title", || title(Page::Main)),
     ("title_update", || {

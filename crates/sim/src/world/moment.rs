@@ -40,6 +40,7 @@ struct Moment<'a> {
 }
 
 impl World {
+    /// What is going on right now, as the second part of a save.
     pub(super) fn moment(&self) -> Result<String, String> {
         let m = Moment {
             scene: self.scene.as_ref().map(Cow::Borrowed),

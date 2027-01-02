@@ -17,6 +17,7 @@ pub struct Place {
     pub ask: &'static str,
     pub told: &'static str,
 }
+/// Where an evening out can be. Saves and `hearts.txt` go by position, so new ones are added to the end.
 pub const PLACES: [Place; 5] = [
     Place { id: "pier", spot: "beach.pier", ask: "The end of the pier.", told: "{} will be at the end of the pier from six." },
     Place {
@@ -212,6 +213,7 @@ impl World {
     pub(crate) fn date_goal(&self, i: usize, now: u32) -> Option<String> {
         (self.date_tonight() == Some(i) && (EVENING.0..EVENING.1).contains(&now)).then(|| format!("{}+1", self.date_place().spot))
     }
+    /// Starts the evening once you are both at the place you agreed on.
     pub(crate) fn tick_date(&mut self) {
         let Some(i) = self.date_tonight() else { return };
         let p = self.date_place();
@@ -312,6 +314,7 @@ impl World {
         let d = (self.day + n..).find(|d| !busy(*d)).unwrap();
         self.stats.insert("wedding_day".into(), d);
     }
+    /// They have said yes: asks how soon the wedding is to be.
     pub(crate) fn ask_the_day(&mut self, i: usize) {
         let yes = || vec![say("[love]Then that's the day. I'm going to go and tell everybody. Everybody!")];
         let q = ask(
@@ -469,6 +472,8 @@ impl World {
         let n = self.help_with(r);
         self.last_summary.notes.push(n)
     }
+    /// What your husband or wife does on the farm this morning, and the note they leave about it. `r` is a throw out of
+    /// a hundred or so; whatever there is no call for falls through to the next job.
     fn help_with(&mut self, r: usize) -> String {
         let i = self.p.spouse.unwrap();
         let first = &DATA.npcs[i].first;

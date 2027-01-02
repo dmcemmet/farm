@@ -24,7 +24,7 @@
 [at.maren]
 maren: [happy]I asked you to MY pier. That's like you asking me to a field. I'm glad you came, though. = [happy]Randka na MOIM pomoście. To tak, jakby zaprosić cię na pole. Ale fajnie, że jesteś.
 maren: I don't trust woods. Nothing in here moves, and then it does. Sit close. = Nie ufam lasom. Nic się tu nie rusza, a potem nagle się rusza. Siądź bliżej.
-maren: I can see the sea from here. I checked first. Now I can look at you. = Widać stąd morze. Sprawdziłam najpierw. Teraz mogę patrzeć na ciebie.
+maren: I can see the sea from here. I checked first. Now I can look at you. = Widać stąd morze. Najpierw sprawdziłam. Teraz mogę patrzeć na ciebie.
 maren: This cup's too small. I've got one finger in the handle and I think it's staying there. = Ta filiżanka jest za mała. Włożyłam palec w uszko i chyba już tam zostanie.
 maren: So this is what you do in the evening. You sit, and it grows. All right, I see it. = Czyli tak spędzasz wieczory. Siedzisz, a to rośnie. No dobra, rozumiem.
 [date.maren.1]
@@ -38,7 +38,7 @@ maren: [happy]I'm going to make it into your seat. So you'd better come out in t
 [date.maren.3]
 maren: I spent the coach money. The tin's empty. I bought rope, and a door. = Wydałam pieniądze na dyliżans. Puszka jest pusta. Kupiłam linę i drzwi.
 maren: The door's for the hut, so it'll shut. I never bothered, because I was always about to leave. = Drzwi są do chaty, żeby się zamykała. Nigdy mi się nie chciało, bo przecież zaraz miałam wyjechać.
-maren: [love]I'm not about to leave. I thought you ought to be the first to know. = [love]Nigdzie nie wyjeżdżam. Chciałam, żeby najpierw było to wiadomo tobie.
+maren: [love]I'm not about to leave. I thought you ought to be the first to know. = [love]Nigdzie nie wyjeżdżam. Chciałam, żebyś wiedzia{ł|ła} o tym pierwsz{y|a}.
 [vow.maren]
 maren: [love]I tie knots for a living, so I know a good one. This won't slip. = [love]Wiążę węzły zawodowo, więc znam się na rzeczy. Ten się nie rozwiąże.
 maren: [love]Wherever I go, I'll come back in. That's it. That's all a boat can promise, and it's a lot. = [love]Dokądkolwiek popłynę, zawsze wrócę. To tyle. Więcej łódź nie może obiecać, a to i tak dużo.
@@ -102,13 +102,13 @@ rain: I went round with a cup to find the leak, and there isn't one. I sat down 
 farm: I talked to your oldest tree. I told it who I am, so there's no misunderstanding. = Pogadałem z twoim najstarszym drzewem. Powiedziałem mu, kim jestem, żeby nie było nieporozumień.
 
 [at.sable]
-sable: The sea is very full of itself, isn't it? I'm enjoying it. Don't tell Nettie. = To morze jest bardzo pełne siebie, prawda? Podoba mi się. Nie mów Nettie.
+sable: The sea is very full of itself, isn't it? I'm enjoying it. Don't tell Nettie. = To morze jest strasznie zadufane w sobie, prawda? Podoba mi się. Nie mów Nettie.
 sable: You've asked me to my own wood. I pretended to be lost on the way, for the romance of it. = Zaprosi{łeś|łaś} mnie do mojego własnego lasu. Udawałam po drodze, że się zgubiłam. Dla nastroju.
 sable: I've been coming up here alone for six years. The view has improved. = Od sześciu lat przychodzę tu sama. Widok się poprawił.
 sable: [happy]Wren has labelled the sugar 'sugar'. This is the best-run establishment in the county. = [happy]Wren podpisała cukier „cukier”. To najlepiej prowadzony lokal w całej okolicy.
 sable: Your bats are punctual. That's the mark of a well-kept farm, whatever anybody says about fences. = Twoje nietoperze są punktualne. Po tym się poznaje porządną farmę, cokolwiek mówią o płotach.
 [date.sable.1]
-sable: I should warn you that I've never done this before. I've read about it. The books disagree. = Uprzedzam, że jeszcze nigdy tego nie robiłam. Czytałam o tym. Książki są niezgodne.
+sable: I should warn you that I've never done this before. I've read about it. The books disagree. = Uprzedzam, że jeszcze nigdy tego nie robiłam. Czytałam o tym. Każda książka radzi co innego.
 sable: One says to ask about your childhood. Another says to let you win at something. = Jedna każe pytać o dzieciństwo. Inna radzi dać ci w coś wygrać.
 sable: [love]I think I'd rather sit here and be looked at. By you, specifically. That wasn't in any of them. = [love]Wolę chyba siedzieć tu, kiedy na mnie patrzysz. Właśnie ty. Tego w żadnej nie było.
 [date.sable.2]
@@ -143,7 +143,7 @@ farm: I spoke to the crows. They'll go round by Hollis from now on. I don't supp
 
 [at.toby]
 toby: [happy]I brought a basket! There's a bun for you, a bun for me, and a bun for the gull, because last time he just took it. = [happy]Mam koszyk! Jest bułka dla ciebie, bułka dla mnie i bułka dla mewy, bo poprzednio sama sobie wzięła.
-toby: I started the pie. I'm sorry. I only meant to check it. I checked quite a lot of it. = Zacząłem placek. Przepraszam. Chciałem tylko sprawdzić, czy dobry. Sprawdziłem spory kawałek.
+toby: I started the pie. I'm sorry. I only meant to check it. I checked quite a lot of it. = Napocząłem placek. Przepraszam. Chciałem tylko sprawdzić, czy dobry. Sprawdziłem spory kawałek.
 toby: I ran up! I can't breathe! It's BEAUTIFUL! Let me just lie down here for a bit! = Wbiegłem tu! Nie mogę oddychać! Jak tu PIĘKNIE! Tylko się na chwilę położę!
 toby: I love it when somebody else has done the baking. I can taste everything they were thinking. Wren was thinking about cats. = Uwielbiam, kiedy piecze ktoś inny. Czuję w cieście wszystko, o czym myślał. Wren myślała o kotach.
 toby: Is that my wheat? I mean, is that the wheat that's going to be my wheat? Hello, wheat! = Czy to moja pszenica? To znaczy, czy to pszenica, która będzie moja? Cześć, pszenico!
@@ -219,7 +219,7 @@ eve: I was going to read one chapter and come to bed. That was three hours and a
 town: [happy]Oh, good, you're here! Do you have an appointment? You don't need one. I just like asking. = [happy]O, jak dobrze, że jesteś! Masz umówioną wizytę? Nie trzeba. Lubię po prostu pytać.
 town: I signed a loan form with my old name today, out of habit. Then I did it again, to cross it out. That was nice. = Dziś z przyzwyczajenia podpisałam się po staremu. A potem mogłam to skreślić. Przyjemna chwila.
 rain: I've put a bucket under the window. It doesn't leak. I just feel more at home with a bucket. = Postawiłam pod oknem wiadro. Nic nie przecieka. Po prostu z wiadrem czuję się jak u siebie.
-farm: I've been digging a hole for the beans, and now it's a trench, and I've labelled the layers. Sorry about the beans. = Kopałam dołek pod fasolę i zrobił się wykop, więc opisałam warstwy. Przepraszam, jeśli chodzi o fasolę.
+farm: I've been digging a hole for the beans, and now it's a trench, and I've labelled the layers. Sorry about the beans. = Kopałam dołek pod fasolę i zrobił się wykop, więc opisałam warstwy. Przepraszam za fasolę.
 
 [at.caspian]
 caspian: A lamp, the sea, and you. I'd cut it from a song for being too much. = Lampa, morze i ty. W piosence bym to wykreślił, bo za dużo naraz.
@@ -278,7 +278,7 @@ linnea: [love]Yours was a bunch of flowers. That was very clear. Thank you for b
 [date.linnea.3]
 linnea: They've written from the hospital in the city. They'd like me back. It's a good post, and there's a lift. = Napisali ze szpitala w mieście. Chcą mnie z powrotem. Dobra posada, a do tego winda.
 linnea: I read it standing at the window. Hesper was going by, and she waved, and she knew what day it was. = Czytałam to przy oknie. Przechodziła Hesper, pomachała mi i wiedziała, jaki jest dzień.
-linnea: [love]I've written back. I said that I can't be spared. Then I wrote the truth, that I don't want to be. = [love]Odpisałam. Że nie mogą się tu beze mnie obejść. A potem napisałam prawdę: że to ja nie chcę się obejść.
+linnea: [love]I've written back. I said that I can't be spared. Then I wrote the truth, that I don't want to be. = [love]Odpisałam. Że nie mogą się tu beze mnie obejść. A potem napisałam prawdę: że to ja nie chcę obejść się bez was.
 [vow.linnea]
 linnea: [love]In sickness and in health. I've always thought that was my line of work. I'd never noticed the other half. = [love]W zdrowiu i w chorobie. Zawsze myślałam, że to mój zawód. Nie zauważyłam, że zdrowie też tam jest.
 linnea: [love]I'll look after you. And I'll let you look after me. The second part's the harder one, so that's the one I promise. = [love]Będę o ciebie dbać. I pozwolę, żeby ktoś dbał o mnie. To drugie jest trudniejsze, więc właśnie to przysięgam.
@@ -333,7 +333,7 @@ any: You're smiling. Is it my face? Has it got soot on? ...Oh. You're just smili
 eve: [love]I shut the forge early. It sulked. It can sulk. = [love]Zamknąłem dziś kuźnię wcześniej. Obraziła się. Niech się obraża.
 [home.emeric]
 morn: Kettle's on. I made the kettle. = Woda się gotuje. Czajnik też moja robota.
-morn: You had the blanket. All of it. I didn't mind. I run hot. = Kołdra była cała u ciebie. Nie szkodzi. Ja jestem ciepły.
+morn: You had the blanket. All of it. I didn't mind. I run hot. = Cała kołdra była po twojej stronie. Nie szkodzi. Mnie zawsze ciepło.
 eve: [love]I used to stay at the forge till late. Didn't see why not. I see why not now. = [love]Kiedyś siedziałem w kuźni do późna. Czemu nie. Teraz już wiem czemu.
 eve: Sit by the fire. I'll do your boots. I want to look at that heel, anyway. = Siadaj przy kominku. Zrobię ci buty. I tak chciałem obejrzeć ten obcas.
 town: Morning. Afternoon. I don't know, I've been at the anvil. You're a nice thing to look up at. = Dzień dobry. Albo dobry wieczór. Nie wiem, stoję przy kowadle. Miło podnieść głowę i zobaczyć ciebie.

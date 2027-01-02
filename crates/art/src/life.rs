@@ -22,6 +22,7 @@ pub struct Puff {
     pub y: i32,
     pub k: f32,
 }
+/// What flies off people's work.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Bit {
     Spark,
@@ -33,6 +34,7 @@ pub enum Bit {
     Crumb,
     Ball,
 }
+/// A moment of somebody doing something: how they stand, what they hold, and what flies off it.
 #[derive(Clone, Debug)]
 pub struct Act {
     pub pose: Pose,

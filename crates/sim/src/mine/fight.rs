@@ -4,6 +4,7 @@ use crate::arms::Knack;
 use crate::wear::Trick;
 
 impl World {
+    /// The lamp spell: hurts everything near you, and what lives in the dark twice as much.
     pub(crate) fn lamp_burst(&mut self) {
         self.ev.push(Ev::Flash(0.35));
         let (px, py) = (self.p.x, self.p.y);
@@ -106,6 +107,7 @@ impl World {
         }
     }
 
+    /// Takes `d` off a monster and shoves it along `push`. Sees to what happens if that was the end of it.
     pub fn hurt_mon(&mut self, i: usize, d: i32, crit: bool, push: (f32, f32)) {
         let Some(mine) = &mut self.mine else { return };
         let floor = mine.floor;
@@ -205,6 +207,7 @@ impl World {
         }
     }
 
+    /// Takes `d` off the player, less what armour and skill stop. Does nothing just after another blow.
     pub fn hurt_player(&mut self, d: i32, from: (f32, f32)) {
         if self.p.hurt > 0.0 || self.p.safe > 0.0 {
             return;

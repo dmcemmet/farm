@@ -3,16 +3,20 @@
 use crate::*;
 use std::time::Instant;
 
+/// What some stretch of play costs to run.
 pub struct Cost {
     pub name: &'static str,
+    /// Updates a second, and how many of them changed the picture.
     pub updates: f32,
     pub shown: f32,
+    /// Milliseconds for an update, on average.
     pub ms: f32,
     /// The longest of them, in milliseconds.
     pub worst: f32,
     pub quads: usize,
 }
 const SECS: f32 = 6.0;
+/// Runs a rig for a while at whatever pace the game asks for, and times it.
 fn measure(name: &'static str, mut r: Rig, mut each: impl FnMut(&mut Rig, f32)) -> Cost {
     r.run(60);
     let (mut t, mut n, mut last, mut shown) = (0.0, 0, 0, 0);
@@ -90,6 +94,7 @@ pub fn entrances() -> Vec<(String, f32, f32)> {
     }
     v
 }
+/// The usual places, from busiest to idle.
 pub fn report() -> Vec<Cost> {
     let farm = || Rig::world(1, 9, 11.0).at(MapId::Farm, 47, 23, Dir::Down).with(lived_in);
     let house = || Rig::world(0, 9, 11.0).at(MapId::FarmHouse, 5, 6, Dir::Down);

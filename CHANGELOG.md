@@ -2,6 +2,13 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.5.1
+
+- Everything anybody says has been read again, in both languages, and put right where it didn't make sense.
+- People agree with each other now about dates, ages, and who did what.
+- The vine rows on Ladder Hill end properly, with a post and bare earth under them.
+- The path up Ladder Hill meets its steps in the middle.
+
 ## 1.5.0
 
 - Thirteen new things for your garden. Most of them look different in winter.

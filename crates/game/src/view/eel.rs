@@ -9,6 +9,7 @@ const LONG: usize = 38;
 const GAP: f32 = 4.5;
 
 impl View {
+    /// The Bellkeeper, drawn along the way her head has come.
     pub(super) fn eel(&mut self, c: &mut Dc, q: &Mon, t: f32) {
         let here = (q.x, q.y);
         let far = |a: (f32, f32), b: (f32, f32)| (a.0 - b.0).hypot(a.1 - b.1);

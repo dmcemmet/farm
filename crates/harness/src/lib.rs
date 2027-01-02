@@ -97,6 +97,7 @@ impl Rig {
         f(&mut self.g.w);
         self
     }
+    /// One frame: update, keep the sounds, and notice whether the picture changed.
     pub fn step(&mut self) {
         self.g.update(&self.i);
         self.i.next();

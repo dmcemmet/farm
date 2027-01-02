@@ -10,6 +10,7 @@ impl Map {
         }
     }
 
+    /// A round patch with an uneven edge.
     pub fn blob(&mut self, cx: i32, cy: i32, rx: i32, ry: i32, g: G) {
         for y in cy - ry - 1..=cy + ry + 1 {
             for x in cx - rx - 1..=cx + rx + 1 {
@@ -38,6 +39,7 @@ impl Map {
         }
     }
 
+    /// Puts up a piece of scenery with its top left corner here, and hands it back so that it can be changed.
     pub fn prop(&mut self, kind: &str, x: i32, y: i32, w: i32, h: i32, solid: bool) -> &mut Prop {
         if solid {
             for j in y..y + h {
@@ -233,6 +235,7 @@ impl Map {
             .collect()
     }
 
+    /// Makes a strip along the edge lead to another map, tile for tile, so that you come out where you went in.
     pub(super) fn exit(
         &mut self,
         xs: std::ops::RangeInclusive<i32>,
@@ -267,6 +270,7 @@ impl Map {
             *w &= s
         }
     }
+    /// Lets wild things grow in this part, wherever the ground allows and no path is near.
     pub(super) fn mark_wild(&mut self, x: i32, y: i32, w: i32, h: i32) {
         for j in y..y + h {
             for i in x..x + w {

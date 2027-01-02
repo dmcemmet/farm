@@ -21,16 +21,19 @@ pub struct Card {
 /// How long it stays up, in seconds.
 pub const CARD: f32 = 6.0;
 
+/// A line of news in the corner, and how long it has been there.
 #[derive(Clone, Debug)]
 pub struct Toast {
     pub text: String,
     pub t: f32,
 }
+/// Something just picked up, shown for a moment.
 #[derive(Clone, Debug)]
 pub struct Got {
     pub s: Stack,
     pub t: f32,
 }
+/// Large words across the top: a new day, or a new place.
 #[derive(Clone, Debug)]
 pub struct Banner {
     pub title: String,
@@ -51,6 +54,7 @@ pub struct Talk {
     pub chat: bool,
 }
 
+/// Lines of a speech that fit in the box at once.
 pub const TALK_LINES: usize = 5;
 
 /// A little brass-rimmed disc of enamel, shaded from `top` to `foot`.
@@ -201,6 +205,7 @@ fn season_icon(s: usize) -> Img {
     })
 }
 
+/// Everything on the screen while you play that isn't a menu: clock, energy, the things at hand, hints and news.
 pub fn draw(
     cx: &mut Cx,
     w: &World,
@@ -543,6 +548,7 @@ pub fn toasts(cx: &mut Cx, w: &World, toasts: &[Toast]) {
 
 /// The spring gauge: a brass half-ring with an enamel scale, lit as far as `step` of `STEPS`, round a porthole.
 const STEPS: u32 = 28;
+/// The dial that says how hard the rod is bent, a step at a time.
 fn gauge(step: u32) -> Img {
     let (gx, gy) = (41.5f32, 40.5f32);
     let mut im = Img::new(84, 66);

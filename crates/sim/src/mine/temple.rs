@@ -1,6 +1,7 @@
 //! The hall of the Keepers Below: one floor of the mine that somebody built, always the same one in the same town.
 use super::*;
 
+/// What the three tablets say, once somebody has taught you to read them.
 pub const TABLETS: [&str; 3] = [
     "'Each of us carries one lamp. When one burns low, her neighbour tips a little in. Nobody asks how much she has left.'",
     "'Whoever is tired lifts the bell. Whoever takes the bell takes her lamp.'",
@@ -26,6 +27,7 @@ impl World {
             ))
         }
     }
+    /// Looks at a tablet. It counts towards the job only while that is what you are down here for.
     pub(crate) fn read_tablet(&mut self, k: usize) {
         let k = k % 3;
         self.ev.push(Ev::Note(if self.temple_leg().is_none() && !self.errand_done("temple") {
@@ -38,6 +40,7 @@ impl World {
             self.sfx("page")
         }
     }
+    /// Takes the bell, if you know whose it is.
     pub(crate) fn touch_altar(&mut self) {
         if self.bell_taken() {
             return self.toast("There's a round mark in the dust, where the bell used to be.");

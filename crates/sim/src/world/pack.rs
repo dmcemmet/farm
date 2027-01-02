@@ -1,10 +1,13 @@
 //! Stacks of things, and carrying them.
 use super::*;
 
+/// Slots in the bag.
 pub const INV_SIZE: usize = 36;
 
+/// The first so many of them are at hand.
 pub const HOTBAR: usize = 12;
 
+/// Some of one thing, all of the same quality.
 #[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
 pub struct Stack {
     pub id: ItemId,
@@ -27,6 +30,7 @@ impl Stack {
             None => self.id.def().name.clone(),
         }
     }
+    /// What one of them sells for, by its quality and by what it was made from.
     pub fn price(&self) -> i32 {
         let mut p = self.id.def().price;
         if let Some(o) = self.of {
@@ -59,6 +63,8 @@ impl Stack {
     }
 }
 
+/// Puts a stack into a bag or a chest: first onto others like it, and then into empty slots. What won't fit is left in
+/// `s`.
 pub fn add_to(inv: &mut [Option<Stack>], s: &mut Stack) {
     for slot in inv.iter_mut().flatten() {
         if slot.same(s) {

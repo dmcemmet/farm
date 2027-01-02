@@ -4,6 +4,7 @@ use crate::canvas::*;
 use sim::map::{Map, G};
 use std::f32::consts::TAU;
 
+/// The colours of the ground in a season.
 pub struct Pal {
     grass: u32,
     blade: u32,
@@ -120,6 +121,8 @@ pub fn bake(m: &Map, season: usize) -> Img {
 pub fn bake_quietly(m: &Map, season: usize) -> Img {
     bake_on(m, season, 1)
 }
+/// Draws the whole ground of a map, pixel by pixel. The work is shared out among threads, and comes out the same
+/// however many there are.
 fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
     let (w, h) = (m.w * 16, m.h * 16);
     let n = (w * h) as usize;
@@ -135,6 +138,15 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
             plain[(ty * m.w + tx) as usize] = hard(c) || (-2..=2).all(|a| (-2..=2).all(|b| at(tx + a, ty + b) == c))
         }
     }
+    // a path runs true where it meets a flight of steps
+    let flights: Vec<_> = m.props.iter().filter(|p| outdoor && p.kind == "ladder").collect();
+    let calm = |x: i32, y: i32| {
+        let near = |p: &&sim::map::Prop| {
+            let (cx, cy) = (p.x * 16 + p.w * 8, p.y * 16 + 8);
+            ((x - cx).abs() - p.w * 8).max((y - cy).abs() - 12)
+        };
+        flights.iter().map(near).min().map_or(1.0, |d| (d as f32 / 36.0).clamp(0.08, 1.0))
+    };
     rows(&mut t, w, threads, |y, t| {
         for x in 0..w {
             let c = at(x / 16, y / 16);
@@ -165,7 +177,7 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
             } else if trim {
                 0.3
             } else {
-                1.0
+                calm(x, y)
             };
             let (fx, fy) = ((x as f32 + 0.5 + wx * k) / 16.0, (y as f32 + 0.5 + wy * k) / 16.0);
             let (tx, ty) = (fx.floor() as i32, fy.floor() as i32);
@@ -1189,6 +1201,7 @@ fn cliff(x: i32, y: i32, season: usize, drop: i32, rise: i32) -> u32 {
         mix(c, rgb(if season == 3 { 0xa8b8dc } else { 0x4a6a78 }), far * 0.4)
     }
 }
+/// A pixel of the mine's wall.
 fn cave_wall(m: &Map, x: i32, y: i32, drop: i32, rise: i32, wall: &dyn Fn(i32, i32) -> bool) -> u32 {
     let (_, face, cap) = cave(m);
     let edge = 25 + ((noise(x as f32 / 9.0, 0.0, 61) - 0.5) * 9.0) as i32;
@@ -1330,6 +1343,7 @@ fn floor(m: &Map, x: i32, y: i32) -> u32 {
         c
     }
 }
+/// A pixel of floor indoors, by the style of the room.
 fn flat(m: &Map, x: i32, y: i32) -> u32 {
     let g = m.at(x / 16, y / 16);
     let plank = |b: u32, wd: i32| {
@@ -1547,6 +1561,7 @@ pub fn wall_top(m: &Map, x: i32, y: i32) -> bool {
     let (tx, ty) = (x.div_euclid(16), y.div_euclid(16));
     m.at(tx, ty) == G::Wall && !(0..=28).contains(&face(m, tx, ty, y.rem_euclid(16)))
 }
+/// A pixel of wall indoors: the same, by its style.
 fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
     let solid = |a: i32, b: i32| matches!(m.at(a, b), G::Wall | G::Void);
     let cap = rgb(match m.style.as_str() {
@@ -1973,6 +1988,7 @@ pub fn liquid(kind: u8, f: u8) -> Img {
     }
     im
 }
+/// A tile of lava, moving.
 fn lava(f: u8) -> Img {
     let mut im = Img::new(64, 64);
     let t = f as f32 / 8.0 * TAU;

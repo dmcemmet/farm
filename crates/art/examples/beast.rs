@@ -1,4 +1,4 @@
-// usage: beast out.png [strzyga]   every monster, or every mood of her, one to a row
+//! usage: beast out.png [strzyga]   every monster, or every mood of her, one to a row
 use art::{beasts, canvas::*, strzyga};
 fn main() {
     let a: Vec<String> = std::env::args().collect();

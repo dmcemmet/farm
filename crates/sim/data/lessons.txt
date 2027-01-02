@@ -1,6 +1,6 @@
 # What people say as they pass on a recipe. [recipe] then `English = Polish`. Who and when is in recipes.txt.
 [rod]
-Hold on, this is yours. Odile lent me this rod the summer before last, and I kept meaning to walk it up the hill. Mind the reel. It sulks. = Czekaj, to należy do ciebie. Odile pożyczyła mi tę wędkę zeszłego lata i ciągle miałam ją odnieść na górę. Uważaj na kołowrotek. Czasem się zacina, jak jest nie w humorze.
+Hold on, this is yours. Odile lent me this rod the summer before last, and I kept meaning to walk it up the hill. Mind the reel. It sulks. = Czekaj, to należy do ciebie. Odile pożyczyła mi tę wędkę dwa lata temu i ciągle miałam ją odnieść na górę. Uważaj na kołowrotek. Czasem się zacina, jak jest nie w humorze.
 [sword]
 You'll not go down there with bare hands. This was Odile's. She used it on brambles, mostly. Mostly. = Z gołymi rękami tam nie zejdziesz. Ten miecz był Odile. Używała go głównie na jeżyny. Głównie.
 [chowder]
@@ -8,7 +8,7 @@ You'll not go down there with bare hands. This was Odile's. She used it on bramb
 [strawberry_cake]
 [happy]I've written the strawberry cake down for you! Ignore the drawing. That's me dropping one. = [happy]Mam dla ciebie przepis na tort truskawkowy! Nie patrz na rysunek. To ja, jak jeden upuszczam.
 [apple_pie]
-[happy]You're having my apple pie, love. On paper, I mean. Leave it on the sill to cool, and count the windows. = [happy]Dostaniesz moją szarlotkę, kochanie. Na papierze, rzecz jasna. Niech stygnie na parapecie, i licz okna.
+[happy]You're having my apple pie, love. On paper, I mean. Leave it on the sill to cool, and keep an eye on Pim. = [happy]Dostaniesz moją szarlotkę, kochanie. Na papierze, rzecz jasna. Niech stygnie na parapecie, tylko miej oko na Pima.
 [pepper_poppers]
 [happy]Peppers! Cheese! INSIDE the peppers! I thought of it in the bath! Write it down, write it down! = [happy]Papryka! Ser! W ŚRODKU papryki! Wpadłem na to w wannie! Pisz, pisz!
 [mushroom_risotto]
@@ -28,17 +28,17 @@ An eel and two bricks of peat. Hang the one over the other, shut the door, and g
 [jam_cloudberry]
 [happy]You need three cloudberries and some sugar. It doesn't sound like many, but you've got to FIND three. You can't eat them on the way. That's the hard part. = [happy]Trzy moroszki i trochę cukru. Niby niedużo, ale trzeba ZNALEŹĆ trzy. I nie zjeść po drodze. To jest najtrudniejsze.
 [myrtle_ice]
-Ice, sugar, two sprigs of bog myrtle. Bess made it in July, out of what we'd cut in January. We had it in straw, under the bed. You could hear it dripping. = Lód, cukier i dwie gałązki woskownicy. Bess robiła to w lipcu z tego, co wycięliśmy w styczniu. Trzymaliśmy go w słomie pod łóżkiem. W nocy było słychać, jak kapie.
+Ice, sugar, two sprigs of bog myrtle. Bess made it in the summer, out of what we'd cut in the winter. We had it in straw, under the bed. You could hear it dripping. = Lód, cukier i dwie gałązki woskownicy. Bess robiła to latem z tego, co wycięliśmy zimą. Trzymaliśmy go w słomie pod łóżkiem. W nocy było słychać, jak kapie.
 [bilberry_jam]
 [happy]This is my mother's bilberry jam, dear. She wrote 'boil until it sounds right', and do you know, she was right. = [happy]To borówkowa konfitura mojej mamy, skarbie. Napisała: „gotować, aż zabrzmi jak trzeba”. I wiesz, miała rację.
 [pickled_radish]
-You've radishes coming out of your ears. Put them in a jar with garlic. They'll wait for you. Most things will. = Rzodkiewki rosną ci już uszami. Włóż je do słoika z czosnkiem. Poczekają. Większość rzeczy poczeka.
+You've radishes coming out of your ears. Put them in a jar with garlic. They'll wait for you. Most things will. = Rzodkiewki wychodzą ci już uszami. Włóż je do słoika z czosnkiem. Poczekają. Większość rzeczy poczeka.
 [medlar_cheese]
 The medlar has to rot a little before it's any good. I find that a comfort. Here's how to make a cheese of it. = Nieszpułka musi się trochę zepsuć, zanim będzie coś warta. Pociesza mnie to. Oto, jak zrobić z niej ser owocowy.
 [elder_cordial]
 I found a cordial in a ledger from two hundred years ago, between a debt and a drawing of a goose. Elderberries and honey. Do try it, and take notes. = Między długiem a rysunkiem gęsi, w księdze sprzed dwustu lat, był przepis na syrop. Czarny bez i miód. Spróbuj, i rób notatki.
 [sloe_cordial]
-Sloes and sugar, and a dark cupboard. Me crew swore by it. They swore by most things. = Tarnina, cukier i ciemna szafka. Moja załoga na to przysięgała. Na wszystko inne też klęła.
+Sloes and sugar, and a dark cupboard. Me crew swore by it. They swore by most things. = Tarnina, cukier i ciemna szafka. Moja załoga się na to klęła. Ona na wszystko klęła.
 [dandelion_wine]
 The bees leave me the dandelions they've finished with. It makes a wine. It's, um. It's rather good, I think. = Pszczoły zostawiają mi mniszki, z którymi skończyły. Wychodzi z nich wino. Jest, hm. Chyba całkiem dobre.
 [mulled_wine]

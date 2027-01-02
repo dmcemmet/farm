@@ -9,17 +9,22 @@ use std::f32::consts::TAU;
 /// What sometimes comes up on the hook along with a fish.
 pub const SNAGS: [&str; 8] = ["geode", "old_coin", "sea_glass", "coal", "silver_ore", "topaz", "bait", "glass_float"];
 
+/// A fish that can be seen in the water.
 #[derive(Clone, Debug)]
 pub struct Shadow {
     pub x: f32,
     pub y: f32,
+    /// The way it is heading, in radians.
     pub a: f32,
+    /// Seconds until it turns.
     pub t: f32,
     pub size: u8,
     pub fish: usize,
+    /// It has seen the float.
     pub interested: bool,
 }
 
+/// How far a cast has got, in the order it happens.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Phase {
     Charge,
@@ -40,12 +45,17 @@ pub enum Move {
     Leap,
 }
 
+/// A line in the water. The fight is described in docs/DESIGN.md.
 #[derive(Clone, Debug)]
 pub struct Fishing {
     pub phase: Phase,
+    /// Seconds in this phase.
     pub t: f32,
+    /// How far the cast will go, from 0 to 1.
     pub power: f32,
+    /// Where the float is now.
     pub bob: (f32, f32),
+    /// Where you stand.
     pub from: (f32, f32),
     pub fish: usize,
     /// Where the float fell.
@@ -67,6 +77,7 @@ pub struct Fishing {
     pub perfect: bool,
     pub got: Option<Stack>,
 }
+/// Line on the reel. When it has all run out, so has the fish.
 pub const SPOOL: f32 = 1.3;
 /// Past this the line sings, and the catch won't be perfect.
 pub const TAUT: f32 = 0.75;
@@ -150,6 +161,7 @@ impl World {
         p.last().copied()
     }
 
+    /// Fills the water with fish when you arrive, and keeps them swimming.
     pub(crate) fn tick_shadows(&mut self, dt: f32) {
         let m = self.p.map;
         if self.shadow_map != Some(m) {
@@ -218,6 +230,7 @@ impl World {
         }
     }
 
+    /// Starts swinging the rod back. Letting go of the button casts.
     pub fn begin_cast(&mut self) {
         if self.p.stamina <= 0.0 {
             return self.toast("You're too tired to fish.");
@@ -361,6 +374,7 @@ impl World {
         false
     }
 
+    /// Takes a cast through its phases. Dropping `fishing` is how it ends.
     pub(crate) fn tick_fishing(&mut self, dt: f32, c: &Control) {
         let Some(mut f) = self.fishing.take() else { return };
         f.t += dt;

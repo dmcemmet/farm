@@ -4,6 +4,7 @@ use crate::map::*;
 use crate::world::*;
 use serde::{Deserialize, Serialize};
 
+/// Something broken that the town could mend, or an empty plot it could build on.
 pub struct Site {
     pub id: &'static str,
     pub map: MapId,
@@ -71,6 +72,7 @@ pub const FARM: [Site; 6] = [
 /// Days between one job finishing and the next being pinned up.
 pub const REST: u32 = 3;
 
+/// How far along it is.
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
 pub enum Stage {
     Broken,
@@ -78,6 +80,7 @@ pub enum Stage {
     Done,
 }
 
+/// What has been done about a site so far.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Work {
     /// Handed over so far, one entry for each thing needed and the gold last.
@@ -118,6 +121,7 @@ impl Site {
 }
 
 impl World {
+    /// How far along a site is. The coop and the barn may have been mended before there was such a thing as a site.
     pub fn stage(&self, id: &str) -> Stage {
         if id == "coop" && self.coop > 0 || id == "barn" && self.barn > 0 {
             return Stage::Done;
@@ -153,6 +157,7 @@ impl World {
     pub fn current_work(&self) -> Option<&'static Site> {
         SITES.iter().find(|s| self.works.get(s.id).is_some_and(|w| !w.done))
     }
+    /// They don't live here yet.
     pub(crate) fn not_arrived(&self, npc: &str) -> bool {
         // he is somebody to be on terms with only once it is all over
         if npc == "varley" {

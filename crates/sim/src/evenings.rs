@@ -7,6 +7,7 @@ use crate::map::*;
 use crate::world::*;
 use std::sync::LazyLock;
 
+/// Both languages in one file; `lang.rs` reads the Polish half.
 pub const SCRIPT: &str = include_str!("../data/evenings.txt");
 /// The evening for it.
 pub const SUPPER: usize = 2;
@@ -107,6 +108,7 @@ impl World {
             .max_by_key(|s| (!n.hates.contains(&s.id), n.loves.contains(&s.id), n.likes.contains(&s.id), s.id.def().price))
             .map(|s| s.id)
     }
+    /// Starts the supper, if this is the evening, you are at home and there is something to put on the table.
     pub(crate) fn tick_supper(&mut self) {
         if self.p.map != MapId::FarmHouse
             || self.hour() < 18.0
@@ -141,6 +143,7 @@ impl World {
         self.play("supper", self.supper(i, dish));
         self.min = self.min.max(late)
     }
+    /// Writes the scene for a supper with somebody, round the table as it stands in your house.
     fn supper(&self, i: usize, dish: ItemId) -> Vec<String> {
         let n = &DATA.npcs[i];
         let said = part(&format!("supper.{}", n.id)).unwrap_or(&[]);
@@ -184,6 +187,7 @@ impl World {
     pub fn gate_turn(&self) -> bool {
         self.flag("quiet_bell") && self.hour() >= 20.0 && self.stat("gate_week") != self.day / 7 + 1
     }
+    /// A turn at the temple gate with the bell, and whoever happens to come by.
     pub(crate) fn sit_by_bell(&mut self) {
         self.stats.insert("gate_week".into(), self.day / 7 + 1);
         let k = self.stat("gate_turns") % TURNS + 1;
@@ -228,6 +232,7 @@ impl World {
         let k = ROUTE.iter().position(|p| *p == t)?;
         (self.street_lamp(t.0, t.1) == (true, false)).then_some(k)
     }
+    /// Lights one of Silas's lamps for him. Enough of them in an evening and he notices.
     pub(crate) fn light_lamp(&mut self, k: usize) {
         if Some(k) == self.last_of_round() {
             return self.toast("It's the last one of the round. Silas likes to do that one himself.");

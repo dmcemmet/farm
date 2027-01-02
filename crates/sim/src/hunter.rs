@@ -4,7 +4,9 @@ use crate::map::*;
 use crate::mine::{strzyga, FloorKind, Mine, MONSTERS};
 use crate::world::*;
 
+/// What the files call him.
 pub const HUNTER: &str = "torsten";
+/// The job in `errands.txt` that his story hangs on.
 pub const TALE: &str = "hunter";
 /// Nowhere near the floors that anybody digs.
 pub const UNDER: u32 = 101;
@@ -150,6 +152,7 @@ impl World {
             self.remove(MapId::Forest, x, y);
         }
     }
+    /// What talking to him does, which depends on how far his story has got.
     pub(crate) fn meet_guest(&mut self) {
         let Some((m, ..)) = self.guest() else { return };
         if self.staying() {
@@ -181,6 +184,7 @@ impl World {
         self.count("hunter_said", 1);
         self.ev.push(Ev::Guest(HUNTER, v[n as usize % v.len()].into()))
     }
+    /// Looks at one of the three things that are wrong outside the Mausoleum.
     pub(crate) fn read_sign(&mut self, k: u32) {
         if self.unseen("quietsign", k) {
             return;
@@ -254,6 +258,7 @@ impl World {
     pub(crate) fn readied(&self, what: &str) -> bool {
         self.is_under() && self.flag(what)
     }
+    /// Moves Torsten in the cellar, where he fights beside you. In the mine he is `tick_hand`'s.
     pub(crate) fn tick_friend(&mut self, dt: f32) {
         if self.readied("hunter_draught") {
             self.p.health = (self.p.health + 1.6 * dt).min(self.p.max_health)
@@ -315,6 +320,7 @@ impl World {
     }
 }
 
+/// Torsten, a couple of steps from where you come in.
 pub(crate) fn beside(start: (i32, i32)) -> Friend {
     Friend {
         x: start.0 as f32 * TILE + 32.0,

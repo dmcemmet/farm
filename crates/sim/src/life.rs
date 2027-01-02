@@ -601,6 +601,7 @@ impl World {
             (2..=14).contains(&x) && (5..=8).contains(&y)
         }
     }
+    /// Dances at the inn. Whoever is dancing near you thinks the better of you, once a night.
     pub(crate) fn start_dancing(&mut self) {
         self.p.dance = 9.0;
         self.sfx("jump");

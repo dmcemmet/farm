@@ -57,7 +57,7 @@ caspian.1: Caspian ma piosenkę o Wickmere, która składa się z dwóch zwrotek
 caspian.2: Okazało się, że Dot nigdy nie policzyła mu za pokój. Przez dwa lata wpisywała go w rachunki jako „rozrywkę”.
 caspian.3: Miał spakowaną torbę na poranny dyliżans. Trzyma się zasady, żeby wyjeżdżać, póki ludzie klaszczą, i nigdy nie słyszeć, jak przestają.
 caspian.4: Został, a piosenka jest skończona. Nie ma zakończenia. Próbował napisać pożegnanie, a to wcale nie było pożegnanie.
-caspian.5: Przyjechała jego siostra i opowiedziała wszystkim, jak było z kozą. Baron z jego najlepszej historii to ich wujek Pell, sklepikarz.
+caspian.5: Przyjechała jego siostra i opowiedziała wszystkim, jak było z kozą. Baron z jego najlepszej historii to ich wujek Mortimer, sklepikarz.
 caspian.6: Poślizgnął się na lodzie i przez sześć tygodni nie mógł grać. Nie bardzo wiedział, po co w takim razie jest.
 caspian.7: Ktoś w Saltreach występował jako Caspian Rook, z peleryną włącznie. Najgorsze, że był dobry.
 caspian.8: Oddał swój piątkowy wieczór stremowanej dziewczynie z fletem i raz usiadł na widowni, zwrócony w drugą stronę.
@@ -77,7 +77,7 @@ dot.1: Dot siada tylko dlatego, że „krzesło akurat stało”. Kiedy się poz
 dot.2: Otworzyła nad parą list do Toby'ego z miejskiej piekarni. Od tej pory jest z niego dumna i wstydzi się za siebie.
 dot.3: Nikt jej nigdy nie zapytał, czy chce tę gospodę. Matka podała jej fartuch, a ona chciała być kucharką na statku i zobaczyć wieloryby.
 dot.4: Wzięła cały dzień wolnego. Popłynęła na drugi brzeg zatoki, usiadła w cudzej gospodzie i ktoś przyniósł jej placek.
-dot.5: W jej zupie znalazł się cienki złoty pierścionek. Gus miał go przy sobie, kiedy go znalazła, i do dziś nie wie, dla kogo był.
+dot.5: W jej zupie znalazł się cienki złoty pierścionek. Gus miał go przy sobie już wtedy, na plaży, i do dziś nie wie, dla kogo był.
 dot.6: Pod czwartym stolikiem od ośmiu zim śpi bezpański pies. Nigdy nie dała mu imienia, żeby się nie liczyło.
 dot.7: Zatrudniła do pomocy dziewczynę, która układa kubki do góry dnem. Dot wychodzi wtedy na podwórko i czeka, aż jej przejdzie.
 dot.8: Na urodziny Maren zabrała ją w morze i Dot zobaczyła swojego wieloryba. Miał oko jak mądra stara krowa.
@@ -87,7 +87,7 @@ edda.1: Edda zrobiła ci sweter i przypomniała sobie, że kiedyś robiła bardz
 edda.2: Dziecko, dla którego miały być, nigdy się nie zjawiło. Nie jest nieszczęśliwa, ale nie wiedziała, co zrobić z całą tą miłością.
 edda.3: W środku nocy pomyślała o dzieciach, które nie mają swojego pokoju. To ta sama pustka, tylko widziana z drugiej strony.
 edda.4: Na lato przyjechało z miasta czworo dzieci w cienkich płaszczykach i wszystkie sweterki z szuflady pasowały.
-edda.5: Naprawiła starą tkaninę Quillów i przywróciła na niej rudą dziewczynę. Ktoś, kto ją wypruł, robił to ostrożnie, jakby wcale nie chciał.
+edda.5: Naprawiła stary gobelin Quillów i przywróciła na nim rudą dziewczynę. Ktoś, kto ją wypruł, robił to ostrożnie, jakby wcale nie chciał.
 edda.6: Wynn wróciła na stałe. Edda uszyła jej płaszcz z dużym zapasem w podwinięciach.
 edda.7: Uczy Wynn tkać. Pierwszy rząd cztery razy się nie udał, ale Edda nie pozwoliła go odciąć.
 edda.8: Kiedy pękło krosno, w środku belki znaleźli dziewięć wyciętych imion: wszystkie kobiety, które tkały na nim przed nią.
@@ -230,7 +230,7 @@ nell.8: Oświadczył się, kiedy miała bułki w piecu. Kazała mu zapytać jesz
 nell.9: Rzeka znów wezbrała i przez chwilę chciała, tak jak ojciec, dźwignąć kamień. Zostawiła go i wyszła.
 nell.10: Przy twoim imieniu na framudze piekarni jest dziesięć kresek, wszystkie na tej samej wysokości.
 nettie.1: Nettie ma jedną zasadę: jeśli ktoś woła z wody, to się płynie. Raz ją złamała.
-nettie.2: To było w noc, kiedy zgasło światło. Widziała racę Ingrid Tallow i miała jedyną łódź. Na nabrzeżu stało czterdzieści osób, którym mogła być potrzebna, i puściła linę.
+nettie.2: To było w noc, kiedy zgasło światło. Widziała racę Ingrid Tallow i miała jedyną łódź. Na nabrzeżu stało czterdzieści osób, którym mogła być potrzebna, i nie odwiązała liny.
 nettie.3: Ingrid była matką Maren. Maren zapytała przy śniadaniu o tamtą noc, a Nettie odłożyła łyżkę i wyszła.
 nettie.4: Kiedy Maren poznała prawdę, nie było jej dziewięć dni. Nettie co rano nakrywała dla dwóch osób, aż Maren wróciła i podała jej dżem.
 nettie.5: Bernard to tylko mewa, ale kiedy nie przyleciał przez trzy dni, stała na molo z całą kanapką.
@@ -249,7 +249,7 @@ oswin.6: Stracił trzeci ul od lewej, starszy niż Poppy.
 oswin.7: Zostawił otwarty wlotek i wprowadziły się dzikie pszczoły z dębu.
 oswin.8: Poproszono go o przemówienie. Napisał je sobie na ręce i przy łokciu skończyło się miejsce.
 oswin.9: Mina zasuszyła każdy kwiat, jaki jej dał, i przy każdym zapisała datę. Myślał, że je wyrzuca.
-oswin.10: Po dziesięciu latach zdjął kapelusz, spojrzał ci prosto w oczy i podziękował, że tamtego pierwszego ranka ktoś na niego poczekał.
+oswin.10: Po dziesięciu latach zdjął kapelusz, spojrzał ci prosto w oczy i podziękował ci za cierpliwość z tamtego pierwszego ranka.
 ottilie.1: Ottilie codziennie zamiata wszystkie jedenaście stanowisk, choć większość od trzydziestu lat stoi pusta. Statek powinien zastać swoje miejsce gotowe.
 ottilie.2: Mówiła, że półki Brama są o milimetr krzywe i musi przyjść jeszcze raz. Wyglądały na zupełnie proste.
 ottilie.3: Zapytał, czy nie chce więcej półek, a ona mu wyjaśniła, że zaprasza ją na kolację. Potem musiała przytrzymać się dźwigu.
@@ -270,7 +270,7 @@ percival.6: Dzieci pisały o kimś odważnym i ośmioro wybrało jego. „Pan Th
 percival.7: Pewnego roku, kiedy na starej liście doszedł do Thomasa Marlowa, ktoś w drzwiach powiedział: „Obecny, proszę pana”.
 percival.8: Zaproponowano mu szkołę na sześciuset uczniów. Rano nie dałby rady ich policzyć, więc został.
 percival.9: Poppy, Pim i Finn wyjechali. Zachował ich pierwsze tabliczki i nigdy nie poprawił napisu „JESTEM MEWOM”.
-percival.10: Po dziesięciu latach cała jego klasa zapytała cię, czego najważniejszego udało ci się nauczyć, a potem zrobił przerwę.
+percival.10: Po dziesięciu latach zapytał cię przy całej klasie, czego najważniejszego udało ci się nauczyć, i zrobił przerwę, żebyś mia{ł|ła} czas pomyśleć.
 percival.f.reed_pupils: Percival ma teraz w ławkach pięcioro uczniów. Strona dla mokradeł była pusta tak długo, że skrzypiała.
 pim.1: Pim trzyma w słoiku po dżemie bardzo małego śluza imieniem Derek. Przyszedł rurą i nikt go nie zapytał, czy jest zły.
 pim.2: Mówi, że ma kolegę, który boi się ciemności. Najgorzej, kiedy ciemność na ciebie patrzy.
@@ -456,7 +456,7 @@ liss.5: Była jeden dzień w szkole. Dowiedziała się, że jedna dachówka jest
 liss.6: Śliwka mieszkała u Tealów i nie była prawdziwa. Teraz będzie przychodzić w weekendy.
 liss.7: Trzy lata szukała nuty, którą śpiewa lód. Siedziała w dmuchaniu, a nie w trzcinie.
 liss.8: Szkoła muzyczna w Saltreach chce jej posłuchać. Caspian napisał tam i nic jej nie powiedział.
-liss.9: Grała dla ludzi na krzesłach i nie mogła zacząć, póki jej tata nie zrobił z ostatniego rzędu bardzo kiepskiej łyski.
+liss.9: Grała dla ludzi na krzesłach i nie mogła zacząć, dopóki tata nie zaczął z ostatniego rzędu udawać łyski. Bardzo kiepsko.
 liss.10: Skończyła melodię o tobie. Nazywa się „Ty to słyszysz?”.
 liss.f.fen_low: Wrzucała listy do kanału. Chciałaby wiedzieć, czy kiedyś odpisał.
 liss.f.built_reed_blue: Jej tata wrócił do domu po zmroku, z pomarańczą. Z tą dużą.

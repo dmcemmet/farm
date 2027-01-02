@@ -8,6 +8,7 @@ fn plan(key: &str) -> &'static InteriorDef {
     DATA.interiors.iter().find(|i| i.id == key).unwrap_or_else(|| panic!("no interior {key}"))
 }
 
+/// The way out of a room, in its plan.
 pub(super) fn interior_door(id: MapId) -> (i32, i32) {
     let d = interior_def(id);
     for (y, r) in d.rows.iter().enumerate() {
@@ -59,6 +60,7 @@ fn fit_glass(m: &mut Map) {
     }
 }
 
+/// Turns a plan into a map: floors and walls first, then the furniture each letter stands for.
 fn interior_from(id: MapId, d: &InteriorDef) -> Map {
     let w = d.rows.iter().map(|r| r.len()).max().unwrap() as i32;
     let h = d.rows.len() as i32;

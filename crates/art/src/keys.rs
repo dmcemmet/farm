@@ -6,6 +6,7 @@ const LINE: u32 = 0x1d1a18;
 const IVORY: u32 = 0xe2d0a8;
 const STEEL: u32 = 0x6a645e;
 const GLOW: u32 = 0xe0a040;
+/// The height of a key.
 pub const H: i32 = 13;
 
 fn write(im: &mut Img, x: i32, y: i32, t: &str, c: u32) {

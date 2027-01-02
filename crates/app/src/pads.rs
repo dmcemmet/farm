@@ -7,11 +7,14 @@ use std::sync::mpsc::{channel, Sender};
 use std::time::{Duration, Instant};
 use winit::event_loop::EventLoopProxy;
 
+/// Something a controller did. It wakes the main loop, which may be asleep.
 #[derive(Debug, Clone, Copy)]
 pub enum Event {
     Button(Button, bool, Device),
     Axis(Axis, f32, Device),
+    /// It has been unplugged.
     Gone,
+    /// One of the Steam Deck's touchpads, which are read straight from the device.
     Pad(DeckPad),
 }
 /// What a Deck trackpad did.
@@ -24,6 +27,7 @@ pub enum DeckPad {
     Scroll(f32),
 }
 
+/// Are we on a Steam Deck? Steam says so, and the machine's own name does without Steam.
 pub fn on_deck() -> bool {
     static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *D.get_or_init(|| {
@@ -60,6 +64,7 @@ fn kind(name: &str, vendor: Option<u16>) -> Device {
     }
 }
 
+/// What the main loop keeps about controllers. They are read on threads of their own.
 pub struct Pads {
     buzz: Sender<f32>,
     stick: [f32; 2],
@@ -67,6 +72,7 @@ pub struct Pads {
     seen: bool,
 }
 
+/// What each button does. One button can mean several things, because a menu and the farm ask for different ones.
 pub fn acts(b: Button) -> &'static [Act] {
     match b {
         Button::South => &[Act::Interact],
@@ -90,6 +96,7 @@ pub fn acts(b: Button) -> &'static [Act] {
 }
 
 impl Pads {
+    /// Starts the threads that wait for controllers.
     pub fn start(to: EventLoopProxy<Event>) -> Pads {
         let (buzz, want) = channel::<f32>();
         #[cfg(target_os = "linux")]

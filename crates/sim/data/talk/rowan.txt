@@ -99,7 +99,7 @@ thx.love: [love]I'd like to carve you something back. It'll take me a while. I w
 == Forty Animals :: Rowan is carving the carousel at home, with everyone's help.
 - They said yes! So I carve four animals a month for them, here at home, and Ottilie ships them up.
 {rowan_go}- I did go for a week, though, to see it. I only hid in one cupboard. You told me I'd be wonderful, and I kept thinking it.
-- I've done a hare, a heron and a horse. Not one person in that city's going to know the horse is Hollis's Bessamy.
+- I've done a hare, a heron and a horse. Not one person in that city's going to know that the horse is really Bessamy, Hollis's cow.
 ? Will you hide an owl on it? > +35 > [happy]There's one on every animal. They're really small, behind an ear, or under the saddle, so nobody's noticed. You're the only one who knows.
 ? How's your dad about it? > +30 +bram:20 > Dad's painting my animals. He asked me if he could. His hands shook a bit on the first one, but the heron's the best blue you ever saw.
 == The Clearing :: Rowan wants to protect the clearing where his mother is remembered.

@@ -1,6 +1,7 @@
 //! Trees at every age and season.
 use super::*;
 
+/// The colour of a tree's leaves in a season.
 pub fn leaf_col(kind: u8, season: usize) -> u32 {
     match (kind, season) {
         (1, 3) => 0x4a8a78,

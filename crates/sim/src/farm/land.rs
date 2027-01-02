@@ -67,6 +67,7 @@ pub const FEN: [[&str; 3]; 4] = [
 pub const SHORE: [&str; 5] = ["sea_shell", "coral", "sea_glass", "driftwood", "sea_shell"];
 
 impl World {
+    /// Is there a building of yours on this tile? Doors don't count.
     pub fn farm_building_blocks(&self, x: i32, y: i32) -> bool {
         use crate::player::*;
         let on = |a: (i32, i32, i32, i32)| (a.0..a.0 + a.2).contains(&x) && (a.1..a.1 + a.3).contains(&y);
@@ -329,6 +330,7 @@ impl World {
             }
         }
     }
+    /// Moves whatever stands where a map no longer lets it, as when a new version has changed the map.
     fn settle(&mut self, maps: impl Iterator<Item = MapId>) {
         for id in maps {
             let map = static_map(id);
@@ -428,6 +430,7 @@ impl World {
         }
     }
 
+    /// A night's wild things. Each place gets a few, until it holds as many as it may.
     pub(super) fn spawn_forage(&mut self) {
         let s = self.season();
         for (id, n, cap) in [

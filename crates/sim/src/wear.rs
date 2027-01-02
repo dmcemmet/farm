@@ -3,6 +3,7 @@
 use crate::map::MapId;
 use crate::world::*;
 
+/// Where it is worn.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Slot {
     Head,
@@ -11,6 +12,7 @@ pub enum Slot {
 }
 pub const SLOTS: [(Slot, &str); 3] = [(Slot::Head, "Head"), (Slot::Body, "Body"), (Slot::Feet, "Feet")];
 
+/// What it does for you, besides stopping blows.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Trick {
     None,
@@ -18,6 +20,7 @@ pub enum Trick {
     Lamp,
     /// Shots do half as much.
     Glass,
+    /// You are quicker on your feet down there.
     Swift,
     /// Whatever touches you is hurt by it.
     Thorns,
@@ -29,6 +32,7 @@ pub enum Trick {
     Eye,
     /// They take longer to make up their minds.
     Hush,
+    /// Wounds close by themselves down there, slowly.
     Mend,
     /// They leave something behind more often.
     Trophy,
@@ -36,6 +40,7 @@ pub enum Trick {
     Skate,
 }
 impl Trick {
+    /// The same, for the player to read.
     pub fn about(self) -> &'static str {
         match self {
             Trick::None => "",
@@ -63,6 +68,7 @@ pub enum By {
     /// Somebody gives it to you.
     Gift,
 }
+/// Something to wear against what lives in the mine. It never shows on the farmer you see walking about.
 pub struct Wear {
     pub id: &'static str,
     pub slot: Slot,
@@ -78,6 +84,7 @@ macro_rules! we {
         Wear { id: $i, slot: Slot::$s, guard: $g, trick: Trick::$t, biome: $b, by: By::$f }
     };
 }
+/// All of it. The columns are the fields of `Wear`, in order.
 pub const WEAR: [Wear; 25] = [
     we!("copper_helm", Head, 3, None, 0, Anvil),
     we!("copper_mail", Body, 5, None, 0, Anvil),

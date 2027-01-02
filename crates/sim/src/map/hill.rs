@@ -23,11 +23,16 @@ const LADDER: i32 = 28;
 /// Where the goat likes to be, hour by hour.
 pub const GOAT: [(i32, i32); 7] = [(31, 12), (24, 36), (45, 19), (20, 25), (36, 30), (22, 44), (27, 6)];
 
+/// Ladder Hill: terraces one above another, with the steps up the middle.
 pub(super) fn hill() -> Map {
     let mut m = Map::blank(Hill, 58, 54, G::Grass);
     m.path(&[(41, 53), (41, 46), (57, 46)], 3, G::Dirt);
     m.path(&[(41, 46), (14, 46), (14, 43)], 2, G::Dirt);
-    m.path(&[(29, 46), (29, 7)], 2, G::Dirt);
+    // as wide as the steps and dead in line with them; between one flight and the next it may lean a little
+    m.rect(LADDER, 7, 3, 40, G::Dirt);
+    for (i, y) in [13, 20, 26, 32, 39].into_iter().enumerate() {
+        m.rect(LADDER + [0, 2][i % 2], y, 1, 1, G::Grass);
+    }
     m.path(&[(29, 7), (23, 7)], 2, G::Dirt);
     for (i, (y, a, b)) in WALLS.into_iter().enumerate() {
         for (x0, x1) in [(a, LADDER), (LADDER + 3, b)] {

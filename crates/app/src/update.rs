@@ -81,6 +81,7 @@ fn notes(t: &str) -> Vec<String> {
     v.take(8).map(|l| l.chars().filter(|c| !c.is_control()).take(110).collect()).collect()
 }
 
+/// A program to run without a window of its own or any output.
 pub fn quiet(program: &std::ffi::OsStr) -> Command {
     let mut c = Command::new(program);
     c.stdin(Stdio::null()).stderr(Stdio::null());
@@ -159,6 +160,7 @@ fn install(base: &str, file: &str, o: &Offer, exe: &Path, tell: &dyn Fn(Update))
     }
     r
 }
+/// Downloads a release to `new`, no bigger than it said it would be, and tells how far it has got.
 fn fetch(base: &str, file: &str, o: &Offer, new: &Path, tell: &dyn Fn(Update)) -> Result<(), &'static str> {
     std::fs::write(new, b"").map_err(|_| NO_ROOM)?;
     tell(Update::Loading(0));
@@ -202,6 +204,7 @@ enum News {
     State(Update),
     Notes(Vec<String>),
 }
+/// Looks for newer versions and installs them. It works on a thread, and the game sees only `game::Updates`.
 pub struct Updater {
     on: Option<(String, &'static str, PathBuf)>,
     note: PathBuf,

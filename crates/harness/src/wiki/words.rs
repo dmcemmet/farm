@@ -5,6 +5,7 @@ pub fn find(v: &[(&'static str, &'static str)], id: &str) -> &'static str {
     v.iter().find(|k| k.0 == id).unwrap_or_else(|| panic!("wiki: nothing written about {id}")).1
 }
 
+/// A few sentences about everybody. The rest of their pages is worked out from the game's own data.
 pub const PEOPLE: [(&str, &str); 46] = [
     ("maren", "Builds boats on Lampwater Beach that nobody has ordered yet. Her mother sailed out the year the Lantern went dark and couldn't find her way back. Shares a hut, and an unfinished argument, with Nettie."),
     ("rowan", "Bram's son, who carves owls and hides them. His mother Ilse made fiddles, and neither he nor his father has said her name in years."),
@@ -54,6 +55,7 @@ pub const PEOPLE: [(&str, &str); 46] = [
     ("clem", "A clerk from the bank in Saltreach who bought a vineyard without seeing it. She's up on Ladder Hill at weekends from the third spring, and moves in when [the press house](@/vineyard.md) has a roof. Knows everything that there is in books about wine."),
 ];
 
+/// And about every place.
 pub const PLACES: [(&str, &str); 48] = [
     ("farm", "Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the town leaves from the east side and the path to the Whisperwood from the south."),
     ("farmhouse", "A kitchen, a bedroom and a hole in the roof. It has four repairs of its own, and Bram can make it bigger twice."),
@@ -264,6 +266,7 @@ pub const FESTIVALS: [(&str, &str); 8] = [
     ("gifts", "Give one thing to a secret friend, who is somebody different each year. A loved gift counts for almost four ordinary ones. There's one for you, too."),
 ];
 
+/// And about everything that lives in the mine.
 pub const MONSTERS: [(&str, &str); 21] = [
     ("slime", "Crouches, then jumps at the spot where you're standing. Don't be there."),
     ("bat", "Circles, rises, and dives in a straight line."),

@@ -87,6 +87,7 @@ impl World {
         self.fx("puff", x, y)
     }
 
+    /// A night in the cellar. Each step up in quality takes longer than the last.
     pub(super) fn age_casks(&mut self) {
         for o in self.objs.get_mut(&MapId::Cellar).into_iter().flat_map(|o| o.values_mut()) {
             let Obj::Machine { id, input: Some(s), out, left } = o else { continue };

@@ -127,7 +127,9 @@ pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
         for x in 0..pw {
             let edge = (x.min(pw - 1 - x) as f32 / 9.0).min(1.0).sqrt();
             let top = base as f32 - edge * (15.0 + noise(x as f32 / 9.0, 3.0, 921) * 15.0);
-            for y in top as i32..base {
+            // the lowest shoots reach out over the grass, some further than others
+            let foot = base + 3 - (noise(x as f32 / 3.0, 5.0, 921) * 5.0 + (1.0 - edge) * 6.0) as i32;
+            for y in top as i32..foot {
                 let n = noise(x as f32 / 4.0, y as f32 / 3.4, 922);
                 if season == 3 && n < 0.42 {
                     continue;
@@ -161,20 +163,14 @@ pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
             im.set(x, y, rgb(0x8c8c88))
         }
     }
-    for k in 0..=w / 2 {
-        let x = (k * 32).min(pw - 3);
+    for x in (0..pw - 8).step_by(32).chain([pw - 3]) {
         im.rect(x, top - 2, 3, base - top + 2, wood[2]);
         im.rect(x, top - 2, 1, base - top + 2, wood[4]);
         im.rect(x + 2, top - 2, 1, base - top + 2, wood[0]);
         im.rect(x, top - 3, 3, 1, wood[4])
     }
-    // dug earth under them
-    for x in 0..pw {
-        let n = (hash(x, 3, 924) % 3) as i32;
-        im.rect(x, base - 1 - n / 2, 1, 4 - n / 2, tone(rgb(0x8c6848), (hf(x, 4, 924) - 0.5) * 1.4))
-    }
     if stage == 1 {
-        return finish(im, season == 3);
+        return on_earth(finish(im, season == 3), base, season == 3);
     }
     let bark = ramp(0x7c5c48);
     for k in 0..w {
@@ -199,6 +195,9 @@ pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
             im.set(c - r, y, bark[3])
         }
         for i in -7..8 {
+            if !(2..pw - 2).contains(&(x + i)) {
+                continue;
+            }
             let y = top + 11 - (i32::abs(i) < 3) as i32 + (hash(i + 20, k, 926) % 2) as i32;
             im.rect(x + i, y, 1, 2, bark[1]);
             im.set(x + i, y, bark[3]);
@@ -215,11 +214,16 @@ pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
     if stage >= 3 && season < 3 {
         let s = if kept { 0.0 } else { 1.0 };
         for x in 0..pw {
-            let a = top as f32 - 3.0 - noise(x as f32 / 5.0, 1.0, 931) * (4.0 + s * 4.0);
-            let b = top as f32 + 13.0 + noise(x as f32 / 4.0, 2.0, 931) * (5.0 + s * 7.0);
+            // the last vine at either end is a round bush, not a cut through the middle of one
+            let end = ((x.min(pw - 1 - x) as f32 - 1.5) / 17.0).clamp(0.0, 1.0);
+            let round = end.sqrt();
+            let mid = top as f32 + 5.0;
+            let a = mid - (8.0 + noise(x as f32 / 5.0, 1.0, 931) * (4.0 + s * 4.0)) * round;
+            let b = mid + (8.0 + noise(x as f32 / 4.0, 2.0, 931) * (5.0 + s * 7.0)) * round;
             for y in a as i32..b as i32 {
                 let n = noise(x as f32 / 2.6, y as f32 / 2.3, 932);
-                if n < 0.3 || season == 0 && n < 0.44 {
+                let gap = if season == 0 { 0.44 } else { 0.3 } + (1.0 - end) * 0.1;
+                if n < gap {
                     continue;
                 }
                 let v = (y as f32 - a) / (b - a);
@@ -230,6 +234,9 @@ pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
         if stage == 4 {
             for k in 0..w * 2 {
                 let (x, y) = (k * 8 + 2 + (hash(k, 1, 934) % 4) as i32, top + 9 + (hash(k, 2, 934) % 5) as i32);
+                if !(6..pw - 14).contains(&x) {
+                    continue;
+                }
                 let c = rgb(0x8c3448);
                 for (j, n) in [3, 4, 3, 2, 1].into_iter().enumerate() {
                     for i in 0..n {
@@ -241,7 +248,26 @@ pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
             }
         }
     }
-    finish(im, season == 3)
+    on_earth(finish(im, season == 3), base, season == 3)
+}
+
+/// A finished row standing on its strip of dug earth, which has no outline and crumbles away into the grass.
+fn on_earth(row: Img, base: i32, snowy: bool) -> Img {
+    let earth = rgb(if snowy { 0xa89c98 } else { 0x8c6848 });
+    let (w, h) = (row.w, row.h);
+    let mut im = Img::new(w, h);
+    for x in 0..w {
+        let end = (x.min(w - 1 - x) as f32 / 12.0).min(1.0);
+        let up = (1.0 + noise(x as f32 / 4.0, 1.0, 924) * 3.0 * end) as i32;
+        let down = (noise(x as f32 / 3.0, 2.0, 924) * 4.0 * end + end * 1.5) as i32;
+        for y in base - up..(base + down).min(h) {
+            if hf(x, y, 935) < end * 1.6 {
+                im.set(x, y, tone(earth, (hf(x, y, 924) - 0.5) * 1.3))
+            }
+        }
+    }
+    im.blit(&row, 0, 0);
+    im
 }
 
 /// The one vine on the hill that nobody planted or could remember planting: as thick as a barrel, over a frame of stone.

@@ -28,6 +28,7 @@ pub struct Moves {
     pub reel: f32,
 }
 impl Style {
+    /// How this style fights: its row of blows, how wide they go, and what a charged one is worth.
     pub fn moves(self) -> &'static Moves {
         match self {
             Style::Knife => {
@@ -165,6 +166,7 @@ macro_rules! bl {
 pub const PLAIN: Blade = bl!("sword", Sword, 7, 0.30, 34.0, 0.05, 1.0, None, 0, From::Start);
 /// Damage of the plain sword in each metal.
 pub const SWORD: [i32; 6] = [7, 14, 23, 36, 54, 82];
+/// Every weapon but the plain sword. The columns are the fields of `Blade`, in order.
 pub const BLADES: [Blade; 28] = [
     bl!("copper_broadsword", Sword, 18, 0.38, 38.0, 0.05, 1.4, None, 0, From::Anvil),
     bl!("iron_broadsword", Sword, 30, 0.38, 38.0, 0.05, 1.4, None, 1, From::Anvil),

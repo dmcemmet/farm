@@ -1,6 +1,7 @@
 //! Everything with a counter: shops, the smith, the carpenter and the rancher.
 use super::*;
 
+/// A shop: what it has on the left, and the one chosen on the right.
 pub(super) fn shop(cx: &mut Cx, w: &mut World, id: &str, mem: &mut Mem) -> Out {
     let a = mid(cx, 372, 200);
     cx.window(a, sim::town::shop_name(id));
@@ -44,6 +45,7 @@ pub(super) fn shop(cx: &mut Cx, w: &mut World, id: &str, mem: &mut Mem) -> Out {
     foot(cx, a, b, &[(Act::Interact, "Buy"), (Act::Alt, "Buy five"), (Act::Back, "Leave")])
 }
 
+/// Emeric: tools, geodes, and the way to his shop.
 pub(super) fn smith(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 372, 204);
     cx.window(a, "Emeric's Smithy");
@@ -94,6 +96,7 @@ pub(super) fn smith(cx: &mut Cx, w: &mut World) -> Out {
     foot(cx, a, b, &[(Act::Interact, "Upgrade"), (Act::Back, "Leave")])
 }
 
+/// Bram: bigger buildings, new ones, furniture and decoration.
 pub(super) fn build(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
     let a = mid(cx, 392, 218);
     cx.window(a, "Bram's Workshop");
@@ -224,6 +227,7 @@ fn works_on(cx: &mut Cx, w: &mut World, a: R, all: R, b: R) -> Out {
     foot(cx, a, all, &[(Act::Back, "Leave")])
 }
 
+/// Hollis: animals, and the way to his shop.
 pub(super) fn ranch(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 372, 200);
     cx.window(a, "Hollis's Ranch");

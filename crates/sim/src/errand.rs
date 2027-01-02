@@ -8,24 +8,32 @@ use crate::tale::*;
 use crate::world::*;
 use std::sync::LazyLock;
 
+/// What one leg of a job asks for.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Step {
+    /// So many of a thing, to somebody.
     Bring(ItemId, u32, usize),
     Talk(usize),
+    /// Get to a place, `map.spot`.
     Go(String),
+    /// A number in `World::stats` has to go up by this much from where it was when the leg began.
     Count(String, u32),
     /// Something that a scene sees to.
     Flag(String),
 }
+/// One part of a job, with what the journal says and what is said when it's done.
 pub struct Leg {
     pub step: Step,
     pub journal: String,
     pub beats: Vec<Beat>,
 }
+/// A neighbour's job from `errands.txt`.
 pub struct Errand {
     pub id: String,
     pub giver: usize,
+    /// Which of `BOARDS` it is pinned to, or `-` if a scene hands it out.
     pub board: String,
+    /// What has to have happened before it goes up.
     pub needs: Vec<String>,
     pub title: String,
     pub notice: String,
@@ -33,6 +41,7 @@ pub struct Errand {
     pub legs: Vec<Leg>,
 }
 
+/// The notice boards: what the files call them, and their headings.
 pub const BOARDS: [(&str, &str); 4] = [
     ("town", "Town Notices"),
     ("harbour", "Harbour Notices"),
@@ -42,6 +51,7 @@ pub const BOARDS: [(&str, &str); 4] = [
 /// Cards on one board at a time.
 pub const PINS: usize = 3;
 
+/// Every job in `errands.txt`, in the order of the file.
 pub static ERRANDS: LazyLock<Vec<Errand>> = LazyLock::new(|| {
     let mut v: Vec<Errand> = vec![];
     let who = |n: &str| npc_ix(n).unwrap_or_else(|| panic!("errands: nobody called {n}"));
@@ -161,6 +171,7 @@ impl World {
             _ => "town",
         }
     }
+    /// Takes a card down off its board. False if it isn't to be had just now.
     pub fn take_errand(&mut self, id: &str) -> bool {
         if !self.errand_open(errand(id)) {
             return false;
@@ -211,6 +222,7 @@ impl World {
             })
             .map(|x| x.0.as_str())
     }
+    /// Opens the conversation that belongs to the leg you are on.
     pub(crate) fn start_leg_chat(&mut self, id: &str) {
         let (e, k) = (errand(id), self.errands[id].0 as usize);
         self.chat = Some(Chat {

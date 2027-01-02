@@ -371,6 +371,7 @@ fn leaves(im: &mut Img, clumps: &[(f32, f32, f32)], col: u32, seed: u32, bounds:
 
 const SHAPES: u32 = 8;
 
+/// Scatters flowers over a shrub, in the colours of the season.
 fn blossom(im: &mut Img, x0: i32, y0: i32, w: i32, h: i32, season: usize, seed: u32) {
     if season == 3 {
         // bare earth under snow, last year's stalks and a tuft of something evergreen

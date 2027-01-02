@@ -98,6 +98,7 @@ impl View {
         true
     }
 
+    /// Torsten's sword, and the streak it leaves.
     pub(super) fn silver(&mut self, c: &mut Dc, a: Held) {
         let (x, y, yi) = (a.at.0, a.at.1 - 14.0 - a.at.2, a.at.1 as i32);
         let f = facing(a.dir);

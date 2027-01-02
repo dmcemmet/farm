@@ -17,6 +17,7 @@ pub struct Trade {
 const fn t(map: MapId, keepers: &'static [&'static str], from: u32, to: u32, off: Option<usize>) -> Trade {
     Trade { map, keepers, from, to, off }
 }
+/// The shops: who serves there, from when till when, and the weekday they close, with Monday as 0.
 pub const TRADES: [Trade; 12] = [
     t(MapId::Store, &["mina"], 540, 1020, Some(2)),
     t(MapId::Inn, &["dot", "gus", "toby"], 540, 1380, None),

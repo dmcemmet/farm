@@ -1,3 +1,4 @@
+//! Sheets of icons, sprites and people to look over, written to `out`. No arguments.
 use art::canvas::*;
 use sim::data::*;
 use sim::Dir;

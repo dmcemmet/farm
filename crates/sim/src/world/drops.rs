@@ -8,6 +8,7 @@ const REACH: f32 = 26.0;
 /// The most that lies about in the whole valley. Past that, the oldest is gone.
 const MOST: usize = 400;
 
+/// Something lying on the ground.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Drop {
     pub map: MapId,
@@ -35,6 +36,7 @@ impl World {
     pub(crate) fn drop_at(&mut self, x: i32, y: i32, s: Stack) {
         self.drop_px(x as f32 * TILE + 8.0, y as f32 * TILE + 10.0, s)
     }
+    /// Scatters a heap around a point, in pixels, and never into water or a wall.
     pub(crate) fn drop_px(&mut self, x: f32, y: f32, s: Stack) {
         let m = self.p.map;
         let free = |w: &World, x: f32, y: f32| {
@@ -64,6 +66,7 @@ impl World {
         }
     }
 
+    /// Draws what is near enough in to you, and picks it up if there is room.
     pub(crate) fn tick_drops(&mut self, dt: f32) {
         if self.drops.is_empty() {
             self.full = false;

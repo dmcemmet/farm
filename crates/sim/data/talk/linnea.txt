@@ -51,7 +51,7 @@ y2: I've got patients who come by ship now, and one of them had scurvy. SCURVY, 
 y3: We lost nobody in the flood. Not one person. I've checked the list every night since. It's still true.
 y4: A road would cut the time to the city hospital in half. I know what the orchard means to people. I also know what an hour means.
 y5: They asked if I'd be mayor. I said that I already tell everybody what to do, and nobody listens.
-y6: I've delivered a baby, and it's the first one born in Wickmere in eleven years. She's got a dreadful temper. She's perfect.
+y6: I've delivered a baby, and it's the first one born in Wickmere in twelve years. She's got a dreadful temper. She's perfect.
 y7: You must boil all of your water, however clear it looks. I've made a poster about it. I've drawn a very unhappy stomach on it.
 y8: At ninety, Hesper has the heart of a woman of sixty. She said she'd like it noted that she'd given it to Alder.
 y9: Finn climbed the lantern tower to 'see what gulls see'. I said that gulls don't usually need nine stitches.
@@ -77,6 +77,7 @@ y9+b: Poppy wants to know how to read a bruise, for the law, so I taught her. I 
 f.varley_here+!f.varley_over: Four people have asked me for something to help them sleep since Mr Varley bought those loans. I can't cure a loan.
 f.hunter_stays: I asked to look at his scars. He asked me which ones I wanted to start with. I've cleared my Thursday.
 f.hunter_stays: Three hundred years old, and there's nothing wrong with her but her teeth. I showed her the toothbrush. She'd been doing her boots with it.
+f.fen_done: Everybody down in the fen gets a cough in winter, and nobody ever looked at it. I go over once a month. I've been paid in reeds. I've got a lot of reeds.
 hot: If you work outside in this, you'll tire twice as fast. Drink before you're thirsty. And if the field starts to spin, it isn't the field.
 thx.like: [happy]You didn't have to. I'm very glad that you did.
 thx.like: [happy]I'll have it on my desk. It's all bandages over there.

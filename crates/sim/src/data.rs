@@ -8,6 +8,7 @@ pub fn script(src: &str) -> impl Iterator<Item = &str> {
     src.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#'))
 }
 
+/// An item, by its place in `DATA.items`. Saves store the name instead, so the order of the files is free to change.
 #[derive(Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
 pub struct ItemId(pub u16);
 
@@ -36,28 +37,36 @@ Cat:
     Tool, Seed, Sapling, Crop, Fruit, Flower, Forage, Fish, Animal, Artisan, Mineral, Ore, Bar, Gem, Artifact, Resource, Dish, Machine, Decor, Monster, Quest, Special, Fertilizer,
 }
 
+/// A line of `items.txt` or `items2.txt`.
 #[derive(Debug, Clone)]
 pub struct ItemDef {
     pub id: String,
     pub name: String,
     pub cat: Cat,
     pub price: i32,
+    /// What eating it gives back. 0 if it can't be eaten, less than 0 if it shouldn't be.
     pub energy: i32,
+    /// Which drawing in `art::items` to use, in the colours `a` and `b`.
     pub shape: String,
     pub a: u32,
     pub b: u32,
     pub desc: String,
 }
 
+/// A line of `crops.txt`.
 #[derive(Debug, Clone)]
 pub struct CropDef {
     pub item: ItemId,
     pub seeds: ItemId,
     pub seasons: [bool; 4],
+    /// Days spent in each stage of growth.
     pub stages: Vec<u8>,
+    /// Days until it bears again once picked. 0 means that picking it takes the plant.
     pub regrow: u8,
     pub seed_price: i32,
+    /// Fewest and most from one picking.
     pub yields: (i32, i32),
+    /// Which drawing in `art::crops` to use, in the colours `a` and `b`.
     pub form: String,
     pub a: u32,
     pub b: u32,
@@ -68,25 +77,33 @@ impl CropDef {
     }
 }
 
+/// How a fish fights: what sets one apart from another as difficult as it is. See `World::next_move`.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum FishStyle {
+    /// Long rests.
     Smooth,
+    /// Short runs and short rests, and it may turn straight round.
     Dart,
     Mixed,
+    /// Long runs, and it never leaps.
     Sinker,
 }
 
+/// A line of `fish.txt`.
 #[derive(Debug, Clone)]
 pub struct FishDef {
     pub item: ItemId,
     pub places: Vec<String>,
     pub seasons: [bool; 4],
+    /// When it bites, in minutes since midnight.
     pub hours: (u32, u32),
     pub weather: String,
+    /// 1 to 100: how hard it fights and how seldom it turns up.
     pub difficulty: u32,
     pub style: FishStyle,
 }
 
+/// One thing a recipe asks for, and how many.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Ingr {
     Item(ItemId, u32),
@@ -94,17 +111,21 @@ pub enum Ingr {
     AnyFruit(u32),
 }
 
+/// What has to happen before a recipe can be made.
 #[derive(Debug, Clone)]
 pub enum Unlock {
     Start,
+    /// A skill, by its place in `SKILLS`, at this level.
     Skill(usize, u32),
     /// Told by somebody, once they're fond enough of you.
     Heart(usize, u32),
     /// On a card, from this shop, at this price.
     Card(String, u32),
+    /// The town has reached this rank.
     Rank(u32),
 }
 
+/// Something made by hand or cooked: a line of `recipes.txt`.
 #[derive(Debug, Clone)]
 pub struct Recipe {
     pub cooking: bool,
@@ -115,6 +136,7 @@ pub struct Recipe {
     pub needs: Vec<Ingr>,
     pub unlock: Unlock,
 }
+/// Something a machine makes by itself: a `process:` line of `recipes.txt`.
 #[derive(Debug, Clone)]
 pub struct Process {
     pub machine: ItemId,
@@ -123,9 +145,11 @@ pub struct Process {
     pub input: ItemId,
     pub input_n: u32,
     pub fuel: Option<(ItemId, u32)>,
+    /// How long it takes, by the clock in the game.
     pub minutes: f32,
 }
 
+/// What somebody looks like, as the words and colours that `art::chars` draws from. `parse_look` reads one.
 #[derive(Debug, Clone, Default)]
 pub struct Look {
     pub skin: u32,
@@ -136,6 +160,7 @@ pub struct Look {
     pub topcol: u32,
     pub under: u32,
     pub bottom: u32,
+    /// Everything else about them, one word each: glasses, a beard, a hat, an apron.
     pub acc: Vec<String>,
     pub build: String,
     /// What is on over all of that, when it's cold.
@@ -213,25 +238,32 @@ impl Look {
     }
 }
 
+/// A neighbour as written down in `npcs1.txt` to `npcs3.txt`. What changes as you play is in `npc::Npc`.
 #[derive(Debug, Clone)]
 pub struct NpcDef {
     pub id: String,
     pub name: String,
     pub first: String,
     pub role: String,
+    /// Season, 0 to 3, and day of it, from 1.
     pub birthday: (usize, u32),
+    /// They can be courted.
     pub romance: bool,
     pub look: Look,
     pub winter: Option<Warm>,
+    /// The spot they wake up at, as `map.spot`.
     pub home: String,
     pub loves: Vec<ItemId>,
     pub likes: Vec<ItemId>,
     pub dislikes: Vec<ItemId>,
     pub hates: Vec<ItemId>,
+    /// Their days: what kind of day it is, then from which minute they are at which spot.
     pub sched: Vec<(String, Vec<(u32, String)>)>,
+    /// Things they say, each with the tag that says when. The tags are listed at the top of `npcs1.txt`.
     pub lines: Vec<(String, String)>,
 }
 
+/// A line of `festivals.txt`.
 #[derive(Debug, Clone)]
 pub struct FestDef {
     pub id: String,
@@ -239,13 +271,16 @@ pub struct FestDef {
     pub season: usize,
     pub day: u32,
     pub map: String,
+    /// First and last minute of it.
     pub from: u32,
     pub to: u32,
+    /// Which contest it has: see `festival.rs`.
     pub kind: String,
     pub host: usize,
     pub intro: String,
 }
 
+/// A line of `quests.txt`, which lists the kinds and the goals at its top.
 #[derive(Debug, Clone)]
 pub struct QuestDef {
     pub id: String,
@@ -259,24 +294,31 @@ pub struct QuestDef {
     pub told: String,
 }
 
+/// A scene from `events.txt`.
 #[derive(Debug, Clone)]
 pub struct EventDef {
     pub id: String,
+    /// Started by the code or by another scene, and never by its conditions.
     pub manual: bool,
+    /// All of these have to hold. Each is a word and what follows it: see `World::cond`.
     pub conds: Vec<Vec<String>>,
     pub script: Vec<String>,
 }
 
+/// A room from `interiors.txt`, before it is made into a `Map`.
 #[derive(Debug, Clone)]
 pub struct InteriorDef {
     pub id: String,
     pub style: String,
+    /// The plan, a letter to a tile.
     pub rows: Vec<String>,
+    /// Places people go: the digit in the plan, the name, and what is there (`c` a chair, `b` a bed, `B` a double bed).
     pub spots: Vec<(char, String, char)>,
     /// letters only this house uses: symbol, what it is, which kind of one, how wide, whether it's in the way
     pub uses: Vec<(char, String, Option<u32>, i32, bool)>,
 }
 
+/// Everything in `crates/sim/data` but the talk, the letters and the Polish, which have readers of their own.
 pub struct Data {
     pub items: Vec<ItemDef>,
     pub by_id: HashMap<String, ItemId>,
@@ -291,10 +333,12 @@ pub struct Data {
     pub interiors: Vec<InteriorDef>,
 }
 
+/// Read once, the first time anybody asks. A mistake in a file stops the program there and then, so a test finds it.
 pub static DATA: LazyLock<Data> = LazyLock::new(load);
 
 pub const SEASONS: [&str; 4] = ["Spring", "Summer", "Fall", "Winter"];
 pub const DAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+/// In the order of `Player::xp`. The `S_` numbers below are places in it.
 pub const SKILLS: [&str; 9] =
     ["Farming", "Ranching", "Fishing", "Mining", "Combat", "Woodcraft", "Foraging", "Cooking", "Archaeology"];
 pub const S_FARM: usize = 0;
@@ -348,6 +392,7 @@ fn cat(s: &str) -> Cat {
     Cat::named(s).unwrap_or_else(|| panic!("bad category {s}"))
 }
 
+/// Reads every data file. Items come first, because all the others name them.
 fn load() -> Data {
     let mut items: Vec<ItemDef> = vec![];
     for l in lines(include_str!("../data/items.txt")).chain(lines(include_str!("../data/items2.txt"))) {
@@ -611,6 +656,7 @@ fn load() -> Data {
     Data { items, by_id, crops, fish, recipes, processes, npcs, fests, quests, events, interiors }
 }
 
+/// Reads `skin:… hair:… top:…`, as it stands in the neighbours' files.
 pub fn parse_look(s: &str) -> Look {
     let mut k = Look::default();
     for p in s.split_whitespace() {
@@ -632,6 +678,7 @@ pub fn parse_look(s: &str) -> Look {
     k
 }
 
+/// Reads the neighbours. Their order is the order of the files, and saves depend on it.
 fn parse_npcs(g: &dyn Fn(&str) -> ItemId) -> Vec<NpcDef> {
     let mut out: Vec<NpcDef> = vec![];
     for l in lines(include_str!("../data/npcs1.txt"))

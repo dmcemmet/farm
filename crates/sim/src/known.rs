@@ -10,12 +10,14 @@ enum When {
     Flag(String),
     Quest(String),
 }
+/// Something you can find out about somebody: a line of `known.txt`.
 pub struct Fact {
     pub id: &'static str,
     pub who: usize,
     when: When,
     pub text: &'static str,
 }
+/// All of them, in the order that somebody's page shows them.
 pub static KNOWN: LazyLock<Vec<Fact>> = LazyLock::new(|| {
     script(include_str!("../data/known.txt"))
         .map(|l| {

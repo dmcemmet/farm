@@ -24,6 +24,7 @@ impl View {
             self.lay = Some(Lay { what: d, at, ok: w.plot_fits(d, at), asked })
         }
     }
+    /// The buildings you have chosen a place for, finished or pegged out.
     pub(super) fn lots(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, dusk: bool, t: f32) {
         for (d, (x, y), done) in w.plotted() {
             let foot = (y + d.h) * 16;

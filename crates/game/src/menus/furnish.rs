@@ -61,6 +61,7 @@ fn called(k: &Owned) -> String {
 
 const BAR: i32 = 34;
 
+/// Moving the furniture about: the room itself is the page, with a bar along the bottom.
 pub(super) fn arrange(cx: &mut Cx, w: &mut World, p: &mut Plan) -> Out {
     if p.at == (0, 0) {
         p.at = w.p.tile();
@@ -365,6 +366,7 @@ fn cupboard(cx: &mut Cx, w: &mut World, p: &mut Plan) -> Out {
     Out::Stay
 }
 
+/// What the `k`th paper, floor, roof or colour is called.
 pub(super) fn look_name(what: &str, k: usize) -> &'static str {
     match what {
         "paper" => PAPERS[k].1,

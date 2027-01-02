@@ -22,6 +22,7 @@ fn blade(im: &mut Img, x: i32, foot: i32, bend: f32, h: i32, g: &[u32; 5]) {
     }
 }
 
+/// A weed, in one of its kinds.
 pub fn weed(v: u8, season: usize) -> Img {
     let mut im = Img::new(20, 20);
     let leaf = [0x5a9440, 0x4c8438, 0xa07c40, 0x8e9c90][season];
@@ -93,6 +94,7 @@ pub fn weed(v: u8, season: usize) -> Img {
     im
 }
 
+/// A tuft of grass.
 pub fn grass(v: u8, season: usize) -> Img {
     let mut im = Img::new(18, 18);
     let g = ramp([0x78c048, 0x58a03c, 0xc89840, 0xb8c8c0][season]);

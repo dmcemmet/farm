@@ -12,7 +12,7 @@ Dla upraw świetnie. Dla chorągiewek na rynku trochę gorzej.
 Dobrze, że tu jesteś. Zapomniałem już, jak wygląda światło w oknie na tej farmie.
 Masz czasem wrażenie, że zgubiło ci się coś bardzo ważnego? ...Nieważne. Uwaga na stopień.
 To ja wymazałem ją z księgi, @. Całą tę noc. Myślałem, że tak będzie łagodniej.
-Poprosiłem Odile, żeby ją zgasiła. Mrok zabrał nam dziewczynę, a ja powiedziałem Odile, że przyciągnęło go światło. Byłem przerażonym młodym człowiekiem.
+Poprosiłem Odile, żeby zgasiła Latarnię. Mrok zabrał nam dziewczynę, a ja powiedziałem Odile, że przyciągnęło go światło. Byłem przerażonym młodym człowiekiem.
 Popatrz, jak płonie! Zapomniałem, jaki to kolor. Jak mogłem zapomnieć, jaki to kolor?
 Twój drugi rok! Mamy dla ciebie własne krzesło na zebrania. No, właściwie to taboret, ale sam go wyszlifowałem.
 Dla mnie? Och, uwielbiam to! Idę z tym prosto do domu, na fotel.
@@ -211,7 +211,7 @@ O, tam stoi moja medalowa owca. Dobrze o tym wie.
 [edda]
 Tkaczka
 Dzień dobry, jestem Edda. Ten twój sweter na pewno *gryzie*. Daj dotknąć. Oj nie, tak nie może być.
-Wełna idzie na krosno i wychodzi płótno. Płacą za nie cztery razy lepiej, a robota milsza niż liczenie owiec.
+Wełna idzie na krosno, a schodzi z niego tkanina. Płacą za nią cztery razy lepiej, a robota milsza niż liczenie owiec.
 Farbuję tym, co da las. Czarny bez, łupiny cebuli, jedna niefortunna żaba.
 Hollis rozmawia z krowami. Ja rozmawiam z Hollisem. I jakoś się dogadujemy.
 Strzyżemy owce. Nawet w maśle są kłaczki.
@@ -250,7 +250,7 @@ Tylu ludzi. Jaka głośna jest wasza radość. Nie, nie przestawajcie.
 Kapitanka na emeryturze
 Stać! Co na pokładzie? ...Rzepa? Hah! Jestem kapitan Crabbe, w stanie spoczynku. Z morzem żeśmy się rozstali po przyjacielsku.
 Tylko jeden homar na dwa miliony jest błękitny, a ja złapałam cztery. Policz sobie. ...Albo nie licz.
-Jak bierze, trzymaj rybę w zielonym. Nie szarp. Wszyscy szarpią.
+Jak weźmie i ucieka, popuść jej żyłki. Nie szarp. Wszyscy szarpią.
 Oko straciłam przez krakena. Albo przez korek. Zależy, kto stawia.
 Sardynki wróciły, niech im morze błogosławi te głupie pyszczki.
 Rankami trafia się ośmiornica. Mądra jak adwokat i dwa razy przystojniejsza.
@@ -305,9 +305,9 @@ Ceny świąteczne! Są wyższe!
 Druga latarniczka
 To ty {zszedłeś|zeszłaś} po mnie na samo dno. Nie było okazji powiedzieć tego porządnie. Dziękuję.
 Trzydzieści lat! Zmienili *bułki*, @. Kto na to pozwolił?
-Wciąż budzę się, zapierając się o drzwi. Potem słyszę gospodę i opuszczam ramię.
+Wciąż budzę się z ramieniem zapartym o drzwi. Potem słyszę gospodę i opuszczam ramię.
 Tamsin zatrzymała mój haczyk na płaszcz. Nawet nie wiedziała, czyj jest. Po prostu go zatrzymała.
-Hesper jest mi winna wstążkę do włosów. Ja jej procę. Ogłosiłyśmy rozejm.
+Hesper mówi, że jestem jej winna wstążkę do włosów. Ja mówię, że ona mi procę. Ogłosiłyśmy rozejm.
 Odile pisała do mnie list każdej zimy. Vesper wszystkie zachowała. Jestem przy dziewiątym.
 Mrok nie zniknął, wiesz. Po prostu niesiemy go teraz razem. Niczego innego nigdy nie chciał.
 Och! Duch by się popłakał.

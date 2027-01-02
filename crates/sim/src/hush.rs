@@ -43,6 +43,7 @@ impl World {
         self.sfx("heart");
         self.toast("You tell the bowl about your day. It weighs less on the way out. +40 stamina")
     }
+    /// Searches the Listener's seat, where a hatpin has been lying.
     pub(crate) fn hear_seat(&mut self) {
         if self.flag("hush_done") {
             return self.toast("The Listener's seat. There's a cushion on it, and a card: 'THURSDAYS. Knock. S.'");

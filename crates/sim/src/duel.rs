@@ -14,6 +14,7 @@ pub struct Rag {
     pub vy: f32,
     pub life: f32,
 }
+/// What a scene with a fight in it needs to keep track of, beyond its actors. Only for show: nobody can lose.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Duel {
     /// How dark it has got, and how dark it's getting.
@@ -27,6 +28,7 @@ pub struct Duel {
     /// The thing itself: what it's up to, and for how long already.
     pub beast: Option<String>,
     pub at: (f32, f32),
+    /// Where it is going, and how fast.
     pub to: Option<(f32, f32, f32)>,
     pub since: f32,
     /// White for a moment, where it has been hit.

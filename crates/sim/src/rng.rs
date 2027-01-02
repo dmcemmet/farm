@@ -1,3 +1,4 @@
+//! The dice. Everything random in the game comes from here, so that the same seed gives the same farm on every machine.
 use serde::{Deserialize, Serialize};
 
 /// Small deterministic PRNG (SplitMix64). Identical results on every platform.

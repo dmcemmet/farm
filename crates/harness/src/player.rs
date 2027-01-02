@@ -16,8 +16,10 @@ pub struct Goal {
     pub n: u32,
 }
 impl Goal {
+    /// The goals there are, for whoever mistypes one.
     pub const HELP: &'static str = "day N, gold N (earned), crops N (harvested), met N, friends N (two hearts), floor N, \
 scenes N, errands N, rank N, scene:ID, errand:ID, flag:NAME";
+    /// Reads a goal, such as `gold 5000`.
     pub fn read(s: &str) -> Result<Goal, String> {
         let (a, b) = s.trim().split_once(' ').unwrap_or((s.trim(), "1"));
         let n = b.trim().parse().map_err(|_| format!("'{s}' needs a number. Goals: {}", Goal::HELP))?;
@@ -29,6 +31,7 @@ scenes N, errands N, rank N, scene:ID, errand:ID, flag:NAME";
             Err(format!("nobody knows how to '{s}'. Goals: {}", Goal::HELP))
         }
     }
+    /// How near it is.
     pub fn have(&self, p: &Player) -> u32 {
         let w = &p.r.g.w;
         match self.what.as_str() {
@@ -64,11 +67,13 @@ enum Stop {
 }
 type Did = Result<(), Stop>;
 
+/// Somebody who plays by themselves, pressing the same buttons as a person would.
 pub struct Player {
     pub r: Rig,
     pub goals: Vec<Goal>,
     /// Everything that was wrong with the world, once each.
     pub wrong: BTreeSet<String>,
+    /// A line for each day.
     pub diary: Vec<String>,
     pub earned: i64,
     pub crops: u32,
@@ -376,6 +381,7 @@ impl Player {
         }
         None
     }
+    /// Walks to another map, through the doors.
     fn travel(&mut self, to: MapId) -> Did {
         for _ in 0..12 {
             self.attend();
@@ -460,6 +466,7 @@ impl Player {
 
     // ---- what there is to do -----------------------------------------------------------------------------------
 
+    /// What has to be done on the farm each day: harvest, plant, water.
     fn farm_work(&mut self) -> Did {
         self.travel(MapId::Farm)?;
         let f = MapId::Farm;
@@ -631,6 +638,7 @@ impl Player {
         let p = self.w().p.tile();
         v.min_by_key(|t| ((t.0 - p.0).abs() + (t.1 - p.1).abs(), t.0, t.1))
     }
+    /// Seeds, and whatever else is wanted.
     fn shopping(&mut self) -> Did {
         self.travel(MapId::Store)?;
         let t = self.prop("counter").ok_or(Stop::NoWay)?;
@@ -681,6 +689,7 @@ impl Player {
             self.step()
         }
     }
+    /// Finds somebody and talks to them.
     fn greet(&mut self, i: usize) -> Did {
         let m = self.w().npcs[i].map;
         self.travel(m)?;
@@ -751,6 +760,7 @@ impl Player {
         }
         Ok(())
     }
+    /// Does what the job in hand asks for next.
     fn errand_step(&mut self, id: &str) -> Did {
         let (k, _) = self.w().errands[id];
         match errand(id).legs[k as usize].step.clone() {
@@ -776,6 +786,7 @@ impl Player {
             Err(Stop::Stuck)
         }
     }
+    /// Takes what is pinned to a board.
     fn read_board(&mut self, m: MapId, board: &'static str) -> Did {
         self.travel(m)?;
         let spots: Vec<Spot> = {
@@ -825,6 +836,7 @@ impl Player {
             Err(Stop::NoWay)
         }
     }
+    /// An afternoon in the mine, until hurt, tired or late.
     fn mining(&mut self) -> Did {
         self.travel(MapId::Mountain)?;
         let t = self.prop("mine_gate").ok_or(Stop::NoWay)?;
@@ -964,6 +976,7 @@ impl Player {
             self.did("paid")
         }
     }
+    /// Goes home to bed, or stays up till two if the bed can't be got to.
     fn sleep(&mut self) {
         for k in 0..3 {
             self.attend();
@@ -1066,6 +1079,7 @@ impl Player {
         !w.npc_hidden(i) && !w.asleep(i) && !w.private(i) && !n.moving && n.map != MapId::Void && self.route(n.map).is_some()
     }
 
+    /// One whole day, from getting up to going to bed.
     pub fn play_day(&mut self) {
         self.attend();
         self.day = self.w().day;
@@ -1249,6 +1263,7 @@ impl Player {
         }
     }
 
+    /// What came of the goals, and everything that was wrong on the way.
     pub fn report(&self) -> String {
         let mut s = String::new();
         for g in &self.goals {

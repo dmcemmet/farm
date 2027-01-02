@@ -73,6 +73,7 @@ fn at(line: &str, step: usize) -> Option<(i32, i32)> {
 }
 
 impl Mixer {
+    /// Writes the notes of the next eighth of the fight's music. The opening is played once, and the rest goes round.
     pub(super) fn hunt(&mut self) {
         let e = 30.0 / BPM;
         // the opening is only for the first time

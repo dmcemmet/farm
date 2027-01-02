@@ -1,3 +1,4 @@
+//! The command line of the harness: see docs/HARNESS.md.
 use harness::*;
 use std::sync::Mutex;
 

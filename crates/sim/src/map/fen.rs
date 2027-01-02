@@ -90,6 +90,7 @@ fn boards(m: &mut Map, pts: &[(i32, i32)]) {
     }
 }
 
+/// The fen as it is before the water drops. `low_fen` is what comes after.
 pub(super) fn fen() -> Map {
     let mut m = Map::blank(Fen, 66, 50, G::Water);
     // what stands out of the water: the landing under the wood, the Sallows' ground, and the peat diggings

@@ -14,7 +14,7 @@ b: I can tell you who wrote a thing from the way they do a seven. Mina does hers
 b: I've a card for every hole on that rack. The one without a name on it isn't a mistake. I dust it, same as the rest.
 b: I've been back for eight years, and people tell me, 'You've settled in.' But I was BORN here! I was born over this shop. I just went out for a bit.
 b: Dogs don't hate the postman. They think that I come to the door every day, and that every day they see me off. They must be very proud.
-b: I walk nine miles before you've had your eggs. I worked it out once. I've been to the moon, and I'm on the way home.
+b: I walk nine miles before you've had your eggs. I worked it out once. I've been twice round the world, and I've never left the valley.
 b: I don't mind a wrong address. It means that somebody's trying.
 b: Barnaby writes to himself. He puts a reminder in an envelope and he posts it. He says that he takes it more seriously if there's a stamp on.
 b: Do you want to know the heaviest thing I ever carried? | Go on. > +8 > An anvil, for Emeric. It had a stamp on it. One stamp. I've never forgiven whoever sold him that. | Was it a letter? > +8 > ...Well, now. I was going to say an anvil. But yes. It was.

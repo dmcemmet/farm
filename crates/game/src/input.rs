@@ -44,6 +44,7 @@ pub enum Act {
     Slot11,
 }
 impl Act {
+    /// Every one of them.
     pub const ALL: [Act; 33] = [
         Act::Up,
         Act::Down,
@@ -101,6 +102,7 @@ impl Device {
     pub fn pad(self) -> bool {
         matches!(self, Device::Xbox | Device::PlayStation | Device::Deck)
     }
+    /// What to call the button for something, on this device.
     pub fn prompt(self, a: Act) -> &'static str {
         match self {
             Device::Keys => match a {
@@ -223,6 +225,7 @@ impl Device {
     }
 }
 
+/// Everything a player did since the last frame, whatever they did it with. The shell fills it in.
 #[derive(Clone, Debug, Default)]
 pub struct Input {
     /// Seconds since the previous frame.
@@ -234,6 +237,7 @@ pub struct Input {
     pub device: Device,
     /// Analogue movement, each axis -1..1. Digital movement goes through `down`.
     pub stick: (f32, f32),
+    /// A bit for each `Act` being held, and below for each that has just gone down.
     pub down: u64,
     pub pressed: u64,
     /// Pointer in physical pixels, if one is in use.
@@ -281,6 +285,7 @@ impl Input {
         self.text.clear();
         self.backspace = 0;
     }
+    /// Has anything at all been done?
     pub fn active(&self) -> bool {
         self.pressed != 0
             || self.pointer_moved
@@ -291,6 +296,7 @@ impl Input {
             || !self.text.is_empty()
             || self.backspace > 0
     }
+    /// Which way to walk, from the stick and the keys together, each axis from -1 to 1.
     pub fn dir(&self) -> (f32, f32) {
         let mut v = self.stick;
         if v.0.abs() < 0.2 && v.1.abs() < 0.2 {

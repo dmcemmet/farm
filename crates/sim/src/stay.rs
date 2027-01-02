@@ -13,6 +13,7 @@ use crate::world::*;
 pub const CORNER: (MapId, i32, i32) = (MapId::Inn, 32, 14);
 /// Hers, across the corner of the table from him.
 pub const CHAIR: (MapId, i32, i32) = (MapId::Inn, 31, 13);
+/// What the files call Morwen once she is herself again.
 pub const WARD: &str = "morwen";
 const HERS: (MapId, i32, i32) = (MapId::InnUp, 22, 9);
 /// Where she spends a wet day, or one when nobody is free to go out with her.
@@ -146,6 +147,7 @@ impl World {
     pub fn hire_price(&self) -> i64 {
         500 + 60 * self.deepest.min(100) as i64
     }
+    /// Pays Torsten for a day. False if you can't.
     pub(crate) fn hire(&mut self) -> bool {
         let g = self.hire_price();
         if self.p.gold < g {
@@ -256,6 +258,7 @@ impl World {
             k.1 > 0.0
         })
     }
+    /// Takes the two of them through their day.
     pub(crate) fn tick_lodger(&mut self, dt: f32) {
         if !self.staying() {
             (self.lodger, self.ward) = (None, None);

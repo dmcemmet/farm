@@ -53,6 +53,7 @@ fn story(cx: &mut Cx, w: &mut World, b: R, i: usize, mem: &mut Mem) -> Out {
     Out::Stay
 }
 
+/// The neighbours, best known first. Choosing one opens their page.
 pub(super) fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     if let Some(i) = mem.sub.checked_sub(1) {
         return story(cx, w, b, i.min(DATA.npcs.len() - 1), mem);

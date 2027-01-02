@@ -334,6 +334,8 @@ fn think(m: &mut Mon, d: (f32, f32), wet: bool, free: bool, r: &mut Rng, out: &m
 }
 
 impl World {
+    /// Moves everything on this floor: what you have thrown, whoever is with you, and every monster. What they do to
+    /// you is gathered up and dealt out at the end.
     pub(crate) fn tick_mine(&mut self, dt: f32) {
         if self.p.map != MapId::Mine {
             return;

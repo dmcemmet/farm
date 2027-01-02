@@ -4,6 +4,7 @@ use super::*;
 thread_local! { static BLIGHTS: std::cell::RefCell<HashMap<u64, Vec<(i32, i32)>>> = Default::default(); }
 
 impl View {
+    /// Everything that is part of a map: houses, furniture, lamps and fences.
     pub(super) fn props(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, dusk: bool, t: f32) {
         let id = w.p.map;
         if matches!(id, MapId::Town | MapId::Fen) {
@@ -631,6 +632,7 @@ impl View {
             c.push(if rest > 0.0 { -24000 } else { y + to.max(0) + 4 }, at.tint(fade << 24 | 0xffffff))
         }
     }
+    /// A tree, which fades when somebody is behind it.
     pub(super) fn tree(&mut self, w: &World, c: &mut Dc, tx: i32, ty: i32, kind: u8, fruit: u8, season: usize, t: f32) {
         let slow = (t * 1.6) as u32 % 8;
         let (x, y) = (tx * 16 + 8, ty * 16 + 16);
@@ -735,6 +737,7 @@ impl View {
             c.worth()
         }
     }
+    /// Everything on a tile that can be got rid of: what grows wild, and what you have put down.
     pub(super) fn objects(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, t: f32) {
         let id = w.p.map;
         let Some(objs) = w.objs.get(&id) else { return };
@@ -1113,6 +1116,7 @@ impl Dc<'_> {
     }
 }
 
+/// Does it hang on a wall? Then it is drawn behind whoever stands in front of it, and has no shadow.
 pub(super) fn wall_prop(k: &str) -> bool {
     art::room::hung(k)
         || matches!(

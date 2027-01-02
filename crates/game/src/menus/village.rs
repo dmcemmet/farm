@@ -1,6 +1,7 @@
 //! The notice board, town projects, the museum and the shrine.
 use super::*;
 
+/// A notice board. The one in the square also has people's small requests.
 pub(super) fn board(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
     use sim::errand::*;
     let here = w.board_here();
@@ -249,6 +250,7 @@ pub(super) fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
     foot(cx, a, R { x: x - 4, ..b }, &[(Act::Back, "Leave")])
 }
 
+/// The museum: how much there is in it, and what you have that it would like.
 pub(super) fn museum(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 320, 180);
     cx.window(a, "Wickmere Museum");
@@ -280,6 +282,7 @@ pub(super) fn museum(cx: &mut Cx, w: &mut World) -> Out {
     foot(cx, a, b, &[(Act::Interact, "Donate"), (Act::Back, "Leave")])
 }
 
+/// The four flames, and what the next one asks for.
 pub(super) fn shrine(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 280, 160);
     cx.window(a, "The Four Flames");

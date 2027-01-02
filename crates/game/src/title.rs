@@ -6,12 +6,14 @@ use crate::*;
 use art::canvas::*;
 use art::font;
 
+/// A page of the title screen.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Page {
     Main,
     Load,
     Create,
     Options,
+    /// Asks before a save is thrown away.
     Erase(usize),
     Credits,
     /// Every scene in the story, to watch again or to check.
@@ -23,8 +25,10 @@ pub enum Page {
     Updates(bool),
 }
 
+/// What the title screen remembers from one frame to the next.
 #[derive(Default)]
 pub struct TitleMem {
+    /// The name and the state of each save, as shown.
     pub saves: Vec<Option<(String, String)>>,
     pub avatar: Avatar,
     pub dressing: crate::dress::Dressing,
@@ -58,6 +62,7 @@ impl TitleMem {
         self.field = 0;
         self.dirty = true
     }
+    /// Looks at the saves again.
     pub fn refresh(&mut self, s: &dyn Store) {
         self.room = free_slot(s).is_some();
         self.saves = (0..3)
@@ -91,6 +96,7 @@ pub fn backdrop() -> World {
     w
 }
 
+/// The name of the game, in letters three times as big.
 fn logo(cx: &mut Cx, x: i32, y: i32) {
     let s = cx.sprite("logo", &[], || {
         // glyphs blown up threefold with a warm vertical gradient, outline and highlight
@@ -151,6 +157,7 @@ fn logo(cx: &mut Cx, x: i32, y: i32) {
     cx.put(m, x + (a * 90.0) as i32, y + 14 + ((cx.t * 2.1).sin() * 9.0) as i32);
 }
 
+/// Draws the page that is open over a farm nobody lives on, and does what the player asks.
 pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
     let Screen::Title(page) = g.screen.clone() else { return };
     let t = (g.clock * 8.0).floor() / 8.0;

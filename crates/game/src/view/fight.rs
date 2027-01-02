@@ -137,6 +137,7 @@ pub(super) fn smooth(k: f32) -> f32 {
     let k = k.clamp(0.0, 1.0);
     k * k * (3.0 - 2.0 * k)
 }
+/// Where a weapon is at this point of a blow, and what it has swept through.
 fn blow(b: &Blade, a: &Action, step: u8, big: bool) -> Move {
     let k = a.t / a.dur;
     let m = b.style.moves();
@@ -343,6 +344,7 @@ impl View {
         }
         true
     }
+    /// Ages the marks that blows leave, and drops those that are done.
     pub(super) fn tick_marks(&mut self, dt: f32) {
         self.busy |= !self.marks.is_empty() || !self.arcs.is_empty();
         for m in &mut self.marks {
@@ -354,6 +356,7 @@ impl View {
         }
         self.arcs.retain(|a| a.2 < 0.16);
     }
+    /// Draws them.
     pub(super) fn marks(&self, c: &mut Dc) {
         for &(m, x, y, t, r, col) in &self.marks {
             let k = t / lasts(m);
@@ -450,6 +453,7 @@ impl View {
         }
     }
 
+    /// Everything that lives in the mine.
     pub(super) fn monsters(&mut self, m: &Mine, c: &mut Dc, t: f32) {
         for q in &m.mons {
             let (mut x, y) = (q.x as i32, q.y as i32);

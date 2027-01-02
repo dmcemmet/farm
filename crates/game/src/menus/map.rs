@@ -80,6 +80,7 @@ pub(super) fn area_of(m: MapId) -> usize {
     AREAS.iter().position(|a| *a == m).unwrap_or(0)
 }
 
+/// The map page: the places down the left, the chosen one on the right, and who is there.
 pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let here = AREAS.iter().position(|a| *a == w.p.map);
     if mem.sub == 0 {

@@ -18,6 +18,7 @@ mod wreck;
 
 pub use plots::pond;
 
+/// What a wall is made of.
 #[derive(Clone, Copy, PartialEq)]
 pub enum Wall {
     Plank,
@@ -28,12 +29,15 @@ pub enum Wall {
     Log,
 }
 
+/// A house being built up, back to front. Each house is a function that calls these.
 pub struct B {
     pub im: Img,
     pub lit: bool,
     pub season: usize,
+    /// Where its lamps and its lit windows are, for the night.
     pub lights: Vec<(i32, i32)>,
     tiles: Img,
+    /// The glass so far, which lights up after dark.
     panes: Vec<(i32, i32, i32, i32)>,
 }
 
@@ -66,6 +70,7 @@ impl B {
         B { im: Img::new(w, h), lit, season, lights: vec![], tiles: Img::new(w, h), panes: vec![] }
     }
 
+    /// A stretch of wall, in any of the materials.
     pub fn wall(&mut self, x: i32, y: i32, w: i32, h: i32, m: Wall, col: u32) {
         let r = ramp(col);
         for j in 0..h {
@@ -527,6 +532,7 @@ impl B {
             }
         }
     }
+    /// A window with its frame and sill, and shutters if it has them.
     pub fn window(&mut self, x: i32, y: i32, w: i32, h: i32, frame: u32, shutters: Option<u32>) {
         if let Some(s) = shutters {
             let r = ramp(s);
@@ -745,6 +751,7 @@ impl B {
             }
         }
     }
+    /// A door that stands on line `y1`.
     pub fn door(&mut self, x: i32, y1: i32, col: u32, round: bool) {
         let r = ramp(col);
         let (w, h) = (18, 36);
@@ -1122,6 +1129,7 @@ pub fn height(kind: &str) -> Option<i32> {
     })
 }
 
+/// The sizes that `build` works out have to be the ones each house really has.
 #[test]
 fn heights_are_right() {
     for k in [
@@ -1212,6 +1220,7 @@ struct Lot {
     lit: bool,
 }
 
+/// Draws a house by name. None if there is no such house.
 fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
     if kind == "reedhouse" {
         let (w, h) = reed::size(var);

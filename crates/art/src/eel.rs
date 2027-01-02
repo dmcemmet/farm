@@ -4,6 +4,7 @@ use std::f32::consts::TAU;
 
 const BACK: u32 = 0x4c5a4c;
 const BELLY: u32 = 0xb8b088;
+/// How many ways she can be heading.
 pub const WAYS: u32 = 32;
 /// How thick she is, from the neck to the end of her tail.
 pub fn girth(k: usize, n: usize) -> u32 {

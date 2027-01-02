@@ -60,7 +60,7 @@ caspian.1|Caspian has a song about Wickmere with two verses and a hole. He alway
 caspian.2|He found out that Dot had never charged him. For two years she had been writing his room off as 'Entertainment'.
 caspian.3|He had his bag packed for the morning coach. His rule is to leave while people are still clapping, so that he never hears them stop.
 caspian.4|He stayed, and the song is finished. It has no ending. He had been trying to write a goodbye, and it wasn't one.
-caspian.5|His sister came to visit and told everyone the truth about the goat. The baron in his best story was their Uncle Pell, the grocer.
+caspian.5|His sister came to visit and told everyone the truth about the goat. The baron in his best story was their Uncle Mortimer, the grocer.
 caspian.6|He slipped on the ice and couldn't play for six weeks. He wasn't sure what he was for without it.
 caspian.7|Somebody in Saltreach was performing as Caspian Rook, cape and all. The worst of it was that he was good.
 caspian.8|He gave his Friday evening to a nervous girl with a pipe, and sat in the audience for once, facing the other way.
@@ -233,7 +233,7 @@ nell.8|He asked her to marry him while her rolls were in the oven. She told him 
 nell.9|The river rose again, and for a moment she thought of lifting the stone, like her father. She left it, and walked out.
 nell.10|There are ten marks beside your name on the bakery's door frame, all at the same height.
 nettie.1|Nettie has one rule: if somebody calls from the water, you go. She has broken it once.
-nettie.2|It was the night that the light went out. She could see Ingrid Tallow's flare, and she had the only boat. There were forty people on the quay who might need it, and she let go of the rope.
+nettie.2|It was the night that the light went out. She could see Ingrid Tallow's flare, and she had the only boat. There were forty people on the quay who might need it, and she never untied it.
 nettie.3|Ingrid was Maren's mother. Maren asked about that night over breakfast, and Nettie put down her spoon and walked out.
 nettie.4|When Maren knew, she stayed away for nine days. Nettie laid the table for two every morning, until she came back and passed her the jam.
 nettie.5|Bernard is only a gull, but when he didn't come for three days she stood on the pier with a whole sandwich.

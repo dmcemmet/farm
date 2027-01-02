@@ -1,6 +1,7 @@
 //! How soil and plants answer to a hand, a tool or a passing leg.
 use super::*;
 
+/// Something that has just happened to a tile of soil.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Stir {
     /// The sod has just been turned.
@@ -37,6 +38,7 @@ impl View {
         self.plots.retain(|p| p.0 != at || std::mem::discriminant(&p.1) != std::mem::discriminant(&s));
         self.plots.push((at, s, 0.0))
     }
+    /// Ages what has happened to the soil, and sways the plants you walk through.
     pub(super) fn tick_plots(&mut self, dt: f32, w: &World) {
         for p in &mut self.plots {
             p.2 += dt

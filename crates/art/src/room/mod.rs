@@ -744,6 +744,7 @@ fn stock(im: &mut Img, x: i32, y: i32, w: i32, style: &str, k: i32) {
     }
 }
 
+/// Everything that `room` can draw. A test goes through them all.
 pub const KINDS: &[&str] = &[
     "table",
     "armchair",

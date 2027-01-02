@@ -10,6 +10,7 @@ struct Beast {
     /// When it bolted, from where, and which way.
     gone: Option<(f32, i32, i32, i32)>,
 }
+/// Wild animals in sight. They are only for show.
 #[derive(Default)]
 pub(super) struct Wild {
     key: (i32, u32, Daypart),
@@ -129,6 +130,7 @@ impl View {
             .find(|&(x, y)| m.inside(x, y) && m.at(x, y) == G::Water)
             .map(|(x, y)| (x * 16 + 8, y * 16 + 10))
     }
+    /// Decides who is about, when you arrive and when the light changes.
     fn settle_wild(&mut self, w: &World, season: usize, phase: Daypart) {
         let key = (self.visit, w.day, phase);
         if self.wild.key == key {
@@ -168,6 +170,7 @@ impl View {
             }
         }
     }
+    /// Moves them and draws them, and sends them off when you come too near.
     pub(super) fn beasts(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, phase: Daypart) {
         self.settle_wild(w, season, phase);
         let mut beasts = std::mem::take(&mut self.wild.beasts);

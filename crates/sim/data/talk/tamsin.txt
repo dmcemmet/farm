@@ -77,7 +77,7 @@ winter+b: Ottilie and I have a lamp and a flag. We've never been in each other's
 y6+b: One of the old families left a drawing on the hundredth step. It was theirs, from when they were small. I've swept round it for years. I'd always thought that it was a cow. It's their mum.
 f.varley_here+!f.varley_over: He told me that a lamp shouldn't need anybody. I've thought about that. I think that being needed is the good part.
 f.hunter_stays: I see him from up here, in the wood at dusk. I wave the lamp. I don't know if it's hello, or if I'm checking that it's him.
-hot: A hundred and twelve steps, in this. I stop at each window. There are six. I know them very well now.
+hot: A hundred and nine steps, in this. I stop at each window. There are six. I know them very well now.
 thx.like: [happy]That's a long way to carry it. I'll put the kettle on.
 thx.like: [happy]The pigeons won't get so much as a look at this one.
 thx.love: [love]I've a shelf for things that I don't talk about. This is going on the shelf above it.

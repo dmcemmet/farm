@@ -12,8 +12,10 @@ pub use interact::prop_hint;
 pub use tools::CAN;
 pub use tools::{charge_area, AXE, COBBLE, GEMS, PICK, TRACK};
 
+/// How far off, in pixels, something dropped is drawn to you.
 pub const REACH: f32 = 30.0;
 
+/// Where you go into the coop.
 pub const COOP_DOOR: (i32, i32) = (57, 16);
 
 /// The left leaf; the right one is a tile further on.
@@ -23,19 +25,21 @@ pub fn at_barn_door(x: i32, y: i32) -> bool {
     y == BARN_DOOR.1 && (0..2).contains(&(x - BARN_DOOR.0))
 }
 
-/// x, y, width, height
-/// Where the cellar's hatch goes, against the side of the house. You go in over its lower edge.
+/// Where the cellar's hatch goes, against the side of the house: x, y, width and height. You go in over its lower edge.
 pub const CELLAR_PLOT: (i32, i32, i32, i32) = (34, 17, 2, 2);
 /// The foot of the steps, in the cellar.
 pub const CELLAR_STEPS: (i32, i32) = (6, 1);
+/// The ground that the coop stands on: x, y, width and height, in tiles.
 pub const COOP_PLOT: (i32, i32, i32, i32) = (55, 13, 6, 4);
 
+/// The ground that the barn stands on.
 pub const BARN_PLOT: (i32, i32, i32, i32) = (63, 12, 8, 5);
 
 /// How many tiles away things can be put down with a pointer.
 pub const PLACE_REACH: i32 = 4;
 
 impl World {
+    /// The tile a tool would work on: under the pointer if that is next to you, and otherwise the one that way.
     pub fn target_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
         let (px, py) = self.p.tile();
         if let Some((ax, ay)) = aim {
@@ -114,6 +118,7 @@ impl World {
         }
     }
 
+    /// Everything you do in a step: timers first, then the swing in hand, then walking and the buttons.
     pub(crate) fn tick_player(&mut self, dt: f32, c: &Control) {
         self.p.hurt = (self.p.hurt - dt).max(0.0);
         self.p.cool = (self.p.cool - dt).max(0.0);
@@ -233,6 +238,7 @@ impl World {
         }
     }
 
+    /// Walking, jumping, swimming and sliding. Each axis by itself, so that you slip along a wall.
     pub(super) fn move_player(&mut self, dt: f32, c: &Control) {
         let len = (c.mx * c.mx + c.my * c.my).sqrt();
         self.p.dance = (self.p.dance - dt).max(0.0);
@@ -418,6 +424,7 @@ impl World {
         Some(format!("{} is open {} to {}.", to.title(), f(a), f(b)))
     }
 
+    /// The button for what you are holding. Holding it down gathers strength for a wider stroke.
     pub(super) fn tick_use(&mut self, dt: f32, c: &Control) {
         let Some(s) = self.p.held().cloned() else {
             self.p.charge = 0.0;

@@ -77,6 +77,7 @@ fn ink(im: &mut Img, x: i32, y: i32, a: f32) {
     }
 }
 
+/// The map page's picture of a place, drawn afresh from its tiles like a map on paper.
 pub fn draw(w: &World, id: MapId) -> Img {
     let m = w.ground(id);
     let (s, k) = (w.season(), scale(id));
@@ -387,6 +388,7 @@ pub fn draw(w: &World, id: MapId) -> Img {
     im
 }
 
+/// A tree as the map shows it: a dot or two, in the colour of its kind and the season.
 fn tree(im: &mut Img, x: i32, y: i32, kind: u8, s: usize) {
     let c = rgb(match kind {
         1 | 6 => [0x5c8468u32, 0x527c60, 0x587c60, 0x94aca4][s],

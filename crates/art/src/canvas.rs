@@ -1,6 +1,7 @@
 //! Pixel canvas with the handful of primitives all artwork is built from.
 //! Colours are 0xAARRGGBB. Everything is drawn without anti-aliasing.
 
+/// A picture: one `0xAARRGGBB` to a pixel, row after row. Everything is drawn on one of these.
 #[derive(Clone, PartialEq)]
 pub struct Img {
     pub w: i32,
@@ -120,6 +121,7 @@ impl Img {
     pub fn ell(&mut self, cx: f32, cy: f32, rx: f32, ry: f32, c: u32) {
         self.ell_with(cx, cy, rx, ry, |_, _, _, _| c);
     }
+    /// An ellipse whose colour is asked for point by point: how far across and down, from -1 to 1, and the pixel.
     pub fn ell_with(&mut self, cx: f32, cy: f32, rx: f32, ry: f32, f: impl Fn(f32, f32, i32, i32) -> u32) {
         for y in (cy - ry).floor() as i32..=(cy + ry).ceil() as i32 {
             for x in (cx - rx).floor() as i32..=(cx + rx).ceil() as i32 {
@@ -197,6 +199,7 @@ impl Img {
         }
         self.poly(&v, c);
     }
+    /// Puts another picture on this one, leaving out what is see-through.
     pub fn blit(&mut self, s: &Img, x: i32, y: i32) {
         for j in 0..s.h {
             for i in 0..s.w {
@@ -207,6 +210,7 @@ impl Img {
             }
         }
     }
+    /// The same, seen in a mirror.
     pub fn flip(&self) -> Img {
         let mut o = Img::new(self.w, self.h);
         for y in 0..self.h {
@@ -216,6 +220,7 @@ impl Img {
         }
         o
     }
+    /// A piece of it.
     pub fn crop(&self, x: i32, y: i32, w: i32, h: i32) -> Img {
         let mut o = Img::new(w, h);
         for j in 0..h {
@@ -281,6 +286,7 @@ impl Img {
         }
         o
     }
+    /// Writes it to a file, `scale` times as big.
     pub fn save_png(&self, path: &std::path::Path, scale: i32) -> std::io::Result<()> {
         let (w, h) = (self.w * scale, self.h * scale);
         let mut d = Vec::with_capacity((w * h * 4) as usize);

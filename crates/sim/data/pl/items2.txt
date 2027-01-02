@@ -57,7 +57,7 @@ keg: Beczka | Z owoców robi wino, z warzyw sok.
 cask: Beczka dębowa | Wino, sok i ser robią się w niej coraz lepsze. Musi stać w piwnicy.
 cheese_press: Prasa do sera | Zmienia mleko w ser.
 mayo_maker: Trzepaczka do majonezu | Zmienia jajka w majonez.
-loom: Krosno | Zmienia wełnę w płótno.
+loom: Krosno | Zmienia wełnę w tkaninę.
 mill: Młynek ręczny | Pszenica na mąkę, burak na cukier, nasiona na olej.
 bee_house: Ul | Daje miód co cztery dni, poza zimą.
 seed_maker: Wytwornica nasion | Zmienia plon z powrotem w nasiona.
@@ -86,8 +86,8 @@ garden_lantern: Kamienna latarenka | Zapala się sama o zmierzchu.
 garden_fountain: Fontanna ogrodowa | Słychać ją aż na ganku.
 brick_path: Ceglana ścieżka | Chodzi się po niej trochę szybciej.
 stepping_path: Kamienie w trawie | Chodzi się po nich trochę szybciej.
-hoe: Motyka | Spulchnia ziemię. Po ulepszeniu przytrzymaj, by zebrać siły.
-can: Konewka | Podlewa ziemię. Napełnisz ją przy studni lub nad wodą. Po ulepszeniu przytrzymaj, by zebrać siły.
+hoe: Motyka | Spulchnia ziemię. Po ulepszeniu przytrzymaj, by objąć więcej pól.
+can: Konewka | Podlewa ziemię. Napełnisz ją przy studni lub nad wodą. Po ulepszeniu przytrzymaj, by objąć więcej pól.
 axe: Siekiera | Ścina drzewa, pniaki i gałęzie.
 pick: Kilof | Rozbija skały i rudę.
 sword: Miecz | Na to, co czeka w Podblasku.
@@ -123,7 +123,7 @@ cinder_bead: Popielny koralik | Gdy leży w plecaku, uderzasz mocniej.
 keepers_lens: Soczewka latarnika | Gdy leży w plecaku, widzisz, gdzie uderzyć, i sięgasz dalej.
 sprinkler_row: Zraszacz rzędowy | Rura, która co rano podlewa 3 pola w lewo i 3 w prawo.
 sprinkler_spin: Zraszacz wirujący | Co rano wiruje i podlewa romb z 12 pól.
-sprinkler_feed: Zraszacz z kompostem | Podlewa 8 pól wokół siebie, a pustym dodaje żyznego kompostu.
+sprinkler_feed: Zraszacz z kompostem | Podlewa 8 pól wokół siebie, a te bez nawozu zasila żyznym kompostem.
 sprinkler_tower: Wieża deszczowa | Co rano podlewa wszystko w odległości 4 kroków. Trudno przeoczyć.
 garden_slaw: Surówka ogrodowa | Szybko się robi, jeszcze szybciej znika.
 asparagus_eggs: Jajka ze szparagami | Najlepsze śniadanie, na jakie stać wiosnę.
@@ -144,7 +144,7 @@ pressed_apple: Tłoczony sok jabłkowy | Mętny, zimny i już go nie ma.
 grape_juice: Sok z lisich winogron | Lisy chętnie by trochę odzyskały.
 mulled_wine: Grzane wino | Pachnie powrotem do domu ze śniegu.
 spiced_cider: Korzenny cydr | Grzeje aż po uszy.
-berry_crumble: Kruszonka z żywopłotu | Co dał żywopłot, pod złotą skorupką.
+berry_crumble: Jagody pod kruszonką | Co dał żywopłot, schowane pod złotą skorupką.
 hazelnut_loaf: Chleb orzechowy | Najlepsza pomyłka Toby'ego.
 wild_tart: Tarta z poziomkami | Dzień zbierania, minuta jedzenia.
 cherry_compote: Kompot z dzikich czereśni | Zawiera dowody.

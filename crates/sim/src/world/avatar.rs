@@ -34,6 +34,7 @@ pub struct Avatar {
     acc: u8,
 }
 
+/// What `Avatar::gender` can be. Polish needs to know.
 pub const WOMAN: u8 = 0;
 pub const MAN: u8 = 1;
 pub const NEITHER: u8 = 2;
@@ -194,6 +195,7 @@ const UNDERCOLS: &[u32] =
 const BOTTOMCOLS: &[u32] =
     &[0x4a4a68, 0x6a4a34, 0x3a5a48, 0x2a2a34, 0x8a7a5a, 0x7a3a3a, 0x4a6a8a, 0xb8a888, 0x6a6a70, 0xa86a3c, 0x7a6a8a, 0xd8ccb4];
 
+/// What a choice is made from.
 pub enum Range {
     Names(Names),
     Colours(&'static [u32]),
@@ -219,6 +221,7 @@ pub struct Choice {
 /// The pages of the creator.
 pub const PAGES: [&str; 3] = ["You", "Head", "Clothes"];
 use Range::*;
+/// Everything the mirror lets you change, page by page.
 pub const CHOICES: [Choice; 21] = [
     Choice { name: "Gender", page: 0, range: Names(GENDERS), at: |a| &mut a.gender },
     Choice { name: "Age", page: 0, range: Names(AGES), at: |a| &mut a.age },
@@ -324,6 +327,7 @@ impl Avatar {
         }
         a
     }
+    /// The same person as a `Look`, which is what gets drawn.
     pub fn look(&self) -> Look {
         let c = |a: &[u32], i: u8| a[i as usize % a.len()];
         let n = |a: Names, i: u8| a[i as usize % a.len()].1;

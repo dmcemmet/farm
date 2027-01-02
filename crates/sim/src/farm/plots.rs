@@ -2,6 +2,7 @@
 use super::*;
 use crate::player::*;
 
+/// A building that Bram can put up on a plot you choose.
 pub struct Design {
     pub id: &'static str,
     pub name: &'static str,
@@ -16,9 +17,11 @@ pub struct Design {
     pub needs: &'static [(&'static str, u32)],
     /// Days from the day it's marked out.
     pub days: u32,
+    /// The town rank he asks for.
     pub rank: u32,
 }
 
+/// Everything he can build.
 pub const DESIGNS: [Design; 4] = [
     Design {
         id: "workshed",
@@ -346,6 +349,7 @@ impl World {
         }
     }
 
+    /// What pressing the button at the pond would do.
     pub(crate) fn pond_hint(&self, t: (i32, i32)) -> Option<&'static str> {
         let p = self.pond_near(t)?;
         Some(if p.spare > 0 {
@@ -364,6 +368,7 @@ impl World {
         }
         self.plot_on(x, y).filter(|(d, _, done)| *done && d.id == "fishpond").and_then(|(d, ..)| self.plots.get(d.id))
     }
+    /// Puts fish in the pond or takes them out. False if there isn't one here.
     pub(crate) fn use_pond(&mut self, t: (i32, i32)) -> bool {
         let Some(mut p) = self.pond_near(t).cloned() else { return false };
         let kept = p.fish;
@@ -443,6 +448,7 @@ impl World {
         }
         self.unshelve(n - own, |s| s.id == id)
     }
+    /// Takes so many things out of the storehouse, from whichever chests have them.
     pub(crate) fn unshelve(&mut self, mut n: u32, want: impl Fn(&Stack) -> bool) {
         for o in self.objs.get_mut(&MapId::Storehouse).into_iter().flat_map(|o| o.values_mut()) {
             let Obj::Chest(c) = o else { continue };

@@ -1,6 +1,7 @@
 //! Rain, snow, and whatever the wind carries.
 use super::*;
 
+/// Rain, snow, leaves on the wind, and the shimmer of a hot day.
 pub(super) fn draw(w: &World, a: &mut Atlas, f: &mut Frame, (cx, cy): (i32, i32), season: usize, t: f32) {
     // the clock in fifteenths, and how many have gone by whole
     let ft = t * 15.0;

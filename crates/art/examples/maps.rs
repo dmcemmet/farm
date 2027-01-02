@@ -1,3 +1,4 @@
+//! Whole maps, one picture each: no arguments.
 use sim::map::*;
 fn main() {
     for (id, s) in [

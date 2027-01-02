@@ -58,7 +58,7 @@ c: Bailiff comes in at night now. She isn't allowed. I've told her. She brings h
 c: I've worked out what the bank was like. It was like holding your breath, very tidily.
 a: Is it 'vine' when there's one of them, and 'vines' when there's two? Nobody's laughed yet, so I think that I've got it right.
 a: Someone's left me eggs. On the step. There's no note. Who do I owe?
-b+lit: You can see it from up here, the Lantern. It comes round every eleven seconds. I don't have a clock any more. I've got that.
+b+lit: You can see it from up here, the Lantern. It comes round every twelve seconds. I don't have a clock any more. I've got that.
 b+f.hill_shared: I've still got the list, the one with all the houses on it. I'm going to do it again, when there's enough. One on every step.
 b+f.hill_shared: Isolde comes up on a Thursday, and she doesn't help. She tells me that I'm doing it all exactly the way he did it, and then she eats my biscuits.
 b+f.hill_shared: I put Ansell's name back on the gate, under mine. I had to paint it smaller, but it's there.

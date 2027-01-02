@@ -10,10 +10,12 @@ mod hats;
 mod head;
 use head::{head, tresses};
 
+/// The size of a walking sprite. The feet stand near the bottom, with room above for hats.
 pub const CW: i32 = 32;
 
 pub const CH: i32 = 48;
 
+/// What the body is doing.
 #[derive(Copy, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Pose {
     Walk(u8),
@@ -31,6 +33,7 @@ pub enum Pose {
     Bust,
 }
 
+/// Which of the two builds to draw.
 pub(crate) fn feminine(l: &Look) -> bool {
     // the player says; for a neighbour it goes by the hair and clothes
     if l.has("fem") || l.has("masc") {
@@ -1128,6 +1131,7 @@ fn wings(im: &mut Img, ty: i32, side: bool) {
     }
 }
 
+/// A small heart.
 pub fn heart(im: &mut Img, x: i32, y: i32, c: u32) {
     let r = ramp(c);
     for (j, row) in [".##.##.", "#######", "#######", ".#####.", "..###..", "...#..."].iter().enumerate() {
