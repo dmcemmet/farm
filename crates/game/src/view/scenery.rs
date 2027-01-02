@@ -150,14 +150,7 @@ impl View {
                     .enumerate()
                     .map(|(i, f)| (w.flag(f) as u32) << i)
                     .sum(),
-                "seedshelf" => w.old_shelf(),
-                "case" => {
-                    if (w.museum.len() as u32) > p.var % 24 {
-                        1 + p.var % 5
-                    } else {
-                        0
-                    }
-                }
+                "exhibit" => p.var | w.on_show(p.var as usize) << 8,
                 "trough" => (w.hay > 0) as u32,
                 "flowerbed" => p.w as u32 * 1000 + p.var % 7,
                 "cavelight" => m.biome,
@@ -1007,7 +1000,8 @@ impl View {
                 .filter(|s| s.0 == id)
                 .map(|s| (s.1, s.2))
                 .collect();
-            if !ring.is_empty() {
+            // no lamps on the night that everybody has come to see the dark
+            if !ring.is_empty() && d.kind != "stars" {
                 let (lx, hx) = (ring.iter().map(|p| p.0).min().unwrap(), ring.iter().map(|p| p.0).max().unwrap());
                 let (ly, hy) = (ring.iter().map(|p| p.1).min().unwrap(), ring.iter().map(|p| p.1).max().unwrap());
                 let glow = d.from >= 1800 || d.id == "starfeast";
@@ -1085,6 +1079,26 @@ impl View {
                             }
                         }
                     }
+                }
+            }
+            for ((x, y), s) in &fe.stars {
+                let (x, y) = (x * 16 + 8, y * 16 + 10);
+                if *s < 0.0 {
+                    // coming down out of the top right corner, with its tail behind it
+                    let far = -s / sim::festival::STAR.0;
+                    let at = (x + (far * 190.0) as i32, y - (far * 300.0) as i32);
+                    weather::streak(c, at, (38.0, -60.0), 1.0);
+                    // and where it's going to land
+                    c.light(x, y, 12 + ((1.0 - far) * 16.0) as i32, 0xffe8a0, 90)
+                } else {
+                    let left = 1.0 - s / sim::festival::STAR.1;
+                    let sp = c.get("item", &[it("star_stone").0 as u32], || art::items::icon(it("star_stone")));
+                    c.push(y + 2, quad(sp, x - 8, y - 12));
+                    // four rays, that shrink as it cools
+                    let (wh, ray) = (c.a.white, 3 + (left * 7.0) as i32);
+                    c.push(y + 3, quad(wh, x - ray, y - 5).size(ray * 2, 1).flat(0xd0fff8dc));
+                    c.push(y + 3, quad(wh, x - 1, y - 5 - ray).size(1, ray * 2).flat(0xd0fff8dc));
+                    c.light(x, y - 4, 20 + (left * 22.0) as i32, 0xffe8a0, 90 + (left * 130.0) as i32)
                 }
             }
             for (x, y) in &fe.items {

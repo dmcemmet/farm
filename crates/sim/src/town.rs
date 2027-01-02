@@ -1,6 +1,5 @@
 //! Shops, crafting, upgrades, requests, quests, museum, perks.
 use crate::data::*;
-use crate::loot::OLD_CROPS;
 use crate::rng::Rng;
 use crate::world::*;
 
@@ -149,16 +148,6 @@ pub const RANK_GIFTS: [(&str, u32); 10] = [
     ("mana_drop", 2),
     ("sprinkler3", 2),
     ("starlight_jelly", 5),
-];
-
-/// (things given, what Juniper gives back, how many). With none of something, it is 1500g.
-pub const MUSEUM_GIFTS: [(usize, &str, u32); 6] = [
-    (5, "geode", 3),
-    (10, "", 0),
-    (15, "stamina_fruit", 1),
-    (20, "sprinkler2", 2),
-    (30, "heart_crystal", 1),
-    (40, "moth_statue", 1),
 ];
 
 /// What can be inside a geode. The deeper you have been, the further down this list it may be.
@@ -617,53 +606,6 @@ impl World {
         }
         self.p.give(Stack::new(it(o.flame), 1));
         self.start_event(o.event);
-        true
-    }
-
-    // ---- museum ----
-    pub fn donatable(&self, s: &Stack) -> bool {
-        World::belongs(s.id.def()) && !self.museum.contains(s.id.key())
-    }
-    /// The sort of thing that the museum has a place for.
-    fn belongs(d: &ItemDef) -> bool {
-        matches!(d.cat, Cat::Artifact | Cat::Gem | Cat::Fish | Cat::Mineral) || OLD_CROPS.contains(&d.id.as_str())
-    }
-    pub fn museum_total() -> usize {
-        DATA.items.iter().filter(|d| World::belongs(d)).count()
-    }
-    /// The forgotten crops that are on their shelf in the museum, a bit to each.
-    pub fn old_shelf(&self) -> u32 {
-        OLD_CROPS.iter().enumerate().map(|(k, c)| (self.museum.contains(*c) as u32) << k).sum()
-    }
-    /// Gives the museum what is in this slot, if it hasn't got one.
-    pub fn donate(&mut self, slot: usize) -> bool {
-        let Some(s) = self.p.inv[slot].clone() else { return false };
-        if !self.donatable(&s) {
-            self.sfx("deny");
-            return false;
-        }
-        self.p.take(s.id, 1);
-        self.museum.insert(s.id.key().into());
-        self.xp(S_ARCH, if s.id.def().cat == Cat::Artifact { 40 } else { 12 });
-        self.add_renown(6);
-        self.add_points(npc_ix("juniper").unwrap(), 6);
-        self.sfx("donate");
-        let n = self.museum.len();
-        for (k, r, c) in MUSEUM_GIFTS {
-            if n == k {
-                if c > 0 {
-                    self.give(Stack::new(it(r), c))
-                } else {
-                    self.p.gold += 1500;
-                    self.toast("Juniper found funding: +1500g")
-                }
-            }
-        }
-        if OLD_CROPS.contains(&s.id.key()) && self.old_shelf() == 31 {
-            self.give(Stack::new(it("stamina_fruit"), 1));
-            self.say(npc_ix("juniper").unwrap(), crate::lessons::lesson("old shelf").unwrap())
-        }
-        self.check_quests();
         true
     }
 

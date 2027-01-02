@@ -93,6 +93,7 @@ pick: Kilof | Rozbija skały i rudę.
 sword: Miecz | Na to, co czeka w Podblasku.
 rod: Wędka | Przytrzymaj, by zarzucić, naciśnij, gdy spławik zanurkuje.
 scythe: Kosa | Z chwastów i trawy robi włókno i siano.
+net: Siatka na owady | Owada się nakrywa, a nie uderza.
 canary_knife: Kanarkowy nóż | Mały, jasny i bardzo szybki.
 pit_hammer: Młot dołowy | Powolny. Nikt nie spiera się z nim dwa razy.
 glow_wand: Różdżka z łuną | Świecący grzyb na patyku. Sam wie, w którą stronę.

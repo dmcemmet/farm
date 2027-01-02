@@ -469,6 +469,7 @@ pub fn draw(
             let d = &DATA.fests[f.def];
             let s = match d.kind.as_str() {
                 "hunt" | "maze" => format!("Found {}  Left {}  {}s", f.score, f.items.len(), t.ceil()),
+                "stars" => format!("Caught {}   {}s", f.score, t.ceil()),
                 "derby" => format!("Landed {}   {}s", f.score, t.ceil()),
                 _ => format!("{}...", d.name),
             };

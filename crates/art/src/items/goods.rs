@@ -95,6 +95,104 @@ pub(super) fn draw(d: &ItemDef, im: &mut Img) -> bool {
             im.rect(6, 7, 4, 3, rb[1]);
             im.set(5, 5, white)
         }
+        "tally" => {
+            im.rect(4, 3, 8, 11, ra[1]);
+            im.rect(4, 3, 7, 10, ra[2]);
+            im.rect(5, 2, 6, 1, ra[3]);
+            im.rect(4, 3, 1, 10, rb[3]);
+            im.rect(7, 4, 2, 2, rgb(0x3a3028));
+            // a two and a three, stamped
+            for (x, y) in
+                [(5, 8), (6, 8), (6, 9), (5, 10), (5, 11), (6, 11), (9, 8), (10, 8), (10, 9), (9, 9), (10, 10), (9, 11), (10, 11)]
+            {
+                im.set(x, y, ra[0])
+            }
+        }
+        "tin" => {
+            im.rect(2, 6, 12, 8, ra[2]);
+            im.rect(12, 6, 2, 8, ra[1]);
+            im.rect(2, 5, 12, 3, rb[3]);
+            im.rect(2, 8, 12, 1, ra[0]);
+            im.rect(6, 7, 4, 3, rgb(0xb88c48));
+            im.line(5, 4, 6, 2, ra[1]);
+            im.line(6, 2, 9, 2, ra[1]);
+            im.line(9, 2, 10, 4, ra[1]);
+            im.rect(4, 11, 3, 1, rb[3])
+        }
+        "cage" => {
+            im.ell(8.0, 6.0, 5.2, 4.6, ra[2]);
+            im.ell(8.0, 6.4, 4.2, 3.8, rgb(0x3c3834));
+            im.rect(3, 6, 11, 8, rgb(0x3c3834));
+            for x in [3, 5, 8, 10, 13] {
+                im.rect(x, 5, 1, 9, ra[2 + (x == 3) as usize])
+            }
+            im.rect(2, 13, 13, 2, ra[2]);
+            im.rect(2, 13, 13, 1, ra[3]);
+            im.rect(7, 0, 2, 2, ra[3]);
+            // a feather on the floor of it
+            im.rect(6, 11, 2, 1, rb[2]);
+            im.set(8, 10, rb[3]);
+            im.rect(11, 8, 2, 5, 0)
+        }
+        "whistle" => {
+            im.ball(10.0, 9.0, 4.2, 4.2, a);
+            im.rect(1, 5, 9, 4, ra[2]);
+            im.rect(1, 5, 9, 1, ra[4]);
+            im.rect(6, 5, 2, 2, rgb(0x3a3028));
+            im.ell(10.0, 9.4, 1.6, 1.6, ra[0]);
+            im.line(13, 12, 15, 14, rb[1])
+        }
+        "snail" => {
+            im.ball(8.0, 8.0, 6.2, 6.0, a);
+            for k in 0..44 {
+                let t = k as f32 * 0.36;
+                let r = 5.4 - k as f32 * 0.115;
+                im.set((8.0 + t.cos() * r) as i32, (8.0 + t.sin() * r) as i32, if k % 3 == 0 { ra[0] } else { ra[1] })
+            }
+            im.rect(7, 7, 2, 2, rb[3])
+        }
+        "amber" => {
+            im.poly(&[(4.0, 3.0), (10.0, 1.5), (14.0, 6.0), (13.0, 12.0), (7.0, 14.5), (2.0, 10.0)], ra[2]);
+            im.poly(&[(5.0, 4.0), (9.6, 3.0), (12.0, 6.4), (8.0, 9.0), (4.0, 8.4)], rb[2]);
+            im.line(5, 4, 8, 3, rb[4]);
+            im.rect(7, 8, 3, 1, rgb(0x4a2c1c));
+            im.line(7, 9, 6, 11, rgb(0x4a2c1c));
+            im.line(9, 9, 10, 11, rgb(0x4a2c1c));
+            im.line(8, 7, 10, 5, rb[4])
+        }
+        "shears" => {
+            im.thick(6.0, 9.0, 14.0, 2.0, 1.0, rb[2]);
+            im.thick(6.0, 7.0, 14.0, 10.0, 1.0, ra[2]);
+            im.line(7, 8, 14, 2, rb[4]);
+            for y in [4.4, 11.6] {
+                im.ell(3.8, y, 2.8, 2.6, ra[1]);
+                im.ell(3.8, y, 1.4, 1.2, 0)
+            }
+            // the little box that catches the wick
+            im.rect(9, 7, 4, 3, ra[3]);
+            im.rect(7, 7, 2, 2, rgb(0xd0a850))
+        }
+        "stamp" => {
+            im.ball(8.0, 4.0, 3.2, 3.0, a);
+            im.rect(7, 6, 3, 4, ra[1]);
+            im.rect(7, 6, 1, 4, ra[3]);
+            im.rect(3, 10, 10, 3, ra[2]);
+            im.rect(3, 10, 10, 1, ra[4]);
+            im.rect(4, 13, 8, 2, rb[2]);
+            im.rect(4, 13, 8, 1, rb[1])
+        }
+        "star" => {
+            im.ball(8.0, 9.0, 5.6, 5.0, a);
+            for (x, y) in [(5, 8), (9, 6), (11, 10), (7, 11)] {
+                im.ell(x as f32, y as f32, 1.4, 1.2, ra[0]);
+                im.set(x, y + 1, rb[2])
+            }
+            im.line(4, 6, 7, 9, rb[2]);
+            im.line(7, 9, 12, 8, rb[3]);
+            im.set(3, 3, rb[4]);
+            im.set(13, 3, rb[3]);
+            im.set(14, 13, rb[3])
+        }
         "doll" => {
             im.ball(8.0, 4.5, 3.3, 3.2, a);
             im.ball(8.0, 11.0, 4.0, 4.2, a);

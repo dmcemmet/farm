@@ -135,6 +135,12 @@ For the feast, bring something rich. A pie, say, or a cheese board. Not a boot. 
 The better your dish, the better everybody likes you. It's not fair, but it is delicious. = Im lepsze danie, tym bardziej wszyscy was lubią. To niesprawiedliwe, ale smaczne.
 [eve.tideglow]
 On the beach from nine in the morning. Cook tonight. = Na plaży od dziewiątej rano. Gotujcie dziś wieczorem.
+[fest.stars]
+The stars come down on the eighteenth, over Hollow Ridge. Bring a blanket, and something warm in a flask. = Osiemnastego nad Pustą Granią będą spadać gwiazdy. Weźcie koc i coś ciepłego w termosie.
+If a star lands near you, don't stand there admiring it. They go out in a few seconds. = Jeśli gwiazda spadnie blisko was, nie stójcie i nie podziwiajcie. Gasną po kilku sekundach.
+Sable says that it's the same stars every year, and that they climb back up in the winter. I've stopped arguing. = Sable mówi, że co roku spadają te same gwiazdy, a zimą wchodzą z powrotem na górę. Już się z nią nie spieram.
+[eve.stars]
+Tomorrow at eight in the evening, on Hollow Ridge. Look up on the way, but not on the steps. = Jutro o ósmej wieczorem na Pustej Grani. Po drodze patrzcie w górę, tylko nie na schodach.
 [fest.lanterns]
 At the end of the week they float the lamps off Lampwater Beach. You can see it from here, if it's clear. = Niedługo z plaży Lamp popłyną lampiony. W pogodną noc widać je aż stąd.
 Nobody wins at the Drifting Lights. It's the one night nobody wants to. = Tej nocy nikt nie wygrywa. To jedyna noc, gdy nikt nie chce.

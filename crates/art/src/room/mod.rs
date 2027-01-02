@@ -5,6 +5,7 @@ use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 
 mod aboard;
 mod byre;
+mod exhibit;
 mod furniture;
 mod hearing;
 mod keepsakes;
@@ -823,7 +824,7 @@ pub const KINDS: &[&str] = &[
     "breadoven",
     "dough",
     "globe",
-    "seedshelf",
+    "exhibit",
     "pedestal",
     "fossil",
     "ropecoil",

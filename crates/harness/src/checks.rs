@@ -149,6 +149,8 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         for i in 0..240 {
             let k = i as f32;
             (r.g.w.p.x, r.g.w.p.y) = (420.0 + k * 3.0, 330.0 + (k * 0.11).sin() * 90.0);
+            // an insect turns round when it likes
+            r.g.w.swarm.bugs.clear();
             r.g.view.reset();
             r.step();
             let (cx, cy) = r.g.view.world_to_screen(&r.g.frame, 0.0, 0.0);

@@ -250,39 +250,109 @@ pub(super) fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
     foot(cx, a, R { x: x - 4, ..b }, &[(Act::Back, "Leave")])
 }
 
-/// The museum: how much there is in it, and what you have that it would like.
-pub(super) fn museum(cx: &mut Cx, w: &mut World) -> Out {
-    let a = mid(cx, 320, 180);
+/// The museum's rooms, every set in them, and what you have with you that there's a place for.
+pub(super) fn museum(cx: &mut Cx, w: &mut World, at: usize, mem: &mut Mem) -> Out {
+    use sim::museum::{SETS, WINGS};
+    let a = mid(cx, 404, 218);
     cx.window(a, "Wickmere Museum");
     let b = a.inset(10);
-    let (n, t) = (w.museum.len(), World::museum_total());
-    cx.text(b.x + 4, b.y + 6, &format!("On display: {n} of {t}"), INK);
-    cx.bar(r(b.x + 130, b.y + 7, 150, 8), n as f32 / t as f32, 0xa880e0);
-    cx.para(
-        b.x + 4,
-        b.y + 20,
-        b.w - 8,
-        "Juniper would love artefacts, gems, minerals, fish and forgotten crops she hasn't catalogued. The next reward is never far away.",
-        SOFT,
-    );
-    let next = [5, 10, 15, 20, 30, 40].into_iter().find(|k| *k > n);
-    if let Some(k) = next {
-        cx.text(b.x + 4, b.y + 44, &format!("{} more for a gift from Juniper.", k - n), GREEN);
+    // it opens at the room you're standing in
+    if mem.area == 0 {
+        mem.area = SETS[at].wing + 1;
+        cx.focus.cur = Some(key(&format!("wing{}", mem.area - 1), &[]))
     }
-    let x = b.x + (b.w - 252) / 2;
-    for (k, c) in sim::loot::OLD_CROPS.iter().enumerate() {
-        let (ix, iy) = (b.x2() - 92 + k as i32 * 18, b.y + 40);
-        cx.icon(it(c), ix, iy);
-        if w.old_shelf() >> k & 1 == 0 {
-            cx.fill(r(ix, iy, 16, 16), 0xb0342f2b)
+    let tw = b.w / WINGS.len() as i32;
+    for (k, (_, name, ..)) in WINGS.iter().enumerate() {
+        if cx.button_on(&format!("wing{k}"), r(b.x + k as i32 * tw, b.y + 2, tw - 3, 15), name, mem.area == k + 1, true) {
+            mem.area = k + 1
         }
     }
-    let wanted: Vec<_> = w.p.inv.iter().flatten().filter(|s| w.donatable(s)).map(|s| s.id).collect();
-    let dim = |s: &Stack| !wanted.contains(&s.id);
-    if let Some((i, _)) = inv_grid(cx, w, x, b.y + 60, &dim) {
-        w.donate(i);
+    let wing = mem.area - 1;
+    for (n, k) in (0..SETS.len()).filter(|k| SETS[*k].wing == wing).enumerate() {
+        museum_set(cx, w, k, b.x + 2 + n as i32 % 2 * (b.w / 2), b.y + 21 + n as i32 / 2 * 33)
+    }
+    let (have, all) = w.wing_count(wing);
+    let y = b.y2() - 34;
+    cx.text_r(
+        b.x2() - 2,
+        b.y2() - 9,
+        &format!("In this room: {have} of {all}. In all: {} of {}", w.museum.len(), World::museum_total()),
+        SOFT,
+    );
+    // one of each, in the order they lie in the bag
+    let mut mine: Vec<(usize, Stack)> = vec![];
+    for (i, s) in w.p.inv.iter().enumerate() {
+        if let Some(s) = s.as_ref().filter(|s| w.donatable(s) && !mine.iter().any(|m| m.1.id == s.id)) {
+            mine.push((i, Stack { n: 1, ..s.clone() }))
+        }
+    }
+    if mine.is_empty() {
+        cx.text(b.x + 4, y + 6, "There's nothing in your bag that the museum hasn't got.", FAINT);
+    } else {
+        let mut give = None;
+        let vis = mine.len().min(13);
+        for (k, (i, s)) in mine.iter().take(vis).enumerate() {
+            if cx.slot(w, key("mus", &[k as u32]), b.x + 2 + k as i32 * 21, y, Some(s), false, false).click {
+                give = Some(*i)
+            }
+        }
+        if cx.button("musall", r(b.x2() - 104, y + 1, 102, 18), "Give One of Each") {
+            for (i, _) in &mine {
+                w.donate(*i);
+            }
+        } else if let Some(i) = give {
+            mem.area = sim::museum::place_of(w.p.inv[i].as_ref().unwrap().id).map_or(mem.area, |p| SETS[p.0].wing + 1);
+            w.donate(i);
+        }
     }
     foot(cx, a, b, &[(Act::Interact, "Donate"), (Act::Back, "Leave")])
+}
+
+/// One set: what's in its case, what isn't yet, and what Juniper has for you when it's full.
+fn museum_set(cx: &mut Cx, w: &World, k: usize, x: i32, y: i32) {
+    let s = &sim::museum::SETS[k];
+    let done = w.set_done(k);
+    cx.text(x + 2, y, &s.name, if done { GREEN } else { INK });
+    for (n, i) in s.items.iter().enumerate() {
+        let at = r(x + n as i32 * 21, y + 10, 20, 20);
+        let q = cx.area(key("set", &[i.0 as u32]), at);
+        cx.slot_bg(at.x, at.y, done, q.hot);
+        cx.in_grid(at, q.hot);
+        let d = i.def();
+        if w.museum.contains(i.key()) {
+            cx.icon(*i, at.x + 2, at.y + 2)
+        } else {
+            cx.shade(*i, at.x + 2, at.y + 2)
+        }
+        if q.hot {
+            cx.hand(at);
+            cx.tip = Some(if w.museum.contains(i.key()) {
+                (d.name.clone(), d.desc.clone())
+            } else if w.collection.contains_key(i.key()) {
+                (d.name.clone(), hint_for(*i))
+            } else {
+                ("???".into(), hint_for(*i))
+            })
+        }
+    }
+    let gx = x + 112;
+    if done {
+        cx.text(gx, y + 16, "Finished", GREEN);
+        return;
+    }
+    let (what, n) = &s.reward;
+    if what == "g" {
+        cx.gold(gx, y + 15, *n as i64, SOFT);
+    } else {
+        let i = it(what);
+        let q = cx.area(key("prize", &[k as u32]), r(gx, y + 11, 18, 18));
+        cx.icon(i, gx, y + 12);
+        cx.text(gx + 19, y + 16, &format!("x{n}"), SOFT);
+        if q.hot {
+            cx.hand(r(gx - 1, y + 11, 18, 18));
+            cx.tip = Some((i.def().name.clone(), "From Juniper, when the set is finished.".into()))
+        }
+    }
 }
 
 /// The four flames, and what the next one asks for.

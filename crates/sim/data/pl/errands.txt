@@ -492,6 +492,25 @@ Co to za pytanie? Skrzypi jak zawias.
 Powtórz Gideonowi, co powiedziała Greta.
 „Jak zawias w domu, w którym ktoś próbuje cię nie obudzić”. Jeszcze raz. Muszę to zapisać.
 Dwieście sześć rysunków, a najlepsze zdanie w książce jest jej. Podpiszę ją pod spodem. Będzie wściekła.
+[net]
+Pięć pustych tablic
+Muzeum miało kiedyś najlepszą salę owadów na wybrzeżu. Teraz ma najlepsze etykiety. Jeśli masz szybkie ręce i trochę cierpliwości, proszę zajrzeć. - Juniper
+Zapytaj Juniper o puste tablice w muzeum.
+Popatrz. „Jelonek rogacz”. „Zawisak”. Piękne etykiety i ani jednego owada. Dach przeciekał, a potem dostały się tu mole i wszystko zjadły. Zjadły nawet ćmy.
+Wszystkie złapała Odile. Miała siatkę, której po jej śmierci nikt nie umiał znaleźć. Pim mówi, że ją widział. Mówi też, że widział wieloryba w miejskiej pompie, ale i tak go zapytaj.
+Zapytaj Pima o siatkę Odile.
+To nie siatka! To MASZT! Znalazłem go w twojej stodole, jak cię jeszcze nie było, więc był niczyj. Miał na końcu obręcz, a na niej taką szmatę.
+Obręcz wymieniłem z Gusem. Na cały placek! Kij możesz sobie wziąć. Mam już dłuższy.
+Zapytaj Gusa, co zrobił z obręczą.
+Obręcz? Lepszego sitka w życiu nie miałem! Całą zimę cedziłem przez nią zupę! Była na niej jakaś stara szmatka, ale rozlazła się w porowej.
+To było na OWADY? ...Zabierz to. Zabierz to stąd. Nikomu nie mówimy. DOT nie mówimy.
+Potrzebujesz czegoś nowego na koniec? Idź do Nettie. Ona zrobi sieć na wszystko.
+Zanieś Nettie 15 sztuk włókna na siatkę.
+Siatka na motyle? Na śledzie żem robiła i na dorsze żem robiła. No, dawaj. Motyl to taki śledź, tylko malutki i lata.
+Masz. Tylko się nią nakrywa, a nie wali. Odile też żem to musiała mówić.
+Złap trzy owady, gdziekolwiek chcesz.
+Masz trawę we włosach. Odile zawsze miała trawę we włosach.
+Wystarczy biedronka. Wystarczy cokolwiek. Mam całą ścianę, a na niej same szpilki. Przynoś je, kiedy będziesz akurat w okolicy, a ja na kartkach dopiszę twoje imię, pod jej.
 [var_ask]
 Co myślą ludzie
 Barnaby chciałby wiedzieć, co miasteczko myśli o panu Varleyu.

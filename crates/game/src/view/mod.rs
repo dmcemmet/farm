@@ -557,6 +557,8 @@ impl View {
         } else {
             Daypart::Day
         };
+        self.insects(w, &mut c, self.now);
+        weather::shooting(w, &mut c, (cx, cy), (f.w, f.h), t);
         self.critters(w, &mut c, self.now, season, phase);
 
         if let Some((at, good)) = target {

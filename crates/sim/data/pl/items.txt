@@ -28,6 +28,7 @@ ruby: Rubin | Żywy węgielek, który nigdy nie gaśnie.
 diamond: Diament | Twardy, jasny, pożądany.
 moonstone: Kamień księżycowy | Jaśnieje, gdy ktoś mówi prawdę.
 geode: Geoda | Emeric umie ją rozbić.
+star_stone: Gwiezdny kamień | Spadał bardzo długo i jeszcze trochę grzeje.
 old_coin: Moneta latarników | Z jednej strony latarnia, z drugiej ćma.
 clay_doll: Gliniana lalka | Ktoś mały bardzo ją kochał.
 bone_flute: Kościany flet | Dwie nuty jeszcze działają.
@@ -40,6 +41,14 @@ silver_locket: Srebrny medalion | Dwie uśmiechnięte siostry. Twarze się zatar
 moth_idol: Figurka ćmy | Vesper nie chce powiedzieć, czy jest podobna.
 ancient_seed: Pradawne nasiono | Ciepłe w dotyku. Może jeszcze by wyrosło?
 dragon_tooth: Smoczy ząb | Po czymś, co spało pod górą.
+brass_tally: Mosiężny znaczek | Numer 23. Każdy wieszał swój, kiedy wychodził na górę.
+lunch_tin: Blaszane pudełko | W środku jest karteczka: „Jabłko też zjedz”.
+canary_cage: Klatka na kanarka | Drzwiczki są otwarte. Ktoś o to zadbał.
+shift_whistle: Gwizdek na zmianę | Dalej gwiżdże. Wszystkie psy w Wickmere podniosły łby.
+stone_snail: Kamienny ślimak | Nigdzie mu się nie spieszyło, aż skamieniał.
+amber_gnat: Muszka w bursztynie | Dokądś leciała. Bardzo, bardzo dawno temu.
+wick_shears: Nożyce do knotów | Przycięły niejeden knot. Jeszcze jeden by im nie zaszkodził.
+keepers_seal: Pieczęć latarników | Odciśnięta w wosku zostawia ćmę.
 wild_leek: Dziki por | Pachnie deszczem i cebulą.
 dandelion: Mniszek | Życzenia tylko z rozwagą.
 violet: Fiołek leśny | Nieśmiały, fioletowy, wszędzie, gdy się przyjrzeć.
@@ -151,3 +160,43 @@ bog_myrtle: Woskownica | Odstrasza komary. Na ogół.
 frost_moss: Mroźny mech | Chrupie.
 hill_wine: Wino z Drabinowego Wzgórza | Strome, kamieniste i trochę zdziwione samym sobą.
 hill_vinegar: Drabinowe Wzgórze, rok pierwszy | Nikt tego głośno nie powie. Wszyscy polewają tym frytki.
+ladybird: Biedronka | Siedem kropek. Sama je policzyła.
+brimstone: Cytrynek | Pierwszy motyl w roku i dobrze o tym wie.
+peacock_butterfly: Rusałka pawik | Ma czworo oczu i żadnym nie widzi.
+grasshopper: Konik polny | Był tam. Teraz jest tu.
+bumblebee: Trzmiel | Jest za ciężki, żeby latać. Nikt nie miał serca mu powiedzieć.
+firefly: Świetlik | Bardzo mała lampa, której nikt nie musi zapalać.
+hawk_moth: Zawisak | Wielki jak dłoń. Kiedy się zastanawia, buczy.
+field_cricket: Świerszcz polny | Zna tylko jedną piosenkę, za to na całą noc.
+lacewing: Złotook | Przez jego skrzydła można czytać, byle druk był duży.
+winter_moth: Piędzik | Wszyscy inni już śpią. Lubi, jak jest cicho.
+pond_skater: Nartnik | Chodzi po wodzie i nie wie, czemu się tak dziwisz.
+blue_damselfly: Łątka | Niebieska igła, która nie ma co szyć.
+emperor_dragonfly: Husarz | Był tu, zanim pojawiła się rzeka.
+mayfly: Jętka | Ma czas mniej więcej do dziesiątej wieczorem.
+diving_beetle: Pływak | Zabiera pod wodę własne powietrze, w bąbelku.
+stag_beetle: Jelonek rogacz | Tyle zbroi, a najbardziej lubi owoce.
+rose_chafer: Kruszczyca | Sypia w różach. Ma dobry gust.
+acorn_weevil: Słonik żołędziowy | Głównie nos.
+woodlouse: Stonoga | To nie owad. Nigdy się za niego nie podawała.
+snow_fly: Pośnieżek | Nie umie latać. Wychodzi na śnieg, bo jest wtedy spokój.
+orange_tip: Zorzynek | Wygląda, jakby umoczył skrzydła w marmoladzie.
+swallowtail: Paź królowej | Nigdy nie zabawi długo. Ma do obejrzenia jeszcze inne łąki.
+red_admiral: Admirał | Nigdy nie był na morzu i nie lubi, kiedy się o to pyta.
+shield_bug: Tarczówka | Nie strasz jej. Oboje pożałujecie.
+maybug: Chrabąszcz majowy | Wpada na szyby i za każdym razem jest zdziwiony.
+bark_beetle: Kornik | Pisze coś pod korą. Nikt jeszcze nie odczytał co.
+ground_beetle: Biegacz | Jest spóźniony. Zawsze jest na coś spóźniony.
+crane_fly: Koziułka | Składa się głównie z nóg i ciągle którąś gubi.
+herald_moth: Szczerbówka | Do wiosny śpi w szopach, a potem pierwsza jest za drzwiami.
+december_moth: Barczatka | Jedyna ćma, która chodzi w futrze.
+sleepy_wasp: Śpiąca osa | Śpi za polanem. Nieś ją ostrożnie. Bardzo ostrożnie.
+snow_flea: Pchła śnieżna | Wygląda jak sadza, dopóki nie skoczy.
+winter_gnat: Ochotka zimowa | Gdzie jest plamka słońca, tam od razu tańczą wszystkie.
+ice_crawler: Lodołaz | W dłoni robi mu się za gorąco. Pospiesz się.
+frost_moth: Szronowa ćma | Ludzie myślą, że to płatek śniegu, który pomylił kierunki.
+cave_cricket: Świerszcz jaskiniowy | Gra trochę ciszej niż ci z góry.
+tide_springtail: Skoczogonek pływowy | Skacze, kiedy kapnie woda, a woda ciągle kapie.
+root_borer: Kornik korzeniowy | Gdy przyłożysz ucho do korzenia, słychać, jak je obiad.
+cinder_fly: Mucha żużlowa | Ma nadpalone skrzydła. Przywykła.
+glimmer_moth: Migotna ćma | Nigdy nie widziała księżyca. Radzi sobie, jak umie.

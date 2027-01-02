@@ -89,9 +89,10 @@ pub(super) fn next_fest(w: &World) -> Option<(String, String)> {
 
 /// Everything you have ever had, and gaps where there is more to find.
 pub(super) fn finds(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
-    let groups: [(&str, &[Cat]); 5] = [
+    let groups: [(&str, &[Cat]); 6] = [
         ("Farm", &[Cat::Crop, Cat::Fruit, Cat::Flower, Cat::Animal]),
         ("Wild", &[Cat::Forage, Cat::Resource, Cat::Monster]),
+        ("Insects", &[Cat::Insect]),
         ("Fish", &[Cat::Fish]),
         ("Mine", &[Cat::Mineral, Cat::Ore, Cat::Bar, Cat::Gem, Cat::Artifact]),
         ("Made", &[Cat::Artisan, Cat::Dish]),
@@ -118,7 +119,7 @@ pub(super) fn finds(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         if n.is_some() {
             cx.put(s, x + 2, y + 2)
         } else {
-            cx.f.ui.push(quad(s, x + 2, y + 2).flat(0xff24201e))
+            cx.shade(*i, x + 2, y + 2)
         }
         if w.museum.contains(i.key()) {
             cx.star(2, x + 12, y + 1)
@@ -143,7 +144,40 @@ pub(super) fn hint_for(i: ItemId) -> String {
         let s: Vec<_> = (0..4).filter(|k| DATA.crops[c].seasons[*k]).map(|k| SEASONS[k]).collect();
         return format!("Grown in {}.", s.join(", "));
     }
+    if let Some(b) = sim::bugs::BUGS.iter().find(|b| b.item == i) {
+        let place = match b.places[0].as_str() {
+            "wood" => "Among the trees.",
+            "water" => "Over the water, near the bank.",
+            "mine0" => "In the Upper Hollows.",
+            "mine1" => "In the Tidal Caves.",
+            "mine2" => "In Deeproot.",
+            "mine3" => "In the Cinderways.",
+            "mine4" => "In the Lantern Ruins.",
+            _ => "Out in the open.",
+        };
+        if b.places[0].starts_with("mine") {
+            return place.into();
+        }
+        let s: Vec<_> = (0..4).filter(|k| b.seasons[*k]).map(|k| SEASONS[k]).collect();
+        let hour = if b.hours.0 >= 15 * 60 { " Towards evening." } else { "" };
+        return format!("{place} {}.{hour}", s.join(", "));
+    }
+    let wild: Vec<_> = (0..4).filter(|k| sim::farm::FORAGE[*k].contains(&i.key())).map(|k| SEASONS[k]).collect();
+    if !wild.is_empty() {
+        return format!("Grows wild. {}.", wild.join(", "));
+    }
+    if sim::farm::FEN.iter().flatten().any(|k| *k == i.key()) {
+        return "Grows in the fen.".into();
+    }
+    if sim::farm::SHORE.contains(&i.key()) {
+        return "The tide leaves it on the beach.".into();
+    }
+    if i.key() == "star_stone" {
+        return "They fall on one night in the summer.".into();
+    }
     match i.def().cat {
+        Cat::Artifact if sim::loot::BELOW.iter().any(|b| b.contains(&i.key())) => "Left behind in the mine.".into(),
+        Cat::Artifact => "Under loose earth, or down in the mine.".into(),
         Cat::Dish => "Cook it.".into(),
         Cat::Artisan => "Made with a machine.".into(),
         Cat::Gem | Cat::Ore | Cat::Mineral => "Somewhere underground.".into(),

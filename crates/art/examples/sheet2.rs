@@ -126,7 +126,6 @@ fn main() {
         "plant",
         "lamp",
         "anvil",
-        "case",
         "trough",
         "cauldron",
         "cot",

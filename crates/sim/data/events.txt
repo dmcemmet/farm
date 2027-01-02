@@ -1476,8 +1476,8 @@ say toby [happy+sun]I'm staying. I want to. And I want to put a farm on the menu
 end
 [juniper_2]
 when=map museum|hearts juniper:2|hour 8-18
-scene museum 13 6
-place juniper 15 6 left
+scene museum 29 13
+place juniper 31 13 left
 say juniper Quick, a second opinion. Ceremonial goblet, or egg cup?
 choice juniper It'll be on the plaque for a century.|Ceremonial egg cup.=a|Definitely a goblet.=b
 label a
@@ -2374,21 +2374,21 @@ end
 [wren_percival]
 when=map museum|year>= 5|ch wren:8|ch percival:5|hour 9-19
 fade out
-scene museum 18 11
+scene museum 34 18
 petals
-place wren 14 8 right
-place percival 16 8 left
-place juniper 15 7 down
-place ambrose 11 9 right
-place sunniva 12 9 right
-place pim 13 10 up
-place finn 14 10 up
-place poppy 11 11 up
-place mina 19 9 left
-place caspian 20 10 left
-place hesper 18 8 left
+place wren 30 15 right
+place percival 32 15 left
+place juniper 31 14 down
+place ambrose 27 16 right
+place sunniva 28 16 right
+place pim 29 17 up
+place finn 30 17 up
+place poppy 27 18 up
+place mina 35 16 left
+place caspian 36 17 left
+place hesper 34 15 left
 fade in
-look 15 8
+look 31 15
 narrate There's a notice on the door of the museum. It says 'SILENCE, PLEASE. WEDDING.'
 say juniper I looked up the proper words. There are nine different versions. I've brought the footnotes.
 say percival I've w-written mine down. It's a sum. If you take one, and you take one...

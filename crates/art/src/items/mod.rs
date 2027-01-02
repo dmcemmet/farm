@@ -66,7 +66,7 @@ pub fn icon(id: ItemId) -> Img {
     }
     let mut im = Img::new(16, 16);
     match d.shape.as_str() {
-        "hoe" | "axe" | "pick" | "sword" | "scythe" | "rod" | "can" => return tool(&d.id, 0),
+        "hoe" | "axe" | "pick" | "sword" | "scythe" | "rod" | "can" | "net" => return tool(&d.id, 0),
         "chest" | "furnace" | "anvil" | "crock" | "barrel" | "press" | "loom" | "beehouse" | "sprinkler" | "scarecrow"
         | "torch" | "lamppost" | "fence" | "pathtile" | "pot" | "bench" | "statue" | "garden" => {
             // the thing itself, made small, with a line of its own
@@ -74,7 +74,10 @@ pub fn icon(id: ItemId) -> Img {
             im.blit(&t, (16 - t.w) / 2, 16 - t.h);
             return im;
         }
-        _ if produce::draw(d, &mut im) || goods::draw(d, &mut im) || food::draw(d, &mut im) => {}
+        _ if produce::draw(d, &mut im)
+            || goods::draw(d, &mut im)
+            || food::draw(d, &mut im)
+            || crate::insects::icon(d, &mut im) => {}
         _ => im.ball(8.0, 8.0, 6.0, 6.0, d.a),
     }
     framed(&im)
@@ -87,7 +90,7 @@ pub fn tool(id: &str, tier: u8) -> Img {
     if let Some(b) = crate::loot::blade(id) {
         return sealed(b);
     }
-    if matches!(id, "hoe" | "axe" | "pick" | "scythe" | "can") {
+    if matches!(id, "hoe" | "axe" | "pick" | "scythe" | "can" | "net") {
         return sealed(crate::tools::icon(id, tier));
     }
     let mut im = Img::new(16, 16);

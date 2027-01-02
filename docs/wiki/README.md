@@ -1,6 +1,6 @@
 # The Wickmere wiki
 
-Everything in *Lanterns of Wickmere*: 46 neighbours, 67 crops, 35 fish, 528 items, 138 recipes, 65 notices and 140 scenes.
+Everything in *Lanterns of Wickmere*: 46 neighbours, 67 crops, 35 fish, 578 items, 138 recipes, 66 notices and 140 scenes.
 
 > **Spoilers.** This wiki gives everything away. If you haven't lit the Long Lantern yet, [Getting started](start.md) and [Crops](crops.md) are safe.
 
@@ -23,6 +23,7 @@ Everything in *Lanterns of Wickmere*: 46 neighbours, 67 crops, 35 fish, 528 item
 | [Trees and foraging](trees.md) | Orchards, timber, and what grows wild |
 | [Animals](animals.md) | Coop, barn, and what they give |
 | [Fish](fish.md) | Where, when and how hard |
+| [Insects](insects.md) | Odile's net, and who lives where |
 | [The mine](mine.md) | A hundred floors, sixteen monsters, and the things left behind |
 | [Your house](house.md) | Furniture, paint and paper, and the cellar |
 | [Farm buildings](plots.md) | A greenhouse, a storehouse, a workshed and a fish pond, wherever you like |
@@ -40,7 +41,7 @@ Everything in *Lanterns of Wickmere*: 46 neighbours, 67 crops, 35 fish, 528 item
 | [Places](places.md) | Every map and every building |
 | [Shops](shops.md) | Who sells what, and when they're in |
 | [Rebuilding](rebuilding.md) | Town ranks, repairs and new buildings |
-| [The museum](museum.md) | What Juniper is looking for |
+| [The museum](museum.md) | Five rooms, every set in them, and what Juniper gives you |
 | [Evenings at the inn](inn.md) | Supper, Fridays and standing a round |
 | [Supper, lamps and lessons](company.md) | Guests, a turn at the gate, Silas's round and the school |
 

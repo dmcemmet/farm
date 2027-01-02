@@ -593,6 +593,9 @@ pub static POLISH: LazyLock<Catalogue> = LazyLock::new(|| {
             None => c.problems.push(format!("{file}: {l}")),
         }
     }
+    for s in crate::museum::SETS.iter() {
+        c.add("museum.txt", &s.said.0, &s.said.1)
+    }
     for (e, t) in crate::evenings::pairs() {
         c.add("evenings.txt", e, t)
     }

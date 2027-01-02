@@ -158,7 +158,7 @@ Tea, honey and a talking-to from Doctor Frost.
 
 ### <a id="museum"></a>Wickmere Museum
 
-Glass cases, most of them waiting for something. [What Juniper would like](museum.md).
+Five rooms of cases, most of them waiting for something. [What Juniper would like](museum.md).
 
 <img src="img/houses/museum.png" alt="Wickmere Museum from outside" width="260">
 

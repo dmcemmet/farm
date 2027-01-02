@@ -27,7 +27,7 @@
 | | `map/` | tiles and doors, the `outdoors` maps, the `interior` reader, and the brushes that `paint` them |
 | | `works`, `reed`, `hill` | what the town mends, Reedmere, and the vineyard's year |
 | | `mine/` | how `floors` are dug, the `fight` on them, and the `minds` of the monsters |
-| | `npc`, `life`, `habits`, `lamps`, `tale`, `errand`, `event`, `festival` | where people go, what they do there, how they get through a day, what they say, and the story |
+| | `npc`, `life`, `habits`, `lamps`, `tale`, `errand`, `event`, `festival`, `museum` | where people go, what they do there, how they get through a day, what they say, and the story |
 | `art` | `props/`, `room/` | scenery outdoors and furniture indoors, by theme; both look a piece up by name |
 | | `build/`, `ruin` | houses, one function each, and how they look broken |
 | | `chars/`, `bust`, `life` | walking sprites with `head` and `hats`, portraits, and people at work |

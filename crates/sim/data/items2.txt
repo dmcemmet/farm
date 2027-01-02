@@ -99,6 +99,7 @@ pick|Pickaxe|Tool|0|0|pick|a87040|a0a8b8|Breaks rocks and ore.
 sword|Sword|Tool|0|0|sword|a87040|c8d0e0|For what waits in the Underglow.
 rod|Fishing Rod|Tool|0|0|rod|a87040|e8e8f0|Hold to cast, press when the float dips.
 scythe|Scythe|Tool|0|0|scythe|a87040|c8d0e0|Cuts weeds and grass into fiber and hay.
+net|Insect Net|Tool|0|0|net|a87040|f0ecdc|Put it over them. Don't hit them.
 canary_knife|Canary Knife|Tool|0|0|canary_knife|b8c0c8|e8c048|Small, bright, and very quick.
 pit_hammer|Pit Hammer|Tool|0|0|pit_hammer|808890|8a5a38|Slow to swing. Nothing argues with it twice.
 glow_wand|Glow Wand|Tool|0|0|glow_wand|7a6048|f0c860|Glowcap on a stick, and it knows which way you mean.

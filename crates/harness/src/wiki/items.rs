@@ -153,8 +153,13 @@ fn sources(i: ItemId) -> Vec<String> {
     if has(&sim::fishing::SNAGS) {
         v.push("now and then with a fish".into())
     }
-    if d.cat == Cat::Artifact {
+    if let Some(b) = sim::loot::BELOW.iter().position(|b| has(b)) {
+        v.push(format!("[old packs, urns and boxes](@/mine.md), floors {} to {}", b * 20 + 1, (b * 20 + 20).min(99)))
+    } else if d.cat == Cat::Artifact {
         v.push("[digging](@/trees.md)".into())
+    }
+    if d.cat == Cat::Insect {
+        v.push("[a net](@/insects.md)".into())
     }
     if let Some(From::Smith(g, f)) = BLADES.iter().find(|b| b.id == k).map(|b| b.from) {
         v.push(format!("Emeric, {}g, once you've been to floor {f} of [the mine](@/mine.md)", game::ui::commas(g)))
@@ -192,6 +197,8 @@ fn sources(i: ItemId) -> Vec<String> {
             "odile_letter" => &["Barnaby, on the first day"],
             "turnip_seeds" => &["fifteen on the first day"],
             "rod" => &["Maren, who borrowed it"],
+            "net" => &["Nettie, once [you've found the pieces](@/insects.md)"],
+            "star_stone" => &["the [Night of Falling Stars](@/calendar.md)"],
             "sword" => &["waiting at the mine gate"],
             "first_light" => &["the end of [the mine](@/mine.md)"],
             "old_silver" => &["Torsten Vey, when Morwen is herself again"],
@@ -225,8 +232,12 @@ fn sources(i: ItemId) -> Vec<String> {
     if let Some(r) = RANK_GIFTS.iter().position(|g| g.0 == k) {
         v.push(format!("[town rank](@/rebuilding.md) {}", r + 1))
     }
-    if let Some(m) = MUSEUM_GIFTS.iter().find(|m| m.1 == k) {
-        v.push(format!("[the museum](@/museum.md), for {} things", m.0))
+    let sets: Vec<_> = sim::museum::SETS.iter().filter(|s| s.reward.0 == k).collect();
+    if !sets.is_empty() {
+        v.push(format!("[the museum](@/museum.md), for {}", list(sets, |s| s.name.clone())))
+    }
+    if let Some(w) = sim::museum::WINGS.iter().find(|w| w.2 == k) {
+        v.push(format!("[the museum](@/museum.md), for all of {}", w.1))
     }
     let q: Vec<_> = DATA.quests.iter().filter(|q| quest_reward(q).iter().any(|r| r.0 == k)).collect();
     if !q.is_empty() {
@@ -243,7 +254,7 @@ fn sources(i: ItemId) -> Vec<String> {
 }
 /// What a thing is for, besides selling it.
 fn uses(i: ItemId) -> Vec<String> {
-    let (k, d) = (i.key(), i.def());
+    let k = i.key();
     let mut v: Vec<String> = vec![];
     let good = good_for(k);
     if !good.is_empty() {
@@ -287,7 +298,7 @@ fn uses(i: ItemId) -> Vec<String> {
     if !e.is_empty() {
         v.push(format!("notices: {}", list(e, |e| format!("[{}](@/notices.md#{})", e.title, e.id))))
     }
-    if matches!(d.cat, Cat::Artifact | Cat::Gem | Cat::Fish | Cat::Mineral) {
+    if sim::museum::place_of(i).is_some() {
         v.push("the [museum](@/museum.md)".into())
     }
     let love = list((0..DATA.npcs.len()).filter(|n| DATA.npcs[*n].loves.contains(&i)), who);
@@ -297,7 +308,7 @@ fn uses(i: ItemId) -> Vec<String> {
     v
 }
 
-const SHELVES: [(&str, &[Cat]); 16] = [
+const SHELVES: [(&str, &[Cat]); 17] = [
     ("Crops", &[Cat::Crop]),
     ("Flowers", &[Cat::Flower]),
     ("Fruit", &[Cat::Fruit]),
@@ -305,6 +316,7 @@ const SHELVES: [(&str, &[Cat]); 16] = [
     ("Compost", &[Cat::Fertilizer]),
     ("Wild food and beach finds", &[Cat::Forage]),
     ("Fish", &[Cat::Fish]),
+    ("Insects", &[Cat::Insect]),
     ("From animals", &[Cat::Animal]),
     ("Artisan goods", &[Cat::Artisan]),
     ("Dishes", &[Cat::Dish]),

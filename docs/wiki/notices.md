@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-65 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
+66 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -323,6 +323,20 @@ From [Gideon](villagers/gideon.md), from Spring 3, year 2.
 3. Tell Gideon what Greta said. *(Talk to [Gideon](villagers/gideon.md))*
 
 **Reward:** <img src="img/items/trophy_helm.png" alt="" width="24">&nbsp;[Page Ninety](items.md#trophy_helm), <img src="img/items/cheese.png" alt="" width="24">&nbsp;[Cheese](items.md#cheese) ×3, 900g
+
+### <a id="net"></a>Five Empty Boards
+
+From [Juniper](villagers/juniper.md), after 1 chapter of Juniper's story, from Spring 6, year 1.
+
+> The museum used to have the best insect room on the coast. Now it has the best labels. If you've got quick hands and some patience, please come and see me. - Juniper
+
+1. Ask Juniper about the empty boards at the museum. *(Talk to [Juniper](villagers/juniper.md))*
+2. Ask Pim about Odile's net. *(Talk to [Pim](villagers/pim.md))*
+3. Ask Gus what he did with the hoop. *(Talk to [Gus](villagers/gus.md))*
+4. Bring Nettie 15 fiber for the hoop and the pole. *(Bring <img src="img/items/fiber.png" alt="" width="24">&nbsp;[Fiber](items.md#fiber) ×15 to [Nettie](villagers/nettie.md))*
+5. Catch three insects, anywhere you like.
+
+**Reward:** 500g, <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×10
 
 ### <a id="pipecase"></a>A Coat for Seven Pipes
 

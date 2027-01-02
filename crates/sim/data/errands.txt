@@ -497,6 +497,25 @@ notice: WANTED: one bat wing, in one piece. Will pay. Will also explain, at leng
 - 'A hinge in a house where somebody's trying not to wake you.' Say it again. I want to get it down.
 - [happy]Two hundred and six drawings, and that's the best line in the book. I'm putting her name under it. She'll be furious.
 
+[net] juniper town | ch:1 day:5 | Five Empty Boards | g:500,bait:10
+notice: The museum used to have the best insect room on the coast. Now it has the best labels. If you've got quick hands and some patience, please come and see me. - Juniper
+> talk juniper :: Ask Juniper about the empty boards at the museum.
+- Look at these. 'Stag beetle.' 'Hawk moth.' Beautiful labels, and not one thing above them. The roof leaked, and then the moths got in and ate everything. They even ate the moths.
+- Odile caught them all. She had a net, and nobody could find it after she died. Pim says that he's seen it. Pim also says that he's seen a whale in the town pump, but I think you should ask him.
+> talk pim :: Ask Pim about Odile's net.
+- It's not a net! It's a FLAGPOLE! I found it in your barn before you came, so it wasn't anybody's. It had a hoop on the end, with a floppy bit.
+- I swapped the hoop with Gus. I got a whole pie! You can have the pole back. I've got a longer one now.
+> talk gus :: Ask Gus what he did with the hoop.
+- The hoop? That's the best strainer I ever had! All winter it did my soup! It had a bit of old cloth on it, but that fell to pieces in the leek and potato.
+- [surprised]It was for INSECTS? ...Take it. Take it away. We don't tell anybody. We don't tell DOT.
+- You want a new bit for the end? Ask Nettie. She can make a net for anything.
+> bring fiber:15 nettie :: Bring Nettie 15 fiber for the hoop and the pole.
+- A net for butterflies? I've made 'em for herrin' and I've made 'em for cod. Well, give it here. It's only a very small herrin' that flies.
+- There. Now, ye put it over 'em, and ye don't hit 'em. I had to tell Odile that an' all.
+> count bugs 3 :: Catch three insects, anywhere you like.
+- You've got grass in your hair. Odile always had grass in her hair.
+- [happy]A ladybird would do. Anything would do. I've got a whole wall with nothing on it but pins. Bring them whenever you're passing, and I'll write your name on the cards, under hers.
+
 # The matter of Mr Varley. These are handed out by scenes in events.txt and never pinned to a board, which is what `-` means.
 [var_ask] barnaby - | day:1 | What People Think | g:500,bread:3
 notice: Barnaby would like to know what the town makes of Mr Varley.

@@ -607,7 +607,8 @@ impl World {
             // nobody has seen one in their lives
             _ if crate::loot::OLD_CROPS.contains(&s.key()) => 1,
             Cat::Dish | Cat::Artisan | Cat::Flower | Cat::Fruit | Cat::Gem => 1,
-            Cat::Monster | Cat::Ore | Cat::Fertilizer | Cat::Resource => -1,
+            Cat::Insect if matches!(d.id.as_str(), "pim" | "finn" | "poppy" | "gideon" | "sable") => 1,
+            Cat::Monster | Cat::Insect | Cat::Ore | Cat::Fertilizer | Cat::Resource => -1,
             _ => 0,
         }
     }

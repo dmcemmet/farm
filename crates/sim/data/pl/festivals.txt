@@ -1,6 +1,7 @@
 sprig: Święto Gałązki | Gdzieś między rzeką a nabrzeżem schowano dziewięć słomianych laleczek. Znajdź ich jak najwięcej, zanim zabije dzwon! Zaczynamy?
 blossom: Taniec Kwiatów | Płatki spadają w sam raz. Znajdź kogoś, kogo lubisz, a my zagramy. Zaczynamy?
 tideglow: Uczta Przypływu | Jeden kocioł. Całe miasteczko. Wrzuć coś, z czego jesteś NAPRAWDĘ dumn{y|a}. Zaczynamy?
+stars: Noc Spadających Gwiazd | Spadają co roku, zawsze tej nocy. Mogę ci wyjaśnić dlaczego, ale możesz też po prostu spojrzeć w górę. Jeśli któraś spadnie blisko, biegnij. Długo nie poświeci. Zaczynamy?
 lanterns: Płynące Światła | Puszczamy lampkę za każdego, kogo morze zatrzymało. Wyślemy je?
 fair: Dożynki | Wybierz dziewięć swoich najlepszych rzeczy i połóż je na stole. Zobaczymy, co kto przyniósł?
 hollow: Głucha Noc | Dziś zostawiamy kwiat dla tych, o których zapomnieliśmy. Jest też ukryta nagroda, jeśli nie boisz się ciemności. Zaczynamy?
