@@ -38,6 +38,11 @@ pub const BARN_PLOT: (i32, i32, i32, i32) = (63, 12, 8, 5);
 /// How many tiles away things can be put down with a pointer.
 pub const PLACE_REACH: i32 = 4;
 
+/// It goes into a bed and something comes up.
+fn sown(id: ItemId) -> bool {
+    crop_by_seed(id).is_some()
+}
+
 impl World {
     /// The tile a tool would work on: under the pointer if that is next to you, and otherwise the one that way.
     pub fn target_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
@@ -57,9 +62,9 @@ impl World {
 
     /// Whether what you hold is something to put down on the ground.
     pub fn placing(&self) -> bool {
-        self.p
-            .held()
-            .is_some_and(|s| matches!(s.id.def().cat, Cat::Seed | Cat::Sapling | Cat::Fertilizer | Cat::Machine | Cat::Decor))
+        self.p.held().is_some_and(|s| {
+            sown(s.id) || matches!(s.id.def().cat, Cat::Seed | Cat::Sapling | Cat::Fertilizer | Cat::Machine | Cat::Decor)
+        })
     }
     /// Where it would go: anywhere the pointer is within `PLACE_REACH` tiles, or the nearest tile that is.
     pub fn place_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
@@ -74,7 +79,7 @@ impl World {
             return false;
         };
         match h.id.def().cat {
-            Cat::Seed => s.crop.is_none() && crop_by_seed(h.id).is_some(),
+            _ if sown(h.id) => s.crop.is_none(),
             Cat::Fertilizer => s.fert.is_none(),
             _ => h.id.key() == "can" && !s.water,
         }
@@ -97,7 +102,8 @@ impl World {
     pub fn useful(&self, t: (i32, i32)) -> bool {
         let Some(s) = self.p.held() else { return false };
         match s.id.def().cat {
-            Cat::Seed | Cat::Fertilizer => self.wanted(t),
+            _ if sown(s.id) => self.wanted(t),
+            Cat::Fertilizer => self.wanted(t),
             Cat::Sapling | Cat::Machine | Cat::Decor => !self.tile_blocked(self.p.map, t.0, t.1, false),
             Cat::Tool if matches!(s.id.key(), "hoe" | "can" | "axe" | "pick" | "scythe") => {
                 self.worth(s.id.key(), t) || s.id.key() == "can" && self.can_fill(t)
@@ -495,7 +501,7 @@ impl World {
         if c.use_pressed
             // held down, a tool goes on for as long as there is something for it to do
             || c.use_held && s.id.def().cat == Cat::Tool && self.worth(key, self.work_tile(c.aim))
-            || c.use_held && matches!(s.id.def().cat, Cat::Seed | Cat::Fertilizer)
+            || c.use_held && (sown(s.id) || s.id.def().cat == Cat::Fertilizer)
         {
             if let Some(a) = c.aim {
                 self.face_towards(a)

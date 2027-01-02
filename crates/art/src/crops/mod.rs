@@ -114,6 +114,8 @@ pub fn crop(form: &str, id: &str, stage: usize, n: usize, ripe: bool, dead: bool
         "beet" => 0x6a9a4c,
         "artichoke" => 0x84a07c,
         "carrot" | "parsnip" => 0x66ac44,
+        "saltmelon" => 0x6ca888,
+        "firstberry" => 0x86a860,
         "garlic" | "asparagus" => 0x78ac68,
         "lettuce" => 0x8cc458,
         "courgette" | "cucumber" => 0x549a44,

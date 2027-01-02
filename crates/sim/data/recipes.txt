@@ -21,7 +21,7 @@ craft|sprinkler2|1|silver_bar:1,iron_bar:1,quartz:1|farming:6
 craft|loom|1|wood:60,fiber:30,sap:4|ranching:5
 craft|keg|1|wood:30,copper_bar:1,iron_bar:1,sap:5|farming:7
 craft|cask|1|wood:40,hardwood:2,iron_bar:1|farming:6
-craft|seed_maker|1|wood:25,coal:10,gold_bar:1|farming:8
+craft|seed_maker|1|wood:25,coal:10,iron_bar:2|farming:5
 craft|fertilizer2|3|moth_dust:1,sap:6,bone_shard:1|farming:6
 craft|sprinkler_spin|1|gold_bar:1,iron_bar:2,quartz:1|farming:7
 craft|sprinkler_feed|1|silver_bar:2,hardwood:2,fertilizer:10|farming:8

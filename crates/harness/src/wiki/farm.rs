@@ -32,7 +32,17 @@ pub(super) fn crops() -> String {
             }),
         );
     }
-    o.push_str("Starpetal seeds come only from Zephyrine's cart, and the first lanternbloom seeds are [a present](@/story.md) in the third year. Any crop can be turned back into two seeds in a [Seed Maker](@/items.md#seed_maker).\n\n");
+    o.push_str("Starpetal seeds come only from Zephyrine's cart, and the first lanternbloom seeds are [a present](@/story.md) in the third year. Any crop can be turned back into two seeds in a [Seed Maker](@/items.md#seed_maker).\n\n## Forgotten crops\n\nNobody sells these. The seeds lie in the packs, urns, strongboxes and treasure chests of [the mine](@/mine.md), where somebody put them by and never came back. Each stretch has its own, and they turn up more often until you've found the first. After that a [Seed Maker](@/items.md#seed_maker) keeps you in seed.\n\n![Forgotten crops in a summer bed](../img/old_crops.png)\n\n");
+    table(
+        &mut o,
+        "Seed | Floors | Grows | In",
+        OLD_SEEDS.iter().enumerate().map(|(b, s)| {
+            let c = &d[sim::data::crop_by_seed(it(s)).unwrap()];
+            let when = list((0..4).filter(|k| c.seasons[*k]), |k| SEASONS[k].to_string());
+            format!("{} | {} to {} | {} | {when}", pic(it(s)), b * 20 + 1, (b * 20 + 20).min(99), pic(c.item))
+        }),
+    );
+    o.push_str("An ancient seed can go to the museum or into the ground. Firstberries are slow to start, and then bear every week until the winter.\n\n");
     o.push_str("## Quality\n\nA harvest can be plain, silver, gold or lucent, worth 1, 1.25, 1.5 and 2 times as much. Your farming skill and the compost in the soil decide the odds. Lucent needs Moonlit Compost.\n\n");
     o.push_str("## Compost\n\nOne to a tile, before or after planting. It stays until the soil goes back to grass.\n\n");
     table(
@@ -63,7 +73,7 @@ pub(super) fn crops() -> String {
 }
 
 pub(super) fn trees() -> String {
-    let mut o = String::from("## Fruit trees\n\nMina sells saplings from town rank 4. Plant them on open grass. They're grown in 21 days, need no water, and bear one fruit a day in their season, holding up to three until you shake the tree. The older the tree, the better the fruit: silver after a year, gold after two, lucent after three.\n\n");
+    let mut o = String::from("## Fruit trees\n\nMina sells saplings from town rank 4, and a [Seed Maker](@/items.md#seed_maker) makes one from ten of the fruit. Plant them on open grass. They're grown in 21 days, need no water, and bear one fruit a day in their season, holding up to three until you shake the tree. The older the tree, the better the fruit: silver after a year, gold after two, lucent after three.\n\n");
     table(
         &mut o,
         "Tree | | Bears in | Sapling | Fruit sells for",
@@ -254,7 +264,7 @@ pub(super) fn mine() -> String {
         }),
     );
     o.push_str(words::UNDERSLUICE);
-    o.push_str("## Things left behind\n\nPacks, urns and strongboxes stand against the walls. Packs hold ore, coal, food and scraps of writing from the people who worked here, ten in all. Urns hold gems, coins and relics, or a beetle. Strongboxes hold a weapon or charm you haven't got, or gold, bars and a gem. There's always one the first time you reach every tenth floor, and floors 5, 85 and 95. On those floors it holds a weapon while there is one from that stretch still to find.\n\n![Packs, urns and strongboxes](../img/mine_loot.png)\n\n### Weapons\n\nOnly the plain sword can be [upgraded](@/tools.md); the others are as they were made. Skill, food, perks and charms add to all of them alike.\n\n");
+    o.push_str("## Things left behind\n\nPacks, urns and strongboxes stand against the walls. Packs hold ore, coal, food and scraps of writing from the people who worked here, ten in all. Urns hold gems, coins and relics, or a beetle. Any of them may have [old seeds](@/crops.md) in it. Strongboxes hold a weapon or charm you haven't got, or gold, bars and a gem. There's always one the first time you reach every tenth floor, and floors 5, 85 and 95. On those floors it holds a weapon while there is one from that stretch still to find.\n\n![Packs, urns and strongboxes](../img/mine_loot.png)\n\n### Weapons\n\nOnly the plain sword can be [upgraded](@/tools.md); the others are as they were made. Skill, food, perks and charms add to all of them alike.\n\n");
     for s in [Style::Knife, Style::Sword, Style::Heavy, Style::Spear, Style::Staff] {
         let _ = writeln!(o, "#### {}\n\n{}\n", words::style(s).0, words::style(s).1);
         table(

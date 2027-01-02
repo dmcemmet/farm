@@ -60,3 +60,8 @@ gladiolus: Mieczyk | Otwiera się od dołu do góry, jak dobra wiadomość.
 cyclamen: Cyklamen | Płatki ma odrzucone do tyłu, jakby dokądś biegł.
 pansy: Zimowy bratek | Ma twarz, a na tej twarzy wypisane własne zdanie.
 winter_iris: Irys zimowy | Niższy od kubka. Wychodzi spod śniegu, jakby był z kimś umówiony.
+lampbean: Lampowa fasola | Strąki świecą, ale ledwo. Górnicy sadzili ją przy bramie, żeby trafić do domu.
+saltmelon: Słony melon | Z ogrodów przy porcie, zanim zabrało je morze. Od razu posolony.
+kingroot: Królewski korzeń | W głąb sięga tak samo jak w górę. Ciągnij z rozbiegu.
+cindercorn: Żarowa kukurydza | Czerwona jak drzwiczki pieca. W upały strzela już na łodydze.
+firstberry: Pierwsza jagoda | Nikt z żyjących takiej nie jadł. Smakuje jak miód, a potem jak deszcz.

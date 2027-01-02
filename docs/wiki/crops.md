@@ -2,13 +2,13 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-62 kinds. Till with the hoe, plant, and water every day; rain does it for you. A bed with nothing in it slowly goes back to grass, from the edges in, in about two weeks; planting it or turning it over with the hoe stops that, and nothing spreads in winter. A crop that is out of its season when the season turns dies overnight, and one that was dry simply doesn't grow that day.
+67 kinds. Till with the hoe, plant, and water every day; rain does it for you. A bed with nothing in it slowly goes back to grass, from the edges in, in about two weeks; planting it or turning it over with the hoe stops that, and nothing spreads in winter. A crop that is out of its season when the season turns dies overnight, and one that was dry simply doesn't grow that day.
 
 ![A summer farm](../img/sample_summer.png)
 
 ## Spring
 
-16 kinds.
+18 kinds.
 
 | Crop | How it grows | Days | Then every | A plant gives | Seed | Sells for |
 |---|---|---|---|---|---|---|
@@ -28,10 +28,12 @@
 | <img src="img/items/anemone.png" alt="" width="24">&nbsp;[Anemone](items.md#anemone) | <img src="img/crops/anemone.png" alt="" width="320"> | 6 | – | 1 | 24g | 48g |
 | <img src="img/items/hyacinth.png" alt="" width="24">&nbsp;[Hyacinth](items.md#hyacinth) | <img src="img/crops/hyacinth.png" alt="" width="320"> | 6 | – | 1 | 26g | 52g |
 | <img src="img/items/ranunculus.png" alt="" width="24">&nbsp;[Ranunculus](items.md#ranunculus) | <img src="img/crops/ranunculus.png" alt="" width="320"> | 7 | – | 1 | 32g | 66g |
+| <img src="img/items/lampbean.png" alt="" width="24">&nbsp;[Lamp Bean](items.md#lampbean) | <img src="img/crops/lampbean.png" alt="" width="320"> | 8 | 3 days | 1 to 2 | not sold | 68g |
+| <img src="img/items/firstberry.png" alt="" width="24">&nbsp;[Firstberry](items.md#firstberry) | <img src="img/crops/firstberry.png" alt="" width="320"> | 22 | 7 days | 1 | not sold | 460g |
 
 ## Summer
 
-18 kinds.
+22 kinds.
 
 | Crop | How it grows | Days | Then every | A plant gives | Seed | Sells for |
 |---|---|---|---|---|---|---|
@@ -53,10 +55,14 @@
 | <img src="img/items/rose.png" alt="" width="24">&nbsp;[Garden Rose](items.md#rose) | <img src="img/crops/rose.png" alt="" width="320"> | 10 | – | 1 | 84g | 168g |
 | <img src="img/items/zinnia.png" alt="" width="24">&nbsp;[Zinnia](items.md#zinnia) | <img src="img/crops/zinnia.png" alt="" width="320"> | 5 | – | 1 | 26g | 54g |
 | <img src="img/items/larkspur.png" alt="" width="24">&nbsp;[Larkspur](items.md#larkspur) | <img src="img/crops/larkspur.png" alt="" width="320"> | 6 | – | 1 | 34g | 70g |
+| <img src="img/items/lampbean.png" alt="" width="24">&nbsp;[Lamp Bean](items.md#lampbean) | <img src="img/crops/lampbean.png" alt="" width="320"> | 8 | 3 days | 1 to 2 | not sold | 68g |
+| <img src="img/items/saltmelon.png" alt="" width="24">&nbsp;[Salt Melon](items.md#saltmelon) | <img src="img/crops/saltmelon.png" alt="" width="320"> | 12 | – | 1 | not sold | 340g |
+| <img src="img/items/cindercorn.png" alt="" width="24">&nbsp;[Cinder Corn](items.md#cindercorn) | <img src="img/crops/cindercorn.png" alt="" width="320"> | 12 | 4 days | 1 | not sold | 96g |
+| <img src="img/items/firstberry.png" alt="" width="24">&nbsp;[Firstberry](items.md#firstberry) | <img src="img/crops/firstberry.png" alt="" width="320"> | 22 | 7 days | 1 | not sold | 460g |
 
 ## Fall
 
-21 kinds.
+24 kinds.
 
 | Crop | How it grows | Days | Then every | A plant gives | Seed | Sells for |
 |---|---|---|---|---|---|---|
@@ -81,6 +87,9 @@
 | <img src="img/items/cosmos.png" alt="" width="24">&nbsp;[Cosmos](items.md#cosmos) | <img src="img/crops/cosmos.png" alt="" width="320"> | 5 | – | 1 | 28g | 60g |
 | <img src="img/items/rudbeckia.png" alt="" width="24">&nbsp;[Black-Eyed Susan](items.md#rudbeckia) | <img src="img/crops/rudbeckia.png" alt="" width="320"> | 6 | – | 1 | 36g | 76g |
 | <img src="img/items/gladiolus.png" alt="" width="24">&nbsp;[Gladiolus](items.md#gladiolus) | <img src="img/crops/gladiolus.png" alt="" width="320"> | 7 | – | 1 | 46g | 98g |
+| <img src="img/items/kingroot.png" alt="" width="24">&nbsp;[Kingroot](items.md#kingroot) | <img src="img/crops/kingroot.png" alt="" width="320"> | 11 | – | 1 | not sold | 300g |
+| <img src="img/items/cindercorn.png" alt="" width="24">&nbsp;[Cinder Corn](items.md#cindercorn) | <img src="img/crops/cindercorn.png" alt="" width="320"> | 12 | 4 days | 1 | not sold | 96g |
+| <img src="img/items/firstberry.png" alt="" width="24">&nbsp;[Firstberry](items.md#firstberry) | <img src="img/crops/firstberry.png" alt="" width="320"> | 22 | 7 days | 1 | not sold | 460g |
 
 ## Winter
 
@@ -103,6 +112,22 @@
 | <img src="img/items/winter_iris.png" alt="" width="24">&nbsp;[Winter Iris](items.md#winter_iris) | <img src="img/crops/winter_iris.png" alt="" width="320"> | 7 | – | 1 | 44g | 90g |
 
 Starpetal seeds come only from Zephyrine's cart, and the first lanternbloom seeds are [a present](story.md) in the third year. Any crop can be turned back into two seeds in a [Seed Maker](items.md#seed_maker).
+
+## Forgotten crops
+
+Nobody sells these. The seeds lie in the packs, urns, strongboxes and treasure chests of [the mine](mine.md), where somebody put them by and never came back. Each stretch has its own, and they turn up more often until you've found the first. After that a [Seed Maker](items.md#seed_maker) keeps you in seed.
+
+![Forgotten crops in a summer bed](../img/old_crops.png)
+
+| Seed | Floors | Grows | In |
+|---|---|---|---|
+| <img src="img/items/lampbean_seeds.png" alt="" width="24">&nbsp;[Lamp Bean Seeds](items.md#lampbean_seeds) | 1 to 20 | <img src="img/items/lampbean.png" alt="" width="24">&nbsp;[Lamp Bean](items.md#lampbean) | Spring, Summer |
+| <img src="img/items/saltmelon_seeds.png" alt="" width="24">&nbsp;[Salt Melon Seeds](items.md#saltmelon_seeds) | 21 to 40 | <img src="img/items/saltmelon.png" alt="" width="24">&nbsp;[Salt Melon](items.md#saltmelon) | Summer |
+| <img src="img/items/kingroot_seeds.png" alt="" width="24">&nbsp;[Kingroot Seeds](items.md#kingroot_seeds) | 41 to 60 | <img src="img/items/kingroot.png" alt="" width="24">&nbsp;[Kingroot](items.md#kingroot) | Fall |
+| <img src="img/items/cindercorn_seeds.png" alt="" width="24">&nbsp;[Cinder Corn Seeds](items.md#cindercorn_seeds) | 61 to 80 | <img src="img/items/cindercorn.png" alt="" width="24">&nbsp;[Cinder Corn](items.md#cindercorn) | Summer, Fall |
+| <img src="img/items/ancient_seed.png" alt="" width="24">&nbsp;[Ancient Seed](items.md#ancient_seed) | 81 to 99 | <img src="img/items/firstberry.png" alt="" width="24">&nbsp;[Firstberry](items.md#firstberry) | Spring, Summer, Fall |
+
+An ancient seed can go to the museum or into the ground. Firstberries are slow to start, and then bear every week until the winter.
 
 ## Quality
 

@@ -471,6 +471,7 @@ impl World {
                 if self.in_drains() {
                     self.open_drain_chest((x, y))
                 }
+                self.old_seeds(x, y, 0.3);
                 self.sfx("fanfare");
                 self.give(s);
                 if let Some(m) = &mut self.mine {

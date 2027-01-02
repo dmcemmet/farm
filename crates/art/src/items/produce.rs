@@ -13,7 +13,7 @@ pub(super) fn draw(d: &ItemDef, im: &mut Img) -> bool {
     let white = rgb(0xffffff);
     match d.shape.as_str() {
         "crop_root" => {
-            let long = matches!(d.id.as_str(), "carrot" | "winterroot" | "yam" | "parsnip");
+            let long = matches!(d.id.as_str(), "carrot" | "winterroot" | "yam" | "parsnip" | "kingroot");
             if long {
                 im.poly(&[(3.0, 6.0), (10.0, 4.0), (13.0, 8.0), (5.0, 15.0), (2.0, 15.0)], ra[2]);
                 im.poly(&[(11.0, 5.0), (13.0, 8.0), (5.0, 15.0), (3.0, 15.0)], ra[1]);
@@ -83,6 +83,14 @@ pub(super) fn draw(d: &ItemDef, im: &mut Img) -> bool {
                 im.line(8, 8, 8, 3, ra[4]);
                 im.line(8, 9, 12, 13, rb[1]);
                 im.line(8, 9, 4, 13, rb[2])
+            } else if d.id == "firstberry" {
+                im.ball(8.0, 9.6, 5.6, 5.6, a);
+                im.ell(8.0, 11.0, 2.6, 2.2, ra[4]);
+                im.ell(8.0, 11.0, 1.4, 1.2, rgb(b));
+                im.rect(5, 6, 2, 2, white);
+                im.line(8, 1, 8, 4, wood[1]);
+                leaf(im, 8.0, 3.0, 5.0, -1.0, green);
+                leaf(im, 8.0, 3.0, -5.0, 0.0, green)
             } else if d.id == "raspberry" {
                 for (y, n) in [(5, 4), (8, 5), (11, 3), (13, 1)] {
                     for k in 0..n {
@@ -109,7 +117,7 @@ pub(super) fn draw(d: &ItemDef, im: &mut Img) -> bool {
             }
         }
         "crop_trellis" => match d.id.as_str() {
-            "pea" | "snowpea" => {
+            "pea" | "snowpea" | "lampbean" => {
                 im.blob(&[(1.0, 12.0), (5.0, 11.0), (12.0, 4.0), (15.0, 3.0), (14.0, 8.0), (7.0, 14.0)], ra[2]);
                 for i in 0..4 {
                     im.ball(4.5 + i as f32 * 2.8, 11.5 - i as f32 * 2.0, 1.7, 1.7, b)

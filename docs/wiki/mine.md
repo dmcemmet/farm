@@ -101,7 +101,7 @@ A week or so later the mud will bear a chair, and then Reedmere can be [put back
 
 ## Things left behind
 
-Packs, urns and strongboxes stand against the walls. Packs hold ore, coal, food and scraps of writing from the people who worked here, ten in all. Urns hold gems, coins and relics, or a beetle. Strongboxes hold a weapon or charm you haven't got, or gold, bars and a gem. There's always one the first time you reach every tenth floor, and floors 5, 85 and 95. On those floors it holds a weapon while there is one from that stretch still to find.
+Packs, urns and strongboxes stand against the walls. Packs hold ore, coal, food and scraps of writing from the people who worked here, ten in all. Urns hold gems, coins and relics, or a beetle. Any of them may have [old seeds](crops.md) in it. Strongboxes hold a weapon or charm you haven't got, or gold, bars and a gem. There's always one the first time you reach every tenth floor, and floors 5, 85 and 95. On those floors it holds a weapon while there is one from that stretch still to find.
 
 ![Packs, urns and strongboxes](../img/mine_loot.png)
 

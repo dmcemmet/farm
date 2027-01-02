@@ -2,6 +2,15 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.7.0
+
+- Old packs, urns and strongboxes in the mine sometimes have seeds in them. Plant them and see.
+- There are five forgotten crops to bring back, one from each stretch of the mine.
+- The ancient seed can go in the ground now, if you'd rather not give it to the museum.
+- The Seed Maker comes sooner, at Farming 5, and costs iron instead of gold.
+- It also makes a sapling out of ten fruits from the same kind of tree.
+- The vines on Ladder Hill have proper leaves now, in every season.
+
 ## 1.6.0
 
 - Controllers have four layouts now. Choose one under Settings, Controls.

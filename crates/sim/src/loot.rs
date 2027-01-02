@@ -15,6 +15,17 @@ pub fn boxed() -> impl Iterator<Item = (&'static str, u32)> + Clone {
     crate::wear::WEAR.iter().filter(|w| w.by == crate::wear::By::Box).map(|w| (w.id, w.biome))
 }
 
+/// Seeds of what people grew here once and nobody does any more, one kind to each stretch of the mine.
+pub const OLD_SEEDS: [&str; 5] = ["lampbean_seeds", "saltmelon_seeds", "kingroot_seeds", "cindercorn_seeds", "ancient_seed"];
+/// How they were put away, and what was written on it. Read the first time you find each.
+pub const LABELS: [&str; 5] = [
+    "A twist of brown paper with beans in it.\n\n'For by the gate. They shine when they're ripe, so you can pick them after your shift. A. HOLT.'",
+    "A tin, with the lid waxed shut. There are melon seeds inside.\n\n'Saved from the bottom garden. The tide had the rest. Plant them somewhere uphill.'",
+    "A little cloth bag, tied up with root.\n\n'Grandad's. He said one of these fed eleven people and a dog. I think he'd had a drink.'",
+    "A matchbox that rattles.\n\n'NOT MATCHES. DO NOT STRIKE. (Ask Reeve what happened to his eyebrows.)'",
+    "A clay bead, sealed with lampkeepers' wax. There's one seed inside, and it's warm.\n\nA line runs round the outside in small, careful script. 'For whoever comes after us. It only ever wanted soil.'",
+];
+
 /// Kinds of thing to search.
 pub const PACK: u8 = 0;
 pub const BOX: u8 = 1;
@@ -77,6 +88,24 @@ impl World {
         self.p.sel = 10;
     }
 
+    /// Sometimes there are old seeds as well, likelier until you've found the ones that belong to this stretch.
+    pub(crate) fn old_seeds(&mut self, x: i32, y: i32, odds: f32) {
+        let Some(floor) = self.mine.as_ref().map(|m| m.floor) else { return };
+        // the drains were the harbour's
+        let b = if self.in_drains() { 1 } else { biome(floor) as usize };
+        let mut r = Rng::mix(&[self.seed, self.day as u64, floor as u64, x as u64, y as u64, 29]);
+        let new = !self.flag(&format!("oldseed{b}"));
+        if !r.chance(if new { odds * 2.5 } else { odds }) {
+            return;
+        }
+        let n = if b == 4 || r.chance(0.5) { 1 } else { 2 };
+        self.drop_at(x, y, Stack::new(it(OLD_SEEDS[b]), n));
+        if new {
+            self.flags.insert(format!("oldseed{b}"));
+            self.ev.push(Ev::Note(LABELS[b].into()))
+        }
+    }
+
     /// Opens a pack, a strongbox or an urn. What's in it depends on the day and the place, and not on when you look.
     pub(crate) fn search(&mut self, x: i32, y: i32, kind: u8) {
         let Some(floor) = self.mine.as_ref().map(|m| m.floor) else { return };
@@ -85,6 +114,7 @@ impl World {
         self.count("searched", 1);
         self.xp(S_ARCH, 6 + floor / 5);
         let mut r = Rng::mix(&[self.seed, self.day as u64, floor as u64, x as u64, y as u64, 23]);
+        self.old_seeds(x, y, [0.1, 0.35, 0.16][kind.min(2) as usize]);
         let ore = ["copper_ore", "iron_ore", "silver_ore", "gold_ore", "glimmer_ore"][b as usize];
         let bar = ["copper_bar", "iron_bar", "silver_bar", "gold_bar", "glimmer_bar"][b as usize];
         let gem: &[&str] = [

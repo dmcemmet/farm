@@ -50,6 +50,7 @@ pub(super) fn crafting() -> String {
             format!("{} | any other crop | {} | two and a quarter times the price | {}", jam("keg"), jam("juice"), fmt_min(3600.0)),
             format!("{} | nothing; flowers within five tiles flavour it | {} | 110g and twice the flower's price | 4 days, not in winter", jam("bee_house"), jam("honey")),
             format!("{} | any crop | two of its seeds | | {}", jam("seed_maker"), fmt_min(20.0)),
+            format!("{} | {} of the same fruit off a tree | a sapling | | {}", jam("seed_maker"), sim::farm::SAPLING_FRUIT, fmt_min(1440.0)),
         ],
     );
     o
@@ -206,7 +207,10 @@ fn sources(i: ItemId) -> Vec<String> {
         .iter()
         .map(|s| s.to_string()),
     );
-    if d.cat == Cat::Seed && DATA.crops.iter().any(|c| c.seeds == i) {
+    if let Some(b) = sim::loot::OLD_SEEDS.iter().position(|s| *s == k) {
+        v.push(format!("[old packs, urns and boxes](@/crops.md), floors {} to {}", b * 20 + 1, (b * 20 + 20).min(99)))
+    }
+    if d.cat == Cat::Seed && DATA.crops.iter().any(|c| c.seeds == i) || d.cat == Cat::Sapling {
         v.push(item(it("seed_maker")))
     }
     let mut shops: Vec<String> = village::SALES
@@ -245,7 +249,7 @@ fn uses(i: ItemId) -> Vec<String> {
     if !good.is_empty() {
         v.push(good)
     }
-    if let Some(c) = DATA.crops.iter().find(|c| c.seeds == i) {
+    if let Some(c) = sim::data::crop_by_seed(i).map(|c| &DATA.crops[c]) {
         v.push(format!("grows {}", item(c.item)))
     }
     if let Some(f) = k.strip_suffix("_sapling") {

@@ -4,7 +4,7 @@
 
 ## Fruit trees
 
-Mina sells saplings from town rank 4. Plant them on open grass. They're grown in 21 days, need no water, and bear one fruit a day in their season, holding up to three until you shake the tree. The older the tree, the better the fruit: silver after a year, gold after two, lucent after three.
+Mina sells saplings from town rank 4, and a [Seed Maker](items.md#seed_maker) makes one from ten of the fruit. Plant them on open grass. They're grown in 21 days, need no water, and bear one fruit a day in their season, holding up to three until you shake the tree. The older the tree, the better the fruit: silver after a year, gold after two, lucent after three.
 
 | Tree | | Bears in | Sapling | Fruit sells for |
 |---|---|---|---|---|
