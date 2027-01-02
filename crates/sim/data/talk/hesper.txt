@@ -88,6 +88,7 @@ f.hunter_done: I hope that somebody made that poor woman a cup of tea. Three hun
 f.hunter_stays: She was under my grandmother's feet all that time, dear, and nobody offered her a biscuit. I've taken her a tin. I've taken her two.
 f.fen_done: Old Mrs Teal taught me to knit, dear. I'd been telling everybody that I picked it up by myself.
 f.fen_low: Mrs Teal's gate still squeaks, dear. I'd know it anywhere. I stood there and squeaked it until my arm got tired.
+f.built_reed_withy: Joan Withy came to ask me for the second verse. I sang it to her, dear. She went quite pink. I'd forgotten that she could.
 thx.like: [happy]Oh, you shouldn't spend your money on an old woman. Give it here.
 thx.like: [happy]I'll show it to everybody who comes in. That's two people, but still.
 thx.love: [love]Do you know how long it's been since anybody brought me one of these? No, don't guess. It's rude.

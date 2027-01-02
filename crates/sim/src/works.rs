@@ -90,7 +90,7 @@ pub struct Work {
 }
 
 pub fn all() -> impl Iterator<Item = &'static Site> {
-    SITES.iter().chain(&FARM)
+    SITES.iter().chain(&FARM).chain(&crate::reed::REED)
 }
 pub fn site(id: &str) -> Option<&'static Site> {
     all().find(|s| s.id == id)
@@ -165,10 +165,13 @@ impl World {
         if matches!(npc, "hobb" | "liss") {
             return !self.flag("fen_open");
         }
-        SITES.iter().any(|s| s.folk.contains(&npc) && self.stage(s.id) != Stage::Done)
+        SITES.iter().chain(&crate::reed::REED).any(|s| s.folk.contains(&npc) && self.stage(s.id) != Stage::Done)
     }
     /// The job whose notice, boarded door or broken thing is at this tile.
     pub fn work_at(&self, m: MapId, x: i32, y: i32) -> Option<&'static Site> {
+        if m == MapId::Fen {
+            return self.reed_work().filter(|s| s.sign == (x, y));
+        }
         if !matches!(m, MapId::Town | MapId::Farm | MapId::FarmHouse) {
             return None;
         }
@@ -178,11 +181,12 @@ impl World {
         })
     }
     pub fn work_sign(&self, m: MapId, x: i32, y: i32) -> bool {
-        m == MapId::Town && SITES.iter().any(|s| s.sign == (x, y) && self.works.get(s.id).is_some_and(|w| !w.done))
+        m == MapId::Fen && self.reed_work().is_some_and(|s| s.sign == (x, y))
+            || m == MapId::Town && SITES.iter().any(|s| s.sign == (x, y) && self.works.get(s.id).is_some_and(|w| !w.done))
     }
     /// Look over a site: the notice if there is one, otherwise what can be seen from outside.
     pub fn look_at_work(&mut self, s: &'static Site) {
-        if s.map != MapId::Town {
+        if matches!(s.map, MapId::Farm | MapId::FarmHouse) {
             if self.build_queue.as_ref().is_some_and(|q| q.0 == s.prop) {
                 return self.toast("Bram's people are hard at it.");
             }
@@ -247,6 +251,7 @@ impl World {
         if full {
             w.ready = Some(day + s.days + 1)
         }
+        self.reed = self.reed_step();
         if !any {
             self.sfx("deny");
             self.toast("You've nothing with you that they need.");
@@ -309,14 +314,13 @@ impl World {
             self.add_renown(s.renown);
             self.last_summary.notes.push(s.news.into());
         }
+        self.reed_overnight();
         if !self.flag("works_begun") {
             return;
         }
         if let Some(s) = self.current_work() {
             if self.works[s.id].ready.is_some_and(|d| self.day >= d) {
-                self.finish_work(s.id);
-                self.add_renown(s.renown);
-                self.last_summary.notes.push(s.news.into());
+                self.work_done(s);
                 self.stats.insert("work_day".into(), self.day);
             }
             return;
@@ -330,6 +334,11 @@ impl World {
         }
         self.offer_work(s);
         self.last_summary.notes.push(format!("A notice has gone up in the town: {}.", s.title));
+    }
+    pub(crate) fn work_done(&mut self, s: &'static Site) {
+        self.finish_work(s.id);
+        self.add_renown(s.renown);
+        self.last_summary.notes.push(s.news.into())
     }
     pub(crate) fn offer_work(&mut self, s: &'static Site) {
         self.works.insert(s.id.into(), Work { given: vec![0; s.needs.len() + (s.gold > 0) as usize], ..Default::default() });

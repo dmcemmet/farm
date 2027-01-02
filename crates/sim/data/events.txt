@@ -3116,3 +3116,223 @@ heart liss 60
 heart emeric 60
 heart greta 60
 end
+[reed_begins]
+when=map fen|flag reed_dry|thaw|hour 8-18
+fade out
+scene fen 50 24
+place player 49 26 right
+place hobb 53 24 left
+place liss 51 27 up
+place barnaby 51 23 right
+place bram 48 24 right
+fade in
+narrate The mud has dried enough to take a chair. Barnaby has brought one to prove it. He's standing next to it, because it's sinking.
+say barnaby I've written to everybody on the list. Everybody who's still to be had. And I've had ANSWERS, Mr Sallow!
+say hobb It's mud.
+say liss It's mud that we can stand ON, Grandad.
+say barnaby Nineteen of them want to know if it's true. Mrs Withy has written 'about TIME' and nothing else. One of the Hazel sisters says yes. The other one says no, and then, in the post after that, yes.
+say bram The walls are sound. I've hit them all. It's floors, and thatch, and somebody to pay for it.
+say barnaby The town has eleven hundred in the tin. I counted it twice, in case it was shy.
+choice hobb [sad]You can't ask people to pay for somebody else's house. Not for nine of them. I'd not ask it.|You didn't ask. I'm offering.=a|We'll do one, and see.=b
+label a
+say hobb ...I've nothing to say to that. I've had thirty years of things to say, and there's not one that fits.
+goto c
+label b
+say hobb One. Aye. You can't get into trouble with one. ...It'd be a start on two.
+label c
+say liss Can it be grass first? I've never had any. I've only had reeds.
+say bram Ditches, then. I'll put a notice up by the pump.
+narrate Barnaby goes to pick up his chair. It stays where it is.
+flag reed_begun
+heart hobb 40
+heart liss 40
+heart barnaby 20
+end
+[built_reed_green]
+when=map fen|flag built_reed_green|hour 7-20
+fade out
+scene fen 48 24
+place player 45 26 right
+place hobb 50 24 left
+place liss 49 26 right
+place pim 51 26 left
+fade in
+narrate It's green. It goes right up to the doorsteps. Somebody has tied a bit of string round it, and a card. 'KEEP OFF. H. SALLOW.'
+run liss 52 23
+say liss It's TICKLY!
+say pim You've never been on GRASS?
+say liss I've been on yours. I wiped my feet first.
+say hobb It wants keeping off. It's only young.
+narrate He takes his boots off. He looks to see if anybody is watching, and everybody is, and he walks across it anyway. Then he walks back.
+say hobb [happy]...I'd forgotten that it was cold.
+heart hobb 60
+heart liss 60
+end
+[built_reed_blue]
+when=map fen|flag built_reed_blue|hour 16-26
+fade out
+scene fen 42 21
+night
+sky sun
+place player 41 23 up
+place hobb 44 20 left
+place liss 43 22 left
+place wil 39 27 up
+fade in
+narrate The door's blue again. Hobb has been standing in front of it since four o'clock.
+move wil 39 21
+wait 0.6
+narrate Somebody has come along the boards. He's tall, and he's black with coal as far as the elbows. He has got a kitbag, and an orange.
+say liss Dad! It's DARK!
+say wil I know. I can see that.
+narrate His right arm has started to come up. It gets as high as his chest. He looks at it as if it were somebody else's.
+wait 0.8
+say hobb Put it down, son.
+wait 1.0
+say hobb They came.
+wait 1.2
+narrate It goes down. It takes a while.
+say wil ...I thought that door was green.
+say hobb [happy]So did I!
+go liss 40 21
+say liss There's a bed in it, and I've put a brick by it, and there's soup. Is that for me? Is it the big sort?
+choice wil You're the one. He put you on a card. 'All well. Somebody here.' I've still got it.|Welcome home, Wil.=a|The soup's getting cold.=b
+label a
+say wil ...Ta.
+goto c
+label b
+say wil Right. Aye. That I can do.
+label c
+heart wil 80
+heart hobb 60
+heart liss 60
+end
+[built_reed_withy]
+when=map fen|flag built_reed_withy|hour 7-20
+fade out
+scene fen 43 13
+place player 44 14 up
+place joan 43 12 down
+place barnaby 46 13 left
+place wil 40 13 right
+fade in
+narrate You could hear her from the landing. She's in the doorway, with her sleeves up, and there's a piano behind her with coal dust on it.
+say joan There's the one! Come here, let me look at you. Is that all there is? I thought that you'd be BIGGER!
+say wil She sang from Saltreach.
+say joan It was only nine miles!
+narrate Barnaby has his hat in his hands. He has a piece of paper, and he has folded it so many times that it's coming apart.
+say barnaby [sad]Mrs Withy. I told people that I'd taught myself. I told them for thirty years. I even did a little speech about it, at the school...
+say joan Barnaby Quill. Bend your knees.
+wait 0.8
+narrate He does it before he's had time to think.
+say joan [happy]There he is. Now come in, the lot of you, and hang something up. I've got five hooks, and I can't abide an empty one.
+heart joan 80
+heart barnaby 40
+heart wil 20
+end
+[built_reed_chapel]
+when=map fen|flag built_reed_chapel|hour 7-21
+fade out
+scene fen 46 26
+place player 44 26 up
+place hobb 46 25 up
+place liss 48 26 up
+place wil 49 25 left
+place joan 43 25 right
+place emeric 50 26 up
+fade in
+say emeric It's on its own beam, and the beam's on nothing else. You could ring it in a gale.
+say hobb Who's going to do it, then?
+narrate Nobody says anything. They're all looking at Hobb.
+say hobb No. I've done mine. I've rung eleven thousand times. I worked it out.
+choice hobb [happy]You brought it up. You've wet feet to show for it.|I'll ring it.=a|Let's all take hold.=b
+label a
+narrate It's stiff, and then it isn't.
+goto c
+label b
+narrate There isn't room for six pairs of hands on the rope. You manage it.
+label c
+sfx bell
+flash 0.15
+wait 2.0
+narrate It's a low note, and very round. It goes out across the fen, and it doesn't come back.
+say joan E flat. Oh, you BEAUTY.
+say liss What about the other one? The cow's one?
+say hobb That's for supper. You don't want this going off every time that there's soup.
+heart hobb 60
+heart liss 40
+heart emeric 40
+end
+[built_reed_oake]
+when=map fen|flag built_reed_oake|hour 8-20
+fade out
+scene fen 50 13
+place player 49 13 up
+place hobb 51 13 up
+place wil 47 13 up
+place dot 53 13 left
+fade in
+narrate There's a hatch in the wall, next to the door. There's a card in it. 'SUNDAYS. Bring your own fork. I'm not stopping.'
+say dot I've smelled that from the WOOD. What does she put in it? I've got to know. I'm not going until I know.
+say hobb Her mother would never say, either. I was sick here every winter of my life. I'd eat till I was.
+narrate The hatch goes up. An arm comes out, with flour on it, and four plates, one after another. The hatch goes down.
+wait 1.0
+say wil ...She's stopping.
+say dot [happy]It's NUTMEG! The crafty thing! It's nutmeg, and something else, and I'll be here again on Sunday!
+give pumpkin_soup 2
+heart dot 30
+heart hobb 30
+heart wil 30
+end
+[built_reed_rest]
+when=map fen|flag built_reed_rest|hour 18-26
+fade out
+scene fen 49 24
+night
+sky sun
+place player 49 26 up
+place hobb 50 24 up
+place liss 51 26 up
+place wil 52 24 left
+place joan 44 24 right
+place greta 53 26 up
+place barnaby 45 26 right
+fade in
+look 48 15
+narrate There's a lamp in every window. There's smoke from every chimney but one, and out of that one there's a stork looking.
+wait 1.0
+look 49 24
+say hobb Two Oakes. Six Dunnocks, and a new one. The Lambs' lad, with the clock. Three Teals...
+narrate He's counting under his breath. Nobody tells him to stop.
+say hobb ...and the Hazel girls, and me, and Liss. And Wil. That's thirty.
+say liss There were thirty-one.
+wait 1.2
+look player
+narrate He looks round the green. Then he looks at you, for quite a long time.
+say hobb [happy]Thirty-one.
+wait 1.2
+say greta Well, somebody say something. I'm not crying in front of a stork.
+say joan I thought that you'd never ask.
+narrate She starts it off. Somebody at the Cootes' takes it up, and then it's at the Lambs', and there's a pipe in it. It goes all the way round, and it gets a little longer at every house.
+say barnaby [sad]You can hear it from the town, you know. I asked Silas to listen. You could always have heard it from the town.
+say hobb It's gone six.
+choice hobb I haven't rung it. I've only just thought. Nobody's rung it, and they're all here.|Ring it for supper.=a|Leave it, just tonight.=b
+label a
+sfx bell
+narrate Nine doors open.
+goto c
+label b
+say hobb Aye. Let it have a night off. It's only a cow's.
+label c
+say liss Is it always going to be like this?
+say wil No. It'll rain.
+renown 120
+heart hobb 120
+heart liss 100
+heart wil 100
+heart joan 100
+heart greta 60
+heart barnaby 60
+give smoked_eel 9
+look player
+end

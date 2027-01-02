@@ -218,7 +218,7 @@ impl World {
         let mut out = VecDeque::new();
         let mut cur = (from.1, from.2);
         for i in 0..route.len() {
-            let m = static_map(route[i]);
+            let m = self.map(route[i]);
             let objs = self.objs.get(&route[i]);
             let block = |x: i32, y: i32| {
                 objs.and_then(|o| o.get(&(x, y))).is_some_and(|o| o.solid())
@@ -253,6 +253,12 @@ impl World {
         // moving house changes everything about their day
         if d.id == "toby" && !self.shut(MapId::Bakery) {
             if let Some(s) = get("bakery") {
+                return s;
+            }
+        }
+        // on Wednesdays the town's children have somebody new to sit behind
+        if d.id == "liss" && self.weekday() == 2 && self.flag("fen_done") && !self.shut(MapId::School) {
+            if let Some(s) = get("lessons") {
                 return s;
             }
         }

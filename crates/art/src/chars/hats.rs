@@ -87,6 +87,32 @@ pub(super) fn wear(hd: &mut Img, l: &Look, dir: Dir, hx: i32, hy: i32) {
             hd.rect(hx - 6, hy + 3, 12, 1, r[1])
         }
     }
+    if has("hat_knit") {
+        // a watch cap, rolled up at the edge, with the ribs showing
+        let r = ramp(0x7c4a3a);
+        for y in -4..3 {
+            let roll = y >= 0;
+            let i = match y {
+                -4 => 4,
+                -3 => 2,
+                -2 => 1,
+                _ => 0,
+            };
+            for x in -8 + i..8 - i {
+                let k: usize = if x > 3 {
+                    1
+                } else if x < -5 || y == -4 {
+                    3
+                } else {
+                    2
+                };
+                let k = if roll && y == 0 { k + 1 } else { k };
+                let rib = (x + 8) % 3 == 2 && y > -4;
+                hd.set(hx + x, hy + y, if rib { mix(r[k], r[0], if roll { 0.55 } else { 0.3 }) } else { r[k] })
+            }
+        }
+        hd.rect(hx - 8, hy + 2, 16, 1, r[1])
+    }
     if has("hat_post") {
         let r = ramp(0x3f5a6a);
         hd.rect(hx - 6, hy - 4, 12, 1, r[3]);

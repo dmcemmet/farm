@@ -90,6 +90,7 @@ f.hunter_stays: She's got my left boot, that princess. Or my right one. I said t
 f.fen_open+!f.fen_done: [sad]There's a chart in me cabin with a hole worn in it, south o' the wood. I always told folk that it was the mice.
 f.fen_done: I go over on a Tuesday. He rings, and I go. That's all there is to it. That's all there ever was to it.
 f.fen_low: Ran the boat aground on a garden wall. A GARDEN wall. I've never been so pleased to lose a bit o' paint.
+f.built_reed_blue: That Wil brings a barge in like he's puttin' a baby down. I'd have him on any boat o' mine, and he can't even swear.
 thx.like: [happy]Put it aboard, sailor. Gently!
 thx.like: [happy]I've known crews of forty that never brought me so much as a biscuit.
 thx.love: [happy]I've had medals that were worth less than that. I lost 'em in a bet, mind.

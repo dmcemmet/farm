@@ -283,6 +283,15 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
             a.lift = r / 2 % 2;
             a.puffs.push(Puff { kind: Bit::Note, x: if side { 10 } else { 7 }, y: -11, k: (t * 0.45) % 1.0 })
         }
+        Keys => {
+            // up and down the keyboard, one hand after the other
+            let r = beat(5.0, 8);
+            let (l, q) = ([0, 1, 2, 3, 2, 1, 0, 1][r as usize], [3, 2, 1, 0, 1, 2, 3, 2][r as usize]);
+            a.pose = hands(-7 + l, 2 + r % 2, 3 + q, 3 - r % 2);
+            a.lift = r / 4 % 2;
+            a.puffs.push(Puff { kind: Bit::Note, x: 9, y: -11, k: (t * 0.45) % 1.0 });
+            a.puffs.push(Puff { kind: Bit::Note, x: -9, y: -14, k: (t * 0.45 + 0.5) % 1.0 })
+        }
         Squeeze => {
             let r = [0, 1, 2, 1][beat(4.0, 4) as usize];
             a.pose = hands(-5 - r, 4, 5 + r, 4);

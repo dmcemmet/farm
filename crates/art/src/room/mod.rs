@@ -134,6 +134,7 @@ pub fn hung(k: &str) -> bool {
             | "breach"
             | "pigeonholes"
             | "hooks"
+            | "fivehooks"
             | "pans"
             | "herbs"
             | "wallmap"
@@ -750,6 +751,7 @@ pub const KINDS: &[&str] = &[
     "scales",
     "parcels",
     "hooks",
+    "fivehooks",
     "pans",
     "herbs",
     "wallmap",

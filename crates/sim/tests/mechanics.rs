@@ -65,7 +65,8 @@ fn data_is_consistent() {
 
 #[test]
 fn every_scheduled_spot_exists_and_is_reachable() {
-    let w = world();
+    let mut w = world();
+    w.finish_reed();
     let mut lost = vec![];
     for n in &DATA.npcs {
         if matches!(n.id.as_str(), "vesper" | "zephyrine" | "isolde" | "varley") {
@@ -103,6 +104,8 @@ fn doors_go_both_ways() {
             let t = static_map(w.to);
             assert!(!t.is_solid(w.tx, w.ty), "{id:?} -> {:?} lands in a wall at {},{}", w.to, w.tx, w.ty);
             assert!(t.warp_at(w.tx, w.ty).is_none(), "{id:?} -> {:?} lands on another warp", w.to);
+            // two of the doors in Reedmere are nailed up until the houses are mended
+            let m = if matches!(w.to, MapId::BlueDoor | MapId::Withys) { map::low_fen(12) } else { m };
             assert!(!m.is_solid(w.x, w.y), "{id:?} door blocked at {},{}", w.x, w.y);
         }
     }
@@ -1100,6 +1103,7 @@ fn neighbours_jobs_can_all_be_finished() {
         w.flags.insert(f.into());
     }
     w.finish_works(&[]);
+    w.finish_reed();
     w.day = 144; // a Friday in the second year, with everybody about
     for i in 0..w.npcs.len() {
         w.stats.insert(format!("tale_{i}"), 1);

@@ -90,6 +90,8 @@ f.hunter_stays: That girl asked me how I was, and then she WAITED. I told her ab
 f.fen_done: Hobb comes on Fridays and sits by my forge. We don't say much. He brings an eel, and I tell him that it's too salty.
 f.fen_low: I went down and had a look at it, all that mud. It's the best-looking mud that I've ever seen in my life.
 b+f.fen_low: He's stopped pacing. Tom. I know he's dead, don't look at me like that. He's stopped, though.
+f.built_reed_withy: That Joan cheats at cards. I've had nobody to play with who cheats properly since Tom.
+b+f.built_reed_rest: I walked round it, all nine. I said at each one, 'He'd got his boots on.' You only have to say a thing nine times, and then you can put it down.
 thx.like: [happy]Hm! You've got better taste than my customers.
 thx.like: [happy]I'd say you shouldn't have, but I'd be lying.
 thx.love: [happy]Seventy-nine, and somebody brings me one of these. Shut the door, I'm smiling.

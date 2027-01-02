@@ -1,0 +1,140 @@
+a: Wil. You've met my father. I'm the short version.
+a: That's my barge. Forty tons. She turns round in about a mile.
+a: You'll get coal on you. Everybody does. It brushes off when it's ready.
+a: I don't talk much. It isn't you.
+a: I heard there was somebody who read all nine posts. Out loud. ...Ta.
+a: Does my father eat? He says he does. He'd say that.
+a: Do you take sugar? | Two. > +5 > Good. I've got a sack of it. I thought that it was sand. I've got a path that's gone very sticky. | None. > +5 > More for the ants, then. I've had an accident with a path.
+a+morn: I'm up at four. There's no reason for it now. I go out and look at the boat, and she's all right, and I go back in.
+a+noon: Bread and cheese. I've had it every dinner time for thirty years. Liss gave me a pickle. I had to sit down.
+a+eve: It's getting dark. I'll go in, in a minute. I'm only seeing how long I can stand here.
+a+rain: It's only water. It's the other way up, that's all.
+b: I've been through four hundred and eleven locks. There's one with a cat. You wait for the one with the cat.
+b: Everybody thinks that it's lonely on a barge. There's always a lock-keeper. They all want to tell you about their knee.
+b: I can't sleep with the floor keeping still. I've put a brick under one leg of the bed. It's better.
+b: She's taller than I thought. I only ever saw her sitting down, with an orange.
+b: My father showed me round the house. He showed me where everything used to be. I said, 'I know, Dad. I lived here.' He showed me anyway.
+b: I was sure that door was green. So was he. You'd think that one of us would have looked at it.
+b: I carry the boards for the builders. Rowan says that I don't have to carry six at once. I don't know how you'd carry three. You'd tip over.
+b: There was a card on my mat this morning. 'All well. Wet.' It's eleven steps from his door to mine. He'd put a stamp on it.
+b: What's it like, to have a farm? | It's a lot of bending. > +8 > Same as coal, then. But you can eat it. | I like watching things come up. > +8 > ...Aye. I've only ever seen things go down. I might try a bean.
+b: I've planted a bean. I don't know what it wants. I've told it good morning.
+b: Liss asks me things. 'What do fish think about?' I said that I'd find out. I've got a list now. It's two pages.
+b: I had words with a heron. It was on my roof. It won.
+b: Your mayor shook my hand for a very long time. I didn't know if it was my turn to stop.
+b: Ottilie wants to know what I'd charge to bring coal to the harbour. I said a number. She said that I was robbing myself, and she wrote down a bigger one.
+b: There's a lock called Number Nine. It's the eleventh. I asked about it once. They'd rather not say.
+b: I can tell you what the weather's doing by how the rope feels. It's no use. You can look up.
+b: A rat got on the barge. It took my spoon. I let it. It seemed to have a plan.
+b: I go into the bakery for a loaf, and I come out with four. I don't know how it's done.
+b: I've been told to sit down in six different houses this week. I've done more sitting than I have in ten years.
+c: I keep your letters. You've not written any. I'd keep them, though.
+c: I asked my father what he wanted for his birthday. He said, 'Nothing.' So I went and sat with him. He said that it was what he'd asked for.
+a: You'll want to step over that, not on it. It's wet. It's always wet.
+a+morn: There's a mist. I like it. Nobody can see that you're not doing anything.
+b: I had a go at whistling. Liss asked me if the kettle was all right.
+c: I don't know how you ask somebody to stop for their supper. ...There's supper.
+c: I used to think about this place as a noise. Water, and that bell. Now there's hammering. I like the hammering.
+c: I was going to say something. I had it ready. I'll tell you when it comes round again.
+c: I've never had a friend that I didn't have to wave to from a boat. It's different. You don't go past.
+c: The bean came up. I've told nobody. I'm telling you. | Well done! > +10 > It did it by itself. ...I stood there, though. I was there for it. | What did you say to it? > +10 > 'All well.' It seemed like the thing to say.
+c: My father laughed yesterday. It was at something I'd said. I've gone over it, and I can't find which bit.
+c: Liss calls me Dad from the other end of the boards. She doesn't want anything. She only wants to see if I'll turn round.
+c: If you're ever stuck, and it's heavy, come and knock. I'm not much use with the other kind.
+spring+a: The ice has gone out of the cut. I can get her round to the stage again. She's been sulking.
+spring+b: Ducklings in the coal. Nine of them. I've had to put a sign up.
+spring+c: I came home in the spring, and it was warm, and there was grass. I'd got it wrong in my head. I'd only ever thought of it at night.
+summer+a: Nobody wants coal in the summer. I've done the fence. I've done next door's fence.
+summer+b: It stays light till ten. I can do ten.
+summer+c: We slept out on the barge, me and Liss. She showed me all her stars. She's given them her own names. I'm steering by one called Kettle.
+fall+a: Everybody wants coal on the same day. It's the first cold one. It's always a Tuesday.
+fall+b: This is the time of year that it happened. My father goes quiet. I go quiet as well. Liss says that it's like living between two gateposts.
+fall+c: I lit a lamp, on the day. I put it on the step, and I went in and had my tea. I looked at it twice. It was all right out there.
+winter+a: She's frozen in. I go and scrape her anyway.
+winter+b: Those are my skates that you've got. No, keep them. They only ever went round the once, with me.
+winter+c: I went right round. All nine houses. I got soup at one, and a potato at another. I wasn't sick. I might have been doing it wrong.
+fri: My father's been up with the eels already. He won't let me carry the pails. I walk behind, and I look at something else.
+sun: I don't work on a Sunday. I go and look at the boat with my good coat on.
+hot: It was hotter than this in the hold. You could fry an egg on the shovel. I've done it. It tasted of shovel.
+b+lit: I saw that light from the barge. I was nine miles off. I put the brake on. There isn't a brake. I don't know what I pulled.
+b+eve: That lamplighter of yours came down to have a look at us. He said that it'd want five. I said that we'd got nine. He said, 'Ah.' He had his hat off.
+f.built_reed_withy: Joan sings with the window open. She starts at six. I've moved my brick.
+f.built_reed_withy: Mrs Withy looked me up and down. She said, 'You've filled out.' I was ten, last time.
+f.built_reed_chapel: That's a better bell. It doesn't sound as if it wants anything.
+b+f.built_reed_chapel: I helped to hang it. It took eight of us, and my father telling us to mind the paint.
+f.built_reed_oake: I got a plate from the hatch. I ate it standing up. Then I went round again with a hat on. She knew.
+f.built_reed_rest: There's somebody at every window. I walk down the middle with my hands in my pockets. Both of them.
+b+f.built_reed_rest: The Dunnocks' youngest asked me what it was like, in the old days. I'm the old days.
+c+f.built_reed_rest: He's stopped counting. My father. I saw him go past the last house and not count it.
+f.hunter_stays: Your big fellow with the swords wanted to know if I'd seen anything odd in the water. I said, 'Me.' He nodded.
+y4: They want to put a road across. I told them that they could have a canal.
+y5: 'Reedmere: 3,' it says now. I've got the cutting on my wall.
+y7: The cut's so low that she's sitting on the bottom. So am I, mostly.
+y9: The young ones are off, then. I did that. I went off. Somebody ought to tell them that you can turn round.
+y10: I've been home longer than it takes to get to like a place. I looked it up. I asked Joan.
+thx.like: Ta. That's... Ta.
+thx.like: I'll put it where I can see it.
+thx.neutral: Right. Thank you. I've got a hook for that.
+thx.love: [happy]I'd carry that up a hill for you. I don't know why I said that. It's what came out.
+== All Well. Warm. :: Wil has somebody to write to, and doesn't know where they live.
+- I've got one card left. I always bought them by the dozen. It's got a cake on it.
+* He has written 'All well.' He's holding the pencil over the rest of it.
+- It always said 'Cold'. It was always cold. I don't know what goes there when it isn't.
+? Try 'Warm'. > +25 > 'All well. Warm.' ...That's nearly a letter. I'll have to lie down.
+? Who is that one for? > +25 > My father. He's in the next house. He'd miss it, if it stopped. I've counted it out, and he'll get it on Thursday.
+== In One Go :: Wil peels an orange so that it comes off in one piece.
+- I learned it on the night shift. You start at the top, and you don't look at it.
+* It comes away in one long curl. He stands the peel up again on the table, and it looks like an orange with nobody in.
+- I had twenty minutes, every time. I couldn't think what to say to her. I could do that, though. I could do that properly.
+? She told me about the oranges. > +25 > Did she? ...What did she say? No. Don't tell me. [happy]Was it all right?
+? You could stay for longer now. > +25 > I had forty minutes yesterday. We ate the orange, and then we didn't know what to do. We had another orange.
+== What the Lamp Weighed :: Wil told you about the lamp that he held up.
+- Two pounds and a bit. I weighed it, after. It doesn't sound like much.
+- You start off holding it. And then it's the other way about.
+* His right arm has come up, all by itself. He looks at it, and he takes hold of the wrist, and he puts it back down by his side.
+- It does that. It's only when it gets dark, and only here. It's never done it at a lock.
+? Does it hurt? > +30 > No. It's only waiting. It doesn't know that it's finished.
+? You were ten. > +30 > I was the tallest. ...Aye. I was ten. Liss was ten, five years ago. I looked at her, and I thought, 'You'd never ask HER to.'
+== Till Ten :: Wil is trying to stay outside in the dark.
+- I got to quarter past nine. I've been putting five minutes on.
+- I stand on the step, and I've got the door open behind me. It's a good door. It's blue.
+* There's a chair on the step. Next to it there's another chair, which is a good deal older, and has a pipe on the seat.
+? Whose is the other chair? > +35 > He comes over at nine. He doesn't say what for. He says that he's looking at the weather. You can't SEE the weather.
+? What happens at quarter past? > +35 > My arm goes up. And he says, 'Put it down, son.' And I do. ...I never could, before. I think that he'd only ever said it once.
+== Two Locks Away :: Wil told you about Annie, who sang on the barge.
+- Annie. You won't have heard her name. I don't say it. It makes the boat go quiet.
+- She sang at the tiller. They'd open the gates before we got there. They said that they could set the clock by her. She was never on time.
+- Liss was two. It was a fever, and we were between towns. There's a lot of water, between towns.
+? Liss starts late as well. > +35 +liss:15 > I know. I was in the back row. I had hold of a lady's fur. I thought, 'There you are.'
+? Have you told Liss her name? > +35 +liss:15 > ...No. I thought that she knew. I thought that somebody would've. [sad]That'd be me, wouldn't it?
+== The Brake :: Wil has thought of something to do with a coal barge. :: f.built_reed_withy
+- I can't just carry coal. There's people who want to come home, and they've got wardrobes.
+* The hold of the barge has been scrubbed. He has nailed a bench along each side, and on one of them there's a cushion.
+- Joan's piano came on her. It played itself at every lock. I thought that Annie would've laughed.
+? You're a ferry. > +35 > I'm a what? ...I'll need a hat. I'm not having a hat. [happy]What would it look like?
+? It's a nice cushion. > +35 > It was my father's idea. He sat on the bench for a minute, and he went away, and he came back with it. He said, 'I'm not saying anything.'
+== His End of the Pail :: Hobb let Wil carry something.
+- He gave me a pail. On Friday. He didn't look at me. He held it out sideways, as if it was in his way.
+- So I took it. And we walked up through the wood, and he told me who has what. All the way down the street. I know it. I've known it since I was six.
+* He's looking at his own hand, with a red line across it where the handle was.
+? Did you tell him that? > +40 +hobb:15 > No. He was enjoying himself. And he'd got the smith wrong. It's two jellied now.
+? How was it? > +40 +hobb:15 > Heavy. It was good. He walked lopsided all the way home, with only the one. He says that it's my fault.
+== The List :: Wil has been finding out the answers to Liss's questions. :: 4
+- 'What do fish think about?' I asked Nettie. She said, 'Worms, and then somethin' else, and then worms.' I've put that.
+- 'Why's a Tuesday?' I asked the schoolmaster. He went to get a book, and he hasn't come back.
+* He turns the page. There's only one thing on the other side, and it has a line under it. 'Why did you go?'
+? What will you put? > +45 +liss:15 > I've tried it nine ways. They're all very long. I think that it's, 'I thought that you'd be warmer without me.' ...I was wrong. I'll put that as well.
+? Did she mean you to see that one? > +45 +liss:15 > She'd folded it over. And then she'd left the corner sticking out. [happy]She gets that from her gran.
+== Nine Miles Off :: Wil took Liss down the cut to Saltreach. :: 6
+- I took her. To see that school. She played for them, and a man cried on his tie, and they gave us a biscuit.
+- She's to go for a week each month. She worked it out with them herself. I stood there and held the hat.
+* He takes a small brass bell out of his pocket. It's the one off Hobb's old yoke.
+- I've put that on the barge. So she'll hear me coming. I don't want her to have to stand on anything and look.
+? She'll love that. > +45 +liss:15 > She's told me what it's in. It's in B. It's a bit flat. She says that I'm not to get it mended.
+? And you'll come back on your own? > +45 > Nine miles. I've done it empty. I'll have the bean to see to. ...I'll sing a bit, I thought. There's nobody to mind.
+== Put It Down :: Ten years on, Wil stood outside in the dark with you.
+- It's gone eleven. Did you notice? I didn't. I've only just looked.
+* It's as dark as it ever gets. There's a lamp on every post, and a frog, and somebody laughing a long way off like a drain.
+- I had a dream that they came. The boats. I was up there, and I could see them all coming, and I thought, 'I can put it down now.' And I woke up. And I'd put it down.
+? They did come, Wil. > +50 > Aye. They were late. So was I. [love]You weren't. You were the first one round the end of the wood. I ought to have said that before. That's what it was, that time. I told you that it'd come round again.
+? How's the arm? > +50 > * He holds it out. It's perfectly still. Then he puts it round your shoulders, as if it had been on its way there all along. // - [love]There. It knew what it wanted.

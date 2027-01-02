@@ -437,6 +437,8 @@ hobb.8: Nikt go nigdy nie zapytał drugi raz, czego chce. Nie chce, żeby z Liss
 hobb.9: Kreska, którą wyciął na wieży, jest już nad wodą. Nie spał pół nocy, bo liczył, od której podłogi zacząć zamiatanie.
 hobb.10: Pozwolił ci zadzwonić. Z mgły wyszli ludzie z krzesłami.
 hobb.f.fen_low: Gdy woda opadła, odkrył, że jego własne drzwi są niebieskie. Był pewien, że zielone.
+hobb.f.built_reed_green: Ogrodził nową trawę sznurkiem, żeby nikt po niej nie chodził. A potem zdjął buty.
+hobb.f.built_reed_rest: W Reedmere mieszkało trzydzieści jeden osób. Policzył jeszcze raz i się zgadza. Ty też się liczysz.
 liss.1: Liss robi fujarki z trzciny. Nie wiedziała, jak nazywają się nuty, więc nazwała je od ptaków, które przylatywały.
 liss.f.fen_open: Rozwiązała węzeł dziadka, trzydziestoletni, jednym pociągnięciem. Ćwiczyła.
 liss.2: W piątki leżała przy płotku i słuchała gospody. Myślała, że jest maleńka, i nie wiedziała, że ma drzwi.
@@ -450,3 +452,24 @@ liss.8: Szkoła muzyczna w Saltreach chce jej posłuchać. Caspian napisał tam 
 liss.9: Grała dla ludzi na krzesłach i nie mogła zacząć, póki jej tata nie zrobił z ostatniego rzędu bardzo kiepskiej łyski.
 liss.10: Skończyła melodię o tobie. Nazywa się „Ty to słyszysz?”.
 liss.f.fen_low: Wrzucała listy do kanału. Chciałaby wiedzieć, czy kiedyś odpisał.
+liss.f.built_reed_blue: Jej tata wrócił do domu po zmroku, z pomarańczą. Z tą dużą.
+wil.1: Wil Sallow od lat co miesiąc wysyłał ojcu tę samą kartkę. Nie wie, co się pisze, jak jest ciepło.
+wil.2: Z Liss miał za każdym razem dwadzieścia minut. Porządnie obierał wtedy pomarańczę.
+wil.3: Jako dziesięciolatek całą noc trzymał w górze lampę. Po ciemku, w Reedmere, ręka dalej sama mu się podnosi.
+wil.4: Ćwiczy stanie na dworze po zmroku. O dziewiątej przychodzi ojciec, popatrzeć na pogodę.
+wil.5: Jego żona miała na imię Annie. Śpiewała przy sterze i nigdy nie była na czas. Umarła na gorączkę między dwoma miastami.
+wil.6: Wstawił do barki ławki i poduszkę, dla tych, co chcą wrócić do domu.
+wil.7: Ojciec dał mu ponieść jedno wiadro. Sam całą drogę powrotną szedł krzywo.
+wil.8: Liss dała mu listę pytań. Ostatnie było zagięte, ale róg wystawał.
+wil.9: Na barce wisi teraz dzwonek, żeby Liss słyszała, że płynie.
+wil.10: Śniło mu się, że przypłynęły łodzie i opuścił lampę. Ręka naprawdę leżała.
+joan.1: Joan Withy w dzień Nocy powiesiła kubek, żeby wysechł. Teraz z niego pije i wiesza go mokry.
+joan.2: Jej trzy córki nigdy nie śpiewały tego samego. Okazało się, że te trzy piosenki do siebie pasują.
+joan.3: Uczyła Barnaby'ego jeździć na łyżwach, kiedy miał dziewięć lat. Dalej nie umie hamować.
+joan.4: Jej mąż Peter nigdy więcej nie wspomniał o mokradłach. Po jego śmierci znalazła w szafie jego buty. Wypastowane.
+joan.5: Kiedy Bess Sallow się śmiała, Joan waliła butem w ścianę. A potem szła sprawdzić, z czego.
+joan.6: Zgubiła cztery słowa z „Panny ze śluzy”. Możliwe, że były nieprzyzwoite.
+joan.7: Córki przyjechały obejrzeć dom. Bea bez patrzenia powiesiła płaszcz na niskim haczyku.
+joan.8: Na dachach śpiewali, żeby wszyscy słyszeli, że wszyscy jeszcze są.
+joan.9: W jej chórze jest jedenaście osób i pies. Ty śpiewasz dół.
+joan.10: Zaśpiewała jeden wers i przestała, a pieśń poszła dookoła bez niej.

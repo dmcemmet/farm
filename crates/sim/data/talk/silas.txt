@@ -83,6 +83,7 @@ c+f.vault_done: I told one lie in my life that mattered, and I carried it for th
 hot: I don't light them until nine, in this. The ladder's too hot to hold.
 f.fen_done: That's nine more for the round, and I can't get over there every night. So the little one does them. She's asked me twice if I've got a longer ladder.
 f.fen_low: I've had to let the post lamps down a yard. Nobody warns you about that, in my line of work.
+f.built_reed_rest: I went down there to see about lamps. They've done it themselves. One in every window. I stood there for a bit. There was nothing for me to do.
 thx.like: That's good of you. I'll think of it on the round tonight.
 thx.like: [happy]There. And it isn't even my birthday.
 thx.love: [happy]I've lit this street for fifty-six years, and nobody ever came out with one of these. Thank you, @.

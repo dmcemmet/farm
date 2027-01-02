@@ -6,8 +6,8 @@ thread_local! { static BLIGHTS: std::cell::RefCell<HashMap<u64, Vec<(i32, i32)>>
 impl View {
     pub(super) fn props(&mut self, w: &World, c: &mut Dc, season: usize, lit: bool, dusk: bool, t: f32) {
         let id = w.p.map;
-        if id == MapId::Town {
-            if let Some(s) = w.current_work() {
+        if matches!(id, MapId::Town | MapId::Fen) {
+            if let Some(s) = if id == MapId::Fen { w.reed_work() } else { w.current_work() } {
                 let (x, y) = s.sign;
                 let sp = c.get("notice", &[], art::ruin::notice);
                 c.shadow(x * 16 + 8, y * 16 + 13, 14);
@@ -256,6 +256,7 @@ impl View {
                             | "stablelamp"
                             | "lantern_tower"
                             | "stall"
+                            | "reedhouse"
                     )
                 || matches!(k, "lamp")
                 || k == "sluicegate" && w.flag("sluice_shut")
@@ -382,6 +383,10 @@ impl View {
             let (x, y) = (p.x * 16 + p.w * 8, (p.y + p.h) * 16);
             match k {
                 "namepost" if lit && w.flag("fen_lit") => c.light(x + 4, y - 11, 46, 0xffc870, 220),
+                "reedhouse" if lit => {
+                    c.light(x - 20, y - 20, 34, 0xffc060, 150);
+                    c.light(x + 20, y - 20, 34, 0xffc060, 150)
+                }
                 "lamppost" if lit => c.light(x, y - 38, 62, 0xffc870, 230),
                 "hearth" => {
                     let f = [0, 3, 1, 2][fr as usize];

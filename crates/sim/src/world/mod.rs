@@ -350,6 +350,9 @@ pub struct World {
     #[serde(default)]
     pub works: BTreeMap<String, crate::works::Work>,
     pub last_summary: Summary,
+    /// How much of Reedmere stands, worked out from `works`: see `reed.rs`.
+    #[serde(skip)]
+    pub reed: u8,
     #[serde(skip)]
     pub ev: Vec<Ev>,
     #[serde(skip)]
@@ -533,6 +536,7 @@ impl World {
             deepest: 0,
             fest_done: None,
             works: BTreeMap::new(),
+            reed: 0,
             build_queue: None,
             last_summary: Summary::default(),
             ev: vec![],
@@ -648,7 +652,7 @@ impl World {
             }
         }
         if id == MapId::Fen && self.flag("fen_low") {
-            return low_fen();
+            return low_fen(self.reed);
         }
         static_map(id)
     }
@@ -787,6 +791,9 @@ impl World {
             return true;
         }
         if m == MapId::Forest && !self.flag("hush_open") && (2..=3).contains(&tx) && (29..=31).contains(&ty) {
+            return true;
+        }
+        if m == MapId::Fen && self.work_sign(m, tx, ty) {
             return true;
         }
         if m == MapId::Town && (self.work_sign(m, tx, ty) || map.warp_at(tx, ty).is_some_and(|w| self.shut(w.to))) {
@@ -1007,6 +1014,7 @@ impl World {
         if w.version < 14 {
             w.clear_drain()
         }
+        w.reed = w.reed_step();
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);
         // back to where the hour finds them, remembering who has been spoken to today

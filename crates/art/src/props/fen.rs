@@ -18,7 +18,8 @@ fn waterline(im: &mut Img, x: i32, y: i32, w: i32, season: usize) {
 }
 
 /// Old thatch over rafters, going bald: the ridge, and as much of the slope as the water has left.
-fn sunkroof(var: u32, season: usize, dry: bool) -> Img {
+/// `dry`: with walls to stand on. `new`: cut this year, and no holes in it.
+fn sunkroof(var: u32, season: usize, dry: bool, new: bool) -> Img {
     let (w, h) = (72, 46);
     let mut im = Img::new(w, h);
     // how far up the water comes, and which end has given way
@@ -32,7 +33,9 @@ fn sunkroof(var: u32, season: usize, dry: bool) -> Img {
         for x in inset..w - inset {
             let d = (x - w / 2) as f32 / (w / 2) as f32;
             let hole = noise(x as f32 / 9.0 + var as f32 * 3.0, y as f32 / 6.0, 803);
-            let gone = t > 4.0 && (broken == 1 && hole > 0.68 || broken == 2 && hole + (x - w + 30).max(0) as f32 * 0.018 > 0.84);
+            let gone = !new
+                && t > 4.0
+                && (broken == 1 && hole > 0.68 || broken == 2 && hole + (x - w + 30).max(0) as f32 * 0.018 > 0.84);
             let c = if gone {
                 // laths, with the dark between them
                 if x % 9 < 2 {
@@ -45,8 +48,8 @@ fn sunkroof(var: u32, season: usize, dry: bool) -> Img {
             } else {
                 let strand = (hf(x, y / 7, 805) - 0.5) * 1.5;
                 let course = if (y - top) % 8 == 7 { -1.5 } else { ((y - top) % 8) as f32 * -0.1 };
-                let c = tone(rgb(THATCH), 0.5 - d * 0.5 + strand + course - t * 0.03);
-                if noise(x as f32 / 8.0, y as f32 / 5.0, var + 806) + t * 0.008 > 0.6 {
+                let c = tone(rgb(if new { 0xb89c60 } else { THATCH }), 0.5 - d * 0.5 + strand + course - t * 0.03);
+                if !new && noise(x as f32 / 8.0, y as f32 / 5.0, var + 806) + t * 0.008 > 0.6 {
                     mix(c, tone(moss, strand), 0.75)
                 } else {
                     c
@@ -57,7 +60,7 @@ fn sunkroof(var: u32, season: usize, dry: bool) -> Img {
     }
     // the ridge, sewn down with hazel
     for x in 9..w - 9 {
-        let sag = (((x - 9) as f32 / (w - 18) as f32 * PI).sin() * (1.0 + (var % 3) as f32)) as i32;
+        let sag = if new { 0 } else { 1 } * (((x - 9) as f32 / (w - 18) as f32 * PI).sin() * (1.0 + (var % 3) as f32)) as i32;
         for k in 0..5 {
             im.set(x, top - 2 + sag + k, tone(rgb(0x94825a), [1.5, 0.7, 0.0, -0.6, -1.4][k as usize]))
         }
@@ -181,8 +184,10 @@ fn tide(c: u32, x: i32, above: i32) -> u32 {
 }
 
 /// One of the nine, with all of itself showing.
-fn mudhouse(var: u32, season: usize) -> Img {
-    let roof = sunkroof(var, season, true);
+fn mudhouse(var: u32, season: usize, new: bool, lit: bool) -> Img {
+    let roof = sunkroof(var, season, true, new);
+    let tide = |c: u32, x: i32, above: i32| if new { c } else { tide(c, x, above) };
+    let wash = [0xe4dcc8u32, 0xe0c8a8, 0xd8dccc, 0xe8d8b0, 0xdcd4d0, 0xe4d0bc, 0xd4dcd8, 0xe8e0d0, 0xdcd8b8][var as usize % 9];
     let (w, wall) = (roof.w, 31);
     let h = roof.h + wall - 6;
     let mut im = Img::new(w, h);
@@ -191,8 +196,11 @@ fn mudhouse(var: u32, season: usize) -> Img {
     let beam = rgb(0x5c4c3c);
     for y in y0..h - 1 {
         for x in x0..x1 {
-            let daub =
-                tone(rgb(0xb4a888), (noise(x as f32 / 7.0, y as f32 / 5.0, var + 882) - 0.5) * 1.8 - ((x - x0) as f32 / 90.0));
+            let daub = tone(
+                rgb(if new { wash } else { 0xb4a888 }),
+                if new { 0.5 } else { 1.0 } * (noise(x as f32 / 7.0, y as f32 / 5.0, var + 882) - 0.5) * 1.8
+                    - ((x - x0) as f32 / 90.0),
+            );
             // where the daub has gone, the laths are left
             let hole = noise(x as f32 / 8.0 + var as f32 * 5.0, y as f32 / 7.0, 883) > 0.74;
             let c = if hole { tone(rgb(0x84705c), if (x + y) % 3 == 0 { -1.6 } else { 0.0 }) } else { daub };
@@ -224,12 +232,46 @@ fn mudhouse(var: u32, season: usize) -> Img {
     im.rect(dx + 9, h - 12, 2, 2, rgb(0xb89858));
     im.rect(dx - 2, h - 2, 16, 2, rgb(0x8c8478));
     for (k, x) in [x0 + 5, x1 - 15].into_iter().enumerate() {
-        im.rect(x, h - 24, 10, 9, rgb(0x23282a));
+        im.rect(
+            x,
+            h - 24,
+            10,
+            9,
+            rgb(if !new {
+                0x23282a
+            } else if lit {
+                0xf8cc78
+            } else {
+                0x6c8c98
+            }),
+        );
+        if new {
+            im.rect(x, h - 23, 10, 2, rgb(if lit { 0xffe8a8 } else { 0x9cb8bc }));
+            // curtains, and something on the sill
+            for cx in [x, x + 8] {
+                im.rect(cx, h - 23, 2, 7, rgb(0xe8e0d0))
+            }
+        }
         im.rect(x, h - 24, 10, 1, tone(beam, 0.8));
         im.rect(x + 4, h - 24, 1, 9, tone(beam, 0.2));
         im.rect(x - 1, h - 15, 12, 1, tone(beam, 1.2));
         let gone = hash(var as i32, k as i32, 886) % 3;
-        if gone != 0 {
+        if new {
+            for sx in [x - 4, x + 11] {
+                for j in 0..9 {
+                    im.rect(sx, h - 24 + j, 3, 1, tone(rgb(door), if j % 3 == 2 { -0.9 } else { 0.5 }))
+                }
+            }
+            im.rect(x - 1, h - 14, 12, 3, rgb(0x8c6c4c));
+            for i in 0..11 {
+                let c = match season {
+                    3 => 0xf0f4f8,
+                    _ if i % 3 == 1 => [0xe8d070, 0xd87868, 0xc88048][season],
+                    _ => [0x6c9450, 0x608848, 0x8c8048][season],
+                };
+                im.rect(x - 1 + i, h - 16 + (i % 2), 1, 2, rgb(c))
+            }
+        } else if gone != 0 {
             // one shutter left, and that by one hinge
             for j in 0..9 {
                 let lean = if gone == 2 { j / 3 } else { 0 };
@@ -238,7 +280,7 @@ fn mudhouse(var: u32, season: usize) -> Img {
         }
     }
     // weed hanging where the water let go of it
-    for x in x0..x1 {
+    for x in x0..if new { x0 } else { x1 } {
         if hash(x, var as i32, 887) % 7 == 0 {
             let n = 2 + (hash(x, 1, 887) % 6) as i32;
             im.rect(x, h - 30 + (hash(x, 2, 887) % 3) as i32, 1, n, rgb(0x5c6c40))
@@ -250,7 +292,13 @@ fn mudhouse(var: u32, season: usize) -> Img {
 }
 
 /// The whole of the chapel: the tower that was always there to see, and what it was the tower of.
-fn mudchapel(season: usize) -> Img {
+fn mudchapel(season: usize, new: bool) -> Img {
+    let foul = |c: u32, x: i32, above: i32| match (new, above) {
+        (false, _) => tide(c, x, above),
+        (_, 30..=31) => mix(c, rgb(0x7c8c5c), 0.6),
+        (_, k) if k < 30 => mix(c, rgb(0xe8e4d8), 0.55),
+        _ => c,
+    };
     let top = steeple(season, true);
     let (w, more) = (top.w, 30);
     let mut im = Img::new(w, top.h + more - 3);
@@ -268,7 +316,7 @@ fn mudchapel(season: usize) -> Img {
                 0.1
             };
             let l = l + (hf((x + off) / 10, row, 811) - 0.5) * 1.1 + if joint { -1.0 } else { 0.0 };
-            im.set(x, y, tide(tone(stone, l), x, h - y))
+            im.set(x, y, foul(tone(stone, l), x, h - y))
         }
     }
     // the door, in a round arch
@@ -291,6 +339,91 @@ fn mudchapel(season: usize) -> Img {
     im
 }
 
+/// A house of these with the builders in: the new thatch half on, poles all round it, and a stack of reed.
+fn raising(mut im: Img) -> Img {
+    let (w, h) = (im.w, im.h);
+    for x in [3, w / 3, w * 2 / 3, w - 5] {
+        im.rect(x, 12, 2, h - 12, rgb(0xb08c60));
+        im.rect(x + 1, 12, 1, h - 12, rgb(0x7c5c3c))
+    }
+    for y in [18, h - 30] {
+        im.rect(1, y, w - 2, 2, rgb(0xc8a474));
+        im.rect(1, y + 2, w - 2, 1, rgb(0x6c5038))
+    }
+    for y in (h - 28..h - 2).step_by(5) {
+        im.rect(w - 15, y, 8, 1, rgb(0xd0a874))
+    }
+    im.rect(w - 16, h - 30, 1, 29, rgb(0xd8b480));
+    im.rect(w - 7, h - 30, 1, 29, rgb(0x8a6844));
+    for (k, n) in [(0, 15), (1, 11), (2, 6)] {
+        for x in 0..n {
+            im.rect(7 + k * 2 + x, h - 6 - k * 5, 1, 5, tone(rgb(0xc0a468), (hf(x, k, 894) - 0.5) * 1.6))
+        }
+    }
+    im
+}
+/// A piece of the green for the plans: grass with a ditch beside it, the pump, a fence and a goose.
+fn greenplot(season: usize) -> Img {
+    let mut im = Img::new(104, 78);
+    let g = ramp([0x7cae48, 0x589844, 0xc0a048, 0xdce6ec][season % 4]);
+    im.ell(52.0, 48.0, 50.0, 27.0, rgb(0x6a5a44));
+    im.ell(52.0, 46.0, 50.0, 27.0, g[1]);
+    im.ell(52.0, 44.5, 49.0, 26.0, g[2]);
+    // the ditch
+    im.poly(
+        &[(20.0, 66.0), (46.0, 56.0), (72.0, 57.0), (88.0, 62.0), (80.0, 66.0), (58.0, 62.5), (38.0, 65.0), (28.0, 69.0)],
+        rgb(0x3c5c64),
+    );
+    im.poly(&[(26.0, 66.0), (46.0, 58.5), (70.0, 59.0), (80.0, 62.0), (58.0, 60.0), (40.0, 62.5)], rgb(0x5c8490));
+    for i in 0..54 {
+        let (a, r) = (i as f32 * 2.4, (i as f32 / 54.0).sqrt());
+        let (x, y) = ((52.0 + a.cos() * r * 45.0) as i32, (43.0 + a.sin() * r * 22.0) as i32);
+        if y > 53 {
+            continue;
+        }
+        im.rect(x, y - 1, 1, 2, g[if i % 3 == 0 { 1 } else { 3 }]);
+        im.set(x + 1, y, g[3]);
+        if season < 2 && i % 4 == 0 {
+            im.rect(x, y - 3, 2, 2, rgb([0xf4ecd0, 0xe8b848, 0xd06858][i % 3]))
+        }
+    }
+    im.blit(&reedfence(season), 8, 22);
+    im.blit(&reedfence(season), 30, 20);
+    im.blit(&mudpump(true), 66, 12);
+    // the goose
+    let (w, d) = (rgb(0xf4f0e4), rgb(0xd0c8b8));
+    im.ell(36.0, 46.0, 7.0, 4.2, w);
+    im.ell(34.0, 46.6, 4.5, 2.4, d);
+    im.poly(&[(28.0, 44.0), (26.0, 42.0), (31.0, 43.0)], w);
+    im.thick(41.0, 44.0, 43.0, 36.0, 1.3, w);
+    im.ell(43.6, 35.0, 2.2, 1.8, w);
+    im.rect(46, 35, 3, 1, rgb(0xe08a38));
+    im.set(44, 34, rgb(0x2c2424));
+    for x in [35, 38] {
+        im.rect(x, 50, 1, 3, rgb(0xe08a38));
+        im.rect(x, 52, 2, 1, rgb(0xe08a38))
+    }
+    im
+}
+fn reedfence(season: usize) -> Img {
+    let mut im = Img::new(34, 20);
+    for x in (2..32).step_by(7) {
+        beam(&mut im, x, 5, 3, 14, 0x94785c)
+    }
+    for (k, y) in [7, 10, 13, 16].into_iter().enumerate() {
+        for x in 1..33 {
+            let over = (x / 7 + k as i32) % 2 == 0;
+            if over || (x - 2) % 7 > 2 {
+                im.rect(x, y, 1, 2, tone(rgb(0xb09468), if over { 0.4 } else { -0.7 } + (hf(x / 3, y, 895) - 0.5) * 0.8))
+            }
+        }
+    }
+    if season == 3 {
+        im.rect(1, 5, 32, 2, rgb(0xf0f4f8))
+    }
+    im
+}
+
 fn mudfence() -> Img {
     let mut im = Img::new(34, 20);
     for (x, h, lean) in [(3, 15, 1), (12, 11, 0), (21, 14, -2), (29, 8, 1)] {
@@ -306,9 +439,9 @@ fn mudfence() -> Img {
     im.line(12, 14, 31, 17, rgb(0x6c5c4c));
     im
 }
-fn mudpump() -> Img {
+fn mudpump(new: bool) -> Img {
     let mut im = Img::new(18, 30);
-    let c = ramp(0x5c6c64);
+    let c = ramp(if new { 0x4c7c70 } else { 0x5c6c64 });
     im.rect(7, 8, 5, 20, c[1]);
     im.rect(7, 8, 2, 20, c[3]);
     im.rect(6, 5, 7, 4, c[2]);
@@ -647,11 +780,18 @@ fn bulrush(season: usize, var: u32) -> Img {
 
 pub(super) fn draw(a: &Ask) -> Option<Img> {
     let im = match a.kind {
-        "sunkroof" => return Some(sunkroof(a.var, a.season, false)),
-        "mudhouse" => return Some(mudhouse(a.var, a.season)),
-        "mudchapel" => return Some(mudchapel(a.season)),
+        "sunkroof" => return Some(sunkroof(a.var, a.season, false, false)),
+        "mudhouse" => return Some(mudhouse(a.var, a.season, false, false)),
+        "reedhouse" => return Some(mudhouse(a.var, a.season, true, a.lit)),
+        "raisehouse" => return Some(raising(mudhouse(a.var, a.season, false, false))),
+        "mudchapel" => return Some(mudchapel(a.season, false)),
+        "reedchapel" => return Some(mudchapel(a.season, true)),
+        "raisechapel" => return Some(raising(mudchapel(a.season, false))),
+        "greenplot" => greenplot(a.season),
+        "reedfence" => reedfence(a.season),
+        "reedpump" => mudpump(true),
         "mudfence" => mudfence(),
-        "mudpump" => mudpump(),
+        "mudpump" => mudpump(false),
         "mudcart" => mudcart(),
         "weedheap" => weedheap(),
         "steeple" => return Some(steeple(a.season, false)),

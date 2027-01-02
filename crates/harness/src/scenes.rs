@@ -562,6 +562,13 @@ pub const SCENES: &[Scene] = &[
     ("town_south", || done(Rig::world(1, 9, 15.0).at(Town, 58, 74, Dir::Down))),
     ("town_shore", || done(Rig::world(1, 9, 11.0).at(Town, 97, 18, Dir::Down))),
     ("tearoom", || done(Rig::world(2, 9, 14.0).at(Tearoom, 8, 18, Dir::Up))),
+    ("school_singing", || {
+        let mut r = reedmere(12, 1, (40, 20), 10.5);
+        let w = &mut r.g.w;
+        w.day += (9 - w.weekday() as u32) % 7;
+        w.place_npcs_for_day();
+        done(r.at(School, 8, 8, Dir::Up))
+    }),
     ("school", || done(Rig::world(0, 9, 10.0).at(School, 7, 8, Dir::Up))),
     ("harbour", || done(Rig::world(0, 9, 10.0).at(Harbour, 12, 9, Dir::Left))),
     ("netloft", || done(Rig::world(0, 9, 19.0).at(NetLoft, 9, 7, Dir::Up))),
@@ -751,6 +758,45 @@ pub const SCENES: &[Scene] = &[
     ("fen_low_east", || low_fen(2, (55, 27), 15.0)),
     ("fen_low_ice", || low_fen(3, (43, 21), 12.0)),
     ("fen_low_land", || low_fen(0, (18, 9), 12.0)),
+    ("reed_digging", || reedmere(1, 0, (47, 27), 11.0)),
+    ("reed_green", || reedmere(2, 0, (47, 27), 10.0)),
+    ("reed_raising", || reedmere(3, 0, (43, 20), 12.0)),
+    ("reed_blue", || reedmere(4, 1, (41, 20), 12.0)),
+    ("reed_north", || reedmere(12, 1, (48, 17), 10.0)),
+    ("reed_east", || reedmere(12, 2, (55, 27), 15.0)),
+    ("reed_ice", || reedmere(12, 3, (46, 24), 12.0)),
+    ("reed_night", || reedmere(12, 2, (47, 26), 20.5)),
+    ("reed_notice", || {
+        let mut r = reedmere(2, 0, (52, 22), 10.0);
+        r.g.w.works.insert("reed_blue".into(), Default::default());
+        done(r.at(Fen, 52, 22, Dir::Up))
+    }),
+    ("ui_reed_blue", || reed_plans("reed_blue", 2)),
+    ("ui_reed_chapel", || reed_plans("reed_chapel", 6)),
+    ("ui_reed_oake", || reed_plans("reed_oake", 8)),
+    ("ui_reed_rest", || reed_plans("reed_rest", 10)),
+    ("ui_reed_green", || reed_plans("reed_green", 0)),
+    ("ui_reed_withy", || reed_plans("reed_withy", 4)),
+    ("ui_map_reed", || {
+        let mut r = reedmere(12, 1, (47, 26), 10.0);
+        r.open(Menu::Bag(Tab::Map));
+        r
+    }),
+    ("bluedoor", || done(reedmere(12, 1, (40, 20), 10.0).at(BlueDoor, 6, 9, Dir::Up))),
+    ("withys", || {
+        let mut r = reedmere(12, 1, (40, 20), 8.6);
+        let w = &mut r.g.w;
+        w.day += 1;
+        w.place_npcs_for_day();
+        done(r.at(Withys, 6, 9, Dir::Up))
+    }),
+    ("scene_reed_begins", || upto("reed_begins", 11.0, "It's mud")),
+    ("scene_reed_green", || upto("built_reed_green", 11.0, "It's TICKLY")),
+    ("scene_reed_blue", || upto("built_reed_blue", 20.0, "Put it down")),
+    ("scene_reed_withy", || upto("built_reed_withy", 11.0, "Barnaby Quill")),
+    ("scene_reed_chapel", || upto("built_reed_chapel", 11.0, "Who's going to")),
+    ("scene_reed_oake", || upto("built_reed_oake", 11.0, "I've smelled")),
+    ("scene_reed_rest", || upto("built_reed_rest", 19.0, "Thirty-one")),
     ("sluice_in", || drains(1, (9, 30), &[])),
     ("sluice_high", || drains(2, (20, 12), &[])),
     ("sluice_low", || drains(0, (32, 21), &[])),
@@ -1292,6 +1338,13 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
     for f in ["varley_here", "varley_mast"].iter().take(if id == "varley_comes" { 0 } else { 2 }) {
         r.g.w.flags.insert(f.to_string());
     }
+    if id.contains("reed_") {
+        for f in ["fen_done", "fen_lit", "fen_low", "fen_seen", "sluice_shut"] {
+            r.g.w.flags.insert(f.into());
+        }
+        let n = sim::reed::REED.iter().position(|s| id == format!("built_{}", s.id)).map_or(0, |i| i * 2 + 2);
+        mend(&mut r.g.w, n)
+    }
     if id.starts_with("hunter") && id != "hunter_comes" {
         r.g.w.flags.insert("hunter_here".into());
     }
@@ -1320,6 +1373,36 @@ pub fn low_fen(season: u32, at: (i32, i32), hour: f32) -> Rig {
     w.min = hour * 60.0;
     w.weather = Weather::Sun;
     done(r.at(Fen, at.0, at.1, Dir::Down))
+}
+/// Reedmere being put back: two steps for every job that's finished, and one more with the builders in.
+pub fn reedmere(step: usize, season: u32, at: (i32, i32), hour: f32) -> Rig {
+    let mut r = low_fen(season, at, hour);
+    mend(&mut r.g.w, step);
+    r.settle();
+    done(r.at(Fen, at.0, at.1, Dir::Down))
+}
+/// The notice by the pump, half paid for.
+fn reed_plans(id: &str, step: usize) -> Rig {
+    let mut r = reedmere(step, 0, (52, 22), 10.0);
+    let s = sim::works::site(id).unwrap();
+    let given = s.needs.iter().map(|n| n.1 / 2).chain([0]).collect();
+    r.g.w.works.insert(id.into(), sim::works::Work { given, ..Default::default() });
+    r.open(Menu::Of(Ui::Works(id.into())));
+    r
+}
+fn mend(w: &mut sim::world::World, step: usize) {
+    w.flags.extend(["reed_dry", "reed_begun"].map(String::from));
+    for (i, s) in sim::reed::REED.iter().enumerate().take(step.div_ceil(2)) {
+        let over = i * 2 + 2 <= step;
+        let given = s.needs.iter().map(|n| n.1).chain([s.gold]).collect();
+        w.works.insert(s.id.into(), sim::works::Work { given, ready: (!over).then_some(w.day + 9), helped: None, done: over });
+        if over {
+            w.flags.insert(format!("built_{}", s.id));
+            w.seen_events.insert(format!("built_{}", s.id));
+        }
+    }
+    w.reed = step as u8;
+    w.place_npcs_for_day();
 }
 /// Down in the drains, with the water at a height, and standing wherever it's wanted.
 pub fn drains(level: u32, at: (i32, i32), flags: &[&str]) -> Rig {

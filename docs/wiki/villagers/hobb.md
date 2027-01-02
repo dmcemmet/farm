@@ -32,9 +32,7 @@ Catches eels in Reedmere, where there used to be nine houses. Every evening he r
 | Rain, or heavy snow | **6 am** [Reedmere](../places.md#fen), deck<br>**9 am** [The Sallows' House](../places.md#stilts), table<br>**5 pm** [Reedmere](../places.md#fen), bell<br>**7 pm** [The Sallows' House](../places.md#stilts), hearth<br>**9:30 pm** [The Sallows' House](../places.md#stilts), in bed |
 | Sundays | **6:30 am** [Reedmere](../places.md#fen), deck<br>**10 am** [Reedmere](../places.md#fen), green<br>**12 pm** [The Sallows' House](../places.md#stilts), table<br>**3 pm** [Reedmere](../places.md#fen), deck<br>**5 pm** [Reedmere](../places.md#fen), bell<br>**7 pm** [The Sallows' House](../places.md#stilts), hearth<br>**9:30 pm** [The Sallows' House](../places.md#stilts), in bed |
 
-From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
-
-Talks most about [Liss](../villagers/liss.md), [Greta](../villagers/greta.md).
+Talks most about [Liss](../villagers/liss.md), [Wil](../villagers/wil.md), [Greta](../villagers/greta.md).
 
 ## Their story
 

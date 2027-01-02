@@ -84,6 +84,7 @@ f.hunter_stays: He asked for a bar on his door. On the inside. I put it on. I di
 f.hunter_stays: I made her a stool. She asked what I wanted for it. I said, 'Sit on it.' She cried a bit. It's only a stool.
 hot: Don't touch the nails. I've just picked one up. I won't tell you what I said.
 f.fen_low: I went round all nine with a hammer, tapping. Seven of them are sound. I did the other two again, in case they'd changed their minds.
+f.built_reed_blue: That Wil carries six boards at a time. I've stopped telling him not to. I've started cutting them longer.
 thx.like: Good. That's good, that.
 thx.like: [happy]I'll make it a shelf.
 thx.love: [happy]Rowan! Come and see this. ...He's not here. Well. I'll show him later.

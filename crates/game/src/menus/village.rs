@@ -153,6 +153,12 @@ pub(super) fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
     let season = w.season();
     let im = cx.sprite("plan", &[key(s.id, &[]) as u32, season as u32], || match s.prop {
         "bandstand" => art::ruin::bandstand(2, season, false),
+        "reed_green" => art::props::prop("greenplot", 0, season, 0, false, ""),
+        "reed_chapel" => art::props::prop("reedchapel", 0, season, 0, false, ""),
+        k if k.starts_with("reed_") => {
+            let n = ["reed_blue", "reed_withy", "reed_oake"].iter().position(|x| *x == k).unwrap_or(5);
+            art::props::prop("reedhouse", n as u32, season, 0, false, "")
+        }
         k => art::build::building(k, matches!(k, "coop" | "barn") as u32, season, false)
             .map(|b| b.0)
             .unwrap_or_else(|| art::props::prop(k, 0, season, 0, false, "")),

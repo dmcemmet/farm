@@ -32,7 +32,8 @@ fn a_hundred_conversations_each() {
 fn tags_flags_and_answers_make_sense() {
     let w = World::new(1, "Robin", "Wickfield", Default::default());
     let mut set: std::collections::HashSet<String> =
-        ["lantern_lit", "vesper_met", "arrived", "built_lamps", "fen_low"].iter().map(|s| s.to_string()).collect();
+        ["lantern_lit", "vesper_met", "arrived", "built_lamps", "fen_low", "reed_dry"].iter().map(|s| s.to_string()).collect();
+    set.extend(sim::works::all().map(|s| format!("built_{}", s.id)));
     let mut asked: Vec<String> = vec![];
     for e in &DATA.events {
         for l in &e.script {

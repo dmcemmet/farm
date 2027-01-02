@@ -168,11 +168,12 @@ fn the_bellkeeper_goes_home_and_the_gate_is_shut() {
 #[test]
 fn the_fen_drops_a_yard_and_nobody_is_left_in_a_wall() {
     use sim::map::{low_fen, static_map};
-    let (old, new) = (static_map(MapId::Fen), low_fen());
+    let (old, new) = (static_map(MapId::Fen), low_fen(0));
     for y in 0..old.h {
         for x in 0..old.w {
             // ground stays ground: only water has turned into something else
             assert!(old.at(x, y) == new.at(x, y) || old.at(x, y) == G::Water, "({x},{y})");
+            assert!(new.at(x, y) == G::Water || !new.is_deep(x, y), "({x},{y}) still thinks that it's under water");
             if old.at(x, y) != G::Water {
                 assert_eq!(old.is_solid(x, y), new.is_solid(x, y), "({x},{y})")
             }

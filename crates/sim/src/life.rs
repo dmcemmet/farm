@@ -9,7 +9,7 @@ crate::named! { /// Something a villager can be seen doing.
 Doing:
     Idle, Chat, Stroll, Gaze, Warm,
     // meals and evenings
-    Eat, Drink, Cards, Cheer, Dance, Strum, Squeeze, Pipe,
+    Eat, Drink, Cards, Cheer, Dance, Strum, Squeeze, Pipe, Keys,
     // work
     Serve, Cook, Knead, Stir, Hammer, Saw, Chop, Weave, Write, Teach, Learn, Tinker, Dust, Sweep, Coil, Net, Dig, Tend,
     // out of doors
@@ -53,6 +53,11 @@ const LIVES: &[(&str, &str, Doing)] = &[
     ("hobb", "fen.stage", Coil),
     ("hobb", "fen.deck", Net),
     ("hobb", "fen.peat", Dig),
+    ("wil", "fen.stage", Coil),
+    ("wil", "fen.south", Hammer),
+    ("wil", "town.quay", Coil),
+    ("joan", "withys.piano", Keys),
+    ("joan", "fen.green", Gather),
     ("liss", "fen.deck", Feed),
     ("liss", "fen.reeds", Gather),
     ("liss", "fen.roofs", Gaze),
@@ -84,6 +89,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
     ("*", "harbour.desk", Write),
     ("ambrose", "gablehouse.desk", Tinker),
     ("percival", "school.desk", Teach),
+    ("joan", "school.singing", Teach),
     ("*", "school.seat", Learn),
     ("*", "manor.study", Write),
     ("oswin", "store.shelf", Dust),
@@ -197,7 +203,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
 
 // ---------------------------------------------------------------- evenings at the Lantern Rest
 /// Everybody's own chair.
-pub const SEATS: [(&str, i32, i32); 36] = [
+pub const SEATS: [(&str, i32, i32); 37] = [
     // along the bar, and either side of the fire
     ("greta", 22, 6),
     ("emeric", 23, 6),
@@ -237,6 +243,7 @@ pub const SEATS: [(&str, i32, i32); 36] = [
     ("magnus", 30, 13),
     ("gideon", 29, 14),
     ("liss", 20, 13),
+    ("joan", 31, 13),
 ];
 /// The card table's top left corner.
 pub const CARDS: (i32, i32) = (30, 10);
@@ -271,7 +278,7 @@ impl World {
     pub(crate) fn inn_goal(&self, i: usize, now: u32) -> Option<String> {
         let id = DATA.npcs[i].id.as_str();
         let (open, close) = self.inn_hours()?;
-        if matches!(id, "vesper" | "zephyrine" | "varley" | "dot" | "gus" | "hobb")
+        if matches!(id, "vesper" | "zephyrine" | "varley" | "dot" | "gus" | "hobb" | "wil")
             || self.p.spouse == Some(i) && self.weekday() != FRIDAY
         {
             return None;
@@ -279,6 +286,9 @@ impl World {
         let friday = self.weekday() == FRIDAY;
         // it's a long way home in the dark, and she hadn't been asked
         if id == "liss" && !(friday && self.flag("fen_done")) {
+            return None;
+        }
+        if id == "joan" && !friday {
             return None;
         }
         let mut r = Rng::mix(&[self.seed, self.day as u64, i as u64, 0x1aa]);

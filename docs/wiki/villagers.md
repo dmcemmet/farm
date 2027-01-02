@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-43 people. ♥ marks the 8 who can be courted. Nine of them don't live here until [something has been mended](rebuilding.md), Vesper shows herself on the third morning, and Isolde comes home at the end of the story.
+45 people. ♥ marks the 8 who can be courted. Nine of them don't live here until [something has been mended](rebuilding.md), Vesper shows herself on the third morning, and Isolde comes home at the end of the story.
 
 | | Name | What they do | Birthday | Loves |
 |---|---|---|---|---|
@@ -49,6 +49,8 @@
 | <img src="img/people/gideon.png" alt="" width="64"> | **[Gideon Marrick](villagers/gideon.md)** | Wandering naturalist | Fall 9 | <img src="img/items/slime_pearl.png" alt="" width="24">&nbsp;[Slime Pearl](items.md#slime_pearl), <img src="img/items/gloam_eye.png" alt="" width="24">&nbsp;[Gloam Eye](items.md#gloam_eye), <img src="img/items/echo_bone.png" alt="" width="24">&nbsp;[Echo Bone](items.md#echo_bone), <img src="img/items/cheese.png" alt="" width="24">&nbsp;[Cheese](items.md#cheese), <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) |
 | <img src="img/people/hobb.png" alt="" width="64"> | **[Hobb Sallow](villagers/hobb.md)** | Eel-catcher | Fall 26 | <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread), <img src="img/items/hot_cocoa.png" alt="" width="24">&nbsp;[Hot Cocoa](items.md#hot_cocoa), <img src="img/items/yam_roast.png" alt="" width="24">&nbsp;[Honeyed Yams](items.md#yam_roast), <img src="img/items/pumpkin_soup.png" alt="" width="24">&nbsp;[Pumpkin Soup](items.md#pumpkin_soup), <img src="img/items/sloe_cordial.png" alt="" width="24">&nbsp;[Sloe Cordial](items.md#sloe_cordial) |
 | <img src="img/people/liss.png" alt="" width="64"> | **[Liss Sallow](villagers/liss.md)** | Hobb's granddaughter | Spring 24 | <img src="img/items/orange.png" alt="" width="24">&nbsp;[Orange](items.md#orange), <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake), <img src="img/items/bone_flute.png" alt="" width="24">&nbsp;[Bone Flute](items.md#bone_flute), <img src="img/items/cloudberry.png" alt="" width="24">&nbsp;[Cloudberry](items.md#cloudberry), <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral) |
+| <img src="img/people/wil.png" alt="" width="64"> | **[Wil Sallow](villagers/wil.md)** | Bargeman | Winter 11 | <img src="img/items/orange.png" alt="" width="24">&nbsp;[Orange](items.md#orange), <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread), <img src="img/items/turnip_soup.png" alt="" width="24">&nbsp;[Turnip Soup](items.md#turnip_soup), <img src="img/items/smoked_eel.png" alt="" width="24">&nbsp;[Smoked Eel](items.md#smoked_eel), <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) |
+| <img src="img/people/joan.png" alt="" width="64"> | **[Joan Withy](villagers/joan.md)** | Singer, late of the laundry | Summer 11 | <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea), <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake), <img src="img/items/jam.png" alt="" width="24">&nbsp;[Jam](items.md#jam), <img src="img/items/sunflower.png" alt="" width="24">&nbsp;[Sunflower](items.md#sunflower), <img src="img/items/bone_flute.png" alt="" width="24">&nbsp;[Bone Flute](items.md#bone_flute) |
 
 ## Families and households
 
@@ -79,6 +81,8 @@
 | [In Season, Flowers](places.md#florist) | [Magnus](villagers/magnus.md) |
 | [Gideon's Tent](places.md#tent) | [Gideon](villagers/gideon.md) |
 | [The Sallows' House](places.md#stilts) | [Hobb](villagers/hobb.md), [Liss](villagers/liss.md) |
+| [The Blue Door](places.md#bluedoor) | [Wil](villagers/wil.md) |
+| [The Withys' House](places.md#withys) | [Joan](villagers/joan.md) |
 
 ## Passing through
 

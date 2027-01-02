@@ -319,19 +319,19 @@ style=cottage
 #################################
 ##w#B####w##s#M#w###S##w#########
 #.................#.0N.V..R######
-#..1..............#........######
+#..1.......7......#........######
 #.G............H..#..rrr...######
 #..dd...dd...dd...#..rrr...######
 #..2c...3c...4c...###__##########
 #.................###__#o#Q#w####
 #..dd...dd...dd...#........#$..!#
-#..cc...cc...cc...=..a..b..=@&.^#
+#..6c...cc...cc...=..a..b..=@&.^#
 #.................=...rrr..#.%..#
 #Z...............p#tt.rrr..######
 #.................#tt5....p######
 #p......DD.......p###############
 use B=blackboard*3 s=kidart M=wallmap*2 S=specimens*2 N=nightstand V=drawers:2 R=wardrobe:2 G=globe Q=portrait:4 a=armchair:1 b=armchair:2 Z=bookpile $=privy %=washtub*2 !=washstand
-spots 0=bed_percival:b 1=desk 2=seat1:c 3=seat2:c 4=seat3:c 5=table:c @=wc &=bath ^=wash
+spots 0=bed_percival:b 1=desk 2=seat1:c 3=seat2:c 4=seat3:c 5=table:c 6=seat4:c 7=singing @=wc &=bath ^=wash
 [harbour]
 style=cottage
 ################################
@@ -576,3 +576,36 @@ style=cottage
 #....DD.....##########
 use T=toolboard*2 U=eeltrap l=rocker L=logs a=armchair:1 N=nightstand V=drawers:1 P=portrait:0 W=washtub*2 B=washstand q=privy
 spots 0=bed_hobb:b 3=bed_liss:b 1=hearth:c 2=wc 4=bench 5=wash 6=table:c
+
+[bluedoor]
+style=cottage
+####################
+##w##T#o#s##w#w#P###
+#.........b#.0.N..V#
+#.l1rrrr...#.......#
+#...rrrr...=..rrr..#
+#L..rrrr...#..rrr..#
+#a.........#.......#
+#.....ctt..#########
+#.....6tt..=.....q.#
+#.....ctt..#..5B.2.#
+#p.........#.W.....#
+#....DD....#########
+use T=toolboard*2 b=basket:1 l=rocker L=logs a=armchair:1 N=nightstand V=drawers:1 P=portrait:0 W=washtub*2 B=washstand q=privy
+spots 0=bed_wil:b 1=hearth:c 2=wc 5=wash 6=table:c
+[withys]
+style=cottage
+######################
+##w#H##o#s##w##w##P###
+#..........#.0.N...V.#
+#J....rrrr.#.........#
+#.1...rrrr.=...rrr...#
+#...l3rrrr.#...rrr...#
+#..........#.........#
+#a.........###########
+#......ctt.=......q..#
+#......6tt.#..5B..2..#
+#p.....ctt.#.W.......#
+#...DD.....###########
+use J=piano*3 H=fivehooks*2 l=rocker a=armchair:2 N=nightstand V=drawers:1 P=portrait:1 W=washtub*2 B=washstand q=privy
+spots 0=bed_joan:b 1=piano 3=hearth:c 2=wc 5=wash 6=table:c

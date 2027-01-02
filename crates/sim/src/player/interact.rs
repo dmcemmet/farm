@@ -276,6 +276,19 @@ impl World {
             }),
             "steeple" => self.toast("The top of the chapel, with a wagtail's nest in it. There's a notch cut in the stone, just at the water."),
             "mudhouse" => self.toast("The door's swollen shut. Through the window there's a table, and a chair pushed back from it."),
+            "raisehouse" | "raisechapel" => self.toast("Ladders, lime, and a great deal of whistling. Somebody passes you a bucket, and then takes it back."),
+            "reedhouse" => {
+                let k = self.prop_at(m, x, y).map_or(0, |p| p.var as usize);
+                if k == crate::map::fen::HATCH {
+                    return self.knock_at_the_hatch();
+                }
+                self.toast(crate::reed::AT_HOME[k % 9])
+            }
+            "reedchapel" => self.toast("The green line is still there, a yard above your head. They've whitewashed all round it."),
+            "reedpump" => {
+                self.sfx("clang");
+                self.toast("It doesn't cough any more. It's so cold that it makes your teeth hum.")
+            }
             "mudchapel" => self.toast("The whole of the chapel. There's a green line round it, a yard above your head."),
             "mudpump" => {
                 self.sfx("clang");
@@ -494,9 +507,9 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "chapelbell" => "Lift",
         "culvert" => "Go In",
         "portcullis" | "waterstaff" | "sluicegate" => "Look",
-        "mudpump" => "Pump",
-        "hurdle" | "fenbell" | "mudhouse" | "mudchapel" | "mudcart" | "steeple" | "sunkroof" | "punt" | "eeltrap" | "peatcut"
-        | "peatstack" | "reedstack" => "Look",
+        "mudpump" | "reedpump" => "Pump",
+        "hurdle" | "fenbell" | "mudhouse" | "mudchapel" | "raisehouse" | "raisechapel" | "reedhouse" | "reedchapel"
+        | "mudcart" | "steeple" | "sunkroof" | "punt" | "eeltrap" | "peatcut" | "peatstack" | "reedstack" => "Look",
         "mare" => "Stroke Minnow",
         "quietsign" | "briar" | "harker" | "waitseat" | "stairdown" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn"
         | "seachest" | "chartpapers" | "bellshrine" | "quietbell" => "Look",

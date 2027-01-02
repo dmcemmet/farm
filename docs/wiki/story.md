@@ -48,6 +48,7 @@ The main story, in order.
 | **Rekindling** | in [Wickmere Town](places.md#town), after *The Hundredth Floor*, 6 pm to 2 am | The whole town climbs Lantern Head, one lamp each, and lights the Long Lantern together. |
 | **A Brick from the Lambs'** | in [Reedmere](places.md#fen), after *Somebody Rang for a Boat*, not in Winter, 8 am to 8 pm | A chimney has come down in the thaw, and the water still isn't going anywhere. |
 | **They Go All the Way Down** | in [Reedmere](places.md#fen), the morning after *What the Fen Was Standing On*, 7 am to 8 pm | In the morning the roofs of Reedmere have walls under them. |
+| **A Chair in the Mud** | in [Reedmere](places.md#fen), a week or so after that, when the mud has dried, not in Winter, 8 am to 6 pm | The mud in Reedmere will take a chair, and Barnaby has had answers to his letters. |
 
 ### The matter of Mr Varley
 
@@ -196,6 +197,12 @@ One for each job, the next time you pass by day.
 | **The Shutters Open** | in [Wickmere Town](places.md#town), once *Gable House* is finished | Ambrose and Sunniva Lind come back to Gable House. |
 | **First Loaves** | in [Wickmere Town](places.md#town), once *A Bakery of Their Own* is finished | Toby moves out of the inn, and Nell arrives with the flour. |
 | **First Music** | in [Wickmere Town](places.md#town), once *The Bandstand* is finished | Caspian tries out the bandstand. The town tries out the grass. |
+| **Keep Off** | in [Reedmere](places.md#fen), once *A Green Again* is finished, 7 am to 8 pm | There's grass in Reedmere, with a string round it. |
+| **Put It Down, Son** | in [Reedmere](places.md#fen), once *The Blue Door* is finished, 4 pm to 2 am | Wil Sallow comes home after dark, with an orange. |
+| **Bend Your Knees** | in [Reedmere](places.md#fen), once *Five Hooks in a Row* is finished, 7 am to 8 pm | Joan Withy is back, and Barnaby has something to tell her. |
+| **E Flat** | in [Reedmere](places.md#fen), once *A Bell Off a Cow* is finished, 7 am to 9 pm | The chapel bell is hung, and somebody has to ring it first. |
+| **The Hatch** | in [Reedmere](places.md#fen), once *The Best Cook in Reedmere* is finished, 8 am to 8 pm | Nobody has seen the cook, but there are four plates. |
+| **Thirty-One of Us** | in [Reedmere](places.md#fen), once *Five More Lamps* is finished, 6 pm to 2 am | Every house in Reedmere has a lamp in the window, and Hobb counts. |
 
 ### Now and then
 

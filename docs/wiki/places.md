@@ -354,6 +354,22 @@ The last house in Reedmere, on legs. Hobb took the front door from the chapel, a
 
 ![The Sallows' House](../img/stilts.png)
 
+### <a id="bluedoor"></a>The Blue Door
+
+The Sallows' own house, with the blue door. Wil lives in it, and has a brick under one leg of the bed, because the floor keeps still.
+
+**Lives here:** [Wil](villagers/wil.md)
+
+![The Blue Door](../img/bluedoor.png)
+
+### <a id="withys"></a>The Withys' House
+
+Joan Withy's house. There are five hooks by the stove, a blue cup on one of them, and a piano that came on a coal barge.
+
+**Lives here:** [Joan](villagers/joan.md)
+
+![The Withys' House](../img/withys.png)
+
 ### <a id="mine"></a>The Underglow
 
 Under the ridge. It has [a page of its own](mine.md).

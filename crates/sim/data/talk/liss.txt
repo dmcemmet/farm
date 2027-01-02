@@ -76,6 +76,13 @@ f.fen_low: I know where the pump is now! I've been rowing over it my whole LIFE.
 f.fen_low: The heron's furious. That was HIS chimney.
 b+f.fen_low: I found a marble in the Dunnocks' yard. Somebody my age dropped that. They're fifty now. I'm going to post it to them.
 b+f.fen_low: Did it write back? The hole? You'd tell me, wouldn't you, if it was something rude?
+f.built_reed_green: I lie down on it. That's what I do on it. You should see how much sky there is when you're not rowing.
+f.built_reed_blue: My dad's HERE. He's just here, on an ordinary day, with a saw. I keep on going to check.
+b+f.built_reed_blue: He told me her name. It's Annie. I've been saying it. It's two notes, and it goes down.
+f.built_reed_withy: Mrs Withy says that I've got perfect pitch. I said that I hadn't got anything, I'd put it all back.
+f.built_reed_rest: There are other CHILDREN. There's one who's four. She follows me about. Was I like that?
+b+f.built_reed_rest: I knew all of them already. I knew who'd snore! And then I met them, and I'd got Mr Bridger completely wrong. He's LOVELY.
+f.fen_done+f.built_school: I go to school on Wednesdays! You sit down, and somebody tells you things, and nobody even has to row!
 thx.like: [happy]For me? To KEEP?
 thx.like: [happy]Oh! I'll put it with the others. There aren't any others. I'll START some others.
 thx.love: [love]I'm going to sleep with this under my pillow. I don't care if it's got corners.

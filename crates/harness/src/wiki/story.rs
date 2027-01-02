@@ -58,6 +58,7 @@ pub(super) fn when(e: &EventDef) -> String {
                 "fen_open" => format!("after *{}*", name("fen_opens")),
                 "fen_done" => format!("after *{}*", name("fen_lamps")),
                 "fen_low" => format!("the morning after *{}*", sim::quests::quest("sluice").unwrap().title),
+                "reed_dry" => "a week or so after that, when the mud has dried".into(),
                 "fen_seen" => format!("after *{}*", name("sluice_low")),
                 "hunter_packs" => "on the first morning of the next spring".into(),
                 "hunter_stays" => format!("after *{}*", name("hunter_stays")),
@@ -177,7 +178,7 @@ fn waits(e: &sim::errand::Errand) -> String {
             _ if n == "f.fen_done" => format!("after *{}*", name("fen_lamps")),
             _ if n == "f.varley_named" => format!("after *{}*", name("varley_stone")),
             _ if n == "f.lantern_lit" || n == "lit" => "once the Lantern is lit".into(),
-            _ => match n.strip_prefix("w.").and_then(sim::works::site) {
+            _ => match n.strip_prefix("w.").or(n.strip_prefix("f.built_")).and_then(sim::works::site) {
                 Some(s) => format!("once *{}* is finished", s.title),
                 None => panic!("wiki: notice waits for {n}"),
             },

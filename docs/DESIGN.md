@@ -127,7 +127,15 @@ When the water moves the map is drawn again and anybody who would be standing in
 
 The Bellkeeper's mind is `sluice::hunt`. The simulation only knows where her head is. The view draws the other forty feet after it like a rope, out of slices (`art/src/eel.rs`, `game/src/view/eel.rs`). Her health is scaled to the best blade in the bag, as Morwen's is.
 
-`sluice_shut` becomes `fen_low` overnight. From then on `World::map` hands out `low_fen()` instead of the old fen: the same size, the same doors, spots and solid things, and some of the water has turned into mud. Nothing that could be stood on has moved, so no save needs changing.
+`sluice_shut` becomes `fen_low` overnight. From then on `World::map` hands out `low_fen(step)` instead of the old fen: the same size, the same doors, spots and solid things, and some of the water has turned into mud. Nothing that could be stood on has moved, so no save needs changing.
+
+### Nine houses
+
+`reed.rs`. Eight mornings after the player has seen the mud, `reed_dry` lets `reed_begins` happen, and from `reed_begun` on six jobs go up by the pump, one after another (`REED`, which are ordinary `works::Site`s with a notice of their own). They cost 139,000g between them. They're meant to: `harness decade` showed farms with more money than that by the fourth year, and nothing to do with it. Nothing waits for them and they have no date.
+
+`World::reed` counts how far along it is, two for each finished job and one more while the builders are in, and `low_fen(step)` draws Reedmere for each of the thirteen steps. Mud becomes grass, a `mudhouse` becomes a `raisehouse` and then a `reedhouse`. Nothing that could be stood on is ever filled in (`tests/reed.rs`), and two of the doors open.
+
+Wil and Joan are `folk` of their jobs, so they're hidden until those are finished. The other families are never met: they're lamps, boots on a step, and a plate through a hatch. Thirty-one people lived in Reedmere before the Night. At the end Hobb counts thirty, and the player.
 
 ### The man with two swords
 

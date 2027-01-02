@@ -75,6 +75,7 @@ b: Bettany still does my buttons up in the street. I'm a grown woman, and I've g
 f.varley_here+!f.varley_over: You need the dark to sail at night. Your eyes get used to it. One lamp like his, and you're blind for half an hour.
 hot: The pitch has gone soft in the seams. I can't work, she can't float, so we're both just sitting here.
 f.fen_done: The runners were harder than the boat. Nobody's ever asked me for a boat that has to stop.
+f.built_reed_blue: Wil asked me to look at his barge. I've never met a boat that had been looked after so hard, by somebody who thought so little of himself.
 thx.like: [happy]Look at that. And I was going to have a boring day.
 thx.like: [happy]You know, you could just borrow money from me like everybody else. Thank you.
 thx.love: [love]You're going to make me say something soft, and there are people on this pier.

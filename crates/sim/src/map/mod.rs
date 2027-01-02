@@ -57,6 +57,8 @@ pub enum MapId {
     Fen,
     /// Hobb and Liss Sallow's, on legs.
     Stilts,
+    BlueDoor,
+    Withys,
 }
 
 use MapId::*;
@@ -70,10 +72,10 @@ use interior::*;
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 40] = [
+pub const STATIC_MAPS: [MapId; 42] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
-    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening, Fen, Stilts,
+    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening, Fen, Stilts, BlueDoor, Withys,
 ];
 
 impl MapId {
@@ -120,6 +122,8 @@ impl MapId {
             Listening => "listening",
             Fen => "fen",
             Stilts => "stilts",
+            BlueDoor => "bluedoor",
+            Withys => "withys",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -168,6 +172,8 @@ impl MapId {
             Listening => "The Mausoleum",
             Fen => "Reedmere",
             Stilts => "The Sallows' House",
+            BlueDoor => "The Blue Door",
+            Withys => "The Withys' House",
         }
     }
     /// Where something happens: `in the Whisperwood`.
@@ -431,9 +437,10 @@ pub fn static_map(id: MapId) -> &'static Map {
 }
 
 /// Reedmere once the gate is shut: the same ground, and a yard less water on it.
-pub fn low_fen() -> &'static Map {
-    static LOW: std::sync::LazyLock<Map> = std::sync::LazyLock::new(fen::low);
-    &LOW
+pub fn low_fen(step: u8) -> &'static Map {
+    static LOW: [std::sync::OnceLock<Map>; 13] = [const { std::sync::OnceLock::new() }; 13];
+    let k = step.min(12);
+    LOW[k as usize].get_or_init(|| if k < 2 { fen::low() } else { fen::mended(k) })
 }
 
 /// Position of a `map.spot` reference.

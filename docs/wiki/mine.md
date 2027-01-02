@@ -97,6 +97,8 @@ Once the gate is shut the fen drops a yard overnight, and Reedmere comes up out 
 
 ![Reedmere, the morning after](../img/fen_low.png)
 
+A week or so later the mud will bear a chair, and then Reedmere can be [put back, a house at a time](rebuilding.md).
+
 ## Things left behind
 
 Packs, urns and strongboxes stand against the walls. Packs hold ore, coal, food and scraps of writing from the people who worked here, ten in all. Urns hold gems, coins and relics, or a beetle. Strongboxes hold a weapon or charm you haven't got, or gold, bars and a gem. There's always one the first time you reach every tenth floor, and floors 5, 85 and 95. On those floors it holds a weapon while there is one from that stretch still to find.

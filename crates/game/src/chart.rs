@@ -27,7 +27,7 @@ pub fn place(kind: &str) -> Option<&'static str> {
         "hermitage" => "The hermitage",
         "stilthouse" => "The Sallows' house",
         "steeple" => "The drowned chapel",
-        "mudchapel" => "Reedmere chapel",
+        "mudchapel" | "raisechapel" | "reedchapel" => "Reedmere chapel",
         "fenbell" => "Hobb's bell",
         "listening" => "The Mausoleum",
         "lantern_tower" => "The Long Lantern",
@@ -666,13 +666,19 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
                 im.rect(cx + x, base, 1, 3, INK)
             }
         }
-        "mudhouse" => mark(
+        "reedhouse" => mark(
+            im,
+            &["..#####..", ".#rrrrr#.", "#rrrrrrr#", "#wwwdwww#", "#wwwdwww#", "#########"],
+            &[('#', 0x4a3a30), ('r', 0xc8a860), ('w', 0xf0e8d8), ('d', 0x4c7c9c)],
+            5,
+        ),
+        "mudhouse" | "raisehouse" => mark(
             im,
             &["..#####..", ".#rrrrr#.", "#rrrrrrr#", "#wwwdwww#", "#wwwdwww#", "#########"],
             &[('#', 0x4a3a30), ('r', 0xa89468), ('w', 0xd0c4a8), ('d', 0x5c6c74)],
             5,
         ),
-        "mudchapel" => {
+        "mudchapel" | "raisechapel" | "reedchapel" => {
             mark(im, &["..#..", ".#g#.", "#ggg#", "#ggg#", "#g#g#", "#ggg#", "#g#g#"], &[('#', 0x4a3a30), ('g', 0xa8a498)], 7)
         }
         "sunkroof" => mark(im, &["..#####..", ".#rrrrr#.", "#rrrrrrr#", "#########"], &[('#', 0x4a3a30), ('r', 0xa89468)], 4),
