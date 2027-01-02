@@ -32,6 +32,10 @@ Keys go by position, so WASD is a cross on any layout.
 
 Left click uses the held item on the tile under the pointer. Walking on the keys doesn't change that. The keys (E, C) act on what you face, unless the pointer is on something within reach. Seeds, machines and decorations can go up to four tiles away, and corners mark the tile while you hold one. The hoe clears any shrub, flower, weed or tall grass as it tills, and the scythe and the axe clear them too. The watering can runs out: the bar on it shows what is left, and using it on a well, the pump or open water fills it. The pickaxe takes up tilled soil at a swing, and the farm's old paths a tile at a time over several blows. If that tile plainly wants something else (a neighbour, a ripe crop, a door), the click does that instead. Holding a gift, it gives it. Right click always talks or opens; in menus it takes half. The wheel turns the hotbar and scrolls lists. Hold left to charge an upgraded tool or a weapon. A blow goes towards the pointer; without one it goes towards the nearest monster.
 
+## Arranging the house
+
+Open the plan on the kitchen wall. With a mouse, click a piece to pick it up, click again to put it down, and right-click to turn it while you hold it or to put it away when you don't. With keys or a controller, move the frame with the stick, the D-pad or the movement keys; the prompts at the bottom show the button for each thing. The next-tab button opens the cupboard, where furniture waits to be put out, along with papers, floors and fittings.
+
 ## Fishing
 
 Hold *use* to draw the rod back and let go to cast. When the float goes under, press *use*. Hold it to reel while the fish rests. When it runs, let go, or the line will part, and lean the rod against it with the stick, the keys or the pointer. The arrow by the float shows which way.

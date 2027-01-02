@@ -2,6 +2,17 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.2.0
+
+- Your house is yours to furnish. Use the plan on the kitchen wall to move anything, or put it away.
+- Bram makes furniture in five sets, and a few things there's only one of, like a piano and a globe.
+- Wallpapers and floors for every room, and new colours for the roof, the walls and the doors outside.
+- Bram can dig you a cellar, with a hatch beside the house. Wine, juice and cheese get better in casks.
+- The first floors of the mine are smaller, and a way down turns up sooner.
+- Everybody puts a coat on in winter: scarves, mittens, and a hat for most of them.
+- Reedmere's nine houses all look different now, with gardens, paths and somewhere to sit.
+- Snow lies on every roof that it used to miss.
+
 ## 1.1.1
 
 - The map page has a small picture of the land to choose from, and far more room for who is there.

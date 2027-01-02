@@ -13,6 +13,14 @@ fn lay(im: &mut Img, q: &Img, x: i32, y: i32) {
         }
     }
 }
+/// `people <dir> 3 winter` has everybody in their coats.
+fn seen(c: &sim::data::NpcDef) -> sim::data::Look {
+    match &c.winter {
+        Some(w) if std::env::args().any(|a| a == "winter") => c.look.clone().wrapped(w),
+        _ => c.look.clone(),
+    }
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let s: i32 = a.get(1).map_or(6, |v| v.parse().unwrap());
@@ -23,7 +31,7 @@ fn main() {
         p.px.fill(rgb(0xb8a88c));
         for i in 0..6 {
             if let Some(c) = n.get(page * 6 + i) {
-                lay(&mut p, &portrait(&c.look, "", s), i as i32 % 3 * w, i as i32 / 3 * w)
+                lay(&mut p, &portrait(&seen(c), "", s), i as i32 % 3 * w, i as i32 / 3 * w)
             }
         }
         p.save_png(format!("{}/p{page}.png", a[0]).as_ref(), 1).unwrap();
@@ -57,7 +65,7 @@ fn main() {
                 .iter()
                 .enumerate()
                 {
-                    o.blit(&sprite(&c.look, *d, *p), i as i32 * CW, r as i32 * (CH + 2))
+                    o.blit(&sprite(&seen(c), *d, *p), i as i32 * CW, r as i32 * (CH + 2))
                 }
             }
         }

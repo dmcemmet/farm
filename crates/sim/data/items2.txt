@@ -60,6 +60,7 @@ chest|Chest|Machine|50|0|chest|b07840|e0b060|Holds 36 stacks.
 furnace|Furnace|Machine|150|0|furnace|8a8c98|ff8830|Turns 5 ore and 1 coal into a bar.
 preserves|Preserves Crock|Machine|180|0|crock|b06848|f0d0a0|Turns fruit and vegetables into jam.
 keg|Keg|Machine|200|0|barrel|9a6438|d0a060|Ferments fruit to wine, vegetables to juice.
+cask|Cask|Machine|250|0|barrel|8a5a34|c8ccd0|Wine, juice and cheese get better in it. It has to stand in a cellar.
 cheese_press|Cheese Press|Machine|220|0|press|a87848|f8d050|Turns milk into cheese.
 mayo_maker|Mayo Whisk|Machine|180|0|press|c8c8d8|fff8dc|Turns eggs into mayonnaise.
 loom|Loom|Machine|260|0|loom|a87040|d8c8f0|Turns wool into cloth.

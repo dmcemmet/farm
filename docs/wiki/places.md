@@ -370,6 +370,12 @@ Joan Withy's house. There are five hooks by the stove, a blue cup on one of them
 
 ![The Withys' House](../img/withys.png)
 
+### <a id="cellar"></a>The Cellar
+
+Cool and dark, with a brick vault and room for two dozen casks. Bram digs it, and the hatch is on the left of the house. Wine and cheese get better down here if you leave them alone.
+
+![The Cellar](../img/cellar.png)
+
 ### <a id="mine"></a>The Underglow
 
 Under the ridge. It has [a page of its own](mine.md).

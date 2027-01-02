@@ -341,8 +341,14 @@ impl World {
         self.map(m)
             .props
             .iter()
-            .find(|p| matches!(p.kind.as_str(), "chair" | "bench" | "armchair") && y == p.y && x >= p.x && x < p.x + p.w)
-            .map(|p| if p.kind == "bench" { Dir::Down } else { [Dir::Down, Dir::Right, Dir::Left, Dir::Up][p.var as usize % 4] })
+            .find(|p| matches!(p.kind.as_str(), "chair" | "bench" | "armchair" | "sofa") && y == p.y && x >= p.x && x < p.x + p.w)
+            .map(|p| {
+                if matches!(p.kind.as_str(), "bench" | "sofa") {
+                    Dir::Down
+                } else {
+                    [Dir::Down, Dir::Right, Dir::Left, Dir::Up][p.var as usize % 4]
+                }
+            })
     }
 
     /// What a neighbour is busy with, and which way they face to do it. Nothing while they walk or sleep.

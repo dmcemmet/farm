@@ -2,28 +2,6 @@
 use crate::canvas::*;
 use std::f32::consts::TAU;
 
-/// Every flower that has a head of its own here.
-pub const OWN: [&str; 19] = [
-    "hyacinth",
-    "ranunculus",
-    "rose",
-    "zinnia",
-    "larkspur",
-    "cosmos",
-    "rudbeckia",
-    "gladiolus",
-    "cyclamen",
-    "pansy",
-    "winter_iris",
-    "cowslip",
-    "forget_me_not",
-    "oxeye",
-    "honeysuckle",
-    "meadow_saffron",
-    "goldenrod",
-    "coltsfoot",
-    "winter_jasmine",
-];
 /// Flowers in a tall spike rather than a single head.
 pub fn spiked(id: &str) -> bool {
     matches!(id, "hyacinth" | "larkspur" | "gladiolus" | "goldenrod")

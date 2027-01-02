@@ -122,7 +122,6 @@ impl Atlas {
     }
 }
 
-pub const TEX: u8 = 0;
 /// Texture alpha with the tint as flat colour.
 pub const FLAT: u8 = 1;
 #[repr(C)]

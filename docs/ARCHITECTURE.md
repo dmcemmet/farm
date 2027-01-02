@@ -110,4 +110,6 @@ The game thinks in English. Rules, saves and scripts never see a translation; `s
 | what the player has learned about somebody | `known.txt`, one line `id.chapter\|text` each | a mirror line in `pl/known.txt` |
 | a neighbour's notice | `errands.txt` | the format is at its top |
 | a scene with dialogue | `events.txt` | commands are listed at its top |
+| a winter coat | the `wrap=` line after a neighbour's look in `npcs*.txt`: cut, coat, trim, wool, hat | `tale.rs` decides when it's worn; `cargo run -p art --example people OUT 3 winter` draws everybody in theirs |
+| a piece of furniture, a wallpaper or a colour | the tables at the top of `crates/sim/src/home.rs`; the drawing in `crates/art/src/room/suite.rs` | `cargo run -p art --example suites OUT all`; add to the end of `PAPERS`, `FLOORS` and `SUITES`, since saves go by position |
 | a place | `crates/sim/src/map/outdoors.rs`, or `interiors.txt` for rooms | `harness shots` with a new scene |

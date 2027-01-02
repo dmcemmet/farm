@@ -1,6 +1,5 @@
 //! Shops, crafting, upgrades, requests, quests, museum, perks.
 use crate::data::*;
-use crate::map::MapId;
 use crate::rng::Rng;
 use crate::world::*;
 
@@ -93,9 +92,11 @@ pub fn build_cost(w: &World, what: &str) -> Option<(i64, Vec<(&'static str, u32)
             match what {
                 "coop" => w.coop,
                 "barn" => w.barn,
+                "cellar" => w.cellar as u8,
                 _ => w.p.house,
             },
         ) {
+            ("cellar", _) if !w.cellar && r >= 3 && w.stage("roof") == crate::works::Stage::Done => crate::farm::cellar::cost(),
             ("coop", 1) => (9000, vec![("wood", 300), ("stone", 120)], 2),
             ("coop", 2) if r >= 6 => (18000, vec![("hardwood", 30), ("stone", 200)], 2),
             ("barn", 1) => (12000, vec![("wood", 350), ("stone", 150)], 2),
@@ -406,6 +407,11 @@ impl World {
         }
         if self.p.gold < g || m.iter().any(|(i, n)| self.p.count(it(i)) < *n) {
             self.toast("You don't have everything Bram needs.");
+            self.sfx("deny");
+            return false;
+        }
+        if what == "cellar" && self.hatch_in_way() {
+            self.toast("Something's standing on the left of the house, where the hatch would go. Move it first.");
             self.sfx("deny");
             return false;
         }
@@ -739,9 +745,6 @@ impl World {
         self.weather = Weather::Sun;
         self.min = DAY_START;
         self.start_day();
-    }
-    pub fn near_market(&self) -> bool {
-        self.p.map == MapId::Town && self.weekday() == 5
     }
 }
 

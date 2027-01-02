@@ -104,7 +104,7 @@ impl Notes {
                 w.help_with_work(s.id);
             }
         }
-        for b in ["coop", "barn", "farmhouse"] {
+        for b in ["coop", "barn", "farmhouse", "cellar"] {
             if w.build_queue.is_none() && sim::town::build_cost(w, b).is_some_and(|c| w.p.gold > c.0 + 2000) && w.order_build(b) {
                 self.did(day, format!("a bigger {b}"))
             }

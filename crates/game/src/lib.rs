@@ -253,6 +253,7 @@ impl Game {
         if let Some(h) = self.mem.hand.take() {
             self.w.put_back(h)
         }
+        self.mem.plan.let_go(&mut self.w);
         self.w.stats.insert("spell".into(), self.spell as u32);
         let said = self.talk.iter().filter(|t| !t.chat && !t.scene).chain(&self.queue);
         let said = said.map(|t| (t.who.clone(), t.mood.clone(), t.text.clone()));
@@ -575,12 +576,14 @@ impl Game {
             self.view.now = self.clock
         }
         self.view.smooth = self.steady;
+        self.view.gaze = (self.menu == Some(Menu::Of(Ui::Arrange))).then(|| self.mem.plan.gaze(&self.w));
         let ahead = self.lean();
         self.view.draw(&self.w, &mut self.atlas, &mut self.frame, self.world_t, inp.dt, target);
         self.unlean(ahead);
         if !self.settings.shake {
             self.view.shake = 0.0
         }
+        self.mem.plan.eye = self.view.world_to_screen(&self.frame, 0.0, 0.0);
         let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
         // rooms are drawn right up to the corner, so the clock moves up when somebody walks under it
         let under = self.menu.is_none() && at.0 > vw - 145 && at.1 < 84;
@@ -620,7 +623,7 @@ impl Game {
                     hud::bubble(&mut cx, at.0, at.1, s)
                 }
             }
-            if self.w.scene.is_none() {
+            if self.w.scene.is_none() && menu != Some(Menu::Of(Ui::Arrange)) {
                 picked = hud::draw(
                     &mut cx,
                     &self.w,
@@ -638,7 +641,8 @@ impl Game {
                 hud::fishing(&mut cx, &self.w, f, at, float)
             }
             if let Some(m) = &menu {
-                if !matches!(m, Menu::Note(_)) {
+                let moving = *m == Menu::Of(Ui::Arrange);
+                if !matches!(m, Menu::Note(_)) && !moving {
                     cx.fill(r(0, 0, vw, vh), 0x60140c20)
                 }
                 out = menus::run(&mut cx, &mut self.w, m, &mut self.mem, &mut self.settings, &mut self.updates)

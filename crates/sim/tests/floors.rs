@@ -83,7 +83,7 @@ fn there_are_all_kinds() {
                 *seen.entry(k).or_default() += has(g) as usize
             }
             big += (steps(&m, start).iter().max().unwrap() > &45) as usize;
-            assert!(m.w >= 44 && m.h >= 34)
+            assert!(m.w >= 29 && m.h >= 22 && (floor < 20 || m.w >= 44 && m.h >= 34))
         }
     }
     for k in ["water", "lava", "chasm", "bridge"] {
@@ -143,4 +143,27 @@ fn a_leap_and_a_fall() {
     let now = w.mine.as_ref().unwrap().floor;
     assert!(now > floor && now <= (floor / 5 + 1) * 5, "{now} after {floor}");
     assert!(w.p.health < health && w.p.health >= 1.0)
+}
+
+#[test]
+fn the_first_floors_are_small() {
+    // ground to cross, averaged over a few days, for the floors above each of these
+    let size = |from: u32, to: u32| {
+        let (mut all, mut n) = (0, 0);
+        for day in 0..12 {
+            for f in (from..to).filter(|f| f % 5 != 0) {
+                let mut w = world(3, day);
+                w.enter_floor(f);
+                let m = w.mine.as_ref().unwrap();
+                if matches!(m.kind, sim::mine::FloorKind::Normal | sim::mine::FloorKind::Lever) {
+                    all += m.map.g.iter().filter(|g| **g == G::CaveFloor).count();
+                    n += 1
+                }
+            }
+        }
+        all / n
+    };
+    let (a, b, c) = (size(3, 7), size(11, 15), size(21, 30));
+    println!("open ground: {a} on floors 3 to 6, {b} on 11 to 14, {c} past 20");
+    assert!(a * 2 < c + c / 5 && a < b && b < c);
 }

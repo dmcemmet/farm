@@ -13,6 +13,7 @@ use sim::*;
 mod bag;
 mod craft;
 mod days;
+pub mod furnish;
 mod journal;
 mod map;
 pub(crate) mod people;
@@ -83,6 +84,7 @@ pub struct Mem {
     pub qty: u32,
     pub area: usize,
     pub dressing: crate::dress::Dressing,
+    pub plan: furnish::Plan,
 }
 
 pub enum Out {
@@ -141,7 +143,9 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
             Ui::Festival => festival(cx, w),
             Ui::Wardrobe => wardrobe(cx, w, mem, st),
             Ui::Smith => smith(cx, w),
-            Ui::Build => build(cx, w),
+            Ui::Build => build(cx, w, mem),
+            // it has its own use for the button that closes other windows
+            Ui::Arrange => return furnish::arrange(cx, w, &mut mem.plan),
             Ui::Ranch => ranch(cx, w),
             Ui::DaySummary => summary(cx, w),
         },

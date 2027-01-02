@@ -6,6 +6,13 @@
 
 A gentle farming game with a mystery in the middle. Days are fourteen minutes long. Nothing is missed for good: festivals return, people wait, and the story keeps your pace.
 
+**At your own pace.** Nobody is made to do anything. This is the first thing to check about anything new:
+
+- There are no deadlines. A job, a scene or a person waits until you come, for as many years as that takes.
+- Waiting costs nothing. What you didn't do today isn't worse or dearer tomorrow, and nobody is hurt or cross about it.
+- What's new never stands in the way of the main story, and the main story never stands in the way of a farm.
+- There's always a way round what you don't enjoy: fighting, fishing and company are all things you can leave alone.
+
 ## The story
 
 Odile and Isolde Vane kept the Long Lantern, the lighthouse on the headland, together. Thirty years ago the mine flooded and the **Gloam**, a dark made of everything the town couldn't bear, came up behind the water. Isolde walked down with a lamp as everyone else ran up. She got seventeen miners out, then turned back to hold the door shut.
@@ -52,7 +59,7 @@ It is the same story as Barnaby's and as Isolde's, a third time: somebody carrie
 
 ### The Keepers Below
 
-Every other floor is dug by `mine/digger.rs` from the seed, the day and the number, in one of seven ways: a cavern, a warren of chambers and winding passages, a lake with an island, a river, a rift, a cave with holes in it, or halls with corners. Each stretch of the mine has its own mix. Water, lava and rifts cut a floor up freely, and then bridges are laid until it's in one piece again, so that whatever is put on a floor can be walked to. Nothing that stays (a chest, a lever, the lift) stands where it would close a way. `tests/floors.rs` walks six thousand floors to make sure, and digs every one of them out until it gives up its ladder. A chasm can be leapt, or dropped into: that costs about an eighth of the player's health, and leads one to three floors down, never past the next lift, a seal or the temple. On a floor with something to do first (an arena, a lever) the player climbs back instead.
+Every other floor is dug by `mine/digger.rs` from the seed, the day and the number, in one of seven ways: a cavern, a warren of chambers and winding passages, a lake with an island, a river, a rift, a cave with holes in it, or halls with corners. Each stretch of the mine has its own mix. The first twenty floors grow from two thirds of the full size, and down to the twelfth there are more ladders, because breaking stone uses up a new farmer's day. Water, lava and rifts cut a floor up freely, and then bridges are laid until it's in one piece again, so that whatever is put on a floor can be walked to. Nothing that stays (a chest, a lever, the lift) stands where it would close a way. `tests/floors.rs` walks six thousand floors to make sure, and digs every one of them out until it gives up its ladder. A chasm can be leapt, or dropped into: that costs about an eighth of the player's health, and leads one to three floors down, never past the next lift, a seal or the temple. On a floor with something to do first (an arena, a lever) the player climbs back instead.
 
 Between floors 61 and 69 the mine breaks into a hall where women kept a light long before there was a tower (`mine/temple.rs`). Brother Alder, who got out on the Night and has stood guard at the gate ever since without telling anybody, learns from their tablets how they bore it: *we don't fight the dark, we take turns with it.* The bell that is handed from one to the next makes no sound. It hangs by the gate afterwards, and other people take their turn.
 
@@ -229,11 +236,20 @@ At the start of a stretch the best weapons of the last one are slow going, and t
 
 Exact numbers are in the [wiki](wiki/README.md).
 
+## The house
+
+`sim/src/home.rs`, `game/src/menus/furnish.rs`, `art/src/room/suite.rs`. The farmhouse in `data/interiors.txt` is only a shell: walls, windows, the chimney and the kitchen. Everything else is a `Piece` in `World.home`, and `Home::furnish` stands the pieces in the shell as ordinary props, so the rest of the game doesn't know that they can be moved. The plan on the kitchen wall opens the arranging mode: point at a thing, pick it up, turn it, put it down or put it away. A piece goes down only where it leaves a way to the door, the bed and the stairs (`Home::fits`), and there is always a bed.
+
+Bram makes eighteen or so kinds of furniture in five sets (`SUITES`), and a dozen things that come by themselves, most of which do something. The dearer sets wait for the town, the year or Reedmere. Papers, floors, fittings and the colours of the outside are paid for once and can then be changed for nothing, because trying things out is the point.
+
+**The cellar** (`farm/cellar.rs`) is dug by Bram on the left of the house, if nothing stands there. Its casks take wine, juice and cheese in sixes and raise them one grade at a time, in 7, 14 and 28 nights. Nothing spoils if you forget it. Kegs run a quarter faster down there.
+
 ## The look
 
 - **World:** pixel art in the spirit of 16-bit consoles. One projection, a three-quarter view from the south, for everything from houses to parasols. Terrain edges are organic, never square, and dressed with grass, stones, flowers and leaves by season.
 - **People:** small sprites with distinct silhouettes. A portrait is the same sprite, cropped to the bust and doubled, with the face, hair strands, cloth folds and mood painted in at the finer grid. Behind it is one flat, muted colour. Three values per material, cool shadows, warm lights, coloured lines, never black. Light always falls from the upper left.
 - **Faces at rest:** each `look` line in `crates/sim/data/npcs*.txt` names a head tilt (`tilt-3`) and an expression (`smirk`, `soft`, `calm`, `grin`, `shy`, `stern`, `wistful`). The portrait and the walking sprite both follow it. Sprites are 32×48.
+- **Dressed for the weather:** each neighbour has a `wrap` line beside their `look`: a cut (`parka`, `long`, `cloak`), a colour, a trim, the colour of their wool, and a hat unless they keep their own. In winter they have it on out of doors, and in their portraits out of doors too; late in the fall and in the first days of spring it's only the scarf. `World::look` decides.
 - **Interface:** smoked oak and aged brass, cream text, a round clock with hands and no digits. No bright blues. The pointer's companion is a small moth.
 - **Light:** lamps, windows, fires and glow-worms light the night in visible steps. All three colour channels take the step together, so the edge of a pool of light keeps its hue.
 - **Sun:** shadows are long and lie to the west at dawn, shrink by noon and stretch east by evening, and the light runs from rose through white to amber. The sun is up for fifteen and a half hours at midsummer and ten and a half at midwinter; lamps, shop windows and lights in houses go by the sun, not the clock.
@@ -258,4 +274,3 @@ Thought about, in order of how much they would add for the work. None of it is p
 
 1. **A tide.** Low water twice a day uncovers the sandbar, the wreck and things to gather, and gives the beach a clock.
 2. **The temple as a floor of your own.** After the bell is taken it stays quiet; it could be swept, lit lamp by lamp, and give a place to plant what grows in the dark.
-3. **Shorter early floors.** The same player gets through about twenty floors in a year, because breaking rock uses up the day's strength by the fifteenth stone. Either more ladders above floor 10, or a cheaper swing.

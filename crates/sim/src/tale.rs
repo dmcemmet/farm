@@ -686,8 +686,50 @@ impl World {
         }
     }
 
-    /// The children do not stay small for ten years.
+    /// How cold it is where somebody is standing: 0 not at all, 1 enough for a scarf, 2 for everything they have.
+    fn cold(&self, map: MapId) -> u32 {
+        if !map.outdoor() || self.scene.as_ref().is_some_and(|s| s.past) {
+            return 0;
+        }
+        match (self.season(), self.dom()) {
+            (3, _) => 2,
+            (2, 15..) | (0, ..=5) => 1,
+            _ => 0,
+        }
+    }
+    fn for_the_cold(l: Look, w: Option<&Warm>, cold: u32) -> Look {
+        match (w, cold) {
+            (Some(w), 2) => l.wrapped(w),
+            (Some(w), 1) => l.wrapped(&Warm { cut: "scarf".into(), ..w.clone() }),
+            _ => l,
+        }
+    }
+    /// What somebody has on just now, where they are.
     pub fn look(&self, i: usize) -> Look {
+        let id = &DATA.npcs[i].id;
+        let here = self.scene.as_ref().is_some_and(|s| s.actors.iter().any(|a| &a.id == id));
+        let cold = self.cold(if here { self.p.map } else { self.npcs[i].map });
+        let mut l = self.everyday(i);
+        // and in the heat the sleeves go up
+        if self.season() == 1 && l.top == "sweater" {
+            l.top = "shirt".into();
+            l.acc.retain(|a| !matches!(a.as_str(), "shawl" | "scarf"));
+            l.acc.push("rolled".into())
+        }
+        Self::for_the_cold(l, DATA.npcs[i].winter.as_ref(), cold)
+    }
+    /// And somebody from elsewhere, who brought a coat.
+    pub fn stranger_look(&self, l: Look) -> Look {
+        let mut own = l.own_coat();
+        // nothing that would get between a man and his swords, or hide a crown
+        if l.has("twoswords") || l.has("onesword") || l.has("circlet") {
+            own.cut = "scarf".into()
+        }
+        let cold = self.cold(self.p.map);
+        Self::for_the_cold(l, Some(&own), if cold == 2 { 2 } else { 0 })
+    }
+    /// The way you think of them, whatever the weather. The children do not stay small for ten years.
+    pub fn everyday(&self, i: usize) -> Look {
         let n = &DATA.npcs[i];
         let mut l = n.look.clone();
         // thirty years ago

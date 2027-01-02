@@ -94,32 +94,51 @@ pub(super) fn smith(cx: &mut Cx, w: &mut World) -> Out {
     foot(cx, a, b, &[(Act::Interact, "Upgrade"), (Act::Back, "Leave")])
 }
 
-pub(super) fn build(cx: &mut Cx, w: &mut World) -> Out {
-    let a = mid(cx, 372, 190);
+pub(super) fn build(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
+    let a = mid(cx, 392, 218);
     cx.window(a, "Bram's Workshop");
     let b = a.inset(10);
+    let was = mem.sub;
+    furnish::build_tabs(cx, b, &mut mem.sub);
+    if mem.sub != was {
+        (mem.area, mem.sel) = (0, 0)
+    }
+    let c = r(b.x, b.y + 24, b.w, b.h - 24);
+    match mem.sub {
+        1 => furnish::buy(cx, w, c, mem),
+        2 => furnish::looks(cx, w, c, mem, false),
+        3 => furnish::looks(cx, w, c, mem, true),
+        _ => return works_on(cx, w, a, b, c),
+    }
+    purse(cx, w, b);
+    foot(cx, a, b, &[(Act::Interact, "Buy"), (Act::Back, "Leave")])
+}
+
+/// What he builds on the farm.
+fn works_on(cx: &mut Cx, w: &mut World, a: R, all: R, b: R) -> Out {
     for (i, (what, name, desc, lv)) in [
         ("coop", ["Coop", "Large Coop", "Grand Coop", "Coop"], "Room for chickens, ducks and rabbits.", w.coop),
         ("barn", ["Barn", "Large Barn", "Grand Barn", "Barn"], "Room for cows, sheep and friends.", w.barn),
         ("farmhouse", ["Bigger house", "Finest house", "House", "House"], "More room, and a better kitchen.", w.p.house),
+        ("cellar", ["Cellar"; 4], "A hatch by the side of the house, and casks that make good wine better.", w.cellar as u8),
     ]
     .into_iter()
     .enumerate()
     {
-        let y = b.y + 6 + i as i32 * 46;
-        let c = r(b.x + 12, y, b.w - 16, 43);
+        let y = b.y + 6 + i as i32 * 39;
+        let c = r(b.x + 12, y, b.w - 16, 37);
         let q = cx.row(key("bd", &[i as u32]), c);
-        cx.text(c.x + 5, y + 3, name[lv.min(3) as usize], INK);
-        cx.text(c.x + 5, y + 15, desc, SOFT);
+        cx.text(c.x + 5, y + 1, name[lv.min(3) as usize], INK);
+        cx.text(c.x + 5, y + 12, desc, SOFT);
         match build_cost(w, what) {
             Some((g, mats, d)) => {
                 let mut x = c.x + 4;
                 for (m, n) in mats {
-                    cx.icon(it(m), x, y + 25);
+                    cx.icon(it(m), x, y + 20);
                     let h = w.p.count(it(m));
-                    x = cx.text(x + 18, y + 30, &format!("{h}/{n}"), if h >= n { GREEN } else { RED }) + 8
+                    x = cx.text(x + 18, y + 25, &format!("{h}/{n}"), if h >= n { GREEN } else { RED }) + 8
                 }
-                cx.text(x + 6, y + 30, &format!("{d} days"), SOFT);
+                cx.text(x + 6, y + 25, &format!("{d} days"), SOFT);
                 cx.gold_r(c.x2() - 6, y + 4, g, if w.p.gold >= g { INK } else { RED });
                 if q.click {
                     w.order_build(what);
@@ -128,8 +147,10 @@ pub(super) fn build(cx: &mut Cx, w: &mut World) -> Out {
             None if lv == 0 => {
                 cx.text(
                     c.x + 5,
-                    y + 30,
-                    if what == "farmhouse" {
+                    y + 25,
+                    if what == "cellar" && w.stage("roof") == sim::works::Stage::Done {
+                        "Bram needs a higher town rank for this."
+                    } else if matches!(what, "farmhouse" | "cellar") {
                         "Get the roof mended before you add to it."
                     } else {
                         "The old one on your farm needs mending first. Go and look it over."
@@ -140,8 +161,10 @@ pub(super) fn build(cx: &mut Cx, w: &mut World) -> Out {
             None => {
                 cx.text(
                     c.x + 5,
-                    y + 30,
-                    if lv >= if what == "farmhouse" { 2 } else { 3 } {
+                    y + 25,
+                    if what == "cellar" {
+                        "It's dug, and dry."
+                    } else if lv >= if what == "farmhouse" { 2 } else { 3 } {
                         "As grand as it gets."
                     } else {
                         "Bram needs a higher town rank for this."
@@ -154,8 +177,8 @@ pub(super) fn build(cx: &mut Cx, w: &mut World) -> Out {
     if let Some((q, d)) = &w.build_queue {
         cx.text(b.x + 100, b.y2() - 9, &format!("Building: {q}, ready {}", date(*d)), BLUE);
     }
-    purse(cx, w, b);
-    foot(cx, a, b, &[(Act::Back, "Leave")])
+    purse(cx, w, all);
+    foot(cx, a, all, &[(Act::Back, "Leave")])
 }
 
 pub(super) fn ranch(cx: &mut Cx, w: &mut World) -> Out {

@@ -138,8 +138,76 @@ pub struct Look {
     pub bottom: u32,
     pub acc: Vec<String>,
     pub build: String,
+    /// What is on over all of that, when it's cold.
+    pub warm: Option<Warm>,
 }
+
+/// Winter things: a coat, and the wool that goes with it.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Warm {
+    /// `parka`, `long`, `cloak`, or `scarf` for the scarf by itself.
+    pub cut: String,
+    pub coat: u32,
+    pub trim: u32,
+    pub wool: u32,
+    /// Something for the head; empty keeps whatever is on it.
+    pub hat: String,
+}
+/// What a coat covers up, or nobody would wear outside in the cold.
+const UNDER_A_COAT: [&str; 26] = [
+    "rolled",
+    "bareforearms",
+    "stethoscope",
+    "bowtie",
+    "neckerchief",
+    "shawl",
+    "capelet",
+    "brooch",
+    "pearls",
+    "beads",
+    "suspenders",
+    "belt",
+    "toolbelt",
+    "plaid",
+    "patches",
+    "pattern",
+    "yarn",
+    "needle",
+    "cape",
+    "scarf",
+    "veil",
+    "hat_straw",
+    "hat_chef",
+    "flower",
+    "tattoo",
+    "rope",
+];
 impl Look {
+    /// The same person with their winter things on.
+    pub fn wrapped(mut self, w: &Warm) -> Look {
+        if w.cut != "scarf" {
+            self.acc.retain(|a| !UNDER_A_COAT.contains(&a.as_str()));
+            if !w.hat.is_empty() {
+                self.acc.retain(|a| !a.starts_with("hat_") && a != "headband");
+                self.acc.push(w.hat.clone())
+            }
+        } else {
+            self.acc.retain(|a| a != "neckerchief" && a != "scarf")
+        }
+        self.warm = Some(w.clone());
+        self
+    }
+    /// Winter things for somebody passing through, made up out of what they came in.
+    pub fn own_coat(&self) -> Warm {
+        let dim = |c: u32| (0..3).fold(0, |a, k| a | ((c >> (k * 8) & 255) * 4 / 5) << (k * 8));
+        Warm {
+            cut: if self.build == "child" { "parka" } else { "long" }.into(),
+            coat: dim(self.topcol),
+            trim: 0xd8ccb0,
+            wool: 0xc89858,
+            hat: if self.acc.iter().any(|a| a.starts_with("hat_") && a != "hat_straw") { "" } else { "hat_wool" }.into(),
+        }
+    }
     pub fn has(&self, a: &str) -> bool {
         self.acc.iter().any(|x| x == a)
     }
@@ -154,6 +222,7 @@ pub struct NpcDef {
     pub birthday: (usize, u32),
     pub romance: bool,
     pub look: Look,
+    pub winter: Option<Warm>,
     pub home: String,
     pub loves: Vec<ItemId>,
     pub likes: Vec<ItemId>,
@@ -578,6 +647,7 @@ fn parse_npcs(g: &dyn Fn(&str) -> ItemId) -> Vec<NpcDef> {
                 birthday: (0, 1),
                 romance: false,
                 look: Look::default(),
+                winter: None,
                 home: String::new(),
                 loves: vec![],
                 likes: vec![],
@@ -598,6 +668,21 @@ fn parse_npcs(g: &dyn Fn(&str) -> ItemId) -> Vec<NpcDef> {
             }
             "first" => n.first = v.into(),
             "role" => n.role = v.into(),
+            "wrap" => {
+                let mut w = Warm::default();
+                for p in v.split_whitespace() {
+                    let (a, v) = p.split_once(':').unwrap_or_else(|| panic!("bad wrap {p}"));
+                    match a {
+                        "cut" => w.cut = v.into(),
+                        "coat" => w.coat = hex(v),
+                        "trim" => w.trim = hex(v),
+                        "wool" => w.wool = hex(v),
+                        "hat" => w.hat = v.into(),
+                        _ => panic!("bad wrap key {a}"),
+                    }
+                }
+                n.winter = Some(w)
+            }
             "birthday" => {
                 let (s, d) = v.split_once(' ').unwrap();
                 n.birthday = (season_ix(s), num(d));

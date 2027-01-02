@@ -10,6 +10,8 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             let w = match style {
                 "witch" | "manor" => 0x7a5a40,
                 "clinic" => 0xe0e4e0,
+                "harbour" => 0xd6dcd6,
+                "fenland" => 0x5c4c3e,
                 _ => PALE,
             };
             let (a, b) = glass(season, lit);

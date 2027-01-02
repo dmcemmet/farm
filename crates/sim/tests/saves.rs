@@ -234,3 +234,31 @@ fn a_save_from_before_the_drains() {
     assert_eq!(l.map(MapId::Fen).style, "low");
     again(&l);
 }
+
+#[test]
+fn a_save_from_before_the_furniture() {
+    for level in 0..3 {
+        let mut w = world();
+        w.p.house = level;
+        // chests on every bit of floor there was, and more of them all over Reedmere
+        for (id, step) in [(MapId::FarmHouse, 2), (MapId::Fen, 5)] {
+            let (mw, mh) = (w.map(id).w, w.map(id).h);
+            for (x, y) in (1..mh - 1).step_by(step).flat_map(|y| (1..mw - 1).step_by(step).map(move |x| (x, y))) {
+                let wall = id == MapId::FarmHouse && w.map(id).at(x, y).solid();
+                if !wall {
+                    w.objs.entry(id).or_default().insert((x, y), Obj::Chest(vec![None; 4]));
+                }
+            }
+        }
+        let count = |w: &World, id| w.objs[&id].values().filter(|o| o.placed()).count();
+        let had = [MapId::FarmHouse, MapId::Fen].map(|m| count(&w, m));
+        w.version = 14;
+        let l = World::load(&w.save().unwrap()).unwrap();
+        assert_eq!(had, [MapId::FarmHouse, MapId::Fen].map(|m| count(&l, m)), "house {level}: something was lost");
+        for id in [MapId::FarmHouse, MapId::Fen] {
+            for (x, y) in l.objs[&id].iter().filter(|o| o.1.placed()).map(|o| *o.0) {
+                assert!(!l.map(id).is_solid(x, y), "{id:?} {x},{y}: a chest in the furniture");
+            }
+        }
+    }
+}

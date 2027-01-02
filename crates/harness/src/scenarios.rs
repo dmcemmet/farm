@@ -940,6 +940,47 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!((r.g.w.p.x, r.g.w.p.y) != (x, y), "stuck after supper");
         Ok(())
     }),
+    ("furniture goes where you put it", || {
+        let chair = |r: &Rig| r.g.w.home.pieces.iter().filter(|p| p.kind == "armchair").map(|p| (p.x, p.y)).collect::<Vec<_>>();
+        let many = |r: &Rig| r.g.w.pieces_owned().values().sum::<u32>();
+        // by hand: one armchair, a tile to the left and back down to the floor
+        for d in [Device::Keys, Device::Deck] {
+            let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 7, Dir::Up).device(d);
+            r.settle();
+            r.open(Menu::Of(Ui::Arrange));
+            let all = many(&r);
+            for a in [Act::Up, Act::Up, Act::Up, Act::Up, Act::Left, Act::Left] {
+                r.tap(a)
+            }
+            r.tap(Act::Interact);
+            want!(chair(&r) == [(8, 3)], "{d:?}: the armchair wasn't taken up: {:?}", chair(&r));
+            for a in [Act::Down, Act::Down, Act::Down, Act::Interact] {
+                r.tap(a)
+            }
+            want!(chair(&r).contains(&(3, 6)), "{d:?}: the armchair is at {:?}", chair(&r));
+            r.tap(Act::Back);
+            r.run(2);
+            want!(r.g.menu.is_none() && many(&r) == all, "{d:?}: {} pieces of {all}", many(&r));
+        }
+        // with the mouse: into the cupboard, by way of the button
+        let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 7, Dir::Up);
+        r.settle();
+        r.open(Menu::Of(Ui::Arrange));
+        let all = many(&r);
+        r.aim(8, 3);
+        r.click();
+        want!(chair(&r).len() == 1, "a click didn't take the armchair up");
+        r.click_on("furn_away");
+        want!(chair(&r).len() == 1 && many(&r) == all, "the armchair went nowhere: {} of {all}", many(&r));
+        // and a game that is shut with something in hand still has it
+        r.aim(3, 3);
+        r.run(2);
+        r.click();
+        want!(chair(&r).is_empty(), "a click didn't take the other armchair up");
+        r.g.keep(false);
+        want!(chair(&r) == [(3, 3)] && many(&r) == all, "saving lost the armchair: {} of {all}", many(&r));
+        Ok(())
+    }),
     ("the day ends in bed", || {
         let mut r = Rig::world(0, 9, 22.0).at(FarmHouse, 5, 6, Dir::Up);
         r.settle();

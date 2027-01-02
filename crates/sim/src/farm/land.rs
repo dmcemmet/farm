@@ -71,7 +71,9 @@ impl World {
         use crate::player::*;
         let on = |a: (i32, i32, i32, i32)| (a.0..a.0 + a.2).contains(&x) && (a.1..a.1 + a.3).contains(&y);
         // the old coop and barn stand there from the start; only the doors depend on their being mended
-        on(COOP_PLOT) && !(self.coop > 0 && (x, y) == COOP_DOOR) || on(BARN_PLOT) && !(self.barn > 0 && at_barn_door(x, y))
+        self.cellar && on(CELLAR_PLOT) && y == CELLAR_PLOT.1
+            || on(COOP_PLOT) && !(self.coop > 0 && (x, y) == COOP_DOOR)
+            || on(BARN_PLOT) && !(self.barn > 0 && at_barn_door(x, y))
     }
 
     /// First-day scatter of trees, stones, weeds and grass.
@@ -307,14 +309,14 @@ impl World {
         self.settle(STATIC_MAPS.into_iter().filter(rooms))
     }
     /// The same for the country round about, when the roads and the river have moved.
-    pub(crate) fn settle_wilds(&mut self) {
-        for id in [MapId::Forest, MapId::Mountain] {
+    pub(crate) fn settle_wilds(&mut self, maps: &[MapId]) {
+        for &id in maps.iter().filter(|m| **m != MapId::Beach) {
             let map = static_map(id);
             if let Some(o) = self.objs.get_mut(&id) {
                 o.retain(|p, o| o.placed() || map.wild[(p.1 * map.w + p.0) as usize])
             }
         }
-        self.settle([MapId::Beach, MapId::Forest, MapId::Mountain].into_iter())
+        self.settle(maps.iter().copied())
     }
     /// Trees that had come up in the edge of a rock or a beach are gone; whoever planted one keeps it.
     pub(crate) fn settle_trees(&mut self) {
@@ -402,6 +404,25 @@ impl World {
         }
         if self.p.map == MapId::FarmHouse {
             (self.p.x, self.p.y) = (8.5 * TILE, 5.8 * TILE)
+        }
+    }
+
+    /// What stands in the farmhouse where a piece of furniture is now moves to the nearest open floor.
+    pub(crate) fn settle_house(&mut self) {
+        let id = MapId::FarmHouse;
+        let map = self.map(id).clone();
+        let bad = |x: i32, y: i32| !map.inside(x, y) || map.is_solid(x, y) || map.warps.iter().any(|w| w.x == x && w.y - y <= 1);
+        let mut stuck: Vec<_> = self.objs.get(&id).into_iter().flatten().map(|(p, _)| *p).filter(|p| bad(p.0, p.1)).collect();
+        stuck.sort();
+        for p in stuck {
+            let to = nearest(p, 1..60, |x, y| !bad(x, y) && self.obj(id, x, y).is_none());
+            if let (Some(to), Some(o)) = (to, self.objs.get_mut(&id).and_then(|o| o.remove(&p))) {
+                self.put(id, to.0, to.1, o)
+            }
+        }
+        if self.p.map == id && bad(self.p.tile().0, self.p.tile().1) {
+            let (x, y) = self.bedside();
+            (self.p.x, self.p.y) = (x as f32 * TILE + 8.0, y as f32 * TILE + 13.0)
         }
     }
 

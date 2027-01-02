@@ -113,6 +113,119 @@ pub(super) fn wear(hd: &mut Img, l: &Look, dir: Dir, hx: i32, hy: i32) {
         }
         hd.rect(hx - 8, hy + 2, 16, 1, r[1])
     }
+    if let Some(w) = &l.warm {
+        let (r, t, k) = (ramp(w.wool), ramp(w.trim), ramp(w.coat));
+        let shade = |x: i32| -> usize {
+            if x > 3 {
+                1
+            } else if x < -5 {
+                3
+            } else {
+                2
+            }
+        };
+        if has("hat_wool") {
+            // knitted, with a band in the colour of the coat and a bobble on it
+            for y in -5..3 {
+                let i = [4, 2, 1, 1, 0, 0, 0, 0][(y + 5) as usize];
+                for x in -8 + i..8 - i {
+                    let s = shade(x);
+                    let rib = (x + 8) % 3 == 2;
+                    let c = match y {
+                        0.. => mix(t[s], t[0], if rib { 0.35 } else { 0.0 }),
+                        -2 => k[s + 1],
+                        _ => mix(r[s], r[0], if rib { 0.25 } else { 0.0 }),
+                    };
+                    hd.set(hx + x, hy + y, c)
+                }
+            }
+            hd.rect(hx - 8, hy + 2, 16, 1, t[1]);
+            hd.rect(hx - 2, hy - 8, 4, 3, t[3]);
+            hd.rect(hx - 1, hy - 9, 2, 1, t[3]);
+            hd.rect(hx + 1, hy - 8, 1, 3, t[2]);
+            hd.set(hx - 1, hy - 7, t[4])
+        }
+        if has("hat_fur") {
+            // cloth on top, and fur turned up at the front and down over the ears
+            for y in -6..-1 {
+                let i = [3, 1, 1, 0, 0][(y + 6) as usize];
+                for x in -7 + i..7 - i {
+                    hd.set(hx + x, hy + y, k[shade(x)])
+                }
+            }
+            let fur = |hd: &mut Img, x: i32, y: i32| {
+                let s = shade(x);
+                hd.set(hx + x, hy + y, if hash(x, y, 77) % 3 == 0 { t[s + 1] } else { t[s] })
+            };
+            for y in -1..3 {
+                for x in -8 - (y > 0) as i32..8 + (y > 0) as i32 {
+                    fur(hd, x, y)
+                }
+            }
+            for y in 3..8 {
+                for x in if side {
+                    -4 + (y == 7) as i32..0
+                } else if back {
+                    -8..8
+                } else {
+                    -9 + (y == 7) as i32..-7
+                } {
+                    if !(back && y > 4) {
+                        fur(hd, x, y)
+                    }
+                }
+                if !side && !back {
+                    for x in 7..9 - (y == 7) as i32 {
+                        fur(hd, x, y)
+                    }
+                }
+            }
+        }
+        if has("muffs") {
+            if side {
+                hd.rect(hx - 2, hy - 2, 2, 8, k[1]);
+                for (y, w) in [(0, 2), (1, 4), (2, 4), (3, 4), (4, 2)] {
+                    hd.rect(hx - 1 - w / 2, hy + 5 + y, w, 1, r[if y < 2 { 3 } else { 2 }])
+                }
+            } else {
+                hd.rect(hx - 5, hy - 2, 10, 1, k[2]);
+                for (x, y) in [(-7, -1), (6, -1), (-8, 0), (7, 0), (-9, 1), (8, 1)] {
+                    hd.rect(hx + x, hy + y, 1, if y == 1 { 4 } else { 2 }, k[1])
+                }
+                for x in [-10, 7] {
+                    hd.rect(hx + x, hy + 5, 3, 5, r[2]);
+                    hd.rect(hx + x, hy + 5, 2, 2, r[3]);
+                    hd.rect(hx + x + 2, hy + 8, 1, 2, r[1])
+                }
+            }
+        }
+        if has("hat_hood") {
+            for y in -4..12 {
+                let i = [4, 2, 1, 0][(y + 4).min(3) as usize];
+                // and it falls in towards the shoulders
+                let i = if side || back { i + (y - 8).max(0) } else { i };
+                for x in -9 + i..9 - i {
+                    let face = if back {
+                        false
+                    } else if side {
+                        y > 1 && x > -2
+                    } else {
+                        y > 1 && (-6..6).contains(&x)
+                    };
+                    let rim = !back
+                        && if side {
+                            x == -2 && y > 0 || y == 1 && x > -3
+                        } else {
+                            (x == -7 || x == 6) && y > 0 || y == 1 && (-7..7).contains(&x)
+                        };
+                    if face && !rim {
+                        continue;
+                    }
+                    hd.set(hx + x, hy + y, if rim { t[2 + (x < 0) as usize] } else { k[shade(x)] })
+                }
+            }
+        }
+    }
     if has("hat_post") {
         let r = ramp(0x3f5a6a);
         hd.rect(hx - 6, hy - 4, 12, 1, r[3]);

@@ -39,7 +39,6 @@ pub(super) fn farm() -> Map {
     m.building_sites(crate::works::FARM.iter().filter(|s| s.map == Farm));
     for (k, x, y, w) in [
         ("woodpile", 46, 15, 2),
-        ("barrels", 35, 17, 1),
         ("hydrangea", 34, 15, 1),
         ("birdbath", 49, 20, 1),
         ("hydrangea", 46, 16, 1),

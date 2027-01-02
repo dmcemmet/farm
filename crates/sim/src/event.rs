@@ -376,7 +376,7 @@ impl World {
                 }
                 "place" => {
                     let id = self.who(w[0]);
-                    let (x, y, d) = (px(w[1]), py(w[2]), dir(w.get(3).copied()));
+                    let ((x, y), d) = (self.clear_spot(px(w[1]), py(w[2])), dir(w.get(3).copied()));
                     // nobody stands on a rock that has rolled there since
                     let (m, t) = (self.p.map, tile_at(x, y));
                     if self.obj(m, t.0, t.1).is_some_and(Obj::debris) {
@@ -393,7 +393,7 @@ impl World {
                 }
                 // `move` waits for them to arrive; `go` and `run` let the script carry on until something else waits
                 "move" | "go" | "run" => {
-                    let t = (px(w[1]), py(w[2]));
+                    let t = self.clear_spot(px(w[1]), py(w[2]));
                     let id = self.who(w[0]);
                     if id == "player" {
                         s.walk = Some(t)

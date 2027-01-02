@@ -54,6 +54,7 @@ chest: Skrzynia | Mieści 36 stosów.
 furnace: Piec hutniczy | Z 5 sztuk rudy i 1 węgla robi sztabkę.
 preserves: Garniec na przetwory | Zmienia owoce i warzywa w dżem.
 keg: Beczka | Z owoców robi wino, z warzyw sok.
+cask: Beczka dębowa | Wino, sok i ser robią się w niej coraz lepsze. Musi stać w piwnicy.
 cheese_press: Prasa do sera | Zmienia mleko w ser.
 mayo_maker: Trzepaczka do majonezu | Zmienia jajka w majonez.
 loom: Krosno | Zmienia wełnę w płótno.

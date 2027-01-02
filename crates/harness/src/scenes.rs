@@ -540,6 +540,68 @@ pub const SCENES: &[Scene] = &[
         r
     }),
     ("farmhouse", || done(Rig::world(0, 9, 7.0).at(FarmHouse, 5, 6, Dir::Down))),
+    // every room of the finest house done in a set of its own
+    ("home_grand", || {
+        let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 30, 6, Dir::Down).with(suited_home);
+        r.settle();
+        r
+    }),
+    ("home_bedroom", || {
+        let mut r = Rig::world(0, 9, 20.5).at(FarmHouse, 20, 6, Dir::Down).with(suited_home);
+        r.settle();
+        r
+    }),
+    ("home_long", || {
+        let mut r = Rig::world(0, 9, 19.0).at(FarmHouse, 27, 15, Dir::Down).with(suited_home);
+        r.settle();
+        r
+    }),
+    // a chair in hand, where it can go and where it can't
+    ("arrange_hold", || arranging(3, 5, 6, 6)),
+    ("arrange_deny", || arranging(3, 5, 10, 5)),
+    ("arrange_look", || {
+        let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 17, 5, Dir::Down);
+        r.settle();
+        r.open(Menu::Of(Ui::Arrange));
+        r.tap(Act::Up);
+        r.tap(Act::Up);
+        r.run(20);
+        r
+    }),
+    ("arrange_cupboard", || cupboard(0)),
+    ("arrange_walls", || cupboard(1)),
+    ("arrange_floors", || cupboard(2)),
+    ("arrange_kitchen", || cupboard(3)),
+    ("farm_repainted_snow", || {
+        done(Rig::world(3, 9, 11.0).at(Farm, 40, 20, Dir::Up).with(|w| {
+            w.home.outside = [2, 2, 2];
+            w.p.house = 2;
+            w.dig_cellar()
+        }))
+    }),
+    ("farm_repainted", || {
+        done(Rig::world(0, 9, 11.0).at(Farm, 40, 24, Dir::Up).with(|w| {
+            w.home.outside = [4, 2, 3];
+            w.p.house = 2
+        }))
+    }),
+    ("cellar", || {
+        done(Rig::world(0, 9, 11.0).at(Cellar, 8, 4, Dir::Up).with(|w| {
+            w.dig_cellar();
+            let wine = |q| Stack { id: it("wine"), n: 6, q, of: Some(it("grape")) };
+            for (x, y, o) in [(9, 2, None), (10, 2, Some(1)), (13, 2, Some(3))] {
+                let left = if o == Some(3) { 0.0 } else { 9000.0 };
+                w.put(Cellar, x, y, Obj::Machine { id: it("cask"), input: Some(wine(0)), out: o.map(wine), left })
+            }
+            for x in 5..8 {
+                w.put(Cellar, x, 6, Obj::Machine { id: it("keg"), input: Some(wine(0)), out: Some(wine(0)), left: 900.0 })
+            }
+        }))
+    }),
+    ("farm_hatch", || done(Rig::world(0, 9, 11.0).at(Farm, 35, 19, Dir::Up).with(|w| w.dig_cellar()))),
+    ("farm_digging", || {
+        done(Rig::world(0, 9, 11.0).at(Farm, 35, 20, Dir::Up).with(|w| w.build_queue = Some(("cellar".into(), w.day + 2))))
+    }),
     ("coop", || done(Rig::world(3, 9, 9.0).at(Coop, 6, 7, Dir::Up).with(lived_in).with(|w| w.place_animals()))),
     ("barn", || done(Rig::world(3, 9, 9.0).at(Barn, 7, 7, Dir::Up).with(lived_in).with(|w| w.place_animals()))),
     ("town_square", || done(Rig::world(0, 6, 11.0).at(Town, 58, 53, Dir::Up))),
@@ -816,6 +878,11 @@ pub const SCENES: &[Scene] = &[
     ("reed_blue", || reedmere(4, 1, (41, 20), 12.0)),
     ("reed_north", || reedmere(12, 1, (48, 17), 10.0)),
     ("reed_east", || reedmere(12, 2, (55, 27), 15.0)),
+    ("reed_south", || reedmere(12, 0, (48, 33), 12.0)),
+    ("reed_west", || reedmere(12, 1, (40, 25), 12.0)),
+    ("reed_snow_west", || reedmere(12, 3, (40, 20), 12.0)),
+    ("reed_snow_east", || reedmere(12, 3, (55, 27), 12.0)),
+    ("reed_snow_north", || reedmere(12, 3, (48, 17), 12.0)),
     ("reed_ice", || reedmere(12, 3, (46, 24), 12.0)),
     ("reed_night", || reedmere(12, 2, (47, 26), 20.5)),
     ("reed_notice", || {
@@ -1304,6 +1371,11 @@ pub const SCENES: &[Scene] = &[
     ("ui_sleep", || ui(Ui::Sleep)),
     ("ui_smith", || ui(Ui::Smith)),
     ("ui_build", || ui(Ui::Build)),
+    ("ui_furniture", || workshop(1, 1)),
+    ("ui_furniture_wait", || workshop(1, 3)),
+    ("ui_furniture_single", || workshop(1, 5)),
+    ("ui_decorating", || workshop(2, 0)),
+    ("ui_outside", || workshop(3, 0)),
     ("ui_ranch", || ui(Ui::Ranch)),
     ("ui_summary", || ui(Ui::DaySummary)),
     ("ui_chest", || {
@@ -1598,5 +1670,153 @@ fn known(chapters: &[(&str, u32)], open: &str) -> Rig {
     r.open(Menu::Bag(Tab::People));
     r.g.mem.sub = sim::data::npc_ix(open).unwrap() + 1;
     r.run(3);
+    r
+}
+
+/// The finest house, with the sets in it: Meadow in the kitchen, Manor in the bedroom, Harbour and Fenland beyond.
+pub fn suited_home(w: &mut World) {
+    use sim::home::*;
+    w.p.house = 2;
+    w.finish_works(&[]);
+    let set = |suite: u8, v: &[(&str, i32, i32, u8)]| -> Vec<Piece> {
+        v.iter().map(|p| Piece { kind: p.0.into(), suite, x: p.1, y: p.2, turn: p.3 }).collect()
+    };
+    w.home.pieces = [
+        set(
+            1,
+            &[
+                ("rug", 4, 4, 0),
+                ("calendar", 3, 1, 0),
+                ("mirror", 8, 1, 0),
+                ("plant", 1, 2, 3),
+                ("armchair", 3, 4, 1),
+                ("small", 5, 3, 1),
+                ("sofa", 6, 3, 0),
+                ("table", 10, 5, 1),
+                ("chair", 9, 5, 1),
+                ("chair", 9, 6, 1),
+                ("chair", 12, 5, 2),
+                ("chair", 12, 6, 2),
+                ("dresser", 1, 7, 0),
+                ("plant", 14, 9, 1),
+                ("lamp", 1, 5, 0),
+            ],
+        ),
+        set(
+            3,
+            &[
+                ("rug", 19, 4, 0),
+                ("bed", 17, 2, 0),
+                ("nightstand", 19, 2, 0),
+                ("wardrobe", 22, 2, 0),
+                ("drawers", 24, 2, 0),
+                ("picture", 18, 1, 3),
+                ("sconce", 23, 1, 0),
+                ("bookcase", 16, 2, 0),
+                ("armchair", 23, 5, 2),
+                ("plant", 24, 7, 4),
+            ],
+        ),
+        set(
+            2,
+            &[
+                ("rug", 28, 4, 0),
+                ("sofa", 29, 3, 0),
+                ("armchair", 27, 4, 1),
+                ("small", 32, 4, 0),
+                ("bookcase", 35, 2, 1),
+                ("bookcase", 36, 2, 2),
+                ("lamp", 27, 2, 0),
+                ("clock", 31, 1, 0),
+                ("picture", 27, 1, 0),
+                ("hanging", 34, 1, 0),
+                ("tank", 34, 6, 0),
+                ("desk", 32, 2, 0),
+                ("globe", 37, 7, 0),
+            ],
+        ),
+        set(
+            4,
+            &[
+                ("rug", 22, 12, 0),
+                ("armchair", 22, 11, 1),
+                ("armchair", 25, 11, 2),
+                ("table", 29, 12, 0),
+                ("chair", 28, 12, 1),
+                ("chair", 28, 13, 1),
+                ("chair", 31, 12, 2),
+                ("chair", 31, 13, 2),
+                ("dresser", 34, 10, 0),
+                ("shelf", 28, 9, 2),
+                ("hanging", 20, 9, 0),
+                ("lamp", 17, 11, 0),
+                ("piano", 18, 10, 0),
+                ("plant", 36, 15, 1),
+                ("cot", 17, 13, 1),
+                ("gclock", 26, 10, 0),
+                ("scope", 36, 12, 0),
+                ("basket", 24, 14, 0),
+            ],
+        ),
+    ]
+    .concat();
+    w.home.pieces.iter_mut().filter(|p| !p.def().suited).for_each(|p| p.suite = 0);
+    w.home.fitted = 1;
+    for (i, (p, f)) in [(3, 1), (6, 3), (5, 1), (9, 5)].into_iter().enumerate() {
+        (w.home.decor[i].paper, w.home.decor[i].floor) = (p, f)
+    }
+    w.refit()
+}
+/// Something taken up at one tile and carried to another.
+fn arranging(x: i32, y: i32, tx: i32, ty: i32) -> Rig {
+    let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, x, y, Dir::Down);
+    r.settle();
+    r.open(Menu::Of(Ui::Arrange));
+    r.tap(Act::Up);
+    r.tap(Act::Up);
+    r.tap(Act::Interact);
+    for _ in 0..(tx - x).abs() {
+        r.tap(if tx > x { Act::Right } else { Act::Left })
+    }
+    for _ in 0..(ty - 3).abs() {
+        r.tap(if ty > 3 { Act::Down } else { Act::Up })
+    }
+    r.run(20);
+    r
+}
+fn cupboard(page: usize) -> Rig {
+    let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 6, Dir::Down).with(|w| {
+        w.p.gold = 90000;
+        for (k, s) in [("sofa", 1), ("lamp", 1), ("chair", 2), ("chair", 2), ("mirror", 0), ("globe", 0)] {
+            w.buy_piece(sim::home::kind(k).unwrap(), s);
+        }
+        for (k, n) in [("paper", 3), ("paper", 7), ("paper", 4), ("floor", 3), ("floor", 5), ("fitted", 1)] {
+            w.buy_look(k, n);
+        }
+    });
+    r.settle();
+    r.open(Menu::Of(Ui::Arrange));
+    r.run(4);
+    r.tap(Act::TabNext);
+    for _ in 0..page {
+        r.tap(Act::TabNext)
+    }
+    r.tap(Act::Down);
+    r.run(20);
+    r
+}
+fn workshop(page: usize, dial: usize) -> Rig {
+    let mut r = Rig::world(0, 9, 11.0).at(Carpenter, 5, 6, Dir::Up).with(|w| w.p.gold = 5000);
+    r.settle();
+    r.open(Menu::Of(Ui::Build));
+    for _ in 0..page {
+        r.tap(Act::TabNext)
+    }
+    r.run(2);
+    for _ in 0..dial {
+        r.tap(Act::Right)
+    }
+    r.tap(Act::Down);
+    r.run(20);
     r
 }

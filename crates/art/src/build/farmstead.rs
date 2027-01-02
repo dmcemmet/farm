@@ -3,21 +3,37 @@ use super::*;
 
 pub(super) fn farmhouse(b: &mut B, lot: &Lot) {
     let &Lot { w, h, dx, x0, iw, var, .. } = lot;
+    // what Bram has painted it: see `sim::home::house_look`
+    let (look, var) = (var, var & 3);
+    let (roof, tile) = [
+        (0xb84c44u32, Tile::Scale),
+        (0x74787c, Tile::Scale),
+        (0x6c8458, Tile::Scale),
+        (0x5c7f96, Tile::Scale),
+        (0xd0b070, Tile::Thatch),
+        (0x7c5450, Tile::Scale),
+    ][(look >> 2 & 7).min(5) as usize];
+    let (wall, post) =
+        [(0xecd8b4u32, 0xf8f0e0u32), (0xf0efe6, 0xffffff), (0xbccaa8, 0xf0f0e0), (0xe0b8a4, 0xf8ece0), (0xb08458, 0x8a6240)]
+            [(look >> 5 & 7).min(4) as usize];
+    let (door, shutter) =
+        [(0x4a7a5au32, 0x4a7a8au32), (0xa04840, 0xa04840), (0xc89a40, 0xc89a40), (0x3f6448, 0x3f6448), (0x3c3a3c, 0x3c3a3c)]
+            [(look >> 8 & 7).min(4) as usize];
     let wall_h = 58;
     let wy = h - wall_h;
     b.chimney(122, 13, 30);
-    b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Plank, 0xecd8b4);
-    b.corners(x0 + 2, wy, iw - 4, wall_h, 0xf8f0e0, false);
-    b.roof(1, 28, w - 2, wy - 26, 12, 0xb84c44, Tile::Scale, Pitch::Flare);
-    b.gable(dx + 8, 22, 32, 50, Wall::Plank, 0xecd8b4, 0xb84c44);
+    b.wall(x0 + 2, wy, iw - 4, wall_h, Wall::Plank, wall);
+    b.corners(x0 + 2, wy, iw - 4, wall_h, post, false);
+    b.roof(1, 28, w - 2, wy - 26, 12, roof, tile, Pitch::Flare);
+    b.gable(dx + 8, 22, 32, 50, Wall::Plank, wall, roof);
     b.vane(dx + 8, 18, "moth");
-    b.dormer(32, 36, 0xecd8b4, 0xb84c44, 0xf8f0e0);
+    b.dormer(32, 36, wall, roof, post);
     if var >= 1 {
-        b.dormer(128, 36, 0xecd8b4, 0xb84c44, 0xf8f0e0)
+        b.dormer(128, 36, wall, roof, post)
     }
-    b.window(dx + 2, 44, 12, 12, 0xf8f0e0, None);
+    b.window(dx + 2, 44, 12, 12, post, None);
     for x in [26, 118] {
-        b.window(x, wy + 13, 16, 14, 0xf8f0e0, Some(0x4a7a8a));
+        b.window(x, wy + 13, 16, 14, post, Some(shutter));
         b.planter(x - 2, wy + 31, 20)
     }
     // porch
@@ -26,8 +42,8 @@ pub(super) fn farmhouse(b: &mut B, lot: &Lot) {
     for x in [dx - 21, dx - 5 - 2, dx + 19, dx + 34] {
         b.beam(x, py + 3, 3, 43, 0xc8986a)
     }
-    b.awning(dx - 24, py - 8, 64, 9, 0xb84c44, 0xa84038);
-    b.door(dx, h, 0x4a7a5a, false);
+    b.awning(dx - 24, py - 8, 64, 9, roof, tone(rgb(roof), -0.8) & 0xff_ffff);
+    b.door(dx, h, door, false);
     for x in [dx - 19, dx + 22] {
         for k in 0..4 {
             b.im.rect(x + k * 4 - 1, h - 12, 1, 11, rgb(0xe8c898))

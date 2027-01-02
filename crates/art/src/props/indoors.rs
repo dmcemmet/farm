@@ -481,6 +481,24 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             im.line(3, 9, 7, 4, rgb(0xffffff));
             im.rect(5, 16, 6, 3, rgb(0xf0d890))
         }
+        // out of the cellar: stone, with daylight at the top
+        "cellarsteps" => {
+            im = Img::new(32, 42);
+            im.rect(0, 0, 32, 42, rgb(0x3a3436));
+            for k in 0..8 {
+                let l = k as f32 * 0.28 - 0.9;
+                let (y, i) = (38 - k * 5, k / 3);
+                im.rect(3 + i, y - 2, 26 - i * 2, 3, tone(rgb(0xa8a094), l + 0.5));
+                im.rect(3 + i, y + 1, 26 - i * 2, 2, tone(rgb(0x787068), l - 0.2))
+            }
+            im.rect(5, 0, 22, 2, rgb(0xfff0c8));
+            for x in [0, 29] {
+                im.rect(x, 0, 3, 42, rgb(0x8a5c3c));
+                im.rect(x, 0, 1, 42, rgb(0xb07c50));
+                im.rect(x + 2, 0, 1, 42, rgb(0x5c3a28))
+            }
+            return Some(im);
+        }
         "stairs" => {
             im = Img::new(16, 30);
             im.rect(0, 0, 16, 30, w[0]);

@@ -5,7 +5,6 @@ use crate::rng::Rng;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::f32::consts::TAU;
-use std::sync::Arc;
 
 pub mod avatar;
 mod drops;
@@ -257,6 +256,8 @@ pub enum Ui {
     Festival,
     Smith,
     Build,
+    /// Moving the furniture about, in your own house.
+    Arrange,
     Ranch,
     DaySummary,
 }
@@ -347,6 +348,9 @@ pub struct World {
     pub deepest: u32,
     pub fest_done: Option<String>,
     pub build_queue: Option<(String, u32)>,
+    /// There's a cellar under the house.
+    #[serde(default)]
+    pub cellar: bool,
     #[serde(default)]
     pub works: BTreeMap<String, crate::works::Work>,
     pub last_summary: Summary,
@@ -369,6 +373,14 @@ pub struct World {
     /// Where the farm's old paths have been taken up.
     #[serde(default)]
     pub lifted: BTreeSet<(i32, i32)>,
+    /// Your own house and what's in it.
+    #[serde(default)]
+    pub home: crate::home::Home,
+    /// The house as it stands, once it isn't as it was found; and how often it has changed.
+    #[serde(skip)]
+    pub rooms: Option<Box<Map>>,
+    #[serde(skip)]
+    pub home_stamp: u32,
     /// Cut in the ice on the fen today; the night closes them.
     #[serde(default)]
     pub holes: BTreeSet<(i32, i32)>,
@@ -431,7 +443,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 14;
+const VERSION: u32 = 15;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -538,6 +550,7 @@ impl World {
             works: BTreeMap::new(),
             reed: 0,
             build_queue: None,
+            cellar: false,
             last_summary: Summary::default(),
             ev: vec![],
             mine: None,
@@ -546,6 +559,9 @@ impl World {
             fest: None,
             heard: BTreeMap::new(),
             lifted: BTreeSet::new(),
+            home: Default::default(),
+            rooms: None,
+            home_stamp: 0,
             holes: BTreeSet::new(),
             cleared: BTreeSet::new(),
             unread: vec![],
@@ -649,6 +665,11 @@ impl World {
         if id == MapId::Mine {
             if let Some(m) = &self.mine {
                 return &m.map;
+            }
+        }
+        if id == MapId::FarmHouse {
+            if let Some(m) = &self.rooms {
+                return m;
             }
         }
         if id == MapId::Fen && self.flag("fen_low") {
@@ -904,11 +925,13 @@ impl World {
     }
 
     fn run_machines(&mut self, minutes: f32) {
-        for m in self.objs.values_mut() {
+        for (id, m) in &mut self.objs {
+            // it's cool and even under the house, and a keg likes that
+            let cool = if *id == MapId::Cellar { 1.25 } else { 1.0 };
             for o in m.values_mut() {
-                if let Obj::Machine { input, left, .. } = o {
-                    if input.is_some() && *left > 0.0 {
-                        *left -= minutes
+                if let Obj::Machine { id, input, left, .. } = o {
+                    if input.is_some() && *left > 0.0 && id.key() != "cask" {
+                        *left -= minutes * cool
                     }
                 }
             }
@@ -993,7 +1016,7 @@ impl World {
         if w.version < 10 {
             // the graveyard went over the river, and the river went down to the sea
             w.settle_into_new_maps();
-            w.settle_wilds()
+            w.settle_wilds(&[MapId::Beach, MapId::Forest, MapId::Mountain])
         }
         if w.version < 11 {
             w.settle_into_new_maps();
@@ -1016,6 +1039,12 @@ impl World {
             w.clear_drain()
         }
         w.reed = w.reed_step();
+        w.settle_home();
+        if w.version < 15 {
+            // the farmhouse has furniture that can be moved now, and Reedmere has been laid out afresh
+            w.settle_house();
+            w.settle_wilds(&[MapId::Fen])
+        }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);
         // back to where the hour finds them, remembering who has been spoken to today
@@ -1041,10 +1070,6 @@ impl World {
             w.drops.retain(|d| d.map != MapId::Mine)
         }
         Ok(w)
-    }
-
-    pub fn arc_map(m: Map) -> Arc<Map> {
-        Arc::new(m)
     }
 }
 

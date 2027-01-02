@@ -826,14 +826,14 @@ pub fn look_of(w: &World, id: &str) -> Look {
                 *a = "onesword".into()
             }
         }
-        return l;
+        return w.stranger_look(l);
     }
     if id == "player" {
         return w.p.avatar.look();
     }
     sim::data::npc_ix(id)
         .map(|i| w.look(i))
-        .or_else(|| sim::event::stranger(id).map(|s| sim::data::parse_look(s.2)))
+        .or_else(|| sim::event::stranger(id).map(|s| w.stranger_look(sim::data::parse_look(s.2))))
         .unwrap_or_else(|| w.p.avatar.look())
 }
 

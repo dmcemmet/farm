@@ -54,6 +54,10 @@ impl World {
             return Some(match o {
                 Obj::Forage(i) => format!("Pick {}", i.def().name),
                 Obj::Machine { out: Some(_), left, .. } if *left <= 0.0 => "Collect".into(),
+                Obj::Machine { id, out: Some(s), .. } if id.key() == "cask" => {
+                    format!("Take Out ({})", crate::lang::tr(["silver", "gold", "lucent"][s.q.clamp(1, 3) as usize - 1]))
+                }
+                Obj::Machine { id, input: Some(_), .. } if id.key() == "cask" => "See How Long".into(),
                 Obj::Machine { id, input: None, .. } if !id.key().starts_with("sprink") && id.key() != "scarecrow" => {
                     format!("Use {}", id.def().name)
                 }
@@ -90,7 +94,7 @@ impl World {
             return Some(format!("Buy a Round ({}g)", self.round_price()));
         }
         self.prop_at(m, t.0, t.1)
-            .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed" | "wardrobe"))
+            .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed" | "bed" | "wardrobe"))
             .and_then(|p| if p.kind == "quietbell" && self.gate_turn() { Some("Take a Turn") } else { prop_hint(&p.kind) })
             .map(|s| s.into())
     }
@@ -163,19 +167,24 @@ impl World {
             }
             return;
         };
-        match kind.as_str() {
+        self.use_prop(&kind, t)
+    }
+
+    /// Something that stands there and can be used, read or looked at.
+    fn use_prop(&mut self, kind: &str, (x, y): (i32, i32)) {
+        let m = self.p.map;
+        match kind {
             "shipbin" => self.ev.push(Ev::Open(Ui::Ship)),
             "wardrobe" if self.p.map == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Wardrobe)),
             "mailbox" => self.ev.push(Ev::Open(Ui::Mail)),
             "calendar" => self.ev.push(Ev::Open(Ui::Calendar)),
+            "houseplan" => self.ev.push(Ev::Open(Ui::Arrange)),
             "postcards" => self.ev.push(Ev::Open(Ui::Cards)),
-            "pigeonholes" => self.toast("A hole for everybody in Wickmere. Finn's has a crab in it."),
             "radio" => self.ev.push(Ev::Open(Ui::Radio)),
             "board" => self.ev.push(Ev::Open(Ui::Board)),
             "innboard" => self.ev.push(Ev::Open(Ui::Board)),
             "board_chest" => self.claim_rank(),
             "vesper_shrine" if self.flag("vesper_met") => self.ev.push(Ev::Open(Ui::Perks)),
-            "vesper_shrine" => self.toast("A moth of worn stone. It feels as if it's listening."),
             "flame_shrine" => {
                 if self.flag("vesper_met") {
                     self.ev.push(Ev::Open(Ui::Shrine))
@@ -184,10 +193,61 @@ impl World {
                 }
             }
             "kitchen" | "stove" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Cook)),
-            "bigbed" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Sleep)),
+            "bigbed" | "bed" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Sleep)),
             "mine_gate" => self.enter_mine_gate(),
             "counter" => self.use_counter(m),
-            "chair" | "bench" | "armchair" => self.sit(x, y),
+            "chair" | "bench" | "armchair" | "sofa" if self.seat_at(m, x, y).is_some() => self.sit(x, y),
+            "piano" => {
+                self.sfx("magic");
+                self.toast(
+                    [
+                        "You play the one tune you know, with both hands for most of it.",
+                        "You play what Gus sings on Fridays. It's kinder to the song.",
+                        "You play a chord, and then you look for the next one. It's a good chord.",
+                    ][self.min as usize / 7 % 3],
+                )
+            }
+            "parlourscope" => {
+                let s = if !(360.0..1140.0).contains(&self.min) {
+                    if self.raining() {
+                        "Cloud, from one side of the sky to the other."
+                    } else {
+                        "You find a star that you can't see without it. You don't tell anybody which."
+                    }
+                } else {
+                    "You can see right down to the harbour. Somebody there is waving, and not at you."
+                };
+                self.toast(s)
+            }
+            "bathtub" => {
+                let k = self.stat("bath_day");
+                if k == self.day + 1 {
+                    return self.toast("The water's cold. You've had one bath today.");
+                }
+                self.stats.insert("bath_day".into(), self.day + 1);
+                self.pass_time(30.0);
+                self.p.stamina = (self.p.stamina + 30.0).min(self.p.max_stamina);
+                self.sfx("swim");
+                self.toast("Half an hour in hot water. You feel much better: stamina +30.")
+            }
+            "fishtank" => {
+                self.sfx("bite");
+                self.toast("They come up, all three of them, and then they look at you until you go.")
+            }
+            "catbasket" => {
+                self.sfx("squeak");
+                self.toast("The cat doesn't wake up. It just gets louder.")
+            }
+            "globe" => {
+                self.sfx("ui_move");
+                self.toast(
+                    [
+                        "It stops with your finger on the sea. It's nearly all sea.",
+                        "It stops on a country that isn't called that any more.",
+                        "Wickmere isn't on it. Somebody has inked in a dot where it ought to be.",
+                    ][self.min as usize / 7 % 3],
+                )
+            }
             "inncat" => {
                 self.sfx("squeak");
                 self.toast(
@@ -198,8 +258,6 @@ impl World {
                     ][self.min as usize / 7 % 3],
                 )
             }
-            "dartboard" => self.toast("Three darts in the board. Eleven holes in the wall. Most are Greta's."),
-            "bigfish" => self.toast("'Caught by N. Crabbe.' Under it, in pencil: 'Bought by N. Crabbe.'"),
             "roundbell" => self.buy_round(),
             "buffet" => self.use_buffet(),
             "stall" => {
@@ -229,13 +287,10 @@ impl World {
                 };
                 self.ev.push(Ev::Note(s.to_string()))
             }
-            "peg" => self.toast("A peg with a yellow ribbon. It has a number on it, and nobody asked you about the number."),
             "billboard" => self.ev.push(Ev::Note(
                 "THE EVERLIGHT WORKS. Varley Light and Power will build here. 'You need never be in the dark again.'".into(),
             )),
-            "mast" => self.toast("A steel mast with a lamp as wide as a cart wheel. The handle has been taken off."),
             "crypt" => self.ev.push(Ev::Note("THE QUILLS. Under that, in smaller letters: 'There is still room.'".into())),
-            "tomb" => self.toast("A Quill, and his wife, and a stone dog. The dog has been patted until it shines."),
             "margery" => self.ev.push(Ev::Note(
                 if self.flag("vault_done") {
                     "MARGERY QUILL. 'She paid for the light.' In the empty place beside her there's a ship's log book, tied up with blue ribbon."
@@ -244,7 +299,6 @@ impl World {
                 }
                 .into(),
             )),
-            "epitaph" => self.toast("Names and dates. Somebody has dusted them every Sunday."),
             "hulk" => self.ev.push(Ev::Note(
                 if self.flag("vault_open") {
                     "The Margery. She was held off the harbour until the last of her boats was away."
@@ -259,14 +313,11 @@ impl World {
             }
             "mare" if !self.unseen("mare", 0) => self.toast("Minnow breathes down your neck. She smells of apples."),
             "briar" if !self.flag("hush_open") => self.toast("Thorns, as thick as your wrist. They've grown into each other, and an axe only makes them cross."),
-            "harker" => self.toast("Somebody made of stone, with a hand behind one ear. Moss has grown in the ear, and it seems to help."),
             "stairdown" => self.toast(if self.flag("unsaid_done") {
                 "Forty-one steps. It's quiet down there, and it's only the ordinary kind of quiet now."
             } else {
                 "Forty-one steps, and no light at the bottom. Not without Torsten."
             }),
-            "waitseat" => self.toast("A long stone seat. It's worn into hollows, where people sat and waited for their turn."),
-            "niches" => self.toast("Rows and rows of small bowls, each with its lid on. Somebody's. It wouldn't be right."),
             "hearseat" => self.hear_seat(),
             "whisperbowl" => {
                 let k = self.map(m).props.iter().find(|p| p.covers(x, y)).map_or(0, |p| p.var);
@@ -279,8 +330,6 @@ impl World {
                 let k = k.to_string();
                 self.drain_prop(&k, x, y)
             }
-            "squarehole" => self.toast("A hole. It's three feet by two, and it has very good corners. There's a rope round it, and a biscuit in the bottom."),
-            "holesign" => self.toast("'MIND THE HOLE.' You look down. You can't help it."),
             "hurdle" => self.toast(if self.flag("fen_open") {
                 "The hurdle stands open. The cord is still tied round the top, in a bow."
             } else if self.seen_events.contains("fen_bell") {
@@ -288,9 +337,6 @@ impl World {
             } else {
                 "A hurdle across a path that goes down into the mist. You were just thinking of something else. What was it?"
             }),
-            "steeple" => self.toast("The top of the chapel, with a wagtail's nest in it. There's a notch cut in the stone, just at the water."),
-            "mudhouse" => self.toast("The door's swollen shut. Through the window there's a table, and a chair pushed back from it."),
-            "raisehouse" | "raisechapel" => self.toast("Ladders, lime, and a great deal of whistling. Somebody passes you a bucket, and then takes it back."),
             "reedhouse" => {
                 let k = self.prop_at(m, x, y).map_or(0, |p| p.var as usize);
                 if k == crate::map::fen::HATCH {
@@ -298,30 +344,19 @@ impl World {
                 }
                 self.toast(crate::reed::AT_HOME[k % 9])
             }
-            "reedchapel" => self.toast("The green line is still there, a yard above your head. They've whitewashed all round it."),
             "reedpump" => {
                 self.sfx("clang");
                 self.toast("It doesn't cough any more. It's so cold that it makes your teeth hum.")
             }
-            "mudchapel" => self.toast("The whole of the chapel. There's a green line round it, a yard above your head."),
             "mudpump" => {
                 self.sfx("clang");
                 self.toast("You work the handle, in case. It coughs, and there's water. It was a good pump.")
             }
-            "mudcart" => self.toast("A cart, up to its axles. There's a hen's nest in it, and the nest has a mussel in it."),
-            "sunkroof" => self.toast("A roof, and a chimney, and under them a whole house. Something down there opens and shuts."),
-            "punt" => self.toast("A flat boat, tarred black, with a pole as long as a house. 'BESS' is painted on the end of it."),
-            "eeltrap" => self.toast("A basket with a way in and no way out. Something inside it turns over."),
-            "peatcut" => self.toast("Peat, cut in steps, as neat as a cake. You could dig some with a hoe."),
-            "peatstack" => self.toast("Blocks of peat, stacked with gaps in between so that the wind can get at them."),
-            "reedstack" => self.toast("Reeds, tied in sheaves. They whisper when you lean on them."),
-            "cairn" => self.toast("A heap of flat stones. Everybody who comes this way puts one more on top."),
             "seachest" => self.toast(if self.errand_done("testament") {
                 "It's empty now, except for the smell of tar."
             } else {
                 "A sea chest. The lid has swollen shut."
             }),
-            "chartpapers" => self.toast("Charts of this coast. The Head is marked with a small, careful star."),
             "tablet" => {
                 let k = self.map(m).props.iter().find(|p| p.covers(x, y)).map_or(0, |p| p.var);
                 self.read_tablet(k as usize)
@@ -386,11 +421,6 @@ impl World {
                     "Empty. Barnaby checks them himself.",
                 ][(x + y) as usize % 3],
             ),
-            "postbox" => self.toast("Next collection: when Finn remembers."),
-            "pump" => self.toast("Three creaks, then water. It's always three."),
-            "bicycle" => self.toast("The basket smells of peppermint. Not yours, sadly."),
-            "cafe" => self.toast("Someone's left a cup of tea and a crossword. Four across is wrong."),
-            "topiary" => self.toast("Clipped with a spirit level, by the look of it."),
             "fingerpost" => self
                 .ev
                 .push(Ev::Note("North: Hollow Ridge. South: Lampwater Beach. West: Wickfield Farm. East: mind the edge.".into())),
@@ -404,14 +434,12 @@ impl World {
             } else {
                 "They're busy. Linnea says to tell them the news."
             }),
-            "herbbed" => self.toast("Neat rows, and a label in a doctor's handwriting. Nobody can read it."),
-            "wreck" => {
-                self.toast("The 'Patient Annie', out of Wickmere. She has been waiting for the tide since before the pier.")
-            }
-            "nestbox" => self.toast("Warm straw, and a hen who would like some privacy."),
-            "well" => self.toast("Cold and clear. Something glints at the bottom."),
             "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere" } else { "South: The Whisperwood" }.into())),
-            _ => {}
+            k => {
+                if let Some(s) = remark(k) {
+                    self.toast(s)
+                }
+            }
         }
     }
 
@@ -499,8 +527,15 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "vesper_shrine" => "Commune",
         "flame_shrine" => "Make Offering",
         "kitchen" | "stove" => "Cook",
-        "bigbed" => "Sleep",
+        "bigbed" | "bed" => "Sleep",
         "wardrobe" => "Get Changed",
+        "houseplan" => "Arrange the House",
+        "piano" => "Play",
+        "parlourscope" => "Look Through",
+        "bathtub" => "Take a Bath",
+        "fishtank" => "Feed the Fish",
+        "catbasket" => "Stroke the Cat",
+        "globe" => "Spin",
         "radio" => "Listen",
         "mailbox" => "Check Post",
         "calendar" => "Read",
@@ -508,7 +543,7 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "pigeonholes" => "Look",
         "mine_gate" => "Enter Mine",
         "counter" => "Shop",
-        "chair" | "bench" | "armchair" => "Sit",
+        "chair" | "bench" | "armchair" | "sofa" => "Sit",
         "inncat" => "Stroke Ballast",
         "dartboard" | "bigfish" => "Look",
         "roundbell" => "Ring the Bell",
@@ -537,6 +572,53 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "telescope" => "Look",
         "well" | "fountain" | "ship" | "bandstand" | "bin" | "postbox" | "pump" | "bicycle" | "cafe" | "topiary" | "sundial"
         | "hives" | "herbbed" | "wreck" | "nestbox" => "Look",
+        _ => return None,
+    })
+}
+
+/// What you think of a thing that has only ever one thing to be thought of it.
+fn remark(kind: &str) -> Option<&'static str> {
+    Some(match kind {
+        "pigeonholes" => "A hole for everybody in Wickmere. Finn's has a crab in it.",
+        "vesper_shrine" => "A moth of worn stone. It feels as if it's listening.",
+        "dartboard" => "Three darts in the board. Eleven holes in the wall. Most are Greta's.",
+        "bigfish" => "'Caught by N. Crabbe.' Under it, in pencil: 'Bought by N. Crabbe.'",
+        "peg" => "A peg with a yellow ribbon. It has a number on it, and nobody asked you about the number.",
+        "mast" => "A steel mast with a lamp as wide as a cart wheel. The handle has been taken off.",
+        "tomb" => "A Quill, and his wife, and a stone dog. The dog has been patted until it shines.",
+        "epitaph" => "Names and dates. Somebody has dusted them every Sunday.",
+        "harker" => "Somebody made of stone, with a hand behind one ear. Moss has grown in the ear, and it seems to help.",
+        "waitseat" => "A long stone seat. It's worn into hollows, where people sat and waited for their turn.",
+        "niches" => "Rows and rows of small bowls, each with its lid on. Somebody's. It wouldn't be right.",
+        "squarehole" => {
+            "A hole. It's three feet by two, and it has very good corners. There's a rope round it, and a biscuit in the bottom."
+        }
+        "holesign" => "'MIND THE HOLE.' You look down. You can't help it.",
+        "steeple" => "The top of the chapel, with a wagtail's nest in it. There's a notch cut in the stone, just at the water.",
+        "mudhouse" => "The door's swollen shut. Through the window there's a table, and a chair pushed back from it.",
+        "raisehouse" | "raisechapel" => {
+            "Ladders, lime, and a great deal of whistling. Somebody passes you a bucket, and then takes it back."
+        }
+        "reedchapel" => "The green line is still there, a yard above your head. They've whitewashed all round it.",
+        "mudchapel" => "The whole of the chapel. There's a green line round it, a yard above your head.",
+        "mudcart" => "A cart, up to its axles. There's a hen's nest in it, and the nest has a mussel in it.",
+        "sunkroof" => "A roof, and a chimney, and under them a whole house. Something down there opens and shuts.",
+        "punt" => "A flat boat, tarred black, with a pole as long as a house. 'BESS' is painted on the end of it.",
+        "eeltrap" => "A basket with a way in and no way out. Something inside it turns over.",
+        "peatcut" => "Peat, cut in steps, as neat as a cake. You could dig some with a hoe.",
+        "peatstack" => "Blocks of peat, stacked with gaps in between so that the wind can get at them.",
+        "reedstack" => "Reeds, tied in sheaves. They whisper when you lean on them.",
+        "cairn" => "A heap of flat stones. Everybody who comes this way puts one more on top.",
+        "chartpapers" => "Charts of this coast. The Head is marked with a small, careful star.",
+        "postbox" => "Next collection: when Finn remembers.",
+        "pump" => "Three creaks, then water. It's always three.",
+        "bicycle" => "The basket smells of peppermint. Not yours, sadly.",
+        "cafe" => "Someone's left a cup of tea and a crossword. Four across is wrong.",
+        "topiary" => "Clipped with a spirit level, by the look of it.",
+        "herbbed" => "Neat rows, and a label in a doctor's handwriting. Nobody can read it.",
+        "nestbox" => "Warm straw, and a hen who would like some privacy.",
+        "well" => "Cold and clear. Something glints at the bottom.",
+        "wreck" => "The 'Patient Annie', out of Wickmere. She has been waiting for the tide since before the pier.",
         _ => return None,
     })
 }

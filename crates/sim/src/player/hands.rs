@@ -158,7 +158,11 @@ impl World {
                 }
             }
             Cat::Machine | Cat::Decor if pressed => {
-                let ok = matches!(m, MapId::Farm | MapId::FarmHouse | MapId::Coop | MapId::Barn);
+                let ok = matches!(m, MapId::Farm | MapId::FarmHouse | MapId::Coop | MapId::Barn | MapId::Cellar);
+                if s.id.key() == "cask" && m != MapId::Cellar {
+                    self.toast("It has to stand somewhere cool. Put it in the cellar.");
+                    return self.sfx("deny");
+                }
                 if !ok {
                     self.toast("You can only place that on your farm.");
                     return self.sfx("deny");

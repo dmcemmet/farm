@@ -62,6 +62,8 @@ pub struct View {
     trail: Vec<(f32, f32)>,
     seen_x: f32,
     pub cam: (f32, f32),
+    /// What the camera looks at instead of you, in world pixels.
+    pub gaze: Option<(f32, f32)>,
     pub bits: Vec<Bit>,
     pub nums: Vec<Num>,
     /// What, where, for how long already, how big, and the colour.
@@ -118,6 +120,7 @@ impl Default for View {
     fn default() -> Self {
         View {
             cam: (0.0, 0.0),
+            gaze: None,
             bits: vec![],
             nums: vec![],
             marks: vec![],
@@ -314,7 +317,7 @@ impl View {
         let m = w.map(w.p.map);
         let (mw, mh) = (m.w as f32 * 16.0, m.h as f32 * 16.0);
         let f = |p: f32, v: f32, s: f32| if s <= v { s / 2.0 } else { p.clamp(v / 2.0, s - v / 2.0) };
-        let (mut px, mut py) = (w.p.x, w.p.y - 12.0);
+        let (mut px, mut py) = self.gaze.unwrap_or((w.p.x, w.p.y - 12.0));
         if let Some(s) = &w.scene {
             if let Some(a) = s.line.as_ref().and_then(|l| l.who.as_ref()).and_then(|id| s.actors.iter().find(|a| &a.id == id)) {
                 px = (px + a.x) / 2.0;
@@ -344,10 +347,16 @@ impl View {
             if id.outdoor() { w.season() } else { 0 },
             (w.mine.as_ref().map_or(0, |m| m.floor) + w.drain_look() * 1000) * (id == MapId::Mine) as u32
                 + (id == MapId::Fen && w.flag("fen_low")) as u32 * (1 + w.reed as u32),
-            w.day * (id == MapId::Mine) as u32,
+            // a house with another room in it is another house
+            w.day * (id == MapId::Mine) as u32 + w.p.house as u32 * (id == MapId::FarmHouse) as u32,
         )
     }
     fn lifted(w: &World, id: MapId) -> usize {
+        if id == MapId::FarmHouse {
+            // new paper on the walls, or a new room
+            let d = w.home.decor.iter().fold(0, |k, d| k * 101 + d.paper as usize * 10 + d.floor as usize);
+            return d;
+        }
         if id != MapId::Farm {
             return 0;
         }

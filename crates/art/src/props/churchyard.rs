@@ -228,7 +228,7 @@ fn grave(var: u32, season: usize, lit: bool) -> Img {
 }
 
 /// The roofed gate: four tiles across, the middle two open.
-fn lychgate(lit: bool) -> Img {
+fn lychgate(lit: bool, season: usize) -> Img {
     let mut im = Img::new(76, 66);
     let wood = 0x8a6242;
     for x in [8, 60] {
@@ -259,7 +259,15 @@ fn lychgate(lit: bool) -> Img {
                 l = 1.6 - y as f32 * 1.6
             }
             let moss = noise(x as f32 / 7.0, y as f32 / 4.0, 29) > 0.68;
-            im.set(x, 5 + y, tone(rgb(if moss { 0x71864c } else { 0x6c645c }), l))
+            let edge = 15 + (noise(x as f32 / 8.0, 2.0, 30) * 7.0) as i32;
+            let c = match edge - y {
+                _ if season != 3 => tone(rgb(if moss { 0x71864c } else { 0x6c645c }), l),
+                2.. => rgb(if y < 2 { 0xffffff } else { 0xeaf0f9 }),
+                1 => rgb(0xcfdcf0),
+                0 => rgb(0xa8bce0),
+                _ => tone(rgb(0x6c645c), l),
+            };
+            im.set(x, 5 + y, c)
         }
     }
     for x in 2..74 {
@@ -386,7 +394,17 @@ fn crypt(season: usize) -> Img {
         let ins = (18 - y) / 4;
         for x in 2 + ins..54 - ins {
             let l = 0.9 - y as f32 * 0.07 - ((y % 6 == 5) as i32 + ((x + y / 6 * 5) % 12 == 0) as i32) as f32 * 1.2;
-            im.set(x, 8 + y, tone(rgb(0x747474), l))
+            let deep = 12 + (noise(x as f32 / 7.0, 1.0, 34) * 5.0) as i32;
+            im.set(
+                x,
+                8 + y,
+                match deep - y {
+                    _ if season != 3 => tone(rgb(0x747474), l),
+                    1.. => rgb(if y == 0 { 0xffffff } else { 0xecf2fc }),
+                    0 => rgb(0xa8bce0),
+                    _ => tone(rgb(0x747474), l),
+                },
+            )
         }
     }
     for y in 0..18 {
@@ -409,6 +427,15 @@ fn crypt(season: usize) -> Img {
                     },
                 ),
             )
+        }
+    }
+    if season == 3 {
+        for y in 0..18 {
+            let half = y as f32 * 1.35;
+            for x in [(28.0 - half) as i32, (27.0 + half) as i32] {
+                im.rect(x - 1, 8 + y, 3, 1, rgb(0xf4f8ff));
+                im.rect(x - 1, 9 + y, 3, 1, rgb(0xc0d0ec))
+            }
         }
     }
     im.rect(2, 26, 52, 3, tone(s, 1.0));
@@ -464,7 +491,7 @@ pub(super) fn draw(a: &Ask) -> Option<Img> {
             }
             return Some(im);
         }
-        "lychgate" => lychgate(a.lit),
+        "lychgate" => lychgate(a.lit, a.season),
         "keeper" => keeper(a.lit),
         "crypt" => crypt(a.season),
         _ => return None,

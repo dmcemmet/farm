@@ -371,6 +371,8 @@ impl World {
             p
         };
         let alive = m.mons.iter().filter(|m| !m.dead).count();
+        // near the top the way down is easier to come by
+        let early = 0.04 * (1.0 - m.floor as f32 / 12.0).max(0.0);
         let p = match m.kind {
             FloorKind::Arena => {
                 if alive == 0 {
@@ -381,7 +383,7 @@ impl World {
             }
             FloorKind::Lever | FloorKind::Boss => 0.0,
             _ if from_kill => 0.15,
-            _ => 0.02 + luck * 0.2 + 1.0 / (rocks as f32 + 1.0) + if alive == 0 { 0.04 } else { 0.0 },
+            _ => 0.02 + early + luck * 0.2 + 1.0 / (rocks as f32 + 1.0) + if alive == 0 { 0.04 } else { 0.0 },
         } + if self.p.perk("spelunker") && !from_kill && m.kind == FloorKind::Normal { 0.04 } else { 0.0 }
             + if !from_kill && m.kind == FloorKind::Normal && self.charm("canary_feather") { 0.03 } else { 0.0 };
         if self.rng.chance(p)

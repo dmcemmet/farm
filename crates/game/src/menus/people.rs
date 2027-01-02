@@ -3,7 +3,7 @@ use super::*;
 
 pub(crate) fn face(cx: &mut Cx, w: &World, i: usize, x: i32, y: i32) {
     // the head from the walking sprite
-    let l = &w.look(i);
+    let l = &w.everyday(i);
     let s = cx.sprite("head", &[i as u32], || art::chars::face(l));
     cx.put(s, x, y);
 }
@@ -12,7 +12,7 @@ pub(crate) fn face(cx: &mut Cx, w: &World, i: usize, x: i32, y: i32) {
 fn story(cx: &mut Cx, w: &mut World, b: R, i: usize, mem: &mut Mem) -> Out {
     w.fresh.remove(&i);
     let d = &DATA.npcs[i];
-    crate::hud::bust(cx, &w.look(i), "", b.x + 3, b.y + 5);
+    crate::hud::bust(cx, &w.everyday(i), "", b.x + 3, b.y + 5);
     let mut y = b.y + 108;
     for l in font::fold(&d.name, 98) {
         cx.raw(b.x + 5, y, &l, INK);
@@ -101,7 +101,7 @@ pub(super) fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         cx.para(x + 8, b.y + 10, 150, "You haven't met yet. Say hello when you see them around the town.", SOFT);
         return Out::Stay;
     }
-    let l = &w.look(i);
+    let l = &w.everyday(i);
     crate::hud::bust(cx, l, "", x + 3, b.y + 5);
     let tx = x + 104;
     let tw = b.x2() - tx - 5;
