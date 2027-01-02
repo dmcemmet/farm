@@ -199,6 +199,7 @@ fn sources(i: ItemId) -> Vec<String> {
             "quiet_bell" => &["the altar in the [temple](@/places.md#temple)"],
             "sluice_wheel" => &["Emeric, for [the Undersluice](@/mine.md)"],
             "chapel_bell" => &["the last room of [the Undersluice](@/mine.md)"],
+            _ if sim::farm::plan_for(i).is_some() => &["[Bram's workshop](@/plots.md)"],
             _ if d.cat == Cat::Tool && blade(k).is_none() => &["yours from the first day"],
             _ => &[],
         }

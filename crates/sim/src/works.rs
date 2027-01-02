@@ -229,9 +229,9 @@ impl World {
             let short = n - given[i].min(*n);
             let k = match item {
                 Some(it) => {
-                    let k = short.min(self.p.count(*it));
+                    let k = short.min(self.stock(*it));
                     if k > 0 {
-                        self.p.take(*it, k);
+                        self.spend(*it, k)
                     }
                     k
                 }

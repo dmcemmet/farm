@@ -74,12 +74,15 @@ impl World {
                 _ => return None,
             });
         }
-        if m == MapId::Farm {
+        if m.tilled() {
             if let Some(Soil { crop: Some(c), .. }) = self.soil.get(&t) {
                 if c.ripe() {
                     return Some(format!("Harvest {}", c.item.def().name));
                 }
             }
+        }
+        if let Some(h) = self.pond_hint(t) {
+            return Some(h.into());
         }
         if self.p.seat.is_some() {
             return None;
@@ -151,11 +154,11 @@ impl World {
         if self.interact_obj(x, y) {
             return;
         }
-        if m == MapId::Farm && self.soil.get(&t).is_some_and(|s| s.crop.as_ref().is_some_and(|c| c.ripe())) {
+        if m.tilled() && self.soil.get(&t).is_some_and(|s| s.crop.as_ref().is_some_and(|c| c.ripe())) {
             self.harvest(x, y);
             return;
         }
-        if self.p.seat.is_some() {
+        if self.p.seat.is_some() || self.use_pond(t) {
             return;
         }
         if self.wants_filling(t) {

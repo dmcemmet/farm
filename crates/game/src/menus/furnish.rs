@@ -542,5 +542,5 @@ pub(super) fn looks(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem, outside: bo
 }
 
 pub(super) fn build_tabs(cx: &mut Cx, b: R, on: &mut usize) {
-    tabs(cx, b, &["Building", "Furniture", "Decorating", "Outside"], on)
+    tabs(cx, b, &["Building", "Furniture", "Decorating", "Outside", "Plots"], on)
 }

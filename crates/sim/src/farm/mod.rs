@@ -10,9 +10,11 @@ mod animals;
 pub mod cellar;
 mod land;
 mod night;
+mod plots;
 pub use animals::*;
 pub use cellar::*;
 pub use land::*;
+pub use plots::*;
 
 /// Advance a crop by a day.
 pub fn grow(c: &mut Crop) {

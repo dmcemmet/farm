@@ -212,7 +212,7 @@ pub(super) fn works(cx: &mut Cx, w: &mut World, id: &str) -> Out {
         for (i, (item, n)) in World::work_needs(s).into_iter().enumerate() {
             let got = w.work_given(s, i);
             let have = match item {
-                Some(k) => w.p.count(k),
+                Some(k) => w.stock(k),
                 None => w.p.gold.max(0) as u32,
             };
             any |= got < n && have > 0;

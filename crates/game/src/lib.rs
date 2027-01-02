@@ -556,7 +556,9 @@ impl Game {
             hint = self.w.hint(t).map(|h| (h, self.hint_button(inp.device, near, t)));
             let t = self.w.work_tile(aim);
             let over = aim.map(tile).filter(|t| self.clickable(*t));
-            if self.w.placing() && over.is_none_or(|o| o == t || self.w.hint(o).is_none()) {
+            if self.w.plan_in_hand().is_some() {
+                None
+            } else if self.w.placing() && over.is_none_or(|o| o == t || self.w.hint(o).is_none()) {
                 Some((t, Mark::Place))
             } else if let Some(o) = over {
                 Some((o, Mark::Hover))
@@ -567,6 +569,13 @@ impl Game {
         } else {
             None
         };
+        self.view.lay_out(&self.w, aim.filter(|_| show));
+        if let Some(l) = self.view.lay.as_ref().filter(|_| show) {
+            hint = Some(match l.ok {
+                Ok(()) => ("Build It Here".into(), inp.device.icon(Act::Use)),
+                Err(e) => (e.into(), ""),
+            })
+        }
         self.shown = hint.as_ref().map(|h| h.1);
         // animation time only advances in visible steps, which is what lets still frames be skipped
         let t = (self.clock * 16.0).floor() / 16.0;
@@ -969,7 +978,7 @@ impl Game {
             self.pressed_at = None
         }
         c.quick = self.held_use && self.pressed_at.is_none();
-        if let Some(t) = on.filter(|_| self.w.fishing.is_none() && self.w.scene.is_none()) {
+        if let Some(t) = on.filter(|_| self.w.plan_in_hand().is_none() && self.w.fishing.is_none() && self.w.scene.is_none()) {
             let plain = |h: &String| h != "Shake" && h != "Search the Water";
             let fight = self.fighting();
             if left && self.plain(t) {

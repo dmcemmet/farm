@@ -18,6 +18,7 @@ mod eel;
 mod fight;
 mod ground;
 mod light;
+mod lots;
 mod people;
 mod plots;
 mod scenery;
@@ -64,6 +65,8 @@ pub struct View {
     pub cam: (f32, f32),
     /// What the camera looks at instead of you, in world pixels.
     pub gaze: Option<(f32, f32)>,
+    /// The building you're choosing a place for.
+    pub lay: Option<lots::Lay>,
     pub bits: Vec<Bit>,
     pub nums: Vec<Num>,
     /// What, where, for how long already, how big, and the colour.
@@ -121,6 +124,7 @@ impl Default for View {
         View {
             cam: (0.0, 0.0),
             gaze: None,
+            lay: None,
             bits: vec![],
             nums: vec![],
             marks: vec![],
@@ -518,7 +522,7 @@ impl View {
             .ground(),
         );
 
-        if id == MapId::Farm {
+        if id.tilled() {
             self.field(w, &mut c, ticks)
         }
         self.props(w, &mut c, season, lit, dusk, t);
@@ -545,6 +549,7 @@ impl View {
         if let Some((at, good)) = target {
             Self::marker(w, &mut c, at, good)
         }
+        self.ghost(&mut c, season);
         if let Some(fi) = &w.fishing {
             self.fishing(w, fi, &mut c, t)
         }

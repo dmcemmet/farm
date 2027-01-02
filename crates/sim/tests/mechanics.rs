@@ -336,8 +336,14 @@ fn gifts_and_romance_lead_to_a_wedding() {
     w.p.house = 1;
     give(&mut w, "moth_pendant");
     assert!(w.flag("engaged") && w.p.spouse.is_none());
+    // "In three days. I can't wait."
+    while w.chat.is_some() {
+        w.chat_advance(0)
+    }
     for _ in 0..4 {
         next_day(&mut w);
+        // not before seven
+        w.min = 420.0;
         w.pass_time(20.0);
         if w.scene.is_some() {
             finish_scene(&mut w)

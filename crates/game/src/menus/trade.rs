@@ -67,7 +67,7 @@ pub(super) fn smith(cx: &mut Cx, w: &mut World) -> Out {
             cx.text(ra.x + 134, y + 6, "▶", SOFT);
             cx.tool_icon(t, tier + 1, ra.x + 144, y + 2);
             cx.icon(it(bar), ra.x + 178, y + 2);
-            let h = w.p.count(it(bar));
+            let h = w.stock(it(bar));
             cx.text(ra.x + 196, y + 6, &format!("{h}/{n}"), if h >= n { GREEN } else { RED });
             cx.gold_r(ra.x2() - 6, y + 6, g, if w.p.gold >= g { INK } else { RED });
             if q.click {
@@ -108,10 +108,53 @@ pub(super) fn build(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
         1 => furnish::buy(cx, w, c, mem),
         2 => furnish::looks(cx, w, c, mem, false),
         3 => furnish::looks(cx, w, c, mem, true),
+        4 => plans(cx, w, c),
         _ => return works_on(cx, w, a, b, c),
     }
     purse(cx, w, b);
     foot(cx, a, b, &[(Act::Interact, "Buy"), (Act::Back, "Leave")])
+}
+
+/// Plans for what you can put wherever you like.
+fn plans(cx: &mut Cx, w: &mut World, b: R) {
+    for (i, d) in sim::farm::DESIGNS.iter().enumerate() {
+        let c = r(b.x + 12, b.y + 6 + i as i32 * 39, b.w - 16, 37);
+        let q = cx.row(key("pl", &[i as u32]), c);
+        cx.text(c.x + 5, c.y + 1, d.name, INK);
+        cx.text(c.x + 5, c.y + 12, d.about, SOFT);
+        let say = |cx: &mut Cx, s: &str, col| cx.text(c.x + 5, c.y + 25, s, col);
+        let held = w.p.count(it(&format!("plan_{}", d.id))) > 0;
+        match w.plots.get(d.id) {
+            None if w.rank() < d.rank => {
+                say(cx, "Bram needs a higher town rank for this.", FAINT);
+            }
+            None => {
+                let mut x = c.x + 4;
+                for (m, n) in d.needs {
+                    cx.icon(it(m), x, c.y + 20);
+                    let h = w.stock(it(m));
+                    x = cx.text(x + 18, c.y + 25, &format!("{h}/{n}"), if h >= *n { GREEN } else { RED }) + 8
+                }
+                cx.text(x + 6, c.y + 25, &format!("{} days", d.days), SOFT);
+                cx.gold_r(c.x2() - 6, c.y + 1, d.gold, if w.p.gold >= d.gold { INK } else { RED });
+            }
+            Some(p) if p.at.is_some() && w.day < p.ready => {
+                say(cx, &format!("Building: ready {}", date(p.ready)), BLUE);
+            }
+            Some(p) if p.at.is_some() => {
+                say(cx, "It stands. Take the plan if you'd like it moved: that's free.", GREEN);
+            }
+            Some(_) if held => {
+                say(cx, "You have the plan. Choose a place for it on your farm.", BLUE);
+            }
+            Some(_) => {
+                say(cx, "Paid for. Take another copy of the plan.", BLUE);
+            }
+        }
+        if q.click {
+            w.buy_plan(d);
+        }
+    }
 }
 
 /// What he builds on the farm.
@@ -135,7 +178,7 @@ fn works_on(cx: &mut Cx, w: &mut World, a: R, all: R, b: R) -> Out {
                 let mut x = c.x + 4;
                 for (m, n) in mats {
                     cx.icon(it(m), x, y + 20);
-                    let h = w.p.count(it(m));
+                    let h = w.stock(it(m));
                     x = cx.text(x + 18, y + 25, &format!("{h}/{n}"), if h >= n { GREEN } else { RED }) + 8
                 }
                 cx.text(x + 6, y + 25, &format!("{d} days"), SOFT);

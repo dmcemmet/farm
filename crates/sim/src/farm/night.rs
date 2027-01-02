@@ -5,6 +5,8 @@ impl World {
     /// Finish the day: ship goods, grow things, roll the weather, wake up.
     pub fn end_day(&mut self, passed_out: bool) {
         self.holes.clear();
+        self.miss_date();
+        self.beds_for(false);
         let mut sum = Summary { passed_out, ..Default::default() };
         self.sell_shipped(&mut sum);
         if passed_out {
@@ -32,19 +34,25 @@ impl World {
         self.fest_done = None;
 
         let season = self.season();
-        self.grow_beds(new_season, &mut sum);
+        self.grow_beds(new_season, false, &mut sum);
         if new_season {
             sum.notes.push(format!("{} has come to Wickmere.", SEASONS[season]))
         }
 
+        self.sprinkle(MapId::Farm);
         self.tend_farm();
+        // and everything again under glass, where there are no seasons
+        self.beds_for(true);
+        self.grow_beds(false, true, &mut sum);
+        self.sprinkle(MapId::Greenhouse);
+        self.beds_for(false);
         self.age_casks();
         for (id, m) in &mut self.objs {
-            let cool = if *id == MapId::Cellar { 1.25 } else { 1.0 };
+            let pace = World::pace_of(*id);
             for o in m.values_mut() {
                 if let Obj::Machine { id, left, .. } = o {
                     if id.key() != "cask" {
-                        *left -= 480.0 * cool
+                        *left -= 480.0 * pace
                     }
                 }
             }
@@ -68,6 +76,7 @@ impl World {
                 }
             }
         }
+        self.plots_overnight(&mut sum);
         self.spawn_forage();
 
         self.animals_overnight(&mut sum);
@@ -141,7 +150,7 @@ impl World {
         self.add_renown(sum.renown);
     }
     /// Every bed on the farm, a day further on: crops, crows, and the grass coming in from the edges.
-    fn grow_beds(&mut self, new_season: bool, sum: &mut Summary) {
+    fn grow_beds(&mut self, new_season: bool, glass: bool, sum: &mut Summary) {
         let season = self.season();
         let retain = self.p.perk("dew");
         let keys: Vec<_> = self.soil.keys().copied().collect();
@@ -174,7 +183,8 @@ impl World {
                     if new_season && !c.def().seasons[season] {
                         c.dead = true
                     }
-                    if planted > 15
+                    if !glass
+                        && planted > 15
                         && crows < 3
                         && self.rng.chance(0.004)
                         && !scare.iter().any(|p| (p.0 - k.0).pow(2) + (p.1 - k.1).pow(2) <= 64)
@@ -188,7 +198,7 @@ impl World {
             let open = [(0, 1), (1, 0), (0, -1), (-1, 0)].iter().filter(|d| !beds.contains(&(k.0 + d.0, k.1 + d.1))).count();
             if s.crop.is_some() {
                 s.wild = 0
-            } else if season != 3 && dice.chance(0.22 + 0.1 * open as f32) {
+            } else if !glass && season != 3 && dice.chance(0.22 + 0.1 * open as f32) {
                 s.wild += 1
             }
             let keep = s.wild <= WILD;
@@ -203,7 +213,30 @@ impl World {
             sum.notes.push(format!("Crows ate {crows} of your crops. A scarecrow would help."))
         }
     }
-    /// Sprinklers, bees and trees.
+    /// The sprinklers of a field, or of the greenhouse.
+    fn sprinkle(&mut self, m: MapId) {
+        let all = self.objs.get(&m).into_iter().flatten();
+        let all: Vec<_> = all
+            .filter_map(|(t, o)| match o {
+                Obj::Machine { id, .. } if id.key().starts_with("sprinkler") => Some((*t, id.key())),
+                _ => None,
+            })
+            .collect();
+        for (t, k) in all {
+            let v = sprinkled(k, t);
+            self.wet(&v);
+            if k == "sprinkler_feed" {
+                for t in &v {
+                    if let Some(so) = self.soil.get_mut(t) {
+                        if so.fert.is_none() && so.crop.is_none() {
+                            so.fert = Some(it("fertilizer"))
+                        }
+                    }
+                }
+            }
+        }
+    }
+    /// Bees and trees.
     fn tend_farm(&mut self) {
         let season = self.season();
         let farm: Vec<((i32, i32), Obj)> =
@@ -211,19 +244,6 @@ impl World {
         for ((x, y), o) in farm {
             match o {
                 Obj::Machine { id, input, out, left } => match id.key() {
-                    k if k.starts_with("sprinkler") => {
-                        let v = sprinkled(k, (x, y));
-                        self.wet(&v);
-                        if k == "sprinkler_feed" {
-                            for t in &v {
-                                if let Some(so) = self.soil.get_mut(t) {
-                                    if so.fert.is_none() && so.crop.is_none() {
-                                        so.fert = Some(it("fertilizer"))
-                                    }
-                                }
-                            }
-                        }
-                    }
                     "bee_house" if season != 3 && out.is_none() => {
                         let k = format!("bee_{x}_{y}");
                         let d = *self.stats.get(&k).unwrap_or(&0) + 1;
@@ -365,7 +385,7 @@ impl World {
         }
     }
 
-    pub(super) fn wet(&mut self, v: &[(i32, i32)]) {
+    pub(crate) fn wet(&mut self, v: &[(i32, i32)]) {
         for p in v {
             if let Some(s) = self.soil.get_mut(p) {
                 s.water = true
@@ -437,6 +457,7 @@ impl World {
         self.hunter_night();
         self.place_npcs_for_day();
         self.place_animals();
+        self.spouse_helps();
         self.roll_requests();
         self.pin_notices();
         if self.weather == Weather::Heat {

@@ -554,10 +554,16 @@ Ja bym chcia{ł|ła}. | Podaj mu ten dobry ręcznik.
 ...No. Dobrze. Włożę teraz na chwilę głowę pod wodę.
 Ty zawsze wiesz, jakie narzędzie podać.
 [wedding]
+Stój spokojnie, skarbie. Kwiatek masz do góry nogami. O, już.
+Zimne ręce? Ja też miałam. Przejdzie, jak tylko zobaczysz, kto czeka.
+Ktoś z tyłu mówi „ciii” i całe miasteczko się odwraca.
 Witajcie, kochani! Jesteśmy tu, bo tych dwoje od miesięcy się w siebie wpatruje i wreszcie możemy coś z tym zrobić.
-Miała być cała przemowa. Nie ma jej. Popatrzy{łeś|łaś} na mnie i po prostu znikła.
+A ty, @? Spokojnie, nikt się nie spieszy. | Zawsze będę do ciebie wracać. | Zawsze zostawię ci ostatnią bułkę. | Zapytaj mnie znowu za pięćdziesiąt lat.
 A więc na rzekę, na grań i na lampę między nimi: jesteście małżeństwem!
 Całujcie się już! Młodsza się nie robię!
+Całujecie się. Z dachu sklepu zrywają się naraz wszystkie mewy.
+Gus gotował trzy dni. Nikt nie umie znaleźć końca stołu.
+Gdy wracacie do domu, jest już ciemno. Świeci się tylko w oknie kuchni. Ktoś był tu przed wami i zapalił lampę.
 [meteor]
 Za grań spada smuga zielonego światła i nuci akord, który prawie rozpoznajesz.
 W trawie u twoich stóp ląduje coś małego i ciepłego.

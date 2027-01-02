@@ -14,6 +14,7 @@ macro_rules! named { ($(#[$doc:meta])* $e:ident: $($v:ident),* $(,)?) => {
 pub(crate) use named;
 
 pub mod arms;
+pub mod courting;
 pub mod data;
 pub mod drill;
 pub mod duel;

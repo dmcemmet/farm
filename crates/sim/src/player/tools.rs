@@ -28,7 +28,7 @@ impl World {
     pub fn can_fill(&self, (x, y): (i32, i32)) -> bool {
         self.wet_at(self.p.map, x, y)
             || self.frozen(self.p.map) && self.holes.contains(&(x, y))
-            || self.prop_at(self.p.map, x, y).is_some_and(|p| matches!(p.kind.as_str(), "well" | "pump"))
+            || self.prop_at(self.p.map, x, y).is_some_and(|p| matches!(p.kind.as_str(), "well" | "pump" | "lilypool"))
     }
     pub(super) fn fill_can(&mut self, t: (i32, i32)) {
         if self.p.water < self.can_holds() {
@@ -41,7 +41,7 @@ impl World {
     /// Whether a tool would do anything there, so that holding the button down never wastes a swing.
     pub(super) fn worth(&self, key: &str, (x, y): (i32, i32)) -> bool {
         let m = self.p.map;
-        let farm = m == MapId::Farm;
+        let farm = m.tilled();
         let o = self.obj(m, x, y);
         let shrub = |x: i32, y: i32| {
             farm && !self.cleared.contains(&(x, y))
@@ -81,7 +81,7 @@ impl World {
 
     /// Nothing in front of the hoe or the can but beds that have had it.
     fn soil_done(&self, key: &str, t: (i32, i32), charge: u8) -> bool {
-        self.p.map == MapId::Farm
+        self.p.map.tilled()
             && charge_area(charge.min(self.p.tier(key)), t, self.p.dir)
                 .into_iter()
                 .all(|t| self.soil.get(&t).is_some_and(|s| key == "hoe" && s.wild == 0 || key == "can" && s.water))
@@ -178,14 +178,14 @@ impl World {
                         continue;
                     }
                     // whatever is growing there comes up with the sod
-                    if m == MapId::Farm && matches!(self.obj(m, x, y), Some(Obj::Weed(_) | Obj::Grass(_))) {
+                    if m.tilled() && matches!(self.obj(m, x, y), Some(Obj::Weed(_) | Obj::Grass(_))) {
                         self.cut(x, y);
                     }
                     if self.till(x, y) {
                         n += 1;
                     }
                 }
-                if n == 0 && m == MapId::Farm && self.path_at(t.0, t.1) && self.obj(m, t.0, t.1).is_none() {
+                if n == 0 && m.tilled() && self.path_at(t.0, t.1) && self.obj(m, t.0, t.1).is_none() {
                     self.toast("The path is packed too hard for a hoe. A pickaxe will break it, given time.");
                     self.sfx("clink");
                 }
@@ -198,7 +198,7 @@ impl World {
             "can" => {
                 let mut n = 0;
                 for (x, y) in charge_area(charge.min(tier), t, self.p.dir) {
-                    if m != MapId::Farm || self.p.water == 0 {
+                    if !m.tilled() || self.p.water == 0 {
                         break;
                     }
                     if let Some(s) = self.soil.get_mut(&(x, y)) {
@@ -244,26 +244,26 @@ impl World {
 
     /// Ground a hoe would turn over. What grows wild on it comes up with the sod.
     fn tillable(&self, x: i32, y: i32) -> bool {
-        if self.p.map != MapId::Farm
+        if !self.p.map.tilled()
             || self.soil.get(&(x, y)).is_some_and(|s| s.wild == 0 || s.crop.is_some())
-            || self.obj(MapId::Farm, x, y).is_some_and(|o| !matches!(o, Obj::Weed(_) | Obj::Grass(_)))
+            || self.obj(self.p.map, x, y).is_some_and(|o| !matches!(o, Obj::Weed(_) | Obj::Grass(_)))
         {
             return false;
         }
-        let shrub = static_map(MapId::Farm).props.iter().any(|p| p.plant() && p.covers(x, y));
-        if self.farm_building_blocks(x, y)
-            || !shrub && self.tile_blocked(MapId::Farm, x, y, false)
-            || !matches!(static_map(MapId::Farm).at(x, y), G::Grass | G::Meadow | G::Dirt)
+        let shrub = static_map(self.p.map).props.iter().any(|p| p.plant() && p.covers(x, y));
+        if self.p.map == MapId::Farm && self.farm_building_blocks(x, y)
+            || !shrub && self.tile_blocked(self.p.map, x, y, false)
+            || !matches!(static_map(self.p.map).at(x, y), G::Grass | G::Meadow | G::Dirt)
         {
             return false;
         }
-        if static_map(MapId::Farm).props.iter().any(|p| !p.plant() && p.covers(x, y)) {
+        if static_map(self.p.map).props.iter().any(|p| !p.plant() && p.covers(x, y)) {
             return false;
         }
-        !self.path_at(x, y)
+        self.p.map != MapId::Farm || !self.path_at(x, y)
     }
     pub fn till(&mut self, x: i32, y: i32) -> bool {
-        if self.obj(MapId::Farm, x, y).is_some() || !self.tillable(x, y) {
+        if self.obj(self.p.map, x, y).is_some() || !self.tillable(x, y) {
             return false;
         }
         // a bed the grass is taking back only wants turning over
@@ -274,7 +274,7 @@ impl World {
             return true;
         }
         self.clear_plants(x, y);
-        let wet = self.raining();
+        let wet = self.raining() && self.p.map == MapId::Farm;
         self.soil.insert((x, y), Soil { water: wet, ..Default::default() });
         self.fx("till", x, y);
         self.count("till", 1);
@@ -329,7 +329,7 @@ impl World {
                 true
             }
             _ => {
-                if m == MapId::Farm {
+                if m.tilled() {
                     if let Some(s) = self.soil.get(&(x, y)) {
                         if let Some(c) = &s.crop {
                             if c.dead {
@@ -488,7 +488,7 @@ impl World {
                 self.cut(x, y);
             }
             Some(Obj::Machine { .. } | Obj::Chest(_) | Obj::Deco(_)) => self.pick_up_object(x, y),
-            None if m == MapId::Farm => {
+            None if m.tilled() => {
                 if let Some(s) = self.soil.get(&(x, y)) {
                     if s.crop.as_ref().is_none_or(|c| c.dead) {
                         self.soil.remove(&(x, y));

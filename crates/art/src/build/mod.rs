@@ -7,12 +7,15 @@ mod farmstead;
 mod flowers;
 mod listening;
 mod outskirts;
+mod plots;
 mod reed;
 pub mod signs;
 pub mod terrace;
 mod trim;
 mod village;
 mod wreck;
+
+pub use plots::pond;
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum Wall {
@@ -1068,6 +1071,7 @@ pub fn chimney_at(kind: &str) -> Option<(i32, i32)> {
         "stilthouse" => (26, 10),
         "florist" => (84, 12),
         "school" => (132, 14),
+        "workshed" => (89, 9),
         _ => return None,
     })
 }
@@ -1109,6 +1113,9 @@ pub fn height(kind: &str) -> Option<i32> {
         "hulk" => 146,
         "coop" => 106,
         "barn" => 130,
+        "greenhouse" => 122,
+        "storehouse" => 106,
+        "workshed" => 102,
         _ => return None,
     })
 }
@@ -1144,6 +1151,9 @@ fn heights_are_right() {
         "hulk",
         "coop",
         "barn",
+        "greenhouse",
+        "storehouse",
+        "workshed",
     ] {
         assert_eq!(height(k), building(k, 0, 0, false).map(|b| b.0.h), "{k}");
     }
@@ -1157,6 +1167,8 @@ pub fn building(kind: &str, var: u32, season: usize, lit: bool) -> Option<(Img, 
         let w = im.w;
         match kind {
             "listening" => drift(&mut im, (39, 148), 0..62, 24, 741),
+            // glass is warm, and keeps it only along the ridge
+            "greenhouse" => drift(&mut im, (12, w - 12), 4..30, 13, 745),
             "tent" => drift(&mut im, (4, w - 4), 11..50, 15, 742),
             "hulk" => {
                 drift(&mut im, (4, 62), 20..90, 9, 743);
@@ -1234,6 +1246,9 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "hermitage" => (6, 4, 24, 3),
         "coop" => (6, 4, 30, 2),
         "barn" => (8, 5, 38, 3),
+        "greenhouse" => (8, 5, 30, 3),
+        "storehouse" => (7, 4, 30, 3),
+        "workshed" => (6, 4, 26, 2),
         _ => return None,
     };
     let (w, h) = (fw * 16 + 16, fh * 16 + up + 12); // the front wall has to be taller than the people
@@ -1267,6 +1282,9 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "hulk" => wreck::hulk,
         "hermitage" => outskirts::hermitage,
         "coop" => farmstead::coop,
+        "greenhouse" => plots::greenhouse,
+        "storehouse" => plots::storehouse,
+        "workshed" => plots::workshed,
         _ => farmstead::barn,
     };
     raise(&mut b, &lot);

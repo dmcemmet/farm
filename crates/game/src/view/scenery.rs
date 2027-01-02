@@ -482,6 +482,7 @@ impl View {
                     c.light(x * 16 + 16, (y + bh) * 16 - 12, 30, 0xffc060, 120)
                 }
             }
+            self.lots(w, c, season, lit, dusk, t);
             for (k, lv, x, y, bw, bh) in [("coop", w.coop, 55, 13, 6, 4), ("barn", w.barn, 63, 12, 8, 5)] {
                 if w.prop_stage(id, k) != sim::works::Stage::Done {
                     self.unmended(w, c, id, k, lv as u32, (x, y, bw, bh), season, lit, dusk);

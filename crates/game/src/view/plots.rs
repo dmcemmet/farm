@@ -46,7 +46,7 @@ impl View {
         if self.trod != here {
             self.trod = here;
             let crop = w.soil.get(&here.1).is_some_and(|s| s.crop.is_some());
-            if here.0 == MapId::Farm && w.p.moving && crop && w.p.z <= 0.0 {
+            if here.0.tilled() && w.p.moving && crop && w.p.z <= 0.0 {
                 self.touch(here.1, Stir::Brushed(if w.p.dir == Dir::Left { -1 } else { 1 }))
             }
         }

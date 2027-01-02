@@ -67,6 +67,14 @@ Most of these do something if you go up to them. A bath gives back 30 stamina, o
 | Easel | 1 by 1 | 900g |
 | Cat Basket | 1 by 1 | 1,200g |
 | Telescope | 1 by 1 | 5,000g |
+| Maren's Ship Model | 1 by 1 | moves in with [the one you marry](friendship.md#courting) |
+| Rowan's Carvings | 1 by 1 | moves in with [the one you marry](friendship.md#courting) |
+| Sable's Star Chart | 1 by 1 | moves in with [the one you marry](friendship.md#courting) |
+| Toby's Dough Table | 2 by 1 | moves in with [the one you marry](friendship.md#courting) |
+| Juniper's Specimens | 2 by 1 | moves in with [the one you marry](friendship.md#courting) |
+| Caspian's Lute | 1 by 1 | moves in with [the one you marry](friendship.md#courting) |
+| Linnea's Cabinet | 1 by 1 | moves in with [the one you marry](friendship.md#courting) |
+| Emeric's Anvil | 1 by 1 | moves in with [the one you marry](friendship.md#courting) |
 
 ## Walls, floors and the outside
 

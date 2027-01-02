@@ -52,4 +52,12 @@ Everybody has at least a hundred things to say, depending on how well they know 
 1. Single neighbours stop at eight hearts until you're a couple. Each has a scene of their own at two hearts and another at six.
 2. Once somebody is at six hearts, Mina stocks the <img src="img/items/bouquet.png" alt="" width="24">&nbsp;[Bouquet](items.md#bouquet). Give it at seven hearts or more.
 3. At ten hearts, give them a <img src="img/items/moth_pendant.png" alt="" width="24">&nbsp;[Moth Pendant](items.md#moth_pendant) from Zephyrine's cart (5000g). Your farmhouse needs to have been made bigger once.
-4. The wedding is three days later, on the farm road, and everybody comes. They move in with you, and still go to the inn on Fridays.
+4. Choose the day: in three days, a week or two weeks. If you need longer, talk to them twice in a day and ask. The wedding starts when you're on the farm or in the town between 7:00 and 20:00, and never on a festival.
+
+### Evenings out
+
+Talk to your sweetheart, or the one you married, a second time in the same day, before 19:00, and you can ask if they're free. They'll be waiting from 18:00 to 23:00: on the pier, in the clearing in the Whisperwood, at the lookout on Hollow Ridge, in the tea room, or on your porch. Only the tea room will do in the rain, and the clearing and the porch are too cold in winter. An evening out is worth 60 points, and there have to be two nights between one and the next. If you don't turn up, nobody minds.
+
+### Married
+
+They move in, and bring one thing of their own, which you can put where you like. On Mondays, Wednesdays, Thursdays and Fridays they go to work as they always did. They're at the inn on Friday night, see their own people on Sunday afternoon, and sleep at home. Every morning they'll have done something: watered up to 24 plants, been round the animals, or left something in your bag. Once a year, on the day, be at home after 18:00 for supper, and you'll have 5 more stamina for good.

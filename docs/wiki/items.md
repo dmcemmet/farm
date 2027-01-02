@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-494 things. Prices are for plain quality; silver, gold and lucent fetch 1.25, 1.5 and 2 times as much.
+498 things. Prices are for plain quality; silver, gold and lucent fetch 1.25, 1.5 and 2 times as much.
 
 [Crops](#crops) · [Flowers](#flowers) · [Fruit](#fruit) · [Seeds and saplings](#seeds-and-saplings) · [Compost](#compost) · [Wild food and beach finds](#wild-food-and-beach-finds) · [Fish](#fish) · [From animals](#from-animals) · [Artisan goods](#artisan-goods) · [Dishes](#dishes) · [Materials](#materials) · [Ore, bars and gems](#ore-bars-and-gems) · [Relics](#relics) · [From monsters](#from-monsters) · [Machines and furniture](#machines-and-furniture) · [Tools, weapons and keepsakes](#tools-weapons-and-keepsakes)
 
@@ -579,3 +579,7 @@
 | <img src="img/items/keepers_mantle.png" alt="" width="48"> | <a id="keepers_mantle"></a>**Keeper's Mantle**<br>*Alder wore it for thirty years. He says that it does better when it isn't worn alone.* | – |  | the scene [That's Enough, Alder](story.md) |  |
 | <img src="img/items/sluice_wheel.png" alt="" width="48"> | <a id="sluice_wheel"></a>**Tom's Wheel**<br>*Two halves, and a seam of new iron down the middle.* | – |  | Emeric, for [the Undersluice](mine.md) |  |
 | <img src="img/items/chapel_bell.png" alt="" width="48"> | <a id="chapel_bell"></a>**Chapel Bell**<br>*It says REEDMERE round the rim.* | – |  | the last room of [the Undersluice](mine.md) |  |
+| <img src="img/items/plan_workshed.png" alt="" width="48"> | <a id="plan_workshed"></a>**Plan: Workshed**<br>*Hold it on your farm, choose a place, and use it. Bram will do the rest.* | – |  | [Bram's workshop](plots.md) |  |
+| <img src="img/items/plan_storehouse.png" alt="" width="48"> | <a id="plan_storehouse"></a>**Plan: Storehouse**<br>*Hold it on your farm, choose a place, and use it. Bram will do the rest.* | – |  | [Bram's workshop](plots.md) |  |
+| <img src="img/items/plan_fishpond.png" alt="" width="48"> | <a id="plan_fishpond"></a>**Plan: Fish Pond**<br>*Hold it on your farm, choose a place, and use it. Bram will do the rest.* | – |  | [Bram's workshop](plots.md) |  |
+| <img src="img/items/plan_greenhouse.png" alt="" width="48"> | <a id="plan_greenhouse"></a>**Plan: Greenhouse**<br>*Hold it on your farm, choose a place, and use it. Bram will do the rest.* | – |  | [Bram's workshop](plots.md) |  |

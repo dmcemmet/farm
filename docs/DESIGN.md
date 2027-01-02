@@ -65,7 +65,9 @@ Between floors 61 and 69 the mine breaks into a hall where women kept a light lo
 
 The [story map](wiki/threads.md) shows how all of it hangs together: what leads to what, who is in it and where.
 
-Eight neighbours can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding three days later.
+Eight neighbours can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding on the day you choose.
+
+Sweethearts can be asked out for the evening (`courting.rs`, with the words in `data/hearts.txt`): talk to them a second time in a day, choose one of five places, and they walk there and wait from six to eleven. Three evenings with each of them are written from beginning to end, and each has something to say about every place. The wedding never starts unless you are on the farm or in the town, and can be put off a week at a time. Whoever you marry brings one thing of their own, goes to work on four days out of seven, sees their own people on a Sunday, goes to the inn on Fridays and sleeps at home. Each morning they have done one job. Anniversaries wait until you are home in the evening. Nothing in any of this is lost by not turning up.
 
 ## The town
 
@@ -243,6 +245,8 @@ Exact numbers are in the [wiki](wiki/README.md).
 Bram makes eighteen or so kinds of furniture in five sets (`SUITES`), and a dozen things that come by themselves, most of which do something. The dearer sets wait for the town, the year or Reedmere. Papers, floors, fittings and the colours of the outside are paid for once and can then be changed for nothing, because trying things out is the point.
 
 **The cellar** (`farm/cellar.rs`) is dug by Bram on the left of the house, if nothing stands there. Its casks take wine, juice and cheese in sixes and raise them one grade at a time, in 7, 14 and 28 nights. Nothing spoils if you forget it. Kegs run a quarter faster down there.
+
+**Farm buildings** (`farm/plots.rs`) are bought from Bram as a plan and marked out by the player, whenever and wherever they like. Everything is paid for with the plan, so nothing can be half bought, and moving a building is free and keeps what's inside. `plot_fits` is the one answer to "can it stand here?": the ground has to be clear, with a step of room all round, and a flood from the gate must still reach every door, exit and shrine. The greenhouse has its own beds: `World::soil` always holds the ones you can reach, `World::beds` the others, and `mind_beds` swaps them at the door, so digging, watering and harvesting need no second copy of the code. What's in the storehouse counts through `World::stock` and `World::spend`, which crafting, Bram, Emeric and the town works use instead of looking in the bag.
 
 ## The look
 

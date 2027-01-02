@@ -114,7 +114,11 @@ pub(super) fn people(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     cx.text(tx, y, &format!("{} {}", SEASONS[d.birthday.0], d.birthday.1), BLUE);
     let mut y = b.y + 104;
     cx.fill(r(x + 5, y - 2, b.x2() - x - 11, 1), FAINT);
-    let st = if w.p.spouse == Some(i) {
+    let st = if w.date_tonight() == Some(i) {
+        "Meeting you this evening"
+    } else if w.flag("engaged") && w.p.spouse.is_none() && w.stat("fiance") == i as u32 + 1 {
+        "Going to marry you"
+    } else if w.p.spouse == Some(i) {
         "Married to you"
     } else if w.npcs[i].dating {
         "Sweethearts"

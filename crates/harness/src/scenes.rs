@@ -19,6 +19,100 @@ fn done(mut r: Rig) -> Rig {
     r.settle();
     r
 }
+/// Everything you can put up yourself, standing round one yard. `left`: days until Bram is done.
+fn built_up(w: &mut World, left: u32) {
+    use sim::farm::Plot;
+    for (k, at) in [("greenhouse", (47, 30)), ("storehouse", (57, 31)), ("workshed", (66, 31)), ("fishpond", (49, 38))] {
+        let fish = (k == "fishpond").then(|| it("carp"));
+        w.plots.insert(k.into(), Plot { at: Some(at), ready: w.day + left, old: left == 0, fish, n: 6, ..Default::default() });
+    }
+    if let Some(o) = w.objs.get_mut(&Farm) {
+        o.retain(|t, _| !(44..75).contains(&t.0) || !(28..45).contains(&t.1))
+    }
+    w.clear_plots();
+    for x in [4, 6, 11, 13] {
+        w.put(Storehouse, x, 2, Obj::Chest(vec![Some(Stack::new(it("wood"), 99)); 36]))
+    }
+}
+/// Married to this neighbour, on this day.
+fn wed(id: &str, season: u32, day: u32, hour: f32) -> Rig {
+    Rig::world(season, day, hour).with(move |w| {
+        w.p.house = 2;
+        w.refit();
+        w.npcs[sim::data::npc_ix(id).unwrap()].points = 1755;
+        w.stats.insert("fiance".into(), sim::data::npc_ix(id).unwrap() as u32 + 1);
+        w.start_event("wedding");
+        while w.scene.is_some() {
+            w.tick(0.1, &sim::Control::default());
+            if w.scene.as_ref().is_some_and(|s| s.line.is_some()) {
+                w.scene_advance(0)
+            }
+        }
+        w.min = hour * 60.0;
+        w.day = (season * 28 + day) - 1;
+        w.ev.clear();
+        w.place_npcs_for_day();
+        w.schedule_npcs()
+    })
+}
+/// An evening out with this neighbour, as far as its nth line.
+fn out_with(id: &'static str, place: u32, line: usize) -> Rig {
+    let mut r = Rig::world(1, 9, 19.0).with(move |w| {
+        let i = sim::data::npc_ix(id).unwrap();
+        w.npcs[i].dating = true;
+        w.npcs[i].points = 1000;
+        for (k, v) in [("date_day", w.day + 1), ("date_who", i as u32), ("date_place", place)] {
+            w.stats.insert(k.into(), v);
+        }
+        let (m, x, y) = sim::map::resolve_spot(sim::courting::PLACES[place as usize].spot).unwrap();
+        w.p.map = m;
+        (w.p.x, w.p.y) = (x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 13.0);
+        let n = &mut w.npcs[i];
+        (n.map, n.x, n.y) = (m, w.p.x + 16.0, w.p.y);
+        n.path.clear();
+    });
+    lines(&mut r, line);
+    r
+}
+/// Let a scene run up to its nth line.
+fn lines(r: &mut Rig, n: usize) {
+    for k in 0..=n {
+        for _ in 0..3000 {
+            if r.g.w.scene.as_ref().is_some_and(|s| s.line.is_some()) {
+                break;
+            }
+            r.run(1)
+        }
+        if k < n {
+            r.g.w.scene_advance(0);
+            r.g.talk = None;
+            r.run(1)
+        }
+    }
+    r.run(90)
+}
+fn wedding(id: &'static str, n: usize) -> Rig {
+    let mut r = Rig::world(0, 12, 11.0).with(move |w| {
+        w.p.house = 2;
+        w.refit();
+        w.stats.insert("fiance".into(), sim::data::npc_ix(id).unwrap() as u32 + 1);
+        w.start_event("wedding")
+    });
+    lines(&mut r, n);
+    r
+}
+/// With a plan in hand, looking for somewhere to put it.
+fn choosing(x: i32, y: i32) -> Rig {
+    let mut r = Rig::world(0, 9, 11.0).at(Farm, x, y, Dir::Up).with(|w| {
+        built_up(w, 0);
+        w.plots.get_mut("greenhouse").unwrap().at = None;
+        w.p.inv[0] = Some(Stack::new(it("plan_greenhouse"), 1));
+        w.p.sel = 0
+    });
+    r.settle();
+    r.run(20);
+    r
+}
 /// The fen, once the hurdle has been untied.
 fn fen(season: u32, hour: f32) -> Rig {
     let mut r = Rig::world(season, 9, hour);
@@ -595,6 +689,72 @@ pub const SCENES: &[Scene] = &[
             }
             for x in 5..8 {
                 w.put(Cellar, x, 6, Obj::Machine { id: it("keg"), input: Some(wine(0)), out: Some(wine(0)), left: 900.0 })
+            }
+        }))
+    }),
+    ("plots", || done(Rig::world(0, 9, 11.0).at(Farm, 57, 37, Dir::Down).with(|w| built_up(w, 0)))),
+    ("plots_autumn", || done(Rig::world(2, 9, 18.8).at(Farm, 57, 37, Dir::Down).with(|w| built_up(w, 0)))),
+    ("plots_snow", || done(Rig::world(3, 9, 11.0).at(Farm, 57, 37, Dir::Down).with(|w| built_up(w, 0)))),
+    ("plots_raising", || done(Rig::world(1, 9, 11.0).at(Farm, 57, 37, Dir::Down).with(|w| built_up(w, 2)))),
+    ("plots_choosing", || choosing(52, 37)),
+    ("plots_refused", || choosing(45, 31)),
+    ("bram_plots", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Carpenter, 6, 6, Dir::Up).with(|w| {
+            w.p.gold = 20000;
+            w.add_renown(1400);
+            built_up(w, 0);
+            w.plots.remove("greenhouse");
+            w.plots.get_mut("workshed").unwrap().ready = w.day + 1;
+            w.plots.get_mut("fishpond").unwrap().at = None
+        });
+        r.open(Menu::Of(Ui::Build));
+        r.g.mem.sub = 4;
+        r.run(20);
+        r
+    }),
+    ("date_pier", || out_with("maren", 0, 1)),
+    ("date_clearing", || out_with("rowan", 1, 1)),
+    ("date_ridge", || out_with("sable", 2, 2)),
+    ("date_tea", || out_with("toby", 3, 1)),
+    ("date_porch", || out_with("emeric", 4, 5)),
+    ("wedding_eve", || wedding("juniper", 1)),
+    ("wedding", || wedding("juniper", 3)),
+    ("wedding_kiss", || wedding("caspian", 9)),
+    ("wedding_feast", || wedding("toby", 11)),
+    ("married_home", || done(wed("juniper", 0, 13, 19.5).at(FarmHouse, 9, 7, Dir::Down))),
+    ("married_night", || done(wed("maren", 0, 13, 23.0).at(FarmHouse, 9, 7, Dir::Down))),
+    ("married_farm", || done(wed("linnea", 1, 13, 11.0).at(Farm, 41, 23, Dir::Up))),
+    ("anniversary", || {
+        let mut r = wed("linnea", 0, 13, 17.9).at(FarmHouse, 9, 7, Dir::Down);
+        r.g.w.stats.insert("wed_on".into(), r.g.w.day + 1);
+        r.g.w.day += 112;
+        r.g.w.min = 1085.0;
+        lines(&mut r, 1);
+        r
+    }),
+    ("greenhouse", || {
+        done(Rig::world(3, 9, 11.0).at(Greenhouse, 13, 12, Dir::Down).with(|w| {
+            built_up(w, 0);
+            w.mind_beds();
+            for (i, (x, y)) in (4..28).flat_map(|x| (6..16).map(move |y| (x, y))).enumerate() {
+                if w.map(Greenhouse).at(x, y) != G::Dirt || x == 27 {
+                    continue;
+                }
+                let item = sim::data::DATA.crops[(y as usize * 2 + (x > 15) as usize) % 24].item;
+                let crop =
+                    (i % 11 != 3).then_some(Crop { item, stage: 2 + (i % 4) as u8, day: 0, regrowing: false, dead: false });
+                w.soil.insert((x, y), Soil { water: i % 3 > 0, crop, ..Default::default() });
+            }
+        }))
+    }),
+    ("storehouse", || done(Rig::world(0, 9, 11.0).at(Storehouse, 8, 5, Dir::Up).with(|w| built_up(w, 0)))),
+    ("workshed", || {
+        done(Rig::world(0, 9, 11.0).at(Workshed, 7, 5, Dir::Up).with(|w| {
+            built_up(w, 0);
+            for (x, k) in [(2, "furnace"), (4, "keg"), (6, "loom"), (10, "cheese_press"), (12, "mill")] {
+                if let Some(id) = sim::data::find(k) {
+                    w.put(Workshed, x, 3, Obj::Machine { id, input: None, out: None, left: 0.0 })
+                }
             }
         }))
     }),

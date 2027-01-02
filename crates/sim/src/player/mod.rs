@@ -66,7 +66,7 @@ impl World {
 
     /// Whether what is in hand has something to do in the soil of that tile.
     fn wanted(&self, (x, y): (i32, i32)) -> bool {
-        let (Some(h), Some(s)) = (self.p.held(), self.soil.get(&(x, y)).filter(|_| self.p.map == MapId::Farm)) else {
+        let (Some(h), Some(s)) = (self.p.held(), self.soil.get(&(x, y)).filter(|_| self.p.map.tilled())) else {
             return false;
         };
         match h.id.def().cat {
@@ -102,7 +102,7 @@ impl World {
         }
     }
     pub fn ripe_at(&self, t: (i32, i32)) -> bool {
-        self.p.map == MapId::Farm && self.soil.get(&t).is_some_and(|s| s.crop.as_ref().is_some_and(|c| c.ripe()))
+        self.p.map.tilled() && self.soil.get(&t).is_some_and(|s| s.crop.as_ref().is_some_and(|c| c.ripe()))
     }
     /// What a press of the other button is about: the tile ahead, or a ripe plant underfoot.
     pub fn reach_tile(&self, aim: Option<(f32, f32)>) -> (i32, i32) {
@@ -330,6 +330,11 @@ impl World {
                     self.sfx("door");
                     return self.warp(MapId::Cellar, e.0 + tx - x, e.1);
                 }
+                if let Some(to) = self.through_plot(tx, ty) {
+                    let e = interior_entry(to);
+                    self.sfx("door");
+                    return self.warp(to, e.0, e.1);
+                }
                 if self.barn > 0 && at_barn_door(tx, ty) {
                     let e = interior_entry(MapId::Barn);
                     self.sfx("door");
@@ -340,7 +345,9 @@ impl World {
                 if !w.to.outdoor() || !m.outdoor() {
                     self.sfx("door")
                 }
-                self.warp(w.to, w.tx, w.ty);
+                // your own buildings stand where you put them
+                let (x, y) = self.plot_step(m).unwrap_or((w.tx, w.ty));
+                self.warp(w.to, x, y);
             }
         }
     }
@@ -463,6 +470,12 @@ impl World {
             return;
         }
         self.p.charge = 0.0;
+        if let Some(d) = crate::farm::plan_for(s.id) {
+            if c.use_pressed {
+                self.mark_out(d, self.plot_lay(d, c.aim));
+            }
+            return;
+        }
         if key == "rod" {
             if c.use_pressed {
                 if let Some(a) = c.aim {

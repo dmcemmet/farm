@@ -327,6 +327,37 @@ fn bites(m: &MonKind) -> String {
 }
 
 /// The farmhouse: what Bram makes for it, and what's under it.
+/// The buildings you put up where you like.
+pub(super) fn plots() -> String {
+    use sim::farm::*;
+    let mut o = String::from(
+        "![A greenhouse, a storehouse, a workshed and a pond](../img/plots.png)\n\nBram sells plans at [his workshop](@/shops.md), under Plots. You pay for the whole building when you buy the plan, and then it waits in your bag for as long as you like.\n\nHold the plan on your farm and you'll see the building where it would stand, green if it fits and red if it doesn't. With a mouse it follows the pointer. Otherwise it's in front of you, so turn or walk to move it. Use the plan and Bram starts that day. Flowers, weeds and bushes get cleared, but he won't build over crops, trees, rocks or anything you've put down, and he always leaves a way past.\n\nChanged your mind? Take the plan from him again. The building comes down, and you can put it somewhere else for nothing. It takes him one night, and everything inside stays as it was.\n\n",
+    );
+    table(
+        &mut o,
+        "Building | Tiles | Price | Goods | Town rank | Days",
+        DESIGNS.iter().map(|d| {
+            let needs: Vec<_> = d.needs.iter().map(|(k, n)| format!("{n} {}", it(k).def().name)).collect();
+            format!(
+                "**{}.** {} | {} by {} | {} | {} | {} | {}",
+                d.name,
+                d.about,
+                d.w,
+                d.h,
+                gold(commas(d.gold)),
+                needs.join(", "),
+                d.rank,
+                d.days
+            )
+        }),
+    );
+    let _ = write!(
+        o,
+        "## The greenhouse\n\n![Inside the greenhouse in winter](../img/greenhouse.png)\n\nDig, sow, water and feed the beds as you would outside. Seasons, frost, crows and rain don't get in, so you have to do the watering, or a sprinkler does.\n\n## The storehouse\n\n![Inside the storehouse](../img/storehouse.png)\n\nIt counts for everything you craft, cook or forge, for what Bram and Emeric need, and for the works in town. Your bag is used up first. Gifts and the jobs on the boards still have to be in your bag.\n\n## The workshed\n\n![Inside the workshed](../img/workshed.png)\n\nPut your own machines in it. Casks belong in [the cellar](@/house.md) instead.\n\n## The fish pond\n\nHold a fish and put it in. From two of them on, there's another every two or three nights, up to {SHOAL}. After that up to {SPARE} more wait for you to take them out. All of them have to be the same kind. To keep a different one, take the old ones out with your rod.\n"
+    );
+    o
+}
+
 pub(super) fn house() -> String {
     use sim::{farm::cellar::*, home::*};
     let mut o = String::from(
@@ -371,7 +402,14 @@ pub(super) fn house() -> String {
     table(
         &mut o,
         "Piece | Tiles | Price",
-        KINDS.iter().filter(|k| !k.suited).map(|k| format!("{} | {} | {}", k.name, size(k), gold(commas(k.price)))),
+        KINDS.iter().filter(|k| !k.suited).map(|k| {
+            let price = if k.price > 0 {
+                gold(commas(k.price))
+            } else {
+                "moves in with [the one you marry](@/friendship.md#courting)".into()
+            };
+            format!("{} | {} | {price}", k.name, size(k))
+        }),
     );
     o.push_str("## Walls, floors and the outside\n\nYou pay once for a pattern or a colour. After that you can change as often as you like.\n\n");
     let names = |v: Vec<(&str, i64)>| {

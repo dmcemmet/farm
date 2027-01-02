@@ -66,8 +66,8 @@ So: something large to spend money on and to look at afterwards (1.0), and then 
 
 ## 1.3: The Farm, and Two People on It
 
-- [ ] Plots on the farm for buildings that you choose: a greenhouse, a storehouse, a shed.
-- [ ] **Marriage in full:** going out together, a wedding worth the name, and somebody who lives with you, helps, and still has a job, friends and Friday evenings of their own. They never hurry you, and they never sulk.
+- [x] Plots on the farm for buildings that you choose: a greenhouse, a storehouse, a shed.
+- [x] **Marriage in full:** going out together, a wedding worth the name, and somebody who lives with you, helps, and still has a job, friends and Friday evenings of their own. They never hurry you, and they never sulk.
 
 ## 1.4: North of the Farm
 

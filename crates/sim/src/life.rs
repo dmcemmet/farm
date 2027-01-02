@@ -280,6 +280,7 @@ impl World {
         let (open, close) = self.inn_hours()?;
         if matches!(id, "vesper" | "zephyrine" | "varley" | "dot" | "gus" | "hobb" | "wil")
             || self.p.spouse == Some(i) && self.weekday() != FRIDAY
+            || self.date_tonight() == Some(i)
         {
             return None;
         }
@@ -499,15 +500,15 @@ impl World {
             if !d.roams() || near {
                 continue;
             }
-            let n = &mut self.npcs[i];
-            n.wait -= dt;
-            if n.wait > 0.0 {
+            self.npcs[i].wait -= dt;
+            if self.npcs[i].wait > 0.0 {
                 continue;
             }
+            let Some((_, sx, sy)) = self.spot_now(&self.npcs[i].goal) else { continue };
+            let n = &mut self.npcs[i];
             let mut r = Rng::mix(&[self.seed, self.day as u64, i as u64, (self.min * 10.0) as u64]);
             n.wait = if d == Play { 0.8 + r.f() * 2.0 } else { 5.0 + r.f() * 7.0 };
             let (from, m) = (n.tile(), n.map);
-            let Some((_, sx, sy)) = resolve_spot(&n.goal) else { continue };
             let k = if d == Play { 3 } else { 2 };
             let to = (sx + r.below(k * 2 + 1) as i32 - k as i32, sy + r.below(k * 2 + 1) as i32 - k as i32);
             let map = static_map(m);

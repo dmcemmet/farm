@@ -190,6 +190,14 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(seen.len() == 3, "only got to these answers: {seen:?}");
         r.tap(Act::Left);
         want!(r.g.title.avatar.gender == 1, "left didn't go back one");
+        // each of the two has a look to start from, and is found again as it was left
+        want!(r.g.title.avatar == Avatar::preset(MAN), "not the man's own look: {:?}", r.g.title.avatar);
+        r.g.title.avatar.hat = 3;
+        r.tap(Act::Left);
+        want!(r.g.title.avatar == Avatar::preset(WOMAN), "not the woman's own look: {:?}", r.g.title.avatar);
+        r.tap(Act::Right);
+        want!(r.g.title.avatar.hat == 3, "the man's hat is gone");
+        r.g.title.avatar.hat = 0;
         r.tap(Act::Down);
         r.tap(Act::Right);
         want!(r.g.title.avatar.age == 1, "down and right didn't add ten years");
@@ -938,6 +946,54 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         let (x, y) = (r.g.w.p.x, r.g.w.p.y);
         r.hold(Act::Down, 20);
         want!((r.g.w.p.x, r.g.w.p.y) != (x, y), "stuck after supper");
+        Ok(())
+    }),
+    ("a building goes where you put it", || {
+        use sim::farm::design;
+        let bare = |w: &mut World| {
+            w.renown = 100_000;
+            w.p.gold = 50_000;
+            if let Some(o) = w.objs.get_mut(&Farm) {
+                o.retain(|t, _| !(44..75).contains(&t.0) || !(28..45).contains(&t.1))
+            }
+            for (k, n) in design("workshed").unwrap().needs {
+                w.give(sim::Stack::new(it(k), *n));
+            }
+            w.p.sel = 11;
+        };
+        for d in [Device::Keys, Device::Deck] {
+            let mut r = Rig::world(0, 9, 11.0).at(Farm, 54, 38, Dir::Up).with(bare).device(d);
+            r.settle();
+            r.open(Menu::Of(Ui::Build));
+            r.g.mem.sub = 4;
+            r.run(5);
+            r.tap(Act::Interact);
+            want!(r.g.w.p.count(it("plan_workshed")) == 1, "{d:?}: no plan");
+            r.tap(Act::Back);
+            r.run(3);
+            let at = r.g.w.p.inv.iter().position(|s| s.as_ref().is_some_and(|s| s.id.key() == "plan_workshed")).unwrap();
+            r.g.w.p.inv.swap(0, at);
+            r.g.w.p.sel = 0;
+            r.run(3);
+            let lay = r.g.view.lay.as_ref().map(|l| (l.at, l.ok));
+            want!(lay == Some(((52, 34), Ok(()))), "{d:?}: shown at {lay:?}");
+            r.tap(Act::Use);
+            r.run(3);
+            want!(r.g.w.plots["workshed"].at == Some((52, 34)) && r.g.view.lay.is_none(), "{d:?}: {:?}", r.g.w.plots);
+        }
+        // by mouse: where the pointer is, and not where you stand
+        let mut r = Rig::world(0, 9, 11.0).at(Farm, 54, 38, Dir::Up).with(bare);
+        r.settle();
+        r.g.w.buy_plan(design("workshed").unwrap());
+        let at = r.g.w.p.inv.iter().position(|s| s.as_ref().is_some_and(|s| s.id.key() == "plan_workshed")).unwrap();
+        r.g.w.p.inv.swap(0, at);
+        r.g.w.p.sel = 0;
+        r.aim(61, 40);
+        r.run(3);
+        r.click();
+        r.run(3);
+        want!(r.g.w.plots["workshed"].at == Some((58, 38)), "the mouse put it at {:?}", r.g.w.plots["workshed"].at);
+        want!(r.g.w.p.tile() == (54, 38), "and then you walked off");
         Ok(())
     }),
     ("furniture goes where you put it", || {

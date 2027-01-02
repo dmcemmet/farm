@@ -53,10 +53,13 @@ pub const PEOPLE: [(&str, &str); 45] = [
     ("joan", "She sang in Reedmere before the flood, and in a laundry in Saltreach after it. She comes home when her house is mended, with a piano."),
 ];
 
-pub const PLACES: [(&str, &str); 43] = [
+pub const PLACES: [(&str, &str); 46] = [
     ("farm", "Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the town leaves from the east side and the path to the Whisperwood from the south."),
     ("farmhouse", "A kitchen, a bedroom and a hole in the roof. It has four repairs of its own, and Bram can make it bigger twice."),
     ("cellar", "Cool and dark, with a brick vault and room for two dozen casks. Bram digs it, and the hatch is on the left of the house. Wine and cheese get better down here if you leave them alone."),
+    ("greenhouse", "Glass on a low brick wall, with room for a hundred and forty-four crops in four beds round a lily pool. It can be any season outside. [You choose where it stands](@/plots.md)."),
+    ("storehouse", "Four big chests and a dry floor. What's in them counts as if it were in your bag when you make or order something. [You choose where it stands](@/plots.md)."),
+    ("workshed", "Room for two dozen machines, and all of them a quarter quicker than they'd be outside. [You choose where it stands](@/plots.md)."),
     ("coop", "Chickens, ducks and rabbits sleep here, once you've mended it."),
     ("barn", "Cows, goats, sheep, alpacas and pigs, once there's a roof."),
     ("town", "Between the river and the sea. The square with its fountain is the middle of it, with the inn and a row of four townhouses along the north side: the shop, the clinic, the post office and the tea room. The market and quay are to the east, the school and museum on the north street, and the green in the south. The Long Lantern stands alone on Lantern Head, in the far south-east. The carpenter and the ranch are over the bridge."),
@@ -138,7 +141,7 @@ pub const SCENES: [(&str, &str); 109] = [
     ("linnea_6", "Linnea falls asleep at her desk, and you stay."),
     ("emeric_2", "You hold the tongs, and Emeric shows you a rose."),
     ("emeric_6", "Emeric says more than three sentences."),
-    ("wedding", "Three days after the pendant, the whole town turns out."),
+    ("wedding", "On the day you chose, the whole town turns out, and eats at the inn afterwards."),
     ("meteor", "Something lands in your field. It's glimmerite."),
     ("aurora", "The winter sky unrolls in green over the farm, and your mana comes back."),
     ("gloam_night", "The Gloam comes up as far as the windows and looks in."),

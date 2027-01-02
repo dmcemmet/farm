@@ -169,6 +169,7 @@ pub fn hung(k: &str) -> bool {
             | "stablelamp"
             | "tack"
             | "pitchforks"
+            | "hangbasket"
     )
 }
 fn cloth(style: &str) -> u32 {
