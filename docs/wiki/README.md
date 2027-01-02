@@ -1,6 +1,6 @@
 # The Wickmere wiki
 
-Everything in *Lanterns of Wickmere*: 46 neighbours, 62 crops, 35 fish, 500 items, 123 recipes, 65 notices and 140 scenes.
+Everything in *Lanterns of Wickmere*: 46 neighbours, 62 crops, 35 fish, 513 items, 133 recipes, 65 notices and 140 scenes.
 
 > **Spoilers.** This wiki gives everything away. If you haven't lit the Long Lantern yet, [Getting started](start.md) and [Crops](crops.md) are safe.
 

@@ -7,6 +7,52 @@ pub type Scene = (&'static str, fn() -> Rig);
 fn fest(r: Rig) -> Rig {
     done(r.with(|w| w.pass_time(10.0)))
 }
+/// A garden with one of everything, hedged in on three sides.
+fn garden(w: &mut World) {
+    for (x, y) in (34..62).flat_map(|x| (17..36).map(move |y| (x, y))) {
+        w.remove(Farm, x, y);
+        w.soil.remove(&(x, y));
+    }
+    let mut put = |x: i32, y: i32, k: &str| w.put(Farm, x, y, Obj::Deco(it(k)));
+    for x in 39..=55 {
+        put(x, 20, "box_hedge");
+        if x != 47 {
+            put(x, 30, "white_fence")
+        }
+    }
+    for y in 21..=25 {
+        put(39, y, "box_hedge");
+        put(55, y, "box_hedge")
+    }
+    for y in 26..30 {
+        put(39, y, "white_fence");
+        put(55, y, "white_fence")
+    }
+    for y in 24..=33 {
+        put(47, y, if y == 30 { "rose_arch" } else { "brick_path" })
+    }
+    for x in (41..=46).chain(48..=53) {
+        put(x, 25, "stepping_path")
+    }
+    for (x, y, k) in [
+        (47, 23, "garden_fountain"),
+        (44, 22, "topiary_tree"),
+        (50, 22, "topiary_tree"),
+        (45, 28, "garden_lantern"),
+        (49, 28, "garden_lantern"),
+        (41, 23, "bird_bath"),
+        (53, 23, "garden_sundial"),
+        (42, 28, "flower_trough"),
+        (43, 28, "flower_trough"),
+        (51, 28, "flower_trough"),
+        (52, 28, "flower_trough"),
+        (41, 27, "garden_gnome"),
+        (53, 26, "pinwheel"),
+    ] {
+        put(x, y, k)
+    }
+}
+
 /// The inn, once everybody has had time to walk there.
 fn evening(day: u32, hour: f32, x: i32, y: i32) -> Rig {
     let mut r = Rig::world(0, day, hour).at(Inn, x, y, Dir::Up).with(|w| w.npcs.iter_mut().for_each(|n| n.met = true));
@@ -1548,6 +1594,11 @@ pub const SCENES: &[Scene] = &[
         r.run(5);
         done(r)
     }),
+    // what a farmer puts up only because it looks nice
+    ("garden_summer", || done(Rig::world(1, 9, 11.0).at(Farm, 47, 30, Dir::Down).with(garden))),
+    ("garden_autumn", || done(Rig::world(2, 9, 16.0).at(Farm, 47, 26, Dir::Up).with(garden))),
+    ("garden_winter", || done(Rig::world(3, 9, 11.0).at(Farm, 47, 30, Dir::Down).with(garden))),
+    ("garden_night", || done(Rig::world(0, 9, 21.5).at(Farm, 47, 28, Dir::Up).with(garden))),
     // everything that can be set down, in rows
     ("set_down", || {
         let mut r = Rig::world(1, 9, 11.0).at(Farm, 45, 27, Dir::Down).with(|w| {

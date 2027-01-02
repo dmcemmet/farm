@@ -285,7 +285,9 @@ impl World {
                 let v = crate::orders::wild_flowers(self.season());
                 let f = v[r.below(v.len())];
                 add(f.key(), f.def().price as i64 * 3);
-                add("flower_pot", 240);
+                for (i, p) in [("flower_pot", 240), ("box_hedge", 90), ("topiary_tree", 600), ("rose_arch", 1400)] {
+                    add(i, p)
+                }
                 if self.npcs.iter().zip(&DATA.npcs).any(|(n, d)| d.romance && n.hearts() >= 6) {
                     add("bouquet", 220)
                 }

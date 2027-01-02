@@ -250,6 +250,9 @@ Ask for [Magnus](villagers/magnus.md), usually in from 6:20 am to 9:30 pm.
 | <img src="img/items/hyacinth_seeds.png" alt="" width="24">&nbsp;[Hyacinth Seeds](items.md#hyacinth_seeds) | 26g | Spring |
 | <img src="img/items/ranunculus_seeds.png" alt="" width="24">&nbsp;[Ranunculus Seeds](items.md#ranunculus_seeds) | 32g | Spring |
 | <img src="img/items/flower_pot.png" alt="" width="24">&nbsp;[Flower Pot](items.md#flower_pot) | 240g | All year |
+| <img src="img/items/box_hedge.png" alt="" width="24">&nbsp;[Box Hedge](items.md#box_hedge) | 90g | All year |
+| <img src="img/items/topiary_tree.png" alt="" width="24">&nbsp;[Clipped Tree](items.md#topiary_tree) | 600g | All year |
+| <img src="img/items/rose_arch.png" alt="" width="24">&nbsp;[Rose Arch](items.md#rose_arch) | 1400g | All year |
 | <img src="img/items/bouquet.png" alt="" width="24">&nbsp;[Bouquet](items.md#bouquet) | 220g | Once a single neighbour is at six hearts |
 | <img src="img/items/sunflower_seeds.png" alt="" width="24">&nbsp;[Sunflower Seeds](items.md#sunflower_seeds) | 40g | Summer, Fall |
 | <img src="img/items/lavender_seeds.png" alt="" width="24">&nbsp;[Lavender Seeds](items.md#lavender_seeds) | 38g | Summer |

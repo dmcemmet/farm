@@ -2,6 +2,9 @@
 use super::*;
 use crate::coffer::Coffer;
 
+/// The paint on a white fence.
+pub const WHITE_FENCE: u32 = 0xe4dccc;
+
 /// Placeable machines and decor. `frame` animates while working.
 pub fn machine(id: &str, frame: u8, on: bool) -> Img {
     let mut im = Img::new(18, 30);
@@ -694,6 +697,8 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
         }
         "lamp_post" => return prop("lamppost", 0, 0, frame, on, ""),
         "fence" => return fence(3, 0xb8804c),
+        "white_fence" => return fence(3, WHITE_FENCE),
+        "box_hedge" => return prop("hedge", 0, 0, 0, false, ""),
         "stone_path" | "wood_path" => {
             im = Img::new(16, 16);
             if id == "stone_path" {
@@ -780,7 +785,13 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
             drum(&mut im, 13, 36, 9, 6, 0xc4b494);
             moth(&mut im, 13.0, 17.0, 0.5, on)
         }
-        _ => im.ball(9.0, 20.0, 7.0, 7.0, 0xff00ff),
+        // these have a drawing for each season, and up to sixty-four for their movement
+        _ => {
+            return super::garden::draw(id, frame as usize % 4, frame / 4, on).unwrap_or_else(|| {
+                im.ball(9.0, 20.0, 7.0, 7.0, 0xff00ff);
+                im
+            })
+        }
     }
     im.outline();
     im

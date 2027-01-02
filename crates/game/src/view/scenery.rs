@@ -899,11 +899,22 @@ impl View {
                 }
                 Obj::Deco(i) => {
                     let k = i.key();
-                    if k == "fence" {
+                    if let "fence" | "white_fence" = k {
+                        let paint = if k == "fence" { 0xb8804c } else { art::props::WHITE_FENCE };
                         let ties =
                             art::props::fence_ties(|a, b| matches!(objs.get(&(x + a, y + b)), Some(Obj::Deco(j)) if j == i));
-                        c.fence_run(ties, x, y, z, 0xb8804c);
-                        let sp = c.get("fence", &[ties as u32], || art::props::fence(ties, 0xb8804c));
+                        c.fence_run(ties, x, y, z, paint);
+                        let sp = c.get("fence", &[ties as u32, paint], || art::props::fence(ties, paint));
+                        c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
+                        continue;
+                    }
+                    if k == "box_hedge" {
+                        // clipped into one piece with its neighbours
+                        let ties =
+                            art::props::fence_ties(|a, b| matches!(objs.get(&(x + a, y + b)), Some(Obj::Deco(j)) if j == i));
+                        let look = ties as u32 | (hash(x, y, 83) % 4) << 4;
+                        let sp =
+                            c.get("boxhedge", &[look, season as u32], || art::props::prop("hedge", look, season, 0, false, ""));
                         c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
                         continue;
                     }
@@ -917,19 +928,29 @@ impl View {
                         c.push(-30500, quad(sp, x * 16, y * 16));
                         continue;
                     }
-                    // what grows in a pot goes with the season, and nothing else here has more than two drawings
-                    let fr = if k == "flower_pot" { season as u32 } else { fr };
+                    // what stands in a garden goes with the season
+                    let fr = match k {
+                        "pinwheel" => season as u32 + 4 * ((t * if w.raining() { 16.0 } else { 7.0 } + x as f32) as u32 % 4),
+                        "garden_fountain" if season != 3 => season as u32 + 4 * ((t * 6.0) as u32 % 4),
+                        _ if i.def().shape == "garden" || k == "flower_pot" => season as u32,
+                        _ => fr,
+                    };
                     let sp = c.get("mach", &[i.0 as u32, fr, lit as u32], || art::props::machine(k, fr as u8, lit));
                     if k.ends_with("_path") {
                         c.push(-30500, quad(sp, x * 16, y * 16));
                         continue;
                     }
+                    // whoever stands in an arch is under it
+                    let z = if k == "rose_arch" { z + 10 } else { z };
                     c.stand(sp, x, y, 1, 1, z, 0xffff_ffff);
                     if k == "torch" {
                         c.light(mx, my - 16, 48 + fr as i32, 0xffa850, 190)
                     }
                     if k == "lamp_post" && lit {
                         c.light(mx, my - 38, 60, 0xffc870, 220)
+                    }
+                    if k == "garden_lantern" && lit {
+                        c.light(mx, my - 14, 44, 0xffc060, 180)
                     }
                     if k == "moth_statue" && lit {
                         c.light(mx, my - 24, 30, 0xb8a0ff, 90)

@@ -102,17 +102,20 @@ impl View {
             }
         }
         // now and then somebody is at the birdbath when you arrive
-        for p in m.props.iter().filter(|p| p.kind == "birdbath" && !dusk && season != 3) {
-            let h = hash(p.x, p.y, 97 + self.visit as u32);
-            let (x, y) = (p.x * 16 + p.w * 8, (p.y + p.h) * 16);
+        let town = m.props.iter().filter(|p| p.kind == "birdbath").map(|p| (p.x, p.y, p.w, p.h));
+        let own = w.objs.get(&w.p.map).into_iter().flatten();
+        let own = own.filter(|o| matches!(o.1, Obj::Deco(i) if i.key() == "bird_bath")).map(|(t, _)| (t.0, t.1, 1, 1));
+        for (px, py, pw, ph) in town.chain(own).filter(|_| !dusk && season != 3) {
+            let h = hash(px, py, 97 + self.visit as u32);
+            let (x, y) = (px * 16 + pw * 8, (py + ph) * 16);
             if h % 5 > 0 || !c.seen(x - 60, y - 120, 200, 130) {
                 continue;
             }
             let near = (w.p.x - x as f32).powi(2) + (w.p.y - y as f32).powi(2) < 46.0f32.powi(2);
-            let gone = match self.flown.iter().find(|f| f.0 == (p.x, p.y)) {
+            let gone = match self.flown.iter().find(|f| f.0 == (px, py)) {
                 Some(f) => t - f.1,
                 None if near => {
-                    self.flown.push(((p.x, p.y), t));
+                    self.flown.push(((px, py), t));
                     0.0
                 }
                 None => -1.0,

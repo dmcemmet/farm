@@ -2,6 +2,14 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.5.0
+
+- Thirteen new things for your garden. Most of them look different in winter.
+- Magnus sells hedges, clipped trees and a rose arch. Hedges grow together, and you can walk under the arch.
+- Make a bird bath, and songbirds come to it.
+- There's a stone lantern, a sundial, a pinwheel, a fountain, flower troughs and a garden gnome to make, too.
+- White fences, brick paths and stepping stones.
+
 ## 1.4.0
 
 - There's a gap at the top of your farm now, and a hill behind it. It goes on to Hollow Ridge.

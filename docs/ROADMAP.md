@@ -74,3 +74,7 @@ So: something large to spend money on and to look at afterwards (1.0), and then 
 - [x] **Ladder Hill**, joined to the east with Hollow Ridge: an old vineyard of eleven terraces, and a clerk who has bought it without seeing it. Eleven scenes between the third year and the seventh.
 - [x] Work that follows the year instead of the day, which somebody else does if you don't.
 - [x] What's new in each later year, charted with `harness decade`: from the fifth year on there were one or two scenes a year. Six more, in the widest gaps.
+
+## 1.5: A Prettier Farm
+
+- [x] Thirteen things to put up only because they look nice: hedges that grow together, a rose arch to walk under, a bird bath that songbirds find, a stone lantern, a fountain and the rest. `props/garden.rs` draws them for every season.
