@@ -407,6 +407,25 @@ fn tree(im: &mut Img, x: i32, y: i32, kind: u8, s: usize) {
     }
 }
 
+/// Reedmere's chapel. Before the water dropped, only the top of it showed.
+const CHAPEL: [&str; 14] = [
+    "....#....",
+    "...#r#...",
+    "...#r#...",
+    "..#rrd#..",
+    "..#rrd#..",
+    ".#rrrdd#.",
+    ".#######.",
+    "..#g##d#.",
+    "..#g##d#.",
+    "..#gggd#.",
+    "..#g#gd#.",
+    "..#gggd#.",
+    "..#g#gd#.",
+    "..######.",
+];
+const TOWER: [(char, u32); 4] = [('#', 0x4a3a30), ('r', 0x8c8478), ('d', 0x9c9484), ('g', 0xccc4b4)];
+
 /// One of the manor's two corner turrets.
 fn mark_tower(im: &mut Img, x: i32, base: i32) {
     im.rect(x, base - 11, 4, 11, INK);
@@ -666,23 +685,30 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
                 im.rect(cx + x, base, 1, 3, INK)
             }
         }
-        "reedhouse" => mark(
-            im,
-            &["..#####..", ".#rrrrr#.", "#rrrrrrr#", "#wwwdwww#", "#wwwdwww#", "#########"],
-            &[('#', 0x4a3a30), ('r', 0xc8a860), ('w', 0xf0e8d8), ('d', 0x4c7c9c)],
-            5,
-        ),
-        "mudhouse" | "raisehouse" => mark(
-            im,
-            &["..#####..", ".#rrrrr#.", "#rrrrrrr#", "#wwwdwww#", "#wwwdwww#", "#########"],
-            &[('#', 0x4a3a30), ('r', 0xa89468), ('w', 0xd0c4a8), ('d', 0x5c6c74)],
-            5,
-        ),
-        "mudchapel" | "raisechapel" | "reedchapel" => {
-            mark(im, &["..#..", ".#g#.", "#ggg#", "#ggg#", "#g#g#", "#ggg#", "#g#g#"], &[('#', 0x4a3a30), ('g', 0xa8a498)], 7)
+        "reedhouse" => house(im, 14, 6, 5, 0xd0a458, 0xf4ead4, true),
+        "raisehouse" => {
+            house(im, 14, 6, 5, 0xb89c68, 0xdccfae, false);
+            // poles and a plank, while the builders are in
+            for x in [-8, 8] {
+                im.rect(cx + x, base - 12, 1, 12, rgb(0x8c5c34))
+            }
+            im.rect(cx - 8, base - 6, 17, 1, rgb(0x8c5c34))
         }
-        "sunkroof" => mark(im, &["..#####..", ".#rrrrr#.", "#rrrrrrr#", "#########"], &[('#', 0x4a3a30), ('r', 0xa89468)], 4),
-        "steeple" => mark(im, &["..#..", ".#g#.", "#ggg#", "#ggg#", "#g#g#", "#ggg#"], &[('#', 0x4a3a30), ('g', 0xa8a498)], 6),
+        "mudhouse" => {
+            house(im, 13, 5, 5, 0x9c8c64, 0xb0a488, false);
+            // nobody has lit those windows for thirty years
+            for x in [-4, 3] {
+                im.rect(cx + x, base - 3, 2, 2, INK)
+            }
+        }
+        "mudchapel" | "raisechapel" | "reedchapel" => mark(im, &CHAPEL, &TOWER, 14),
+        "sunkroof" => mark(
+            im,
+            &["...#####...", "..#lllll#..", ".#rrrrrrr#.", "#rrrrrrrrr#", "###########"],
+            &[('#', 0x4a3a30), ('r', 0xa89468), ('l', 0xc4b084)],
+            5,
+        ),
+        "steeple" => mark(im, &CHAPEL[..9], &TOWER, 9),
         "fenbell" => mark(im, &["#####", ".#y#.", "#yyy#", "#####"], &[('#', 0x4a3a30), ('y', 0xd0a048)], 4),
         "beachhut" => house(im, 17, 6, 5, 0x6ca0a0, 0xe0c898, false),
         "witchhut" => house(im, 15, 6, 9, 0x7c6484, 0xc8b498, true),
@@ -810,6 +836,141 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
 }
 
 /// A pin for where you are.
+/// A card with the look of one area on it, for the little chart of them all.
+pub fn card(id: MapId) -> Img {
+    let (ground, rows): (u32, &[&str]) = match id {
+        MapId::Mountain => (
+            0xc8bca4,
+            &[
+                "......#..........",
+                ".....#w#....#....",
+                "....#www#..#w#...",
+                "...#ggwgd##wgw#..",
+                "..#gggggdd#ggdd#.",
+                ".#ggggggddd#gddd#",
+                "#gggggggdddd#dddd",
+                "#################",
+            ],
+        ),
+        MapId::Farm => (
+            0xb4bc80,
+            &[
+                "...#####.........",
+                "..#rrrrr#........",
+                ".#rrrrrrr#.b.b.b.",
+                ".#########.l.l.l.",
+                "..#wywyw#..b.b.b.",
+                "..#wwbww#..l.l.l.",
+                "..#######.........",
+            ],
+        ),
+        MapId::Town => (
+            0xd8c89c,
+            &[
+                "..........#####..",
+                "..#####..#ttttt#.",
+                ".#rrrrr#.#######.",
+                "#########.#wywy#.",
+                ".#wywyw#..#wwww#.",
+                ".#wwbww#..#wbyw#.",
+                ".#######..######.",
+            ],
+        ),
+        MapId::Forest => (
+            0xa4b078,
+            &[
+                "...###.....###...",
+                "..#lle#...#lle#..",
+                ".#lleee#.#lleee#.",
+                ".#leeeE###leeeE#.",
+                "..#eeE#lee##eE#..",
+                "...#b##eeE#.b#...",
+                "....b..#b#..b....",
+            ],
+        ),
+        MapId::Beach => (
+            0xe4cc98,
+            &[
+                "......#####......",
+                ".....#rwrwr#.....",
+                "....#rrwrwrr#....",
+                "....####b####....",
+                "........b........",
+                "ssss....b...ssss.",
+                "sSSsssssssssSSsss",
+                "SSSSssSSSSssSSSSS",
+            ],
+        ),
+        MapId::Cove => (
+            0x94b4b8,
+            &[
+                ".....#...........",
+                "....#g#.....#....",
+                "....#gd#...#g#...",
+                "...#ggd#...#gd#..",
+                "...#gggd#.#ggd#..",
+                "..#ggggd#.#gggd#.",
+                ".s########s#####s",
+                "ss..sss..sss..ss.",
+            ],
+        ),
+        MapId::Hush => (
+            0xa8a890,
+            &[
+                "....#########....",
+                "...#ggggggggd#...",
+                "...#gg#####gd#...",
+                "...#g#.....#d#...",
+                "...#g#.....#d#...",
+                "...#g#.....#d#...",
+                "..####.....####..",
+            ],
+        ),
+        _ => (
+            0x94b4b8,
+            &[
+                "b......####......",
+                "b.b...#tttt#...b.",
+                "l.b..#tttttt#..b.",
+                "l.l..########.bl.",
+                "l.l...#wyyw#..bl.",
+                "l.ls..#wwww#.sll.",
+                "ssss..######.ssss",
+            ],
+        ),
+    };
+    let mut im = Img::new(23, 15);
+    for y in 0..15 {
+        for x in 0..23 {
+            let edge = x == 0 || y == 0 || x == 22 || y == 14;
+            if !((x == 0 || x == 22) && (y == 0 || y == 14)) {
+                let c = tone(rgb(ground), (cloud(x as f32 / 4.0, y as f32 / 4.0, id as u32) - 0.5) * 0.7);
+                im.set(x, y, if edge { rgb(0x8c7450) } else { c })
+            }
+        }
+    }
+    let t = Img::text(
+        rows,
+        &[
+            ('#', INK),
+            ('w', 0xf4ead4),
+            ('g', 0xb4aca0),
+            ('d', 0x8c8478),
+            ('r', 0xb4584c),
+            ('t', 0xc8a058),
+            ('y', 0xe8b850),
+            ('b', 0x7a5438),
+            ('l', 0x8ca05c),
+            ('e', 0x748c50),
+            ('E', 0x5c7444),
+            ('s', 0x7ca0a8),
+            ('S', 0x648c98),
+        ],
+    );
+    im.blit(&t, 3, 13 - t.h);
+    im
+}
+
 pub fn pin() -> Img {
     Img::text(
         &["..###..", ".#hrr#.", "#hrwrr#", "#rwwwd#", "#rrwrd#", ".#rrd#.", ".#rrd#.", "..#r#..", "..#d#..", "...#..."],

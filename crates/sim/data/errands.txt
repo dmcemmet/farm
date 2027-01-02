@@ -486,7 +486,7 @@ notice: I need clay for some flowerpots. They don't have to be straight. The win
 - [happy]I spent nine days looking at a hospital wall, once. I knew that there was something wrong with it.
 
 [bestiary] gideon town | day:114 | Something for Page Ninety | trophy_helm:1,cheese:3,g:900
-notice: WANTED: one bat wing, in one piece. Will pay. Will also explain, at length, whether you ask or not. - T. Marrick, the tent by the river
+notice: WANTED: one bat wing, in one piece. Will pay. Will also explain, at length, whether you ask or not. - G. Marrick, the tent by the river
 > bring bat_wing:2 gideon :: Bring Gideon 2 bat wings.
 - Two! So I can see if they match! They don't, you know. He's been favouring the left.
 - I've got the wing, but I can't get the noise. I only know it from a long way off. Would you ask somebody who used to hear it every day? They say that Greta was down there for years.

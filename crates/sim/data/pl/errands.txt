@@ -482,7 +482,7 @@ O cały dzień wcześniej? Przez kwiatek?
 Kiedyś dziewięć dni patrzyłem na szpitalną ścianę. Czułem, że coś z nią jest nie tak.
 [bestiary]
 Coś na stronę dziewięćdziesiątą
-POSZUKIWANE: skrzydło nietoperza, w jednym kawałku. Płacę. Chętnie też opowiem, po co mi ono, i to długo. - T. Marrick, namiot nad rzeką
+POSZUKIWANE: skrzydło nietoperza, w jednym kawałku. Płacę. Chętnie też opowiem, po co mi ono, i to długo. - G. Marrick, namiot nad rzeką
 Przynieś Gideonowi 2 skrzydła nietoperza.
 Dwa! Mogę sprawdzić, czy są takie same! Nie są. Oszczędzał prawe.
 Skrzydło mam, ale nie mam dźwięku. Znam go tylko z daleka. Zapytasz kogoś, kto słyszał go codziennie? Podobno Greta pracowała tam latami.
@@ -641,7 +641,7 @@ Wiesz, jakby mi kamień spadł z serca. Pójdę i powiem mamie. Powie, że wiedz
 Powiedz Oswinowi, że masz coś, co do niego należy.
 Oj. ...Słychać mnie tam?
 Miałem siedem lat. Poszedłem tam sam, bo wymyśliłem, komu mogę powiedzieć. I nikogo nie było. I tak powiedziałem.
-Mógłbyś{|Mogłabyś} coś tam zostawić, jak będziesz wracać? Powiedz, że od Oswina. Powiedz: „Wszystko jest z tobą w porządku. Z czasem robi się ciszej. Jest taka dziewczyna, Mina”.
+{Mógłbyś|Mogłabyś} coś tam zostawić, jak będziesz wracać? Powiedz, że od Oswina. Powiedz: „Wszystko jest z tobą w porządku. Z czasem robi się ciszej. Jest taka dziewczyna, Mina”.
 Zapytaj Nettie, czy jakaś dziewczynka próbowała kiedyś dopłynąć do Zębów.
 Do ZĘBÓW? Z plaży? Za drugą skałą jest taki prąd, że buty z nóg zrywa!
 Za moich czasów żadne dziecko tam nie weszło, a wiedziałabym. Spytaj kogoś, kto tu był przede mną. Jest tylko jedna taka.
@@ -704,7 +704,7 @@ Idź tam z lampą, kiedy się ściemni, i trzymaj ją tak, żeby zobaczyli. Kto�
 Dziewięć słupków
 W Reedmere było dziewięć domów. Przy każdym stoi słupek z nazwiskiem.
 Przeczytaj dziewięć słupków przy pomoście w Reedmere.
-To wszyscy. Trzydzieścioro jeden. Co wiosnę poprawiam farbę. Nie trzeba. Lubię ich widzieć.
+To wszyscy. Trzydzieści jeden osób. Co wiosnę poprawiam farbę. Nie trzeba. Lubię ich widzieć.
 To nie był deszcz. Od tygodnia nie padało. Przyszło starym przekopem, spod góry, i było CIEPŁE, i śmierdziało naftą.
 Ktoś coś otworzył. Nie jestem zły. Już byłem. Chcę tylko wiedzieć, czy wiedzieli, że tu jesteśmy.
 Zapytaj Emerica, co dało się otworzyć w kopalni.
@@ -805,7 +805,7 @@ Sprawa numer trzydzieści jeden
 Ktoś wykopał tę dziurę. Sama nie mogę wypytywać, bo jestem w komisji. - P.
 Spytaj Aldera, czy kopał ją górnik.
 Tak mówią? Nie. Górnik wykopałby o połowę węższą i by na nią naklął.
-Takie rogi robi stolarz. Ktoś to mierzył kątownikiem. Ale zapytaj Gretę, połowa łopat w tym mieście jest od niej.
+Takie rogi robi stolarz. Ktoś to mierzył kątownikiem. Ale zapytaj Gretę, połowa łopat w tym miasteczku jest od niej.
 Spytaj Grety, czyja to była łopata.
 To moja czwórka. Zobacz, jaki brzeg. Zrobiłam trzy. Jedna leży w morzu, jedna jest twoja, a jedna Brama Ashby'ego.
 Ale on z własnej woli by nie kopał. Ten człowiek bez papierka nawet nie kichnie.

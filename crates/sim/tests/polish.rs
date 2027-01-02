@@ -209,3 +209,26 @@ fn a_list_of_so_many_of_each_is_translated_through() {
     assert!(!t.contains("Quartz") && !t.contains("Copper") && t.contains(" i Kwarc (2)"), "{t}");
     set(Lang::English, false);
 }
+
+/// Money is `g` in both languages, and an ending is never stuck on to a word that has one already.
+#[test]
+fn money_and_endings_are_written_one_way() {
+    fn walk(d: &std::path::Path, bad: &mut Vec<String>) {
+        for e in std::fs::read_dir(d).unwrap().flatten().map(|e| e.path()) {
+            if e.is_dir() {
+                walk(&e, bad);
+                continue;
+            }
+            for (n, l) in std::fs::read_to_string(&e).unwrap_or_default().lines().enumerate() {
+                let money = l.split(|c: char| !c.is_alphabetic()).any(|w| w == "zł");
+                let twice = ["em{|", "eś{|", "yś{|"].iter().any(|t| l.contains(t));
+                if money || twice {
+                    bad.push(format!("{}:{}: {l}", e.display(), n + 1));
+                }
+            }
+        }
+    }
+    let mut bad = vec![];
+    walk(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data"), &mut bad);
+    assert!(bad.is_empty(), "{bad:#?}");
+}

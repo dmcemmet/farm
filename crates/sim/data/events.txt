@@ -3455,7 +3455,7 @@ emote percival !
 narrate Percival opens the roll. It's the old one, with the long gaps in it. He turns to the page for the fen, and it's been empty for so long that it creaks.
 say percival There was a Teal in the front row, once. And a Coote behind him, who put a frog down his neck.
 say wilf [surprised]...That's GRANDAD.
-choice percival I seem to have something in my eye. Would you ask them where they'd like to sit?|Anywhere you like.=a|There's a good one by the stove.=b
+choice percival One moment. I've lost my place on the page. Would you ask them where they'd like to sit?|Anywhere you like.=a|There's a good one by the stove.=b
 label a
 say lottie There. So that we can see the door.
 goto c

@@ -140,14 +140,14 @@ hedgerow_salad: Sałatka z miedzy | Zebrana po drodze, zjedzona na stojąco.
 rowan_relish: Konfitura z jarzębiny | Chroni wędliny przed pechem.
 frost_sorbet: Sorbet z mroźnych jagód | Jedz powoli, bo rozboli cię czoło.
 lavender_shortbread: Kruche ciastka z lawendą | Z rozdziału dziewiątego.
-work_gloves: Rękawice robocze | Gdy masz je w torbie, narzędzia mniej męczą.
-walking_boots: Porządne buty | Gdy masz je w torbie, chodzisz trochę szybciej.
-gather_basket: Kosz zbieracza | Gdy masz go w torbie, czasem zbierasz po dwie sztuki.
-cork_float: Korkowy spławik | Gdy masz go w torbie, ryby podpływają z dalszych miejsc i szybciej.
-silk_line: Pleciona żyłka | Gdy masz ją w torbie, żyłka wytrzymuje dużo więcej.
-whetstone: Osełka | Gdy masz ją w torbie, każda broń bije mocniej.
-iron_buckler: Żelazny puklerz | Gdy masz go w torbie, ciosy bolą znacznie mniej.
-carbide_lamp: Karbidówka | Gdy masz ją w torbie, widzisz w kopalni dalej.
+work_gloves: Rękawice robocze | Gdy masz je w plecaku, narzędzia mniej męczą.
+walking_boots: Porządne buty | Gdy masz je w plecaku, chodzisz trochę szybciej.
+gather_basket: Kosz zbieracza | Gdy masz go w plecaku, czasem zbierasz po dwie sztuki.
+cork_float: Korkowy spławik | Gdy masz go w plecaku, ryby podpływają z dalszych miejsc i szybciej.
+silk_line: Pleciona żyłka | Gdy masz ją w plecaku, żyłka wytrzymuje dużo więcej.
+whetstone: Osełka | Gdy masz ją w plecaku, każda broń bije mocniej.
+iron_buckler: Żelazny puklerz | Gdy masz go w plecaku, ciosy bolą znacznie mniej.
+carbide_lamp: Karbidówka | Gdy masz ją w plecaku, widzisz w kopalni dalej.
 recipe_card: Przepis | Przepisany starannie. Kupujesz raz, umiesz na zawsze.
 grayling: Wiosenny lipień | Płetwa jak jedwabny wachlarz. Do południa już go nie ma.
 crayfish: Rak rzeczny | Chodzi tyłem i zwykle dobrze na tym wychodzi.
@@ -176,7 +176,7 @@ ember_heart: Żarzące serce | Ciepłe jak imbryk. Bije mniej więcej raz na min
 gold_tooth: Złoty ząb | Ktoś był z niego kiedyś bardzo dumny.
 gloam_eye: Oko Pomroku | Zamknięte. Ma się wrażenie, że tylko z grzeczności.
 hatpin: Srebrna szpila | Długa i bardzo ostra. Na końcu ma malutki księżyc.
-heron_medal: Medalion z czaplą | Drży tuż przed tym, jak coś skoczy. Gdy masz go w torbie, więcej twoich ciosów trafia w czuły punkt.
+heron_medal: Medalion z czaplą | Drży tuż przed tym, jak coś skoczy. Gdy masz go w plecaku, więcej twoich ciosów trafia w czuły punkt.
 copper_broadsword: Miedziany szeroki miecz | Cięższy, niż wygląda, a wygląda na ciężki.
 iron_broadsword: Żelazny szeroki miecz | Trochę brzęczy, kiedy stuknąć go łyżką.
 silver_broadsword: Srebrny szeroki miecz | Można się w nim przejrzeć przy goleniu, byle się nie ruszać.
@@ -189,8 +189,8 @@ gold_helm: Złoty hełm | Nikt cię z nikim nie pomyli.
 glimmer_helm: Migotytowy hełm | Myśli brzmią w nim jakby z daleka.
 copper_mail: Miedziany napierśnik | Każde wgniecenie jest wyklepane. Kopalnia zrobi nowe.
 iron_mail: Żelazny napierśnik | Blachy na skórze, a pod spodem miejsce na kanapkę.
-silver_mail: Srebrny napierśnik | Lekka jak na zbroję. I głośna jak na zbroję.
-gold_mail: Złoty napierśnik | Barnaby pytał, czy może ją pożyczyć na jarmark.
+silver_mail: Srebrny napierśnik | Lekki jak na zbroję. I głośny jak na zbroję.
+gold_mail: Złoty napierśnik | Barnaby pytał, czy może go pożyczyć na jarmark.
 glimmer_mail: Migotytowy napierśnik | Trochę świeci, kiedy wypuszczasz powietrze.
 copper_boots: Miedziane buty | Zielenieją, kiedy stoją pod drzwiami.
 iron_boots: Żelazne buty | Możesz kopnąć, co tylko chcesz.

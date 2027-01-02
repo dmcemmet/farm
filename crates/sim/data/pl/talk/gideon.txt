@@ -26,7 +26,7 @@ Coś zauważyłem u tych z samego dołu. Albo mają wielkie oczy, albo nie mają
 Zacząłem ci zostawiać drugi kubek. Mam nadzieję, że to nic złego. Kiedyś był czyjś.
 Jak schodzisz do kopalni, patrzę na zegarek. Nie robię tego specjalnie. Jak wychodzisz, też patrzę.
 Już dawno powinienem ruszyć dalej. Zwykle się zbieram, kiedy wiem, jak się wabi pies. Tutaj znam imiona wszystkich kur.
-Gdyby się dało, ruszysz w drogę? Tak po prostu wstać i iść, aż się skończy? | Może. | To idź wiosną, weź dwie pary skarpetek i wróć. Z tym ostatnim nigdy sobie nie poradziłem. | Dobrze mi tutaj. | Wiem. To strasznie denerwujące. Patrzę na twój komin i myślę: „Ale tam musi być ciepło”.
+Gdyby się dało, ruszył{|a}byś w drogę? Tak po prostu wstać i iść, aż się skończy? | Może. | To idź wiosną, weź dwie pary skarpetek i wróć. Z tym ostatnim nigdy sobie nie poradziłem. | Dobrze mi tutaj. | Wiem. To strasznie denerwujące. Patrzę na twój komin i myślę: „Ale tam musi być ciepło”.
 Dużo opowiadam. Pewnie to widać. Te prawdziwe są krótsze.
 Zrobiłem ci mapę. Całej kopalni, z twoich opowieści. Zaznaczyłem, gdzie są kraby, a na samym dole napisałem: „BRAWO”.
 Przespałem całą noc. Budzę się, jasno, i myślę sobie, że umarłem. Okropnie się zezłościłem. A potem poczułem chleb.
@@ -102,7 +102,7 @@ Do samej bramy | Gideon poszedł z tobą pod kopalnię i się zatrzymał.
 Pomyślałem, że dziś pójdę z tobą. Do kopalni. Buty mam. Dobry ołówek mam. Od miesięcy piszę o tej dziurze, to śmieszne, że ani razu tam nie zajrzałem.
 Przez całą drogę na grań mówi bez przerwy. Dwadzieścia kroków przed bramą milknie. Dziesięć kroków przed bramą staje.
 Coś mi się przypomniało. Zostawiłem czajnik na ogniu.
-Możemy tu chwilę posiedzieć. | Siedzicie. Ładny dzień. Słychać, jak gdzieś w głębi kapie woda. | To przez to powietrze. Wychodzi stamtąd tak, jakby ktoś właśnie przestał mówić. | ...Przynosiłbyś{|łabyś} mi te rzeczy, a ja bym rysował? Chyba lepiej, żebyśmy robili to tak.
+Możemy tu chwilę posiedzieć. | No to siedzicie. Ładny dzień. Słychać, jak gdzieś w głębi kapie woda. | To przez to powietrze. Wychodzi stamtąd tak, jakby ktoś właśnie przestał mówić. | ...{Przynosiłbyś|Przynosiłabyś} mi te rzeczy, a ja bym rysował? Chyba lepiej, żebyśmy robili to tak.
 Nie musisz wchodzić. | Czterystu osobom powiedziałem, że byłem w stu kopalniach. Byłem w jednej. I odciągnęli mnie, kiedy... Nie. Zostawiłem czajnik. Odprowadzisz mnie?
 Hal | Gideon opowiedział ci o swoim bracie.
 To drugie pismo jest Hala. Mojego brata. „Marrick i Marrick”. On wchodził, a ja zostawałem na górze i rysowałem. Wychodził cały w błocie i mówił: „W tego mi nie uwierzysz”. A ja już miałem ołówek.

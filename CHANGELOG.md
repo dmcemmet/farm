@@ -2,6 +2,14 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.1.1
+
+- The map page has a small picture of the land to choose from, and far more room for who is there.
+- The list on the map shows people who are indoors as well. Point at one to see which house.
+- Reedmere's nine houses are bigger on the map, and the chapel looks like a chapel.
+- Prices are in g everywhere, in Polish as well.
+- All the newer lines have been proofread again, above all the Polish ones.
+
 ## 1.1.0
 
 - Supper: from the second year, neighbours ask themselves over. Have something cooked in your bag.

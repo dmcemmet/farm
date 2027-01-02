@@ -316,7 +316,7 @@ From [Magnus](villagers/magnus.md), after 1 chapter of Magnus's story, from Spri
 
 From [Gideon](villagers/gideon.md), from Spring 3, year 2.
 
-> WANTED: one bat wing, in one piece. Will pay. Will also explain, at length, whether you ask or not. - T. Marrick, the tent by the river
+> WANTED: one bat wing, in one piece. Will pay. Will also explain, at length, whether you ask or not. - G. Marrick, the tent by the river
 
 1. Bring Gideon 2 bat wings. *(Bring <img src="img/items/bat_wing.png" alt="" width="24">&nbsp;[Bat Wing](items.md#bat_wing) ×2 to [Gideon](villagers/gideon.md))*
 2. Ask Greta what a cave bat sounds like. *(Talk to [Greta](villagers/greta.md))*

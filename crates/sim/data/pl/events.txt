@@ -80,7 +80,7 @@ Sable włożyła kapelusz. Zdejmuje go i trzyma przed sobą w obu rękach.
 „Przynieś to, czego nikomu nie mówiłeś”. Całą noc o tym myślałam. Zrobiłam listę. Wstyd, jaka wyszła długa.
 ...Nie jestem odważna. Wszyscy myślą, że mieszkam tu, bo niczego się nie boję. Mieszkam tu, żeby nikt tego nie widział.
 Nic się nie dzieje. A potem, gdzieś daleko w głębi, coś puszcza.
-No, nie stój tak. Twoja kolej. | Boję się, że obudzę się w Saltreach. | Nie przeczytałem{|am} jeszcze wszystkich listów Odile. | Lubię osty.
+No, nie stój tak. Twoja kolej. | Boję się, że obudzę się w Saltreach. | Nie przeczytał{em|am} jeszcze wszystkich listów Odile. | Lubię osty.
 Mówisz to na głos. Brzmi mniej groźnie niż w środku.
 Mówisz to na głos. Zostały cztery. Oszczędzasz je, bo więcej już nie będzie.
 Mówisz to na głos. Najprawdziwsza prawda, a żaden rolnik jej od ciebie nie słyszał.
@@ -355,16 +355,16 @@ Wtedy od baru odzywa się Dot, że jadła zupę. Barnaby zjadł pół zapiekanki
 Ja nic nie jadłem.
 To na razie najsmutniejszy ze wszystkich!
 [hunter_hire]
-{remark} | Zejdź dziś ze mną do kopalni. ({fee} zł) | Chcę się tylko przywitać.
+{remark} | Zejdź dziś ze mną do kopalni. ({fee}g) | Chcę się tylko przywitać.
 No to dopóki nie pójdziesz spać. Będę przy bramie przed tobą.
-To kosztuje {fee} zł. Nie masz tyle. Wziąłbym mniej, ale muszę wykarmić klacz, a ona jest wybredna.
+To kosztuje {fee}g. Nie masz tyle. Wziąłbym mniej, ale muszę wykarmić klacz, a ona jest wybredna.
 [hunter_goes]
 Puściły lody. Klacz jest osiodłana. W pysku ma jabłko i nikt się nie przyznaje.
 Dalej nie lubię pożegnań. Miałem całą zimę, żeby poćwiczyć.
 Przyniosłam ciasto.
 Czyli to nie spacer.
 Nie.
-Mam płaszcz, szczoteczkę do zębów i czterdzieści złotych, i sama je ZAROBIŁAM. Obrałam wszystkie ziemniaki w dolinie.
+Mam płaszcz, szczoteczkę do zębów i czterdzieści sztuk złota, i sama je ZAROBIŁAM. Obrałam wszystkie ziemniaki w dolinie.
 Jedzie ze mną do miasta. Jest tam biblioteka, a w niej cała sala o jej ojcu. Chce im powiedzieć, co pomylili.
 Prawie wszystko.
 Rozdział jest już prawie dobry. Został tylko gryf.
@@ -372,7 +372,7 @@ Wiem. Zostawiłam go źle. Ktoś będzie musiał wrócić i się o niego pokłó
 ...Jesienią wracam przez góry. Mógłbym się zatrzymać na tydzień. Klacz lubi tę polanę.
 Klacz.
 Klacz.
-@? Kiedyś było pytanie, jak się czuję, i nie najlepiej mi poszło. Chciałabym spróbować jeszcze raz.
+@? Miałam kiedyś powiedzieć, jak się czuję, i nie najlepiej mi poszło. Chciałabym spróbować jeszcze raz.
 Bardzo dobrze, dziękuję. A TY?
 Przez chwilę nie wiesz, co powiedzieć. Ona czeka. Nikt nigdy nie umiał tego lepiej, a teraz robi to, bo chce.
 To dla ciebie. Czapla. Drży, kiedy coś ma na ciebie skoczyć. Dostałem ją od człowieka, który mnie uczył. Powiedział: „Oddaj ją komuś, kto najpierw pyta”.
@@ -961,7 +961,7 @@ Biorę poniedziałki. I tak nie śpię.
 W poniedziałki mi się nie przyda. Przez trzydzieści lat chronił mnie od przeciągów. I nie tylko od przeciągów.
 Wieszają dzwon obok bramy. Nikt nigdy nie słyszał, żeby zadzwonił. Ale każdy, kto schodzi na dół, kładzie na nim rękę i zawsze jest ciepły.
 [fen_bell]
-Nigdy wcześniej nie widzisz tej ścieżki. Albo widzisz ją za każdym razem i zaraz myślisz o czymś innym.
+Tej ścieżki nigdy tu nie zauważył{eś|aś}. Albo zauważał{eś|aś} ją za każdym razem i zaraz myślał{eś|aś} o czymś innym.
 Dzwon, daleko, nad wodą. Trzy uderzenia i przerwa. W Wickmere nikt nie ma takiego dzwonu.
 Ty to SŁYSZYSZ?
 Ci z miasteczka nie słyszą. Stałam tu i patrzyłam. Dochodzą do tamtego drzewa, stają i twarze im się robią takie gładkie. A potem idą do domu. | Kto dzwoni? | Dokąd prowadzi ta ścieżka?
@@ -988,7 +988,7 @@ Liss ciągnie za jeden koniec. Cały węzeł puszcza od razu.
 ...Uwaga na deski. Trzecia kłamie.
 [fen_found]
 Las urywa się nagle i masz przed sobą samo niebo. Połowę do góry nogami.
-Reedmere. Jest nas dwoje. Było trzydzieścioro jeden.
+Reedmere. Jest nas dwoje. Było trzydzieści jeden.
 Stoją w kręgu dookoła kamiennej wieży. Dopiero po chwili rozumiesz, co to jest. To dachy.
 To była kaplica. Niżej jest błonie i pompa. Dobra to była pompa.
 Przyszło w nocy. Nie fala. Po prostu rosło i rosło, jak mleko w garnku. Weszliśmy na strzechy, wszyscy co do jednego, razem z kurami.
@@ -1043,7 +1043,7 @@ Liss stoi przy słupie, oparta o niego plecami. Policzyła ludzi. Nie wiedziała
 Wszyscy mówią NARAZ. Skąd wiedzą, kogo słuchać?
 Leżałam przy tym płotku i tego słuchałam. Było maleńkie. Jakby ktoś zamknął w pudełku zabawę. Nie wiedziałam, że to ma łokcie. | Możemy wyjść. | Masz swoje fujarki?
 ...Nie. Jak teraz wyjdę, to znów będę musiała wejść. A wchodzenie mam już za sobą.
-Mam w rękawie. ZAWSZE mam w rękawie. To nie to samo, co je wziąć.
+Mam w rękawie. ZAWSZE mam w rękawie. To nie to samo, co wziąć je ze sobą.
 Mam tu melodię z dziurą w środku. Chodzi za mną, odkąd pierwszy raz przeszedłem przez to wzgórze, i nigdy nie wiedziałem, gdzie się podziała druga połowa.
 Gra. Urywa tam, gdzie się urywa. I od słupa, tak cicho, że najbliższy stolik się odwraca, coś mu odpowiada.
 ...To TY. W tej mgle. Myślałem, że to sama okolica gra.
@@ -1072,7 +1072,7 @@ Masz jeszcze dzwon. Jest cięższy, niż wygląda. Podajesz go Hobbowi.
 Przecież to z kaplicy. Ten prawdziwy. Ja dzwonię takim, co wisiał na krowie.
 Za naszych czasów tak nie błyszczał. Gdzie on był? | Pilnował go węgorz. | Na dnie zbiornika.
 Pokazujesz mu, jaki duży. Rąk ci nie starcza, musisz przejść kawałek.
-Zarzuciłem na nią hak w tym roku, co się żeniłem. Zabrała hak. I ŁÓDŹ zabrała.
+Zarzuciłem na niego hak w tym roku, co się żeniłem. Zabrał hak. I ŁÓDŹ zabrał.
 Trzydzieści lat? Ktoś go polerował. I to codziennie.
 Ale ŚMIERDZI. Mogę do jednego wejść? A do WSZYSTKICH?
 Uważaj na podłogi.
@@ -1131,8 +1131,8 @@ To kto zadzwoni?
 Nikt się nie odzywa. Wszyscy patrzą na Hobba.
 Nie. Ja swoje zrobiłem. Jedenaście tysięcy razy dzwoniłem. Policzyłem.
 [happy]To ty go wydostał{eś|aś}. Nogi sobie przy tym zmoczył{eś|aś}. | Ja zadzwonię. | Złapmy za linę wszyscy.
-Najpierw idzie ciężko, a potem wcale.
-Na tej linie nie ma miejsca dla sześciu osób. Jakoś się mieścicie.
+Najpierw idzie ciężko. A potem już lekko.
+Sześć par rąk na jednej linie się nie zmieści. Jakoś się mieszczą.
 Dźwięk jest niski i bardzo okrągły. Idzie przez mokradła i nie wraca.
 Es. Oj, ty moje CUDO.
 A co z tamtym? Z tym od krowy?
@@ -1140,7 +1140,7 @@ Ten będzie na kolację. Nie będziemy przecież tym walić na każdą zupę.
 [built_reed_oake]
 W ścianie obok drzwi jest okienko, a w nim kartka. „W NIEDZIELE. Widelec przynieść swój. Nie zostaję na stałe”.
 Ja to w LESIE poczułam. Co ona tam daje? Muszę wiedzieć. Nie ruszę się stąd, póki się nie dowiem.
-Jej matka też nigdy nie chciała powiedzieć. Co zimę mnie tu mdliło. Jadłem, aż zaczynało.
+Jej matka też nigdy nie chciała powiedzieć. Co zimę się tu rozchorowałem. Jadłem, dopóki się nie rozchorowałem.
 Okienko się podnosi. Wysuwa się ręka w mące, a po niej cztery talerze, jeden za drugim. Okienko się zamyka.
 ...Zostaje.
 GAŁKA MUSZKATOŁOWA! A to spryciara! Gałka i coś jeszcze. W niedzielę tu wrócę!
@@ -1155,7 +1155,7 @@ Trzydzieści jeden.
 No, niech ktoś coś powie. Nie będę płakać przy bocianie.
 Już myślałam, że nikt nie poprosi.
 Zaczyna. Ktoś podejmuje u Coote'ów, potem u Lambów, dołącza fujarka. Pieśń idzie dookoła i przy każdym domu robi się trochę dłuższa.
-Wie pan, że w mieście to słychać? Prosiłem Silasa, żeby posłuchał. Zawsze było to słychać w mieście.
+W miasteczku to słychać, wie pan? Prosiłem Silasa, żeby posłuchał. Zawsze byłoby was słychać.
 Już po szóstej.
 Nie zadzwoniłem. Dopiero teraz mi się przypomniało. Nikt nie zadzwonił, a wszyscy są. | Zadzwoń na kolację. | Daj mu dziś spokój.
 Otwiera się dziewięcioro drzwi.
@@ -1219,7 +1219,7 @@ Lottie Teal. Umiem oprawić węgorza.
 Percival otwiera dziennik. Ten stary, z długimi przerwami. Szuka strony dla mokradeł. Była pusta tak długo, że skrzypi.
 Był kiedyś w pierwszej ławce jeden Teal. A za nim Coote, który wrzucił mu żabę za kołnierz.
 ...To DZIADEK.
-Coś mi chyba wpadło do oka. Możesz ich zapytać, gdzie chcą siedzieć? | Gdzie tylko chcecie. | Przy piecu jest dobre miejsce.
+Chwileczkę. Zgubiłem miejsce na stronie. Możesz ich zapytać, gdzie chcą siedzieć? | Gdzie tylko chcecie. | Przy piecu jest dobre miejsce.
 Tam. Żeby widzieć drzwi.
 Zawsze się pali? Nawet jak nikt nie jest mokry?
 MACIE jeszcze tę żabę?

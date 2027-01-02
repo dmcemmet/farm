@@ -59,7 +59,7 @@ y10: I came for one night. It's been the longest night on record, and I'll fight
 b: Wren will not sell me the good poetry. She says that I bend it. I do. It's how you get the juice out.
 b: Emeric mended my tuning peg. I asked what I owed him. He said, 'Play the slow one.' I'd no idea that he'd been listening.
 b: Jory wishes to learn the lute. I've lent him a tambourine. I have asked him to practise at sea.
-b: Mina corrected the arithmetic in my ballad. The baron couldn't have owed nine hundred crowns, apparently. Not at that rate of interest.
+b: Mina corrected the arithmetic in my ballad. The baron couldn't have owed nine hundred gold, apparently. Not at that rate of interest.
 b: Greta told me that my music sounds like a cart going down the stairs. I've put it on the poster.
 b: I play for Sunniva while she paints. She says that I'm 'mostly green'. I've been called worse, by better-dressed people.
 b: The Doctor hums, you know. Only on the stairs, and only when she's sure that she's alone. It's the second verse. She's got it slightly wrong. I shall never tell.

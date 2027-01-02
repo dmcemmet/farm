@@ -13,6 +13,68 @@ fn drawn(w: &World, m: MapId) -> bool {
     }
 }
 
+/// Where each of them lies from the others, column and row: the ridge at the top, the sea on the right.
+const LIES: [(i32, i32); 8] = [(2, 1), (4, 1), (2, 2), (4, 2), (3, 0), (6, 2), (0, 2), (2, 3)];
+/// The roads between them.
+const ROADS: [(usize, usize); 9] = [(4, 0), (4, 1), (0, 1), (0, 2), (1, 3), (2, 3), (3, 5), (2, 6), (2, 7)];
+
+/// All of them at once, as they lie, to choose one from. Returns how far down that goes, with the name under it.
+fn country(cx: &mut Cx, w: &World, a: R, mem: &mut Mem) -> i32 {
+    // no gap for what hasn't been found: it would give it away
+    let known = || LIES.iter().enumerate().filter(|(i, _)| drawn(w, AREAS[*i])).map(|(_, l)| *l);
+    let (left, low) = (known().map(|l| l.0).min().unwrap_or(0), known().map(|l| l.1).max().unwrap_or(3));
+    let x0 = a.x + (a.w - (8 - left) * 13 + 3) / 2;
+    let card = |i: usize| r(x0 + (LIES[i].0 - left) * 13, a.y + 1 + LIES[i].1 * 18, 23, 15);
+    for (p, q) in ROADS {
+        if drawn(w, AREAS[p]) && drawn(w, AREAS[q]) {
+            let ((x, y), (tx, ty)) = (card(p).mid(), card(q).mid());
+            let n = (tx - x).abs().max((ty - y).abs());
+            for k in (0..n).step_by(2) {
+                cx.fill(r(x + (tx - x) * k / n, y + (ty - y) * k / n, 1, 1), 0xffb89c6c)
+            }
+        }
+    }
+    let goal = w.follow.as_ref().and_then(|j| w.job_at(j)).map(|g| g.0);
+    let here = sim::quests::at_the_door((w.p.map, w.p.x, w.p.y)).map(|g| g.0);
+    let mut name = AREAS[mem.area].title();
+    for (i, id) in AREAS.iter().enumerate() {
+        if !drawn(w, *id) {
+            continue;
+        }
+        let c = card(i);
+        let q = cx.area(key("ma", &[i as u32]), c);
+        let sp = cx.sprite("card", &[*id as u32], || chart::card(*id));
+        cx.put(sp, c.x, c.y);
+        // with no pointer about, looking at one is choosing it
+        if q.click || q.hot && !cx.focus.mouse && mem.area != i {
+            mem.area = i;
+            cx.sfx.push("ui_ok")
+        }
+        if q.hot {
+            name = id.title()
+        }
+        if mem.area == i {
+            cx.frame(r(c.x - 1, c.y - 1, c.w + 2, c.h + 2), 0xfff0d8a0);
+            cx.frame(r(c.x - 2, c.y - 2, c.w + 4, c.h + 4), 0xff1d1a18)
+        } else if !q.hot {
+            cx.fill(r(c.x + 1, c.y + 1, c.w - 2, c.h - 2), 0x58262220)
+        }
+        // you, and the job you're following
+        if here == Some(*id) {
+            cx.fill(r(c.x + 1, c.y + 1, 5, 5), 0xff30202c);
+            cx.fill(r(c.x + 2, c.y + 2, 3, 3), 0xffd8503c)
+        }
+        if goal == Some(*id) {
+            cx.fill(r(c.x2() - 8, c.y + 2, 6, 5), 0xff30202c);
+            cx.fill(r(c.x2() - 7, c.y + 3, 4, 3), 0xfff0c858)
+        }
+    }
+    let y = a.y + 21 + low * 18;
+    cx.text_mid(a.x + a.w / 2, y, name, CREAM);
+    cx.fill(r(a.x + 4, y + 10, a.w - 8, 1), 0x60d8c8a4);
+    y + 13
+}
+
 /// Which page of the map shows this place.
 pub(super) fn area_of(m: MapId) -> usize {
     AREAS.iter().position(|a| *a == m).unwrap_or(0)
@@ -23,20 +85,11 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     if mem.sub == 0 {
         mem.area =
             here.unwrap_or_else(|| AREAS.iter().position(|a| static_map(*a).warps.iter().any(|k| k.to == w.p.map)).unwrap_or(0));
-        mem.sub = 1
+        mem.sub = 1;
+        cx.focus.cur = Some(key("ma", &[mem.area as u32]))
     }
-    // laid out as a compass: mountain north, forest south, farm west, town, beach and the rocks east
-    let mut rows = 0;
-    for i in [4, 0, 1, 2, 3, 5, 6, 7] {
-        let a = &AREAS[i];
-        if !drawn(w, *a) {
-            continue;
-        }
-        rows += 1;
-        if cx.button_on(&format!("ma{i}"), r(b.x + 2, b.y + 4 + (rows - 1) * 18, 100, 17), a.title(), mem.area == i, true) {
-            mem.area = i
-        }
-    }
+    let col = r(b.x + 2, b.y, 102, b.h);
+    let under = country(cx, w, col, mem);
     let id = AREAS[mem.area];
     let m = w.map(id);
     let stamp = w.lifted.len() as u32 * 1000
@@ -183,29 +236,54 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         cx.fill(r(x - 2, y, 5, 1), 0x60302018);
         cx.put(pin, x - 3, y - 9 - up);
     }
-    // who is about, as far as you know them
-    let mut y = b.y + 8 + rows * 18;
-    let about: Vec<usize> = (0..w.npcs.len()).filter(|i| w.npcs[*i].map == id && w.npcs[*i].met && !w.npc_hidden(*i)).collect();
-    cx.text(b.x + 4, y, if about.is_empty() { "Nobody you know is here" } else { "Round here now" }, SOFT);
-    y += 11;
-    let vis = ((b.y2() - y) / 11).max(1) as usize;
-    let la = r(b.x + 2, y, 102, vis as i32 * 11);
+    // who is about, as far as you know them: first those out of doors, and then those behind one
+    let mut about: Vec<(usize, (f32, f32))> = (0..w.npcs.len())
+        .filter(|i| w.npcs[*i].met && !w.npc_hidden(*i))
+        .filter_map(|i| {
+            let n = &w.npcs[i];
+            sim::quests::at_the_door((n.map, n.x, n.y)).filter(|g| g.0 == id).map(|g| (i, (g.1, g.2)))
+        })
+        .collect();
+    about.sort_by_key(|(i, _)| (!w.npcs[*i].map.outdoor(), w.npcs[*i].map as u32));
+    const ROW: i32 = 12;
+    let y = under;
+    if about.is_empty() {
+        cx.text_mid(col.x + col.w / 2, y + 2, "Nobody you know is here", SOFT)
+    }
+    let vis = ((b.y2() - y) / ROW).max(1) as usize;
+    let la = r(col.x, y, col.w, vis as i32 * ROW);
     let from = cx.list(&format!("who{}", mem.area), la, about.len(), vis);
     let mut find = None;
-    for (row, i) in about.iter().enumerate().skip(from).take(vis) {
-        let a = r(la.x, la.y + (row - from) as i32 * 11, la.w - 6, 11);
+    for (row, (i, at)) in about.iter().enumerate().skip(from).take(vis) {
+        let a = r(la.x, la.y + (row - from) as i32 * ROW, la.w - 6, ROW);
+        let n = &w.npcs[*i];
+        let indoors = !n.map.outdoor();
         if cx.row(key(&format!("who{}", mem.area), &[row as u32]), a).hot {
-            find = Some(*i)
+            find = Some(*at);
+            if indoors {
+                cx.tip = Some((n.map.title().into(), String::new()))
+            }
         }
         let l = &w.look(*i);
-        cx.fill(r(a.x + 3, a.y + 2, 7, 7), 0xff30202c);
-        cx.fill(r(a.x + 4, a.y + 3, 5, 2), l.haircol);
-        cx.fill(r(a.x + 4, a.y + 5, 5, 3), l.skin);
-        cx.text(a.x + 13, a.y + 1, &DATA.npcs[*i].first, INK);
+        cx.fill(r(a.x + 3, a.y + 2, 8, 8), 0xff30202c);
+        cx.fill(r(a.x + 4, a.y + 3, 6, 2), l.haircol);
+        cx.fill(r(a.x + 4, a.y + 5, 6, 4), l.skin);
+        cx.fill(r(a.x + 4, a.y + 5, 1, 2), l.haircol);
+        cx.fill(r(a.x + 9, a.y + 5, 1, 2), l.haircol);
+        cx.fill(r(a.x + 5, a.y + 6, 1, 1), 0xff30202c);
+        cx.fill(r(a.x + 8, a.y + 6, 1, 1), 0xff30202c);
+        cx.text(a.x + 15, a.y + 2, &DATA.npcs[*i].first, if indoors { SOFT } else { INK });
+        if indoors {
+            // a door, for whoever is behind one
+            let x = a.x2() - 8;
+            cx.fill(r(x, a.y + 2, 6, 8), 0xff30202c);
+            cx.fill(r(x + 1, a.y + 3, 4, 7), 0xffa87048);
+            cx.fill(r(x + 3, a.y + 6, 1, 1), 0xfff0d078)
+        }
     }
     // the one being pointed at in the list, or else where the job being followed leads: a ring and an arrow over it
     let goal = w.follow.as_ref().and_then(|j| w.job_at(j)).filter(|g| g.0 == id).map(|g| (g.1, g.2));
-    if let Some((px, py)) = find.map(|i| (w.npcs[i].x, w.npcs[i].y)).or(goal) {
+    if let Some((px, py)) = find.or(goal) {
         let (x, y) = (ox + q(px / 16.0), oy + q(py / 16.0));
         cx.frame(r(x - 5, y - 5, 11, 11), 0xff30202c);
         cx.frame(r(x - 4, y - 4, 9, 9), 0xfff8e8b8);
