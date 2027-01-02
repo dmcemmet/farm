@@ -167,8 +167,8 @@ Small ones, for the years when nothing much happens. Odile left a page behind fo
 | **What She Told the Hen** | in [Farmhouse](places.md#farmhouse), after *Too Big a Fire for One*, twenty days later, once *The Old Coop* is finished, 6 am to 2 am | What Odile told the hen, and nobody else. |
 | **Six Things to Do** | in [Farmhouse](places.md#farmhouse), after *What She Told the Hen*, twenty days later, once *The Old Barn* is finished, 6 am to 2 am | The last page, from inside the barn door. |
 | **Mr Penn's Pole** | in [Wickmere Town](places.md#town), once *Lamps in the Lanes* is finished, from year 3, 4 hearts with [Silas](villagers/silas.md), 4 pm to 6 pm | Silas looks at your arms, and gives you Mr Penn's pole. |
-| **A Committee for the Hole** | in [Wickmere Town](places.md#town), from year 3, not in Winter, 8 am to 5 pm | There's a hole in the square. Nobody knows whose it is, and it's very well made. |
-| **Mind the Hole** | in [Wickmere Town](places.md#town), after *Case Number Thirty-One*, 9 am to 6 pm | Somebody asks Bram. |
+| **A Committee for the Hole** | in [Wickmere Town](places.md#town), from year 3, not in Winter, from day 9, 8 am to 5 pm | There's a hole in the square. Nobody knows whose it is, and it's very well made. |
+| **Mind the Hole** | in [Wickmere Town](places.md#town), after *Case Number Thirty-One*, a week after it was dug, 9 am to 6 pm | Somebody asks Bram. |
 | **Sixty-Two and a Dog** | in [Wickmere Town](places.md#town), after *How Many*, 6 pm to 1 am | There are lamps all along the quay, one for each. |
 | **Not Lost** | in [Wickmere Town](places.md#town), after *The Other Patience*, not in Winter, 9 am to 6 pm | Captain Wray is asked to look behind her own wheel. |
 

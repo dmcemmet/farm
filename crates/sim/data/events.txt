@@ -3475,7 +3475,7 @@ heart liss 30
 renown 20
 end
 [hole_begins]
-when=map town|year>= 3|thaw|hour 8-17
+when=map town|year>= 3|thaw|day>= 9|hour 8-17
 fade out
 scene town 58 53
 flag hole_dug
@@ -3505,12 +3505,13 @@ say pim It's REALLY good for that.
 label on
 say barnaby We can't simply fill it in. We don't know whose it is. There will have to be a committee.
 narrate By the evening the Committee for the Hole has nine members, a jar of biscuits and a song. Gus has sold eleven bowls of 'hole stew'. Somebody has put a rope round it, and somebody else has fallen over the rope.
+mark hole_day
 errand hole
 look player
 wait 0.6
 end
 [hole_ends]
-when=map town|flag did_hole|hour 9-18
+when=map town|flag did_hole|since hole_day:7|hour 9-18
 fade out
 scene town 58 53
 place player 57 56 up
