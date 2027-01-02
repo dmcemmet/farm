@@ -91,7 +91,7 @@ impl World {
         let been = |i: &usize| self.stat(&format!("supper_{}", DATA.npcs[*i].id));
         let Some(few) = v.iter().map(been).min() else { return };
         v.retain(|i| been(i) == few);
-        let i = v[self.rng.range(0, v.len() as i32) as usize];
+        let i = v[self.rng.below(v.len())];
         self.stats.insert("supper_guest".into(), i as u32);
         self.stats.insert("supper_day".into(), self.day + SUPPER as u32 + 1);
         self.ask_to_supper(i)
