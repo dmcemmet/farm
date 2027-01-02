@@ -14,7 +14,7 @@ fn drawn(w: &World, m: MapId) -> bool {
 }
 
 /// Where each of them lies from the others, column and row: the ridge at the top, the sea on the right.
-const LIES: [(i32, i32); 9] = [(2, 1), (4, 1), (2, 2), (4, 2), (3, 0), (6, 2), (0, 2), (2, 3), (2, 0)];
+const LIES: [(i32, i32); 9] = [(2, 1), (4, 1), (2, 2), (4, 2), (4, 0), (6, 2), (0, 2), (2, 3), (2, 0)];
 /// The roads between them.
 const ROADS: [(usize, usize); 10] = [(4, 8), (8, 0), (4, 1), (0, 1), (0, 2), (1, 3), (2, 3), (3, 5), (2, 6), (2, 7)];
 
@@ -299,4 +299,15 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         }
     }
     Out::Stay
+}
+
+#[cfg(test)]
+#[test]
+fn no_two_places_lie_on_top_of_each_other() {
+    for (i, a) in LIES.iter().enumerate() {
+        for (j, b) in LIES.iter().enumerate().skip(i + 1) {
+            // each is two columns wide
+            assert!(a.1 != b.1 || (a.0 - b.0).abs() >= 2, "{:?} and {:?}", AREAS[i], AREAS[j])
+        }
+    }
 }
