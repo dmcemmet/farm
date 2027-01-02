@@ -1,7 +1,9 @@
 //! Controllers. A thread sleeps on the operating system until a button moves, so an idle pad
 //! costs nothing; the Steam Deck's two trackpads are read the same way when Steam isn't
 //! already turning them into a mouse.
-use game::input::{Act, Device, Input};
+use game::input::{Device, Input};
+use game::layout::{Btn, Hands};
+use game::settings::Settings;
 use gilrs::{ff::*, Axis, Button, EventType, GilrsBuilder};
 use std::sync::mpsc::{channel, Sender};
 use std::time::{Duration, Instant};
@@ -49,7 +51,9 @@ fn kind(name: &str, vendor: Option<u16>) -> Device {
         return Device::Deck;
     }
     let n = name.to_lowercase();
-    if vendor == Some(0x054c)
+    if vendor == Some(0x057e) || ["nintendo", "switch", "joy-con"].iter().any(|w| n.contains(w)) {
+        Device::Nintendo
+    } else if vendor == Some(0x054c)
         || n.contains("playstation")
         || n.contains("dualsense")
         || n.contains("dualshock")
@@ -67,32 +71,30 @@ fn kind(name: &str, vendor: Option<u16>) -> Device {
 /// What the main loop keeps about controllers. They are read on threads of their own.
 pub struct Pads {
     buzz: Sender<f32>,
-    stick: [f32; 2],
-    flick: bool,
-    seen: bool,
+    hands: Hands,
 }
 
-/// What each button does. One button can mean several things, because a menu and the farm ask for different ones.
-pub fn acts(b: Button) -> &'static [Act] {
-    match b {
-        Button::South => &[Act::Interact],
-        Button::West => &[Act::Use, Act::Alt, Act::Sort],
-        Button::East => &[Act::Jump, Act::Back],
-        Button::North => &[Act::Menu],
-        Button::LeftTrigger => &[Act::HotPrev, Act::TabPrev],
-        Button::RightTrigger => &[Act::HotNext, Act::TabNext],
-        Button::LeftTrigger2 => &[Act::Spell],
-        Button::RightTrigger2 => &[Act::Use],
-        Button::Start => &[Act::Back],
-        Button::Select => &[Act::Map],
-        Button::LeftThumb => &[Act::Walk],
-        Button::RightThumb => &[Act::Journal],
-        Button::DPadUp => &[Act::Up],
-        Button::DPadDown => &[Act::Down],
-        Button::DPadLeft => &[Act::Left],
-        Button::DPadRight => &[Act::Right],
-        _ => &[],
-    }
+/// Which button it is, in the game's own words.
+fn btn(b: Button) -> Option<Btn> {
+    Some(match b {
+        Button::South => Btn::South,
+        Button::East => Btn::East,
+        Button::West => Btn::West,
+        Button::North => Btn::North,
+        Button::LeftTrigger => Btn::LB,
+        Button::RightTrigger => Btn::RB,
+        Button::LeftTrigger2 => Btn::LT,
+        Button::RightTrigger2 => Btn::RT,
+        Button::Start => Btn::Start,
+        Button::Select => Btn::Select,
+        Button::LeftThumb => Btn::L3,
+        Button::RightThumb => Btn::R3,
+        Button::DPadUp => Btn::Up,
+        Button::DPadDown => Btn::Down,
+        Button::DPadLeft => Btn::Left,
+        Button::DPadRight => Btn::Right,
+        _ => return None,
+    })
 }
 
 impl Pads {
@@ -163,52 +165,32 @@ impl Pads {
                 }
             }
         });
-        Pads { buzz, stick: [0.0; 2], flick: false, seen: false }
+        Pads { buzz, hands: Hands::default() }
     }
     pub fn rumble(&self, s: f32) {
         let _ = self.buzz.send(s);
     }
 
     /// Fold an event into the input. Says which device it came from if that is news.
-    pub fn event(&mut self, e: Event, i: &mut Input) -> Option<Device> {
+    pub fn event(&mut self, e: Event, i: &mut Input, s: &Settings) -> Option<Device> {
         match e {
             Event::Button(b, on, d) => {
-                for a in acts(b) {
-                    if on {
-                        i.press(*a)
-                    } else {
-                        i.release(*a)
-                    }
-                }
+                self.hands.button(btn(b)?, on, s.layout(), s.pad(d), i);
                 Some(d)
             }
             Event::Axis(a, v, d) => {
-                match a {
-                    Axis::LeftStickX => self.stick[0] = v,
-                    Axis::LeftStickY => self.stick[1] = -v,
-                    // a flick of the right stick turns the hotbar
-                    Axis::RightStickX => {
-                        if v.abs() > 0.7 && !self.flick {
-                            self.flick = true;
-                            i.pressed |= if v > 0.0 { Act::HotNext } else { Act::HotPrev }.bit()
-                        } else if v.abs() < 0.3 {
-                            self.flick = false
-                        }
-                    }
-                    Axis::RightStickY => {
-                        if v.abs() > 0.5 {
-                            i.scroll -= v * 0.5
-                        }
-                    }
+                let (right, up) = match a {
+                    Axis::LeftStickX => (false, false),
+                    Axis::LeftStickY => (false, true),
+                    Axis::RightStickX => (true, false),
+                    Axis::RightStickY => (true, true),
                     _ => return None,
-                }
-                self.seen = true;
+                };
+                self.hands.axis(right, up, if up { -v } else { v }, s.layout(), i);
                 (v.abs() > 0.25).then_some(d)
             }
             Event::Gone => {
-                self.stick = [0.0; 2];
-                i.stick = (0.0, 0.0);
-                i.down = 0;
+                self.hands.gone(i);
                 None
             }
             Event::Pad(p) => {
@@ -229,14 +211,9 @@ impl Pads {
             }
         }
     }
-    /// The stick persists between events.
-    pub fn apply(&mut self, i: &mut Input) {
-        if self.seen {
-            i.stick = (self.stick[0], self.stick[1]);
-            if self.stick == [0.0; 2] {
-                self.seen = false
-            }
-        }
+    /// The sticks persist between events.
+    pub fn apply(&mut self, i: &mut Input, s: &Settings) {
+        self.hands.apply(s.layout(), i)
     }
 }
 

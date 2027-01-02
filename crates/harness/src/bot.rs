@@ -51,7 +51,10 @@ pub fn mash(seed: u64, frames: usize) -> Result<String, String> {
                 16 => r.i.scroll = pick(5) as f32 - 2.0,
                 17 => {
                     r.i.device =
-                        [Device::Keys, Device::Touchpad, Device::Xbox, Device::PlayStation, Device::Deck][pick(5) as usize]
+                        [Device::Keys, Device::Touchpad, Device::Xbox, Device::PlayStation, Device::Deck, Device::Nintendo]
+                            [pick(6) as usize];
+                    r.g.settings.layout = pick(4) as u8;
+                    r.i.point = [(0.0, 0.0), (0.7, -0.3), (-1.0, 0.0)][pick(3) as usize]
                 }
                 18 => {
                     r.i.screen = [(1280, 800), (1920, 1080), (640, 360), (2560, 1440), (900, 1400)][pick(5) as usize];

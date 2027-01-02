@@ -1,5 +1,6 @@
 //! Settings and the controls page.
 use super::*;
+use crate::layout::{Btn, Layout};
 use crate::update::{changes, Ask, Update, Updates, HERE};
 
 /// `playing`: opened from a farm, rather than from the title screen.
@@ -79,9 +80,9 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings, up: &Updates, playing: bool)
     let d = opt(cx, "Text speed", ["Gentle", "Brisk", "Instant"][st.text as usize].into(), y);
     st.text = (st.text as i32 + d).rem_euclid(3) as u8;
     y += 15;
-    let d =
-        opt(cx, "Button prompts", ["Automatic", "Keyboard", "Xbox", "PlayStation", "Steam Deck"][st.prompts as usize].into(), y);
-    st.prompts = (st.prompts as i32 + d).rem_euclid(5) as u8;
+    let kinds = ["Automatic", "Keyboard", "Xbox", "PlayStation", "Steam Deck", "Nintendo"];
+    let d = opt(cx, "Button prompts", kinds[st.prompts as usize % 6].into(), y);
+    st.prompts = (st.prompts as i32 + d).rem_euclid(6) as u8;
     y += 15;
     // off, ask first, by itself
     let at = st.updates as i32 * (1 + st.fetch as i32);
@@ -185,8 +186,9 @@ pub fn updates(cx: &mut Cx, a: R, up: &mut Updates, playing: bool) -> Out {
     out
 }
 
-/// What every button does, a page for each kind of device. `sel`: 0 follows what is in the player's hands. True when done.
-pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
+/// What every button does, a page for each kind of device. `sel`: 0 follows what is in the player's hands. The page
+/// for controllers is also where their layout is chosen. True when done.
+pub fn controls(cx: &mut Cx, a: R, sel: &mut usize, st: &mut Settings) -> bool {
     cx.window(a, "Controls");
     let b = a.inset(10);
     let done = cx.button("ctlback", r(b.x + b.w / 2 - 40, b.y2() - 16, 80, 17), "Back") || cx.inp.hit(Act::Back);
@@ -214,8 +216,11 @@ pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
     }
     type Row<'a> = (Vec<&'a str>, &'a str);
     let pad = if now.pad() { now } else { Device::Xbox };
-    let i = |x: Act| pad.icon(x);
-    let rt = if pad == Device::Xbox { "RT" } else { "R2" };
+    let l = st.layout();
+    // every button for it, or as many as there is room for
+    let all = |x: Act| -> Vec<&str> { l.buttons(x, pad).map(|b| pad.picture(b)).take(2).collect() };
+    let i = |x: Act| all(x)[0];
+    let (walk, other) = if l.mirrored() { ("rs", "ls") } else { ("ls", "rs") };
     let (left, right): (Vec<Row>, Vec<Row>) = match at {
         0 => (
             vec![
@@ -258,28 +263,35 @@ pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
                 (vec!["Esc"], "Pause, back"),
             ],
         ),
-        _ => (
-            vec![
-                (vec!["ls", "dpad"], "Walk"),
-                (vec![i(Act::Walk)], "Walk slowly, on or off"),
-                (vec![i(Act::Use), rt], "Use, plant, strike"),
-                (vec![i(Act::Interact)], "Talk, open, pick up"),
-                (vec![i(Act::Jump)], "Jump, leap aside"),
-                (vec![i(Act::HotPrev), i(Act::HotNext), "rs"], "Choose from the hotbar"),
-                (vec![i(Act::Spell)], "Cast a spell"),
+        _ => {
+            let mut out = vec![
+                (if l.mirrored() { vec![walk] } else { vec![walk, "dpad"] }, "Walk"),
+                (all(Act::Walk), "Walk slowly, on or off"),
+                (all(Act::Use), "Use, plant, strike"),
+                (all(Act::Interact), "Talk, open, pick up"),
+                (all(Act::Jump), "Jump, leap aside"),
+                (vec![i(Act::HotPrev), i(Act::HotNext)], "Choose from the hotbar"),
+                (all(Act::Spell), "Cast a spell"),
                 (vec![i(Act::Walk), i(Act::Spell)], "Change spell"),
-                (vec!["menu"], "Pause"),
-            ],
-            vec![
-                (vec![i(Act::Menu)], "Bag"),
-                (vec![i(Act::Map)], "Map"),
-                (vec![i(Act::Journal)], "Journal"),
+            ];
+            let mut any = vec![
+                (all(Act::Menu), "Bag"),
+                (all(Act::Map), "Map"),
+                (all(Act::Journal), "Journal"),
                 (vec![i(Act::TabPrev), i(Act::TabNext)], "Turn the tabs"),
-                (vec![i(Act::Interact)], "Choose"),
-                (vec![i(Act::Alt)], "Half, or five at once"),
-                (vec![i(Act::Back)], "Back"),
-            ],
-        ),
+                (all(Act::Interact), "Choose"),
+                (all(Act::Alt), "Half, or five at once"),
+                (all(Act::Back), "Back"),
+            ];
+            if l.points() {
+                out.push((vec![other], "Move the pointer"));
+                any.insert(1, (all(Act::Craft), "Crafting"))
+            } else {
+                out[5].0.push(other);
+                out.push((vec![pad.picture(Btn::Start)], "Pause"))
+            }
+            (out, any)
+        }
     };
     let half = b.w / 2;
     for (k, (rows, head)) in [(left, "Out and about"), (right, "In menus, and anywhere")].into_iter().enumerate() {
@@ -298,6 +310,21 @@ pub fn controls(cx: &mut Cx, a: R, sel: &mut usize) -> bool {
             }
             cx.text(x + 66, y + 2, what, INK);
         }
+    }
+    if at == 2 {
+        // turned from side to side, or clicked
+        let q = r(b.x + half, b.y + 160, half - 4, 15);
+        let (over, click) = cx.spot("layout", q);
+        let (on, step) = cx.dial("layout", q);
+        if over && !on {
+            cx.lit(q)
+        }
+        let n = (st.layout as i32 + step + click as i32).rem_euclid(Layout::ALL.len() as i32);
+        st.layout = n as u8;
+        cx.text(q.x + 4, q.y + 3, "Layout", INK);
+        cx.text(q.x + 62, q.y + 3, "<", SOFT);
+        cx.text_mid(q.x + 120, q.y + 3, st.layout().name(), BLUE);
+        cx.text(q.x + 176, q.y + 3, ">", SOFT);
     }
     if at == 1 {
         cx.para(

@@ -1,5 +1,6 @@
 //! Device-independent input. The shell (or the test harness) fills in an [`Input`] each frame;
 //! nothing in the game ever asks which physical key was pressed.
+use crate::layout::{Btn, Layout};
 
 /// What the player can mean, whatever they are holding.
 #[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]
@@ -42,10 +43,12 @@ pub enum Act {
     Slot9,
     Slot10,
     Slot11,
+    /// Straight to the recipes.
+    Craft,
 }
 impl Act {
     /// Every one of them.
-    pub const ALL: [Act; 33] = [
+    pub const ALL: [Act; 34] = [
         Act::Up,
         Act::Down,
         Act::Left,
@@ -79,6 +82,7 @@ impl Act {
         Act::Slot9,
         Act::Slot10,
         Act::Slot11,
+        Act::Craft,
     ];
     pub fn bit(self) -> u64 {
         1 << self as u8
@@ -97,130 +101,78 @@ pub enum Device {
     Xbox,
     PlayStation,
     Deck,
+    Nintendo,
 }
 impl Device {
     pub fn pad(self) -> bool {
-        matches!(self, Device::Xbox | Device::PlayStation | Device::Deck)
+        !matches!(self, Device::Keys | Device::Touchpad)
     }
-    /// What to call the button for something, on this device.
-    pub fn prompt(self, a: Act) -> &'static str {
-        match self {
-            Device::Keys => match a {
-                Act::Interact => "E",
-                Act::Use => "LMB",
-                Act::Jump => "Space",
-                Act::Back => "Esc",
-                Act::Alt => "RMB",
-                Act::Menu => "Tab",
-                Act::Map => "M",
-                Act::Journal => "J",
-                Act::Spell => "R",
-                Act::Sort => "Z",
-                Act::TabPrev => "Q",
-                Act::TabNext => "R",
-                _ => "",
-            },
-            Device::Touchpad => match a {
-                Act::Interact => "2-tap",
-                Act::Use => "Tap",
-                Act::Alt => "2-tap",
-                Act::HotPrev | Act::HotNext => "Swipe",
-                a => Device::Keys.prompt(a),
-            },
-            Device::PlayStation => match a {
-                Act::Interact => "X",
-                Act::Use => "Sq",
-                Act::Jump | Act::Back => "O",
-                Act::Menu => "\u{25b2}",
-                Act::Alt | Act::Sort => "Sq",
-                Act::TabPrev => "L1",
-                Act::TabNext => "R1",
-                Act::Map => "Share",
-                Act::Spell => "L2",
-                _ => "",
-            },
-            _ => match a {
-                Act::Interact => "A",
-                Act::Use => "X",
-                Act::Jump | Act::Back => "B",
-                Act::Menu => "Y",
-                Act::Alt | Act::Sort => "X",
-                Act::TabPrev => "LB",
-                Act::TabNext => "RB",
-                Act::Map => "View",
-                Act::Spell => "LT",
-                _ => "",
-            },
+    /// The picture of the key for something, by its name in `art::keys`. Empty if there is none, and for a controller,
+    /// where it depends on the layout: see `Input::icon`.
+    fn key(self, a: Act) -> &'static str {
+        use Act::*;
+        match (self, a) {
+            (Device::Touchpad, Use) => "tap",
+            (Device::Touchpad, Interact | Alt) => "tap2",
+            (Device::Touchpad, HotPrev | HotNext) => "slide",
+            (Device::Touchpad, ZoomIn | ZoomOut) => "pinch",
+            (_, Interact) => "E",
+            (_, Use) => "lmb",
+            (_, Alt) => "rmb",
+            (_, Jump) => "Space",
+            (_, Back) => "Esc",
+            (_, Menu) => "Tab",
+            (_, Map) => "M",
+            (_, Journal) => "J",
+            (_, Spell | TabNext) => "R",
+            (_, TabPrev) => "Q",
+            (_, Sort) => "Z",
+            (_, Walk) => "Shift",
+            (_, HotPrev | HotNext) => "wheel",
+            (_, ZoomIn) => "+",
+            (_, ZoomOut) => "-",
+            _ => "",
         }
     }
-    /// The picture of a button, by its name in `art::keys`. Empty if this device has none for it.
-    pub fn icon(self, a: Act) -> &'static str {
-        use Act::*;
-        match self {
-            Device::Keys => match a {
-                Interact => "E",
-                Use => "lmb",
-                Alt => "rmb",
-                Jump => "Space",
-                Back => "Esc",
-                Menu => "Tab",
-                Map => "M",
-                Journal => "J",
-                Spell | TabNext => "R",
-                TabPrev => "Q",
-                Sort => "Z",
-                Walk => "Shift",
-                HotPrev | HotNext => "wheel",
-                ZoomIn => "+",
-                ZoomOut => "-",
-                _ => "",
-            },
-            Device::Touchpad => match a {
-                Use => "tap",
-                Interact | Alt => "tap2",
-                HotPrev | HotNext => "slide",
-                ZoomIn | ZoomOut => "pinch",
-                a => Device::Keys.icon(a),
-            },
-            Device::PlayStation => match a {
-                Interact => "cross",
-                Use | Alt | Sort => "square",
-                Jump | Back => "circle",
-                Menu => "triangle",
-                HotPrev | TabPrev => "L1",
-                HotNext | TabNext => "R1",
-                Spell => "L2",
-                Map => "share",
-                Walk => "l3",
-                Journal => "r3",
-                _ => "",
-            },
-            Device::Deck => match a {
-                Interact => "da",
-                Use | Alt | Sort => "dx",
-                Jump | Back => "db",
-                Menu => "dy",
-                HotPrev | TabPrev => "L1",
-                HotNext | TabNext => "R1",
-                Spell => "L2",
-                Map => "view",
-                Walk => "l3",
-                Journal => "r3",
-                _ => "",
-            },
-            Device::Xbox => match a {
-                Interact => "xa",
-                Use | Alt | Sort => "xx",
-                Jump | Back => "xb",
-                Menu => "xy",
-                HotPrev | TabPrev => "LB",
-                HotNext | TabNext => "RB",
-                Spell => "LT",
-                Map => "view",
-                Walk => "l3",
-                Journal => "r3",
-                _ => "",
-            },
+    /// The picture of a controller's button, by its name in `art::keys`.
+    pub fn picture(self, b: Btn) -> &'static str {
+        use Device::*;
+        match (b, self) {
+            (Btn::South, PlayStation) => "cross",
+            (Btn::East, PlayStation) => "circle",
+            (Btn::West, PlayStation) => "square",
+            (Btn::North, PlayStation) => "triangle",
+            (Btn::South, Nintendo) | (Btn::East, Deck) => "db",
+            (Btn::East, Nintendo) | (Btn::South, Deck) => "da",
+            (Btn::West, Nintendo) | (Btn::North, Deck) => "dy",
+            (Btn::North, Nintendo) | (Btn::West, Deck) => "dx",
+            (Btn::South, _) => "xa",
+            (Btn::East, _) => "xb",
+            (Btn::West, _) => "xx",
+            (Btn::North, _) => "xy",
+            (Btn::LB, Nintendo) => "nl",
+            (Btn::RB, Nintendo) => "nr",
+            (Btn::LT, Nintendo) => "ZL",
+            (Btn::RT, Nintendo) => "ZR",
+            (Btn::LB, PlayStation | Deck) => "L1",
+            (Btn::RB, PlayStation | Deck) => "R1",
+            (Btn::LT, PlayStation | Deck) => "L2",
+            (Btn::RT, PlayStation | Deck) => "R2",
+            (Btn::LB, _) => "LB",
+            (Btn::RB, _) => "RB",
+            (Btn::LT, _) => "LT",
+            (Btn::RT, _) => "RT",
+            (Btn::Start, Nintendo) => "plus",
+            (Btn::Select, Nintendo) => "minus",
+            (Btn::Start, _) => "menu",
+            (Btn::Select, PlayStation) => "share",
+            (Btn::Select, _) => "view",
+            (Btn::L3, _) => "l3",
+            (Btn::R3, _) => "r3",
+            (Btn::Up, _) => "dpad_up",
+            (Btn::Down, _) => "dpad_down",
+            (Btn::Left, _) => "dpad_left",
+            (Btn::Right, _) => "dpad_right",
         }
     }
 }
@@ -235,8 +187,12 @@ pub struct Input {
     /// Window size in physical pixels.
     pub screen: (i32, i32),
     pub device: Device,
+    /// How the controller is laid out. The game fills it in from the settings.
+    pub layout: Layout,
     /// Analogue movement, each axis -1..1. Digital movement goes through `down`.
     pub stick: (f32, f32),
+    /// The stick that moves the pointer, in layouts that have one.
+    pub point: (f32, f32),
     /// A bit for each `Act` being held, and below for each that has just gone down.
     pub down: u64,
     pub pressed: u64,
@@ -273,6 +229,14 @@ impl Input {
     }
     pub fn release(&mut self, a: Act) {
         self.down &= !a.bit()
+    }
+    /// The picture of the button for something, by its name in `art::keys`. Empty if there is none.
+    pub fn icon(&self, a: Act) -> &'static str {
+        if self.device.pad() {
+            self.layout.buttons(a, self.device).next().map_or("", |b| self.device.picture(b))
+        } else {
+            self.device.key(a)
+        }
     }
     /// Forget everything that only lasts one frame.
     pub fn next(&mut self) {

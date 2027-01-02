@@ -2,6 +2,14 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.6.0
+
+- Controllers have four layouts now. Choose one under Settings, Controls.
+- Valley works much as Stardew Valley does on a Switch, with a pointer on the right stick.
+- There's one with the tools on the triggers, and one for left-handed players.
+- Nintendo controllers show their own buttons, and A always means yes.
+- Button prompts everywhere change with the layout.
+
 ## 1.5.1
 
 - Everything anybody says has been read again, in both languages, and put right where it didn't make sense.

@@ -187,7 +187,7 @@ fn face(c: u32, mark: &str) -> Img {
 }
 /// Bumpers are flat bars with one shoulder; triggers hang lower and curve.
 fn shoulder(t: &str, trigger: bool) -> Img {
-    let left = t.starts_with('L');
+    let left = t.ends_with('L') || t.starts_with('L');
     let w = font::raw_w(t) + 9;
     let r = ramp(STEEL);
     let mut im = Img::new(w, H);
@@ -235,7 +235,8 @@ fn stick(mark: &str, down: bool) -> Img {
     }
     im
 }
-fn cross() -> Img {
+/// A D-pad, with one of its arms lit if it is that one you press.
+fn cross(lit: Option<(i32, i32)>) -> Img {
     let mut im = Img::new(13, H);
     let r = ramp(STEEL);
     im.rect(4, 0, 5, 13, rgb(LINE));
@@ -247,6 +248,9 @@ fn cross() -> Img {
     im.rect(8, 5, 4, 1, r[4]);
     im.rect(5, 11, 3, 1, r[0]);
     im.set(6, 6, r[0]);
+    if let Some((x, y)) = lit {
+        im.rect(x, y, 3, 3, rgb(GLOW))
+    }
     im
 }
 /// The little middle buttons.
@@ -267,6 +271,12 @@ fn small(kind: &str) -> Img {
         "menu" => {
             for y in [4, 6, 8] {
                 im.rect(5, y, 5, 1, ink)
+            }
+        }
+        "plus" | "minus" => {
+            im.rect(5, 6, 5, 1, ink);
+            if kind == "plus" {
+                im.rect(7, 4, 1, 5, ink)
             }
         }
         "view" => {
@@ -317,6 +327,26 @@ fn arrows() -> Img {
     im
 }
 
+/// The pointer a stick moves about.
+pub fn pointer() -> Img {
+    Img::text(
+        &[
+            "oo.......",
+            "oio......",
+            "oiio.....",
+            "oiiio....",
+            "oiiiio...",
+            "oiiiiio..",
+            "oiiiiiio.",
+            "oiiiioooo",
+            "oioiio...",
+            "oo.oiio..",
+            "...oiio..",
+            "....oo...",
+        ],
+        &[('o', LINE), ('i', 0xf6ead0)],
+    )
+}
 /// The picture for a name. Anything not listed is a key with that written on it.
 pub fn icon(name: &str) -> Img {
     match name {
@@ -347,8 +377,15 @@ pub fn icon(name: &str) -> Img {
         "rs" => stick("R", false),
         "l3" => stick("L3", true),
         "r3" => stick("R3", true),
-        "dpad" => cross(),
-        "menu" | "view" | "share" => small(name),
+        "ZL" | "ZR" => shoulder(name, true),
+        "nl" => shoulder("L", false),
+        "nr" => shoulder("R", false),
+        "dpad" => cross(None),
+        "dpad_up" => cross(Some((5, 1))),
+        "dpad_down" => cross(Some((5, 9))),
+        "dpad_left" => cross(Some((1, 5))),
+        "dpad_right" => cross(Some((9, 5))),
+        "menu" | "view" | "share" | "plus" | "minus" => small(name),
         "arrows" => arrows(),
         t => cap(t),
     }

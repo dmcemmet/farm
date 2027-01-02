@@ -55,7 +55,7 @@ The shop, the clinic, the post office and the tea room have moved into them. = W
 There's a duck pond, a herb garden and a court for bowls where they used to be. = Na ich dawnym miejscu jest staw z kaczkami, ogródek ziołowy i plac do gry w bule.
 
 = Maren Tallow, Rowan Ashby, Sable Wren, Toby Fennick, Juniper Quill, Caspian Rook, Linnea Frost, Emeric Stone, Barnaby Quill, Hesper Quill, Dot Fennick, Gus Fennick, Pim Fennick, Mina Penhallow, Oswin Penhallow, Poppy Penhallow, Bram Ashby, Greta Stone, Hollis Marsh, Edda Marsh, Nettie Crabbe, Isolde Vane, Ottilie Crane, Jory Crane, Wren Halloway, Percival Thorne, Bettany Rudd, Cass Rudd, Finn Rudd, Ambrose Lind, Sunniva Lind, Tamsin Reed, Nell Fell, Rufus Lark
-= Ada Marlow, Elsie Marlow, Lottie Teal, Wilf Coote, Thomas Marlow, Marta, Tom Stone, Mabel, Mochi, Robin, Wickmere, Wickfield, Lanterns of, Lanterns of Wickmere, Xbox, PlayStation, Steam Deck, English, Polski
+= Ada Marlow, Elsie Marlow, Lottie Teal, Wilf Coote, Thomas Marlow, Marta, Tom Stone, Mabel, Mochi, Robin, Wickmere, Wickfield, Lanterns of, Lanterns of Wickmere, Xbox, PlayStation, Steam Deck, Nintendo, English, Polski
 
 # time
 Spring = Wiosna
@@ -913,6 +913,12 @@ Off = Nie
 Keyboard and mouse = Klawiatura i mysz
 Trackpad = Gładzik
 Controller = Kontroler
+Layout = Układ
+Standard = Standardowy
+Valley = Dolina
+Triggers = Spusty
+Left-handed = Dla leworęcznych
+Move the pointer = Ruch wskaźnika
 Walk = Chodzenie
 Walk slowly = Powolny chód
 Use, place, plant = Użyj, postaw, posadź
@@ -2335,5 +2341,10 @@ On a 4K screen everything is finer, and you see more. The interface has its own 
 When somebody feels something strongly, it shows behind their portrait as well. = Gdy ktoś coś mocno przeżywa, widać to też za jego portretem.
 Everything anybody says has been read again, in both languages, and put right where it didn't make sense. = Przeczytaliśmy od nowa wszystko, co mówią mieszkańcy, i poprawiliśmy to, co nie miało sensu.
 People agree with each other now about dates, ages, and who did what. = Sąsiedzi zgadzają się teraz ze sobą co do dat, wieku i tego, kto co zrobił.
+Controllers have four layouts now. Choose one under Settings, Controls. = Kontroler ma teraz cztery układy przycisków. Wybierzesz je w Ustawieniach, w Sterowaniu.
+Valley works much as Stardew Valley does on a Switch, with a pointer on the right stick. = Układ Dolina działa podobnie jak Stardew Valley na Switchu: prawa gałka porusza wskaźnikiem.
+There's one with the tools on the triggers, and one for left-handed players. = Jest też układ z narzędziami na spustach i układ dla leworęcznych.
+Nintendo controllers show their own buttons, and A always means yes. = Kontrolery Nintendo mają własne ikony przycisków, a A zawsze znaczy „tak”.
+Button prompts everywhere change with the layout. = Ikony przycisków wszędzie zmieniają się razem z układem.
 The vine rows on Ladder Hill end properly, with a post and bare earth under them. = Rzędy winorośli na Drabinowym Wzgórzu mają porządne końce: słupek i gołą ziemię pod spodem.
 The path up Ladder Hill meets its steps in the middle. = Ścieżka na Drabinowym Wzgórzu trafia teraz równo w schody.

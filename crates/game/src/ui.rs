@@ -937,7 +937,7 @@ impl<'a> Cx<'a> {
             (Device::Touchpad, true, Act::Interact) => "tap",
             (Device::Touchpad, false, Act::Interact) => "E",
             (Device::Touchpad, false, Act::Alt) => "X",
-            (d, ..) => d.icon(a),
+            _ => self.inp.icon(a),
         }
     }
     /// A button's picture with its top at `y`. Returns where it ends.

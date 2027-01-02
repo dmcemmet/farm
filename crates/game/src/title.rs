@@ -319,7 +319,10 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
             }
             Page::Controls => {
                 let a = r(vw / 2 - 202, vh / 2 - 109, 404, 218);
-                if menus::controls(cx, a, &mut tm.controls) {
+                let was = g.settings.layout;
+                let done = menus::controls(cx, a, &mut tm.controls, &mut g.settings);
+                save_set |= g.settings.layout != was;
+                if done {
                     next = if tm.straight { Page::Main } else { Page::Options }
                 }
             }
