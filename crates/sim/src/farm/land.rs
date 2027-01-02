@@ -56,6 +56,13 @@ pub const FORAGE: [&[&str]; 4] = [
         "winter_jasmine",
     ],
 ];
+/// What the fen has to give, by season.
+pub const FEN: [[&str; 3]; 4] = [
+    ["reed", "bog_myrtle", "reed"],
+    ["cloudberry", "bog_myrtle", "reed"],
+    ["reed", "cloudberry", "bog_myrtle"],
+    ["reed", "reed", "frost_moss"],
+];
 /// What the tide leaves on the beach, all year.
 pub const SHORE: [&str; 5] = ["sea_shell", "coral", "sea_glass", "driftwood", "sea_shell"];
 
@@ -69,7 +76,7 @@ impl World {
 
     /// First-day scatter of trees, stones, weeds and grass.
     pub fn populate(&mut self) {
-        self.scatter(&[MapId::Farm, MapId::Forest, MapId::Town, MapId::Mountain, MapId::Hush]);
+        self.scatter(&[MapId::Farm, MapId::Forest, MapId::Town, MapId::Mountain, MapId::Hush, MapId::Fen]);
         // where Barnaby is waiting on the first morning
         if let Some(o) = self.objs.get_mut(&MapId::Farm) {
             o.retain(|p, _| !((36..=51).contains(&p.0) && (22..=25).contains(&p.1)))
@@ -91,6 +98,7 @@ impl World {
             (MapId::Farm, 0.055, 0.05, 0.09, 0.04, 0.05, 0.004),
             (MapId::Forest, 0.10, 0.008, 0.03, 0.02, 0.05, 0.012),
             (MapId::Hush, 0.05, 0.004, 0.01, 0.01, 0.04, 0.0),
+            (MapId::Fen, 0.05, 0.0, 0.02, 0.02, 0.06, 0.0),
             (MapId::Town, 0.035, 0.0, 0.01, 0.006, 0.03, 0.0),
             (MapId::Mountain, 0.05, 0.05, 0.01, 0.01, 0.02, 0.0),
         ] {
@@ -146,6 +154,20 @@ impl World {
     pub(crate) fn clear_boards(&mut self) {
         for (id, o) in self.objs.iter_mut().filter(|o| o.0.outdoor()) {
             o.retain(|p, o| o.placed() || !static_map(*id).reading(p.0, p.1))
+        }
+    }
+
+    /// What had grown where there's a road now.
+    pub(crate) fn clear_ways(&mut self) {
+        let map = static_map(MapId::Forest);
+        if let Some(o) = self.objs.get_mut(&MapId::Forest) {
+            o.retain(|p, o| o.placed() || map.at(p.0, p.1) != G::Dirt && !map.is_solid(p.0, p.1))
+        }
+        // nobody is left standing on the far side of a hurdle that hasn't been untied
+        let (hx, hy) = fen::HURDLE;
+        let (x, y) = self.p.tile();
+        if self.p.map == MapId::Forest && y >= hy - 1 && (hx - 5..hx + 8).contains(&x) {
+            (self.p.x, self.p.y) = ((hx + 1) as f32 * TILE + 8.0, (hy - 2) as f32 * TILE + 12.0)
         }
     }
 
@@ -377,6 +399,7 @@ impl World {
         for (id, n, cap) in [
             (MapId::Forest, 6, 18),
             (MapId::Hush, 3, 9),
+            (MapId::Fen, 4, 11),
             (MapId::Town, 3, 7),
             (MapId::Mountain, 3, 9),
             (MapId::Beach, 3, 8),
@@ -400,10 +423,12 @@ impl World {
                     if !matches!(id, MapId::Beach | MapId::Cove) && !map.verdant(x, y) {
                         continue;
                     }
-                    let o = if self.rng.chance(0.18) {
+                    let o = if self.rng.chance(if id == MapId::Fen { 0.3 } else { 0.18 }) {
                         Obj::Dig
                     } else if matches!(id, MapId::Beach | MapId::Cove) {
                         Obj::Forage(it(self.rng.pick(&SHORE)))
+                    } else if id == MapId::Fen {
+                        Obj::Forage(it(self.rng.pick(&FEN[s])))
                     } else {
                         Obj::Forage(it(self.rng.pick(FORAGE[s])))
                     };
@@ -426,6 +451,9 @@ pub fn wild_tree(map: &Map, x: i32, y: i32, roll: u32) -> u8 {
     let wet = (-3..=3).any(|b| (-3..=3).any(|a| map.at(x + a, y + b) == G::Water));
     if wet && h(x, y, 311) % 5 < 3 {
         return 4;
+    }
+    if map.id == MapId::Fen {
+        return [4, 2, 2, 4][h(x / 6, y / 6, 312) as usize % 4];
     }
     if map.id == MapId::Mountain {
         return [1, 6, 1, 6, 5][(h(x / 7, y / 7, 312) as usize + (h(x, y, 313) % 4 == 0) as usize) % 5];

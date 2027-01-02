@@ -55,6 +55,8 @@ pub(super) fn when(e: &EventDef) -> String {
                 "varley_named" => format!("after *{}*", name("varley_stone")),
                 "hush_done" => format!("after *{}*", name("hush_hat")),
                 "hush_open" => format!("after *{}*", name("hush_opens")),
+                "fen_open" => format!("after *{}*", name("fen_opens")),
+                "fen_done" => format!("after *{}*", name("fen_lamps")),
                 "hunter_packs" => "on the first morning of the next spring".into(),
                 "hunter_stays" => format!("after *{}*", name("hunter_stays")),
                 "temple_seen" => "after finding the temple".into(),
@@ -107,6 +109,7 @@ pub(super) fn story() -> String {
         ("The Keepers Below", "Begins when you find the hall under the sixtieth floor of [the mine](@/mine.md)."),
         ("What the wood was keeping", "Begins in the Whisperwood in the second summer. Until then a few people let something slip, now and then."),
         ("The man with two swords", "Begins at your own gate, three weeks after you first see the Mausoleum, once Hesper has talked to the wall. You can't miss it. Whichever of the three things you have Sable and Torsten make, it's yours for the fight; and how you speak to her at the end of it is up to you. After that, the inn has [two lodgers](@/villagers.md) until spring."),
+        ("Nine lights", "It begins at the south end of the Whisperwood, any evening after the first summer, and ends on the ice."),
         ("Ten years", "The town's own story goes on for ten years after you arrive."),
         ("People", "At so many hearts."),
         ("The town mended", "One for each job, the next time you pass by day."),
@@ -124,7 +127,7 @@ pub(super) fn story() -> String {
     o
 }
 
-const ARCS: [&str; 5] = ["varley", "vault", "temple", "hush", "hunter"];
+const ARCS: [&str; 6] = ["varley", "vault", "temple", "hush", "hunter", "fen"];
 
 pub(super) fn quests() -> String {
     let mut o = String::from("They're kept in the journal, and when one is done there's a button there to collect what it pays. Story quests that are over have a page to themselves, with a summary of what happened. Each also earns 20 renown.\n\n");
@@ -136,8 +139,8 @@ pub(super) fn quests() -> String {
         ("The matter of Mr Varley", "It begins in the square, in the first spring.", |q| q.id == "varley"),
         (
             "Old secrets",
-            "One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, one in the Whisperwood, in the second summer, and one with a knock at your gate, some weeks after that.",
-            |q| matches!(q.id.as_str(), "vault" | "temple" | "hush" | "hunter"),
+            "One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, one in the Whisperwood, in the second summer, one with a knock at your gate, some weeks after that, and one with a bell, south of the wood, from the end of the first summer.",
+            |q| matches!(q.id.as_str(), "vault" | "temple" | "hush" | "hunter" | "fen"),
         ),
         ("Repairs", "[What each one needs](@/rebuilding.md).", |q| q.id.starts_with("work_")),
     ] {
@@ -168,6 +171,7 @@ fn waits(e: &sim::errand::Errand) -> String {
             Some(("ch", k)) => format!("after {} of {}'s story", plural(k.parse().unwrap(), "chapter"), DATA.npcs[e.giver].first),
             Some(("day", d)) => format!("from {}", date(d.parse().unwrap())),
             _ if n == "f.vesper_met" => "after meeting Vesper".into(),
+            _ if n == "f.fen_done" => format!("after *{}*", name("fen_lamps")),
             _ if n == "f.varley_named" => format!("after *{}*", name("varley_stone")),
             _ if n == "f.lantern_lit" || n == "lit" => "once the Lantern is lit".into(),
             _ => match n.strip_prefix("w.").and_then(sim::works::site) {

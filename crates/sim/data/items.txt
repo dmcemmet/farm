@@ -57,6 +57,12 @@ hazelnut|Hazelnut|Forage|88|18|nut|b87840|e8c088|Pim hoards them.
 blackberry|Blackberry|Forage|34|22|berries|3a2850|8a68b0|Bring long sleeves.
 elderberry|Elderberry|Forage|48|14|berries|4a2060|a060a0|Cook before eating, says Linnea. Twice.
 red_cap|Red Cap|Forage|70|-20|shroom|d83830|fff4e8|Pretty. Do not.
+reed|Cut Reed|Resource|8|0|strands|c8a860|ecd8a0|Roofs, baskets, whistles. It's all in how you hold it.
+peat|Peat|Resource|14|0|chunk|4a382c|7c6450|Ten thousand years of moss. Burns all night.
+ice_block|Block of Ice|Resource|45|0|gem|a8ccdc|f0fafc|Keeps till summer, in straw. Gus will take all you've got.
+cloudberry|Cloudberry|Forage|64|22|berries|e8a048|ffd890|They come one to a stalk, and only where your boots get wet.
+bog_myrtle|Bog Myrtle|Forage|42|8|herb|94805c|b8b070|Keeps the midges off. Mostly.
+frost_moss|Frost Moss|Forage|58|6|curl|a8b8b0|e8f0ec|Crunches.
 winter_fern|Winter Fern|Forage|55|16|curl|70a8a0|c0ece0|It uncurls when no one watches.
 frost_berry|Frost Berry|Forage|68|20|berries|80b8f0|e8f8ff|Tiny cold sparks on the tongue.
 snow_truffle|Snow Yam|Forage|100|30|lump|d0c8e0|f4f0ff|Dig where the snow lies crooked.

@@ -34,6 +34,7 @@ craft|heart_treat|1|honey:1,wheat:5,sugar:1|ranching:6
 craft|starlight_jelly|1|gloam_wisp:2,frost_berry:3,sugar:1|combat:6
 craft|work_gloves|1|cloth:1,sap:3|woodcraft:2
 craft|walking_boots|1|cloth:1,fiber:20,sap:5|foraging:3
+craft|coal|1|peat:3|start
 craft|gather_basket|1|fiber:30,wood:15|foraging:2
 craft|cork_float|1|wood:5,sap:2,clay:1|fishing:2
 craft|silk_line|1|fiber:25,slime_goo:5,sap:3|fishing:4
@@ -76,6 +77,9 @@ cook|broccoli_bake|1|broccoli:1,cheese:1,flour:1|cooking:6
 cook|winter_hash|1|sprouts:3,potato:1|cooking:4
 cook|starlit_supper|1|pumpkin:1,cheese:1,any_fish:1,lanternbloom:1|cooking:9
 cook|rosehip_syrup|1|rose_hip:3,sugar:1|heart:linnea:3
+cook|smoked_eel|1|fen_eel:1,peat:2|heart:hobb:2
+cook|jam_cloudberry|1|cloudberry:3,sugar:1|heart:liss:2
+cook|myrtle_ice|1|ice_block:1,bog_myrtle:2,sugar:1|heart:hobb:4
 cook|bilberry_jam|1|bilberry:3,sugar:1|heart:hesper:2
 cook|crab_jelly|1|crab_apple:3,sugar:1|card:store:400
 cook|pickled_radish|1|radish:2,garlic:1|heart:edda:2

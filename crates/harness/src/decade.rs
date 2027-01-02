@@ -139,16 +139,17 @@ impl Notes {
             let o = &sim::town::OFFERS[i];
             let short: Vec<_> = o.items.iter().filter(|(k, n)| w.p.count(it(k)) < *n).copied().collect();
             let t = *self.short.entry(o.event.into()).or_insert(day);
-            if short.is_empty() {
+            if !short.is_empty() && day > t + 21 {
+                // somebody in town will have had one
+                for (k, n) in &short {
+                    self.done.push((day, format!("went round asking for {k}")));
+                    self.put(w, k, *n)
+                }
+            }
+            if o.items.iter().all(|(k, n)| w.p.count(it(k)) >= *n) {
                 self.did(day, format!("the offering for {} after {} days", o.event, day - t));
                 w.make_offering();
                 return;
-            } else if day > t + 45 {
-                // somebody in town will have had one
-                for (k, n) in short {
-                    self.done.push((day, format!("went round asking for {k}")));
-                    self.put(w, k, n)
-                }
             }
         }
         for i in (0..w.requests.len()).rev() {
@@ -187,8 +188,18 @@ impl Notes {
     }
     /// A bag holds only so much. Two of anything is plenty, and the rest goes to market.
     fn tidy(&self, w: &mut World) {
+        let wanted: Vec<&str> = w
+            .current_offer()
+            .into_iter()
+            .flat_map(|i| sim::town::OFFERS[i].items.iter().map(|k| k.0))
+            .chain(w.errands.iter().filter_map(|(id, (k, _))| match &sim::errand::errand(id).legs[*k as usize].step {
+                sim::errand::Step::Bring(i, ..) => Some(i.key()),
+                _ => None,
+            }))
+            .collect();
         let keep = |s: &Stack| {
-            matches!(s.id.def().cat, Cat::Tool | Cat::Quest | Cat::Seed)
+            wanted.contains(&s.id.key())
+                || matches!(s.id.def().cat, Cat::Tool | Cat::Quest | Cat::Seed)
                 || ["wood", "stone", "fiber", "clay", "hardwood", "coal", "cloth"].contains(&s.id.key())
                 || s.id.key().ends_with("_bar")
                 || s.id.key().ends_with("_ore")

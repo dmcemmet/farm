@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-50 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
+55 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -324,6 +324,18 @@ From [Gideon](villagers/gideon.md), from Spring 3, year 2.
 
 **Reward:** <img src="img/items/trophy_helm.png" alt="" width="24">&nbsp;[Page Ninety](items.md#trophy_helm), <img src="img/items/cheese.png" alt="" width="24">&nbsp;[Cheese](items.md#cheese) ×3, 900g
 
+### <a id="pipecase"></a>A Coat for Seven Pipes
+
+From [Liss](villagers/liss.md), after *Somebody Rang for a Boat*.
+
+> HELLO! My pipes keep falling out of my sleeve. Edda says she can sew them a case, if I've got cloth. I've got no cloth. Have you got cloth? - Liss
+
+1. Bring Edda 2 cloth for Liss's pipe case. *(Bring <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) ×2 to [Edda](villagers/edda.md))*
+2. Show Caspian the case that Edda made. *(Talk to [Caspian](villagers/caspian.md))*
+3. Take Liss her pipe case. *(Talk to [Liss](villagers/liss.md))*
+
+**Reward:** 600g, <img src="img/items/jam_cloudberry.png" alt="" width="24">&nbsp;[Cloudberry Jam](items.md#jam_cloudberry) ×2
+
 ## Harbour Notices
 
 ### <a id="boat"></a>Something That Floats
@@ -485,6 +497,17 @@ From [Mr Varley](villagers/varley.md), after *By the Light*, after 1 chapter of 
 
 **Reward:** 1200g, <img src="img/items/topaz.png" alt="" width="24">&nbsp;[Topaz](items.md#topaz)
 
+### <a id="pails"></a>Two Pails
+
+From [Hobb](villagers/hobb.md), after *Somebody Rang for a Boat*.
+
+> Wanted: two pails. Mine have got a hole in. It's the same hole, they were standing together. I'll be round on Friday. - H. Sallow
+
+1. Bring Emeric 2 iron bars, for a pair of pails. *(Bring <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) ×2 to [Emeric](villagers/emeric.md))*
+2. Tell Hobb that his pails are ready, and that they're a present. *(Talk to [Hobb](villagers/hobb.md))*
+
+**Reward:** 900g, <img src="img/items/smoked_eel.png" alt="" width="24">&nbsp;[Smoked Eel](items.md#smoked_eel) ×2
+
 ## Notices at the Mine Gate
 
 ### <a id="cup"></a>Bad Iron, Good Iron
@@ -634,3 +657,40 @@ From [Sable](villagers/sable.md), from Spring 2, year 1.
 9. Meet Torsten in the Mausoleum after eight in the evening. He wants combat level 6, a gold sword and silver armour, or something as good.
 
 **Reward:** 1200g, <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×3
+
+### <a id="fen_way"></a>A Bell to the South
+
+From [Brother Alder](villagers/alder.md), from Spring 2, year 1.
+
+> There's a bell ringing in the mist below the Whisperwood, and a girl who was never there.
+
+1. Ask Nettie about a bell to the south. *(Talk to [Nettie](villagers/nettie.md))*
+2. Ask Alder where the path below the wood goes. *(Talk to [Brother Alder](villagers/alder.md))*
+3. Ask Vesper what there used to be to the south. *(Talk to [Vesper](villagers/vesper.md))*
+
+**Reward:** 600g, <img src="img/items/hot_cocoa.png" alt="" width="24">&nbsp;[Hot Cocoa](items.md#hot_cocoa) ×2
+
+### <a id="fen_posts"></a>Nine Posts
+
+From [Hobb](villagers/hobb.md), from Spring 2, year 1.
+
+> There were nine houses in Reedmere. Each of them has a post with a name on it.
+
+1. Read the nine name posts along the boards in Reedmere.
+2. Ask Emeric what there was in the mine that could be opened. *(Talk to [Emeric](villagers/emeric.md))*
+3. Tell Greta where the water went. *(Talk to [Greta](villagers/greta.md))*
+4. Tell Hobb about Tom Stone and the wheel. *(Talk to [Hobb](villagers/hobb.md))*
+
+**Reward:** 1500g, <img src="img/items/smoked_eel.png" alt="" width="24">&nbsp;[Smoked Eel](items.md#smoked_eel) ×3
+
+### <a id="fen_boat"></a>Thirty-One Names
+
+From [Greta](villagers/greta.md), from Spring 2, year 1.
+
+> Hobb has written out everybody who was on the roofs. Somebody has to read it to the town.
+
+1. Read Hobb's list to Barnaby. *(Talk to [Barnaby](villagers/barnaby.md))*
+2. Tell Nettie that somebody rang for a boat. *(Talk to [Nettie](villagers/nettie.md))*
+3. Bring Maren 6 hardwood, so that a boat can go on ice. *(Bring <img src="img/items/hardwood.png" alt="" width="24">&nbsp;[Hardwood](items.md#hardwood) ×6 to [Maren](villagers/maren.md))*
+
+**Reward:** 2000g, <img src="img/items/jam_cloudberry.png" alt="" width="24">&nbsp;[Cloudberry Jam](items.md#jam_cloudberry) ×3

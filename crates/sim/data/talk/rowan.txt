@@ -74,6 +74,7 @@ b: Cass asked me for a gull. He didn't say what for. I gave it a bit of a turn t
 b: Percival puts the quiet ones next to me in class. We don't talk, we just make spoons together. They're very good spoons.
 c: Edda told me that Dad's got some of Mum's blue in his hat. She wasn't supposed to say. I looked at that hat all through supper.
 hot: The wood's splitting on its own today. I just stand back and let it.
+f.fen_done: I walked that wood for years, and I always turned round at the same tree. I thought I was hungry.
 thx.like: [happy]Oh. I'll keep it by the bench. I'd like to look at it while I work.
 thx.like: [happy]You carried this all the way here? ...Thank you.
 thx.love: [love]I'd like to carve you something back. It'll take me a while. I want to get it right.

@@ -777,3 +777,36 @@ a: 'Fine.' She didn't believe me. It took till supper.
 [* *] f.hunter_stays
 a: Do we bow to her, or not?
 b: I nodded. She nodded. It went on for a while.
+[hobb greta] f.fen_done
+a: It's not too salty.
+b: It's salt with a bit of eel on it.
+a: You finished it.
+b: I was brought up properly.
+[liss pim] f.fen_done
+a: What's that one called?
+b: That's a hen.
+a: I KNOW it's a hen. What's it CALLED?
+[liss caspian] f.fen_done
+a: You went up at the end.
+b: It's called an ending.
+a: It goes DOWN. It's going home.
+[hobb nettie] f.fen_done
+a: And what time do you call this?
+b: I'm four minutes early.
+a: I know. I've been saving that one.
+[dot greta] f.fen_done
+a: Does he want the soup or doesn't he?
+b: He's said no three times. Give him the soup.
+[* *] f.fen_done
+a: Did you hear the bell this morning?
+b: I did. It was only the post.
+a: I like that.
+b: So do I.
+[* *] f.fen_done winter
+a: Are you coming over on the ice?
+b: I've got one good hip left.
+a: So that's a yes?
+b: I'll get my stick.
+[* *] f.fen_done
+a: How did we not see it? It's just there.
+b: I know. I go and look at it, some evenings.

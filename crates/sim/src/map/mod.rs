@@ -53,10 +53,15 @@ pub enum MapId {
     Tent,
     Hush,
     Listening,
+    /// South of the Whisperwood: the fen, and the nine houses under it.
+    Fen,
+    /// Hobb and Liss Sallow's, on legs.
+    Stilts,
 }
 
 use MapId::*;
 
+pub mod fen;
 mod interior;
 mod outdoors;
 mod paint;
@@ -65,10 +70,10 @@ use interior::*;
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 38] = [
+pub const STATIC_MAPS: [MapId; 40] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
-    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening,
+    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening, Fen, Stilts,
 ];
 
 impl MapId {
@@ -113,6 +118,8 @@ impl MapId {
             Tent => "tent",
             Hush => "hush",
             Listening => "listening",
+            Fen => "fen",
+            Stilts => "stilts",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -159,6 +166,8 @@ impl MapId {
             Tent => "Gideon's Tent",
             Hush => "The Hush",
             Listening => "The Mausoleum",
+            Fen => "Reedmere",
+            Stilts => "The Sallows' House",
         }
     }
     /// Where something happens: `in the Whisperwood`.
@@ -169,6 +178,7 @@ impl MapId {
             Mountain => "on Hollow Ridge".into(),
             Cove => "at the Teeth".into(),
             Hush => "in the Hush".into(),
+            Fen => "in Reedmere".into(),
             m => format!("in {}", m.title()),
         }
     }
@@ -182,7 +192,7 @@ impl MapId {
         }
     }
     pub fn outdoor(self) -> bool {
-        matches!(self, Farm | Town | Forest | Beach | Mountain | Cove | Hush)
+        matches!(self, Farm | Town | Forest | Beach | Mountain | Cove | Hush | Fen)
     }
 }
 
@@ -351,6 +361,11 @@ impl Map {
             && (-1..=1).all(|a| (-1..=1).all(|b| !matches!(self.at(x + a, y + b), G::Rock | G::Sand | G::Water | G::Cliff)))
     }
 
+    /// Whatever stands on a tile.
+    pub fn prop_near(&self, x: i32, y: i32) -> Option<&Prop> {
+        self.props.iter().find(|p| p.covers(x, y))
+    }
+
     pub fn warp_at(&self, x: i32, y: i32) -> Option<&Warp> {
         self.warps.iter().find(|w| w.x == x && w.y == y)
     }
@@ -369,6 +384,7 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
                 Mountain => mountain(),
                 Cove => cove(),
                 Hush => hush(),
+                Fen => fen::fen(),
                 _ => interior(id),
             },
         );
@@ -378,7 +394,7 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
     }
     // Interior doors lead back to the tile below the matching outdoor door.
     let mut back: Vec<(MapId, MapId, i32, i32)> = vec![];
-    for o in [Farm, Town, Forest, Beach, Mountain, Cove, Hush] {
+    for o in [Farm, Town, Forest, Beach, Mountain, Cove, Hush, Fen] {
         for w in &m[&o].warps {
             if !w.to.outdoor() {
                 back.push((w.to, o, w.x, w.y + 1));

@@ -26,7 +26,8 @@ impl World {
     }
     /// Somewhere to fill the can: a well, a pump, or open water.
     pub fn can_fill(&self, (x, y): (i32, i32)) -> bool {
-        self.map(self.p.map).at(x, y) == G::Water
+        self.wet_at(self.p.map, x, y)
+            || self.frozen(self.p.map) && self.holes.contains(&(x, y))
             || self.prop_at(self.p.map, x, y).is_some_and(|p| matches!(p.kind.as_str(), "well" | "pump"))
     }
     pub(super) fn fill_can(&mut self, t: (i32, i32)) {
@@ -68,7 +69,7 @@ impl World {
             "pick" => match o {
                 Some(Obj::Rock { kind, .. }) => *kind != 9 || self.p.tier(key) > 1,
                 Some(o) => matches!(o, Obj::Crate(_)),
-                None if !farm => false,
+                None if !farm => self.cuttable(x, y),
                 None => match self.soil.get(&(x, y)) {
                     Some(s) => s.crop.as_ref().is_none_or(|c| c.dead),
                     None => self.path_at(x, y),
@@ -230,6 +231,7 @@ impl World {
                 }
             }
             "axe" => self.chop(t.0, t.1, tier, charge > 0),
+            "pick" if self.cuttable(t.0, t.1) => self.cut_ice(t.0, t.1),
             "pick" => self.pick(t.0, t.1, tier, charge > 0),
             _ => {}
         }
@@ -544,6 +546,13 @@ impl World {
         let m = self.p.map;
         self.remove(m, x, y);
         self.fx("dirt", x, y);
+        if m == MapId::Fen && self.rng.chance(0.8) {
+            let n = self.rng.range(2, 4) as u32;
+            self.drop_at(x, y, Stack::new(it("peat"), n));
+            self.xp(S_ARCH, 6);
+            self.count("dig", 1);
+            return;
+        }
         let arts: Vec<ItemId> =
             (0..DATA.items.len()).map(|i| ItemId(i as u16)).filter(|i| i.def().cat == Cat::Artifact).collect();
         // Prefer things the museum has not seen yet.

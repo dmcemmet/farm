@@ -44,6 +44,9 @@ pub fn bust(l: &Look, mood: &str) -> Img {
         11
     } else if child {
         12
+    } else if l.build == "petite" && l.top == "dress" {
+        // a short waist: the frame ends before the skirt begins
+        10
     } else {
         8
     };

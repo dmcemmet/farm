@@ -4,7 +4,7 @@
 
 ![The museum](../img/museum.png)
 
-[Juniper](villagers/juniper.md) would like one of each of these 54 things. Everything you give earns 6 renown, a little of Juniper's friendship, and experience in Archaeology.
+[Juniper](villagers/juniper.md) would like one of each of these 57 things. Everything you give earns 6 renown, a little of Juniper's friendship, and experience in Archaeology.
 
 | Given | Juniper finds you |
 |---|---|
@@ -63,6 +63,9 @@
 | <img src="img/items/salmon.png" alt="" width="24">&nbsp;[Redfin Salmon](items.md#salmon) | Heading home, uphill, as always. |
 | <img src="img/items/pike.png" alt="" width="24">&nbsp;[Reed Pike](items.md#pike) | All teeth, no manners. |
 | <img src="img/items/catfish.png" alt="" width="24">&nbsp;[Old Whiskers](items.md#catfish) | Only stirs in the rain. |
+| <img src="img/items/tench.png" alt="" width="24">&nbsp;[Mud Tench](items.md#tench) | It has been down there thinking since spring. |
+| <img src="img/items/fen_eel.png" alt="" width="24">&nbsp;[Black Eel](items.md#fen_eel) | As long as your arm, and twice as sure of itself. |
+| <img src="img/items/bell_perch.png" alt="" width="24">&nbsp;[Bell Perch](items.md#bell_perch) | They used to live in the chapel. They still meet on Sundays. |
 | <img src="img/items/eel.png" alt="" width="24">&nbsp;[Lamp Eel](items.md#eel) | A row of dim lights along its flank. |
 | <img src="img/items/sturgeon.png" alt="" width="24">&nbsp;[Lake Sturgeon](items.md#sturgeon) | Older than the lighthouse. |
 | <img src="img/items/bluegill.png" alt="" width="24">&nbsp;[Bluegill](items.md#bluegill) | Nibbles your toes if you paddle. |

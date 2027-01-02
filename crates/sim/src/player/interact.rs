@@ -260,6 +260,22 @@ impl World {
                 let k = self.map(m).props.iter().find(|p| p.covers(x, y)).map_or(0, |p| p.var);
                 self.hear_bowl(k as usize)
             }
+            "namepost" => self.read_post(x, y),
+            "fenbell" => self.ring_fen(),
+            "hurdle" => self.toast(if self.flag("fen_open") {
+                "The hurdle stands open. The cord is still tied round the top, in a bow."
+            } else if self.seen_events.contains("fen_bell") {
+                "Woven hazel, tied from the other side. You can't reach the knots."
+            } else {
+                "A hurdle across a path that goes down into the mist. You were just thinking of something else. What was it?"
+            }),
+            "steeple" => self.toast("The top of the chapel, with a wagtail's nest in it. There's a notch cut in the stone, just at the water."),
+            "sunkroof" => self.toast("A roof, and a chimney, and under them a whole house. Something down there opens and shuts."),
+            "punt" => self.toast("A flat boat, tarred black, with a pole as long as a house. 'BESS' is painted on the end of it."),
+            "eeltrap" => self.toast("A basket with a way in and no way out. Something inside it turns over."),
+            "peatcut" => self.toast("Peat, cut in steps, as neat as a cake. You could dig some with a hoe."),
+            "peatstack" => self.toast("Blocks of peat, stacked with gaps in between so that the wind can get at them."),
+            "reedstack" => self.toast("Reeds, tied in sheaves. They whisper when you lean on them."),
             "cairn" => self.toast("A heap of flat stones. Everybody who comes this way puts one more on top."),
             "seachest" => self.toast(if self.errand_done("testament") {
                 "It's empty now, except for the smell of tar."
@@ -460,6 +476,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "stall" => "Browse",
         "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" | "tablet" | "epitaph" | "margery" => "Read",
         "whisperbowl" => "Listen",
+        "namepost" => "Read",
+        "hurdle" | "fenbell" | "steeple" | "sunkroof" | "punt" | "eeltrap" | "peatcut" | "peatstack" | "reedstack" => "Look",
         "mare" => "Stroke Minnow",
         "quietsign" | "briar" | "harker" | "waitseat" | "stairdown" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn"
         | "seachest" | "chartpapers" | "bellshrine" | "quietbell" => "Look",

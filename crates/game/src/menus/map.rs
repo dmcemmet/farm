@@ -1,7 +1,17 @@
 //! The map page.
 use super::*;
 
-const AREAS: [MapId; 7] = [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove, MapId::Hush];
+const AREAS: [MapId; 8] =
+    [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove, MapId::Hush, MapId::Fen];
+
+/// Nobody has drawn what is past the thorns, or the hurdle, until somebody has been there.
+fn drawn(w: &World, m: MapId) -> bool {
+    match m {
+        MapId::Hush => w.flag("hush_open"),
+        MapId::Fen => w.flag("fen_open"),
+        _ => true,
+    }
+}
 
 /// Which page of the map shows this place.
 pub(super) fn area_of(m: MapId) -> usize {
@@ -15,19 +25,15 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
             here.unwrap_or_else(|| AREAS.iter().position(|a| static_map(*a).warps.iter().any(|k| k.to == w.p.map)).unwrap_or(0));
         mem.sub = 1
     }
-    for (i, a) in AREAS.iter().enumerate() {
-        // nobody has drawn what is past the thorns until somebody has been there
-        if *a == MapId::Hush && !w.flag("hush_open") {
+    // laid out as a compass: mountain north, forest south, farm west, town, beach and the rocks east
+    let mut rows = 0;
+    for i in [4, 0, 1, 2, 3, 5, 6, 7] {
+        let a = &AREAS[i];
+        if !drawn(w, *a) {
             continue;
         }
-        // laid out as a compass: mountain north, forest south, farm west, town, beach and the rocks east
-        if cx.button_on(
-            &format!("ma{i}"),
-            r(b.x + 2, b.y + 4 + [1, 2, 3, 4, 0, 5, 6][i] * 18, 100, 17),
-            a.title(),
-            mem.area == i,
-            true,
-        ) {
+        rows += 1;
+        if cx.button_on(&format!("ma{i}"), r(b.x + 2, b.y + 4 + (rows - 1) * 18, 100, 17), a.title(), mem.area == i, true) {
             mem.area = i
         }
     }
@@ -110,7 +116,7 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     // where the roads go
     let mut seen = vec![];
     for g in &m.warps {
-        if g.to.outdoor() && !seen.contains(&g.to) && (g.to != MapId::Hush || w.flag("hush_open")) {
+        if g.to.outdoor() && !seen.contains(&g.to) && drawn(w, g.to) {
             seen.push(g.to);
             let v: Vec<_> = m.warps.iter().filter(|o| o.to == g.to).collect();
             let n = v.len() as f32;
@@ -125,6 +131,7 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
                 MapId::Beach => "Beach",
                 MapId::Cove => "The Teeth",
                 MapId::Hush => "The Hush",
+                MapId::Fen => "Reedmere",
                 _ => "Hollow Ridge",
             };
             let c = 0xff7a3a2c;
@@ -175,7 +182,7 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         cx.put(pin, x - 3, y - 9 - up);
     }
     // who is about, as far as you know them
-    let mut y = b.y + if w.flag("hush_open") { 134 } else { 112 };
+    let mut y = b.y + 8 + rows * 18;
     let about: Vec<usize> = (0..w.npcs.len()).filter(|i| w.npcs[*i].map == id && w.npcs[*i].met && !w.npc_hidden(*i)).collect();
     cx.text(b.x + 4, y, if about.is_empty() { "Nobody you know is here" } else { "Round here now" }, SOFT);
     y += 11;

@@ -77,6 +77,7 @@ c: Miss Hesper always asks me who I am. I say something new each time. Last week
 c: Mister Hollis lets me sleep in the henhouse. They all budge up. They talk in the night. They mostly say, 'What was that?'
 y4+b: Captain Nettie's taught me nine flags. I sent one to Mum, off the roof. It said, 'WE HAVE CHOLERA.' I wanted, 'I'M HUNGRY.' It's the next one along.
 hot: The sand BITES! You have to run all the way to the sea and you can't stop, even if there's a good shell!
+f.fen_done: There's a heron that walks behind her. It ISN'T hers. She says that it's just going the same way. Every DAY.
 thx.like: [happy]I'm going to show Pim and then NOT let him touch it.
 thx.like: [happy]The gulls saw you give me that. They're jealous.
 thx.love: [love]I'm going to sleep with it in my HAND!

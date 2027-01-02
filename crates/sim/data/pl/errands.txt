@@ -682,3 +682,81 @@ Spróbował. Powiedział, że lepszego w życiu nie pił. Potem poszedł za żyw
 Przyjdź tu po zmroku, kiedy będziesz w formie. Weź coś ciepłego.
 Idź po zmroku do Szeptoboru i pomóż Sable i Torstenowi przy garnku.
 Spotkaj się z Torstenem w Mauzoleum po ósmej wieczorem. Trzeba mieć 6. poziom walki, złoty miecz i srebrną zbroję albo coś równie dobrego.
+[fen_way]
+Dzwon na południu
+We mgle pod Szeptoborem bije dzwon, a dziewczyny tam nie było.
+Zapytaj Nettie o dzwon na południu.
+Dzwon? Na południu? Na południu dzwonu ni ma. Tam jest ino... Tam jest ino...
+Jej twarz wygładza się jak staw, kiedy ustaje wiatr. Trwa to tyle co jeden oddech.
+O czym to ja? Opatul się lepiej. Mgła idzie.
+Zapytaj Aldera, dokąd prowadzi ścieżka za lasem.
+Na bagna. Chodziłem tamtędy po węgorze, w piątki. Sprzedawał je taki jeden. Miał taki... | Dziwne. Smak węgorza pamiętam.
+O jednej dziurze w głowie wiem. Obchodzę ją dookoła i postawiłem płotek. Nie wiedziałem, że jest i druga.
+Zapytaj kogoś, komu nie da się odebrać pamięci. Siaduje u ciebie na parapecie.
+Zapytaj Vesper, co kiedyś było na południu.
+Dziewięć świateł. Kiedy skończyłam liczyć miasteczko, liczyłam i te. Dziewięć i jedno małe, w kaplicy.
+Tamtej Nocy wszystkie przesunęły się w górę. Dziwiło mnie to. Były na dachach i machały.
+Byłam bardzo mała. Myślałam, że machają do mnie. Odmachałam.
+Przygasają na niej wszystkie światła.
+...Nie machali do mnie.
+Idź tam z lampą, kiedy się ściemni, i trzymaj ją tak, żeby zobaczyli. Ktoś powinien.
+[fen_posts]
+Dziewięć słupków
+W Reedmere było dziewięć domów. Przy każdym stoi słupek z nazwiskiem.
+Przeczytaj dziewięć słupków przy pomoście w Reedmere.
+To wszyscy. Trzydzieścioro jeden. Co wiosnę poprawiam farbę. Nie trzeba. Lubię ich widzieć.
+To nie był deszcz. Od tygodnia nie padało. Przyszło starym przekopem, spod góry, i było CIEPŁE, i śmierdziało naftą.
+Ktoś coś otworzył. Nie jestem zły. Już byłem. Chcę tylko wiedzieć, czy wiedzieli, że tu jesteśmy.
+Zapytaj Emerica, co dało się otworzyć w kopalni.
+Przekop? Pod górą? Na starych planach kopalni jest koło. Zawsze myślałem, że to wentylator.
+Zdejmuje plan i podnosi go do paleniska. Przy kole ktoś napisał jedno słowo, a ktoś inny wypalił w nim dziurę.
+„Śluza”. Jakby to otworzyć, schody osuszą się w godzinę. Kto na nich stoi, ten wyjdzie. ...A cała woda pójdzie na południe.
+Przy kole był mój dziadek. Ja jej tego nie powiem. Powiesz? Będę tuż obok. Będę w coś walił.
+Powiedz Grecie, dokąd poszła woda.
+Koło. Tak. Miał bąbel, o, przez całą dłoń. Posmarowałam masłem. Na południe? Tam nic nie ma. Tam jest tylko...
+Jej twarz zaczyna się wygładzać. Kładzie dłoń płasko na kowadle i trzyma ją tam, aż przestanie.
+O NIE. Nie ma tak. Trzydzieści lat mi to robią, ale nie dzisiaj. Piątek. Węgorze. Był taki jeden z dzwonkiem.
+„Kogoś zostawiłem, Greto”. Zawsze myślałam, że mówi o jednej osobie.
+Opowiedz Hobbowi o Tomie Stonie i o kole.
+Siedemnastu, na schodach. I on ich słyszał. ...Też bym przekręcił.
+Przekręciłbym, a potem przybiegłbym tu z łodzią. Tylko tego nie mogę przełknąć.
+Mówisz mu, co Tom powiedział w progu własnego domu i że do rana już nie pamiętał. Hobb długo patrzy na swój dzwon.
+Czyli szedł. Doszedł do butów.
+Żyje jego żona? Powiedz, że fotel się znajdzie. Powie, że wozić się nie da. Nigdy się nie dawała. No, ale zimą tu zamarza.
+[fen_boat]
+Trzydzieści jeden nazwisk
+Hobb spisał wszystkich, którzy byli na dachach. Ktoś musi to przeczytać w miasteczku.
+Przeczytaj Barnaby'emu listę Hobba.
+Lista czego, {mój drogi|moja droga}? Na południu jest tylko... Możesz czytać dalej? Kiedy czytasz, to ustaje.
+Czytasz do końca. Przy Tealach burmistrz siedzi już na podłodze we własnym gabinecie.
+Joan Withy nauczyła mnie jeździć na łyżwach. A ja wszystkim mówiłem, że sam się nauczyłem. CHWALIŁEM się tym.
+Mówisz, że dzwonili po łódź. No to dostaną łódź. Zapytaj Nettie. Ja się zajmę lampami.
+Powiedz Nettie, że ktoś dzwonił po łódź.
+Łódź? MIAŁAM łódź. Wypłynęłam tamtej nocy. Szukałam „Margery” koło Cypla i słyszę: dzwon bije, za plecami. Od lądu.
+Pomyślałam se: „Dyć na lądzie ni ma dzwonu”. A potem już nic nie pomyślałam.
+Wkłada kapelusz. Zdejmuje, zagląda do środka i wkłada z powrotem.
+Dobra. Co to jest trzydzieści lat? Powiosłuję. ...Jak to ZAMARZŁO?
+Przynieś Maren 6 sztuk twardego drewna, żeby łódź mogła jechać po lodzie.
+Płozy. Do łodzi wiosłowej. Nikt mnie jeszcze nie prosił o nic głupszego. | Będzie na wieczór.
+Zapytałam Nettie, czemu nie pójdziemy po prostu z ciastem. A ona: „Oni nie po ciasto dzwonili”.
+Idź tam i postój z nim o szóstej. Niech będzie ktoś, kto wie. Tylko mu nie mów, co to.
+[pails]
+Dwa wiadra
+Potrzebne dwa wiadra. W moich jest dziura. Ta sama, stały razem. Będę w piątek. - H. Sallow
+Przynieś Emericowi 2 sztabki żelaza na parę wiader.
+Wiadra dla Hobba. Babcia już mi mówiła, jak głębokie. Pokazała na mojej nodze.
+Dałem im rant, żeby się nie wylewało. Powiedz, że nic nie biorę. Obrazi się, ale mu przejdzie.
+Powiedz Hobbowi, że wiadra są gotowe i że to prezent.
+PREZENT? Ja prosiłem o wiadra!
+...Dał im rant. Czterdzieści lat marzyłem o wiadrze z rantem. No dobrze. Dostanie węgorza i też się może obrazić.
+[pipecase]
+Płaszczyk na siedem fujarek
+CZEŚĆ! Fujarki ciągle wypadają mi z rękawa. Edda mówi, że uszyje im futerał, jak przyniosę płótno. Nie mam płótna. A masz może płótno? - Liss
+Przynieś Eddzie 2 sztuki płótna na futerał dla Liss.
+Siedem kieszonek, kochanie, i jedna na tę fujarkę, co nie działa. Przy tej się bardzo upierała.
+No, gotowe. Dałam guzik. Pokażesz to jeszcze Caspianowi? On wie, jak się taki futerał nosi.
+Pokaż Caspianowi futerał od Eddy.
+Osiem kieszonek i w żadnej nic. Wiesz, ile w tym nadziei? ...Pasek z lewej. Ona gra prawym ramieniem.
+Zanieś Liss futerał.
+Ma GUZIK! Ma też... O. Jedna zostaje. Ja mam siedem, a ona zrobiła osiem i...
+Nie, nie zostaje. To na tę, która nie działa. | Pamiętała o NIEJ!

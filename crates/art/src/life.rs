@@ -274,6 +274,15 @@ pub fn act(d: Doing, dir: Dir, sit: bool, t: f32) -> Act {
             a.puffs.push(Puff { kind: Bit::Note, x: 8, y: -10, k: (t * 0.5) % 1.0 });
             a.puffs.push(Puff { kind: Bit::Note, x: -9, y: -8, k: (t * 0.5 + 0.5) % 1.0 })
         }
+        Pipe => {
+            let r = beat(4.0, 4);
+            a.pose = if side { hands(6, -1, 4, -1) } else { hands(-2, -1, 3, -1) };
+            if dir != Dir::Up {
+                a.items.push(item("reedpipe", 0, if side { 7 } else { 0 }, if side { -3 } else { -1 }))
+            }
+            a.lift = r / 2 % 2;
+            a.puffs.push(Puff { kind: Bit::Note, x: if side { 10 } else { 7 }, y: -11, k: (t * 0.45) % 1.0 })
+        }
         Squeeze => {
             let r = [0, 1, 2, 1][beat(4.0, 4) as usize];
             a.pose = hands(-5 - r, 4, 5 + r, 4);
@@ -870,6 +879,7 @@ pub fn tool(kind: &str, f: u8) -> Img {
             &[('w', 0xc89058), ('o', 0x3a2828), ('y', 0xe0b048)],
         ),
         "spyglass" => p(&["##########", "#yddd#ddds", "##########"], &[('y', 0xe0b048)]),
+        "reedpipe" => p(&["#######", "#ydydy#", "#ydyd#.", "#ydy#..", ".###..."], &[('y', 0xdcc080), ('d', 0xa88448)]),
         "lute" => p(
             &[
                 "............#dd#",

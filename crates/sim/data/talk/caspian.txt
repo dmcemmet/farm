@@ -79,6 +79,7 @@ hot: The lute's gone flat, the strings are sweating, and so am I. I'm calling th
 f.hunter_here: Four words have gone out of my best song. I hum them. It's getting more applause than it used to.
 f.hunter_done: I've written a ballad about him. 'Throw a coin to the man with the mare.' He's asked me, very politely, never to sing it.
 f.hunter_stays: I played her the oldest song I know. She said, 'Oh, that's new!' and then she corrected the second verse.
+f.fen_done: Liss says that my second verse is wrong. She's right, as well, and I've been singing it for nine years.
 thx.like: [happy]If I were paid in these, I'd never sing for coin again.
 thx.like: [happy]There's a verse in this. There's at least a rhyme.
 thx.love: [love]I had a joke ready, and it's gone. Look what you've done. Thank you.

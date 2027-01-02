@@ -155,7 +155,7 @@ impl World {
                 if self.p.map == MapId::Mine && self.box_blocked(MapId::Mine, self.p.x, self.p.y, false) && self.footing() {
                     return;
                 }
-                let wet = self.map(self.p.map).at(tx, ty) == G::Water;
+                let wet = self.wet_at(self.p.map, tx, ty);
                 self.ev.push(Ev::Fx(if wet { "splash" } else { "dust" }, self.p.map, self.p.x, self.p.y));
                 self.sfx(if wet { "splash" } else { "land" });
             }
@@ -240,6 +240,9 @@ impl World {
             }
         }
         let m = self.p.map;
+        if len <= 0.15 {
+            self.coast(dt)
+        }
         if len > 0.15 {
             let k = if len > 1.0 { 1.0 / len } else { 1.0 };
             let (tx, ty) = self.p.tile();
@@ -266,7 +269,8 @@ impl World {
             } else if self.p.power > 0.15 {
                 sp *= 0.6
             }
-            let (dx, dy) = (c.mx * k * sp * dt, c.my * k * sp * dt);
+            let (vx, vy) = self.skid((c.mx * k * sp, c.my * k * sp), dt);
+            let (dx, dy) = (vx * dt, vy * dt);
             if !fighting && (self.p.charge <= 0.0 && self.p.power <= 0.15 || c.aim.is_none()) {
                 self.p.dir = Dir::of(c.mx, c.my)
             }
@@ -307,7 +311,7 @@ impl World {
         }
         let (tx, ty) = self.p.tile();
         if self.p.z == 0.0 {
-            self.p.swim = self.map(m).at(tx, ty) == G::Water && !self.obj(m, tx, ty).is_some();
+            self.p.swim = self.wet_at(m, tx, ty) && !self.obj(m, tx, ty).is_some();
         }
         if self.warp_cool <= 0.0 {
             if m == MapId::Farm {

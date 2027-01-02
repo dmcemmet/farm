@@ -1,0 +1,137 @@
+a: Are you the one from the farm? I've seen your chimney. It's the third one along. I've given it a name, but I'm not telling you what.
+a: I'm not shy. I've just not met very many people, and I don't want to use them all up at once.
+a: You walk very loudly. It's all right! It's nice. I can hear you coming.
+a: What's that on your feet? Are they for best?
+a: Can you whistle? | A bit. > +5 > Do it now! ...That's a duck. I mean, it's GOOD. It's just that there's a duck who'll want to know about it. | Not at all. > +5 > Everybody can. You just have to be a pipe. I'll show you.
+a: Grandad says that I ask too many questions. Do I? How many's too many?
+a: These are all reeds. That one's for a low note, and that one's for a high one, and that one's for stirring soup.
+a+morn: The mist's still got its feet in the water. If you're quick, you can walk about inside it.
+a+noon: I've done the traps, and the hens, and the boards. Now I'm allowed to do nothing until two. I'm very busy with it.
+a+eve: If you hear something go 'whoomp', it's only a bittern. He's about this big. I don't know where he keeps it.
+a+rain: I like it when it rains. It's the only time that everybody else is as wet as I am.
+b: I've got a whole tune that I got from your town. It came over the trees in bits. I've had to make up some of the middle.
+b: How do you make friends with somebody? Is there a thing that you say? | You just talk to them. > +8 > ...Is that what we're doing? [happy]You could've SAID! | You share something. > +8 > I've got half a boiled egg. It was going to be my lunch. Here. Is that it? Is it done?
+b: I can do a heron, a coot, and Grandad when he's stood on a nail.
+b: If you put your ear on the boards at night, you can hear the houses. It's only doors. They go open and shut, when the water moves. I used to think that they were having people round.
+b: I read the same four books. One of them's about bees, and one's about a duke, and two of them are the same one.
+b: I know everybody who used to live here. I know who snored. I've never met any of them. Isn't that a funny way round?
+b: Grandad thinks that I don't know he knows about the hurdle. So I put leaves down my back, so that he'll know that I think he doesn't.
+b: My dad's hands smell of coal. He brings me an orange. He peels it in one go, and then we both look at it.
+b: There's a frog in the kettle. I've told Grandad that it's broken, so he'll use the other one.
+b: You cut a reed on the slant, and it sings. You cut it straight, and it's a straw. It's the same reed. I think about that a lot.
+b: What's it like, having a door that opens on to a street? | Noisy. > +8 > You're so LUCKY. Mine opens on to a heron. | You get used to it. > +8 > I've been practising. I open ours, and I say, 'Good morning, Mrs Whoever!' It's always the heron.
+b: I've been sick once in my whole life. It was the egg. I don't want to talk about the egg.
+b+eve: Shh. Count how many frogs. ...You can't! They know when you're counting.
+c: I did a tune about you. It's got a bit where you walk too loud, and a bit where you come back.
+c: I told Grandad that you're my best friend. He said, 'How many have you got?' I said, 'That's not the POINT.'
+c: Sometimes I'm cross with the whole fen. I go to the very end of the boards, and I shout at it. And then I feel bad, and I say goodnight to it twice.
+c: If I went somewhere, would it still be here? | It would. > +10 > That's what I thought. It's been under the water, and it's still here. It's very good at it. | You'd be missed. > +10 > ...I hadn't thought about it from that end. That's worse. That's BETTER. I don't know what it is.
+c: I used to have a friend who wasn't real. She was called Plum, and she lived at the Teals'. I told her about you. She's gone very quiet. I think that she's pleased.
+c: You never say 'when I was your age'. I've noticed that. I've got a list of the people who don't, and it's you, and the heron.
+c: I can tell it's you from the landing. You always miss out the third board. Nobody taught you that, did they? You just listened.
+spring+a: There are forty-one ducklings. There were forty-two, but one of them turned out to be a stick.
+spring+b: When the ice goes, all the smells come back at once. I go round and say hello to them.
+spring+c: I planted a sunflower on top of the Withys' roof. They always wanted one. Grandad said so.
+summer+a: You can't be hot if you're in. Get IN!
+summer+b: I swam down and looked in at the Lambs' window. They've got a clock. It says twenty past four. I waved.
+summer+c: There's a night in the summer when everything that glows does it at the same time. I'll wake you up for it. I'll throw something at your window. What sort of window is it?
+fall+a: It gets a bit creepy about now. In a good way! Mostly.
+fall+b: You cut reeds in the fall, and then you wait. You can't play them for a month. I'm very bad at it. I've put them on top of the cupboard, and I've moved the chair.
+fall+c: Grandad goes quiet at the end of the year. I don't ask. I play something, very low, in the next room, so he can tell somebody's in.
+winter+a: LOOK how far I can slide! ...I can't show you now, you're in the way.
+winter+b: If you lie down on the ice, and make a tunnel with your hands, you can see right down somebody's chimney.
+winter+c: It sings at night, when it's freezing hard. The ice does. It's all one note. I've been trying to find it on a pipe for three years.
+fri: There's always music on a Friday, if the wind's right. I keep a chair for it.
+sun: We're not supposed to work on a Sunday. So I call it something else.
+dark: There used to be a light on that hill. Dad told me. He said that you could read by it. I think that he was showing off.
+lit: I read a whole chapter by it! Outside! At NIGHT! It was the one about bees.
+b+lit: Dad came home after that light went on. He stood on the landing in the dark, and his arm stayed down. He kept on looking at it. He said, 'Huh.'
+!f.fen_done: I'm not allowed up to the town. Well, nobody's said that I'm not. It's more that nobody's said that I am.
+!f.fen_done: What do they DO up there, all day? | They work, and they gossip. > +5 > About each other? While they're all still THERE? | They look after each other. > +5 > Who's in charge of it? Is there a rota?
+b+!f.fen_done: If they all came here, where would we put them? I've counted the cups. There's four.
+f.fen_done: I know twenty-six people now. By NAME. I had to start a new page.
+f.fen_done: I've been in a shop! You go in, and it's all just THERE, and then you say which. I said, 'That one.' It was a mop.
+f.fen_done: Did you know that they've got a bell in their school that's only for LUNCH?
+b+f.fen_done: Pim came down to see the otter. There isn't an otter. He stayed all day, in case.
+b+f.fen_done: Caspian says that I don't count the time right. He tapped it on the table for me. I said, 'But that's just a table.' He went away and wrote something down.
+b+f.fen_done: Edda made me a coat. It's got a lining. There's a coat INSIDE the coat.
+b+f.fen_done: Juniper asked if she could write down what I know about Reedmere. I talked for five hours. She ran out of pencil.
+c+f.fen_done: I go and stand in your square, sometimes, when it's just getting light. There's nobody there, and I know whose all the doors are. It's the best feeling I've got.
+c+f.fen_done: Grandad hums now. He doesn't know it. It's flat. Don't tell him, or he'll stop.
+c+f.fen_done: They all think that it was sad, living here with nobody. It wasn't sad. I only didn't know what it was that I was humming along to.
+a: What's the sea like? I've only seen it from here, and it's just a line.
+b: I asked Dad what the biggest thing was that he'd ever seen. He thought about it for the whole orange. He said, 'Your gran, when somebody'd been in with their boots on.'
+y3: I got eleven people off a roof. ELEVEN. I know what you say to people on a roof. You say, 'Hello. I've come.'
+y4: A man put a flag in our fen. I've got it now. I'm keeping it for when we're a country.
+y5+f.fen_done: There was a vote, and I wasn't old enough, so I played outside. Mina gave me a biscuit. She said that it wasn't from the other lot.
+y6+f.fen_done: Somebody called Elsie asked me what it was like here. She didn't ask WHY. I've decided to keep her.
+y7: You can see the tops of all the gardens. There's a gate. It's just standing there, in the mud, being shut. I opened it.
+y8+f.fen_done: I played for Hesper's birthday. She said that it was nearly as good as being deaf. She MEANT it nicely. Poppy checked.
+y9+f.fen_done: Everybody's going away this year. I played them off. I did the one with the gap in it, so that they'd have to come back for the rest.
+y10: I'm twenty-four. I counted it, and then I counted it again. It didn't get any smaller.
+hot: The frogs have all gone under the boards. So have I, in a minute.
+f.hunter_stays+f.fen_done: There's a lady at the inn who's three hundred. She asked me how a tap works. I said, 'I was going to ask YOU.' We went and looked at it together.
+f.varley_over+f.fen_done: Mr Varley heard me play. He wanted to know if I'd thought of doing it louder. I said no. He looked as if he'd never heard of it.
+thx.like: [happy]For me? To KEEP?
+thx.like: [happy]Oh! I'll put it with the others. There aren't any others. I'll START some others.
+thx.love: [love]I'm going to sleep with this under my pillow. I don't care if it's got corners.
+== On the Slant :: Liss showed you how to make a pipe.
+- Hold that. Not like that! You're holding it as if it owes you money. Hold it as if it's asleep.
+* She cuts the end of the reed in one stroke, puts it to her mouth, and a small, clear note goes out over the water. Something in the rushes answers it.
+- That one's the coot. Nobody ever told me what the notes are called, so I had to go by who turned up.
+? Who taught you? > +25 > Nobody. I blew down one. I was four. Grandad came running out with a boathook. [happy]He thought that the kettle had got out.
+? Can I try? > +25 > * It makes a noise like a boot coming out of mud. // - ...That's nobody. I don't think that there's a bird for that. [happy]You've invented a bird!
+== A Box with a Party in It :: Liss told you what she hears from the hurdle.
+- On a Friday, if the wind's in the north, I can hear your inn. I lie on my back. It's about as big as this.
+* She holds her hands a little way apart, as if there were a box between them.
+- There's a low one, who laughs, and then everybody does. There's one who says 'MIND THE GOAT.' And there's a man with strings. He always stops in the same place.
+? The one who laughs is Gus. > +25 > GUS! He's got a NAME! ...I've been calling him Thursday. I don't know why. He sounded like one.
+? You could go in. > +25 > Into it? I'd be in the box? [surprised]...I hadn't thought of it as having a door.
+== Thirty-One :: Liss knows everybody who used to live in Reedmere.
+- That's the Dunnocks'. There were six of them, and one bed. They slept the way spoons do. Mr Dunnock slept on the end, and when he turned over, they all had to.
+- And that's the Cootes'. She could shout so loudly that the milk went off. He was deaf. It was a very happy marriage.
+* She points at one roof after another. She has never seen any of it with the lights on.
+? Did Hobb tell you all this? > +30 > He doesn't know that he did. He says it when he's mending things. I sit very still. If you look at him, he stops.
+? Would you have liked them? > +30 > I DO like them. I'd only have liked it if they'd been in.
+== An Orange :: Liss told you about her mother.
+- I had a mum. I mean, obviously. She worked on the barges with Dad. She sang. He says that you could hear her two locks away.
+- I was two. It was only a fever. It wasn't even a big one. I don't remember her, and people get so sad when I say it that I've started saying that I do.
+* She has a strip of orange peel in her pocket, dried hard, in one long curl.
+? You can tell me the truth. > +35 > ...All right. I don't remember her. There. [surprised]Oh, that's MUCH better.
+? Maybe the tunes are hers. > +35 > ...Dad said that once. He heard me through the wall, and he had to go and look at the boat. I thought that I'd got it wrong.
+== The Loose Tile :: Liss went to school for a day. :: f.fen_done
+- I went to school! I only went to look. There was a boy on the roof. He said, 'Are you allowed up here?' I said, 'I don't know, are you?' And he said, 'No,' and he moved up.
+- It's Pim. He's ever so much younger than me, and he knows EVERYTHING. He knows what's in the custard.
+* She has a scab on each knee. She shows you both of them.
+? What did they teach you? > +35 +pim:10 > That a tile's loose. And nine sevens. And that if you say you've lost a tooth, people give you money. I've still got one that wobbles.
+? Will you go back? > +35 +pim:10 > They said, 'See you tomorrow.' They just SAID it. As if I'd be there! [happy]So I'll have to, won't I?
+== Plum :: Liss said goodbye to somebody.
+- I've got to tell you something, and you mustn't laugh. I went to the Teals' last night, to say goodbye to Plum.
+- She's not real. I KNOW that she's not real. I made her up when I was five, because there was a bed there, and nobody in it.
+* She's rubbing one foot against the other.
+? What did you say to her? > +35 > I said, 'I'm going to be out a lot.' And she said, 'I know. I can hear you.' ...I did her voice. I've always done her voice. I did it very kindly.
+? She doesn't have to go. > +35 > Doesn't she? At FIFTEEN? ...She could do weekends. She could have the big bed. She's always wanted the big bed.
+== Ice on One Note :: Liss found the note that the ice sings.
+- I've GOT it. Three years! It was never in the reed. It's in the BLOWING. You have to do it as if you're trying not to wake somebody up.
+* She plays it. It's so low that you feel it in your teeth before you hear it. The cups on the shelf hum.
+- It sounds like the whole fen, lying down.
+? You should play that to people. > +40 +caspian:10 > I played it to Caspian. He didn't say anything. He took his hat off. He isn't even WEARING a hat, most days. He had to go and find it.
+? Did Hobb hear it? > +40 > He said, 'That's how it sounded from the roof. Just before it got light.' And then he asked me to do it again. He's never asked me to do anything again.
+== The Other Way Round :: Liss has had a letter from a music school. :: 4
+- It's from Saltreach. It's got a crest on it. Caspian wrote to them, and he didn't tell me, and I'm not speaking to him. I've told him so twice.
+- They want to hear me. ME. They said, 'What instrument?' I don't know what it's CALLED. It's just a bit of the garden.
+* The letter has been folded and unfolded so often that it's coming apart at the corners.
+? Do you want to go? > +45 +hobb:10 > I want to have BEEN. I want it to be after, and I'm telling you about it, and you're laughing.
+? I came from Saltreach. > +45 +hobb:10 > You did! You did it the other way round! So you could draw me a map of it, and I could go along it backwards. Is there anything there that bites?
+== Two Locks Away :: Liss played in front of people who had paid. :: 6
+- I did it. It had CHAIRS. They were all facing the same way, and it was my way.
+- I couldn't start. I stood there. It was so quiet, and it was the wrong sort of quiet, and I thought, 'I'll just go home.' And then somebody at the back did a coot.
+* She does it for you. It's a very bad coot.
+? Who was it? > +45 +hobb:15 > Dad. He'd brought the barge round. He'd got his coal boots on, and he was sitting next to a lady with a fur. He said that Mum used to start late as well.
+? What did you play? > +45 +hobb:15 > The ice. And the one about you, with the loud feet. [happy]They CLAPPED your feet! You ought to have been there. Well, you were. You were in the middle.
+== The Rest of the Tune :: Ten years on, Liss finished something for you.
+- Sit there. No, THERE, where the hurdle used to be. I've got to be on this side, and you've got to be on that one.
+* It begins with somebody walking too loudly. There's a bell in it, and ice, and a goat. It goes along the boards and misses out the third one.
+- I had it ages ago. I just couldn't do the end. I kept on making it stop, and it doesn't. That was the mistake. It just goes round by the other way.
+? It's beautiful, Liss. > +50 > [love]You said, 'Who's ringing it?' That was the first thing that anybody ever said to me. Or it was the other thing. I don't remember which, now. I only remember that you STOPPED.
+? What's it called? > +50 > [love]'You Can Hear That?' ...I did think of something cleverer. But that's what it's called.

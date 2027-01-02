@@ -161,6 +161,10 @@ impl World {
         if npc == "gideon" {
             return !self.camp();
         }
+        // the other side of the hurdle
+        if matches!(npc, "hobb" | "liss") {
+            return !self.flag("fen_open");
+        }
         SITES.iter().any(|s| s.folk.contains(&npc) && self.stage(s.id) != Stage::Done)
     }
     /// The job whose notice, boarded door or broken thing is at this tile.

@@ -960,3 +960,92 @@ Tak. Chyba o to im chodziło. Rozpiszę grafik.
 Biorę poniedziałki. I tak nie śpię.
 W poniedziałki mi się nie przyda. Przez trzydzieści lat chronił mnie od przeciągów. I nie tylko od przeciągów.
 Wieszają dzwon obok bramy. Nikt nigdy nie słyszał, żeby zadzwonił. Ale każdy, kto schodzi na dół, kładzie na nim rękę i zawsze jest ciepły.
+[fen_bell]
+Nigdy wcześniej nie widzisz tej ścieżki. Albo widzisz ją za każdym razem i zaraz myślisz o czymś innym.
+Dzwon, daleko, nad wodą. Trzy uderzenia i przerwa. W Wickmere nikt nie ma takiego dzwonu.
+Ty to SŁYSZYSZ?
+Ci z miasteczka nie słyszą. Stałam tu i patrzyłam. Dochodzą do tamtego drzewa, stają i twarze im się robią takie gładkie. A potem idą do domu. | Kto dzwoni? | Dokąd prowadzi ta ścieżka?
+Dziadek. Co wieczór. Żeby trafili, jak już przyjdą.
+Do domu. Znaczy do MOJEGO. Do twojego nie.
+Ścieżkę zagradza plecionka z leszczyny. Jest przywiązana sznurem, a węzły są po tamtej stronie.
+Nie wolno mi tego rozwiązać. To nie po to, żeby was nie wpuszczać. To jest... Nie, właśnie po to. Przepraszam.
+Drugi raz dzwoni. Muszę lecieć. Mnie tu nie było!
+Zniknęła, została tylko mgła. Ktoś w miasteczku musi wiedzieć, kto tam mieszka.
+[fen_opens]
+Podnosisz lampę tak, żeby ktoś mógł ją zobaczyć z daleka. I czekasz.
+Dwa uderzenia. Trzeciego nie ma.
+Światło.
+Przecież MÓWIŁAM, że światło.
+Ty dużo rzeczy mówisz. ...Z Wickmere?
+Trzydzieści lat tym dzwonem tłukę. Miałem ułożone, co powiem. I wyleciało mi z głowy. | Jestem z Saltreach. Mam farmę po Vane. | Vesper opowiedziała mi o dziewięciu światłach.
+Vane. Przyszła tu. Raz. Z miesiąc po wszystkim. Na piechotę, z czterema kocami i bez butów.
+Dziewięć. Zgadza się, dziewięć. Czyli KTOŚ liczył.
+Jedna od was przyszła. Panna Vane. Z miesiąc po wszystkim. Na piechotę, z czterema kocami i bez butów.
+Powiedziała: „Nie umiem sprawić, żeby sobie przypomnieli. Próbowałam z każdym”. Myślałem, że to z grzeczności. Że po prostu nie chcecie.
+No to przywiązałem ten płotek. I ani razu nie pomyślałem, jak to potem rozwiążę. Trzydzieści zim w tym sznurze siedzi.
+Liss ciągnie za jeden koniec. Cały węzeł puszcza od razu.
+Ćwiczyłam.
+...Uwaga na deski. Trzecia kłamie.
+[fen_found]
+Las urywa się nagle i masz przed sobą samo niebo. Połowę do góry nogami.
+Reedmere. Jest nas dwoje. Było trzydzieścioro jeden.
+Stoją w kręgu dookoła kamiennej wieży. Dopiero po chwili rozumiesz, co to jest. To dachy.
+To była kaplica. Niżej jest błonie i pompa. Dobra to była pompa.
+Przyszło w nocy. Nie fala. Po prostu rosło i rosło, jak mleko w garnku. Weszliśmy na strzechy, wszyscy co do jednego, razem z kurami.
+Widzieliśmy waszą lampę na wzgórzu. To pomyśleliśmy: „Widzą nas. Zaraz przyślą łódź”.
+A wyście ją zgasili.
+Nikt nie zginął. Mówię od razu, bo wszyscy o to pytają. Było tylko zimno i noc się dłużyła. Tego drugiego nie mogę przełknąć. | Zapomnieli. Całe miasteczko. | Przykro mi.
+Panna Vane też tak mówiła. Nie zapomina się trzydziestu jeden ludzi na dachach.
+A za co? Ciebie jeszcze na świecie nie było. Przynios{łeś|łaś} światło. To o jedno więcej, niż się spodziewałem.
+Przy każdym domu jest słupek. Obejdź i przeczytaj, jak chcesz wiedzieć, kto tu mieszkał. A potem przyjdź i powiedz mi, że to od deszczu.
+[fen_ice]
+Jest tak zimno, że woda stanęła. Cała, jak okiem sięgnąć.
+Dziadku. Ktoś idzie. Nie po deskach. Tak po prostu... idzie.
+Ma laskę, koszyk i męskie buty, o wiele za duże. Przeszła samym środkiem.
+To od ciebie były te piątkowe węgorze.
+...Jeden w galarecie i dwa wędzone.
+Mówiłam, że przyjdę, jak się da dojść. Wozić się nie dam.
+To mój mąż kręcił tym kołem. Słyszał na schodach siedemnastu ludzi i otworzył, a woda poszła na was. Uznałam, że trzeba wam to powiedzieć w oczy.
+Też bym przekręcił.
+Przyszedłby tu. Wrócił do domu i powiedział: „Kogoś zostawiłem, Greto”. Trzydzieści lat noszę te słowa i myślałam, że mówi o jednej osobie.
+On już nie przyjdzie. To przyszłam ja, w jego butach.
+Zimno tu.
+W moim wieku wszędzie zimno.
+Jest ogień. Jest i fotel, tylko cały w sierści. Kota nie mamy. Nigdy tego nie pojąłem.
+Jakaś stara pani weszła na nasz LÓD.
+Słuch masz dobry, manier żadnych. Podoba mi się. W koszyku jest na trzydzieści jeden osób. Nie wiedziałam, jak inaczej.
+W domu też powinni usłyszeć, wszyscy. I nie ode mnie. Ja bym krzyczała. | Ja im powiem. | Co mam powiedzieć?
+To weź to. Same nazwiska. Co wiosnę przepisuję od nowa.
+Nic. Weź to i przeczytaj. Same nazwiska.
+[fen_lamps]
+O szóstej wychodzi dzwonić, jak zawsze. Łapie za sznur. I puszcza.
+Dziadku. Dziadku, PATRZ.
+Na lodzie jest światło. Potem dwa. A potem tyle, że całe bagno robi się od spodu złote.
+Dorobili płozy. Dziewięć osób ciągnęło ją przez las, pora roku nie ta i spóźnienie trzydzieści lat. Ale to jest łódź.
+Ktoś tu dzwonił po łódź?
+...Nie śpieszyliście się.
+Ano. Nie śpieszylim się.
+Barnaby trzyma kartkę. Ręce trzęsą mu się tak, że Hesper łapie ją z drugiej strony.
+Hobb i Bess Sallowowie. Wil, lat dziesięć. Stara pani Sallow. Pięcioro Withych. Dwoje Lambów. Troje Oake'ów...
+Czyta wszystkich, trzydzieści jeden osób. Nie myli się ani razu. Przy każdym domu ktoś podchodzi do słupka, wiesza lampę i ją zapala.
+Nie odwróciliśmy wzroku, panie Sallow. Chcę, żeby pan to wiedział. Zrobiliśmy coś o wiele głupszego. Zapomnieliśmy. Bardzo pana przepraszam.
+Dzwoniłem, żeby wam było wstyd. Trzydzieści lat. A wyście tego nie SŁYSZELI.
+No to jestem stary dureń z jedną bardzo silną ręką. | Zadzwoń teraz. | Niech Liss zadzwoni.
+...A zadzwonię. Zobaczymy, jak to brzmi, kiedy ktoś jest w domu.
+Ona go nigdy nie lubiła. No, dalej, dziewczyno. Raz, na szczęście.
+To nie jest dobry dzwon. Jest pęknięty. Wszyscy zdejmują czapki.
+No, chyba żem tego przez LAS nie wlekła, żeby na to patrzeć. Kto wsiada?
+JA!
+Objeżdżają całe Reedmere, po dwanaście osób naraz, a Maren pcha. Ktoś przyniósł zupę. Caspian zna pewną melodię, a Liss zna jej drugą połowę.
+To było Wila. Chciałby, żeby znów pojeździły. Uwaga na krawędzie.
+[fen_inn]
+Liss stoi przy słupie, oparta o niego plecami. Policzyła ludzi. Nie wiedziała, że tyle się mieści pod jednym dachem.
+Wszyscy mówią NARAZ. Skąd wiedzą, kogo słuchać?
+Leżałam przy tym płotku i tego słuchałam. Było maleńkie. Jakby ktoś zamknął w pudełku zabawę. Nie wiedziałam, że to ma łokcie. | Możemy wyjść. | Masz swoje fujarki?
+...Nie. Jak teraz wyjdę, to znów będę musiała wejść. A wchodzenie mam już za sobą.
+Mam w rękawie. ZAWSZE mam w rękawie. To nie to samo, co je wziąć.
+Mam tu melodię z dziurą w środku. Chodzi za mną, odkąd pierwszy raz przeszedłem przez to wzgórze, i nigdy nie wiedziałem, gdzie się podziała druga połowa.
+Gra. Urywa tam, gdzie się urywa. I od słupa, tak cicho, że najbliższy stolik się odwraca, coś mu odpowiada.
+...To TY. W tej mgle. Myślałem, że to sama okolica gra.
+A ja myślałam, że miasteczko.
+Grają, dopóki Dot nie poustawia krzeseł na stołach, a potem grają krzesłom.

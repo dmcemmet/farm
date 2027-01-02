@@ -1,0 +1,141 @@
+a: You came back. Most things that go out of here don't.
+a: Eels don't care for company. I've always thought that we had that in common.
+a: Keep to the middle of the boards. The edges are only there to look nice.
+a: I don't say much. It's not that I'm deep. It's that there's been nobody to say it to.
+a: Do you like eel? | Very much. > +5 > Hm. You'd be surprised how many people say that, and then look at it. | I've never had it. > +5 > Then you've got something to look forward to, or something to be polite about.
+a: That's my granddaughter's whistling. I've asked her to stop, and it turns out that it's my favourite noise.
+a: It isn't a bog. A bog's wet all the way through. This is a fen. It's got opinions about where it's wet.
+a: I've nothing to sell but eels and peat. And advice, but there's never been much call for that.
+a+morn: I've been up since four. The eels have been up since yesterday.
+a+noon: I eat standing up. If you sit down out here, something sits on you.
+a+eve: That mist'll be up to your knees in an hour. You want to be home, or you want to be staying.
+a+rain: It makes no odds to me. It's only the same stuff, coming from the other way.
+b: I'll tell you how you catch an eel. You make it a nice dark place to hide, and you leave the door open. That's all. Most of it's knowing that it wants to be left alone.
+b: The thatch on this house is the eleventh I've put on. I know that roof better than I know my own face. I've had less to do with my face.
+b: That front door was the chapel's. I went down for it with a rope round me. It took three goes. It still opens as if somebody's going to start singing.
+b: I lay one new board every year. It's not that it needs it. It's so that there's always one that's new.
+b: Do you want to know what peat is? | Go on. > +8 > It's everything that ever grew here, lying down on top of everything that grew here before. You're standing on ten thousand summers. Wipe your feet. | Mud? > +8 > It IS mud. It's very OLD mud. It's earned a bit of respect.
+b: My wife could hear the weather. She'd put her hand flat on the water, and she'd say, 'Get the washing in.' I only ever got a wet hand.
+b: There's hair all over that armchair. Ginger. We haven't got a cat. We've never had a cat. I've stopped asking.
+b: I was always going to put a proper step on that stage. Bess used to say that she'd have it on her gravestone. 'Here lies Bess. Mind the gap.'
+b: The girl thinks that I don't know she goes up to the hurdle of an evening. She comes home with leaves down her back. What does she think I think it is?
+b: People say that it must be lonely. Lonely's when you're expecting somebody.
+b: There's a pike under the chapel that's older than Liss. He's had four of my hooks. I think that he's making something.
+b: I talk to them. The eels. They're very good listeners, until you open the lid.
+b: When there's ice, you look at the colour. Black's good. White's all right. If it's grey, it's got somebody's name on it.
+b: I've a pipe, and I don't smoke it. It gives me something to take out of my mouth before I say no.
+b+eve: Listen. ...No, there's nothing. I only like somebody else to hear it.
+b: Have you ever been properly lost? | Once or twice. > +8 > Then you know that the first thing you do is walk faster. That's how you can tell who's from here. We sit down. | Never. > +8 > It's good for you, now and then. It's like a cold bath. You find out what you're made of, and then you'd like to go home.
+c: I've started putting a third plate out. I don't say anything. I put it out, and if you don't come, I put it back.
+c: I'd got used to being in the right. It's very warm, being in the right. I didn't notice how much of the room it was taking up.
+c: My mother used to say that you don't own a fen. You're only the one who's holding the rope just now.
+c: If I'm not on the boards one morning, don't make a fuss. Look in the punt. I do sometimes sleep in the punt. ...But look.
+c: Shall I tell you something? | Go on. > +10 > I was glad when the hurdle came down. I didn't say so at the time. I said, 'Mind the boards.' That's how you say it, here. | If you like. > +10 > It's nothing. It's only that I was glad when you came. I've been meaning to mention it. It's been on the list, after the gutter.
+c: Liss laughs more. I'd thought that she just wasn't a girl who laughed. It turns out that I'm not funny.
+c: I've taught you nearly everything that I know about eels. The rest's only between me and them.
+c: Seventy-one, and I made a new friend. I'd have put money on the gutter being done first.
+spring+a: The ice goes out with a bang. Just the one. You'd think that somebody had dropped a wardrobe.
+spring+b: I do the posts in the spring. A bit of white paint, and a small brush. I do them in the order that they used to wake up.
+spring+c: There's a pair of cranes on the far bank. They go away every fall, and every spring I think, 'Well, that's that.' And then I hear them. I've to go indoors for a minute.
+summer+a: If you stand still, the midges find you. If you walk about, they find you and they've had some exercise.
+summer+b: Cloudberries. One to a stalk. You can always tell who's been picking them, because they've only got one boot.
+summer+c: We sleep with the door open, in the summer. Bess liked to hear it. I've kept on with it. I get a few frogs.
+fall+a: The eels are running. They go down to the sea on the first black night, all of them together. Nobody's ever told them the way.
+fall+b: I cut the reed when it rattles. If it whispers, it's too soon.
+fall+c: It was the back end of the year. I don't like the smell of it. I light the stove early, and I don't say why, and Liss doesn't ask.
+winter+a: You can walk on it. It's a foot thick. Don't jump, though. It isn't dangerous. It's only rude.
+winter+b: Take a pickaxe to it, if you want to fish. Cut it square, and stand back. What you take out, you can sell. They'll give good money for a block of ice, in a place with an inn.
+winter+c: When I was a boy we used to skate right round, all nine houses, and get something to eat at every one. I was sick at the Oakes'. I was always sick at the Oakes'.
+fri: It used to be my day, Friday. I'd be halfway up through the wood by now, with a yoke and two pails.
+sun: There's no chapel on a Sunday, so I sit here and look at where it was. It comes to much the same.
+dark: Your lamp on the hill's still out, I see. I look every night. It's a habit. It's like feeling for a tooth.
+lit: It comes right down the boards, that light. I'd forgotten that it could. I found a hammer that I lost in the spring.
+b+lit+f.fen_done: The Vane girl walked down to see me. The other one, the one who held the door. She said, 'I'm told that I had your water.' We had a cup of tea about it.
+!f.fen_done: I ring at six. Three, and a rest, and then three. They'd know it, if they heard it.
+!f.fen_done: I don't go up there. I've nothing against the wood.
+b+!f.fen_done: What are they like, then? Up there? | They're kind. > +8 > Hm. That makes it harder. I'd got them down as something else. | They argue a lot. > +8 > [happy]Do they? What about? ...Drains? Well, that's something. I like to think of them having drains.
+f.fen_done: I still ring at six. Only now it means that the soup's ready.
+f.fen_done: I've had eleven people on those boards this week. I'd to put out a second chair. I've only got feelings for the one.
+f.fen_done: They leave the lamps on the posts. I told Silas that he needn't come all this way. He said, 'It's only nine rungs.' They're four foot high.
+b+f.fen_done: Greta comes down on a Thursday. She sits in the good chair, and tells me that I'm doing it wrong. I don't even know what, half the time. It's very restful.
+b+f.fen_done: Nettie Crabbe wants to know where I got my punt. I said that I built it. She said, 'I can see THAT.' I think we're getting on.
+b+f.fen_done: Gus takes all the eels that I can carry. He's got eleven recipes. He read them to me. I'd only ever known the two: hot, and cold.
+c+f.fen_done: I went up last Friday, with the yoke and the pails. I'd got as far as the inn when my knees went. It wasn't the weight. It was that somebody had chalked it on the board. 'FRIDAY: EELS.'
+c+f.fen_done: Barnaby comes and sits here when he's got a speech to write. He asks me what I think. I say, 'It's long.' He says that it's a great help.
+c+f.fen_done: I'd kept a speech for them, you know. Thirty years. It had some very good words in it. I looked for it the other day, and I couldn't find where I'd put it.
+a+f.fen_done: There's a girl up there who wants to measure my fish. Is that usual? Sable, she's called. She says that she's interested in the mud. I've never met anybody else who was.
+b: I've got one postcard from Wil for every month that he's been gone. They all say, 'All well. Cold.' He's been through the whole world, and it's all well, and cold.
+y3: You lot had it in your own street, this time. Liss rowed up with the eel boat. I gave her every rope I've got. I told her to stay until they'd counted twice.
+y4: They want to put a road across. A man came with a stick and a flag. He put the flag in, and he went off for his lunch. It'd gone by the time he got back.
+y5: They've put us in the census. 'Reedmere: 2.' I asked the lad if I could write it in myself.
+y6: The Marlows went home, I hear. That's how it starts. One window.
+y7: It's gone down a yard, in this heat. I walked to the Lambs' front door. It's a nice door. I knocked. I don't know why.
+y8+f.fen_done: Hesper's ninety? She bought a smoked one off me on her fiftieth. She beat me down tuppence.
+y9+f.fen_done: The young ones are off, then. Don't tell them to write. Tell them that the kettle's on. It comes to the same, and they don't mind it so much.
+y10: Ten years since somebody held up a lamp. I've been counting it in boards.
+hot: It's good for the peat. It's very bad for everything else. Put your feet in, and don't talk.
+f.hunter_stays+f.fen_done: That big one with the swords came by. He bought an eel, and he sat and ate it, and he said nothing for an hour. I'd have him back.
+f.varley_over+f.fen_done: That lamp fellow asked me what I'd do with a light that never went out. I said, 'Try to get some sleep.'
+thx.like: Hm. That'll do very nicely.
+thx.like: [happy]You carried that all the way down here? Over the third board?
+thx.love: [happy]Well, now. I'll not say anything clever. I'd only spoil it.
+== A Jellied and Two Smoked :: Hobb told you about his Friday round.
+- I used to do a round, Fridays. Through the wood, up past the farm, and into your square for nine. I'd a little bell on the yoke, so that people could get their money out, or hide.
+- I could do the whole street for you now. The smith: a jellied and two smoked. The inn: a pail. The Quills: one small one, and an argument.
+* He's holding both his hands out at his sides, as if he still had a pail in each of them.
+? You still remember all of it? > +25 > It's the only way I've got of walking down it. I do it when I can't sleep. I've never once got as far as the harbour.
+? What was the argument? > +25 > Whether it was a small one. It was always a small one. She'd hold it up next to the last one's BONES. [happy]I used to look forward to it all week.
+== The Order They Left In :: Hobb told you how nine houses became one.
+- It wasn't the water that emptied this place. You can live with water. We'd have built up. We'd got the stilts cut.
+- It was that first spring. Every time that somebody came round the end of the wood, we all stood up. And it was never anybody.
+* He counts on his fingers, and it takes both hands.
+- The Oakes went first. Then the Teals. They didn't want to. You can't ask a child to keep on standing up.
+? Why did you stay? > +25 > Somebody had to ring. And Bess said, 'I've just got that curtain straight.' She'd hung it on a roof. I've never been so fond of anybody.
+? Where did they all go? > +25 > Up the coast. Down the coast. They send a card at midwinter. 'Is it still there?' I write back, 'Yes.' It's not a lie. It's only under something.
+== Bess's Curtain :: Hobb showed you where his wife sits.
+- It was nine years ago. It was only her chest. She'd always had a chest. She'd been on that roof all night in her nightdress, holding my mother's teeth.
+* There's a curtain at the kitchen window, white, with a darn in it. It hangs exactly straight.
+- I take it down and I wash it, and I put it up again. And then I stand over there, and I say, 'Left a bit.' And then I come back here, and I move it left a bit.
+? It looks perfect. > +30 > It's a bit to the right. She'd be able to tell. ...I leave it. I like to think of her itching.
+? Tell me about her. > +30 > She laughed like a drain. You could hear it at the Withys'. They used to hit the wall. And then they'd come round, to find out what it was.
+== All Well, Cold :: Hobb's son writes him very short letters.
+- That's from my boy. Wil. He's on the coal barges. He was ten, on the Night. He held the lamp.
+* The postcard says, 'All well. Cold. W.' On the other side is a picture of a very large cake.
+- He held it up until the morning. I said, 'Put it down, son, they're not coming.' And he said, 'They won't be able to see us, if I put it down.'
+- He can't be here after dark. He's tried. He's a grown man. He gets as far as the landing, and his arm goes up.
+? He left Liss with you. > +35 > He said, 'She ought to have one of us who's not waiting for anything.' I thought, 'Then you've come to the wrong shop.' But I took her. She was so small that I kept her in an eel basket.
+? You could write first. > +35 > What would I put? 'All well. Wet'? [happy]...I might, you know. I might put that. He'd laugh at that.
+== The Step :: Hobb has finally started on a job that he promised to do. :: f.fen_done
+* There's a plank lying across two barrels, and a saw on top of it. Hobb is looking at them both as if they'd just walked in.
+- Forty-four years I've been going to put a step on that stage. I said so on our wedding day. She'd got her good shoes on, and she went in up to here.
+- I never did it, and she never let it drop, and after a bit it was ours. And then she wasn't here to say it. So I couldn't very well do it then.
+? Why now? > +35 > Greta Stone put her foot straight through the gap. She said six words that I'd never heard before. And I thought, 'There. That's what it was waiting for.'
+? Shall I hold the other end? > +35 > You'd better. I've only had forty-four years to measure it. ...It's an inch short. [happy]Well, she'd be DELIGHTED.
+== Ginger :: Hobb found out who has been sitting in the armchair.
+- Don't move. Don't say anything. Look in the chair.
+* In the good armchair, in the sun, with its feet folded under it, is an otter.
+- I've been blaming a cat for nine years. I've been looking for a CAT. I put down MILK.
+? What are you going to do? > +35 > Do? I'm going to sit on the hard one. It's got a prior claim. ...I've been saying good morning to that chair since Bess died. I'd no idea that anybody was listening.
+? It's been eating your eels. > +35 > [happy]So THAT'S... I've had words with Liss about those eels! I've had words with a HERON! Oh, I'll have to go round and apologise to everybody.
+== The Harbour End :: Hobb walked the whole of his old round.
+- I did it. The whole round, right down to the harbour. I've been trying to get there in my head for thirty years, and I always dropped off at the clinic.
+- And there's nothing there! It's a wall, and a post. I stood and looked at it. I'd been saving it up.
+? Were you disappointed? > +40 > No. [happy]It was like getting to the end of a long sentence, and finding that it only said, 'And so to bed.' I've slept right through ever since.
+? What did you do? > +40 > I put my hand on the post. Then I turned round, and there was the whole street, going the other way. I'd never thought about that. It's got another side.
+== Who Holds the Rope :: Hobb is worried that Liss will stay. :: 4
+- She's good at it. She's better than I was. She can feel them through the pole. And I thought, 'That's that, then, it's hers.' I was pleased. I was pleased all through my breakfast.
+- And then I heard her playing, out on the end of the boards. She wasn't playing to the fen. She was facing the other way.
+* He picks up a bit of rope, and ties a knot in it, and undoes it again.
+? Have you asked her what she wants? > +45 +liss:15 > She'd say, 'I'm all right here, Grandad.' She'd say it so nicely. I said it to my own father. I was all right, too. But nobody'd asked me twice.
+? She could do both. > +45 +liss:15 > Can you do that? Go off, and still be from somewhere? ...You did. Hm. You came here with a bag and a letter. I ought to have asked you first.
+== A Yard of Chimney :: The water in the fen is going down, and Hobb has noticed. :: 6
+- I cut a notch in the steeple, the year that it happened. Just at the water. It's been at that notch for thirty-five years, near enough.
+- Look at it now.
+* The notch is a hand's breadth above the water. Under it the stone is green. Hobb has hold of the rail.
+? It's going down. > +45 > It's finding its way out. I don't know how long it'll take. I don't suppose that I'll see the doorsteps. [happy]But somebody'll see the doorsteps.
+? What'll you do if it goes? > +45 > I've thought about that. I'd have to sweep. Nine floors. I lay awake half the night, working out which one I'd start with. I haven't had a night as good as that in years.
+== Three, and a Rest :: Ten years on, Hobb gave you the bell rope.
+- It's six. I've got the soup in one hand and the spoon in the other. You'll have to do it.
+* He hasn't got the soup. He hasn't got a spoon, either. He's standing there with both his hands in his pockets.
+? Three, and a rest? > +50 > * You ring it. Three, and a rest, and three. And along the boards, one after another, people come out of the mist. They've brought chairs. // - [love]There. They heard you. They always come, for you. I've noticed that.
+? It's your bell, Hobb. > +50 > - It was never mine. I was only holding the rope. // * You ring it. He listens with his head on one side until it has gone right out over the water. // - [love]That's funny. When I did it, it always sounded as if it was asking.

@@ -5,7 +5,7 @@ pub fn find(v: &[(&'static str, &'static str)], id: &str) -> &'static str {
     v.iter().find(|k| k.0 == id).unwrap_or_else(|| panic!("wiki: nothing written about {id}")).1
 }
 
-pub const PEOPLE: [(&str, &str); 41] = [
+pub const PEOPLE: [(&str, &str); 43] = [
     ("maren", "Builds boats on Lampwater Beach that nobody has ordered yet. Her mother sailed out the year the Lantern went dark and couldn't find her way back. Shares a hut, and an unfinished argument, with Nettie."),
     ("rowan", "Bram's son, who carves owls and hides them. His mother Ilse made fiddles, and neither he nor his father has said her name in years."),
     ("sable", "Lives alone in the Whisperwood with herbs, a telescope and very little patience. She once found that a star was missing, and nobody would print it."),
@@ -47,9 +47,11 @@ pub const PEOPLE: [(&str, &str); 41] = [
     ("silas", "The lamplighter. He has gone round the town with a ladder and a can of oil every evening for fifty-six years, one lamp at a time, and lives in a lodge that's mostly roof. There's one lamp he walks past."),
     ("magnus", "The florist, in the shop by the rose garden. He sells seeds and bouquets, and wants flowers from you: wild ones and grown ones, but only what's in season. He talks to the slow ones."),
     ("gideon", "Draws monsters for a book nobody has asked for, and lives in a tent by the river. He turns up in the second spring, for a night or two, and stays. He'll pay well for the rarest bits of what you meet in the mine."),
+    ("hobb", "Catches eels in Reedmere, where there used to be nine houses. Every evening he rings a bell that nobody in Wickmere can hear. You meet him past the Whisperwood, once somebody has undone the hurdle."),
+    ("liss", "Hobb's granddaughter, who is fifteen and has never been into the town. She makes pipes out of reeds and knows half of a tune."),
 ];
 
-pub const PLACES: [(&str, &str); 38] = [
+pub const PLACES: [(&str, &str); 40] = [
     ("farm", "Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the town leaves from the east side and the path to the Whisperwood from the south."),
     ("farmhouse", "A kitchen, a bedroom and a hole in the roof. It has four repairs of its own, and Bram can make it bigger twice."),
     ("coop", "Chickens, ducks and rabbits sleep here, once you've mended it."),
@@ -88,10 +90,12 @@ pub const PLACES: [(&str, &str); 38] = [
     ("tent", "A camp bed, a great many drawings, and jars that you shouldn't open. In the first year there's only a bramble patch here."),
     ("hush", "A clearing west of the Whisperwood, at the end of an old road: a broken court, a pool, and stone people with a hand behind one ear. Thorns have grown across the way in, behind Sable's cottage, and nobody gets past them in the first year."),
     ("listening", "One room, with bowls all along the walls and no lock on the door. When its story is told, one of the bowls will take 40 stamina's worth of tiredness off you, once a day, and on Thursdays somebody sits behind the wall."),
+    ("fen", "Black water, boards, and nine roofs in a ring. The way down is at the south end of the Whisperwood, behind a hurdle that's tied from the other side. In winter it freezes: you can walk anywhere, cut the ice with a pickaxe, sell the blocks, and fish through the holes."),
+    ("stilts", "The last house in Reedmere, on legs. Hobb took the front door from the chapel, and there's hair all over the good armchair."),
 ];
 
 /// (event, what happens)
-pub const SCENES: [(&str, &str); 94] = [
+pub const SCENES: [(&str, &str); 100] = [
     ("arrival", "One wet evening at the Lost Property Office in Saltreach, a letter turns up in a sack, months late, with your name on it: your great-aunt Odile has left you a farm. Two trains and a slow cart later, Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two."),
     ("vesper_wakes", "A very large moth is in your kitchen. Vesper tells you about the Long Lantern and its four lost flames, and teaches you your first spell, Dewfall."),
     ("works_begin", "Barnaby, Bram and Hesper explain why half the town is boarded up, and ask you to help mend it. The first notice goes up."),
@@ -186,6 +190,12 @@ pub const SCENES: [(&str, &str); 94] = [
     ("hunter_hire", "Torsten Vey will go down the mine with you, for a price."),
     ("hunter_goes", "The thaw has come, and somebody has brought a pie."),
     ("hush_hat", "Hesper has something to say to a wall, more than seventy years late."),
+    ("fen_bell", "A bell is ringing to the south, over water, and a girl behind a hurdle can't believe that you hear it."),
+    ("fen_opens", "You hold up a lamp where it can be seen from a long way off."),
+    ("fen_found", "Hobb shows you Reedmere, and tells you about one night on the roofs."),
+    ("fen_ice", "Greta walks across the ice in a pair of man's boots."),
+    ("fen_lamps", "Hobb takes hold of the bell rope, and then he lets go of it."),
+    ("fen_inn", "Liss is inside the box with the party in it."),
 ];
 /// The rest of the scenes, which come late.
 pub const LATE: [(&str, &str); 2] = [

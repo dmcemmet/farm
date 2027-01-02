@@ -58,6 +58,7 @@ Talks most about [Hesper](../villagers/hesper.md), [Finn](../villagers/finn.md),
 
 - [Lights on the Ridge](../notices.md#candle): Bring Alder 12 coal.
 - [The Keepers Below](../notices.md#temple): Copy the three stone tablets in the temple, somewhere below floor 60 of the mine.
+- [A Bell to the South](../notices.md#fen_way): Ask Nettie about a bell to the south.
 
 ### Teaches you
 

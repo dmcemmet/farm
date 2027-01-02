@@ -421,3 +421,28 @@ gideon.7: Wszedł do kopalni, trzymając cię za rękaw, aż do pierwszej lampy.
 gideon.8: Wiatr porwał mu namiot, a Dot poprosiła, żeby popilnował chleba. Spał pod dachem, do dziesiątej rano.
 gideon.9: Książka wyszła drukiem. Na okładce jest „Marrick i Marrick”. Dla Hala, który wchodził, i dla ciebie, bo wracasz.
 gideon.10: Co wiosnę liczył śledzie od namiotu i ruszał w drogę. Teraz dał ci je do schowania, a Bram robi mu półkę.
+hobb.1: Hobb co piątek nosił do Wickmere węgorze, z nosidłem i dzwonkiem. Do dziś umie wyliczyć, co brał który dom.
+hobb.f.fen_open: Od trzydziestu lat co wieczór bije w dzwon. Sam przywiązał płotek i nigdy nie pomyślał, jak go potem rozwiąże.
+hobb.f.did_fen_posts: Wie już, że to było koło Toma Stone'a i że Tom zdążył włożyć buty.
+hobb.f.fen_done: Całe miasteczko przyszło do Reedmere po lodzie i przyciągnęło łódź. Powiedział im, że się nie śpieszyli.
+hobb.2: To nie woda opróżniła Reedmere. Ludzie mieli dość wstawania za każdym razem, gdy ktoś wychodził zza lasu.
+hobb.3: Jego żona Bess zmarła dziewięć lat temu. Jej firanka wisi odrobinę za bardzo w prawo i tak ma być, żeby ją korciło.
+hobb.4: Jego syn Wil jako dziesięciolatek całą noc trzymał w górze lampę. Pływa na barkach, a na jego kartkach jest zawsze: „Wszystko dobrze. Zimno”.
+hobb.5: Czterdzieści cztery lata temu obiecał Bess stopień przy przystani. Greta wpadła w dziurę, więc go zrobił. Jest za krótki o palec.
+hobb.6: Dziewięć lat winił kota za sierść na fotelu. To była wydra. Teraz on siedzi na twardym krześle.
+hobb.7: Przeszedł całą swoją piątkową trasę, aż do portu. Jest tam tylko mur. Od tamtej pory dobrze śpi.
+hobb.8: Nikt go nigdy nie zapytał drugi raz, czego chce. Nie chce, żeby z Liss było tak samo.
+hobb.9: Kreska, którą wyciął na wieży, jest już nad wodą. Nie spał pół nocy, bo liczył, od której podłogi zacząć zamiatanie.
+hobb.10: Pozwolił ci zadzwonić. Z mgły wyszli ludzie z krzesłami.
+liss.1: Liss robi fujarki z trzciny. Nie wiedziała, jak nazywają się nuty, więc nazwała je od ptaków, które przylatywały.
+liss.f.fen_open: Rozwiązała węzeł dziadka, trzydziestoletni, jednym pociągnięciem. Ćwiczyła.
+liss.2: W piątki leżała przy płotku i słuchała gospody. Myślała, że jest maleńka, i nie wiedziała, że ma drzwi.
+liss.3: Zna wszystkich, którzy mieszkali w Reedmere, i wie, kto chrapał. Nikogo z nich nigdy nie widziała.
+liss.4: Nie pamięta mamy, która śpiewała, i ma dość udawania, że pamięta.
+liss.f.fen_done: Caspian miał pół melodii, a ona drugie pół. Słyszeli się nawzajem przez mgłę.
+liss.5: Była jeden dzień w szkole. Dowiedziała się, że jedna dachówka jest luźna i ile to dziewięć razy siedem. Jutro idzie znowu.
+liss.6: Śliwka mieszkała u Tealów i nie była prawdziwa. Teraz będzie przychodzić w weekendy.
+liss.7: Trzy lata szukała nuty, którą śpiewa lód. Siedziała w dmuchaniu, a nie w trzcinie.
+liss.8: Szkoła muzyczna w Saltreach chce jej posłuchać. Caspian napisał tam i nic jej nie powiedział.
+liss.9: Grała dla ludzi na krzesłach i nie mogła zacząć, póki jej tata nie zrobił z ostatniego rzędu bardzo kiepskiej łyski.
+liss.10: Skończyła melodię o tobie. Nazywa się „Ty to słyszysz?”.

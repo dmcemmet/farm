@@ -184,3 +184,27 @@ fn no_street_lamp_is_lit_or_put_out_by_loading() {
     }
     assert!(!w.lamps.lit.is_empty(), "it never got dark")
 }
+
+/// From before there was a fen: two neighbours fewer, and the old wood across the new path.
+#[test]
+fn a_save_from_before_the_fen() {
+    let mut w = world();
+    w.version = 12;
+    w.npcs.truncate(41);
+    w.objs.remove(&MapId::Fen);
+    let on = (59, 50);
+    w.objs.get_mut(&MapId::Forest).unwrap().insert(on, Obj::Twig);
+    w.objs.get_mut(&MapId::Forest).unwrap().insert((58, 51), Obj::Twig);
+    let points: Vec<i32> = w.npcs.iter().map(|n| n.points).collect();
+    w.p.map = MapId::Forest;
+    (w.p.x, w.p.y) = (59.0 * 16.0 + 8.0, 50.0 * 16.0 + 12.0);
+    let l = World::load(&w.save().unwrap()).unwrap();
+    let wood = static_map(MapId::Forest);
+    let home = sim::npc::astar(wood, &|x, y| l.tile_blocked(MapId::Forest, x, y, false), l.p.tile(), (41, 30));
+    assert!(l.p.map == MapId::Forest && home.is_some(), "shut in behind the hurdle at {:?}", l.p.tile());
+    assert_eq!(l.npcs.len(), DATA.npcs.len());
+    assert!(l.npcs.iter().zip(&points).all(|(n, p)| n.points == *p));
+    assert!(l.obj(MapId::Forest, on.0, on.1).is_none() && l.obj(MapId::Forest, 58, 51).is_none());
+    assert!(l.objs.get(&MapId::Fen).is_some_and(|o| !o.is_empty()));
+    again(&l);
+}

@@ -23,6 +23,12 @@ You look worn out. Blueberries and lavender, steeped for ten minutes. That's a p
 [happy]Yams and honey, slow. I cried the first time I had them. Mind you, I cried at the oven, too. = [happy]Ignamy z miodem, powoli. Płakałem, gdy jadłem je pierwszy raz. Co prawda, nad piekarnikiem też.
 [rosehip_syrup]
 Rose hips and sugar. A spoonful a day, all winter. I'd like to see less of you in the clinic and more of you outside it. = Owoce róży i cukier. Łyżka dziennie, całą zimę. Wolę widywać cię poza przychodnią niż w niej.
+[smoked_eel]
+An eel and two bricks of peat. Hang the one over the other, shut the door, and go and do something else. That's the whole secret. It's mostly the going away. = Węgorz i dwie kostki torfu. Jedno wieszasz nad drugim, zamykasz drzwi i idziesz robić co innego. Cały sekret. Najważniejsze to sobie pójść.
+[jam_cloudberry]
+[happy]You need three cloudberries and some sugar. It doesn't sound like many, but you've got to FIND three. You can't eat them on the way. That's the hard part. = [happy]Trzy moroszki i trochę cukru. Niby niedużo, ale trzeba ZNALEŹĆ trzy. I nie zjeść po drodze. To jest najtrudniejsze.
+[myrtle_ice]
+Ice, sugar, two sprigs of bog myrtle. Bess made it in July, out of what we'd cut in January. We had it in straw, under the bed. You could hear it dripping. = Lód, cukier i dwie gałązki woskownicy. Bess robiła to w lipcu z tego, co wycięliśmy w styczniu. Trzymaliśmy go w słomie pod łóżkiem. W nocy było słychać, jak kapie.
 [bilberry_jam]
 [happy]This is my mother's bilberry jam, dear. She wrote 'boil until it sounds right', and do you know, she was right. = [happy]To borówkowa konfitura mojej mamy, skarbie. Napisała: „gotować, aż zabrzmi jak trzeba”. I wiesz, miała rację.
 [pickled_radish]

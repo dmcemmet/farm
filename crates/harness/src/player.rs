@@ -489,12 +489,20 @@ impl Player {
             if left == 0 || self.w().p.stamina < 20.0 || self.late() {
                 break;
             }
-            if self.w().soil.get(&t).is_some_and(|s| s.crop.is_some()) {
-                continue;
+            match self.w().soil.get(&t).and_then(|s| s.crop.as_ref()).map(|c| c.dead) {
+                // last season's: cut it down and use the bed again
+                Some(true) => {
+                    self.beside(t)?;
+                    let tool = if self.w().p.count(it("scythe")) == 0 { "pick" } else { "scythe" };
+                    self.hold(&|s| s.id.key() == tool);
+                    self.swing()
+                }
+                Some(false) => continue,
+                None => {}
             }
             if let Some(o) = self.w().obj(f, t.0, t.1).cloned() {
                 let tool = match o {
-                    Obj::Weed(_) | Obj::Grass(_) => "sword",
+                    Obj::Weed(_) | Obj::Grass(_) => "scythe",
                     Obj::Twig | Obj::Tree { .. } | Obj::Stump { .. } => "axe",
                     Obj::Rock { .. } => "pick",
                     Obj::Forage(_) => "",
@@ -525,7 +533,7 @@ impl Player {
             if self.w().soil.contains_key(&t) && self.hold(&seed) {
                 self.tap(Act::Use);
                 self.wait(8);
-                if self.w().soil[&t].crop.is_some() {
+                if self.w().soil[&t].crop.as_ref().is_some_and(|c| !c.dead) {
                     left -= 1;
                     self.did("sown")
                 }

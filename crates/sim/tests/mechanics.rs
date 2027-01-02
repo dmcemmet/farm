@@ -1086,7 +1086,17 @@ fn neighbours_jobs_can_all_be_finished() {
         next_day(&mut w)
     }
     assert_eq!(before, w.npcs.iter().map(|n| n.points).collect::<Vec<_>>());
-    for f in ["arrived", "vesper_met", "works_begun", "lantern_lit", "varley_here", "varley_over", "varley_named"] {
+    for f in [
+        "arrived",
+        "vesper_met",
+        "works_begun",
+        "lantern_lit",
+        "varley_here",
+        "varley_over",
+        "varley_named",
+        "fen_open",
+        "fen_done",
+    ] {
         w.flags.insert(f.into());
     }
     w.finish_works(&[]);
@@ -1097,7 +1107,7 @@ fn neighbours_jobs_can_all_be_finished() {
     w.pin_notices();
     // one each, and those that belong to somebody's story
     assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len());
-    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 9);
+    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 12);
     for i in 0..DATA.npcs.len() {
         assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id)
     }
@@ -2474,4 +2484,119 @@ fn every_scene_can_be_put_on_by_itself() {
         assert!(w.scene.as_ref().is_some_and(|s| s.id == e.id), "{}", e.id);
         finish_scene(&mut w)
     }
+}
+
+#[test]
+fn what_the_fen_was_covering() {
+    use sim::map::fen::{BELL, HOUSES, HURDLE};
+    let mut w = late(&["hush_open", "hush_done"]);
+    w.seen_events.retain(|e| !e.starts_with("fen_"));
+    let (wood, water) = (sim::map::static_map(MapId::Forest), sim::map::static_map(MapId::Fen));
+    let on_foot =
+        |w: &World, m: &sim::map::Map, a, b| sim::npc::astar(m, &|x, y| w.tile_blocked(m.id, x, y, false), a, b).is_some();
+    let below = (HURDLE.0 + 1, wood.h - 2);
+    assert!(!on_foot(&w, wood, (41, 30), below), "there's a way round the hurdle");
+    assert!(["hobb", "liss"].iter().all(|n| w.npc_hidden(DATA.npcs.iter().position(|d| d.id == *n).unwrap())));
+    // not before the first fall
+    w.set_date(1, 1, 5);
+    (w.p.map, w.min) = (MapId::Forest, 19.0 * 60.0);
+    w.check_events();
+    assert!(w.scene.as_ref().is_none_or(|s| s.id != "fen_bell"));
+    w.set_date(2, 1, 5);
+    scene_at(&mut w, "fen_bell", MapId::Forest, 19.0);
+    for _ in 0..3 {
+        hear(&mut w, "fen_way")
+    }
+    assert!(w.errand_done("fen_way") && !on_foot(&w, wood, (41, 30), below));
+    scene_at(&mut w, "fen_opens", MapId::Forest, 18.0);
+    assert!(w.flag("fen_open") && on_foot(&w, wood, (41, 30), below));
+    assert!(on_foot(&w, water, (15, 2), (BELL.0, BELL.1 + 2)), "the boards lead to the bell");
+    // the bell isn't yours to ring, and a post read before anybody has asked isn't counted
+    w.p.map = MapId::Fen;
+    w.interact(BELL);
+    assert!(!w.flag("fen_done"));
+    scene_at(&mut w, "fen_found", MapId::Fen, 12.0);
+    w.p.map = MapId::Fen;
+    w.ev.clear();
+    for (_, p) in HOUSES {
+        w.interact(p);
+        w.interact(p)
+    }
+    assert!(w.ev.iter().filter(|e| matches!(e, Ev::Note(_))).count() >= 9);
+    w.tick(0.05, &Control::default());
+    for _ in 0..4 {
+        hear(&mut w, "fen_posts")
+    }
+    assert!(w.errand_done("fen_posts"));
+    // the rest has to wait for the ice
+    w.set_date(2, 2, 20);
+    (w.p.map, w.min, w.scene) = (MapId::Fen, 12.0 * 60.0, None);
+    w.check_events();
+    assert!(w.scene.is_none());
+    w.set_date(2, 3, 5);
+    scene_at(&mut w, "fen_ice", MapId::Fen, 12.0);
+    for _ in 0..4 {
+        if w.errands.contains_key("fen_boat") {
+            if w.errands["fen_boat"].0 == 2 {
+                w.p.give(Stack::new(it("hardwood"), 6));
+            }
+            hear(&mut w, "fen_boat")
+        }
+    }
+    assert!(w.errand_done("fen_boat"));
+    let day = w.day;
+    scene_at(&mut w, "fen_lamps", MapId::Fen, 19.0);
+    assert!(w.flag("fen_done") && w.flag("fen_lit") && w.quests_done.contains("fen") && w.day - day <= 1);
+    assert!(w.p.inv.iter().flatten().any(|s| s.id == it("bone_skates")) || w.p.worn.contains(&Some(it("bone_skates"))));
+}
+
+#[test]
+fn the_fen_freezes() {
+    use sim::map::G;
+    let mut w = world();
+    w.flags.insert("fen_open".into());
+    let m = sim::map::static_map(MapId::Fen);
+    let at = (24, 17);
+    assert_eq!(m.at(at.0, at.1), G::Water);
+    let stand = |w: &mut World| {
+        w.p.map = MapId::Fen;
+        (w.p.x, w.p.y) = (at.0 as f32 * 16.0 + 8.0, at.1 as f32 * 16.0 + 12.0);
+        (w.p.stamina, w.scene) = (100.0, None);
+    };
+    w.set_date(1, 2, 10);
+    assert!(w.wet_at(MapId::Fen, at.0, at.1) && !w.ice_at(MapId::Fen, at.0, at.1));
+    w.set_date(1, 3, 10);
+    assert!(w.ice_at(MapId::Fen, at.0, at.1) && !w.tile_blocked(MapId::Fen, at.0, at.1, false));
+    // every sunken roof can be walked to over it, and every island
+    let mut dry = std::collections::BTreeSet::from([at]);
+    let mut todo = vec![at];
+    while let Some((x, y)) = todo.pop() {
+        for n in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)] {
+            if m.inside(n.0, n.1) && !w.tile_blocked(MapId::Fen, n.0, n.1, false) && dry.insert(n) {
+                todo.push(n)
+            }
+        }
+    }
+    for ((x, y), _) in sim::map::fen::HOUSES {
+        assert!(dry.contains(&(x + 1, y + 2)), "the roof at {x},{y}")
+    }
+    assert!([(61, 6), (59, 42), (2, 32)].iter().all(|t| dry.contains(t)));
+    // you carry on a little when you let go
+    stand(&mut w);
+    let right = Control { mx: 1.0, ..Default::default() };
+    for _ in 0..40 {
+        w.tick(1.0 / 60.0, &right)
+    }
+    let x = w.p.x;
+    for _ in 0..90 {
+        w.tick(1.0 / 60.0, &Control::default())
+    }
+    assert!(w.p.x - x > 8.0 && w.p.x - x < 90.0, "slid {}", w.p.x - x);
+    // a hole is water, doesn't let you in, and is gone by spring
+    w.holes.insert((28, 17));
+    assert!(!w.ice_at(MapId::Fen, 28, 17) && w.tile_blocked(MapId::Fen, 28, 17, false));
+    w.set_date(1, 3, 28);
+    w.p.map = MapId::FarmHouse;
+    w.end_day(false);
+    assert!(w.holes.is_empty() && !w.frozen(MapId::Fen));
 }

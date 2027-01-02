@@ -366,6 +366,9 @@ pub struct World {
     /// Where the farm's old paths have been taken up.
     #[serde(default)]
     pub lifted: BTreeSet<(i32, i32)>,
+    /// Cut in the ice on the fen today; the night closes them.
+    #[serde(default)]
+    pub holes: BTreeSet<(i32, i32)>,
     /// Where the farm's own flowers and shrubs have been cleared.
     #[serde(default)]
     pub cleared: BTreeSet<(i32, i32)>,
@@ -425,7 +428,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 12;
+const VERSION: u32 = 13;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -482,6 +485,7 @@ impl World {
                 vz: 0.0,
                 moving: false,
                 swim: false,
+                glide: (0.0, 0.0),
                 walk: 0.0,
                 act: None,
                 charge: 0.0,
@@ -538,6 +542,7 @@ impl World {
             fest: None,
             heard: BTreeMap::new(),
             lifted: BTreeSet::new(),
+            holes: BTreeSet::new(),
             cleared: BTreeSet::new(),
             unread: vec![],
             lamps: Default::default(),
@@ -766,11 +771,14 @@ impl World {
         if !map.inside(tx, ty) {
             return true;
         }
-        if map.is_deep(tx, ty) && self.obj(m, tx, ty).is_none() {
+        if map.is_deep(tx, ty) && self.obj(m, tx, ty).is_none() && !self.frozen(m) {
             return true;
         }
         if map.is_solid(tx, ty) && !(m == MapId::Farm && self.cleared.contains(&(tx, ty))) {
             return !(air && map.low[(ty * map.w + tx) as usize]);
+        }
+        if self.hurdle_shut(m, tx, ty) || m == MapId::Fen && !air && self.holes.contains(&(tx, ty)) {
+            return true;
         }
         if self.camp_blocks(m, (tx, ty)) {
             return true;
@@ -921,7 +929,8 @@ impl World {
         self.p.vz = 0.0;
         self.fishing = None;
         self.warp_cool = 0.4;
-        self.p.swim = self.map(m).at(tx, ty) == G::Water;
+        self.p.swim = self.wet_at(m, tx, ty);
+        self.p.glide = (0.0, 0.0);
         self.ev.push(Ev::Warp);
         if old == MapId::Mine && m != MapId::Mine {
             self.mine = None;
@@ -987,6 +996,10 @@ impl World {
         }
         if w.version < 12 {
             w.clear_boards()
+        }
+        if w.version < 13 {
+            w.scatter(&[MapId::Fen]);
+            w.clear_ways()
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

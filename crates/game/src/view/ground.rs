@@ -23,6 +23,8 @@ impl View {
                     2
                 } else if id.sea(x, y) {
                     1
+                } else if id == MapId::Fen {
+                    5 + (season == 3) as u32
                 } else if season == 3 {
                     4
                 } else {
@@ -36,7 +38,11 @@ impl View {
                 }
             }
         }
-        for s in &w.shadows {
+        for &(x, y) in w.holes.iter().filter(|_| id == MapId::Fen) {
+            let s = c.get("icehole", &[wf / 2], || art::terrain::ice_hole(wf as u8 / 2));
+            f.world.push(quad(s, x * 16 - 2 - cx, y * 16 - 2 - cy))
+        }
+        for s in w.shadows.iter().filter(|_| !w.frozen(id)) {
             let (sx, sy) = (s.x as i32, s.y as i32);
             if !c.seen(sx - 12, sy - 12, 24, 24) {
                 continue;

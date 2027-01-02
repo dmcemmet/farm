@@ -115,6 +115,19 @@ Begins at your own gate, three weeks after you first see the Mausoleum, once Hes
 | **Until You Sleep** | talk to Torsten while he lives at the inn | Torsten Vey will go down the mine with you, for a price. |
 | **The Mare Likes the Clearing** | in [Wickfield Farm](places.md#farm), on the first morning of the next spring, 6 am to 8 pm | The thaw has come, and somebody has brought a pie. |
 
+### Nine lights
+
+It begins at the south end of the Whisperwood, any evening after the first summer, and ends on the ice.
+
+| Scene | When | What happens |
+|---|---|---|
+| **Three, and a Rest** | in [the Whisperwood](places.md#forest), after meeting Vesper, from Fall 5, year 1, 5 pm to 12 am | A bell is ringing to the south, over water, and a girl behind a hurdle can't believe that you hear it. |
+| **The Knot** | in [the Whisperwood](places.md#forest), after *A Bell to the South*, 5 pm to 1 am | You hold up a lamp where it can be seen from a long way off. |
+| **Milk in a Pan** | in [Reedmere](places.md#fen), after *The Knot*, 6 am to 12 am | Hobb shows you Reedmere, and tells you about one night on the roofs. |
+| **Friday Eels** | in [Reedmere](places.md#fen), in Winter, after *Nine Posts*, 9 am to 1 am | Greta walks across the ice in a pair of man's boots. |
+| **Somebody Rang for a Boat** | in [Reedmere](places.md#fen), in Winter, after *Thirty-One Names*, 4 pm to 2 am | Hobb takes hold of the bell rope, and then he lets go of it. |
+| **The Other Half of the Tune** | in [The Lantern Rest](places.md#inn), on a Friday, after *Somebody Rang for a Boat*, 6 pm to 11 pm | Liss is inside the box with the party in it. |
+
 ### Ten years
 
 The town's own story goes on for ten years after you arrive.

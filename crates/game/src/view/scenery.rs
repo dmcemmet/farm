@@ -198,6 +198,9 @@ impl View {
             if w.unseen(k, p.var) {
                 continue;
             }
+            if k == "lilypad" && w.frozen(id) {
+                continue;
+            }
             if k == "board_chest" && w.rank() <= w.rank_claimed && p.var % 2 > 5 {
                 continue;
             }
@@ -238,6 +241,8 @@ impl View {
             };
             let glare = k == "mast" && w.flag("varley_lit");
             let plit = glare
+                || k == "hurdle" && w.flag("fen_open")
+                || k == "namepost" && lit && w.flag("fen_lit")
                 || lit
                     && matches!(
                         k,
@@ -374,6 +379,7 @@ impl View {
             }
             let (x, y) = (p.x * 16 + p.w * 8, (p.y + p.h) * 16);
             match k {
+                "namepost" if lit && w.flag("fen_lit") => c.light(x + 4, y - 11, 46, 0xffc870, 220),
                 "lamppost" if lit => c.light(x, y - 38, 62, 0xffc870, 230),
                 "hearth" => {
                     let f = [0, 3, 1, 2][fr as usize];

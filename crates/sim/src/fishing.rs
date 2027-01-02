@@ -105,6 +105,7 @@ impl World {
             MapId::Beach => "river",
             MapId::Mountain if x < 24.0 && y > 27.0 => "river",
             MapId::Forest | MapId::Farm | MapId::Mountain | MapId::Hush => "lake",
+            MapId::Fen => "fen",
             MapId::Mine if biome_of(self) == 3 => "lava",
             MapId::Mine => "mine",
             _ => return None,
@@ -383,7 +384,12 @@ impl World {
             }
             Phase::Fly => {
                 if f.t > 0.4 {
-                    let g = self.map(self.p.map).at((f.bob.0 / TILE) as i32, (f.bob.1 / TILE) as i32);
+                    let t = ((f.bob.0 / TILE) as i32, (f.bob.1 / TILE) as i32);
+                    let g = self.map(self.p.map).at(t.0, t.1);
+                    if self.ice_at(self.p.map, t.0, t.1) {
+                        self.toast("It slides away over the ice. You'd need a hole. A pickaxe would make one.");
+                        return;
+                    }
                     if g != G::Water && !(g == G::Lava && self.p.map == MapId::Mine) {
                         self.toast("The line needs to land in water.");
                         return;

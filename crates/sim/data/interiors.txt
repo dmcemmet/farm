@@ -560,3 +560,19 @@ style=hollow
 ##########DD###########
 use n=niches O=candles 0=whisperbowl:0 1=whisperbowl:1 2=whisperbowl:2 4=whisperbowl:3 3=hearseat S=stonebench W=hearwall
 spots 5=seat
+[stilts]
+style=cottage
+######################
+##w##T##o#s##w##w##P##
+#...........#0.N.N3.V#
+#.l1rrrr....#........#
+#...rrrr....#..rrr...#
+#.L.rrrr....#..rrr...#
+#a..........=........#
+#.....cttc..##########
+#U....6ttc..=......q.#
+#.....cttc..#..5B..2.#
+#p.........4#.W......#
+#....DD.....##########
+use T=toolboard*2 U=eeltrap l=rocker L=logs a=armchair:1 N=nightstand V=drawers:1 P=portrait:0 W=washtub*2 B=washstand q=privy
+spots 0=bed_hobb:b 3=bed_liss:b 1=hearth:c 2=wc 4=bench 5=wash 6=table:c

@@ -1,10 +1,10 @@
 # id|places|seasons|from hour|to hour|weather|difficulty 1-100|style
-minnow|river,lake|SUFW|6|26|any|10|smooth
+minnow|river,lake,fen|SUFW|6|26|any|10|smooth
 sunny|river,lake|SU|6|19|sun|20|smooth
 carp|lake|SUF|6|26|any|15|smooth
 trout|river|SF|6|20|any|35|dart
 salmon|river|F|6|19|any|50|mixed
-pike|lake|UW|8|22|any|60|dart
+pike|lake,fen|UW|8|22|any|60|dart
 catfish|river,lake|SF|6|26|rain|75|mixed
 eel|river,sea|SUF|18|26|any|65|dart
 sturgeon|lake|UW|6|19|any|78|mixed
@@ -18,7 +18,7 @@ octopus|sea|U|6|13|any|88|sinker
 puffer|sea|U|12|16|sun|80|dart
 lobster|sea|FW|6|26|any|66|sinker
 icefish|river,sea|W|6|26|any|55|dart
-snowtrout|river,lake|W|6|26|any|32|mixed
+snowtrout|river,lake,fen|W|6|26|any|32|mixed
 cavefish|mine|SUFW|6|26|any|58|dart
 lavaeel|lava|SUFW|6|26|any|90|mixed
 ghostfish|mine|SUFW|6|26|any|50|mixed
@@ -26,8 +26,11 @@ moonray|sea|SUF|20|26|sun|84|smooth
 anglerlight|mine|F|18|26|any|96|mixed
 grayling|river|S|6|12|any|45|dart
 crayfish|river|UF|18|26|any|30|sinker
-burbot|river,lake|W|17|26|any|62|sinker
+burbot|river,lake,fen|W|17|26|any|62|sinker
 mackerel|sea|U|5|12|any|30|dart
 garfish|sea|S|8|20|sun|58|dart
 cod|sea|FW|6|26|any|46|sinker
 thornback|sea|SF|16|26|rain|70|mixed
+tench|fen|SUF|6|26|any|34|sinker
+fen_eel|fen|SUFW|17|26|any|58|dart
+bell_perch|fen|FW|6|20|any|72|mixed

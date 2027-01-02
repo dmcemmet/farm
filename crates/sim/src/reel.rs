@@ -5,7 +5,7 @@ use crate::world::*;
 use crate::*;
 
 /// What each scene is called.
-pub const TITLES: [(&str, &str); 96] = [
+pub const TITLES: [(&str, &str); 102] = [
     ("arrival", "Arrival"),
     ("vesper_wakes", "Vesper Wakes"),
     ("works_begin", "The Argument in the Square"),
@@ -102,18 +102,25 @@ pub const TITLES: [(&str, &str); 96] = [
     ("hush_hat", "I Hope She Is Tall"),
     ("wren_percival", "One and One"),
     ("roll_again", "The Roll, Again"),
+    ("fen_bell", "Three, and a Rest"),
+    ("fen_opens", "The Knot"),
+    ("fen_found", "Milk in a Pan"),
+    ("fen_ice", "Friday Eels"),
+    ("fen_lamps", "Somebody Rang for a Boat"),
+    ("fen_inn", "The Other Half of the Tune"),
 ];
 pub fn title(id: &str) -> &'static str {
     TITLES.iter().find(|t| t.0 == id).unwrap_or_else(|| panic!("scene {id} has no name")).1
 }
 /// The parts of the story, in the order that they're told.
-pub const PARTS: [&str; 10] = [
+pub const PARTS: [&str; 11] = [
     "The Lantern",
     "The matter of Mr Varley",
     "The lamp by the gate",
     "The Keepers Below",
     "What the wood was keeping",
     "The man with two swords",
+    "Nine lights",
     "Ten years",
     "People",
     "The town mended",
@@ -133,6 +140,8 @@ pub fn part(e: &EventDef) -> &'static str {
         "What the wood was keeping"
     } else if e.id.starts_with("hunter") || e.id.starts_with("morwen") || e.id == "unsaid_end" {
         "The man with two swords"
+    } else if e.id.starts_with("fen_") {
+        "Nine lights"
     } else if has(e, "hearts") {
         "People"
     } else if flag(e, "built_") {
