@@ -77,6 +77,7 @@ impl World {
                 Obj::Cache(_, false) => "Search".into(),
                 Obj::Fountain(false) => "Drink".into(),
                 Obj::Deco(i) if i.key() == "garden_bench" => "Sit".into(),
+                Obj::Deco(i) if self.admire(i.key()).is_some() => "Look".into(),
                 _ => return None,
             });
         }
@@ -445,11 +446,7 @@ impl World {
             "fingerpost" => self
                 .ev
                 .push(Ev::Note("North: Hollow Ridge. South: Lampwater Beach. West: Wickfield Farm. East: mind the edge.".into())),
-            "sundial" => self.toast(if self.season() == 3 || self.raining() {
-                "It only counts the sunny hours. There aren't any today."
-            } else {
-                "About right. It has never been told about dinner time."
-            }),
+            "sundial" => self.toast(self.by_the_sun()),
             "hives" => self.toast(if self.season() == 3 {
                 "Quiet. If you listen closely, there's a very small hum."
             } else {
@@ -534,9 +531,39 @@ impl World {
             Obj::Ladder | Obj::Lever(_) | Obj::Treasure(_) | Obj::Cache(..) | Obj::Fountain(_) | Obj::Lift => {
                 self.mine_interact(x, y)
             }
+            Obj::Deco(id) => {
+                let Some(s) = self.admire(id.key()) else { return false };
+                self.toast(s)
+            }
             _ => return false,
         }
         true
+    }
+
+    /// What you think when you look at something in your own garden.
+    fn admire(&self, key: &str) -> Option<&'static str> {
+        Some(match key {
+            "garden_sundial" => self.by_the_sun(),
+            "bird_bath" if self.season() == 3 => "Frozen. You tap the ice, and somebody in a tree tells you to hurry up.",
+            "bird_bath" => "There's a feather in it, so somebody has been.",
+            "garden_fountain" if self.season() == 3 => "It stopped in the middle of a sentence. It'll finish in spring.",
+            "garden_fountain" => "You listen to it for a while. Nothing on the farm minds waiting.",
+            "garden_gnome" => [
+                "He looks as if he's just finished doing something.",
+                "He's holding his breath. So are you. He wins.",
+                "There's mud on his boots. It's fresh.",
+                "You tell him about the turnips. He's heard worse.",
+            ][self.day as usize % 4],
+            _ => return None,
+        })
+    }
+
+    fn by_the_sun(&self) -> &'static str {
+        if self.season() == 3 || self.raining() {
+            "It only counts the sunny hours. There aren't any today."
+        } else {
+            "About right. It has never been told about dinner time."
+        }
     }
 }
 

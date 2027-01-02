@@ -79,6 +79,19 @@ wood_path|Plank Path|Decor|2|0|pathtile|b8804c|e0b070|Walk a bit faster along it
 flower_pot|Flower Pot|Decor|60|0|pot|c87850|f07090|Changes with the season.
 garden_bench|Garden Bench|Decor|150|0|bench|a87040|d0a060|Sit a while.
 moth_statue|Moth Statue|Decor|800|0|statue|b8b8d0|fff0a0|Vesper pretends not to like it.
+white_fence|White Fence|Decor|4|0|fence|e4dccc|f8f4e8|The same fence, in its Sunday best.
+box_hedge|Box Hedge|Decor|30|0|garden|4c9444|7cbc60|Put a few in a row, and they grow together.
+topiary_tree|Clipped Tree|Decor|200|0|garden|58a04c|b87850|Magnus clips them while he thinks.
+flower_trough|Flower Trough|Decor|60|0|garden|a87448|f0a0b0|Something's in flower in it all year. In winter it's berries.
+rose_arch|Rose Arch|Decor|400|0|garden|5a9c48|f0a0b0|You can walk under it. People slow down when they do.
+bird_bath|Bird Bath|Decor|120|0|garden|a8a294|6cb0b8|Put it somewhere quiet, and see who comes.
+garden_sundial|Sundial|Decor|150|0|garden|a8a294|d8b060|It's never late, and never any use in the rain.
+garden_gnome|Garden Gnome|Decor|80|0|garden|b84838|f0ece4|He was facing the other way yesterday. Probably.
+pinwheel|Pinwheel|Decor|20|0|garden|d86850|f0d890|It goes round when there's wind, and there's always wind.
+garden_lantern|Stone Lantern|Decor|110|0|garden|a8a294|ffd070|Lights itself at dusk.
+garden_fountain|Garden Fountain|Decor|900|0|garden|a8a294|5a9cb8|You can hear it from the porch.
+brick_path|Brick Path|Decor|3|0|pathtile|b47458|bc8062|Walk a bit faster along it.
+stepping_path|Stepping Stones|Decor|2|0|pathtile|a8a294|9a9890|Walk a bit faster along them.
 hoe|Hoe|Tool|0|0|hoe|a87040|a0a8b8|Tills soil. Hold to charge once upgraded.
 can|Watering Can|Tool|0|0|can|70a0c8|c0e0f8|Waters soil. Fill it at a well or any water. Hold to charge once upgraded.
 axe|Axe|Tool|0|0|axe|a87040|a0a8b8|Chops trees, stumps and branches.

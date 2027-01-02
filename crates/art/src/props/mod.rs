@@ -8,6 +8,7 @@ mod churchyard;
 mod drain;
 mod everlight;
 mod fen;
+mod garden;
 mod glass;
 mod green;
 mod ground;

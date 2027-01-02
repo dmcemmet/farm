@@ -30,7 +30,17 @@ craft|sprinkler_tower|1|glimmer_bar:2,gold_bar:2,hardwood:20,moonstone:1|farming
 craft|lamp_post|1|iron_bar:1,stone:10,quartz:1|mining:3
 craft|flower_pot|1|clay:2|start
 craft|garden_bench|1|wood:30,hardwood:2|woodcraft:3
+craft|white_fence|2|wood:3|start
+craft|brick_path|4|clay:1|start
+craft|stepping_path|2|stone:1|start
+craft|pinwheel|1|wood:4,fiber:6|start
+craft|flower_trough|1|wood:12,fiber:4|farming:1
+craft|garden_gnome|1|clay:6|farming:2
+craft|garden_lantern|1|stone:25,coal:2|mining:1
+craft|bird_bath|1|stone:35,clay:4|foraging:2
+craft|garden_sundial|1|stone:30,copper_bar:1|mining:2
 craft|moth_statue|1|stone:100,moonstone:1,moth_dust:5|rank:5
+craft|garden_fountain|1|stone:120,iron_bar:3,quartz:3|rank:3
 craft|heart_treat|1|honey:1,wheat:5,sugar:1|ranching:6
 craft|starlight_jelly|1|gloam_wisp:2,frost_berry:3,sugar:1|combat:6
 craft|work_gloves|1|cloth:1,sap:3|woodcraft:2

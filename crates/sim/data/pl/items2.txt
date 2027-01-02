@@ -73,6 +73,19 @@ wood_path: Ścieżka z desek | Chodzi się po niej trochę szybciej.
 flower_pot: Doniczka | Zmienia się z porami roku.
 garden_bench: Ławka ogrodowa | Usiądź na chwilę.
 moth_statue: Posąg ćmy | Vesper udaje, że jej się nie podoba.
+white_fence: Biały płot | Ten sam płot, tylko odświętny.
+box_hedge: Bukszpan | Posadź kilka w rzędzie, a się zrosną.
+topiary_tree: Strzyżone drzewko | Magnus strzyże je, kiedy się zastanawia.
+flower_trough: Skrzynka z kwiatami | Coś w niej kwitnie przez cały rok. Zimą są jagody.
+rose_arch: Pergola z różami | Da się pod nią przejść. Każdy wtedy zwalnia.
+bird_bath: Poidełko dla ptaków | Postaw je w spokojnym miejscu i zobacz, kto przyleci.
+garden_sundial: Zegar słoneczny | Nigdy się nie spóźnia, ale w deszczu nie ma z niego pożytku.
+garden_gnome: Krasnal ogrodowy | Wczoraj patrzył w drugą stronę. Chyba.
+pinwheel: Wiatraczek | Kręci się, kiedy wieje, a wieje zawsze.
+garden_lantern: Kamienna latarenka | Zapala się sama o zmierzchu.
+garden_fountain: Fontanna ogrodowa | Słychać ją aż na ganku.
+brick_path: Ceglana ścieżka | Chodzi się po niej trochę szybciej.
+stepping_path: Kamienie w trawie | Chodzi się po nich trochę szybciej.
 hoe: Motyka | Spulchnia ziemię. Po ulepszeniu przytrzymaj, by zebrać siły.
 can: Konewka | Podlewa ziemię. Napełnisz ją przy studni lub nad wodą. Po ulepszeniu przytrzymaj, by zebrać siły.
 axe: Siekiera | Ścina drzewa, pniaki i gałęzie.

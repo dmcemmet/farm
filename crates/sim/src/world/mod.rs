@@ -114,7 +114,7 @@ impl Obj {
         match self {
             Obj::Weed(_) | Obj::Grass(_) | Obj::Forage(_) | Obj::Dig | Obj::Ladder => false,
             Obj::Tree { stage, .. } => *stage > 0,
-            Obj::Deco(i) => !matches!(i.key(), "stone_path" | "wood_path" | "garden_bench"),
+            Obj::Deco(i) => !i.key().ends_with("_path") && !matches!(i.key(), "garden_bench" | "rose_arch"),
             Obj::Machine { id, .. } => !id.key().starts_with("sprinkler"),
             _ => true,
         }
@@ -123,7 +123,7 @@ impl Obj {
     pub fn low(&self) -> bool {
         match self {
             Obj::Twig | Obj::Rock { .. } | Obj::Crate(_) => true,
-            Obj::Deco(i) => matches!(i.key(), "fence" | "torch" | "flower_pot"),
+            Obj::Deco(i) => matches!(i.key(), "fence" | "white_fence" | "torch" | "flower_pot" | "flower_trough" | "pinwheel"),
             Obj::Tree { stage, .. } => *stage < 3,
             _ => false,
         }
