@@ -1,6 +1,7 @@
 //! Small wild things that belong to nobody. All are drawn facing right on 24 by 18, feet on row 16.
 use crate::canvas::*;
 
+/// The size of a wild animal's picture.
 pub const W: i32 = 24;
 pub const H: i32 = 18;
 

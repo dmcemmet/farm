@@ -11,6 +11,7 @@ enum Say {
     Track(&'static str),
     Level(f32, f32),
 }
+/// The way to the sound card. Without one everything still works, in silence.
 pub struct Speaker {
     stream: Option<cpal::Stream>,
     to: Sender<Say>,
@@ -34,6 +35,7 @@ impl Speaker {
             let _ = self.to.send(Say::Play(s));
         }
     }
+    /// Which music, how loud, and whether anybody is listening. Cheap to call every frame: only changes are sent.
     pub fn set(&mut self, track: &'static str, music: u8, sound: u8, listen: bool) {
         self.listen = listen;
         if self.stream.is_none() {
@@ -81,6 +83,7 @@ fn open(from: Receiver<Say>, quiet: Arc<AtomicBool>) -> Result<cpal::Stream, Str
         f => Err(format!("unsupported format {f}")),
     }
 }
+/// Opens a stream in the sound card's own format, with a `Mixer` that only the sound thread touches.
 fn run<T: cpal::SizedSample + cpal::FromSample<f32>>(
     d: &cpal::Device,
     c: cpal::StreamConfig,

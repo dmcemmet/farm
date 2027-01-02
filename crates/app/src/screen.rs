@@ -6,17 +6,22 @@ use std::sync::Arc;
 use wgpu::CurrentSurfaceTexture as Got;
 use winit::window::Window;
 
+/// What became of a picture.
 pub enum Shown {
     Yes,
+    /// The window has just changed. Try again.
     Later,
+    /// The graphics card has gone away, and a new `Screen` is needed.
     Lost,
 }
+/// Where pictures go: to the graphics card, or straight into the window's memory if there is no card that works.
 pub enum Screen {
     Card { gpu: Box<Gpu>, surface: wgpu::Surface<'static>, conf: wgpu::SurfaceConfiguration },
     Plain { surface: softbuffer::Surface<Arc<Window>, Arc<Window>>, size: (u32, u32) },
 }
 
 impl Screen {
+    /// Tries the graphics card first, unless `cpu` says not to.
     pub fn new(w: Arc<Window>, cpu: bool) -> Result<Screen, String> {
         if !cpu {
             match Self::card(w.clone()) {
@@ -55,6 +60,7 @@ impl Screen {
             Screen::Plain { size, .. } => *size = (w, h),
         }
     }
+    /// Draws a frame and puts it on the window.
     pub fn show(&mut self, f: &Frame, atlas: &mut Atlas, ground: &Img, ground_id: u64) -> Shown {
         match self {
             Screen::Card { gpu, surface, conf } => {

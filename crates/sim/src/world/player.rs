@@ -1,6 +1,7 @@
 //! The player: health, skills and belongings.
 use super::*;
 
+/// What your hands are busy with.
 #[derive(Clone, Debug, PartialEq)]
 pub enum ActKind {
     Swing(ItemId),
@@ -13,13 +14,17 @@ pub enum ActKind {
     Sleep,
 }
 
+/// Something that takes a moment and can't be broken off.
 #[derive(Clone, Debug)]
 pub struct Action {
     pub kind: ActKind,
+    /// Seconds since it began, out of `dur`.
     pub t: f32,
     pub dur: f32,
+    /// It has had its effect. The rest is only the arm coming back.
     pub done: bool,
     pub target: (i32, i32),
+    /// How wide a stroke; or, for food, how good it was.
     pub charge: u8,
     /// Where a blow goes, and which way you faced to give it.
     pub aim: (f32, f32),
@@ -49,6 +54,7 @@ impl Action {
             _ => 0.75,
         }
     }
+    /// An action that hasn't begun to tell yet.
     pub fn new(kind: ActKind, dur: f32) -> Action {
         Action {
             kind,
@@ -65,13 +71,16 @@ impl Action {
     }
 }
 
+/// Something you ate that is still doing you good.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Buff {
     pub kind: String,
     pub amount: i32,
+    /// Minutes left, by the clock in the game.
     pub left: f32,
 }
 
+/// You, with all you carry.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Player {
     pub name: String,
@@ -90,22 +99,29 @@ pub struct Player {
     pub max_health: f32,
     pub mana: f32,
     pub max_mana: f32,
+    /// What perks are paid for with.
     pub essence: u32,
     pub gold: i64,
     pub inv: Vec<Option<Stack>>,
+    /// The slot in your hand.
     pub sel: usize,
     /// On the head, on the body and on the feet.
     #[serde(default)]
     pub worn: [Option<ItemId>; 3],
+    /// In the order of `SKILLS`.
     pub xp: [u32; 9],
     pub perks: BTreeSet<String>,
     pub spells: Vec<String>,
     /// hoe, can, axe, pick, sword, rod : tier 0..=5
     pub tiers: BTreeMap<String, u8>,
+    /// A tool that is with Emeric, and the day it comes back.
     pub upgrading: Option<(String, u32)>,
     pub buffs: Vec<Buff>,
+    /// How many times the house has been made bigger.
     pub house: u8,
+    /// Whoever you are married to, by their place in `DATA.npcs`.
     pub spouse: Option<usize>,
+    /// How far off the ground, and how fast that is changing.
     #[serde(skip)]
     pub z: f32,
     #[serde(skip)]
@@ -117,16 +133,21 @@ pub struct Player {
     /// How you are moving over the ice, whatever your feet say.
     #[serde(skip)]
     pub glide: (f32, f32),
+    /// How far through a step, for the drawing.
     #[serde(skip)]
     pub walk: f32,
     #[serde(skip)]
     pub act: Option<Action>,
+    /// How long a tool has been held back for a wider stroke.
     #[serde(skip)]
     pub charge: f32,
+    /// Seconds left before anything can hurt you again.
     #[serde(skip)]
     pub hurt: f32,
+    /// Seconds until you can leap aside again.
     #[serde(skip)]
     pub cool: f32,
+    /// The button went down with this tool in hand, so letting go of it means a stroke.
     #[serde(skip)]
     pub armed: bool,
     /// Seconds a blow has been held back for.
@@ -140,6 +161,7 @@ pub struct Player {
     /// Pressed again before the last blow was over.
     #[serde(skip)]
     pub queued: bool,
+    /// Jump was pressed between two steps. It counts for the next one.
     #[serde(skip)]
     pub leap: bool,
     /// Being carried along, in pixels a second.
@@ -151,8 +173,10 @@ pub struct Player {
     /// Sitting down; where they stood before.
     #[serde(skip)]
     pub seat: Option<(f32, f32)>,
+    /// Seconds sat down since it last did you any good.
     #[serde(skip)]
     pub rest: f32,
+    /// Seconds of dancing left.
     #[serde(skip)]
     pub dance: f32,
     /// Stooping to a plant: seconds left of it, which tile, and what comes up. Nothing if something goes in.
@@ -168,6 +192,7 @@ pub struct Player {
 /// How long you bend over a plant.
 pub const STOOP: f32 = 0.26;
 
+/// Experience needed for each level, from the first.
 pub const XP_TABLE: [u32; 10] = [100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000];
 
 impl Player {
@@ -203,6 +228,8 @@ impl Player {
         add_to(&mut c, &mut s);
         s.n == 0
     }
+    /// Takes `n` of something out of the bag, the worst of them first. False, and nothing taken, if there aren't
+    /// enough.
     pub fn take(&mut self, id: ItemId, mut n: u32) -> bool {
         if self.count(id) < n {
             return false;
@@ -227,6 +254,7 @@ impl Player {
         }
         true
     }
+    /// Takes up to `n` of what is in your hand.
     pub fn take_held(&mut self, n: u32) -> Option<Stack> {
         let s = self.inv[self.sel].as_mut()?;
         let mut out = s.clone();

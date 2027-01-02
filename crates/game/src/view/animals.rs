@@ -28,6 +28,7 @@ impl View {
             y
         }
     }
+    /// Your own animals.
     pub(super) fn pets(&mut self, w: &World, c: &mut Dc, t: f32) {
         let id = w.p.map;
         for (i, a) in w.animals.iter().enumerate() {
@@ -70,6 +71,7 @@ impl View {
             }
         }
     }
+    /// Butterflies, fireflies and other small things. They are only drawn, and the rules know nothing of them.
     pub(super) fn critters(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, phase: Daypart) {
         let id = w.p.map;
         let dusk = phase != Daypart::Day;

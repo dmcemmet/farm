@@ -130,6 +130,8 @@ impl View {
             }
         }
     }
+    /// Moves on everything that flies off, falls or fades, and notes whether anything still moves, which the pace
+    /// depends on.
     pub fn tick(&mut self, dt: f32, w: &World) {
         self.stir = false;
         // chimney smoke is slow enough to look right at any rate

@@ -5,9 +5,11 @@ use super::*;
 
 /// What she is about, in `Mon::what`.
 pub const CLAWS: u8 = 0;
+/// Quills, thrown in a fan.
 pub const QUILLS: u8 = 1;
 /// Up into the dark, and down on your head.
 pub const SWOOP: u8 = 2;
+/// A scream that goes out in a ring.
 pub const SCREAM: u8 = 3;
 /// Eating what is in the bowls, to mend. Hit her hard enough and it's spilt.
 pub const FEED: u8 = 4;
@@ -39,6 +41,8 @@ pub fn open(m: &Mon) -> bool {
     m.reel > 0.0 || m.state == REST || m.what == FEED && matches!(m.state, WIND | STRIKE)
 }
 
+/// Decides what she does next and says how fast she goes. `d` is the way from her to you. Whatever she throws goes in
+/// `out`.
 pub(super) fn hunt(m: &mut Mon, d: (f32, f32), r: &mut Rng, out: &mut Out) -> (f32, f32) {
     let dist = (d.0 * d.0 + d.1 * d.1).sqrt().max(0.1);
     let u = (d.0 / dist, d.1 / dist);

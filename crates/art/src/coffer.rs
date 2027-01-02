@@ -1,6 +1,7 @@
 //! Chests of every sort: a barrelled lid seen from a little above, and the box under it.
 use crate::canvas::*;
 
+/// A chest of any size and make.
 pub struct Coffer<'a> {
     pub w: i32,
     /// Rows of lid and rows of box.
@@ -22,6 +23,7 @@ impl Coffer<'_> {
             1.6 - (t - 0.3) * 4.1
         }
     }
+    /// Draws it with its top left corner here.
     pub fn draw(&self, im: &mut Img, x: i32, y: i32) {
         let (wood, metal) = (rgb(self.wood), rgb(self.metal));
         let seam = y + self.lid;

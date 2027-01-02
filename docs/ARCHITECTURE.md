@@ -35,6 +35,29 @@
 | `game` | `view/` | turns the world into quads: `scenery`, `people`, `animals`, `fight`, `light` |
 | | `menus/` | every screen, one function each; `foot` and `purse` draw what they share |
 
+## Reading the code
+
+`cargo doc --workspace --no-deps --open` shows every crate as a website. These are good places to begin:
+
+| To understand | Begin at |
+|---|---|
+| what a game consists of | `sim::World`, then `World::tick` |
+| what the data files turn into | `sim::data::Data` |
+| a day, and the night after it | `World::pass_time`, `farm/night.rs`, `World::start_day` |
+| how people get about | `World::schedule_npc`, `World::find_path`, `World::tick_npcs` |
+| a scene | `sim::event::Scene`, `World::tick_scene`, and the top of `events.txt` |
+| a monster | `sim::mine::Mon`, `World::tick_mine` |
+| a picture | `art::canvas::Img`, and any function that returns one |
+| a page of the menu | `game::ui::Cx`, `game::menus::run` |
+| a frame | `Game::update`, `View::draw`, and the next section |
+
+What comments are for:
+
+- Every file begins with what it is for. Every type and every long function says what it is, and `crates/harness/tests/documented.rs` fails if one doesn't. Functions that draw one thing and are called after it are let off.
+- A field gets a comment when its name leaves something open: the unit, where counting starts, what nought means, what it is a place in.
+- A comment says why, or what you couldn't guess. It doesn't repeat the code.
+- Several constants in a row can share the comment above the first.
+
 ## A frame
 
 1. The shell gathers `Input`, calls `Game::update`, and gets sounds, rumble and a `Frame`.

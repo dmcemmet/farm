@@ -1,6 +1,7 @@
 //! The hand-placed outdoor maps.
 use super::*;
 
+/// Wickfield Farm, with open ground on both sides of the lane.
 pub(super) fn farm() -> Map {
     let mut m = Map::blank(Farm, 80, 56, G::Grass);
     // the ponds keep to the corners, so that the ground on both sides of the lane is one open field
@@ -627,6 +628,7 @@ pub(super) fn ring(m: &mut Map, cx: i32, cy: i32, rx: f32, ry: f32) {
     }
 }
 
+/// The Whisperwood.
 pub(super) fn forest() -> Map {
     let mut m = Map::blank(Forest, 64, 56, G::Grass);
     m.blob(18, 43, 11, 7, G::Water);
@@ -811,6 +813,7 @@ pub(super) fn cove() -> Map {
     m
 }
 
+/// Lampwater Beach.
 pub(super) fn beach() -> Map {
     let mut m = Map::blank(Beach, 64, 44, G::Sand);
     m.rect(0, 0, 64, 6, G::Grass);
@@ -901,6 +904,7 @@ pub(super) fn beach() -> Map {
     m
 }
 
+/// Hollow Ridge, with the gate to the mine.
 pub(super) fn mountain() -> Map {
     let mut m = Map::blank(Mountain, 64, 48, G::Grass);
     m.rect(0, 0, 64, 12, G::Cliff);

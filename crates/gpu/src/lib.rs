@@ -56,6 +56,7 @@ struct Stage {
     bind: BindGroup,
 }
 
+/// The graphics card, with the three passes described in docs/ARCHITECTURE.md.
 pub struct Gpu {
     pub device: Device,
     pub queue: Queue,
@@ -349,6 +350,7 @@ impl Gpu {
         self.queue.submit([e.finish()]);
     }
 
+    /// The textures that the world and the lamps are drawn on, before they are enlarged to fill the window.
     fn stage_of(&self, size: (u32, u32)) -> Stage {
         let t = |format| {
             self.device

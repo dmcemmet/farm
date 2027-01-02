@@ -3,14 +3,18 @@ use crate::data::*;
 use crate::map::*;
 use crate::world::*;
 
+/// Today's festival, while you are at it.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Fest {
+    /// Its place in `DATA.fests`.
     pub def: usize,
+    /// Seconds left of the contest, while there is one.
     pub active: Option<f32>,
     pub score: u32,
     pub done: bool,
     /// Hidden things for hunts.
     pub items: Vec<(i32, i32)>,
+    /// Whoever you danced with, or gave your present to.
     pub partner: Option<usize>,
     pub result: String,
 }
@@ -19,6 +23,7 @@ impl World {
     pub fn festival_today(&self) -> Option<&'static FestDef> {
         DATA.fests.iter().find(|f| f.season == self.season() && f.day == self.dom())
     }
+    /// Joins the festival when you walk in on it, and leaves it when you go.
     pub(crate) fn check_festival_entry(&mut self) {
         let Some(f) = self.festival_today() else {
             self.fest = None;
@@ -62,6 +67,7 @@ impl World {
         self.sfx("fanfare");
     }
 
+    /// What the button does at a festival. False leaves it to whatever it would do on any other day.
     pub(crate) fn fest_interact(&mut self, t: (i32, i32)) -> bool {
         let Some(f) = &mut self.fest else { return false };
         if f.active.is_some() {
@@ -184,6 +190,7 @@ impl World {
         f.active = Some(time);
         self.sfx("bell");
     }
+    /// Whoever you drew for the winter gifts. The same all year, and never somebody you haven't a chance of meeting.
     pub fn secret_friend(&self) -> usize {
         let mut r = crate::rng::Rng::mix(&[self.seed, self.year() as u64, 61]);
         let v: Vec<usize> = (0..self.npcs.len())
@@ -200,6 +207,7 @@ impl World {
         }
     }
 
+    /// Runs the contest's clock, and works out who won when it stops.
     pub(crate) fn tick_fest(&mut self, dt: f32) {
         // leaving the hours of the festival ends it
         if let Some(f) = &self.fest {

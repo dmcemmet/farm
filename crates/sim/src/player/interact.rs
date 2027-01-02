@@ -128,6 +128,7 @@ impl World {
             }
     }
 
+    /// The button that does whatever there is to do on a tile. Whatever is nearest to being alive comes first.
     pub fn interact(&mut self, t: (i32, i32)) {
         let m = self.p.map;
         let (x, y) = t;
@@ -462,6 +463,7 @@ impl World {
         }
     }
 
+    /// Opens the shop, if whoever keeps it is behind the counter.
     pub(super) fn use_counter(&mut self, m: MapId) {
         let Some(t) = crate::habits::trade(m) else { return };
         let here = |k: &&str| npc_ix(k).is_some_and(|i| self.npcs[i].map == m && self.npcs[i].path.is_empty() && !self.asleep(i));
@@ -488,6 +490,7 @@ impl World {
         }));
     }
 
+    /// What the button does with something that grows, or that you put there. False if there is nothing.
     pub(super) fn interact_obj(&mut self, x: i32, y: i32) -> bool {
         let m = self.p.map;
         let Some(o) = self.obj(m, x, y).cloned() else { return false };
@@ -567,6 +570,7 @@ impl World {
     }
 }
 
+/// What the button would do with a piece of scenery. None if it does nothing.
 pub fn prop_hint(k: &str) -> Option<&'static str> {
     Some(match k {
         "shipbin" => "Ship Goods",

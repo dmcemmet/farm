@@ -12,8 +12,10 @@ use crate::world::*;
 use std::collections::VecDeque;
 use std::sync::LazyLock;
 
+/// What an answer does.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum Effect {
+    /// Somebody likes you better or worse. Nobody in particular means whoever you are talking to.
     Points(Option<usize>, i32),
     Flag(String),
     /// An evening out, at one of `courting::PLACES`.
@@ -21,6 +23,7 @@ pub enum Effect {
     /// The wedding is to be this many days from now.
     Wed(u32),
 }
+/// An answer you may give, what it does, and what they say to it.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Reply {
     pub label: String,
@@ -33,6 +36,7 @@ pub enum Beat {
     Say { cond: Option<String>, who: Option<usize>, text: String },
     Ask(Vec<Reply>),
 }
+/// A short exchange, for any day that its tags fit.
 #[derive(Clone, Debug)]
 pub struct Quick {
     pub tags: Vec<String>,
@@ -42,9 +46,11 @@ pub struct Quick {
     /** Everybody it mentions. */
     pub about: Vec<usize>,
 }
+/// A chapter of somebody's story, told once.
 #[derive(Clone, Debug)]
 pub struct Tale {
     pub title: String,
+    /// What you remember of it afterwards, on their page.
     pub note: String,
     /** Never told before this year. */
     pub year: u32,
@@ -56,11 +62,13 @@ pub struct Tale {
     pub about: Vec<usize>,
     pub beats: Vec<Beat>,
 }
+/// Everything one neighbour has to say: their file in `data/talk`.
 #[derive(Clone, Debug, Default)]
 pub struct Voice {
     pub quick: Vec<Quick>,
     pub tales: Vec<Tale>,
 }
+/// Something that two of them say to each other while you are near.
 #[derive(Clone, Debug)]
 pub struct Banter {
     pub who: Vec<usize>,
@@ -68,10 +76,12 @@ pub struct Banter {
     pub lines: Vec<(usize, String)>,
     pub id: u32,
 }
+/// Something they do together now and then: a line of `_together.txt`.
 #[derive(Clone, Debug)]
 pub struct Outing {
     pub who: Vec<usize>,
     pub tags: Vec<String>,
+    /// In minutes since midnight.
     pub from: u32,
     pub to: u32,
     pub spot: String,
@@ -100,6 +110,7 @@ pub struct Bubble {
 /// The day each chapter is ready to be told, and how close you need to be: a story for each season of the first year, and
 /// then one a year or so, up to the tenth.
 pub const AFTER: [u32; 10] = [3, 24, 56, 90, 150, 260, 390, 540, 760, 1008];
+/// The hearts for each of them.
 pub const CLOSE: [u32; 10] = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7];
 
 pub(crate) fn hash(s: &str) -> u32 {
@@ -170,6 +181,7 @@ fn about(me: usize, s: &str) -> Vec<usize> {
         .collect()
 }
 
+/// Reads somebody's file. The format is described in docs/DESIGN.md.
 fn voice(me: usize, src: &str) -> Voice {
     let mut v = Voice::default();
     for l in crate::data::script(src) {
@@ -266,6 +278,7 @@ pub static BANTER: LazyLock<Vec<Banter>> = LazyLock::new(|| {
     }
     v
 });
+/// All of them, from `_together.txt`.
 pub static OUTINGS: LazyLock<Vec<Outing>> = LazyLock::new(|| {
     crate::data::script(include_str!("../data/talk/_together.txt"))
         .map(|l| {
@@ -445,6 +458,7 @@ impl World {
         Some(q)
     }
 
+    /// Somebody tells you the `k`th chapter of their story.
     pub(crate) fn start_tale(&mut self, i: usize, k: usize) {
         self.chat = Some(Chat {
             npc: i,
@@ -456,6 +470,7 @@ impl World {
         });
         self.chat_on();
     }
+    /// Somebody starts a short exchange.
     pub(crate) fn start_quick(&mut self, i: usize, q: Quick) {
         let mut beats: VecDeque<Beat> = said(&q.text).into();
         if !q.replies.is_empty() {
@@ -464,6 +479,8 @@ impl World {
         self.chat = Some(Chat { npc: i, tale: None, errand: None, beats, line: None, replies: vec![] });
         self.chat_on();
     }
+    /// Goes on to the next thing said, skipping what doesn't hold, and ends the conversation when there is nothing
+    /// left.
     pub(crate) fn chat_on(&mut self) {
         let Some(mut c) = self.chat.take() else { return };
         while let Some(b) = c.beats.pop_front() {

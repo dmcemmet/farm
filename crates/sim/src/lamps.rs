@@ -16,12 +16,14 @@ const KEPT: usize = 5;
 /// The one by the graveyard gate that he never lights.
 pub const DEAD: (i32, i32) = (17, 24);
 
+/// Silas's round of the street lamps.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Lamps {
     /// The lamps burning tonight.
     pub lit: std::collections::BTreeSet<usize>,
     /// The evening those belong to.
     pub day: u32,
+    /// Seconds he has been up the ladder at this lamp.
     #[serde(skip)]
     pub climb: f32,
     #[serde(skip)]
@@ -106,6 +108,7 @@ impl World {
             self.schedule_npc(i)
         }
     }
+    /// Lights the lamp he is standing at, once he has been up it for long enough.
     pub(crate) fn tick_lamps(&mut self, dt: f32) {
         if self.lamps.day != self.day || (self.min - self.lamps.last).abs() > 30.0 {
             self.light_up()

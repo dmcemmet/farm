@@ -9,6 +9,7 @@ use sim::works;
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::Write;
 
+/// What ten years of play turned out to have in them.
 #[derive(Default)]
 pub struct Notes {
     /// The day each scene was seen.
@@ -256,6 +257,7 @@ impl Notes {
             w.p.health = w.p.max_health
         }
     }
+    /// Writes up a day.
     pub fn night(&mut self, w: &World, day: u32) {
         for e in &w.seen_events {
             if !self.saw.contains_key(e) {
@@ -282,6 +284,7 @@ impl Notes {
             self.gold = w.p.gold
         }
     }
+    /// All of it, with the longest stretches in which nothing new happened.
     pub fn report(&self, w: &World) -> String {
         let mut o = self.year.join("\n") + "\n\nscenes by season\n";
         let days = w.day.max(1);

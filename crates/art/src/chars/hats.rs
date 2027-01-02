@@ -1,6 +1,7 @@
 //! Whatever is worn on the head.
 use super::*;
 
+/// Whatever is on the head, seen from any side. It is drawn over the hair.
 pub(super) fn wear(hd: &mut Img, l: &Look, dir: Dir, hx: i32, hy: i32) {
     let has = |s: &str| l.has(s);
     let accent = ramp(0xd84c48);

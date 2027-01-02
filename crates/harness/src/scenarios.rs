@@ -44,6 +44,7 @@ fn quiet(r: &mut Rig) {
     r.run(3)
 }
 
+/// Short plays with an ending to check: what should happen, and how to find out.
 pub const ALL: &[(&str, fn() -> Res)] = &[
     ("mend the tea room and meet who moves in", || {
         use sim::works::*;

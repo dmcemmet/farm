@@ -237,6 +237,7 @@ fn home() -> String {
     o.replace("@/", "")
 }
 
+/// Every page of the wiki, by its file name.
 pub fn pages() -> Pages {
     let mut v = vec![("README.md".to_string(), home())];
     for (f, title, _) in CONTENTS.iter().flat_map(|c| c.1) {

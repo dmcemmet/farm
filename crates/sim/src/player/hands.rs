@@ -34,6 +34,7 @@ pub fn tonic(id: &str) -> &'static [(&'static str, i32)] {
 }
 
 impl World {
+    /// Takes up something you had put down, along with whatever was in it.
     pub(super) fn pick_up_object(&mut self, x: i32, y: i32) {
         let m = self.p.map;
         match self.obj(m, x, y).cloned() {
@@ -219,6 +220,7 @@ impl World {
         }
     }
 
+    /// Starts eating what you are holding. `finish_eating` is where it does you good.
     pub fn eat(&mut self) {
         let Some(s) = self.p.held().cloned() else { return };
         if s.energy() == 0 || self.p.act.is_some() {
@@ -230,6 +232,7 @@ impl World {
         self.count("ate", 1);
     }
 
+    /// Energy, health and whatever else the food does.
     pub(super) fn finish_eating(&mut self, id: ItemId) {
         let q = self.p.act.as_ref().map(|a| a.charge).unwrap_or(0);
         let mut e = Stack { id, n: 1, q, of: None }.energy() as f32;
@@ -253,6 +256,7 @@ impl World {
         self.toast(format!("{:+} stamina, {:+} health", e as i32, (e * 0.45) as i32));
     }
 
+    /// Ducks under while swimming. Each patch of water has something to find once a day.
     pub(super) fn dive(&mut self) {
         let (tx, ty) = self.p.tile();
         let key = format!("dive_{}_{}_{}", self.p.map.key(), tx / 4, ty / 4);
@@ -271,6 +275,7 @@ impl World {
         }
     }
 
+    /// Casts the `ix`th spell you know.
     pub fn cast(&mut self, ix: usize) {
         let Some(s) = self.p.spells.get(ix).cloned() else { return };
         let cost = spell_info(&s).1;

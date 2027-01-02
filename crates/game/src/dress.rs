@@ -47,6 +47,7 @@ impl Dressing {
     }
 }
 
+/// The size of the mirror page.
 pub const W: i32 = 398;
 pub const H: i32 = 232;
 /// Rows of choices start this far down a page.
@@ -174,6 +175,7 @@ pub fn pages(cx: &mut Cx, b: R, d: &mut Dressing, av: &mut Avatar, she: &mut boo
     }
 }
 
+/// The boxes for the farmer's name and the farm's.
 fn typing(cx: &mut Cx, x: i32, y: i32, w: i32, n: Naming, d: &mut Dressing, she: Option<bool>) {
     for (i, t) in n.words.into_iter().enumerate() {
         let f = r(x + 74, y + i as i32 * ROW, w - 74 - 50, 16);

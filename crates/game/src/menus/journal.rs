@@ -24,6 +24,7 @@ fn kind(j: &Job) -> &'static str {
     }
 }
 
+/// The journal: a list on the left, and the one chosen on the right.
 pub(super) fn journal(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let mut v = match mem.sub {
         5 => w.finished(true),
@@ -119,6 +120,7 @@ pub(super) fn journal(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     out
 }
 
+/// One job in full, with its steps, its reward and the buttons to follow or collect.
 fn detail(cx: &mut Cx, w: &mut World, j: &Job, a: R, mem: &mut Mem, take: &mut Option<String>) -> Out {
     let (x, tw) = (a.x + 9, a.w - 18);
     let mut y = a.y + 7;

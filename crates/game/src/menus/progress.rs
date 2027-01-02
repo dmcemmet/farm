@@ -3,6 +3,7 @@ use super::*;
 
 const SKILL_ICONS: [&str; 9] = ["turnip", "egg", "trout", "copper_ore", "slime_goo", "wood", "morel", "bread", "old_coin"];
 
+/// Levels, and what the one pointed at is good for.
 pub(super) fn skills(cx: &mut Cx, w: &mut World, b: R) -> Out {
     // which one the lines at the foot are about: the last one pointed at
     let about = key("skills", &[]);
@@ -63,6 +64,7 @@ pub(super) fn skills(cx: &mut Cx, w: &mut World, b: R) -> Out {
 
 pub use sim::quests::date;
 
+/// The next festival, and when it is.
 pub(super) fn next_fest(w: &World) -> Option<(String, String)> {
     let now = w.day % 112;
     DATA.fests.iter().map(|f| ((f.season as u32 * 28 + f.day - 1 + 112 - now) % 112, f)).min_by_key(|f| f.0).map(|(n, f)| {
@@ -85,6 +87,7 @@ pub(super) fn next_fest(w: &World) -> Option<(String, String)> {
     })
 }
 
+/// Everything you have ever had, and gaps where there is more to find.
 pub(super) fn finds(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     let groups: [(&str, &[Cat]); 5] = [
         ("Farm", &[Cat::Crop, Cat::Fruit, Cat::Flower, Cat::Animal]),
@@ -130,6 +133,7 @@ pub(super) fn finds(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
     Out::Stay
 }
 
+/// Where to look for something you haven't had yet.
 pub(super) fn hint_for(i: ItemId) -> String {
     if let Some(f) = DATA.fish.iter().find(|f| f.item == i) {
         let s: Vec<_> = (0..4).filter(|k| f.seasons[*k]).map(|k| SEASONS[k]).collect();
@@ -148,6 +152,7 @@ pub(super) fn hint_for(i: ItemId) -> String {
     }
 }
 
+/// What Vesper can teach you, a row to each skill.
 pub(super) fn perks(cx: &mut Cx, w: &mut World, mem: &mut Mem) -> Out {
     let a = mid(cx, 372, 206);
     cx.window(a, "Vesper's Shrine");

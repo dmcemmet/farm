@@ -1,4 +1,4 @@
-// usage: who name out.png [mark]   a passer-by from every side, mid-step; with `onesword`, as Torsten is in a fight
+//! usage: who name out.png [mark]   a passer-by from every side, mid-step; with `onesword`, as Torsten is in a fight
 use art::{canvas::*, chars::*};
 use sim::*;
 fn main() {

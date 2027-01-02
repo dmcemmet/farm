@@ -16,6 +16,7 @@ fn same(v: impl Iterator<Item = (String, Img)>, least: usize) -> Res {
     }
     Ok(())
 }
+/// Rules about the pictures: what it is, and what finds out.
 pub const ALL: &[(&str, fn() -> Res)] = &[
     ("holes only ever open in roofs", || {
         for (k, v, empty) in [

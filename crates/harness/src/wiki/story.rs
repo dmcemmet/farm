@@ -313,6 +313,7 @@ fn leads() -> Vec<(String, String, String)> {
     v.dedup();
     v
 }
+/// The longer stories, without giving away how they end.
 pub(super) fn threads() -> String {
     let all = leads();
     let mut o = String::from(

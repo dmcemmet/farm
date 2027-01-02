@@ -5,6 +5,7 @@ use std::f32::consts::FRAC_PI_2;
 
 mod forms;
 
+/// How many plants of a kind differ from each other, so that a bed isn't a pattern.
 pub const LOOKS: u32 = 4;
 const G: i32 = 32;
 const CX: f32 = 10.0;

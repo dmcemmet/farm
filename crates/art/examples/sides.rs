@@ -1,4 +1,4 @@
-// usage: sides out.png   everybody in profile, standing and mid-step
+//! usage: sides out.png   everybody in profile, standing and mid-step
 use art::{canvas::*, chars::*};
 use sim::*;
 fn main() {

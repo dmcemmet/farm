@@ -3,6 +3,7 @@ use crate::data::*;
 use crate::rng::Rng;
 use crate::world::*;
 
+/// Something a skill can teach you, paid for in essence.
 pub struct Perk {
     pub id: &'static str,
     pub skill: usize,
@@ -47,12 +48,17 @@ pub const PERKS: [Perk; 27] = [
     pk!("mender", 8, 8, 100, "Lampkeeper's Mercy", "Teaches the spell Mend"),
 ];
 
+/// What one of the four flames asks for at the shrine.
 pub struct Offer {
     pub items: &'static [(&'static str, u32)],
+    /// The scene it starts.
     pub event: &'static str,
+    /// The flag that has to be there first.
     pub needs: &'static str,
+    /// The flame you are given.
     pub flame: &'static str,
 }
+/// The four of them, in order.
 pub const OFFERS: [Offer; 4] = [
     Offer {
         items: &[("turnip", 5), ("cabbage", 1), ("morel", 1), ("wild_leek", 1)],
@@ -80,6 +86,7 @@ pub const OFFERS: [Offer; 4] = [
     },
 ];
 
+/// What Emeric asks for each new tier of a tool: metal, how much of it, and his price.
 pub const UPGRADES: [(&str, u32, i64); 5] =
     [("copper_bar", 5, 1500), ("iron_bar", 5, 4000), ("silver_bar", 5, 8000), ("gold_bar", 5, 16000), ("glimmer_bar", 5, 30000)];
 
@@ -327,6 +334,7 @@ impl World {
         v.extend(self.cards(shop));
         v
     }
+    /// Buys `n` of something. A recipe card is learned there and then, and never goes in the bag.
     pub fn buy(&mut self, s: &Stack, price: i64, n: u32) -> bool {
         let cost = price * n as i64;
         let st = Stack { n, ..s.clone() };
@@ -374,6 +382,7 @@ impl World {
         self.sfx("ship");
         true
     }
+    /// Buys an animal from Hollis, if there is room for it.
     pub fn buy_animal(&mut self, kind: &str) -> bool {
         let k = crate::farm::animal_kind(kind);
         let lv = if k.barn { self.barn } else { self.coop };
@@ -401,6 +410,7 @@ impl World {
         self.check_quests();
         true
     }
+    /// Orders something bigger from Bram. One job at a time.
     pub fn order_build(&mut self, what: &str) -> bool {
         let Some((g, m, d)) = build_cost(self, what) else { return false };
         if self.build_queue.is_some() {
@@ -426,6 +436,7 @@ impl World {
         self.sfx("coin");
         true
     }
+    /// Leaves a tool with Emeric. One at a time.
     pub fn order_upgrade(&mut self, tool: &str) -> bool {
         let t = self.p.tier(tool) as usize;
         if t >= 5 {
@@ -456,6 +467,7 @@ impl World {
         self.sfx("clang");
         true
     }
+    /// Has a geode cracked. The deeper you have been, the better what's in it can be.
     pub fn crack_geode(&mut self) -> bool {
         if self.p.gold < 25 || !self.p.take(it("geode"), 1) {
             self.sfx("deny");
@@ -479,6 +491,7 @@ impl World {
             Unlock::Rank(k) => self.rank() >= k,
         }
     }
+    /// What has to happen before this recipe can be made, for the player to read.
     pub fn unlock_text(&self, r: &Recipe) -> String {
         match r.unlock {
             Unlock::Start => String::new(),
@@ -506,6 +519,7 @@ impl World {
                 h >= n
             })
     }
+    /// Makes something, out of the bag and the storehouse.
     pub fn make(&mut self, r: &Recipe) -> bool {
         if !self.can_make(r) {
             self.sfx("deny");
@@ -588,6 +602,7 @@ impl World {
     pub fn current_offer(&self) -> Option<usize> {
         (0..4).find(|i| !self.flag(OFFERS[*i].event)).filter(|i| self.flag(OFFERS[*i].needs))
     }
+    /// Gives a flame what it asks for.
     pub fn make_offering(&mut self) -> bool {
         let Some(i) = self.current_offer() else { return false };
         let o = &OFFERS[i];
@@ -610,6 +625,7 @@ impl World {
     pub fn museum_total() -> usize {
         DATA.items.iter().filter(|d| matches!(d.cat, Cat::Artifact | Cat::Gem | Cat::Fish | Cat::Mineral)).count()
     }
+    /// Gives the museum what is in this slot, if it hasn't got one.
     pub fn donate(&mut self, slot: usize) -> bool {
         let Some(s) = self.p.inv[slot].clone() else { return false };
         if !self.donatable(&s) {
@@ -649,6 +665,7 @@ impl World {
         self.toast(t);
         self.sfx("quest")
     }
+    /// Hands over what a card on the board asked for, and is paid.
     pub fn fill_request(&mut self, i: usize) {
         let r = self.requests.remove(i);
         self.p.take(r.item, r.n);
@@ -664,6 +681,7 @@ impl World {
         self.check_quests();
     }
 
+    /// Collects what the town gives you for its next rank.
     pub fn claim_rank(&mut self) {
         if self.rank_claimed >= self.rank() {
             let next = RANKS
@@ -706,6 +724,7 @@ impl World {
             self.sfx("quest");
         }
     }
+    /// Opens whatever has come due, and finishes whatever has been done. Cheap enough to call at any time.
     pub fn check_quests(&mut self) {
         // tutorials open up as the days go by
         if self.flag("got_rod") {

@@ -25,6 +25,7 @@ pub struct Part {
     pub of: Option<(u32, u32)>,
     pub item: Option<ItemId>,
 }
+/// A line in the journal, wherever it came from: the story, a neighbour's notice, or a card on the board.
 #[derive(Clone, Debug)]
 pub struct Job {
     pub id: String,
@@ -34,6 +35,7 @@ pub struct Job {
     /// What to do now, or, once it's over, what happened.
     pub text: String,
     pub parts: Vec<Part>,
+    /// How many, out of how many.
     pub of: Option<(u32, u32)>,
     pub reward: Vec<(String, u32)>,
     /// Finished, and waiting to be collected.
@@ -101,6 +103,7 @@ impl World {
         self.sfx("coin");
         true
     }
+    /// A neighbour's notice as the journal shows it.
     fn errand_job(&self, e: &Errand) -> Job {
         let at = self.errands.get(&e.id).map(|v| v.0 as usize);
         let past = at.unwrap_or(e.legs.len());
@@ -126,6 +129,7 @@ impl World {
             id,
         }
     }
+    /// One of `quests.txt` as the journal shows it.
     fn quest_job(&self, q: &QuestDef) -> Job {
         let done = self.quests_done.contains(&q.id);
         let mut parts = vec![];
@@ -180,6 +184,7 @@ impl World {
             done,
         }
     }
+    /// The journal's line with this id, which begins with `errand_` or `request_` unless it is from `quests.txt`.
     pub fn job(&self, id: &str) -> Option<Job> {
         if let Some(e) = id.strip_prefix("errand_") {
             return (self.errands.contains_key(e) || self.errand_done(e)).then(|| self.errand_job(errand(e)));

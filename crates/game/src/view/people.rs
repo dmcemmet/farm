@@ -46,6 +46,7 @@ impl View {
         c.light(x as i32 + side, y as i32 - 29 - z as i32, 11, 0x48ff70, 70)
     }
 
+    /// Somebody standing at a point, with their shadow, in a pose.
     pub(super) fn person(
         c: &mut Dc,
         l: &Look,
@@ -382,6 +383,7 @@ impl View {
             }
         }
     }
+    /// Everybody in sight: neighbours, guests and you, or the actors if a scene is on.
     pub(super) fn people(&mut self, w: &World, c: &mut Dc, t: f32) {
         if w.p.map == MapId::Inn && w.inn_party() && w.scene.is_none() {
             self.party(w, c, t);
@@ -830,6 +832,7 @@ pub(super) fn hash_look(l: &Look) -> u32 {
 /// What is in the little black bottle turns his eyes green, and they shine.
 const LIT: [u32; 2] = [0x3cff6c, 0xe0a428];
 
+/// What somebody looks like today, in the coat they'd wear and with the sword where it is.
 pub fn look_of(w: &World, id: &str) -> Look {
     if id == sim::hunter::HUNTER {
         let mut l = sim::data::parse_look(sim::event::stranger(id).unwrap().2);
@@ -853,6 +856,7 @@ pub fn look_of(w: &World, id: &str) -> Look {
         .unwrap_or_else(|| w.p.avatar.look())
 }
 
+/// The empty bubble for a sign over somebody's head.
 pub(super) fn bubble(w: i32, h: i32) -> Img {
     let mut im = Img::new(w, h);
     im.rect(1, 1, w - 2, h - 6, rgb(0xfffaf0));
@@ -862,6 +866,7 @@ pub(super) fn bubble(w: i32, h: i32) -> Img {
     im
 }
 
+/// A sign over somebody's head.
 pub(super) fn emote(c: &mut Dc, ch: char, x: i32, y: i32) {
     let b = c.get("emo", &[], || bubble(16, 18));
     c.push(17000, quad(b, x - 8, y));

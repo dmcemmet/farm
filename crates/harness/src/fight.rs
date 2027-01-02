@@ -32,6 +32,7 @@ pub struct Bout {
     pub fell: f32,
 }
 
+/// Somebody with this kit, ready to go down.
 fn arena(k: Kit, seed: u64) -> World {
     let mut w = World::new(seed, "F", "F", Avatar::default());
     w.outfit();
@@ -156,6 +157,7 @@ fn bout(k: Kit, seed: u64) -> (f32, f32, bool) {
     (t / n as f32, lost, lost >= w.p.max_health)
 }
 
+/// The average of so many fights.
 pub fn fight(k: Kit, trials: u64) -> Bout {
     let mut b = Bout::default();
     for s in 0..trials {

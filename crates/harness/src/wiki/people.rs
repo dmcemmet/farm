@@ -138,6 +138,7 @@ fn doing(d: Doing) -> &'static str {
     }
 }
 
+/// Somebody's page: who they are, what they like, where they go, and their story.
 pub(super) fn person(i: usize) -> String {
     let (n, v) = (&DATA.npcs[i], &VOICES[i]);
     let mut o = format!("{}\n\n", img(&format!("people/{}", n.id), &n.first, 192));

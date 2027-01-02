@@ -2,6 +2,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
+/// What the player has chosen. Kept beside the saves, and the same for all of them.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
@@ -96,6 +97,7 @@ pub trait Store {
     fn spare(&mut self, _name: &str, _text: &str) {}
     fn remove(&mut self, name: &str);
 }
+/// Saves that are only kept in memory, for tests.
 #[derive(Default)]
 pub struct MemStore(pub HashMap<String, String>);
 impl Store for MemStore {

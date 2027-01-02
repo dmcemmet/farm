@@ -77,6 +77,7 @@ impl World {
         self.p.sel = 10;
     }
 
+    /// Opens a pack, a strongbox or an urn. What's in it depends on the day and the place, and not on when you look.
     pub(crate) fn search(&mut self, x: i32, y: i32, kind: u8) {
         let Some(floor) = self.mine.as_ref().map(|m| m.floor) else { return };
         let b = biome(floor);

@@ -6,6 +6,7 @@ use crate::world::*;
 use serde::{Deserialize, Serialize};
 use std::sync::LazyLock;
 
+/// Both languages in one file; `lang.rs` reads the Polish half.
 pub const SCRIPT: &str = include_str!("../data/letters.txt");
 /// What a card and its stamp cost.
 pub const STAMP: i64 = 20;
@@ -26,6 +27,7 @@ enum When {
     /// Somebody would like to be asked to supper.
     Supper,
 }
+/// A letter as written in `letters.txt`. One that has come is a `Mail`.
 pub struct Letter {
     pub id: &'static str,
     from: Option<usize>,
@@ -92,6 +94,7 @@ pub struct Card {
     pub told: bool,
 }
 
+/// Everything to do with the post: what has come, and what is on its way.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Post {
     pub mail: Vec<Mail>,
@@ -157,6 +160,7 @@ impl World {
         self.toast(format!("The card will reach {} in the morning.", DATA.npcs[i].first));
         true
     }
+    /// Opens a letter. One about a festival puts it in your calendar.
     pub fn read_letter(&mut self, k: usize) {
         let Some(m) = self.post.mail.get_mut(k) else { return };
         m.read = true;
@@ -165,6 +169,7 @@ impl World {
             self.hear_of(f)
         }
     }
+    /// Takes out what came with a letter.
     pub fn take_enclosed(&mut self, k: usize) {
         let Some(s) = self.post.mail.get(k).and_then(|m| m.gift.clone()) else { return };
         if !self.p.has_room(&s) {
@@ -182,6 +187,7 @@ impl World {
             self.post.mail.remove(k);
         }
     }
+    /// Somebody asks themselves to supper. It comes with the morning's post.
     pub(crate) fn ask_to_supper(&mut self, from: usize) {
         let n = LETTERS.iter().filter(|l| l.when == When::Supper).count();
         let k = self.rng.below(n);

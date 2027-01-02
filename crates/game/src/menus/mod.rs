@@ -35,6 +35,7 @@ pub use system::{controls, system, updates};
 use trade::*;
 use village::*;
 
+/// A page of the book that the menu button opens.
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
 pub enum Tab {
     Items,
@@ -47,6 +48,7 @@ pub enum Tab {
     System,
 }
 
+/// The pages in the order of their tabs, with their headings.
 pub const TABS: [(Tab, &str); 8] = [
     (Tab::Items, "Bag"),
     (Tab::Craft, "Crafting"),
@@ -58,16 +60,20 @@ pub const TABS: [(Tab, &str); 8] = [
     (Tab::System, "Settings"),
 ];
 
+/// What is open.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Menu {
     Bag(Tab),
+    /// Something that the rules asked for.
     Of(Ui),
+    /// Something written down, to read.
     Note(String),
     Pick(Pick),
     Controls,
     Updates,
 }
 
+/// What is being chosen for a festival.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Pick {
     Dance,
@@ -87,10 +93,12 @@ pub struct Mem {
     pub plan: furnish::Plan,
 }
 
+/// What a page wants done next.
 pub enum Out {
     Stay,
     Close,
     Go(Menu),
+    /// Back to the title page.
     Title,
     Quit,
     Save,
@@ -103,6 +111,7 @@ fn mid(cx: &Cx, w: i32, h: i32) -> R {
     r((cx.w() - w) / 2, (cx.h() - h) / 2 + 5, w, h)
 }
 
+/// Draws the menu that is open, and says what the player did with it. Pages are drawn and worked in one go: see `Cx`.
 pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Settings, up: &mut crate::Updates) -> Out {
     let back = cx.inp.hit(Act::Back) || matches!(m, Menu::Bag(_)) && cx.inp.hit(Act::Menu);
     let o = match m {
@@ -258,6 +267,7 @@ fn foot(cx: &mut Cx, a: R, b: R, keys: &[(Act, &str)]) -> Out {
     }
 }
 
+/// The book, its tabs, and the page that is open.
 fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings, up: &crate::Updates) -> Out {
     let a = mid(cx, 404, 218);
     let ti = TABS.iter().position(|t| t.0 == tab).unwrap();

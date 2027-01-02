@@ -3,8 +3,10 @@
 use crate::canvas::*;
 use std::collections::HashMap;
 
+/// The width and height of the atlas, in pixels.
 pub const ATLAS: i32 = 2048;
 
+/// Where a sprite is in the atlas.
 #[derive(Copy, Clone, Debug, Default, PartialEq)]
 pub struct Sp {
     pub x: i16,
@@ -43,6 +45,7 @@ impl Default for Atlas {
     }
 }
 impl Atlas {
+    /// An empty one.
     pub fn new() -> Atlas {
         let mut a = Atlas {
             img: Img::new(ATLAS, ATLAS),
@@ -69,6 +72,7 @@ impl Atlas {
         self.clear();
         true
     }
+    /// Throws everything out. Sprites are drawn again as they are asked for.
     pub fn clear(&mut self) {
         self.img.px.fill(0);
         self.map.clear();
@@ -94,6 +98,7 @@ impl Atlas {
         let im = f();
         self.put(k, &im)
     }
+    /// Finds room for a picture, row by row, and remembers it under `k`.
     fn put(&mut self, k: u64, im: &Img) -> Sp {
         let (w, h) = (im.w + 1, im.h + 1);
         let i = self.shelves.iter().position(|s| s.1 >= h && s.1 <= h + 6 + h / 5 && s.2 + w <= ATLAS);
@@ -124,13 +129,16 @@ impl Atlas {
 
 /// Texture alpha with the tint as flat colour.
 pub const FLAT: u8 = 1;
+/// A piece of the atlas, or of the ground, put on the screen. The layout is the one the graphics card reads.
 #[repr(C)]
 #[derive(Copy, Clone, Debug, PartialEq, Hash)]
 pub struct Quad {
+    /// Which piece.
     pub sx: i16,
     pub sy: i16,
     pub sw: i16,
     pub sh: i16,
+    /// Where it goes, and how big it is there.
     pub x: i16,
     pub y: i16,
     pub w: i16,
@@ -140,6 +148,7 @@ pub struct Quad {
     /// bit 0 page (0 atlas, 1 ground), bit 1 mirror, bits 2..4 mode, bits 16.. how far the top edge leans to the right
     pub flags: u32,
 }
+/// A lamp: where, how wide, how strong, and in what colour.
 #[repr(C)]
 #[derive(Copy, Clone, Debug, PartialEq, Hash)]
 pub struct Light {

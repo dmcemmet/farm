@@ -8,6 +8,7 @@ const STRAW: u32 = 0xc8a458;
 pub(super) fn size(var: u32) -> (i32, i32) {
     [(84, 96), (86, 104), (90, 98), (84, 118), (82, 102), (84, 98), (82, 88), (86, 90), (96, 96)][var as usize % 9]
 }
+/// Where the smoke comes out, if that house has a chimney.
 pub(super) fn smoke(var: u32) -> Option<(i32, i32)> {
     [
         Some((65, 6)),
@@ -65,6 +66,7 @@ fn boots(b: &mut B, x: i32, foot: i32, n: i32) {
     }
 }
 
+/// One of Reedmere's houses. Each has a shape of its own, by its number.
 pub(super) fn reedhouse(b: &mut B, lot: &Lot) {
     let &Lot { w, h, lit, var, .. } = lot;
     let mid = w / 2 - 8; // where a door in the middle starts

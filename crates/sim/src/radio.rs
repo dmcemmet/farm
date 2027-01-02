@@ -4,6 +4,7 @@ use crate::works::Stage;
 use crate::world::*;
 use std::sync::LazyLock;
 
+/// What the radio can be turned to.
 pub const STATIONS: [&str; 4] = ["Weather", "What's On", "Field and Shore", "Evening Post"];
 
 /// Every section with its lines, in order.

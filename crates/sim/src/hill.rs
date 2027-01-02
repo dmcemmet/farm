@@ -14,6 +14,7 @@ const MORE: u32 = 4;
 pub const RIPE: u32 = 15;
 const TIRING: f32 = 12.0;
 
+/// The one thing on the hill that the town mends. It works like the sites in `works.rs`.
 pub const PRESS: [Site; 1] = [Site {
     id: "press",
     map: MapId::Hill,
@@ -32,6 +33,7 @@ pub const PRESS: [Site; 1] = [Site {
     news: "The press house has a roof on it, and somebody has moved in: Clem Thrupp, with one suitcase and eleven books about wine.",
 }];
 
+/// One row of vines. Years are counted from 1, so 0 means never.
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct Row {
@@ -55,6 +57,7 @@ pub struct Vintage {
     /// Your share is still standing by the rack.
     pub waiting: bool,
 }
+/// The vineyard: eleven rows, and the wine made from them so far.
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct Hill {
@@ -64,6 +67,7 @@ pub struct Hill {
     pub helped: u32,
 }
 
+/// What a row wants doing, each in its own season.
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
 pub enum Chore {
     Clear,
@@ -98,6 +102,7 @@ impl World {
         let k = if (7..20).contains(&h) && !self.raining() { (h / 2 * 3 + self.day) as usize % GOAT.len() } else { 5 };
         Some(GOAT[k])
     }
+    /// Bailiff, the goat.
     pub(crate) fn stroke_goat(&mut self) {
         self.sfx("baa");
         self.toast(if !self.seen_events.contains("hill_goat") {
@@ -172,6 +177,7 @@ impl World {
             Chore::Pick => r.picked = y,
         }
     }
+    /// Does what this row is waiting for, or says why there is nothing to do.
     pub(crate) fn tend_row(&mut self, i: usize) {
         let Some(c) = self.chore(i) else {
             let r = &self.hill.rows[i];

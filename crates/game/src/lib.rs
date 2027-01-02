@@ -29,6 +29,7 @@ use view::Mark;
 /// Fixed simulation step.
 pub const STEP: f32 = 1.0 / 60.0;
 
+/// The title page or the farm.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Screen {
     Title(title::Page),
@@ -43,6 +44,8 @@ pub enum Pace {
     Idle,
 }
 
+/// The whole game without a window: give it an `Input`, and get a `Frame` and sounds. docs/ARCHITECTURE.md follows one
+/// frame through it.
 pub struct Game {
     pub updates: Updates,
     /// The button in the hint on screen.
@@ -62,7 +65,9 @@ pub struct Game {
     pub menu: Option<Menu>,
     pub mem: Mem,
     pub talk: Option<Talk>,
+    /// Words still to be shown after these.
     pub queue: VecDeque<Talk>,
+    /// Menus to open once nobody is talking.
     pub later: VecDeque<Menu>,
     pub toasts: Vec<Toast>,
     pub gots: Vec<Got>,
@@ -137,6 +142,7 @@ fn tile(a: (f32, f32)) -> (i32, i32) {
 }
 
 impl Game {
+    /// Starts at the title page, with the settings from last time.
     pub fn new(store: Box<dyn Store>) -> Game {
         let settings: Settings = store.read("settings").and_then(|s| ron::from_str(&s).ok()).unwrap_or_default();
         let mut g = Game {
@@ -232,6 +238,7 @@ impl Game {
         self.last_map = None;
         self.w.ev.clear();
     }
+    /// Opens a save, or its backup if the save can't be read. False if neither can.
     pub fn load(&mut self, slot: usize) -> bool {
         let n = format!("save{slot}");
         let w = self
@@ -463,6 +470,7 @@ impl Game {
         self.view.reset()
     }
 
+    /// Decides how often to draw: see Pace and Power in docs/ARCHITECTURE.md.
     fn set_pace(&mut self, inp: &Input) {
         let play = matches!(self.screen, Screen::Play);
         self.rest = if inp.active() || inp.down != 0 { 0.0 } else { self.rest + inp.dt };
@@ -522,6 +530,7 @@ impl Game {
         };
     }
 
+    /// One update of the farm: buttons, the simulation, the camera, and everything drawn on top.
     fn play(&mut self, inp: &Input, ptr: Option<(i32, i32)>) {
         let blocked = self.blocked();
         let (vw, vh) = (self.frame.uw, self.frame.uh);
@@ -1159,6 +1168,7 @@ impl Game {
         self.walking = true;
     }
 
+    /// Takes what the simulation says has happened and turns it into sounds, sparks, news and menus.
     fn events(&mut self) {
         let season = self.w.season();
         // time to save, and whether a new day has begun

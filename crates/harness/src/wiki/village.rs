@@ -21,6 +21,7 @@ pub(super) const SHOPS: [(&str, &str, &str); 10] = [
 pub(super) fn shop(k: &str) -> &'static (&'static str, &'static str, &'static str) {
     SHOPS.iter().find(|s| s.0 == k).unwrap()
 }
+/// Something for sale, with when and how often it is there.
 pub(super) struct Sale {
     pub shop: &'static str,
     pub item: ItemId,
@@ -56,6 +57,7 @@ pub(super) static SALES: LazyLock<Vec<Sale>> = LazyLock::new(|| {
     }
     v
 });
+/// The price of a pendant, which only turns up at the market.
 pub(super) static PENDANT: LazyLock<i64> = LazyLock::new(|| {
     let w = World::new(1, "", "", Avatar::default());
     w.shop_stock("market").into_iter().find(|s| s.0.id.key() == "moth_pendant").unwrap().1

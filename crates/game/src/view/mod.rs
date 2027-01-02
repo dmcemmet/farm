@@ -49,6 +49,7 @@ pub struct Bit {
     pub kind: u8,
 }
 
+/// A number that floats up from where a blow landed.
 #[derive(Clone, Debug)]
 pub struct Num {
     pub x: f32,
@@ -58,15 +59,18 @@ pub struct Num {
     pub col: u32,
 }
 
+/// How the world looks: the camera, and everything that is only for show. Nothing in it is saved, and no rule asks it.
 pub struct View {
     /// Where the Bellkeeper's head has been, newest first, and which way you are from her.
     trail: Vec<(f32, f32)>,
     seen_x: f32,
+    /// The middle of the picture, in world pixels.
     pub cam: (f32, f32),
     /// What the camera looks at instead of you, in world pixels.
     pub gaze: Option<(f32, f32)>,
     /// The building you're choosing a place for.
     pub lay: Option<lots::Lay>,
+    /// Sparks, leaves, splashes and smoke.
     pub bits: Vec<Bit>,
     pub nums: Vec<Num>,
     /// What, where, for how long already, how big, and the colour.
@@ -79,7 +83,9 @@ pub struct View {
     trod: (MapId, (i32, i32)),
     pub shake: f32,
     pub flash: f32,
+    /// Signs over people's heads: who, which, and for how long already.
     pub emotes: Vec<(usize, char, f32)>,
+    /// The ground of this map, baked into one picture.
     pub ground: Img,
     /// Changes whenever `ground` does.
     pub ground_id: u64,
@@ -304,6 +310,7 @@ impl View {
     pub fn fresh(&self) -> View {
         View { ahead: self.ahead, ..Default::default() }
     }
+    /// Forgets what was in the air, as when you go through a door.
     pub fn reset(&mut self) {
         self.snap = true;
         self.bits.clear();
@@ -393,6 +400,7 @@ impl View {
         let (map, season) = (w.ground(m).into_owned(), k.1);
         self.next = Some((k, l, std::thread::spawn(move || art::terrain::bake_quietly(&map, season))))
     }
+    /// Draws the ground again if the map, the season or the soil has changed, and otherwise does nothing.
     fn bake(&mut self, w: &World) {
         let id = w.p.map;
         let m = w.map(id);
@@ -480,6 +488,7 @@ impl View {
         }
     }
 
+    /// The whole picture of the world: ground, everything standing on it from back to front, weather and light.
     pub fn draw(&mut self, w: &World, atlas: &mut Atlas, f: &mut Frame, t: f32, dt: f32, target: Option<((i32, i32), Mark)>) {
         self.bake(w);
         self.follow(w, f, dt);

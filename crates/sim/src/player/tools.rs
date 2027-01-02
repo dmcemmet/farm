@@ -7,6 +7,7 @@ pub const AXE: [i32; 6] = [2, 3, 4, 6, 8, 12];
 pub const PICK: [i32; 6] = [1, 2, 3, 4, 6, 9];
 /// What a tile of the farm's old dirt track stands, and one of its cobbles.
 pub const TRACK: i32 = 5;
+/// A cobble takes a little more.
 pub const COBBLE: i32 = 8;
 /// The gems in each stretch of the mine.
 pub const GEMS: [[&str; 3]; 5] = [
@@ -87,6 +88,7 @@ impl World {
                 .all(|t| self.soil.get(&t).is_some_and(|s| key == "hoe" && s.wild == 0 || key == "can" && s.water))
     }
 
+    /// Starts swinging a tool, unless there would be no point. It lands part of the way through the swing.
     pub fn swing(&mut self, tool: ItemId, target: (i32, i32), charge: u8) {
         if self.p.act.is_some() {
             return;
@@ -262,6 +264,7 @@ impl World {
         }
         self.p.map != MapId::Farm || !self.path_at(x, y)
     }
+    /// Digs a bed. False if nothing can be dug here.
     pub fn till(&mut self, x: i32, y: i32) -> bool {
         if self.obj(self.p.map, x, y).is_some() || !self.tillable(x, y) {
             return false;
@@ -297,6 +300,7 @@ impl World {
         true
     }
 
+    /// What the scythe does to a tile. False if there was nothing to cut.
     pub(super) fn cut(&mut self, x: i32, y: i32) -> bool {
         let m = self.p.map;
         match self.obj(m, x, y).cloned() {
@@ -354,6 +358,7 @@ impl World {
         }
     }
 
+    /// What the axe does to a tile. `full` is a blow in time with the last one, which does twice as much.
     pub(super) fn chop(&mut self, x: i32, y: i32, tier: u8, full: bool) {
         let m = self.p.map;
         let dmg = AXE[tier.min(5) as usize] + if self.p.perk("lumberjack") { 2 } else { 0 };
@@ -458,6 +463,7 @@ impl World {
         }
     }
 
+    /// What the pickaxe does to a tile, `full` as for `chop`. It also takes up paths.
     pub fn pick(&mut self, x: i32, y: i32, tier: u8, full: bool) {
         let m = self.p.map;
         let dmg = PICK[tier.min(5) as usize] + self.p.buff("mining").max(0) / 2;
@@ -515,6 +521,7 @@ impl World {
         }
     }
 
+    /// What is in a rock of this kind, which is a place in `ROCKS`.
     pub(super) fn rock_loot(&mut self, kind: u8, x: i32, y: i32) {
         let deep = if self.p.map == MapId::Mine { self.mine.as_ref().map(|m| m.floor).unwrap_or(0) } else { 0 };
         let bonus = self.p.perk("prospector") as u32;
@@ -542,6 +549,7 @@ impl World {
         }
     }
 
+    /// Turns up whatever a patch of loose earth is hiding.
     pub(super) fn dig_up(&mut self, x: i32, y: i32) {
         let m = self.p.map;
         self.remove(m, x, y);

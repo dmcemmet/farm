@@ -5,13 +5,19 @@ use crate::world::*;
 use serde::{Deserialize, Serialize};
 use std::collections::{BinaryHeap, HashMap, VecDeque};
 
+/// A neighbour as they are now. Who they are is in `NpcDef`, at the same place in the list. Only what lies between you
+/// is saved here; where they stand goes in `world/moment.rs`.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Npc {
+    /// Friendship. `hearts` turns it into hearts.
     pub points: i32,
     pub met: bool,
+    /// Today.
     pub talked: bool,
+    /// Today.
     pub gifted: bool,
     pub dating: bool,
+    /// What you have seen them make of a present.
     pub gifts_known: Vec<ItemId>,
     #[serde(skip, default = "vmap")]
     pub map: MapId,
@@ -21,21 +27,27 @@ pub struct Npc {
     pub y: f32,
     #[serde(skip)]
     pub dir: Dir,
+    /// The tiles still to walk, through doors and over several maps.
     #[serde(skip)]
     pub path: VecDeque<(MapId, i32, i32)>,
+    /// The spot they are at, or on their way to.
     #[serde(skip)]
     pub goal: String,
     #[serde(skip)]
     pub moving: bool,
+    /// How far through a step they are, for the drawing.
     #[serde(skip)]
     pub walk: f32,
+    /// Seconds to stand still, as when somebody is talking to them.
     #[serde(skip)]
     pub pause: f32,
+    /// How many everyday lines they have been asked for, so that they don't say the same one twice running.
     #[serde(skip)]
     pub line_no: u32,
     /// On a short wander about the place they were sent to.
     #[serde(skip)]
     pub stroll: u8,
+    /// Seconds until they next do something where they stand.
     #[serde(skip)]
     pub wait: f32,
 }
@@ -43,6 +55,7 @@ fn vmap() -> MapId {
     MapId::Void
 }
 
+/// Everybody, before you have met any of them.
 pub fn spawn_all() -> Vec<Npc> {
     DATA.npcs
         .iter()
@@ -210,6 +223,7 @@ fn map_route(from: (MapId, i32, i32), to: (MapId, i32, i32)) -> Option<Vec<MapId
 }
 
 impl World {
+    /// The way from one place to another, over as many maps as it takes. None if there isn't one.
     pub fn find_path(&self, from: (MapId, i32, i32), to: (MapId, i32, i32)) -> Option<VecDeque<(MapId, i32, i32)>> {
         let route = map_route(from, to)?;
         let mut out = VecDeque::new();
@@ -280,6 +294,7 @@ impl World {
         .expect("default schedule")
     }
 
+    /// They aren't about at all today.
     pub fn npc_hidden(&self, i: usize) -> bool {
         match DATA.npcs[i].id.as_str() {
             "vesper" => !self.flag("vesper_met"),
@@ -348,6 +363,7 @@ impl World {
             .cloned()
     }
 
+    /// Puts everybody where they wake up, or wherever they ought to be by now.
     pub fn place_npcs_for_day(&mut self) {
         self.light_up();
         self.greeted.clear();
@@ -384,6 +400,8 @@ impl World {
             self.schedule_npc(i)
         }
     }
+    /// Sends somebody on to the next place in their day, if it's time. An evening out with you comes before anything
+    /// else.
     pub(crate) fn schedule_npc(&mut self, i: usize) {
         let now = self.min as u32;
         {
@@ -428,6 +446,7 @@ impl World {
         }
     }
 
+    /// Walks everybody on along their way, whether you can see them or not.
     pub(crate) fn tick_npcs(&mut self, dt: f32) {
         for n in &mut self.npcs {
             n.moving = false;
@@ -464,6 +483,7 @@ impl World {
         self.ev.push(Ev::Fx("heart", n.map, n.x, n.y - 26.0));
     }
 
+    /// Changes a friendship. It stops short of the last hearts with anybody who could be courted and isn't.
     pub fn add_points(&mut self, i: usize, p: i32) {
         let n = &mut self.npcs[i];
         let a = n.hearts();
@@ -499,6 +519,7 @@ impl World {
         self.ev.push(Ev::Say { npc: i, mood, text: body });
     }
 
+    /// Talks to somebody. What they say is chosen here, most particular first.
     pub fn talk(&mut self, i: usize) {
         if self.asleep(i) {
             return self.toast(format!("{} is fast asleep.", DATA.npcs[i].first));
@@ -589,6 +610,7 @@ impl World {
         }
     }
 
+    /// Gives somebody what you are holding. Bouquets, pendants and things they have asked for are seen to first.
     pub fn gift(&mut self, i: usize) {
         if self.asleep(i) {
             return self.toast("Let them sleep.");

@@ -3,6 +3,7 @@
 use super::minds::Out;
 use super::*;
 
+/// Its number as a floor. Nothing that is dug goes past 100.
 pub const SLUICE: u32 = 102;
 /// Which two heights each wheel moves the water between: 0 is low, 2 is high.
 pub const WHEELS: [[u32; 2]; 3] = [[1, 2], [2, 0], [0, 1]];
@@ -14,6 +15,7 @@ pub const GRATE: (i32, i32) = (21, 31);
 /// The pool she lives in, in tiles, and the paddles that empty it.
 pub const POOL: (i32, i32, i32, i32) = (47, 9, 7, 9);
 pub const PADDLES: [(i32, i32); 2] = [(44, 5), (55, 5)];
+/// The gate at the head of the pool, which ends it.
 pub const GATE: (i32, i32) = (49, 5);
 /// Where the chapel bell has lain for thirty years.
 pub const BELL: (i32, i32) = (50, 13);
@@ -130,6 +132,7 @@ impl World {
         }
         self.enter_drains()
     }
+    /// Goes down into the drains, with the water where you left it.
     pub fn enter_drains(&mut self) {
         let mut r = Rng::mix(&[self.seed, self.day as u64, SLUICE as u64, 9]);
         let (map, start) = self.drain_plan();
@@ -212,6 +215,7 @@ impl World {
             }
         }
     }
+    /// Turns a wheel, and the water goes to the other of its two heights.
     pub(crate) fn turn_wheel(&mut self, k: usize) {
         let [a, b] = WHEELS[k % 3];
         let now = self.water_mark();
@@ -232,6 +236,7 @@ impl World {
             self.flags.insert(format!("sluice_chest{k}"));
         }
     }
+    /// What the button does at the wheels, the lever, the paddles and the gate.
     pub(crate) fn drain_prop(&mut self, kind: &str, x: i32, y: i32) {
         match kind {
             "drainwheel" => {
@@ -290,6 +295,7 @@ impl World {
         self.ev.push(Ev::Shake(0.8));
         self.toast("You haul on the paddle, and the whole pool goes down with a roar.")
     }
+    /// Shuts the gate for good, if you have got everything that it takes.
     fn shut_gate(&mut self) {
         if self.flag("sluice_shut") {
             return self.toast("It's shut. There's one more drip, and then it's quiet.");

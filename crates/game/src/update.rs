@@ -14,11 +14,13 @@ pub enum Update {
     Ready(String),
     Failed(String),
 }
+/// What the player wants done about a newer version.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Ask {
     Check,
     Fetch,
 }
+/// What the game knows of newer versions. The shell does the work: see `update.rs` in `app`.
 #[derive(Default)]
 pub struct Updates {
     pub state: Update,
@@ -32,6 +34,7 @@ pub struct Updates {
     pub fresh: bool,
 }
 
+/// This version.
 pub const HERE: &str = env!("CARGO_PKG_VERSION");
 
 /// The lines about a version in CHANGELOG.md.

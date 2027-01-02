@@ -22,6 +22,7 @@ impl Layer {
         let n = (w * h) as usize;
         Layer { w, h, run: vec![0; n], laid: vec![0; n], ..Default::default() }
     }
+    /// Counts how often each pixel is drawn on, in the way the graphics card would.
     fn count(&mut self, quads: &[Quad], k: i32, pages: &[&Img; 2]) {
         // what has been put down on each pixel since something solid was
         let mut over = vec![0u16; self.run.len()];
@@ -83,6 +84,7 @@ impl Layer {
     }
 }
 
+/// How much is drawn on top of what, for each layer of a frame.
 pub struct Paint {
     pub world: Layer,
     pub ui: Layer,
@@ -96,6 +98,7 @@ impl Paint {
         (self.world.mean(&self.world.run) + self.lamps.mean(&self.lamps.run)) / k + 1.0 + self.ui.mean(&self.ui.run)
     }
 }
+/// Counts it for the frame this rig is showing.
 pub fn of(r: &Rig) -> Paint {
     let f = &r.g.frame;
     let k = f.scale.max(1);

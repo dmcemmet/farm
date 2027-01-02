@@ -55,6 +55,7 @@ fn sealed(mut im: Img) -> Img {
     im
 }
 
+/// An item's icon, from its shape and its two colours.
 pub fn icon(id: ItemId) -> Img {
     let d = id.def();
     if let Some(w) = sim::wear::wear(&d.id) {
@@ -79,6 +80,7 @@ pub fn icon(id: ItemId) -> Img {
     framed(&im)
 }
 
+/// The colour of each metal that tools are made of.
 pub const TIER_COL: [u32; 6] = [0x9c8c7c, 0xd0783c, 0x7f90ac, 0xe4f0ff, 0xf4c838, 0x60e0d0];
 /// Tool icon for a given metal tier. The business end points up and to the right.
 pub fn tool(id: &str, tier: u8) -> Img {

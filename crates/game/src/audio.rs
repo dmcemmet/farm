@@ -565,6 +565,7 @@ const SCORE: [Piece; 18] = [
         pad: 0.0,
     },
 ];
+/// The pieces of music, by the names that scenes and `Game` use.
 pub const TRACKS: [&str; 17] = [
     "title",
     "lantern",
@@ -608,16 +609,21 @@ struct Shot {
     v: f32,
 }
 
+/// The synthesiser: it makes every sample that is heard. It knows nothing of the sound card.
 pub struct Mixer {
     rate: f32,
+    /// Effects already rendered.
     cache: HashMap<&'static str, Arc<Vec<f32>>>,
     shots: Vec<Shot>,
     notes: Vec<Note>,
+    /// The piece being played, and the one to go to once this has faded.
     piece: usize,
     next: usize,
+    /// Eighth notes since the piece began.
     eighth: usize,
     wait: f32,
     fade: f32,
+    /// How loud each of them is, from 0 to 1.
     pub music: f32,
     pub sound: f32,
     echo: Vec<[f32; 2]>,
@@ -641,6 +647,7 @@ fn vowel(s: &mut [f32; 4], x: f32, a: f32, b: f32) -> f32 {
 }
 
 impl Mixer {
+    /// A silent one, for a sound card that wants this many samples a second.
     pub fn new(rate: u32) -> Mixer {
         let none = SCORE.len() - 1;
         Mixer {
@@ -664,6 +671,7 @@ impl Mixer {
     pub fn track(&mut self, name: &str) {
         self.next = SCORE.iter().position(|p| p.name == name).unwrap_or(SCORE.len() - 1)
     }
+    /// Starts an effect. One too many at once is left out.
     pub fn play(&mut self, name: &'static str) {
         if self.sound <= 0.0 || self.shots.len() >= 20 {
             return;

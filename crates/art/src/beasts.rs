@@ -4,7 +4,9 @@ use crate::canvas::*;
 use sim::mine::MONSTERS;
 use std::f32::consts::{PI, TAU};
 
+/// What a monster can be doing, as far as its picture is concerned.
 pub const MOODS: [&str; 5] = ["move", "wind", "strike", "rest", "hurt"];
+/// Pictures in each of them.
 pub const FRAMES: u32 = 8;
 /// Every picture but the Gloam's is this big, with the floor at `GY`.
 pub const SIZE: i32 = 48;
@@ -53,6 +55,7 @@ fn eye(im: &mut Img, x: f32, y: f32, w: i32, h: i32, glow: u32, cross: f32) {
     }
 }
 
+/// A monster from the mine: which, doing what, and how far through it.
 pub fn beast(id: &str, mood: &str, f: u32) -> Img {
     let u = f as f32 / FRAMES as f32;
     let once = f as f32 / (FRAMES - 1) as f32;

@@ -7,6 +7,7 @@ use std::f32::consts::{PI, TAU};
 pub const SIZE: i32 = 120;
 /// How many pictures there are of each mood.
 pub const FRAMES: u32 = 8;
+/// What she can be doing, as far as her picture is concerned.
 pub const MOODS: [&str; 17] = [
     "heap", "rise", "idle", "twist", "prowl", "coil", "pounce", "raise", "rake", "spread", "loose", "scream", "leap", "dive",
     "feed", "reel", "pant",
@@ -358,6 +359,7 @@ fn part(mood: &str, f: u32) -> f32 {
     f as f32 / if cycle { FRAMES as f32 } else { (FRAMES - 1) as f32 }
 }
 
+/// Draws her as the rig stands, `t` seconds on.
 fn draw(g: &Rig, t: f32) -> Img {
     let mut im = Img::new(SIZE, SIZE);
     let s = ramp(PALE);

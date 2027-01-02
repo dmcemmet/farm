@@ -1,3 +1,4 @@
+//! The rules of the farm, one at a time: crops, tools, animals, machines, fishing, shops and the mine.
 use sim::fishing::Phase;
 use sim::map::*;
 use sim::town::*;

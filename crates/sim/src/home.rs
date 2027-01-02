@@ -19,6 +19,7 @@ pub enum Lies {
     Wall,
 }
 
+/// A piece of furniture, or something for the wall.
 pub struct Kind {
     pub id: &'static str,
     pub name: &'static str,
@@ -46,6 +47,7 @@ impl Kind {
 
 macro_rules! kinds {
     ($($id:literal $name:literal $prop:literal $lies:ident $w:literal $h:literal $price:literal $turns:literal $suited:literal;)*) => {
+        /// The catalogue, in the order it is shown.
         pub const KINDS: &[Kind] = &[$(Kind {
             id: $id, name: $name, prop: $prop, lies: Lies::$lies, w: $w, h: $h, price: $price, turns: $turns, suited: $suited,
         }),*];
@@ -112,6 +114,7 @@ pub struct Suite {
     /// What has to happen before he'll make it.
     pub wait: &'static str,
 }
+/// The sets furniture is made in. Saves go by position, so new ones are added to the end.
 pub const SUITES: [Suite; 5] = [
     Suite { id: "cottage", name: "Cottage", about: "Oak and brick-red wool, like Odile's.", price: 100, wait: "" },
     Suite { id: "meadow", name: "Meadow", about: "Pale birch with flowers painted on it, and sage green.", price: 130, wait: "" },
@@ -171,7 +174,9 @@ pub const ROOFS: [(&str, i64); 6] = [
     ("Straw Thatch", 4000),
     ("Chestnut", 3000),
 ];
+/// Colours for the outside walls, and their price.
 pub const WALLS: [(&str, i64); 5] = [("Cream", 0), ("White", 1500), ("Sage", 1800), ("Rose", 1800), ("Bare Timber", 2200)];
+/// Colours for the woodwork outside, and their price.
 pub const TRIMS: [(&str, i64); 5] = [("Teal", 0), ("Barn Red", 800), ("Mustard", 800), ("Forest Green", 800), ("Black", 1000)];
 
 /// The size of the house and its colours, in one number for whoever draws it.
@@ -179,13 +184,16 @@ pub fn house_look(level: u8, o: [u8; 3]) -> u32 {
     level as u32 | (o[0] as u32) << 2 | (o[1] as u32) << 5 | (o[2] as u32) << 8
 }
 
+/// A piece of furniture where you have put it.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Piece {
     pub kind: String,
+    /// Its place in `SUITES`.
     #[serde(default)]
     pub suite: u8,
     pub x: i32,
     pub y: i32,
+    /// Which way round it is, or which picture is in the frame.
     #[serde(default)]
     pub turn: u8,
 }
@@ -215,6 +223,7 @@ impl Piece {
         self.turn as u32 % self.def().turns.max(1) as u32
     }
 }
+/// A kind of furniture and the set it comes from.
 pub type Owned = (String, u8);
 
 /// A room: what's on its walls and its floor.
@@ -232,6 +241,7 @@ pub fn room_of(x: i32, y: i32) -> usize {
     ROOMS.iter().position(|(_, r)| x >= r.0 && y >= r.1 && x < r.0 + r.2 && y < r.1 + r.3).unwrap_or(0)
 }
 
+/// Your house: what is in it, and how it is done up.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Home {
@@ -304,6 +314,7 @@ impl Home {
         m.decor = self.decor.to_vec();
         m
     }
+    /// Puts a piece away in the cupboard.
     pub(crate) fn stow(&mut self, k: Owned) {
         match self.store.iter_mut().find(|s| s.0 == k) {
             Some(s) => s.1 += 1,
@@ -333,6 +344,7 @@ impl Home {
 
 /// Why a piece can't go somewhere.
 pub const NO_ROOM: &str = "There's no room for it there.";
+/// Two of the reasons a piece can't go somewhere, kept here so that tests can ask for them by name.
 pub const NO_WALL: &str = "That has to hang on a wall.";
 pub const NO_WAY: &str = "That would be in the way. You'd have to climb over it.";
 
@@ -480,6 +492,7 @@ impl World {
             k.price
         }
     }
+    /// Buys a piece of furniture. It goes to the cupboard until you put it somewhere.
     pub fn buy_piece(&mut self, k: &'static Kind, suite: usize) -> bool {
         let g = self.piece_price(k, suite);
         if !self.suite_open(suite) || self.p.gold < g {

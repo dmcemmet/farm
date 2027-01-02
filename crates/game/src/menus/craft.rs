@@ -9,6 +9,7 @@ pub(super) enum At {
     Anvil,
 }
 
+/// Making things: by hand, at the stove or at the anvil, which are the same page with other recipes.
 pub(super) fn recipes(cx: &mut Cx, w: &mut World, place: At, mem: &mut Mem, at: Option<R>) -> Out {
     let cooking = place == At::Stove;
     let (b, own) = match at {

@@ -19,15 +19,21 @@ pub use player::*;
 /// Real seconds per in-game minute (Stardew's pace: 10 minutes every 7 seconds).
 pub const SEC_PER_MIN: f32 = 0.7;
 
+/// Six in the morning, in minutes since midnight.
 pub const DAY_START: f32 = 360.0;
 
+/// Two at night. Anybody still up falls asleep where they stand.
 pub const DAY_END: f32 = 1560.0;
 
+/// A plant in a bed. `farm::grow` takes it through a day.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Crop {
     pub item: ItemId,
+    /// Its place in `CropDef::stages`; past the last one it is ripe.
     pub stage: u8,
+    /// Days in this stage, or since it was last picked.
     pub day: u8,
+    /// Picked, and bearing again before long.
     #[serde(default)]
     pub regrowing: bool,
     #[serde(default)]
@@ -43,6 +49,7 @@ impl Crop {
     }
 }
 
+/// A bed that has been dug.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Soil {
     pub water: bool,
@@ -53,10 +60,14 @@ pub struct Soil {
     pub wild: u8,
 }
 
+/// Kinds of rock, by the number in `Obj::Rock`.
 pub const ROCKS: [&str; 10] =
     ["stone", "copper_ore", "iron_ore", "silver_ore", "gold_ore", "glimmer_ore", "gem", "coal", "geode", "boulder"];
+/// Fruit trees, by their number in `Obj::Tree` less 10, and the season they bear in.
 pub const FRUIT_TREES: [(&str, usize); 6] = [("apple", 2), ("cherry", 0), ("peach", 1), ("orange", 1), ("plum", 2), ("pear", 0)];
 
+/// Something on a tile that can be got rid of: what grows wild, and what the player puts down. What is always there is
+/// a `map::Prop`.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum Obj {
     /// kind 0 oak, 1 pine, 2 birch, 3 maple, 4 willow, 5 poplar, 6 spruce, 7 hawthorn, 8 chestnut, 9 copper beech, 10+ fruit tree. stage 0..=4 (4 = grown)
@@ -130,6 +141,7 @@ impl Obj {
     }
 }
 
+/// The way somebody faces.
 #[derive(Copy, Clone, PartialEq, Eq, Debug, Serialize, Deserialize, Default)]
 pub enum Dir {
     #[default]
@@ -140,6 +152,7 @@ pub enum Dir {
 }
 
 impl Dir {
+    /// A step that way, in tiles.
     pub fn v(self) -> (i32, i32) {
         match self {
             Dir::Down => (0, 1),
@@ -148,6 +161,7 @@ impl Dir {
             Dir::Right => (1, 0),
         }
     }
+    /// The way that is nearest to going by this much.
     pub fn of(dx: f32, dy: f32) -> Dir {
         if dx.abs() > dy.abs() {
             if dx < 0.0 {
@@ -163,6 +177,7 @@ impl Dir {
     }
 }
 
+/// What it is like out.
 #[derive(Copy, Clone, PartialEq, Eq, Debug, Serialize, Deserialize)]
 pub enum Weather {
     Sun,
@@ -177,6 +192,7 @@ pub enum Weather {
 /// What a scorching day does to the price of every job outside.
 pub const HEAT: f32 = 1.5;
 
+/// A card on the board in the square: somebody wants something, and pays for it.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Request {
     pub npc: usize,
@@ -230,6 +246,7 @@ pub enum Ev {
     Emote(usize, char),
 }
 
+/// Something the rules want opened. Which page that is, `game::menus` decides.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Ui {
     Shop(String),
@@ -262,8 +279,10 @@ pub enum Ui {
     DaySummary,
 }
 
+/// What the page after a night's sleep says.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Summary {
+    /// What was sold: what it was, how many, and for how much.
     pub lines: Vec<(String, u32, i64)>,
     pub total: i64,
     pub renown: u32,
@@ -290,10 +309,15 @@ pub struct Control {
     pub quick: bool,
 }
 
+/// Everything there is to know about a game. What is marked `#[serde(skip)]` is lost when it is saved, unless
+/// `world/moment.rs` keeps it.
 #[derive(Serialize, Deserialize)]
 pub struct World {
+    /// What the save looked like when it was written: see `VERSION`.
     pub version: u32,
     pub seed: u64,
+    /// The dice. Anything that only shows, or that must not depend on what went before, throws dice of its own with
+    /// `Rng::mix`.
     pub rng: Rng,
     /// Minutes since midnight, 360..1560
     pub min: f32,
@@ -310,23 +334,29 @@ pub struct World {
     #[serde(default)]
     pub known: BTreeSet<String>,
     pub p: Player,
+    /// The beds where you are: the farm's, or the greenhouse's while you're in it.
     pub soil: BTreeMap<(i32, i32), Soil>,
     /// The beds you aren't near: see `World::mind_beds`.
     #[serde(default)]
     pub beds: BTreeMap<(i32, i32), Soil>,
+    /// It's the greenhouse's beds that are in `soil`.
     #[serde(default)]
     pub in_glass: bool,
     /// Buildings of your own, by what they are.
     #[serde(default)]
     pub plots: BTreeMap<String, crate::farm::Plot>,
+    /// What stands on each map, by tile.
     pub objs: BTreeMap<MapId, BTreeMap<(i32, i32), Obj>>,
     pub npcs: Vec<crate::npc::Npc>,
     pub animals: Vec<crate::farm::Animal>,
+    /// How big the coop is, from 0, which is a ruin, to 3. The barn is the same.
     pub coop: u8,
     pub barn: u8,
     pub hay: u32,
+    /// What is in the shipping bin.
     pub ship: Vec<Stack>,
     pub renown: u32,
+    /// The last rank whose present you have collected.
     pub rank_claimed: u32,
     pub requests: Vec<Request>,
     /// Cards that came down with nobody taking them, until they are tried again.
@@ -335,7 +365,9 @@ pub struct World {
     /// When each of the neighbours' notices last went up.
     #[serde(default)]
     pub pins: BTreeMap<String, u32>,
+    /// Things that have happened, by name. Most come from scenes.
     pub flags: BTreeSet<String>,
+    /// Numbers by name: how many of this you've done, and the day you last did that. See `World::count`.
     pub stats: BTreeMap<String, u32>,
     pub quests: Vec<String>,
     pub quests_done: BTreeSet<String>,
@@ -352,9 +384,13 @@ pub struct World {
     pub follow: Option<String>,
     pub seen_events: BTreeSet<String>,
     pub museum: BTreeSet<String>,
+    /// Everything you have ever had, and how many.
     pub collection: BTreeMap<String, u32>,
+    /// The deepest floor you have been on.
     pub deepest: u32,
+    /// The festival whose contest you've been in today.
     pub fest_done: Option<String>,
+    /// What Bram is building for you, and the day it will be ready.
     pub build_queue: Option<(String, u32)>,
     /// There's a cellar under the house.
     #[serde(default)]
@@ -368,6 +404,7 @@ pub struct World {
     /// The vines on Ladder Hill, and the wine from them.
     #[serde(default)]
     pub hill: crate::hill::Hill,
+    /// What has happened since anybody last asked, for the screen and the speakers.
     #[serde(skip)]
     pub ev: Vec<Ev>,
     #[serde(skip)]
@@ -426,8 +463,10 @@ pub struct World {
     /// A conversation being overheard: which, who, the next line, and how long until it.
     #[serde(skip)]
     pub banter: Option<(usize, Vec<usize>, usize, f32)>,
+    /// Seconds until somebody may be overheard again.
     #[serde(skip)]
     pub chatter: f32,
+    /// Who has said good morning to whom today.
     #[serde(skip)]
     pub greeted: BTreeSet<(usize, usize)>,
     /// Seconds left of a toast at the inn, and until the next.
@@ -437,10 +476,13 @@ pub struct World {
     pub cheer_in: f32,
     #[serde(skip)]
     pub shadows: Vec<crate::fishing::Shadow>,
+    /// The map those are for.
     #[serde(skip)]
     pub shadow_map: Option<MapId>,
+    /// Minutes since people's days were last looked at.
     #[serde(skip)]
     pub acc_min: f32,
+    /// The clock stands still, as in a practice.
     #[serde(skip)]
     pub freeze_time: bool,
     /// Torsten, while he lives at the inn.
@@ -449,6 +491,7 @@ pub struct World {
     /// And Morwen, in the next room.
     #[serde(skip)]
     pub ward: Option<crate::stay::Stay>,
+    /// Seconds until a doorway works again, so that you don't go straight back.
     #[serde(skip)]
     pub warp_cool: f32,
 }
@@ -463,6 +506,7 @@ pub fn time(m: u32) -> String {
 }
 
 impl World {
+    /// A new game, on the first morning.
     pub fn new(seed: u64, name: &str, farm: &str, avatar: Avatar) -> World {
         let mut inv: Vec<Option<Stack>> = vec![None; INV_SIZE];
         for (i, t) in ["hoe", "can", "axe", "pick", "scythe"].iter().enumerate() {
@@ -676,6 +720,7 @@ impl World {
         (r.f() * 2.0 - 1.0) * 0.1 + self.p.buff("luck") as f32 * 0.05
     }
 
+    /// A map as it is now. Most never change; the mine, your house and the drained fen do.
     pub fn map(&self, id: MapId) -> &Map {
         if id == MapId::Mine {
             if let Some(m) = &self.mine {
@@ -775,6 +820,7 @@ impl World {
         }
     }
 
+    /// Experience in a skill, and the essence that comes with it.
     pub fn xp(&mut self, skill: usize, n: u32) {
         let a = self.p.level(skill);
         self.p.xp[skill] += n;
@@ -792,6 +838,7 @@ impl World {
         }
     }
 
+    /// The town thinks better of you, and may go up a rank.
     pub fn add_renown(&mut self, n: u32) {
         let a = self.rank();
         self.renown += n;
@@ -809,6 +856,7 @@ impl World {
         RANKS.iter().filter(|r| self.renown >= r.1).count() as u32
     }
 
+    /// Is there something in the way on this tile? `air` is for somebody in the middle of a jump.
     pub fn tile_blocked(&self, m: MapId, tx: i32, ty: i32, air: bool) -> bool {
         let map = self.map(m);
         if !map.inside(tx, ty) {
@@ -856,6 +904,7 @@ impl World {
         false
     }
 
+    /// The same for the feet of somebody standing at this point, in pixels.
     pub fn box_blocked(&self, m: MapId, x: f32, y: f32, air: bool) -> bool {
         for (dx, dy) in [(-5.0, -6.0), (4.9, -6.0), (-5.0, -0.1), (4.9, -0.1)] {
             let (tx, ty) = tile_at(x + dx, y + dy);
@@ -866,6 +915,7 @@ impl World {
         false
     }
 
+    /// Moves the whole world on by `dt` seconds. Everything else that is called `tick_` is called from here.
     pub fn tick(&mut self, dt: f32, c: &Control) {
         let dt = dt.min(0.1);
         if self.scene.is_some() {
@@ -917,6 +967,7 @@ impl World {
         }
     }
 
+    /// Moves the clock on. People and festivals are looked at every ten minutes of it.
     pub fn pass_time(&mut self, minutes: f32) {
         self.min += minutes;
         self.acc_min += minutes;
@@ -1000,6 +1051,7 @@ impl World {
         Ok(ron::to_string(self).map_err(|e| e.to_string())? + &self.moment()?)
     }
 
+    /// Reads a save, from this version or any before it, and brings it up to date.
     pub fn load(s: &str) -> Result<World, String> {
         let (s, moment) = World::parted(s);
         let mut w: World = ron::from_str(s).map_err(|e| e.to_string())?;

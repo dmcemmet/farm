@@ -5,8 +5,11 @@ use std::path::PathBuf;
 pub fn dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("goldens")
 }
+/// How far a picture is from the one on file.
 pub struct Diff {
+    /// How much of it differs, from 0 to 1.
     pub share: f32,
+    /// The greatest difference in any one colour.
     pub worst: u32,
     pub picture: Img,
 }
@@ -30,6 +33,7 @@ pub fn compare(a: &Img, b: &Img) -> Diff {
     }
     Diff { share: n as f32 / a.px.len() as f32, worst, picture: p }
 }
+/// Reads a picture, whatever kind of PNG it is.
 pub fn load(p: &std::path::Path) -> Option<Img> {
     let mut d = png::Decoder::new(std::io::BufReader::new(std::fs::File::open(p).ok()?));
     d.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);

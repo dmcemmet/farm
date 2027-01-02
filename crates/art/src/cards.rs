@@ -1,6 +1,7 @@
 //! Birthday cards, and the marks on the calendar.
 use crate::canvas::*;
 
+/// The size of a card.
 pub const W: i32 = 72;
 pub const H: i32 = 50;
 

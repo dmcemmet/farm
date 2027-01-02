@@ -2,6 +2,7 @@
 use super::*;
 
 impl World {
+    /// A new animal, with a name that nobody has yet.
     pub fn add_animal(&mut self, kind: &str, coat: u8) {
         let used: Vec<String> = self.animals.iter().map(|a| a.name.clone()).collect();
         let free: Vec<_> = NAMES.iter().filter(|n| !used.contains(&n.to_string())).collect();
@@ -33,6 +34,7 @@ impl World {
         self.animals.iter().filter(|a| a.k().barn == barn).count()
     }
 
+    /// The animal you would touch at this tile.
     pub fn animal_near(&self, t: (i32, i32)) -> Option<usize> {
         let (cx, cy) = (t.0 as f32 * TILE + 8.0, t.1 as f32 * TILE + 10.0);
         closest(
@@ -45,6 +47,7 @@ impl World {
         )
     }
 
+    /// Strokes an animal and takes what it has ready, if it has.
     pub fn pet_animal(&mut self, i: usize) {
         let shep = self.p.perk("shepherd");
         let a = &mut self.animals[i];
@@ -110,6 +113,8 @@ impl World {
         }
     }
 
+    /// Gives it the treat in your hand, so that there is a little one by morning. It has to be grown and fond of you,
+    /// and there has to be room.
     pub fn treat_animal(&mut self, i: usize) {
         let a = &self.animals[i];
         let (barn, full) = (a.k().barn, a.hearts() >= 3 && a.adult());
@@ -128,6 +133,7 @@ impl World {
         self.sfx("magic");
     }
 
+    /// Puts them where they belong at this hour: outdoors on a fair day, and otherwise in.
     pub fn place_animals(&mut self) {
         let out = matches!(self.weather, Weather::Sun | Weather::Wind | Weather::Heat);
         let outside = out && self.season() != 3 && self.hour() < self.sun().1 - 1.0;
@@ -157,6 +163,7 @@ impl World {
         }
     }
 
+    /// Lets the animals on this map wander, graze and, if they are pigs, dig.
     pub(crate) fn tick_animals(&mut self, dt: f32) {
         if self.animals.is_empty() {
             return;
@@ -222,6 +229,7 @@ impl World {
         }
     }
 
+    /// Feeds them from the hay, works out moods and produce, and brings on the young.
     pub(super) fn animals_overnight(&mut self, sum: &mut Summary) {
         let mut born = vec![];
         let mut hungry = 0;
@@ -275,14 +283,19 @@ impl World {
     }
 }
 
+/// A kind of animal, as the ranch sells it.
 pub struct AnimalKind {
     pub id: &'static str,
     pub name: &'static str,
+    /// It lives in the barn. Otherwise it lives in the coop.
     pub barn: bool,
     pub price: i64,
+    /// Days between one egg, or fleece, and the next.
     pub every: u32,
+    /// Days until it is full grown.
     pub grown: u32,
     pub product: &'static str,
+    /// What a fond and happy one gives now and then instead. The same as `product` if there is no such thing.
     pub large: &'static str,
     /// Coat colours, common to rare.
     pub coats: &'static [(u32, u32)],
@@ -383,6 +396,7 @@ pub fn animal_kind(id: &str) -> &'static AnimalKind {
     ANIMALS.iter().find(|a| a.id == id).expect("animal kind")
 }
 
+/// One of your animals. Where it stands isn't saved, and is worked out again each morning.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Animal {
     pub kind: String,
@@ -395,8 +409,11 @@ pub struct Animal {
     pub mood: i32,
     pub fed: bool,
     pub petted: bool,
+    /// There is something to collect.
     pub ready: bool,
+    /// Days since it last gave anything.
     pub since: u32,
+    /// There will be a young one in the morning.
     pub expecting: bool,
     #[serde(skip)]
     pub map: Option<MapId>,
@@ -406,6 +423,7 @@ pub struct Animal {
     pub y: f32,
     #[serde(skip)]
     pub dir: Dir,
+    /// Seconds until it thinks of something else to do.
     #[serde(skip)]
     pub t: f32,
     #[serde(skip)]
@@ -426,8 +444,10 @@ impl Animal {
     }
 }
 
+/// How many animals the coop holds at each size, and the barn too.
 pub const COOP_CAP: [usize; 4] = [0, 4, 6, 8];
 
+/// Names for new animals.
 pub(super) const NAMES: [&str; 28] = [
     "Bun",
     "Clover",

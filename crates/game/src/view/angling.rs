@@ -15,6 +15,7 @@ pub(super) fn grip(dir: Dir, phase: Phase) -> ((i8, i8), (i8, i8), (i32, i32)) {
 }
 
 impl View {
+    /// The rod, the line and the float, and the fish on the end of it.
     pub(super) fn fishing(&mut self, w: &World, f: &sim::fishing::Fishing, c: &mut Dc, t: f32) {
         self.busy = true;
         // the harder the pull, the further over the rod goes
@@ -151,6 +152,7 @@ impl View {
     }
 }
 
+/// A dark shape under the water, heading one of sixteen ways.
 pub(super) fn fish_shadow(size: u8, a: u32, wag: u32) -> Img {
     let mut im = Img::new(24, 24);
     let an = a as f32 / 16.0 * TAU;

@@ -16,6 +16,7 @@ pub const TREASURE: [(&str, u32); 10] = [
 ];
 
 impl World {
+    /// What the gate on the ridge does: says why it's shut, hands you the sword, or lets you in.
     pub fn enter_mine_gate(&mut self) {
         if !self.flag("mine_open") {
             return self.toast(if self.rank() < 2 {
@@ -55,6 +56,7 @@ impl World {
             _ => digger::generate(self.floor_seed(), floor, kind),
         }
     }
+    /// Digs floor `floor` and puts you on it. What kind of floor it is depends on its number and on the day.
     pub fn enter_floor(&mut self, floor: u32) {
         let floor = floor.clamp(1, 100);
         let holy = floor == self.temple_floor();
@@ -397,6 +399,7 @@ impl World {
         }
     }
 
+    /// What falls out of a broken crate in biome `b`.
     pub(crate) fn crate_loot(&mut self, x: i32, y: i32, b: u8) {
         let r = self.rng.f();
         let ore = ROCKS[1 + b as usize];
@@ -416,6 +419,7 @@ impl World {
         self.drop_at(x, y, Stack::new(it(i), n));
     }
 
+    /// What the button does down there: ladders, lifts, levers, chests and fountains.
     pub(crate) fn mine_interact(&mut self, x: i32, y: i32) {
         let Some(o) = self.obj(MapId::Mine, x, y).cloned() else { return };
         let floor = self.mine.as_ref().map(|m| m.floor).unwrap_or(1);
@@ -521,6 +525,7 @@ impl World {
     }
 }
 
+/// A monster of the `kind`th kind on tile `p`, as strong as the floor calls for.
 pub(crate) fn spawn(kind: usize, p: (i32, i32), floor: u32, r: &mut Rng) -> Mon {
     let k = &MONSTERS[kind];
     let hp = k.life(floor);

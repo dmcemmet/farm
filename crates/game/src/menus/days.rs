@@ -1,6 +1,7 @@
 //! Bedtime, festivals, the lift and short notes.
 use super::*;
 
+/// The mine's lift.
 pub(super) fn lift(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 268, 172);
     cx.window(a, "The Lift");
@@ -28,6 +29,7 @@ pub(super) fn lift(cx: &mut Cx, w: &mut World) -> Out {
     foot(cx, a, b, &[(Act::Back, "Stay here")])
 }
 
+/// Asks whether to go to bed.
 pub(super) fn sleep(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 210, 84);
     cx.window(a, "Bedtime");
@@ -43,6 +45,7 @@ pub(super) fn sleep(cx: &mut Cx, w: &mut World) -> Out {
     Out::Stay
 }
 
+/// The host of a festival, and the way into its contest.
 pub(super) fn festival(cx: &mut Cx, w: &mut World) -> Out {
     let Some(f) = &w.fest else { return Out::Close };
     let d = &DATA.fests[f.def];
@@ -69,6 +72,7 @@ pub(super) fn festival(cx: &mut Cx, w: &mut World) -> Out {
     Out::Stay
 }
 
+/// Choosing somebody to dance with, or something to bring.
 pub(super) fn pick(cx: &mut Cx, w: &mut World, p: &Pick) -> Out {
     match p {
         Pick::Dance => {
@@ -113,6 +117,7 @@ pub(super) fn pick(cx: &mut Cx, w: &mut World, p: &Pick) -> Out {
     Out::Stay
 }
 
+/// What happened overnight.
 pub(super) fn summary(cx: &mut Cx, w: &mut World) -> Out {
     let a = mid(cx, 330, 196);
     let s = w.last_summary.clone();
@@ -151,6 +156,7 @@ pub(super) fn summary(cx: &mut Cx, w: &mut World) -> Out {
     Out::Stay
 }
 
+/// Something written down, to read.
 pub(super) fn note(cx: &mut Cx, s: &str) -> Out {
     let lines = font::wrap(s, 236);
     let a = mid(cx, 270, lines.len() as i32 * 12 + 36);

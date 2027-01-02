@@ -7,6 +7,7 @@ use art::font;
 use sim::lang::tr;
 use sim::*;
 
+/// A rectangle in the interface's own pixels.
 #[derive(Copy, Clone, Debug, PartialEq, Default)]
 pub struct R {
     pub x: i32,
@@ -38,6 +39,7 @@ impl R {
 // The interface is quiet: smoked oak panes with cut corners in thin aged brass, so the world keeps the colour.
 /// Main text on a pane.
 pub const INK: u32 = 0xffefe6d4;
+/// Colours for words. `INK` is the usual one.
 pub const SOFT: u32 = 0xffb8ac9a;
 pub const FAINT: u32 = 0xff857a6c;
 pub const CREAM: u32 = 0xfffff4dc;
@@ -65,13 +67,17 @@ pub struct Resp {
     pub alt: bool,
 }
 
+/// Which button the keys or the stick are at, and everything else a page needs remembered between frames.
 #[derive(Default)]
 pub struct Focus {
+    /// The one that is chosen, by its `key`.
     pub cur: Option<u64>,
+    /// Everything that could be chosen last frame, and then this one. Moving goes by where they lie.
     prev: Vec<(u64, R)>,
     now: Vec<(u64, R)>,
     /// True while the pointer is what chooses the focus.
     pub mouse: bool,
+    /// How far down each list is.
     pub scroll: std::collections::HashMap<u64, i32>,
     repeat: f32,
     last_dir: (i32, i32),
@@ -87,6 +93,8 @@ pub struct Focus {
     pub keyboard: bool,
 }
 
+/// What a page draws with. Pages keep nothing: each frame they lay themselves out again, and asking for a button both
+/// draws it and says whether it was pressed.
 pub struct Cx<'a> {
     pub atlas: &'a mut Atlas,
     pub f: &'a mut Frame,
@@ -97,6 +105,7 @@ pub struct Cx<'a> {
     pub sfx: &'a mut Vec<&'static str>,
     /// Seconds on the quantised animation clock.
     pub t: f32,
+    /// What to show beside whatever is pointed at.
     pub tip: Option<(String, String)>,
     /// The blocks of slots drawn so far, and which of them the tip is about.
     pub grids: Vec<R>,
@@ -289,6 +298,7 @@ impl<'a> Cx<'a> {
         let w = font::raw_w(&tr(s));
         self.text_out(x - w / 2, y, s, c)
     }
+    /// A line of words, cut short with dots if it is too wide.
     pub fn text_fit(&mut self, x: i32, y: i32, w: i32, s: &str, c: u32) {
         let s = &*tr(s);
         if font::raw_w(s) <= w {
@@ -304,6 +314,7 @@ impl<'a> Cx<'a> {
         }
         self.raw(x, y, &format!("{}..", t.trim_end()), c);
     }
+    /// Words over as many lines as they need. Gives back where the next line would go.
     pub fn para(&mut self, x: i32, y: i32, w: i32, s: &str, c: u32) -> i32 {
         let mut y = y;
         for l in font::wrap(s, w) {
@@ -433,6 +444,7 @@ impl<'a> Cx<'a> {
             self.f.ui.push(quad(Sp { x: s.x + sx as i16, y: s.y, w: sw as i16, h: s.h }, x, a.y).size(w, a.h));
         }
     }
+    /// A sunken box, for lists and slots.
     pub fn well(&mut self, a: R) {
         let s = self.sprite("well", &[], || {
             let mut im = Img::new(16, 16);
@@ -446,6 +458,7 @@ impl<'a> Cx<'a> {
         });
         self.nine(s, a, 5);
     }
+    /// A dark plate with a brass edge, for words on top of the world.
     pub fn dark(&mut self, a: R) {
         let s = self.sprite("dark", &[], || {
             let mut im = Img::new(16, 16);
@@ -460,6 +473,7 @@ impl<'a> Cx<'a> {
         });
         self.nine(s, a, 5);
     }
+    /// The gabled shape behind a tab.
     pub fn tab_bg(&mut self, a: R, on: bool, hot: bool) {
         let s = self.sprite("tabbg", &[on as u32, hot as u32, a.h as u32], || {
             let mut im = Img::new(a.w, a.h);
@@ -622,6 +636,7 @@ impl<'a> Cx<'a> {
     pub fn button(&mut self, name: &str, a: R, label: &str) -> bool {
         self.button_on(name, a, label, false, true)
     }
+    /// A button that can be lit, as one of several, or switched off.
     pub fn button_on(&mut self, name: &str, a: R, label: &str, on: bool, enabled: bool) -> bool {
         let q = self.area(key(name, &[]), a);
         self.cap(a, q.hot, on);
@@ -736,6 +751,7 @@ impl<'a> Cx<'a> {
         let s = self.sprite("tool", &[k, tier as u32], || art::items::tool(id, tier));
         self.put(s, x, y)
     }
+    /// The star in the corner for quality.
     pub fn star(&mut self, q: u8, x: i32, y: i32) {
         if q == 0 {
             return;
@@ -776,6 +792,7 @@ impl<'a> Cx<'a> {
             self.text_out(x + 17 - tw, y + 9, &t, CREAM)
         }
     }
+    /// An empty slot.
     pub fn slot_bg(&mut self, x: i32, y: i32, on: bool, hot: bool) {
         let s = self.sprite("slot", &[on as u32, hot as u32], || {
             let mut im = Img::new(20, 20);
@@ -868,6 +885,7 @@ impl<'a> Cx<'a> {
             self.fill(r(b.x + w - 1, b.y, 1, b.h), 0xfffff4c8)
         }
     }
+    /// So many hearts out of so many.
     pub fn hearts(&mut self, x: i32, y: i32, n: u32, max: u32) {
         for i in 0..max {
             let on = i < n;
@@ -880,6 +898,7 @@ impl<'a> Cx<'a> {
             self.put(s, x + i as i32 * 8, y)
         }
     }
+    /// The little coin beside a price.
     pub fn coin(&mut self, x: i32, y: i32) {
         let s = self.sprite("coin", &[], || {
             Img::text(
@@ -930,6 +949,7 @@ impl<'a> Cx<'a> {
         self.put(s, x, y);
         x + s.w as i32
     }
+    /// Draws the tip last of all, where it stays on the screen.
     pub fn draw_tip(&mut self) {
         let Some((t, body)) = self.tip.take() else { return };
         let lines = if body.is_empty() { vec![] } else { font::wrap(&body, 150) };
@@ -957,6 +977,7 @@ impl<'a> Cx<'a> {
             yy += font::LINE
         }
     }
+    /// A small raised panel.
     pub fn panel_small(&mut self, a: R) {
         self.under(r(a.x + 2, a.y + 2, a.w, a.h), r(a.x, a.y + 4, a.w, a.h - 8), 0x600c0a08);
         let s = self.sprite("psm", &[], || {
@@ -983,6 +1004,7 @@ pub fn density(scale: i32) -> i32 {
         s => (2..=4).rev().find(|d| s % d == 0).unwrap_or(4),
     }
 }
+/// A number with commas between the thousands.
 pub fn commas(g: i64) -> String {
     let s = g.abs().to_string();
     let mut o = String::new();

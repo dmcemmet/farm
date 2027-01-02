@@ -393,6 +393,7 @@ impl World {
         }
     }
 
+    /// Decides tomorrow's weather, a day ahead, so that the radio can tell it.
     pub(super) fn roll_weather(&mut self) {
         // tomorrow's forecast; festivals always get fair weather
         let d = self.day + 1;
@@ -447,6 +448,7 @@ impl World {
         }
     }
 
+    /// Sets everything up for the morning: rain, people, animals, notices and the post.
     pub(crate) fn start_day(&mut self) {
         if self.raining() {
             for s in self.soil.values_mut() {

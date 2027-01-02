@@ -43,6 +43,7 @@ pub fn grow(c: &mut Crop) {
 pub const WILD: u8 = 3;
 
 impl World {
+    /// Picks a ripe plant. False if there isn't one. What fertilizer and skill do to its quality is worked out here.
     pub fn harvest(&mut self, x: i32, y: i32) -> bool {
         let Some(s) = self.soil.get(&(x, y)).cloned() else { return false };
         let Some(c) = s.crop else { return false };
@@ -98,6 +99,7 @@ impl World {
         true
     }
 
+    /// Empties a machine that has finished, or puts in what you are holding.
     pub fn work_machine(&mut self, x: i32, y: i32) {
         let m = self.p.map;
         let Some(Obj::Machine { id, input, out, left }) = self.obj(m, x, y).cloned() else { return };
@@ -177,6 +179,7 @@ impl World {
     }
 }
 
+/// So many minutes, as people write it: `45m`, `2h 05m`, `3 days`.
 pub fn fmt_min(m: f32) -> String {
     let m = m.max(1.0) as u32;
     if m >= 1440 {
@@ -188,6 +191,7 @@ pub fn fmt_min(m: f32) -> String {
     }
 }
 
+/// What tools are made of, by tier.
 pub const TIER_NAMES: [&str; 6] = ["Worn", "Copper", "Iron", "Silver", "Gold", "Glimmerite"];
 
 /// What to call a stack the player carries: tools go by the metal they are made of.

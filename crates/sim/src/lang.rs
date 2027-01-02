@@ -11,6 +11,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::LazyLock;
 
+/// What the game is shown in. Rules and saves never ask.
 #[derive(Copy, Clone, PartialEq, Eq, Debug, Default)]
 pub enum Lang {
     #[default]
@@ -166,6 +167,7 @@ impl Pattern {
         let mut got = vec![];
         self.step(0, s.strip_prefix(self.lits[0].as_str())?, &mut got).then_some(got)
     }
+    /// Matches the rest of a pattern from hole `k` on, trying the nearest end for the hole first.
     fn step<'a>(&self, k: usize, s: &'a str, got: &mut Vec<&'a str>) -> bool {
         if k == self.holes.len() {
             return s.is_empty();
@@ -199,14 +201,18 @@ impl Pattern {
     }
 }
 
+/// English and its translation, put together from every file in `data/pl`.
 #[derive(Default)]
 pub struct Catalogue {
+    /// Whole strings.
     words: HashMap<String, String>,
     /** Lower case, for names in the middle of a sentence. */
     low: HashMap<String, String>,
+    /// Strings with something filled in, such as `You need {n} {}.`
     patterns: Vec<Pattern>,
     /** Names in every case: nominative, genitive, dative, accusative, instrumental, locative. */
     names: HashMap<String, Vec<String>>,
+    /// What is wrong with the files. A test wants this to be empty.
     pub problems: Vec<String>,
 }
 
@@ -218,6 +224,7 @@ impl Catalogue {
     fn exact(&self, s: &str) -> Option<String> {
         self.words.get(s).or_else(|| self.low.get(s)).cloned()
     }
+    /// Translates a whole string, without the patterns: known words, numbers, clock times and lists.
     fn whole(&self, s: &str) -> Option<String> {
         if let Some(t) = self.exact(s) {
             return Some(t);
@@ -251,6 +258,7 @@ impl Catalogue {
         }
         None
     }
+    /// Puts what was found in the holes into the translation, each in the case or the plural it asks for.
     fn fill(&self, p: &Pattern, got: &[&str]) -> String {
         let (mut out, mut rest) = (String::new(), p.to.as_str());
         while let Some(a) = rest.find('{') {
@@ -519,6 +527,7 @@ fn theirs(kind: Kind, src: &str) -> Vec<(String, Vec<String>)> {
     v
 }
 
+/// Built the first time anything is shown in Polish. Lines that don't pair up go into `problems`.
 pub static POLISH: LazyLock<Catalogue> = LazyLock::new(|| {
     let mut c = Catalogue::default();
     for &(name, kind, en, pl) in FILES {

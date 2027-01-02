@@ -106,6 +106,7 @@ impl World {
         (ax, ay)
     }
 
+    /// Starts a blow: the next in the row, or a charged one if `big`.
     fn strike(&mut self, c: &Control, id: ItemId, b: &'static Blade, big: bool) {
         let m = b.style.moves();
         let step = if big || self.p.follow <= 0.0 { 0 } else { (self.p.row + 1) % m.row.len() as u8 };

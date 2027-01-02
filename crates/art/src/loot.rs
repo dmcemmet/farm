@@ -481,6 +481,7 @@ pub fn held(id: &str, tier: u8) -> Img {
     o
 }
 
+/// The icon of a charm or a find from the mine. None if it is neither.
 pub fn charm(id: &str) -> Option<Img> {
     let mut im = Img::new(16, 16);
     let cord = |im: &mut Img| {

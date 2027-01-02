@@ -20,6 +20,7 @@ const POSTS: [&str; 9] = [
 ];
 
 impl World {
+    /// Reads what is cut into one of the old boundary posts.
     pub(crate) fn read_post(&mut self, x: i32, y: i32) {
         let k = self.prop_at(self.p.map, x, y).map_or(0, |p| p.var as usize) % POSTS.len();
         self.ev.push(Ev::Note(POSTS[k].into()));
@@ -61,6 +62,7 @@ impl World {
             && (-1..=1).all(|a| (-1..=1).all(|b| !self.holes.contains(&(x + a, y + b))))
             && self.npc_near((x, y)).is_none()
     }
+    /// Saws a block out of the ice. The hole stays till morning.
     pub(crate) fn cut_ice(&mut self, x: i32, y: i32) {
         self.holes.insert((x, y));
         self.tire(SAW, 3);

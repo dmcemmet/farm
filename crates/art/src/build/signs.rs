@@ -20,6 +20,7 @@ const PAINT: &[(char, u32)] = &[
     ('T', 0x3c7c98),
 ];
 
+/// What is painted on a shop's sign.
 fn drawing(what: &str) -> &'static [&'static str] {
     match what {
         // a frothing tankard
@@ -293,6 +294,7 @@ pub fn bare(what: &str) -> bool {
     made(what).0 == Cut::Bare
 }
 
+/// A whole sign, hanging from its bracket.
 pub fn board(what: &str) -> Img {
     let d = drawing(what);
     let (dw, dh) = (d.iter().map(|r| r.len()).max().unwrap_or(0) as i32, d.len() as i32);
