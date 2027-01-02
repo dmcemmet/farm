@@ -503,6 +503,15 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         r.g.w.warp(Farm, 47, 23);
         r.run(1);
         want!(same(&r, Farm), "the farm shows last season's ground");
+        // and the night that the water went down
+        r.g.w.warp(Fen, 15, 5);
+        r.run(1);
+        r.g.w.warp(Town, 57, 47);
+        r.run(1);
+        r.g.w.flags.insert("fen_low".into());
+        r.g.w.warp(Fen, 15, 5);
+        r.run(1);
+        want!(same(&r, Fen), "Reedmere is still under water");
         Ok(())
     }),
     ("a new game never keeps the old ground", || {
