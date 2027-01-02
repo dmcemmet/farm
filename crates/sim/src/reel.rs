@@ -5,7 +5,7 @@ use crate::world::*;
 use crate::*;
 
 /// What each scene is called.
-pub const TITLES: [(&str, &str); 111] = [
+pub const TITLES: [(&str, &str); 123] = [
     ("arrival", "Arrival"),
     ("vesper_wakes", "Vesper Wakes"),
     ("works_begin", "The Argument in the Square"),
@@ -117,12 +117,24 @@ pub const TITLES: [(&str, &str); 111] = [
     ("built_reed_chapel", "E Flat"),
     ("built_reed_oake", "The Hatch"),
     ("built_reed_rest", "Thirty-One of Us"),
+    ("page_1", "A Bucket for Company"),
+    ("page_2", "The Soft Place by the Door"),
+    ("page_3", "The Window That Looks at the Tower"),
+    ("page_4", "Too Big a Fire for One"),
+    ("page_5", "What She Told the Hen"),
+    ("page_6", "Six Things to Do"),
+    ("silas_rounds", "Mr Penn's Pole"),
+    ("reed_school", "Five at Their Desks"),
+    ("hole_begins", "A Committee for the Hole"),
+    ("hole_ends", "Mind the Hole"),
+    ("nettie_count", "Sixty-Two and a Dog"),
+    ("fifth_ship", "Not Lost"),
 ];
 pub fn title(id: &str) -> &'static str {
     TITLES.iter().find(|t| t.0 == id).unwrap_or_else(|| panic!("scene {id} has no name")).1
 }
 /// The parts of the story, in the order that they're told.
-pub const PARTS: [&str; 11] = [
+pub const PARTS: [&str; 12] = [
     "The Lantern",
     "The matter of Mr Varley",
     "The lamp by the gate",
@@ -131,6 +143,7 @@ pub const PARTS: [&str; 11] = [
     "The man with two swords",
     "Nine lights",
     "Ten years",
+    "The long middle",
     "People",
     "The town mended",
     "Now and then",
@@ -139,7 +152,12 @@ pub const PARTS: [&str; 11] = [
 pub fn part(e: &EventDef) -> &'static str {
     let has = |e: &EventDef, k: &str| e.conds.iter().any(|c| c[0] == k);
     let flag = |e: &EventDef, f: &str| e.conds.iter().any(|c| c.get(1).is_some_and(|a| a.starts_with(f)));
-    if e.id.starts_with("varley") {
+    if e.id.starts_with("page_")
+        || e.id.starts_with("hole_")
+        || matches!(e.id.as_str(), "silas_rounds" | "nettie_count" | "fifth_ship")
+    {
+        "The long middle"
+    } else if e.id.starts_with("varley") {
         "The matter of Mr Varley"
     } else if e.id.starts_with("vault") {
         "The lamp by the gate"
@@ -197,6 +215,9 @@ pub fn stage(id: &str) -> World {
     w.weather = if w.season() == 3 { Weather::Snow } else { Weather::Sun };
     let hour = get("hour").and_then(|h| h.split('-').next()).and_then(|h| h.parse::<f32>().ok());
     w.min = hour.map_or(11.0, |h| h.max(7.0) + 1.0) * 60.0;
+    if e.id == "hole_ends" {
+        w.flags.insert("hole_dug".into());
+    }
     if e.id.starts_with("hunter") && e.id != "hunter_comes" {
         w.flags.insert("hunter_here".into());
     }

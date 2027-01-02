@@ -52,6 +52,7 @@ const CONTENTS: [(&str, &[(&str, &str, &str)]); 5] = [
             ("rebuilding", "Rebuilding", "Town ranks, repairs and new buildings"),
             ("museum", "The museum", "What Juniper is looking for"),
             ("inn", "Evenings at the inn", "Supper, Fridays and standing a round"),
+            ("company", "Supper, lamps and lessons", "Guests, a turn at the gate, Silas's round and the school"),
         ],
     ),
     (
@@ -256,6 +257,7 @@ pub fn pages() -> Pages {
             "rebuilding" => village::rebuilding(),
             "museum" => village::museum(),
             "inn" => village::inn(),
+            "company" => village::company(),
             "festivals" => village::festivals(),
             "quests" => story::quests(),
             "notices" => story::notices(),

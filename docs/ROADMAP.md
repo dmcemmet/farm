@@ -52,6 +52,6 @@ So: something large to spend money on and to look at afterwards (1.0), and then 
 
 ## 1.1: The Long Middle
 
-- [ ] Small stories for the years when nothing happened, from the gaps above. Odile's journal, one page for each thing mended in the farmhouse; Margery's other four ships; how many people Nettie has pulled out of the sea; a comic one for the whole town.
-- [ ] Rounds with Silas, a turn at the gate, supper for a neighbour.
-- [ ] More of the school: sit in on a lesson, and the children from Reedmere at the empty desks.
+- [x] Small stories for the years when nothing happened, from the gaps above. Odile's journal, one page for each thing mended in the farmhouse; Margery's other four ships; how many people Nettie has pulled out of the sea; a comic one for the whole town.
+- [x] Rounds with Silas, a turn at the gate, supper for a neighbour.
+- [x] More of the school: sit in on a lesson, and the children from Reedmere at the empty desks.

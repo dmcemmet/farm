@@ -43,6 +43,7 @@ pub(super) fn when(e: &EventDef) -> String {
             "seen" if a == "hush_found" => continue,
             "seen" => format!("after *{}*", name(a)),
             "ready" => "when Torsten thinks that you're ready".into(),
+            "since" if a.starts_with("page_day") => "twenty days later".into(),
             "since" => "three weeks after finding the Mausoleum".into(),
             "leg" => format!("during *{}*", sim::quests::quest("hunter").unwrap().title),
             "flag" => match a {
@@ -115,6 +116,7 @@ pub(super) fn story() -> String {
         ("The man with two swords", "Begins at your own gate, three weeks after you first see the Mausoleum, once Hesper has talked to the wall. You can't miss it. Whichever of the three things you have Sable and Torsten make, it's yours for the fight; and how you speak to her at the end of it is up to you. After that, the inn has [two lodgers](@/villagers.md) until spring."),
         ("Nine lights", "It begins at the south end of the Whisperwood, any evening after the first summer, and ends on the ice."),
         ("Ten years", "The town's own story goes on for ten years after you arrive."),
+        ("The long middle", "Small ones, for the years when nothing much happens. Odile left a page behind for each thing you mend in the farmhouse; Margery had four other ships; Nettie has been keeping count; and somebody has dug a hole in the square. Silas's leads to [something you can do any evening](@/company.md)."),
         ("People", "At so many hearts."),
         ("The town mended", "One for each job, the next time you pass by day."),
         ("Now and then", "A few that belong to no one in particular."),
@@ -178,6 +180,8 @@ fn waits(e: &sim::errand::Errand) -> String {
             _ if n == "f.fen_done" => format!("after *{}*", name("fen_lamps")),
             _ if n == "f.varley_named" => format!("after *{}*", name("varley_stone")),
             _ if n == "f.lantern_lit" || n == "lit" => "once the Lantern is lit".into(),
+            _ if n == "f.vault_done" => format!("after *{}*", name("vault_family")),
+            _ if n.starts_with("f.did_") => format!("after *{}*", sim::errand::errand(&n[6..]).title),
             _ => match n.strip_prefix("w.").or(n.strip_prefix("f.built_")).and_then(sim::works::site) {
                 Some(s) => format!("once *{}* is finished", s.title),
                 None => panic!("wiki: notice waits for {n}"),

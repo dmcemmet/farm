@@ -573,6 +573,9 @@ pub static POLISH: LazyLock<Catalogue> = LazyLock::new(|| {
             None => c.problems.push(format!("{file}: {l}")),
         }
     }
+    for (e, t) in crate::evenings::pairs() {
+        c.add("evenings.txt", e, t)
+    }
     for (e, t) in crate::post::pairs() {
         c.add("letters.txt", e, t)
     }

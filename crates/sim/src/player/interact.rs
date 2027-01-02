@@ -38,6 +38,12 @@ impl World {
         if self.guest_near(t) || self.friend_near(t) {
             return Some("Talk to Torsten".into());
         }
+        if let Some(k) = self.pupil_near(t) {
+            return Some(format!("Talk to {}", ["Lottie", "Wilf"][k]));
+        }
+        if self.lamp_for_me(t).is_some() {
+            return Some("Light the Lamp".into());
+        }
         if let Some(a) = self.animal_near(t) {
             return Some(format!("Pet {}", self.animals[a].name));
         }
@@ -85,7 +91,7 @@ impl World {
         }
         self.prop_at(m, t.0, t.1)
             .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed" | "wardrobe"))
-            .and_then(|p| prop_hint(&p.kind))
+            .and_then(|p| if p.kind == "quietbell" && self.gate_turn() { Some("Take a Turn") } else { prop_hint(&p.kind) })
             .map(|s| s.into())
     }
 
@@ -125,6 +131,12 @@ impl World {
         }
         if self.friend_near(t) {
             return self.meet_friend();
+        }
+        if let Some(k) = self.pupil_near(t) {
+            return self.ask_pupil(k);
+        }
+        if let Some(k) = self.lamp_for_me(t) {
+            return self.light_lamp(k);
         }
         if let Some(a) = self.animal_near(t) {
             return self.pet_animal(a);
@@ -267,6 +279,8 @@ impl World {
                 let k = k.to_string();
                 self.drain_prop(&k, x, y)
             }
+            "squarehole" => self.toast("A hole. It's three feet by two, and it has very good corners. There's a rope round it, and a biscuit in the bottom."),
+            "holesign" => self.toast("'MIND THE HOLE.' You look down. You can't help it."),
             "hurdle" => self.toast(if self.flag("fen_open") {
                 "The hurdle stands open. The cord is still tied round the top, in a bow."
             } else if self.seen_events.contains("fen_bell") {
@@ -313,6 +327,7 @@ impl World {
                 self.read_tablet(k as usize)
             }
             "bellshrine" => self.touch_altar(),
+            "quietbell" if self.gate_turn() => self.sit_by_bell(),
             "quietbell" if self.flag("quiet_bell") => self.toast("It has never rung. It's always warm."),
             "keeper" if m == MapId::Mine => self.toast("A woman made of stone. She's holding her lamp out to the next one."),
             "keeper" => self.ev.push(Ev::Note(
@@ -499,7 +514,10 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "roundbell" => "Ring the Bell",
         "buffet" => "Help Yourself",
         "stall" => "Browse",
-        "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" | "tablet" | "epitaph" | "margery" => "Read",
+        "squarehole" => "Look",
+        "holesign" | "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" | "tablet" | "epitaph" | "margery" => {
+            "Read"
+        }
         "whisperbowl" => "Listen",
         "namepost" | "drainmark" => "Read",
         "drainwheel" => "Turn",

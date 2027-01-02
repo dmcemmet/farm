@@ -57,6 +57,7 @@ Talks most about [Pim](../villagers/pim.md), [Juniper](../villagers/juniper.md),
 ### Notices
 
 - [Case Number Twelve](../notices.md#case): Look at the memorial for clues.
+- [Case Number Thirty-One](../notices.md#hole): Ask Alder if it was dug by a miner.
 
 ### Teaches you
 

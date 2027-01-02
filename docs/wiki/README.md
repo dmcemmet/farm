@@ -1,6 +1,6 @@
 # The Wickmere wiki
 
-Everything in *Lanterns of Wickmere*: 45 neighbours, 62 crops, 35 fish, 493 items, 122 recipes, 58 notices and 111 scenes.
+Everything in *Lanterns of Wickmere*: 45 neighbours, 62 crops, 35 fish, 493 items, 122 recipes, 64 notices and 123 scenes.
 
 > **Spoilers.** This wiki gives everything away. If you haven't lit the Long Lantern yet, [Getting started](start.md) and [Crops](crops.md) are safe.
 
@@ -39,6 +39,7 @@ Everything in *Lanterns of Wickmere*: 45 neighbours, 62 crops, 35 fish, 493 item
 | [Rebuilding](rebuilding.md) | Town ranks, repairs and new buildings |
 | [The museum](museum.md) | What Juniper is looking for |
 | [Evenings at the inn](inn.md) | Supper, Fridays and standing a round |
+| [Supper, lamps and lessons](company.md) | Guests, a turn at the gate, Silas's round and the school |
 
 ## What there is to do
 

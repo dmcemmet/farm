@@ -1097,6 +1097,7 @@ fn neighbours_jobs_can_all_be_finished() {
         "varley_here",
         "varley_over",
         "varley_named",
+        "vault_done",
         "fen_open",
         "fen_done",
     ] {
@@ -1104,14 +1105,14 @@ fn neighbours_jobs_can_all_be_finished() {
     }
     w.finish_works(&[]);
     w.finish_reed();
-    w.day = 144; // a Friday in the second year, with everybody about
+    w.day = 459; // a Friday in the fifth year, with everybody about
     for i in 0..w.npcs.len() {
         w.stats.insert(format!("tale_{i}"), 1);
     }
     w.pin_notices();
-    // one each, and those that belong to somebody's story
-    assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len());
-    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 13);
+    // one each, those that belong to somebody's story, and Juniper's five long ones
+    assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len() + 5);
+    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 14);
     for i in 0..DATA.npcs.len() {
         assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id)
     }

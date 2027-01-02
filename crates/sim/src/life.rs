@@ -612,10 +612,14 @@ impl World {
         if self.npcs.iter().enumerate().any(|(i, n)| n.map == self.p.map && n.tile() == (x, y) && !self.npc_hidden(i)) {
             return self.toast("That one's taken.");
         }
+        if self.p.map == MapId::School && self.pupils().any(|p| p.2 == (x, y)) {
+            return self.toast("That one's taken.");
+        }
         self.p.seat = Some((self.p.x, self.p.y));
         self.p.x = x as f32 * TILE + 8.0;
         self.p.y = y as f32 * TILE + 13.0;
         self.p.dir = d;
         self.sfx("sit");
+        self.lesson_begins()
     }
 }

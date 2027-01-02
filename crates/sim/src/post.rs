@@ -23,6 +23,8 @@ enum When {
     Eve(&'static str),
     Thanks,
     Said,
+    /// Somebody would like to be asked to supper.
+    Supper,
 }
 pub struct Letter {
     pub id: &'static str,
@@ -51,6 +53,7 @@ static LETTERS: LazyLock<Vec<Letter>> = LazyLock::new(|| {
                 "fest" => When::Eve(arg),
                 "thanks" => When::Thanks,
                 "said" => When::Said,
+                "supper" => When::Supper,
                 _ => panic!("bad letter: {l}"),
             },
             gift: f[2].split_once(':').map(|(i, n)| (it(i), n.parse().unwrap())),
@@ -179,6 +182,14 @@ impl World {
             self.post.mail.remove(k);
         }
     }
+    pub(crate) fn ask_to_supper(&mut self, from: usize) {
+        let n = LETTERS.iter().filter(|l| l.when == When::Supper).count();
+        let k = self.rng.below(n);
+        self.letter("supper", k, from);
+        // it travels with the rest of the morning's post
+        let m = self.post.mail.remove(0);
+        self.post.bag.push(m)
+    }
     /// The morning's round: cards to the town, and letters to the farm.
     pub(crate) fn postman(&mut self) {
         let before = self.post.mail.len();
@@ -203,7 +214,7 @@ impl World {
                 // no more than one of these a day
                 When::Hearts(n) => !friendly && self.npcs[from].hearts() >= n && !self.post.came.contains(l.id),
                 When::Eve(f) => DATA.fests.iter().any(|d| d.id == f && (d.season, d.day) == tomorrow),
-                When::Thanks | When::Said => false,
+                When::Thanks | When::Said | When::Supper => false,
             };
             if come {
                 friendly |= matches!(l.when, When::Hearts(_));

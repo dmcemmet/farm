@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-58 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
+64 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -359,6 +359,60 @@ From [Joan](villagers/joan.md), once *Five Hooks in a Row* is finished.
 
 **Reward:** 900g, <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) ×2
 
+### <a id="count"></a>How Many
+
+From [Juniper](villagers/juniper.md), from Spring 1, year 4.
+
+> For my chapter on the harbour: how many people has Nettie Crabbe pulled out of the sea? I've asked her. She told me to mind my ink. - J. Quill
+
+1. Ask Nettie how many people she's pulled out of the sea. *(Talk to [Nettie](villagers/nettie.md))*
+2. Ask Ottilie if it's in the harbour log. *(Talk to [Ottilie](villagers/ottilie.md))*
+3. Ask Cass if he knows of any that aren't in the log. *(Talk to [Cass](villagers/cass.md))*
+4. Ask Dot who has come in by her back door, wet. *(Talk to [Dot](villagers/dot.md))*
+5. Tell Nettie that it's sixty-two. *(Talk to [Nettie](villagers/nettie.md))*
+6. Take the number to Juniper. *(Talk to [Juniper](villagers/juniper.md))*
+
+**Reward:** 1500g, <img src="img/items/aquamarine.png" alt="" width="24">&nbsp;[Aquamarine](items.md#aquamarine) ×2
+
+### <a id="ship1"></a>The Patience
+
+From [Juniper](villagers/juniper.md), after *A Good One*, from Spring 1, year 3.
+
+> Margery Quill had five ships. I know what became of one. Somebody must remember the other four. - J. Quill
+
+1. Ask Ottilie to look up the Patience. *(Talk to [Ottilie](villagers/ottilie.md))*
+2. Ask Dot if her family ever bought a ship. *(Talk to [Dot](villagers/dot.md))*
+3. Ask Bram about the beams at the inn. *(Talk to [Bram](villagers/bram.md))*
+4. Tell Juniper where the Patience is. *(Talk to [Juniper](villagers/juniper.md))*
+
+**Reward:** 900g, <img src="img/items/sashimi.png" alt="" width="24">&nbsp;[Sashimi](items.md#sashimi) ×2
+
+### <a id="ship3"></a>The Button
+
+From [Silas](villagers/silas.md), after *The Good Receipt*, from Fall 1, year 4.
+
+> The young lady at the museum asked where the smallest one went. I know. I've been meaning to say. - S. Garrow
+
+1. Ask Silas about the Button. *(Talk to [Silas](villagers/silas.md))*
+2. Ask Greta what was made out of the Button's iron. *(Talk to [Greta](villagers/greta.md))*
+3. Look low down on the lamp by the graveyard gate. *(Go to [Wickmere Town](places.md#town), by the graveyard gate)*
+4. Tell Silas what he's been climbing. *(Talk to [Silas](villagers/silas.md))*
+
+**Reward:** 900g, <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×2
+
+### <a id="ship4"></a>The Other Patience
+
+From [Juniper](villagers/juniper.md), after *The Button*, from Spring 1, year 5.
+
+> There's one ship left on my list. Margery called her the Other Patience. She wrote, 'I've run out of the first.' After that there's nothing. - J. Quill
+
+1. Ask Ottilie when the Other Patience was last seen. *(Talk to [Ottilie](villagers/ottilie.md))*
+2. Ask Mr Varley if he can find a ship. *(Talk to [Mr Varley](villagers/varley.md))*
+3. Ask Jory to scrape some paint, quietly. *(Talk to [Jory](villagers/jory.md))*
+4. Tell Juniper that the Other Patience comes in every Friday. *(Talk to [Juniper](villagers/juniper.md))*
+
+**Reward:** 1500g, <img src="img/items/aquamarine.png" alt="" width="24">&nbsp;[Aquamarine](items.md#aquamarine)
+
 ## Harbour Notices
 
 ### <a id="boat"></a>Something That Floats
@@ -445,6 +499,19 @@ From [Finn](villagers/finn.md), once *The Net Loft* is finished, after 1 chapter
 3. Tell Finn that he can come up after four. *(Talk to [Finn](villagers/finn.md))*
 
 **Reward:** <img src="img/items/feather.png" alt="" width="24">&nbsp;[Down Feather](items.md#feather) ×3, <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float)
+
+### <a id="ship2"></a>The Good Receipt
+
+From [Ottilie](villagers/ottilie.md), after *The Patience*, from Winter 1, year 3.
+
+> The third step of the jetty is to be mended. Before anybody nails anything, I want to know what's underneath it. - O. Crane
+
+1. Ask Jory what he's seen under the jetty. He's been there often enough. *(Talk to [Jory](villagers/jory.md))*
+2. Ask Maren to look at Jory's whale. *(Talk to [Maren](villagers/maren.md))*
+3. Ask Nettie who would sink a good ship on purpose. *(Talk to [Nettie](villagers/nettie.md))*
+4. Bring Ottilie 5 hardwood for the step. *(Bring <img src="img/items/hardwood.png" alt="" width="24">&nbsp;[Hardwood](items.md#hardwood) ×5 to [Ottilie](villagers/ottilie.md))*
+
+**Reward:** 900g, <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float)
 
 ## Pinned Up at the Inn
 
@@ -730,3 +797,16 @@ From [Hobb](villagers/hobb.md), from Spring 2, year 1.
 4. Go in at the brick arch by the landing in Reedmere, and shut the gate. Three wheels on the walls move the water, and where it stands decides where you can walk.
 
 **Reward:** 1500g, <img src="img/items/smoked_eel.png" alt="" width="24">&nbsp;[Smoked Eel](items.md#smoked_eel) ×3
+
+### <a id="hole"></a>Case Number Thirty-One
+
+From [Poppy](villagers/poppy.md), from Spring 2, year 1.
+
+> Somebody dug that hole. I can't ask questions myself, because I'm on the committee. - P.
+
+1. Ask Alder if it was dug by a miner. *(Talk to [Brother Alder](villagers/alder.md))*
+2. Ask Greta whose spade it was. *(Talk to [Greta](villagers/greta.md))*
+3. Ask Bram if he dug the hole. *(Talk to [Bram](villagers/bram.md))*
+4. Tell Poppy who dug the hole. *(Talk to [Poppy](villagers/poppy.md))*
+
+**Reward:** 600g, <img src="img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](items.md#apple_pie)

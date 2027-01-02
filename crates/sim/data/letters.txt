@@ -69,3 +69,11 @@ Thank you for the card. It arrived slightly chewed. I've decided that makes it m
 [happy]There was a card in my post, with your name in it. Thank you. I've stood it by the window. = [happy]W mojej poczcie była kartka z twoim imieniem. Dziękuję. Stoi przy oknie.
 [said] - | said | -
 [happy]A card! A real one, with a stamp and everything. You are kind. = [happy]Kartka! Prawdziwa, ze znaczkiem i w ogóle. Bardzo to miłe.
+[supper] - | supper | -
+Are you in on Wednesday evening? I'd like to come to supper. I'll be there after six. Anything hot will do, and I'll wash up. = Będziesz w domu w środę wieczorem? Chętnie wpadnę na kolację. Przyjdę po szóstej. Byle coś ciepłego, a naczynia zmywam ja.
+[supper] - | supper | -
+I walked past your place last night and there was a light in the kitchen, and it looked nice. May I come and sit in it? Wednesday, after six. = Wczoraj wieczorem w twojej kuchni się świeciło. Z drogi wyglądało to bardzo przyjemnie. Można przyjść i posiedzieć? W środę, po szóstej.
+[supper] - | supper | -
+I've decided that we don't see enough of each other. I'm coming to supper on Wednesday. If you're out, I'll come another time. = Uznajmy, że za rzadko się widujemy. W środę przychodzę na kolację. Jak nikogo nie zastanę, przyjdę kiedy indziej.
+[supper] - | supper | -
+It's my turn to cook, and I don't want to. Would you have room for one more on Wednesday evening? I'll bring something. It won't be food. = Dziś moja kolej na gotowanie, a tak mi się nie chce. Znajdzie się w środę wieczorem miejsce dla jednej osoby? Coś przyniosę. Nie będzie to jedzenie.

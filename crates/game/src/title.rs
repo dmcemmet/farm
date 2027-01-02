@@ -403,11 +403,15 @@ fn create(cx: &mut Cx, tm: &mut TitleMem, she: &mut bool, next: &mut Page, act: 
 /// The parts of the story down the left, and the scenes in one of them on the right.
 fn scenes(cx: &mut Cx, part: &mut usize, next: &mut Page) -> Option<usize> {
     use sim::reel;
-    let a = r(cx.w() / 2 - 196, cx.h() / 2 - 107, 392, 214);
+    // as tall as the list of parts needs
+    const ROW: i32 = 15;
+    let n = reel::PARTS.len();
+    let tall = n as i32 * ROW;
+    let a = r(cx.w() / 2 - 196, (cx.h() - tall - 46) / 2, 392, tall + 46);
     cx.window(a, "Cutscenes");
     let b = a.inset(11);
     for (i, t) in reel::PARTS.iter().enumerate() {
-        let row = r(b.x, b.y + 7 + i as i32 * 17, 146, 16);
+        let row = r(b.x, b.y + 7 + i as i32 * ROW, 146, ROW - 1);
         let q = cx.row(key("part", &[i as u32]), row);
         if q.click {
             *part = i
@@ -415,18 +419,18 @@ fn scenes(cx: &mut Cx, part: &mut usize, next: &mut Page) -> Option<usize> {
         if *part == i && !q.hot {
             cx.fill(row, 0x28d8c8a4)
         }
-        cx.text_fit(row.x + 6, row.y + 4, row.w - 12, t, if *part == i { INK } else { SOFT })
+        cx.text_fit(row.x + 6, row.y + 3, row.w - 12, t, if *part == i { INK } else { SOFT })
     }
     let v: Vec<_> = sim::DATA.events.iter().enumerate().filter(|e| reel::part(e.1) == reel::PARTS[*part]).collect();
-    let la = r(b.x + 156, b.y + 7, b.w - 158, 170);
+    let la = r(b.x + 156, b.y + 7, b.w - 158, tall);
     let mut pick = None;
-    let s = cx.list(&format!("sc{part}"), la, v.len(), 10);
-    for (k, (i, e)) in v.iter().enumerate().skip(s).take(10) {
-        let row = r(la.x, la.y + (k - s) as i32 * 17, la.w - 8, 16);
+    let s = cx.list(&format!("sc{part}"), la, v.len(), n);
+    for (k, (i, e)) in v.iter().enumerate().skip(s).take(n) {
+        let row = r(la.x, la.y + (k - s) as i32 * ROW, la.w - 8, ROW - 1);
         if cx.row(key(&format!("sc{part}"), &[k as u32]), row).click {
             pick = Some(*i)
         }
-        cx.text_fit(row.x + 6, row.y + 4, row.w - 12, reel::title(&e.id), INK)
+        cx.text_fit(row.x + 6, row.y + 3, row.w - 12, reel::title(&e.id), INK)
     }
     if cx.button("bk", r(b.x + b.w / 2 - 40, b.y2() - 15, 80, 17), "Back") || cx.inp.hit(Act::Back) {
         *next = Page::Main

@@ -52,6 +52,7 @@ bram.7: Rano sztywnieją mu ręce. Rowan udaje, że nie radzi sobie z mierzeniem
 bram.8: Ślubu z Ottilie nie planują. Wieczorem siedzą na dwóch krzesłach, a o dziesiątej on wraca do siebie.
 bram.9: Rowan zapytał, czy jego uczniowie mogą pracować przy stole Ilse. Teraz siedzą przy nim dzieci i wreszcie ma rysy.
 bram.10: Po dziesięciu latach przyszedł sprawdzić próg, który kiedyś zrobił w twoim domu. Ani drgnął.
+bram.f.hole_sign: Bram zasiadał w Komisji do spraw Dziury cały tydzień, zanim ktoś go zapytał, czy to on ją wykopał.
 caspian.1: Caspian ma piosenkę o Wickmere, która składa się z dwóch zwrotek i dziury. Co roku zamierza wyjechać przed jesienią.
 caspian.2: Okazało się, że Dot nigdy nie policzyła mu za pokój. Przez dwa lata wpisywała go w rachunki jako „rozrywkę”.
 caspian.3: Miał spakowaną torbę na poranny dyliżans. Trzyma się zasady, żeby wyjeżdżać, póki ludzie klaszczą, i nigdy nie słyszeć, jak przestają.
@@ -187,6 +188,7 @@ juniper.7: Ktoś napisał jej bez podpisu, że na stronie dwusetnej jest błąd.
 juniper.8: W kieszeni starego płaszcza ojca był rysunek, który zrobiła, mając pięć lat. Barnaby ma na nim po dziewięć palców u każdej ręki.
 juniper.9: Jedna gablota w jej muzeum zawsze stała pusta. Trzymała ją na coś ważnego i nie sądzi już, żeby to miało wyjść z ziemi.
 juniper.10: Książka jest już wydrukowana. Juniper przez cały dzień była nieszczęśliwa, a potem kupiła nowy zeszyt.
+juniper.f.did_ship1: Dach gospody „Pod Latarnią” trzyma się na statku. Juniper przez godzinę leżała na podłodze i na niego patrzyła.
 linnea.1: Szary notes Linnei jest o jednym pacjencie, chłopcu z miasta. Zrobiła wszystko jak należy i to nie wystarczyło.
 linnea.2: Oddała tonik Sable do badania. To miód i tymianek. Złościło ją, że działa.
 linnea.3: Szpital w mieście zaproponował jej oddział na sześćdziesiąt łóżek i w tym rachunku nie umiała znaleźć błędu.
@@ -237,6 +239,7 @@ nettie.7: Pierwszy raz poszła pod pomnik i powiedziała Ingrid, że jej dziewcz
 nettie.8: Prawdziwa historia o wielorybie jest taka, że miała dziewiętnaście lat, skończyła się woda i już się poddała. Był przy niej całą noc, a rano zawiał wiatr.
 nettie.9: Maren jeszcze raz zabrała ją za przylądek. Nie chciała steru. Wolała zobaczyć, dokąd popłynie Maren.
 nettie.10: Nie widzi już horyzontu. Dała ci swoją lunetę i opowiadasz jej, co tam widać.
+nettie.f.did_count: Nettie wyciągnęła z morza sześćdziesiąt dwie osoby i psa. Zawsze wiedziała, ile to nie jest.
 oswin.1: Oswin mówi pszczołom o wszystkim, tylko nie o tym, że się boi, że znudził się Minie.
 oswin.2: Miał na dożynki dobry miód. Ale kiedy wywołują twoje nazwisko, wszyscy na ciebie patrzą. Rok wcześniej wrócił do domu i położył się na podłodze.
 oswin.3: Mina nie ukrywała niczego strasznego. Dała go do swojej powieści, w pelerynie, i powiedziała, że opisała tylko to, co widzi.
@@ -257,6 +260,7 @@ ottilie.7: Egzaminowała go jedenaście godzin, a potem wbiła mu w książeczk�
 ottilie.8: Jej matka śpiewała przy tym biurku aż do nocy, kiedy wszystko ucichło. Stary marynarz nauczył Ottilie tej melodii.
 ottilie.9: Chorowała cztery dni, a port działał bez niej. Trochę trwało, zanim zrozumiała, że to dobra wiadomość.
 ottilie.10: Na stanowisku numer cztery stoi łódź, którą zbudowało pół miasteczka. Jest twoja.
+ottilie.f.did_ship2: Pomost, który zamiata Ottilie, to statek wypełniony kamieniami i zatopiony celowo. Mówi, że to sporo wyjaśnia.
 percival.1: Raz w roku Percival czyta pustym krzesłom starą listę uczniów i po każdym nazwisku robi przerwę, na wypadek gdyby ktoś odpowiedział.
 percival.2: To on wkładał kwiaty do książek z biblioteki, w dziale z poezją.
 percival.3: Wren napisała na marginesie: „Strona dziewięćdziesiąt jeden”. Był tam wiersz o czajniku, więc poszedł po czajnik osiemnaście kilometrów. Ona ma ich cztery.
@@ -267,6 +271,7 @@ percival.7: Pewnego roku, kiedy na starej liście doszedł do Thomasa Marlowa, k
 percival.8: Zaproponowano mu szkołę na sześciuset uczniów. Rano nie dałby rady ich policzyć, więc został.
 percival.9: Poppy, Pim i Finn wyjechali. Zachował ich pierwsze tabliczki i nigdy nie poprawił napisu „JESTEM MEWOM”.
 percival.10: Po dziesięciu latach cała jego klasa zapytała cię, czego najważniejszego udało ci się nauczyć, a potem zrobił przerwę.
+percival.f.reed_pupils: Percival ma teraz w ławkach pięcioro uczniów. Strona dla mokradeł była pusta tak długo, że skrzypiała.
 pim.1: Pim trzyma w słoiku po dżemie bardzo małego śluza imieniem Derek. Przyszedł rurą i nikt go nie zapytał, czy jest zły.
 pim.2: Mówi, że ma kolegę, który boi się ciemności. Najgorzej, kiedy ciemność na ciebie patrzy.
 pim.3: Oddał swój kocyk, Gordona, chłopcu ze statku, który nie miał nic.
@@ -329,6 +334,8 @@ silas.7: Zaprosił cię na kolację i pierwszy raz od dziewiętnastu lat zdjął
 silas.8: Isolde powiedziała, że boli ją ramię, i poprosiła, żeby raz to on zapalił Wysoką Latarnię. Ramieniu nic nie było.
 silas.9: Miasteczko zrobiło mu nową drabinę. Pod szczeblami są imiona wszystkich, tam, gdzie widzi je tylko on.
 silas.10: Na końcu obchodu dał ci zapałki pana Penna i ostatnia lampa była twoja.
+silas.f.rounds: Silas pożyczył ci drążek starego pana Penna, żeby jadać ciepłe kolacje. Ostatnią lampę dalej zapala sam.
+silas.f.did_ship3: Uliczne lampy odlano z żelaza najmniejszego statku Margery Quill. Silas całe życie wspina się na jego maszt.
 sunniva.1: Sunniva ma stary obraz z plamą złota na niebie nad Cyplem Latarni. Nie umiała powiedzieć, skąd się tam wzięła.
 sunniva.2: Traci wzrok, od brzegów do środka. Posoliła Ambrose'owi herbatę, a on ją wypił i wiedziała, że on wie.
 sunniva.3: Zrobiła listę rzeczy, na które chce jeszcze popatrzeć: port, szron i śpiący Ambrose.

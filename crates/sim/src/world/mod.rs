@@ -863,6 +863,7 @@ impl World {
         self.tick_life(dt);
         self.tick_lamps(dt);
         self.tick_post();
+        self.tick_supper();
         self.tick_banter(dt);
         self.tick_errands();
         self.tick_animals(dt);

@@ -67,3 +67,4 @@ Talks most about [Cass](../villagers/cass.md), [Bram](../villagers/bram.md), [Jo
 ### Notices
 
 - [Regulations, Section Nine](../notices.md#berth): Bring Ottilie 1 cloth for lamp wicks.
+- [The Good Receipt](../notices.md#ship2): Ask Jory what he's seen under the jetty. He's been there often enough.
