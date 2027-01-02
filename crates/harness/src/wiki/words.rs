@@ -75,7 +75,7 @@ pub const PLACES: [(&str, &str); 48] = [
     ("smithy", "Emeric sells ore and coal, opens geodes for 25g, and reworks your tools."),
     ("carpenter", "Bram builds your house, coop and barn bigger. Rowan's owls are behind the timber stack."),
     ("clinic", "Tea, honey and a talking-to from Doctor Frost."),
-    ("museum", "Glass cases, most of them waiting for something. [What Juniper would like](@/museum.md)."),
+    ("museum", "Five rooms of cases, most of them waiting for something. [What Juniper would like](@/museum.md)."),
     ("manor", "Barnaby, Hesper and Juniper Quill, and a study with a locked drawer."),
     ("ranch", "Buy animals, hay and heart treats from Hollis. Edda's loom is in the next room."),
     ("beachhut", "Half a boat and two people who argue about it."),
@@ -255,10 +255,11 @@ pub const LATE: [(&str, &str); 31] = [
 ];
 
 /// What there is to do at a festival, and what comes of it, by kind.
-pub const FESTIVALS: [(&str, &str); 8] = [
+pub const FESTIVALS: [(&str, &str); 9] = [
     ("hunt", "Find nine straw dolls about the town in a minute. Four or more earn strawberry seeds. Seven or more earn the Sprig Crown, ten seeds and 1000g."),
     ("dance", "Ask somebody to dance. They'll say yes at 3 hearts or more, and it brings you a good deal closer."),
     ("potluck", "Put one dish in the pot. The better it is, the more everybody you've met likes you. Something inedible does the opposite. Rich dishes such as pies, cheese boards and risotto do best."),
+    ("stars", "Stars come down all round you for three quarters of a minute. Stand where one lands before it goes out, and it's yours. You go home with one Star Stone whatever happens, and up to four more. Or lie in the grass and watch. Everybody you've met likes you a little better for having been there."),
     ("lights", "Float a lamp for everyone the sea kept. There's nothing to win, and everybody you've met thinks a little better of you."),
     ("fair", "Your nine most valuable things are judged on price, quality and variety. 75 points takes first place (2500g and a Heart Crystal), 50 second (1000g), 30 third (500g)."),
     ("maze", "Follow six wisps through the dark. Five or more earn a moonstone and two lanternbloom seeds."),

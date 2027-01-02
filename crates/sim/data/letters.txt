@@ -45,6 +45,8 @@ Tomorrow is the Sprig Festival, in the town, from nine until three. There are ni
 The Blossom Dance is tomorrow, in the Whisperwood, from nine until three. Wear shoes that you can bear to have stepped on. = Jutro Taniec Kwiatów w Szeptoborze, od dziewiątej do piętnastej. Załóż buty, których nie będzie żal, gdy ktoś na nie nadepnie.
 [tideglow] gus | fest:tideglow | -
 TIDEGLOW FEAST! Tomorrow, on the beach, from nine! Bring something for the pot! Something GOOD! Last year somebody put in a shoe! = UCZTA PRZYPŁYWU! Jutro, na plaży, od dziewiątej! Przynieś coś do garnka! Coś DOBREGO! W zeszłym roku ktoś wrzucił but!
+[stars] sable | fest:stars | -
+Tomorrow night the stars come down. Be up on the ridge, by my telescope, after eight. Bring nothing. Well, bring a blanket. Barnaby will bring a speech. Ignore it. = Jutro w nocy spadają gwiazdy. Przyjdź po dwudziestej na grań, do mojego teleskopu. Nic nie bierz. No, koc weź. Barnaby weźmie przemówienie. Nie zwracaj uwagi.
 [lanterns] nettie | fest:lanterns | -
 We float the lamps tomorrow night, on the beach, from seven. Ye don't need to bring anythin'. Just whoever ye're thinkin' of. = Jutro wieczorem puszczamy lampy na wodę, na plaży, od dziewiętnastej. Nic nie trzeba brać. Tylko tego, o kim myślisz.
 [fair] barnaby | fest:fair | -

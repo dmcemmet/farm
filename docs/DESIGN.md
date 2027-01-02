@@ -156,6 +156,12 @@ Ansell Tarn, who had the hill before the Night, left a bottle on every step in t
 
 The scenes are `hill_*` and `built_press`. What each of them waits for is a condition of its own, `hill cleared:n`, `planted:n`, `bearing:n` or `wine:n`.
 
+### The museum and the insects
+
+`museum.rs`, `data/museum.txt`. Five rooms and a case in them for each set. A thing belongs to one set and has its own place in the case, so that giving it away is how you get to see it every day. The reward comes for a finished set, and not for a count, because "the other two fish in this case" is something a player can go and look for. Cases are filled at the desk or at any case, and old saves are paid for whatever was already finished. `the_museum_has_a_place_for_everything` checks that no fish, gem, ore, relic or insect has been left out.
+
+`bugs.rs`, `data/bugs.txt`. Insects are there from the first day, and until the net is found they can only be looked at. They throw their own dice, so that they change nothing else in the world. Each season has at least a dozen above ground, winter too. The net costs no energy and a miss costs nothing.
+
 ### The long middle
 
 `evenings.rs`, `data/evenings.txt`. Ten-year runs had whole seasons in which nothing new was said to the player, mostly in the second, third and fifth years. Small stories fill them (`page_*`, `silas_rounds`, `hole_*`, `nettie_count`, `ship1` to `ship4`), and four things can be done over and over: a guest to supper, a turn by the bell, eight of Silas's lamps, and a lesson.

@@ -232,3 +232,22 @@ fn money_and_endings_are_written_one_way() {
     walk(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data"), &mut bad);
     assert!(bad.is_empty(), "{bad:#?}");
 }
+
+#[test]
+fn junipers_presents_are_in_polish() {
+    use sim::world::*;
+    let mut w = World::new(7, "A", "B", Avatar::default());
+    for s in sim::museum::SETS.iter() {
+        w.museum.extend(s.items.iter().map(|i| i.key().to_string()))
+    }
+    w.settle_sets();
+    let notes: Vec<String> = w.ev.drain(..).filter_map(|e| if let Ev::Note(s) = e { Some(s) } else { None }).collect();
+    assert_eq!(notes.len(), sim::museum::SETS.len() + sim::museum::WINGS.len());
+    set(Lang::Polish, true);
+    for n in &notes {
+        let t = tr(n);
+        assert!(t.contains("Od Juniper: ") && !t.contains(" the ") && !t.contains("finished"), "{t}");
+    }
+    assert!(tr("Among the trees. Spring, Fall. Towards evening.").contains("Wiosna"));
+    set(Lang::English, true);
+}

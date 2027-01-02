@@ -28,6 +28,15 @@ pub const LABELS: [&str; 5] = [
     "A clay bead, sealed with lampkeepers' wax. There's one seed inside, and it's warm.\n\nA line runs round the outside in small, careful script. 'For whoever comes after us. It only ever wanted soil.'",
 ];
 
+/// What the miners and the lampkeepers left behind, by stretch of the mine. A spade never turns these up.
+pub const BELOW: [&[&str]; 5] = [
+    &["lunch_tin", "brass_tally"],
+    &["shift_whistle", "stone_snail"],
+    &["canary_cage", "amber_gnat"],
+    &["wick_shears"],
+    &["keepers_seal"],
+];
+
 /// Kinds of thing to search.
 pub const PACK: u8 = 0;
 pub const BOX: u8 = 1;
@@ -117,6 +126,13 @@ impl World {
         self.xp(S_ARCH, 6 + floor / 5);
         let mut r = Rng::mix(&[self.seed, self.day as u64, floor as u64, x as u64, y as u64, 23]);
         self.old_seeds(x, y, [0.1, 0.35, 0.16][kind.min(2) as usize]);
+        // dice of its own, so that the rest of what's in here is what it always was
+        let mut d = Rng::mix(&[self.seed, self.day as u64, floor as u64, x as u64, y as u64, 31]);
+        let here = BELOW[if self.in_drains() { 1 } else { b as usize }];
+        let new: Vec<&str> = here.iter().copied().filter(|i| !self.found_before(i)).collect();
+        if d.chance(if new.is_empty() { 0.06 } else { 0.4 }) {
+            self.drop_at(x, y, Stack::new(it(d.pick(if new.is_empty() { here } else { &new })), 1))
+        }
         let ore = ["copper_ore", "iron_ore", "silver_ore", "gold_ore", "glimmer_ore"][b as usize];
         let bar = ["copper_bar", "iron_bar", "silver_bar", "gold_bar", "glimmer_bar"][b as usize];
         let gem: &[&str] = [

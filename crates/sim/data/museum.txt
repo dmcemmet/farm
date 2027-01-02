@@ -1,0 +1,67 @@
+# What the museum has a place for, in sets. Juniper gives you something for every set you finish.
+# id | wing | name | where its case stands, x,y | what goes in it | reward
+# - what Juniper says when it's finished = the same in Polish
+pockets|relics|Lost Out of Pockets|23,2|clay_doll,bone_flute,rusted_key,silver_locket,glass_float|g:800
+- Somebody patted every pocket they had and said, 'But I had it a minute ago.' I've put that on the card. = Ktoś klepał się po wszystkich kieszeniach i mówił: „Przecież przed chwilą tu było”. Tak napisałam na karcie.
+keepers|relics|The Lampkeepers|36,2|old_coin,carved_tablet,moth_idol,wick_shears,keepers_seal|mana_drop:1
+- They were ordinary people with a very large lamp. I've always thought so, and now I can show it. = To byli zwykli ludzie z bardzo dużą lampą. Zawsze tak myślałam, a teraz mogę to pokazać.
+shift|relics|The Last Shift|23,6|miners_lamp,lunch_tin,brass_tally,canary_cage,shift_whistle|gold_bar:2
+- Greta came in and stood here for an hour. Then she moved the lunch tin a little to the left. So that's where it goes. = Greta przyszła i stała tu godzinę. Potem przesunęła pudełko na obiad odrobinę w lewo. Czyli tam jest jego miejsce.
+before|relics|Before Anybody|36,6|fossil_fern,ancient_seed,dragon_tooth,stone_snail,amber_gnat|geode:5
+- None of these ever met a person. I try to be quiet near them. It seems only polite. = Żadne z nich nigdy nie spotkało człowieka. Staram się być przy nich cicho. Tak chyba wypada.
+
+ores|stones|Five Metals|1,13|copper_ore,iron_ore,silver_ore,gold_ore,glimmer_ore|coal:30
+- Emeric tells me I've hung the iron upside down. I asked him how he knows. He said, 'It looks uncomfortable.' = Emeric twierdzi, że żelazo leży do góry nogami. Zapytałam, skąd wie. „Widać, że mu niewygodnie”, powiedział.
+common|stones|Common Enough|8,13|quartz,topaz,amethyst,aquamarine,geode|g:1000
+- The card says 'Common Enough'. People read it, and then they stay for ten minutes. I'm rather pleased with that card. = Na karcie stoi „Dość pospolite”. Ludzie czytają, a potem stoją tu dziesięć minut. Jestem z tej karty bardzo dumna.
+precious|stones|Under Lock and Key|15,13|jade,emerald,ruby,diamond,moonstone|heart_crystal:1
+- I ought to lock this one. I've bought a lock. I've put the key somewhere extremely safe, and now I can't lock it. = Tę gablotę powinnam zamykać. Kupiłam kłódkę. Klucz schowałam w wyjątkowo bezpiecznym miejscu i teraz nie mam czym zamknąć.
+sky|stones|From the Sea and the Sky|8,17|sea_shell,coral,sea_glass,star_stone|starlight_jelly:2
+- One end of the case was washed up, and the other end fell down. Sable has asked to visit the other end. = Jedną połowę tej gabloty wyrzuciło morze, a druga spadła z nieba. Sable prosi o pozwolenie na odwiedziny u tej drugiej.
+
+bank|fish|From the Bank|1,2|minnow,sunny,carp,bluegill,catfish|bait:30
+- Finn has named all of them. They're all called Steve. = Finn dał im imiona. Wszystkie nazywają się Stefan.
+river|fish|Against the Current|8,2|trout,salmon,grayling,crayfish,eel|g:800
+- I point them upstream. Otherwise they look lost. = Ustawiam je pod prąd. Inaczej wyglądają, jakby się zgubiły.
+reeds|fish|Mud and Reeds|15,2|tench,fen_eel,bell_perch|g:600
+- There's real mud at the bottom. I carried it from the fen in a hatbox. It's no longer a hatbox. = Na dnie jest prawdziwy muł. Przyniosłam go z bagien w pudle na kapelusze. To już nie jest pudło na kapelusze.
+ice|fish|Under the Ice|1,5|icefish,snowtrout,burbot,pike,sturgeon|stamina_fruit:1
+- I keep the window open for them. Visitors are asked to bring a coat. = Trzymam dla nich otwarte okno. Zwiedzających prosi się o wzięcie płaszcza.
+quay|fish|Off the Quay|8,5|sardine,flounder,mackerel,seabream,garfish|fish_pie:3
+- Nettie came to look. She said, 'Aye, that's supper.' It's the nicest thing she's ever said about the museum. = Nettie przyszła popatrzeć. „No, obiad jak się patrzy”, powiedziała. Nic milszego o muzeum jeszcze od niej nie usłyszałam.
+deep|fish|Deep Water|15,5|tuna,cod,lobster,octopus,squid|stamina_fruit:1
+- The octopus moves the stones about at night. I've started leaving it a few extra. = Ośmiornica przestawia w nocy kamienie. Zaczęłam jej podrzucać parę na zapas.
+sting|fish|Do Not Touch|1,8|puffer,moonray,thornback|g:1200
+- The sign says 'Do Not Touch'. Pim asked which part. I said, 'All of it, Pim.' = Na tabliczce jest „Nie dotykać”. Pim zapytał, której części. „Żadnej, Pim”, powiedziałam.
+sunless|fish|No Daylight|8,8|cavefish,ghostfish,lavaeel,anglerlight|mana_drop:1
+- I've hung a cloth over the lamp for them. You have to let your eyes get used to it, and then there they are. = Zasłoniłam im lampę. Trzeba chwilę poczekać, aż oczy przywykną, i nagle są.
+
+forgotten|flora|What People Used to Grow|44,2|lampbean,saltmelon,kingroot,cindercorn,firstberry|stamina_fruit:1
+- That's the last one! All five! I've never had a case that smelled nice before. Take this, please. It was behind the bookcase when I made room, and it ought to go to somebody who grows things. = To już ostatni okaz! Całe pięć! Nigdy jeszcze nie miałam gabloty, która ładnie pachnie. Weź to, proszę. Leżało za regałem, kiedy robiłam miejsce, a powinno trafić do kogoś, kto umie sadzić.
+spring|flora|The Woods in Spring|51,2|wild_leek,fiddlehead,morel,primrose,bluebell|speed_gro:20
+- It smells of April in here now, and slightly of leek. = Pachnie tu teraz kwietniem i odrobinę porem.
+summer|flora|A Summer Hedge|58,2|foxglove,bilberry,chanterelle,honeysuckle,sweet_pea|honey:3
+- Linnea has asked me to put a label on the foxglove. It says, 'Beautiful. No.' = Linnea kazała mi podpisać naparstnicę. Podpisałam: „Piękna. Nie jeść”.
+fall|flora|The Fall Basket|44,6|hazelnut,blackberry,red_cap,rose_hip,meadow_saffron|g:800
+- I've counted the hazelnuts every evening this week, and every evening there's been one fewer. I suspect Wren. = Przez cały tydzień liczyłam wieczorem orzechy i za każdym razem był o jeden mniej. Podejrzewam Wren.
+winter|flora|Found in the Snow|51,6|winter_fern,frost_berry,snow_truffle,holly,witch_hazel|g:1000
+- Everybody tells me that nothing grows in the winter. I shall bring them here, one at a time. = Wszyscy mi mówią, że zimą nic nie rośnie. Będę ich tu przyprowadzać, po jednym.
+fen|flora|Wet Feet|58,6|reed,bog_myrtle,cloudberry,frost_moss|cloudberry:5
+- They need watering twice a day. I've never looked after anything that was alive before. It's very demanding. = Trzeba je podlewać dwa razy dziennie. Nigdy dotąd nie opiekowałam się niczym żywym. To bardzo wyczerpujące.
+
+sun|insects|On a Warm Wall|44,13|ladybird,grasshopper,bumblebee,field_cricket,shield_bug|g:800
+- There's Odile's old label, and there's your ladybird above it. She wrote 'common, and very welcome'. = Jest stara karteczka Odile, a nad nią twoja biedronka. Odile napisała: „pospolita i zawsze mile widziana”.
+wings|insects|Good Morning, Butterflies|51,13|brimstone,orange_tip,peacock_butterfly,red_admiral,swallowtail|honey:3
+- Mina came in for five minutes and stayed until I'd locked the door. She says that they'd make a wonderful waistcoat. I've moved them further from the door. = Mina wpadła na pięć minut i została, aż zamknęłam drzwi. Mówi, że byłaby z nich cudowna kamizelka. Przestawiłam je dalej od wyjścia.
+pond|insects|On the Water|58,13|pond_skater,blue_damselfly,emperor_dragonfly,mayfly,diving_beetle|bait:60
+- The mayfly only has the one day. I've given it the best place in the case. = Jętka ma tylko ten jeden dzień. Dostała najlepsze miejsce w całej gablocie.
+lamps|insects|Round the Lamps|44,16|firefly,hawk_moth,lacewing,winter_moth,december_moth|lamp_post:4
+- Silas knew every one of them. He's never known what they're called. He calls them all 'the regulars'. = Silas znał je wszystkie. Nie wiedział tylko, jak się nazywają. Mówi na nie „stali bywalcy”.
+bark|insects|Under Bark and Leaves|51,16|stag_beetle,rose_chafer,acorn_weevil,maybug,bark_beetle|hardwood:20
+- Rowan brought me a piece of bark to go behind them. I hadn't asked. He put it down, said 'Bark', and left. It's perfect. = Rowan przyniósł mi na tło kawałek kory. O nic nie prosiłam. Położył, powiedział „Kora” i poszedł. Pasuje idealnie.
+shed|insects|Behind the Firewood|58,16|woodlouse,crane_fly,ground_beetle,herald_moth,sleepy_wasp|wood:60
+- The woodlouse isn't an insect. I know that, and so does the woodlouse. We've agreed not to make a fuss. = Stonoga nie jest owadem. Wiem o tym ja i wie o tym stonoga. Umówiłyśmy się, że nie robimy z tego afery.
+snow|insects|Out in the Snow|44,19|snow_fly,snow_flea,winter_gnat,ice_crawler,frost_moth|stamina_fruit:1
+- Odile never found a single one of these. There's a note in her hand that says, 'Winter. Nothing about.' I've left it up, next to yours. = Odile nie znalazła ani jednego z nich. Została po niej kartka: „Zima. Nic nie lata”. Wisi dalej, obok twoich.
+night|insects|Where It's Always Night|51,19|cave_cricket,tide_springtail,root_borer,cinder_fly,glimmer_moth|mana_drop:1
+- Alder told me what the miners used to call them. I've written the other names on the cards. = Alder powiedział mi, jak nazywali je górnicy. Na kartkach zapisałam te drugie nazwy.

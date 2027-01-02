@@ -469,18 +469,6 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
             im.thick(19.0, 6.0, 27.0, 3.0, 0.7, i[1])
         }
         "loomprop" => return Some(machine("loom", 0, false)),
-        "case" => {
-            im = Img::new(16, 26);
-            beam(&mut im, 0, 12, 16, 13, 0x8a5c50);
-            im.rect(1, 3, 14, 9, rgb(0x88b8c8));
-            im.rect(2, 4, 12, 7, rgb(0xc8e8f0));
-            im.rect(2, 10, 12, 2, rgb(0x7a3a4a));
-            if var > 0 {
-                im.ball(8.0, 8.0, 3.0, 2.6, [0xf0c848, 0xc87850, 0xb0a8d0, 0x68c8a0, 0xe8dcc8][var as usize % 5])
-            }
-            im.line(3, 9, 7, 4, rgb(0xffffff));
-            im.rect(5, 16, 6, 3, rgb(0xf0d890))
-        }
         // out of the cellar: stone, with daylight at the top
         "cellarsteps" => {
             im = Img::new(32, 42);

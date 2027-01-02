@@ -1296,7 +1296,16 @@ impl Game {
                     self.queue.push_back(Talk { who: Some(DATA.npcs[npc].id.clone()), mood, text, ..Default::default() })
                 }
                 Ev::Guest(who, text) => self.queue.push_back(Talk { who: Some(who.into()), text, ..Default::default() }),
-                Ev::Note(s) => self.later.push_back(Menu::Note(s)),
+                // at the museum you read it there and then, and go back to the page
+                Ev::Note(s) if matches!(self.menu, Some(Menu::Of(Ui::Museum(_)))) => {
+                    let page = self.menu.replace(Menu::Note(s));
+                    self.later.extend(page);
+                    self.focus.reset()
+                }
+                Ev::Note(s) => {
+                    let back = matches!(self.later.back(), Some(Menu::Of(Ui::Museum(_)))) as usize;
+                    self.later.insert(self.later.len() - back, Menu::Note(s))
+                }
                 Ev::Open(u) => {
                     if u == Ui::DaySummary {
                         due = Some(true);

@@ -149,7 +149,7 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
             Ui::Board => board(cx, w, mem),
             Ui::Works(s) => works(cx, w, s),
             Ui::Ship => ship(cx, w),
-            Ui::Museum => museum(cx, w),
+            Ui::Museum(k) => museum(cx, w, *k, mem),
             Ui::Perks => perks(cx, w, mem),
             Ui::Shrine => shrine(cx, w),
             Ui::Lift => lift(cx, w),

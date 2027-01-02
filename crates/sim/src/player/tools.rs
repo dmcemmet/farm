@@ -76,6 +76,7 @@ impl World {
                     None => self.path_at(x, y),
                 },
             },
+            "net" => self.nettable(),
             _ => true,
         }
     }
@@ -113,6 +114,7 @@ impl World {
         // better metal is lighter in the hand as well as sharper
         let dur = match tool.key() {
             "scythe" => 0.34,
+            "net" => 0.4,
             "can" => 0.42,
             "hoe" => 0.38,
             _ => 0.46,
@@ -229,6 +231,12 @@ impl World {
                 }
                 if hit {
                     self.sfx("cut");
+                    self.bite(Bite::In, false)
+                }
+            }
+            "net" => {
+                if self.net() {
+                    self.sfx("rustle");
                     self.bite(Bite::In, false)
                 }
             }
@@ -561,8 +569,10 @@ impl World {
             self.count("dig", 1);
             return;
         }
-        let arts: Vec<ItemId> =
-            (0..DATA.items.len()).map(|i| ItemId(i as u16)).filter(|i| i.def().cat == Cat::Artifact).collect();
+        let arts: Vec<ItemId> = (0..DATA.items.len())
+            .map(|i| ItemId(i as u16))
+            .filter(|i| i.def().cat == Cat::Artifact && !crate::loot::BELOW.iter().any(|b| b.contains(&i.key())))
+            .collect();
         // Prefer things the museum has not seen yet.
         let new: Vec<_> = arts.iter().copied().filter(|a| !self.collection.contains_key(a.key())).collect();
         let r = self.rng.f();

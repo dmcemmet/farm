@@ -476,28 +476,60 @@ pub(super) fn rebuilding() -> String {
 }
 
 pub(super) fn museum() -> String {
+    use sim::museum::{SETS, SET_RENOWN, WINGS};
     let mut o = format!(
-        "![The museum](../img/museum.png)\n\n{} would like one of each of these {} things. Everything you give earns 6 renown, a little of Juniper's friendship, and experience in Archaeology.\n\n",
-        who(npc_ix("juniper").unwrap()),
-        World::museum_total()
+        "![The museum](../img/museum.png)\n\nThe museum has five rooms, and a case in them for each of {} sets: {} things altogether. Whatever you give stands in its own place from then on, and you can walk round and look at it. Nothing in here is ever asked for, and nothing runs out of time.\n\n![The page](../img/ui_museum.png)\n\n- **Give things** at the desk, or at any case.\n- **Each one** earns 6 renown, a little of {}'s friendship, and experience in Archaeology.\n- **A finished set** earns {SET_RENOWN} more, and a present. If you finished one before there were sets, the present is waiting for you.\n- **A finished room** has a present of its own.\n\n",
+        SETS.len(),
+        World::museum_total(),
+        who(npc_ix("juniper").unwrap())
+    );
+    for (k, (id, name, gift, n)) in WINGS.iter().enumerate() {
+        let _ = writeln!(o, "## {name}\n\n![{name}](../img/museum_{id}.png)\n\nFor the whole room: {}.\n", some(it(gift), *n));
+        table(
+            &mut o,
+            "Set | What's in it | Juniper's present",
+            SETS.iter().filter(|s| s.wing == k).map(|s| {
+                let gift = if s.reward.0 == "g" { gold(s.reward.1 as i64) } else { some(it(&s.reward.0), s.reward.1) };
+                format!("**{}** | {} | {gift}", s.name, list(&s.items, |i| pic(*i)))
+            }),
+        );
+    }
+    o.push_str("Relics come out of cracked patches of ground, and the packs, urns and strongboxes in the mine. What the miners and the lampkeepers left is only in the mine, a different stretch for each. The ground offers something new half the time, for as long as there is anything new.\n\n");
+    o
+}
+
+pub(super) fn insects() -> String {
+    use sim::bugs::BUGS;
+    let mut o = String::from("![By the river](../img/bugs_day.png)\n\nThey're there from the first day, and for the first few you can only look. For more than looking you need Odile's net.\n\n## Odile's net\n\nJuniper pins up a card in the town, **");
+    let e = sim::errand::errand("net");
+    let _ = writeln!(
+        o,
+        "{}**, once you've met and a few days have gone by. Follow it and you'll have the net by the end of it. Nobody minds if you never do.\n\n## Catching them\n\n- **Hold the net and use it** when something is right in front of you. It comes down over whatever is there.\n- **Most of them hear you coming.** If you run right up to one it makes off, so swing a step early.\n- **A miss costs nothing**, but everything near it has been warned.\n- **Crawlers and fireflies** never run away.\n- Most of them stay at home in the rain.\n\nAn insect can go to the [museum](@/museum.md), be sold, or be given to somebody who likes them: Pim, Finn, Poppy, Gideon and Sable do.\n\n![After dark](../img/bugs_night.png)\n\n![Out in the snow](../img/bugs_snow.png)\n\nThere are at least a dozen about in every season, winter as well.\n\n## Who lives where\n",
+        e.title
     );
     table(
         &mut o,
-        "Given | Juniper finds you",
-        MUSEUM_GIFTS.iter().map(|(n, k, c)| format!("{n} | {}", if *c > 0 { some(it(k), *c) } else { gold(1500) })),
+        "Insect | Where | Season | When | Worth",
+        BUGS.iter().map(|b| {
+            let place = list(&b.places, |p| {
+                match p.as_str() {
+                    "grass" => "in the open",
+                    "wood" => "among trees",
+                    "water" => "over the water",
+                    "mine0" => "the Upper Hollows",
+                    "mine1" => "the Tidal Caves",
+                    "mine2" => "Deeproot",
+                    "mine3" => "the Cinderways",
+                    "mine4" => "the Lantern Ruins",
+                    _ => "the town",
+                }
+                .to_string()
+            });
+            let hours =
+                if b.hours == (360, 1560) { "any time".into() } else { format!("{} to {}", time(b.hours.0), time(b.hours.1)) };
+            format!("{} | {place} | {} | {hours} | {}", pic(b.item), seasons(&b.seasons), gold(b.item.def().price as i64))
+        }),
     );
-    for (t, c) in [("Relics", Cat::Artifact), ("Gems", Cat::Gem), ("Minerals", Cat::Mineral), ("Fish", Cat::Fish)] {
-        let v: Vec<_> = DATA.items.iter().filter(|i| i.cat == c).collect();
-        let _ = writeln!(o, "## {t}\n");
-        table(&mut o, "Thing | What Juniper would tell you", v.iter().map(|i| format!("{} | {}", pic(it(&i.id)), i.desc)));
-    }
-    let old = list(sim::loot::OLD_CROPS, |k| pic(it(k)));
-    let _ = writeln!(
-        o,
-        "## What people used to grow\n\n![The shelf by the desk](../img/museum_shelf.png)\n\nThere's a shelf by the desk with five stands, for the [forgotten crops](@/crops.md): {old}. When the fifth is in its place, Juniper has a {} for you.\n",
-        pic(it("stamina_fruit"))
-    );
-    o.push_str("Relics come out of cracked patches of ground, urns and packs in the mine, and the water. The ground offers something new half the time, for as long as there is anything new.\n");
     o
 }
 
@@ -532,7 +564,7 @@ pub(super) fn company() -> String {
 }
 
 pub(super) fn festivals() -> String {
-    let mut o = String::from("Eight a year, two each season. Come to the place during those hours, and talk to the host when you're ready. The clock stands still while you compete, and with everybody there, no shop has anyone behind the counter.\n\n");
+    let mut o = String::from("Nine a year, and something in every season. Come to the place during those hours, and talk to the host when you're ready. The clock stands still while you compete, and with everybody there, no shop has anyone behind the counter.\n\n");
     for f in &DATA.fests {
         let _ = writeln!(
             o,
@@ -550,6 +582,7 @@ pub(super) fn festivals() -> String {
         if let Some(p) = match f.kind.as_str() {
             "dance" => Some("festival"),
             "lights" => Some("festival_lights"),
+            "stars" => Some("festival_stars"),
             "gifts" => Some("festival_starfeast"),
             _ => None,
         } {

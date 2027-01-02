@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-Eight a year, two each season. Come to the place during those hours, and talk to the host when you're ready. The clock stands still while you compete, and with everybody there, no shop has anyone behind the counter.
+Nine a year, and something in every season. Come to the place during those hours, and talk to the host when you're ready. The clock stands still while you compete, and with everybody there, no shop has anyone behind the counter.
 
 ## Sprig Festival
 
@@ -29,6 +29,16 @@ Ask somebody to dance. They'll say yes at 3 hearts or more, and it brings you a 
 > One pot. Whole town. Put something in it that you're PROUD of. Ready?
 
 Put one dish in the pot. The better it is, the more everybody you've met likes you. Something inedible does the opposite. Rich dishes such as pies, cheese boards and risotto do best.
+
+## Night of Falling Stars
+
+**Summer 18**, 8 pm to 11 pm, on [Hollow Ridge](places.md#mountain). Host: [Sable](villagers/sable.md).
+
+> They come down every year on this night. I can tell you why, or you can look up. If one lands near you, be quick. It won't stay lit. Ready?
+
+Stars come down all round you for three quarters of a minute. Stand where one lands before it goes out, and it's yours. You go home with one Star Stone whatever happens, and up to four more. Or lie in the grass and watch. Everybody you've met likes you a little better for having been there.
+
+![Night of Falling Stars](../img/festival_stars.png)
 
 ## Drifting Lights
 

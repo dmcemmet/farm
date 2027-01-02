@@ -60,6 +60,13 @@ fn fit_glass(m: &mut Map) {
     }
 }
 
+/// The museum's cases, one to each set. `var` is which.
+fn fit_museum(m: &mut Map) {
+    for (k, s) in crate::museum::SETS.iter().enumerate() {
+        m.prop("exhibit", s.at.0, s.at.1, crate::museum::CASE, 1, true).var = k as u32
+    }
+}
+
 /// Turns a plan into a map: floors and walls first, then the furniture each letter stands for.
 fn interior_from(id: MapId, d: &InteriorDef) -> Map {
     let w = d.rows.iter().map(|r| r.len()).max().unwrap() as i32;
@@ -160,7 +167,6 @@ fn interior_from(id: MapId, d: &InteriorDef) -> Map {
                 'l' => hang(&mut m, "lamp"),
                 'a' => hang(&mut m, "anvil"),
                 'L' => hang(&mut m, "loomprop"),
-                'm' => hang(&mut m, "case"),
                 'i' => hang(&mut m, "roundbell"),
                 'B' if at(x - 1, y) != 'B' => {
                     m.prop("buffet", x, y, 4, 1, true);
@@ -279,6 +285,9 @@ fn interior_from(id: MapId, d: &InteriorDef) -> Map {
     }
     if id == Greenhouse {
         fit_glass(&mut m)
+    }
+    if id == Museum {
+        fit_museum(&mut m)
     }
     m
 }

@@ -244,6 +244,8 @@ impl World {
         // Emeric hands over the wheel, and Greta the key
         match (id, k) {
             ("sluice_way", 1) => self.give(Stack::new(it("sluice_wheel"), 1)),
+            // Nettie has mended it
+            ("net", 3) => self.give(Stack::new(it("net"), 1)),
             ("sluice_way", 2) => _ = self.flags.insert("sluice_open".into()),
             _ => {}
         }

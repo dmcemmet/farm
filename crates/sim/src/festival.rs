@@ -1,4 +1,4 @@
-//! Eight yearly festivals, each with its own activity.
+//! Nine yearly festivals, each with its own activity.
 use crate::data::*;
 use crate::map::*;
 use crate::world::*;
@@ -17,7 +17,13 @@ pub struct Fest {
     /// Whoever you danced with, or gave your present to.
     pub partner: Option<usize>,
     pub result: String,
+    /// Stars on their way down, or on the grass: where each lands, and the seconds since it did, less than 0 until then.
+    #[serde(default)]
+    pub stars: Vec<((i32, i32), f32)>,
 }
+
+/// How long a falling star can be seen coming, and how long it glows once it's down.
+pub const STAR: (f32, f32) = (1.3, 6.0);
 
 impl World {
     pub fn festival_today(&self) -> Option<&'static FestDef> {
@@ -47,6 +53,7 @@ impl World {
             items: vec![],
             partner: None,
             result: String::new(),
+            stars: vec![],
         });
         for i in 0..self.npcs.len() {
             if matches!(DATA.npcs[i].id.as_str(), "vesper" | "zephyrine" | "varley") || self.npc_hidden(i) {
@@ -124,6 +131,7 @@ impl World {
                 self.fest.as_mut().unwrap().items = items;
             }
             "derby" => time = 75.0,
+            "stars" => time = 45.0,
             "dance" => {
                 let Some(c) = choice else { return };
                 if self.npcs[c].hearts() < 3 {
@@ -207,6 +215,41 @@ impl World {
         }
     }
 
+    /// Stars come down all round you. Be where one lands, before it goes out, and it's yours.
+    fn tick_stars(&mut self, dt: f32) {
+        let (px, py) = self.p.tile();
+        let (x, y) = (px + self.rng.range(-9, 10), py + self.rng.range(-5, 6));
+        let open = !self.tile_blocked(self.p.map, x, y, false) && self.p.map.outdoor();
+        let Some(f) = &mut self.fest else { return };
+        let left = f.active.unwrap_or(0.0);
+        // one every second and a half, and none that there'd be no time for
+        let due = (left / 1.5) as i32 != ((left + dt) / 1.5) as i32;
+        if due && open && left > STAR.0 + 2.0 {
+            f.stars.push(((x, y), -STAR.0))
+        }
+        let (mut down, mut got) = (vec![], vec![]);
+        f.stars.retain_mut(|(at, t)| {
+            let falling = *t < 0.0;
+            *t += dt;
+            if falling && *t >= 0.0 {
+                down.push(*at)
+            }
+            if *t >= 0.0 && (at.0 - px).abs() <= 1 && (at.1 - py).abs() <= 1 {
+                got.push(*at);
+                return false;
+            }
+            *t < STAR.1
+        });
+        f.score += got.len() as u32;
+        for (x, y) in down {
+            self.fx("sparkle", x, y)
+        }
+        for (x, y) in got {
+            self.fx("sparkle", x, y);
+            self.sfx("pickup")
+        }
+    }
+
     /// Runs the contest's clock, and works out who won when it stops.
     pub(crate) fn tick_fest(&mut self, dt: f32) {
         // leaving the hours of the festival ends it
@@ -221,6 +264,11 @@ impl World {
         let Some(f) = &mut self.fest else { return };
         let Some(t) = &mut f.active else { return };
         *t -= dt;
+        if DATA.fests[f.def].kind == "stars" {
+            self.tick_stars(dt)
+        }
+        let Some(f) = &mut self.fest else { return };
+        let Some(t) = &mut f.active else { return };
         let kind = DATA.fests[f.def].kind.clone();
         if *t > 0.0 && !(matches!(kind.as_str(), "hunt" | "maze") && f.items.is_empty()) {
             return;
@@ -228,6 +276,7 @@ impl World {
         f.active = None;
         f.done = true;
         f.items.clear();
+        f.stars.clear();
         let (score, partner) = (f.score, f.partner);
         self.fest_done = Some(DATA.fests[self.fest.as_ref().unwrap().def].id.clone());
         let mut text = self.fest.as_ref().unwrap().result.clone();
@@ -305,6 +354,19 @@ impl World {
                 let g =
                     self.rng.pick(&["moonstone", "strawberry_cake", "cloth", "stamina_fruit", "starlight_jelly", "sprinkler2"]);
                 self.give(Stack::new(it(g), 1));
+            }
+            "stars" => {
+                text = match score {
+                    0 => "You lay on your back in the grass and watched. Sable counted forty-one, and then she stopped counting. Everybody has made a wish, and nobody is telling.".into(),
+                    1..=5 => format!("You got to {score} before they went out. Sable holds each one up to her ear. Everybody has made a wish, and nobody is telling."),
+                    _ => format!("You got to {score} before they went out! Pim is telling everybody that you can fly. Everybody has made a wish, and nobody is telling."),
+                };
+                for i in 0..self.npcs.len() {
+                    if self.npcs[i].met {
+                        self.add_points(i, 8)
+                    }
+                }
+                self.give(Stack::new(it("star_stone"), 1 + (score / 3).min(4)));
             }
             "lights" => {
                 for i in 0..self.npcs.len() {

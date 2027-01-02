@@ -8,6 +8,27 @@ pub type Scene = (&'static str, fn() -> Rig);
 fn fest(r: Rig) -> Rig {
     done(r.with(|w| w.pass_time(10.0)))
 }
+/// The museum, seen from here, with everything in it but one thing in so many. 0: nothing missing; 99: nothing there.
+fn hall(x: i32, y: i32, gap: usize) -> Rig {
+    done(Rig::world(0, 9, 11.0).at(Museum, x, y, Dir::Up).with(|w| {
+        let all = sim::museum::SETS.iter().flat_map(|s| &s.items);
+        w.museum.extend(all.enumerate().filter(|(i, _)| gap == 0 || gap < 99 && i % gap > 0).map(|i| i.1.key().to_string()))
+    }))
+}
+/// Standing about with a net, and these sitting round you.
+fn insects(season: u32, day: u32, hour: f32, m: MapId, (x, y): (i32, i32), who: &[&str]) -> Rig {
+    let mut r = Rig::world(season, day, hour).at(m, x, y, Dir::Down);
+    r.settle();
+    r.g.w.p.inv[0] = Some(Stack::new(it("net"), 1));
+    r.g.w.p.sel = 0;
+    r.g.w.swarm = Default::default();
+    for (i, id) in who.iter().enumerate() {
+        let a = i as f32 * 1.1 + 0.3;
+        r.g.w.set_bug(id, x as f32 * 16.0 + 8.0 + a.cos() * 52.0, y as f32 * 16.0 + 8.0 + a.sin() * 34.0)
+    }
+    r.run(20);
+    r
+}
 /// A garden with one of everything, hedged in on three sides.
 fn garden(w: &mut World) {
     for (x, y) in (34..62).flat_map(|x| (17..36).map(move |y| (x, y))) {
@@ -1335,11 +1356,43 @@ pub const SCENES: &[Scene] = &[
     ("inn_up", || done(Rig::world(0, 9, 11.0).at(InnUp, 14, 9, Dir::Up))),
     ("store", || done(Rig::world(0, 9, 11.0).at(Store, 6, 17, Dir::Up))),
     ("smithy", || done(Rig::world(0, 9, 11.0).at(Smithy, 16, 14, Dir::Up))),
-    ("museum", || done(Rig::world(0, 9, 11.0).at(Museum, 7, 7, Dir::Up))),
-    ("museum_shelf", || {
-        done(Rig::world(0, 9, 11.0).at(Museum, 20, 13, Dir::Up).with(|w| {
-            w.museum.extend(sim::loot::OLD_CROPS.map(String::from));
-        }))
+    ("museum", || hall(31, 15, 2)),
+    ("museum_empty", || hall(31, 15, 99)),
+    ("museum_relics", || hall(32, 9, 0)),
+    ("museum_stones", || hall(10, 15, 3)),
+    ("museum_fish", || hall(10, 7, 0)),
+    ("museum_flora", || hall(54, 8, 4)),
+    ("museum_insects", || hall(54, 15, 3)),
+    ("bugs_day", || {
+        insects(
+            1,
+            9,
+            11.0,
+            Town,
+            (44, 44),
+            &["peacock_butterfly", "ladybird", "grasshopper", "bumblebee", "emperor_dragonfly", "rose_chafer"],
+        )
+    }),
+    ("bugs_night", || {
+        insects(1, 10, 21.5, Forest, (41, 31), &["firefly", "hawk_moth", "firefly", "stag_beetle", "firefly", "field_cricket"])
+    }),
+    ("bugs_snow", || {
+        insects(
+            3,
+            10,
+            13.0,
+            Forest,
+            (41, 31),
+            &["snow_fly", "snow_flea", "winter_gnat", "sleepy_wasp", "frost_moth", "december_moth"],
+        )
+    }),
+    ("bugs_net", || {
+        let mut r = insects(1, 9, 11.0, Town, (44, 44), &["bumblebee"]);
+        r.g.w.set_bug("peacock_butterfly", 44.0 * 16.0 + 26.0, 44.0 * 16.0 + 8.0);
+        r.g.w.p.dir = Dir::Right;
+        r.g.w.swing(it("net"), (45, 44), 0);
+        r.run(8);
+        r
     }),
     ("talk_lampbean", || {
         let mut r = Rig::world(1, 20, 11.0).at(Town, 60, 40, Dir::Down);
@@ -1417,6 +1470,12 @@ pub const SCENES: &[Scene] = &[
     }),
     ("festival", || fest(Rig::world(0, 24, 11.0).at(Forest, 41, 33, Dir::Up))),
     ("festival_lights", || fest(Rig::world(1, 28, 20.5).at(Beach, 41, 17, Dir::Down))),
+    ("festival_stars", || {
+        let mut r = fest(Rig::world(1, 18, 21.5).at(Mountain, 46, 18, Dir::Down));
+        r.g.w.fest_start(None);
+        r.run(420);
+        r
+    }),
     ("festival_starfeast", || fest(Rig::world(3, 25, 13.0).at(Town, 58, 47, Dir::Up))),
     ("menu_bag", || tab(Tab::Items)),
     ("menu_armour", || {
@@ -1703,7 +1762,20 @@ pub const SCENES: &[Scene] = &[
     }),
     ("board_mine", || done(Rig::world(0, 20, 11.0).at(Mountain, 24, 15, Dir::Up))),
     ("ui_ship", || ui(Ui::Ship)),
-    ("ui_museum", || ui(Ui::Museum)),
+    ("ui_museum", || {
+        let mut r = ui(Ui::Museum(23)).with(|w| {
+            let all = sim::museum::SETS.iter().flat_map(|s| &s.items);
+            w.museum.extend(all.enumerate().filter(|(i, _)| i % 4 > 0 || *i > 118).map(|i| i.1.key().to_string()));
+            for (i, id) in
+                ["old_coin", "moonstone", "net", "stag_beetle", "peacock_butterfly", "wick_shears"].into_iter().enumerate()
+            {
+                w.museum.remove(id);
+                w.p.inv[i] = Some(Stack::new(it(id), 1))
+            }
+        });
+        r.settle();
+        r
+    }),
     ("ui_perks", || ui(Ui::Perks)),
     ("ui_shrine", || ui(Ui::Shrine)),
     ("ui_lift", || ui(Ui::Lift)),

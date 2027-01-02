@@ -13,6 +13,7 @@ pub mod crops;
 pub mod draw;
 pub mod eel;
 pub mod font;
+pub mod insects;
 pub mod items;
 pub mod keys;
 pub mod life;

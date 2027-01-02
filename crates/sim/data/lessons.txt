@@ -96,5 +96,3 @@ Thank you. I shan't be taking it into the schoolroom. I know exactly what would 
 [happy]It's a fruit! I had it down as an exhibit, and it's a FRUIT. I'll have to cross out 'extinct'. I've never been so glad to be wrong. = [happy]To owoc! Miałam to w katalogu jako eksponat, a to OWOC. Muszę skreślić „gatunek wymarły”. Jeszcze nigdy tak mnie nie ucieszyła własna pomyłka.
 [magnus firstberry]
 I won't say much. I'd like to see one in flower. May I come by some time? = Dużo nie powiem. Chciałbym zobaczyć, jak kwitnie. Mogę kiedyś zajrzeć?
-[old shelf]
-[happy]That's the last one! The whole shelf! I've never had a shelf that smelled nice before. Take this, please. It was behind the bookcase when I made room, and it ought to go to somebody who grows things. = [happy]To już ostatni okaz! Cała półka! Nigdy jeszcze nie miałam półki, która ładnie pachnie. Weź to, proszę. Leżało za regałem, kiedy robiłam miejsce, a powinno trafić do kogoś, kto umie sadzić.

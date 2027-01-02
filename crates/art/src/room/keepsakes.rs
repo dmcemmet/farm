@@ -180,22 +180,7 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 im.set((10.0 + a.cos() * 8.8) as i32, (11.5 + a.sin() * 8.8) as i32, rgb(0xb88c48))
             }
         }
-        // five stands with a brass label each, and what has been brought for them
-        "seedshelf" => {
-            im = Img::new(48, 30);
-            bx(&mut im, 0, 11, 48, 8, 11, 0x8a5c40);
-            im.rect(2, 12, 44, 5, rgb(0x3c6450));
-            im.rect(2, 12, 44, 1, rgb(0x2c4c3e));
-            for k in 0..5 {
-                let x = 3 + k * 9;
-                im.rect(x, 22, 6, 3, rgb(0xd0a850));
-                im.rect(x + 1, 23, 4, 1, rgb(0x8a6830));
-                im.ell(x as f32 + 3.0, 15.0, 3.4, 1.4, rgb(0xe8dcc8));
-                if var >> k & 1 == 1 {
-                    old_crop(&mut im, k, x + 3, 14)
-                }
-            }
-        }
+        "exhibit" => im = super::exhibit::exhibit(var),
         "pedestal" => {
             im = Img::new(20, 42);
             bx(&mut im, 2, 22, 16, 5, 13, 0xc4bcac);
@@ -616,47 +601,5 @@ pub fn bunch(im: &mut Img, x: i32, y: i32, v: usize, season: usize) {
     }
     for (i, (dx, dy)) in heads.into_iter().enumerate() {
         crate::blooms::head(im, id, (x + dx) as f32, (y + dy) as f32, if i % 2 == 0 { 0.62 } else { 0.54 }, a, b);
-    }
-}
-
-/// One of the five forgotten crops, small enough for its stand. It sits on `(x, y)`.
-fn old_crop(im: &mut Img, k: i32, x: i32, y: i32) {
-    let g = ramp(0x5aa840);
-    let (fx, fy) = (x as f32, y as f32);
-    match k {
-        0 => {
-            im.thick(fx - 2.0, fy - 1.0, fx + 2.0, fy - 7.0, 1.3, rgb(0x8cae54));
-            for q in 0..3 {
-                im.rect(x - 2 + q * 2, y - 2 - q * 2, 1, 2, rgb(0xffe890))
-            }
-            im.rect(x + 2, y - 9, 1, 2, g[1])
-        }
-        1 => {
-            im.ball(fx, fy - 3.0, 3.8, 3.4, 0x6cb4a4);
-            for d in [-2, 0, 2] {
-                im.line(x + d, y - 5 + d.abs() / 2, x + d, y - 1, rgb(0xe8f4dc))
-            }
-            im.rect(x, y - 8, 1, 2, g[1])
-        }
-        2 => {
-            im.ball(fx, fy - 3.0, 3.4, 3.4, 0xa85c48);
-            im.rect(x - 1, y - 3, 3, 1, rgb(0xf0d8a0));
-            for d in [-2, 0, 2] {
-                im.line(x, y - 6, x + d, y - 9 - (d == 0) as i32, g[if d == 0 { 3 } else { 2 }])
-            }
-        }
-        3 => {
-            im.ball(fx, fy - 4.5, 2.2, 4.4, 0xc8442c);
-            for q in 0..3 {
-                im.set(x - 1 + q % 2, y - 7 + q * 2, rgb(0xf0a048))
-            }
-            im.poly(&[(fx - 3.0, fy - 4.0), (fx, fy + 1.0), (fx + 3.0, fy - 4.0), (fx, fy - 1.0)], g[2])
-        }
-        _ => {
-            im.ball(fx, fy - 2.6, 3.2, 3.2, 0xf0b848);
-            im.rect(x - 1, y - 4, 2, 2, rgb(0xfff4c8));
-            im.rect(x, y - 7, 1, 2, rgb(0x7a5a3a));
-            im.rect(x + 1, y - 7, 2, 1, g[3])
-        }
     }
 }

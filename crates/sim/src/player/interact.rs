@@ -255,11 +255,11 @@ impl World {
                 self.sfx("squeak");
                 self.toast("The cat doesn't wake up. It just gets louder.")
             }
-            "seedshelf" => match self.old_shelf().count_ones() {
-                0 => self.toast("Five empty stands, and five labels. Juniper has left room for what people used to grow here."),
-                5 => self.toast("All five of them, side by side. It hasn't been like this since there were gardens by the harbour."),
-                n => self.toast(format!("What people used to grow here: {n} of 5.")),
-            },
+            "exhibit" => {
+                let set = self.prop_at(m, x, y).map_or(0, |p| p.var as usize);
+                self.settle_sets();
+                self.ev.push(Ev::Open(Ui::Museum(set)))
+            }
             "globe" => {
                 self.sfx("ui_move");
                 self.toast(
@@ -483,7 +483,7 @@ impl World {
             MapId::Smithy => Ui::Smith,
             MapId::Carpenter => Ui::Build,
             MapId::Ranch => Ui::Ranch,
-            MapId::Museum => Ui::Museum,
+            MapId::Museum => Ui::Museum(0),
             MapId::Store => Ui::Shop("store".into()),
             MapId::Inn => Ui::Shop("inn".into()),
             MapId::Tearoom => Ui::Shop("tearoom".into()),
@@ -594,7 +594,7 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "fishtank" => "Feed the Fish",
         "catbasket" => "Stroke the Cat",
         "globe" => "Spin",
-        "seedshelf" => "Look",
+        "exhibit" => "Look",
         "radio" => "Listen",
         "mailbox" => "Check Post",
         "calendar" => "Read",

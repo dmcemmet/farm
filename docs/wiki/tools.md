@@ -26,3 +26,4 @@ Hold the button to charge the hoe or the can up to its reach. Old stumps need a 
 | <img src="img/items/sword.png" alt="" width="24">&nbsp;[Sword](items.md#sword) | For what waits in the Underglow. |
 | <img src="img/items/rod.png" alt="" width="24">&nbsp;[Fishing Rod](items.md#rod) | Hold to cast, press when the float dips. |
 | <img src="img/items/scythe.png" alt="" width="24">&nbsp;[Scythe](items.md#scythe) | Cuts weeds and grass into fiber and hay. |
+| <img src="img/items/net.png" alt="" width="24">&nbsp;[Insect Net](items.md#net) | Put it over them. Don't hit them. |

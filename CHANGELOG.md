@@ -2,6 +2,16 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.9.0
+
+- The museum has five rooms now, and everything you've given stands on display.
+- Things belong in sets, and Juniper has a present for each one you finish.
+- It takes ores, wild plants, shells and insects, too.
+- There are 40 insects to find, and at least a dozen about in every season.
+- For a net, look for Juniper's notice in the town.
+- The miners and the lampkeepers left eight more things behind in the mine.
+- On the 18th of Summer the stars fall on Hollow Ridge. Some of them land.
+
 ## 1.8.0
 
 - There's a dish for each of the five forgotten crops. Somebody in the town knows how to make it.

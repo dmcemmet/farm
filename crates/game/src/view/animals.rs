@@ -71,7 +71,48 @@ impl View {
             }
         }
     }
-    /// Butterflies, fireflies and other small things. They are only drawn, and the rules know nothing of them.
+    /// The insects you could catch, if you had the net. See `sim::bugs`.
+    pub(super) fn insects(&mut self, w: &World, c: &mut Dc, t: f32) {
+        use sim::bugs::{Way, BUGS};
+        for (i, b) in w.swarm.bugs.iter().enumerate() {
+            let d = &BUGS[b.def];
+            let me = t + i as f32 * 1.7;
+            // how far off the ground it is
+            let up = match d.way {
+                Way::Flit => 9.0 + (me * 2.3).sin() * 4.0,
+                Way::Glow => 10.0 + (me * 0.9).sin() * 5.0,
+                Way::Dart => 8.0 + (me * 3.1).sin(),
+                Way::Hop if !b.still => 5.0,
+                _ => 0.0,
+            };
+            let (x, y) = (b.x as i32, b.y as i32);
+            if !c.seen(x - 16, y - 30, 32, 40) {
+                continue;
+            }
+            self.stir = true;
+            let beat = match d.way {
+                Way::Flit | Way::Glow => (me * 8.0) as u32 % 2,
+                Way::Dart => (me * 14.0) as u32 % 2,
+                _ if b.still => 0,
+                _ => (me * 9.0) as u32 % 2,
+            };
+            let lit = d.way == Way::Glow && (me * 1.5).sin() > -0.3;
+            let sp = c.get("bug", &[d.item.0 as u32, beat], || art::insects::live(d.item.def(), beat));
+            let half = art::insects::SPAN / 2;
+            let top = y - half - up as i32;
+            if up > 0.0 {
+                let wh = c.a.white;
+                c.push(y, quad(wh, x - 2, y).size(4, 1).flat(0x30101418))
+            }
+            c.push(if d.way.flies() { y + 12 } else { y }, quad(sp, x - half, top).flip(b.a.cos() < 0.0));
+            if lit {
+                let wh = c.a.white;
+                c.push(y + 13, quad(wh, x - 2, top + half).size(2, 2).flat(0xfff0ffa0));
+                c.light(x, top + half, 16, 0xe0ff80, 170)
+            }
+        }
+    }
+    /// Birds, small beasts and flocks. They are only drawn, and the rules know nothing of them.
     pub(super) fn critters(&mut self, w: &World, c: &mut Dc, t: f32, season: usize, phase: Daypart) {
         let id = w.p.map;
         let dusk = phase != Daypart::Day;
@@ -80,29 +121,6 @@ impl View {
         }
         let m = w.map(id);
         let wt = t;
-        // butterflies by day and fireflies after dark, most of them in the summer
-        let n = if dusk { [4, 15, 0, 0] } else { [11, 15, 5, 0] }[season];
-        for i in 0..n {
-            let (hx, hy) = (hf(i, 1, 91) * m.w as f32 * 16.0, hf(i, 2, 91) * m.h as f32 * 16.0);
-            let a = wt * (0.3 + hf(i, 3, 91) * 0.4) + i as f32;
-            let (x, y) = ((hx + a.sin() * 34.0 + (a * 2.3).sin() * 9.0) as i32, (hy + (a * 1.7).cos() * 18.0) as i32);
-            // butterflies keep to the land
-            if !c.seen(x - 8, y - 8, 16, 16) || !dusk && m.at(hx as i32 / 16, hy as i32 / 16) == G::Water {
-                continue;
-            }
-            self.stir = true;
-            if dusk {
-                if (wt * 1.5 + i as f32 * 1.3).sin() > -0.2 {
-                    let wh = c.a.white;
-                    c.push(15000, quad(wh, x, y).size(2, 2).flat(0xfff0ffa0));
-                    c.light(x, y, 14, 0xe0ff80, 150)
-                }
-            } else {
-                let f = (wt * 8.0) as u32 % 2 + (i as u32 % 3) * 2;
-                let sp = c.get("amb", &[0, f], || art::critters::ambient("butterfly", f as u8));
-                c.push(15000, quad(sp, x, y));
-            }
-        }
         // now and then somebody is at the birdbath when you arrive
         let town = m.props.iter().filter(|p| p.kind == "birdbath").map(|p| (p.x, p.y, p.w, p.h));
         let own = w.objs.get(&w.p.map).into_iter().flatten();

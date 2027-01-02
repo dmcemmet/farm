@@ -532,7 +532,7 @@ impl<'a> Cx<'a> {
         self.nine(s, a, 6);
     }
     /// A small moth of light keeps beside whatever is chosen when no pointer is in use.
-    fn hand(&mut self, a: R) {
+    pub fn hand(&mut self, a: R) {
         if self.focus.mouse {
             return;
         }
@@ -744,6 +744,17 @@ impl<'a> Cx<'a> {
     }
     pub fn icon(&mut self, id: ItemId, x: i32, y: i32) {
         let s = self.sprite("item", &[id.0 as u32], || art::items::icon(id));
+        self.put(s, x, y)
+    }
+    /// Something not found yet: its outline, filled in.
+    pub fn shade(&mut self, id: ItemId, x: i32, y: i32) {
+        let s = self.sprite("shade", &[id.0 as u32], || {
+            let mut im = art::items::icon(id);
+            for p in im.px.iter_mut().filter(|p| **p >> 24 > 0) {
+                *p = rgb(0x221e1b)
+            }
+            im
+        });
         self.put(s, x, y)
     }
     pub fn tool_icon(&mut self, id: &str, tier: u8, x: i32, y: i32) {

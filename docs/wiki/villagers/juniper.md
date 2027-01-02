@@ -62,6 +62,7 @@ Time off with friends:
 ### Notices
 
 - [Lost Property](../notices.md#pages): Bring Juniper an old coin. They turn up when you dig, and in geodes.
+- [Five Empty Boards](../notices.md#net): Ask Juniper about the empty boards at the museum.
 - [How Many](../notices.md#count): Ask Nettie how many people she's pulled out of the sea.
 - [The Patience](../notices.md#ship1): Ask Ottilie to look up the Patience.
 - [The Other Patience](../notices.md#ship4): Ask Ottilie when the Other Patience was last seen.

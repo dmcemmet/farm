@@ -29,6 +29,7 @@ ruby|Ruby|Gem|250|0|gem|d02848|ff8898|A live coal that never burns out.
 diamond|Diamond|Gem|750|0|gem|c0ecff|ffffff|Hard, bright, coveted.
 moonstone|Moonstone|Gem|420|0|gem|b8c8f0|fff8ff|It brightens when someone tells the truth.
 geode|Geode|Mineral|50|0|geode|8a7a6a|b070d0|Emeric can crack this open.
+star_stone|Star Stone|Mineral|160|0|star|4c5058|ffe8a0|It fell a very long way, and it's still a little warm.
 old_coin|Lampkeeper Coin|Artifact|90|0|coin|d8a840|fff0a0|A lantern on one side, a moth on the other.
 clay_doll|Clay Doll|Artifact|110|0|doll|c08058|e8b890|Someone small loved this very much.
 bone_flute|Bone Flute|Artifact|140|0|flute|ece4d0|b8a888|Two notes still work.
@@ -41,6 +42,14 @@ silver_locket|Silver Locket|Artifact|260|0|ring|d0d8e8|f090a0|Two sisters, smili
 moth_idol|Moth Idol|Artifact|320|0|doll|c8b0f0|ffe8a0|Vesper refuses to say if it is a good likeness.
 ancient_seed|Ancient Seed|Artifact|180|0|nut|7a5a3a|ffb84a|Warm to the touch. Perhaps it would still grow?
 dragon_tooth|Drake Tooth|Artifact|300|0|fang|f4ecd8|c8b890|From something that slept under the mountain.
+brass_tally|Brass Tally|Artifact|120|0|tally|d0a040|f8dc88|Number 23. Everybody hung one up when they came out.
+lunch_tin|Lunch Tin|Artifact|110|0|tin|7c8c98|c8d4d8|There's a note inside. It says, 'Eat the apple too.'
+canary_cage|Canary Cage|Artifact|190|0|cage|a89060|f0c838|The door's open. Somebody made sure of it.
+shift_whistle|Shift Whistle|Artifact|150|0|whistle|c0a050|f8e8a0|It still blows. Every dog in Wickmere looked up.
+stone_snail|Stone Snail|Artifact|170|0|snail|a8a090|e0d8c4|It was in no hurry, and then it was stone.
+amber_gnat|Gnat in Amber|Artifact|240|0|amber|d88820|ffd070|It was on its way somewhere. That was a very long time ago.
+wick_shears|Wick Shears|Artifact|210|0|shears|8a8c90|d8dcdc|They've trimmed a lot of lamps. They'd like to do one more.
+keepers_seal|Keeper's Seal|Artifact|340|0|stamp|c8a048|8a3a30|Press it into wax and it leaves a moth.
 wild_leek|Wild Leek|Forage|45|20|herb|f0f4e0|5aa84c|Smells of rain and onions.
 dandelion|Dandelion|Forage|32|15|flower|ffd42c|7ab84a|Wish responsibly.
 violet|Wood Violet|Forage|38|8|flower|7a58d0|ffd860|Shy, purple, everywhere once you look.
@@ -152,3 +161,43 @@ peach|Peach|Fruit|140|38|fruit|ffa878|ffd8b0|Furry on the outside. Relatable.
 orange|Orange|Fruit|100|38|fruit|ff9420|ffd070|Sunshine in segments.
 plum|Plum|Fruit|110|38|fruit|7a3ab0|c090e8|Dusty purple, yellow within.
 pear|Pear|Fruit|90|38|pear|c0d048|f0f8a0|Ripe for exactly one afternoon.
+ladybird|Ladybird|Insect|20|0|beetle|d03828|2c2422|Seven spots. It counted them itself.
+brimstone|Brimstone|Insect|25|0|butterfly|f0e050|f8f4a0|The first butterfly of the year, and it knows.
+peacock_butterfly|Peacock Butterfly|Insect|45|0|butterfly|b84428|e8b848|Four eyes, and not one of them can see.
+grasshopper|Grasshopper|Insect|25|0|hopper|78a840|c0d878|It was over there. Now it's over here.
+bumblebee|Bumblebee|Insect|30|0|bee|e8b830|3a2c24|It's too heavy to fly. Nobody has liked to tell it.
+firefly|Firefly|Insect|40|0|beetle|4a4034|e8f080|A very small lamp, and nobody has to light it.
+hawk_moth|Hawk Moth|Insect|120|0|moth|8c7c60|d8887c|As big as your hand. It hums when it's thinking.
+field_cricket|Field Cricket|Insect|30|0|hopper|4a3828|8a6840|It only knows one song, but it knows it all night.
+lacewing|Lacewing|Insect|45|0|lacewing|88c070|e0f4d0|You can read through its wings, if the print's large.
+winter_moth|Winter Moth|Insect|70|0|moth|a89c88|dcd4c0|Everybody else has gone to bed. It likes the quiet.
+pond_skater|Pond Skater|Insect|30|0|skater|4a443c|9c9080|It walks on the water. It doesn't see what the fuss is about.
+blue_damselfly|Blue Damselfly|Insect|55|0|dragonfly|3c90c8|c0e8f0|A blue needle with nothing to sew.
+emperor_dragonfly|Emperor Dragonfly|Insect|160|0|dragonfly|48a070|d0ecf0|It was here before the river was.
+mayfly|Mayfly|Insect|60|0|lacewing|b8a070|f0ecd8|It has until about ten o'clock tonight.
+diving_beetle|Diving Beetle|Insect|90|0|beetle|3c4c38|c8a848|It takes its own air down with it, in a bubble.
+stag_beetle|Stag Beetle|Insect|180|0|stag|4c2c20|8a5030|All that armour, and what it likes is fruit.
+rose_chafer|Rose Chafer|Insect|50|0|beetle|38a058|a8e890|It sleeps inside roses. It has good taste.
+acorn_weevil|Acorn Weevil|Insect|45|0|weevil|8a6038|c89c60|Mostly nose.
+woodlouse|Woodlouse|Insect|15|0|louse|78787c|a8a8a8|Not an insect. It has never claimed to be.
+snow_fly|Snow Fly|Insect|65|0|hopper|4c4440|a8742c|It can't fly. It comes out on the snow for the peace.
+orange_tip|Orange Tip|Insect|35|0|butterfly|f4f4ec|f09030|It dipped its wings in the marmalade.
+swallowtail|Swallowtail|Insect|170|0|butterfly|f0dc78|3c4c70|It never stays for long. It's got other meadows to see.
+red_admiral|Red Admiral|Insect|45|0|butterfly|3c3030|e05838|It has never been to sea, and it doesn't like to be asked.
+shield_bug|Shield Bug|Insect|30|0|beetle|7c9c48|b87848|Don't frighten it. You'll both be sorry.
+maybug|Maybug|Insect|50|0|beetle|9c5c34|e8d4ac|It flies into windows. It always looks surprised.
+bark_beetle|Bark Beetle|Insect|40|0|beetle|5c4434|a87c54|It writes under the bark. Nobody has worked out what.
+ground_beetle|Ground Beetle|Insect|55|0|beetle|344850|78a0a8|It's late for something. It's always late for something.
+crane_fly|Crane Fly|Insect|25|0|lacewing|8c7450|d8ccb0|It's nearly all leg, and it keeps leaving some behind.
+herald_moth|Herald Moth|Insect|85|0|moth|a8603c|f0a860|It sleeps in sheds until the spring, and it's first out of the door.
+december_moth|December Moth|Insect|75|0|moth|54504c|e8dcc0|It's the only moth with a coat on.
+sleepy_wasp|Sleepy Wasp|Insect|60|0|bee|d8b038|2c2824|She's asleep behind a log. Carry her gently. Very gently.
+snow_flea|Snow Flea|Insect|25|0|hopper|40485c|8c98b0|You thought it was soot, until it jumped.
+winter_gnat|Winter Gnat|Insect|30|0|lacewing|6c6864|dce4e8|If there's one patch of sun, they'll all be dancing in it.
+ice_crawler|Ice Crawler|Insect|140|0|weevil|c8b078|f0e0b0|If you hold it in your hand, it gets too hot. Be quick.
+frost_moth|Frost Moth|Insect|210|0|moth|d4e8f0|88b4cc|People take it for a snowflake that's going the wrong way.
+cave_cricket|Cave Cricket|Insect|50|0|hopper|c8a878|ecd8b0|It sings a little quieter than the ones upstairs.
+tide_springtail|Tide Springtail|Insect|75|0|hopper|5c98a8|c0e8e8|It jumps when the water drips, and the water always drips.
+root_borer|Root Borer|Insect|100|0|weevil|6c8448|b8cc80|If you put your ear to the root, you can hear it having lunch.
+cinder_fly|Cinder Fly|Insect|130|0|bee|d86028|ffb84c|Its wings are singed. It's used to it.
+glimmer_moth|Glimmer Moth|Insect|220|0|moth|58c8b8|d8fff4|It has never seen the moon. It's making do.

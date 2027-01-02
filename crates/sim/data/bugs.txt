@@ -1,0 +1,43 @@
+# Insects, and the woodlouse. What they are worth and what they look like is in items.txt.
+# id|places|seasons|from hour|to hour|weather|how it moves|how many there are, against the others
+# places: a map by its name, `grass` for anywhere open, `wood` for wherever there are trees, `water`, `mine0` to `mine4`
+ladybird|grass|SUF|6|19|dry|crawl|12
+brimstone|grass|S|6|18|dry|flit|14
+peacock_butterfly|grass|UF|7|19|dry|flit|12
+grasshopper|grass|UF|7|20|dry|hop|12
+bumblebee|grass|SU|6|19|dry|flit|12
+firefly|grass,wood|SU|20|26|dry|glow|26
+hawk_moth|grass,town|U|20|26|dry|flit|5
+field_cricket|grass|UF|19|26|dry|hop|10
+lacewing|grass,wood|SFW|17|26|dry|flit|9
+winter_moth|grass,wood|FW|17|26|dry|flit|6
+pond_skater|water|SU|6|20|dry|skim|10
+blue_damselfly|water|SU|8|19|dry|dart|8
+emperor_dragonfly|water|UF|10|18|dry|dart|4
+mayfly|water|S|15|22|dry|flit|9
+diving_beetle|water|SUF|6|26|any|skim|4
+stag_beetle|wood|U|17|26|any|crawl|4
+rose_chafer|wood|SU|7|18|dry|crawl|7
+acorn_weevil|wood|F|6|19|any|crawl|9
+woodlouse|wood|SUFW|6|26|any|crawl|5
+snow_fly|wood,grass|W|7|17|any|hop|8
+orange_tip|grass|S|8|18|dry|flit|12
+swallowtail|grass|SU|9|18|dry|flit|4
+red_admiral|grass|UF|8|19|dry|flit|11
+shield_bug|grass,wood|SUF|7|20|any|crawl|9
+maybug|wood,grass|S|17|25|dry|flit|9
+bark_beetle|wood|SUFW|6|26|any|crawl|8
+ground_beetle|grass,wood|SFW|16|26|any|crawl|9
+crane_fly|grass|F|15|25|any|flit|12
+herald_moth|wood|FW|16|26|any|flit|6
+december_moth|grass,wood|W|17|26|any|flit|8
+sleepy_wasp|wood|W|8|17|any|crawl|7
+snow_flea|grass,wood|W|6|20|any|hop|12
+winter_gnat|grass|W|9|17|any|flit|11
+ice_crawler|grass,wood|W|16|26|any|crawl|5
+frost_moth|wood|W|20|26|any|flit|3
+cave_cricket|mine0|SUFW|6|26|any|hop|10
+tide_springtail|mine1|SUFW|6|26|any|hop|10
+root_borer|mine2|SUFW|6|26|any|crawl|10
+cinder_fly|mine3|SUFW|6|26|any|flit|10
+glimmer_moth|mine4|SUFW|6|26|any|glow|10

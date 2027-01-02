@@ -77,6 +77,44 @@ pub(super) fn leaf(a: &mut Atlas, kind: u32, col: u32, f: u32) -> Sp {
     a.get(key("leaf", &[kind, col, f]), || art::wild::leaf(kind, col, f))
 }
 
+/// One falling star: a bright head at `(x, y)`, and a tail that runs back by `(dx, dy)` and fades. `k`: how bright, up to 1.
+pub(super) fn streak(c: &mut Dc, (x, y): (i32, i32), (dx, dy): (f32, f32), k: f32) {
+    let n = dx.abs().max(dy.abs()) as i32;
+    let wh = c.a.white;
+    for i in 0..n {
+        let q = i as f32 / n as f32;
+        let (a, b) = (x + (dx * q) as i32, y + (dy * q) as i32);
+        let fade = (1.0 - q) * k;
+        c.push(30000, quad(wh, a, b).size(if q < 0.3 { 2 } else { 1 }, 2).flat(((fade * 255.0) as u32) << 24 | 0xfffaec));
+        // the night would swallow it, if it didn't bring its own light
+        if i % 4 == 0 {
+            c.light(a, b, 9 - (q * 4.0) as i32, 0xfff4d8, (fade * 255.0) as i32)
+        }
+    }
+    c.light(x, y, 26, 0xfff0c0, (k * 220.0) as i32)
+}
+
+/// Falling stars, a long way off: many on the night itself, and now and then one on a clear night near it.
+pub(super) fn shooting(w: &World, c: &mut Dc, (cx, cy): (i32, i32), (fw, fh): (i32, i32), t: f32) {
+    let near = w.season() == 1 && (15..=21).contains(&w.dom()) && w.p.map.outdoor() && !w.raining();
+    if !near || w.min < 1230.0 {
+        return;
+    }
+    let (every, lanes) = if w.dom() == 18 { (1.9, 3) } else { (9.0, 1) };
+    for lane in 0..lanes {
+        let me = t / every + lane as f32 * 0.37;
+        let (n, k) = (me.floor() as i32, me.fract() * every / 0.8);
+        if k > 1.0 || hash(n, lane, 11) % 4 == 0 {
+            continue;
+        }
+        let x = cx + (hash(n, lane, 12) % fw as u32) as i32 + 40;
+        let y = cy + (hash(n, lane, 13) % (fh as u32 / 2)) as i32 - 10;
+        let far = 70.0 + hf(n, lane, 14) * 70.0;
+        let long = 46.0 * (k * 3.0).min(1.0);
+        streak(c, (x - (k * far) as i32, y + (k * far * 0.6) as i32), (long, -long * 0.6), (1.0 - k * k) * 0.8)
+    }
+}
+
 /// Snow in three depths: the near flakes are bigger and fall faster.
 fn flakes(f: &mut Frame, white: Sp, (cx, cy): (i32, i32), t: f32, n: i32) {
     for i in 0..n {

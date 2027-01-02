@@ -265,7 +265,8 @@ pub enum Ui {
     /// A job in the town, by its id.
     Works(String),
     Ship,
-    Museum,
+    /// The museum's page, open at the room that this set is in.
+    Museum(usize),
     Perks,
     Shrine,
     Lift,
@@ -476,7 +477,10 @@ pub struct World {
     pub cheer_in: f32,
     #[serde(skip)]
     pub shadows: Vec<crate::fishing::Shadow>,
-    /// The map those are for.
+    /// The insects where you are.
+    #[serde(skip)]
+    pub swarm: crate::bugs::Swarm,
+    /// The map those fish are for.
     #[serde(skip)]
     pub shadow_map: Option<MapId>,
     /// Minutes since people's days were last looked at.
@@ -497,7 +501,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 16;
+const VERSION: u32 = 17;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -641,6 +645,7 @@ impl World {
             lodger: None,
             ward: None,
             shadows: vec![],
+            swarm: Default::default(),
             shadow_map: None,
             acc_min: 0.0,
             freeze_time: false,
@@ -961,6 +966,7 @@ impl World {
         }
         self.tick_fest(dt);
         self.tick_shadows(dt);
+        self.tick_bugs(dt);
         self.tick_drops(dt);
         if self.p.health <= 0.0 || self.min >= DAY_END {
             self.end_day(true);
@@ -1118,6 +1124,11 @@ impl World {
         }
         if w.version < 16 {
             w.scatter(&[MapId::Hill])
+        }
+        // the museum has five rooms now, where it had one
+        if w.version < 17 && w.p.map == MapId::Museum {
+            let (x, y) = interior_entry(MapId::Museum);
+            (w.p.x, w.p.y) = (x as f32 * TILE + 8.0, y as f32 * TILE + 13.0)
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

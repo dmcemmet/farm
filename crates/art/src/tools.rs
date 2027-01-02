@@ -76,6 +76,23 @@ fn draw(im: &mut Img, id: &str, tier: u8, l: Lie, s: f32, butt: f32) {
             l.poly(im, &[(s + 2.4, 6.0), (s + 2.0, 8.8), (s - 6.6, 9.6), (s - 6.2, 7.2)], m[2]);
             l.line(im, (s + 1.8, 8.4), (s - 6.0, 9.2), m[4])
         }
+        "net" => {
+            // a hoop on the end of the pole, and the bag hanging off it
+            let hoop = |k: f32, r: f32| {
+                let a = k * std::f32::consts::TAU / 12.0;
+                (s + 4.6 + a.cos() * r, a.sin() * r)
+            };
+            let bag: Vec<(f32, f32)> = (0..12).map(|k| hoop(k as f32, 5.0)).collect();
+            l.poly(im, &bag, rgb(0xe4e0d0));
+            for k in [-2.6, 0.0, 2.6] {
+                l.line(im, (s + 0.8, k), (s + 8.4, k), rgb(0xb8b4a4));
+                l.line(im, (s + 4.6 + k, -4.2), (s + 4.6 + k, 4.2), rgb(0xb8b4a4))
+            }
+            for k in 0..12 {
+                l.line(im, hoop(k as f32, 5.2), hoop(k as f32 + 1.0, 5.2), if k > 5 { m[3] } else { m[1] })
+            }
+            l.line(im, (s - 1.4, -0.6), (s - 1.4, 0.8), wrap[2])
+        }
         "scythe" => {
             // the blade comes off the end and curls back
             l.poly(
@@ -143,6 +160,7 @@ pub fn icon(id: &str, tier: u8) -> Img {
             draw(&mut im, id, tier, f, 13.0, 4.4)
         }
         "pick" => draw(&mut im, id, tier, l((4.0, 12.0), 0.8), 11.0, 4.0),
+        "net" => draw(&mut im, id, tier, l((3.6, 12.4), 0.8), 6.6, 3.0),
         _ => draw(&mut im, id, tier, l((4.0, 12.0), k), 9.6, 4.0),
     }
     crate::items::framed(&im)

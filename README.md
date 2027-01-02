@@ -156,7 +156,7 @@ Mended houses bring people home: a bookseller, a schoolteacher, a fishing family
 |---|---|
 | ![What the net loft still needs, and who is waiting to move in](docs/img/ui_works.png) | ![The bandstand in autumn](docs/img/town_bandstand.png) |
 
-The museum wants one of everything you dig up. The smith improves tools, the carpenter improves buildings, the shop's stock follows the seasons, and a travelling merchant comes on Saturdays.
+The museum has five rooms, and everything you give it stands there on display: relics, ores and gems, fish, wild plants, and forty insects to catch in a net. The smith improves tools, the carpenter improves buildings, the shop's stock follows the seasons, and a travelling merchant comes on Saturdays.
 
 | Trading | Neighbours |
 |---|---|
@@ -206,7 +206,7 @@ Doing things well leaves **Essence**, which buys 27 perks and fuels four spells.
 |---|---|
 | ![](docs/img/festival.png) | ![](docs/img/festival_lights.png) |
 
-Eight a year, each with something to do: a hunt, a dance, a shared pot, floating lamps, a judged display, a night maze, an ice-fishing derby and a secret gift. Other events come unannounced, including meteors, auroras, weddings, and a few that wait for a later year.
+Nine a year, each with something to do: a hunt, a dance, a shared pot, a night of falling stars, floating lamps, a judged display, a night maze, an ice-fishing derby and a secret gift. Other events come unannounced, including meteors, auroras, weddings, and a few that wait for a later year.
 
 The **[wiki](docs/wiki/README.md)** describes everything in the game: a page for each neighbour, every crop, fish, item and recipe, the shops, the mine, the festivals and the story. It gives everything away.
 

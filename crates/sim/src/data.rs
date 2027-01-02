@@ -34,7 +34,7 @@ impl<'de> Deserialize<'de> for ItemId {
 
 crate::named! { /// What sort of thing an item is.
 Cat:
-    Tool, Seed, Sapling, Crop, Fruit, Flower, Forage, Fish, Animal, Artisan, Mineral, Ore, Bar, Gem, Artifact, Resource, Dish, Machine, Decor, Monster, Quest, Special, Fertilizer,
+    Tool, Seed, Sapling, Crop, Fruit, Flower, Forage, Fish, Animal, Artisan, Insect, Mineral, Ore, Bar, Gem, Artifact, Resource, Dish, Machine, Decor, Monster, Quest, Special, Fertilizer,
 }
 
 /// A line of `items.txt` or `items2.txt`.

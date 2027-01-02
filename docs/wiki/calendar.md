@@ -19,7 +19,7 @@ Four seasons of 28 days. Every season starts on a Monday. Zephyrine's cart comes
 |---|---|---|---|---|---|---|
 | **1** | **2**<br><img src="img/people/barnaby.png" alt="" width="32"> [Barnaby](villagers/barnaby.md) | **3** | **4** | **5** | **6**<br><img src="img/people/bettany.png" alt="" width="32"> [Bettany](villagers/bettany.md)<br><img src="img/people/nell.png" alt="" width="32"> [Nell](villagers/nell.md) | **7** |
 | **8** | **9**<br><img src="img/people/maren.png" alt="" width="32"> [Maren](villagers/maren.md) | **10** | **11**<br>[Tideglow Feast](festivals.md)<br><img src="img/people/joan.png" alt="" width="32"> [Joan](villagers/joan.md) | **12** | **13** | **14**<br><img src="img/people/hollis.png" alt="" width="32"> [Hollis](villagers/hollis.md) |
-| **15** | **16** | **17**<br><img src="img/people/gus.png" alt="" width="32"> [Gus](villagers/gus.md) | **18** | **19** | **20**<br><img src="img/people/jory.png" alt="" width="32"> [Jory](villagers/jory.md) | **21** |
+| **15** | **16** | **17**<br><img src="img/people/gus.png" alt="" width="32"> [Gus](villagers/gus.md) | **18**<br>[Night of Falling Stars](festivals.md) | **19** | **20**<br><img src="img/people/jory.png" alt="" width="32"> [Jory](villagers/jory.md) | **21** |
 | **22** | **23** | **24**<br><img src="img/people/caspian.png" alt="" width="32"> [Caspian](villagers/caspian.md) | **25** | **26**<br><img src="img/people/rufus.png" alt="" width="32"> [Rufus](villagers/rufus.md) | **27** | **28**<br>[Drifting Lights](festivals.md)<br><img src="img/people/oswin.png" alt="" width="32"> [Oswin](villagers/oswin.md) |
 
 ## Fall

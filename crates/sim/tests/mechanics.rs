@@ -1119,8 +1119,8 @@ fn neighbours_jobs_can_all_be_finished() {
         w.stats.insert(format!("tale_{i}"), 1);
     }
     w.pin_notices();
-    // one each, those that belong to somebody's story, and Juniper's five long ones
-    assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len() + 5);
+    // one each, those that belong to somebody's story, and Juniper's six long ones
+    assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len() + 6);
     assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 14);
     for i in 0..DATA.npcs.len() {
         assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id)
@@ -2731,15 +2731,128 @@ fn old_crops_bring_back_dishes_and_stories() {
 }
 
 #[test]
-fn the_museum_has_a_shelf_for_old_crops() {
+fn the_museum_has_a_place_for_everything() {
+    use sim::museum::*;
+    let mut seen = HashSet::new();
+    for s in SETS.iter() {
+        assert!(!s.items.is_empty() && s.items.len() <= CASE as usize, "{} doesn't fit its case", s.name);
+        assert!(!s.said.0.is_empty() && !s.said.1.is_empty(), "{}", s.name);
+        for i in &s.items {
+            assert!(seen.insert(*i), "{} has two places", i.key())
+        }
+        let m = static_map(MapId::Museum);
+        assert!(m.props.iter().any(|p| p.kind == "exhibit" && (p.x, p.y) == s.at), "no case for {}", s.name);
+    }
+    for (k, d) in DATA.items.iter().enumerate() {
+        if matches!(d.cat, Cat::Fish | Cat::Gem | Cat::Mineral | Cat::Ore | Cat::Artifact | Cat::Insect) {
+            let i = ItemId(k as _);
+            assert!(seen.contains(&i), "nowhere for {}", i.key())
+        }
+    }
+}
+
+#[test]
+fn juniper_pays_once_for_a_set() {
+    use sim::museum::*;
     let mut w = World::new(5, "Robin", "Wickfield", Default::default());
-    for (k, c) in sim::loot::OLD_CROPS.iter().enumerate() {
-        w.p.inv[3] = Some(Stack::new(it(c), 2));
+    let k = SETS.iter().position(|s| s.id == "forgotten").unwrap();
+    for (n, i) in SETS[k].items.iter().enumerate() {
+        assert!(!w.set_done(k));
+        w.p.inv[3] = Some(Stack::new(*i, 2));
         assert!(w.donate(3) && !w.donate(3), "one of each is enough");
-        assert_eq!(w.old_shelf(), (2 << k) - 1);
-        assert_eq!(w.p.count(it("stamina_fruit")), (k == 4) as u32);
+        assert_eq!(w.on_show(k).count_ones() as usize, n + 1);
         w.p.inv[3] = None;
     }
+    assert!(w.set_done(k));
+    assert_eq!(w.p.count(it("stamina_fruit")), 1);
+    w.settle_sets();
+    assert_eq!(w.p.count(it("stamina_fruit")), 1, "paid twice");
     w.p.inv[3] = Some(Stack::new(it("turnip"), 1));
-    assert!(!w.donate(3), "it isn't a greengrocer's")
+    assert!(!w.donate(3), "it isn't a greengrocer's");
+    // and one for each room
+    for s in SETS.iter() {
+        w.museum.extend(s.items.iter().map(|i| i.key().to_string()))
+    }
+    w.settle_sets();
+    assert!(WINGS.iter().all(|x| w.flags.contains(&format!("wing_{}", x.0))));
+    let gold = w.p.gold;
+    w.settle_sets();
+    assert_eq!(w.p.gold, gold);
+}
+
+#[test]
+fn every_season_has_a_dozen_insects() {
+    use sim::bugs::*;
+    for s in 0..4 {
+        let n = BUGS.iter().filter(|b| b.seasons[s] && !b.places[0].starts_with("mine")).count();
+        assert!(n >= 12, "{n} in season {s}");
+    }
+    // and each of them does turn up, somewhere that you can walk to
+    let mut met = HashSet::new();
+    for season in 0..4 {
+        for m in [MapId::Forest, MapId::Town, MapId::Farm, MapId::Mountain] {
+            for hour in [10.0, 13.0, 17.5, 21.5] {
+                for day in 2..22 {
+                    let mut w = world();
+                    w.set_date(1, season, day);
+                    w.weather = Weather::Sun;
+                    w.min = hour * 60.0;
+                    let s = static_map(m).spots.values().min().unwrap();
+                    (w.p.map, w.p.x, w.p.y) = (m, s.0 as f32 * 16.0 + 8.0, s.1 as f32 * 16.0 + 8.0);
+                    w.scene = None;
+                    w.tick(0.05, &Control::default());
+                    met.extend(w.swarm.bugs.iter().map(|b| BUGS[b.def].item))
+                }
+            }
+        }
+    }
+    let gone: Vec<_> =
+        BUGS.iter().filter(|b| !b.places[0].starts_with("mine") && !met.contains(&b.item)).map(|b| b.item.key()).collect();
+    assert!(gone.is_empty(), "never seen: {gone:?}");
+}
+
+#[test]
+fn a_net_catches_what_is_in_front_of_it() {
+    let mut w = world();
+    w.p.map = MapId::Farm;
+    (w.p.x, w.p.y) = (55.0 * 16.0 + 8.0, 30.0 * 16.0 + 8.0);
+    w.scene = None;
+    w.p.inv[0] = Some(Stack::new(it("net"), 1));
+    w.p.sel = 0;
+    w.p.dir = Dir::Right;
+    let (x, y, e) = (w.p.x, w.p.y, w.p.stamina);
+    w.swarm = Default::default();
+    w.set_bug("ladybird", x + 16.0, y);
+    w.set_bug("grasshopper", x - 40.0, y);
+    w.swing(it("net"), (w.p.tile().0 + 1, w.p.tile().1), 0);
+    for _ in 0..30 {
+        w.tick(0.05, &Control::default())
+    }
+    assert_eq!((w.p.count(it("ladybird")), w.p.count(it("grasshopper"))), (1, 0));
+    assert_eq!(w.p.stamina, e, "it's for fun");
+}
+
+#[test]
+fn stars_can_be_caught() {
+    let mut w = world();
+    let f = DATA.fests.iter().find(|f| f.kind == "stars").unwrap();
+    w.set_date(1, f.season as u32, f.day);
+    w.min = f.from as f32 + 10.0;
+    let s = static_map(MapId::Mountain).spots["f0"];
+    w.warp(MapId::Mountain, s.0, s.1);
+    w.scene = None;
+    w.fest_start(None);
+    let mut lit = 0;
+    for _ in 0..1200 {
+        let Some(f) = w.fest.as_ref().filter(|f| f.active.is_some()) else { break };
+        // wherever the next one is, there you are
+        if let Some(s) = f.stars.iter().find(|s| s.1 >= 0.0) {
+            (w.p.x, w.p.y) = (s.0 .0 as f32 * 16.0 + 8.0, s.0 .1 as f32 * 16.0 + 8.0);
+            lit += 1
+        }
+        w.tick(0.05, &Control::default())
+    }
+    assert!(lit > 0);
+    assert!(w.fest_done.is_some());
+    assert_eq!(w.p.count(it("star_stone")), 5, "{:?}", w.fest.map(|f| f.score));
 }

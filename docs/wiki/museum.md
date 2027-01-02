@@ -4,98 +4,88 @@
 
 ![The museum](../img/museum.png)
 
-[Juniper](villagers/juniper.md) would like one of each of these 62 things. Everything you give earns 6 renown, a little of Juniper's friendship, and experience in Archaeology.
+The museum has five rooms, and a case in them for each of 30 sets: 143 things altogether. Whatever you give stands in its own place from then on, and you can walk round and look at it. Nothing in here is ever asked for, and nothing runs out of time.
 
-| Given | Juniper finds you |
-|---|---|
-| 5 | <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) ×3 |
-| 10 | 1500g |
-| 15 | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
-| 20 | <img src="img/items/sprinkler2.png" alt="" width="24">&nbsp;[Silver Sprinkler](items.md#sprinkler2) ×2 |
-| 30 | <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
-| 40 | <img src="img/items/moth_statue.png" alt="" width="24">&nbsp;[Moth Statue](items.md#moth_statue) |
+![The page](../img/ui_museum.png)
+
+- **Give things** at the desk, or at any case.
+- **Each one** earns 6 renown, a little of [Juniper](villagers/juniper.md)'s friendship, and experience in Archaeology.
+- **A finished set** earns 15 more, and a present. If you finished one before there were sets, the present is waiting for you.
+- **A finished room** has a present of its own.
 
 ## Relics
 
-| Thing | What Juniper would tell you |
-|---|---|
-| <img src="img/items/old_coin.png" alt="" width="24">&nbsp;[Lampkeeper Coin](items.md#old_coin) | A lantern on one side, a moth on the other. |
-| <img src="img/items/clay_doll.png" alt="" width="24">&nbsp;[Clay Doll](items.md#clay_doll) | Someone small loved this very much. |
-| <img src="img/items/bone_flute.png" alt="" width="24">&nbsp;[Bone Flute](items.md#bone_flute) | Two notes still work. |
-| <img src="img/items/rusted_key.png" alt="" width="24">&nbsp;[Rusted Key](items.md#rusted_key) | Opens nothing anyone remembers. |
-| <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float) | Net float from before the harbour closed. |
-| <img src="img/items/fossil_fern.png" alt="" width="24">&nbsp;[Fossil Fern](items.md#fossil_fern) | A fern that never met a human. |
-| <img src="img/items/miners_lamp.png" alt="" width="24">&nbsp;[Miner's Lamp](items.md#miners_lamp) | The initials I.V. are scratched into its base. |
-| <img src="img/items/carved_tablet.png" alt="" width="24">&nbsp;[Carved Tablet](items.md#carved_tablet) | Lampkeeper script: 'We share the dark, so it is small.' |
-| <img src="img/items/silver_locket.png" alt="" width="24">&nbsp;[Silver Locket](items.md#silver_locket) | Two sisters, smiling. The faces are worn away. |
-| <img src="img/items/moth_idol.png" alt="" width="24">&nbsp;[Moth Idol](items.md#moth_idol) | Vesper refuses to say if it is a good likeness. |
-| <img src="img/items/ancient_seed.png" alt="" width="24">&nbsp;[Ancient Seed](items.md#ancient_seed) | Warm to the touch. Perhaps it would still grow? |
-| <img src="img/items/dragon_tooth.png" alt="" width="24">&nbsp;[Drake Tooth](items.md#dragon_tooth) | From something that slept under the mountain. |
+![Relics](../img/museum_relics.png)
 
-## Gems
+For the whole room: <img src="img/items/moth_statue.png" alt="" width="24">&nbsp;[Moth Statue](items.md#moth_statue).
 
-| Thing | What Juniper would tell you |
-|---|---|
-| <img src="img/items/quartz.png" alt="" width="24">&nbsp;[Quartz](items.md#quartz) | A clear, common crystal. |
-| <img src="img/items/amethyst.png" alt="" width="24">&nbsp;[Amethyst](items.md#amethyst) | Said to keep a clear head. |
-| <img src="img/items/topaz.png" alt="" width="24">&nbsp;[Topaz](items.md#topaz) | Honey turned to stone. |
-| <img src="img/items/aquamarine.png" alt="" width="24">&nbsp;[Aquamarine](items.md#aquamarine) | A piece of still sea. |
-| <img src="img/items/jade.png" alt="" width="24">&nbsp;[Jade](items.md#jade) | Smooth and always cool. |
-| <img src="img/items/emerald.png" alt="" width="24">&nbsp;[Emerald](items.md#emerald) | Deep as the Whisperwood. |
-| <img src="img/items/ruby.png" alt="" width="24">&nbsp;[Ruby](items.md#ruby) | A live coal that never burns out. |
-| <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond) | Hard, bright, coveted. |
-| <img src="img/items/moonstone.png" alt="" width="24">&nbsp;[Moonstone](items.md#moonstone) | It brightens when someone tells the truth. |
+| Set | What's in it | Juniper's present |
+|---|---|---|
+| **Lost Out of Pockets** | <img src="img/items/clay_doll.png" alt="" width="24">&nbsp;[Clay Doll](items.md#clay_doll), <img src="img/items/bone_flute.png" alt="" width="24">&nbsp;[Bone Flute](items.md#bone_flute), <img src="img/items/rusted_key.png" alt="" width="24">&nbsp;[Rusted Key](items.md#rusted_key), <img src="img/items/silver_locket.png" alt="" width="24">&nbsp;[Silver Locket](items.md#silver_locket), <img src="img/items/glass_float.png" alt="" width="24">&nbsp;[Glass Float](items.md#glass_float) | 800g |
+| **The Lampkeepers** | <img src="img/items/old_coin.png" alt="" width="24">&nbsp;[Lampkeeper Coin](items.md#old_coin), <img src="img/items/carved_tablet.png" alt="" width="24">&nbsp;[Carved Tablet](items.md#carved_tablet), <img src="img/items/moth_idol.png" alt="" width="24">&nbsp;[Moth Idol](items.md#moth_idol), <img src="img/items/wick_shears.png" alt="" width="24">&nbsp;[Wick Shears](items.md#wick_shears), <img src="img/items/keepers_seal.png" alt="" width="24">&nbsp;[Keeper's Seal](items.md#keepers_seal) | <img src="img/items/mana_drop.png" alt="" width="24">&nbsp;[Mana Drop](items.md#mana_drop) |
+| **The Last Shift** | <img src="img/items/miners_lamp.png" alt="" width="24">&nbsp;[Miner's Lamp](items.md#miners_lamp), <img src="img/items/lunch_tin.png" alt="" width="24">&nbsp;[Lunch Tin](items.md#lunch_tin), <img src="img/items/brass_tally.png" alt="" width="24">&nbsp;[Brass Tally](items.md#brass_tally), <img src="img/items/canary_cage.png" alt="" width="24">&nbsp;[Canary Cage](items.md#canary_cage), <img src="img/items/shift_whistle.png" alt="" width="24">&nbsp;[Shift Whistle](items.md#shift_whistle) | <img src="img/items/gold_bar.png" alt="" width="24">&nbsp;[Gold Bar](items.md#gold_bar) ×2 |
+| **Before Anybody** | <img src="img/items/fossil_fern.png" alt="" width="24">&nbsp;[Fossil Fern](items.md#fossil_fern), <img src="img/items/ancient_seed.png" alt="" width="24">&nbsp;[Ancient Seed](items.md#ancient_seed), <img src="img/items/dragon_tooth.png" alt="" width="24">&nbsp;[Drake Tooth](items.md#dragon_tooth), <img src="img/items/stone_snail.png" alt="" width="24">&nbsp;[Stone Snail](items.md#stone_snail), <img src="img/items/amber_gnat.png" alt="" width="24">&nbsp;[Gnat in Amber](items.md#amber_gnat) | <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) ×5 |
 
-## Minerals
+## Stones
 
-| Thing | What Juniper would tell you |
-|---|---|
-| <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) | Emeric can crack this open. |
+![Stones](../img/museum_stones.png)
+
+For the whole room: <img src="img/items/garden_fountain.png" alt="" width="24">&nbsp;[Garden Fountain](items.md#garden_fountain).
+
+| Set | What's in it | Juniper's present |
+|---|---|---|
+| **Five Metals** | <img src="img/items/copper_ore.png" alt="" width="24">&nbsp;[Copper Ore](items.md#copper_ore), <img src="img/items/iron_ore.png" alt="" width="24">&nbsp;[Iron Ore](items.md#iron_ore), <img src="img/items/silver_ore.png" alt="" width="24">&nbsp;[Silver Ore](items.md#silver_ore), <img src="img/items/gold_ore.png" alt="" width="24">&nbsp;[Gold Ore](items.md#gold_ore), <img src="img/items/glimmer_ore.png" alt="" width="24">&nbsp;[Glimmerite Ore](items.md#glimmer_ore) | <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×30 |
+| **Common Enough** | <img src="img/items/quartz.png" alt="" width="24">&nbsp;[Quartz](items.md#quartz), <img src="img/items/topaz.png" alt="" width="24">&nbsp;[Topaz](items.md#topaz), <img src="img/items/amethyst.png" alt="" width="24">&nbsp;[Amethyst](items.md#amethyst), <img src="img/items/aquamarine.png" alt="" width="24">&nbsp;[Aquamarine](items.md#aquamarine), <img src="img/items/geode.png" alt="" width="24">&nbsp;[Geode](items.md#geode) | 1000g |
+| **Under Lock and Key** | <img src="img/items/jade.png" alt="" width="24">&nbsp;[Jade](items.md#jade), <img src="img/items/emerald.png" alt="" width="24">&nbsp;[Emerald](items.md#emerald), <img src="img/items/ruby.png" alt="" width="24">&nbsp;[Ruby](items.md#ruby), <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond), <img src="img/items/moonstone.png" alt="" width="24">&nbsp;[Moonstone](items.md#moonstone) | <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
+| **From the Sea and the Sky** | <img src="img/items/sea_shell.png" alt="" width="24">&nbsp;[Spiral Shell](items.md#sea_shell), <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral), <img src="img/items/sea_glass.png" alt="" width="24">&nbsp;[Sea Glass](items.md#sea_glass), <img src="img/items/star_stone.png" alt="" width="24">&nbsp;[Star Stone](items.md#star_stone) | <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starlight Jelly](items.md#starlight_jelly) ×2 |
 
 ## Fish
 
-| Thing | What Juniper would tell you |
-|---|---|
-| <img src="img/items/minnow.png" alt="" width="24">&nbsp;[Brook Minnow](items.md#minnow) | Small, silver and always in a hurry. |
-| <img src="img/items/sunny.png" alt="" width="24">&nbsp;[Sunperch](items.md#sunny) | A splash of light in the shallows. |
-| <img src="img/items/carp.png" alt="" width="24">&nbsp;[Mudcarp](items.md#carp) | Unbothered. Moisturised. In a pond. |
-| <img src="img/items/trout.png" alt="" width="24">&nbsp;[Speckled Trout](items.md#trout) | Speckled like a river stone. |
-| <img src="img/items/salmon.png" alt="" width="24">&nbsp;[Redfin Salmon](items.md#salmon) | Heading home, uphill, as always. |
-| <img src="img/items/pike.png" alt="" width="24">&nbsp;[Reed Pike](items.md#pike) | All teeth, no manners. |
-| <img src="img/items/catfish.png" alt="" width="24">&nbsp;[Old Whiskers](items.md#catfish) | Only stirs in the rain. |
-| <img src="img/items/tench.png" alt="" width="24">&nbsp;[Mud Tench](items.md#tench) | It has been down there thinking since spring. |
-| <img src="img/items/fen_eel.png" alt="" width="24">&nbsp;[Black Eel](items.md#fen_eel) | As long as your arm, and twice as sure of itself. |
-| <img src="img/items/bell_perch.png" alt="" width="24">&nbsp;[Bell Perch](items.md#bell_perch) | They used to live in the chapel. They still meet on Sundays. |
-| <img src="img/items/eel.png" alt="" width="24">&nbsp;[Lamp Eel](items.md#eel) | A row of dim lights along its flank. |
-| <img src="img/items/sturgeon.png" alt="" width="24">&nbsp;[Lake Sturgeon](items.md#sturgeon) | Older than the lighthouse. |
-| <img src="img/items/bluegill.png" alt="" width="24">&nbsp;[Bluegill](items.md#bluegill) | Nibbles your toes if you paddle. |
-| <img src="img/items/sardine.png" alt="" width="24">&nbsp;[Sardine](items.md#sardine) | Best met in large numbers. |
-| <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder) | Both eyes on you. |
-| <img src="img/items/tuna.png" alt="" width="24">&nbsp;[Skipjack](items.md#tuna) | Pure muscle and opinion. |
-| <img src="img/items/seabream.png" alt="" width="24">&nbsp;[Rosy Bream](items.md#seabream) | Served at every Wickmere wedding. |
-| <img src="img/items/squid.png" alt="" width="24">&nbsp;[Ink Squid](items.md#squid) | Leaves a good excuse behind. |
-| <img src="img/items/octopus.png" alt="" width="24">&nbsp;[Harbour Octopus](items.md#octopus) | Has solved three of Maren's traps. |
-| <img src="img/items/puffer.png" alt="" width="24">&nbsp;[Pufferfish](items.md#puffer) | Do not startle. Do not eat. |
-| <img src="img/items/lobster.png" alt="" width="24">&nbsp;[Blue Lobster](items.md#lobster) | One in two million, says Nettie, daily. |
-| <img src="img/items/icefish.png" alt="" width="24">&nbsp;[Glass Icefish](items.md#icefish) | You can read a letter through it. |
-| <img src="img/items/snowtrout.png" alt="" width="24">&nbsp;[Snow Trout](items.md#snowtrout) | Prefers holes cut in the ice. |
-| <img src="img/items/cavefish.png" alt="" width="24">&nbsp;[Blind Cavefish](items.md#cavefish) | Knows exactly where you are. |
-| <img src="img/items/lavaeel.png" alt="" width="24">&nbsp;[Cinder Eel](items.md#lavaeel) | The line smokes when it bites. |
-| <img src="img/items/ghostfish.png" alt="" width="24">&nbsp;[Hollowfin](items.md#ghostfish) | Seen best from the corner of the eye. |
-| <img src="img/items/moonray.png" alt="" width="24">&nbsp;[Moonlit Ray](items.md#moonray) | Surfaces only on clear nights. |
-| <img src="img/items/anglerlight.png" alt="" width="24">&nbsp;[The Last Lampfish](items.md#anglerlight) | It has been carrying a light down there all along. |
-| <img src="img/items/grayling.png" alt="" width="24">&nbsp;[Lady Grayling](items.md#grayling) | A fin like a silk fan. Gone by lunchtime. |
-| <img src="img/items/crayfish.png" alt="" width="24">&nbsp;[Brook Crayfish](items.md#crayfish) | Walks backwards, and is usually right to. |
-| <img src="img/items/burbot.png" alt="" width="24">&nbsp;[Winter Burbot](items.md#burbot) | The only fish that's pleased to see a frost. |
-| <img src="img/items/mackerel.png" alt="" width="24">&nbsp;[Mackerel](items.md#mackerel) | Striped like a deckchair, and here for the same weeks. |
-| <img src="img/items/garfish.png" alt="" width="24">&nbsp;[Green-bone Garfish](items.md#garfish) | Its bones are green. Nobody knows who to ask. |
-| <img src="img/items/cod.png" alt="" width="24">&nbsp;[Harbour Cod](items.md#cod) | Keeps half the coast alive until spring. |
-| <img src="img/items/thornback.png" alt="" width="24">&nbsp;[Thornback Ray](items.md#thornback) | Flat, cross, and covered in reasons to let go. |
+![Fish](../img/museum_fish.png)
 
-## What people used to grow
+For the whole room: <img src="img/items/sprinkler2.png" alt="" width="24">&nbsp;[Silver Sprinkler](items.md#sprinkler2) ×4.
 
-![The shelf by the desk](../img/museum_shelf.png)
+| Set | What's in it | Juniper's present |
+|---|---|---|
+| **From the Bank** | <img src="img/items/minnow.png" alt="" width="24">&nbsp;[Brook Minnow](items.md#minnow), <img src="img/items/sunny.png" alt="" width="24">&nbsp;[Sunperch](items.md#sunny), <img src="img/items/carp.png" alt="" width="24">&nbsp;[Mudcarp](items.md#carp), <img src="img/items/bluegill.png" alt="" width="24">&nbsp;[Bluegill](items.md#bluegill), <img src="img/items/catfish.png" alt="" width="24">&nbsp;[Old Whiskers](items.md#catfish) | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×30 |
+| **Against the Current** | <img src="img/items/trout.png" alt="" width="24">&nbsp;[Speckled Trout](items.md#trout), <img src="img/items/salmon.png" alt="" width="24">&nbsp;[Redfin Salmon](items.md#salmon), <img src="img/items/grayling.png" alt="" width="24">&nbsp;[Lady Grayling](items.md#grayling), <img src="img/items/crayfish.png" alt="" width="24">&nbsp;[Brook Crayfish](items.md#crayfish), <img src="img/items/eel.png" alt="" width="24">&nbsp;[Lamp Eel](items.md#eel) | 800g |
+| **Mud and Reeds** | <img src="img/items/tench.png" alt="" width="24">&nbsp;[Mud Tench](items.md#tench), <img src="img/items/fen_eel.png" alt="" width="24">&nbsp;[Black Eel](items.md#fen_eel), <img src="img/items/bell_perch.png" alt="" width="24">&nbsp;[Bell Perch](items.md#bell_perch) | 600g |
+| **Under the Ice** | <img src="img/items/icefish.png" alt="" width="24">&nbsp;[Glass Icefish](items.md#icefish), <img src="img/items/snowtrout.png" alt="" width="24">&nbsp;[Snow Trout](items.md#snowtrout), <img src="img/items/burbot.png" alt="" width="24">&nbsp;[Winter Burbot](items.md#burbot), <img src="img/items/pike.png" alt="" width="24">&nbsp;[Reed Pike](items.md#pike), <img src="img/items/sturgeon.png" alt="" width="24">&nbsp;[Lake Sturgeon](items.md#sturgeon) | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
+| **Off the Quay** | <img src="img/items/sardine.png" alt="" width="24">&nbsp;[Sardine](items.md#sardine), <img src="img/items/flounder.png" alt="" width="24">&nbsp;[Flounder](items.md#flounder), <img src="img/items/mackerel.png" alt="" width="24">&nbsp;[Mackerel](items.md#mackerel), <img src="img/items/seabream.png" alt="" width="24">&nbsp;[Rosy Bream](items.md#seabream), <img src="img/items/garfish.png" alt="" width="24">&nbsp;[Green-bone Garfish](items.md#garfish) | <img src="img/items/fish_pie.png" alt="" width="24">&nbsp;[Fish Pie](items.md#fish_pie) ×3 |
+| **Deep Water** | <img src="img/items/tuna.png" alt="" width="24">&nbsp;[Skipjack](items.md#tuna), <img src="img/items/cod.png" alt="" width="24">&nbsp;[Harbour Cod](items.md#cod), <img src="img/items/lobster.png" alt="" width="24">&nbsp;[Blue Lobster](items.md#lobster), <img src="img/items/octopus.png" alt="" width="24">&nbsp;[Harbour Octopus](items.md#octopus), <img src="img/items/squid.png" alt="" width="24">&nbsp;[Ink Squid](items.md#squid) | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
+| **Do Not Touch** | <img src="img/items/puffer.png" alt="" width="24">&nbsp;[Pufferfish](items.md#puffer), <img src="img/items/moonray.png" alt="" width="24">&nbsp;[Moonlit Ray](items.md#moonray), <img src="img/items/thornback.png" alt="" width="24">&nbsp;[Thornback Ray](items.md#thornback) | 1200g |
+| **No Daylight** | <img src="img/items/cavefish.png" alt="" width="24">&nbsp;[Blind Cavefish](items.md#cavefish), <img src="img/items/ghostfish.png" alt="" width="24">&nbsp;[Hollowfin](items.md#ghostfish), <img src="img/items/lavaeel.png" alt="" width="24">&nbsp;[Cinder Eel](items.md#lavaeel), <img src="img/items/anglerlight.png" alt="" width="24">&nbsp;[The Last Lampfish](items.md#anglerlight) | <img src="img/items/mana_drop.png" alt="" width="24">&nbsp;[Mana Drop](items.md#mana_drop) |
 
-There's a shelf by the desk with five stands, for the [forgotten crops](crops.md): <img src="img/items/lampbean.png" alt="" width="24">&nbsp;[Lamp Bean](items.md#lampbean), <img src="img/items/saltmelon.png" alt="" width="24">&nbsp;[Salt Melon](items.md#saltmelon), <img src="img/items/kingroot.png" alt="" width="24">&nbsp;[Kingroot](items.md#kingroot), <img src="img/items/cindercorn.png" alt="" width="24">&nbsp;[Cinder Corn](items.md#cindercorn), <img src="img/items/firstberry.png" alt="" width="24">&nbsp;[Firstberry](items.md#firstberry). When the fifth is in its place, Juniper has a <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) for you.
+## Plants
 
-Relics come out of cracked patches of ground, urns and packs in the mine, and the water. The ground offers something new half the time, for as long as there is anything new.
+![Plants](../img/museum_flora.png)
+
+For the whole room: <img src="img/items/sprinkler3.png" alt="" width="24">&nbsp;[Glimmer Sprinkler](items.md#sprinkler3) ×2.
+
+| Set | What's in it | Juniper's present |
+|---|---|---|
+| **What People Used to Grow** | <img src="img/items/lampbean.png" alt="" width="24">&nbsp;[Lamp Bean](items.md#lampbean), <img src="img/items/saltmelon.png" alt="" width="24">&nbsp;[Salt Melon](items.md#saltmelon), <img src="img/items/kingroot.png" alt="" width="24">&nbsp;[Kingroot](items.md#kingroot), <img src="img/items/cindercorn.png" alt="" width="24">&nbsp;[Cinder Corn](items.md#cindercorn), <img src="img/items/firstberry.png" alt="" width="24">&nbsp;[Firstberry](items.md#firstberry) | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
+| **The Woods in Spring** | <img src="img/items/wild_leek.png" alt="" width="24">&nbsp;[Wild Leek](items.md#wild_leek), <img src="img/items/fiddlehead.png" alt="" width="24">&nbsp;[Fiddlehead](items.md#fiddlehead), <img src="img/items/morel.png" alt="" width="24">&nbsp;[Morel](items.md#morel), <img src="img/items/primrose.png" alt="" width="24">&nbsp;[Primrose](items.md#primrose), <img src="img/items/bluebell.png" alt="" width="24">&nbsp;[Bluebell](items.md#bluebell) | <img src="img/items/speed_gro.png" alt="" width="24">&nbsp;[Quickroot](items.md#speed_gro) ×20 |
+| **A Summer Hedge** | <img src="img/items/foxglove.png" alt="" width="24">&nbsp;[Foxglove](items.md#foxglove), <img src="img/items/bilberry.png" alt="" width="24">&nbsp;[Bilberry](items.md#bilberry), <img src="img/items/chanterelle.png" alt="" width="24">&nbsp;[Chanterelle](items.md#chanterelle), <img src="img/items/honeysuckle.png" alt="" width="24">&nbsp;[Honeysuckle](items.md#honeysuckle), <img src="img/items/sweet_pea.png" alt="" width="24">&nbsp;[Sweet Pea](items.md#sweet_pea) | <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×3 |
+| **The Fall Basket** | <img src="img/items/hazelnut.png" alt="" width="24">&nbsp;[Hazelnut](items.md#hazelnut), <img src="img/items/blackberry.png" alt="" width="24">&nbsp;[Blackberry](items.md#blackberry), <img src="img/items/red_cap.png" alt="" width="24">&nbsp;[Red Cap](items.md#red_cap), <img src="img/items/rose_hip.png" alt="" width="24">&nbsp;[Rose Hip](items.md#rose_hip), <img src="img/items/meadow_saffron.png" alt="" width="24">&nbsp;[Meadow Saffron](items.md#meadow_saffron) | 800g |
+| **Found in the Snow** | <img src="img/items/winter_fern.png" alt="" width="24">&nbsp;[Winter Fern](items.md#winter_fern), <img src="img/items/frost_berry.png" alt="" width="24">&nbsp;[Frost Berry](items.md#frost_berry), <img src="img/items/snow_truffle.png" alt="" width="24">&nbsp;[Snow Yam](items.md#snow_truffle), <img src="img/items/holly.png" alt="" width="24">&nbsp;[Holly](items.md#holly), <img src="img/items/witch_hazel.png" alt="" width="24">&nbsp;[Witch Hazel](items.md#witch_hazel) | 1000g |
+| **Wet Feet** | <img src="img/items/reed.png" alt="" width="24">&nbsp;[Cut Reed](items.md#reed), <img src="img/items/bog_myrtle.png" alt="" width="24">&nbsp;[Bog Myrtle](items.md#bog_myrtle), <img src="img/items/cloudberry.png" alt="" width="24">&nbsp;[Cloudberry](items.md#cloudberry), <img src="img/items/frost_moss.png" alt="" width="24">&nbsp;[Frost Moss](items.md#frost_moss) | <img src="img/items/cloudberry.png" alt="" width="24">&nbsp;[Cloudberry](items.md#cloudberry) ×5 |
+
+## Insects
+
+![Insects](../img/museum_insects.png)
+
+For the whole room: <img src="img/items/starlight_jelly.png" alt="" width="24">&nbsp;[Starlight Jelly](items.md#starlight_jelly) ×5.
+
+| Set | What's in it | Juniper's present |
+|---|---|---|
+| **On a Warm Wall** | <img src="img/items/ladybird.png" alt="" width="24">&nbsp;[Ladybird](items.md#ladybird), <img src="img/items/grasshopper.png" alt="" width="24">&nbsp;[Grasshopper](items.md#grasshopper), <img src="img/items/bumblebee.png" alt="" width="24">&nbsp;[Bumblebee](items.md#bumblebee), <img src="img/items/field_cricket.png" alt="" width="24">&nbsp;[Field Cricket](items.md#field_cricket), <img src="img/items/shield_bug.png" alt="" width="24">&nbsp;[Shield Bug](items.md#shield_bug) | 800g |
+| **Good Morning, Butterflies** | <img src="img/items/brimstone.png" alt="" width="24">&nbsp;[Brimstone](items.md#brimstone), <img src="img/items/orange_tip.png" alt="" width="24">&nbsp;[Orange Tip](items.md#orange_tip), <img src="img/items/peacock_butterfly.png" alt="" width="24">&nbsp;[Peacock Butterfly](items.md#peacock_butterfly), <img src="img/items/red_admiral.png" alt="" width="24">&nbsp;[Red Admiral](items.md#red_admiral), <img src="img/items/swallowtail.png" alt="" width="24">&nbsp;[Swallowtail](items.md#swallowtail) | <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) ×3 |
+| **On the Water** | <img src="img/items/pond_skater.png" alt="" width="24">&nbsp;[Pond Skater](items.md#pond_skater), <img src="img/items/blue_damselfly.png" alt="" width="24">&nbsp;[Blue Damselfly](items.md#blue_damselfly), <img src="img/items/emperor_dragonfly.png" alt="" width="24">&nbsp;[Emperor Dragonfly](items.md#emperor_dragonfly), <img src="img/items/mayfly.png" alt="" width="24">&nbsp;[Mayfly](items.md#mayfly), <img src="img/items/diving_beetle.png" alt="" width="24">&nbsp;[Diving Beetle](items.md#diving_beetle) | <img src="img/items/bait.png" alt="" width="24">&nbsp;[Bait](items.md#bait) ×60 |
+| **Round the Lamps** | <img src="img/items/firefly.png" alt="" width="24">&nbsp;[Firefly](items.md#firefly), <img src="img/items/hawk_moth.png" alt="" width="24">&nbsp;[Hawk Moth](items.md#hawk_moth), <img src="img/items/lacewing.png" alt="" width="24">&nbsp;[Lacewing](items.md#lacewing), <img src="img/items/winter_moth.png" alt="" width="24">&nbsp;[Winter Moth](items.md#winter_moth), <img src="img/items/december_moth.png" alt="" width="24">&nbsp;[December Moth](items.md#december_moth) | <img src="img/items/lamp_post.png" alt="" width="24">&nbsp;[Lamp Post](items.md#lamp_post) ×4 |
+| **Under Bark and Leaves** | <img src="img/items/stag_beetle.png" alt="" width="24">&nbsp;[Stag Beetle](items.md#stag_beetle), <img src="img/items/rose_chafer.png" alt="" width="24">&nbsp;[Rose Chafer](items.md#rose_chafer), <img src="img/items/acorn_weevil.png" alt="" width="24">&nbsp;[Acorn Weevil](items.md#acorn_weevil), <img src="img/items/maybug.png" alt="" width="24">&nbsp;[Maybug](items.md#maybug), <img src="img/items/bark_beetle.png" alt="" width="24">&nbsp;[Bark Beetle](items.md#bark_beetle) | <img src="img/items/hardwood.png" alt="" width="24">&nbsp;[Hardwood](items.md#hardwood) ×20 |
+| **Behind the Firewood** | <img src="img/items/woodlouse.png" alt="" width="24">&nbsp;[Woodlouse](items.md#woodlouse), <img src="img/items/crane_fly.png" alt="" width="24">&nbsp;[Crane Fly](items.md#crane_fly), <img src="img/items/ground_beetle.png" alt="" width="24">&nbsp;[Ground Beetle](items.md#ground_beetle), <img src="img/items/herald_moth.png" alt="" width="24">&nbsp;[Herald Moth](items.md#herald_moth), <img src="img/items/sleepy_wasp.png" alt="" width="24">&nbsp;[Sleepy Wasp](items.md#sleepy_wasp) | <img src="img/items/wood.png" alt="" width="24">&nbsp;[Wood](items.md#wood) ×60 |
+| **Out in the Snow** | <img src="img/items/snow_fly.png" alt="" width="24">&nbsp;[Snow Fly](items.md#snow_fly), <img src="img/items/snow_flea.png" alt="" width="24">&nbsp;[Snow Flea](items.md#snow_flea), <img src="img/items/winter_gnat.png" alt="" width="24">&nbsp;[Winter Gnat](items.md#winter_gnat), <img src="img/items/ice_crawler.png" alt="" width="24">&nbsp;[Ice Crawler](items.md#ice_crawler), <img src="img/items/frost_moth.png" alt="" width="24">&nbsp;[Frost Moth](items.md#frost_moth) | <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) |
+| **Where It's Always Night** | <img src="img/items/cave_cricket.png" alt="" width="24">&nbsp;[Cave Cricket](items.md#cave_cricket), <img src="img/items/tide_springtail.png" alt="" width="24">&nbsp;[Tide Springtail](items.md#tide_springtail), <img src="img/items/root_borer.png" alt="" width="24">&nbsp;[Root Borer](items.md#root_borer), <img src="img/items/cinder_fly.png" alt="" width="24">&nbsp;[Cinder Fly](items.md#cinder_fly), <img src="img/items/glimmer_moth.png" alt="" width="24">&nbsp;[Glimmer Moth](items.md#glimmer_moth) | <img src="img/items/mana_drop.png" alt="" width="24">&nbsp;[Mana Drop](items.md#mana_drop) |
+
+Relics come out of cracked patches of ground, and the packs, urns and strongboxes in the mine. What the miners and the lampkeepers left is only in the mine, a different stretch for each. The ground offers something new half the time, for as long as there is anything new.
