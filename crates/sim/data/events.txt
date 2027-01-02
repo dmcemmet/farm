@@ -3352,7 +3352,7 @@ label c
 mark page_day
 end
 [page_2]
-when=map farmhouse|seen page_1|since page_day:20|flag built_floor|hour 6-26
+when=map farmhouse|seen page_1|since page_day:42|flag built_floor|hour 6-26
 narrate One of the new boards has a knot in it that lifts out. Somebody has been putting things down there for years. Two buttons, a hairpin, and a page.
 narrate 'There's a soft place inside the door. I step over it. I've done it for so long that I step over it in other people's houses, and Greta wants to know if it's my hip.'
 narrate 'Two of us used to come in by this door, and one of us always stamped. I like to think that it was her boots that did it. So you'll see why I haven't called anyone.'
@@ -3360,7 +3360,7 @@ narrate You go out, and come in again, and stamp. It's a good solid floor.
 mark page_day
 end
 [page_3]
-when=map farmhouse|seen page_2|since page_day:20|flag built_windows|hour 6-20
+when=map farmhouse|seen page_2|since page_day:42|flag built_windows|hour 6-20
 narrate There's a page pushed in behind the window frame, on the side that looks towards the headland.
 narrate 'I've boarded this one up. You can see the tower from it. I'm not hiding. I only got tired of looking at it before I'd had my breakfast.'
 narrate 'If you've taken the boards down, then there must be something up there worth looking at. Have your breakfast here. I'd like that.'
@@ -3369,7 +3369,7 @@ give fried_egg 1
 mark page_day
 end
 [page_4]
-when=map farmhouse|seen page_3|since page_day:20|flag built_hearth|hour 6-26
+when=map farmhouse|seen page_3|since page_day:42|flag built_hearth|hour 6-26
 narrate When you rake out the ashes, something rattles. It's a mustard tin, black all over, and the page inside is brown at the edges.
 narrate 'It isn't broken. I told Barnaby that it was, so that he'd stop sending wood. I've let it go out.'
 narrate 'It's too big a fire for one. You'll want somebody on the other side of it. I don't mind who. You could start with Greta. Ask her three times. She only means the third one.'
@@ -3377,7 +3377,7 @@ narrate There are two armchairs. You've only ever worn out one of them.
 mark page_day
 end
 [page_5]
-when=map farmhouse|seen page_4|since page_day:20|flag built_coop|hour 6-26
+when=map farmhouse|seen page_4|since page_day:42|flag built_coop|hour 6-26
 narrate It was in the old nest boxes, under the straw. It's been sat on.
 narrate 'Pip died in the night. She was the last of them. I've paid for a stone, with her name on it, and people will think that I've gone cracked.'
 narrate 'I told that hen everything. I told her about the light, and the door, and who was behind it. I had to tell somebody, and she never once said that she was sorry for me.'
@@ -3392,7 +3392,7 @@ label c
 mark page_day
 end
 [page_6]
-when=map farmhouse|seen page_5|since page_day:20|flag built_barn|hour 6-26
+when=map farmhouse|seen page_5|since page_day:42|flag built_barn|hour 6-26
 narrate Bram has sent it over with Rowan, in an envelope. It was nailed up inside the barn door, with the writing to the wall.
 narrate 'This is the last one. I can't lift the barn door any more. So I've made a list of everything that I've let go. Roof, floor, window, fire, hens, barn. I was ashamed of it, for about an hour.'
 narrate 'And then I thought, no. That's six things to do. Nobody ever stayed at a place because it was finished.'

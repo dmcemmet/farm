@@ -44,7 +44,7 @@ pub(super) fn when(e: &EventDef) -> String {
             "seen" => format!("after *{}*", name(a)),
             "ready" => "when Torsten thinks that you're ready".into(),
             "since" if a.starts_with("hole_day") => "a week after it was dug".into(),
-            "since" if a.starts_with("page_day") => "twenty days later".into(),
+            "since" if a.starts_with("page_day") => "six weeks later".into(),
             "since" => "three weeks after finding the Mausoleum".into(),
             "leg" => format!("during *{}*", sim::quests::quest("hunter").unwrap().title),
             "flag" => match a {

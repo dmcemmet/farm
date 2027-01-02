@@ -161,11 +161,11 @@ Small ones, for the years when nothing much happens. Odile left a page behind fo
 | Scene | When | What happens |
 |---|---|---|
 | **A Bucket for Company** | in [Farmhouse](places.md#farmhouse), once *The Farmhouse Roof* is finished, 6 am to 2 am | Bram has found a biscuit tin under your slates. |
-| **The Soft Place by the Door** | in [Farmhouse](places.md#farmhouse), after *A Bucket for Company*, twenty days later, once *The Rotten Floor* is finished, 6 am to 2 am | There's a knot in one of the new boards, and it lifts out. |
-| **The Window That Looks at the Tower** | in [Farmhouse](places.md#farmhouse), after *The Soft Place by the Door*, twenty days later, once *Boarded Windows* is finished, 6 am to 8 pm | Why Odile boarded up the window that looks at the tower. |
-| **Too Big a Fire for One** | in [Farmhouse](places.md#farmhouse), after *The Window That Looks at the Tower*, twenty days later, once *The Cold Hearth* is finished, 6 am to 2 am | Something rattles in the ashes. |
-| **What She Told the Hen** | in [Farmhouse](places.md#farmhouse), after *Too Big a Fire for One*, twenty days later, once *The Old Coop* is finished, 6 am to 2 am | What Odile told the hen, and nobody else. |
-| **Six Things to Do** | in [Farmhouse](places.md#farmhouse), after *What She Told the Hen*, twenty days later, once *The Old Barn* is finished, 6 am to 2 am | The last page, from inside the barn door. |
+| **The Soft Place by the Door** | in [Farmhouse](places.md#farmhouse), after *A Bucket for Company*, six weeks later, once *The Rotten Floor* is finished, 6 am to 2 am | There's a knot in one of the new boards, and it lifts out. |
+| **The Window That Looks at the Tower** | in [Farmhouse](places.md#farmhouse), after *The Soft Place by the Door*, six weeks later, once *Boarded Windows* is finished, 6 am to 8 pm | Why Odile boarded up the window that looks at the tower. |
+| **Too Big a Fire for One** | in [Farmhouse](places.md#farmhouse), after *The Window That Looks at the Tower*, six weeks later, once *The Cold Hearth* is finished, 6 am to 2 am | Something rattles in the ashes. |
+| **What She Told the Hen** | in [Farmhouse](places.md#farmhouse), after *Too Big a Fire for One*, six weeks later, once *The Old Coop* is finished, 6 am to 2 am | What Odile told the hen, and nobody else. |
+| **Six Things to Do** | in [Farmhouse](places.md#farmhouse), after *What She Told the Hen*, six weeks later, once *The Old Barn* is finished, 6 am to 2 am | The last page, from inside the barn door. |
 | **Mr Penn's Pole** | in [Wickmere Town](places.md#town), once *Lamps in the Lanes* is finished, from year 3, 4 hearts with [Silas](villagers/silas.md), 4 pm to 6 pm | Silas looks at your arms, and gives you Mr Penn's pole. |
 | **A Committee for the Hole** | in [Wickmere Town](places.md#town), from year 3, not in Winter, from day 9, 8 am to 5 pm | There's a hole in the square. Nobody knows whose it is, and it's very well made. |
 | **Mind the Hole** | in [Wickmere Town](places.md#town), after *Case Number Thirty-One*, a week after it was dug, 9 am to 6 pm | Somebody asks Bram. |
