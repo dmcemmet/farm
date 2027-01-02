@@ -31,8 +31,8 @@ fn every_piece_can_be_had() {
 #[test]
 fn nothing_made_sells_for_more_than_it_cost() {
     for r in DATA.recipes.iter().filter(|r| ALL.contains(&r.out.key())) {
-        let cost: i32 = r.needs.iter().map(|n| if let Ingr::Item(i, k) = n { i.def().price as i32 * *k as i32 } else { 0 }).sum();
-        let worth = r.out.def().price as i32 * r.n as i32;
+        let cost: i32 = r.needs.iter().map(|n| if let Ingr::Item(i, k) = n { i.def().price * *k as i32 } else { 0 }).sum();
+        let worth = r.out.def().price * r.n as i32;
         assert!(worth <= cost * 3 / 2 + 20, "{} is a way to print money: {worth}g out of {cost}g", r.out.key())
     }
 }

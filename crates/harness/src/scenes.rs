@@ -1596,6 +1596,15 @@ pub const SCENES: &[Scene] = &[
     }),
     // what a farmer puts up only because it looks nice
     ("garden_summer", || done(Rig::world(1, 9, 11.0).at(Farm, 47, 30, Dir::Down).with(garden))),
+    // a bath of your own has visitors, now and then: one in five of these has one
+    ("garden_birds", || {
+        done(Rig::world(0, 9, 11.0).at(Farm, 47, 33, Dir::Down).with(|w| {
+            garden(w);
+            for (x, y) in (40..=54).step_by(2).flat_map(|x| [22, 25, 28].map(|y| (x, y))) {
+                w.put(Farm, x, y, Obj::Deco(it("bird_bath")))
+            }
+        }))
+    }),
     ("garden_autumn", || done(Rig::world(2, 9, 16.0).at(Farm, 47, 26, Dir::Up).with(garden))),
     ("garden_winter", || done(Rig::world(3, 9, 11.0).at(Farm, 47, 30, Dir::Down).with(garden))),
     ("garden_night", || done(Rig::world(0, 9, 21.5).at(Farm, 47, 28, Dir::Up).with(garden))),
