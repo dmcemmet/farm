@@ -14,10 +14,6 @@ pub const CW: i32 = 32;
 
 pub const CH: i32 = 48;
 
-pub const PW: i32 = 96;
-
-pub const PH: i32 = 96;
-
 #[derive(Copy, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Pose {
     Walk(u8),
@@ -101,11 +97,183 @@ pub fn set_back(dir: Dir, pose: Pose) -> i32 {
     }
 }
 
-/// One character frame. `Dir::Left` is produced by mirroring `Dir::Right`.
 /// The row of a sprite the shoulders are on; the arms of `Pose::Reach` are measured from it.
 pub fn shoulder(l: &Look) -> i32 {
     body(&l.build).0 + 12 + if l.build == "child" { 1 } else { 2 }
 }
+
+/// Two scabbards crossed on the back, with a hilt up over each shoulder; only the plain one when the silver is out.
+fn blades(im: &mut Img, c: i32, ty: i32, side: bool, back: bool, drawn: bool) {
+    for (k, (wrap, steel)) in [(0x6a4630u32, 0xd8dce0u32), (0x3c3430, 0x9c9488)].into_iter().enumerate().skip(drawn as usize) {
+        let k = k as i32;
+        let (dx, dy) = if side && !drawn {
+            (-6 - k * 3, k * 2)
+        } else if side {
+            (-7, 1)
+        } else {
+            (0, 0)
+        };
+        let over = |x: i32| if k == 1 { 2 * c - 2 - x } else { x };
+        let at = |t: i32| {
+            let y = ty - 7 + dy + t;
+            if side {
+                (c + dx - t / 7 + 1, y)
+            } else if back {
+                (over(c + 10 - t * 4 / 5), y - 1)
+            } else {
+                (over(c - 12 + t / 2), y - 1)
+            }
+        };
+        let long = if back {
+            19
+        } else if side {
+            20
+        } else {
+            6
+        };
+        for t in 0..long {
+            let (x, y) = at(t);
+            let col = match t {
+                0 => rgb(steel),
+                1..=4 => rgb(wrap),
+                5 => rgb(steel),
+                _ => tone(rgb(0x4a3a30), if t % 5 == 0 { -0.9 } else { 0.2 }),
+            };
+            im.rect(x - (t == 5) as i32, y, 2 + (t == 5) as i32 * 2, 1, col)
+        }
+    }
+}
+
+/// Sheer cloth, hung from the brim after the ink so the face shows through.
+fn veil(im: &mut Img, hx: i32, hy: i32, ny: i32) {
+    for y in hy + 4..ny {
+        let w = 9;
+        for x in hx - w..hx + w {
+            let edge = x == hx - w || x == hx + w - 1;
+            let net = (x + y) % 4 == 0 || (x - y).rem_euclid(4) == 0;
+            let c = rgb(0xfff8e4);
+            if im.on(x, y) {
+                let k = if edge {
+                    0.6
+                } else if y == ny - 1 {
+                    0.45
+                } else if net {
+                    0.24
+                } else {
+                    0.1
+                };
+                im.set(x, y, mix(im.get(x, y), c, k))
+            } else if edge {
+                im.set(x, y, mix(c, rgb(0x8a8468), 0.35))
+            }
+        }
+    }
+}
+
+/// Where a body is in its picture, for what goes on over it.
+struct Trunk<'a> {
+    /// The middle, and the middle of the front.
+    c: i32,
+    fc: i32,
+    /// Shoulders, waist, ground, and from the first to the second.
+    ty: i32,
+    ly: i32,
+    gy: i32,
+    th: i32,
+    /// Half the width at the shoulders and at the waist, and a row at a time.
+    sh: i32,
+    wl: i32,
+    half: &'a dyn Fn(i32) -> (i32, i32),
+    sway: i32,
+    side: bool,
+    back: bool,
+    sit: bool,
+    child: bool,
+    robe: bool,
+}
+
+/// A winter coat over whatever is under it.
+fn overcoat(im: &mut Img, w: &sim::data::Warm, cloth: &[u32], on: &Trunk) {
+    let Trunk { c, fc, ty, ly, gy, th, sh, wl, half, sway, side, back, sit, child, robe } = *on;
+    let fur = ramp(w.trim);
+    let cloak = w.cut == "cloak";
+    let long = if sit {
+        3
+    } else if w.cut == "parka" {
+        if child {
+            2
+        } else {
+            4
+        }
+    } else {
+        (gy - ly) * 2 / 3
+    };
+    for y in ty..ly + long {
+        let d = y - ty;
+        let (mut a, mut b) = half(d.min(th - 1));
+        let skirted = if robe && y > ly - 3 { (y - ly + 2) * 3 / 10 + 1 } else { 0 };
+        let out = if cloak { d / 5 + if side { 1 } else { 0 } } else { (d > 1) as i32 + (y > ly + 4) as i32 };
+        if cloak && !side {
+            (a, b) = (a.max(sh), b.max(sh))
+        }
+        (a, b) = (a + out.max(skirted), b + out.max(skirted));
+        let sw = if y > ly + 3 { sway } else { 0 };
+        let hem = y == ly + long - 1;
+        for x in -a..b {
+            let k = if x >= b - 2 || (cloak && (x + 40) % 5 == 0 && d > 4) {
+                1
+            } else if x == -a {
+                3
+            } else {
+                2
+            };
+            let furry = hem && w.cut != "long";
+            im.set(
+                c + x + sw,
+                y,
+                if furry { fur[if (x + y) % 2 == 0 { k } else { k + 1 }] } else { cloth[if hem { 1 } else { k }] },
+            )
+        }
+        // where it closes
+        if !back && !hem {
+            im.set(fc + sw - 1, y, cloth[0]);
+            if cloak && d < 4 {
+                im.set(fc - 1, y, fur[2])
+            } else if !cloak && d % 3 == 2 && y < ly + 3 {
+                im.set(fc, y, fur[3]);
+                if w.cut == "long" && !side {
+                    im.set(fc - 3, y, fur[2])
+                }
+            }
+        } else if back && !hem && y > ly - 1 && !cloak {
+            im.set(c + sw, y, cloth[0])
+        }
+    }
+    if w.cut == "long" {
+        let (a, b) = half(th - 2);
+        im.rect(c - a - 1, ly - 1, a + b + 2, 1, cloth[0]);
+        if !back {
+            im.set(fc, ly - 1, fur[3])
+        }
+    } else if w.cut == "parka" && !side && !back && !child {
+        for x in [fc - wl, fc + 2] {
+            im.rect(x, ly, wl - 2, 1, cloth[0])
+        }
+    }
+    // the collar, turned up
+    let n = if side { 4 } else { sh - if w.cut == "long" { 1 } else { 0 } };
+    for y in 0..if w.cut == "long" { 1 } else { 2 } {
+        for x in -n..n {
+            im.set(
+                c + x,
+                ty + y,
+                if w.cut == "long" { cloth[3] } else { fur[1 + ((x + y) % 2 == 0) as usize + (x < 1) as usize] },
+            )
+        }
+    }
+}
+
+/// One character frame. `Dir::Left` is produced by mirroring `Dir::Right`.
 pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     if dir == Dir::Left {
         return sprite(l, Dir::Right, pose).flip();
@@ -119,6 +287,11 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     let f = if let Pose::Walk(f) | Pose::Stride(f, ..) = pose { f % 4 } else { 0 };
     let step = walking && f % 2 == 1;
     let bob = if step { -1 } else { 0 };
+    let sway = match f {
+        1 => 1,
+        3 => -1,
+        _ => 0,
+    };
     let c = 16;
     let sit = matches!(pose, Pose::Sit | Pose::Reach(true, ..));
     let busy = matches!(pose, Pose::Swing(_) | Pose::Hold | Pose::Stride(..) | Pose::Reach(..) | Pose::Work(..));
@@ -186,51 +359,9 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             im.rect(c + 8, ty - 8, 3, 2, ramp(0x7a4a30)[1])
         }
     }
-    // two scabbards crossed on the back, with a hilt up over each shoulder; only the plain one when the silver is out
     let drawn = has("onesword");
-    let blades = |im: &mut Img| {
-        for (k, (wrap, steel)) in [(0x6a4630u32, 0xd8dce0u32), (0x3c3430, 0x9c9488)].into_iter().enumerate().skip(drawn as usize)
-        {
-            let k = k as i32;
-            let (dx, dy) = if side && !drawn {
-                (-6 - k * 3, k * 2)
-            } else if side {
-                (-7, 1)
-            } else {
-                (0, 0)
-            };
-            let over = |x: i32| if k == 1 { 2 * c - 2 - x } else { x };
-            let at = |t: i32| {
-                let y = ty - 7 + dy + t;
-                if side {
-                    (c + dx - t / 7 + 1, y)
-                } else if back {
-                    (over(c + 10 - t * 4 / 5), y - 1)
-                } else {
-                    (over(c - 12 + t / 2), y - 1)
-                }
-            };
-            let long = if back {
-                19
-            } else if side {
-                20
-            } else {
-                6
-            };
-            for t in 0..long {
-                let (x, y) = at(t);
-                let col = match t {
-                    0 => rgb(steel),
-                    1..=4 => rgb(wrap),
-                    5 => rgb(steel),
-                    _ => tone(rgb(0x4a3a30), if t % 5 == 0 { -0.9 } else { 0.2 }),
-                };
-                im.rect(x - (t == 5) as i32, y, 2 + (t == 5) as i32 * 2, 1, col)
-            }
-        }
-    };
     if (drawn || has("twoswords")) && !back && pose != Pose::Bust {
-        blades(&mut im)
+        blades(&mut im, c, ty, side, back, drawn)
     }
     let blen = match hs {
         "long" | "flow" => 21,
@@ -244,7 +375,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     };
     if !back && blen > 11 {
         let mut h = Img::new(CW, CH);
-        tresses(&mut h, hs, c, hy, blen, side, step as i32 * if f == 1 { 1 } else { -1 });
+        tresses(&mut h, hs, c, hy, blen, side, sway);
         let r = ramp(l.haircol);
         for y in 0..CH {
             for x in 0..CW {
@@ -380,15 +511,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         let flare = if has("gown") { 4 } else { 3 };
         for y in ly - 2..hem {
             let k = (y - ly + 2) * flare / 10;
-            let sw = if step && y > hem - 5 {
-                if f == 1 {
-                    1
-                } else {
-                    -1
-                }
-            } else {
-                0
-            };
+            let sw = if y > hem - 5 { sway } else { 0 };
             let (a, b) = (c - wl - k, c + wr + k);
             for x in a..b {
                 im.set(
@@ -657,103 +780,13 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         im.ball(c as f32 - wl as f32, ly as f32 + 1.0, 2.4, 2.4, 0x60b0c8)
     }
     if let Some(w) = coat {
-        let fur = ramp(w.trim);
-        let cloak = w.cut == "cloak";
-        let long = if sit {
-            3
-        } else if w.cut == "parka" {
-            if child {
-                2
-            } else {
-                4
-            }
-        } else {
-            (gy - ly) * 2 / 3
-        };
-        for y in ty..ly + long {
-            let d = y - ty;
-            let (mut a, mut b) = half(d.min(th - 1));
-            let skirted = if robe && y > ly - 3 { (y - ly + 2) * 3 / 10 + 1 } else { 0 };
-            let out = if cloak { d / 5 + if side { 1 } else { 0 } } else { (d > 1) as i32 + (y > ly + 4) as i32 };
-            if cloak && !side {
-                (a, b) = (a.max(sh), b.max(sh))
-            }
-            (a, b) = (a + out.max(skirted), b + out.max(skirted));
-            let sw = if step && y > ly + 3 {
-                if f == 1 {
-                    1
-                } else {
-                    -1
-                }
-            } else {
-                0
-            };
-            let hem = y == ly + long - 1;
-            for x in -a..b {
-                let k = if x >= b - 2 || (cloak && (x + 40) % 5 == 0 && d > 4) {
-                    1
-                } else if x == -a {
-                    3
-                } else {
-                    2
-                };
-                let furry = hem && w.cut != "long";
-                im.set(
-                    c + x + sw,
-                    y,
-                    if furry { fur[if (x + y) % 2 == 0 { k } else { k + 1 }] } else { cloth[if hem { 1 } else { k }] },
-                )
-            }
-            // where it closes
-            if !back && !hem {
-                im.set(fc + sw - 1, y, cloth[0]);
-                if cloak && d < 4 {
-                    im.set(fc - 1, y, fur[2])
-                } else if !cloak && d % 3 == 2 && y < ly + 3 {
-                    im.set(fc, y, fur[3]);
-                    if w.cut == "long" && !side {
-                        im.set(fc - 3, y, fur[2])
-                    }
-                }
-            } else if back && !hem && y > ly - 1 && !cloak {
-                im.set(c + sw, y, cloth[0])
-            }
-        }
-        if w.cut == "long" {
-            let (a, b) = half(th - 2);
-            im.rect(c - a - 1, ly - 1, a + b + 2, 1, cloth[0]);
-            if !back {
-                im.set(fc, ly - 1, fur[3])
-            }
-        } else if w.cut == "parka" && !side && !back && !child {
-            for x in [fc - wl, fc + 2] {
-                im.rect(x, ly, wl - 2, 1, cloth[0])
-            }
-        }
-        // the collar, turned up
-        let n = if side { 4 } else { sh - if w.cut == "long" { 1 } else { 0 } };
-        for y in 0..if w.cut == "long" { 1 } else { 2 } {
-            for x in -n..n {
-                im.set(
-                    c + x,
-                    ty + y,
-                    if w.cut == "long" { cloth[3] } else { fur[1 + ((x + y) % 2 == 0) as usize + (x < 1) as usize] },
-                )
-            }
-        }
+        let on = Trunk { c, fc, ty, ly, gy, th, sh, wl, sway, side, back, sit, child, robe, half: &half };
+        overcoat(&mut im, w, &cloth, &on)
     }
     if cape && back {
         for y in ty..ty + th + 6 {
             let k = (y - ty) / 5;
-            let sw = if step && y > ty + 8 {
-                if f == 1 {
-                    1
-                } else {
-                    -1
-                }
-            } else {
-                0
-            };
+            let sw = if y > ty + 8 { sway } else { 0 };
             for x in c - sh - k..c + sh + k {
                 im.set(
                     x + sw,
@@ -781,7 +814,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         im.rect(c - 1, ty + 5, 1, 6, w[1]);
     }
     if (drawn || has("twoswords")) && back {
-        blades(&mut im)
+        blades(&mut im, c, ty, side, back, drawn)
     }
     if has("wings") && back {
         wings(&mut im, ty, false)
@@ -1027,52 +1060,14 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         }
     }
 
-    let hd = head(
-        l,
-        dir,
-        pose,
-        hx,
-        hy,
-        if step {
-            if f == 1 {
-                1
-            } else {
-                -1
-            }
-        } else {
-            0
-        },
-        blen,
-    );
+    let hd = head(l, dir, pose, hx, hy, sway, blen);
     im.blit(&hd, 0, 0);
     if pose == Pose::Bust {
         return im;
     }
     im.outline();
     if has("veil") {
-        // sheer cloth, hung from the brim after the ink so the face shows through
-        for y in hy + 4..ny {
-            let w = 9;
-            for x in hx - w..hx + w {
-                let edge = x == hx - w || x == hx + w - 1;
-                let net = (x + y) % 4 == 0 || (x - y).rem_euclid(4) == 0;
-                let c = rgb(0xfff8e4);
-                if im.on(x, y) {
-                    let k = if edge {
-                        0.6
-                    } else if y == ny - 1 {
-                        0.45
-                    } else if net {
-                        0.24
-                    } else {
-                        0.1
-                    };
-                    im.set(x, y, mix(im.get(x, y), c, k))
-                } else if edge {
-                    im.set(x, y, mix(c, rgb(0x8a8468), if edge { 0.35 } else { 0.1 }))
-                }
-            }
-        }
+        veil(&mut im, hx, hy, ny)
     }
     im
 }

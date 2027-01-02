@@ -111,9 +111,6 @@ impl World {
             _ => return None,
         })
     }
-    pub fn fish_pool(&self) -> Vec<usize> {
-        self.fish_in(self.water_at(self.p.map, self.p.x, self.p.y))
-    }
     /// What swims in this water at this hour.
     fn fish_in(&self, place: Option<&str>) -> Vec<usize> {
         let Some(place) = place else { return vec![] };

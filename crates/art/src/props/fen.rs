@@ -18,8 +18,8 @@ fn waterline(im: &mut Img, x: i32, y: i32, w: i32, season: usize) {
 }
 
 /// Old thatch over rafters, going bald: the ridge, and as much of the slope as the water has left.
-/// `dry`: with walls to stand on. `new`: cut this year, and no holes in it.
-fn sunkroof(var: u32, season: usize, dry: bool, new: bool) -> Img {
+/// `dry`: with walls to stand on.
+fn sunkroof(var: u32, season: usize, dry: bool) -> Img {
     let (w, h) = (72, 46);
     let mut im = Img::new(w, h);
     // how far up the water comes, and which end has given way
@@ -33,9 +33,7 @@ fn sunkroof(var: u32, season: usize, dry: bool, new: bool) -> Img {
         for x in inset..w - inset {
             let d = (x - w / 2) as f32 / (w / 2) as f32;
             let hole = noise(x as f32 / 9.0 + var as f32 * 3.0, y as f32 / 6.0, 803);
-            let gone = !new
-                && t > 4.0
-                && (broken == 1 && hole > 0.68 || broken == 2 && hole + (x - w + 30).max(0) as f32 * 0.018 > 0.84);
+            let gone = t > 4.0 && (broken == 1 && hole > 0.68 || broken == 2 && hole + (x - w + 30).max(0) as f32 * 0.018 > 0.84);
             let c = if gone {
                 // laths, with the dark between them
                 if x % 9 < 2 {
@@ -48,8 +46,8 @@ fn sunkroof(var: u32, season: usize, dry: bool, new: bool) -> Img {
             } else {
                 let strand = (hf(x, y / 7, 805) - 0.5) * 1.5;
                 let course = if (y - top) % 8 == 7 { -1.5 } else { ((y - top) % 8) as f32 * -0.1 };
-                let c = tone(rgb(if new { 0xb89c60 } else { THATCH }), 0.5 - d * 0.5 + strand + course - t * 0.03);
-                if !new && noise(x as f32 / 8.0, y as f32 / 5.0, var + 806) + t * 0.008 > 0.6 {
+                let c = tone(rgb(THATCH), 0.5 - d * 0.5 + strand + course - t * 0.03);
+                if noise(x as f32 / 8.0, y as f32 / 5.0, var + 806) + t * 0.008 > 0.6 {
                     mix(c, tone(moss, strand), 0.75)
                 } else {
                     c
@@ -69,7 +67,7 @@ fn sunkroof(var: u32, season: usize, dry: bool, new: bool) -> Img {
     }
     // the ridge, sewn down with hazel
     for x in 9..w - 9 {
-        let sag = if new { 0 } else { 1 } * (((x - 9) as f32 / (w - 18) as f32 * PI).sin() * (1.0 + (var % 3) as f32)) as i32;
+        let sag = (((x - 9) as f32 / (w - 18) as f32 * PI).sin() * (1.0 + (var % 3) as f32)) as i32;
         for k in 0..5 {
             let c = if season == 3 { [0xffffff, 0xf4f8ff, 0xe8eff8, 0xdce6f4, 0xcfdcf0][k as usize] } else { 0x94825a };
             im.set(x, top - 2 + sag + k, tone(rgb(c), if season == 3 { 0.0 } else { [1.5, 0.7, 0.0, -0.6, -1.4][k as usize] }))
@@ -201,10 +199,8 @@ fn tide(c: u32, x: i32, above: i32) -> u32 {
 }
 
 /// One of the nine, with all of itself showing.
-fn mudhouse(var: u32, season: usize, new: bool, lit: bool) -> Img {
-    let roof = sunkroof(var, season, true, new);
-    let tide = |c: u32, x: i32, above: i32| if new { c } else { tide(c, x, above) };
-    let wash = [0xe4dcc8u32, 0xe0c8a8, 0xd8dccc, 0xe8d8b0, 0xdcd4d0, 0xe4d0bc, 0xd4dcd8, 0xe8e0d0, 0xdcd8b8][var as usize % 9];
+fn mudhouse(var: u32, season: usize) -> Img {
+    let roof = sunkroof(var, season, true);
     let (w, wall) = (roof.w, 31);
     let h = roof.h + wall - 6;
     let mut im = Img::new(w, h);
@@ -213,11 +209,8 @@ fn mudhouse(var: u32, season: usize, new: bool, lit: bool) -> Img {
     let beam = rgb(0x5c4c3c);
     for y in y0..h - 1 {
         for x in x0..x1 {
-            let daub = tone(
-                rgb(if new { wash } else { 0xb4a888 }),
-                if new { 0.5 } else { 1.0 } * (noise(x as f32 / 7.0, y as f32 / 5.0, var + 882) - 0.5) * 1.8
-                    - ((x - x0) as f32 / 90.0),
-            );
+            let daub =
+                tone(rgb(0xb4a888), (noise(x as f32 / 7.0, y as f32 / 5.0, var + 882) - 0.5) * 1.8 - ((x - x0) as f32 / 90.0));
             // where the daub has gone, the laths are left
             let hole = noise(x as f32 / 8.0 + var as f32 * 5.0, y as f32 / 7.0, 883) > 0.74;
             let c = if hole { tone(rgb(0x84705c), if (x + y) % 3 == 0 { -1.6 } else { 0.0 }) } else { daub };
@@ -249,46 +242,12 @@ fn mudhouse(var: u32, season: usize, new: bool, lit: bool) -> Img {
     im.rect(dx + 9, h - 12, 2, 2, rgb(0xb89858));
     im.rect(dx - 2, h - 2, 16, 2, rgb(0x8c8478));
     for (k, x) in [x0 + 5, x1 - 15].into_iter().enumerate() {
-        im.rect(
-            x,
-            h - 24,
-            10,
-            9,
-            rgb(if !new {
-                0x23282a
-            } else if lit {
-                0xf8cc78
-            } else {
-                0x6c8c98
-            }),
-        );
-        if new {
-            im.rect(x, h - 23, 10, 2, rgb(if lit { 0xffe8a8 } else { 0x9cb8bc }));
-            // curtains, and something on the sill
-            for cx in [x, x + 8] {
-                im.rect(cx, h - 23, 2, 7, rgb(0xe8e0d0))
-            }
-        }
+        im.rect(x, h - 24, 10, 9, rgb(0x23282a));
         im.rect(x, h - 24, 10, 1, tone(beam, 0.8));
         im.rect(x + 4, h - 24, 1, 9, tone(beam, 0.2));
         im.rect(x - 1, h - 15, 12, 1, tone(beam, 1.2));
         let gone = hash(var as i32, k as i32, 886) % 3;
-        if new {
-            for sx in [x - 4, x + 11] {
-                for j in 0..9 {
-                    im.rect(sx, h - 24 + j, 3, 1, tone(rgb(door), if j % 3 == 2 { -0.9 } else { 0.5 }))
-                }
-            }
-            im.rect(x - 1, h - 14, 12, 3, rgb(0x8c6c4c));
-            for i in 0..11 {
-                let c = match season {
-                    3 => 0xf0f4f8,
-                    _ if i % 3 == 1 => [0xe8d070, 0xd87868, 0xc88048][season],
-                    _ => [0x6c9450, 0x608848, 0x8c8048][season],
-                };
-                im.rect(x - 1 + i, h - 16 + (i % 2), 1, 2, rgb(c))
-            }
-        } else if gone != 0 {
+        if gone != 0 {
             // one shutter left, and that by one hinge
             for j in 0..9 {
                 let lean = if gone == 2 { j / 3 } else { 0 };
@@ -297,7 +256,7 @@ fn mudhouse(var: u32, season: usize, new: bool, lit: bool) -> Img {
         }
     }
     // weed hanging where the water let go of it
-    for x in x0..if new { x0 } else { x1 } {
+    for x in x0..x1 {
         if hash(x, var as i32, 887) % 7 == 0 {
             let n = 2 + (hash(x, 1, 887) % 6) as i32;
             im.rect(x, h - 30 + (hash(x, 2, 887) % 3) as i32, 1, n, rgb(0x5c6c40))
@@ -797,10 +756,10 @@ fn bulrush(season: usize, var: u32) -> Img {
 
 pub(super) fn draw(a: &Ask) -> Option<Img> {
     let im = match a.kind {
-        "sunkroof" => return Some(sunkroof(a.var, a.season, false, false)),
-        "mudhouse" => return Some(mudhouse(a.var, a.season, false, false)),
+        "sunkroof" => return Some(sunkroof(a.var, a.season, false)),
+        "mudhouse" => return Some(mudhouse(a.var, a.season)),
         "reedhouse" => return crate::build::building("reedhouse", a.var, a.season, a.lit).map(|b| b.0),
-        "raisehouse" => return Some(raising(mudhouse(a.var, a.season, false, false))),
+        "raisehouse" => return Some(raising(mudhouse(a.var, a.season))),
         "mudchapel" => return Some(mudchapel(a.season, false)),
         "reedchapel" => return Some(mudchapel(a.season, true)),
         "raisechapel" => return Some(raising(mudchapel(a.season, false))),

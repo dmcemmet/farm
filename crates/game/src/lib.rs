@@ -253,6 +253,7 @@ impl Game {
         if let Some(h) = self.mem.hand.take() {
             self.w.put_back(h)
         }
+        self.mem.plan.let_go(&mut self.w);
         self.w.stats.insert("spell".into(), self.spell as u32);
         let said = self.talk.iter().filter(|t| !t.chat && !t.scene).chain(&self.queue);
         let said = said.map(|t| (t.who.clone(), t.mood.clone(), t.text.clone()));

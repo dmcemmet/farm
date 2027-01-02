@@ -21,6 +21,14 @@ pub struct Plan {
     says: Option<(&'static str, f32)>,
 }
 impl Plan {
+    /// Whatever is being carried goes back where it came from, or into the cupboard.
+    pub fn let_go(&mut self, w: &mut World) {
+        match (self.hand.take(), self.from.take()) {
+            (Some(_), Some(f)) => w.return_piece(f),
+            (Some(h), None) => w.stow_piece(h),
+            _ => {}
+        }
+    }
     /// What the camera should look at: the marker, when it's moved by hand, and the middle of the room otherwise.
     pub fn gaze(&self, w: &World) -> (f32, f32) {
         if self.at == (0, 0) {
@@ -135,10 +143,11 @@ pub(super) fn arrange(cx: &mut Cx, w: &mut World, p: &mut Plan) -> Out {
             p.hand = Some(h)
         } else if away || cx.inp.hit(Act::Back) {
             cx.sfx.push("ui_move");
-            match p.from.take() {
-                Some(f) if !away => w.return_piece(f),
-                _ => w.stow_piece(h),
+            if away {
+                p.from = None
             }
+            p.hand = Some(h);
+            p.let_go(w)
         } else {
             p.hand = Some(h)
         }

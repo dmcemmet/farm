@@ -1,6 +1,5 @@
 //! Shops, crafting, upgrades, requests, quests, museum, perks.
 use crate::data::*;
-use crate::map::MapId;
 use crate::rng::Rng;
 use crate::world::*;
 
@@ -746,9 +745,6 @@ impl World {
         self.weather = Weather::Sun;
         self.min = DAY_START;
         self.start_day();
-    }
-    pub fn near_market(&self) -> bool {
-        self.p.map == MapId::Town && self.weekday() == 5
     }
 }
 

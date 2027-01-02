@@ -198,8 +198,4 @@ impl World {
             }
         }
     }
-    /// A fight is on, and the words have stopped.
-    pub fn duelling(&self) -> bool {
-        self.p.map == MapId::Mine && self.scene.as_ref().is_some_and(|s| s.duel.beast.is_some())
-    }
 }

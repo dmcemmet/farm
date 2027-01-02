@@ -47,7 +47,6 @@ pub const BLUE: u32 = 0xffa0bccc;
 pub const GOLD: u32 = 0xffdcbc7c;
 /// Text on lit glass and key caps.
 pub const DUSK: u32 = 0xff3a2030;
-pub const NIGHT: u32 = 0xff282421;
 pub const BRASS: u32 = 0xffa48c62;
 
 /// Rectangle with its corners cut off, the house shape for every pane.

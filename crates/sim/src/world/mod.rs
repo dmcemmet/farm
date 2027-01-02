@@ -5,7 +5,6 @@ use crate::rng::Rng;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::f32::consts::TAU;
-use std::sync::Arc;
 
 pub mod avatar;
 mod drops;
@@ -444,7 +443,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 14;
+const VERSION: u32 = 15;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -1017,7 +1016,7 @@ impl World {
         if w.version < 10 {
             // the graveyard went over the river, and the river went down to the sea
             w.settle_into_new_maps();
-            w.settle_wilds()
+            w.settle_wilds(&[MapId::Beach, MapId::Forest, MapId::Mountain])
         }
         if w.version < 11 {
             w.settle_into_new_maps();
@@ -1041,6 +1040,11 @@ impl World {
         }
         w.reed = w.reed_step();
         w.settle_home();
+        if w.version < 15 {
+            // the farmhouse has furniture that can be moved now, and Reedmere has been laid out afresh
+            w.settle_house();
+            w.settle_wilds(&[MapId::Fen])
+        }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);
         // back to where the hour finds them, remembering who has been spoken to today
@@ -1066,10 +1070,6 @@ impl World {
             w.drops.retain(|d| d.map != MapId::Mine)
         }
         Ok(w)
-    }
-
-    pub fn arc_map(m: Map) -> Arc<Map> {
-        Arc::new(m)
     }
 }
 

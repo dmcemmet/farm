@@ -252,18 +252,6 @@ impl Img {
         o.outline();
         o
     }
-    /// Shade an already filled region of colour `from` with vertical or diagonal light.
-    pub fn relight(&mut self, col: u32, x0: i32, y0: i32, w: i32, h: i32, f: impl Fn(f32, f32) -> f32) {
-        let base = rgb(col);
-        for y in y0..y0 + h {
-            for x in x0..x0 + w {
-                if self.get(x, y) == base {
-                    let l = f((x - x0) as f32 / w as f32, (y - y0) as f32 / h as f32) + (bayer(x, y) - 0.5) * 0.5;
-                    self.set(x, y, tone(base, (l * 1.4).round() / 1.4));
-                }
-            }
-        }
-    }
     pub fn rotated(&self, a: f32, size: i32) -> Img {
         self.turned(a, size, 1.0)
     }
@@ -311,21 +299,5 @@ impl Img {
         e.set_compression(png::Compression::High);
         e.write_header()?.write_image_data(&d)?;
         Ok(())
-    }
-    pub fn load_png(path: &std::path::Path) -> Option<Img> {
-        let d = png::Decoder::new(std::io::BufReader::new(std::fs::File::open(path).ok()?));
-        let mut r = d.read_info().ok()?;
-        let mut b = vec![0; r.output_buffer_size()?];
-        let i = r.next_frame(&mut b).ok()?;
-        if i.color_type != png::ColorType::Rgba {
-            return None;
-        }
-        let px = b[..(i.width * i.height * 4) as usize]
-            .as_chunks::<4>()
-            .0
-            .iter()
-            .map(|p| (p[3] as u32) << 24 | (p[0] as u32) << 16 | (p[1] as u32) << 8 | p[2] as u32)
-            .collect();
-        Some(Img { w: i.width as i32, h: i.height as i32, px })
     }
 }

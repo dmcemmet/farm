@@ -6,6 +6,105 @@ impl World {
     pub fn end_day(&mut self, passed_out: bool) {
         self.holes.clear();
         let mut sum = Summary { passed_out, ..Default::default() };
+        self.sell_shipped(&mut sum);
+        if passed_out {
+            let fee = (self.p.gold / 10).min(1000);
+            self.p.gold -= fee;
+            sum.notes.push(format!("Someone carried you home. Lost {fee}g along the way."));
+        }
+        let (old_season, late) = (self.season(), self.min >= 1440.0);
+        let winter_before = old_season == 3;
+        self.day += 1;
+        if self.flag("sluice_shut") {
+            self.flags.insert("fen_low".into());
+        }
+        self.min = DAY_START;
+        self.acc_min = 0.0;
+        self.weather = self.tomorrow;
+        let new_season = self.season() != old_season;
+        if self.p.map == MapId::Mine {
+            self.sweep(48.0)
+        }
+        self.mine = None;
+        self.objs.remove(&MapId::Mine);
+        self.drops.retain(|d| d.map != MapId::Mine);
+        self.fest = None;
+        self.fest_done = None;
+
+        let season = self.season();
+        self.grow_beds(new_season, &mut sum);
+        if new_season {
+            sum.notes.push(format!("{} has come to Wickmere.", SEASONS[season]))
+        }
+
+        self.tend_farm();
+        self.age_casks();
+        for (id, m) in &mut self.objs {
+            let cool = if *id == MapId::Cellar { 1.25 } else { 1.0 };
+            for o in m.values_mut() {
+                if let Obj::Machine { id, left, .. } = o {
+                    if id.key() != "cask" {
+                        *left -= 480.0 * cool
+                    }
+                }
+            }
+        }
+        self.regrow_wilds();
+        if new_season {
+            for m in self.objs.values_mut() {
+                m.retain(|_, o| !matches!(o, Obj::Forage(_)))
+            }
+        }
+        if winter_before && season == 0 || season != 3 {
+            // farm grass spreads slowly
+            for _ in 0..4 {
+                let (x, y) = (self.rng.range(4, 75), self.rng.range(20, 50));
+                if static_map(MapId::Farm).is_wild(x, y)
+                    && self.obj(MapId::Farm, x, y).is_none()
+                    && !self.soil.contains_key(&(x, y))
+                {
+                    let v = self.rng.below(3) as u8;
+                    self.put(MapId::Farm, x, y, Obj::Grass(v));
+                }
+            }
+        }
+        self.spawn_forage();
+
+        self.animals_overnight(&mut sum);
+
+        // recovery (Mistria leaves you a quarter short after fainting)
+        let r = if passed_out {
+            0.75
+        } else if late {
+            0.9
+        } else {
+            1.0
+        };
+        self.p.stamina = self.p.max_stamina * r;
+        self.p.health = self.p.max_health * r;
+        self.p.mana = self.p.max_mana;
+        self.p.buffs.clear();
+        self.p.act = None;
+        self.p.charge = 0.0;
+        self.p.z = 0.0;
+        self.p.vz = 0.0;
+        self.p.swim = false;
+        self.fishing = None;
+        self.finish_orders(&mut sum);
+        self.roll_weather();
+        self.p.map = MapId::FarmHouse;
+        let (x, y) = self.bedside();
+        self.p.x = x as f32 * TILE + 8.0;
+        self.p.y = y as f32 * TILE + 13.0;
+        self.p.dir = Dir::Down;
+        self.last_summary = sum;
+        self.start_day();
+        self.ev.push(Ev::Open(Ui::DaySummary));
+        self.ev.push(Ev::Warp);
+    }
+
+    /// What was in the box by the road: sold, and written down.
+    fn sell_shipped(&mut self, sum: &mut Summary) {
         let mut by: std::collections::BTreeMap<String, (u32, i64)> = Default::default();
         let mult = 1.0 + if self.rank() >= 9 { 0.05 } else { 0.0 } + if self.flag("built_harbour") { 0.05 } else { 0.0 };
         for s in std::mem::take(&mut self.ship) {
@@ -40,31 +139,9 @@ impl World {
         self.p.gold += sum.total;
         sum.renown = ((sum.total / 60) as u32).min(40);
         self.add_renown(sum.renown);
-        if passed_out {
-            let fee = (self.p.gold / 10).min(1000);
-            self.p.gold -= fee;
-            sum.notes.push(format!("Someone carried you home. Lost {fee}g along the way."));
-        }
-        let (old_season, late) = (self.season(), self.min >= 1440.0);
-        let winter_before = old_season == 3;
-        self.day += 1;
-        if self.flag("sluice_shut") {
-            self.flags.insert("fen_low".into());
-        }
-        self.min = DAY_START;
-        self.acc_min = 0.0;
-        self.weather = self.tomorrow;
-        let new_season = self.season() != old_season;
-        if self.p.map == MapId::Mine {
-            self.sweep(48.0)
-        }
-        self.mine = None;
-        self.objs.remove(&MapId::Mine);
-        self.drops.retain(|d| d.map != MapId::Mine);
-        self.fest = None;
-        self.fest_done = None;
-
-        // crops
+    }
+    /// Every bed on the farm, a day further on: crops, crows, and the grass coming in from the edges.
+    fn grow_beds(&mut self, new_season: bool, sum: &mut Summary) {
         let season = self.season();
         let retain = self.p.perk("dew");
         let keys: Vec<_> = self.soil.keys().copied().collect();
@@ -125,11 +202,10 @@ impl World {
         if crows > 0 {
             sum.notes.push(format!("Crows ate {crows} of your crops. A scarecrow would help."))
         }
-        if new_season {
-            sum.notes.push(format!("{} has come to Wickmere.", SEASONS[season]))
-        }
-
-        // sprinklers, machines, trees
+    }
+    /// Sprinklers, bees and trees.
+    fn tend_farm(&mut self) {
+        let season = self.season();
         let farm: Vec<((i32, i32), Obj)> =
             self.objs.get(&MapId::Farm).map(|o| o.iter().map(|(k, v)| (*k, v.clone())).collect()).unwrap_or_default();
         for ((x, y), o) in farm {
@@ -209,18 +285,9 @@ impl World {
                 _ => {}
             }
         }
-        self.age_casks();
-        for (id, m) in &mut self.objs {
-            let cool = if *id == MapId::Cellar { 1.25 } else { 1.0 };
-            for o in m.values_mut() {
-                if let Obj::Machine { id, left, .. } = o {
-                    if id.key() != "cask" {
-                        *left -= 480.0 * cool
-                    }
-                }
-            }
-        }
-        // wild places recover
+    }
+    /// Wild places recover: a few new things a night, and young trees come on.
+    fn regrow_wilds(&mut self) {
         for id in [MapId::Forest, MapId::Mountain, MapId::Town] {
             let map = static_map(id);
             for _ in 0..6 {
@@ -266,46 +333,9 @@ impl World {
                 }
             }
         }
-        if new_season {
-            for m in self.objs.values_mut() {
-                m.retain(|_, o| !matches!(o, Obj::Forage(_)))
-            }
-        }
-        if winter_before && season == 0 || season != 3 {
-            // farm grass spreads slowly
-            for _ in 0..4 {
-                let (x, y) = (self.rng.range(4, 75), self.rng.range(20, 50));
-                if static_map(MapId::Farm).is_wild(x, y)
-                    && self.obj(MapId::Farm, x, y).is_none()
-                    && !self.soil.contains_key(&(x, y))
-                {
-                    let v = self.rng.below(3) as u8;
-                    self.put(MapId::Farm, x, y, Obj::Grass(v));
-                }
-            }
-        }
-        self.spawn_forage();
-
-        self.animals_overnight(&mut sum);
-
-        // recovery (Mistria leaves you a quarter short after fainting)
-        let r = if passed_out {
-            0.75
-        } else if late {
-            0.9
-        } else {
-            1.0
-        };
-        self.p.stamina = self.p.max_stamina * r;
-        self.p.health = self.p.max_health * r;
-        self.p.mana = self.p.max_mana;
-        self.p.buffs.clear();
-        self.p.act = None;
-        self.p.charge = 0.0;
-        self.p.z = 0.0;
-        self.p.vz = 0.0;
-        self.p.swim = false;
-        self.fishing = None;
+    }
+    /// What Emeric and Bram had promised for today.
+    fn finish_orders(&mut self, sum: &mut Summary) {
         if let Some((t, d)) = self.p.upgrading.clone() {
             if self.day >= d {
                 *self.p.tiers.entry(t.clone()).or_default() += 1;
@@ -333,16 +363,6 @@ impl World {
                 sum.notes.push(format!("Bram finished work on your {b}."));
             }
         }
-        self.roll_weather();
-        self.p.map = MapId::FarmHouse;
-        let (x, y) = self.bedside();
-        self.p.x = x as f32 * TILE + 8.0;
-        self.p.y = y as f32 * TILE + 13.0;
-        self.p.dir = Dir::Down;
-        self.last_summary = sum;
-        self.start_day();
-        self.ev.push(Ev::Open(Ui::DaySummary));
-        self.ev.push(Ev::Warp);
     }
 
     pub(super) fn wet(&mut self, v: &[(i32, i32)]) {

@@ -15,10 +15,6 @@ pub fn boxed() -> impl Iterator<Item = (&'static str, u32)> + Clone {
     crate::wear::WEAR.iter().filter(|w| w.by == crate::wear::By::Box).map(|w| (w.id, w.biome))
 }
 
-/// Equipment to make at home, which works the same way.
-pub const KIT: [&str; 8] =
-    ["work_gloves", "walking_boots", "gather_basket", "cork_float", "silk_line", "whetstone", "iron_buckler", "carbide_lamp"];
-
 /// Kinds of thing to search.
 pub const PACK: u8 = 0;
 pub const BOX: u8 = 1;

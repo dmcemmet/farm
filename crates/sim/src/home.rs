@@ -295,9 +295,6 @@ impl Home {
         m.decor = self.decor.to_vec();
         m
     }
-    pub fn stored(&self, k: &Owned) -> u32 {
-        self.store.iter().find(|s| &s.0 == k).map_or(0, |s| s.1)
-    }
     fn stow(&mut self, k: Owned) {
         match self.store.iter_mut().find(|s| s.0 == k) {
             Some(s) => s.1 += 1,
