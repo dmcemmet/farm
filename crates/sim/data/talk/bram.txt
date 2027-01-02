@@ -88,9 +88,10 @@ f.built_reed_blue: That Wil carries six boards at a time. I've stopped telling h
 thx.like: Good. That's good, that.
 thx.like: [happy]I'll make it a shelf.
 thx.love: [happy]Rowan! Come and see this. ...He's not here. Well. I'll show him later.
+f.built_press: Whoever built that press house knew what he was at. All that I did was put the lid back on.
 == The Bench :: Bram keeps his late wife's bench ready for work.
 - Don't put that down there. Not on that one. Use the other bench.
-- [sad]...It's all right. You weren't to know. It was my wife's. It's just that nobody's put anything on it for eleven years.
+- [sad+rain]...It's all right. You weren't to know. It was my wife's. It's just that nobody's put anything on it for eleven years.
 ? What did she make? > +30 > It was fiddles that she made. She could make a bit of spruce cry, and I make things that stop the rain getting in. We were a good pair.
 ? I'll be careful around it. > +25 > You don't have to be careful with it. It's only wood. ...No, you're right. It isn't. Be careful with it, and thank you.
 == Good Base :: Bram knows that he said the wrong thing to Rowan.
@@ -137,4 +138,4 @@ thx.love: [happy]Rowan! Come and see this. ...He's not here. Well. I'll show him
 * He lays his old brass level on your front step. The bubble slides about, and then it settles, exactly in the middle.
 - I put that step in, ten years ago. I've been past it every week. I wanted to see if it'd moved.
 ? Has it? > +50 > Not a hair. House has settled. That's what they do, if you've got the footings right. They creak, and they shift about, and you lie there thinking that it's all coming down. And then one day, it's just stopped. And it's home.
-? You could have asked me. > +50 > So now I'm asking you. Are you level? ...Aye. You look it. [happy]That's good work, that is. That's very good work. I'd put my name to it.
+? You could have asked me. > +50 > So now I'm asking you. Are you level? ...Aye. You look it. [happy+sun]That's good work, that is. That's very good work. I'd put my name to it.

@@ -65,11 +65,15 @@ pub enum MapId {
     Greenhouse,
     Storehouse,
     Workshed,
+    /// North of the farm: terraces, and what's left of a vineyard.
+    Hill,
+    PressHouse,
 }
 
 use MapId::*;
 
 pub mod fen;
+pub mod hill;
 mod interior;
 mod outdoors;
 mod paint;
@@ -78,11 +82,11 @@ pub use interior::{farmhouse_shell, interior_entry};
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 46] = [
+pub const STATIC_MAPS: [MapId; 48] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
     LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening, Fen, Stilts, BlueDoor, Withys, Cellar, Greenhouse,
-    Storehouse, Workshed,
+    Storehouse, Workshed, Hill, PressHouse,
 ];
 
 impl MapId {
@@ -135,6 +139,8 @@ impl MapId {
             Greenhouse => "greenhouse",
             Storehouse => "storehouse",
             Workshed => "workshed",
+            Hill => "hill",
+            PressHouse => "presshouse",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -189,6 +195,8 @@ impl MapId {
             Greenhouse => "The Greenhouse",
             Storehouse => "The Storehouse",
             Workshed => "The Workshed",
+            Hill => "Ladder Hill",
+            PressHouse => "The Press House",
         }
     }
     /// Where something happens: `in the Whisperwood`.
@@ -200,6 +208,7 @@ impl MapId {
             Cove => "at the Teeth".into(),
             Hush => "in the Hush".into(),
             Fen => "in Reedmere".into(),
+            Hill => "on Ladder Hill".into(),
             m => format!("in {}", m.title()),
         }
     }
@@ -213,7 +222,7 @@ impl MapId {
         }
     }
     pub fn outdoor(self) -> bool {
-        matches!(self, Farm | Town | Forest | Beach | Mountain | Cove | Hush | Fen)
+        matches!(self, Farm | Town | Forest | Beach | Mountain | Cove | Hush | Fen | Hill)
     }
 }
 
@@ -411,6 +420,7 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
                 Cove => cove(),
                 Hush => hush(),
                 Fen => fen::fen(),
+                Hill => hill::hill(),
                 FarmHouse => crate::home::Home::default().furnish(0),
                 _ => interior(id),
             },
@@ -421,7 +431,7 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
     }
     // Interior doors lead back to the tile below the matching outdoor door.
     let mut back: Vec<(MapId, MapId, i32, i32)> = vec![];
-    for o in [Farm, Town, Forest, Beach, Mountain, Cove, Hush, Fen] {
+    for o in [Farm, Town, Forest, Beach, Mountain, Cove, Hush, Fen, Hill] {
         for w in &m[&o].warps {
             if !w.to.outdoor() {
                 back.push((w.to, o, w.x, w.y + 1));

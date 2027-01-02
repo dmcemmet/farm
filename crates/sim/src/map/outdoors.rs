@@ -30,7 +30,7 @@ pub(super) fn farm() -> Map {
     m.prop("sign", 36, 53, 1, 1, true);
     m.exit(79..=79, 26..=28, Town, 1, 42);
     m.exit(38..=40, 55..=55, Forest, 40, 1);
-    m.exit(12..=14, 0..=0, Mountain, 1, 36);
+    m.exit(12..=14, 0..=0, Hill, 40, 52);
     m.border("bigtree", "bush", 2);
     m.spot("shrine", 24, 15);
     m.spot("porch", 40, 20);
@@ -969,7 +969,7 @@ pub(super) fn mountain() -> Map {
         m.prop("boulder", x, y, 2, 1, true);
     }
     m.exit(30..=32, 47..=47, Town, 69, 1);
-    m.exit(0..=0, 36..=38, Farm, 12, 1);
+    m.exit(0..=0, 36..=38, Hill, 56, 45);
     m.border("pinetree", "bush", 2);
     m.spot("overlook", 14, 14);
     m.spot("springs", 21, 22);

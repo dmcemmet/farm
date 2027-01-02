@@ -92,7 +92,7 @@ thx.love: [love]I shall have to mark everybody kindly today. It's your fault.
 ? Does anybody ever answer? > +25 > Only the stove. ...One year, a bird got in. I'd said, 'Thomas Marlow,' and it said, 'Tweet.' I marked him present. I hadn't the heart not to.
 == Page Sixty :: Percival has been hiding flowers in library books.
 - May I ask you something in confidence? If a person were to put a flower in a book. In the poetry section. As a sort of an observation. Would that be strange?
-? Is it for Wren? > +30 +wren:10 > [surprised]But I didn't say WHO! I only said 'a person'! ...Is it so very obvious? It's the violets, isn't it? I should have chosen something less eager.
+? Is it for Wren? > +30 +wren:10 > [surprised+steam]But I didn't say WHO! I only said 'a person'! ...Is it so very obvious? It's the violets, isn't it? I should have chosen something less eager.
 ? It's very romantic. > +30 +wren:10 > It's cowardly, is what it is. I pick a line that says it better than I could, and I put the flower there, and then I run away. I'm thirty-six, and I actually RAN.
 == The Kettle :: Percival misread a clue and bought Wren a kettle.
 - She wrote to me, in the margin! 'Page ninety-one.' So I looked it up, and it's a poem about a kettle. And I thought, 'She needs a kettle!' So I walked eleven miles to get a good one!

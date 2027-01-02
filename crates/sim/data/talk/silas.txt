@@ -87,6 +87,7 @@ f.built_reed_rest: I went down there to see about lamps. They've done it themsel
 thx.like: That's good of you. I'll think of it on the round tonight.
 thx.like: [happy]There. And it isn't even my birthday.
 thx.love: [happy]I've lit this street for fifty-six years, and nobody ever came out with one of these. Thank you, @.
+f.frost_lamps: Two hundred and six lamps in one night, and I didn't have to fill a single one of them. I slept until nine.
 == Nine Rungs :: Silas let you climb the ladder.
 - You keep looking at it. Go on, then. Put your foot there. Not that one. That one's for decoration.
 * You climb. It creaks at every step, and each creak is different. At the top there's the glass, and the wick, and the whole of the street below you.

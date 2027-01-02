@@ -71,5 +71,6 @@ So: something large to spend money on and to look at afterwards (1.0), and then 
 
 ## 1.4: North of the Farm
 
-- [ ] A new piece of country joined to the east with Hollow Ridge, perhaps an old vineyard on the slope.
-- [ ] What's new in each later year, charted with `harness decade` and then spread out.
+- [x] **Ladder Hill**, joined to the east with Hollow Ridge: an old vineyard of eleven terraces, and a clerk who has bought it without seeing it. Eleven scenes between the third year and the seventh.
+- [x] Work that follows the year instead of the day, which somebody else does if you don't.
+- [x] What's new in each later year, charted with `harness decade`: from the fifth year on there were one or two scenes a year. Six more, in the widest gaps.

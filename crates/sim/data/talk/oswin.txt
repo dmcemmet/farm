@@ -86,6 +86,7 @@ f.hush_done: I went on Thursday. I only said hello. She said hello back.
 thx.like: [happy]Oh! Is it really for me? I looked behind me, in case.
 thx.like: [happy]I'll have to tell the bees. They like good news best.
 thx.love: [love]I don't know what to say. I never do. But this time it's because I'm happy.
+f.built_press: Clem's hill is all bees by ten in the morning. They go up by the steps. I don't know why. They could just fly.
 == Telling the Bees :: Oswin worries that his wife is keeping something from him.
 - You have to tell the bees things. I told you that. But I've got one that I can't tell them.
 - [sad]It's Mina. She goes off on Wednesdays. She's got a locked drawer. When I come in, she puts her arm over the page. I think... I'm afraid that I'm boring her.
@@ -114,7 +115,7 @@ thx.love: [love]I don't know what to say. I never do. But this time it's because
 ? That's exactly right. > +40 > On Tuesday, he was on this side of the hedge. He said, 'What's that one doing?' I said, 'She's worried, but she's going anyway.' He thought about it. He said, 'Me, too.'
 ? He's lucky to have you. > +40 > I only did what I'd have liked. I think that's most of it. You remember what you needed, and then you go and stand there.
 == Third Hive From the Left :: Oswin lost his oldest hive.
-- [sad]I lost the third hive, the old one. I hummed to them this morning, and they just didn't hum back. I'd had them since before Poppy.
+- [sad+rain]I lost the third hive, the old one. I hummed to them this morning, and they just didn't hum back. I'd had them since before Poppy.
 - I know that they're only bees. That's what people say. They say it so kindly.
 ? They weren't only anything. > +45 > No. They weren't alone. Thank you. ...I'm going to leave the box there, with the door open. I know that it's empty. I'd just like it to be polite, in case anybody comes.
 ? Tell the others. > +45 > * He goes along the row, and he bends down at each hive, and says it quietly. You wait by the gate. One by one, the hives go still. Then, very softly, the humming begins again.
@@ -139,4 +140,4 @@ thx.love: [love]I don't know what to say. I never do. But this time it's because
 * He takes off his hat. There isn't a bee under it, for once. He looks straight at you.
 - [love]You said good morning to me, the first day, and then you waited. People don't wait. They think it's empty. But you waited, and there was somebody in there. I just wanted to say thank you. From him.
 ? Thank you, Oswin. > +50 > That went very well! I only shook a bit! ...I'm going to go and tell the bees. They were so nervous for me.
-? Which hello was that? > +50 > [happy]That was a new hello! It's a fourth kind, and I didn't know that I had it! I think you might have brought it with you!
+? Which hello was that? > +50 > [happy+sun]That was a new hello! It's a fourth kind, and I didn't know that I had it! I think you might have brought it with you!

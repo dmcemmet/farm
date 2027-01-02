@@ -97,7 +97,7 @@ thx.love: [love]I'm naming a loaf after you. I've decided. It'll have a good cru
 - I found Gran's recipe card, for her lantern loaf! She made it every winter, but nobody'd seen the card since. I thought that it was lost.
 - But there's one line rubbed out. It says 'let it rise until' and then nothing. Until WHAT, Gran?
 ? Try every hour there is. > +30 > [happy]That's twenty-four loaves! That's the best worst idea I've ever heard! Get your sleeves up!
-? Ask Hesper. She'd know. > +35 +hesper:20 > * Hesper closes her eyes for a while. 'Until the light comes round, dear.' // - [surprised]She timed it by the LANTERN. That's why nobody's been able to make it since!
+? Ask Hesper. She'd know. > +35 +hesper:20 > * Hesper closes her eyes for a while. 'Until the light comes round, dear.' // - [surprised+stars]She timed it by the LANTERN. That's why nobody's been able to make it since!
 == The Lantern Loaf :: Toby finally baked his gran's loaf, and made up his mind.
 - Taste this. Don't say anything. Just taste it.
 * It tastes of honey and smoke, and faintly of somebody's kitchen a long time ago.
@@ -133,5 +133,5 @@ thx.love: [love]I'm naming a loaf after you. I've decided. It'll have a good cru
 - I've been meaning to show you Gran's card. You know that line she left empty? I've filled it in. I didn't rub anything out, I just wrote it underneath.
 * In careful, floury handwriting it says: 'Let it rise until everyone's home.'
 ? It's perfect. > +50 > [love]It's really bad instructions! It could be any time! But that's what it means. That's what she was waiting for.
-? Who's it for, next? > +50 > [happy]Whoever gets the apron! But they've got to burn at least forty loaves first. That's the tradition. I've just decided.
+? Who's it for, next? > +50 > [happy+sun]Whoever gets the apron! But they've got to burn at least forty loaves first. That's the tradition. I've just decided.
 - Same time tomorrow? I'll save you the end piece. I always do.

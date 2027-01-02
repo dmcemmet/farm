@@ -89,6 +89,7 @@ hot: I've hosed the cows. Now they won't let me stop.
 thx.like: [happy]I'll show it to the goat. But only from a distance.
 thx.like: [happy]Now that's a fine how-do-you-do!
 thx.love: [happy]If my prize pumpkin felt like this, it'd burst!
+f.hill_begun: I tried to register that goat on the hill. There's a form. She ate it. I suppose that's an answer.
 == The Spare Room :: Hollis and Edda have a room that nobody uses.
 - Now, don't you go telling Edda that I showed you this. It's just a room. It gets the sun of a morning.
 * It is small and yellow, and very clean. There's a rocking chair in it, and nothing else.
@@ -126,7 +127,7 @@ thx.love: [happy]If my prize pumpkin felt like this, it'd burst!
 ? What did she say? > +50 > 'PAPA! THE GOAT'S ON THE ROOF!' ...And then she went all red. And I went all red. And I said, 'Well, go get your mama.' And she WENT. She just WENT. Like it was nothing. I had to hold on to the trough.
 ? You're crying, Hollis. > +50 > I know it! I've been crying since ten o'clock! I got the goat down, and I hugged the goat!
 == Bessamy :: Hollis said goodbye to an old friend. :: 8
-- [sad]We lost Bessamy. It was last night. It was easy. She was in the straw. She did her sigh, and then she just didn't do another one.
+- [sad+rain]We lost Bessamy. It was last night. It was easy. She was in the straw. She did her sigh, and then she just didn't do another one.
 - I had her for twenty-two years. I was a young man when I got her, and I told her everything that I ever thought.
 ? Tell me about her. > +50 !bessamy_rests > * He tells you about the hymn book, and the mayor, and the flood. Wynn comes out and sits under his arm. By the end, all three of you are laughing. // - Thank you, neighbour. That was a real good send-off.
 ? She had such a good life. > +50 !bessamy_rests > She did. She had a whole field, and she had a ribbon every Sunday, and she got a little girl to talk. I don't know that many people who did as much. I don't know that many MAYORS.

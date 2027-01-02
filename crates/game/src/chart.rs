@@ -25,6 +25,8 @@ pub fn place(kind: &str) -> Option<&'static str> {
         "beachhut" => "Fishing hut",
         "witchhut" => "Sable's cottage",
         "hermitage" => "The hermitage",
+        "presshouse" => "The press house",
+        "oldvine" => "The old vine",
         "stilthouse" => "The Sallows' house",
         "steeple" => "The drowned chapel",
         "mudchapel" | "raisechapel" | "reedchapel" => "Reedmere chapel",
@@ -535,6 +537,25 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
             im.rect(cx - 7, base - 3, 3, 2, rgb(0x6c9c54));
             im.rect(cx + 4, base - 3, 3, 2, rgb(0x6c9c54))
         }
+        "terrace" => {
+            for i in 0..=wide {
+                let x = cx - wide / 2 + i;
+                im.set(x, base, mix(im.get(x, base), INK, 0.6));
+                if i % 3 == 0 {
+                    im.set(x, base + 1, mix(im.get(x, base + 1), INK, 0.35))
+                }
+            }
+        }
+        "vines" => {
+            for i in (1..wide).step_by(4) {
+                im.rect(cx - wide / 2 + i, base - 2, 3, 2, rgb([0x8ca05c, 0x748c50, 0xb87848, 0xa49884][s]));
+                im.rect(cx - wide / 2 + i + 1, base, 1, 2, rgb(0x7a5438))
+            }
+        }
+        "presshouse" => house(im, 20, 6, 6, 0xb8684c, 0xc4b89c, true),
+        "oldvine" => {
+            mark(im, &[".#####.", "#lllll#", "#.#b#.#", "#..b..#"], &[('#', 0x4a3a30), ('l', 0x8ca05c), ('b', 0x7a5438)], 4)
+        }
         "storehouse" => house(im, 14, 6, 5, 0x6c8070, 0xa08c70, false),
         "workshed" => house(im, 12, 5, 5, 0xa4684c, 0x9cac98, true),
         "fishpond" => {
@@ -882,6 +903,18 @@ pub fn card(id: MapId) -> Img {
                 "..#wywyw#..b.b.b.",
                 "..#wwbww#..l.l.l.",
                 "..#######.........",
+            ],
+        ),
+        MapId::Hill => (
+            0xb4bc80,
+            &[
+                "......#######....",
+                ".....#l.l.s.l#...",
+                "...####.###s####.",
+                "...#.l.l.l.s.l.l#",
+                ".#######.###s####",
+                ".#l.l.l.l.l.s.l.l",
+                "##############s##",
             ],
         ),
         MapId::Town => (

@@ -95,6 +95,7 @@ b+f.built_reed_rest: I walked round it, all nine. I said at each one, 'He'd got 
 thx.like: [happy]Hm! You've got better taste than my customers.
 thx.like: [happy]I'd say you shouldn't have, but I'd be lying.
 thx.love: [happy]Seventy-nine, and somebody brings me one of these. Shut the door, I'm smiling.
+f.frost_lamps: I've not had my lamp back off that hill. I know where it is. It can stop there.
 == Soft :: Greta decides whether you are worth teaching.
 - You're going down that mine. Anybody can see it, because you've got that look, like a moth that's heard about lamps.
 - So. Tell me what you'd do if your light went out.

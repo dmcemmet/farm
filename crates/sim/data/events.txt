@@ -138,7 +138,7 @@ place player 53 44 up
 place hesper 51 43 right
 place pim 55 43 left
 say pim I climbed THREE of them. The new ones don't even wobble!
-say hesper [happy]One, two, three... I'd forgotten how many there were. You can count your way home by them.
+say hesper [happy+sun]One, two, three... I'd forgotten how many there were. You can count your way home by them.
 heart hesper 40
 heart pim 20
 end
@@ -256,7 +256,7 @@ say hesper I was nine. I told her about the mermaids, and I made her promise. An
 say hesper [sad]And there was this HAT, coming along the sand. She couldn't swim either. She walked in up to her neck, with her hat on, and she got hold of my plait.
 say sable She'd put it on when she was scared. She told me so. I thought that she meant parties.
 say hesper She took me home, and she told my mother. She was never to tell. It was the only rule. And after that, nobody came here. Not one. They'd all got something in a bowl.
-say hesper [sad]She'd gone by the winter. I've thought for more than seventy years that it was my fault.
+say hesper [sad+rain]She'd gone by the winter. I've thought for more than seventy years that it was my fault.
 wait 1.2
 narrate Sable has found something, on the other side of the wall, at the height of somebody sitting down. It's been scratched into the stone with a pin.
 say sable 'I told. I would tell again. I hope she is tall.'
@@ -274,7 +274,7 @@ wait 1.4
 sfx magic
 flash 0.3
 narrate And outside, all at once, the leaves begin to talk.
-say sable [surprised]Oh. There you are.
+say sable [surprised+stars]Oh. There you are.
 say sable There ought to be somebody behind that wall. Not to keep everything. That was the mistake. To know which ones to keep.
 choice sable I suppose that it runs in the family. I could do Thursdays.|You'd be good at it.=d|Wear the hat.=e
 label d
@@ -300,7 +300,7 @@ place poppy 50 24 left
 fade in
 run poppy 41 24
 wait 1.9
-say poppy [surprised]There's a man in the square, and he's got TWO SWORDS! On his BACK! Both at once!
+say poppy [surprised+stars]There's a man in the square, and he's got TWO SWORDS! On his BACK! Both at once!
 say poppy He's reading the notices! He's been reading them for ten minutes! Mr Quill's pretending to be a bush! Come ON!
 run poppy 52 24
 wait 0.6
@@ -798,7 +798,7 @@ say torsten Your mayor paid me. He counted it out, and he didn't lose a single n
 say torsten The woman at the inn says that there's a room at the end of the passage, and that it's mine until spring. I told her that I don't stop anywhere. She said that the sheets were already on.
 say torsten The room next to it's for her. Somebody has to keep an eye on her until the thaw. She's three hundred years behind.
 narrate Morwen's standing at your mailbox, in somebody's sweater and somebody else's boots. She opens the little door, and shuts it, and opens it again.
-say morwen [surprised]There's nobody in it! How do the letters KNOW?
+say morwen [surprised+stars]There's nobody in it! How do the letters KNOW?
 say torsten Yesterday she found the bath taps. We lost the whole afternoon.
 wait 0.8
 face morwen down
@@ -1102,7 +1102,7 @@ place wren 50 39 down
 place barnaby 48 40 right
 say wren You're the one who mended my roof. I had a letter about you. It was mostly timber.
 say wren I haven't got the sign back up, half my books are damp and the kettle's singing flat. We're open.
-say barnaby [happy]She's home, @! Do you know how long it's been since I had to put OUT a chair for the town meeting, and not away?
+say barnaby [happy+sun]She's home, @! Do you know how long it's been since I had to put OUT a chair for the town meeting, and not away?
 give berry_tea 1
 heart wren 80
 heart barnaby 20
@@ -1175,7 +1175,7 @@ place player 75 32 up
 place toby 75 30 left
 place nell 77 31 left
 place dot 73 31 right
-say toby [happy]It's real. I keep touching the wall. Mum, it's REAL.
+say toby [happy+sun]It's real. I keep touching the wall. Mum, it's REAL.
 say dot [sad]He's moved out. He's moved two hundred yards. I packed him sandwiches.
 say nell I'm Nell. I heard there was a bakery with no miller, so I walked. It was further than it looked.
 say toby First new house in thirty years, and it smells of bread. Come in any time. I mean it. Four in the morning. I'm up.
@@ -1242,7 +1242,7 @@ flash 0.8
 narrate You see the old mine flooding. Men shouting. A red-haired girl with a lamp, walking down as everyone else runs up.
 say juniper [surprised]I saw that. I SAW that! The missing night! There was a flood, and somebody went down!
 say juniper I've a name from a ledger margin. Isolde. Odile's sister. Why is there no grave? Why is there no *record*?
-say vesper [sad]Because the dark took the shape of her, and then you all forgot the shape.
+say vesper [sad+dark]Because the dark took the shape of her, and then you all forgot the shape.
 flag flame_tide
 quest act3
 max stamina 15
@@ -1259,7 +1259,7 @@ sfx flame
 flash 0.8
 narrate You see the headland, and the Long Lantern blazing above the sea. The young mayor stands in the wind without a coat, and begs Odile to put it out.
 say hesper [surprised]Barnaby. That's you.
-say barnaby [sad]...Yes. Yes. I'd half convinced myself it was a dream.
+say barnaby [sad+rain]...Yes. Yes. I'd half convinced myself it was a dream.
 say barnaby We thought the light had called the flood. I asked her to put it out. Then the forgetting came, and I was *grateful* for it.
 say hesper [sad]Oh, my boy. You've been carrying that all alone.
 flag flame_ember
@@ -1291,14 +1291,14 @@ place isolde 13 9 down
 say isolde ...Is it morning? I told them I'd hold it until morning.
 choice isolde Her lamp has been empty for a long time.|It's morning. You can let go.=m1|You don't have to hold it alone.=m2
 label m1
-say isolde [sad]Can I? If I let go it goes up. Into the houses. It's made of everything they couldn't bear.
+say isolde [sad+dark]Can I? If I let go it goes up. Into the houses. It's made of everything they couldn't bear.
 goto m3
 label m2
 say isolde [surprised]That's what Odile always said. 'Share the dark, Izzy, and it's small.' I thought she was being poetic.
 label m3
 narrate You hold out the four flames. She lights her lamp from your hands.
 flash 1.0
-say isolde [happy]Oh. There you are, all of you. I'd forgotten how *loud* a town is.
+say isolde [happy+sun]Oh. There you are, all of you. I'd forgotten how *loud* a town is.
 flag isolde_free
 quest finale
 end
@@ -1332,7 +1332,7 @@ fade in
 narrate The whole town is out on Lantern Head. Nobody arranged it. Everybody simply remembered to come.
 say hesper Isolde Vane. You've still got my hair ribbon.
 say isolde [happy]You've still got my slingshot, Hesper.
-say barnaby [sad]Miss Vane, I... we... I wrote you out of the book.
+say barnaby [sad+rain]Miss Vane, I... we... I wrote you out of the book.
 say isolde Then write me back in, Barnaby. I'll wait. I'm good at it.
 say vesper Together, then. All hands. It was never meant to be one person's light.
 narrate You lift the four flames into the cage of the Long Lantern.
@@ -1340,7 +1340,7 @@ sfx flame
 flash 1.5
 music lantern
 flag lantern_lit
-say pim [surprised]WHOA.
+say pim [surprised+stars]WHOA.
 say isolde [love]There. Nobody has to hold it by themselves any more.
 narrate Gold runs out across the water, back along the river, over the roofs, up the ridge, and all the way back to your farm.
 renown 300
@@ -1398,7 +1398,7 @@ goto c
 label b
 heart rowan 30
 sfx bird
-say rowan [surprised]She... she answered you. Three years, and she's never answered *me*!
+say rowan [surprised+stars]She... she answered you. Three years, and she's never answered *me*!
 label c
 end
 [rowan_6]
@@ -1450,7 +1450,7 @@ when=map inn|hearts toby:2|hour 6-20
 scene inn 21 4
 place toby 25 3 down
 sfx clang
-say toby [surprised]Don't look in the oven! It's fine! It's a *char* loaf! It's rustic!
+say toby [surprised+steam]Don't look in the oven! It's fine! It's a *char* loaf! It's rustic!
 choice toby |Eat a slice, heroically.=a|Open a window.=b
 label a
 heart toby 50
@@ -1472,7 +1472,7 @@ say toby [sad]You're crying.
 say dot I'm *proud-crying*. Go or stay, the hook with your name's not moving.
 heart toby 60
 heart dot 40
-say toby [happy]I'm staying. I want to. And I want to put a farm on the menu. An actual, specific farm.
+say toby [happy+sun]I'm staying. I want to. And I want to put a farm on the menu. An actual, specific farm.
 end
 [juniper_2]
 when=map museum|hearts juniper:2|hour 8-18
@@ -1518,7 +1518,7 @@ say caspian [surprised]...I don't have one of those ready. How awful. I'll have 
 goto c
 label b
 heart caspian 40
-say caspian [happy]All nineteen verses! Dot, bar the doors!
+say caspian [happy+notes]All nineteen verses! Dot, bar the doors!
 label c
 end
 [caspian_6]
@@ -1548,7 +1548,7 @@ say linnea [happy]It's a *fence*. You have most of a fence in there. Hold still.
 goto c
 label b
 heart linnea 50
-say linnea [surprised]Clinically! I was watching clinically. ...Hold still, or I'll use the cold hands.
+say linnea [surprised+steam]Clinically! I was watching clinically. ...Hold still, or I'll use the cold hands.
 label c
 end
 [linnea_6]
@@ -1681,7 +1681,7 @@ when=map farm|season fall|day>= 20|hour 21-26|noflag lantern_lit|flag vesper_met
 night
 shake 0.4
 place vesper 41 22 down
-say vesper [sad]Do you feel it? The Gloam is standing at the end of the lane. It never comes in. It only looks at the windows.
+say vesper [sad+dark]Do you feel it? The Gloam is standing at the end of the lane. It never comes in. It only looks at the windows.
 choice vesper |Leave a lamp out for it.=a|Close the shutters.=b
 label a
 heart vesper 60
@@ -1750,7 +1750,7 @@ when=map town|hearts tamsin:4|hour 9-21|noflag lantern_lit
 scene town 104 80
 place tamsin 106 80 left
 say tamsin I found this behind the hundred-and-first step. It's a tally. Two hands. One does neat little gates of five. The other just scratches.
-say tamsin [sad]Every night for eleven years. And then only the neat ones, for one night more. And then nothing.
+say tamsin [sad+rain]Every night for eleven years. And then only the neat ones, for one night more. And then nothing.
 choice tamsin |There were two keepers.=a|Keep sweeping.=b
 label a
 heart tamsin 60
@@ -1777,7 +1777,7 @@ place nettie 98 79 right
 fade in
 look 106 76
 narrate Lantern Head, thirty years ago. The Night.
-say barnaby [sad]Put it out! Miss Vane, PLEASE! The water's coming to the light! Can't you see it's coming to the light?
+say barnaby [sad+dark]Put it out! Miss Vane, PLEASE! The water's coming to the light! Can't you see it's coming to the light?
 say isolde It isn't, Barnaby. It's coming up the mine. There are men down there.
 go isolde 103 78
 say nettie [sad]There's seventeen of 'em, miss. The lift's gone, and they can't find the stairs. Tom Stone's at the wheel, and he won't leave it.
@@ -1880,7 +1880,7 @@ extra ship 122 61
 fade in
 look 100 57
 sail ship 98 61 52
-say finn [surprised]SHIP! SHIP! It's a SHIP! I'm not making it up this time!
+say finn [surprised+stars]SHIP! SHIP! It's a SHIP! I'm not making it up this time!
 say ottilie I can see it's a ship, Finn. I've got eyes. ...I've got a harbour.
 wait 2.2
 say nettie She's sittin' low. She's got cargo! That's no fishin' boat, that's a proper trader!
@@ -1986,7 +1986,7 @@ fade in
 look 58 64
 flood 80
 narrate And in the morning, it does.
-say linnea [happy]I've been through the list. Twice. Nobody. We didn't lose anybody at all.
+say linnea [happy+sun]I've been through the list. Twice. Nobody. We didn't lose anybody at all.
 say nettie [love]...Say it again, Doctor. Slow.
 wait 0.6
 narrate Barnaby has a broom. He isn't sure where to begin, so he begins where he's standing.
@@ -2088,7 +2088,7 @@ move barnaby 11 5
 say nettie Who's goin' to do it, then? I'll do it! FREE CHOWDER!
 say mina You'll do no such thing. You'd sell the bridge. ...Somebody has to fix those drains.
 narrate Mina hears herself say it. So does everybody else.
-say mina [surprised]Oh, no. No, no, no. I've got a SHOP.
+say mina [surprised+steam]Oh, no. No, no, no. I've got a SHOP.
 renown 20
 look player
 wait 0.6
@@ -2242,7 +2242,7 @@ sky rain
 sfx splash
 shake 0.4
 emote toby !
-say toby [happy]RAIN! IT'S RAINING! MUM! IT'S RAINING ON ME!
+say toby [happy+sun]RAIN! IT'S RAINING! MUM! IT'S RAINING ON ME!
 act caspian strum down
 act hollis dance right
 act edda dance left
@@ -2559,7 +2559,7 @@ flag varley_lit
 flash 0.8
 wait 0.6
 say varley [happy]There! Look at the streets! Nobody in Wickmere need ever be afraid of the dark again.
-say sable [sad]Look up. The stars have gone. All of them.
+say sable [sad+dark]Look up. The stars have gone. All of them.
 say nettie Never mind the stars! Put it out! There's a boat comin' in!
 say varley Then they'll be glad of it. They can see the shore.
 say nettie They can see a light where there's never been one! They think it's the harbour lamp, and they're steerin' for it! There's nothin' there but rocks!
@@ -2575,7 +2575,7 @@ unflag varley_lit
 sfx clink
 wait 0.8
 narrate It is dark again. You can hear shouting, and then the slap of a sail going over. The boat turns away. It was forty feet from the rocks.
-say nettie [happy]They're clear! They're safe! That was young Jory, bringin' in the nets.
+say nettie [happy+sun]They're clear! They're safe! That was young Jory, bringin' in the nets.
 say varley [sad]A light is supposed to save people. That's the only thing that it's for.
 say nettie Not when it's in the wrong place, lad. Then it's worse than none. Any sailor could've told ye that.
 say varley [sad]Yes. One of them did, a long time ago. ...Good night.
@@ -2611,7 +2611,7 @@ say barnaby [sad]He's right. I was the mayor that winter. The light should have 
 say nettie We didn't know yer father's name. But I sat with him until the mornin', and then we buried him with our own folk. There've been flowers on him every spring since.
 choice varley [sad]Flowers? For thirty years?|He was never alone here.=a|Your new houses would have stood on his grave.=b|You only wanted to keep people safe.=c
 label a
-say varley [sad]No. I can see that. All this time I thought that you had forgotten him. But you were looking after him, and I was the one who didn't know where he was.
+say varley [sad+rain]No. I can see that. All this time I thought that you had forgotten him. But you were looking after him, and I was the one who didn't know where he was.
 goto v
 label b
 say varley [sad]I know. I drew that line on the map myself, with a ruler. I never asked anybody what was under it.
@@ -2705,7 +2705,7 @@ narrate 'I've asked him to come home, so that I can tell him. When his time come
 wait 1.2
 say silas That was the Night. Everybody else was up at the mine. I was the only one who came when she rang.
 say silas [sad]She said, 'Is the big light burning, Silas? He'll be looking for it.' And I could see the window, and she couldn't. It was black.
-say silas [sad]I said, 'It's a good one, Miss Margery.' And she smiled, and she went to sleep. She never woke up.
+say silas [sad+rain]I said, 'It's a good one, Miss Margery.' And she smiled, and she went to sleep. She never woke up.
 say silas In the morning Nettie found a sailor on the sand. I didn't go and look. I didn't need to.
 choice silas [sad]If I'd shown them this, I'd have had to tell them what I said to her. So I shut it in here, and I hid the key.|You were being kind to her.=a|You should have told somebody.=b
 label a
@@ -2738,7 +2738,7 @@ say silas [sad]I did. I'm sorry. I've been sorry every night, at about this time
 say varley What did she say, when you told her?
 say silas She said, 'Then he'll be all right.' And she shut her eyes.
 wait 1.4
-say varley [sad]I always thought that I was the only one waiting for him. I was at my window, and I thought that there was nobody in the whole world who was looking out as well.
+say varley [sad+rain]I always thought that I was the only one waiting for him. I was at my window, and I thought that there was nobody in the whole world who was looking out as well.
 say varley I'd have told her the same thing, Mr Garrow. I'd have said that it was a good one.
 say barnaby Aunt Margery's money is still in the bank. It's been there for thirty years, in the name of 'Lamps'. They wrote to us every spring, and every spring I thought that it was an advertisement.
 say barnaby [happy]There's enough for oil, and for every family that lost somebody at sea. And there's your wage, Silas. There are thirty years of it.
@@ -2847,7 +2847,7 @@ wait 1.2
 sfx bell
 narrate A bell, a long way off, over water. Three, and then a rest. Nobody in Wickmere has a bell like that.
 emote liss !
-say liss [surprised]You can HEAR that?
+say liss [surprised+stars]You can HEAR that?
 choice liss People from the town don't hear it. I've stood here and watched. They get as far as the tree, and they stop, and their faces go all smooth. And then they go home.|Who's ringing it?=a|Where does this path go?=b
 label a
 say liss My grandad. Every evening. It's so that they can find the way, when they come.
@@ -2886,7 +2886,7 @@ move hobb 60 47
 say hobb That's a light.
 say liss I SAID that it was a light.
 say hobb You say a lot of things. ...Are you from Wickmere?
-choice hobb [sad]Thirty years I've had that bell going. I'd made up what I was going to say. It's gone clean out of my head.|I'm from Saltreach. I've got the Vane farm.=a|Vesper told me about the nine lights.=b
+choice hobb [sad+rain]Thirty years I've had that bell going. I'd made up what I was going to say. It's gone clean out of my head.|I'm from Saltreach. I've got the Vane farm.=a|Vesper told me about the nine lights.=b
 label a
 say hobb Vane. She came, you know. Once. About a month after. She'd walked, and she had four blankets and no shoes.
 goto c
@@ -2959,7 +2959,7 @@ say greta I said that I'd come when I could walk. I won't be rowed.
 wait 0.8
 say greta It was my husband who turned that wheel. He could hear seventeen men on the stairs, and he opened it, and it went to you. I thought that you ought to have it from somebody's face.
 say hobb I'd have turned it.
-say greta [sad]He'd have come. He came home and he said, 'I've left somebody, Greta.' I've had those four words for thirty years, and I thought that he meant one.
+say greta [sad+rain]He'd have come. He came home and he said, 'I've left somebody, Greta.' I've had those four words for thirty years, and I thought that he meant one.
 say greta He can't come. So I have, and I've brought his boots.
 wait 1.4
 say hobb It's cold out here.
@@ -2996,7 +2996,7 @@ extra rowboat 41 41
 fade in
 look 39 22
 narrate At six he goes out to ring the bell, the way he always has. He gets hold of the rope. And then he lets go of it.
-say liss [surprised]Grandad. Grandad, LOOK.
+say liss [surprised+stars]Grandad. Grandad, LOOK.
 look 46 31
 wait 0.6
 gather 48 28
@@ -3018,7 +3018,7 @@ flag fen_lit
 flash 0.3
 sfx flame
 wait 1.4
-say barnaby [sad]We didn't look away, Mr Sallow. I need you to know that. We did something much sillier. We forgot. I'm so very sorry.
+say barnaby [sad+rain]We didn't look away, Mr Sallow. I need you to know that. We did something much sillier. We forgot. I'm so very sorry.
 look 39 22
 say hobb I've been ringing that so that you'd be ashamed. Thirty years. And you couldn't HEAR it.
 choice hobb [happy]Well, then I'm an old fool, with one very strong arm.|Ring it now.=a|Let Liss ring it.=b
@@ -3342,7 +3342,7 @@ say liss There were thirty-one.
 wait 1.2
 look player
 narrate He looks round the green. Then he looks at you, for quite a long time.
-say hobb [happy]Thirty-one.
+say hobb [happy+sun]Thirty-one.
 wait 1.2
 say greta Well, somebody say something. I'm not crying in front of a stork.
 say joan I thought that you'd never ask.
@@ -3487,7 +3487,7 @@ say wilf ...I'm with her.
 emote percival !
 narrate Percival opens the roll. It's the old one, with the long gaps in it. He turns to the page for the fen, and it's been empty for so long that it creaks.
 say percival There was a Teal in the front row, once. And a Coote behind him, who put a frog down his neck.
-say wilf [surprised]...That's GRANDAD.
+say wilf [surprised+stars]...That's GRANDAD.
 choice percival One moment. I've lost my place on the page. Would you ask them where they'd like to sit?|Anywhere you like.=a|There's a good one by the stove.=b
 label a
 say lottie There. So that we can see the door.
@@ -3572,7 +3572,7 @@ label a
 say hesper Yes, do. I've lived here for a long time, and it's the first sign that I've ever agreed with.
 goto on
 label b
-say gus [sad]The STEW was going so WELL!
+say gus [sad+steam]The STEW was going so WELL!
 say mina It's going in, Gus.
 label on
 sfx clang
@@ -3623,7 +3623,7 @@ say cass Mine's the one by the ladder.
 say dot That's my mother's, love. She never told you, so I'm telling you.
 say ottilie And there's a small one for the dog. I put it in the log.
 narrate Nettie walks along them, slowly, with her hands behind her back. She gets to the end. There's a space there, and she stops in front of it.
-say nettie [sad]It's all right. Ye needn't have left it. I know who it is.
+say nettie [sad+rain]It's all right. Ye needn't have left it. I know who it is.
 move maren 91 56
 say maren It isn't for her.
 narrate Maren has got a lamp under her coat. It's a tin one, with a dent in it. She puts it down in the gap.
@@ -3683,4 +3683,750 @@ heart silas 40
 renown 40
 look player
 wait 0.6
+end
+[hill_comes]
+when=map farm|year>= 3|thaw|day>= 6|hour 8-17
+narrate There's a voice from the path at the top of the farm. It's asking somebody to please stop eating the map.
+fade out
+scene hill 43 44
+place player 42 48 up
+place clem 43 45 left
+extra goat 45 45
+fade in
+wait 0.5
+move player 42 46
+say clem Oh, thank goodness. Hello. I'm looking for a vineyard. It ought to be exactly here. 'Eleven terraces, productive.' It's got a stamp on it.
+look 32 30
+wait 1.4
+narrate You both look up the hill. It goes up in steps, and every step is solid brambles.
+look player
+choice clem I don't like to ask. But what does a vine look like?|Like that, I think. Under the brambles.=a|Not like that. That's a goat.=b
+label a
+say clem Under the... oh. Oh, I see. All of it?
+goto c
+label b
+say clem I know THAT one. She's been with me since the gate. She isn't in the deed.
+label c
+say clem I'm Clemency Thrupp. Clem. I'm from the bank in Saltreach. Savings on Mondays, and Unclaimed Deeds the rest of the week.
+say clem There's a cupboard. When nobody's asked for a place in thirty years they sell it, and I stamp it. SOLD. And one day I had the stamp in my hand, and I read this one first.
+say clem It was nine hundred, and that was all I had. I haven't told anybody. I think that I may have been very stupid.
+say player I used to tie tags on lost umbrellas. In Saltreach, under the station. Six years.
+say clem [surprised]Lost Property? I handed a glove in to you! ...And then what happened?
+say player Somebody sent me a letter.
+say clem And could you do it? All this? When you came?
+choice clem You look as if you'd always been able to.|I'd got a hoe and fifteen turnip seeds.=d|No. People showed me how.=e
+label d
+say clem Fifteen. That's a small number. I like that. I could do a small number.
+goto f
+label e
+say clem [happy]Then I know what to ask you. I've been trying to think of it since the train.
+label f
+say clem I've got my Saturdays. I've read eleven books about wine, and not one of them mentions brambles. Where does a person start?
+say player With one row. At the bottom.
+narrate The goat eats the corner with the north on it.
+flag hill_begun
+mark hill_day
+quest hill
+quest hill_rows
+heart clem 30
+end
+[hill_goat]
+when=map hill|hill cleared:1|hour 7-19
+fade out
+scene hill 40 41
+place clem 41 41 down
+place player 39 41 right
+extra goat 44 41
+fade in
+narrate It's only one row, but you can see right through it. There are posts, and wire, and the posts are in a dead straight line.
+say clem Somebody did this with a string. I'd know that anywhere. I rule lines for a living.
+say clem I've got blisters. Look. I've never had one before, I've only had ink.
+narrate There's a noise like a letter being opened. It's the goat. It was the deed.
+say clem No! No, no. Not the STAMP!
+wait 0.6
+say clem ...She's eaten the word 'eleven'.
+choice clem I can't even send her away. I looked it up. Whatever was living on a property when it was sold comes with the property.|Then she'd better have a name.=a|Like a bailiff.=b
+label a
+say clem She turns up, she sits down, and she won't go until she's had something off you. We've got a man like that at the bank. He's the bailiff.
+goto c
+label b
+say clem [happy]Bailiff! Oh, that's exactly what she is. She's even got the beard.
+label c
+say clem So now it wants vines. And I asked. You can't get these any more. Nobody's sold them for thirty years.
+narrate Bailiff has lost interest. She's on the steps, going up, and she looks round to see if you're coming.
+fade out
+scene hill 33 9
+place clem 32 9 up
+place player 34 9 up
+extra goat 30 9
+fade in
+wait 0.8
+narrate Right at the top, where nobody has been, there's one that the brambles couldn't manage. It's as thick as a barrel, and it has leaves on it.
+say clem It's ALIVE?
+say player It didn't know that it was supposed to stop.
+say clem [love]You take a piece as long as a pencil, with two buds on it, and you put it in the ground. That's chapter four. That's ALL of chapter four! I thought that they'd left something out!
+narrate You cut enough for three rows. By the time you've finished, Clem is talking to it.
+flag hill_cuttings
+heart clem 40
+end
+[hill_planted]
+when=map hill|hill planted:3|hour 8-18
+fade out
+scene hill 28 40
+place clem 27 41 down
+place player 29 41 down
+place hesper 29 47 up
+place barnaby 31 48 up
+fade in
+move hesper 28 43
+say hesper Sixty-six. They were always sixty-six. I thought that they might have put some more in.
+say barnaby We're only at the bottom, my love.
+say hesper I was counting from MEMORY, Barnaby.
+say clem You've been up here before?
+say hesper Every fall until I was married, and a good many after. Everybody came. You picked until you couldn't stand, and then there was a goose.
+say hesper It was Ansell Tarn's. He talked to them, the vines. He didn't say a great deal to anybody else.
+say clem He's on the deed. 'Tarn, A. Left no address.' What happened to him?
+wait 0.8
+say hesper [sad]He went to his sister's, the spring after that winter. He said that the hill had gone quiet. And I said, 'Has it?' I couldn't think what he meant.
+say barnaby He used to leave a bottle on every step in the town. One for each house. I'd quite forgotten. I do wish that I'd stop finding things I'd quite forgotten.
+say hesper [happy]Well, there's three rows in. That's three more than last year. What about his press house? You can't make it in a bucket, dear.
+look 15 41
+wait 1.2
+look player
+choice clem I asked Bram what a roof costs. And then I asked him to say it again, slower. I've got forty-one.|I'll help with the roof.=a|We did mine a bit at a time.=b
+label a
+say clem You can't just... People can't just do that. Can they?
+say hesper It's how you get a town, dear.
+goto c
+label b
+say clem A bit at a time. I can add up a bit at a time. I'm very good at that, actually.
+label c
+say clem I'll put a notice up, by the door. And if it ever had a roof on it, I'd... I'd leave the bank. I've never said that out loud before.
+emote clem !
+flag hill_press
+heart clem 50
+heart hesper 20
+end
+[built_press]
+when=map hill|flag built_press|hour 15-22
+fade out
+scene hill 16 44
+hour 18.5
+place player 17 45 up
+place clem 24 46 left
+extra goat 19 44
+fade in
+narrate There's smoke coming out of the press house chimney, and it's meant to.
+move clem 18 46
+narrate Clem has come up the lane with one suitcase. She puts it down. She picks it up again, and moves it a foot to the left, and puts it down.
+say clem I told them on Friday. I'd written it out. And Mr Tipping said, 'Is it the money?' And I said, 'No, Mr Tipping. It's the brambles.'
+say clem He shook my hand. He said that he'd wanted to keep bees.
+say clem [sad]I haven't got a job. I've got three rows of sticks, and a goat. I keep on waiting to be frightened, and then it's just... evening.
+choice player There's an old tag in your coat pocket, with a bit of string on it. It must have come with you from the office.|Write 'Claimed' on it, and tie it to her suitcase.=a|Give it to her to write herself.=b
+label a
+narrate You tie it on. It's a good knot. You did six years of them.
+goto c
+label b
+narrate She thinks about it for a long time, and then she writes one word in very straight capitals. CLAIMED. She ties it on.
+label c
+say clem Is that what you do? When somebody comes for it?
+say player It was the best part of the job. It hardly ever happened.
+wait 0.8
+say clem [happy+sun]Right. I'm going to go in and be sick, and then I'm going to light my own stove.
+mark press_day
+heart clem 80
+end
+[hill_cave]
+when=map presshouse|flag lantern_lit|since press_day:6|hour 8-20
+fade out
+scene presshouse 7 4
+place clem 6 4 up
+place player 8 4 up
+fade in
+say clem It's thirty-one feet outside, and it's twenty-seven feet inside. I've done it four times. I thought that it was me.
+say clem The walls are two feet thick. That's four feet, and that's fine. And then I did it from the BACK.
+narrate She knocks on the wall, here, and here, and here. The last one sounds like a door.
+choice clem There's a yard missing. I can't sleep with a yard missing.|Have you got a hammer?=a|Let's do it carefully.=b
+label a
+say clem I've got two. I've been standing here since six with one in each hand, so as not to start without you.
+goto c
+label b
+say clem I've numbered the stones. So that they can go back. I don't suppose they'll WANT to, but still.
+label c
+sfx clang
+sfx rockbreak
+shake 3
+flag hill_found
+mark found_day
+wait 0.8
+narrate Cold air comes out, and it smells of stone and apples. There are bottles, lying on their sides in the sand. Nobody has touched them for more than thirty years.
+say clem There's labels. Luggage labels. 'Quill.' 'Stone.' 'Crabbe, two, it's a cold job.' 'Fennick.' 'Marlow.'
+say player One for every house.
+say clem He'd done them in the fall, ready for midwinter. And then it was THAT winter, and nobody came for them.
+say clem 'Vane, O.' That's yours, isn't it? That's your Odile. And then there's 'Vane, I.' Who's I?
+wait 1.4
+narrate Everybody in the town forgot her. It went out of their heads, and it went out of the ledgers. But nobody knew that there was anything in here to forget.
+say player Isolde.
+say clem ...The one who held the door?
+narrate It's in pencil, a bit smudged. 'Vane, I. Not to be shared with her sister, who's had hers.'
+wait 1.0
+say clem These aren't mine. They were never in the deed. They're only late.
+say clem [happy]Well, we know what to do about late, you and me. Could you ask people to come? One evening, when it's fine. I've got a table. I haven't got any chairs.
+heart clem 60
+end
+[hill_shared]
+when=map farm|flag hill_found|since found_day:2|thaw|hour 15-23
+fade out
+scene hill 24 43
+hour 18.8
+sky sun
+place player 25 45 up
+place clem 24 42 down
+place isolde 21 44 right
+place nettie 27 43 left
+place barnaby 22 46 up
+place hesper 23 46 up
+place greta 28 45 left
+extra goat 19 44
+extra chair 18 47
+extra chair 22 47
+extra chair 26 47
+extra chair 30 47
+extra chair 34 47
+gather 25 47
+look 25 48
+fade in
+narrate They've all come, and they've all brought their own chair. It's the sort of evening when you can see every house in the town from up here.
+say clem I'm no good at speeches. I'm just going to read them out. You come up when it's yours. It's how we do it at the bank.
+say clem 'Quill. For the boy Barnaby, who fell in the vat.'
+say barnaby [surprised]I DID! I'd forgotten! I was pink until midwinter!
+say clem 'Stone. Tom's not to have it before his shift.'
+narrate Greta takes it. She holds it by the neck, as you'd hold a hammer.
+say greta He never did. He'd have it the minute he was home, mind. In his boots.
+say clem 'Crabbe. Two, it's a cold job.'
+say nettie Aye, well. It were.
+say clem 'Vane, O.' That one's for the farm.
+narrate It's heavier than you'd thought. Under her name it says, 'With thanks for the turnips. Please stop throwing them.'
+wait 0.8
+say clem And this one's 'Vane, I.'
+wait 1.4
+narrate It's very quiet. Isolde walks up between the chairs. She reads it, and then she reads it again.
+say isolde That's me. That's just my NAME. He's only put it so that he'd know which one it was.
+wait 1.0
+say isolde [happy+sun]Thirty years, and I was on a list the whole time. Between the Tanners and the Wrights.
+choice isolde I don't know if I ought to open it. What do you think?|That's what it's for.=a|It says not to share it.=b
+label a
+say isolde You're right. He'd have been livid. He hated a dusty bottle.
+goto c
+label b
+say isolde Not with my SISTER. He never said a word about the rest of you. Get some cups.
+label c
+sfx splash
+narrate It's gone the colour of old brick. It tastes of stones, and plums, and a warm wall with the sun going off it. It tastes like one particular fall, when nothing much happened.
+say hesper I had a blue coat.
+say nettie There were mackerel. You could've walked on 'em.
+say barnaby I had wet feet. I remember it exactly. I had wet feet, and I was so happy.
+narrate It goes on for a long time, like that. Nobody says anything important. By the end you could draw a map of that fall, and who was standing where.
+flag hill_shared
+heart isolde 80
+heart clem 80
+heart hesper 40
+heart barnaby 40
+heart greta 40
+heart nettie 40
+renown 60
+end
+[hill_frost]
+when=map farm|season spring|hill bearing:1|flag built_press|day>= 5|hour 18-25
+narrate Somebody is running down the path at the top of the farm. Clem has one shoe on, and one slipper.
+fade out
+scene hill 29 41
+hour 22
+sky sun
+place player 30 41 up
+place clem 28 41 up
+fade in
+say clem It's dropping. It's two degrees, and it's dropping, and the buds are OUT. If they freeze there's nothing. Not this year.
+say clem There's a thing you can do. It's in book seven. You light a fire at the end of every row, and you keep the air moving. But I've only got two hands, and I've got one candle.
+choice clem I don't know why I've woken you up. There's nothing that you can do about WEATHER.|How many lamps would it take?=a|Ring the bell. I'll get the others.=b
+label a
+say clem All of them. I've worked it out. It'd take every lamp in the town.
+goto c
+label b
+say clem For some VINES? They won't get up for that. It's the middle of the night.
+label c
+fade out
+wait 0.6
+narrate You run. It's Silas who opens first. He's dressed already, because he always is. He listens, and then he takes down his ladder.
+place silas 27 43 up
+place barnaby 32 43 up
+place pim 31 44 up
+place greta 26 44 up
+place mina 33 44 up
+gather 29 46
+flag frost_lamps
+night
+look 29 42
+fade in
+wait 1.6
+narrate They've come up the lane with whatever they had. Storm lamps, and stable lamps, and the big one from the harbour. There's a light at the foot of every vine, and the whole hill is breathing.
+look player
+say silas That's two hundred and six. It's more than I've got streets.
+say pim Mine's the one with the sock in it. It was DARK.
+say clem [sad]I don't understand. They don't even like wine. Half of them don't LIKE it.
+say greta It's not for the wine, girl.
+narrate Nobody sleeps. Somebody has brought soup. Every so often a lamp goes out, and whoever's nearest lights it again from theirs.
+hour 5.6
+wait 1.2
+narrate And then it's grey, and then there's a blackbird. Clem goes along the rows on her knees, with a pencil behind her ear.
+say clem Three. We've lost three. I've counted them.
+wait 0.8
+say clem [love]There's four thousand and eleven that we HAVEN'T.
+say barnaby You know, we used to be rather bad at this.
+heart clem 80
+heart silas 30
+heart greta 30
+heart pim 30
+heart mina 30
+heart barnaby 30
+renown 40
+hour 7
+end
+[hill_picking]
+when=map hill|season fall|hill bearing:3|flag built_press|day>= 15|hour 8-17
+fade out
+scene hill 24 43
+hour 14
+sky sun
+place player 24 45 up
+place clem 26 43 left
+place hesper 22 45 right
+place dot 27 45 left
+place pim 21 44 right
+place poppy 23 43 down
+place caspian 28 44 left
+place rowan 20 46 up
+extra treadtub 24 42
+extra goat 19 43
+fade in
+narrate It's picking day. Nobody called it, they've just come, and they've brought their own baskets. There's a goose in the press house oven, and Hesper has been in twice to look at it.
+say hesper We sang. You have to sing, or people eat them.
+say caspian What did you sing?
+say hesper Something extremely rude, dear. I'll write it down for you.
+say clem That's the last of them in the tub. And now somebody's supposed to get in. With their FEET. I read it in the books, and I thought that it was a misprint.
+say pim ME! Me, me, me! I've washed one of them!
+choice clem It wants two people. So that there's somebody to hold on to.|Take your boots off and get in.=a|Push Clem in first.=b|Hold the towels.=c
+label a
+narrate It's cold, and then it's warm. It goes up between your toes. You go round, and round, and you can't not laugh, because nobody can.
+goto d
+label b
+narrate She goes in with a shriek, in her good stockings. Then she stands there, up to the shins. 'Oh,' she says. 'Oh, it's LOVELY.' And then she pulls you in by the sleeve.
+goto d
+label c
+narrate You hold the towels. Pim goes round eleven times, and falls over once, and comes out a different colour. Somebody has to say it, so it's you who says it: 'Like Barnaby.'
+label d
+sfx splash
+say dot That'll never come out of those breeches.
+say pim GOOD!
+narrate There's goose, and there's bread, and it gets dark without anybody minding. Hesper sings the song. It's ruder than she said.
+give grape 5
+heart clem 50
+heart hesper 40
+heart pim 40
+heart dot 20
+end
+[hill_vinegar]
+when=map presshouse|hill wine:1|hour 15-24
+fade out
+scene presshouse 9 8
+place player 8 8 right
+place clem 7 6 down
+place hesper 13 9 left
+place oswin 13 8 left
+place dot 9 6 down
+place pim 6 8 right
+fade in
+narrate There are five cups on the table, and a jug. Clem has polished the jug. Nobody has sat down yet.
+say clem It's the first. It's got a number on it. It says ONE. I've not tried it. I wanted to do it with people.
+say clem Well. Here's to... well.
+sfx splash
+wait 1.4
+narrate Nobody says anything. Oswin has shut one eye. He seems to have forgotten how to open it.
+say hesper It's very... It's got a great deal of go.
+say oswin I'm getting... I'm getting something. Bees would notice it.
+say pim It's HORRIBLE! It's gone up my NOSE!
+narrate Everybody looks at Pim. And then they look at Clem.
+choice clem It is, though. Isn't it?|It's the worst thing I've ever drunk.=a|My first turnips had worms in.=b
+label a
+say clem [surprised+steam]It IS! It's absolutely vile! I did everything that it SAID!
+goto c
+label b
+say clem [surprised]And you ate them?
+say player I sold them to Mina. She never said a word.
+label c
+narrate And then she's laughing. She has to hold on to the press. You don't think that she's ever got anything properly wrong before, and she's finding out that the roof stays on.
+say dot It isn't wine, pet. But I'll tell you what it IS. That's the best vinegar I've had in my mouth in forty years. I'll take the lot.
+say clem It's... how much?
+say dot For my eggs. Name a price. Go on, girl, you worked in a bank!
+say clem [happy]Keep one back. I want one on the rack. I want to be able to look at it.
+flag vinegar_sold
+heart clem 60
+heart dot 40
+heart pim 20
+heart oswin 20
+end
+[hill_good]
+when=map presshouse|hill wine:2|seen hill_vinegar|hour 15-24
+fade out
+scene presshouse 9 8
+place player 8 8 right
+place clem 7 6 down
+place hesper 13 9 left
+place dot 9 6 down
+place isolde 13 8 left
+fade in
+narrate It's the same table, and the same jug. There are only four cups. Clem says that she didn't want to frighten people.
+say clem You go first. You were here first.
+sfx splash
+wait 1.4
+narrate It's steep and stony, and there's sun in it. It isn't like the old one. It's thinner, and it's a good deal more surprised. But if you shut your eyes, you can tell which hill you're on.
+say hesper Oh, there it is. Hello.
+say isolde He'd have said that it was too young. And then he'd have had another.
+say dot Well, I can't put an egg in THAT.
+narrate Clem hasn't moved. She's looking at the jug.
+say clem I did that. I mean, it did that. I mean, we stood near it, and it DID that.
+choice clem It's got to be called something. I've bought a pen.|Call it after the steps. Sixty-Six.=a|Call it after Bailiff.=b|Call it Claimed.=c
+label a
+flag wine_steps
+say clem Sixty-Six. So that you know how far it's come. Yes.
+goto d
+label b
+flag wine_bailiff
+say clem [happy]With the beard on the label! And under it, 'Turns up, sits down, and won't leave.'
+goto d
+label c
+flag wine_claimed
+wait 0.6
+say clem ...Yes. That. In capitals.
+label d
+say hesper Write small, dear. There are a lot of bottles to come.
+heart clem 80
+heart hesper 20
+heart isolde 20
+end
+[hill_deed]
+when=map hill|hill planted:11|hill wine:3|seen hill_good|thaw|hour 9-18
+fade out
+scene hill 22 44
+place clem 21 43 right
+place player 23 43 left
+place tipping 29 46 left
+extra goat 18 44
+fade in
+narrate There's a man on the lane with a briefcase, and a hat that he's holding on to. There isn't any wind.
+move tipping 24 45
+say clem [surprised]Mr Tipping? It's a TUESDAY!
+say tipping Miss Thrupp. I'm here for the bank. It's a question of the deed. It seems that our copy was... It says here, 'eaten'.
+say clem I did write.
+say tipping You did. In triplicate. So I have to see the property, and fill in a new one. I have some questions. 'How many terraces?'
+say clem Eleven.
+narrate He counts them, all the way up, with his pencil. He isn't pretending. He really does.
+say tipping Eleven. 'And are they productive?'
+wait 0.8
+narrate Clem goes into the press house. She comes out again with a glass, and she puts it in his hand. She doesn't say anything at all.
+sfx splash
+wait 1.2
+narrate Mr Tipping writes down one word. It takes him some time. You can see it from here, and he has underlined it.
+say tipping 'Animals.'
+say clem One goat. Not for sale.
+say tipping 'Neighbours.' There isn't really a box for it. I've ruled one in.
+choice player They're both looking at you. He has got his pencil ready.|Put 'yes'.=a|Put 'one, with a hoe'.=b
+label a
+say tipping 'Yes.' That'll do very nicely.
+goto c
+label b
+say clem [happy]'And fifteen turnip seeds.' Put that, Mr Tipping. It matters.
+label c
+say tipping Then it only wants the stamp. I brought it with me. I thought that you might like to do it, Miss Thrupp. For old times' sake.
+narrate She takes it. It's the same stamp. She looks at it, and turns it over, and then she gives it back to him, and asks you for a pencil.
+narrate She writes it by hand. It's not very straight. 'LIVED IN.'
+wait 1.0
+say tipping There's a coach at four. ...I don't suppose that one could keep BEES up here?
+say clem [happy]There's a man that you ought to meet. Mind the goat.
+narrate He misses the coach at four. He misses the one at six as well.
+flag hill_done
+heart clem 120
+heart oswin 30
+renown 80
+give hill_wine 6
+end
+[late_gertrude]
+when=map town|flag built_bakery|after 506|hour 6-13
+fade out
+scene town 75 32
+hour 7.5
+place player 75 33 up
+place toby 75 30 down
+place nell 77 31 left
+fade in
+narrate It's half past seven, and you can't smell any bread. You hadn't known that you could hear a smell stop.
+say toby [sad+rain]It's Gertrude. She's cracked. Right across the top. She went 'tink' at four o'clock this morning, and then she just went cold.
+say nell There's sixty loaves in there, all proved and nowhere to go. We've opened a window so that she doesn't have to look at them.
+say toby I said good night to her and EVERYTHING.
+choice toby It's three days until the bricks dry. What's the town going to eat?|There's an oven in every house.=a|There's an oven at my place.=b
+label a
+say nell [surprised]There is, though. There's sixty loaves, and there's... how many kitchens?
+goto c
+label b
+say toby You'd have room for four. ...How many kitchens are there in this TOWN?
+label c
+fade out
+narrate Nell takes one end of the street, and you take the other. By eight o'clock there isn't a kitchen in Wickmere without somebody else's dough in it.
+place greta 73 31 right
+place hesper 74 32 right
+place dot 79 32 left
+place edda 78 33 left
+place barnaby 77 34 up
+hour 9.5
+fade in
+say dot That's mine, with the good crust. I'm only saying. I'm not saying anything.
+say greta I did it in the forge. Mind your teeth.
+say hesper I fell asleep, dear. It's gone a beautiful colour, if you like black.
+narrate Toby goes along the wall, and he breaks a bit off each of them. He shuts his eyes.
+say toby That's Dot's. That one's yours, Edda, it tastes of wool. And THAT'S... Who put raisins in it?
+say barnaby There were some in the cupboard. I thought that it looked lonely.
+say toby [love]They're all the same dough. I made them all the SAME. And they've all gone home and turned into people.
+narrate Gertrude is lit again on the Thursday. Toby has left the crack showing, on purpose, and there's a raisin loaf on the shelf now. It's called a Barnaby.
+renown 30
+heart toby 40
+heart nell 30
+heart barnaby 20
+give bread 3
+end
+[late_first_light]
+when=map town|flag lantern_lit|seen homecoming|after 620|hour 15-19
+fade out
+scene town 106 80
+hour 18.2
+sky sun
+place player 106 80 up
+place isolde 104 79 down
+place elsie 105 81 up
+place thomas 102 82 right
+fade in
+say elsie How does it know when it's night?
+say isolde It doesn't. Somebody has to go up and tell it.
+say elsie Every night? What if you're poorly? What if you FORGET?
+say isolde Then somebody else goes. There's a list. It took us a good long time to think of a list.
+narrate Elsie thinks about it. She's got one tooth out, and she puts her tongue in the gap when she's thinking.
+say elsie Am I on it?
+say thomas Elsie, love. It isn't a toy. Mrs... Miss Vane had to...
+say isolde How old was I, when I lit it first? I was nine. Odile was eleven, and she held the back of my skirt.
+choice isolde I've never asked anybody. I don't know what you have to be.|You have to want to.=a|You have to have somebody to hold your skirt.=b
+label a
+say isolde Well. She's been standing here since four o'clock.
+goto c
+label b
+say thomas I could do that. I've got a good grip. I was in haulage.
+label c
+fade out
+narrate There are a hundred and thirty steps. You can hear her counting them, out loud, the whole way up. She gets a hundred and twenty-eight.
+night
+look 107 74
+fade in
+wait 1.0
+sfx heart
+flash 0.6
+narrate It comes on in a bit of a hurry, as if somebody had been told to do it gently and hadn't been able to wait. It goes out across the water, and round, and over all the roofs.
+wait 1.0
+look player
+say isolde [sad]I lit it because I was told to. And then I lit it because I was frightened. And then you all lit it with me, and I was so tired.
+say isolde That's the first time that anybody has ever lit it and LAUGHED. Did you hear her?
+narrate There's a new name at the bottom of the list, in very large letters, with the S the wrong way round. She has put herself down for Tuesdays.
+renown 30
+heart isolde 60
+end
+[late_dull]
+when=map inn|fri|season winter|seen rain_comes|after 756|hour 18-23
+fade out
+scene inn 9 8
+company
+place hollis 6 6 down
+place barnaby 8 5 down
+place player 9 8 up
+fade in
+look 8 7
+narrate There was a flood, and then there was a road, and then there was no rain for fifty days. So tonight there's a prize for the dullest thing that anybody did this week.
+say barnaby The rules are that it has to be true, and that nobody may enjoy it.
+say mina On Monday I counted the nails. On Tuesday I counted them again. There were the same number of them.
+act all cheer
+say nettie I sat on a box.
+say barnaby And then what happened?
+say nettie That's it. It were a good box.
+say caspian I wrote a song about a door. It opens in the second verse.
+say greta Disqualified. Something happens.
+say silas I lit the lamps. I put them out. I lit the lamps. I put them out. I lit the...
+say barnaby Thank you, Silas. That's very strong.
+choice barnaby @? You've been very quiet.|I watered the turnips.=a|I watched a hen.=b|I looked at my hoe.=c
+label a
+say hesper All of them, dear?
+say player All of them.
+act all cheer
+goto on
+label b
+say linnea What did it do?
+say player It looked at me.
+act all cheer
+goto on
+label c
+narrate There's a long, respectful silence.
+label on
+say hollis Well. On Wednesday I leaned on the gate.
+narrate Nobody says anything.
+say hollis And I was leanin' there. And I thought that I might lean on the other side of it. ...But I didn't.
+wait 1.4
+act all cheer
+sfx cheers
+say barnaby [love]Oh, well DONE. Oh, that's a winner. There wasn't a thing in it!
+narrate The prize is a turnip. Hollis puts it on the shelf over his door, and nobody is allowed to say anything interesting about it.
+renown 20
+heart hollis 30
+heart barnaby 20
+heart nettie 20
+look player
+end
+[late_umbrellas]
+when=map town|thaw|seen rain_comes|after 788|hour 9-17
+fade out
+scene town 58 53
+sky rain
+hour 11
+place player 58 54 up
+place pell 60 52 down
+fade in
+narrate There's somebody sitting on a trunk by the fountain, in the rain, with a tag tied to her own top button. You know her before she looks up.
+say pell It says 'Wickmere' on it. I thought that if I got lost, somebody would know where to send me.
+say player Mrs PELL?
+say pell [happy]You've gone brown. And you've got SHOULDERS. Look at you. I got every one of your letters. I read them to the umbrellas.
+say pell They've shut it, you know. Lost Property. They're putting in a tearoom. And they said, 'You can throw all that away.' And I said, 'Can I?'
+narrate She gets up, and she opens the trunk.
+sfx chest
+say pell Two hundred and four. I couldn't carry the rest. Nobody came for them, all that time. And I thought, well. Who do I know who lives somewhere where it's just started raining again?
+choice pell They only wanted somebody to ask for them. I don't think that it matters who.|Does anybody want an umbrella?=a|They'll have to sign for them.=b
+label a
+narrate You say it quite loudly. Windows open.
+goto c
+label b
+say pell [happy]I've brought the BOOK! I brought the book! Oh, I did hope that you'd say that.
+label c
+fade out
+hide pell
+place pell 60 51 down
+place mina 56 52 right
+place oswin 55 53 right
+place caspian 62 52 left
+place isolde 56 54 right
+place magnus 63 54 left
+gather 58 56
+flag umbrellas_out
+fade in
+look 58 54
+narrate They come across the square as if it were a dance. There's a green one, and a striped one, and one with a duck's head for a handle. Every one of them has a tag on it, and every tag has somebody's name on it by the end.
+say isolde I don't want one. I like it on my FACE. ...Can I have the duck?
+say pell And there's only this left. It's been in since the week that you went. I said at the time, 'Who loses a trombone?'
+emote caspian !
+say caspian [sad]Ah.
+say caspian I didn't lose it. I left it on the rack, and I got off, and I walked very fast. I was in a brass band for a year and a half. In the RAIN.
+say player Somebody who was tired of carrying it.
+say pell [happy+sun]That's what you SAID! That's just what you said!
+say caspian ...Does it still go?
+narrate It does. It sounds like a cow being told some wonderful news. Somewhere out past the pasture, a cow answers it.
+unless built_press noglove
+place clem 64 52 left
+emote clem !
+say clem Is that... I handed in a GLOVE. Nine years ago. Brown, left hand. I've always wondered.
+say pell Did you lose its friend?
+say clem No. I've got its friend. I've had it in a drawer all this time. I found them one at a time, you see.
+narrate Mrs Pell looks in her pocket. She has been wearing it. They fit.
+label noglove
+fade out
+narrate She stays for a week, and she has tea with everybody. On the last day she unpicks the tag from her top button, and writes on the back, and gives it to you. It says 'Found'.
+renown 40
+heart caspian 40
+heart isolde 20
+heart mina 20
+give berry_tea 2
+end
+[late_bend]
+when=map town|seen road_bends|season fall|after 842|hour 9-18
+fade out
+scene town 16 77
+place player 14 76 down
+place greta 13 78 right
+place surveyor 15 78 left
+place gus 19 78 left
+fade in
+look 16 78
+narrate Mr Plimm is back. He's sitting in the same place in the long grass, and he's brought a sandwich of his own this time, and he isn't eating it.
+say gus He's been there since the early coach. I asked him, and he said that he was 'just passing'. It doesn't go anywhere ELSE!
+say surveyor I've d-done four hundred miles of road, Mrs Stone. I worked it out. It's all straight.
+say greta That's what they pay you for.
+say surveyor Yes. Only I was asked, at a dinner, what I was proudest of. And everybody put down their forks. And I said, 'There's a bend.'
+wait 0.8
+say surveyor Nobody knew what to say. So I thought that I'd better come and see whether it was still here.
+say greta Of course it's still here. It's a ROAD.
+narrate She gets up, and she goes round behind the big plum tree. She comes back with something flat under her arm, wrapped in a sack.
+say greta I did it the winter after. I never had your address.
+narrate It's iron, and it's got a border of plums. It says 'PLIMM'S BEND. Eleven minutes, and worth it.'
+emote surveyor !
+say surveyor [surprised+stars]That's... You've put my NAME on a...
+say greta I've spelled it right. I looked on the map.
+choice surveyor Does it go here? I don't know where they usually go. I've never had one.|Where you can see it coming.=a|Where you had the plum.=b
+label a
+say surveyor [happy]Yes. Yes, so that they'd slow down. And then they'd see the trees.
+goto c
+label b
+say gus [love]I'll hold the post! I'm holding the post! Nobody else is to hold it!
+label c
+sfx clang
+narrate It goes in crooked. He gets out a spirit level, from habit. He looks at it, and then he puts it back in his pocket, and has a plum.
+give plum 6
+renown 30
+heart greta 40
+heart gus 40
+end
+[late_case]
+when=map store|seen send_off|season fall|after 952|hour 9-17
+fade out
+scene store 10 20
+place player 10 20 up
+place mina 8 19 right
+place oswin 13 19 left
+look 10 22
+fade in
+narrate Mina is holding a letter out at arm's length, as if it might go off.
+say mina It's from Poppy. It isn't TO me. It's to you. It says 'Confidential' on it, and it's been sealed with jam.
+say mina I haven't opened it. I've only held it up to the lamp.
+narrate 'To my agent in Wickmere. I'm home on Fridays, but people behave on Fridays. I need to know what goes on on a WEDNESDAY. Please look into the following, and do NOT let on.'
+narrate 'One. Is Dad still laying three places? Two. Does Mum go into my room and straighten it? Three. Has anybody been sad? Be honest. I can take it.'
+wait 0.6
+narrate Oswin has gone to look at some jars. There isn't anything wrong with them.
+say oswin It's only habit. You get three plates down, and then you've got three plates.
+say mina I don't straighten it. I go in and I look at how it ISN'T straight. ...What are you going to put?
+choice mina She'll know if you make it up. She always knows.|'All three. And they're all right.'=a|'Case closed. They miss you.'=b|'Ask them on Friday.'=c
+label a
+say oswin Are we? ...We are, aren't we? It's only Wednesdays.
+goto d
+label b
+say mina [sad]Put it in ink. She'll say that pencil isn't evidence.
+goto d
+label c
+say mina [happy]She'll HATE that. Oh, she'll be unbearable. Yes. Put that.
+label d
+narrate There's an answer by the Monday. It's addressed to all three of you, and it's got a case number on it.
+narrate 'Thank you. I suspected as much. For your information, I lay three places here as well, and the other girls have stopped asking. P.S. I'm very happy. That isn't a clue. It's only true.'
+wait 0.8
+say mina [love]Well, that's going in the till. Under the big notes, where it's safe.
+heart mina 50
+heart oswin 50
 end

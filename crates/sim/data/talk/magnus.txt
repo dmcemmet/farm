@@ -124,7 +124,7 @@ thx.love: [love]I tie a ribbon round everything that leaves here. And then someb
 * They're asters, a bit squashed, and tied with kitchen string. He has put them in the best vase in the shop, in the middle of the window.
 - There's a card in it. It says, 'I could hear you. Danny.' That's all that it says.
 ? What are you going to write back? > +45 > I've been at it for a week. I've got as far as 'Dear Danny, the crocuses are out.' Or the daffodils, or whatever it was on that day. I keep having to change it.
-? All that time, he knew. > +45 > Nine days. I told him about the rain, and the railway bank, and what Mrs Abel said about the vicar. [sad]I said that I was sorry, every time, before I went. I thought that I was only saying it to the wall.
+? All that time, he knew. > +45 > Nine days. I told him about the rain, and the railway bank, and what Mrs Abel said about the vicar. [sad+rain]I said that I was sorry, every time, before I went. I thought that I was only saying it to the wall.
 == Danny Takes the Good Chair :: Danny Crewe came to see Magnus.
 - He came on the Tuesday coach. I'd scrubbed the shop twice. I knew him straight away, and he walked right past me. He's only ever seen me from underneath.
 - He's deaf on one side. That was me. He told me so, and he said, 'It's my wife's side. She says that it saved the marriage.'
@@ -135,4 +135,4 @@ thx.love: [love]I tie a ribbon round everything that leaves here. And then someb
 * Behind the shop, against the wall, there's a plant that's taller than he is. At the top of it there are white trumpets, each of them as long as your arm. The whole yard smells of it.
 - It flowers once. You sow it, and it sits there looking like a cabbage for years. Then it does that, and it dies. I sowed it in the week that you got here. I wanted to see which of you would stay.
 ? They're white lilies. > +50 > They are. I've not touched one since the hospital. I thought that it was about time somebody was given them for being alive. [love]They're yours. Happy everything, @.
-? We both stayed. > +50 > You did. [happy]And look, it's dropped seeds already, all over the path. That's another ten years that I'll have to hang about for. Well. There's a chair.
+? We both stayed. > +50 > You did. [happy+sun]And look, it's dropped seeds already, all over the path. That's another ten years that I'll have to hang about for. Well. There's a chair.

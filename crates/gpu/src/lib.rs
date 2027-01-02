@@ -63,12 +63,14 @@ pub struct Gpu {
     format: TextureFormat,
     small: Buffer,
     large: Buffer,
+    /// The interface, which has a size of its own.
+    over: Buffer,
     atlas: Texture,
     ground: Texture,
     ground_id: Option<u64>,
     sheets: BindGroupLayout,
     picture: BindGroupLayout,
-    binds: [BindGroup; 2],
+    binds: [BindGroup; 3],
     quads: RenderPipeline,
     lamps: RenderPipeline,
     enlarge: RenderPipeline,
@@ -190,10 +192,10 @@ impl Gpu {
                 usage: BufferUsages::UNIFORM | BufferUsages::COPY_DST,
             })
         };
-        let (small, large) = (ub(), ub());
+        let (small, large, over) = (ub(), ub(), ub());
         let atlas = sheet(&device, ATLAS as u32, ATLAS as u32);
         let ground = sheet(&device, 16, 16);
-        let binds = [bind(&device, &sheets, &small, &atlas, &ground), bind(&device, &sheets, &large, &atlas, &ground)];
+        let binds = [&small, &large, &over].map(|b| bind(&device, &sheets, b, &atlas, &ground));
         let (vq, vl) = (Buf::new(&device, 1 << 16), Buf::new(&device, 1 << 11));
         Ok(Gpu {
             info: ad.get_info(),
@@ -202,6 +204,7 @@ impl Gpu {
             format,
             small,
             large,
+            over,
             atlas,
             ground,
             ground_id: None,
@@ -269,10 +272,8 @@ impl Gpu {
             self.ground_id = Some(ground_id);
             if (self.ground.width(), self.ground.height()) != (ground.w as u32, ground.h as u32) {
                 self.ground = sheet(&self.device, ground.w as u32, ground.h as u32);
-                self.binds = [
-                    bind(&self.device, &self.sheets, &self.small, &self.atlas, &self.ground),
-                    bind(&self.device, &self.sheets, &self.large, &self.atlas, &self.ground),
-                ];
+                self.binds = [&self.small, &self.large, &self.over]
+                    .map(|b| bind(&self.device, &self.sheets, b, &self.atlas, &self.ground));
             }
             put(&self.queue, &self.ground, ground, Sp { x: 0, y: 0, w: ground.w as i16, h: ground.h as i16 });
         }
@@ -295,11 +296,10 @@ impl Gpu {
             pad: [0; 2],
         };
         self.queue.write_buffer(&self.small, 0, bytes(&[v]));
-        self.queue.write_buffer(
-            &self.large,
-            0,
-            bytes(&[View { size: [w as f32, h as f32], scale: f.scale.max(1) as f32, srgb: self.format.is_srgb() as u32, ..v }]),
-        );
+        for (b, k) in [(&self.large, f.scale), (&self.over, f.ui_scale)] {
+            let v = View { size: [w as f32, h as f32], scale: k.max(1) as f32, srgb: self.format.is_srgb() as u32, ..v };
+            self.queue.write_buffer(b, 0, bytes(&[v]))
+        }
         let mut all = Vec::with_capacity(f.world.len() + f.ui.len());
         all.extend_from_slice(&f.world);
         all.extend_from_slice(&f.ui);
@@ -342,6 +342,7 @@ impl Gpu {
             p.set_bind_group(1, &st.bind, &[]);
             p.draw(0..3, 0..1);
             p.set_pipeline(&self.ui);
+            p.set_bind_group(0, &self.binds[2], &[]);
             p.set_vertex_buffer(0, self.vq.b.slice(..));
             p.draw(0..4, f.world.len() as u32..all.len() as u32);
         }

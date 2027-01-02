@@ -99,7 +99,7 @@ thx.love: [love]I'm going to put it where I'll see it first thing in the morning
 == Ten Minutes :: Mr Varley asked you to stand outside with him in the dark.
 - I'd like to ask you for something, and I'd be grateful if you didn't laugh. I haven't stood outside in the dark since I was a boy. Not on purpose. I'd like to try it. Would you stand with me?
 * You put your lantern down and turn the wick until it goes out. For a while neither of you says anything.
-? What can you see? > +40 > Nothing. ...No, wait. I can see the edge of the roof. And there's the road, it's paler than the grass. And there are... [surprised]oh. There are a great many stars, aren't there? I'd told Sable that they were no use to anybody.
+? What can you see? > +40 > Nothing. ...No, wait. I can see the edge of the roof. And there's the road, it's paler than the grass. And there are... [surprised+stars]oh. There are a great many stars, aren't there? I'd told Sable that they were no use to anybody.
 ? I'm right here. > +40 > Yes. I can hear you. That's strange. I always thought that in the dark everybody else would be gone. But you're exactly where you were.
 - That was ten minutes. I counted. Next week I'd like to do fifteen.
 == Edith :: Mr Varley's sister has kept something for him.

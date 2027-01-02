@@ -156,6 +156,10 @@ pub struct Frame {
     /// Screen pixels per game pixel. The world is drawn at 1 and enlarged; the interface is
     /// drawn straight at this size so illustrations keep their detail.
     pub scale: i32,
+    /// Screen pixels per pixel of the interface, which has a size of its own: `uw` by `uh`.
+    pub ui_scale: i32,
+    pub uw: i32,
+    pub uh: i32,
     pub w: i32,
     pub h: i32,
     pub world: Vec<Quad>,
@@ -202,11 +206,16 @@ impl Frame {
             }
         }
         let mut h = F(0x9e3779b97f4a7c15);
-        (self.w, self.h, self.scale, self.ambient).hash(&mut h);
+        (self.w, self.h, self.scale, self.ui_scale, self.ambient).hash(&mut h);
         self.world.hash(&mut h);
         self.ui.hash(&mut h);
         self.lights.hash(&mut h);
         h.finish()
+    }
+    /// Where a spot in the world's part of the picture is for the interface.
+    pub fn to_ui(&self, p: (i32, i32)) -> (i32, i32) {
+        let (s, u) = (self.scale.max(1), self.ui_scale.max(1));
+        ((p.0 * s).div_euclid(u), (p.1 * s).div_euclid(u))
     }
     pub fn lit(&self) -> bool {
         self.ambient != 0xffffff || !self.lights.is_empty()
@@ -301,7 +310,7 @@ pub const LIGHT_STEPS: f32 = 24.0;
 pub fn raster(f: &Frame, atlas: &Img, ground: &Img) -> Img {
     raster_at(f, atlas, ground, 1)
 }
-/// Reference renderer at `k` screen pixels per game pixel.
+/// Reference renderer at `k` screen pixels per game pixel; the interface keeps its proportion to the world.
 pub fn raster_at(f: &Frame, atlas: &Img, ground: &Img, k: i32) -> Img {
     let k = k.max(1);
     let mut out = Img::new(f.w, f.h);
@@ -352,6 +361,7 @@ pub fn raster_at(f: &Frame, atlas: &Img, ground: &Img, k: i32) -> Img {
         }
         out = big
     }
+    let k = (k * f.ui_scale.max(1) / f.scale.max(1)).max(1);
     for q in &f.ui {
         put(&mut out, &Quad { x: q.x * k as i16, y: q.y * k as i16, w: q.w * k as i16, h: q.h * k as i16, ..*q }, &pages)
     }

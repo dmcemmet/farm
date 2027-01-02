@@ -848,3 +848,16 @@ a: Nothing. I was only checking.
 [* *] f.built_reed_rest
 a: There was singing last night. From the fen.
 b: We left the window open for it.
+[clem hesper] f.built_press
+a: Sixty-six, this morning.
+b: It always was, dear.
+[clem oswin] f.built_press
+a: Do they mind the wind up there?
+b: They've asked me to thank you for it.
+[clem silas] f.frost_lamps
+a: Good night, Silas!
+b: Good night, Miss Thrupp. You've left one burning.
+a: I know. I like it.
+[clem dot] f.vinegar_sold
+a: It's very nearly wine, this time.
+b: Don't you DARE.

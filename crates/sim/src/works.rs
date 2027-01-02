@@ -90,7 +90,7 @@ pub struct Work {
 }
 
 pub fn all() -> impl Iterator<Item = &'static Site> {
-    SITES.iter().chain(&FARM).chain(&crate::reed::REED)
+    SITES.iter().chain(&FARM).chain(&crate::reed::REED).chain(&crate::hill::PRESS)
 }
 pub fn site(id: &str) -> Option<&'static Site> {
     all().find(|s| s.id == id)
@@ -138,7 +138,7 @@ impl World {
     }
     /// The house is still a ruin, or not there at all.
     pub fn shut(&self, m: MapId) -> bool {
-        SITES.iter().any(|s| s.shut == Some(m) && self.stage(s.id) != Stage::Done) || m == MapId::Tent && !self.camp()
+        all().any(|s| s.shut == Some(m) && self.stage(s.id) != Stage::Done) || m == MapId::Tent && !self.camp()
     }
     /// Has somebody pitched a tent by the river? He comes over the hills in the second spring.
     pub fn camp(&self) -> bool {
@@ -165,23 +165,24 @@ impl World {
         if matches!(npc, "hobb" | "liss") {
             return !self.flag("fen_open");
         }
-        SITES.iter().chain(&crate::reed::REED).any(|s| s.folk.contains(&npc) && self.stage(s.id) != Stage::Done)
+        all().any(|s| s.folk.contains(&npc) && self.stage(s.id) != Stage::Done)
     }
     /// The job whose notice, boarded door or broken thing is at this tile.
     pub fn work_at(&self, m: MapId, x: i32, y: i32) -> Option<&'static Site> {
         if m == MapId::Fen {
             return self.reed_work().filter(|s| s.sign == (x, y));
         }
-        if !matches!(m, MapId::Town | MapId::Farm | MapId::FarmHouse) {
+        if !matches!(m, MapId::Town | MapId::Farm | MapId::FarmHouse | MapId::Hill) {
             return None;
         }
         all().filter(|s| s.map == m && self.stage(s.id) != Stage::Done).find(|s| {
-            m == MapId::Town && self.works.contains_key(s.id) && s.sign == (x, y)
+            matches!(m, MapId::Town | MapId::Hill) && self.works.contains_key(s.id) && s.sign == (x, y)
                 || (m != MapId::Town || s.shut.is_some() || matches!(s.id, "fountain" | "bandstand")) && s.covers(x, y)
         })
     }
     pub fn work_sign(&self, m: MapId, x: i32, y: i32) -> bool {
         m == MapId::Fen && self.reed_work().is_some_and(|s| s.sign == (x, y))
+            || m == MapId::Hill && self.hill_work().is_some_and(|s| s.sign == (x, y))
             || m == MapId::Town && SITES.iter().any(|s| s.sign == (x, y) && self.works.get(s.id).is_some_and(|w| !w.done))
     }
     /// Look over a site: the notice if there is one, otherwise what can be seen from outside.
@@ -198,6 +199,7 @@ impl World {
             return self.ev.push(Ev::Open(Ui::Works(s.id.into())));
         }
         self.toast(match s.id {
+            "press" => "A long stone house with half a roof. Inside it there's something big, with a screw through it.",
             "fountain" => "Dry, and cracked right across. Pennies in the leaves.",
             "bakery" => "An empty plot. Somebody has paced it out with string, twice.",
             "bandstand" => "A level bit of green with nothing on it. People slow down here anyway.",
@@ -315,6 +317,7 @@ impl World {
             self.last_summary.notes.push(s.news.into());
         }
         self.reed_overnight();
+        self.hill_overnight();
         if !self.flag("works_begun") {
             return;
         }

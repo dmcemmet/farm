@@ -45,6 +45,8 @@ pub(super) fn when(e: &EventDef) -> String {
             "ready" => "when Torsten thinks that you're ready".into(),
             "since" if a.starts_with("hole_day") => "a week after it was dug".into(),
             "since" if a.starts_with("page_day") => "six weeks later".into(),
+            "since" if a.starts_with("press_day") => "six days later".into(),
+            "since" if a.starts_with("found_day") => "two days later".into(),
             "since" => "three weeks after finding the Mausoleum".into(),
             "leg" => format!("during *{}*", sim::quests::quest("hunter").unwrap().title),
             "flag" => match a {
@@ -64,6 +66,7 @@ pub(super) fn when(e: &EventDef) -> String {
                 "fen_seen" => format!("after *{}*", name("sluice_low")),
                 "hunter_packs" => "on the first morning of the next spring".into(),
                 "hunter_stays" => format!("after *{}*", name("hunter_stays")),
+                "hill_found" => format!("after *{}*", name("hill_comes")),
                 "temple_seen" => "after finding the temple".into(),
                 a if a.starts_with("did_") => format!("after *{}*", sim::errand::errand(&a[4..]).title),
                 _ => {
@@ -71,6 +74,16 @@ pub(super) fn when(e: &EventDef) -> String {
                     format!("once *{}* is finished", s.title)
                 }
             },
+            "hill" => {
+                let (k, n) = a.split_once(':').unwrap();
+                match k {
+                    "wine" => {
+                        format!("after the {} wine", ["first", "second", "third", "fourth"][n.parse::<usize>().unwrap() - 1])
+                    }
+                    "bearing" => format!("{n} rows old enough to bear"),
+                    _ => format!("{} {k}", plural(n.parse().unwrap(), "row")),
+                }
+            }
             "noflag" if a == "lantern_lit" => "before the Lantern is lit".into(),
             "season" => format!("in {}{}", a[..1].to_uppercase(), &a[1..]),
             "day>=" if a.parse::<u32>().unwrap() < 10 => format!("from day {a}"),
@@ -116,6 +129,7 @@ pub(super) fn story() -> String {
         ("What the wood was keeping", "Begins in the Whisperwood in the second summer. Until then a few people let something slip, now and then."),
         ("The man with two swords", "Begins at your own gate, three weeks after you first see the Mausoleum, once Hesper has talked to the wall. You can't miss it. Whichever of the three things you have Sable and Torsten make, it's yours for the fight; and how you speak to her at the end of it is up to you. After that, the inn has [two lodgers](@/villagers.md) until spring."),
         ("Nine lights", "It begins at the south end of the Whisperwood, any evening after the first summer, and ends on the ice."),
+        ("Sixty-six steps", "It begins at the top of your farm, in the third spring, and takes about four years. [The vineyard](@/vineyard.md) says what the vines want, and when."),
         ("Ten years", "The town's own story goes on for ten years after you arrive."),
         ("The long middle", "Small ones, for the years when nothing much happens. Odile left a page behind for each thing you mend in the farmhouse; Margery had four other ships; Nettie has been keeping count; and somebody has dug a hole in the square. Silas's leads to [something you can do any evening](@/company.md)."),
         ("People", "At so many hearts."),
@@ -134,7 +148,7 @@ pub(super) fn story() -> String {
     o
 }
 
-const ARCS: [&str; 6] = ["varley", "vault", "temple", "hush", "hunter", "fen"];
+const ARCS: [&str; 8] = ["varley", "vault", "temple", "hush", "hunter", "fen", "hill", "hill_rows"];
 
 pub(super) fn quests() -> String {
     let mut o = String::from("They're kept in the journal, and when one is done there's a button there to collect what it pays. Story quests that are over have a page to themselves, with a summary of what happened. Each also earns 20 renown.\n\n");
@@ -144,6 +158,9 @@ pub(super) fn quests() -> String {
             !q.story && !q.id.starts_with("work_") && !ARCS.contains(&q.id.as_str())
         }),
         ("The matter of Mr Varley", "It begins in the square, in the first spring.", |q| q.id == "varley"),
+        ("Ladder Hill", "They begin at the top of your farm, in the third spring. [The vineyard](@/vineyard.md) has the rest.", |q| {
+            matches!(q.id.as_str(), "hill" | "hill_rows")
+        }),
         (
             "Old secrets",
             "One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, one in the Whisperwood, in the second summer, one with a knock at your gate, some weeks after that, and one with a bell, south of the wood, from the end of the first summer.",
@@ -178,6 +195,7 @@ fn waits(e: &sim::errand::Errand) -> String {
             Some(("ch", k)) => format!("after {} of {}'s story", plural(k.parse().unwrap(), "chapter"), DATA.npcs[e.giver].first),
             Some(("day", d)) => format!("from {}", date(d.parse().unwrap())),
             _ if n == "f.vesper_met" => "after meeting Vesper".into(),
+            _ if n == "f.vinegar_sold" => format!("after *{}*", name("hill_vinegar")),
             _ if n == "f.fen_done" => format!("after *{}*", name("fen_lamps")),
             _ if n == "f.varley_named" => format!("after *{}*", name("varley_stone")),
             _ if n == "f.lantern_lit" || n == "lit" => "once the Lantern is lit".into(),

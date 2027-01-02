@@ -10,6 +10,8 @@ pub struct Settings {
     pub sound: u8,
     /// Added to the automatic integer scale.
     pub zoom: i8,
+    /// The same for the interface.
+    pub ui: i8,
     /// 0 automatic, 1 full speed, 2 balanced (40/30), 3 saver (30)
     pub power: u8,
     pub fullscreen: bool,
@@ -35,6 +37,7 @@ impl Default for Settings {
             music: 6,
             sound: 8,
             zoom: 0,
+            ui: 0,
             power: 0,
             fullscreen: false,
             click_walk: cfg!(target_os = "macos"),
@@ -48,6 +51,36 @@ impl Default for Settings {
             lang: 0,
             she: false,
         }
+    }
+}
+
+/// Screen pixels per game pixel when nobody has asked for anything else: about 270 lines up to 1440p. A taller screen
+/// is no bigger on the desk, only finer, so there it's 360.
+fn auto(h: i32) -> i32 {
+    let fit = |lines: f32| (h as f32 / lines).round() as i32;
+    if h > 1440 {
+        fit(360.0).max(5)
+    } else {
+        fit(270.0).max(1)
+    }
+}
+/// How far either way the automatic size can be taken: never fewer than 400x225, and never more lines than `most`.
+fn span((w, h): (i32, i32), most: i32) -> (i8, i8) {
+    let big = (w / 400).min(h / 225).max(1);
+    let small = ((h + most - 1) / most).clamp(1, big);
+    ((small - auto(h)) as i8, (big - auto(h)) as i8)
+}
+pub fn zooms(screen: (i32, i32)) -> (i8, i8) {
+    span(screen, 540)
+}
+pub fn sizes(screen: (i32, i32)) -> (i8, i8) {
+    span(screen, 720)
+}
+impl Settings {
+    /// Screen pixels per pixel of the world, and of the interface.
+    pub fn scales(&self, screen: (i32, i32)) -> (i32, i32) {
+        let at = |d: i8, (lo, hi): (i8, i8)| auto(screen.1) + d.clamp(lo, hi) as i32;
+        (at(self.zoom, zooms(screen)), at(self.ui, sizes(screen)))
     }
 }
 

@@ -1,5 +1,6 @@
 //! Presentation and interface of *Lanterns of Wickmere*, free of any window, GPU or OS code.
 //! Feed it an [`input::Input`], get back a [`art::draw::Frame`] and a list of sounds.
+mod air;
 pub mod audio;
 pub mod chart;
 pub mod dress;
@@ -110,6 +111,11 @@ pub struct Game {
     walk_toggle: bool,
     pace: Pace,
     pub scale: i32,
+    /// The same for the interface.
+    pub ui_scale: i32,
+    /// The pointer, in the world's pixels.
+    spot: Option<(i32, i32)>,
+    screen_px: (i32, i32),
     last_map: Option<MapId>,
 }
 
@@ -186,6 +192,9 @@ impl Game {
             walk_toggle: false,
             pace: Pace::Fps(60),
             scale: 3,
+            ui_scale: 3,
+            spot: None,
+            screen_px: (1280, 720),
             last_map: None,
         };
         g.title.refresh(g.store.as_ref());
@@ -295,12 +304,6 @@ impl Game {
         self.toasts.push(Toast { text: s, t: 0.0 })
     }
 
-    /// Integer zoom that keeps roughly 270 lines visible and never fewer than 400x225.
-    pub fn scale_for(&self, w: i32, h: i32) -> i32 {
-        let auto = ((h as f32 / 270.0).round() as i32).max(1);
-        let most = (w / 400).min(h / 225).max(1);
-        (auto + self.settings.zoom as i32).clamp(1, most)
-    }
     /// Track to play, by name.
     pub fn track(&self) -> &'static str {
         if let Screen::Title(_) = self.screen {
@@ -399,12 +402,17 @@ impl Game {
         if inp.hit(Act::ZoomOut) {
             self.zoom(-1)
         }
-        self.scale = self.scale_for(sw, sh);
-        let (vw, vh) = ((sw + self.scale - 1) / self.scale, (sh + self.scale - 1) / self.scale);
+        self.screen_px = (sw, sh);
+        (self.scale, self.ui_scale) = self.settings.scales((sw, sh));
+        let fits = |k: i32| ((sw + k - 1) / k, (sh + k - 1) / k);
+        let ((ww, wh), (vw, vh)) = (fits(self.scale), fits(self.ui_scale));
         self.atlas.maintain();
-        self.frame.clear(vw, vh);
-        self.frame.scale = self.scale;
-        let ptr = inp.pointer.map(|p| ((p.0 / self.scale as f32) as i32, (p.1 / self.scale as f32) as i32));
+        self.frame.clear(ww, wh);
+        (self.frame.scale, self.frame.ui_scale) = (self.scale, self.ui_scale);
+        (self.frame.uw, self.frame.uh) = (vw, vh);
+        let under = |k: i32| inp.pointer.map(|p| ((p.0 / k as f32) as i32, (p.1 / k as f32) as i32));
+        let ptr = under(self.ui_scale);
+        self.spot = under(self.scale);
         self.clock += inp.dt;
         self.since += inp.dt;
         self.rumble = 0.0;
@@ -449,7 +457,8 @@ impl Game {
         self.set_pace(&inp);
     }
     fn zoom(&mut self, d: i8) {
-        self.settings.zoom = (self.settings.zoom + d).clamp(-2, 2);
+        let (lo, hi) = zooms(self.screen_px);
+        self.settings.zoom = (self.settings.zoom.clamp(lo, hi) + d).clamp(lo, hi);
         self.save_settings();
         self.view.reset()
     }
@@ -515,7 +524,7 @@ impl Game {
 
     fn play(&mut self, inp: &Input, ptr: Option<(i32, i32)>) {
         let blocked = self.blocked();
-        let (vw, vh) = (self.frame.w, self.frame.h);
+        let (vw, vh) = (self.frame.uw, self.frame.uh);
         if !blocked && self.w.scene.is_none() {
             self.shortcuts(inp, ptr)
         }
@@ -530,7 +539,7 @@ impl Game {
                 self.pointing = false
             }
             if self.pointing {
-                aim = ptr.map(|p| self.view.screen_to_world(&self.frame, p.0, p.1))
+                aim = self.spot.map(|p| self.view.screen_to_world(&self.frame, p.0, p.1))
             }
             let c = self.control(inp, ptr, aim);
             self.advance(inp.dt, c)
@@ -593,11 +602,11 @@ impl Game {
             self.view.shake = 0.0
         }
         self.mem.plan.eye = self.view.world_to_screen(&self.frame, 0.0, 0.0);
-        let at = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 16.0);
+        let at = self.view.world_to_ui(&self.frame, self.w.p.x, self.w.p.y - 16.0);
         // rooms are drawn right up to the corner, so the clock moves up when somebody walks under it
         let under = self.menu.is_none() && at.0 > vw - 145 && at.1 < 84;
         self.tuck = (self.tuck + if under { inp.dt } else { -inp.dt } * 5.0).clamp(0.0, 1.0);
-        let float = self.w.fishing.as_ref().map_or(at, |f| self.view.world_to_screen(&self.frame, f.bob.0, f.bob.1));
+        let float = self.w.fishing.as_ref().map_or(at, |f| self.view.world_to_ui(&self.frame, f.bob.0, f.bob.1));
         self.title.ui_from = self.frame.ui.len();
 
         let words: Vec<((i32, i32), String)> = self
@@ -606,7 +615,7 @@ impl Game {
             .iter()
             .map(|b| {
                 let n = &self.w.npcs[b.npc];
-                (self.view.world_to_screen(&self.frame, n.x, n.y - 50.0), b.text.clone())
+                (self.view.world_to_ui(&self.frame, n.x, n.y - 50.0), b.text.clone())
             })
             .collect();
         let mut picked = None;
@@ -930,7 +939,7 @@ impl Game {
         if inp.hit(Act::Walk) && inp.device.pad() {
             self.walk_toggle ^= true
         }
-        let over_hotbar = ptr.is_some_and(|p| p.1 > self.frame.h - 28 && (p.0 - self.frame.w / 2).abs() < 140);
+        let over_hotbar = ptr.is_some_and(|p| p.1 > self.frame.uh - 28 && (p.0 - self.frame.uw / 2).abs() < 140);
         let left = inp.left_pressed && !over_hotbar;
         let mut c = Control {
             mx: v.0,

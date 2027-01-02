@@ -105,6 +105,8 @@ duck_mayo|Duck Mayonnaise|Artisan|380|45|jar|f8f0c0|c8d8a0|Rich in a way that re
 cloth|Cloth|Artisan|480|0|cloth|d8c8f0|a890d0|Woven on the farmhouse loom.
 jam|Jam|Artisan|100|30|jar|d83858|ff90a0|Summer with a lid on.
 wine|Wine|Artisan|150|25|bottle|8a2850|d06080|Give it time; it gives it back.
+hill_wine|Ladder Hill Wine|Artisan|420|40|bottle|8c3448|d8b070|Steep, stony, and a bit surprised at itself.
+hill_vinegar|Ladder Hill, Year One|Artisan|60|-5|bottle|8c8c40|d8c878|Nobody will say so. Everybody has put it on their chips.
 juice|Juice|Artisan|100|40|bottle|e88830|ffc070|Pressed this morning.
 truffle_oil|Truffle Oil|Artisan|1060|20|bottle|b89030|f0d880|A drop is plenty.
 flour|Flour|Artisan|55|2|sack|f8f0e0|d8c8a8|Milled from your own wheat.

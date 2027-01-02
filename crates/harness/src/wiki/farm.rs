@@ -328,6 +328,36 @@ fn bites(m: &MonKind) -> String {
 
 /// The farmhouse: what Bram makes for it, and what's under it.
 /// The buildings you put up where you like.
+pub(super) fn vineyard() -> String {
+    use sim::hill::*;
+    let p = &PRESS[0];
+    let needs: Vec<_> = p.needs.iter().map(|(k, n)| format!("{n} {}", it(k).def().name)).collect();
+    let mut o = format!(
+        "![Ladder Hill in the fall](../img/hill_fall.png)\n\nLadder Hill is through the gap at the top of your farm, and it's another way to Hollow Ridge. From the third spring on it belongs to {}, who has never seen a vine. Nothing up here has a date on it. You can walk past it for ten years.\n\n## The rows\n\nThere are eleven. Stand at one and do whatever it wants. Each job takes 12 stamina and twenty minutes.\n\n",
+        who(npc_ix("clem").unwrap())
+    );
+    table(
+        &mut o,
+        "Job | When | What you get",
+        [
+            "Clear the brambles | any time | fiber, and a row of sound posts",
+            "Plant | spring, summer or fall | nothing yet: it bears from the next year on",
+            "Tie them in | spring | better wine",
+            "Pick | fall, from the 15th | better wine, and some grapes to keep; older rows give more",
+            "Prune | winter | better wine, and some sticks for the stove",
+        ]
+        .map(String::from),
+    );
+    let _ = write!(
+        o,
+        "There are cuttings for three rows in the first year, and for four more in each year after that.\n\n## The press house\n\n![The press house](../img/presshouse.png)\n\nOnce three rows are planted, a notice goes up by its door: {}, and {}. It takes {} days. Then Clem leaves the bank and moves in, and from that day on **she does whatever you don't**. A row that you never touch is still tied, picked and pruned. She clears and plants the rest of them too, a row at a time.\n\n## Wine\n\nIt's made on the first night of winter, from every row that's old enough. The first year's is vinegar. That can't be helped. After that it's wine, and your share is by the rack in the press house: a couple of bottles, one more for every two rows, and up to eight more for the jobs you did yourself. If you did more than a fifth of the work it's silver, and if you did more than three fifths it's gold. It gets better still in a cask in [the cellar](@/house.md).\n\n## The goat\n\nShe came with the property.\n",
+        gold(commas(p.gold as i64)),
+        needs.join(", "),
+        p.days
+    );
+    o
+}
+
 pub(super) fn plots() -> String {
     use sim::farm::*;
     let mut o = String::from(

@@ -56,6 +56,12 @@ Black water, boards, and nine roofs in a ring. The way down is at the south end 
 
 ![Reedmere](../img/fen_bell.png)
 
+### <a id="hill"></a>Ladder Hill
+
+Terraces, with a flight of sixty-six steps up the middle, north of your farm. The lane along the foot of it goes east to Hollow Ridge. There's a goat. What to do with the brambles is on [a page of its own](vineyard.md).
+
+![Ladder Hill](../img/hill_lane.png)
+
 ## Indoors
 
 ### <a id="farmhouse"></a>Farmhouse
@@ -393,6 +399,14 @@ Four big chests and a dry floor. What's in them counts as if it were in your bag
 Room for two dozen machines, and all of them a quarter quicker than they'd be outside. [You choose where it stands](plots.md).
 
 ![The Workshed](../img/workshed.png)
+
+### <a id="presshouse"></a>The Press House
+
+A long room with a screw press and a tub to tread in, where Clem lives. There's a rack for a bottle from every year, and your share of the wine stands beside it.
+
+**Lives here:** [Clem](villagers/clem.md)
+
+![The Press House](../img/presshouse.png)
 
 ### <a id="mine"></a>The Underglow
 

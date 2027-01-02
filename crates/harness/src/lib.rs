@@ -134,7 +134,7 @@ impl Rig {
     pub fn click_on(&mut self, name: &str) {
         let a = self.g.focus.place(name).unwrap_or_else(|| panic!("there is no button called {name}"));
         let (x, y) = a.mid();
-        let s = self.g.scale as f32;
+        let s = self.g.ui_scale as f32;
         self.point((x as f32 + 0.5) * s, (y as f32 + 0.5) * s);
         self.click()
     }

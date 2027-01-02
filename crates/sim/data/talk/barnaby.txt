@@ -96,6 +96,7 @@ f.built_reed_rest: Reedmere has asked for a seat on the town committee. Then it 
 thx.like: [happy]Well, well! The mayor shouldn't take presents. So I'll take it as Barnaby.
 thx.like: [happy]I shall put this in the minutes. 'The mayor was pleased.'
 thx.love: [happy]Odile used to bring me one of these, and pretend that it was left over. You do it just like her.
+f.hill_shared: I've kept the label. 'For the boy Barnaby, who fell in the vat.' I've had letters from ministers that I thought less of.
 == A Matter of Some Delicacy :: Barnaby is hiding a letter from the Coast Council.
 - Ah! You haven't seen me. That is, you have, but I'm not hiding behind this hedge. I'm admiring it.
 - I've had a letter from the Coast Council. I've read it six times, in case I'd misunderstood, but it's the same every time.

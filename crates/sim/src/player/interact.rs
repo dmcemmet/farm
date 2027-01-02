@@ -50,6 +50,12 @@ impl World {
         if let Some(s) = self.work_at(m, t.0, t.1) {
             return Some(if self.works.contains_key(s.id) { "See the Plans" } else { "Look" }.into());
         }
+        if self.goat(m) == Some(t) {
+            return Some("Stroke the Goat".into());
+        }
+        if let Some(i) = self.row_at(m, t.0, t.1) {
+            return Some(self.chore(i).map_or("Look", |c| c.hint()).into());
+        }
         if let Some(o) = self.obj(m, t.0, t.1) {
             return Some(match o {
                 Obj::Forage(i) => format!("Pick {}", i.def().name),
@@ -150,6 +156,12 @@ impl World {
         }
         if let Some(s) = self.work_at(m, x, y) {
             return self.look_at_work(s);
+        }
+        if self.goat(m) == Some(t) {
+            return self.stroke_goat();
+        }
+        if let Some(i) = self.row_at(m, x, y) {
+            return self.tend_row(i);
         }
         if self.interact_obj(x, y) {
             return;
@@ -328,6 +340,12 @@ impl World {
             }
             "namepost" => self.read_post(x, y),
             "fenbell" => self.ring_fen(),
+            "yearrack" => self.read_rack(),
+            "oldvine" => self.toast(if self.season() == 3 {
+                "You put your hand on it. It's cold, and then, a long way in, it isn't."
+            } else {
+                "As thick as a barrel, and still coming into leaf. Nobody has asked it to for a very long time."
+            }),
             "culvert" => self.try_culvert(),
             k @ ("drainwheel" | "drainlever" | "portcullis" | "waterstaff" | "drainmark" | "paddle" | "chapelbell" | "sluicegate") => {
                 let k = k.to_string();
@@ -437,6 +455,7 @@ impl World {
             } else {
                 "They're busy. Linnea says to tell them the news."
             }),
+            "sign" if m == MapId::Hill => self.ev.push(Ev::Note("South: Wickfield Farm. East: Hollow Ridge. Up: you'll want a rest halfway.".into())),
             "sign" => self.ev.push(Ev::Note(if x > 60 { "East: Wickmere" } else { "South: The Whisperwood" }.into())),
             k => {
                 if let Some(s) = remark(k) {
@@ -566,6 +585,8 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "mudpump" | "reedpump" => "Pump",
         "hurdle" | "fenbell" | "mudhouse" | "mudchapel" | "raisehouse" | "raisechapel" | "reedhouse" | "reedchapel"
         | "mudcart" | "steeple" | "sunkroof" | "punt" | "eeltrap" | "peatcut" | "peatstack" | "reedstack" => "Look",
+        "yearrack" => "Look at the Bottles",
+        "oldvine" | "stonehut" | "winepress" | "treadtub" | "lastrack" => "Look",
         "mare" => "Stroke Minnow",
         "quietsign" | "briar" | "harker" | "waitseat" | "stairdown" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn"
         | "seachest" | "chartpapers" | "bellshrine" | "quietbell" => "Look",
@@ -597,6 +618,12 @@ fn remark(kind: &str) -> Option<&'static str> {
             "A hole. It's three feet by two, and it has very good corners. There's a rope round it, and a biscuit in the bottom."
         }
         "holesign" => "'MIND THE HOLE.' You look down. You can't help it.",
+        "stonehut" => {
+            "No mortar, and not a drop gets in. There are heights scratched by the door, and the last one is thirty years old."
+        }
+        "winepress" => "You lean on the bar, and it turns as if somebody had only just let go of it.",
+        "treadtub" => "It's big enough for four people who know each other well.",
+        "lastrack" => "Sand, cobwebs, and bottles lying on their sides. Every one of them has a luggage label round its neck.",
         "steeple" => "The top of the chapel, with a wagtail's nest in it. There's a notch cut in the stone, just at the water.",
         "mudhouse" => "The door's swollen shut. Through the window there's a table, and a chair pushed back from it.",
         "raisehouse" | "raisechapel" => {

@@ -733,7 +733,7 @@ fn lean_arrow(n: u32, right: bool) -> Img {
 
 /// Words overheard: a small paper bubble with its tail over the speaker.
 pub fn bubble(cx: &mut Cx, x: i32, y: i32, s: &str) {
-    let (vw, vh) = (cx.f.w, cx.f.h);
+    let (vw, vh) = (cx.f.uw, cx.f.uh);
     if x < -20 || y < -10 || x > vw + 20 || y > vh + 20 {
         return;
     }
@@ -783,8 +783,10 @@ pub fn talk(cx: &mut Cx, w: &World, t: &mut Talk, speed: u8) -> Option<usize> {
         let back = key(&format!("{:?}", look.topcol), &[]) as u32 % 4;
         // each speaker sits before one plain colour
         let bg = backdrop(cx, back);
-        cx.put(bg, p.x + 3, p.y + 3);
-        cx.face(&look, &t.mood, p.x + 3, p.y + 3, true);
+        let (mood, air) = t.mood.split_once('+').unwrap_or((&t.mood, ""));
+        cx.f.ui.push(quad(bg, p.x + 3, p.y + 3).tint(crate::air::wash(air)));
+        crate::air::draw(cx, air, p.x + 3, p.y + 3);
+        cx.face(&look, mood, p.x + 3, p.y + 3, true);
         let fr = cx.sprite("pframe", &[], || {
             let mut m = Img::new(102, 102);
             let br = ramp(0xa48c62);

@@ -45,7 +45,9 @@ fn tags_flags_and_answers_make_sense() {
     let bad = std::cell::RefCell::new(vec![]);
     let say = |t: &str, who: &str| {
         let t = t.strip_prefix('[').and_then(|x| x.split_once(']')).map_or(t, |x| {
-            assert!(["happy", "sad", "surprised", "love"].contains(&x.0), "{who}: mood {}", x.0);
+            let (mood, air) = x.0.split_once('+').unwrap_or((x.0, "rain"));
+            assert!(["happy", "sad", "surprised", "love"].contains(&mood), "{who}: mood {}", x.0);
+            assert!(["rain", "sun", "stars", "notes", "dark", "steam"].contains(&air), "{who}: air {}", x.0);
             x.1
         });
         let no = |why: &str| bad.borrow_mut().push(format!("{who}: {why}: {t}"));

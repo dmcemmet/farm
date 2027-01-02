@@ -74,11 +74,20 @@ pub(super) fn arrange(cx: &mut Cx, w: &mut World, p: &mut Plan) -> Out {
         let m = w.map(sim::map::MapId::FarmHouse);
         (m.w, m.h)
     };
+    // the house is drawn at the world's size, and everything here at the interface's
+    let (zoom, size) = (cx.f.scale.max(1), cx.f.ui_scale.max(1));
+    let (eye, f) = (p.eye, (zoom, size));
+    let on = move |x: i32, y: i32, w: i32, h: i32| {
+        let to = |v: i32| (v * f.0).div_euclid(f.1);
+        let (x0, y0) = (to(eye.0 + x), to(eye.1 + y));
+        r(x0, y0, to(eye.0 + x + w) - x0, to(eye.1 + y + h) - y0)
+    };
     // the marker: the pointer leads it, or the keys take it a tile at a time
     let over = cx.focus.mouse && cx.ptr.is_some_and(|q| bar.has(q));
     if cx.focus.mouse {
         if let Some(q) = cx.ptr.filter(|_| !over) {
-            p.at = ((q.0 - p.eye.0).div_euclid(16).clamp(0, mw - 1), (q.1 - p.eye.1).div_euclid(16).clamp(0, mh - 1))
+            let q = (q.0 * size / zoom, q.1 * size / zoom);
+            p.at = ((q.0 - eye.0).div_euclid(16).clamp(0, mw - 1), (q.1 - eye.1).div_euclid(16).clamp(0, mh - 1))
         }
     }
     let v = cx.inp.dir();
@@ -113,12 +122,12 @@ pub(super) fn arrange(cx: &mut Cx, w: &mut World, p: &mut Plan) -> Out {
         let (a, b) = h.size();
         for (x, y) in h.tiles() {
             let c = if ok.is_ok() { 0x6080c070 } else { 0x70d05040 };
-            cx.fill(r(p.eye.0 + x * 16, p.eye.1 + y * 16, 16, 16), c)
+            cx.fill(on(x * 16, y * 16, 16, 16), c)
         }
-        cx.frame(r(p.eye.0 + h.x * 16, p.eye.1 + h.y * 16, a * 16, b * 16), if ok.is_ok() { 0xffd8ecc0 } else { 0xfff0a890 });
+        cx.frame(on(h.x * 16, h.y * 16, a * 16, b * 16), if ok.is_ok() { 0xffd8ecc0 } else { 0xfff0a890 });
         let s = picture(cx, h.def(), h.suite, h.turn);
-        let (x, y) = (p.eye.0 + h.x * 16 + a * 8 - s.w as i32 / 2, p.eye.1 + (h.y + b) * 16 - s.h as i32);
-        cx.f.ui.push(quad(s, x, y).tint(if ok.is_ok() { 0xe0ffffff } else { 0xa0ffb0a0 }));
+        let q = on(h.x * 16 + a * 8 - s.w as i32 / 2, (h.y + b) * 16 - s.h as i32, s.w as i32, s.h as i32);
+        cx.f.ui.push(quad(s, q.x, q.y).size(q.w, q.h).tint(if ok.is_ok() { 0xe0ffffff } else { 0xa0ffb0a0 }));
         let away = cx.inp.hit(Act::TabPrev);
         if click {
             match w.set_piece(h.clone()) {
@@ -153,13 +162,12 @@ pub(super) fn arrange(cx: &mut Cx, w: &mut World, p: &mut Plan) -> Out {
         }
     } else {
         let there = w.home.at(p.at);
-        let (x, y) = (p.eye.0 + p.at.0 * 16, p.eye.1 + p.at.1 * 16);
         match there.map(|i| (i, w.home.pieces[i].clone())) {
             Some((i, q)) => {
                 let (a, b) = q.size();
                 line = called(&q.key());
-                cx.frame(r(p.eye.0 + q.x * 16 - 1, p.eye.1 + q.y * 16 - 1, a * 16 + 2, b * 16 + 2), 0xfff4dca0);
-                cx.fill(r(p.eye.0 + q.x * 16, p.eye.1 + q.y * 16, a * 16, b * 16), 0x30fff0c0);
+                cx.frame(on(q.x * 16 - 1, q.y * 16 - 1, a * 16 + 2, b * 16 + 2), 0xfff4dca0);
+                cx.fill(on(q.x * 16, q.y * 16, a * 16, b * 16), 0x30fff0c0);
                 if click {
                     p.hand = w.lift_piece(i);
                     p.from = p.hand.clone();
@@ -180,7 +188,7 @@ pub(super) fn arrange(cx: &mut Cx, w: &mut World, p: &mut Plan) -> Out {
                 }
             }
             None => {
-                cx.frame(r(x, y, 16, 16), 0xc0f4ead0);
+                cx.frame(on(p.at.0 * 16, p.at.1 * 16, 16, 16), 0xc0f4ead0);
                 sub = ("Point at something to move it, or take something out of the cupboard.", SOFT)
             }
         }

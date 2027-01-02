@@ -117,15 +117,15 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
                 let fr = &r.g.frame;
                 for q in &fr.ui {
                     let (x, y, w, h) = (q.x as i32, q.y as i32, q.w as i32, q.h as i32);
-                    if w >= fr.w || x + w <= 0 || y + h <= 0 || x >= fr.w || y >= fr.h {
+                    if w >= fr.uw || x + w <= 0 || y + h <= 0 || x >= fr.uw || y >= fr.uh {
                         continue;
                     }
-                    let over = [-(q.x as i32), -(q.y as i32), q.x as i32 + q.w as i32 - fr.w, q.y as i32 + q.h as i32 - fr.h]
+                    let over = [-(q.x as i32), -(q.y as i32), q.x as i32 + q.w as i32 - fr.uw, q.y as i32 + q.h as i32 - fr.uh]
                         .into_iter()
                         .max()
                         .unwrap();
                     if over > 6 {
-                        bad.lock().unwrap().push(format!("{n}: {}x{} at {},{} on {}x{}", q.w, q.h, q.x, q.y, fr.w, fr.h));
+                        bad.lock().unwrap().push(format!("{n}: {}x{} at {},{} on {}x{}", q.w, q.h, q.x, q.y, fr.uw, fr.uh));
                         break;
                     }
                 }

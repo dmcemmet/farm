@@ -94,6 +94,7 @@ f.built_reed_blue: That Wil brings a barge in like he's puttin' a baby down. I'd
 thx.like: [happy]Put it aboard, sailor. Gently!
 thx.like: [happy]I've known crews of forty that never brought me so much as a biscuit.
 thx.love: [happy]I've had medals that were worth less than that. I lost 'em in a bet, mind.
+f.hill_shared: I've put t'other bottle by. 'It's a cold job', he wrote. Well, it's not got any warmer.
 == Salt :: Nettie warns you about the sea, and stops halfway through.
 - Sit. I'll tell ye the only rule there is. If ye hear somebody callin' from the water, ye go. Ye don't think. Ye don't look at the sky. Ye go.
 - I've broken it once.
@@ -102,7 +103,7 @@ thx.love: [happy]I've had medals that were worth less than that. I lost 'em in a
 == The Only Boat :: Nettie tells you why she didn't sail after Maren's mother.
 - I want to tell ye somethin', and then I want ye to not be nice about it.
 - It was the night that the light went. Maren's mum was out past the head, burnin' a flare, and I saw it. I had the only boat fit to go out to her. I even had me hand on the rope.
-- [sad]And there was a crowd on that quay. Little 'uns. The sea was comin' over the wall. And I thought, 'If I go, that's the boat gone, and there's forty here.' So I let go of the rope.
+- [sad+dark]And there was a crowd on that quay. Little 'uns. The sea was comin' over the wall. And I thought, 'If I go, that's the boat gone, and there's forty here.' So I let go of the rope.
 ? You saved forty people. > +30 > Aye. That's what I say to meself. It's a good, sound sum. I've done it every night for thirty years. It always comes out the same, and there's always a flare in it.
 ? Maren doesn't know, does she? > +35 > She thinks that nobody saw. I've sat across from that girl at breakfast for all her grown life. And I pass her the jam.
 == The Flare :: You tell Nettie what you think she ought to do about Maren.
@@ -146,5 +147,5 @@ thx.love: [happy]I've had medals that were worth less than that. I lost 'em in a
 * It's her brass telescope. Scratched along the side, in tiny letters, are the names of eleven ships. Beneath them, newer, is a twelfth: 'The Good Ship Turnip.'
 - I can't see the horizon no more. Not with this eye. It's all just light and wet. So somebody's got to do the lookin'.
 ? What should I look for? > +50 > Ye look for anybody comin' in, and anybody goin' out, and anybody who's just sittin' there, not movin'. Ye go to that last sort first. Ye'll know what to do. It's what ye did with me.
-? I'll tell you what I see. > +50 > [happy]Will ye come and tell me? Every day, even if there's nothin'? ...ESPECIALLY if there's nothin'. Then ye can start now. Tell me what the sea's doin'.
+? I'll tell you what I see. > +50 > [happy+sun]Will ye come and tell me? Every day, even if there's nothin'? ...ESPECIALLY if there's nothin'. Then ye can start now. Tell me what the sea's doin'.
 * You look. You tell her. It takes quite a long time, and she laughs in all the right places.

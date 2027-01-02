@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-64 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
+65 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -412,6 +412,18 @@ From [Juniper](villagers/juniper.md), after *The Button*, from Spring 1, year 5.
 4. Tell Juniper that the Other Patience comes in every Friday. *(Talk to [Juniper](villagers/juniper.md))*
 
 **Reward:** 1500g, <img src="img/items/aquamarine.png" alt="" width="24">&nbsp;[Aquamarine](items.md#aquamarine)
+
+### <a id="label"></a>Her Good Side
+
+From [Clem](villagers/clem.md), after *Number One*.
+
+> WANTED: somebody who can draw a goat. She won't keep still, and she'll eat the drawing, so two copies, please. - C. Thrupp
+
+1. Ask Gideon to draw Bailiff. *(Talk to [Gideon](villagers/gideon.md))*
+2. Bring Gideon 3 apples for Bailiff. *(Bring <img src="img/items/apple.png" alt="" width="24">&nbsp;[Apple](items.md#apple) ×3 to [Gideon](villagers/gideon.md))*
+3. Take the drawings to Clem. *(Talk to [Clem](villagers/clem.md))*
+
+**Reward:** 900g, <img src="img/items/hill_vinegar.png" alt="" width="24">&nbsp;[Ladder Hill, Year One](items.md#hill_vinegar) ×2
 
 ## Harbour Notices
 

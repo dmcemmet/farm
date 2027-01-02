@@ -90,6 +90,7 @@ hot: It's like standing in the lamp again. I don't mind it. Everybody else seems
 thx.like: [happy]I missed thirty years of presents. You don't have to catch up all at once.
 thx.like: [happy]It's so solid. I do like a solid thing.
 thx.love: [love]There was a long time when I'd have given anything to hold one of these. Thank you.
+f.hill_shared: I've kept the bottle. There's nothing in it. I only like the label. It's got me down as somebody who'd be wanting hers.
 == The Door :: Isolde isn't used to doors that open.
 - Can I tell you something stupid? I can't shut my bedroom door. I get my hand on it, and then it's an hour later, and I'm still standing there.
 ? Leave it open, then. > +25 > Tamsin said that. She took it off its hinges! She didn't make a face, or anything. She got a screwdriver, and she took it off, and she said, 'There. Now it's a hole.' I laughed until I hiccuped.
@@ -111,7 +112,7 @@ thx.love: [love]There was a long time when I'd have given anything to hold one o
 == The Third Step :: Isolde has feelings that she isn't sure what to do with.
 - Can I ask you something about people? You know how they work, and I've got rusty.
 - There's a person who puts out two cups. And when I've had a bad night, she doesn't ask me about it. She just comes and sweeps the step that I'm sitting on, the same step, for an hour. What does that mean?
-? It means she loves you. > +40 +tamsin:20 > [surprised]...Oh. OH. I'd thought that it was a very dirty step.
+? It means she loves you. > +40 +tamsin:20 > [surprised+stars]...Oh. OH. I'd thought that it was a very dirty step.
 ? What do you feel? > +40 +tamsin:20 > I feel like I've come in from the cold, and there's a coat hook, and my name's been on it the whole time. ...I'm going to be sick. In a nice way.
 == Two Cups :: Isolde told Tamsin how she feels.
 - I told her. I'd got it all worked out, but I tripped on the third step, and I went flat on my face. So I said it into the floor.

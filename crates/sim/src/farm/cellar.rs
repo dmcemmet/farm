@@ -7,7 +7,7 @@ pub const AGE: [u32; 3] = [7, 14, 28];
 /// How many of one thing go in a cask.
 pub const CASKFUL: u32 = 6;
 /// What's worth leaving.
-pub const AGES: [&str; 5] = ["wine", "juice", "cheese", "goat_cheese", "dandelion_wine"];
+pub const AGES: [&str; 6] = ["wine", "hill_wine", "juice", "cheese", "goat_cheese", "dandelion_wine"];
 /// The casks Bram leaves behind him.
 const FIRST: [(i32, i32); 4] = [(9, 2), (10, 2), (13, 2), (14, 2)];
 

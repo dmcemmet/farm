@@ -483,3 +483,13 @@ joan.7|Her daughters came to see the house. Bea hung her coat on the low hook wi
 joan.8|They sang on the roofs, so that everybody could hear that everybody was still there.
 joan.9|Her choir has eleven people in it, and a dog. You do the low part.
 joan.10|She sang one line, and stopped, and it went all the way round without her.
+clem.1|Clem worked at the bank in Saltreach for nine years and four months, and was never late. They gave her a clock for it.
+clem.2|She does the accounts when she can't sleep. You have a column of your own.
+clem.3|She threw a book about wine at a wall, and then she said sorry to it.
+clem.4|She told her mother about the hill. Her mother wrote back that her grandfather had kept a pig in the bath.
+clem.5|She can't bear to cut back a vine that's been working hard. She has left one, and visits it on Sundays.
+clem.6|The steps on the back of her deed were drawn by Isolde and Odile, when they were nine and eleven.
+clem.7|Maurice from the bank came to see whether she was all right, and made a joke.
+clem.8|She left a bottle on every step in the town, with her shoes off. Yours says 'Ask next door.'
+clem.9|A wine merchant offered her nine times what she had paid. She told him that it's where she lives.
+clem.10|She thought that she'd come too late, and that everybody else had been given the instructions.

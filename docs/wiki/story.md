@@ -131,6 +131,24 @@ It begins at the south end of the Whisperwood, any evening after the first summe
 | **Somebody Rang for a Boat** | in [Reedmere](places.md#fen), in Winter, after *Thirty-One Names*, 4 pm to 2 am | Hobb takes hold of the bell rope, and then he lets go of it. |
 | **The Other Half of the Tune** | in [The Lantern Rest](places.md#inn), on a Friday, after *Somebody Rang for a Boat*, 6 pm to 11 pm | Liss is inside the box with the party in it. |
 
+### Sixty-six steps
+
+It begins at the top of your farm, in the third spring, and takes about four years. [The vineyard](vineyard.md) says what the vines want, and when.
+
+| Scene | When | What happens |
+|---|---|---|
+| **Eleven Terraces, Productive** | in [Wickfield Farm](places.md#farm), from year 3, not in Winter, from day 6, 8 am to 5 pm | Somebody at the top of the farm is asking a goat to stop eating the map. |
+| **Not in the Deed** | on [Ladder Hill](places.md#hill), 1 row cleared, 7 am to 7 pm | The first row is clear, and the goat gets a name. There's still one vine alive, right at the top. |
+| **Sixty-Six** | on [Ladder Hill](places.md#hill), 3 rows planted, 8 am to 6 pm | Hesper counts the steps, and remembers who used to live here. |
+| **Claimed** | on [Ladder Hill](places.md#hill), once *The Press House* is finished, 3 pm to 10 pm | Clem comes up the lane with one suitcase. |
+| **A Yard Missing** | in [The Press House](places.md#presshouse), once the Lantern is lit, six days later, 8 am to 8 pm | The press house is a yard shorter inside than it ought to be. |
+| **The Other Vane** | in [Wickfield Farm](places.md#farm), after *Eleven Terraces, Productive*, two days later, not in Winter, 3 pm to 11 pm | Everybody brings a chair, and Clem reads out the labels. |
+| **Every Lamp in the Town** | in [Wickfield Farm](places.md#farm), in Spring, 1 rows old enough to bear, once *The Press House* is finished, from day 5, 6 pm to 1 am | The buds are out, and it's two degrees. |
+| **Both Feet** | on [Ladder Hill](places.md#hill), in Fall, 3 rows old enough to bear, once *The Press House* is finished, from the 15th, 8 am to 5 pm | Somebody has to get into the tub. |
+| **Number One** | in [The Press House](places.md#presshouse), after the first wine, 3 pm to 12 am | The first bottle is opened in front of people. |
+| **Number Two** | in [The Press House](places.md#presshouse), after the second wine, after *Number One*, 3 pm to 12 am | So is the second. |
+| **Lived In** | on [Ladder Hill](places.md#hill), 11 rows planted, after the third wine, after *Number Two*, not in Winter, 9 am to 6 pm | Mr Tipping from the bank has a form to fill in. |
+
 ### Ten years
 
 The town's own story goes on for ten years after you arrive.
@@ -153,6 +171,11 @@ The town's own story goes on for ten years after you arrive.
 | **All Aboard** | in [Wickmere Town](places.md#town), from Summer 1, year 9, 8 am to 5 pm | Poppy, Pim and Finn sail off to see the world. They're home most Fridays. |
 | **One and One** | in [Wickmere Museum](places.md#museum), from year 5, after 8 chapters with [Wren](villagers/wren.md), after 5 chapters with [Percival](villagers/percival.md), 9 am to 7 pm | Wren and Percival are married in the museum, with footnotes. |
 | **The Roll, Again** | in [Wickmere Town](places.md#town), after *Barnaby's Letter*, from Summer 5, year 10, 4 pm to 12 am | Ten years on, Barnaby reads the names. Isolde answers to hers. |
+| **Down for Tuesdays** | in [Wickmere Town](places.md#town), once the Lantern is lit, after *The Marlows*, from Fall 5, year 6, 3 pm to 7 pm | Elsie Marlow wants to know whether she's on the list. |
+| **The Other Side of the Gate** | in [The Lantern Rest](places.md#inn), on a Friday, in Winter, after *Ordinary Grey*, from Winter 1, year 7, 6 pm to 11 pm | There's a prize at the inn for the dullest thing that anybody did this week. |
+| **Who Loses a Trombone?** | in [Wickmere Town](places.md#town), not in Winter, after *Ordinary Grey*, from Spring 5, year 8, 9 am to 5 pm | Mrs Pell is sitting by the fountain on a trunk, with a tag on her top button. |
+| **Plimm's Bend** | in [Wickmere Town](places.md#town), after *Eleven Minutes*, in Fall, from Fall 3, year 8, 9 am to 6 pm | Mr Plimm is only passing. |
+| **Three Places** | in [Penhallow's General](places.md#store), after *All Aboard*, in Fall, from Fall 1, year 9, 9 am to 5 pm | Poppy needs to know what goes on on a Wednesday. |
 
 ### The long middle
 
@@ -222,6 +245,7 @@ One for each job, the next time you pass by day.
 | **The Hatch** | in [Reedmere](places.md#fen), once *The Best Cook in Reedmere* is finished, 8 am to 8 pm | Nobody has seen the cook, but there are four plates. |
 | **Thirty-One of Us** | in [Reedmere](places.md#fen), once *Five More Lamps* is finished, 6 pm to 2 am | Every house in Reedmere has a lamp in the window, and Hobb counts. |
 | **Five at Their Desks** | in [Wickmere School](places.md#school), once *Five More Lamps* is finished, 8 am to 1 pm | Liss brings two children who have never been to a school, and there's room on the roll for both. |
+| **Gertrude Goes Cold** | in [Wickmere Town](places.md#town), once *A Bakery of Their Own* is finished, from Fall 3, year 5, 6 am to 1 pm | Toby's oven has gone cold, and there are sixty loaves waiting. |
 
 ### Now and then
 

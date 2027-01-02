@@ -100,7 +100,7 @@ thx.love: [happy]I'm going to cook something for this. Not WITH it. FOR it. It d
 ? Costa. It suits you. > +30 > [happy]COSTA! It sounds like something frying! I took Dot's name, because I hadn't got one, so I've been a Fennick for twenty-eight years. And all along I was a Costa! ...I think that I'm still a Fennick, too.
 ? Does anything come back? > +30 > No. Nothing. But I used to think that there was a hole there. And it isn't a hole. It's got oranges in it.
 == Nine Plates :: Gus learns that others from his ship were never found.
-- [sad]There were nine of us on that ship, and I'm the one that got to the beach. I've been singing in that kitchen for all these years, and I never knew that there were eight more.
+- [sad+rain]There were nine of us on that ship, and I'm the one that got to the beach. I've been singing in that kitchen for all these years, and I never knew that there were eight more.
 ? You couldn't have known. > +35 > No. But I know now, so I'm going to do the thing that I know how to do. I'm making nine plates tonight. You can help me carry them.
 ? Say their names. > +40 > * He reads them from Nettie's list, slowly, with his hat off. Someone at the bar puts down a glass. One by one, so does everybody else. // - There. That's all of us in out of the wet.
 == A Letter to Marigold :: Gus wrote to the port that the ship had sailed from.

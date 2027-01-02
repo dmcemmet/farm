@@ -456,6 +456,10 @@ impl View {
     pub fn world_to_screen(&self, f: &Frame, x: f32, y: f32) -> (i32, i32) {
         ((x - self.cam.0.round()) as i32 + f.w / 2, (y - self.cam.1.round()) as i32 + f.h / 2)
     }
+    /// The same, for something the interface draws there.
+    pub fn world_to_ui(&self, f: &Frame, x: f32, y: f32) -> (i32, i32) {
+        f.to_ui(self.world_to_screen(f, x, y))
+    }
     pub fn screen_to_world(&self, f: &Frame, x: i32, y: i32) -> (f32, f32) {
         (x as f32 - (f.w / 2) as f32 + self.cam.0.round(), y as f32 - (f.h / 2) as f32 + self.cam.1.round())
     }
@@ -595,7 +599,7 @@ impl View {
         }
         if self.flash > 0.0 {
             let wh = c.a.white;
-            f.ui.push(quad(wh, 0, 0).size(f.w, f.h).flat(((self.flash.min(1.0) * 220.0) as u32) << 24 | 0xfff8e8))
+            f.ui.push(quad(wh, 0, 0).size(f.uw, f.uh).flat(((self.flash.min(1.0) * 220.0) as u32) << 24 | 0xfff8e8))
         }
         self.numbers(c.a, f);
     }

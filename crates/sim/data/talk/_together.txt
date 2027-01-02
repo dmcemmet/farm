@@ -28,3 +28,5 @@ caspian wren | thu | 1700-1800 | town.bridge | music
 mina bettany | sun | 1700-1815 | town.green | picnic
 toby oswin | thu | 1700-1800 | town.garden | gather
 dot mina | mon | 1700-1800 | town.square | dance
+clem isolde | thu | 1400-1500 | hill.table_a | chat
+clem oswin | sun summer | 1400-1500 | hill.middle | chat

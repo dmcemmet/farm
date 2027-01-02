@@ -899,3 +899,14 @@ notice: There's one ship left on my list. Margery called her the Other Patience.
 > talk juniper :: Tell Juniper that the Other Patience comes in every Friday.
 - I've posted letters on her. I've WAVED at her.
 - She's the only one of the five who's still doing what she was built for. Somebody ought to tell her captain. I think that we should all go.
+[label] clem town | f.vinegar_sold | Her Good Side | g:900,hill_vinegar:2
+notice: WANTED: somebody who can draw a goat. She won't keep still, and she'll eat the drawing, so two copies, please. - C. Thrupp
+> talk gideon :: Ask Gideon to draw Bailiff.
+- I only draw monsters, I'm afraid. ...Has she got horns? And those sideways eyes? Well, why didn't you say so?
+- I'll need her to stand still for a minute. What does she like?
+> bring apple:3 gideon :: Bring Gideon 3 apples for Bailiff.
+* By the third apple there are three drawings. One of them has a bite out of it.
+- Look at that eye. She's been alive for a thousand years, and she didn't think much of any of it. I've never had a better sitter.
+> talk clem :: Take the drawings to Clem.
+- [happy]Oh, that's HER! That's just how she looks at me when I've paid for something!
+- That one's going on the bottles. And I'm going to frame the one with the bite out of it. It's signed.

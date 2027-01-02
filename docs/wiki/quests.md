@@ -44,6 +44,15 @@ It begins in the square, in the first spring.
 |---|---|---|
 | **A Brighter Tomorrow** | Mr Varley wants to build a works on Lantern Head. Find out what people think of it, and what he's really after. | 2500g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
 
+## Ladder Hill
+
+They begin at the top of your farm, in the third spring. [The vineyard](vineyard.md) has the rest.
+
+| Quest | What to do | Reward |
+|---|---|---|
+| **Start at the Bottom** | Clear the brambles from the lowest rows on Ladder Hill, and plant three of them with vines. | 600g |
+| **Eleven Terraces, Productive** | Clem Thrupp has bought the hill behind your farm without ever seeing it. See what becomes of it. It won't be quick, and it isn't meant to be. | 3000g, <img src="img/items/heart_crystal.png" alt="" width="24">&nbsp;[Heart Crystal](items.md#heart_crystal) |
+
 ## Old secrets
 
 One begins by the graveyard gate once Mr Varley has gone, one a long way down the mine, one in the Whisperwood, in the second summer, one with a knock at your gate, some weeks after that, and one with a bell, south of the wood, from the end of the first summer.
@@ -84,6 +93,7 @@ One begins by the graveyard gate once Mr Varley has gone, one a long way down th
 | **A Bell Off a Cow** | A floor for the chapel, and a beam to hold its own bell. | <img src="img/items/gold_bar.png" alt="" width="24">&nbsp;[Gold Bar](items.md#gold_bar) ×2 |
 | **The Best Cook in Reedmere** | Mend the biggest oven in the fen, and the kitchen round it. | <img src="img/items/pumpkin_soup.png" alt="" width="24">&nbsp;[Pumpkin Soup](items.md#pumpkin_soup) ×3 |
 | **Five More Lamps** | The last six houses in Reedmere. Hobb says that he knows how many it is. | <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond) ×3 |
+| **The Press House** | A roof for the old press house on Ladder Hill, so that Clem can leave the bank. | <img src="img/items/hill_vinegar.png" alt="" width="24">&nbsp;[Ladder Hill, Year One](items.md#hill_vinegar) |
 
 ## Requests
 

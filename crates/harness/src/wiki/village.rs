@@ -265,6 +265,7 @@ pub(super) fn view(key: &str) -> &str {
         "crypt" => "vault",
         "hush" => "hush_court",
         "fen" => "fen_bell",
+        "hill" => "hill_lane",
         k => k,
     }
 }

@@ -273,7 +273,7 @@ impl View {
     /// Damage and gains, floating up.
     pub(super) fn numbers(&self, a: &mut Atlas, f: &mut Frame) {
         for n in &self.nums {
-            let (sx, sy) = self.world_to_screen(f, n.x, n.y - 14.0 - n.t * 26.0);
+            let (sx, sy) = self.world_to_ui(f, n.x, n.y - 14.0 - n.t * 26.0);
             let wd = art::font::text_w(&n.text);
             let mut x = sx - wd / 2;
             for ch in n.text.chars() {

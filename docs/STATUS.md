@@ -1,6 +1,6 @@
 # Status
 
-Version 1.3. All systems, places and people are in, and the story can be finished. What comes next is in the [roadmap](ROADMAP.md).
+Version 1.4. All systems, places and people are in, and the story can be finished. What comes next is in the [roadmap](ROADMAP.md).
 
 ## Tested, and how
 

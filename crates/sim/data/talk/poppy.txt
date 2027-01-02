@@ -89,7 +89,7 @@ f.hunter_stays: She's a REAL princess, and she doesn't know how to do a zip! I'v
 f.fen_done: Liss lent me a pipe. It only plays one note. I've written it a song.
 thx.like: [happy]A present, with no reason given. That's suspicious. I like it.
 thx.like: [happy]I'm adding you to the list of good people. It's a short list. You should be proud.
-thx.love: [surprised]How did you find out? WHO TALKED? ...Thank you. But who?
+thx.love: [surprised+steam]How did you find out? WHO TALKED? ...Thank you. But who?
 == Case Number Ten :: Poppy is investigating the blank space on the memorial.
 - I'm glad you're here, because I need somebody tall for case number ten. It's called The Empty Space.
 - The memorial's got a gap in the names, and you can feel with your finger that someone took one OFF. But why would you put a name up, and then take it off again?
@@ -143,4 +143,4 @@ thx.love: [surprised]How did you find out? WHO TALKED? ...Thank you. But who?
 - I've got one final question, for the file. You don't have to answer it. But I've always wondered.
 - That first spring, you'd got nothing but a broken roof and fifteen seeds. You could've sold the farm, and everybody thought that you would. So why did you stay?
 ? Because somebody asked my name. > +50 > * She doesn't write it down. She just looks at you, for a while. // - But that was me. I'm the one who asked you. 'Name. Occupation. Favourite vegetable.' ...So I was the REASON? I'm going to need a minute. And a different notebook.
-? I wanted to see what happened next. > +50 > * She doesn't write it down. She just grins, exactly the way she did when she was nine. // - [happy]That's the right answer. That's the only right answer that there is. Case closed.
+? I wanted to see what happened next. > +50 > * She doesn't write it down. She just grins, exactly the way she did when she was nine. // - [happy+sun]That's the right answer. That's the only right answer that there is. Case closed.

@@ -35,6 +35,7 @@ Time off with friends:
 
 - Mondays, once the Lantern is lit, 10:30 am to 12 pm: a picnic with [Barnaby](../villagers/barnaby.md), [Wickmere Town](../places.md#town), bench
 - Thursdays, once the Lantern is lit, 1 pm to 4 pm: fishing with [Maren](../villagers/maren.md), [Lampwater Beach](../places.md#beach), pier
+- Thursdays, 2 pm to 3 pm: talking with [Clem](../villagers/clem.md), [Ladder Hill](../places.md#hill), table a
 
 Talks most about [Barnaby](../villagers/barnaby.md), [Hesper](../villagers/hesper.md), [Tamsin](../villagers/tamsin.md), [Pim](../villagers/pim.md).
 

@@ -37,6 +37,7 @@ Time off with friends:
 
 - Sundays, 9 am to 12 pm: fishing with [Bram](../villagers/bram.md), [Wickmere Town](../places.md#town), riverbank
 - Thursdays, 5 pm to 6 pm: gathering herbs with [Toby](../villagers/toby.md), [Wickmere Town](../places.md#town), garden
+- Sundays, in Summer, 2 pm to 3 pm: talking with [Clem](../villagers/clem.md), [Ladder Hill](../places.md#hill), middle
 
 Talks most about [Mina](../villagers/mina.md), [Poppy](../villagers/poppy.md).
 
