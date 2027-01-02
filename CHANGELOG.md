@@ -2,6 +2,10 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.3.1
+
+- The game could stop on a Sunday night when a friend was about to ask themselves to supper. It doesn't any more.
+
 ## 1.3.0
 
 - Bram has plans for a greenhouse, a storehouse, a workshed and a fish pond. They go wherever you like.

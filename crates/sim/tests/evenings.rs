@@ -183,3 +183,28 @@ fn a_hole_is_something_to_walk_round() {
     w.flags.insert("hole_sign".into());
     assert!(w.tile_blocked(MapId::Town, x, y, false) && !w.tile_blocked(MapId::Town, x + 1, y, false));
 }
+
+#[test]
+fn whoever_asks_themselves_to_supper_is_somebody() {
+    // one close friend, and a great many Mondays: it has to be them, every time
+    let maren = npc_ix("maren").unwrap();
+    for seed in 0..40 {
+        let mut w = World::new(seed, "Robin", "Wickfield", Avatar::default());
+        w.flags.insert("arrived".into());
+        for e in &DATA.events {
+            w.seen_events.insert(e.id.clone());
+        }
+        w.finish_works(&[]);
+        w.works.insert("hearth".into(), sim::works::Work { done: true, ..Default::default() });
+        w.npcs[maren].points = 2000;
+        w.day = 111 + 2 * 7;
+        for _ in 0..28 {
+            w.end_day(false);
+            for (i, n) in w.npcs.iter_mut().enumerate() {
+                n.points = if i == maren { 2000 } else { 0 }
+            }
+        }
+        assert!(w.stats.contains_key("supper_guest"), "nobody ever wrote");
+        assert_eq!(w.stats["supper_guest"], maren as u32)
+    }
+}
