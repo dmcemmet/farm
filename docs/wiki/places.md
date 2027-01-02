@@ -60,7 +60,7 @@ Black water, boards, and nine roofs in a ring. The way down is at the south end 
 
 Terraces, with a flight of sixty-six steps up the middle, north of your farm. The lane along the foot of it goes east to Hollow Ridge. There's a goat. What to do with the brambles is on [a page of its own](vineyard.md).
 
-![Ladder Hill](../img/hill.png)
+![Ladder Hill](../img/hill_lane.png)
 
 ## Indoors
 
