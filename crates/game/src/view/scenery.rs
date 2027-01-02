@@ -150,6 +150,7 @@ impl View {
                     .enumerate()
                     .map(|(i, f)| (w.flag(f) as u32) << i)
                     .sum(),
+                "seedshelf" => w.old_shelf(),
                 "case" => {
                     if (w.museum.len() as u32) > p.var % 24 {
                         1 + p.var % 5

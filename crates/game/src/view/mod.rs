@@ -592,7 +592,9 @@ impl View {
                 c.light(
                     px,
                     py,
-                    if w.charm("carbide_lamp") { 158 } else { 118 } + if w.trick(sim::wear::Trick::Lamp) { 40 } else { 0 },
+                    if w.charm("carbide_lamp") { 158 } else { 118 }
+                        + if w.trick(sim::wear::Trick::Lamp) { 40 } else { 0 }
+                        + w.p.buff("light") * 40,
                     0xffd8a0,
                     190,
                 )

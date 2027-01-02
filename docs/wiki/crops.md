@@ -129,6 +129,8 @@ Nobody sells these. The seeds lie in the packs, urns, strongboxes and treasure c
 
 An ancient seed can go to the museum or into the ground. Firstberries are slow to start, and then bear every week until the winter.
 
+Take one of each around the town. Everybody likes being given one, some people know a story about it, and one person for each crop knows how to cook it: see [cooking](cooking.md). The [museum](museum.md) has a shelf for them too.
+
 ## Quality
 
 A harvest can be plain, silver, gold or lucent, worth 1, 1.25, 1.5 and 2 times as much. Your farming skill and the compost in the soil decide the odds. Lucent needs Moonlit Compost.

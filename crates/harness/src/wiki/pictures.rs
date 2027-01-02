@@ -81,6 +81,7 @@ pub const PICTURES: &[&str] = &[
     "carpenter",
     "clinic",
     "museum",
+    "museum_shelf",
     "manor",
     "ranch",
     "beachhut",

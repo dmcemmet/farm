@@ -823,6 +823,7 @@ pub const KINDS: &[&str] = &[
     "breadoven",
     "dough",
     "globe",
+    "seedshelf",
     "pedestal",
     "fossil",
     "ropecoil",

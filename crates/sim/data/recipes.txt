@@ -112,6 +112,11 @@ cook|hedgerow_salad|1|primrose:1,dandelion:1,wild_leek:1|foraging:2
 cook|rowan_relish|1|rowan_berry:3,garlic:1|heart:hollis:5
 cook|frost_sorbet|1|frost_berry:3,sugar:1,milk:1|card:market:900
 cook|lavender_shortbread|1|lavender:1,flour:1,sugar:1|heart:wren:2
+cook|lampbean_soup|1|lampbean:3,garlic:1|give:greta:lampbean
+cook|salt_melon_plate|1|saltmelon:1,goat_cheese:1|give:nettie:saltmelon
+cook|kingroot_roast|1|kingroot:1,oil:1,honey:1|give:hollis:kingroot
+cook|cinder_popcorn|1|cindercorn:2,oil:1|give:gus:cindercorn
+cook|firstberry_tart|1|firstberry:2,flour:1,sugar:1|give:hesper:firstberry
 forge|copper_broadsword|1|copper_bar:5,wood:10,coal:3|combat:1
 forge|copper_helm|1|copper_bar:3,sap:4|combat:1
 forge|copper_mail|1|copper_bar:6,sap:6,fiber:10|combat:1

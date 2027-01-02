@@ -234,3 +234,8 @@ plan_workshed: Plan pracowni | Weź go do ręki na farmie, wybierz miejsce i uż
 plan_storehouse: Plan magazynu | Weź go do ręki na farmie, wybierz miejsce i użyj. Resztą zajmie się Bram.
 plan_fishpond: Plan stawu rybnego | Weź go do ręki na farmie, wybierz miejsce i użyj. Resztą zajmie się Bram.
 plan_greenhouse: Plan szklarni | Weź go do ręki na farmie, wybierz miejsce i użyj. Resztą zajmie się Bram.
+lampbean_soup: Zupa z lampowej fasoli | Łyżkę znajdziesz nawet po ciemku.
+salt_melon_plate: Melon z kozim serem | I nikogo nie trzeba prosić o sól.
+kingroot_roast: Pieczony królewski korzeń | Na stół wjeżdża cały. Wychodzi w gościach.
+cinder_popcorn: Żarowy popcorn | Trzymaj pokrywkę, aż przestanie się kłócić.
+firstberry_tart: Tarta z pierwszej jagody | Gdy pieczono ją ostatnim razem, nikt nie zapisał przepisu.

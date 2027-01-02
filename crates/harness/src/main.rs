@@ -365,6 +365,7 @@ fn furniture() -> art::canvas::Img {
                     "table" => [202, 302, 201, 101][v as usize] + v * 10000,
                     "counter" => 4,
                     "doorway" => 2,
+                    "seedshelf" => 31,
                     _ => v,
                 },
                 0,

@@ -258,12 +258,16 @@ pub(super) fn person(i: usize) -> String {
         }
         o.push('\n')
     }
-    let teaches: Vec<_> = DATA.recipes.iter().filter(|r| matches!(r.unlock, Unlock::Heart(k, _) if k == i)).collect();
+    let teaches: Vec<_> =
+        DATA.recipes.iter().filter(|r| matches!(r.unlock, Unlock::Heart(k, _) | Unlock::Gift(k, _) if k == i)).collect();
     if !teaches.is_empty() {
         o.push_str("### Teaches you\n\n");
         for r in teaches {
-            let Unlock::Heart(_, h) = r.unlock else { continue };
-            let _ = writeln!(o, "- {} at {h} hearts", pic(r.out));
+            let _ = match r.unlock {
+                Unlock::Heart(_, h) => writeln!(o, "- {} at {h} hearts", pic(r.out)),
+                Unlock::Gift(_, k) => writeln!(o, "- {}, when you bring a {}", pic(r.out), pic(k)),
+                _ => continue,
+            };
         }
         o.push('\n')
     }

@@ -121,6 +121,8 @@ pub enum Unlock {
     Heart(usize, u32),
     /// On a card, from this shop, at this price.
     Card(String, u32),
+    /// Told by somebody, when you bring them one of these.
+    Gift(usize, ItemId),
     /// The town has reached this rank.
     Rank(u32),
 }
@@ -517,6 +519,7 @@ fn load() -> Data {
             let unlock = match u[0] {
                 "start" => Unlock::Start,
                 "heart" => Unlock::Heart(nix(u[1]), num(u[2])),
+                "give" => Unlock::Gift(nix(u[1]), g(u[2])),
                 "card" => Unlock::Card(u[1].into(), num(u[2])),
                 "rank" => Unlock::Rank(num(u[1])),
                 s => Unlock::Skill(

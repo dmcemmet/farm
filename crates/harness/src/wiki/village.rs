@@ -491,6 +491,12 @@ pub(super) fn museum() -> String {
         let _ = writeln!(o, "## {t}\n");
         table(&mut o, "Thing | What Juniper would tell you", v.iter().map(|i| format!("{} | {}", pic(it(&i.id)), i.desc)));
     }
+    let old = list(sim::loot::OLD_CROPS, |k| pic(it(k)));
+    let _ = writeln!(
+        o,
+        "## What people used to grow\n\n![The shelf by the desk](../img/museum_shelf.png)\n\nThere's a shelf by the desk with five stands, for the [forgotten crops](@/crops.md): {old}. When the fifth is in its place, Juniper has a {} for you.\n",
+        pic(it("stamina_fruit"))
+    );
     o.push_str("Relics come out of cracked patches of ground, urns and packs in the mine, and the water. The ground offers something new half the time, for as long as there is anything new.\n");
     o
 }
