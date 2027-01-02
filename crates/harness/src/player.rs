@@ -1214,7 +1214,10 @@ impl Player {
                 .insert(i, (n.x, n.y, w.min, if n.path.is_empty() || n.stroll > 0 { String::new() } else { n.goal.clone() }));
             if let Some((x, y, m, goal)) = was {
                 let same = (x - n.x).abs() + (y - n.y).abs() < 2.0;
+                // with no steps left they have arrived, and may be pottering about
                 if same
+                    && !n.path.is_empty()
+                    && n.stroll == 0
                     && w.min > m
                     && w.min - m > 50.0
                     && goal == n.goal
