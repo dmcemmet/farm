@@ -866,6 +866,71 @@ pub const SCENES: &[Scene] = &[
     ("beach", || done(Rig::world(1, 9, 10.0).at(Beach, 33, 17, Dir::Down))),
     ("beach_pier", || done(Rig::world(1, 9, 19.0).at(Beach, 33, 31, Dir::Down))),
     ("mountain", || done(Rig::world(2, 9, 15.0).at(Mountain, 31, 14, Dir::Up))),
+    ("hill_wild", || done(Rig::world(0, 9, 11.0).at(Hill, 29, 42, Dir::Up))),
+    ("hill_lane", || done(hill(0, 7, 10.0).at(Hill, 30, 44, Dir::Up))),
+    ("hill_summer", || done(hill(1, 11, 14.0).at(Hill, 29, 26, Dir::Up))),
+    ("hill_fall", || done(hill(2, 11, 16.5).at(Hill, 29, 31, Dir::Up))),
+    ("hill_top", || done(hill(2, 11, 17.5).at(Hill, 27, 8, Dir::Up))),
+    ("hill_snow", || done(hill(3, 9, 11.0).at(Hill, 29, 38, Dir::Up))),
+    ("hill_night", || done(hill(1, 11, 21.5).at(Hill, 20, 44, Dir::Up))),
+    ("presshouse", || done(hill(2, 11, 11.0).at(PressHouse, 8, 9, Dir::Up))),
+    ("ui_map_hill", || {
+        let mut r = hill(0, 7, 10.0).at(Hill, 29, 42, Dir::Up);
+        r.open(Menu::Bag(Tab::Map));
+        r
+    }),
+    ("scene_late_bread", || upto("late_gertrude", 9.0, "They're all the same")),
+    ("scene_late_light", || upto("late_first_light", 18.0, "Am I on it")),
+    ("scene_late_dull", || upto("late_dull", 20.0, "And I was leanin")),
+    ("scene_late_pell", || upto("late_umbrellas", 11.0, "Mrs PELL")),
+    ("scene_late_brollies", || upto("late_umbrellas", 11.0, "I don't want one")),
+    ("scene_late_bend", || upto("late_bend", 11.0, "It's iron")),
+    ("scene_late_case", || upto("late_case", 11.0, "Oswin has gone")),
+    ("air_rain", || feeling("bram", "sad+rain")),
+    ("air_sun", || feeling("toby", "happy+sun")),
+    ("air_stars", || feeling("sable", "surprised+stars")),
+    ("air_notes", || feeling("caspian", "happy+notes")),
+    ("air_dark", || feeling("vesper", "sad+dark")),
+    ("air_steam", || feeling("mina", "surprised+steam")),
+    ("wide_small", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in);
+        (r.g.settings.zoom, r.g.settings.ui) = (2, -3);
+        r.open(Menu::Bag(Tab::Items));
+        wide(r)
+    }),
+    ("wide_large", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Town, 60, 50, Dir::Down);
+        (r.g.settings.zoom, r.g.settings.ui) = (-2, 3);
+        wide(r)
+    }),
+    ("wide_arrange_small", || {
+        let mut r = arranging(3, 5, 6, 6);
+        (r.g.settings.zoom, r.g.settings.ui) = (1, -2);
+        wide(r)
+    }),
+    ("wide_title", || wide(title(Page::Main))),
+    ("wide_town", || wide(Rig::world(2, 9, 11.0).at(Town, 60, 50, Dir::Down))),
+    ("wide_bag", || wide(tab(Tab::Items))),
+    ("wide_map", || wide(tab(Tab::Map))),
+    ("wide_settings", || wide(tab(Tab::System))),
+    ("wide_arrange", || wide(arranging(3, 5, 6, 6))),
+    ("wide_umbrellas", || wide(upto("late_umbrellas", 11.0, "I don't want one"))),
+    ("wide_inn", || wide(upto("late_dull", 20.0, "And I was leanin"))),
+    ("wide_shop", || wide(upto("late_case", 11.0, "Oswin has gone"))),
+    ("scene_hill_comes", || upto("hill_comes", 11.0, "You both look up")),
+    ("scene_hill_meet", || upto("hill_comes", 11.0, "I'm Clemency")),
+    ("scene_hill_goat", || upto("hill_goat", 11.0, "...She's eaten")),
+    ("scene_hill_vine", || upto("hill_goat", 11.0, "It's ALIVE")),
+    ("scene_hill_planted", || upto("hill_planted", 11.0, "Every fall until")),
+    ("scene_hill_press", || upto("built_press", 18.0, "I haven't got a job")),
+    ("scene_hill_cave", || upto("hill_cave", 11.0, "There's labels")),
+    ("scene_hill_shared", || upto("hill_shared", 18.0, "It's very quiet")),
+    ("scene_hill_frost", || upto("hill_frost", 21.0, "They've come up the lane")),
+    ("scene_hill_dawn", || upto("hill_frost", 21.0, "There's four thousand")),
+    ("scene_hill_picking", || upto("hill_picking", 14.0, "ME! Me, me")),
+    ("scene_hill_vinegar", || upto("hill_vinegar", 17.0, "Everybody looks at Pim")),
+    ("scene_hill_good", || upto("hill_good", 17.0, "Oh, there it is")),
+    ("scene_hill_deed", || upto("hill_deed", 11.0, "Eleven. 'And are")),
     ("mountain_night", || {
         done(Rig::world(0, 9, 21.0).at(Mountain, 34, 14, Dir::Up).with(|w| _ = w.flags.insert("mine_open".into())))
     }),
@@ -1633,6 +1698,22 @@ fn supper(who: &str, line: &str) -> Rig {
     reading(r, line)
 }
 
+/// Somebody saying something, with that on their face and behind it.
+fn feeling(who: &str, mood: &str) -> Rig {
+    let mut r = Rig::world(0, 9, 11.0).at(Town, 60, 50, Dir::Down);
+    r.settle();
+    r.g.queue.push_back(game::hud::Talk { who: Some(who.into()), mood: mood.into(), text: "...".into(), ..Default::default() });
+    r.settle();
+    r
+}
+
+/// The same on a 4K screen.
+fn wide(mut r: Rig) -> Rig {
+    r.i.screen = (3840, 2160);
+    r.settle();
+    r
+}
+
 /// A scene from its beginning to the line that starts like this.
 fn upto(id: &str, hour: f32, line: &str) -> Rig {
     let season = match id {
@@ -1643,6 +1724,11 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
     let mut r = Rig::world(season, 20, hour);
     if id == "hole_ends" {
         r.g.w.flags.insert("hole_dug".into());
+    }
+    if sim::DATA.events.iter().any(|e| e.id == id && (sim::reel::part(e) == "Sixty-six steps" || id.starts_with("late_"))) {
+        r.g.w = sim::reel::stage(id);
+        r.g.w.scene = None;
+        r.g.w.flags.insert("arrived".into());
     }
     if id == "sluice_low" {
         r.g.w.flags.insert("fen_low".into());
@@ -1695,6 +1781,16 @@ pub fn reedmere(step: usize, season: u32, at: (i32, i32), hour: f32) -> Rig {
     mend(&mut r.g.w, step);
     r.settle();
     done(r.at(Fen, at.0, at.1, Dir::Down))
+}
+/// Ladder Hill in its sixth year, with so many of its rows planted and grown.
+fn hill(season: u32, rows: usize, hour: f32) -> Rig {
+    Rig::world(season, 17, hour).with(|w| {
+        w.day += 112 * 5;
+        w.finish_hill(rows);
+        for y in 4..6 {
+            w.hill.wine.push(sim::hill::Vintage { year: y, bottles: 6, stars: (y > 4).then_some(1), waiting: false })
+        }
+    })
 }
 /// The notice by the pump, half paid for.
 fn reed_plans(id: &str, step: usize) -> Rig {

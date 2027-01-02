@@ -480,3 +480,13 @@ joan.7: Córki przyjechały obejrzeć dom. Bea bez patrzenia powiesiła płaszcz
 joan.8: Na dachach śpiewali, żeby wszyscy słyszeli, że wszyscy jeszcze są.
 joan.9: W jej chórze jest jedenaście osób i pies. Ty śpiewasz dół.
 joan.10: Zaśpiewała jeden wers i przestała, a pieśń poszła dookoła bez niej.
+clem.1: Clem pracowała w banku w Saltreach dziewięć lat i cztery miesiące i ani razu się nie spóźniła. Dostała za to zegar.
+clem.2: Kiedy nie może spać, robi rachunki. Masz w nich własną rubrykę.
+clem.3: Rzuciła książką o winie o ścianę, a potem ją przeprosiła.
+clem.4: Napisała mamie o wzgórzu. Mama odpisała, że dziadek trzymał w wannie świnię.
+clem.5: Nie ma serca przycinać winorośli, która się napracowała. Jedną zostawiła i odwiedza ją w niedziele.
+clem.6: Schody na odwrocie jej aktu własności narysowały Isolde i Odile, gdy miały dziewięć i jedenaście lat.
+clem.7: Maurice z banku przyjechał sprawdzić, czy wszystko u niej dobrze, i zażartował.
+clem.8: Zostawiła po butelce na każdym progu w miasteczku. Boso. Na twojej jest napisane: „Zapytaj obok”.
+clem.9: Handlarz win dawał jej dziewięć razy tyle, ile zapłaciła. Odpisała, że ona tu mieszka.
+clem.10: Myślała, że przyszła za późno i że wszyscy oprócz niej dostali instrukcję.

@@ -18,6 +18,7 @@ fn front(kind: &str) -> (i32, i32) {
         "farmhouse" => (4, 62),
         "coop" => (2, 52),
         "barn" => (3, 64),
+        "presshouse" => (6, 56),
         _ => (3, 58),
     }
 }

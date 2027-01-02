@@ -5,7 +5,7 @@ use crate::world::*;
 use crate::*;
 
 /// What each scene is called.
-pub const TITLES: [(&str, &str); 123] = [
+pub const TITLES: [(&str, &str); 140] = [
     ("arrival", "Arrival"),
     ("vesper_wakes", "Vesper Wakes"),
     ("works_begin", "The Argument in the Square"),
@@ -129,12 +129,29 @@ pub const TITLES: [(&str, &str); 123] = [
     ("hole_ends", "Mind the Hole"),
     ("nettie_count", "Sixty-Two and a Dog"),
     ("fifth_ship", "Not Lost"),
+    ("late_gertrude", "Gertrude Goes Cold"),
+    ("late_first_light", "Down for Tuesdays"),
+    ("late_dull", "The Other Side of the Gate"),
+    ("late_umbrellas", "Who Loses a Trombone?"),
+    ("late_bend", "Plimm's Bend"),
+    ("late_case", "Three Places"),
+    ("hill_comes", "Eleven Terraces, Productive"),
+    ("hill_goat", "Not in the Deed"),
+    ("hill_planted", "Sixty-Six"),
+    ("built_press", "Claimed"),
+    ("hill_cave", "A Yard Missing"),
+    ("hill_shared", "The Other Vane"),
+    ("hill_frost", "Every Lamp in the Town"),
+    ("hill_picking", "Both Feet"),
+    ("hill_vinegar", "Number One"),
+    ("hill_good", "Number Two"),
+    ("hill_deed", "Lived In"),
 ];
 pub fn title(id: &str) -> &'static str {
     TITLES.iter().find(|t| t.0 == id).unwrap_or_else(|| panic!("scene {id} has no name")).1
 }
 /// The parts of the story, in the order that they're told.
-pub const PARTS: [&str; 12] = [
+pub const PARTS: [&str; 13] = [
     "The Lantern",
     "The matter of Mr Varley",
     "The lamp by the gate",
@@ -142,6 +159,7 @@ pub const PARTS: [&str; 12] = [
     "What the wood was keeping",
     "The man with two swords",
     "Nine lights",
+    "Sixty-six steps",
     "Ten years",
     "The long middle",
     "People",
@@ -169,6 +187,8 @@ pub fn part(e: &EventDef) -> &'static str {
         "The man with two swords"
     } else if e.id.starts_with("fen_") {
         "Nine lights"
+    } else if e.id.starts_with("hill_") || e.id == "built_press" {
+        "Sixty-six steps"
     } else if has(e, "hearts") {
         "People"
     } else if flag(e, "built_") {
@@ -213,6 +233,24 @@ pub fn stage(id: &str) -> World {
         }
     };
     w.weather = if w.season() == 3 { Weather::Snow } else { Weather::Sun };
+    if part(e) == "Sixty-six steps" {
+        let rows = match id {
+            "hill_comes" => 0,
+            "hill_goat" => 1,
+            "hill_planted" | "built_press" | "hill_cave" | "hill_shared" => 3,
+            "hill_good" | "hill_deed" => 11,
+            _ => 7,
+        };
+        w.day += if rows < 5 { 224 } else { 448 };
+        w.finish_hill(rows);
+        if id == "hill_goat" {
+            w.hill.rows[0].planted = None
+        }
+        if matches!(id, "hill_comes" | "hill_goat" | "hill_planted") {
+            w.works.remove("press");
+            w.flags.remove("built_press");
+        }
+    }
     let hour = get("hour").and_then(|h| h.split('-').next()).and_then(|h| h.parse::<f32>().ok());
     w.min = hour.map_or(11.0, |h| h.max(7.0) + 1.0) * 60.0;
     if e.id == "hole_ends" {

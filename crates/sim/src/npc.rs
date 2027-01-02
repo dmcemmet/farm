@@ -4,7 +4,6 @@ use crate::map::*;
 use crate::world::*;
 use serde::{Deserialize, Serialize};
 use std::collections::{BinaryHeap, HashMap, VecDeque};
-use std::sync::{LazyLock, Mutex};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Npc {
@@ -177,44 +176,42 @@ pub fn astar(m: &Map, block: &dyn Fn(i32, i32) -> bool, from: (i32, i32), to: (i
     None
 }
 
-/// Shortest chain of maps between two maps, by breadth-first search over warps.
-fn map_route(a: MapId, b: MapId) -> Option<Vec<MapId>> {
-    static CACHE: LazyLock<Mutex<HashMap<(MapId, MapId), Option<Vec<MapId>>>>> = LazyLock::new(Default::default);
-    if let Some(r) = CACHE.lock().unwrap().get(&(a, b)) {
-        return r.clone();
-    }
-    let mut prev: HashMap<MapId, MapId> = HashMap::new();
-    let mut q = VecDeque::from([a]);
-    let mut found = a == b;
-    while let Some(m) = q.pop_front() {
-        if m == b {
-            found = true;
-            break;
-        }
-        for w in &static_map(m).warps {
-            if w.to != a && !prev.contains_key(&w.to) {
-                prev.insert(w.to, m);
-                q.push_back(w.to);
+/// The fewest maps to go through from one place to another, and of those ways the one with the least walking in it.
+fn map_route(from: (MapId, i32, i32), to: (MapId, i32, i32)) -> Option<Vec<MapId>> {
+    let far = |a: (i32, i32), b: (i32, i32)| (a.0 - b.0).abs() + (a.1 - b.1).abs();
+    // where you come in to each map, how far you've walked by then, and where from
+    let mut came: HashMap<MapId, ((i32, i32), i32, MapId)> = HashMap::from([(from.0, ((from.1, from.2), 0, from.0))]);
+    let mut edge = vec![from.0];
+    while !came.contains_key(&to.0) && !edge.is_empty() {
+        let mut next: Vec<(MapId, (i32, i32), i32, MapId)> = vec![];
+        for m in edge {
+            let (at, d, _) = came[&m];
+            for w in static_map(m).warps.iter().filter(|w| !came.contains_key(&w.to)) {
+                let mut d = d + far(at, (w.x, w.y));
+                if w.to == to.0 {
+                    d += far((w.tx, w.ty), (to.1, to.2))
+                }
+                match next.iter_mut().find(|n| n.0 == w.to) {
+                    Some(n) if n.2 <= d => {}
+                    Some(n) => *n = (w.to, (w.tx, w.ty), d, m),
+                    None => next.push((w.to, (w.tx, w.ty), d, m)),
+                }
             }
         }
+        edge = next.iter().map(|n| n.0).collect();
+        came.extend(next.into_iter().map(|n| (n.0, (n.1, n.2, n.3))))
     }
-    let r = found.then(|| {
-        let mut v = vec![b];
-        let mut c = b;
-        while c != a {
-            c = prev[&c];
-            v.push(c)
-        }
-        v.reverse();
-        v
-    });
-    CACHE.lock().unwrap().insert((a, b), r.clone());
-    r
+    let mut v = vec![to.0];
+    while *v.last()? != from.0 {
+        v.push(came.get(v.last()?)?.2)
+    }
+    v.reverse();
+    Some(v)
 }
 
 impl World {
     pub fn find_path(&self, from: (MapId, i32, i32), to: (MapId, i32, i32)) -> Option<VecDeque<(MapId, i32, i32)>> {
-        let route = map_route(from.0, to.0)?;
+        let route = map_route(from, to)?;
         let mut out = VecDeque::new();
         let mut cur = (from.1, from.2);
         for i in 0..route.len() {

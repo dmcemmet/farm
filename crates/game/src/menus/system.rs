@@ -42,8 +42,16 @@ pub fn system(cx: &mut Cx, b: R, st: &mut Settings, up: &Updates, playing: bool)
     let d = opt(cx, "Sound", pct(st.sound), y);
     st.sound = (st.sound as i32 + d).rem_euclid(11) as u8;
     y += 15;
-    let d = opt(cx, "Zoom", if st.zoom == 0 { "Automatic".into() } else { format!("{:+}", st.zoom) }, y);
-    st.zoom = (st.zoom as i32 + d + 2).rem_euclid(5) as i8 - 2;
+    let screen = (cx.inp.screen.0.max(320), cx.inp.screen.1.max(180));
+    for (name, v, (lo, hi)) in [("Zoom", &mut st.zoom, zooms(screen)), ("Interface size", &mut st.ui, sizes(screen))] {
+        let now = (*v).clamp(lo, hi);
+        let d = opt(cx, name, if now == 0 { "Automatic".into() } else { format!("{now:+}") }, y);
+        if d != 0 {
+            *v = lo + ((now - lo) as i32 + d).rem_euclid((hi - lo) as i32 + 1) as i8
+        }
+        y += 15
+    }
+    y -= 15;
     y += 15;
     let d = opt(cx, "Power use", ["Automatic", "Full speed", "Balanced", "Saver"][st.power as usize].into(), y);
     st.power = (st.power as i32 + d).rem_euclid(4) as u8;

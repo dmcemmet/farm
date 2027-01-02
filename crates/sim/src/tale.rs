@@ -137,10 +137,11 @@ pub(crate) fn said(s: &str) -> Vec<Beat> {
     };
     let mut out = vec![];
     let mut from = 0;
-    let cuts = s
-        .match_indices(" [")
-        .map(|m| m.0)
-        .filter(|k| ["happy]", "sad]", "surprised]", "love]", "neutral]", "angry]"].iter().any(|m| s[k + 2..].starts_with(m)));
+    let cuts = s.match_indices(" [").map(|m| m.0).filter(|k| {
+        ["happy", "sad", "surprised", "love", "neutral", "angry"]
+            .iter()
+            .any(|m| s[k + 2..].strip_prefix(m).is_some_and(|r| r.starts_with([']', '+'])))
+    });
     for k in cuts.chain([s.len()]) {
         out.push(Beat::Say { cond: None, who, text: s[from..k].trim().into() });
         from = k
@@ -227,7 +228,7 @@ fn voice(me: usize, src: &str) -> Voice {
 }
 
 macro_rules! voices { ($($id:literal)*) => { &[$(($id, include_str!(concat!("../data/talk/", $id, ".txt")))),*] } }
-const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley" "silas" "magnus" "gideon" "hobb" "liss" "wil" "joan"];
+const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley" "silas" "magnus" "gideon" "hobb" "liss" "wil" "joan" "clem"];
 /// Everybody's words, in the order of `DATA.npcs`.
 pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| {
     DATA.npcs

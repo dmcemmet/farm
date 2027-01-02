@@ -11,6 +11,7 @@ mod fen;
 mod glass;
 mod green;
 mod ground;
+mod hill;
 mod hush;
 mod indoors;
 mod machines;
@@ -24,6 +25,7 @@ mod wild;
 mod yard;
 pub use fen::handlamp;
 pub use ground::*;
+pub use hill::{bailiff, vines};
 pub use machines::*;
 pub use rocks::*;
 pub use trees::*;
@@ -54,6 +56,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
         .or_else(|| temple::draw(&ask))
         .or_else(|| hush::draw(&ask))
         .or_else(|| fen::draw(&ask))
+        .or_else(|| hill::draw(&ask))
         .or_else(|| drain::draw(&ask))
         .or_else(|| everlight::draw(&ask))
         .or_else(|| wild::draw(&ask))

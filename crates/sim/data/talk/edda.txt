@@ -136,5 +136,5 @@ thx.love: [love]I'll be thinking about this all evening. I've had evenings with 
 == The Mistake :: Ten years on, Edda tells you where to find the mistake.
 - You've seen the big tapestry, in the inn, with everybody in it. Did you ever find the mistake? I always leave one in.
 ? I couldn't find one. > +50 > It's right in the middle. There's a thread of brown that goes over when it should have gone under. It should have run off the edge, and it didn't. It turned round, and came back in, and it went through everybody. [love]I nearly picked it out. And then I saw it was you.
-? Is it me? > +50 > [surprised]How did you KNOW? ...You weren't in the pattern, dear. I'd got it all planned out, ten years ago. It was a small, sad, tidy little piece. And then somebody new turned up at the farm. I've never been so glad to get a thing wrong.
+? Is it me? > +50 > [surprised+stars]How did you KNOW? ...You weren't in the pattern, dear. I'd got it all planned out, ten years ago. It was a small, sad, tidy little piece. And then somebody new turned up at the farm. I've never been so glad to get a thing wrong.
 - Now turn round at the gate. And wave.

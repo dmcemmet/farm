@@ -46,7 +46,7 @@ pub fn bust(l: &Look, mood: &str) -> Img {
         12
     } else if has("hat_wool") {
         10
-    } else if l.build == "petite" && l.top == "dress" {
+    } else if l.build == "petite" && matches!(l.top.as_str(), "dress" | "shirt") {
         // a short waist: the frame ends before the skirt begins
         10
     } else {

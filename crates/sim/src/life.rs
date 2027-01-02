@@ -58,6 +58,10 @@ const LIVES: &[(&str, &str, Doing)] = &[
     ("wil", "town.quay", Coil),
     ("joan", "withys.piano", Keys),
     ("joan", "fen.green", Gather),
+    ("clem", "hill.row2", Gather),
+    ("clem", "hill.row5", Gather),
+    ("clem", "hill.row3", Gather),
+    ("clem", "presshouse.books", Write),
     ("liss", "fen.deck", Feed),
     ("liss", "fen.reeds", Gather),
     ("liss", "fen.roofs", Gaze),
@@ -203,7 +207,7 @@ const LIVES: &[(&str, &str, Doing)] = &[
 
 // ---------------------------------------------------------------- evenings at the Lantern Rest
 /// Everybody's own chair.
-pub const SEATS: [(&str, i32, i32); 37] = [
+pub const SEATS: [(&str, i32, i32); 38] = [
     // along the bar, and either side of the fire
     ("greta", 22, 6),
     ("emeric", 23, 6),
@@ -244,6 +248,7 @@ pub const SEATS: [(&str, i32, i32); 37] = [
     ("gideon", 29, 14),
     ("liss", 20, 13),
     ("joan", 31, 13),
+    ("clem", 32, 14),
 ];
 /// The card table's top left corner.
 pub const CARDS: (i32, i32) = (30, 10);
@@ -299,7 +304,7 @@ impl World {
             "caspian" | "nettie" | "toby" | "jory" => 90,
             "maren" | "greta" | "pim" => 80,
             "alder" | "hesper" | "tamsin" => 25,
-            "sable" | "linnea" | "percival" => 40,
+            "sable" | "linnea" | "percival" | "clem" => 40,
             "poppy" | "finn" => 30,
             _ => 55,
         };

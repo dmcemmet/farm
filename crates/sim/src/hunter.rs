@@ -128,6 +128,7 @@ impl World {
             }
             "quietsign" => self.hunter_leg() != Some(2) || self.flag(&format!("sign{var}")),
             "briar" => self.flag("hush_open"),
+            "lastrack" => !self.flag("hill_found"),
             "squarehole" => !self.flag("hole_dug") || self.flag("hole_sign"),
             "holesign" => !self.flag("hole_sign"),
             _ => false,

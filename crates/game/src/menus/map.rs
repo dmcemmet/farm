@@ -1,8 +1,8 @@
 //! The map page.
 use super::*;
 
-const AREAS: [MapId; 8] =
-    [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove, MapId::Hush, MapId::Fen];
+const AREAS: [MapId; 9] =
+    [MapId::Farm, MapId::Town, MapId::Forest, MapId::Beach, MapId::Mountain, MapId::Cove, MapId::Hush, MapId::Fen, MapId::Hill];
 
 /// Nobody has drawn what is past the thorns, or the hurdle, until somebody has been there.
 fn drawn(w: &World, m: MapId) -> bool {
@@ -14,9 +14,9 @@ fn drawn(w: &World, m: MapId) -> bool {
 }
 
 /// Where each of them lies from the others, column and row: the ridge at the top, the sea on the right.
-const LIES: [(i32, i32); 8] = [(2, 1), (4, 1), (2, 2), (4, 2), (3, 0), (6, 2), (0, 2), (2, 3)];
+const LIES: [(i32, i32); 9] = [(2, 1), (4, 1), (2, 2), (4, 2), (3, 0), (6, 2), (0, 2), (2, 3), (2, 0)];
 /// The roads between them.
-const ROADS: [(usize, usize); 9] = [(4, 0), (4, 1), (0, 1), (0, 2), (1, 3), (2, 3), (3, 5), (2, 6), (2, 7)];
+const ROADS: [(usize, usize); 10] = [(4, 8), (8, 0), (4, 1), (0, 1), (0, 2), (1, 3), (2, 3), (3, 5), (2, 6), (2, 7)];
 
 /// All of them at once, as they lie, to choose one from. Returns how far down that goes, with the name under it.
 fn country(cx: &mut Cx, w: &World, a: R, mem: &mut Mem) -> i32 {
@@ -187,6 +187,7 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
                 MapId::Cove => "The Teeth",
                 MapId::Hush => "The Hush",
                 MapId::Fen => "Reedmere",
+                MapId::Hill => "Ladder Hill",
                 _ => "Hollow Ridge",
             };
             let c = 0xff7a3a2c;

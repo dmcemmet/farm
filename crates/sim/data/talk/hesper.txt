@@ -92,10 +92,11 @@ f.built_reed_withy: Joan Withy came to ask me for the second verse. I sang it to
 thx.like: [happy]Oh, you shouldn't spend your money on an old woman. Give it here.
 thx.like: [happy]I'll show it to everybody who comes in. That's two people, but still.
 thx.love: [love]Do you know how long it's been since anybody brought me one of these? No, don't guess. It's rude.
+f.hill_press: I went up and sat on the wall, dear, and told them how it used to be done. The vines, I mean. Clem wrote it all down.
 == What's Your Name, Dear? :: Hesper has good days and bad days.
 - Hello, dear. Now, I do know you, so don't tell me. You're the one with the... oh, bother it.
 ? I'm @. From the farm. > +25 > @. Yes! Of course. @, from the farm, with the kind hands. I'll put you by the kettle. That's where I keep the things I want to find again.
-? Take your time. > +30 > [surprised]Nobody ever lets me look for it. They always tell me, quickly, as if they were frightened of the gap. ...@! There. I found you by myself. Thank you, dear.
+? Take your time. > +30 > [surprised+stars]Nobody ever lets me look for it. They always tell me, quickly, as if they were frightened of the gap. ...@! There. I found you by myself. Thank you, dear.
 - I do have days when it's all quite clear. I want you to know that I'm in here, on the other days, too. I'm only looking for the light switch.
 == The Man at the Gate :: Hesper remembers someone who used to walk her home.
 - There was a man who walked me home from the dances. I was a widow by then, with a grown boy. It was quite the scandal.
@@ -126,7 +127,7 @@ thx.love: [love]Do you know how long it's been since anybody brought me one of t
 ? Will you teach me? > +40 > [happy]You've got a dreadful voice, dear! Sing up! That's right! It was never meant to be pretty. It was meant to be heard from the boats.
 == A Bad Week :: Hesper had a bad week and forgot nearly everyone.
 - They tell me that I had a bad week. I called Juniper by her mother's name. I asked Barnaby when his father would be home.
-- [sad]I'm not sorry for myself. I'm sorry for them. It's like being the only one who isn't at the funeral.
+- [sad+rain]I'm not sorry for myself. I'm sorry for them. It's like being the only one who isn't at the funeral.
 ? They'd rather have you like this. > +45 > Would they? ...You know, that's just what I'd have said about my own mother. How annoying, to be told a true thing in my own voice.
 ? Did the card help? > +45 > It did. I read it, and I thought, 'Well, that's nice for her, whoever she is.' And then Alder came in with the tea. Just as it said. And I thought, 'Oh! It's ME!'
 == Ninety :: Hesper turned ninety, and she had something to say. :: 8

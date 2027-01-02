@@ -1106,11 +1106,13 @@ fn neighbours_jobs_can_all_be_finished() {
         "vault_done",
         "fen_open",
         "fen_done",
+        "vinegar_sold",
     ] {
         w.flags.insert(f.into());
     }
     w.finish_works(&[]);
     w.finish_reed();
+    w.finish_hill(7);
     w.day = 459; // a Friday in the fifth year, with everybody about
     for i in 0..w.npcs.len() {
         w.stats.insert(format!("tale_{i}"), 1);
@@ -1316,14 +1318,14 @@ fn the_long_story_keeps_its_order() {
     let mut w = world();
     w.day = 1200;
     w.flags.insert("lantern_lit".into());
-    for f in ["vesper_met", "did_var_ask", "did_var_deed", "did_var_hat"] {
+    for f in ["vesper_met", "did_var_ask", "did_var_deed", "did_var_hat", "built_bakery"] {
         w.flags.insert(f.into());
     }
     let mut got = vec![];
     for _ in 0..260 {
         let was = got.len();
         for h in [9.5f32, 16.5, 19.0, 21.0] {
-            for m in [MapId::Town, MapId::Inn, MapId::Farm, MapId::Forest] {
+            for m in [MapId::Town, MapId::Inn, MapId::Farm, MapId::Forest, MapId::Store] {
                 w.min = h * 60.0;
                 w.p.map = m;
                 let (x, y) = if m == MapId::Town { (56.5, 60.5) } else { (12.5, 12.5) };

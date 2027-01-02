@@ -149,3 +149,5 @@ ice_block: Bryła lodu | W słomie dotrwa do lata. Gus weźmie każdą ilość.
 cloudberry: Moroszka | Rośnie po jednej na łodyżce i tylko tam, gdzie przemakają buty.
 bog_myrtle: Woskownica | Odstrasza komary. Na ogół.
 frost_moss: Mroźny mech | Chrupie.
+hill_wine: Wino z Drabinowego Wzgórza | Strome, kamieniste i trochę zdziwione samym sobą.
+hill_vinegar: Drabinowe Wzgórze, rok pierwszy | Nikt tego głośno nie powie. Wszyscy polewają tym frytki.

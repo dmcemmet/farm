@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-45 people. ♥ marks the 8 who can be courted. Nine of them don't live here until [something has been mended](rebuilding.md), Vesper shows herself on the third morning, and Isolde comes home at the end of the story.
+46 people. ♥ marks the 8 who can be courted. Nine of them don't live here until [something has been mended](rebuilding.md), Vesper shows herself on the third morning, and Isolde comes home at the end of the story.
 
 | | Name | What they do | Birthday | Loves |
 |---|---|---|---|---|
@@ -51,6 +51,7 @@
 | <img src="img/people/liss.png" alt="" width="64"> | **[Liss Sallow](villagers/liss.md)** | Hobb's granddaughter | Spring 24 | <img src="img/items/orange.png" alt="" width="24">&nbsp;[Orange](items.md#orange), <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake), <img src="img/items/bone_flute.png" alt="" width="24">&nbsp;[Bone Flute](items.md#bone_flute), <img src="img/items/cloudberry.png" alt="" width="24">&nbsp;[Cloudberry](items.md#cloudberry), <img src="img/items/coral.png" alt="" width="24">&nbsp;[Coral](items.md#coral) |
 | <img src="img/people/wil.png" alt="" width="64"> | **[Wil Sallow](villagers/wil.md)** | Bargeman | Winter 11 | <img src="img/items/orange.png" alt="" width="24">&nbsp;[Orange](items.md#orange), <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread), <img src="img/items/turnip_soup.png" alt="" width="24">&nbsp;[Turnip Soup](items.md#turnip_soup), <img src="img/items/smoked_eel.png" alt="" width="24">&nbsp;[Smoked Eel](items.md#smoked_eel), <img src="img/items/honey.png" alt="" width="24">&nbsp;[Honey](items.md#honey) |
 | <img src="img/people/joan.png" alt="" width="64"> | **[Joan Withy](villagers/joan.md)** | Singer, late of the laundry | Summer 11 | <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea), <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake), <img src="img/items/jam.png" alt="" width="24">&nbsp;[Jam](items.md#jam), <img src="img/items/sunflower.png" alt="" width="24">&nbsp;[Sunflower](items.md#sunflower), <img src="img/items/bone_flute.png" alt="" width="24">&nbsp;[Bone Flute](items.md#bone_flute) |
+| <img src="img/people/clem.png" alt="" width="64"> | **[Clem Thrupp](villagers/clem.md)** | Vine-grower, late of the bank | Fall 24 | <img src="img/items/grape.png" alt="" width="24">&nbsp;[Grape](items.md#grape), <img src="img/items/bread.png" alt="" width="24">&nbsp;[Hearth Bread](items.md#bread), <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart), <img src="img/items/wild_tart.png" alt="" width="24">&nbsp;[Wild Strawberry Tart](items.md#wild_tart) |
 
 ## Families and households
 
@@ -83,10 +84,11 @@
 | [The Sallows' House](places.md#stilts) | [Hobb](villagers/hobb.md), [Liss](villagers/liss.md) |
 | [The Blue Door](places.md#bluedoor) | [Wil](villagers/wil.md) |
 | [The Withys' House](places.md#withys) | [Joan](villagers/joan.md) |
+| [The Press House](places.md#presshouse) | [Clem](villagers/clem.md) |
 
 ## Passing through
 
-These turn up in the story and don't stay: Mrs Pell, Captain Wray, Mr Plimm, Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Torsten Vey, Morwen, Tom Stone, Lottie Teal, Wilf Coote.
+These turn up in the story and don't stay: Mrs Pell, Captain Wray, Mr Plimm, Mr Tipping, Ada Marlow, Elsie Marlow, Thomas Marlow, Marta, Torsten Vey, Morwen, Tom Stone, Lottie Teal, Wilf Coote.
 
 ### The lodgers at the inn
 

@@ -2,9 +2,22 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.4.0
+
+- There's a gap at the top of your farm now, and a hill behind it. It goes on to Hollow Ridge.
+- Ladder Hill is an old vineyard: eleven terraces, all brambles. Somebody buys it in your third spring.
+- Clem Thrupp is a new neighbour, with a goat. Help her as much or as little as you like.
+- Clear, plant, tie, pick and prune the vines through the year. What you don't do, she does.
+- The hill's own wine is made every winter. It gets better the more you help.
+- The story of the hill has eleven scenes, and takes about four years.
+- Six more scenes for the later years. An old friend comes to visit, with a trunk.
+- On a 4K screen everything is finer, and you see more. The interface has its own size in Settings.
+- When somebody feels something strongly, it shows behind their portrait as well.
+- Neighbours take the shorter way when there are two.
+
 ## 1.3.1
 
-- The game could stop on a Sunday night when a friend was about to ask themselves to supper. It doesn't any more.
+- The game could stop on a Sunday night, when a friend asked themselves to supper. It doesn't any more.
 
 ## 1.3.0
 

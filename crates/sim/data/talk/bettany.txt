@@ -23,7 +23,7 @@ b: I'm loud because he's quiet. Somebody's got to use up the air.
 c: There's an extra pair of socks on my line, and they're yours. They were a disgrace, so I got them out of your boots while you were talking.
 c: I'd have liked a sister. I think that I'd have liked one with straw in her hair, or his, who lets themselves in and eats my bread.
 c: When you go by the window, Finn shouts, 'FLOCK!' I'm not to tell you that that's an honour. But it is.
-c: Can I be soft for a minute? | Go on. > +10 > I worry when he's out there, love, but I never say it. I just bang the pots about. So if you ever hear me banging the pots, that's what it is. | You're always soft. > +10 > [surprised]Me? I'm hard as nails! I made a grown sailor cry on Tuesday! ...Well, he'd dropped his ice cream. So I bought him another one, and that's what made him cry.
+c: Can I be soft for a minute? | Go on. > +10 > I worry when he's out there, love, but I never say it. I just bang the pots about. So if you ever hear me banging the pots, that's what it is. | You're always soft. > +10 > [surprised+steam]Me? I'm hard as nails! I made a grown sailor cry on Tuesday! ...Well, he'd dropped his ice cream. So I bought him another one, and that's what made him cry.
 c: If you ever get in a tangle, bring it here. I don't care what sort. I've never met one that couldn't be sat down with.
 c: You don't knock any more. I noticed. I was that pleased, I burned the onions.
 c: There's a family sort of noise, and there's a visitor sort of noise. You've started to make the first one.

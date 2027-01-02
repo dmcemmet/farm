@@ -117,7 +117,7 @@ thx.love: [love]I'll walk the whole round smiling. People will think there's bee
 - I took her the letter this morning. I polished my badge for it, and I'd got it all worked out, what I was going to say. And then she opened the door, with jam on her chin, and she said, 'Any post?'
 - As if I'd been the day before. And I said, 'One, miss.' And that was all I could manage.
 ? So what was it? > +40 +isolde:15 > It was a bill for gloves! 'One pair, brown, mended. Ready Thursday. Fourpence owing.' She read it out, and she went quite white. She said, 'They thought that I'd be in on Thursday.' And then she laughed until she had to sit down on the mat. So I sat down on it, too.
-? What did she say to you? > +40 +isolde:15 > I told her that I was sorry. I said that I'd run the wrong way. And she looked at me, and she said, 'You were the boy with the cap. I saw you from the mine road. I shouted at you to run.' [sad]So she'd SEEN me, @, all that time ago. I was one of the ones that she'd got out.
+? What did she say to you? > +40 +isolde:15 > I told her that I was sorry. I said that I'd run the wrong way. And she looked at me, and she said, 'You were the boy with the cap. I saw you from the mine road. I shouted at you to run.' [sad+rain]So she'd SEEN me, @, all that time ago. I was one of the ones that she'd got out.
 == Fourpence :: Rufus's mother remembered something about the last night she kept the counter.
 - I wrote to my mother about it. Constance Lark. She's eighty-one. She lives over a hat shop. I write to her every Sunday, and she sends them back with the spelling put right.
 - This one came back with nothing on it. Not a mark. And there was a page out of the old daybook, folded up inside.

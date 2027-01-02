@@ -170,7 +170,7 @@ impl Player {
     }
     fn click(&mut self, name: &str, k: &[u32]) -> bool {
         let Some(a) = self.r.g.focus.nth(name, k) else { return false };
-        let s = self.r.g.scale as f32;
+        let s = self.r.g.ui_scale as f32;
         let (x, y) = a.mid();
         self.r.i.pointer = Some(((x as f32 + 0.5) * s, (y as f32 + 0.5) * s));
         self.r.i.pointer_moved = true;

@@ -27,6 +27,7 @@ pub mod fen;
 pub mod festival;
 pub mod fishing;
 pub mod habits;
+pub mod hill;
 pub mod home;
 pub mod hunter;
 pub mod hush;

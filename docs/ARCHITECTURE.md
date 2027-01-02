@@ -25,6 +25,7 @@
 | | `farm/` | crops and machines, `animals`, the `land` they stand on, `plots` for the buildings you place, and what happens at `night` |
 | | `player/` | walking, `tools`, what is in the player's `hands`, and what they `interact` with |
 | | `map/` | tiles and doors, the `outdoors` maps, the `interior` reader, and the brushes that `paint` them |
+| | `works`, `reed`, `hill` | what the town mends, Reedmere, and the vineyard's year |
 | | `mine/` | how `floors` are dug, the `fight` on them, and the `minds` of the monsters |
 | | `npc`, `life`, `habits`, `lamps`, `tale`, `errand`, `event`, `festival` | where people go, what they do there, how they get through a day, what they say, and the story |
 | `art` | `props/`, `room/` | scenery outdoors and furniture indoors, by theme; both look a piece up by name |
@@ -41,7 +42,7 @@
 3. The frame is hashed. Same hash, same picture: nothing is drawn or presented, unless the game is keeping a steady pace (below).
 4. Otherwise three passes: world at game resolution, lamps at game resolution (light in 24 visible steps, like older hardware), then both enlarged by a whole number and the interface drawn over them at full density.
 
-The scale is always a whole number of pixels, chosen to show about 270 lines, and adjustable by two steps either way.
+The world and the interface each have a scale of their own (`Frame::scale`, `Frame::ui_scale`), always a whole number of pixels, and each is adjustable in the settings. Both start at about 270 lines, or 360 on screens taller than 1440p, which are finer rather than bigger (`settings.rs`). Something the interface draws on top of the world goes through `View::world_to_ui`.
 
 The atlas records which parts changed and only those are uploaded. The ground of the current map is one baked picture on a second texture, replaced when its id changes. Ids are unique for the life of the program; when they weren't, a new game showed the title screen's grass indoors.
 

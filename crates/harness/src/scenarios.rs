@@ -617,6 +617,30 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         r.step();
         Ok(())
     }),
+    ("the interface has a size of its own", || {
+        let mut r = spring();
+        r.i.screen = (3840, 2160);
+        r.run(2);
+        want!((r.g.scale, r.g.ui_scale) == (6, 6), "4K starts at {} and {}", r.g.scale, r.g.ui_scale);
+        for (zoom, ui) in [(0, -3), (2, -2), (-2, 3)] {
+            (r.g.settings.zoom, r.g.settings.ui) = (zoom, ui);
+            r.g.menu = None;
+            r.run(40);
+            // the pointer still finds the tile, and the button
+            let p = r.g.w.p.tile();
+            let (x, y) = (p.0 + 2, p.1 + 1);
+            let at = r.g.view.world_to_screen(&r.g.frame, x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 8.0);
+            let s = r.g.scale as f32;
+            let back = r.g.view.screen_to_world(&r.g.frame, at.0, at.1);
+            want!((back.0 / 16.0) as i32 == x && (back.1 / 16.0) as i32 == y, "{zoom} {ui}: {back:?} isn't on {x},{y}");
+            want!(at.0 as f32 * s < 3840.0 && at.1 as f32 * s < 2160.0, "{zoom} {ui}: off the screen");
+            r.open(Menu::Bag(Tab::System));
+            r.click_on("Controls");
+            r.run(4);
+            want!(r.g.menu == Some(Menu::Controls), "{zoom} {ui}: the button wasn't under the pointer, {:?}", r.g.menu);
+        }
+        Ok(())
+    }),
     ("two-finger scroll turns the hotbar", || {
         let mut r = spring();
         r.i.device = Device::Touchpad;
@@ -689,7 +713,7 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         let mut rows: Vec<_> = q.clone();
         rows.sort_by_key(|q| (q.1, q.0));
         rows.dedup();
-        let s = r.g.scale as f32;
+        let s = r.g.ui_scale as f32;
         let (a, b) = (rows[0], *rows.iter().find(|x| x.1 > rows[0].1 + 30).ok_or("one row only")?);
         let first = r.g.w.p.inv[0].clone();
         for c in [a, b] {

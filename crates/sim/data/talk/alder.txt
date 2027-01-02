@@ -146,4 +146,4 @@ thx.love: [happy]I shall have to be very humble for a whole week to make up for 
 - That was always yours. I put it out for you, that first winter, before I knew that I'd done it.
 ? What will happen to the hut? > +50 > I'll leave the door on the latch, and some oats in the tin. Somebody will come up that path, one day, with something heavy. They'll be so sure that nobody's ever felt it before. I've left them a note. It says, 'Have some soup. Then go home.'
 ? Are you sad to leave it? > +50 > I thought that I'd be. But listen. ...It's so quiet. And all I can think is that they'll have started supper.
-- [happy]Well. Off you go, then. I'm right behind you.
+- [happy+sun]Well. Off you go, then. I'm right behind you.

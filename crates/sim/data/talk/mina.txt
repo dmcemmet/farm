@@ -88,11 +88,12 @@ hot: I've sold every fan in the shop. I'm down to selling people the paper bags 
 thx.like: [happy]I won't say what it's worth. It'd only go to your head.
 thx.like: [happy]Free of charge? You'd never last in business. Thank you, dear.
 thx.love: [love]I'm not putting a price on that. And I put a price on everything.
+f.built_press: Clem paid me to the penny, and then she came all the way back, because she'd found a mistake. In HER favour. I've given her a key.
 == Closed on Wednesdays :: Mina disappears every Wednesday and won't say where.
 - We're closed on Wednesdays. When people ask me why, I tell them that it's stocktaking. It isn't stocktaking.
 - You've seen ink on my cuff. I saw you see it. I'd rather that you didn't mention it to Oswin.
 ? Your secret's safe. > +25 > Thank you, dear. It isn't anything wicked. It's worse. It's a *hobby*.
-? Are you writing something? > +30 > [surprised]Lower your voice! There are PEAS in here, and they hear everything! ...How did you know that it was me? Was it the semicolon? I said a semicolon out loud last week.
+? Are you writing something? > +30 > [surprised+steam]Lower your voice! There are PEAS in here, and they hear everything! ...How did you know that it was me? Was it the semicolon? I said a semicolon out loud last week.
 == The Lady of the Lighthouse :: Mina writes adventure stories under another name.
 - You may as well know. I'm M. P. Harrow. I write 'The Lady of the Lighthouse', every Thursday, on page six of the coast paper.
 - Forty-one chapters. She's got a cutlass and a head for figures. There's a mysterious beekeeper. He's very tall, in the book.

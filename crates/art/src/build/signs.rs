@@ -98,6 +98,20 @@ fn drawing(what: &str) -> &'static [&'static str] {
             "...gsssssssg....",
             "...kkkkkkkkk....",
         ],
+        // a bunch, with one leaf
+        "grapes" => &[
+            "....bb...NN",
+            "..nnnb..NNn",
+            ".nNnnnbbnn.",
+            "...rlrlrl..",
+            "..rlrrlrrl.",
+            "..rrrlrrlr.",
+            "...rlrrlr..",
+            "...rrrlrr..",
+            "....rlrr...",
+            "....rrlr...",
+            ".....rr....",
+        ],
         "saw" => &[
             "............yyy.",
             "...........yobby",
@@ -262,6 +276,7 @@ fn made(what: &str) -> (Cut, u32, u32) {
         "jar" => (Cut::Arch, 0xdcd4d8, 0x807884),
         "cross" => (Cut::Round, 0x5a98b0, 0xf4f0e8),
         "saw" => (Cut::Slab, 0xc8a070, 0x54402f),
+        "grapes" => (Cut::Oval, 0xc8a878, 0xf0e4c8),
         "hen" => (Cut::Arch, 0xf4ecdc, 0x5c7c70),
         "tea" => (Cut::Oval, 0xd8b060, 0x48685c),
         "book" => (Cut::Plank, 0xb0804c, 0x34423f),
@@ -376,8 +391,8 @@ mod tests {
     #[test]
     fn every_drawing_is_even() {
         let all = [
-            "mug", "basket", "jar", "cross", "anvil", "saw", "hen", "tea", "book", "letter", "pretzel", "anchor", "fish",
-            "lantern",
+            "mug", "basket", "jar", "cross", "anvil", "grapes", "saw", "hen", "tea", "book", "letter", "pretzel", "anchor",
+            "fish", "lantern",
         ];
         for k in all {
             let d = super::drawing(k);

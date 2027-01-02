@@ -146,6 +146,16 @@ The Bellkeeper's mind is `sluice::hunt`. The simulation only knows where her hea
 
 Wil and Joan are `folk` of their jobs, so they're hidden until those are finished. The other families are never met: they're lamps, boots on a step, and a plate through a hatch. Thirty-one people lived in Reedmere before the Night. At the end Hobb counts thirty, and the player.
 
+### Ladder Hill
+
+North of the farm, and a second way to Hollow Ridge (`map/hill.rs`, `hill.rs`). Eleven terraces with a row of vines each. It's for the years after the town is mended: it begins in the third spring, there are cuttings for three rows in the first year and for four more in each year after, and a vine bears from its second. So the story can't be hurried, and it can't be missed either, because **Clem does whatever the player doesn't**, late in each season. Help only adds: bottles, and a grade on the wine.
+
+Clem Thrupp worked in "unclaimed deeds" at a bank, as the player worked in lost property. She knows wine from eleven books and has never seen a vine. By then the player knows how to start from nothing, and for once is the one who is asked. She is `folk` of the press house (`PRESS`, an ordinary `works::Site`), so she lives nowhere until it has a roof.
+
+Ansell Tarn, who had the hill before the Night, left a bottle on every step in the town each winter. The last ones were never fetched. There's one for `Vane, I.`, in a wall where nobody knew that there was anything to forget, and it's the only paper in Wickmere that the fog didn't get.
+
+The scenes are `hill_*` and `built_press`. What each of them waits for is a condition of its own, `hill cleared:n`, `planted:n`, `bearing:n` or `wine:n`.
+
 ### The long middle
 
 `evenings.rs`, `data/evenings.txt`. Ten-year runs had whole seasons in which nothing new was said to the player, mostly in the second, third and fifth years. Small stories fill them (`page_*`, `silas_rounds`, `hole_*`, `nettie_count`, `ship1` to `ship4`), and four things can be done over and over: a guest to supper, a turn by the bell, eight of Silas's lamps, and a lesson.
@@ -251,7 +261,7 @@ Bram makes eighteen or so kinds of furniture in five sets (`SUITES`), and a doze
 ## The look
 
 - **World:** pixel art in the spirit of 16-bit consoles. One projection, a three-quarter view from the south, for everything from houses to parasols. Terrain edges are organic, never square, and dressed with grass, stones, flowers and leaves by season.
-- **People:** small sprites with distinct silhouettes. A portrait is the same sprite, cropped to the bust and doubled, with the face, hair strands, cloth folds and mood painted in at the finer grid. Behind it is one flat, muted colour. Three values per material, cool shadows, warm lights, coloured lines, never black. Light always falls from the upper left.
+- **People:** small sprites with distinct silhouettes. A portrait is the same sprite, cropped to the bust and doubled, with the face, hair strands, cloth folds and mood painted in at the finer grid. Behind it is one flat, muted colour. When a feeling is too big for a face there is something in the air as well (`game/src/air.rs`): rain, sunshine, stars, music, the dark coming in, or steam. It is asked for by hand, as in `[sad+rain]`, and there are fewer than eighty in the whole game, because the second one in a scene is worth half of the first. Three values per material, cool shadows, warm lights, coloured lines, never black. Light always falls from the upper left.
 - **Faces at rest:** each `look` line in `crates/sim/data/npcs*.txt` names a head tilt (`tilt-3`) and an expression (`smirk`, `soft`, `calm`, `grin`, `shy`, `stern`, `wistful`). The portrait and the walking sprite both follow it. Sprites are 32×48.
 - **Dressed for the weather:** each neighbour has a `wrap` line beside their `look`: a cut (`parka`, `long`, `cloak`), a colour, a trim, the colour of their wool, and a hat unless they keep their own. In winter they have it on out of doors, and in their portraits out of doors too; late in the fall and in the first days of spring it's only the scarf. `World::look` decides.
 - **Interface:** smoked oak and aged brass, cream text, a round clock with hands and no digits. No bright blues. The pointer's companion is a small moth.

@@ -103,7 +103,7 @@ pub fn of(r: &Rig) -> Paint {
     let mut world = Layer::new(f.w, f.h);
     world.count(&f.world, 1, &pages);
     let mut ui = Layer::new(f.w * k, f.h * k);
-    ui.count(&f.ui, k, &pages);
+    ui.count(&f.ui, f.ui_scale.max(1), &pages);
     let mut lamps = Layer::new(f.w, f.h);
     for l in &f.lights {
         let r = l.r as i32;

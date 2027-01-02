@@ -18,6 +18,16 @@ impl View {
         let m = w.map(id);
         let fr = (t * 5.0) as u32 % 4;
         let slow = (t * 1.6) as u32 % 8;
+        // she came with the hill
+        if let Some((gx, gy)) = w.goat(id) {
+            let chew = (t * 2.0) as u32 % 2 == 1;
+            let left = (gx + gy) % 2 == 0;
+            let s = c.get("bailiff", &[chew as u32], || art::props::bailiff(chew));
+            let (x, y) = (gx * 16 + 8, gy * 16 + 14);
+            c.shadow(x, y, 20);
+            c.cast(s, x - 12, y + 2, left);
+            c.push(y, quad(s, x - 12, y - 21).flip(left))
+        }
         for p in m.props.iter().chain(w.pegged_out(id)) {
             if p.kind == "plaza" {
                 let sp = c.get("plaza", &[season as u32], || art::props::prop("plaza", 0, season, 0, false, ""));
@@ -86,6 +96,25 @@ impl View {
                     c.push(z, quad(s, x - s.w as i32 / 2, y - s.h as i32 + 4).flip(left));
                     continue;
                 }
+                "vines" => {
+                    let i = p.var as usize % 11;
+                    let (stage, kept) = w.row_look(i);
+                    let wide = p.w;
+                    let sp = c.get("vines", &[wide as u32, stage, kept as u32, season as u32], || {
+                        art::props::vines(wide, stage, kept, season)
+                    });
+                    c.stand(sp, p.x, p.y, p.w, p.h, z, 0xffff_ffff);
+                    // the night of the late frost, with a lamp at the foot of every other vine
+                    if stage > 1 && w.scene.as_ref().is_some_and(|s| s.id == "hill_frost") && w.flag("frost_lamps") {
+                        for k in (0..p.w).step_by(3) {
+                            let sp = c.get("handlamp", &[], art::props::handlamp);
+                            let (x, y) = ((p.x + k) * 16 + 4, p.y * 16 + 13);
+                            c.push(z + 8, quad(sp, x, y));
+                            c.light(x + 4, y + 3, 48 + ((t * 3.0) as i32 + k * 5 + p.y) % 4, 0xffb860, 240)
+                        }
+                    }
+                    continue;
+                }
                 "pasture_animal" => {
                     let kinds = ["cow", "sheep", "goat", "alpaca"];
                     let kd = kinds[p.var as usize % 4];
@@ -105,6 +134,9 @@ impl View {
                 "farmhouse" => sim::home::house_look(w.p.house, w.home.outside),
                 "table" => (p.w * 100 + p.h) as u32 + if id == MapId::Inn && p.var == 1 { 0 } else { p.var % 4 * 10000 },
                 "rug" => (p.w * 100 + p.h) as u32,
+                "terrace" => p.w as u32,
+                "yearrack" => w.hill.wine.len().min(12) as u32,
+                "lastrack" => w.flag("hill_shared") as u32,
                 "counter" | "doorway" => p.w as u32,
                 "hearth" => (p.y > 1) as u32,
                 "lantern_tower" => w.flag("lantern_lit") as u32,
@@ -263,6 +295,8 @@ impl View {
                 || k == "sluicegate" && w.flag("sluice_shut")
                 || k == "culvert" && w.flag("sluice_open")
                 || lit && (matches!(k, "campfire" | "hunterfire") || k == "camp_fire" && w.camp())
+                || k == "treadtub" && w.season() == 2 && w.dom() >= sim::hill::RIPE && w.rows_planted() > 0
+                || lit && k == "stonehut" && w.season() != 3 && w.flag("hill_begun")
                 || k == "buffet" && w.inn_party()
                 || k == "table" && id == MapId::Inn && p.var == 1;
             // a piece of your own furniture is drawn in the manner of its set
@@ -276,6 +310,7 @@ impl View {
                 "chair" | "armchair" | "sofa" => p.y * 16 + 2,
                 "rug" => -26800,
                 "lilypad" | "kelp" | "waterfall" => -27000,
+                "ladder" => -26000,
                 "puddle" | "rothole" | "chartpapers" => -26500,
                 "stairs" | "stairup" | "stairdown" | "mushring" | "toadstool" | "seaweed" | "mat" | "sill" | "tramway" => -26000,
                 "rocker" => p.y * 16 + 2,
@@ -1073,6 +1108,8 @@ pub(super) fn wall_prop(k: &str) -> bool {
                 | "drainmark"
                 | "paddle"
                 | "sluicegate"
+                | "yearrack"
+                | "lastrack"
                 | "dartboard"
                 | "bigfish"
         )

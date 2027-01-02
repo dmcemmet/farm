@@ -31,7 +31,7 @@ summer+b: I sleep on the deck in summer. You can hear the whole town breathing o
 summer+c: Let's take the skiff out tonight. No reason. The best reason is no reason.
 fall+a: Storm season soon. If you hear a bell, that's me, telling everybody to get off the water.
 fall+b: It was this time of year that my mum sailed. I'm all right. I just hammer a bit louder.
-fall+c: [sad]It's the day that we lost him. Will you sit with me a while? You don't need to say anything. You're good at that.
+fall+c: [sad+rain]It's the day that we lost him. Will you sit with me a while? You don't need to say anything. You're good at that.
 winter+a: Ice on the ropes. I've got gloves with no fingers and fingers with no feeling.
 winter+b: Everybody asks what I do all winter. I build the thing they'll admire in spring.
 winter+c: I made you a pair of oars. Yes, for the wall. They're good ones, though. In case.
@@ -79,6 +79,7 @@ f.built_reed_blue: Wil asked me to look at his barge. I've never met a boat that
 thx.like: [happy]Look at that. And I was going to have a boring day.
 thx.like: [happy]You know, you could just borrow money from me like everybody else. Thank you.
 thx.love: [love]You're going to make me say something soft, and there are people on this pier.
+f.frost_lamps: That was my harbour lamp up there in the vines. It's the furthest that it's ever been from the water. I was quite proud of it.
 == The One to Leave In :: Maren is building a boat that could take her away for good.
 - This boat's different from the others. She's got a proper keel and a dry locker, so you could take her anywhere. Even a long way.
 - I've not told people that part. They'd all get kind about it.
@@ -135,6 +136,6 @@ thx.love: [love]You're going to make me say something soft, and there are people
 == The Compass :: Ten years on, Maren knows which way her compass points.
 - Remember that tin with the coach fare? I found it behind the paint. I'd forgotten all about it.
 - So I counted it, finally. It's enough to get exactly as far as Saltreach. All those years, I couldn't even have afforded to go properly.
-? What will you spend it on? > +50 > [happy]It's for a bench, for the end of the pier. There'll be room on it for you, me, Nettie and one rude gull.
+? What will you spend it on? > +50 > [happy+sun]It's for a bench, for the end of the pier. There'll be room on it for you, me, Nettie and one rude gull.
 ? You didn't need it. > +50 > [love]No. I thought I was saving up to leave. Turns out I was only waiting for somebody to stay for.
 - Come on. The tide's going out, and for once I'm quite happy to let it go without me.

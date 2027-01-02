@@ -157,7 +157,7 @@ pub fn run(g: &mut Game, inp: &Input, ptr: Option<(i32, i32)>) {
     g.view.tick(inp.dt, &g.w);
     g.view.hide_player = true;
     g.view.draw(&g.w, &mut g.atlas, &mut g.frame, t, inp.dt, None);
-    let (vw, vh) = (g.frame.w, g.frame.h);
+    let (vw, vh) = (g.frame.uw, g.frame.uh);
     let mut next = page.clone();
     let mut act = None;
     let tm = &mut g.title;

@@ -691,6 +691,7 @@ impl World {
             "rank" => self.rank(),
             "floor" => self.deepest,
             "museum" => self.museum.len() as u32,
+            "rows" => self.rows_planted(),
             "friends" => self.npcs.iter().filter(|n| n.hearts() >= 4).count() as u32,
             k => self.stat(k),
         };

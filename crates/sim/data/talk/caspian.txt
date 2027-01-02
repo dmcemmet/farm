@@ -43,7 +43,7 @@ sat: I played at the market. Zephyrine paid me with a button. It's a *magnificen
 inn: Welcome to my palace! I'm two years behind on the rent, and I've never been happier.
 inn+b: This next one goes out to a certain farmer. It's a waltz. It's about manure.
 inn+c: I've played bigger rooms. I've never played one that I wanted to sit down in afterwards.
-party: [happy]Up! Up! On your feet! If I see a single toe that isn't tapping, I'll play the lament!
+party: [happy+notes]Up! Up! On your feet! If I see a single toe that isn't tapping, I'll play the lament!
 party+c: [love]I wrote this one for you. I'm not going to say so. I'm going to look at the ceiling, and you're going to know.
 dark: I keep asking for the old lantern song, and they all remember the tune, and then their eyes slide off it like rain.
 lit: They sing it now, the lantern song! Hesper taught me the last verse, and I've never had to work so hard to keep my voice level.
@@ -136,4 +136,4 @@ thx.love: [love]I had a joke ready, and it's gone. Look what you've done. Thank 
 - I have a confession, and I have a purse. In that order.
 - Twelve years ago, I told Dot that I'd be staying for one night, and I never settled up. So today I went down to the desk and paid for it. One night, in full.
 ? What did she say? > +50 > 'Will you be wanting another, love?' And I said, 'Yes, please.' [love]And she wrote it down. So that's tomorrow arranged. That's how you do it. I had no idea it was so simple.
-? And the rest of the bill? > +50 > [happy]I asked her for the rest, and she said that it was never on the bill. So I went out and I sat on the step, and I didn't write down one word of it. I just had it.
+? And the rest of the bill? > +50 > [happy+sun]I asked her for the rest, and she said that it was never on the bill. So I went out and I sat on the step, and I didn't write down one word of it. I just had it.

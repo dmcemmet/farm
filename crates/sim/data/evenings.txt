@@ -137,6 +137,9 @@ wil: On the barge I eat with one hand. I don't know what to do with the other on
 [supper.joan]
 joan: [happy]Bend your knees and take the other handle. I've brought the whole pot. You do the talking, I've sung all day. = [happy]Ugnij kolana i łap za drugie ucho. Przyniosłam cały garnek. Gadaj ty, ja śpiewałam od rana.
 joan: There were five of us, and one table, and whoever spoke lost their potato. I still eat with an elbow out. Mind yourself. = Było nas pięcioro przy jednym stole. Kto się odezwał, tracił ziemniaka. Do dziś jem z łokciem na zewnątrz. Uważaj.
+[supper.clem]
+clem: I've brought a pie. I've followed the recipe exactly, so it's the recipe's fault. Can I sit there, or is that somebody's? = Przyniosłam zapiekankę. Zrobiłam dokładnie według przepisu, więc gdyby co, to wina przepisu. Mogę tu usiąść, czy to czyjeś miejsce?
+clem: [happy]At the bank we ate at our desks, facing the same way. I never knew what anybody had in theirs. What have you got in yours? = [happy]W banku jedliśmy przy biurkach, wszyscy twarzą w tę samą stronę. Nigdy nie wiedziałam, kto co ma. A ty co masz?
 
 [gate.1]
 *: The list says that it's your night. There's a lamp, and a blanket that smells of somebody's dog. = Na liście wypadła twoja noc. Jest lampa i koc, który pachnie czyimś psem.

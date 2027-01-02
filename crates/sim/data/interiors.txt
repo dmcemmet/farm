@@ -704,3 +704,20 @@ style=cottage
 #...DD.....###########
 use J=piano*3 H=fivehooks*2 l=rocker a=armchair:2 N=nightstand V=drawers:1 P=portrait:1 W=washtub*2 B=washstand q=privy
 spots 0=bed_joan:b 1=piano 3=hearth:c 2=wc 5=wash 6=table:c
+
+[presshouse]
+style=cottage
+#############################
+##Y##L##w#o#s##w###w##w##w###
+#...............#.0.N...V...#
+#.......3....l..#...........#
+#P..........rrrr=...rrrr....#
+#...........rrrr#...rrrr....#
+#4..........rrrr#.1......k..#
+#...............#############
+#T.......ctt....=...........#
+#........6tt....#...5B....2.#
+#.7......ctt..bb#.W.......q.#
+#bb..DD......pbb#############
+use Y=yearrack:0*2 L=lastrack:0*3 P=winepress*2 T=treadtub*3 b=barrel l=rocker N=nightstand V=drawers:1 k=dresser*2 W=washtub*2 B=washstand q=privy
+spots 0=bed_clem:b 1=books 3=rack 4=press 7=tub 2=wc 5=wash 6=table:c

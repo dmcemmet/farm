@@ -88,6 +88,7 @@ f.built_reed_rest: I'm going to need another ROOM. They've all brought things! T
 thx.like: [happy]I'd love to know who had this before you. Everything's had somebody.
 thx.like: [happy]That's my afternoon gone. Happily gone. Thank you.
 thx.love: [love]I'm writing your name on the label. Your whole name. In the good ink.
+f.hill_found: Thirty years of dust, and I wasn't there! And they'd WIPED one! I've forgiven them. I've very nearly forgiven them.
 == A Night Without a Page :: Juniper is looking for a night that's missing from the records.
 - May I show you something? This is the town ledger. It's got every day for two hundred years in it, with the weather, the births and the lost pigs.
 * She turns to a page. The stub of another page sticks up beside it, cut very cleanly.

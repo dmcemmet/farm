@@ -58,10 +58,11 @@ pub struct Extra {
 }
 
 /// People who pass through a story without moving in.
-pub const STRANGERS: [(&str, &str, &str); 13] = [
+pub const STRANGERS: [(&str, &str, &str); 14] = [
     ("pell", "Mrs Pell", "skin:e4bc9c hair:bun haircol:b8b0a8 eye:5a6a5a top:vest topcol:9a6a44 under:f0e8d4 bottom:4a4644 acc:glasses,square,wrinkles,pencil,tilt-2,soft build:stout"),
     ("captain", "Captain Wray", "skin:a8704c hair:braid haircol:c8c4bc eye:4a6a6a top:coat topcol:6a3a34 under:f0e8d8 bottom:3a3a3c acc:hat_captain,earrings,square,keen,wrinkles,tilt2,smirk build:tall"),
     ("surveyor", "Mr Plimm", "skin:f0d0b4 hair:swept haircol:6a5a4a eye:5a6a6a top:coat topcol:6a6e68 under:f4f0e4 bottom:4a4a48 acc:glasses,bowtie,pencil,long,tilt-2,shy build:lanky"),
+    ("tipping", "Mr Tipping", "skin:e8c4a4 hair:balding haircol:8c8880 eye:5a6a6a top:coat topcol:5c6460 under:f4f0e4 bottom:44464a acc:hat_top,glasses,bowtie,long,tilt3,soft build:lanky"),
     ("ada", "Ada Marlow", "skin:d8a888 hair:bun haircol:8a7a6a eye:4a6a5a top:coat topcol:5a7a6a under:f0e4cc bottom:4a4440 acc:scarf,satchel,round,wrinkles,tilt3,wistful build:adult"),
     ("elsie", "Elsie Marlow", "skin:e0b494 hair:pigtails haircol:a87a48 eye:4a6a5a top:dress topcol:c87850 under:f4ecd8 bottom:c87850 acc:freckles,gaptooth,roundeyes,round,tilt-4,grin build:child"),
     ("thomas", "Thomas Marlow", "skin:d8a888 hair:balding haircol:b0a898 eye:5a6a5a top:vest topcol:7a6a4a under:f0e8d4 bottom:4a4440 acc:beard,hat_flat,round,bignose,tilt2,soft build:stout"),
@@ -194,6 +195,17 @@ impl World {
                 }
             }
             "year>=" => self.year() >= a.parse().unwrap_or(99),
+            // how far the vineyard has come: rows cleared or planted, and years in the rack
+            "hill" => {
+                let (k, n) = a.split_once(':').unwrap();
+                let have = match k {
+                    "cleared" => self.rows_cleared(),
+                    "planted" => self.rows_planted(),
+                    "bearing" => (0..11).filter(|i| self.bears(*i)).count() as u32,
+                    _ => self.hill.wine.len() as u32,
+                };
+                have >= n.parse::<u32>().unwrap()
+            }
             "rank" => self.rank() >= a.parse().unwrap_or(99),
             "hour" => {
                 let (x, y) = a.split_once('-').unwrap();

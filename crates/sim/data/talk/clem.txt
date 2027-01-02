@@ -1,0 +1,128 @@
+a: Hello. I'm not in the way, am I? You'd say if I was.
+a: I've made a list of everything that I don't know. I've had to buy another notebook.
+a: I got up at six on PURPOSE. Nobody made me. I don't know what's happening to me.
+a: I used to have a window with a wall outside it. Now it's got a whole town in it, and a sea.
+a: People here say 'see you tomorrow', and then they do.
+a: How many hours do you sleep? | About seven, if I'm good. > +5 > Seven. That's respectable. I'm writing that down, under 'farmers'. | I've fallen over in a field before now. > +5 > On PURPOSE? No. No, I see. I'll put a blanket in the shed.
+a+morn: Good morning. I've been up to the top and back, and I only sat down twice.
+a+noon: I've got bread and cheese. I've got it every day, and I haven't got tired of it yet. I'm keeping an eye on that.
+a+eve: I'm just looking. That's allowed, isn't it? At the end?
+a+rain: Is this good rain, or bad rain? I know that there's a difference. I don't know which one it is.
+a: My shoes were the wrong shoes. All of them. I've had some boots off Mina, and now I walk like somebody else.
+b: Savings on Mondays. That was the nice day. Somebody would come in with a jar, and we'd count it, and it was always a bit more than they'd thought.
+b: There were four of us behind the glass. In nine years I never found out what Maurice's voice sounded like when he wasn't saying 'next'.
+b: I pruned a row this morning and it took me two hours, and then I thought that I'd done the wrong one. I hadn't. But I did think so.
+b: I've written to my mother. I said, 'I've taken a place in the country.' It's not a lie. It's just very short.
+b: Hollis came up to look at Bailiff's feet. He talked to her the whole time, and he said about four words to me. I thought that it was very professional.
+b: Silas says good night to me when he gets to the bottom lamp. I say it back. You can hear it all the way up here.
+b: I keep on reaching for the blotter.
+b: Bram mended the gate, and I asked for a bill, and he said, 'It's a gate.' I don't know how to enter that.
+b: I've never had a neighbour before. I had people who lived next to me.
+b: I asked Dot how much salt. She said, 'Enough.' I asked her how much was enough, and she took my hand and poured some in it.
+b: You know that feeling, when you've added up a column three times, and it's come out the same? I get that from looking at the posts.
+b: What did you miss, when you first came? | The bakery by the station. > +8 > With the almond things! Oh, don't. I'd walk there. I'd walk there NOW. | I kept waiting to. > +8 > Yes. Me too. I've put an hour aside for it, on Sundays, and I keep on using it for something else.
+b: Nettie told me that I hold a rope like a handbag. And then she showed me. I've got it now. I've been tying things to things all morning.
+b: I was top of the class at long division, and there wasn't a prize. I've been a bit cross about that since I was nine.
+b: I can't tell whether Greta likes me. She gave me a hammer. Is that liking?
+b: The books are all by people who've got a man to do it for them. You can tell. They never once mention their knees.
+c: I said 'home' in a letter, and I meant here. I looked at it for quite a long time. I didn't cross it out.
+c: You never laughed at me. That first day, with the map. I've been meaning to say.
+c: If I'd stamped it, somebody would have bought it to put sheep on. I think about that sometimes, and then I go and hold a post.
+c: I've stopped being brave. I noticed on Thursday. I was just going to buy some string.
+c: You're the first number in my book. Under 'in case of fire'.
+c: I used to practise what I was going to say to people, on the way to work. I don't do that with you. I don't always know what I'm going to say until it's been said.
+c: Do you ever think about going back? | No. Not once. > +10 > No. I just wanted to hear somebody else say it. | Only to get my good umbrella. > +10 > There were eleven hundred and four when I last had to add them up. I'll help you look.
+spring+a: There's a bud on that one! There wasn't one yesterday. I know, because I looked.
+spring+b: They're crying. Did you know that they do that? Where you've cut them, in the spring. It only means that they've woken up.
+spring+c: I walk along in the morning and I say, 'Well done.' All the way along. It takes a while. I can't very well leave one out.
+summer+a: They grow while you're LOOKING. I turned round to sneeze, and it had got hold of my sleeve.
+summer+b: There's nothing to do but take the leaves off the side where the sun gets up. So I do that, and then I do it again tomorrow.
+summer+c: I slept up in the stone hut last night. I could hear everybody else not being awake.
+fall+a: Wasps. Nobody said a WORD about wasps.
+fall+b: You bite one, and you spit the pip out. And if it's brown, it's time. That's all there is. There's no number for it. It's just brown.
+fall+c: I've got purple hands. I shook hands with the mayor, and now he's got one too.
+winter+a: I thought that it'd be quiet, in the winter. But it's all sticks, and I've got to have a word with every one of them.
+winter+b: Two buds, and cut. Two buds, and cut. And then you look behind you, and there's a whole row that looks as if it's had its hair done for school.
+winter+c: I like it when you can see the lines. I like the leaves, of course I do. But I like the lines.
+mon: It's Monday. Somebody in Saltreach is emptying a jar on to a counter, and I hope that they're being nice about it.
+fri: I'm going down to the inn. I'm going to sit at a table with other people already at it.
+sun: I don't work on a Sunday. I walk about with my hands behind my back, and I look at everything that I'm not doing.
+hot: I've put my hat on Bailiff. She's eaten the brim. So we've both got half a hat.
+b: Percival asked me to come and teach them percentages. I did it with a cake. There was one left over, and there was very nearly a fight. It was the best lesson of my life.
+b: Oswin's asked if he can bring a hive up. He says that they'd like the view. I said, 'Do they look at it?' And he thought about it. He really did.
+b: Juniper wants the old bottles for the museum. When they're empty, she says. She came to check whether they were empty.
+b: I've got a pen that only does grapes. I don't know why. It's the same ink.
+b: That Caspian wrote a poem about my hill. It's got eleven verses. I think that he may have meant it as a compliment.
+b: I saw a shooting star and I wished for string. I needed string. I'm not sure that you're supposed to be so practical.
+c: Bailiff comes in at night now. She isn't allowed. I've told her. She brings her own blanket.
+c: I've worked out what the bank was like. It was like holding your breath, very tidily.
+a: Is it 'vine' when there's one of them, and 'vines' when there's two? Nobody's laughed yet, so I think that I've got it right.
+a: Someone's left me eggs. On the step. There's no note. Who do I owe?
+b+lit: You can see it from up here, the Lantern. It comes round every eleven seconds. I don't have a clock any more. I've got that.
+b+f.hill_shared: I've still got the list, the one with all the houses on it. I'm going to do it again, when there's enough. One on every step.
+b+f.hill_shared: Isolde comes up on a Thursday, and she doesn't help. She tells me that I'm doing it all exactly the way he did it, and then she eats my biscuits.
+b+f.hill_shared: I put Ansell's name back on the gate, under mine. I had to paint it smaller, but it's there.
+f.frost_lamps: I've still got eleven lamps here that aren't mine. Nobody will say whose they are. I think they're leaving them on purpose.
+c+f.frost_lamps: I always thought that if something went wrong in the night, you dealt with it by yourself, and quietly. And then you all came up the lane. In your SLIPPERS.
+b+f.frost_lamps: I still wake up at the cold end of the night. Then I remember that I've only got to ring the bell. So I go back to sleep.
+f.built_reed_rest: Hobb wanted to know if you could grow vines in a fen. I said no. And he said, 'Good,' and he bought a bottle.
+f.hunter_stays: The tall gentleman with the swords tried the vinegar. He said, 'I have drunk worse, and it was to keep me alive.' I've asked if I can put that on the label.
+y4: They had me add up the votes for the road. It's the most exciting sum that I've ever done. I did it twice, so that it'd last.
+y6: There's a Marlow bottle. I've kept it back for them all this time. I gave it to Thomas, and he didn't say anything, he just held on to it.
+y7: It's so dry. But they don't mind, the old ones. I asked Hesper, and she says that their feet are in the next parish.
+y8: Ninety! I've got one from the year that Hesper was eighty-seven. It isn't a very good one. She says that it wasn't a very good year.
+y9: Poppy asked me how you leave a place. I said that you write it all out first, and then you don't use it.
+y10: Ten years. I came up that lane in the third one. I've got it ruled in, in red.
+thx.like: [happy]Oh! That's so kind. I'll put it where I can see it.
+thx.like: [happy]Is it my birthday? It isn't, is it? I did check.
+thx.love: [love]How did you KNOW? No, don't tell me. I'm going to put it down as a mystery.
+== Nine Years, Four Months :: Clem told you about the bank.
+- It was nine years and four months. I was never late. They gave me a clock for it, and I thought, 'But I'm the one person who doesn't need it.'
+- I had a stool, and a lamp, and a stamp. It's a good stamp. It goes 'tok'. You'd hear it going all down the row. Tok. Tok. Like rain getting started.
+? Did you like it there? > +25 > I did, you know. That's what nobody tells you. You can like a thing, and be good at it, and it can still not be yours.
+? What made you read that one? > +25 > It had a drawing on the back. Somebody had done the steps, very small, with a pencil. He needn't have. It isn't worth any more with a drawing on it.
+== Sums at Night :: Clem does the accounts when she can't sleep.
+- I do the accounts when I can't sleep. They don't balance, but it's very soothing to watch them not do it.
+* She shows you the book. It's ruled in red. Under 'Money in' there are two lines. Under 'Money out' there's a page and a half, and a small drawing of a goat.
+? What's that one? 'One window, gone through by B.' > +25 > She saw another goat in it. I did try to explain.
+? You've got a column with no name on it. > +25 > That's for things that I don't know how to enter. Bram's gate. The eggs. You, mostly. It's nearly full.
+== Chapter One :: Clem threw a book at a wall. :: y3
+- I've read book one again, and I've thrown it at a wall. I've never thrown a book. I went and said sorry to it.
+- It says, 'Choose a gentle slope, with a southerly aspect and a good road.' I HAVE a slope! It chose ME!
+? What does the last page say? > +30 > 'In conclusion, patience.' [happy]He could have put that on the front, and saved me four shillings.
+? Write one yourself. > +30 > ...'Chapter one. Brambles.' Ha! 'Chapter two. Further brambles.' 'Chapter three. Ask next door.' No, that's good. I'd read that.
+== What Her Mother Said :: Clem told her mother the truth about the hill.
+- I told my mother. The whole of it. I put it all in the letter, even the nine hundred. And then I didn't sleep for four days.
+- She's written back. It's one line. She's put, 'Your grandfather kept a pig in the bath.'
+? What does that mean? > +30 > I don't KNOW! I've been over it and over it! [happy]I think it means that it's all right. I think it means that we've always been like this, and nobody was going to mention it.
+? Is she coming to see it? > +30 > In the spring. She's asked if she needs boots. I said yes. I said it straight away. I didn't even tell her to bring nice ones.
+== Two Buds :: Clem cut back a vine that was doing well.
+- It was the best one on the row, and it says that you've got to cut it. All of it. Everything that it did last year. I stood there for an hour with the knife.
+- And I thought, 'But it WORKED so hard.'
+? And what did you do with it? > +35 > I said sorry, and I did it. And it's come back twice as good. [sad]I don't think that I like that. I think it's true, but I don't think that I like it.
+? You could have left it one year. > +35 > I did, with the one on the end. I couldn't face it. It's got enormous, and it's very happy, and it hasn't got a single grape on it. I go and see it on Sundays.
+== The Drawing on the Back :: Clem found out who drew the steps on the deed. :: f.hill_shared
+- You remember that there was a drawing on the back of the deed? With the steps? Isolde's seen it. I'd got what was left. Bailiff only ate the front.
+- She said, 'That's ours. That's me and Odile.' They'd drawn it for him when they were nine and eleven. And he'd taken it to the bank with him, when he handed the place in.
+? So that's why you read it. > +35 > It is. I had the stamp in my hand, and there were two little girls sitting on the top step, waving. I thought that it was just a smudge.
+? Where is it now? > +35 > On the wall, over the stove, where I can see it. They're waving at the kettle.
+== The Jar :: A man came from Saltreach to see whether Clem was all right.
+- Maurice came. From the bank. He'd got on a coach. He stood in my yard in his bank shoes, and he said, 'We wondered if you were all right.'
+- I'd never heard him say a whole sentence. He's got a LOVELY voice. He sings in a choir. Nine years, and there was glass in the way.
+? What did you show him? > +35 > All of it. He went up all sixty-six, in those shoes. And at the top he said, 'Next.' [happy]It was a JOKE! He'd made a joke! We had to sit down!
+? Did he bring you anything? > +35 > They'd had a jar on the counter. Since I left. It said 'Miss Thrupp, in case.' It was forty-one again. I don't know if they knew.
+== One on Every Step :: Clem left a bottle at every house in the town. :: f.hill_shared y5
+- I did it. Last night. I borrowed the handcart, and I went round after Silas. One on every step. I did it all with my shoes off, so that nobody would hear.
+- I'd done the labels. I'd put something on each of them. I was up until three.
+? What did you put on Barnaby's? > +40 > 'For the boy who fell in the vat. Please do it again.' I could hear him laughing from the fountain. And I was HIDING. I had to hold on to the handcart.
+? What did you put on mine? > +40 > You haven't looked? It's behind the milk. [love]It says, 'Ask next door.'
+== Not for Sale :: Somebody offered Clem nine times what she'd paid.
+- There's been a letter. It's a wine merchant, and he'd like to buy it. He's put a number. It's a great deal of number.
+* She shows you. She has checked it with a pencil, at the side, and underlined it. It's right.
+? What did you write back? > +40 > I wrote out a proper answer, in three paragraphs. And then I tore it up, and I wrote, 'No, thank you. It's where I live.' It's the best letter that I've ever done. It's got no sums in it at all.
+? Were you tempted? > +40 > For as long as it takes to read it. And then Bailiff sat on my foot. I think that she was making a point.
+== Late :: Clem told you what she was afraid of.
+- I was twenty-seven when I came up that lane. And I thought, 'I'm too late.' I thought that people who do things start when they're little. I thought that everybody else had been given the instructions.
+- And there was somebody standing there with a hoe, and mud up to here, who'd started from nothing at all. And you said, 'With one row.'
+? It was all that I knew. > +50 > It was all there WAS. I've read all eleven books. That's the only bit that was missing out of them.
+? You'd have done it anyway. > +50 > No. I'd have gone home on the four o'clock, and stamped it. [love]I'm going to say thank you now, and I'd like you not to make a joke. Thank you. ...There. Now you can make one.

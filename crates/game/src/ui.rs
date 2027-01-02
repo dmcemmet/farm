@@ -199,11 +199,14 @@ impl Focus {
 }
 
 impl<'a> Cx<'a> {
+    // the interface has a size of its own
+    #[allow(clippy::misnamed_getters)]
     pub fn w(&self) -> i32 {
-        self.f.w
+        self.f.uw
     }
+    #[allow(clippy::misnamed_getters)]
     pub fn h(&self) -> i32 {
-        self.f.h
+        self.f.uh
     }
     // ---- primitives ----
     pub fn sprite(&mut self, tag: &str, n: &[u32], f: impl FnOnce() -> Img) -> Sp {
@@ -211,7 +214,7 @@ impl<'a> Cx<'a> {
     }
     /// An illustrated bust, painted at the density of the screen. `arch` trims it to a portrait frame.
     pub fn face(&mut self, look: &sim::data::Look, mood: &str, x: i32, y: i32, arch: bool) {
-        let d = density(self.f.scale);
+        let d = density(self.f.ui_scale);
         let k = key("face", &[key(&format!("{look:?}"), &[]) as u32, key(mood, &[]) as u32, d as u32, arch as u32]);
         let s = self.atlas.get(k, || {
             let mut m = art::bust::portrait(look, mood, d);

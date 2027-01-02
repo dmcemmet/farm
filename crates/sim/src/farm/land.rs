@@ -79,7 +79,7 @@ impl World {
 
     /// First-day scatter of trees, stones, weeds and grass.
     pub fn populate(&mut self) {
-        self.scatter(&[MapId::Farm, MapId::Forest, MapId::Town, MapId::Mountain, MapId::Hush, MapId::Fen]);
+        self.scatter(&[MapId::Farm, MapId::Forest, MapId::Town, MapId::Mountain, MapId::Hush, MapId::Fen, MapId::Hill]);
         // where Barnaby is waiting on the first morning
         if let Some(o) = self.objs.get_mut(&MapId::Farm) {
             o.retain(|p, _| !((36..=51).contains(&p.0) && (22..=25).contains(&p.1)))
@@ -104,6 +104,7 @@ impl World {
             (MapId::Fen, 0.05, 0.0, 0.02, 0.02, 0.06, 0.0),
             (MapId::Town, 0.035, 0.0, 0.01, 0.006, 0.03, 0.0),
             (MapId::Mountain, 0.05, 0.05, 0.01, 0.01, 0.02, 0.0),
+            (MapId::Hill, 0.06, 0.02, 0.01, 0.01, 0.05, 0.0),
         ] {
             if !areas.contains(&id) {
                 continue;
@@ -435,6 +436,7 @@ impl World {
             (MapId::Fen, 4, 11),
             (MapId::Town, 3, 7),
             (MapId::Mountain, 3, 9),
+            (MapId::Hill, 2, 6),
             (MapId::Beach, 3, 8),
             (MapId::Cove, 2, 6),
             (MapId::Farm, 1, 4),

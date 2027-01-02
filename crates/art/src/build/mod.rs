@@ -5,6 +5,7 @@ use std::f32::consts::PI;
 
 mod farmstead;
 mod flowers;
+mod hill;
 mod listening;
 mod outskirts;
 mod plots;
@@ -1116,6 +1117,7 @@ pub fn height(kind: &str) -> Option<i32> {
         "greenhouse" => 122,
         "storehouse" => 106,
         "workshed" => 102,
+        "presshouse" => 120,
         _ => return None,
     })
 }
@@ -1154,6 +1156,7 @@ fn heights_are_right() {
         "greenhouse",
         "storehouse",
         "workshed",
+        "presshouse",
     ] {
         assert_eq!(height(k), building(k, 0, 0, false).map(|b| b.0.h), "{k}");
     }
@@ -1249,6 +1252,7 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "greenhouse" => (8, 5, 30, 3),
         "storehouse" => (7, 4, 30, 3),
         "workshed" => (6, 4, 26, 2),
+        "presshouse" => (10, 5, 28, 6),
         _ => return None,
     };
     let (w, h) = (fw * 16 + 16, fh * 16 + up + 12); // the front wall has to be taller than the people
@@ -1285,6 +1289,7 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
         "greenhouse" => plots::greenhouse,
         "storehouse" => plots::storehouse,
         "workshed" => plots::workshed,
+        "presshouse" => hill::presshouse,
         _ => farmstead::barn,
     };
     raise(&mut b, &lot);

@@ -104,7 +104,7 @@ thx.love: [love]Oh, now you've done it. I've gone right off the note.
 - I'd got a letter to her, half done. I was going to say that I was sorry we'd gone. And then I had a card from Hobb. 'Bess died. All else well.'
 * She picks up a shoe, and looks at it, and puts it down again.
 ? What would she say to you now? > +35 +hobb:15 > 'You took your TIME, Joan Withy.' And she'd have the kettle on before I'd got one foot in.
-? Bang on it. > +35 +hobb:15 > - ...Shall I? // * She does, three times, as hard as she can. // * It's quiet. And then, a long way off across the green, somebody very carefully bangs back. // - [surprised]That's HOBB! He's found a shoe! [happy]Oh, she'd have laughed like a DRAIN!
+? Bang on it. > +35 +hobb:15 > - ...Shall I? // * She does, three times, as hard as she can. // * It's quiet. And then, a long way off across the green, somebody very carefully bangs back. // - [surprised+stars]That's HOBB! He's found a shoe! [happy]Oh, she'd have laughed like a DRAIN!
 == Four Words :: Joan can't remember the second verse. :: f.built_reed_chapel
 - 'The Maid of the Lock.' The first verse is her hair, and the third verse is the drowning. And the second one starts, 'He brought to her...' And then it's just a hole.
 - I've asked everybody. Hobb says that it was eels. He WOULD.

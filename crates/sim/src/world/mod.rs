@@ -365,6 +365,9 @@ pub struct World {
     /// How much of Reedmere stands, worked out from `works`: see `reed.rs`.
     #[serde(skip)]
     pub reed: u8,
+    /// The vines on Ladder Hill, and the wine from them.
+    #[serde(default)]
+    pub hill: crate::hill::Hill,
     #[serde(skip)]
     pub ev: Vec<Ev>,
     #[serde(skip)]
@@ -451,7 +454,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 15;
+const VERSION: u32 = 16;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -560,6 +563,7 @@ impl World {
             fest_done: None,
             works: BTreeMap::new(),
             reed: 0,
+            hill: Default::default(),
             build_queue: None,
             cellar: false,
             last_summary: Summary::default(),
@@ -1059,6 +1063,9 @@ impl World {
             // the farmhouse has furniture that can be moved now, and Reedmere has been laid out afresh
             w.settle_house();
             w.settle_wilds(&[MapId::Fen])
+        }
+        if w.version < 16 {
+            w.scatter(&[MapId::Hill])
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

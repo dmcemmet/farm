@@ -5,7 +5,7 @@ pub fn find(v: &[(&'static str, &'static str)], id: &str) -> &'static str {
     v.iter().find(|k| k.0 == id).unwrap_or_else(|| panic!("wiki: nothing written about {id}")).1
 }
 
-pub const PEOPLE: [(&str, &str); 45] = [
+pub const PEOPLE: [(&str, &str); 46] = [
     ("maren", "Builds boats on Lampwater Beach that nobody has ordered yet. Her mother sailed out the year the Lantern went dark and couldn't find her way back. Shares a hut, and an unfinished argument, with Nettie."),
     ("rowan", "Bram's son, who carves owls and hides them. His mother Ilse made fiddles, and neither he nor his father has said her name in years."),
     ("sable", "Lives alone in the Whisperwood with herbs, a telescope and very little patience. She once found that a star was missing, and nobody would print it."),
@@ -51,9 +51,10 @@ pub const PEOPLE: [(&str, &str); 45] = [
     ("liss", "Hobb's granddaughter, who is fifteen and has never been into the town. She makes pipes out of reeds and knows half of a tune."),
     ("wil", "Hobb's son and Liss's father, who steers a coal barge and says very little. He comes home when his old house is mended."),
     ("joan", "She sang in Reedmere before the flood, and in a laundry in Saltreach after it. She comes home when her house is mended, with a piano."),
+    ("clem", "A clerk from the bank in Saltreach who bought a vineyard without seeing it. She's up on Ladder Hill at weekends from the third spring, and moves in when [the press house](@/vineyard.md) has a roof. Knows everything that there is in books about wine."),
 ];
 
-pub const PLACES: [(&str, &str); 46] = [
+pub const PLACES: [(&str, &str); 48] = [
     ("farm", "Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the town leaves from the east side and the path to the Whisperwood from the south."),
     ("farmhouse", "A kitchen, a bedroom and a hole in the roof. It has four repairs of its own, and Bram can make it bigger twice."),
     ("cellar", "Cool and dark, with a brick vault and room for two dozen casks. Bram digs it, and the hatch is on the left of the house. Wine and cheese get better down here if you leave them alone."),
@@ -100,6 +101,8 @@ pub const PLACES: [(&str, &str); 46] = [
     ("bluedoor", "The Sallows' own house, with the blue door. Wil lives in it, and has a brick under one leg of the bed, because the floor keeps still."),
     ("withys", "Joan Withy's house. There are five hooks by the stove, a blue cup on one of them, and a piano that came on a coal barge."),
     ("stilts", "The last house in Reedmere, on legs. Hobb took the front door from the chapel, and there's hair all over the good armchair."),
+    ("hill", "Terraces, with a flight of sixty-six steps up the middle, north of your farm. The lane along the foot of it goes east to Hollow Ridge. There's a goat. What to do with the brambles is on [a page of its own](@/vineyard.md)."),
+    ("presshouse", "A long room with a screw press and a tub to tread in, where Clem lives. There's a rack for a bottle from every year, and your share of the wine stands beside it."),
 ];
 
 /// (event, what happens)
@@ -215,7 +218,7 @@ pub const SCENES: [(&str, &str); 109] = [
     ("built_reed_rest", "Every house in Reedmere has a lamp in the window, and Hobb counts."),
 ];
 /// The rest of the scenes, which come late.
-pub const LATE: [(&str, &str); 14] = [
+pub const LATE: [(&str, &str); 31] = [
     ("page_1", "Bram has found a biscuit tin under your slates."),
     ("page_2", "There's a knot in one of the new boards, and it lifts out."),
     ("page_3", "Why Odile boarded up the window that looks at the tower."),
@@ -229,6 +232,23 @@ pub const LATE: [(&str, &str); 14] = [
     ("nettie_count", "There are lamps all along the quay, one for each."),
     ("fifth_ship", "Captain Wray is asked to look behind her own wheel."),
     ("wren_percival", "Wren and Percival are married in the museum, with footnotes."),
+    ("late_gertrude", "Toby's oven has gone cold, and there are sixty loaves waiting."),
+    ("late_first_light", "Elsie Marlow wants to know whether she's on the list."),
+    ("late_dull", "There's a prize at the inn for the dullest thing that anybody did this week."),
+    ("late_umbrellas", "Mrs Pell is sitting by the fountain on a trunk, with a tag on her top button."),
+    ("late_bend", "Mr Plimm is only passing."),
+    ("late_case", "Poppy needs to know what goes on on a Wednesday."),
+    ("hill_comes", "Somebody at the top of the farm is asking a goat to stop eating the map."),
+    ("hill_goat", "The first row is clear, and the goat gets a name. There's still one vine alive, right at the top."),
+    ("hill_planted", "Hesper counts the steps, and remembers who used to live here."),
+    ("built_press", "Clem comes up the lane with one suitcase."),
+    ("hill_cave", "The press house is a yard shorter inside than it ought to be."),
+    ("hill_shared", "Everybody brings a chair, and Clem reads out the labels."),
+    ("hill_frost", "The buds are out, and it's two degrees."),
+    ("hill_picking", "Somebody has to get into the tub."),
+    ("hill_vinegar", "The first bottle is opened in front of people."),
+    ("hill_good", "So is the second."),
+    ("hill_deed", "Mr Tipping from the bank has a form to fill in."),
     ("roll_again", "Ten years on, Barnaby reads the names. Isolde answers to hers."),
 ];
 

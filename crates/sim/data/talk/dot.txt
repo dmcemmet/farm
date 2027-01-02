@@ -93,6 +93,7 @@ f.built_reed_oake: Nutmeg, and a bay leaf, and something ELSE. I've been four Su
 thx.like: [happy]You'll spoil us! Have you eaten? You haven't. Sit.
 thx.like: [happy]That'll cheer the whole bar up. Me first.
 thx.love: [love]Gus! Put the good plates out! No, not for you!
+f.vinegar_sold: I've sold out of pickled eggs twice, pet. I put 'Ladder Hill' on the jar, and now folk ask me which year.
 == The Empty Jug :: Dot is more tired than she lets anyone see.
 - Don't mind me, love. I'm only sitting down because the chair was there.
 - Do you know that I've not been further than the bridge in six years? I worked it out. I was doing the glasses.

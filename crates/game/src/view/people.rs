@@ -293,6 +293,13 @@ impl View {
                 c.light(x, y - 6, 34, 0xffc870, 190);
                 continue;
             }
+            if e.kind == "goat" {
+                let chew = (t * 2.0) as u32 % 2 == 1;
+                let sp = c.get("bailiff", &[chew as u32], || art::props::bailiff(chew));
+                c.shadow(e.x as i32, e.y as i32, 20);
+                c.push(e.y as i32, quad(sp, e.x as i32 - 12, e.y as i32 - 21));
+                continue;
+            }
             let sp = c.get("prop", &[k, 0, season as u32, fr, 1, 0], || art::props::prop(&e.kind, 0, season, fr as u8, true, ""));
             let bob = if matches!(e.kind.as_str(), "boat" | "rowboat" | "ship") && !w.frozen(w.p.map) {
                 ((t * 1.3).sin() * 1.4).round() as i32
@@ -413,8 +420,14 @@ impl View {
                 } else {
                     Self::person(c, &l, hash_look(&l), a.x, a.y, 0.0, a.dir, pose, false, None, None)
                 }
-                // the town, coming over the ice with a lamp each
-                if s.id == "fen_lamps" && !matches!(a.id.as_str(), "hobb" | "liss") {
+                // one each, out of Mrs Pell's trunk
+                if s.id == "late_umbrellas" && w.flag("umbrellas_out") && a.id != "isolde" {
+                    Self::brolly(c, i, a.x, a.y, &l)
+                }
+                // the town, coming over the ice with a lamp each, or up the hill on the night of the frost
+                if s.id == "fen_lamps" && !matches!(a.id.as_str(), "hobb" | "liss")
+                    || s.id == "hill_frost" && w.flag("frost_lamps") && s.night
+                {
                     let sp = c.get("handlamp", &[], art::props::handlamp);
                     let (x, y) = (a.x as i32, a.y as i32);
                     let dx = match a.dir {
