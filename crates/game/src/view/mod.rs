@@ -14,6 +14,7 @@ mod angling;
 mod animals;
 mod bits;
 mod duel;
+mod eel;
 mod fight;
 mod ground;
 mod light;
@@ -57,6 +58,9 @@ pub struct Num {
 }
 
 pub struct View {
+    /// Where the Bellkeeper's head has been, newest first, and which way you are from her.
+    trail: Vec<(f32, f32)>,
+    seen_x: f32,
     pub cam: (f32, f32),
     pub bits: Vec<Bit>,
     pub nums: Vec<Num>,
@@ -139,6 +143,8 @@ impl Default for View {
             snap: true,
             leaf_t: 0.0,
             hide_player: false,
+            trail: vec![],
+            seen_x: 0.0,
             busy: false,
             stir: false,
             now: 0.0,
@@ -336,7 +342,8 @@ impl View {
         (
             Some(id),
             if id.outdoor() { w.season() } else { 0 },
-            w.mine.as_ref().map_or(0, |m| m.floor) * (id == MapId::Mine) as u32,
+            (w.mine.as_ref().map_or(0, |m| m.floor) + w.drain_look() * 1000) * (id == MapId::Mine) as u32
+                + (id == MapId::Fen && w.flag("fen_low")) as u32,
             w.day * (id == MapId::Mine) as u32,
         )
     }
@@ -409,6 +416,7 @@ impl View {
                 let (m, season) = (w.ground(id).into_owned(), k.1);
                 self.redraw = Some((lifted, std::thread::spawn(move || art::terrain::bake(&m, season))))
             }
+            self.seen_x = w.p.x;
             self.busy |= self.redraw.is_some();
             if self.ahead {
                 self.look_ahead(w)

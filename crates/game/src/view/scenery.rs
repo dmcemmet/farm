@@ -258,6 +258,8 @@ impl View {
                             | "stall"
                     )
                 || matches!(k, "lamp")
+                || k == "sluicegate" && w.flag("sluice_shut")
+                || k == "culvert" && w.flag("sluice_open")
                 || lit && (matches!(k, "campfire" | "hunterfire") || k == "camp_fire" && w.camp())
                 || k == "buffet" && w.inn_party()
                 || k == "table" && id == MapId::Inn && p.var == 1;
@@ -440,6 +442,7 @@ impl View {
                 "cavelight" => {
                     c.light(x, y - 8, 52, [0xffb84a, 0x60e0f8, 0xa0f070, 0xff7838, 0xf0d898][m.biome.min(4) as usize], 190)
                 }
+                "drainlamp" => c.light(x, y - 10, 92, 0xffc078, 230),
                 "mineexit" => c.light(x, y - 8, 60, 0xd8ecff, 200),
                 "stairup" => c.light(x + 8, y, 64, 0xffc898, 110),
                 "window" if !dusk => c.light(x, y + 4, 34, 0xfff0d0, 60),
@@ -687,7 +690,8 @@ impl View {
         // the mine floor is strewn with rubble, bones, pools and lost tools
         if id == MapId::Mine {
             let m = w.map(id);
-            let swept = w.mine.as_ref().is_some_and(|m| m.kind == sim::mine::FloorKind::Under);
+            let swept =
+                w.mine.as_ref().is_some_and(|m| matches!(m.kind, sim::mine::FloorKind::Under | sim::mine::FloorKind::Sluice));
             for y in c.cy / 16 - 1..(c.cy + c.h) / 16 + 2 {
                 for x in c.cx / 16 - 1..(c.cx + c.w) / 16 + 2 {
                     let v = hash(x, y, 91 + m.biome);
@@ -1034,5 +1038,21 @@ impl Dc<'_> {
 
 pub(super) fn wall_prop(k: &str) -> bool {
     art::room::hung(k)
-        || matches!(k, "window" | "painting" | "wallshelf" | "cavelight" | "mineexit" | "bottles" | "dartboard" | "bigfish")
+        || matches!(
+            k,
+            "window"
+                | "painting"
+                | "wallshelf"
+                | "cavelight"
+                | "mineexit"
+                | "bottles"
+                | "drainwheel"
+                | "drainlever"
+                | "waterstaff"
+                | "drainmark"
+                | "paddle"
+                | "sluicegate"
+                | "dartboard"
+                | "bigfish"
+        )
 }

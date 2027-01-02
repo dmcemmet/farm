@@ -323,7 +323,7 @@ impl Game {
             return "festival";
         }
         if w.p.map == MapId::Mine {
-            return if w.mine.as_ref().is_some_and(|m| m.mons.iter().any(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead)) {
+            return if w.mine.as_ref().is_some_and(|m| m.mons.iter().any(|b| b.looms((w.p.x, w.p.y)))) {
                 if w.mine.as_ref().is_some_and(|m| m.kind == sim::mine::FloorKind::Under) {
                     "hunt"
                 } else {

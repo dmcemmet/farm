@@ -58,6 +58,8 @@ flowchart TD
   j_pails["Two Pails"]
   j_pipecase["A Coat for Seven Pipes"]
   s_fen_inn(["The Other Half of the Tune"])
+  s_sluice_cracks(["A Brick from the Lambs'"])
+  j_sluice_way["Tom Stone's Wheel"]
   j_fen_boat --> s_fen_lamps
   j_fen_posts --> s_fen_ice
   j_fen_way --> s_fen_opens
@@ -69,6 +71,7 @@ flowchart TD
   s_fen_lamps --> j_pails
   s_fen_lamps --> j_pipecase
   s_fen_lamps --> s_fen_inn
+  s_fen_lamps --> s_sluice_cracks
   s_fen_opens --> s_fen_found
   s_flame_ember --> s_flame_frost
   s_flame_frost --> s_isolde
@@ -78,6 +81,7 @@ flowchart TD
   s_isolde --> s_the_night
   s_rekindling --> j_visit
   s_rekindling --> s_isolde_visit
+  s_sluice_cracks --> j_sluice_way
   s_vesper_wakes --> j_seeds
   s_vesper_wakes --> s_fen_bell
   s_vesper_wakes -->|an offering| s_flame_root
@@ -115,6 +119,8 @@ flowchart TD
 | [Two Pails](notices.md#pails) |  | [Hobb](villagers/hobb.md), [Emeric](villagers/emeric.md) |
 | [A Coat for Seven Pipes](notices.md#pipecase) |  | [Liss](villagers/liss.md), [Edda](villagers/edda.md), [Caspian](villagers/caspian.md) |
 | *The Other Half of the Tune* | [The Lantern Rest](places.md#inn) | [Liss](villagers/liss.md), [Caspian](villagers/caspian.md), [Dot](villagers/dot.md) |
+| *A Brick from the Lambs'* | [Reedmere](places.md#fen) | [Hobb](villagers/hobb.md), [Liss](villagers/liss.md) |
+| [Tom Stone's Wheel](notices.md#sluice_way) |  | [Hobb](villagers/hobb.md), [Emeric](villagers/emeric.md), [Greta](villagers/greta.md) |
 
 ## Mr Varley, and what Silas kept
 
@@ -236,7 +242,7 @@ Scenes in italics, jobs plain. Everybody also has ten chapters of their own, whi
 | [Juniper](villagers/juniper.md) | *No More Buckets*, *The Tidal Flame*, *Rekindling*, *Goblet or Egg Cup*, *The Bottom Line*, *One and One*, *A Good One* | [Lost Property](notices.md#pages), [A Question for the Class](notices.md#bell), [Who Owns Lantern Head](notices.md#var_deed), [The Good Hat](notices.md#var_hat), [The Lamp by the Gate](notices.md#vault_key), [Past the Back Door](notices.md#hush_way) |
 | [Caspian](villagers/caspian.md) | *First Music*, *Requests*, *A Letter from His Sister*, *Forty-One Names*, *The Flood*, *The Straight Road*, *Ordinary Grey*, *Hesper Is Ninety*, *One and One*, *The Other Half of the Tune* | [A Rhyme for Wickmere](notices.md#rhyme), [Glasses](notices.md#jug), [A Coat for Seven Pipes](notices.md#pipecase) |
 | [Linnea](villagers/linnea.md) | *Most of a Fence*, *Somebody Makes the Doctor Tea*, *The Flood*, *The Straight Road*, *Half a Bucket* | [The Bottom Shelf](notices.md#stock), [Neighbours of the Four-Legged Kind](notices.md#hay), [Something to Mend With](notices.md#thread), [A Pot for Every Sill](notices.md#posy) |
-| [Emeric](villagers/emeric.md) | *The Mine Gate*, *Rekindling*, *Fancy Hinge*, *The Hot Springs*, *By the Light*, *That's Enough, Alder* | [Not a Horseshoe](notices.md#rose), [A Spring for a Clock](notices.md#tick), [The Good Hat](notices.md#var_hat), [Nine Posts](notices.md#fen_posts), [Two Pails](notices.md#pails) |
+| [Emeric](villagers/emeric.md) | *The Mine Gate*, *Rekindling*, *Fancy Hinge*, *The Hot Springs*, *By the Light*, *That's Enough, Alder*, *They Go All the Way Down* | [Not a Horseshoe](notices.md#rose), [A Spring for a Clock](notices.md#tick), [The Good Hat](notices.md#var_hat), [Nine Posts](notices.md#fen_posts), [Two Pails](notices.md#pails), [Tom Stone's Wheel](notices.md#sluice_way) |
 | [Barnaby](villagers/barnaby.md) | *Arrival*, *The Argument in the Square*, *A Night or Two*, *Bread, Mostly*, *Wren Comes Home*, *First Music*, *The Mine Gate*, *The Ember Flame*, *Rekindling*, *The Wedding*, *The Night*, *Barnaby's Letter*, *Forty-One Names*, *The Flood*, *The Straight Road*, *The Short Speech*, *The Count*, *The Marlows*, *Half a Bucket*, *Hesper Is Ninety*, *The Roll, Again*, *A Gentleman with Drawings*, *All Those in Favour*, *A Good One*, *Somebody Rang for a Boat* | [A Civic Matter (Beans)](notices.md#beans), [What People Think](notices.md#var_ask), [Who Owns Lantern Head](notices.md#var_deed), [There Is Still Room](notices.md#testament), [Three Without a Lid](notices.md#whispers), [Thirty-One Names](notices.md#fen_boat) |
 | [Hesper](villagers/hesper.md) | *The Argument in the Square*, *Lamps Lit*, *I Hope She Is Tall*, *First Music*, *The Ember Flame*, *Rekindling*, *The Wedding*, *Barnaby's Letter*, *Forty-One Names*, *The Flood*, *The Short Speech*, *The Marlows*, *Ordinary Grey*, *Hesper Is Ninety*, *One and One*, *The Roll, Again*, *A Gentleman with Drawings*, *All Those in Favour*, *A Good One*, *That's Enough, Alder* | [A Rhyme for Wickmere](notices.md#rhyme), [Red, If You Have It](notices.md#wool), [A Notice, Written by a Moth](notices.md#seeds), [Wicks Wanted](notices.md#wicks), [Three Without a Lid](notices.md#whispers), [Two Swords](notices.md#hunter) |
 | [Dot](villagers/dot.md) | *Water in the Square*, *First Loaves*, *Rekindling*, *The City Letter*, *The Wedding*, *Barnaby's Letter*, *Forty-One Names*, *The Flood*, *The Short Speech*, *All Aboard*, *All Those in Favour*, *The Other Half of the Tune* | [Glasses](notices.md#jug), [What People Think](notices.md#var_ask) |
@@ -246,7 +252,7 @@ Scenes in italics, jobs plain. Everybody also has ten chapters of their own, whi
 | [Oswin](villagers/oswin.md) | *Ordinary Grey*, *All Aboard* | [A Friend for Neil](notices.md#neil), [For the Bees, Please](notices.md#bees), [Three Without a Lid](notices.md#whispers) |
 | [Poppy](villagers/poppy.md) | *Bread, Mostly*, *The School Bell*, *Rekindling*, *The Wedding*, *The Flood*, *All Aboard*, *One and One* | [HEROES WANTED](notices.md#quest), [Case Number Twelve](notices.md#case) |
 | [Bram](villagers/bram.md) | *The Argument in the Square*, *The Barn Stands*, *Rekindling*, *Ilse's Bench*, *Barnaby's Letter*, *The Marlows* | [Taste This](notices.md#taste), [Door Wants Doing](notices.md#pie) |
-| [Greta](villagers/greta.md) | *The Mine Gate*, *Rekindling*, *The Wedding*, *Barnaby's Letter*, *The Straight Road*, *Eleven Minutes*, *That's Enough, Alder*, *Friday Eels* | [Offcuts](notices.md#owl), [Bad Iron, Good Iron](notices.md#cup), [Overdue](notices.md#marks), [Something for Page Ninety](notices.md#bestiary), [Nine Posts](notices.md#fen_posts), [Thirty-One Names](notices.md#fen_boat) |
+| [Greta](villagers/greta.md) | *The Mine Gate*, *Rekindling*, *The Wedding*, *Barnaby's Letter*, *The Straight Road*, *Eleven Minutes*, *That's Enough, Alder*, *Friday Eels*, *They Go All the Way Down* | [Offcuts](notices.md#owl), [Bad Iron, Good Iron](notices.md#cup), [Overdue](notices.md#marks), [Something for Page Ninety](notices.md#bestiary), [Nine Posts](notices.md#fen_posts), [Thirty-One Names](notices.md#fen_boat), [Tom Stone's Wheel](notices.md#sluice_way) |
 | [Hollis](villagers/hollis.md) | *The Barn Stands*, *The Straight Road*, *Eleven Minutes*, *The Count*, *Half a Bucket*, *Ordinary Grey* | [A Civic Matter (Beans)](notices.md#beans), [Neighbours of the Four-Legged Kind](notices.md#hay), [Heavy Sort](notices.md#flour) |
 | [Edda](villagers/edda.md) | *Ordinary Grey* | [Red, If You Have It](notices.md#wool), [For the Bees, Please](notices.md#bees), [Something to Mend With](notices.md#thread), [A Coat for Seven Pipes](notices.md#pipecase) |
 | [Brother Alder](villagers/alder.md) | *The Frost Flame*, *Rekindling*, *Half a Bucket*, *Hesper Is Ninety*, *All Those in Favour*, *Lime on Your Boots*, *That's Enough, Alder* | [Lost Property](notices.md#pages), [Bad Iron, Good Iron](notices.md#cup), [Lights on the Ridge](notices.md#candle), [What People Think](notices.md#var_ask), [The Keepers Below](notices.md#temple), [Past the Back Door](notices.md#hush_way), [A Bell to the South](notices.md#fen_way) |
@@ -270,5 +276,5 @@ Scenes in italics, jobs plain. Everybody also has ten chapters of their own, whi
 | [Silas](villagers/silas.md) | *The Lamp by the Gate*, *There Is Still Room*, *A Good One* | [Wicks Wanted](notices.md#wicks), [The Lamp by the Gate](notices.md#vault_key), [There Is Still Room](notices.md#testament) |
 | [Magnus](villagers/magnus.md) |  | [A Pot for Every Sill](notices.md#posy) |
 | [Gideon](villagers/gideon.md) | *A Night or Two* | [Something for Page Ninety](notices.md#bestiary) |
-| [Hobb](villagers/hobb.md) | *The Knot*, *Milk in a Pan*, *Friday Eels*, *Somebody Rang for a Boat* | [Nine Posts](notices.md#fen_posts), [Two Pails](notices.md#pails) |
-| [Liss](villagers/liss.md) | *Three, and a Rest*, *The Knot*, *Friday Eels*, *Somebody Rang for a Boat*, *The Other Half of the Tune* | [A Coat for Seven Pipes](notices.md#pipecase) |
+| [Hobb](villagers/hobb.md) | *The Knot*, *Milk in a Pan*, *Friday Eels*, *Somebody Rang for a Boat*, *A Brick from the Lambs'*, *They Go All the Way Down* | [Nine Posts](notices.md#fen_posts), [Two Pails](notices.md#pails), [Tom Stone's Wheel](notices.md#sluice_way) |
+| [Liss](villagers/liss.md) | *Three, and a Rest*, *The Knot*, *Friday Eels*, *Somebody Rang for a Boat*, *The Other Half of the Tune*, *A Brick from the Lambs'*, *They Go All the Way Down* | [A Coat for Seven Pipes](notices.md#pipecase) |

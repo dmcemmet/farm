@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-55 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
+56 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -694,3 +694,16 @@ From [Greta](villagers/greta.md), from Spring 2, year 1.
 3. Bring Maren 6 hardwood, so that a boat can go on ice. *(Bring <img src="img/items/hardwood.png" alt="" width="24">&nbsp;[Hardwood](items.md#hardwood) ×6 to [Maren](villagers/maren.md))*
 
 **Reward:** 2000g, <img src="img/items/jam_cloudberry.png" alt="" width="24">&nbsp;[Cloudberry Jam](items.md#jam_cloudberry) ×3
+
+### <a id="sluice_way"></a>Tom Stone's Wheel
+
+From [Hobb](villagers/hobb.md), from Spring 2, year 1.
+
+> The gate under the hill has been open for thirty years, and the houses in Reedmere won't stand in the water for ever.
+
+1. Ask Emeric about his grandfather's wheel. *(Talk to [Emeric](villagers/emeric.md))*
+2. Bring Emeric 5 iron bars to mend the wheel. *(Bring <img src="img/items/iron_bar.png" alt="" width="24">&nbsp;[Iron Bar](items.md#iron_bar) ×5 to [Emeric](villagers/emeric.md))*
+3. Show Greta the wheel. *(Talk to [Greta](villagers/greta.md))*
+4. Go in at the brick arch by the landing in Reedmere, and shut the gate. Three wheels on the walls move the water, and where it stands decides where you can walk.
+
+**Reward:** 1500g, <img src="img/items/smoked_eel.png" alt="" width="24">&nbsp;[Smoked Eel](items.md#smoked_eel) ×3

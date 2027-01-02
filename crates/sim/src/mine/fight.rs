@@ -133,6 +133,16 @@ impl World {
         if m.hp > 0 {
             return;
         }
+        if k.id == "eel" {
+            self.xp(S_COMBAT, k.xp);
+            self.ev.push(Ev::Shake(1.0));
+            if let Some(m) = &mut self.mine {
+                m.mons.retain(|m| m.k().id != "eel");
+                m.shots.clear();
+                m.bolts.clear()
+            }
+            return self.eel_goes(x, y);
+        }
         m.dead = true;
         self.ev.push(Ev::Fx("poof", MapId::Mine, x, y - 6.0));
         self.ev.push(Ev::Bits(x, y - 6.0, k.col.0, 12));

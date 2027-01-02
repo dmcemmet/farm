@@ -810,3 +810,18 @@ b: I'll get my stick.
 [* *] f.fen_done
 a: How did we not see it? It's just there.
 b: I know. I go and look at it, some evenings.
+[hobb emeric] f.fen_low
+a: How much for the hinges?
+b: Don't be silly.
+a: I'll pay you in eels.
+b: I said, don't be silly.
+[liss pim] f.fen_low
+a: There's a FROG in the Teals' oven.
+b: Is it all right?
+a: It lives there. We knocked.
+[* *] f.fen_low
+a: Have you been down to see it?
+b: Twice. I took a broom.
+[* *] f.fen_low
+a: They say that it was forty feet long.
+b: It was twenty on Monday.

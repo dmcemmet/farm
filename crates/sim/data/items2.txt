@@ -214,3 +214,5 @@ moss_slippers|Listener's Slippers|Quest|0|0|moss_slippers|6c8c50|c0d090|They fou
 trophy_helm|Page Ninety|Quest|0|0|trophy_helm|a89878|e8dcc8|Gideon made it out of everything that wouldn't fit in the book.
 keepers_mantle|Keeper's Mantle|Quest|0|0|keepers_mantle|4c6478|e8c060|Alder wore it for thirty years. He says that it does better when it isn't worn alone.
 anvil|Anvil|Machine|300|0|anvil|666474|a8a8b8|Make your own swords and armour on it.
+sluice_wheel|Tom's Wheel|Quest|0|0|handwheel|8c8478|c87840|Two halves, and a seam of new iron down the middle.
+chapel_bell|Chapel Bell|Quest|0|0|churchbell|b8903c|f0d890|It says REEDMERE round the rim.

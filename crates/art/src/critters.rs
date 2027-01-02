@@ -314,6 +314,7 @@ pub fn animal(kind: &str, coat: u8, baby: bool, dir: Dir, f: u8) -> Img {
 pub fn monster(id: &str, f: u8) -> Img {
     match id {
         "unsaid" => crate::strzyga::strzyga("idle", f as u32 * 2),
+        "silter" if f == 9 => crate::beasts::beast(id, "hid", 0),
         "clod" if f == 9 => crate::props::rock(1, 0, 0),
         "deepclod" if f == 9 => crate::props::rock(3, 2, 0),
         _ => crate::beasts::beast(id, "move", f as u32 * 2),

@@ -18,7 +18,7 @@ fn waterline(im: &mut Img, x: i32, y: i32, w: i32, season: usize) {
 }
 
 /// Old thatch over rafters, going bald: the ridge, and as much of the slope as the water has left.
-fn sunkroof(var: u32, season: usize) -> Img {
+fn sunkroof(var: u32, season: usize, dry: bool) -> Img {
     let (w, h) = (72, 46);
     let mut im = Img::new(w, h);
     // how far up the water comes, and which end has given way
@@ -92,6 +92,9 @@ fn sunkroof(var: u32, season: usize) -> Img {
     if season == 3 {
         snow(&mut im, 4)
     }
+    if dry {
+        return im;
+    }
     // the outline closes it off at the foot, and the water has to open it again
     let (w, h) = (im.w, im.h);
     for y in h - 3..h {
@@ -102,7 +105,7 @@ fn sunkroof(var: u32, season: usize) -> Img {
 }
 
 /// The top of the chapel tower, with a slatted window where the bell used to speak.
-fn steeple(season: usize) -> Img {
+fn steeple(season: usize, dry: bool) -> Img {
     let (w, h) = (52, 96);
     let mut im = Img::new(w, h);
     let stone = rgb(0x9c968a);
@@ -158,9 +161,195 @@ fn steeple(season: usize) -> Img {
     if season == 3 {
         snow(&mut im, 4)
     }
+    if dry {
+        return im;
+    }
     let (w, h) = (im.w, im.h);
     im.rect(0, h - 3, w, 3, 0);
     waterline(&mut im, 9, h - 6, w - 18, season);
+    im
+}
+
+/// How far up the water used to come, on anything that stood in it.
+fn tide(c: u32, x: i32, above: i32) -> u32 {
+    let wob = (noise(x as f32 / 9.0, above as f32 / 20.0, 881) * 5.0) as i32;
+    match above + wob {
+        k if k > 31 => c,
+        30..=31 => mix(c, rgb(0xb0b494), 0.5),
+        k => mix(c, rgb(if k < 9 { 0x5c5444 } else { 0x5c6c4c }), if k < 9 { 0.62 } else { 0.42 }),
+    }
+}
+
+/// One of the nine, with all of itself showing.
+fn mudhouse(var: u32, season: usize) -> Img {
+    let roof = sunkroof(var, season, true);
+    let (w, wall) = (roof.w, 31);
+    let h = roof.h + wall - 6;
+    let mut im = Img::new(w, h);
+    let (x0, x1, y0) = (8, w - 8, h - wall);
+    let door = [0x4c6c88u32, 0x8c5040, 0x5c7448, 0x94804c, 0x6c6470, 0x447470, 0x80604c, 0x586c94, 0x8c7c68][var as usize % 9];
+    let beam = rgb(0x5c4c3c);
+    for y in y0..h - 1 {
+        for x in x0..x1 {
+            let daub =
+                tone(rgb(0xb4a888), (noise(x as f32 / 7.0, y as f32 / 5.0, var + 882) - 0.5) * 1.8 - ((x - x0) as f32 / 90.0));
+            // where the daub has gone, the laths are left
+            let hole = noise(x as f32 / 8.0 + var as f32 * 5.0, y as f32 / 7.0, 883) > 0.74;
+            let c = if hole { tone(rgb(0x84705c), if (x + y) % 3 == 0 { -1.6 } else { 0.0 }) } else { daub };
+            im.set(x, y, tide(c, x, h - y))
+        }
+    }
+    let post = |im: &mut Img, x: i32, y: i32, w: i32, hh: i32| {
+        for yy in y..y + hh {
+            for xx in x..x + w {
+                let c = tone(beam, if xx == x || yy == y { 0.7 } else { -0.2 } + (hf(xx, yy / 3, 884) - 0.5) * 0.8);
+                im.set(xx, yy, tide(c, xx, h - yy))
+            }
+        }
+    };
+    for x in [x0, x0 + 18, x1 - 21, x1 - 3] {
+        post(&mut im, x, y0, 3, wall - 1)
+    }
+    post(&mut im, x0, y0 + 13, x1 - x0, 2);
+    post(&mut im, x0, h - 4, x1 - x0, 3);
+    // the door, which stuck, and a window on either side with the shutters hanging
+    let dx = w / 2 - 6;
+    for y in h - 23..h - 1 {
+        for x in dx..dx + 12 {
+            let c = tone(rgb(door), if (x - dx) % 4 == 3 { -1.1 } else { 0.4 } + (hf(x, y / 4, 885) - 0.5) * 1.2);
+            im.set(x, y, mix(c, tide(c, x, h - y), 0.55))
+        }
+    }
+    im.rect(dx - 1, h - 24, 14, 1, tone(beam, 1.0));
+    im.rect(dx + 9, h - 12, 2, 2, rgb(0xb89858));
+    im.rect(dx - 2, h - 2, 16, 2, rgb(0x8c8478));
+    for (k, x) in [x0 + 5, x1 - 15].into_iter().enumerate() {
+        im.rect(x, h - 24, 10, 9, rgb(0x23282a));
+        im.rect(x, h - 24, 10, 1, tone(beam, 0.8));
+        im.rect(x + 4, h - 24, 1, 9, tone(beam, 0.2));
+        im.rect(x - 1, h - 15, 12, 1, tone(beam, 1.2));
+        let gone = hash(var as i32, k as i32, 886) % 3;
+        if gone != 0 {
+            // one shutter left, and that by one hinge
+            for j in 0..9 {
+                let lean = if gone == 2 { j / 3 } else { 0 };
+                im.rect(x - 3 + lean, h - 24 + j, 3, 1, tone(rgb(door), if j % 3 == 2 { -0.9 } else { 0.3 }))
+            }
+        }
+    }
+    // weed hanging where the water let go of it
+    for x in x0..x1 {
+        if hash(x, var as i32, 887) % 7 == 0 {
+            let n = 2 + (hash(x, 1, 887) % 6) as i32;
+            im.rect(x, h - 30 + (hash(x, 2, 887) % 3) as i32, 1, n, rgb(0x5c6c40))
+        }
+    }
+    let mut im = im.outlined();
+    im.blit(&roof, (im.w - roof.w) / 2, 0);
+    im
+}
+
+/// The whole of the chapel: the tower that was always there to see, and what it was the tower of.
+fn mudchapel(season: usize) -> Img {
+    let top = steeple(season, true);
+    let (w, more) = (top.w, 30);
+    let mut im = Img::new(w, top.h + more - 3);
+    let h = im.h;
+    let stone = rgb(0x9c968a);
+    for y in top.h - 6..h - 1 {
+        for x in 7..w - 7 {
+            let (row, off) = (y / 6, (y / 6 % 2) * 5);
+            let joint = y % 6 == 5 || (x + off) % 10 == 0;
+            let l = if x < 12 {
+                0.9
+            } else if x > w - 13 {
+                -1.1
+            } else {
+                0.1
+            };
+            let l = l + (hf((x + off) / 10, row, 811) - 0.5) * 1.1 + if joint { -1.0 } else { 0.0 };
+            im.set(x, y, tide(tone(stone, l), x, h - y))
+        }
+    }
+    // the door, in a round arch
+    for y in h - 25..h - 1 {
+        for x in w / 2 - 8..w / 2 + 8 {
+            let (dx, dy) = ((x - w / 2) as f32 + 0.5, (y - (h - 16)) as f32);
+            let d = if dy < 0.0 { (dx * dx + dy * dy).sqrt() } else { dx.abs() };
+            if d < 6.2 {
+                let c = tone(rgb(0x5c4c40), if x % 4 == 0 { -1.3 } else { 0.2 + (hf(x, y / 4, 888) - 0.5) });
+                im.set(x, y, c)
+            } else if d < 8.2 {
+                im.set(x, y, tone(stone, 1.0))
+            }
+        }
+    }
+    im.rect(w / 2 + 2, h - 11, 2, 2, rgb(0xb89858));
+    im.rect(w / 2 - 10, h - 3, 20, 2, tone(stone, 1.2));
+    let mut im = im.outlined();
+    im.blit(&top, (im.w - top.w) / 2, 0);
+    im
+}
+
+fn mudfence() -> Img {
+    let mut im = Img::new(34, 20);
+    for (x, h, lean) in [(3, 15, 1), (12, 11, 0), (21, 14, -2), (29, 8, 1)] {
+        for j in 0..h {
+            let y = 18 - j;
+            let c = tone(rgb(0x7c6c58), (hf(x, j / 3, 889) - 0.5) * 1.4);
+            im.rect(x + lean * j / h, y, 3, 1, tide(c, x, j + 4));
+            im.set(x + lean * j / h, y, tone(c, 0.7))
+        }
+    }
+    im.line(2, 8, 21, 10, rgb(0x6c5c4c));
+    im.line(2, 9, 21, 11, rgb(0x54483c));
+    im.line(12, 14, 31, 17, rgb(0x6c5c4c));
+    im
+}
+fn mudpump() -> Img {
+    let mut im = Img::new(18, 30);
+    let c = ramp(0x5c6c64);
+    im.rect(7, 8, 5, 20, c[1]);
+    im.rect(7, 8, 2, 20, c[3]);
+    im.rect(6, 5, 7, 4, c[2]);
+    im.rect(6, 5, 7, 1, c[4]);
+    im.rect(5, 26, 9, 3, c[1]);
+    im.rect(2, 13, 6, 2, c[2]);
+    im.rect(2, 15, 2, 2, c[1]);
+    im.thick(12.0, 8.0, 15.0, 19.0, 1.0, rgb(0x8c5c40));
+    im.ell(15.0, 19.5, 1.6, 1.6, rgb(0xa06c4c));
+    im
+}
+fn mudcart() -> Img {
+    let mut im = Img::new(36, 26);
+    for y in 8..17 {
+        for x in 2..29 {
+            let c = tone(rgb(0x7c6850), if (y - 8) % 3 == 2 { -1.2 } else { 0.3 } + (hf(x / 5, y, 890) - 0.5) * 1.2);
+            im.set(x, y, tide(c, x, 26 - y))
+        }
+    }
+    im.rect(2, 7, 27, 1, rgb(0xa08c70));
+    im.thick(28.0, 15.0, 35.0, 22.0, 1.2, rgb(0x6c5c48));
+    // half a wheel, and the rest of it is in the mud
+    for k in 0..40 {
+        let a = PI + k as f32 / 40.0 * PI;
+        im.rect((13.0 + a.cos() * 8.0) as i32, (23.0 + a.sin() * 8.0) as i32, 2, 2, rgb(0x54463a))
+    }
+    for a in [-2.6f32, -1.57, -0.6] {
+        im.line(13, 23, (13.0 + a.cos() * 7.0) as i32, (23.0 + a.sin() * 7.0) as i32, rgb(0x6c5c48))
+    }
+    for x in 6..18 {
+        im.rect(x, 5 + (hash(x, 1, 891) % 2) as i32, 1, 3, rgb([0xb09c60, 0x94804c][x as usize % 2]))
+    }
+    im
+}
+fn weedheap() -> Img {
+    let mut im = Img::new(18, 10);
+    for k in 0..26 {
+        let r = |i: i32| hf(k, i, 892);
+        let (x, y) = (2.0 + r(1) * 13.0, 3.0 + r(2) * 4.0);
+        im.line(x as i32, y as i32, (x + 2.0 - r(3) * 6.0) as i32, 8, rgb([0x5c6c40, 0x6c7c48, 0x4c5838][k as usize % 3]))
+    }
     im
 }
 
@@ -458,8 +647,14 @@ fn bulrush(season: usize, var: u32) -> Img {
 
 pub(super) fn draw(a: &Ask) -> Option<Img> {
     let im = match a.kind {
-        "sunkroof" => return Some(sunkroof(a.var, a.season)),
-        "steeple" => return Some(steeple(a.season)),
+        "sunkroof" => return Some(sunkroof(a.var, a.season, false)),
+        "mudhouse" => return Some(mudhouse(a.var, a.season)),
+        "mudchapel" => return Some(mudchapel(a.season)),
+        "mudfence" => mudfence(),
+        "mudpump" => mudpump(),
+        "mudcart" => mudcart(),
+        "weedheap" => weedheap(),
+        "steeple" => return Some(steeple(a.season, false)),
         "deadtree" => return Some(deadtree(a.season, a.var)),
         "bulrush" => return Some(bulrush(a.season, a.var)),
         "peatstack" => return Some(peatstack(a.season)),

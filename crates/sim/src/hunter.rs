@@ -181,7 +181,7 @@ impl World {
         self.ev.push(Ev::Note(SIGNS[k as usize % 3].into()))
     }
     /// The most that anything in the bag can do in a second.
-    fn best_blade(&self) -> f32 {
+    pub(crate) fn best_blade(&self) -> f32 {
         let v = self.p.inv.iter().flatten().filter(|s| crate::arms::is_weapon(s.id.key()));
         v.map(|s| self.blade_damage(s.id.key()) as f32 / crate::arms::blade(s.id.key()).map_or(crate::arms::PLAIN.dur, |b| b.dur))
             .fold(0.0, f32::max)

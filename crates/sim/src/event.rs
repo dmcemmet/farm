@@ -148,6 +148,7 @@ impl World {
             "seen" => self.seen_events.contains(a),
             "flag" => self.flag(a),
             "noflag" => !self.flag(a),
+            "thaw" => self.season() != 3,
             "season" => SEASONS[self.season()].eq_ignore_ascii_case(a),
             "day>=" => {
                 if self.day < 28 && a.parse::<u32>().unwrap_or(99) < 10 {
@@ -581,6 +582,7 @@ impl World {
                         self.give(Stack::new(it(w[0]), w[1].parse().unwrap()))
                     }
                 }
+                "take" => _ = self.p.take(it(w[0]), w[1].parse().unwrap()),
                 "flag" => {
                     if w[0] == "married" {
                         self.p.spouse = Some(self.stat("fiance") as usize - 1)

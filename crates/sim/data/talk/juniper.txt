@@ -83,6 +83,7 @@ f.hush_done: I've taken the cow off the map. I've framed it. It did its job for 
 f.hunter_stays: Everything I know about that reign is wrong, and I've got a PRIMARY SOURCE, and she eats toast! I haven't slept since Monday!
 f.hunter_done: I've changed the card. It says, 'Comb. Lent by Morwen, who'd like it to keep its lamp.'
 f.fen_done: There's an empty shelf in the museum now, with a label on it. It says 'Reedmere'. Hobb's going to tell me what belongs there. I'm not going to guess.
+f.fen_low: The school register was in the chapel, in a tin. Everybody was present. It's the last page, and everybody was present.
 thx.like: [happy]I'd love to know who had this before you. Everything's had somebody.
 thx.like: [happy]That's my afternoon gone. Happily gone. Thank you.
 thx.love: [love]I'm writing your name on the label. Your whole name. In the good ink.

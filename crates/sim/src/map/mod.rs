@@ -430,6 +430,12 @@ pub fn static_map(id: MapId) -> &'static Map {
     MAPS.get(&id).unwrap_or(&MAPS[&Void])
 }
 
+/// Reedmere once the gate is shut: the same ground, and a yard less water on it.
+pub fn low_fen() -> &'static Map {
+    static LOW: std::sync::LazyLock<Map> = std::sync::LazyLock::new(fen::low);
+    &LOW
+}
+
 /// Position of a `map.spot` reference.
 pub fn resolve_spot(s: &str) -> Option<(MapId, i32, i32)> {
     // "+1" is one step to the right of the spot, for whoever came along

@@ -57,6 +57,9 @@ pub fn beast(id: &str, mood: &str, f: u32) -> Img {
     let u = f as f32 / FRAMES as f32;
     let once = f as f32 / (FRAMES - 1) as f32;
     let mut p = P { t: u * TAU, ..Default::default() };
+    if id == "eel" {
+        return crate::eel::head((mood == "strike") as u32 * 2);
+    }
     match mood {
         "wind" => p.wind = once * once * (3.0 - 2.0 * once),
         "strike" => p.hit = 1.0,
@@ -74,6 +77,9 @@ pub fn beast(id: &str, mood: &str, f: u32) -> Img {
         "bat" | "cinderbat" | "ghostbat" => bat(&mut im, id, a, b, p),
         "clod" | "deepclod" => clod(&mut im, id, a, b, p),
         "crab" => crab(&mut im, a, b, p),
+        "silter" => silter(&mut im, a, b, p, mood == "hid"),
+        "snapper" => snapper(&mut im, a, b, p, mood == "wet"),
+        "rustball" => rustball(&mut im, a, b, p),
         "jelly" => jelly(&mut im, a, b, p),
         "sporeling" => sporeling(&mut im, a, b, p),
         "rootling" => rootling(&mut im, a, b, p),
@@ -83,6 +89,171 @@ pub fn beast(id: &str, mood: &str, f: u32) -> Img {
     }
     im.outline();
     im
+}
+
+/// A heap of what settles at the bottom, with other people's belongings in it.
+fn silter(im: &mut Img, a: u32, b: u32, p: P, hid: bool) {
+    let ra = ramp(a);
+    if hid {
+        im.ell_with(C, GY - 2.0, 15.0, 5.0, |_, v, x, y| {
+            tone(rgb(a), 0.5 - v * 0.9 + (noise(x as f32 / 4.0, y as f32 / 2.0, 9) - 0.5) * 1.6)
+        });
+        im.rect(29, 34, 3, 7, rgb(0x6c9478));
+        im.rect(29, 32, 3, 2, rgb(0xb0c8a8));
+        im.ell(16.0, 41.0, 2.6, 1.6, rgb(0xb0a898));
+        return;
+    }
+    let sway = p.t.sin();
+    let tall = 27.0 + p.wind * 6.0 - p.rest * 7.0 - p.hurt * 4.0 + sway * 0.8 - p.hit * 3.0;
+    let lean = p.hit * 6.0 - p.wind * 4.0 + sway;
+    // arms first: they come up out of it, and drip
+    for s in [-1.0f32, 1.0] {
+        let up = p.wind * 15.0 - p.hit * 2.0 - p.rest * 5.0 + sway * s * 1.5;
+        let sh = (C + s * 9.0 + lean * 0.5, GY - tall * 0.55);
+        let el = (C + s * 16.0 + lean * 0.6, GY - 9.0 - up * 0.6);
+        let ha = (C + s * (17.0 - p.hit * 3.0) + lean * 0.7, GY - 5.0 - up);
+        im.thick(sh.0, sh.1, el.0, el.1, 3.0, ra[1]);
+        im.thick(el.0, el.1, ha.0, ha.1, 2.4, ra[2]);
+        orb(im, ha.0, ha.1, 3.8, 3.2, a, |_, _, _, _| 0.1);
+        for k in 0..3 {
+            let d = (p.t / TAU + k as f32 * 0.37).fract();
+            im.rect((ha.0 - 2.0) as i32 + k * 2, (ha.1 + 2.0 + d * 5.0) as i32, 1, 2, ra[3])
+        }
+    }
+    for y in (GY - tall) as i32..=GY as i32 {
+        let t = (1.0 - (GY - y as f32) / tall).max(0.0);
+        let w = 15.0 * (t * 1.25).min(1.0).sqrt() + t * t * 2.0 + (y as f32 * 0.55 + p.t).sin() * 0.7;
+        let cx = C + lean * (1.0 - t) * (1.0 - t);
+        for x in (cx - w) as i32..=(cx + w) as i32 {
+            let u = (x as f32 - cx) / w.max(1.0);
+            let run = noise(x as f32 / 3.0, y as f32 / 9.0 - p.t / TAU * 0.0, 12) - 0.5;
+            let l = 0.9 - (u + 0.3).abs() * 1.5 - t * 0.7 + run * 1.8;
+            im.set(x, y, tone(rgb(a), ((l + (bayer(x, y) - 0.5) * 0.4) * 1.5).round() / 1.5))
+        }
+    }
+    // what it has picked up: a bottle, a spoon, half a plate and a boot
+    let at = |x: f32, h: f32| ((C + x + lean * (h * h)) as i32, (GY - tall * h) as i32);
+    let (x, y) = at(6.0, 0.86);
+    im.line(x, y + 4, x + 5, y - 6, rgb(0x5c8468));
+    im.line(x + 1, y + 4, x + 6, y - 6, rgb(0x88b090));
+    let (x, y) = at(-8.0, 0.36);
+    im.ell(x as f32, y as f32, 3.6, 3.0, rgb(0xd8d4c8));
+    im.ell(x as f32, y as f32, 2.0, 1.6, rgb(0x6080a0));
+    let (x, y) = at(7.0, 0.3);
+    im.line(x, y, x + 4, y + 4, rgb(0xb8b4b0));
+    im.ell(x as f32, y as f32, 1.6, 2.2, rgb(0xd0ccc8));
+    let (x, y) = at(-1.0, 0.1);
+    im.rect(x - 2, y - 3, 3, 4, rgb(0x4c3830));
+    im.rect(x - 2, y, 6, 3, rgb(0x5c443a));
+    // two holes with something looking out
+    let ey = GY - tall * 0.7;
+    for s in [-1.0f32, 1.0] {
+        let x = C + lean * 0.5 + s * 4.5;
+        im.ell(x, ey, 2.8, if p.rest + p.hurt > 0.0 { 1.0 } else { 3.0 }, dark());
+        if p.rest + p.hurt == 0.0 {
+            im.rect(x as i32 - 1, ey as i32 - 1, 2, 2, rgb(b))
+        }
+    }
+    let m = 1.5 + p.wind * 2.5 + p.hit * 3.0;
+    im.ell(C + lean * 0.4, ey + 7.0, 3.0 + p.hit * 1.5, m, dark())
+}
+
+/// A pike as long as your leg. In the water there's only its back to see.
+fn snapper(im: &mut Img, a: u32, b: u32, p: P, wet: bool) {
+    let (ra, rb) = (ramp(a), ramp(b));
+    if wet {
+        let s = p.t.sin();
+        im.poly(&[(16.0, 42.0), (20.0 + s, 34.0), (27.0, 42.0)], ra[2]);
+        im.line(20, 35, 20, 41, ra[4]);
+        im.line(23, 38, 23, 41, ra[4]);
+        im.ell(34.0, 41.0, 5.0, 2.2, ra[1]);
+        im.rect(34, 38, 3, 2, rgb(0xe8c850));
+        im.set(35, 39, dark());
+        for (x, w) in [(10, 5), (40, 4), (22, 9)] {
+            im.rect(x + s as i32, 43, w, 1, rgb(0xb8d0cc))
+        }
+        return;
+    }
+    let y = 34.0 + p.rest * 4.0;
+    let bend = if p.hit > 0.0 { 1.0 } else { p.t.sin() } * 3.0;
+    let gape = p.hit * 6.0 + p.wind * 4.0 + p.rest * (1.0 + p.t.sin());
+    // tail
+    im.poly(&[(10.0, y), (1.0, y - 7.0 - bend), (4.0, y - bend * 0.6), (1.0, y + 7.0 - bend)], ra[1]);
+    im.line(8, y as i32, 2, (y - 5.0 - bend) as i32, ra[3]);
+    im.poly(&[(14.0, y - 4.0), (12.0, y - 11.0), (20.0, y - 5.0)], ra[1]);
+    im.poly(&[(14.0, y + 4.0), (13.0, y + 9.0), (19.0, y + 5.0)], ra[1]);
+    for x in 8..35 {
+        let t = (x - 8) as f32 / 27.0;
+        let r = 2.0 + (t * PI * 0.8).sin() * 5.0;
+        let cy = y - bend * (1.0 - t) * 0.5;
+        for yy in (cy - r) as i32..=(cy + r) as i32 {
+            let v = (yy as f32 - cy) / r;
+            let bar = (x + yy / 2) % 6 < 2 && v < 0.2;
+            let c =
+                if v > 0.35 { tone(rgb(b), 0.2 - v * 0.9) } else { tone(rgb(a), 0.4 - v * 1.3 - if bar { 0.9 } else { 0.0 }) };
+            im.set(x, yy, c)
+        }
+    }
+    // a long flat bill, and far too many teeth
+    im.poly(&[(31.0, y + 1.0), (45.0, y + 2.0 + gape), (43.0, y + 4.0 + gape), (30.0, y + 6.0)], rb[2]);
+    if gape > 1.5 {
+        im.poly(&[(31.0, y + 1.0), (44.0, y - 1.0), (43.0, y + 2.0 + gape)], rgb(0x8c3c40))
+    }
+    im.poly(&[(30.0, y - 6.0), (38.0, y - 4.0), (46.0, y - 1.0), (45.0, y + 1.0), (30.0, y + 2.0)], ra[2]);
+    im.line(31, y as i32 - 5, 44, y as i32 - 1, ra[4]);
+    for k in 0..4 {
+        im.rect(34 + k * 3, y as i32 + 1, 1, 2, white());
+        im.rect(35 + k * 3, (y + gape * (k as f32 + 1.0) / 4.0) as i32 + 1, 1, 2, white())
+    }
+    im.ell(33.0, y - 3.0, 2.2, 2.0, dark());
+    im.rect(33, y as i32 - 4, 2, 2, rgb(0xe8c850));
+    im.poly(&[(27.0, y + 2.0), (22.0, y + 8.0 + bend * 0.5), (29.0, y + 5.0)], ra[3])
+}
+
+/// Nails, hoops and ship's chain that have rolled about together for too long.
+fn rustball(im: &mut Img, a: u32, b: u32, p: P) {
+    let spin = p.t * if p.hit > 0.0 { 1.0 } else { 0.25 } + p.wind * 1.2;
+    let r = 13.0 - p.wind * 1.0;
+    let y = GY - r - 1.0 + p.rest * 1.0;
+    let (ra, rb) = (ramp(a), ramp(b));
+    let iron = ramp(0x6c6460);
+    // nails out of it all round
+    for i in 0..15 {
+        let an = spin + i as f32 * TAU / 15.0;
+        let l = r + [6.0, 3.5, 5.0][i % 3] + p.wind * 2.0;
+        let c = if i % 2 == 0 { iron } else { ra };
+        im.thick(C + an.cos() * r * 0.8, y + an.sin() * r * 0.8, C + an.cos() * l, y + an.sin() * l, 0.7, c[2]);
+        if i % 3 == 0 {
+            im.ell(C + an.cos() * l, y + an.sin() * l, 1.5, 1.5, c[3])
+        }
+    }
+    orb(im, C, y, r, r, a, |u, v, px, py| {
+        let (c, s) = (spin.cos(), spin.sin());
+        let (q, w) = (u * c + v * s, v * c - u * s);
+        (noise(q * 5.0 + 9.0, w * 5.0 + 9.0, 14) - 0.5) * 2.2 + if hash(px / 2, py / 2, 15) % 11 == 0 { 0.7 } else { 0.0 }
+    });
+    // two turns of chain round it
+    for (tilt, k) in [(0.5f32, 0.75f32), (-0.8, 0.5)] {
+        for i in 0..9 {
+            let u = -0.9 + i as f32 * 0.225;
+            let (q, w) = (u * r, (1.0 - u * u).max(0.0).sqrt() * r * k - r * 0.35);
+            let an = spin + tilt;
+            let (x, yy) = (C + q * an.cos() - w * an.sin(), y + q * an.sin() + w * an.cos());
+            if (x - C).powi(2) + (yy - y).powi(2) < (r - 1.0).powi(2) {
+                im.ell(x, yy, 2.0, 1.6, iron[1]);
+                im.ell(x, yy, 1.1, 0.8, if i % 2 == 0 { iron[4] } else { iron[3] })
+            }
+        }
+    }
+    // somewhere in the middle of it, a light
+    let n = if p.rest + p.hurt > 0.0 { 1 } else { 3 };
+    for s in [-1.0f32, 1.0] {
+        let x = C + s * 4.5;
+        im.ell(x, y - 1.0, 3.0, 2.8, dark());
+        im.rect(x as i32 - 1, y as i32 - 2, 3, n, rgb(0xffb050))
+    }
+    im.rect(C as i32 - 3, y as i32 + 5, 7, 1 + (p.wind * 3.0) as i32, dark());
+    im.line(C as i32 - 3, y as i32 + 4, C as i32 + 3, y as i32 + 4, rb[3])
 }
 
 fn slime(im: &mut Img, id: &str, a: u32, b: u32, p: P) {

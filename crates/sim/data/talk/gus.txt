@@ -84,6 +84,7 @@ y6+b: The new people bring me recipes. One of them's got a dumpling that made me
 y5+b: Mina wanted to know why pepper's the biggest thing in the town budget. I made her a soup. She approved the budget.
 hot: I've taken soup off the menu! Nobody's allowed soup! I had one myself, but that was for science!
 f.fen_done: Smoked eel! Myrtle! Thirty years I've been cooking a mile away from it, and NOBODY SAID!
+f.fen_low: I asked Hobb how many pies it'd have made. He wouldn't say. He'd WORKED IT OUT, though. I could tell.
 thx.like: [happy]Look at the size of it! Well, it's a normal size. But LOOK at it!
 thx.like: [happy]Dot says I shout when I'm happy. I DON'T!
 thx.love: [happy]I'm going to cook something for this. Not WITH it. FOR it. It deserves a dinner!

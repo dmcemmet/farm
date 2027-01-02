@@ -764,3 +764,19 @@ notice: HELLO! My pipes keep falling out of my sleeve. Edda says she can sew the
 > talk liss :: Take Liss her pipe case.
 - It's got a BUTTON! It's got... Oh. There's one over. I've got seven, and she's made eight, and...
 - No, there isn't. It's for the one that doesn't work. [happy]She put it IN!
+[sluice_way] hobb - | day:1 | Tom Stone's Wheel | g:1500,smoked_eel:3
+notice: The gate under the hill has been open for thirty years, and the houses in Reedmere won't stand in the water for ever.
+> talk emeric :: Ask Emeric about his grandfather's wheel.
+- It broke in his hand. Half of it was in our attic, in a sock. I found the other half in a ditch below the wood.
+- So THAT'S what it's for. I've had it on the wall. I thought that it was art.
+- I can put them together. It won't be pretty. It only has to turn once.
+> bring iron_bar:5 emeric :: Bring Emeric 5 iron bars to mend the wheel.
+* He heats both halves until they're the same colour. Then he hits the join, and goes on hitting it for a good deal longer than it needs.
+- You'll always be able to see the seam. I could have hidden it. I didn't think that I ought to.
+- Show it to Gran before you go. She'll say that she doesn't want to see it.
+> talk greta :: Show Greta the wheel.
+- I don't want to see it. ...Turn it round. Other way. That's the bit he had hold of.
+- He washed that hand for a week. I said, 'What've you got on it?' He said, 'Rust.' There wasn't any rust.
+* She goes behind the clock, and comes back with an iron key. The label on it says 'CULVERT'.
+- I've dusted that every Saturday for thirty years, and I never once asked myself what it opened. Go on. Mind the water. It's not been told to be nice.
+> flag sluice_shut :: Go in at the brick arch by the landing in Reedmere, and shut the gate. Three wheels on the walls move the water, and where it stands decides where you can walk.

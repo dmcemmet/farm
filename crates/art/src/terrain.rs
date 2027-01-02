@@ -56,6 +56,14 @@ const CAVE: [(u32, u32, u32); 5] = [
     (0x918c84, 0x5f5c5e, 0x2e2c30),
 ];
 
+/// What a cave is made of: floor, face and top. The drains were bricked.
+fn cave(m: &Map) -> (u32, u32, u32) {
+    if m.style == "drain" {
+        return (0x8a8278, 0x845e4c, 0x38302e);
+    }
+    CAVE[m.biome.min(4) as usize]
+}
+
 fn is_wet(g: G) -> bool {
     matches!(g, G::Water | G::Lava)
 }
@@ -150,6 +158,8 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                 && (-1..=1).any(|a| at(x / 16 + a, y / 16) == G::Water);
             let k = if quay {
                 0.0
+            } else if m.style == "drain" {
+                0.12
             } else if near_hard {
                 0.25
             } else if trim {
@@ -286,6 +296,30 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
             let c = match g {
                 G::Grass => grass(x, y, p.grass, p.blade),
                 G::Meadow => grass(x, y, p.meadow, p.blade),
+                G::Dirt if m.style == "drain" => {
+                    // the bottom of a channel: a drop of brick from the walk above, then silt with a wet line down it
+                    let up = (1..=9).find(|k| !matches!(tg(x, y - k), G::Dirt | G::Water));
+                    let side = (1..=4).find(|k| tg(x - k, y) == G::CaveFloor || tg(x + k, y) == G::CaveFloor);
+                    let c = if let Some(d) = up.filter(|d| *d < 9) {
+                        let q = x + d / 4 * 5;
+                        let l = if d % 4 == 0 || q % 9 == 0 { -1.5 } else { hf(q / 9, y / 16, 36) - 0.4 };
+                        px_row[x as usize] = tone(rgb(0x845e4c), l - if d == 1 { 1.2 } else { 0.5 });
+                        continue;
+                    } else {
+                        rgb(0x605c50)
+                    };
+                    let n = noise(x as f32 / 21.0, y as f32 / 13.0, 37);
+                    let wet = noise(x as f32 / 26.0, y as f32 / 17.0, 38);
+                    let mut l = (n - 0.5) * 1.8 - side.map_or(0.0, |k| 1.3 - k as f32 * 0.3) - up.map_or(0.0, |_| 0.7);
+                    if (wet - 0.5).abs() < 0.045 {
+                        px_row[x as usize] = dt(rgb(0x5c7c80), l + 0.5, x, y);
+                        continue;
+                    }
+                    if hash(x / 3, y / 2, 39) % 43 == 0 {
+                        l += 1.0
+                    }
+                    dt(c, l, x, y)
+                }
                 G::Dirt => {
                     let b = rgb(p.dirt);
                     let l = (noise(x as f32 / 26.0, y as f32 / 15.0, 9) - 0.5) * 2.0
@@ -308,6 +342,33 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                         c = tone(b, 0.9)
                     }
                     c
+                }
+                G::Sand if m.style == "low" => {
+                    // what thirty years of water leaves behind, still draining
+                    let b = rgb([0x746a58, 0x7c6e58, 0x6c6252, 0x7c7468][season.min(3)]);
+                    let n = noise(x as f32 / 24.0, y as f32 / 15.0, 131);
+                    let mut l = (n - 0.5) * 2.2 + (noise(x as f32 / 6.0, y as f32 / 4.0, 132) - 0.5) * 0.9;
+                    let pool = noise(x as f32 / 19.0, y as f32 / 12.0, 133);
+                    if pool > 0.74 {
+                        // a puddle, with the sky in it
+                        let c = if season == 3 { 0xb8ccd8 } else { 0x58747c };
+                        px_row[x as usize] = dt(rgb(c), (pool - 0.8) * 5.0 + if pool < 0.755 { 1.0 } else { 0.0 }, x, y);
+                        continue;
+                    }
+                    if pool > 0.72 {
+                        l -= 1.0
+                    }
+                    // little runnels, all going the same way
+                    let r = (y as f32 + noise(x as f32 / 15.0, y as f32 / 9.0, 134) * 14.0 + x as f32 * 0.4) / 7.0;
+                    if r.fract() < 0.14 && noise(x as f32 / 30.0, y as f32 / 24.0, 135) > 0.5 {
+                        l -= 0.8
+                    }
+                    let c = if noise(x as f32 / 12.0, y as f32 / 8.0, 136) > 0.7 { mix(b, rgb(0x667048), 0.4) } else { b };
+                    if hash(x / 2, y / 2, 137) % 97 == 0 {
+                        tone(c, 1.5)
+                    } else {
+                        dt(c, l, x, y)
+                    }
                 }
                 G::Sand => {
                     let b = rgb(p.sand);
@@ -441,7 +502,7 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                 G::Void => rgb(if outdoor { 0x101018 } else { 0x140f1c }),
                 G::Cliff => cliff(x, y, season, drop[i], rise[i]),
                 G::CaveFloor => {
-                    let b = rgb(CAVE[m.biome.min(4) as usize].0);
+                    let b = rgb(cave(m).0);
                     let q = noise(x as f32 / 15.0, y as f32 / 11.0, 29 + m.biome);
                     let e = noise(x as f32 / 15.0 + 0.1, y as f32 / 11.0 + 0.13, 29 + m.biome) - q;
                     let mut l = (noise(x as f32 / 48.0, y as f32 / 36.0, 30) - 0.5) * 1.8
@@ -451,6 +512,28 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                         l -= 1.1
                     } else if slab < 0.16 && e > 0.0 {
                         l += 0.7
+                    }
+                    if m.style == "drain" {
+                        // bricks laid flat, worn hollow, with a kerb along the edge of anything you could fall into
+                        let (row, k) = (y / 8, y % 8);
+                        let q = x + row % 2 * 8;
+                        let v = hf(q / 16, row, 34) - 0.5;
+                        let mut l = v * 0.9 + (noise(x as f32 / 44.0, y as f32 / 30.0, 35) - 0.5) * 1.6;
+                        if k == 0 || q % 16 == 0 {
+                            l -= 1.1
+                        } else if k == 1 {
+                            l += 0.4
+                        }
+                        let off = |a: i32, b: i32| matches!(tg(x + a, y + b), G::Dirt | G::Water);
+                        let kerb = (1..=5).find(|k| off(*k, 0) || off(-k, 0) || off(0, *k) || off(0, -k));
+                        if let Some(k) = kerb {
+                            let joint = if off(0, 5) || off(0, -5) { x % 16 == 0 } else { y % 16 == 0 };
+                            l = if k == 5 || joint { -1.2 } else { 1.0 - k as f32 * 0.2 + v * 0.4 };
+                        }
+                        let damp = noise(x as f32 / 17.0, y as f32 / 12.0, 40);
+                        let c = if damp > 0.68 { mix(b, rgb(0x66744e), 0.4) } else { b };
+                        px_row[x as usize] = dt(c, l, x, y);
+                        continue;
                     }
                     if m.style == "temple" {
                         // pale slabs laid by hand, and a darker walk up the middle with a bronze line on either side
@@ -496,7 +579,7 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                 }
                 G::Chasm => {
                     // the far side shows its face, in ledges, and then it is too dark to see
-                    let (_, face, deep) = CAVE[m.biome.min(4) as usize];
+                    let (_, face, deep) = cave(m);
                     let lip = (1..=34).find(|k| tg(x, y - k) != G::Chasm).unwrap_or(99);
                     let lip = lip + ((noise(x as f32 / 9.0, 3.0, 51) - 0.5) * 9.0) as i32;
                     let side = (1..=5).find(|k| tg(x - k, y) != G::Chasm || tg(x + k, y) != G::Chasm);
@@ -561,7 +644,7 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                     let b = rgb(match above {
                         G::Plank => 0x6a4830,
                         G::Rock | G::Cobble => 0x8a8290,
-                        G::CaveFloor | G::CaveWall => CAVE[m.biome.min(4) as usize].1,
+                        G::CaveFloor | G::CaveWall => cave(m).1,
                         _ => {
                             if season == 3 {
                                 0x8a7a88
@@ -739,6 +822,7 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
                 let bare = match g {
                     G::Cobble => 0.47,
                     G::Dirt => 0.56,
+                    G::Sand if m.style == "low" => 0.5,
                     G::Plank => 0.6,
                     _ => continue,
                 };
@@ -939,7 +1023,7 @@ fn scatter(m: &Map, season: usize, im: &mut Img, tg: &dyn Fn(i32, i32) -> G) {
                 im.line(x + i * 2 - 2, y + 1, x + i * 2 - 3 + i, y - 2 - (i % 2), if i == 1 { rgb(p.grass) } else { bl })
             }
         }
-        if g == G::Sand && all(&|q| q == G::Sand) {
+        if g == G::Sand && m.style != "low" && all(&|q| q == G::Sand) {
             match k % 31 {
                 0 => {
                     im.ell(x as f32, y as f32, 2.4, 1.9, rgb(0xfff0e0));
@@ -1104,11 +1188,27 @@ fn cliff(x: i32, y: i32, season: usize, drop: i32, rise: i32) -> u32 {
     }
 }
 fn cave_wall(m: &Map, x: i32, y: i32, drop: i32, rise: i32, wall: &dyn Fn(i32, i32) -> bool) -> u32 {
-    let (_, face, cap) = CAVE[m.biome.min(4) as usize];
+    let (_, face, cap) = cave(m);
     let edge = 25 + ((noise(x as f32 / 9.0, 0.0, 61) - 0.5) * 9.0) as i32;
     if drop < edge {
         let b = rgb(face);
         let lit = drop as f32 * 0.045 - 0.4;
+        if m.style == "drain" {
+            let (row, k) = (drop / 5, drop % 5);
+            let q = x + row % 2 * 5;
+            // what the water has done to it, highest at the bottom
+            let tide = (drop as f32 + noise(x as f32 / 11.0, 0.0, 62) * 9.0 - 9.0) / 9.0;
+            let c = if tide < 0.0 { mix(b, rgb(0x56664c), 0.45) } else { b };
+            let mut l = lit + (hf(q / 10, row, 63) - 0.5) * 1.3;
+            if k == 0 || q % 10 == 0 {
+                l -= 1.2
+            }
+            if drop > edge - 5 {
+                // a course of them on end along the top
+                l = if x % 5 == 0 { -0.9 } else { 1.2 + (hf(x / 5, 1, 64) - 0.5) * 0.8 }
+            }
+            return dt(c, l, x, y);
+        }
         if m.biome == 4 {
             let ky = drop.rem_euclid(9);
             let row = drop / 9;

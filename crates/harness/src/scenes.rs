@@ -746,6 +746,31 @@ pub const SCENES: &[Scene] = &[
     ("morwen_swoop", || bout(2, 5, 0.8, 50)),
     ("morwen_scream", || bout(3, 1, 0.95, 20)),
     ("morwen_feed", || bout(4, 2, 0.3, 50)),
+    ("fen_low", || low_fen(0, (47, 27), 11.0)),
+    ("fen_low_north", || low_fen(1, (48, 17), 10.0)),
+    ("fen_low_east", || low_fen(2, (55, 27), 15.0)),
+    ("fen_low_ice", || low_fen(3, (43, 21), 12.0)),
+    ("fen_low_land", || low_fen(0, (18, 9), 12.0)),
+    ("sluice_in", || drains(1, (9, 30), &[])),
+    ("sluice_high", || drains(2, (20, 12), &[])),
+    ("sluice_low", || drains(0, (32, 21), &[])),
+    ("sluice_mid", || drains(1, (12, 12), &[])),
+    ("sluice_pump", || drains(0, (34, 30), &[])),
+    ("sluice_raft", || drains(1, (47, 31), &[])),
+    ("sluice_gate", || drains(1, (50, 7), &["eel_gone", "sluice_grate", "bell_found", "sluice_shut"])),
+    ("sluice_bell", || drains(1, (50, 8), &["eel_gone", "sluice_grate"])),
+    ("eel_swim", || eel(sim::mine::GONE, 9, 0.5)),
+    ("eel_rise", || eel(sim::mine::WIND, 0, 0.7)),
+    ("eel_lunge", || eel(sim::mine::STRIKE, 0, 0.8)),
+    ("eel_rest", || eel(sim::mine::REST, 0, 0.3)),
+    ("eel_slap", || eel(sim::mine::WIND, 2, 0.7)),
+    ("eel_dry", || {
+        let mut r = drains(1, (46, 7), &["sluice_grate"]);
+        r.g.w.interact(sim::mine::sluice::PADDLES[0]);
+        (r.g.w.p.x, r.g.w.p.y) = (46.0 * 16.0, 15.0 * 16.0);
+        r.run(200);
+        r
+    }),
     ("under", || {
         let mut r = under();
         r.g.w.p.y -= 50.0;
@@ -778,6 +803,10 @@ pub const SCENES: &[Scene] = &[
     ("scene_fen_opens", || upto("fen_opens", 19.0, "You say a lot")),
     ("scene_fen_found", || upto("fen_found", 10.0, "We could see your lamp")),
     ("scene_fen_ice", || upto("fen_ice", 14.0, "It's cold out here")),
+    ("scene_sluice_cracks", || upto("sluice_cracks", 11.0, "That was the Lambs")),
+    ("scene_sluice_bank", || upto("sluice_cracks", 11.0, "There's a hole in the bank")),
+    ("scene_sluice_low", || upto("sluice_low", 10.0, "...Ours was blue")),
+    ("scene_sluice_end", || upto("sluice_low", 10.0, "You could stand in one")),
     ("scene_fen_lamps", || upto("fen_lamps", 17.5, "Somebody rang")),
     ("scene_fen_lit", || upto("fen_lamps", 17.5, "We didn't look away")),
     ("scene_fen_inn", || upto("fen_inn", 20.0, "He plays it")),
@@ -1254,6 +1283,9 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
         _ => 0,
     };
     let mut r = Rig::world(season, 20, hour);
+    if id == "sluice_low" {
+        r.g.w.flags.insert("fen_low".into());
+    }
     if season > 0 && !matches!(id, "fen_bell" | "fen_opens") {
         r.g.w.flags.insert("fen_open".into());
     }
@@ -1277,6 +1309,44 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
     r
 }
 
+/// Reedmere on a morning after the gate was shut.
+pub fn low_fen(season: u32, at: (i32, i32), hour: f32) -> Rig {
+    let mut r = under();
+    let w = &mut r.g.w;
+    w.flags.extend(["fen_open", "fen_done", "fen_lit", "fen_low", "fen_seen", "sluice_shut", "sluice_open"].map(String::from));
+    w.seen_events.extend(["sluice_cracks", "sluice_low", "fen_found"].map(String::from));
+    w.mine = None;
+    w.day = 112 + season * 28 + 9;
+    w.min = hour * 60.0;
+    w.weather = Weather::Sun;
+    done(r.at(Fen, at.0, at.1, Dir::Down))
+}
+/// Down in the drains, with the water at a height, and standing wherever it's wanted.
+pub fn drains(level: u32, at: (i32, i32), flags: &[&str]) -> Rig {
+    let mut r = under();
+    let w = &mut r.g.w;
+    w.flags.extend(["sluice_open", "sluice_seen", "fighting"].map(String::from));
+    w.flags.extend(flags.iter().map(|f| f.to_string()));
+    w.stats.insert("sluice_mark".into(), level);
+    w.enter_drains();
+    (w.p.x, w.p.y) = (at.0 as f32 * 16.0 + 8.0, at.1 as f32 * 16.0 + 11.0);
+    w.p.safe = 1e6;
+    r.run(75);
+    r
+}
+/// The Bellkeeper in the middle of something.
+pub fn eel(state: u8, what: u8, part: f32) -> Rig {
+    let mut r = drains(1, (45, 14), &["sluice_grate"]);
+    for _ in 0..1500 {
+        r.step();
+        r.g.w.p.safe = 1e6;
+        let m = &r.g.w.mine.as_ref().unwrap().mons;
+        if m.iter().any(|m| m.k().id == "eel" && m.state == state && m.what == what && m.part() >= part) {
+            break;
+        }
+    }
+    r
+}
 /// Down the stair with Torsten, and the thing already awake.
 pub fn under() -> Rig {
     let mut r = hunted(8);

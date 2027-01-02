@@ -102,6 +102,7 @@ emeric.7: Pękł jeden z jego zawiasów i wrota stodoły runęły tuż obok Holl
 emeric.8: Kiedyś nie podpisywał swoich rzeczy, na wypadek gdyby pękły. Greta zapytała: „A jeśli nie pękną?”.
 emeric.9: Jego kwiaty pokazano na wystawie w mieście. Jakiś pan popłakał się przy pszczole, więc Emeric oddał mu swój placek.
 emeric.10: Przez dziesięć lat trzymał twoją pierwszą motykę i wyrył na niej wszystkie pola twojej farmy.
+emeric.f.fen_low: Naprawił koło po dziadku i zostawił spoinę na widoku.
 finn.1: Zanim Finn przyjął cię do stada, miał jedno pytanie: co robisz, kiedy na twoją frytkę ma ochotę mniejsza mewa?
 finn.2: Staje obok taty i pomaga mu patrzeć na morze. Nie wie, czego szukają, i głupio mu było zapytać.
 finn.3: Wszedł z Tamsin na sam szczyt latarni. Myślał, że poczuje się duży. Zamiast tego chciał się wszystkim zaopiekować.
@@ -122,6 +123,7 @@ greta.7: Po trzydziestu dziewięciu listach w sprawie drogi Rada Wybrzeża przys
 greta.8: Lekarka mówi, że jej serce jest zmęczone. Greta mówi, że po prostu miało dużo pracy.
 greta.9: Zajęło jej to osiem lat, ale stanęła za Emerikiem i powiedziała: „Dobre”. I udało jej się na tym poprzestać.
 greta.10: Po dziesięciu latach położyła ci na rękach swój najlepszy młotek.
+greta.f.fen_low: Trzydzieści lat trzymała za zegarem klucz do kanału i w soboty ścierała z niego kurz.
 gus.1: Gus nie pamięta niczego sprzed dnia, kiedy Dot znalazła go na plaży. Czasem czuje smołę i pomarańcze, a potem zapach znika.
 gus.2: Nettie odnalazła statek, który zaginął tamtej zimy: „Nagietek”, z ładunkiem pomarańczy. Kucharz nazywał się A. Costa.
 gus.3: Na tym statku było dziewięć osób, a na plażę dotarł tylko on.
@@ -434,6 +436,7 @@ hobb.7: Przeszedł całą swoją piątkową trasę, aż do portu. Jest tam tylko
 hobb.8: Nikt go nigdy nie zapytał drugi raz, czego chce. Nie chce, żeby z Liss było tak samo.
 hobb.9: Kreska, którą wyciął na wieży, jest już nad wodą. Nie spał pół nocy, bo liczył, od której podłogi zacząć zamiatanie.
 hobb.10: Pozwolił ci zadzwonić. Z mgły wyszli ludzie z krzesłami.
+hobb.f.fen_low: Gdy woda opadła, odkrył, że jego własne drzwi są niebieskie. Był pewien, że zielone.
 liss.1: Liss robi fujarki z trzciny. Nie wiedziała, jak nazywają się nuty, więc nazwała je od ptaków, które przylatywały.
 liss.f.fen_open: Rozwiązała węzeł dziadka, trzydziestoletni, jednym pociągnięciem. Ćwiczyła.
 liss.2: W piątki leżała przy płotku i słuchała gospody. Myślała, że jest maleńka, i nie wiedziała, że ma drzwi.
@@ -446,3 +449,4 @@ liss.7: Trzy lata szukała nuty, którą śpiewa lód. Siedziała w dmuchaniu, a
 liss.8: Szkoła muzyczna w Saltreach chce jej posłuchać. Caspian napisał tam i nic jej nie powiedział.
 liss.9: Grała dla ludzi na krzesłach i nie mogła zacząć, póki jej tata nie zrobił z ostatniego rzędu bardzo kiepskiej łyski.
 liss.10: Skończyła melodię o tobie. Nazywa się „Ty to słyszysz?”.
+liss.f.fen_low: Wrzucała listy do kanału. Chciałaby wiedzieć, czy kiedyś odpisał.

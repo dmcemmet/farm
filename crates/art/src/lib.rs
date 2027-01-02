@@ -11,6 +11,7 @@ pub mod coffer;
 pub mod critters;
 pub mod crops;
 pub mod draw;
+pub mod eel;
 pub mod font;
 pub mod items;
 pub mod keys;
