@@ -2,6 +2,16 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.0.0
+
+- Reedmere can be rebuilt: six big jobs, one after another, for a farm that's done well.
+- The mud turns into a green, and the houses get their roofs, their lamps and their smoke back.
+- Two new neighbours come home: Wil Sallow off his coal barge, and Joan Withy with her piano.
+- Seven new scenes, two houses to visit, and two new jobs on the board.
+- Knock at the Oakes' hatch on a Sunday. Bring your own fork.
+- Everybody has something to say about it.
+- Fixed: after the water dropped, you couldn't walk on some of the new ground in Reedmere.
+
 ## 0.9.0
 
 - The Undersluice: old drains under the hill, built by hand, with three wheels that move the water.

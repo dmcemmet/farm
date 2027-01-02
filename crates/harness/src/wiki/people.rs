@@ -131,6 +131,7 @@ fn doing(d: Doing) -> &'static str {
         Doing::Skim => "skimming stones",
         Doing::Strum => "playing music",
         Doing::Dance => "dancing",
+        Doing::Keys => "at the piano",
         Doing::Pipe => "playing a reed pipe",
         Doing::Spyglass => "watching the stars",
         d => panic!("wiki: nothing to call {d:?}"),
@@ -142,7 +143,7 @@ pub(super) fn person(i: usize) -> String {
     let mut o = format!("{}\n\n", img(&format!("people/{}", n.id), &n.first, 192));
     let intro = n.lines.iter().find(|l| l.0 == "intro").unwrap_or_else(|| panic!("{} says nothing", n.id));
     let _ = writeln!(o, "> {}\n\n{}\n", sim::npc::split_mood(&intro.1).1, words::find(&words::PEOPLE, &n.id));
-    let arrives = sim::works::SITES.iter().find(|s| s.folk.contains(&n.id.as_str()));
+    let arrives = sim::works::SITES.iter().chain(&sim::reed::REED).find(|s| s.folk.contains(&n.id.as_str()));
     let mut facts = vec![
         format!("**Work** | {}", n.role),
         format!("**Birthday** | {} {}", SEASONS[n.birthday.0], n.birthday.1),
@@ -180,13 +181,16 @@ pub(super) fn person(i: usize) -> String {
                     "rain" => "Rain, or heavy snow".into(),
                     "bakery" => "After moving into the bakery".into(),
                     "listening" => "Thursdays, once she has a seat in the Hush".into(),
+                    "lessons" => "Wednesdays, once the town has met her and the school is open".into(),
                     "bandstand" => "Sundays, once there's a bandstand".into(),
                     k => when(&[k.to_string()]).replace("in ", ""),
                 };
                 format!("{k} | {}", list(v, |(t, s)| format!("**{}** {}", clock(*t), spot(s))).replace(", **", "<br>**"))
             }),
         );
-        if !matches!(n.id.as_str(), "vesper" | "zephyrine" | "dot" | "gus") {
+        if matches!(n.id.as_str(), "liss" | "joan") {
+            o.push_str("On Fridays, from about six, she's [at the inn](@/inn.md) instead.\n\n")
+        } else if !matches!(n.id.as_str(), "vesper" | "zephyrine" | "dot" | "gus" | "hobb" | "wil") {
             o.push_str("From about six they may be [at the inn](@/inn.md) instead, and on Fridays they certainly are.\n\n")
         }
     }

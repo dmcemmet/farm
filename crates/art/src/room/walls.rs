@@ -103,6 +103,30 @@ pub(super) fn draw(ask: &Ask) -> Option<Img> {
                 }
             }
         }
+        // the Withys': a family's worth, with the cup that was left to dry
+        "fivehooks" => {
+            im = Img::new(32, 26);
+            post(&mut im, 1, 3, 30, 3, OAK);
+            for (x, c, h) in [(2, 0xa85448u32, 17), (8, 0x4c5a6c, 19), (20, 0x6c8068, 13)] {
+                let k = ramp(c);
+                im.rect(x + 1, 6, 4, 2, k[3]);
+                im.rect(x, 7, 5, h, k[2]);
+                im.rect(x, 7, 1, h, k[3]);
+                im.rect(x + 4, 7, 1, h, k[1])
+            }
+            im.rect(16, 6, 1, 3, rgb(0xb8b0a0));
+            let k = ramp(0x5c88a8);
+            im.rect(14, 9, 5, 5, k[3]);
+            im.rect(14, 9, 1, 5, k[4]);
+            im.rect(14, 9, 5, 1, k[1]);
+            im.rect(19, 10, 2, 3, k[2]);
+            im.set(19, 11, 0);
+            // the youngest's is lower down than the rest
+            post(&mut im, 25, 11, 6, 2, OAK);
+            let k = ramp(0xc8a050);
+            im.rect(26, 13, 4, 8, k[2]);
+            im.rect(26, 13, 1, 8, k[3])
+        }
         "hooks" => {
             im = Img::new(28, 27);
             post(&mut im, 1, 5, 26, 3, OAK);

@@ -4,7 +4,20 @@ What comes next, and why. The reasons come from three towns played for ten years
 
 ## What ten years looked like
 
-(numbers to come)
+A farmer who waters, sells, mends, mines, gives presents and talks to everybody, every day. Three towns for ten years, and then three more for five years with a farmer who digs better:
+
+| | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Years 6 to 10 |
+|---|---|---|---|---|---|---|
+| New scenes | 50 | 5 | 2–6 | 2 | 3–7 | 1 or 2 a year |
+| New things said | 2,960 | 410 | 190 | 60–180 | 60–180 | 60–180 |
+| Gold in hand at the end | 2k–14k | 8k–24k | 13k–28k | 22k–140k | 91k–222k | 73k–172k |
+
+- **The first year is full and the rest are not.** There are fifty scenes in the first year. In the years after it there were gaps of 100, 126 and 150 days without one.
+- **Everybody is a friend too soon.** By the end of the first year 36 neighbours out of 38 are at six hearts, and the town is at its highest rank. From then on presents are only habit.
+- **From the fourth year on there's nothing to buy.** A good farm makes 80,000g to 120,000g a year, and the dearest thing for sale is long since bought.
+- **Nothing broke.** Nobody got lost, nobody got stuck, and every save could be loaded again.
+
+So: something large to spend money on and to look at afterwards (1.0), and then small stories spread over the long middle (1.1).
 
 ## 0.7: Deeper
 
@@ -32,6 +45,13 @@ What comes next, and why. The reasons come from three towns played for ten years
 
 ## 1.0: Nine Houses
 
-- [ ] Reedmere is rebuilt, a house at a time, by both places together. Some of the people who left come back.
-- [ ] The long middle: small stories for the years when nothing happened, from the gaps in the table above. Odile's journal, one page for each thing mended in the farmhouse; Margery's other four ships; how many people Nettie has pulled out of the sea; a comic one for the whole town.
+- [x] Reedmere is rebuilt, a job at a time: six of them, for 139,000g. Mud turns into a green, and the houses get their roofs, lamps and smoke back.
+- [x] **Two people come home:** Wil Sallow, who held up a lamp all night when he was ten, and Joan Withy, who taught Barnaby to skate. Ten chapters each.
+- [x] Seven scenes, two houses to go into, a chapel with its own bell again, and a hatch with a hot dinner in it on Sundays.
+- [x] The rest of the town has things to say about it.
+
+## 1.1: The Long Middle
+
+- [ ] Small stories for the years when nothing happened, from the gaps above. Odile's journal, one page for each thing mended in the farmhouse; Margery's other four ships; how many people Nettie has pulled out of the sea; a comic one for the whole town.
 - [ ] Rounds with Silas, a turn at the gate, supper for a neighbour.
+- [ ] More of the school: sit in on a lesson, and the children from Reedmere at the empty desks.

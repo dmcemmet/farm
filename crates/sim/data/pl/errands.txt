@@ -777,3 +777,26 @@ Tydzień mył tę rękę. Pytam: „Co ty na niej masz?”. A on, że rdzę. Ża
 Sięga za zegar i wraca z żelaznym kluczem. Na metce jest napisane „KANAŁ”.
 Trzydzieści lat ścieram z niego kurz co sobotę i ani razu się nie zastanowiłam, co otwiera. No idź. I uważaj na wodę. Nikt jej nie mówił, że ma być miła.
 Wejdź przez ceglany łuk w skarpie nad Reedmere i zamknij śluzę. Trzy koła na ścianach zmieniają poziom wody, a od niego zależy, którędy da się przejść.
+[bean]
+Tyczka do fasoli
+Mam fasolę. Nie wiem, czego jej trzeba. Może ktoś się zna na fasoli. - W. Sallow
+Spytaj Hollisa, czego trzeba fasoli.
+Jedną fasolę? Ma tylko jedną? ...Nazwał ją jakoś?
+Trzeba jej tyczki i świętego spokoju. Powiedz mu jedno i drugie. Z tyczką sobie poradzi.
+Zanieś Wilowi 5 sztuk drewna na tyczkę.
+Tyczka. Dobra. Ja jej dawałem herbatę.
+Wbija wszystkie pięć kijów, jeden po drugim, i wiąże je u góry. Utrzymałyby szopę.
+Oparła się. Patrz. Od razu wiedziała, co robić.
+[felts]
+Kaszlące G
+POTRZEBNY ktoś do pianina! Jechało z węglem i za każdym razem, jak gram G, to KASZLE! - Joan Withy
+Spytaj Caspiana, czy umie naprawić pianino.
+Pianino, które przypłynęło barką z węglem? W życiu niczego tak bardzo nie chciałem naprawić.
+To filce. Pewnie całe w pyle. Edda zrobiłaby nowe, gdyby jej ktoś przyniósł wełnę.
+Przynieś Eddzie 3 sztuki wełny na filce do pianina.
+Ile młoteczków? OSIEMDZIESIĄT OSIEM? To ja lepiej usiądę, kochanie.
+Gotowe. Mniejszej robótki jeszcze nie miałam. Powiedz jej, żeby ich nie prała.
+Zanieś Joan nowe filce.
+Sama je wkłada, śpiewając. Potem gra G. Zupełnie dobre G.
+Oj.
+Ja już ten kaszel wpisałam do piosenki. | Nic nie szkodzi! Sama zakaszlę!

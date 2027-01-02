@@ -440,6 +440,8 @@ hobb.8|Nobody ever asked him twice what he wanted. He doesn't want it to be the 
 hobb.9|The notch that he cut in the steeple is above the water now. He lay awake working out which floor he'd sweep first.
 hobb.10|He let you ring the bell. People came out of the mist with chairs.
 hobb.f.fen_low|When the water dropped he found out that his own front door was blue. He had been sure that it was green.
+hobb.f.built_reed_green|He put string round the new grass so that nobody would walk on it. Then he took his boots off.
+hobb.f.built_reed_rest|There used to be thirty-one people in Reedmere. He has counted again, and there are. You're one of them.
 liss.1|Liss makes pipes out of reeds. She didn't know what the notes were called, so she went by which bird turned up.
 liss.f.fen_open|She undid her grandad's thirty-year-old knot with one pull. She'd been practising.
 liss.2|On Fridays she used to lie by the hurdle and listen to the inn. She thought that it was very small, and didn't know that it had a door.
@@ -453,3 +455,24 @@ liss.8|A music school in Saltreach wants to hear her. Caspian wrote to them with
 liss.9|She played to people on chairs, and couldn't begin, until her father did a very bad coot from the back row.
 liss.10|She finished the tune about you. It's called 'You Can Hear That?'
 liss.f.fen_low|She used to post letters to the drain. She'd like to know if it ever wrote back.
+liss.f.built_reed_blue|Her father came home after dark, with an orange. It was the big sort.
+wil.1|Wil Sallow has sent his father the same postcard every month for years. He isn't sure what goes on one when it's warm.
+wil.2|He had twenty minutes a visit with Liss, and he spent them peeling an orange properly.
+wil.3|He held a lamp up all night when he was ten. In the dark, in Reedmere, his arm still goes up by itself.
+wil.4|He practises standing outside after dark. At nine his father comes over to look at the weather.
+wil.5|His wife was called Annie. She sang at the tiller, and was never on time. She died of a fever between two towns.
+wil.6|He has put benches in the barge, and a cushion, for people who want to come home.
+wil.7|His father let him carry one pail. He walked lopsided all the way back.
+wil.8|Liss gave him a list of questions. The last one was folded over, with the corner sticking out.
+wil.9|There's a bell on the barge now, so that Liss can hear him coming.
+wil.10|He dreamed that the boats came, and he put the lamp down. He had put it down.
+joan.1|Joan Withy left a cup on a hook to dry, on the day of the Night. She drinks out of it now, and hangs it up wet.
+joan.2|Her three girls never sang the same thing. It turns out that all three songs go together.
+joan.3|She taught Barnaby to skate when he was nine. He still can't stop.
+joan.4|Her husband Peter never spoke of the fen again. After he died she found his fen boots in the wardrobe, polished.
+joan.5|When Bess Sallow laughed, Joan used to bang on the wall with a shoe. Then she'd go round to find out what it was.
+joan.6|She has lost four words of 'The Maid of the Lock'. They may have been rude.
+joan.7|Her daughters came to see the house. Bea hung her coat on the low hook without looking.
+joan.8|They sang on the roofs, so that everybody could hear that everybody was still there.
+joan.9|Her choir has eleven people in it, and a dog. You do the low part.
+joan.10|She sang one line, and stopped, and it went all the way round without her.

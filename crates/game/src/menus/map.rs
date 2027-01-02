@@ -47,7 +47,8 @@ pub(super) fn map(cx: &mut Cx, w: &mut World, b: R, mem: &mut Mem) -> Out {
         + w.coop as u32
         + w.barn as u32
         + w.flag("lantern_lit") as u32 * 7
-        + w.flag("fen_low") as u32 * 13;
+        + w.flag("fen_low") as u32 * 13
+        + w.reed as u32 * 7919;
     let sp = cx.sprite("mini", &[id as u32, stamp], || chart::draw(w, id));
     let area = r(b.x + 108, b.y, b.w - 110, b.h);
     let k = chart::scale(id);

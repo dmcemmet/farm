@@ -1078,3 +1078,87 @@ Ale ŚMIERDZI. Mogę do jednego wejść? A do WSZYSTKICH?
 Uważaj na podłogi.
 Mieszkać się w nich nie da. Nie w takim stanie.
 Ale postać sobie można. Chyba pójdę i postoję.
+[reed_begins]
+Błoto przeschło na tyle, że utrzyma krzesło. Barnaby przyniósł jedno, żeby to udowodnić. Stoi obok, bo krzesło się zapada.
+Napisałem do wszystkich z listy. Do wszystkich, których dało się jeszcze znaleźć. I mam ODPOWIEDZI, panie Sallow!
+To błoto.
+Ale po TYM błocie da się chodzić, dziadku.
+Dziewiętnaście osób pyta, czy to prawda. Pani Withy napisała tylko „NARESZCIE”. Jedna z sióstr Hazel pisze, że tak. Druga, że nie, a następną pocztą, że jednak tak.
+Ściany są zdrowe. W każdą walnąłem. Trzeba podłóg, strzechy i kogoś, kto za to zapłaci.
+Miasto ma w puszce tysiąc sto. Policzyłem dwa razy, na wszelki wypadek.
+[sad]Nie można prosić ludzi, żeby płacili za cudzy dom. Za dziewięć tym bardziej. Ja nie poproszę. | Nie prosisz. Sam{|a} chcę. | Zróbmy jeden i zobaczymy.
+...Nie mam na to odpowiedzi. Przez trzydzieści lat uzbierało mi się różnych, a żadna nie pasuje.
+Jeden. No. Z jednym sobie człowiek biedy nie napyta. ...A od jednego już niedaleko do dwóch.
+A może najpierw trawa? Nigdy nie miałam trawy. Tylko trzcinę.
+No to rowy. Przy pompie powieszę ogłoszenie.
+Barnaby chce zabrać krzesło. Krzesło zostaje.
+[built_reed_green]
+Jest zielono, aż po same progi. Ktoś rozciągnął dookoła sznurek i powiesił kartkę. „NIE DEPTAĆ. H. SALLOW”.
+Ona ŁASKOCZE!
+Nigdy nie chodziłaś po TRAWIE?
+Po waszej chodziłam. Najpierw wytarłam nogi.
+Trzeba z niej zejść. Młoda jeszcze.
+Zdejmuje buty. Sprawdza, czy nikt nie patrzy. Patrzą wszyscy. I tak przechodzi na drugą stronę. A potem wraca.
+...Zapomniałem, że jest zimna.
+[built_reed_blue]
+Drzwi znowu są niebieskie. Hobb stoi przed nimi od czwartej.
+Ktoś przyszedł po pomoście. Jest wysoki i czarny od węgla aż po łokcie. Ma worek na ramieniu i pomarańczę.
+Tato! Przecież jest CIEMNO!
+Wiem. Widzę.
+Prawa ręka zaczyna mu się podnosić. Jest już na wysokości piersi. Patrzy na nią jak na cudzą.
+Opuść, synu.
+Przypłynęli.
+Ręka opada. Trochę to trwa.
+...Myślałem, że te drzwi są zielone.
+Ja też!
+Jest łóżko, położyłam przy nim cegłę i jest zupa. To dla mnie? Ta duża?
+To ty. Ojciec napisał o tobie na kartce. „Wszystko dobrze. Ktoś przyszedł”. Mam ją do dziś. | Witaj w domu, Wil. | Zupa stygnie.
+...Dzięki.
+No tak. To potrafię.
+[built_reed_withy]
+Było ją słychać od samego brzegu. Stoi w drzwiach z podwiniętymi rękawami, a za nią pianino całe w węglowym pyle.
+Jest! Chodź no, niech ci się przyjrzę. To już wszystko? Myślałam, że będziesz WIĘKSZ{Y|A}!
+Śpiewała od samego Saltreach.
+Przecież to tylko dziewięć mil!
+Barnaby trzyma w rękach kapelusz. Ma też kartkę, składaną tyle razy, że się rozpada.
+Pani Withy. Mówiłem ludziom, że nauczyłem się sam. Przez trzydzieści lat. W szkole nawet wygłosiłem o tym małą mowę...
+Barnaby. Ugnij kolana.
+Ugina, zanim zdążył pomyśleć.
+No, to jest mój chłopak. A teraz wchodzić, wszyscy, i coś powiesić. Mam pięć haczyków, a pustych nie znoszę.
+[built_reed_chapel]
+Wisi na własnej belce, a belka z niczym się nie styka. Można dzwonić choćby w wichurę.
+To kto zadzwoni?
+Nikt się nie odzywa. Wszyscy patrzą na Hobba.
+Nie. Ja swoje zrobiłem. Jedenaście tysięcy razy dzwoniłem. Policzyłem.
+[happy]To ty go wydostał{eś|aś}. Nogi sobie przy tym zmoczył{eś|aś}. | Ja zadzwonię. | Złapmy za linę wszyscy.
+Najpierw idzie ciężko, a potem wcale.
+Na tej linie nie ma miejsca dla sześciu osób. Jakoś się mieścicie.
+Dźwięk jest niski i bardzo okrągły. Idzie przez mokradła i nie wraca.
+Es. Oj, ty moje CUDO.
+A co z tamtym? Z tym od krowy?
+Ten będzie na kolację. Nie będziemy przecież tym walić na każdą zupę.
+[built_reed_oake]
+W ścianie obok drzwi jest okienko, a w nim kartka. „W NIEDZIELE. Widelec przynieść swój. Nie zostaję na stałe”.
+Ja to w LESIE poczułam. Co ona tam daje? Muszę wiedzieć. Nie ruszę się stąd, póki się nie dowiem.
+Jej matka też nigdy nie chciała powiedzieć. Co zimę mnie tu mdliło. Jadłem, aż zaczynało.
+Okienko się podnosi. Wysuwa się ręka w mące, a po niej cztery talerze, jeden za drugim. Okienko się zamyka.
+...Zostaje.
+GAŁKA MUSZKATOŁOWA! A to spryciara! Gałka i coś jeszcze. W niedzielę tu wrócę!
+[built_reed_rest]
+W każdym oknie świeci się lampa. Dymi się z każdego komina oprócz jednego, bo z tamtego wygląda bocian.
+Oake'ów dwoje. Dunnocków sześcioro i jedno nowe. Chłopak od Lambów, ten z zegarem. Trójka Tealów...
+Liczy pod nosem. Nikt mu nie przerywa.
+...i siostry Hazel, i ja, i Liss. I Wil. To trzydzieści.
+Było trzydzieści jeden.
+Rozgląda się po łące. Potem patrzy na ciebie, dość długo.
+Trzydzieści jeden.
+No, niech ktoś coś powie. Nie będę płakać przy bocianie.
+Już myślałam, że nikt nie poprosi.
+Zaczyna. Ktoś podejmuje u Coote'ów, potem u Lambów, dołącza fujarka. Pieśń idzie dookoła i przy każdym domu robi się trochę dłuższa.
+Wie pan, że w mieście to słychać? Prosiłem Silasa, żeby posłuchał. Zawsze było to słychać w mieście.
+Już po szóstej.
+Nie zadzwoniłem. Dopiero teraz mi się przypomniało. Nikt nie zadzwonił, a wszyscy są. | Zadzwoń na kolację. | Daj mu dziś spokój.
+Otwiera się dziewięcioro drzwi.
+Niech ma wolne. To tylko po krowie.
+Teraz tak już będzie zawsze?
+Nie. Będzie padać.

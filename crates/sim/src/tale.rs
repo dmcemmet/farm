@@ -223,7 +223,7 @@ fn voice(me: usize, src: &str) -> Voice {
 }
 
 macro_rules! voices { ($($id:literal)*) => { &[$(($id, include_str!(concat!("../data/talk/", $id, ".txt")))),*] } }
-const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley" "silas" "magnus" "gideon" "hobb" "liss"];
+const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley" "silas" "magnus" "gideon" "hobb" "liss" "wil" "joan"];
 /// Everybody's words, in the order of `DATA.npcs`.
 pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| {
     DATA.npcs

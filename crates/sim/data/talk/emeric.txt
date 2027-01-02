@@ -82,6 +82,7 @@ hot: It's cooler by the forge. That's how hot it is.
 f.fen_done: I found the other half of Grandad's wheel, in a ditch below the wood. I've cleaned it up. I haven't decided what it is yet.
 f.fen_low: I thought that I'd want the wheel back. I don't. It's where it's meant to be.
 b+f.fen_low: Hobb needs hinges. Eighteen pairs. He said, 'There's no hurry.' I've done eleven.
+f.built_reed_chapel: I can hear that bell from the forge. I stop hammering for it. Gran says that it's the first thing that I've ever stopped for.
 thx.like: [happy]Huh. Nice.
 thx.like: [happy]I'll put it up high. Away from the sparks.
 thx.love: [love]You remembered. I only said it the once.

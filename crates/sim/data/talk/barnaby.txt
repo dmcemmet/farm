@@ -91,6 +91,8 @@ f.hunter_stays: I bowed to her, and I got stuck. Her Highness helped me up. She 
 f.fen_open+!f.fen_done: My desk was facing the wall when I came in this morning. I believe that I turned it myself. I can't think why I'd mind looking at the window.
 f.fen_done: I know them by heart now. I say them on my way up the stairs. There are thirty-one names and twenty stairs, so I do the landing twice.
 f.fen_low: There are nine front doors on my list of public works, my friend. I have never been so glad to see a longer list.
+f.built_reed_withy: I skated, @. In front of people. Mrs Withy shouted 'ARMS!' at me from the bank, and I was nine years old, and entirely happy.
+f.built_reed_rest: Reedmere has asked for a seat on the town committee. Then it asked for a cushion. I've said yes to both.
 thx.like: [happy]Well, well! The mayor shouldn't take presents. So I'll take it as Barnaby.
 thx.like: [happy]I shall put this in the minutes. 'The mayor was pleased.'
 thx.love: [happy]Odile used to bring me one of these, and pretend that it was left over. You do it just like her.

@@ -343,7 +343,7 @@ impl View {
             Some(id),
             if id.outdoor() { w.season() } else { 0 },
             (w.mine.as_ref().map_or(0, |m| m.floor) + w.drain_look() * 1000) * (id == MapId::Mine) as u32
-                + (id == MapId::Fen && w.flag("fen_low")) as u32,
+                + (id == MapId::Fen && w.flag("fen_low")) as u32 * (1 + w.reed as u32),
             w.day * (id == MapId::Mine) as u32,
         )
     }

@@ -18,6 +18,10 @@ pub const HOUSES: [((i32, i32), (i32, i32)); 9] = [
 ];
 /// The brick arch where the drains come out, in the bank under the wood.
 pub const CULVERT: (i32, i32) = (21, 3);
+/// Where somebody lives again, once there's a roof on.
+pub const LIVED: [(usize, MapId); 2] = [(0, BlueDoor), (1, Withys)];
+/// The hatch in the Oakes' kitchen wall.
+pub const HATCH: usize = 2;
 /// Hobb's bell, at the end of the boards.
 pub const BELL: (i32, i32) = (36, 21);
 
@@ -73,6 +77,14 @@ pub(super) fn fen() -> Map {
         m.prop("sunkroof", x, y, 4, 2, true).var = k as u32;
         m.prop("namepost", px, py, 1, 1, true).var = k as u32
     }
+    for (k, to) in LIVED {
+        let ((x, y), _) = HOUSES[k];
+        let (tx, ty) = interior_entry(to);
+        for x in [x + 1, x + 2] {
+            m.warps.push(Warp { x, y: y + 1, to, tx, ty })
+        }
+        m.spot(&format!("door_{}", to.key()), x + 1, y + 2)
+    }
     m.prop("punt", 2, 24, 3, 1, true);
     m.prop("eeltrap", 12, 22, 1, 1, true);
     m.prop("eeltrap", 5, 22, 1, 1, true).var = 1;
@@ -111,6 +123,9 @@ pub(super) fn fen() -> Map {
     m.spot("green", 38, 25);
     m.spot("roofs", 54, 21);
     m.spot("peat", 16, 41);
+    m.spot("north", 45, 14);
+    m.spot("south", 46, 33);
+    m.spot("corner", 52, 13);
     m.spot("reeds", 19, 23);
     m.landscape(
         911,
@@ -160,6 +175,8 @@ pub(super) fn low() -> Map {
     for (x, y) in mud {
         m.set(x, y, G::Sand)
     }
+    // what used to be too deep to wade is a front garden now
+    m.sound(1, &[]);
     let dry = |m: &Map, x: i32, y: i32| m.at(x, y) == G::Sand;
     let gone: Vec<(i32, i32)> = m.props.iter().filter(|p| p.kind == "lilypad" && dry(&m, p.x, p.y)).map(|p| (p.x, p.y)).collect();
     m.props.retain(|p| p.kind != "lilypad" || !gone.contains(&(p.x, p.y)));
@@ -187,6 +204,63 @@ pub(super) fn low() -> Map {
     ] {
         if (x..x + w).all(|x| dry(&m, x, y) && !m.is_solid(x, y)) {
             m.prop(k, x, y, w, 1, solid);
+        }
+    }
+    m
+}
+
+/// And with so much of it put back: see `World::reed_step`.
+pub(super) fn mended(step: u8) -> Map {
+    use crate::reed::DOES;
+    let mut m = low();
+    let (done, busy) = ((step / 2) as usize, step % 2 == 1);
+    if done == 0 {
+        return m;
+    }
+    // the mud turns into a green, except where the beck still comes and goes
+    let old = m.g.clone();
+    let wet = |x: i32, y: i32| {
+        (-1..=1).any(|a| (-1..=1).any(|b| old.get(((y + b) * m.w + x + a) as usize).is_some_and(|g| *g == G::Water)))
+    };
+    let green: Vec<(i32, i32)> = (1..m.h - 1)
+        .flat_map(|y| (1..m.w - 1).map(move |x| (x, y)))
+        .filter(|&(x, y)| x > 30 && m.at(x, y) == G::Sand && !wet(x, y))
+        .collect();
+    for (x, y) in green {
+        m.set(x, y, G::Grass)
+    }
+    let (w, solid) = (m.w, &mut m.solid);
+    m.props.retain(|p| {
+        let gone = matches!(p.kind.as_str(), "weedheap" | "mudcart");
+        if gone && p.solid {
+            (p.x..p.x + p.w).for_each(|x| solid[(p.y * w + x) as usize] = false)
+        }
+        !gone
+    });
+    let house = |p: &Prop| HOUSES.iter().position(|h| h.0 == (p.x, p.y));
+    for p in &mut m.props {
+        let job = match p.kind.as_str() {
+            "mudhouse" => house(p).and_then(|k| DOES.iter().position(|d| d.contains(&k))),
+            "mudchapel" => Some(3),
+            "mudpump" | "mudfence" => {
+                p.kind = p.kind.replace("mud", "reed");
+                None
+            }
+            _ => None,
+        };
+        let Some(job) = job else { continue };
+        if job < done {
+            p.kind = p.kind.replace("mud", "reed")
+        } else if job == done && busy {
+            p.kind = p.kind.replace("mud", "raise")
+        }
+    }
+    for (k, _) in LIVED {
+        let (x, y) = HOUSES[k].0;
+        if DOES[..done].iter().any(|d| d.contains(&k)) {
+            for x in [x + 1, x + 2] {
+                m.solid[((y + 1) * w + x) as usize] = false
+            }
         }
     }
     m

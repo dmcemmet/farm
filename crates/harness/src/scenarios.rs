@@ -100,6 +100,63 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         want!(!r.g.w.npc_hidden(wren) && !r.g.w.shut(Tearoom), "the tea room is still shut");
         Ok(())
     }),
+    ("Reedmere is put back, a house at a time", || {
+        use sim::reed::*;
+        use sim::works::*;
+        let mut r = crate::scenes::low_fen(0, (50, 26), 11.0);
+        r.g.w.seen_events.retain(|e| e != "reed_begins" && !e.starts_with("built_reed"));
+        r.g.w.flags.insert("reed_dry".into());
+        r = r.at(Fen, 50, 27, Dir::Up);
+        r.g.w.check_events();
+        r.hear_out();
+        quiet(&mut r);
+        want!(r.g.w.flag("reed_begun"), "nobody brought a chair");
+        for s in &REED {
+            for _ in 0..=REST {
+                r.g.w.end_day(false)
+            }
+            want!(r.g.w.reed_work().map(|x| x.id) == Some(s.id), "no notice for {}", s.id);
+            for (i, (k, n)) in s.needs.iter().enumerate() {
+                r.g.w.p.inv[14 + i] = Some(sim::Stack::new(it(k), *n))
+            }
+            r.g.w.p.gold = s.gold as i64;
+            r.g.w.min = 900.0;
+            r.g.w.ev.clear();
+            r = r.at(Fen, SIGN.0, SIGN.1 + 1, Dir::Up);
+            quiet(&mut r);
+            r.tap(Act::Interact);
+            r.run(5);
+            want!(r.g.menu == Some(Menu::Of(Ui::Works(s.id.into()))), "the notice didn't open: {:?}", r.g.menu);
+            r.tap(Act::Interact);
+            r.run(3);
+            want!(r.g.w.stage(s.id) == Stage::Raising && r.g.w.p.gold == 0, "{}: handing things over did nothing", s.id);
+            r.tap(Act::Back);
+            r.run(3);
+            for _ in 0..s.days + 1 {
+                if r.g.w.stage(s.id) != Stage::Done {
+                    r.g.w.end_day(false)
+                }
+            }
+            r.g.w.ev.clear();
+            r.g.w.min = 1140.0;
+            r = r.at(Fen, 48, 27, Dir::Up);
+            r.g.w.check_events();
+            r.hear_out();
+            quiet(&mut r);
+            want!(r.g.w.seen_events.contains(&format!("built_{}", s.id)), "nobody came to look at {}", s.id);
+        }
+        for (k, to) in sim::map::fen::LIVED {
+            let q = r.g.w.map(Fen).warps.iter().find(|q| q.to == to).map(|q| (q.x, q.y)).unwrap();
+            r.g.w.min = 1000.0;
+            r = r.at(Fen, q.0, q.1 + 1, Dir::Up);
+            r.i.press(Act::Up);
+            r.run(60);
+            r.i.release(Act::Up);
+            r.run(40);
+            want!(r.g.w.p.map == to, "house {k} can't be gone into from {:?}", r.g.w.p.tile());
+        }
+        Ok(())
+    }),
     ("new game with a keyboard", || {
         let mut r = Rig::new(1280, 720);
         r.run(30);

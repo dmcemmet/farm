@@ -41,6 +41,7 @@ pub mod player;
 pub mod post;
 pub mod quests;
 pub mod radio;
+pub mod reed;
 pub mod reel;
 pub mod rng;
 pub mod stay;

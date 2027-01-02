@@ -27,11 +27,12 @@ Hobb's granddaughter, who is fifteen and has never been into the town. She makes
 
 | When | Where |
 |---|---|
+| Wednesdays, once the town has met her and the school is open | **6 am** [Reedmere](../places.md#fen), deck<br>**8:30 am** [Wickmere School](../places.md#school), seat<br>**1:30 pm** [Wickmere Town](../places.md#town), playground<br>**4 pm** [Reedmere](../places.md#fen), landing<br>**7 pm** [The Sallows' House](../places.md#stilts), hearth<br>**9:30 pm** [The Sallows' House](../places.md#stilts), in bed |
 | Most days | **6 am** [Reedmere](../places.md#fen), deck<br>**8 am** [Reedmere](../places.md#fen), reeds<br>**12 pm** [The Sallows' House](../places.md#stilts), table<br>**1:30 pm** [Reedmere](../places.md#fen), landing<br>**5:30 pm** [Reedmere](../places.md#fen), green<br>**7 pm** [The Sallows' House](../places.md#stilts), hearth<br>**9:30 pm** [The Sallows' House](../places.md#stilts), in bed |
 | Winter | **6:30 am** [Reedmere](../places.md#fen), deck<br>**9 am** [Reedmere](../places.md#fen), roofs<br>**12 pm** [The Sallows' House](../places.md#stilts), table<br>**1:30 pm** [Reedmere](../places.md#fen), landing<br>**5 pm** [Reedmere](../places.md#fen), green<br>**7 pm** [The Sallows' House](../places.md#stilts), hearth<br>**9:30 pm** [The Sallows' House](../places.md#stilts), in bed |
 | Rain, or heavy snow | **6:30 am** [Reedmere](../places.md#fen), deck<br>**9 am** [The Sallows' House](../places.md#stilts), hearth<br>**12 pm** [The Sallows' House](../places.md#stilts), table<br>**2 pm** [Reedmere](../places.md#fen), landing<br>**5 pm** [Reedmere](../places.md#fen), green<br>**7 pm** [The Sallows' House](../places.md#stilts), hearth<br>**9:30 pm** [The Sallows' House](../places.md#stilts), in bed |
 
-From about six they may be [at the inn](../inn.md) instead, and on Fridays they certainly are.
+On Fridays, from about six, she's [at the inn](../inn.md) instead.
 
 Talks most about [Caspian](../villagers/caspian.md), [Hobb](../villagers/hobb.md), [Pim](../villagers/pim.md).
 

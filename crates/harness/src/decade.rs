@@ -46,6 +46,23 @@ impl Notes {
         for (i, n) in [("wood", 24), ("stone", 12), ("fiber", 8), ("clay", 1), ("hardwood", (year > 1) as u32 * 2)] {
             self.put(w, i, n)
         }
+        // and as far down the mine as somebody gets who goes most days, with what there is to bring up from there
+        if day > 4 {
+            w.deepest = w.deepest.max(((day - 4) / 2).min(99));
+            let d = w.deepest;
+            for (i, from) in [("copper_ore", 1), ("iron_ore", 21), ("silver_ore", 41), ("gold_ore", 61), ("glimmer_ore", 81)] {
+                self.put(w, i, if d >= from { 3 } else { 0 })
+            }
+            self.put(w, if day % 3 == 0 { "quartz" } else { "coal" }, 1)
+        }
+        // what a job wants, and nobody has found in two weeks, can be had by asking about
+        for (id, (k, _)) in w.errands.clone() {
+            let since = *self.short.entry(format!("{id} {k}")).or_insert(day);
+            if let (true, sim::errand::Step::Bring(i, n, _)) = (day > since + 14, &sim::errand::errand(&id).legs[k as usize].step)
+            {
+                self.put(w, i.key(), n.saturating_sub(w.p.count(*i)))
+            }
+        }
         let fish: Vec<_> = DATA.items.iter().filter(|d| d.cat == Cat::Fish).collect();
         let f = fish[(day as usize * 7 + w.seed as usize) % fish.len()].id.clone();
         self.put(w, &f, 1);
@@ -70,7 +87,10 @@ impl Notes {
         }
         // the town and the farm
         for s in works::all() {
-            if s.map != MapId::Town && !w.works.contains_key(s.id) && w.stage(s.id) == works::Stage::Broken {
+            if matches!(s.map, MapId::Farm | MapId::FarmHouse)
+                && !w.works.contains_key(s.id)
+                && w.stage(s.id) == works::Stage::Broken
+            {
                 w.look_at_work(s);
                 w.ev.clear()
             }
@@ -303,6 +323,12 @@ impl Notes {
         for (who, (a, b)) in by {
             o += &format!("{who} {a}/{b}, ")
         }
+        o += "\n\njobs still open:";
+        for (id, (k, _)) in &w.errands {
+            o += &format!(" {id} {}/{}", k + 1, sim::errand::errand(id).legs.len())
+        }
+        o += "\nquests still open: ";
+        o += &w.quests.join(" ");
         o += "\n\nnever seen\n";
         for e in DATA.events.iter().filter(|e| !w.seen_events.contains(&e.id)) {
             o += &format!("  {} {}\n", e.id, e.conds.iter().map(|c| c.join(" ")).collect::<Vec<_>>().join("; "))

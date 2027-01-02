@@ -78,6 +78,12 @@ One begins by the graveyard gate once Mr Varley has gone, one a long way down th
 | **The Cold Hearth** | Clear the farmhouse chimney and light the first fire in years. | <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×20 |
 | **The Old Coop** | Mend Odile's coop, east of the farmhouse. | <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) ×20 |
 | **The Old Barn** | Mend the big barn at the east end of the farm. | <img src="img/items/hay.png" alt="" width="24">&nbsp;[Hay](items.md#hay) ×40 |
+| **A Green Again** | Ditches and grass for Reedmere. The notice is by the pump. | 1000g |
+| **The Blue Door** | Mend the Sallows' old house, in case Wil comes home. | <img src="img/items/cloudberry.png" alt="" width="24">&nbsp;[Cloudberry](items.md#cloudberry) ×5 |
+| **Five Hooks in a Row** | A roof for the Withys' house. Joan has asked if it's true. | <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake) |
+| **A Bell Off a Cow** | A floor for the chapel, and a beam to hold its own bell. | <img src="img/items/gold_bar.png" alt="" width="24">&nbsp;[Gold Bar](items.md#gold_bar) ×2 |
+| **The Best Cook in Reedmere** | Mend the biggest oven in the fen, and the kitchen round it. | <img src="img/items/pumpkin_soup.png" alt="" width="24">&nbsp;[Pumpkin Soup](items.md#pumpkin_soup) ×3 |
+| **Five More Lamps** | The last six houses in Reedmere. Hobb says that he knows how many it is. | <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond) ×3 |
 
 ## Requests
 

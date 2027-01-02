@@ -89,6 +89,7 @@ f.hunter_stays: He makes his own bed, and he sweeps. I've told everybody that he
 f.hunter_stays: I've told Morwen that she needn't thank the hot water. She says that it costs her nothing, and somebody ought to.
 f.hunter_done: I've left Morwen's room the way it was. She folded the towels. She left a note for the hot water.
 f.fen_done: I've moved the coats off the corner seat on Fridays. It's near the door, and it's got a wall behind it. She's never asked, and I've never said.
+f.built_reed_oake: Nutmeg, and a bay leaf, and something ELSE. I've been four Sundays running. Gus thinks that I've found religion.
 thx.like: [happy]You'll spoil us! Have you eaten? You haven't. Sit.
 thx.like: [happy]That'll cheer the whole bar up. Me first.
 thx.love: [love]Gus! Put the good plates out! No, not for you!

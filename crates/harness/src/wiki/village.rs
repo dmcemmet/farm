@@ -425,6 +425,19 @@ pub(super) fn rebuilding() -> String {
             format!("{} | {} | {folk}", row(s), s.rank)
         }),
     );
+    let _ = writeln!(
+        o,
+        "## Reedmere\n\nOnce [the gate under the hill is shut](@/story.md) the mud needs a week or so to dry. Then somebody has to say it out loud: go down to the chapel, and Barnaby will be there with a chair. The notices go up beside the pump, one at a time, {} days apart. It's a great deal of money. There's no hurry.\n\n| Before | After |\n|---|---|\n| ![Reedmere in the mud](../img/fen_low.png) | ![Reedmere with everybody home](../img/reed_north.png) |\n",
+        works::REST
+    );
+    table(
+        &mut o,
+        "Job | Needs | Takes | Renown | Afterwards | Moves in",
+        sim::reed::REED.iter().map(|s| format!("{} | {}", row(s), list(s.folk, |f| who(npc_ix(f).unwrap())))),
+    );
+    o.push_str(
+        "When the Oakes' kitchen is mended there's a hatch by the door. Knock on a Sunday and there'll be something hot.\n\n",
+    );
     o.push_str("## The farm\n\nYours to mend from the first day, in any order. Walk up to the damage to see what it needs.\n\n");
     table(&mut o, "Job | Needs | Takes | Renown | Afterwards", works::FARM.iter().map(row));
     o.push_str(

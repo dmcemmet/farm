@@ -80,7 +80,7 @@ pub struct Player {
     checked: (u32, u32),
     /// Jobs that came to nothing today.
     skip: HashSet<String>,
-    stood: HashMap<usize, (f32, f32, f32, bool)>,
+    stood: HashMap<usize, (f32, f32, f32, String)>,
     day: u32,
     choice: u64,
     /// Kept when there are years to fill.
@@ -1182,7 +1182,12 @@ impl Player {
         let t = p.tile();
         if !(p.x.is_finite() && p.y.is_finite()) || !w.map(p.map).inside(t.0, t.1) {
             bad.push(format!("the farmer is off the map: {} {t:?}", p.map.key()))
-        } else if w.scene.is_none() && p.seat.is_none() && w.map(p.map).is_deep(t.0, t.1) && w.obj(p.map, t.0, t.1).is_none() {
+        } else if w.scene.is_none()
+            && p.seat.is_none()
+            && w.map(p.map).is_deep(t.0, t.1)
+            && !w.frozen(p.map)
+            && w.obj(p.map, t.0, t.1).is_none()
+        {
             bad.push(format!("the farmer is in deep water: {} {t:?}", p.map.key()))
         }
         if p.gold < 0 || p.stamina > p.max_stamina + 0.5 || p.health > p.max_health + 0.5 || p.health < 0.0 {
@@ -1204,13 +1209,15 @@ impl Player {
                 bad.push(format!("{id} is off the map {}", n.map.key()))
             }
             // on the way somewhere, and not a step further than an hour ago
-            let was = self.stood.insert(i, (n.x, n.y, w.min, !n.path.is_empty()));
-            if let Some((x, y, m, true)) = was {
+            let was = self
+                .stood
+                .insert(i, (n.x, n.y, w.min, if n.path.is_empty() || n.stroll > 0 { String::new() } else { n.goal.clone() }));
+            if let Some((x, y, m, goal)) = was {
                 let same = (x - n.x).abs() + (y - n.y).abs() < 2.0;
                 if same
                     && w.min > m
                     && w.min - m > 50.0
-                    && !n.path.is_empty()
+                    && goal == n.goal
                     && !n.goal.contains("dance")
                     && w.scene.is_none()
                     && w.p.map != n.map

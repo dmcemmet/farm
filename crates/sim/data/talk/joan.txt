@@ -1,0 +1,136 @@
+a: Joan Withy, love. I'm the noise. You'll get used to it, everybody does. The ducks did.
+a: Come in, come in! Hang yourself up! There's five hooks.
+a: I talk, and I sing, and I do both with my mouth full. My mother gave up on me before I could walk.
+a: Was it you that paid for my roof? Don't you go pink. I'm going to make a fuss, and you're going to stand there.
+a: I've been thirty years in a flat in Saltreach. You could touch both walls. I did it every morning, to see if they'd moved.
+a: What do you sing when you're digging? | I hum a bit. > +5 > A hummer! That's a singer with the lid on. We'll have that off by the summer. | Not a thing. > +5 > NOT A THING? You poor lamb. And the turnips just have to put up with it?
+a+morn: You've missed the best of it. I do scales at six. Wil says that it's very nice. He's moved his bed.
+a+noon: Have you eaten? That wasn't a question, love. Sit.
+a+eve: I like this bit. The frogs come in on the second beat. Nobody's ever told them. They just know.
+a+rain: It's drumming! On my OWN roof! Listen to that. That's never in time, and I don't care.
+b: I worked in a laundry. Forty sheets an hour. You have to sing, or you start seeing faces in them.
+b: Three girls, and they all sang, and never the same thing. I used to go and stand in the privy to hear myself think. They followed me.
+b: Everybody's got one note that's theirs. Yours is somewhere round here. Say 'pudding'. ...There it is!
+b: I've been to see that mayor. I said, 'Barnaby, bend your knees.' He did it before he'd turned round.
+b: I don't read music. I tried. It looks like somebody's dropped their shopping.
+b: Hobb used to be good-looking, you know. I told him so. He went to see about a rope.
+b: Greta Stone and I play cards on a Tuesday. She cheats, and I cheat, and we've neither of us said anything.
+b: There's a pike lived in my front room for thirty years. I keep on finding things that it liked.
+b: Don't tell me that you can't sing. That's what people say when one person was rude to them, once, when they were seven. Who was it? | A teacher. > +8 > It's always a teacher! Well, she's not here. And I AM. | Nobody. I really can't. > +8 > Lovely. Then you can do the low bit. There's always a low bit, and nobody wants it.
+b: I had Liss sing me a scale. She sang me a curlew. I said, 'That'll do.'
+b: That young Caspian bowed to me. Properly, with a leg. I nearly married him.
+b: I've got four words of the fen song left that I can't find. They're in the second verse. I've looked everywhere.
+b: I told them all that I was going home, in the laundry. They said, 'Where's that, then?' And I opened my mouth, and I had to have a little sit.
+b: I've had four proposals, and three of them were in the laundry. It's the steam. Nobody can see what they're doing.
+b: Oh, I do like that Poppy! She asked me if I was born old. I said, 'No, love, it took me AGES.'
+b: I don't like a quiet kitchen. You start to hear what's gone off.
+b: That Wil brought my shopping in, and he put it away, and he didn't say a word. I talked for the both of us. He's ever such good company.
+b: I've got a hat for funerals, and I've got a hat for weddings, and it's the same hat. I turn it round.
+b: I went to buy one button, and I've joined a committee. I don't know what it's for. I'm the treasurer.
+b: Nobody's ever told me that I'm too loud. Well, they have. But I couldn't hear them.
+c: I've made you a scarf. It started off as a tea cosy. You can tell, if you look at where the spout goes.
+c: If you hear me singing in the night, love, don't get up. I've only gone down for a biscuit, and I like the company.
+c: I've never once gone home from yours hungry. I want that on my gravestone. Well. On yours.
+a: I'll tell you what, you've got a good face for a hymn.
+a: I've forgotten your name, love, so I'm going to call you 'love' till it comes back.
+a+morn: Listen to that lot! And nobody's paid them a penny!
+c: You know you can come here and make no noise at all? I'd hate it, but you can.
+c: I've decided that you're mine. I've got three already, so you'll not be spoiled.
+c: People think that I'm never sad. I am. I do it in the key of G, and it's over by dinner.
+c: I wake up, and I think, 'What's that noise?' And it's nothing! It's nothing at all, and a duck. I'd forgotten that there was such a thing.
+c: What are you going to be when you're old? | Loud. > +10 > That's the spirit! It's the only thing that gets easier. | Here, I hope. > +10 > ...Oh, you come here. You're getting a squeeze, and I don't care who sees it.
+c: I was angry with your lot for thirty years. I'd got verses. And then I come back, and there's a girl with a tray of buns. You can't sing at a bun.
+spring+a: Everything's tuning up. Hear that? That's a reed bunting. He's only got the one song, and he's VERY proud of it.
+spring+b: I've put the beans in to 'The Maid of the Lock'. Wil does it to nothing. We'll see who gets beans.
+spring+c: My eldest's written. She says, 'Is it damp, Mum?' I've written back, 'It's GREEN.'
+summer+a: Too hot for a high C. I got as far as B, and I had to have some lemonade.
+summer+b: We used to sing across the water in the summer. The Cootes would start, and it'd go right round. It got a bit longer at every house.
+summer+c: I went in. In my petticoat. I'm seventy-two! The heron's put in a complaint.
+fall+a: The reeds are up. You want to hear them when it blows. It's the only thing round here that's louder than me.
+fall+b: I don't do the anniversary sitting down. I clean something. I've done that window twice.
+fall+c: We sang, you know. On the roof. Nobody ever tells that bit. We did every song that we knew, and then we did them again with rude words.
+winter+a: Bend your knees! Look up! And if you're going to go over, go over like you meant it.
+winter+b: I've done a three and a loop, at my age. And then I did a sit. Nobody saw it but the otter.
+winter+c: Barnaby came down with his skates on a string. He did one lap with his eyes shut. He said that it was the wind.
+fri: It's the inn tonight! I'll be in the good corner. I don't care whose corner it is.
+tue: It's cards with Greta. I've got a queen up my sleeve. She knows. She's got the other three.
+sun: It's hymns. I don't believe all of it, but it's very good for the ribs.
+hot: I've got my feet in a bucket, and I've got my other bucket for later.
+b+lit: I could see that light from my window in Saltreach, with my neck stuck right out. I said to the girl upstairs, 'That's the wrong side of the FEN, that is.' And then I thought, 'What fen?' It all came back in one go.
+b: I got here on a coal barge, with a piano. I've never made an entrance like it. I was black to the elbows.
+b: That schoolmaster's asked me in on a Wednesday. He said, 'Perhaps something educational.' I've taught them 'The Goat in the Vestry'.
+f.built_reed_chapel: They've hung it! It's an E flat. I've been waiting thirty years for an E flat.
+b+f.built_reed_chapel: I've got a choir. There's four of us, and a dog. The dog's the only one who comes in on time.
+b+f.built_reed_chapel: It's got a lovely echo, that chapel. You only have to hire half the people.
+f.built_reed_oake: She's got her mother's hand with a pie. I said so, through the hatch. The hatch went very quiet, and then I got another pie.
+f.built_reed_rest: Did you hear it, last night? The Cootes started. It went right round. It took FORTY MINUTES.
+b+f.built_reed_rest: The Hazel girls have sent me a note each, to say that the other one's flat. They're both right.
+c+f.built_reed_rest: I did that, I thought, this morning. I looked at all the smoke. And then I thought, 'You did not, Joan, you sang at it.' It was you.
+f.hunter_stays: That great tall one's got a bass like a cellar. He won't use it. He says that it frightens the horse.
+f.hunter_stays: The pale one at the inn knew 'The Maid of the Lock'. I said, 'That's old.' She said, 'It wasn't.'
+y4: A road? They can have a road if I get a bench on it. I told the man. He wrote it down.
+y6: The Marlows are home! That's another alto.
+y8: Ninety, Hesper is! She taught my big sister to waltz. She had a TERRIBLE voice. I'm going to make her use it.
+y9: So the young ones are off. I had three go in one spring. You keep on laying the table. It's all right. Somebody always turns up.
+y10: They've asked me for a song, for the ten years. I've done one. It rhymes 'farm' with 'arm'. It took me a month.
+thx.like: [happy]Oh, aren't you GOOD! I'm putting that on the piano.
+thx.like: [happy]For me? For ME? I'm going to sing about it.
+thx.love: [love]Oh, now you've done it. I've gone right off the note.
+== Five Hooks :: Joan told you who the hooks by her door belong to.
+- That's mine, with the dent. That's Peter's. And Nan, and Dilly, and that low one's for Bea. She was four.
+* On the middle hook there's a blue cup. It has been under water for thirty years, and it isn't even chipped.
+- I left it there to dry. I said, 'I'll put that away in the morning.'
+? Are you going to put it away? > +25 > Not on your life. I've had thirty years to get round to it. [happy]I'm going to drink out of it, and hang it up WET.
+? Who uses the other hooks? > +25 > You, if you take your coat off. Come on. I don't like to see them with nothing on.
+== Never the Same Thing :: Joan told you about her three girls.
+- Nan's a baker's wife. Dilly's on a ship, she's the purser. And Bea's a teacher. She teaches SUMS. I don't know where I went wrong.
+- I used to get them all in the one bath, and they'd be at it. Three songs, all at once. I'd say, 'Pick ONE!' And they'd each pick a different one.
+* She sings you a bit of all three, quickly, one after another. If you listen to them in the right way, they fit.
+? They go together! > +25 > ...Do that again. No, you can't, it was me. WAIT. [surprised]They DO! Oh, the little MADAMS! Thirty years, and they never said!
+? Do they visit? > +25 > They say that it's a long way. It's nine miles. I've told them, there's a bath.
+== Bend Your Knees :: Joan taught a small boy to skate, and he forgot her.
+- He was nine. Round as a bun, with a scarf that his mother had tied at the back so that he couldn't get it off. He'd come down here to be by himself.
+- He fell over for two whole winters. I never saw anybody so cheerful about it. He used to apologise to the ice.
+? He told people that nobody taught him. > +30 > I know. He came and told me so himself, with his hat in his hands. He'd written it down, so as not to get out of any of it.
+? Were you hurt? > +30 > By Barnaby? You can't be. It's like being hurt by a pudding. I said, 'Show me your stop.' [happy]He still can't stop.
+== Peter's Boots :: Joan's husband wouldn't talk about the fen.
+- He never said the name of it again. Not once. I'd say, 'Do you remember...' and he'd go and see to the gas.
+- And then he died, four years ago, in his sleep, very tidy. And I did his wardrobe. And there's his fen boots, at the back. Polished.
+* They're standing by the door, next to hers. They're big, and black, and you could see your face in them.
+? He'd kept them ready. > +35 > Thirty years. He did them on a Sunday, when I was at my sister's. He never SAID. [sad]I'd have danced him home in them, the daft old thing.
+? You brought them back. > +35 > I carried them on my lap. Wil said that there was room in the hold. I said, 'They're a passenger.' He charged me for one.
+== The Other Side of the Wall :: Joan knew Bess Sallow for twenty years through a wall.
+- She'd laugh, and I'd bang on it. With a shoe. And she'd bang back. And then I'd have to go round, because you can't not know what it was.
+- I'd got a letter to her, half done. I was going to say that I was sorry we'd gone first. And then I had a card from Hobb. 'Bess died. All else well.'
+* She picks up a shoe, and looks at it, and puts it down again.
+? What would she say to you now? > +35 +hobb:15 > 'You took your TIME, Joan Withy.' And she'd have the kettle on before I'd got one foot in.
+? Bang on it. > +35 +hobb:15 > - ...Shall I? // * She does, three times, as hard as she can. // * It's quiet. And then, a long way off across the green, somebody very carefully bangs back. // - [surprised]That's HOBB! He's found a shoe! [happy]Oh, she'd have laughed like a DRAIN!
+== Four Words :: Joan can't remember the second verse. :: f.built_reed_chapel
+- 'The Maid of the Lock.' The first verse is her hair, and the third verse is the drowning. And the second one starts, 'He brought to her...' And then it's just a hole.
+- I've asked everybody. Hobb says that it was eels. He WOULD.
+? Maybe you could make it up. > +35 > I can't do that, love, it's two hundred years old! ...'He brought to her a pot of jam.' [happy]Oh, that's ever so good. I'd have let him in.
+? Ask somebody older. > +35 > Older than ME? ...Hesper! Hesper'll know, she never forgets a thing that's rude. Is it rude? I think that it might've been rude.
+== Nine Miles :: Joan's daughters came to see the house.
+- They CAME. All three. They stood there, on my path, with their good shoes on, looking at it. And nobody said a thing.
+- And then Bea went in, and she hung her coat up. She didn't look. She's thirty-four, and she hung it on the LOW one.
+* She stops, and she blows her nose. It's in tune.
+? Did they sing? > +40 > In the KITCHEN! Over the washing up! Three different songs! And I stood there, and I did the fourth.
+? Are they coming back? > +40 > Dilly's asked what the post's like. Nan wants to know if there's an oven. [happy]And Bea's counted the windows.
+== With Rude Words :: Joan told you what they sang on the roofs. :: 4
+- I'll tell you what it was like. Everybody always looks at their feet, so I'll just tell you. It was COLD. And it was very, very dull.
+- You're frightened for about an hour. You can't keep it up. And then Bea wanted a wee, and that was that, we'd all got the giggles.
+- So I started one off. And the Cootes came in, from over there. And the Oakes. In the pitch black. You couldn't see anybody. You could only hear that they were all still there.
+? That's why you're loud. > +45 > - ...Well, I never. I never once thought of that. // * She sits down on the piano stool. // - [sad]If I'm quiet, how would anybody know?
+? What were the rude words? > +45 > I'll write them down for you. Have you got a big bit of paper? [happy]Don't you DARE show that schoolmaster.
+== The Low Part :: Joan's choir sang at the chapel, and you did the low bit. :: 6
+- Right! You're there, next to Wil. He hums. You can't hear him, but the pew does.
+* There are eleven of you, and a dog. Somebody has lit all the candles. Joan puts up one finger.
+- And if you get lost, look at me, and open and shut your mouth. That's all that I ever do.
+? Sing out. > +45 +wil:15 > * It isn't very good. It goes up into the roof, and it comes back down better. // - [happy]THERE you are! I KNEW that there was something in there!
+? Sing quietly. > +45 +wil:15 > * You do it very softly. Beside you, Wil gets a little louder, to keep you company. // - [love]Did you hear that? He came in. Oh, you clever thing. He came IN.
+== All the Way Round :: Ten years on, Joan started the song, and stopped.
+- Sit down, love. No, just sit. I want you to hear something, and I'm not going to do any of it.
+* She sings one line, out of the window, across the water. Then she puts her hand over her own mouth.
+* It's quiet. And then, over at the Cootes', somebody takes it up. Then it's at the Lambs'. Then there's a pipe in it. It goes the whole way round in the dark, and it gets a bit longer at every house.
+? It didn't need you. > +50 > It didn't! [love]Isn't that the loveliest thing that you ever heard in your LIFE? I could be quiet till Thursday.
+? Answer it. > +50 > * You do. Your voice goes out over the water, and something in the dark goes, 'Was that the FARM?' // - [love]You hear that? They know who it is. They'd know you anywhere.

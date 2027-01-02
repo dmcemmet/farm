@@ -80,6 +80,12 @@ f.fen_low: I walked down the lane this morning. The LANE. I'd forgotten that it 
 f.fen_low: There's a cup on a hook, at the Withys'. Thirty years under water, and it's still on its hook. I've left it there.
 b+f.fen_low: I've found the gap in the floor that I used to trip over. I tripped over it.
 b+f.fen_low: I keep wiping my feet when I go in. There's a foot of mud in the hall. I still wipe them.
+f.built_reed_green: There's a goose on the green. Nobody knows whose it is. I've said that it can stop.
+f.built_reed_blue: My lad's next door but a bit. I can see his lamp from my bed. I've moved the bed.
+b+f.built_reed_blue: We sat out till ten, me and Wil. We must have said eight words. It was grand.
+b+f.built_reed_withy: Joan Withy told me that I used to be good-looking. In front of people. I've had to go round by the peat.
+f.built_reed_rest: I've run out of things to wait for. I keep on getting to the end of the boards, and turning round, and it's all still there.
+c+f.built_reed_rest: I don't write out the names any more. I'd only have to keep on crossing things in.
 thx.like: Hm. That'll do very nicely.
 thx.like: [happy]You carried that all the way down here? Over the third board?
 thx.love: [happy]Well, now. I'll not say anything clever. I'd only spoil it.

@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-56 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
+58 small jobs, each growing out of somebody's own story. A card stays up for two days; if nobody takes it, it comes down, and is back some days later. A job you've taken waits until you've done it, and leaving either alone costs nothing. The pay is collected from the journal. A board shows 3 at a time.
 
 ![A notice board](../img/ui_notices.png)
 
@@ -335,6 +335,29 @@ From [Liss](villagers/liss.md), after *Somebody Rang for a Boat*.
 3. Take Liss her pipe case. *(Talk to [Liss](villagers/liss.md))*
 
 **Reward:** 600g, <img src="img/items/jam_cloudberry.png" alt="" width="24">&nbsp;[Cloudberry Jam](items.md#jam_cloudberry) ×2
+
+### <a id="bean"></a>A Stick for a Bean
+
+From [Wil](villagers/wil.md), once *The Blue Door* is finished.
+
+> I've got a bean. I don't know what it wants. If anybody knows about beans. - W. Sallow
+
+1. Ask Hollis what a bean wants. *(Talk to [Hollis](villagers/hollis.md))*
+2. Take Wil 5 wood for a beanpole. *(Bring <img src="img/items/wood.png" alt="" width="24">&nbsp;[Wood](items.md#wood) ×5 to [Wil](villagers/wil.md))*
+
+**Reward:** 900g, <img src="img/items/coal.png" alt="" width="24">&nbsp;[Coal](items.md#coal) ×20
+
+### <a id="felts"></a>The G That Coughs
+
+From [Joan](villagers/joan.md), once *Five Hooks in a Row* is finished.
+
+> WANTED! Somebody to see to a piano! It's been in with the coal, and every time I play a G it COUGHS! - Joan Withy
+
+1. Ask Caspian if he can mend a piano. *(Talk to [Caspian](villagers/caspian.md))*
+2. Bring Edda 3 wool for the piano's felts. *(Bring <img src="img/items/wool.png" alt="" width="24">&nbsp;[Wool](items.md#wool) ×3 to [Edda](villagers/edda.md))*
+3. Take the new felts to Joan. *(Talk to [Joan](villagers/joan.md))*
+
+**Reward:** 900g, <img src="img/items/berry_tea.png" alt="" width="24">&nbsp;[Berry Tea](items.md#berry_tea) ×2
 
 ## Harbour Notices
 

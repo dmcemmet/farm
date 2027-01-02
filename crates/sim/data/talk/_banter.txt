@@ -825,3 +825,26 @@ b: Twice. I took a broom.
 [* *] f.fen_low
 a: They say that it was forty feet long.
 b: It was twenty on Monday.
+[wil hobb] f.built_reed_blue
+a: Morning.
+b: Morning.
+a: Wet.
+b: Aye.
+[joan barnaby] f.built_reed_withy
+a: Knees, Barnaby!
+b: I'm only crossing the road, Mrs Withy.
+a: You never know!
+[joan wil] f.built_reed_withy
+a: You were humming! I heard you!
+b: That was the boat.
+a: The boat's over THERE, love.
+[joan greta] f.built_reed_withy
+a: Have you got the queen, Greta Stone?
+b: Which queen?
+[liss wil] f.built_reed_blue
+a: Dad?
+b: What?
+a: Nothing. I was only checking.
+[* *] f.built_reed_rest
+a: There was singing last night. From the fen.
+b: We left the window open for it.

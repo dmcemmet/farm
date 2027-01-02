@@ -780,3 +780,24 @@ notice: The gate under the hill has been open for thirty years, and the houses i
 * She goes behind the clock, and comes back with an iron key. The label on it says 'CULVERT'.
 - I've dusted that every Saturday for thirty years, and I never once asked myself what it opened. Go on. Mind the water. It's not been told to be nice.
 > flag sluice_shut :: Go in at the brick arch by the landing in Reedmere, and shut the gate. Three wheels on the walls move the water, and where it stands decides where you can walk.
+[bean] wil town | f.built_reed_blue | A Stick for a Bean | g:900,coal:20
+notice: I've got a bean. I don't know what it wants. If anybody knows about beans. - W. Sallow
+> talk hollis :: Ask Hollis what a bean wants.
+- One bean? He's got the one? ...Has he given it a name?
+- It wants a stick, and it wants leaving alone. Tell him both. He'll manage the stick.
+> bring wood:5 wil :: Take Wil 5 wood for a beanpole.
+- A stick. Right. I've been giving it tea.
+* He puts up all five sticks, one after another, and ties them together at the top. It would hold up a shed.
+- It's leaning on it. Look. It knew what to do straight off.
+[felts] joan town | f.built_reed_withy | The G That Coughs | g:900,berry_tea:2
+notice: WANTED! Somebody to see to a piano! It's been in with the coal, and every time I play a G it COUGHS! - Joan Withy
+> talk caspian :: Ask Caspian if he can mend a piano.
+- A piano that came by coal barge? I've never wanted to mend anything so much in my life.
+- It's the felts. They'll be solid with dust. Edda could make new ones, if somebody brought her the wool.
+> bring wool:3 edda :: Bring Edda 3 wool for the piano's felts.
+- How many hammers? EIGHTY-EIGHT? I'd better sit down, love.
+- There. It's the smallest knitting that I've ever done. Tell her not to wash them.
+> talk joan :: Take the new felts to Joan.
+* She puts them in herself, singing. Then she plays a G. It's a perfectly good G.
+- [sad]Oh.
+- I'd written the cough in. [happy]Never mind! I'll do it myself!
