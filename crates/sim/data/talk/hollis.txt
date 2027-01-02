@@ -86,6 +86,9 @@ f.varley_over: The barn's all mine again! I told the cows. They took it well.
 f.hunter_stays: His mare's in with my goats. Nice manners on her. I don't ask him about his. The dogs go under the porch when he comes.
 f.hunter_stays: Morwen came to see the cows. She curtsied. Bluebell did something back. I'm not saying that it was a curtsy.
 hot: I've hosed the cows. Now they won't let me stop.
+thx.like: [happy]I'll show it to the goat. But only from a distance.
+thx.like: [happy]Now that's a fine how-do-you-do!
+thx.love: [happy]If my prize pumpkin felt like this, it'd burst!
 == The Spare Room :: Hollis and Edda have a room that nobody uses.
 - Now, don't you go telling Edda that I showed you this. It's just a room. It gets the sun of a morning.
 * It is small and yellow, and very clean. There's a rocking chair in it, and nothing else.

@@ -81,6 +81,9 @@ y2+b: The new sailors tell stories about a ghost on the headland. I was so excit
 y6+b: So many windows. I used to know them all by name. I have had to begin a second list.
 f.varley_here+!f.varley_over: I flew close to his little lamp, just to see. It's very bright, and there's nobody in it. It made me lonely.
 hot: The sun has such a loud voice today. Go and work in the deep places, little keeper. The heat can't find its way down the steps.
+thx.like: [happy]People give each other things, and then they both have more. I still don't see how it works.
+thx.like: [happy]I shall keep it where the moon can see it.
+thx.love: [love]I had wings for three hundred years, and I've never been as light as this.
 == Seed Packets :: Vesper asks you to read to her, as Odile used to.
 - Would you do something for me? You may say no. It is only that I have a very great longing.
 * She holds out, on two pale palms, a packet of turnip seeds.

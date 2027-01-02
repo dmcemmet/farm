@@ -78,6 +78,9 @@ f.varley_here+!f.varley_over: Four people have asked me for something to help th
 f.hunter_stays: I asked to look at his scars. He asked me which ones I wanted to start with. I've cleared my Thursday.
 f.hunter_stays: Three hundred years old, and there's nothing wrong with her but her teeth. I showed her the toothbrush. She'd been doing her boots with it.
 hot: If you work outside in this, you'll tire twice as fast. Drink before you're thirsty. And if the field starts to spin, it isn't the field.
+thx.like: [happy]You didn't have to. I'm very glad that you did.
+thx.like: [happy]I'll have it on my desk. It's all bandages over there.
+thx.love: [love]Nobody has ever brought me one of these without a sprained ankle attached.
 == The Case Notes :: Linnea writes about a patient she couldn't save.
 - So you saw the grey notebook. I don't usually leave it out.
 - There's only one patient in it. He was a boy in the city, before I came here. I did everything correctly, and it wasn't enough.

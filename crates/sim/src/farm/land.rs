@@ -135,9 +135,17 @@ impl World {
                         continue;
                     };
                     let o = if let Obj::Rock { kind: 9, .. } = o { Obj::Rock { kind: 9, hp: 12 } } else { o };
-                    self.put(id, x, y, o);
+                    if !map.reading(x, y) {
+                        self.put(id, x, y, o)
+                    }
                 }
             }
+        }
+    }
+    /// Stones that had settled in front of a notice board, in towns from before anybody noticed.
+    pub(crate) fn clear_boards(&mut self) {
+        for (id, o) in self.objs.iter_mut().filter(|o| o.0.outdoor()) {
+            o.retain(|p, o| o.placed() || !static_map(*id).reading(p.0, p.1))
         }
     }
 

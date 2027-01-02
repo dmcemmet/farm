@@ -77,6 +77,9 @@ c: Miss Hesper always asks me who I am. I say something new each time. Last week
 c: Mister Hollis lets me sleep in the henhouse. They all budge up. They talk in the night. They mostly say, 'What was that?'
 y4+b: Captain Nettie's taught me nine flags. I sent one to Mum, off the roof. It said, 'WE HAVE CHOLERA.' I wanted, 'I'M HUNGRY.' It's the next one along.
 hot: The sand BITES! You have to run all the way to the sea and you can't stop, even if there's a good shell!
+thx.like: [happy]I'm going to show Pim and then NOT let him touch it.
+thx.like: [happy]The gulls saw you give me that. They're jealous.
+thx.love: [love]I'm going to sleep with it in my HAND!
 == The Flock Test :: Finn is deciding whether you can be in his flock.
 - All right, you've done the noise. Now it's the big question that every gull gets asked. You find a chip. But there's another gull there, and it's littler than you. What do you do?
 ? Give them the chip. > +25 > ...That's WRONG. That's not what a gull does at ALL. A gull'd eat the chip, and then the little gull's hat. ...I'm letting you in anyway. We could do with one like that.

@@ -216,7 +216,11 @@ impl World {
             let map = static_map(id);
             for _ in 0..6 {
                 let (x, y) = (self.rng.below(map.w as usize) as i32, self.rng.below(map.h as usize) as i32);
-                if map.is_wild(x, y) && self.obj(id, x, y).is_none() && self.objs.get(&id).map(|o| o.len()).unwrap_or(0) < 420 {
+                if map.is_wild(x, y)
+                    && !map.reading(x, y)
+                    && self.obj(id, x, y).is_none()
+                    && self.objs.get(&id).map(|o| o.len()).unwrap_or(0) < 420
+                {
                     let o = if map.at(x, y) == G::Rock {
                         Obj::Rock { kind: if self.rng.chance(0.15) { 1 } else { 0 }, hp: 2 }
                     } else {

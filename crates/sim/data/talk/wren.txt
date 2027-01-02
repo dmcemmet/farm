@@ -79,6 +79,9 @@ fall+b: Caspian and I fought a duel in couplets, over the last scone. He won it,
 winter+b: Poppy says that she can tell how any book ends by page ten. So I gave her one that's missing its last page. I'm not proud of it. She's been magnificent.
 y6+b: The new people read in the street! I saw one of them walk right into the fountain, with a book in front of her face. I've never felt so useful.
 hot: All the glue's gone soft. I picked up an atlas, and Africa stayed on the shelf.
+thx.like: [happy]You've bought yourself an afternoon in the good armchair.
+thx.like: [happy]How kind. I'll press it between two thick novels. Well, next to them.
+thx.love: [love]If this were a book, I'd turn back and read the page again.
 == The Last Coach :: Wren came to Wickmere for one night and stayed.
 - I'll tell you a short one. A woman gets off a coach, in the rain, with one bag. She's on her way to a very good job. She's got a letter about it in her pocket.
 - And she goes into a cold little shop to wait for the next one. And there's a book, open on the floor. So she sits down. And she looks up, and it's dark, and the coach has gone.

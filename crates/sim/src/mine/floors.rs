@@ -51,20 +51,13 @@ impl World {
         match kind {
             FloorKind::Temple => temple::hall(),
             FloorKind::Under => crate::hunter::undercroft(),
-            _ => generate(self.floor_seed(), floor),
+            _ => digger::generate(self.floor_seed(), floor, kind),
         }
     }
     pub fn enter_floor(&mut self, floor: u32) {
         let floor = floor.clamp(1, 100);
         let holy = floor == self.temple_floor();
-        let (map, start) = self.floor_plan(if holy { FloorKind::Temple } else { FloorKind::Normal }, floor);
         let mut r = Rng::mix(&[self.seed, self.day as u64, floor as u64, 9]);
-        if self.p.map == MapId::Mine {
-            self.sweep(48.0)
-        }
-        self.drops.retain(|d| d.map != MapId::Mine);
-        self.objs.insert(MapId::Mine, Default::default());
-        self.dents.retain(|k, _| k.0 != MapId::Mine);
         let kind = if holy {
             FloorKind::Temple
         } else if floor == 100 {
@@ -82,12 +75,22 @@ impl World {
                 _ => FloorKind::Normal,
             }
         };
+        let (map, start) = self.floor_plan(kind, floor);
+        if self.p.map == MapId::Mine {
+            self.sweep(48.0)
+        }
+        self.drops.retain(|d| d.map != MapId::Mine);
+        self.objs.insert(MapId::Mine, Default::default());
+        self.dents.retain(|k, _| k.0 != MapId::Mine);
         let b = biome(floor);
+        // only where somebody can walk to
+        let walk = digger::steps(&map, start);
         let mut free: Vec<(i32, i32)> = vec![];
         for y in 0..map.h {
             for x in 0..map.w {
                 let d = (x - start.0).abs() + (y - start.1).abs();
-                if map.at(x, y) == G::CaveFloor && !map.is_solid(x, y) && d > 2 && map.warp_at(x, y).is_none() {
+                let near = walk[(y * map.w + x) as usize] >= 0;
+                if near && map.at(x, y) == G::CaveFloor && d > 2 && map.warp_at(x, y).is_none() {
                     free.push((x, y))
                 }
             }
@@ -104,7 +107,8 @@ impl World {
         let rocks = match kind {
             FloorKind::Boss | FloorKind::Temple => 0,
             FloorKind::Arena | FloorKind::Treasure | FloorKind::Fountain => free.len() / 14,
-            _ => free.len() / 6,
+            // a bigger floor isn't a harder one to get out of
+            _ => (free.len() / 6).min(56 + free.len() / 40),
         };
         for _ in 0..rocks {
             let Some(p) = take(&mut r, &mut free) else { break };
@@ -151,7 +155,13 @@ impl World {
                 objs.push((p, Obj::Dig))
             }
         }
-        let far = free.iter().copied().max_by_key(|p| (p.0 - start.0).abs() + (p.1 - start.1).abs()).unwrap_or(start);
+        // the longest walk there is, and never where it would be in somebody's way for good
+        let far = free
+            .iter()
+            .copied()
+            .filter(|p| digger::spare(&map, *p))
+            .max_by_key(|p| (walk[(p.1 * map.w + p.0) as usize], *p))
+            .unwrap_or(start);
         let mut ladder = false;
         match kind {
             FloorKind::Lift => {
@@ -174,7 +184,19 @@ impl World {
                 objs.push((far, Obj::Treasure(Stack::new(it(i), n))));
             }
             FloorKind::Fountain => objs.push((far, Obj::Fountain(false))),
+            // somebody got down here before, and left the ladder; finding it is quicker than digging
+            FloorKind::Normal if floor > 2 && r.chance(0.35) => {
+                objs.push((far, Obj::Ladder));
+                ladder = true
+            }
             _ => {}
+        }
+        // the map with what is there for good standing on it
+        let mut full = map.clone();
+        let mut fill = |p: (i32, i32)| full.solid[(p.1 * map.w + p.0) as usize] = true;
+        fill(far);
+        if kind == FloorKind::Lift {
+            fill((start.0 + 1, start.1))
         }
         let mut loot = Rng::mix(&[self.seed, self.day as u64, floor as u64, 19]);
         for k in self.hide_loot(&mut loot, floor, kind) {
@@ -184,7 +206,12 @@ impl World {
                 .iter()
                 .copied()
                 .filter(|p| {
+                    // not right beside anything else that stays: it might be the only way up to it
+                    let beside = |q: (i32, i32)| (p.0 - q.0).abs() + (p.1 - q.1).abs() < 2;
                     !taken(p)
+                        && !beside(far)
+                        && !objs.iter().any(|o| matches!(o.1, Obj::Cache(..)) && beside(o.0))
+                        && digger::spare(&full, *p)
                         && map.at(p.0, p.1 - 1) == G::CaveWall
                         && map.at(p.0, p.1 + 1) == G::CaveFloor
                         && !map.props.iter().any(|q| q.x == p.0 && q.y == p.1 - 1)
@@ -192,11 +219,11 @@ impl World {
                 .collect();
             if !spots.is_empty() {
                 let p = spots[loot.below(spots.len())];
-                if !taken(&p) {
-                    objs.push((p, Obj::Cache(k, false)))
-                }
+                full.solid[(p.1 * map.w + p.0) as usize] = true;
+                objs.push((p, Obj::Cache(k, false)))
             }
         }
+        free.retain(|p| !objs.iter().any(|o| o.0 == *p));
         for (p, o) in objs {
             self.put(MapId::Mine, p.0, p.1, o);
         }
@@ -215,7 +242,7 @@ impl World {
             }
             FloorKind::Lift | FloorKind::Fountain => 0,
             _ if floor == 1 => 0,
-            _ => 2 + r.below(4),
+            _ => 2 + r.below(4) + (free.len() > 600) as usize,
         };
         for _ in 0..n {
             for _ in 0..30 {
@@ -276,15 +303,72 @@ impl World {
         self.check_quests();
     }
 
+    /// Coming down on the edge of something. True if that was the end of this floor.
+    pub(crate) fn footing(&mut self) -> bool {
+        let Some(m) = &self.mine else { return false };
+        let (tx, ty) = self.p.tile();
+        let gone = |x: i32, y: i32| m.map.at(x, y) == G::Chasm;
+        if !gone(tx, ty) {
+            // toes over the edge: a step back from it
+            if (-1..=1).any(|a| (-1..=1).any(|b| gone(tx + a, ty + b))) {
+                let (cx, cy) = (tx as f32 * TILE + 8.0, ty as f32 * TILE + 11.0);
+                self.p.x = self.p.x.clamp(cx - 2.5, cx + 2.5);
+                self.p.y = self.p.y.clamp(cy - 2.5, cy + 2.5);
+                self.p.kick = (0.0, 0.0)
+            }
+            return false;
+        }
+        let (floor, hall) = (m.floor, self.temple_floor());
+        // no further than where the lift stops next, and not past anything that has to be seen
+        let stop = (floor / 5 + 1) * 5;
+        let stop = if floor < hall && hall < stop { hall } else { stop };
+        let sealed = !matches!(m.kind, FloorKind::Normal | FloorKind::Treasure | FloorKind::Fountain);
+        let hurt = (self.p.max_health * 0.12 + floor as f32 * 0.1).min(self.p.health - 1.0).max(0.0);
+        if sealed {
+            let d = digger::steps(&m.map, m.start);
+            let all = (0..m.map.w * m.map.h).map(|i| (i % m.map.w, i / m.map.w));
+            let near = all
+                .filter(|p| d[(p.1 * m.map.w + p.0) as usize] >= 0 && !self.tile_blocked(MapId::Mine, p.0, p.1, false))
+                .min_by_key(|p| ((p.0 - tx).pow(2) + (p.1 - ty).pow(2), *p))
+                .unwrap_or(m.start);
+            self.p.health -= hurt;
+            self.p.kick = (0.0, 0.0);
+            self.ev.push(Ev::Shake(0.5));
+            self.sfx("hurt");
+            (self.p.x, self.p.y) = (near.0 as f32 * TILE + 8.0, near.1 as f32 * TILE + 11.0);
+            self.toast("You catch the edge, and climb back up.");
+            return false;
+        }
+        self.p.health -= hurt;
+        self.p.kick = (0.0, 0.0);
+        self.ev.push(Ev::Shake(0.5));
+        self.sfx("hurt");
+        let n = (1 + self.rng.below(3) as u32).min(stop - floor);
+        self.count("fell", 1);
+        self.enter_floor(floor + n);
+        self.toast(if n == 1 { "You fall to the next floor.".into() } else { format!("You fall {n} floors.") });
+        true
+    }
+
     /// Stardew's ladder odds: 2% + luck + 1/remaining rocks, +4% once the floor is cleared of monsters.
     pub(crate) fn maybe_ladder(&mut self, x: i32, y: i32, from_kill: bool) {
         let rocks =
             self.objs.get(&MapId::Mine).map(|o| o.values().filter(|v| matches!(v, Obj::Rock { .. })).count()).unwrap_or(0);
         let luck = self.luck();
         let Some(m) = &mut self.mine else { return };
-        if m.ladder || m.map.at(x, y) != G::CaveFloor {
+        if m.ladder {
             return;
         }
+        // whatever fell on a bridge, or over an edge, leaves it on the nearest firm ground
+        let (x, y) = if m.map.at(x, y) == G::CaveFloor {
+            (x, y)
+        } else {
+            let walk = digger::steps(&m.map, m.start);
+            let on = |p: &(i32, i32)| m.map.at(p.0, p.1) == G::CaveFloor && walk[(p.1 * m.map.w + p.0) as usize] > 0;
+            let all = (0..m.map.w * m.map.h).map(|i| (i % m.map.w, i / m.map.w));
+            let Some(p) = all.filter(on).min_by_key(|p| ((p.0 - x).pow(2) + (p.1 - y).pow(2), *p)) else { return };
+            p
+        };
         let alive = m.mons.iter().filter(|m| !m.dead).count();
         let p = match m.kind {
             FloorKind::Arena => {
@@ -399,155 +483,23 @@ impl World {
     }
 }
 
-pub(crate) fn generate(seed: u64, floor: u32) -> (Map, (i32, i32)) {
-    for attempt in 0..50 {
-        let mut r = Rng::mix(&[seed, floor as u64, attempt, 5]);
-        let big = floor % 10 == 0;
-        let (w, h) = if floor == 100 {
-            (27, 20)
-        } else if big {
-            (30, 22)
-        } else {
-            (30 + r.below(12) as i32, 24 + r.below(8) as i32)
-        };
-        let mut m = Map::blank(MapId::Mine, w, h, G::CaveWall);
-        m.biome = biome(floor);
-        if floor == 100 {
-            m.blob(13, 10, 11, 7, G::CaveFloor);
-        } else {
-            let p = 0.42 + r.f() * 0.04;
-            for y in 3..h - 2 {
-                for x in 2..w - 2 {
-                    if !r.chance(p) {
-                        m.set(x, y, G::CaveFloor)
-                    }
-                }
-            }
-            for _ in 0..4 {
-                let old = m.g.clone();
-                for y in 3..h - 2 {
-                    for x in 2..w - 2 {
-                        let n = (-1..=1)
-                            .flat_map(|a| (-1..=1).map(move |b| (a, b)))
-                            .filter(|(a, b)| old[((y + b) * w + x + a) as usize] == G::CaveWall)
-                            .count();
-                        m.set(x, y, if n >= 5 { G::CaveWall } else { G::CaveFloor });
-                    }
-                }
-            }
-            // Two-tile minimum wall height so that faces render properly.
-            for y in 3..h - 3 {
-                for x in 2..w - 2 {
-                    if m.at(x, y) == G::CaveWall && m.at(x, y - 1) == G::CaveFloor && m.at(x, y + 1) == G::CaveFloor {
-                        m.set(x, y, G::CaveFloor)
-                    }
-                }
-            }
-        }
-        // keep the largest connected cavern
-        let mut label = vec![0u32; (w * h) as usize];
-        let (mut best, mut best_n, mut cur) = (0, 0, 0);
-        for y in 0..h {
-            for x in 0..w {
-                if m.at(x, y) == G::CaveWall || label[(y * w + x) as usize] != 0 {
-                    continue;
-                }
-                cur += 1;
-                let mut st = vec![(x, y)];
-                label[(y * w + x) as usize] = cur;
-                let mut n = 0;
-                while let Some((a, b)) = st.pop() {
-                    n += 1;
-                    for (dx, dy) in [(0, 1), (1, 0), (0, -1), (-1, 0)] {
-                        let q = (a + dx, b + dy);
-                        if m.inside(q.0, q.1) && m.at(q.0, q.1) != G::CaveWall && label[(q.1 * w + q.0) as usize] == 0 {
-                            label[(q.1 * w + q.0) as usize] = cur;
-                            st.push(q);
-                        }
-                    }
-                }
-                if n > best_n {
-                    best_n = n;
-                    best = cur
-                }
-            }
-        }
-        if best_n < 150 {
-            continue;
-        }
-        for i in 0..label.len() {
-            if label[i] != best {
-                m.g[i] = G::CaveWall
-            }
-        }
-        // entrance: a floor tile with wall above, as high as possible
-        let mut start = None;
-        'o: for y in 3..h - 3 {
-            for k in 0..w / 2 {
-                for x in [w / 2 + k, w / 2 - k] {
-                    if m.at(x, y) == G::CaveFloor
-                        && m.at(x, y - 1) == G::CaveWall
-                        && m.at(x, y - 2) == G::CaveWall
-                        && m.at(x, y + 1) == G::CaveFloor
-                        && m.at(x - 1, y) == G::CaveFloor
-                        && m.at(x + 1, y) == G::CaveFloor
-                    {
-                        start = Some((x, y));
-                        break 'o;
-                    }
-                }
-            }
-        }
-        let Some(start) = start else { continue };
-        // pools of water or lava
-        if floor != 100 && r.chance(if m.biome == 1 || m.biome == 3 { 0.75 } else { 0.25 }) {
-            let g = if m.biome == 3 { G::Lava } else { G::Water };
-            for _ in 0..1 + r.below(2) {
-                let (cx, cy) = (r.range(6, w - 7), r.range(7, h - 6));
-                if (cx - start.0).abs() + (cy - start.1).abs() < 7 {
-                    continue;
-                }
-                let (rx, ry) = (r.range(2, 3), r.range(1, 2));
-                for y in cy - ry..=cy + ry {
-                    for x in cx - rx..=cx + rx {
-                        let e = ((x - cx) as f32 / (rx as f32 + 0.5)).powi(2) + ((y - cy) as f32 / (ry as f32 + 0.5)).powi(2);
-                        // leave a walkable rim so the pool never cuts the level in two
-                        let rim = (-1..=1).all(|a| (-1..=1).all(|b| m.at(x + a, y + b) != G::CaveWall));
-                        if e < 1.0 && rim {
-                            m.set(x, y, g)
-                        }
-                    }
-                }
-            }
-        }
-        m.warps.push(Warp { x: start.0, y: start.1 - 1, to: MapId::Mountain, tx: 33, ty: 11 });
-        m.set(start.0, start.1 - 1, G::CaveFloor);
-        m.prop("mineexit", start.0, start.1 - 1, 1, 1, false);
-        // decoration
-        for y in 1..h - 1 {
-            for x in 1..w - 1 {
-                if m.at(x, y) == G::CaveFloor
-                    && m.at(x, y - 1) == G::CaveWall
-                    && (x, y - 1) != (start.0, start.1 - 1)
-                    && hash2(x, y, floor) % 9 == 0
-                {
-                    m.prop("cavelight", x, y - 1, 1, 1, false);
-                }
-            }
-        }
-        return (m, start);
-    }
-    // Practically unreachable fallback: one plain chamber.
-    let mut m = Map::blank(MapId::Mine, 24, 18, G::CaveWall);
-    m.biome = biome(floor);
-    m.rect(3, 4, 18, 11, G::CaveFloor);
-    m.set(12, 3, G::CaveFloor);
-    m.warps.push(Warp { x: 12, y: 3, to: MapId::Mountain, tx: 33, ty: 11 });
-    m.prop("mineexit", 12, 3, 1, 1, false);
-    (m, (12, 4))
-}
-
 impl World {
+    /// Harness helper: every rock broken and every monster gone, the last of them wherever it happened to be.
+    pub fn dig_out(&mut self) {
+        let all: Vec<(i32, i32)> = self.objs.get(&MapId::Mine).into_iter().flatten().map(|o| *o.0).collect();
+        for p in all {
+            if matches!(self.obj(MapId::Mine, p.0, p.1), Some(Obj::Rock { .. })) {
+                self.remove(MapId::Mine, p.0, p.1);
+                self.maybe_ladder(p.0, p.1, false)
+            }
+        }
+        for i in 0..self.mine.as_ref().map_or(0, |m| m.mons.len()) {
+            let Some(m) = &mut self.mine else { return };
+            m.mons[i].dead = true;
+            let t = tile_at(m.mons[i].x, m.mons[i].y - 2.0);
+            self.maybe_ladder(t.0, t.1, true)
+        }
+    }
     /// Harness helper: `n` monsters of the place, a little way off.
     pub fn set_monsters(&mut self, n: usize, r: &mut Rng) {
         let (x, y) = self.p.tile();

@@ -307,6 +307,8 @@ impl World {
             // something they only let slip now and then
             "rare" => Rng::mix(&[self.seed, self.day as u64, i.unwrap_or(99) as u64, 0x5e1]).below(9) == 0,
             "hot" => self.sky() == Weather::Heat && (8.0..20.0).contains(&self.hour()),
+            // kept for when something is handed over
+            t if t.starts_with("thx.") => false,
             "morn" => hour < 11.0,
             "noon" => (11.0..14.0).contains(&hour),
             "eve" => hour >= 17.0,

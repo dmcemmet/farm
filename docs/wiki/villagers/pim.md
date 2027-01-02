@@ -37,7 +37,7 @@ Time off with friends:
 
 - Saturdays, 10 am to 12 pm: playing catch with [Finn](../villagers/finn.md), [Wickmere Town](../places.md#town), playground
 
-Talks most about [Percival](../villagers/percival.md), [Toby](../villagers/toby.md), [Caspian](../villagers/caspian.md), [Finn](../villagers/finn.md).
+Talks most about [Percival](../villagers/percival.md), [Finn](../villagers/finn.md), [Toby](../villagers/toby.md), [Caspian](../villagers/caspian.md).
 
 ## Their story
 

@@ -40,7 +40,7 @@ Time off with friends:
 - Saturdays, 10 am to 12 pm: playing catch with [Pim](../villagers/pim.md), [Wickmere Town](../places.md#town), playground
 - Mondays, 2 pm to 4 pm: flying a kite with [Poppy](../villagers/poppy.md), [Wickmere Town](../places.md#town), playground
 
-Talks most about [Percival](../villagers/percival.md), [Sunniva](../villagers/sunniva.md), [Poppy](../villagers/poppy.md), [Ambrose](../villagers/ambrose.md), [Tamsin](../villagers/tamsin.md).
+Talks most about [Percival](../villagers/percival.md), [Sunniva](../villagers/sunniva.md), [Pim](../villagers/pim.md), [Poppy](../villagers/poppy.md), [Ambrose](../villagers/ambrose.md).
 
 ## Their story
 

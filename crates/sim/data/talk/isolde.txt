@@ -87,6 +87,9 @@ y5+b: Barnaby raises his cap to me, every single morning. I raise a bun to him. 
 y6+b: Some people left the town when it got dark, and now they come up to me and say sorry. I just ask them, 'Did you have a nice time? What was the weather like? Tell me EVERYTHING.'
 lit+b: Rufus knocks. Every morning. Even when there's nothing. He says, 'Nothing today, miss.' And he looks so PLEASED about it.
 hot: It's like standing in the lamp again. I don't mind it. Everybody else seems to be lying down.
+thx.like: [happy]I missed thirty years of presents. You don't have to catch up all at once.
+thx.like: [happy]It's so solid. I do like a solid thing.
+thx.love: [love]There was a long time when I'd have given anything to hold one of these. Thank you.
 == The Door :: Isolde isn't used to doors that open.
 - Can I tell you something stupid? I can't shut my bedroom door. I get my hand on it, and then it's an hour later, and I'm still standing there.
 ? Leave it open, then. > +25 > Tamsin said that. She took it off its hinges! She didn't make a face, or anything. She got a screwdriver, and she took it off, and she said, 'There. Now it's a hole.' I laughed until I hiccuped.

@@ -78,6 +78,9 @@ f.hunter_stays: I gave him a loaf, and I said, 'Good morning', and then I was in
 f.hunter_stays: She told me that my bread's better than the palace bread. I said, 'Thank you, Your Majesty.' Then I said it to the next four customers.
 fall+b: Mister Alder has his bread with no salt, 'cause he says that he's not used to it. So I put a tiny bit in, and a bit more every week. I'm bringing him home by the TONGUE.
 hot: The bread rose in ten minutes, and then it kept going. I've had to shut the door on it.
+thx.like: [happy]You're the best! Wait here, I've got a bun for you. No, wait, I ate it.
+thx.like: [happy]Oh, that gives me an idea. Don't worry, it's one of the good ones.
+thx.love: [love]I'm naming a loaf after you. I've decided. It'll have a good crust.
 == Up Since Four :: Toby isn't sleeping, and it isn't because of the bread.
 - [happy]Morning! I'm great! I couldn't sleep, so I started baking, and then I just kept going! I've made nine kinds of roll!
 - That was a joke. Well. It was nine kinds of roll. I've not really slept since a letter came.

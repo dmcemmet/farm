@@ -20,6 +20,7 @@ const HELP: &str = "harness <command> [name..]
   blows     frames of fighting to out/blows, for the weapons and monsters named
   furniture, crops, doors    sheets for checking the art
   live      somebody plays by themselves for a while; --days, --seeds, --goal \"gold 2000\", --polish, --tell
+  decade    ten years of it, and what they were like; --years, --seeds, --seed; written to out/decade
   all       everything except shots, docs and the sheets";
 
 fn main() {
@@ -63,6 +64,7 @@ fn main() {
         "gpu" => bad += card(&want),
         "bot" => bad += bots(opt("--seeds", 8), opt("--frames", 6000)),
         "live" => bad += live(&a),
+        "decade" => bad += decade::run(&a),
         "power" => power(),
         "overdraw" => overdraw(&pat),
         "furniture" => {

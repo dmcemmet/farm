@@ -77,6 +77,9 @@ y2+b: Nettie wept on a captain. I've entered it as 'light rain'.
 f.varley_here+!f.varley_over: Coal ships. That's what he wants in my harbour. Six a day, and black water up to the steps. I've told him that there's no berth free.
 f.varley_over: Mr Varley's harbour lamp came on Tuesday. He'd sent a form with it, asking where I would like it. A form! With a space for remarks!
 hot: The chocolate has melted into the envelopes. I'm selling it as one thing.
+thx.like: [happy]Accepted. No duty to pay.
+thx.like: [happy]That beats anything that's come in by ship this week.
+thx.love: [love]I've logged ten thousand cargoes. That's the first with my name on it.
 == Eleven Berths :: Ottilie keeps an empty harbour ready for ships.
 - You'll have noticed that I sweep all eleven. People have mentioned it. They think that it's sad.
 ? I think it's hopeful. > +25 > It's neither. It's MAINTENANCE. If one came in, and there was weed on the ladder, what would that say about us? ...You may have a point. I'll allow 'hopeful'. In pencil.

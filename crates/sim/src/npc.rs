@@ -648,7 +648,11 @@ impl World {
         self.add_points(i, p as i32);
         self.count("gifts", 1);
         let tag = ["dislike", "dislike", "neutral", "like", "love"][(t + 2) as usize];
-        let l = d.lines.iter().find(|l| l.0 == tag).map(|l| l.1.clone()).unwrap_or("Thank you.".into());
+        let own = d.lines.iter().filter(|l| l.0 == tag).map(|l| &l.1);
+        let more = crate::tale::VOICES[i].quick.iter().filter(|q| q.tags.iter().any(|t| t.strip_prefix("thx.") == Some(tag)));
+        let all: Vec<&String> = own.chain(more.map(|q| &q.text)).collect();
+        // not the same words two days running
+        let l = all.get((self.day as usize + i) % all.len().max(1)).map_or("Thank you.".into(), |l| l.to_string());
         let l = if bday {
             format!("{}You remembered my birthday! {}", if t >= 0 { "[happy]" } else { "" }, split_mood(&l).1)
         } else if t == -2 {

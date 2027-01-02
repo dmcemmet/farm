@@ -204,11 +204,13 @@ pub enum G {
     CaveFloor,
     CaveWall,
     Lava,
+    /// Nothing at all, a long way down.
+    Chasm,
 }
 
 impl G {
     pub fn solid(self) -> bool {
-        matches!(self, G::Cliff | G::Wall | G::Void | G::CaveWall | G::Lava)
+        matches!(self, G::Cliff | G::Wall | G::Void | G::CaveWall | G::Lava | G::Chasm)
     }
 }
 
@@ -285,6 +287,14 @@ pub struct Map {
 }
 
 impl Map {
+    /// Where somebody stands to read a notice board.
+    pub fn reading(&self, x: i32, y: i32) -> bool {
+        self.props.iter().any(|p| p.kind == "board" && (p.x..p.x + p.w).contains(&x) && (p.y + p.h..p.y + p.h + 2).contains(&y))
+    }
+    /// Something in the air stops here; over water and holes it flies on.
+    pub fn stops(&self, x: i32, y: i32) -> bool {
+        self.is_solid(x, y) && !matches!(self.at(x, y), G::Lava | G::Chasm)
+    }
     pub fn blank(id: MapId, w: i32, h: i32, g: G) -> Map {
         let n = (w * h) as usize;
         Map {

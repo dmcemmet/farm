@@ -5,6 +5,7 @@ use crate::rng::{hash2, Rng};
 use crate::world::*;
 use std::f32::consts::{PI, TAU};
 
+pub mod digger;
 mod fight;
 pub(crate) mod floors;
 mod minds;

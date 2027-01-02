@@ -83,6 +83,9 @@ f.hunter_stays: He's had a letter! Nobody's ever written to a man like that. He 
 f.hunter_stays: She waits for the post with me. There's nobody who could write to her. So I've written to her. Don't tell her that it's me.
 f.hunter_done: I've had a letter from Morwen! It's eleven pages, and nine of them ask how I am.
 hot: Every letter's come with a damp thumbprint on it. They're all mine. I'm so sorry.
+thx.like: [happy]No stamp, no forms to fill in. I could get used to this.
+thx.like: [happy]Thank you! I've carried thousands of these, and they were all for other people.
+thx.love: [love]I'll walk the whole round smiling. People will think there's been news.
 == The Rack :: There is a pigeonhole in the post office with no name on it.
 - You're not supposed to, but come round this side, and have a look at the rack. There's a hole for everybody in Wickmere. My mother painted all those name cards. I've only touched them up.
 * Fifty little wooden holes, each with a name in neat black paint. Third row, on the end, there is one where the card is blank.
