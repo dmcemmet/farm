@@ -87,7 +87,7 @@ impl World {
             }
         }
         match cat {
-            Cat::Seed if crop_by_seed(s.id).is_some() => {
+            Cat::Seed | Cat::Artifact if crop_by_seed(s.id).is_some() => {
                 if !m.tilled() {
                     return;
                 }

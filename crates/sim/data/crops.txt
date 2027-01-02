@@ -61,3 +61,8 @@ gladiolus|Gladiolus|F|1,2,2,2|0|98|46|8|1|flower|dc6854|fbe4b8|It opens from the
 cyclamen|Cyclamen|W|1,1,2,2|0|82|40|8|1|flower|d85878|f8dce4|Its petals blow back as if it were running somewhere.
 pansy|Winter Pansy|W|1,1,1,2|0|58|28|10|1|flower|e8b83c|7c3440|It has a face, and the face has an opinion.
 winter_iris|Winter Iris|W|1,2,2,2|0|90|44|8|1|flower|6c98c8|f0cc48|Three inches high. It comes up through the snow as if it had an appointment.
+lampbean|Lamp Bean|SU|1,2,2,3|3|68|0|16|1-2|trellis|e8c860|8cae54|The pods glow, barely. Miners grew them by the gate to find their way home.
+saltmelon|Salt Melon|U|2,3,3,4|0|340|0|90|1|gourd|6cb4a4|e8f4dc|From the harbour gardens, before the sea had them. It comes ready salted.
+kingroot|Kingroot|F|2,3,3,3|0|300|0|60|1|root|a85c48|f0d8a0|It goes down as far as it comes up. Take a run at it.
+cindercorn|Cinder Corn|UF|2,3,3,4|4|96|0|32|1|corn|c8442c|f0a048|Red as a stove door. In a hot week it pops on the stalk.
+firstberry|Firstberry|SUF|3,5,6,8|7|460|0|48|1|bush|f0b848|fff4c8|Nobody alive had tasted one. It's like honey, and then like rain.

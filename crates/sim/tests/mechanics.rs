@@ -2629,3 +2629,72 @@ fn the_fen_freezes() {
     w.end_day(false);
     assert!(w.holes.is_empty() && !w.frozen(MapId::Fen));
 }
+
+#[test]
+fn old_seeds_come_out_of_the_mine_and_grow() {
+    let (mut w, mut found) = (World::new(5, "Robin", "Wickfield", Default::default()), 0);
+    for floor in (3..100).filter(|f| f % 5 != 0).take(60) {
+        w.enter_floor(floor);
+        let all: Vec<_> = w.objs[&MapId::Mine].iter().filter(|o| matches!(o.1, Obj::Cache(_, false))).map(|o| *o.0).collect();
+        for (x, y) in all {
+            w.interact((x, y))
+        }
+        found += w.drops.iter().filter(|d| sim::loot::OLD_SEEDS.contains(&d.what.id.key())).count();
+        for d in &w.drops {
+            // never one from another stretch
+            if let Some(b) = sim::loot::OLD_SEEDS.iter().position(|s| *s == d.what.id.key()) {
+                assert_eq!(b as u32, sim::mine::biome(floor))
+            }
+        }
+        w.drops.clear()
+    }
+    assert!((3..30).contains(&found), "{found} lots of old seeds on sixty floors")
+}
+
+#[test]
+fn the_ancient_seed_still_grows() {
+    let mut w = World::new(5, "Robin", "Wickfield", Default::default());
+    let t = (46, 24);
+    w.p.map = MapId::Farm;
+    w.remove(MapId::Farm, 46, 24);
+    w.soil.insert(t, Default::default());
+    w.p.inv[0] = Some(Stack::new(it("ancient_seed"), 1));
+    w.p.sel = 0;
+    assert!(w.placing() && w.useful(t));
+    w.use_item(t, true);
+    assert_eq!(w.soil[&t].crop.as_ref().unwrap().item, it("firstberry"));
+    assert!(w.p.inv[0].is_none());
+    // the other relics stay what they are
+    w.soil.insert((47, 24), Default::default());
+    w.p.inv[0] = Some(Stack::new(it("old_coin"), 1));
+    w.use_item((47, 24), true);
+    assert!(w.soil[&(47, 24)].crop.is_none() && w.p.inv[0].is_some())
+}
+
+#[test]
+fn the_seed_maker_takes_fruit_too() {
+    let mut w = World::new(5, "Robin", "Wickfield", Default::default());
+    w.p.map = MapId::Farm;
+    w.remove(MapId::Farm, 46, 24);
+    let machine = |w: &mut World| {
+        w.objs
+            .get_mut(&MapId::Farm)
+            .unwrap()
+            .insert((46, 24), Obj::Machine { id: it("seed_maker"), input: None, out: None, left: 0.0 })
+    };
+    for (held, n, out) in
+        [("firstberry", 1, ("firstberry_seeds", 2)), ("peach", 10, ("peach_sapling", 1)), ("turnip", 1, ("turnip_seeds", 2))]
+    {
+        machine(&mut w);
+        w.p.inv[0] = Some(Stack::new(it(held), n));
+        w.p.sel = 0;
+        w.work_machine(46, 24);
+        let Some(Obj::Machine { out: Some(o), .. }) = w.obj(MapId::Farm, 46, 24) else { panic!("{held} made nothing") };
+        assert_eq!((o.id.key(), o.n), out);
+        assert!(w.p.inv[0].is_none())
+    }
+    machine(&mut w);
+    w.p.inv[0] = Some(Stack::new(it("peach"), 9));
+    w.work_machine(46, 24);
+    assert_eq!(w.p.inv[0].as_ref().unwrap().n, 9, "nine aren't enough")
+}

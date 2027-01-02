@@ -152,11 +152,18 @@ impl World {
                             | "icemelon"
                             | "raspberry"
                             | "frostberry"
+                            | "saltmelon"
+                            | "firstberry"
                     ) =>
             {
                 Some((Stack { of: Some(h.id), ..Stack::new(it("wine"), 1) }, 1, None, 5400.0))
             }
             "keg" if hc == Cat::Crop => Some((Stack { of: Some(h.id), ..Stack::new(it("juice"), 1) }, 1, None, 3600.0)),
+            // fruit off a tree has to be a good many before one of the stones takes
+            "seed_maker" if hc == Cat::Fruit => {
+                let tree = FRUIT_TREES.iter().find(|f| f.0 == h.id.key());
+                tree.map(|f| (Stack::new(it(&format!("{}_sapling", f.0)), 1), SAPLING_FRUIT, None, 1440.0))
+            }
             "seed_maker" => crop_by_item(h.id).map(|c| (Stack::new(DATA.crops[c].seeds, 2), 1, None, 20.0)),
             _ => DATA.processes.iter().find(|p| p.machine == id && p.input == h.id).map(|p| {
                 let q = if key == "furnace" { 0 } else { h.q };
@@ -209,6 +216,9 @@ pub fn tool_name(t: &str, tier: u8) -> String {
     format!("{} {}", TIER_NAMES[tier.min(5) as usize], it(t).def().name)
 }
 
+/// How many fruits off a tree the seed maker wants for one sapling.
+pub const SAPLING_FRUIT: u32 = 10;
+
 fn machine_help(k: &str) -> &'static str {
     match k {
         "furnace" => "Hold 5 ore (and have 1 coal) to smelt a bar.",
@@ -219,7 +229,7 @@ fn machine_help(k: &str) -> &'static str {
         "mayo_maker" => "Hold an egg to make mayonnaise.",
         "loom" => "Hold wool or fleece to weave cloth.",
         "mill" => "Hold wheat, beet, sunflower, corn or truffle.",
-        "seed_maker" => "Hold a crop to turn it into seeds.",
+        "seed_maker" => "Hold a crop for two of its seeds, or ten fruits off a tree for a sapling.",
         _ => "It hums to itself.",
     }
 }

@@ -63,6 +63,7 @@ pub const PICTURES: &[&str] = &[
     "controls_keys",
     "controls_xbox",
     "controls_valley",
+    "old_crops",
     "menu_bag",
     "menu_people",
     "menu_skills",

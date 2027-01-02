@@ -20,7 +20,7 @@ pub(super) fn root(p: &mut Plant, row: &Row) {
                 p.im.thick(CX, gy - 1.0, CX + dx * 0.7, gy + dy * 1.15, 0.7, c);
                 p.im.line((CX + dx * 0.7) as i32, (gy + dy * 1.15) as i32, (CX + dx) as i32, (gy + dy * 0.95) as i32, c)
             }
-            "potato" | "yam" => p.paddle(CX, gy - 1.0, dx, dy * 0.75, 2.0 + t * 0.8, g[1], s.max(1)),
+            "potato" | "yam" | "kingroot" => p.paddle(CX, gy - 1.0, dx, dy * 0.75, 2.0 + t * 0.8, g[1], s.max(1)),
             "beet" => {
                 p.leaf(CX, gy - 1.0, dx, dy, 1.4 + t * 0.6, s);
                 p.im.line(CX as i32, G - 1, (CX + dx * 0.6) as i32, (gy + dy * 0.6) as i32, rgb(0xb03458))
@@ -36,8 +36,10 @@ pub(super) fn root(p: &mut Plant, row: &Row) {
         }
     }
     if ripe {
-        let w = 3.4 + p.j(30) * 0.4;
-        p.im.ball(CX + p.j(31) * 0.8, gy, w, 2.8, a);
+        // a kingroot heaves itself half out of the bed
+        let big = (id == "kingroot") as i32 as f32;
+        let w = 3.4 + p.j(30) * 0.4 + big * 1.6;
+        p.im.ball(CX + p.j(31) * 0.8, gy - big, w, 2.8 + big * 1.8, a);
         if !matches!(id, "potato" | "yam") {
             p.im.rect(8, G - 3, 4, 1, ramp(b)[2])
         }
@@ -198,6 +200,29 @@ pub(super) fn bush(p: &mut Plant, row: &Row) {
             }
             spots = vec![(5.4, 21.6), (14.6, 21.8), (8.0, 24.6), (12.6, 25.6), (9.6, 20.4)];
         }
+        "firstberry" => {
+            // it weeps: boughs arch over from a crooked stem, and the fruit hangs clear of the leaves
+            let bark = ramp(0x94745c);
+            let h = 6.0 + t * 11.0;
+            let bend = p.j(2);
+            p.im.thick(CX, gy, CX + bend, gy - h * 0.6, 1.0, bark[2]);
+            p.im.thick(CX + bend, gy - h * 0.6, CX, gy - h, 0.8, bark[2]);
+            for (k, dx) in [-1.0f32, 1.0, -0.55, 0.55].into_iter().enumerate() {
+                let reach = dx * (3.0 + t * 4.6) + p.j(k as i32 + 3) * 0.5;
+                let drop = if k < 2 { 1.0 + t * 7.0 } else { 0.5 + t * 2.0 };
+                let (mut x, mut y) = (CX, gy - h);
+                for q in 1..=6 {
+                    let u = q as f32 / 6.0;
+                    let (nx, ny) =
+                        (CX + reach * (u * 1.6 - u * u * 0.6), gy - h - 2.0 * (1.0 - (u * 2.0 - 1.0).powi(2)) + drop * u * u);
+                    p.im.line(x as i32, y as i32, nx as i32, ny as i32, bark[1]);
+                    p.leaf(nx, ny, dx.signum() * 1.8, if q % 2 == 0 { -1.8 } else { 1.4 }, 1.1, 1 + (q + k) % 4);
+                    (x, y) = (nx, ny)
+                }
+            }
+            p.leaf(CX - 1.0, gy - h, 1.6, -3.0, 1.4, 3);
+            spots = vec![(3.4, 26.4), (16.4, 26.0), (6.8, 21.6), (13.4, 21.4), (10.2, 19.6)];
+        }
         "starfruit" => {
             // a little tree
             let h = 7.0 + t * 6.0;
@@ -267,6 +292,15 @@ pub(super) fn bush(p: &mut Plant, row: &Row) {
                     p.berry(x, y, 1.6, a);
                     p.im.set(x as i32 + 1, y as i32 + 1, ramp(a)[1]);
                     p.im.set(x as i32, y as i32 - 2, g[3])
+                }
+                "firstberry" => {
+                    // a drop of light on a stalk, outlined so that each is one
+                    let (x, y) = (x as i32, y as i32);
+                    p.im.rect(x - 2, y - 1, 5, 3, rgb(0x6a4420));
+                    p.im.rect(x - 1, y - 2, 3, 5, rgb(0x6a4420));
+                    p.im.rect(x - 1, y - 1, 3, 3, rgb(a));
+                    p.im.rect(x - 1, y - 1, 2, 2, rgb(b));
+                    p.im.set(x + 1, y + 1, ramp(a)[1])
                 }
                 "blueberry" => {
                     p.berry(x, y, 1.6, a);
@@ -364,6 +398,13 @@ pub(super) fn trellis(p: &mut Plant, row: &Row) {
                 "grape" => {
                     for (dx, dy) in [(-1.3, 0.0), (1.3, 0.2), (0.0, 1.8), (0.2, 3.6)] {
                         p.berry(x + dx, y + dy, 1.4, a)
+                    }
+                }
+                "lampbean" => {
+                    p.im.thick(x, y - 2.4, x + 0.4, y + 2.8, 1.0, ramp(b)[2]);
+                    for q in [-2, 0, 2] {
+                        p.im.set(x as i32, y as i32 + q, rgb(0xfff0a8));
+                        p.im.set(x as i32 + 1, y as i32 + q, rgb(a))
                     }
                 }
                 "cucumber" => {

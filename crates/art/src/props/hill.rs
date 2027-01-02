@@ -110,6 +110,64 @@ fn steps(season: usize) -> Img {
     im
 }
 
+/// Vine leaves: a large one, one turned the other way, and two small. Light falls from the upper left, and the stalk side
+/// is darkest. `h` to `d` are light to dark, `v` a vein.
+const LEAVES: [&[&str]; 4] = [
+    &[".hh.h..", "hlvhlm.", "hlmvlmd", ".lmvmmd", "lmvmmd.", ".mmdmd.", "...d..."],
+    &["..h.hh.", ".hlhvlm", "hlmvlmd", "hmmvmd.", ".mmmvmd", ".dmdmd.", "...d..."],
+    &[".hh..", "hlvm.", "lmvmd", ".mmd.", "..d.."],
+    &["..hh.", ".hvlm", "hlvmd", ".mmd.", "..d.."],
+];
+/// Leaves laid over each other like slates, the upper ones on top. `inside` says how much room there is at a place, nought
+/// or less for none, and `paint` gives each leaf its colour and how brightly it is lit.
+fn leafage(im: &mut Img, seed: u32, small: bool, inside: impl Fn(i32, i32) -> f32, paint: impl Fn(i32, i32, u32) -> (u32, f32)) {
+    let (sx, sy) = if small { (4, 3) } else { (6, 4) };
+    // the dark between them
+    for y in 0..im.h {
+        for x in 0..im.w {
+            if inside(x, y) > 0.9 {
+                im.set(x, y, tone(paint(x, y, 0).0, -2.6))
+            }
+        }
+    }
+    for row in (0..im.h / sy).rev() {
+        for col in -1..im.w / sx + 1 {
+            let n = hash(col, row, seed);
+            let x = col * sx + (row % 2) * sx / 2 + (n % 3) as i32 - 1;
+            let y = row * sy + (n / 3 % 3) as i32 - 1;
+            // a few are missing, and you see between the rest
+            if inside(x, y) <= 0.0 || n / 9 % 9 == 0 {
+                continue;
+            }
+            let (c, l) = paint(x, y, n / 81);
+            let form = LEAVES[(n / 81 % 2) as usize + if small || n / 162 % 4 == 0 { 2 } else { 0 }];
+            let half = form.len() as i32 / 2;
+            // its shadow on those below is what tells one from the next
+            for (j, r) in form.iter().enumerate() {
+                for (i, _) in r.chars().enumerate().filter(|q| q.1 != '.') {
+                    let (px, py) = (x + i as i32 - half + 1, y + j as i32 - half + 1);
+                    if im.on(px, py) {
+                        im.set(px, py, tone(c, l - 2.9))
+                    }
+                }
+            }
+            for (j, r) in form.iter().enumerate() {
+                for (i, ch) in r.chars().enumerate() {
+                    let l = l + match ch {
+                        'h' => 1.5,
+                        'l' => 0.6,
+                        'v' => 1.0,
+                        'm' => -0.2,
+                        'd' => -1.4,
+                        _ => continue,
+                    };
+                    im.set(x + i as i32 - half, y + j as i32 - half, tone(c, l))
+                }
+            }
+        }
+    }
+}
+
 /// What a row of vines looks like: nobody's, cleared, in its first years, grown, or hung with fruit.
 /// `kept` has been pruned in winter and tied in spring.
 pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
@@ -124,19 +182,33 @@ pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
             im.rect(x, 7, 3, base - 7, wood[2]);
             im.rect(x, 7, 1, base - 7, wood[3])
         }
-        for x in 0..pw {
-            let edge = (x.min(pw - 1 - x) as f32 / 9.0).min(1.0).sqrt();
-            let top = base as f32 - edge * (15.0 + noise(x as f32 / 9.0, 3.0, 921) * 15.0);
+        let inside = |x: i32, y: i32| {
+            let edge = (x.min(pw - 1 - x) as f32 / 9.0).clamp(0.0, 1.0).sqrt();
+            let top = base as f32 - edge * (13.0 + noise(x as f32 / 9.0, 3.0, 921) * 15.0);
             // the lowest shoots reach out over the grass, some further than others
-            let foot = base + 3 - (noise(x as f32 / 3.0, 5.0, 921) * 5.0 + (1.0 - edge) * 6.0) as i32;
-            for y in top as i32..foot {
-                let n = noise(x as f32 / 4.0, y as f32 / 3.4, 922);
-                if season == 3 && n < 0.42 {
-                    continue;
+            let foot = base as f32 + 1.0 - noise(x as f32 / 3.0, 5.0, 921) * 4.0 - (1.0 - edge) * 6.0;
+            (y as f32 - top).min(foot - y as f32)
+        };
+        let green = [0x74985c, 0x5c8450, 0x94704c, 0x88766c][season];
+        if season < 3 {
+            leafage(&mut im, 922, true, inside, |_, y, n| {
+                let c = if season == 2 && n % 4 == 0 { 0x8c4c40 } else { green };
+                (rgb(c), 0.5 - (y - 12) as f32 * 0.06 + (n % 3) as f32 * 0.3)
+            })
+        } else {
+            // bare canes, arching every way at once
+            for k in 0..w * 9 {
+                let x = (hash(k, 3, 922) % pw as u32) as i32;
+                let (reach, up) = ((hash(k, 5, 922) % 25) as i32 - 12, 9 + (hash(k, 6, 922) % 17) as i32);
+                let c = tone(rgb(green), (hash(k, 7, 922) % 5) as f32 * 0.6 - 1.6);
+                for i in 0..=up * 2 {
+                    let u = i as f32 / (up * 2) as f32;
+                    let px = x + (reach as f32 * u) as i32;
+                    let py = base - (up as f32 * (u * 1.9 - u * u * 0.95)) as i32;
+                    if inside(px, py) > -3.0 {
+                        im.set(px, py, c)
+                    }
                 }
-                let c = rgb([0x74985c, 0x5c8450, 0x94704c, 0x88766c][season]);
-                let l = (n - 0.5) * 4.2 + (1.0 - (y as f32 - top) / 20.0) * 1.2;
-                im.set(x, y, tone(c, l))
             }
         }
         for k in 0..w * 3 {
@@ -213,24 +285,25 @@ pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
     }
     if stage >= 3 && season < 3 {
         let s = if kept { 0.0 } else { 1.0 };
-        for x in 0..pw {
-            // the last vine at either end is a round bush, not a cut through the middle of one
-            let end = ((x.min(pw - 1 - x) as f32 - 1.5) / 17.0).clamp(0.0, 1.0);
-            let round = end.sqrt();
-            let mid = top as f32 + 5.0;
-            let a = mid - (8.0 + noise(x as f32 / 5.0, 1.0, 931) * (4.0 + s * 4.0)) * round;
-            let b = mid + (8.0 + noise(x as f32 / 4.0, 2.0, 931) * (5.0 + s * 7.0)) * round;
-            for y in a as i32..b as i32 {
-                let n = noise(x as f32 / 2.6, y as f32 / 2.3, 932);
-                let gap = if season == 0 { 0.44 } else { 0.3 } + (1.0 - end) * 0.1;
-                if n < gap {
-                    continue;
+        // the last vine at either end is a round bush, not a cut through the middle of one
+        let inside = |x: i32, y: i32| {
+            let round = ((x.min(pw - 1 - x) as f32 - 2.5) / 17.0).clamp(0.0, 1.0).sqrt();
+            let mid = top as f32 + 4.0;
+            let a = mid - (7.0 + noise(x as f32 / 5.0, 1.0, 931) * (4.0 + s * 4.0)) * round;
+            let b = mid + (6.0 + noise(x as f32 / 4.0, 2.0, 931) * (5.0 + s * 7.0)) * round;
+            (y as f32 - a).min(b - y as f32)
+        };
+        leafage(&mut im, 932, season == 0, inside, |x, y, n| {
+            let c = match season {
+                // in fall they turn one at a time, a few of a neighbour's colour in every patch
+                2 => {
+                    let red = noise(x as f32 / 9.0, y as f32 / 7.0, 933) + (n % 5) as f32 * 0.07;
+                    [0xd8a048, 0xc88c3c, 0xb8643c, 0xa04434][((red - 0.35) * 7.0).clamp(0.0, 3.0) as usize]
                 }
-                let v = (y as f32 - a) / (b - a);
-                let c = if season == 2 && noise(x as f32 / 9.0, y as f32 / 7.0, 933) > 0.52 { rgb(0xa84c38) } else { rgb(leaf) };
-                im.set(x, y, tone(c, (n - 0.5) * 4.0 + 1.3 - v * 2.4))
-            }
-        }
+                _ => leaf,
+            };
+            (rgb(c), 0.9 - (y - 5) as f32 * 0.09 + (n % 3) as f32 * 0.35)
+        });
         if stage == 4 {
             for k in 0..w * 2 {
                 let (x, y) = (k * 8 + 2 + (hash(k, 1, 934) % 4) as i32, top + 9 + (hash(k, 2, 934) % 5) as i32);
@@ -241,8 +314,10 @@ pub fn vines(w: i32, stage: u32, kept: bool, season: usize) -> Img {
                 for (j, n) in [3, 4, 3, 2, 1].into_iter().enumerate() {
                     for i in 0..n {
                         let (px, py) = (x + i * 2 + (4 - n), y + j as i32 * 2);
-                        im.rect(px, py, 2, 2, tone(c, -0.3 - j as f32 * 0.25));
-                        im.set(px, py, tone(c, 1.7 - j as f32 * 0.3))
+                        // each one round: a glint, and its own dark side
+                        im.rect(px, py, 2, 2, tone(c, -0.1 - j as f32 * 0.2));
+                        im.set(px, py, tone(c, 2.0 - j as f32 * 0.3));
+                        im.set(px + 1, py + 1, tone(c, -1.8))
                     }
                 }
             }
@@ -301,16 +376,15 @@ fn oldvine(season: usize) -> Img {
     }
     if season < 3 {
         let leaf = rgb([0x8cbc54, 0x5c9c48, 0xc07c38][season]);
-        for x in 0..w {
-            let a = 12.0 - noise(x as f32 / 6.0, 1.0, 943) * 11.0;
-            let b = 20.0 + noise(x as f32 / 4.0, 2.0, 943) * 12.0;
-            for y in a as i32..b as i32 {
-                let n = noise(x as f32 / 2.8, y as f32 / 2.5, 944);
-                if n > 0.3 {
-                    im.set(x, y, tone(leaf, (n - 0.5) * 4.0 + 1.2 - (y as f32 - a) / (b - a) * 2.3))
-                }
-            }
-        }
+        let inside = |x: i32, y: i32| {
+            let a = 12.0 - noise(x as f32 / 6.0, 1.0, 943) * 9.0;
+            let b = 19.0 + noise(x as f32 / 4.0, 2.0, 943) * 12.0;
+            (y as f32 - a).min(b - y as f32).min(x as f32 - 2.0).min((w - 3 - x) as f32)
+        };
+        leafage(&mut im, 944, false, inside, |_, y, n| {
+            let c = if season == 2 && n % 3 == 0 { rgb(0x9c4836) } else { leaf };
+            (c, 0.9 - (y - 6) as f32 * 0.07 + (n % 3) as f32 * 0.35)
+        })
     }
     finish(im, season == 3)
 }

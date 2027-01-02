@@ -361,7 +361,11 @@ pub fn it(id: &str) -> ItemId {
 pub fn npc_ix(id: &str) -> Option<usize> {
     DATA.npcs.iter().position(|n| n.id == id)
 }
+/// What comes up if you plant this. The museum's ancient seed is one too, if you'd rather find out what it is.
 pub fn crop_by_seed(id: ItemId) -> Option<usize> {
+    if id.key() == "ancient_seed" {
+        return crop_by_item(it("firstberry"));
+    }
     DATA.crops.iter().position(|c| c.seeds == id)
 }
 pub fn crop_by_item(id: ItemId) -> Option<usize> {

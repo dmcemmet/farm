@@ -407,6 +407,22 @@ pub const SCENES: &[Scene] = &[
         r.open(Menu::Controls);
         r
     }),
+    ("old_crops", || {
+        let mut r = Rig::world(1, 20, 11.0).at(Farm, 47, 27, Dir::Up).with(lived_in);
+        let kinds = ["cindercorn", "lampbean", "firstberry", "kingroot", "saltmelon"];
+        for (x, y) in (42..52).flat_map(|x| (22..27).map(move |y| (x, y))) {
+            let item = it(kinds[y as usize - 22]);
+            let n = DATA.crops.iter().find(|c| c.item == item).unwrap().stages.len() as u8;
+            let stage = if x > 44 { n } else { x as u8 - 41 };
+            let crop = Some(Crop { item, stage, day: 0, regrowing: false, dead: false });
+            r.g.w.remove(Farm, x, y);
+            r.g.w.soil.insert((x, y), Soil { water: true, crop, ..Default::default() });
+        }
+        r.g.w.p.inv[10] = Some(Stack::new(it("ancient_seed"), 1));
+        r.g.w.p.sel = 10;
+        r.settle();
+        r
+    }),
     ("farm_ruins", || {
         let mut r = Rig::world(0, 2, 10.0).at(Farm, 62, 20, Dir::Up).with(ruins);
         r.settle();

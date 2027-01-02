@@ -66,7 +66,7 @@ mayo_maker|Mayo Whisk|Machine|180|0|press|c8c8d8|fff8dc|Turns eggs into mayonnai
 loom|Loom|Machine|260|0|loom|a87040|d8c8f0|Turns wool into cloth.
 mill|Hand Mill|Machine|200|0|press|a8a8b0|f0e0c0|Wheat to flour, beet to sugar, seeds to oil.
 bee_house|Bee House|Machine|220|0|beehouse|f0c050|a87038|Makes honey every four days outside winter.
-seed_maker|Seed Maker|Machine|300|0|press|78a058|e0f0a0|Turns a crop back into seeds.
+seed_maker|Seed Maker|Machine|300|0|press|78a058|e0f0a0|Turns crops back into seeds, and orchard fruit into saplings.
 sprinkler|Copper Sprinkler|Machine|100|0|sprinkler|c8703c|a0d8f0|Waters the 4 tiles beside it each morning.
 sprinkler2|Silver Sprinkler|Machine|400|0|sprinkler|c4d0e4|a0d8f0|Waters the 8 tiles around it each morning.
 sprinkler3|Glimmer Sprinkler|Machine|1000|0|sprinkler|58d8c8|a0f0ff|Waters the 24 tiles around it each morning.

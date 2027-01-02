@@ -177,6 +177,8 @@ Compost goes down once to a square, before the seed or after. The soil doesn't m
 Hold the hoe or the can back before you let go. A better tool reaches further. = Przytrzymajcie motykę albo konewkę, zanim puścicie. Lepsze narzędzie sięga dalej.
 Sprinklers work at dawn, every day, and never ask for breakfast. = Zraszacze pracują o świcie, codziennie, i nigdy nie proszą o śniadanie.
 A seed maker turns one good crop into two seeds. Do it with the ones that cost most to buy. = Wytwornica nasion zamienia jeden plon w dwa nasiona. Najlepiej z tych, które drogo kupić.
+Ten apples in a seed maker, and tomorrow you've an apple sapling. It works with anything off a tree. = Dziesięć jabłek do wytwornicy nasion i jutro macie sadzonkę jabłoni. Działa z każdym owocem z drzewa.
+Seeds keep a long time in the dark. If you find some in the mine, don't look at them. Plant them. = Nasiona w ciemności długo się trzymają. Jeśli znajdziecie jakieś w kopalni, nie oglądajcie ich, tylko posadźcie.
 Silver, gold and lucent crops sell for more. Skill and compost are what make them. = Plony srebrne, złote i świetliste sprzedają się drożej. Biorą się z wprawy i kompostu.
 Fruit trees need no water. Plant them in the open, wait three weeks, and then shake them. = Drzewa owocowe nie potrzebują podlewania. Posadźcie je na otwartej trawie, poczekajcie trzy tygodnie i potrząśnijcie.
 An old fruit tree gives better fruit than a young one. It's the only thing here that improves with age. = Stare drzewo daje lepsze owoce niż młode. Tylko ono z wiekiem zyskuje.

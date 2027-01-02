@@ -60,7 +60,7 @@ mayo_maker: Trzepaczka do majonezu | Zmienia jajka w majonez.
 loom: Krosno | Zmienia wełnę w tkaninę.
 mill: Młynek ręczny | Pszenica na mąkę, burak na cukier, nasiona na olej.
 bee_house: Ul | Daje miód co cztery dni, poza zimą.
-seed_maker: Wytwornica nasion | Zmienia plon z powrotem w nasiona.
+seed_maker: Wytwornica nasion | Zmienia plony z powrotem w nasiona, a owoce z drzew w sadzonki.
 sprinkler: Miedziany zraszacz | Co rano podlewa 4 pola obok siebie.
 sprinkler2: Srebrny zraszacz | Co rano podlewa 8 pól wokół siebie.
 sprinkler3: Migotytowy zraszacz | Co rano podlewa 24 pola wokół siebie.
