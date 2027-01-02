@@ -44,6 +44,8 @@ pub struct Tale {
     pub note: String,
     /** Never told before this year. */
     pub year: u32,
+    /// A flag that it waits for.
+    pub wait: Option<String>,
     /** Never told before the lantern is lit. */
     pub lit: bool,
     /** Everybody it mentions. */
@@ -169,8 +171,17 @@ fn voice(me: usize, src: &str) -> Voice {
         if let Some(t) = l.strip_prefix("== ") {
             let (a, b) = t.split_once(" :: ").unwrap_or_else(|| panic!("talk: a chapter needs a note: {l}"));
             let (b, when) = b.split_once(" :: ").unwrap_or((b, ""));
-            let year = when.split_whitespace().filter(|t| *t != "lit").map(|y| y.parse().unwrap()).next().unwrap_or(1);
-            v.tales.push(Tale { title: a.into(), note: b.into(), year, lit: when.contains("lit"), about: vec![], beats: vec![] });
+            let year = when.split_whitespace().filter_map(|y| y.parse().ok()).next().unwrap_or(1);
+            let wait = when.split_whitespace().find_map(|t| t.strip_prefix("f.")).map(String::from);
+            v.tales.push(Tale {
+                title: a.into(),
+                note: b.into(),
+                year,
+                wait,
+                lit: when.contains("lit"),
+                about: vec![],
+                beats: vec![],
+            });
         } else if let Some(t) = v.tales.last_mut() {
             t.about.extend(about(me, l));
             if let Some(r) = l.strip_prefix("? ") {
@@ -212,7 +223,7 @@ fn voice(me: usize, src: &str) -> Voice {
 }
 
 macro_rules! voices { ($($id:literal)*) => { &[$(($id, include_str!(concat!("../data/talk/", $id, ".txt")))),*] } }
-const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley" "silas" "magnus" "gideon"];
+const SRC: &[(&str, &str)] = voices!["maren" "rowan" "sable" "toby" "juniper" "caspian" "linnea" "emeric" "barnaby" "hesper" "dot" "gus" "pim" "mina" "oswin" "poppy" "bram" "greta" "hollis" "edda" "alder" "nettie" "vesper" "zephyrine" "isolde" "ottilie" "jory" "wren" "percival" "bettany" "cass" "finn" "ambrose" "sunniva" "tamsin" "nell" "rufus" "varley" "silas" "magnus" "gideon" "hobb" "liss"];
 /// Everybody's words, in the order of `DATA.npcs`.
 pub static VOICES: LazyLock<Vec<Voice>> = LazyLock::new(|| {
     DATA.npcs
@@ -351,6 +362,7 @@ impl World {
         let k = self.tales_heard(i);
         let t = VOICES[i].tales.get(k)?;
         if t.year > self.year()
+            || t.wait.as_ref().is_some_and(|f| !self.flag(f))
             || t.lit && !self.flag("lantern_lit")
             || self.not_arrived(&DATA.npcs[i].id)
             || t.about.iter().any(|j| self.not_arrived(&DATA.npcs[*j].id))

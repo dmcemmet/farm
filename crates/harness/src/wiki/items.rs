@@ -105,6 +105,11 @@ fn sources(i: ItemId) -> Vec<String> {
     if has(&SHORE) {
         v.push("[the beach](@/trees.md)".into())
     }
+    for (s, f) in FEN.iter().enumerate() {
+        if has(f) {
+            v.push(format!("[Reedmere](@/places.md#fen) in {}", SEASONS[s]))
+        }
+    }
     for (w, f) in ["the sea", "rivers and lakes"].iter().zip(&DIVES) {
         if has(f) {
             v.push(format!("the bottom of {w}"))
@@ -174,6 +179,8 @@ fn sources(i: ItemId) -> Vec<String> {
             "fiber" => &["weeds"],
             "sap" | "acorn" | "pine_cone" => &["felled trees"],
             "clay" => &["tilling and digging"],
+            "peat" => &["digging in [Reedmere](@/places.md#fen)"],
+            "ice_block" => &["a pickaxe, on the ice of [Reedmere](@/places.md#fen) in winter"],
             "geode" => &["rocks", "digging"],
             "hay" => &["cutting grass (goes to the loft)"],
             "moth_dust" => &["digging"],

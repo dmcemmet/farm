@@ -32,6 +32,8 @@ pub enum Trick {
     Mend,
     /// They leave something behind more often.
     Trophy,
+    /// Fast and steady on the ice.
+    Skate,
 }
 impl Trick {
     pub fn about(self) -> &'static str {
@@ -47,6 +49,7 @@ impl Trick {
             Trick::Hush => "Monsters take longer to attack",
             Trick::Mend => "Wounds close slowly in the mine",
             Trick::Trophy => "Monsters leave something behind more often",
+            Trick::Skate => "You skate over ice, fast, and turn when you want to",
         }
     }
 }
@@ -75,7 +78,7 @@ macro_rules! we {
         Wear { id: $i, slot: Slot::$s, guard: $g, trick: Trick::$t, biome: $b, by: By::$f }
     };
 }
-pub const WEAR: [Wear; 24] = [
+pub const WEAR: [Wear; 25] = [
     we!("copper_helm", Head, 3, None, 0, Anvil),
     we!("copper_mail", Body, 5, None, 0, Anvil),
     we!("copper_boots", Feet, 2, None, 0, Anvil),
@@ -100,6 +103,7 @@ pub const WEAR: [Wear; 24] = [
     we!("moss_slippers", Feet, 5, Hush, 2, Gift),
     we!("trophy_helm", Head, 7, Trophy, 2, Gift),
     we!("keepers_mantle", Body, 16, Mend, 3, Gift),
+    we!("bone_skates", Feet, 3, Skate, 0, Gift),
 ];
 pub fn wear(id: &str) -> Option<&'static Wear> {
     WEAR.iter().find(|w| w.id == id)

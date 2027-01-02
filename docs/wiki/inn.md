@@ -38,3 +38,4 @@ Several of the town's own [scenes](story.md) happen here, some of them only on a
 - [The Straight Road](story.md), in [The Lantern Rest](places.md#inn), on a Friday, from Spring 14, year 4, 6 pm to 11 pm
 - [The Short Speech](story.md), in [The Lantern Rest](places.md#inn), on a Friday, from Spring 14, year 5, 6 pm to 11 pm
 - [Hesper Is Ninety](story.md), in [The Lantern Rest](places.md#inn), on a Friday, in Winter, from Winter 1, year 8, 6 pm to 11 pm
+- [The Other Half of the Tune](story.md), in [The Lantern Rest](places.md#inn), on a Friday, after *Somebody Rang for a Boat*, 6 pm to 11 pm

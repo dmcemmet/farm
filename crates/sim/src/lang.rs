@@ -95,7 +95,8 @@ fn gendered(s: &str, she: bool) -> String {
 }
 
 /// Villagers who speak of themselves as women.
-const WOMEN: [&str; 24] = [
+const WOMEN: [&str; 25] = [
+    "liss",
     "maren",
     "sable",
     "juniper",
@@ -338,7 +339,7 @@ const FILES: &[(&str, Kind, &str, &str)] = files![
     "talk/pim.txt" Kind::Talk, "talk/mina.txt" Kind::Talk, "talk/oswin.txt" Kind::Talk, "talk/poppy.txt" Kind::Talk, "talk/bram.txt" Kind::Talk, "talk/greta.txt" Kind::Talk,
     "talk/hollis.txt" Kind::Talk, "talk/edda.txt" Kind::Talk, "talk/alder.txt" Kind::Talk, "talk/nettie.txt" Kind::Talk, "talk/vesper.txt" Kind::Talk, "talk/zephyrine.txt" Kind::Talk,
     "talk/isolde.txt" Kind::Talk, "talk/ottilie.txt" Kind::Talk, "talk/jory.txt" Kind::Talk, "talk/wren.txt" Kind::Talk, "talk/percival.txt" Kind::Talk, "talk/bettany.txt" Kind::Talk,
-    "talk/cass.txt" Kind::Talk, "talk/finn.txt" Kind::Talk, "talk/ambrose.txt" Kind::Talk, "talk/sunniva.txt" Kind::Talk, "talk/tamsin.txt" Kind::Talk, "talk/nell.txt" Kind::Talk, "talk/rufus.txt" Kind::Talk, "talk/varley.txt" Kind::Talk, "talk/silas.txt" Kind::Talk, "talk/magnus.txt" Kind::Talk, "talk/gideon.txt" Kind::Talk,
+    "talk/cass.txt" Kind::Talk, "talk/finn.txt" Kind::Talk, "talk/ambrose.txt" Kind::Talk, "talk/sunniva.txt" Kind::Talk, "talk/tamsin.txt" Kind::Talk, "talk/nell.txt" Kind::Talk, "talk/rufus.txt" Kind::Talk, "talk/varley.txt" Kind::Talk, "talk/silas.txt" Kind::Talk, "talk/magnus.txt" Kind::Talk, "talk/gideon.txt" Kind::Talk, "talk/hobb.txt" Kind::Talk, "talk/liss.txt" Kind::Talk,
 ];
 
 /// A line of speech, cut the way the game cuts it, without its moods.

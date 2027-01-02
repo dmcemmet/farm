@@ -666,7 +666,7 @@ pub(super) fn forest() -> Map {
         (24, 30),
         (50, 52),
         (36, 52),
-        (60, 50),
+        (55, 51),
         (58, 34),
         (6, 18),
         (6, 36),
@@ -689,6 +689,12 @@ pub(super) fn forest() -> Map {
     m.prop("hunterfire", f.0, f.1, 1, 1, false);
     m.prop("mare", h.0, h.1, 2, 1, false);
     m.exit(0..=0, 29..=31, Hush, 44, 20);
+    // an old way down to the fen, and a hurdle across it that somebody tied shut from the far side
+    m.path(&[(60, 42), (59, 45), (59, 55)], 3, G::Dirt);
+    m.thicket(&[(57, 46), (57, 54)]);
+    let (x, y) = fen::HURDLE;
+    m.prop("hurdle", x, y, 3, 1, false);
+    m.exit(58..=60, 55..=55, Fen, 14, 1);
     m.exit(40..=42, 0..=0, Farm, 38, 54);
     m.exit(63..=63, 40..=42, Beach, 1, 14);
     m.border("bigtree", "bush", 3);

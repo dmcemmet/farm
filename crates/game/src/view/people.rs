@@ -287,8 +287,11 @@ impl View {
         for e in &s.extras {
             let k = key(&e.kind, &[]) as u32;
             let sp = c.get("prop", &[k, 0, season as u32, fr, 1, 0], || art::props::prop(&e.kind, 0, season, fr as u8, true, ""));
-            let bob =
-                if matches!(e.kind.as_str(), "boat" | "rowboat" | "ship") { ((t * 1.3).sin() * 1.4).round() as i32 } else { 0 };
+            let bob = if matches!(e.kind.as_str(), "boat" | "rowboat" | "ship") && !w.frozen(w.p.map) {
+                ((t * 1.3).sin() * 1.4).round() as i32
+            } else {
+                0
+            };
             c.push(e.y as i32 + 2, quad(sp, e.x as i32 - sp.w as i32 / 2, e.y as i32 + 3 - sp.h as i32 + bob));
             if e.kind == "mare" {
                 c.shadow(e.x as i32 - 2, e.y as i32, 44)
@@ -399,6 +402,18 @@ impl View {
                     Self::act(c, &l, a.x, a.y, &art::life::act(d, to, sit, me), to);
                 } else {
                     Self::person(c, &l, hash_look(&l), a.x, a.y, 0.0, a.dir, pose, false, None, None)
+                }
+                // the town, coming over the ice with a lamp each
+                if s.id == "fen_lamps" && !matches!(a.id.as_str(), "hobb" | "liss") {
+                    let sp = c.get("handlamp", &[], art::props::handlamp);
+                    let (x, y) = (a.x as i32, a.y as i32);
+                    let dx = match a.dir {
+                        Dir::Left => -4,
+                        Dir::Right => 4,
+                        _ => 8,
+                    };
+                    c.push(y + 1, quad(sp, x + dx - 3, y - 17 + (a.moving && step(a.walk) % 2 == 1) as i32));
+                    c.light(x + dx, y - 12, 48, 0xffc870, 200)
                 }
                 if let Some((ch, _)) = a.emote {
                     emote(c, ch, a.x as i32, a.y as i32 - 52)

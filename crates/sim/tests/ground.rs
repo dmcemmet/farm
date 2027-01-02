@@ -116,7 +116,9 @@ fn bridges_lead_somewhere() {
 #[test]
 fn everything_useful_can_be_reached() {
     use sim::world::*;
-    let w = World::new(1, "a", "b", Avatar::default());
+    let mut w = World::new(1, "a", "b", Avatar::default());
+    // some of it only over the ice
+    w.day = 90;
     let mut bad = vec![];
     for m in sim::map::STATIC_MAPS {
         for p in &w.map(m).props {

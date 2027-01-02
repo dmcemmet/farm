@@ -19,6 +19,12 @@ fn done(mut r: Rig) -> Rig {
     r.settle();
     r
 }
+/// The fen, once the hurdle has been untied.
+fn fen(season: u32, hour: f32) -> Rig {
+    let mut r = Rig::world(season, 9, hour);
+    r.g.w.flags.insert("fen_open".into());
+    r
+}
 /// The second summer, with the thorns out of the way.
 fn hush() -> Rig {
     let mut r = Rig::world(1, 14, 11.0);
@@ -103,7 +109,9 @@ fn wild(season: u32, hour: f32, map: sim::MapId, steps: usize) -> Rig {
     let all = r.g.view.fauna();
     let round = |x: i32, y: i32| all.iter().filter(|b| (b.1 - x).abs() < 200 && (b.2 - y).abs() < 110).count();
     let free = |r: &Rig, x: i32, y: i32| {
-        !r.g.w.tile_blocked(map, x, y, false) && all.iter().all(|b| (b.1 - x * 16).abs() > 70 || (b.2 - y * 16).abs() > 70)
+        !r.g.w.tile_blocked(map, x, y, false)
+            && (map != Forest || y < 46)
+            && all.iter().all(|b| (b.1 - x * 16).abs() > 70 || (b.2 - y * 16).abs() > 70)
     };
     let spots = (0..60).flat_map(|y| (0..90).map(move |x| (x, y))).filter(|&(x, y)| free(&r, x, y));
     if let Some((x, y)) = spots.max_by_key(|&(x, y)| round(x * 16, y * 16)) {
@@ -765,6 +773,27 @@ pub const SCENES: &[Scene] = &[
         done(r.at(Hush, 20, 17, Dir::Up))
     }),
     ("listening", || done(hush().at(Listening, 11, 7, Dir::Up))),
+    ("fen_gate", || done(fen(2, 17.0).at(Forest, 59, 44, Dir::Down))),
+    ("scene_fen_bell", || upto("fen_bell", 18.0, "People from the town don't")),
+    ("scene_fen_opens", || upto("fen_opens", 19.0, "You say a lot")),
+    ("scene_fen_found", || upto("fen_found", 10.0, "We could see your lamp")),
+    ("scene_fen_ice", || upto("fen_ice", 14.0, "It's cold out here")),
+    ("scene_fen_lamps", || upto("fen_lamps", 17.5, "Somebody rang")),
+    ("scene_fen_lit", || upto("fen_lamps", 17.5, "We didn't look away")),
+    ("scene_fen_inn", || upto("fen_inn", 20.0, "He plays it")),
+    ("fen_landing", || done(fen(2, 10.0).at(Fen, 15, 8, Dir::Down))),
+    ("fen_house", || done(fen(2, 10.0).at(Fen, 12, 23, Dir::Left))),
+    ("fen_bell", || done(fen(2, 17.5).at(Fen, 38, 24, Dir::Up))),
+    ("fen_roofs", || done(fen(1, 12.0).at(Fen, 46, 14, Dir::Down))),
+    ("fen_east", || done(fen(0, 10.0).at(Fen, 53, 22, Dir::Right))),
+    ("fen_peat", || done(fen(1, 10.0).at(Fen, 16, 40, Dir::Left))),
+    ("fen_ice", || {
+        let mut r = fen(3, 13.0).at(Fen, 46, 30, Dir::Up);
+        r.g.w.holes.extend([(44, 29), (48, 31)]);
+        done(r)
+    }),
+    ("fen_night", || done(fen(3, 20.0).at(Fen, 20, 26, Dir::Up))),
+    ("stilts", || done(fen(2, 10.0).at(Stilts, 8, 9, Dir::Up))),
     ("tent", || done(Rig::world(4, 9, 22.0).at(Tent, 8, 7, Dir::Up))),
     ("lodge_outside", || done(Rig::world(0, 9, 11.0).at(Town, 54, 71, Dir::Up))),
     ("orchard", || done(Rig::world(0, 9, 11.0).at(Town, 81, 81, Dir::Up))),
@@ -934,6 +963,12 @@ pub const SCENES: &[Scene] = &[
     }),
     ("map_hush", || {
         let mut r = hush().at(Hush, 20, 17, Dir::Up).with(lived_in);
+        r.settle();
+        r.open(Menu::Bag(Tab::Map));
+        r
+    }),
+    ("map_fen", || {
+        let mut r = fen(2, 10.0).at(Fen, 20, 23, Dir::Up).with(lived_in);
         r.settle();
         r.open(Menu::Bag(Tab::Map));
         r
@@ -1213,7 +1248,15 @@ fn letters(w: &mut World) {
 
 /// A scene from its beginning to the line that starts like this.
 fn upto(id: &str, hour: f32, line: &str) -> Rig {
-    let mut r = Rig::world(0, 20, hour);
+    let season = match id {
+        "fen_ice" | "fen_lamps" => 3,
+        _ if id.starts_with("fen_") => 2,
+        _ => 0,
+    };
+    let mut r = Rig::world(season, 20, hour);
+    if season > 0 && !matches!(id, "fen_bell" | "fen_opens") {
+        r.g.w.flags.insert("fen_open".into());
+    }
     for f in ["varley_here", "varley_mast"].iter().take(if id == "varley_comes" { 0 } else { 2 }) {
         r.g.w.flags.insert(f.to_string());
     }

@@ -25,6 +25,9 @@ pub fn place(kind: &str) -> Option<&'static str> {
         "beachhut" => "Fishing hut",
         "witchhut" => "Sable's cottage",
         "hermitage" => "The hermitage",
+        "stilthouse" => "The Sallows' house",
+        "steeple" => "The drowned chapel",
+        "fenbell" => "Hobb's bell",
         "listening" => "The Mausoleum",
         "lantern_tower" => "The Long Lantern",
         "flame_shrine" => "Shrine of the four flames",
@@ -656,6 +659,15 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
                 mark_tower(im, cx + a, base)
             }
         }
+        "stilthouse" => {
+            house(im, 13, 5, 5, 0xb09860, 0x8c8478, true);
+            for x in [-6, -2, 2, 6] {
+                im.rect(cx + x, base, 1, 3, INK)
+            }
+        }
+        "sunkroof" => mark(im, &["..#####..", ".#rrrrr#.", "#rrrrrrr#", "#########"], &[('#', 0x4a3a30), ('r', 0xa89468)], 4),
+        "steeple" => mark(im, &["..#..", ".#g#.", "#ggg#", "#ggg#", "#g#g#", "#ggg#"], &[('#', 0x4a3a30), ('g', 0xa8a498)], 6),
+        "fenbell" => mark(im, &["#####", ".#y#.", "#yyy#", "#####"], &[('#', 0x4a3a30), ('y', 0xd0a048)], 4),
         "beachhut" => house(im, 17, 6, 5, 0x6ca0a0, 0xe0c898, false),
         "witchhut" => house(im, 15, 6, 9, 0x7c6484, 0xc8b498, true),
         "listening" => {

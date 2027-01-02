@@ -6,6 +6,7 @@ use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 
 mod churchyard;
 mod everlight;
+mod fen;
 mod green;
 mod ground;
 mod hush;
@@ -19,6 +20,7 @@ mod temple;
 mod trees;
 mod wild;
 mod yard;
+pub use fen::handlamp;
 pub use ground::*;
 pub use machines::*;
 pub use rocks::*;
@@ -48,6 +50,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
         .or_else(|| churchyard::draw(&ask))
         .or_else(|| temple::draw(&ask))
         .or_else(|| hush::draw(&ask))
+        .or_else(|| fen::draw(&ask))
         .or_else(|| everlight::draw(&ask))
         .or_else(|| wild::draw(&ask))
         .or_else(|| indoors::draw(&ask))

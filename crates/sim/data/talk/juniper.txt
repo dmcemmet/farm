@@ -82,6 +82,7 @@ rare+!f.hush_open: There's a cow on my oldest map, west of the Whisperwood. It's
 f.hush_done: I've taken the cow off the map. I've framed it. It did its job for seventy years.
 f.hunter_stays: Everything I know about that reign is wrong, and I've got a PRIMARY SOURCE, and she eats toast! I haven't slept since Monday!
 f.hunter_done: I've changed the card. It says, 'Comb. Lent by Morwen, who'd like it to keep its lamp.'
+f.fen_done: There's an empty shelf in the museum now, with a label on it. It says 'Reedmere'. Hobb's going to tell me what belongs there. I'm not going to guess.
 thx.like: [happy]I'd love to know who had this before you. Everything's had somebody.
 thx.like: [happy]That's my afternoon gone. Happily gone. Thank you.
 thx.love: [love]I'm writing your name on the label. Your whole name. In the good ink.

@@ -21,6 +21,7 @@ pub mod errand;
 pub mod event;
 pub mod everlight;
 pub mod farm;
+pub mod fen;
 pub mod festival;
 pub mod fishing;
 pub mod habits;

@@ -96,6 +96,20 @@ pub(super) fn trees() -> String {
         "Season | What there is",
         FORAGE.iter().enumerate().map(|(s, v)| format!("{} | {}", SEASONS[s], list(*v, |k| pic(it(k))))),
     );
+    let mut fen: Vec<&str> = vec![];
+    for k in FEN.into_iter().flatten().filter(|k| !matches!(*k, "frost_moss")) {
+        if !fen.contains(&k) {
+            fen.push(k)
+        }
+    }
+    let _ = writeln!(
+        o,
+        "[Reedmere](@/places.md#fen) has its own: {}, and {} in the snow. A hoe brings up {} there, and in winter a pickaxe cuts {} out of the ice.\n",
+        list(fen, |k| pic(it(k))),
+        pic(it("frost_moss")),
+        pic(it("peat")),
+        pic(it("ice_block"))
+    );
     let mut shore = SHORE.to_vec();
     shore.dedup();
     shore.truncate(4);

@@ -2798,3 +2798,246 @@ heart greta 50
 heart hesper 30
 renown 60
 end
+[fen_bell]
+when=map forest|flag vesper_met|after 60|hour 17-24
+fade out
+scene forest 59 44
+place player 59 44 down
+place liss 59 47 up
+fade in
+narrate There's a path here that you've never noticed. Or you've noticed it every time, and then thought about something else.
+wait 0.6
+sfx bell
+wait 1.2
+sfx bell
+wait 1.2
+sfx bell
+narrate A bell, a long way off, over water. Three, and then a rest. Nobody in Wickmere has a bell like that.
+emote liss !
+say liss [surprised]You can HEAR that?
+choice liss People from the town don't hear it. I've stood here and watched. They get as far as the tree, and they stop, and their faces go all smooth. And then they go home.|Who's ringing it?=a|Where does this path go?=b
+label a
+say liss My grandad. Every evening. It's so that they can find the way, when they come.
+goto c
+label b
+say liss Home. Well, MY home. It doesn't go to yours.
+label c
+narrate There's a hurdle across the path, woven out of hazel. It's tied with cord, and the knots are on her side.
+say liss I'm not allowed to undo it. It isn't to keep you out. It's... No. It IS to keep you out. Sorry.
+sfx bell
+say liss That's the second lot. I've got to go. I was never here!
+run liss 59 54
+wait 1.0
+clear liss
+narrate She's gone, and there's only the mist. Somebody in the town must know who lives down there.
+quest fen
+errand fen_way
+end
+[fen_opens]
+when=map forest|flag did_fen_way|hour 17-25
+fade out
+scene forest 59 44
+night
+place player 59 44 down
+place liss 58 47 up
+fade in
+narrate You hold up your lamp where somebody could see it from a long way off. Then you wait.
+sfx bell
+wait 1.4
+sfx bell
+wait 2.0
+narrate Two. The third one doesn't come.
+wait 0.8
+place hobb 60 52 up
+move hobb 60 47
+say hobb That's a light.
+say liss I SAID that it was a light.
+say hobb You say a lot of things. ...Are you from Wickmere?
+choice hobb [sad]Thirty years I've had that bell going. I'd made up what I was going to say. It's gone clean out of my head.|I'm from Saltreach. I've got the Vane farm.=a|Vesper told me about the nine lights.=b
+label a
+say hobb Vane. She came, you know. Once. About a month after. She'd walked, and she had four blankets and no shoes.
+goto c
+label b
+say hobb Nine. That's right, nine. So SOMEBODY counted.
+say hobb There was one of you who came. Miss Vane. About a month after. She'd walked, and she had four blankets and no shoes.
+label c
+say hobb She said, 'I can't make them remember. I've tried everybody.' I thought that it was manners. I thought she meant that you didn't want to.
+say hobb So I tied this. And I never once thought about how I'd get it undone. That cord's had thirty winters in it.
+wait 0.6
+sfx clink
+narrate Liss pulls one end. It all comes undone at once.
+emote hobb !
+say liss [happy]I've been practising.
+flag fen_open
+say hobb ...Mind the boards. The third one's a liar.
+heart hobb 40
+heart liss 60
+end
+[fen_found]
+when=map fen|flag fen_open|hour 6-24
+fade out
+scene fen 15 8
+place player 15 6 down
+place hobb 15 12 up
+fade in
+narrate The wood stops all at once, and there's nothing in front of you but sky. Half of it is upside down.
+move player 15 10
+say hobb Reedmere. There's the two of us. There were thirty-one.
+fade out
+look 46 21
+place player 38 25 up
+place hobb 39 25 up
+fade in
+wait 1.4
+narrate They stand in a ring round a stone tower. It takes you a moment to see what they are. They're roofs.
+say hobb That was the chapel. The green's under there, and the pump. It was a good pump.
+say hobb It came at night. It wasn't a wave. It just kept on coming up, like milk in a pan. We got up on the thatch, every one of us, with the hens.
+say hobb We could see your lamp, up on the hill. So we thought, 'They'll have seen us. They'll send a boat.'
+wait 1.0
+say hobb [sad]And then you put it out.
+look player
+choice hobb We didn't lose anybody. I'll say that first, because people always ask. It was only cold, and it was a long night. It's the other part that I never got past.|They forgot. The whole town did.=a|I'm sorry.=b
+label a
+say hobb So Miss Vane said. You don't forget thirty-one people on a roof.
+goto c
+label b
+say hobb What for? You'd not been born. You brought a light. That's one more than I was expecting.
+label c
+say hobb There's a post for every house. Go round and read them, if you want to know who it was. Then come and tell me that it was rain.
+errand fen_posts
+end
+[fen_ice]
+when=map fen|season winter|flag did_fen_posts|hour 9-25
+fade out
+scene fen 30 27
+place player 27 23 down
+place hobb 33 26 down
+place liss 34 24 down
+fade in
+look 32 30
+narrate It's so cold that the water has stopped moving. All of it, as far as you can see.
+say liss Grandad. There's somebody coming. They're not on the boards. They're just... coming.
+place greta 31 38 up
+move greta 31 30
+narrate She has a stick, a basket, and a pair of man's boots that are much too big for her. She has walked straight across the middle.
+say greta You're the Friday eels.
+say hobb ...You're a jellied and two smoked.
+say greta I said that I'd come when I could walk. I won't be rowed.
+wait 0.8
+say greta It was my husband who turned that wheel. He could hear seventeen men on the stairs, and he opened it, and it went to you. I thought that you ought to have it from somebody's face.
+say hobb I'd have turned it.
+say greta [sad]He'd have come. He came home and he said, 'I've left somebody, Greta.' I've had those four words for thirty years, and I thought that he meant one.
+say greta He can't come. So I have, and I've brought his boots.
+wait 1.4
+say hobb It's cold out here.
+say greta At my age it's cold everywhere.
+say hobb There's a fire. There's a chair, if you don't mind a cat's worth of hair on it. We've not got a cat. I've never understood it.
+move greta 31 27
+move greta 33 27
+say liss There's an old lady on our ICE.
+say greta [happy]You've got good ears and no manners. I like her. What's in the basket is for thirty-one. I didn't know how else to do it.
+choice greta They ought to hear about this at home, all of them. And not from me. I'd shout.|I'll tell them.=a|What should I say?=b
+label a
+say hobb Then take this. It's only names. I write it out again every spring.
+goto c
+label b
+say hobb Nothing. Take this, and read it to them. It's only names.
+label c
+errand fen_boat
+heart greta 80
+heart hobb 80
+end
+[fen_lamps]
+when=map fen|season winter|flag did_fen_boat|hour 16-26
+fade out
+scene fen 46 24
+night
+sky sun
+place player 42 25 down
+place hobb 38 23 right
+place liss 39 21 right
+place nettie 39 39 up
+place maren 44 39 up
+place barnaby 43 27 right
+extra rowboat 41 41
+fade in
+look 39 22
+narrate At six he goes out to ring the bell, the way he always has. He gets hold of the rope. And then he lets go of it.
+say liss [surprised]Grandad. Grandad, LOOK.
+look 46 31
+wait 0.6
+gather 48 28
+narrate There's a light on the ice. Then there are two. Then there are so many that the whole fen has turned gold underneath.
+sail rowboat 41 29 34
+go nettie 39 30
+go maren 44 30
+wait 5.0
+narrate They've put runners on it. It took nine of them to get it down through the wood, and it's the wrong time of year, and it's thirty years late. It's a boat.
+say nettie Somebody rang for a boat?
+wait 1.8
+say hobb [sad]...You took your time.
+say nettie Aye. We did.
+look 43 27
+narrate Barnaby has a piece of paper. His hands are shaking so much that Hesper holds the other side of it.
+say barnaby Hobb and Bess Sallow. Wil, who was ten. Old Mrs Sallow. Five Withys. Two Lambs. Three Oakes...
+narrate He reads all thirty-one. He doesn't get one of them wrong. And for each house somebody walks over to a post, and hangs up a lamp, and lights it.
+flag fen_lit
+flash 0.3
+sfx flame
+wait 1.4
+say barnaby [sad]We didn't look away, Mr Sallow. I need you to know that. We did something much sillier. We forgot. I'm so very sorry.
+look 39 22
+say hobb I've been ringing that so that you'd be ashamed. Thirty years. And you couldn't HEAR it.
+choice hobb [happy]Well, then I'm an old fool, with one very strong arm.|Ring it now.=a|Let Liss ring it.=b
+label a
+say hobb ...Aye. Let's see what it sounds like when there's somebody in.
+goto c
+label b
+say hobb She's never liked it. Go on, girl. Once, for luck.
+label c
+sfx bell
+wait 1.6
+narrate It isn't a very good bell. It has a crack in it. Everybody takes their hats off.
+say nettie [happy]Well, I've not dragged this thing through a WOOD to look at it. Who's gettin' in?
+run liss 45 28
+say liss ME!
+narrate They go round the whole of Reedmere, twelve at a time, with Maren pushing. Somebody has brought soup. Caspian knows a tune, and Liss knows the other half of it.
+say hobb These were Wil's. He'd want them to go round again. Mind the edges.
+give bone_skates 1
+flag fen_done
+renown 80
+heart hobb 120
+heart liss 120
+look player
+end
+[fen_inn]
+when=map inn|fri|flag fen_done|hour 18-23
+fade out
+scene inn 14 8
+place player 11 7 left
+place liss 9 7 up
+place caspian 5 3 down
+place dot 11 5 down
+company
+fade in
+narrate Liss is standing with her back against the post. She has counted the people. She didn't know that there was a number that big indoors.
+say liss They're all talking at the SAME TIME. How do they know which one to listen to?
+choice liss I used to lie by the hurdle and listen to this. It was very small. It sounded like a box with a party in it. I didn't know that it'd have elbows.|We can go outside.=a|Did you bring your pipes?=b
+label a
+say liss ...No. If I go out now, I'll have to come in again. I've done the coming in.
+goto c
+label b
+say liss They're in my sleeve. They're ALWAYS in my sleeve. That's not the same as bringing them.
+label c
+act caspian strum down
+say caspian I've a tune here with a hole in it. I've had it since I first came over that hill, and I've never known where the other half had got to.
+wait 1.0
+narrate He plays it. He stops where it stops. And from beside the post, so quietly that the front table turns round, something answers.
+emote caspian !
+say caspian [surprised]...That was YOU. In the mist. I thought that it was the country.
+say liss I thought that you were the town.
+move liss 7 4
+narrate They play until Dot puts the chairs up, and then they play to the chairs.
+heart liss 100
+heart caspian 40
+end

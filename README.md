@@ -74,13 +74,15 @@ On an early night a lantern-moth called Vesper wakes in the Whisperwood. The lan
 
 It unfolds over five acts and a finale at whatever pace you farm. Then the town has a story of its own to get on with, ten years long: ships, a flood, an election, a drought, homecomings and goodbyes, played out in animated scenes.
 
-There are older things to find, too: a lamp that the lamplighter walks past, a ship on the rocks with one letter left of her name, a hall under the sixtieth floor of the mine where somebody kept a light long before anybody built a tower, and, past the thorns behind the witch's cottage, a place that the Whisperwood is named after. That one keeps you waiting for a year.
+There are older things to find, too: a lamp that the lamplighter walks past, a ship on the rocks with one letter left of her name, a hall under the sixtieth floor of the mine where somebody kept a light long before anybody built a tower, and, past the thorns behind the witch's cottage, a place that the Whisperwood is named after. That one keeps you waiting for a year. And on quiet evenings in the fall there's a bell south of the wood that only you seem to hear.
 
 ![An old stone house in a clearing, with a figure on either side of the door](docs/img/hush_court.png)
 
+![A frozen fen: a boardwalk round a drowned village green, and two holes cut in the ice](docs/img/fen_ice.png)
+
 ![The night of the flood](docs/img/cut_flood.png)
 
-<img src="docs/img/cast.png" alt="Portraits of all forty-one neighbours" width="100%">
+<img src="docs/img/cast.png" alt="Portraits of all forty-three neighbours" width="100%">
 
 **Forty-one people** live here, once you've made room for them. Each has a home, a daily routine that changes with weekday, weather and season, a birthday, tastes, and things to say that change as they come to know you. Eight can be courted and married. Portraits are the neighbours' own sprites seen close up, and have six moods.
 

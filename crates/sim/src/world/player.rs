@@ -114,6 +114,9 @@ pub struct Player {
     pub moving: bool,
     #[serde(skip)]
     pub swim: bool,
+    /// How you are moving over the ice, whatever your feet say.
+    #[serde(skip)]
+    pub glide: (f32, f32),
     #[serde(skip)]
     pub walk: f32,
     #[serde(skip)]

@@ -424,3 +424,28 @@ gideon.7|He went into the mine, holding your sleeve, as far as the first lamp. H
 gideon.8|The wind took his tent, and Dot asked him to sit with the bread. He slept indoors, until ten in the morning.
 gideon.9|The book is printed. It says 'Marrick and Marrick' on the cover. It's for Hal, who went in, and for you, who came out.
 gideon.10|Every spring he used to count his tent pegs and go. He gave you the pegs to hide, and Bram is putting up a shelf.
+hobb.1|Hobb used to bring eels to Wickmere every Friday, with a yoke and a bell. He can still say what every house in the street took.
+hobb.f.fen_open|He has rung a bell every evening for thirty years. He tied the hurdle shut himself, and never thought about how he'd undo it.
+hobb.f.did_fen_posts|He knows now that it was Tom Stone's wheel, and that Tom had already got his boots on.
+hobb.f.fen_done|The whole town came over the ice to Reedmere, with a boat. He told them that they'd taken their time.
+hobb.2|The water didn't empty Reedmere. People got tired of standing up every time somebody came round the end of the wood.
+hobb.3|His wife Bess died nine years ago. Her curtain hangs very slightly too far to the right, and he leaves it so that she'll itch.
+hobb.4|His son Wil held a lamp up all night when he was ten. He works on the barges, and his cards all say 'All well. Cold.'
+hobb.5|He promised Bess a step on the stage forty-four years ago. Greta fell through the gap, so he has made it. It's an inch short.
+hobb.6|He blamed a cat for the hair on his armchair for nine years. It was an otter. He sits on the hard chair now.
+hobb.7|He walked the whole of his Friday round again, right down to the harbour. There's only a wall there. He has slept well ever since.
+hobb.8|Nobody ever asked him twice what he wanted. He doesn't want it to be the same for Liss.
+hobb.9|The notch that he cut in the steeple is above the water now. He lay awake working out which floor he'd sweep first.
+hobb.10|He let you ring the bell. People came out of the mist with chairs.
+liss.1|Liss makes pipes out of reeds. She didn't know what the notes were called, so she went by which bird turned up.
+liss.f.fen_open|She undid her grandad's thirty-year-old knot with one pull. She'd been practising.
+liss.2|On Fridays she used to lie by the hurdle and listen to the inn. She thought that it was very small, and didn't know that it had a door.
+liss.3|She knows everybody who used to live in Reedmere, and who snored. She has never met any of them.
+liss.4|She doesn't remember her mother, who sang, and she's tired of pretending that she does.
+liss.f.fen_done|Caspian had half of a tune, and she had the other half. They'd heard each other through the mist.
+liss.5|She went to school for a day, and learned that a tile was loose, and nine sevens. She's going back tomorrow.
+liss.6|Plum lived at the Teals', and wasn't real. She's going to come at weekends.
+liss.7|It took her three years to find the note that the ice sings. It was in the blowing, and not in the reed.
+liss.8|A music school in Saltreach wants to hear her. Caspian wrote to them without telling her.
+liss.9|She played to people on chairs, and couldn't begin, until her father did a very bad coot from the back row.
+liss.10|She finished the tune about you. It's called 'You Can Hear That?'

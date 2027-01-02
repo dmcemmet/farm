@@ -88,6 +88,8 @@ f.hunter_here: I went to buy some... some... It's yellow, and it comes from cows
 f.hunter_done: Butter! Butter, butter, butter. You don't know what you've got until it's been eaten by something in a cellar.
 f.hunter_stays: I drink to Mr Vey's health every evening, from the other side of the room. He drinks to mine. We've never said a word.
 f.hunter_stays: I bowed to her, and I got stuck. Her Highness helped me up. She said that it used to happen to her father's chancellor.
+f.fen_open+!f.fen_done: My desk was facing the wall when I came in this morning. I believe that I turned it myself. I can't think why I'd mind looking at the window.
+f.fen_done: I know them by heart now. I say them on my way up the stairs. There are thirty-one names and twenty stairs, so I do the landing twice.
 thx.like: [happy]Well, well! The mayor shouldn't take presents. So I'll take it as Barnaby.
 thx.like: [happy]I shall put this in the minutes. 'The mayor was pleased.'
 thx.love: [happy]Odile used to bring me one of these, and pretend that it was left over. You do it just like her.

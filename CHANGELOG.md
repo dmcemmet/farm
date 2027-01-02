@@ -2,6 +2,15 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.8.0
+
+- Reedmere, a fen past the Whisperwood: boardwalks, islands, and nine roofs in the water.
+- Somebody down there rings a bell every evening. A new story, from the first fall on.
+- Two new neighbours in a house on stilts: Hobb Sallow and his granddaughter Liss.
+- In winter the fen freezes. Walk on it, slide, cut blocks of ice, and fish through the holes.
+- New fish, reeds, peat, cloudberries and bog myrtle, and three dishes to make of them.
+- A pair of skates, for whoever sees the story through.
+
 ## 0.7.0
 
 - The floors of the mine are bigger: caves, winding passages, lakes, rivers, and halls far down.

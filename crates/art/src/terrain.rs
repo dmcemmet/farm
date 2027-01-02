@@ -1553,13 +1553,17 @@ pub fn liquid(kind: u8, f: u8) -> Img {
     if kind == 3 {
         return lava(f);
     }
-    // 0 river/lake, 1 sea, 2 cave, 4 winter: the water, its darker patches, and the light on a wave
+    if kind == 6 {
+        return ice();
+    }
+    // 0 river/lake, 1 sea, 2 cave, 4 winter, 5 the fen: the water, its darker patches, and the light on a wave
     let (a, deep, c) = [
         (0x4c93c4u32, 0x468bbc, 0x9cd0e4),
         (0x3a82b4, 0x347aac, 0x8cc8dc),
         (0x2e6076, 0x29586e, 0x6cacb4),
         (0, 0, 0),
         (0x74a4c0, 0x6c9cba, 0xc4e0ec),
+        (0x3e5a58, 0x385250, 0x7c9c90),
     ][kind as usize];
     let mut im = Img::new(64, 64);
     let k = TAU / 64.0;
@@ -1619,5 +1623,71 @@ fn lava(f: u8) -> Img {
             );
         }
     }
+    im
+}
+
+/// Black ice with the water dark under it: old cracks that have healed white, and bubbles on their way up since autumn.
+fn ice() -> Img {
+    let mut im = Img::new(64, 64);
+    let k = TAU / 64.0;
+    for y in 0..64 {
+        for x in 0..64 {
+            let (fx, fy) = (x as f32 * k, y as f32 * k);
+            let v = (fx + (fy * 2.0).sin()).sin() + (fy * 2.0 - (fx + 2.0).sin() * 1.3).sin();
+            let c = if v > 1.0 {
+                0xaabab8
+            } else if v > -0.4 {
+                0x9eb0b0
+            } else {
+                0x92a6a8
+            };
+            im.set(x, y, rgb(c))
+        }
+    }
+    let crack = |im: &mut Img, pts: &[(i32, i32)]| {
+        for p in pts.windows(2) {
+            let n = (p[1].0 - p[0].0).abs().max((p[1].1 - p[0].1).abs()).max(1);
+            for i in 0..=n {
+                let (x, y) = (p[0].0 + (p[1].0 - p[0].0) * i / n, p[0].1 + (p[1].1 - p[0].1) * i / n);
+                im.set(x & 63, y & 63, rgb(0xd8e2de));
+                if i % 3 != 0 {
+                    im.set(x & 63, (y + 1) & 63, rgb(0x8299a0))
+                }
+            }
+        }
+    };
+    crack(&mut im, &[(4, 10), (15, 14), (22, 23), (36, 26), (47, 35)]);
+    crack(&mut im, &[(22, 23), (19, 33), (24, 41)]);
+    crack(&mut im, &[(50, 3), (55, 12), (66, 17)]);
+    crack(&mut im, &[(30, 52), (41, 49), (52, 55)]);
+    for (x, y) in [(9, 27), (12, 30), (43, 12), (40, 15), (57, 42), (28, 8), (15, 52), (17, 49), (35, 39)] {
+        im.set(x, y, rgb(0xdee8e4));
+        im.set(x + 1, y + 1, rgb(0x8299a0))
+    }
+    // where the wind has polished it
+    for (x, y, w) in [(6, 44, 9), (36, 6, 7), (46, 27, 8), (20, 60, 6)] {
+        for i in 0..w {
+            im.set(x + i, y - i / 3, rgb(0xc0cecb))
+        }
+    }
+    im
+}
+
+/// A square hole cut in the ice, with black water in it and the crumbs thrown up round the edge.
+pub fn ice_hole(f: u8) -> Img {
+    let mut im = Img::new(20, 20);
+    for y in 1..19 {
+        for x in 1..19 {
+            let edge = x < 3 || y < 3 || x > 16 || y > 16;
+            if !edge {
+                // you see how thick it is on the far side
+                im.set(x, y, rgb(if y < 7 { [0xb4ccd6, 0x94b4c4, 0x7c9cb0][((y - 3) / 2).min(2) as usize] } else { 0x2c4446 }))
+            } else if hash(x / 2, y / 2, 881) % 3 != 0 {
+                im.set(x, y, rgb(if hash(x, y, 882) % 2 == 0 { 0xf0f6f8 } else { 0xd4e2e8 }))
+            }
+        }
+    }
+    let n = 5 + (f as i32 % 4);
+    im.rect(10 - n / 2, 11 + f as i32 % 2, n, 1, rgb(0x648084));
     im
 }

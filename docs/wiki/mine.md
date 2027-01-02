@@ -171,6 +171,7 @@ There's a place each for your head, your body and your feet, in your bag. What i
 | <img src="img/items/moss_slippers.png" alt="" width="24">&nbsp;[Listener's Slippers](items.md#moss_slippers)<br>*They found them behind the wall. They're just your size, which is odd.* | feet | [a gift](items.md) | 5% | Monsters take longer to attack |
 | <img src="img/items/trophy_helm.png" alt="" width="24">&nbsp;[Page Ninety](items.md#trophy_helm)<br>*Gideon made it out of everything that wouldn't fit in the book.* | head | [a gift](items.md) | 7% | Monsters leave something behind more often |
 | <img src="img/items/keepers_mantle.png" alt="" width="24">&nbsp;[Keeper's Mantle](items.md#keepers_mantle)<br>*Alder wore it for thirty years. He says that it does better when it isn't worn alone.* | body | [a gift](items.md) | 16% | Wounds close slowly in the mine |
+| <img src="img/items/bone_skates.png" alt="" width="24">&nbsp;[Bone Skates](items.md#bone_skates)<br>*They were Wil's. The straps have been mended by three different people.* | feet | [a gift](items.md) | 3% | You skate over ice, fast, and turn when you want to |
 
 ### Charms
 

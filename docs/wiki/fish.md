@@ -2,7 +2,7 @@
 
 [Wiki home](README.md) · [Villagers](villagers.md) · [Items](items.md) · [Calendar](calendar.md) · [Story](story.md)
 
-32 kinds.
+35 kinds.
 
 ![Fishing](../img/fishing.png)
 
@@ -17,12 +17,12 @@ Never letting the rod reach red makes for a better fish. Each level and each new
 
 | Fish | Where | Season | Hours | Weather | Difficulty | Swims | Sells for |
 |---|---|---|---|---|---|---|---|
-| <img src="img/items/minnow.png" alt="" width="24">&nbsp;[Brook Minnow](items.md#minnow) | river, lake | All year | Any | Any | 10 | steadily | 30g |
+| <img src="img/items/minnow.png" alt="" width="24">&nbsp;[Brook Minnow](items.md#minnow) | river, lake, fen | All year | Any | Any | 10 | steadily | 30g |
 | <img src="img/items/sunny.png" alt="" width="24">&nbsp;[Sunperch](items.md#sunny) | river, lake | Spring, Summer | 6 am to 7 pm | Dry | 20 | steadily | 45g |
 | <img src="img/items/carp.png" alt="" width="24">&nbsp;[Mudcarp](items.md#carp) | lake | Spring, Summer, Fall | Any | Any | 15 | steadily | 35g |
 | <img src="img/items/trout.png" alt="" width="24">&nbsp;[Speckled Trout](items.md#trout) | river | Spring, Fall | 6 am to 8 pm | Any | 35 | in darts | 70g |
 | <img src="img/items/salmon.png" alt="" width="24">&nbsp;[Redfin Salmon](items.md#salmon) | river | Fall | 6 am to 7 pm | Any | 50 | every which way | 95g |
-| <img src="img/items/pike.png" alt="" width="24">&nbsp;[Reed Pike](items.md#pike) | lake | Summer, Winter | 8 am to 10 pm | Any | 60 | in darts | 110g |
+| <img src="img/items/pike.png" alt="" width="24">&nbsp;[Reed Pike](items.md#pike) | lake, fen | Summer, Winter | 8 am to 10 pm | Any | 60 | in darts | 110g |
 | <img src="img/items/catfish.png" alt="" width="24">&nbsp;[Old Whiskers](items.md#catfish) | river, lake | Spring, Fall | Any | Rain | 75 | every which way | 190g |
 | <img src="img/items/eel.png" alt="" width="24">&nbsp;[Lamp Eel](items.md#eel) | river, sea | Spring, Summer, Fall | 6 pm to 2 am | Any | 65 | in darts | 100g |
 | <img src="img/items/sturgeon.png" alt="" width="24">&nbsp;[Lake Sturgeon](items.md#sturgeon) | lake | Summer, Winter | 6 am to 7 pm | Any | 78 | every which way | 220g |
@@ -36,7 +36,7 @@ Never letting the rod reach red makes for a better fish. Each level and each new
 | <img src="img/items/puffer.png" alt="" width="24">&nbsp;[Pufferfish](items.md#puffer) | sea | Summer | 12 pm to 4 pm | Dry | 80 | in darts | 180g |
 | <img src="img/items/lobster.png" alt="" width="24">&nbsp;[Blue Lobster](items.md#lobster) | sea | Fall, Winter | Any | Any | 66 | low | 150g |
 | <img src="img/items/icefish.png" alt="" width="24">&nbsp;[Glass Icefish](items.md#icefish) | river, sea | Winter | Any | Any | 55 | in darts | 95g |
-| <img src="img/items/snowtrout.png" alt="" width="24">&nbsp;[Snow Trout](items.md#snowtrout) | river, lake | Winter | Any | Any | 32 | every which way | 80g |
+| <img src="img/items/snowtrout.png" alt="" width="24">&nbsp;[Snow Trout](items.md#snowtrout) | river, lake, fen | Winter | Any | Any | 32 | every which way | 80g |
 | <img src="img/items/cavefish.png" alt="" width="24">&nbsp;[Blind Cavefish](items.md#cavefish) | mine | All year | Any | Any | 58 | in darts | 140g |
 | <img src="img/items/lavaeel.png" alt="" width="24">&nbsp;[Cinder Eel](items.md#lavaeel) | lava | All year | Any | Any | 90 | every which way | 420g |
 | <img src="img/items/ghostfish.png" alt="" width="24">&nbsp;[Hollowfin](items.md#ghostfish) | mine | All year | Any | Any | 50 | every which way | 160g |
@@ -44,11 +44,14 @@ Never letting the rod reach red makes for a better fish. Each level and each new
 | <img src="img/items/anglerlight.png" alt="" width="24">&nbsp;[The Last Lampfish](items.md#anglerlight) | mine, from floor 81 | Fall | 6 pm to 2 am | Any | 96 | every which way | 1500g |
 | <img src="img/items/grayling.png" alt="" width="24">&nbsp;[Lady Grayling](items.md#grayling) | river | Spring | 6 am to 12 pm | Any | 45 | in darts | 85g |
 | <img src="img/items/crayfish.png" alt="" width="24">&nbsp;[Brook Crayfish](items.md#crayfish) | river | Summer, Fall | 6 pm to 2 am | Any | 30 | low | 60g |
-| <img src="img/items/burbot.png" alt="" width="24">&nbsp;[Winter Burbot](items.md#burbot) | river, lake | Winter | 5 pm to 2 am | Any | 62 | low | 115g |
+| <img src="img/items/burbot.png" alt="" width="24">&nbsp;[Winter Burbot](items.md#burbot) | river, lake, fen | Winter | 5 pm to 2 am | Any | 62 | low | 115g |
 | <img src="img/items/mackerel.png" alt="" width="24">&nbsp;[Mackerel](items.md#mackerel) | sea | Summer | 5 am to 12 pm | Any | 30 | in darts | 45g |
 | <img src="img/items/garfish.png" alt="" width="24">&nbsp;[Green-bone Garfish](items.md#garfish) | sea | Spring | 8 am to 8 pm | Dry | 58 | in darts | 105g |
 | <img src="img/items/cod.png" alt="" width="24">&nbsp;[Harbour Cod](items.md#cod) | sea | Fall, Winter | Any | Any | 46 | low | 80g |
 | <img src="img/items/thornback.png" alt="" width="24">&nbsp;[Thornback Ray](items.md#thornback) | sea | Spring, Fall | 4 pm to 2 am | Rain | 70 | every which way | 150g |
+| <img src="img/items/tench.png" alt="" width="24">&nbsp;[Mud Tench](items.md#tench) | fen | Spring, Summer, Fall | Any | Any | 34 | low | 95g |
+| <img src="img/items/fen_eel.png" alt="" width="24">&nbsp;[Black Eel](items.md#fen_eel) | fen | All year | 5 pm to 2 am | Any | 58 | in darts | 130g |
+| <img src="img/items/bell_perch.png" alt="" width="24">&nbsp;[Bell Perch](items.md#bell_perch) | fen | Fall, Winter | 6 am to 8 pm | Any | 72 | every which way | 210g |
 
 ## Waters
 

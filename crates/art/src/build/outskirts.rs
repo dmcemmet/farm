@@ -487,3 +487,81 @@ pub(super) fn lodge(b: &mut B, lot: &Lot) {
     b.put("can", 0x86684c, 15, h);
     b.seasonal(dx, h);
 }
+
+/// Made out of what came up in the nets: three sorts of board, a church door, and a roof of their own reed. It stands on
+/// legs as tall as the last flood.
+pub(super) fn stilthouse(b: &mut B, lot: &Lot) {
+    let &Lot { w, h, dx, x0, iw, lit, .. } = lot;
+    let (legs, wall_h) = (13, 46);
+    let wy = h - wall_h - legs;
+    // under the floor: dark, and the legs standing in it
+    for y in h - legs..h {
+        for x in x0 + 4..x0 + iw - 4 {
+            b.im.set(x, y, rgb(if y < h - legs + 4 { 0x28262a } else { 0x36383a }))
+        }
+    }
+    for x in (x0 + 4..x0 + iw - 6).step_by(20) {
+        b.beam(x, h - legs, 5, legs, 0x6c5c48)
+    }
+    b.chimney(21, 14, 30);
+    b.wall(x0 + 3, wy, iw - 6, wall_h, Wall::Plank, 0x8c8474);
+    // a patch of blue that was a boat, and a patch that was somebody's red gate
+    for (px, pw, c) in [(x0 + 6, 17, 0x6c8890u32), (x0 + iw - 26, 20, 0x9c6454)] {
+        for y in wy + 26..wy + wall_h - 1 {
+            for x in px..px + pw {
+                let k = (y - wy) % 6;
+                let c = tone(
+                    rgb(c),
+                    if k == 5 {
+                        -1.6
+                    } else if k == 0 {
+                        0.8
+                    } else {
+                        0.0
+                    } + (hf(x / 5, y / 6, 871) - 0.5) * 0.9,
+                );
+                b.im.set(x, y, c)
+            }
+        }
+    }
+    b.corners(x0 + 3, wy, iw - 6, wall_h, 0x6c5c4a, false);
+    b.roof(1, 24, w - 2, wy - 22, 9, 0xb09a62, Tile::Board, Pitch::Plain);
+    // thatch: drawn over the boards, and cut thick along the bottom
+    for y in 24..wy + 3 {
+        for x in 0..w {
+            if b.tiles.on(x, y) && b.tiles.get(x, y) == b.im.get(x, y) {
+                let t = (y - 24) as f32 / (wy - 21) as f32;
+                let strand = (hf(x, y / 8, 872) - 0.5) * 1.3;
+                let lap = if (y - 24) % 10 == 9 { -0.9 } else { 0.0 };
+                let c = tone(rgb(0xb09a62), 0.8 - t * 0.8 + strand + lap);
+                b.im.set(x, y, c);
+                b.tiles.set(x, y, c)
+            }
+        }
+    }
+    for x in 2..w - 2 {
+        for k in 0..5 {
+            b.im.set(x, wy + 2 + k, tone(rgb(0x8c7848), [0.9, 0.2, -0.4, -1.0, -2.0][k as usize] + (hf(x, 1, 873) - 0.5) * 1.2))
+        }
+    }
+    for x in [22, 88] {
+        b.window(x, wy + 13, 14, 13, 0xd8ccb0, None)
+    }
+    // steps down from the door
+    b.im.rect(dx - 2, h - legs, 21, legs, rgb(0x3a3430));
+    for k in 0..3 {
+        b.beam(dx - 3, h - legs + 1 + k * 4, 23, 3, 0x9c8664)
+    }
+    b.door(dx, h - legs, 0x5c6c60, true);
+    b.lantern(dx + 21, h - legs - 34);
+    // eels hung up to dry, and a row of pipes that are nearly in tune
+    b.im.rect(dx - 33, wy + 9, 9, 1, rgb(0x4c4038));
+    for (k, n) in [(0, 15), (1, 12), (2, 9), (3, 6)] {
+        b.im.rect(dx + 30 + k * 2, wy + 10, 1, n, rgb(0xd0b878));
+        b.im.rect(dx + 30 + k * 2, wy + 10 + n, 1, 1, rgb(0x7c6844))
+    }
+    if lit {
+        b.im.rect(dx + 30, wy + 9, 8, 1, rgb(0xb89c68))
+    }
+    b.seasonal(dx, h - legs);
+}

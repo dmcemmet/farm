@@ -131,6 +131,7 @@ fn doing(d: Doing) -> &'static str {
         Doing::Skim => "skimming stones",
         Doing::Strum => "playing music",
         Doing::Dance => "dancing",
+        Doing::Pipe => "playing a reed pipe",
         Doing::Spyglass => "watching the stars",
         d => panic!("wiki: nothing to call {d:?}"),
     }

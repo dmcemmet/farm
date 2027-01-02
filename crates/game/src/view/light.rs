@@ -186,7 +186,7 @@ pub(super) fn ambient(w: &World, hour: f32, night: bool) -> u32 {
     let (id, (up, down)) = (w.p.map, w.sun());
     let m = w.map(id);
     let base = if night {
-        0x5058a0
+        0x586894
     } else if id.outdoor() {
         daylight(hour, w.sky(), w.sun())
     } else if id == MapId::Mine {

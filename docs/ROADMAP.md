@@ -18,11 +18,11 @@ What comes next, and why. The reasons come from three towns played for ten years
 
 *Tom Stone's at the wheel, and he won't leave it.* Nobody in Wickmere ever asked what the wheel was for. It opened the old sluice under the mine, and that is how seventeen miners found dry stairs. The water had to go somewhere. It went down on Reedmere, a village of nine houses in the fen, and everybody there sat on their roofs until morning and waited for a boat from Wickmere. None came. They think that the town looked away. The town had forgotten, along with everything else that it forgot on the Night.
 
-- [ ] **The fen**, a new country past the Whisperwood's stream: black water, willows, reeds, boardwalks, mist. It opens in the first fall, when there is least to do.
-- [ ] **In winter it freezes.** The water can be walked on, and what it kept apart is joined. Holes to fish through, ice to cut and sell.
-- [ ] **Two neighbours and a house on stilts:** Hobb Sallow, who catches eels and rings a bell for a village that isn't there, and his granddaughter Liss, who rows to the edge of the town at night to hear the music and has never come in.
-- [ ] **A story in seven parts** over fall and winter, about being owed something by people who don't know it. Greta learns what Tom's wheel did. The town goes out over the ice, with lamps.
-- [ ] Conversations, errands, radio, map, wiki, Polish.
+- [x] **The fen**, a new country past the Whisperwood's stream: black water, willows, reeds, boardwalks, mist. It opens in the first fall, when there is least to do.
+- [x] **In winter it freezes.** The water can be walked on, and what it kept apart is joined. Holes to fish through, ice to cut and sell.
+- [x] **Two neighbours and a house on stilts:** Hobb Sallow, who catches eels and rings a bell for a village that isn't there, and his granddaughter Liss, who rows to the edge of the town at night to hear the music and has never come in.
+- [x] **A story in six parts** over fall and winter, about being owed something by people who don't know it. Greta learns what Tom's wheel did. The town goes out over the ice, with lamps.
+- [x] Conversations, errands, map, wiki, Polish.
 
 ## 0.9: The Undersluice
 

@@ -83,6 +83,7 @@ winter+b: Jory can't keep a hat. So I've knitted him one with a string on it tha
 y6+b: Tilly, that new girl who's always with Zephyrine, wants to buy my mistakes. She says people will pay more for them. The cheek! She's right!
 y2+b: Ottilie took one look at my first sail, and she said, 'That'll hold.' And then she turned it over, and she saw that I'd embroidered a very small duck.
 hot: I've spent the whole day next to forty pounds of wool. I'm not complaining. I'm melting.
+f.fen_done: He wouldn't have a new coat. So I've mended the old one, and there's not a lot of the old one left. Don't tell him, love.
 thx.like: [happy]I could knit that colour. I think I will.
 thx.like: [happy]Put it in my hands, pet. There. Oh, that's nice.
 thx.love: [love]I'll be thinking about this all evening. I've had evenings with a lot less in them.

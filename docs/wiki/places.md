@@ -50,6 +50,12 @@ A clearing west of the Whisperwood, at the end of an old road: a broken court, a
 
 ![The Hush](../img/hush_court.png)
 
+### <a id="fen"></a>Reedmere
+
+Black water, boards, and nine roofs in a ring. The way down is at the south end of the Whisperwood, behind a hurdle that's tied from the other side. In winter it freezes: you can walk anywhere, cut the ice with a pickaxe, sell the blocks, and fish through the holes.
+
+![Reedmere](../img/fen_bell.png)
+
 ## Indoors
 
 ### <a id="farmhouse"></a>Farmhouse
@@ -339,6 +345,14 @@ One room, with bowls all along the walls and no lock on the door. When its story
 <img src="img/houses/listening.png" alt="The Mausoleum from outside" width="260">
 
 ![The Mausoleum](../img/listening.png)
+
+### <a id="stilts"></a>The Sallows' House
+
+The last house in Reedmere, on legs. Hobb took the front door from the chapel, and there's hair all over the good armchair.
+
+**Lives here:** [Hobb](villagers/hobb.md), [Liss](villagers/liss.md)
+
+![The Sallows' House](../img/stilts.png)
 
 ### <a id="mine"></a>The Underglow
 

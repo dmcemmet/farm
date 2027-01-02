@@ -88,6 +88,7 @@ f.hush_done: I walked out to the Mausoleum. I told it about my cough.
 f.hunter_here: He sits very well, that one. I've been trying to sit like that for thirty years. I think it's the knees.
 f.hunter_stays: He comes up to sit with me. Neither of us says a thing. We've become very close.
 f.hunter_stays: The princess came up to sit. I do it to be quiet, and she does it to be loud. She sang to the valley for an hour. I've never sat better.
+f.fen_done: It was the path that I always meant to take tomorrow. I'd meant it for years. I never wondered about that.
 thx.like: [happy]I'll share it with the bell. The bell doesn't eat much.
 thx.like: [happy]You are generous, and you aren't even trying to be. Thank you.
 thx.love: [happy]I shall have to be very humble for a whole week to make up for how pleased I am.

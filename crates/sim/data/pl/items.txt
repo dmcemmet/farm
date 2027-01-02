@@ -143,3 +143,9 @@ peach: Brzoskwinia | Z wierzchu włochata. Kto nie zna tego uczucia.
 orange: Pomarańcza | Słońce w cząstkach.
 plum: Śliwka | Z wierzchu fioletowy pyłek, w środku żółta.
 pear: Gruszka | Dojrzała przez dokładnie jedno popołudnie.
+reed: Ścięta trzcina | Dachy, koszyki, gwizdki. Zależy, jak ją trzymać.
+peat: Torf | Dziesięć tysięcy lat mchu. Pali się całą noc.
+ice_block: Bryła lodu | W słomie dotrwa do lata. Gus weźmie każdą ilość.
+cloudberry: Moroszka | Rośnie po jednej na łodyżce i tylko tam, gdzie przemakają buty.
+bog_myrtle: Woskownica | Odstrasza komary. Na ogół.
+frost_moss: Mroźny mech | Chrupie.

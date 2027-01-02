@@ -687,3 +687,80 @@ notice: A man with two swords has come to town, about something under the Mausol
 - Come here after dark, when you're ready. Bring a coat.
 > flag hunter_brewed :: Go to the Whisperwood after dark, and help Sable and Torsten with the pot.
 > flag unsaid_done :: Meet Torsten in the Mausoleum after eight in the evening. He wants combat level 6, a gold sword and silver armour, or something as good.
+[fen_way] alder - | day:1 | A Bell to the South | g:600,hot_cocoa:2
+notice: There's a bell ringing in the mist below the Whisperwood, and a girl who was never there.
+> talk nettie :: Ask Nettie about a bell to the south.
+- A bell? South o' here? There's no bell south o' here. There's only the... There's only the...
+* Her face goes smooth, like a pond when the wind drops. It lasts for about as long as a breath.
+- What was I sayin'? Ye want to wrap up. There's a mist comin'.
+> talk alder :: Ask Alder where the path below the wood goes.
+- Down to the fen. I used to walk it for eels, on a Friday. There was a man who sold them. He had a... [sad]Now, that's odd. I can taste the eel.
+- There's one hole in my head that I know about. I walk round it, and I've put a fence up. I never knew that there was another.
+- Ask somebody who can't be made to forget. She sits on your windowsill.
+> talk vesper :: Ask Vesper what there used to be to the south.
+- Nine lights. When I had counted the town, I used to count them as well. Nine, and a small one for the chapel.
+- On the Night they all moved upwards. I thought that it was strange. They were on the roofs, and they were waving.
+- I was very small. I thought that they were waving to me. I waved back.
+* All her lights go down.
+- [sad]...They were not waving to me.
+- Take a lamp down there when it gets dark, and hold it where they can see it. Somebody ought to.
+
+[fen_posts] hobb - | day:1 | Nine Posts | g:1500,smoked_eel:3
+notice: There were nine houses in Reedmere. Each of them has a post with a name on it.
+> count posts_read 9 :: Read the nine name posts along the boards in Reedmere.
+- That's the lot. Thirty-one. I go over the paint every spring. It doesn't need it. I like to see them.
+- It wasn't rain. It hadn't rained for a week. It came up the old cut, out of the hill, and it was WARM, and it smelled of lamp oil.
+- Somebody opened something. I'm not angry. I've been angry. I'd only like to know if they knew that we were here.
+> talk emeric :: Ask Emeric what there was in the mine that could be opened.
+- A cut? Under the hill? There's a wheel on the old mine drawings. I always thought that it was a fan.
+* He gets the drawing down and holds it up to the forge. Beside the wheel somebody has written one word, and somebody else has burned a hole in it.
+- 'Sluice.' If you opened that, the stairs would drain in an hour. You'd save anybody who was on them. ...And it'd all go south.
+- [sad]The man on the wheel was my grandad. I can't tell her. Would you? I'll be right here. I'll be hitting something.
+> talk greta :: Tell Greta where the water went.
+- The wheel. Yes. He had a blister right across here, and I put butter on it. South? There's nothing south. There's only the...
+* Her face begins to go smooth. She puts her hand flat on the anvil, and she keeps it there until it stops.
+- NO. No, you don't. I've had that done to me for thirty years, and I'm not having it today. Friday. Eels. There was a man with a bell.
+- [sad]'I've left somebody, Greta.' I always took it to be one.
+> talk hobb :: Tell Hobb about Tom Stone and the wheel.
+- Seventeen of them, on the stairs. And he could hear them. ...I'd have turned it.
+- I'd have turned it, and then I'd have run down here with a boat. That's the only part I can't get past.
+* You tell him what Tom said at his own front door, and that by the morning it was gone. Hobb looks at his bell for a long time.
+- So he was coming. He'd got as far as his boots.
+- Is she living, his wife? Tell her that I'd give her a chair. She'll say that she won't be rowed. She never would. Well. It freezes, in the winter.
+
+[fen_boat] greta - | day:1 | Thirty-One Names | g:2000,jam_cloudberry:3
+notice: Hobb has written out everybody who was on the roofs. Somebody has to read it to the town.
+> talk barnaby :: Read Hobb's list to Barnaby.
+- A list of what, my friend? To the south there's only the... Would you go on reading? I find that it stops when you read.
+* You read all of it. By the time you get to the Teals he's sitting on the floor of his own office.
+- [sad]Joan Withy taught me to skate. I've told people that nobody taught me. I was PROUD of it.
+- They rang for a boat, you say. Then they shall have a boat. Ask Nettie. I'll start on the lamps.
+> talk nettie :: Tell Nettie that somebody rang for a boat.
+- A boat? I HAD a boat. I had her out, that night. I was off the Head lookin' for the Margery, and there was a bell goin', behind me. Inland.
+- I thought, 'That's never a bell. There's no bell inland.' And then I thought nothin' at all.
+* She puts her hat on. She takes it off, looks into it, and puts it on again.
+- Right. What's thirty years? I'll row it. ...What d'ye mean, it's FROZEN?
+> bring hardwood:6 maren :: Bring Maren 6 hardwood, so that a boat can go on ice.
+- Runners. On a rowing boat. It's the stupidest thing that anybody's ever asked me to build. [happy]Give me till tonight.
+- I asked Nettie why we don't just walk over with a cake. She said, 'They didn't ring for a cake.'
+- Go down and stand with him, at six. Somebody should be there who knows. Don't tell him what it is.
+
+[pails] hobb inn | f.fen_done | Two Pails | g:900,smoked_eel:2
+notice: Wanted: two pails. Mine have got a hole in. It's the same hole, they were standing together. I'll be round on Friday. - H. Sallow
+> bring iron_bar:2 emeric :: Bring Emeric 2 iron bars, for a pair of pails.
+- Pails for Hobb. Gran's already told me how deep. She showed me on my own leg.
+- I've put a lip on them, so that they don't slop. Tell him that I'm not charging. He'll be annoyed, and then he'll get over it.
+> talk hobb :: Tell Hobb that his pails are ready, and that they're a present.
+- A PRESENT? I asked for pails!
+- ...He's put a lip on them. I've wanted a lip on a pail for forty years. Well. He's getting an eel, and he can be annoyed as well.
+
+[pipecase] liss town | f.fen_done | A Coat for Seven Pipes | g:600,jam_cloudberry:2
+notice: HELLO! My pipes keep falling out of my sleeve. Edda says she can sew them a case, if I've got cloth. I've got no cloth. Have you got cloth? - Liss
+> bring cloth:2 edda :: Bring Edda 2 cloth for Liss's pipe case.
+- Seven pockets, love, and one for the pipe that doesn't work. She was very firm about that one.
+- There. I've put a button on it. Would you let Caspian have a look? He knows how a case ought to hang.
+> talk caspian :: Show Caspian the case that Edda made.
+- Eight pockets, and nothing in them. Do you know how hopeful that looks? ...Put a strap on the left. She plays with her right shoulder.
+> talk liss :: Take Liss her pipe case.
+- It's got a BUTTON! It's got... Oh. There's one over. I've got seven, and she's made eight, and...
+- No, there isn't. It's for the one that doesn't work. [happy]She put it IN!

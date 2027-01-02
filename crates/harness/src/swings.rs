@@ -112,7 +112,7 @@ pub fn works() -> Img {
     use sim::life::Doing::*;
     let all = [
         Hammer, Saw, Chop, Dig, Knead, Serve, Stir, Cook, Weave, Dust, Sweep, Coil, Net, Fish, Water, Rake, Gather, Feed, Paint,
-        Skim, Catch, Kite, Pray, Spyglass, Cheer, Warm,
+        Pipe, Skim, Catch, Kite, Pray, Spyglass, Cheer, Warm,
     ];
     let (w, h, n) = (56, 66, 12);
     let mut o = Img::new(w * n * 2, h * all.len() as i32);

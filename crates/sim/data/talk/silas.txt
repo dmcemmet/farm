@@ -81,6 +81,7 @@ f.hunter_stays: She walks the round with me some evenings. She says good evening
 b+f.vault_done: I've got a wage. It's written down in a will, for as long as there are lamps. Margery always did think of everything. I only wish that she'd thought of knees.
 c+f.vault_done: I told one lie in my life that mattered, and I carried it for thirty years. You'd be surprised how light the ladder is without it.
 hot: I don't light them until nine, in this. The ladder's too hot to hold.
+f.fen_done: That's nine more for the round, and I can't get over there every night. So the little one does them. She's asked me twice if I've got a longer ladder.
 thx.like: That's good of you. I'll think of it on the round tonight.
 thx.like: [happy]There. And it isn't even my birthday.
 thx.love: [happy]I've lit this street for fifty-six years, and nobody ever came out with one of these. Thank you, @.

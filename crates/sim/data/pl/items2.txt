@@ -207,3 +207,10 @@ moss_slippers: Kapcie Słuchacza | Znalazły się za ścianą. Pasują na ciebie
 trophy_helm: Strona dziewięćdziesiąta | Gideon zrobił go ze wszystkiego, co nie zmieściło się w książce.
 keepers_mantle: Płaszcz strażnika | Alder nosił go trzydzieści lat. Mówi, że najlepiej się go nosi nie w pojedynkę.
 anvil: Kowadło | Wykujesz na nim własne miecze i zbroje.
+tench: Lin błotny | Siedzi na dnie i myśli od wiosny.
+fen_eel: Czarny węgorz | Długi jak ręka i dwa razy bardziej pewny siebie.
+bell_perch: Okoń kapliczny | Mieszkały kiedyś w kaplicy. W niedziele dalej się tam zbierają.
+bone_skates: Kościane łyżwy | Były Wila. Paski naprawiały już trzy osoby.
+smoked_eel: Wędzony węgorz | Kiedyś w Wickmere był co piątek. Łowienie +2.
+myrtle_ice: Lody z woskownicy | Smakują jak zimna kąpiel, ale przyjemna. Obrona +2.
+jam_cloudberry: Konfitura z moroszek | Jeden słoik. Dwa mokre buty. Szczęście +1, szybkość +1.

@@ -4,6 +4,7 @@ use super::*;
 impl World {
     /// Finish the day: ship goods, grow things, roll the weather, wake up.
     pub fn end_day(&mut self, passed_out: bool) {
+        self.holes.clear();
         let mut sum = Summary { passed_out, ..Default::default() };
         let mut by: std::collections::BTreeMap<String, (u32, i64)> = Default::default();
         let mult = 1.0 + if self.rank() >= 9 { 0.05 } else { 0.0 } + if self.flag("built_harbour") { 0.05 } else { 0.0 };
@@ -193,6 +194,7 @@ impl World {
                     if kind < 10 && stage == 4 && self.rng.chance(0.02) {
                         let (a, b) = (x + self.rng.range(-3, 3), y + self.rng.range(-3, 3));
                         if static_map(MapId::Farm).is_wild(a, b)
+                            && static_map(MapId::Farm).verdant(a, b)
                             && self.obj(MapId::Farm, a, b).is_none()
                             && !self.soil.contains_key(&(a, b))
                             && !self.tile_blocked(MapId::Farm, a, b, false)

@@ -281,6 +281,7 @@ impl World {
         match DATA.npcs[i].id.as_str() {
             "vesper" => !self.flag("vesper_met"),
             "isolde" => !self.flag("lantern_lit"),
+            "hobb" | "liss" => !self.flag("fen_open"),
             // here every day until the vote, and at weekends after it
             "varley" => !self.flag("varley_here") || self.flag("varley_over") && self.weekday() < 4,
             // grown up and gone, but home on the Friday coach, and all winter

@@ -87,6 +87,7 @@ hot: If you've any sense, you'll go down the mine today. It's the same down ther
 f.hunter_here: I had a look at those swords of his. The silver one's too soft for anything but show. I told him so. He said, 'It isn't for cutting.' I've been thinking about that.
 f.hunter_stays: The swordsman holds doors for me. I let him. I'm seventy-nine, I'm not proud. And I like to have him where I can see him.
 f.hunter_stays: That girl asked me how I was, and then she WAITED. I told her about my hip. I told her about all of last winter. I've never felt so well.
+f.fen_done: Hobb comes on Fridays and sits by my forge. We don't say much. He brings an eel, and I tell him that it's too salty.
 thx.like: [happy]Hm! You've got better taste than my customers.
 thx.like: [happy]I'd say you shouldn't have, but I'd be lying.
 thx.love: [happy]Seventy-nine, and somebody brings me one of these. Shut the door, I'm smiling.

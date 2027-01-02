@@ -21,6 +21,7 @@ fn piece(w: &Wear) -> Piece {
         "lantern_mail" => (0xb89048, 0xffe0a0),
         "pale_hood" => (0xb4bcc4, 0x58d8c8),
         "moss_slippers" => (0x5c7c44, 0xb8c878),
+        "bone_skates" => (0x7c5438, 0xf0e8d4),
         "trophy_helm" => (0xa0907c, 0xece0cc),
         _ => (0x405468, 0xe8c060),
     };
@@ -250,6 +251,13 @@ pub fn icon(w: &Wear) -> Img {
                 if w.id == "cinder_boots" {
                     im.rect(x + 2, 12, 2, 1, b[3]);
                     im.set(x + 3, 7, b[2])
+                }
+                if w.trick == Trick::Skate {
+                    // a bone runner under the sole, turned up at the toe
+                    im.rect(x + 1, 14, 7 - k, 1, b[3]);
+                    im.rect(x + 2, 13, 1, 1, b[2]);
+                    im.rect(x + 5 - k, 13, 1, 1, b[2]);
+                    im.set(x + 8 - k, 13, b[3])
                 }
                 if w.trick == Trick::Hush {
                     im.rect(x + 1, 3, 4, 5, 0);
