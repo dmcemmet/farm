@@ -376,6 +376,24 @@ Cool and dark, with a brick vault and room for two dozen casks. Bram digs it, an
 
 ![The Cellar](../img/cellar.png)
 
+### <a id="greenhouse"></a>The Greenhouse
+
+Glass on a low brick wall, with room for a hundred and forty-four crops in four beds round a lily pool. It can be any season outside. [You choose where it stands](plots.md).
+
+![The Greenhouse](../img/greenhouse.png)
+
+### <a id="storehouse"></a>The Storehouse
+
+Four big chests and a dry floor. What's in them counts as if it were in your bag when you make or order something. [You choose where it stands](plots.md).
+
+![The Storehouse](../img/storehouse.png)
+
+### <a id="workshed"></a>The Workshed
+
+Room for two dozen machines, and all of them a quarter quicker than they'd be outside. [You choose where it stands](plots.md).
+
+![The Workshed](../img/workshed.png)
+
 ### <a id="mine"></a>The Underglow
 
 Under the ridge. It has [a page of its own](mine.md).

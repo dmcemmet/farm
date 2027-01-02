@@ -22,7 +22,7 @@
 | Crate | Module | Holds |
 |---|---|---|
 | `sim` | `world/` | the clock, the state that is saved, the player's look, pack and skills |
-| | `farm/` | crops and machines, `animals`, the `land` they stand on, and what happens at `night` |
+| | `farm/` | crops and machines, `animals`, the `land` they stand on, `plots` for the buildings you place, and what happens at `night` |
 | | `player/` | walking, `tools`, what is in the player's `hands`, and what they `interact` with |
 | | `map/` | tiles and doors, the `outdoors` maps, the `interior` reader, and the brushes that `paint` them |
 | | `mine/` | how `floors` are dug, the `fight` on them, and the `minds` of the monsters |

@@ -178,7 +178,18 @@ impl View {
         self.leaf_t -= dt;
         if self.leaf_t <= 0.0 && w.p.map.outdoor() {
             self.leaf_t = 0.55;
-            for p in &m.props {
+            let own = w.plotted().filter(|p| p.2 && w.p.map == MapId::Farm);
+            let own = own.map(|(d, a, _)| sim::map::Prop {
+                kind: d.id.into(),
+                x: a.0,
+                y: a.1,
+                w: d.w,
+                h: d.h,
+                solid: true,
+                var: 0,
+                suite: 0,
+            });
+            for p in own.collect::<Vec<_>>().iter().chain(&m.props) {
                 if w.prop_stage(w.p.map, &p.kind) != sim::works::Stage::Done {
                     continue;
                 }

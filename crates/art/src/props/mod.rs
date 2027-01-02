@@ -8,6 +8,7 @@ mod churchyard;
 mod drain;
 mod everlight;
 mod fen;
+mod glass;
 mod green;
 mod ground;
 mod hush;
@@ -46,6 +47,7 @@ pub fn prop(kind: &str, var: u32, season: usize, frame: u8, lit: bool, style: &s
         .or_else(|| yard::draw(&ask))
         .or_else(|| street::draw(&ask))
         .or_else(|| green::draw(&ask))
+        .or_else(|| glass::draw(&ask))
         .or_else(|| shore::draw(&ask))
         .or_else(|| pit::draw(&ask))
         .or_else(|| churchyard::draw(&ask))

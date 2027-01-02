@@ -1,0 +1,342 @@
+# Two people: evenings out, a wedding, and every day after it. `[what.who]`, then `who: English = Polish`; `*` is told.
+# place: what it's like there. at: a first word, one for each place, in the order of `courting::PLACES`. date: three evenings,
+# one after another. vow, year: the wedding, and the same day later on. help: what they leave you of a morning.
+# sweet, home: something to say when you're sweethearts, and when you're married; here it's a tag before the colon.
+[place.pier]
+*: The tide is going out. Somebody has left two fishing stools and a lamp at the end of the pier. = Odpływ. Na końcu pomostu ktoś zostawił dwa wędkarskie stołki i lampę.
+[place.clearing]
+*: It's still warm under the trees. There's a blanket over the stump, and a pie that has already been started on. = Pod drzewami jest jeszcze ciepło. Na pniu leży koc, a na kocu napoczęty placek.
+[place.ridge]
+*: From up here the whole town would fit in your hand. The windows come on, one after another. = Stąd całe miasteczko zmieściłoby się w dłoni. Okna zapalają się jedno po drugim.
+[place.tea]
+*: Wren has put you at the table by the window, and has gone to do something very quietly in the back. = Wren daje wam stolik przy oknie, a potem idzie na zaplecze robić coś bardzo po cichu.
+[place.gate]
+*: You bring the kitchen chairs out on to the grass. The farm does its evening noises. = Wynosicie kuchenne krzesła na trawę. Farma szumi i szeleści po swojemu, jak to wieczorem.
+[end.1]
+*: You talk until the lamp needs filling. Then you talk in the dark. = Rozmawiacie, aż w lampie kończy się olej. Potem rozmawiacie po ciemku.
+[end.2]
+*: You walk back the long way round, and it isn't long enough. = Wracacie okrężną drogą. I tak jest za krótka.
+[end.3]
+*: Neither of you wants to be the one who says that it's late. = Żadne z was nie chce pierwsze powiedzieć, że już późno.
+[end.4]
+*: On the way home you find out that you've been holding hands for some time. = W drodze do domu okazuje się, że już od dawna trzymacie się za ręce.
+
+[at.maren]
+maren: [happy]I asked you to MY pier. That's like you asking me to a field. I'm glad you came, though. = [happy]Randka na MOIM pomoście. To tak, jakby zaprosić cię na pole. Ale fajnie, że jesteś.
+maren: I don't trust woods. Nothing in here moves, and then it does. Sit close. = Nie ufam lasom. Nic się tu nie rusza, a potem nagle się rusza. Siądź bliżej.
+maren: I can see the sea from here. I checked first. Now I can look at you. = Widać stąd morze. Sprawdziłam najpierw. Teraz mogę patrzeć na ciebie.
+maren: This cup's too small. I've got one finger in the handle and I think it's staying there. = Ta filiżanka jest za mała. Włożyłam palec w uszko i chyba już tam zostanie.
+maren: So this is what you do in the evening. You sit, and it grows. All right, I see it. = Czyli tak spędzasz wieczory. Siedzisz, a to rośnie. No dobra, rozumiem.
+[date.maren.1]
+maren: When I was nine I wrote a list of everywhere I'd go. I've still got it. It's mostly spelled wrong. = Kiedy miałam dziewięć lat, spisałam wszystkie miejsca, do których popłynę. Wciąż mam tę listę. Prawie same błędy.
+maren: I read it last night, and I thought, who'd I show it to, when I got there? It used to be Mum. = Czytałam ją wczoraj i myślę: komu ja to wszystko pokażę, jak już dopłynę? Kiedyś była to mama.
+maren: [love]Don't say anything. Just budge up. You're on my good side. = [love]Nic nie mów. Posuń się tylko. Siedzisz po mojej lepszej stronie.
+[date.maren.2]
+maren: Nettie knows about us. I didn't tell her. She says I've been sanding the same plank since Tuesday. = Nettie wie o nas. Nic jej nie mówiłam. Podobno od wtorku szlifuję tę samą deskę.
+maren: It's a very smooth plank. = To bardzo gładka deska.
+maren: [happy]I'm going to make it into your seat. So you'd better come out in the boat, or I've ruined it for nothing. = [happy]Zrobię z niej twoją ławkę. Więc masz wsiąść do tej łodzi, bo inaczej zmarnuję dobrą deskę.
+[date.maren.3]
+maren: I spent the coach money. The tin's empty. I bought rope, and a door. = Wydałam pieniądze na dyliżans. Puszka jest pusta. Kupiłam linę i drzwi.
+maren: The door's for the hut, so it'll shut. I never bothered, because I was always about to leave. = Drzwi są do chaty, żeby się zamykała. Nigdy mi się nie chciało, bo przecież zaraz miałam wyjechać.
+maren: [love]I'm not about to leave. I thought you ought to be the first to know. = [love]Nigdzie nie wyjeżdżam. Chciałam, żeby najpierw było to wiadomo tobie.
+[vow.maren]
+maren: [love]I tie knots for a living, so I know a good one. This won't slip. = [love]Wiążę węzły zawodowo, więc znam się na rzeczy. Ten się nie rozwiąże.
+maren: [love]Wherever I go, I'll come back in. That's it. That's all a boat can promise, and it's a lot. = [love]Dokądkolwiek popłynę, zawsze wrócę. To tyle. Więcej łódź nie może obiecać, a to i tak dużo.
+[year.maren]
+maren: [love]A year! I've not left once. I went out for fish, but that doesn't count, I was back for lunch. = [love]Rok! I ani razu nie wyjechałam. Po ryby się nie liczy, na obiad byłam z powrotem.
+maren: [love]I made a mark on the porch post for every year. It's how you tell the draught of a boat. We're sitting nice and deep. = [love]Co rok robię kreskę na słupie ganku. Tak się sprawdza zanurzenie łodzi. Siedzimy ładnie i głęboko.
+[help.maren]
+*: Maren was out in the boat before it got light. There's fish in your bag. = Maren wypłynęła jeszcze przed świtem. W plecaku masz ryby.
+[sweet.maren]
+any: I told the gulls that you're mine now. They don't respect it, but they've been told. = Powiedziałam mewom, że jesteś teraz {mój|moja}. Nie uszanują tego, ale przynajmniej wiedzą.
+eve: [love]Stay till the boats are in. Then stay till they go out again. = [love]Zostań, aż łodzie wrócą. A potem zostań, aż znowu wypłyną.
+any: I caught myself whistling something that wasn't Mum's tune. I think it's yours. = Przyłapałam się na tym, że gwiżdżę coś innego niż melodia mamy. To chyba twoja.
+[home.maren]
+morn: There's porridge. I made it the way we do at sea. You may want a knife. = Jest owsianka. Zrobiłam ją tak jak na morzu. Przyda się nóż.
+morn: I was awake at four, listening. There's no water here. I can hear you breathe instead. It'll do. = Obudziłam się o czwartej i słucham. Wody tu nie słychać. Za to słychać, jak oddychasz. Może być.
+eve: [love]I walked home from the pier and I saw our window. I've never had one of those. = [love]Szłam z pomostu i zobaczyłam nasze okno. Jeszcze nigdy żadnego nie miałam.
+eve: There's sand in the bed. I'm not sorry. It's good for your feet. = W łóżku jest piasek. Nie przeproszę. Dobrze robi na stopy.
+town: [happy]Hello, you! I'm at work. I'm very professional. Kiss me, quick, Cass isn't looking. = [happy]No hej! Jestem w pracy. Jestem bardzo poważna. Szybko, buziak, Cass nie patrzy.
+town: Everybody asks me how the farm is. I say, 'It doesn't float, but I'm working on it.' = Wszyscy pytają, jak farma. Mówię, że nie pływa, ale pracuję nad tym.
+rain: I've put the boots by the fire and the boat in the barn. Don't look at me like that. It's only for tonight. = Buty stoją przy kominku, a łódź w stodole. Nie patrz tak na mnie. To tylko na jedną noc.
+farm: I showed your hens how to tie a bowline. One of them was really watching. = Pokazałam kurom węzeł ratowniczy. Jedna naprawdę się przyglądała.
+
+[at.rowan]
+rowan: It's a lot of sky, isn't it? I keep wanting to put a tree in it. = Strasznie dużo tu nieba, co? Ciągle mam ochotę wstawić w nie drzewo.
+rowan: This is my favourite stump. I've never shown it to anybody. It's... well, it's a stump. = To mój ulubiony pień. Jeszcze nikomu go nie pokazywałem. To... no, pień.
+rowan: I can see our roof from here. It's straight. I'll tell Dad. He'll pretend that he never wondered. = Widać stąd nasz dach. Jest prosty. Powiem tacie. Będzie udawał, że nigdy się nad tym nie zastanawiał.
+rowan: I mended this chair once. I'm trying not to look underneath it while you're talking. = Kiedyś naprawiałem to krzesło. Staram się nie zaglądać pod spód, kiedy mówisz.
+rowan: There's an owl in your barn roof. A real one. I've been hearing it since I came through the gate. = W dachu stodoły siedzi sowa. Prawdziwa. Słyszę ją, odkąd wszedłem przez furtkę.
+[date.rowan.1]
+rowan: I wrote down some things to talk about, so I wouldn't run out. I've lost the list. = Spisałem sobie tematy do rozmowy, żeby mi się nie skończyły. Zgubiłem kartkę.
+rowan: The first one was 'Ask about the turnips'. I remember that, because I was proud of it. = Pierwszy brzmiał: „Zapytać o rzepę”. To pamiętam, bo byłem z niego dumny.
+rowan: [love]So. How are the turnips? ...No, really. I want to know. = [love]No więc. Jak tam rzepa? ...Nie, serio. Chcę wiedzieć.
+[date.rowan.2]
+rowan: I played you something on Friday. At the inn. I don't think anyone noticed it was for you. = W piątek zagrałem coś dla ciebie. W gospodzie. Chyba nikt się nie zorientował, że to było dla ciebie.
+rowan: Caspian noticed. He winked. I lost my place, so the middle part was for nobody. = Caspian się zorientował. Puścił oko. Pomyliłem się, więc środek był dla nikogo.
+rowan: [happy]But the beginning and the end were. That's most of it. = [happy]Ale początek i koniec były. To prawie całość.
+[date.rowan.3]
+rowan: I sat down at Mum's workbench yesterday. I didn't walk round it. Dad came in, and he saw me. = Usiadłem wczoraj przy warsztacie mamy. Nie obszedłem go. Tata wszedł i zobaczył.
+rowan: He brought the other stool. We didn't do anything. We just sat at it. = Przyniósł drugi stołek. Nic nie robiliśmy. Posiedzieliśmy tylko.
+rowan: [love]I wouldn't have, before you. I don't know how you did it. You only ever asked how I was. = [love]Przedtem bym nie usiadł. Nie wiem, jak to się stało. Przecież ty tylko pytasz, co u mnie.
+[vow.rowan]
+rowan: [love]I practised this on an owl. It went better with the owl. = [love]Ćwiczyłem to na sowie. Z sową szło mi lepiej.
+rowan: [love]I'll be there. In the morning, and when it's quiet, and when it isn't. That's all of it. I love you. = [love]Będę przy tobie. Rano, i kiedy jest cicho, i kiedy nie jest. To wszystko. Kocham cię.
+[year.rowan]
+rowan: [love]One year. I checked the sapling. It's up to my knee. I think that's what we are, too. = [love]Rok. Zmierzyłem naszą sadzonkę. Sięga mi do kolana. My chyba też.
+rowan: [love]I cut another ring in the owl's base. One for every year. I left a lot of room on it. = [love]Wyryłem na podstawce sowy kolejny słój. Jeden na każdy rok. Zostawiłem dużo miejsca.
+[help.rowan]
+*: Rowan has split a pile of wood, and stacked it by size. Some of it is in your bag. = Rowan narąbał drewna i ułożył je według wielkości. Część masz w plecaku.
+[sweet.rowan]
+any: I said 'my sweetheart' to a tree, to see what it's like. It's nice. I'll try it on a person. = Powiedziałem „moje kochanie” do drzewa, żeby sprawdzić, jak to brzmi. Ładnie. Spróbuję na kimś.
+morn: [love]Good morning. I was on my way to see you. I've been on my way since six. = [love]Dzień dobry. Właśnie do ciebie szedłem. Idę tak od szóstej.
+any: Dad asked if you like oak or beech. I said I didn't know why he'd ask. I do know why. = Tata pytał, czy wolisz dąb, czy buk. Powiedziałem, że nie wiem, po co mu to. Ale wiem.
+[home.rowan]
+morn: I've been up a while. I was watching you sleep, and then I thought that's odd, so I made tea. = Nie śpię już od jakiegoś czasu. Patrzyłem, jak śpisz, a potem pomyślałem, że to dziwne, więc zrobiłem herbatę.
+morn: There's a wren under the eaves. I'm not going to mend that bit until she's finished. = Pod okapem mieszka strzyżyk. Nie będę tam nic naprawiał, dopóki nie skończy.
+eve: [love]You're home. I don't have anything else to say. I just like saying it. = [love]Jesteś w domu. Nie mam nic do dodania. Po prostu lubię to mówić.
+eve: I can tell it's you by the third step. Everybody else misses out the third step. = Poznaję cię po trzecim stopniu. Wszyscy inni go omijają.
+town: Oh! It's you. I was just telling somebody about you. It was the bench. But still. = O! To ty. Akurat komuś o tobie opowiadałem. Ławce. Ale zawsze.
+town: Dad says I hum now, at work. I asked if he minded. He said, 'Louder.' = Tata mówi, że nucę przy pracy. Spytałem, czy mu to przeszkadza. Powiedział: „Głośniej”.
+rain: I went round with a cup to find the leak, and there isn't one. I sat down and listened anyway. = Chodziłem z kubkiem i szukałem, gdzie przecieka. Nigdzie. To usiadłem i słuchałem dalej.
+farm: I talked to your oldest tree. I told it who I am, so there's no misunderstanding. = Pogadałem z twoim najstarszym drzewem. Powiedziałem mu, kim jestem, żeby nie było nieporozumień.
+
+[at.sable]
+sable: The sea is very full of itself, isn't it? I'm enjoying it. Don't tell Nettie. = To morze jest bardzo pełne siebie, prawda? Podoba mi się. Nie mów Nettie.
+sable: You've asked me to my own wood. I pretended to be lost on the way, for the romance of it. = Zaprosi{łeś|łaś} mnie do mojego własnego lasu. Udawałam po drodze, że się zgubiłam. Dla nastroju.
+sable: I've been coming up here alone for six years. The view has improved. = Od sześciu lat przychodzę tu sama. Widok się poprawił.
+sable: [happy]Wren has labelled the sugar 'sugar'. This is the best-run establishment in the county. = [happy]Wren podpisała cukier „cukier”. To najlepiej prowadzony lokal w całej okolicy.
+sable: Your bats are punctual. That's the mark of a well-kept farm, whatever anybody says about fences. = Twoje nietoperze są punktualne. Po tym się poznaje porządną farmę, cokolwiek mówią o płotach.
+[date.sable.1]
+sable: I should warn you that I've never done this before. I've read about it. The books disagree. = Uprzedzam, że jeszcze nigdy tego nie robiłam. Czytałam o tym. Książki są niezgodne.
+sable: One says to ask about your childhood. Another says to let you win at something. = Jedna każe pytać o dzieciństwo. Inna radzi dać ci w coś wygrać.
+sable: [love]I think I'd rather sit here and be looked at. By you, specifically. That wasn't in any of them. = [love]Wolę chyba siedzieć tu, kiedy na mnie patrzysz. Właśnie ty. Tego w żadnej nie było.
+[date.sable.2]
+sable: Look up. No, further left. That one has no name. I left it blank in the catalogue. = Spójrz w górę. Nie, bardziej w lewo. Ta nie ma nazwy. Zostawiłam w katalogu puste miejsce.
+sable: I was going to put yours in. Then I thought that you'd never let me hear the end of it. = Miałam wpisać twoje imię. Potem pomyślałam, że nie dasz mi z tym spokoju do końca życia.
+sable: [love]So I've put it in pencil. = [love]Więc wpisałam ołówkiem.
+[date.sable.3]
+sable: I used to lie awake working out how far it is to everything. It's a cold way to fall asleep. = Kiedyś przed snem obliczałam, jak daleko jest do wszystkiego. Zimno się tak zasypia.
+sable: Now I work out how far it is to your gate. Two thousand, one hundred and six steps. = Teraz liczę, jak daleko jest do twojej furtki. Dwa tysiące sto sześć kroków.
+sable: [love]I find it a perfectly reasonable distance. It could be shorter. = [love]Uważam, że to całkiem rozsądna odległość. Mogłaby być mniejsza.
+[vow.sable]
+sable: [love]I have prepared a few remarks. I shan't be making them. My voice is doing something. = [love]Przygotowałam kilka słów. Nie wygłoszę ich. Coś mi się dzieje z głosem.
+sable: [love]You're my fixed point. There. Everyone may now stop looking at me, except you. = [love]Jesteś moim stałym punktem. No. A teraz wszyscy mogą przestać na mnie patrzeć. Oprócz ciebie.
+[year.sable]
+sable: [love]The earth has been all the way round, and I've moved by about four feet. I've never travelled so far. = [love]Ziemia obeszła całe koło, a ja przesunęłam się o jakiś metr. Nigdy nie byłam w dalszej podróży.
+sable: [love]I inked your star in. I ought to have told you sooner. I've been smug about it for weeks. = [love]Poprawiłam twoją gwiazdę atramentem. Trzeba było od razu ci powiedzieć. Od tygodni chodzę zadowolona z siebie.
+[help.sable]
+*: Sable has been out in the dew with a basket. She's left some of it in your bag, and a note: 'Not for eating. Well, some of it.' = Sable chodziła po rosie z koszykiem. Coś z niego masz w plecaku, razem z karteczką: „Nie jeść. To znaczy, niektóre można”.
+[sweet.sable]
+any: I've been asked whether I'm 'seeing somebody'. I said that I see everybody, and you twice. = Pytają, czy się z kimś „widuję”. Odparłam, że widuję wszystkich, a ciebie podwójnie.
+eve: [love]You're late. I've decided that it was on purpose, so that I'd notice how much I minded. = [love]Spóźnienie. Uznaję, że celowe, żebym zauważyła, jak bardzo mi to przeszkadza.
+any: I brewed something for the nerves this morning. Then I looked out, and it was only you coming. = Zaparzyłam rano coś na nerwy. Potem wyjrzałam, a to tylko ty {szedłeś|szłaś} drogą.
+[home.sable]
+morn: Good morning. I've been awake for an hour and I've been perfectly charming. You missed it. = Dzień dobry. Nie śpię od godziny i byłam absolutnie urocza. Szkoda, że cię to ominęło.
+morn: There's a moth on the curtain. She was here first. We've come to an arrangement. = Na firance siedzi ćma. Była tu przed nami. Doszłyśmy do porozumienia.
+eve: [love]I can't see the gap in the sky from this window. I can see you, doing up your boots. It's an improvement. = [love]Z tego okna nie widać dziury w niebie. Widać za to, jak zdejmujesz buty. To postęp.
+eve: I've hung the herbs up in the kitchen. If you hit your head on one, it's rosemary, and you're better for it. = Rozwiesiłam w kuchni zioła. Jak uderzysz o coś głową, to rozmaryn. Wyjdzie ci na zdrowie.
+town: You've found me at work. I'm being mysterious for a customer. Give me five minutes. = O, zastajesz mnie w pracy. Jestem akurat tajemnicza dla klientki. Daj mi pięć minut.
+town: I told them 'my other half' today. I've always thought it a silly phrase. I said it twice. = Powiedziałam dziś o tobie „moja druga połowa”. Zawsze uważałam, że to głupie. Powiedziałam to dwa razy.
+rain: [happy]It's raining, and for once it's doing it outside. I hardly know what to do with my pan. = [happy]Pada, i to wyjątkowo na zewnątrz. Nie wiem, co zrobić z garnkiem.
+farm: I spoke to the crows. They'll go round by Hollis from now on. I don't suppose it'll last. = Rozmawiałam z wronami. Od dziś będą latać do Hollisa. Pewnie nie na długo.
+
+[at.toby]
+toby: [happy]I brought a basket! There's a bun for you, a bun for me, and a bun for the gull, because last time he just took it. = [happy]Mam koszyk! Jest bułka dla ciebie, bułka dla mnie i bułka dla mewy, bo poprzednio sama sobie wzięła.
+toby: I started the pie. I'm sorry. I only meant to check it. I checked quite a lot of it. = Zacząłem placek. Przepraszam. Chciałem tylko sprawdzić, czy dobry. Sprawdziłem spory kawałek.
+toby: I ran up! I can't breathe! It's BEAUTIFUL! Let me just lie down here for a bit! = Wbiegłem tu! Nie mogę oddychać! Jak tu PIĘKNIE! Tylko się na chwilę położę!
+toby: I love it when somebody else has done the baking. I can taste everything they were thinking. Wren was thinking about cats. = Uwielbiam, kiedy piecze ktoś inny. Czuję w cieście wszystko, o czym myślał. Wren myślała o kotach.
+toby: Is that my wheat? I mean, is that the wheat that's going to be my wheat? Hello, wheat! = Czy to moja pszenica? To znaczy, czy to pszenica, która będzie moja? Cześć, pszenico!
+[date.toby.1]
+toby: I've told everybody that I'm not nervous. I told Mum, and Uncle Gus, and a man who was delivering coal. = Powiedziałem wszystkim, że się nie denerwuję. Mamie, Gusowi i panu, który przywiózł węgiel.
+toby: The coal man said, 'Just be yourself.' So I've been trying to work out which one that is. = Pan od węgla powiedział: „Bądź sobą”. No i próbuję ustalić, który to ja.
+toby: [love]I think it's the one who's sitting here. He's having a really good time. = [love]To chyba ten, który tu siedzi. On się świetnie bawi.
+[date.toby.2]
+toby: Do you know what I've never made? A wedding cake. Not for any reason! It's just a fact about me! = Wiesz, czego nigdy nie upiekłem? Tortu weselnego. Mówię tak bez powodu! To po prostu fakt o mnie!
+toby: They've got pillars. Little ones. You have to get the sponge absolutely level. = Mają kolumienki. Takie malutkie. Biszkopt musi być idealnie równy.
+toby: [love]I've been practising. On small ones. I've eaten eleven. = [love]Ćwiczę. Na małych. Zjadłem jedenaście.
+[date.toby.3]
+toby: [sad]Can I not be cheerful for a minute? It was Gran's day today. She taught me to knead. = [sad]Mogę przez chwilę nie być wesoły? Dziś jest dzień babci. To ona uczyła mnie zagniatać ciasto.
+toby: She said you can tell who's been loved by how they hold dough. They're not in a rush with it. = Mówiła, że po tym, jak ktoś trzyma ciasto, widać, czy był kochany. Bo się z nim nie spieszy.
+toby: [love]You were watching me this morning, and I slowed right down. I think she'd have liked you a lot. = [love]Patrzy{łeś|łaś} dziś rano, jak pracuję, i całkiem zwolniłem. Babcia by cię bardzo polubiła.
+[vow.toby]
+toby: [love]I said I wouldn't cry! I'm not! I'm just leaking! = [love]Mówiłem, że nie będę płakał! Nie płaczę! Po prostu przeciekam!
+toby: [love]I'll get up first, and I'll light the oven, and there'll always be something warm. Every day. That's my vow. It's bread. But it's also me. = [love]Będę wstawał pierwszy, rozpalał w piecu i zawsze będzie coś ciepłego. Codziennie. To moja przysięga. Chodzi o chleb. Ale o mnie też.
+[year.toby]
+toby: [love]A whole YEAR! I made a cake, and it's got pillars! Two of them! That's us! = [love]Cały ROK! Upiekłem tort, i to z kolumienkami! Są dwie! To my!
+toby: [love]The starter's the same age as us, you know. I feed it every morning and I think, 'Look at you. Still bubbly.' = [love]Zakwas ma tyle lat co my, wiesz? Karmię go co rano i myślę sobie: „Patrzcie go. Ciągle z bąbelkami”.
+[help.toby]
+*: Toby has been baking since four, and sings while he does it. There's something warm in your bag. = Toby piecze od czwartej i śpiewa przy tym. W plecaku masz coś ciepłego.
+[sweet.toby]
+any: [love]I told a customer 'I love you' instead of 'two-fifty'. She paid, and she said I've got it bad. = [love]Zamiast „dwa pięćdziesiąt” powiedziałem klientce „kocham cię”. Zapłaciła i stwierdziła, że mnie wzięło.
+morn: [happy]You're the best thing that's happened all morning, and I've had a VERY good batch of rye! = [happy]Jesteś najlepszym, co mnie dziś spotkało, a miałem BARDZO udany żytni!
+any: I wanted to bring you flowers, but they were next to the flour, and then I had an idea. Anyway, here's a loaf with a daisy on. = Chciałem przynieść ci kwiaty, ale leżały obok mąki i wpadłem na pomysł. No więc masz bochenek ze stokrotką.
+[home.toby]
+morn: [happy]You're up! Don't look in the kitchen! It isn't finished! All right, look! It's toast, but I've cut it into a star! = [happy]Już nie śpisz! Nie zaglądaj do kuchni! Jeszcze niegotowe! Dobra, zajrzyj! To grzanka, ale wyciąłem gwiazdę!
+morn: I got flour on the cat. We don't have a cat. I don't know whose cat that is. = Obsypałem kota mąką. Nie mamy kota. Nie wiem, czyj to kot.
+eve: [love]I walked home past all the lit windows, and the last one was ours! It's the best walk there is! = [love]Mijałem po drodze wszystkie jasne okna, a ostatnie było nasze! Nie ma lepszego spaceru!
+eve: I'm so tired that I salted the tea. You have mine. No, don't! Oh, you've already had it. = Jestem tak zmęczony, że posoliłem herbatę. Weź moją. Nie, nie bierz! O, już po wszystkim.
+town: [happy]Everybody, look! That's who I'm married to! ...They know, but I like showing them. = [happy]Patrzcie wszyscy! To {mój mąż|moja żona}! ...Wiedzą, ale lubię się chwalić.
+town: I've put a bun aside for you. Then I gave it to Pim. Then I put another one aside. It's a system. = Odłożyłem dla ciebie bułkę. Potem dałem ją Pimowi. Potem odłożyłem następną. To taki system.
+rain: The bread won't rise properly in this, so I've put it in our bed. Don't sit down! = W taki deszcz ciasto nie chce rosnąć, więc włożyłem je do łóżka. Nie siadaj!
+farm: I watered the wheat and I told it about croissants. It should know what's possible. = Podlałem pszenicę i opowiedziałem jej o rogalikach. Niech wie, co można osiągnąć.
+
+[at.juniper]
+juniper: This pier is from two different centuries. You can see the join. I'm sorry. Hello. You look nice. = Ten pomost jest z dwóch różnych stuleci. Widać, gdzie się łączą. Przepraszam. Cześć. Ładnie wyglądasz.
+juniper: There's an old boundary stone under that fern. I'm not going to look at it until you say so. = Pod tą paprocią jest stary kamień graniczny. Nie spojrzę na niego, dopóki nie pozwolisz.
+juniper: I've drawn this view eleven times, and I always leave the people out. I think I'll start again. = Rysowałam ten widok jedenaście razy i zawsze pomijałam ludzi. Chyba zacznę od nowa.
+juniper: [happy]The bookshop part of this place closes at six. I may have asked Wren for the key. = [happy]Część z książkami zamykają tu o szóstej. Być może poprosiłam Wren o klucz.
+juniper: Odile had chairs out on this very spot. It's in her diary. 'Sat out. Nice.' That's the whole entry. = Odile wystawiała krzesła dokładnie tutaj. Jest w jej dzienniku. „Siedziałam na dworze. Miło”. To cały wpis.
+[date.juniper.1]
+juniper: I've prepared some notes. There's a section on your eyes, but it isn't properly referenced. = Mam notatki. Jest tam rozdział o twoich oczach, ale bez porządnych przypisów.
+juniper: Would you mind if I checked a source? Just look at me for a moment. = Mogę sprawdzić u źródła? Popatrz na mnie przez chwilę.
+juniper: [love]...Yes. That's what I thought. I'm going to need a longer section. = [love]...Tak. Tak myślałam. Ten rozdział będzie musiał być dłuższy.
+[date.juniper.2]
+juniper: Father wants to know if your intentions are honourable. He asked me to find out without you noticing. = Ojciec chce wiedzieć, czy masz uczciwe zamiary. Kazał mi się dowiedzieć tak, żeby nie było tego widać.
+juniper: I said that mine aren't, and he walked into the hat stand. = Powiedziałam, że moje nie są, i wszedł w wieszak na kapelusze.
+juniper: [happy]He's very fond of you. He's asked twice whether you like trout. = [happy]Bardzo cię lubi. Już dwa razy pytał, czy jadasz pstrągi.
+[date.juniper.3]
+juniper: I found a letter at work. Two hundred years old. She says, 'The days are all alike, and I wouldn't change one.' = Znalazłam w muzeum list. Ma dwieście lat. Ona pisze: „Dni są wszystkie takie same i żadnego bym nie oddała”.
+juniper: I used to feel sorry for her. I had it in the case for 'Domestic Life', next to a butter churn. = Kiedyś było mi jej żal. Trzymałam go w gablocie „Życie codzienne”, obok maselnicy.
+juniper: [love]I've moved it. It's in the middle now, by itself. I think she was the luckiest person in the building. = [love]Przeniosłam go. Leży teraz na środku, sam. Myślę, że była największą szczęściarą w całym muzeum.
+[vow.juniper]
+juniper: [love]I have eleven points. Hesper has asked me to keep it to two. = [love]Mam jedenaście punktów. Hesper prosiła, żebym się zmieściła w dwóch.
+juniper: [love]One. I'll remember everything. Two. I'll ask you how you remember it, and we'll write down yours. = [love]Po pierwsze: wszystko zapamiętam. Po drugie: zapytam, jak ty to pamiętasz, i zapiszemy twoją wersję.
+[year.juniper]
+juniper: [love]It's our first anniversary. I've made a small display. It's your old glove, and a ticket. Don't touch. = [love]Nasza pierwsza rocznica. Zrobiłam małą wystawę. Twoja stara rękawica i bilet. Nie dotykać.
+juniper: [love]The display's outgrown the shelf. I'm going to need the wall. I'm going to need, I think, a very long wall. = [love]Wystawa nie mieści się już na półce. Będę potrzebowała ściany. I to chyba bardzo długiej.
+[help.juniper]
+*: Juniper found something while she was weeding the path. She's brushed it clean and put it in your bag. = Juniper znalazła coś przy pieleniu ścieżki. Oczyściła to pędzelkiem i włożyła ci do plecaka.
+[sweet.juniper]
+any: [love]I've started a new folder. It's just called 'Us'. It's already too thick for the shelf. = [love]Założyłam nową teczkę. Nazywa się po prostu „My”. Już nie mieści się na półce.
+eve: I locked up early. I have never, in six years, locked up early. I left a note, in case of questions. = Zamknęłam wcześniej. Przez sześć lat ani razu nie zamknęłam wcześniej. Zostawiłam kartkę na wypadek pytań.
+any: You left a muddy footprint by the door. I've put a little rope round it. = Przy drzwiach został twój zabłocony ślad. Ogrodziłam go sznurkiem.
+[home.juniper]
+morn: Good morning. You talk in your sleep. Nothing scandalous. You said, 'More beans.' I've dated it. = Dzień dobry. Mówisz przez sen. Nic gorszącego. Powiedziane było: „Więcej fasoli”. Zapisałam datę.
+morn: I've found four of Odile's hairpins behind the skirting. I've found one of mine as well. I'm part of it now. = Za listwą znalazłam cztery spinki Odile. I jedną swoją. Teraz ja też jestem częścią tego domu.
+eve: [love]I've read every record there is of this house, and none of them says how good the light is at this hour. = [love]Przeczytałam o tym domu wszystko, co jest w archiwum, i nigdzie nie ma słowa o tym, jakie tu jest światło o tej porze.
+eve: I was going to read one chapter and come to bed. That was three hours and a small war ago. = Miałam przeczytać jeden rozdział i iść spać. To było trzy godziny i jedną małą wojnę temu.
+town: [happy]Oh, good, you're here! Do you have an appointment? You don't need one. I just like asking. = [happy]O, jak dobrze, że jesteś! Masz umówioną wizytę? Nie trzeba. Lubię po prostu pytać.
+town: I signed a loan form with my old name today, out of habit. Then I did it again, to cross it out. That was nice. = Dziś z przyzwyczajenia podpisałam się po staremu. A potem mogłam to skreślić. Przyjemna chwila.
+rain: I've put a bucket under the window. It doesn't leak. I just feel more at home with a bucket. = Postawiłam pod oknem wiadro. Nic nie przecieka. Po prostu z wiadrem czuję się jak u siebie.
+farm: I've been digging a hole for the beans, and now it's a trench, and I've labelled the layers. Sorry about the beans. = Kopałam dołek pod fasolę i zrobił się wykop, więc opisałam warstwy. Przepraszam, jeśli chodzi o fasolę.
+
+[at.caspian]
+caspian: A lamp, the sea, and you. I'd cut it from a song for being too much. = Lampa, morze i ty. W piosence bym to wykreślił, bo za dużo naraz.
+caspian: I've slept in better woods than this, and never in better company. Is that a beetle? = Sypiało się w lepszych lasach, ale nigdy w lepszym towarzystwie. Czy to żuk?
+caspian: Do you see that road? I came in on it. I'm just checking that it's still there. I don't need it for anything. = Widzisz tamtą drogę? Nią tu przyszedłem. Sprawdzam tylko, czy jest. Do niczego mi niepotrzebna.
+caspian: [happy]I paid for this myself. With money. I'd like somebody to write it down. = [happy]Sam za to zapłaciłem. Pieniędzmi. Niech to ktoś zapisze.
+caspian: I've sung about farms for years. I had no idea they smelled. Nobody tells you. = Od lat śpiewam o wsi. Nie miałem pojęcia, że ona pachnie. Nikt o tym nie mówi.
+[date.caspian.1]
+caspian: I know forty ways to begin an evening like this. They're all good. I've used them in nine towns. = Znam czterdzieści sposobów na początek takiego wieczoru. Wszystkie dobre. Sprawdzone w dziewięciu miastach.
+caspian: And I got here and I said, 'Is that a beetle?', or something like it. = A tu przychodzę i gadam byle co.
+caspian: [love]I think that means I'm in trouble. Would you pass the pie? = [love]To chyba znaczy, że wpadłem. Podasz mi placek?
+[date.caspian.2]
+caspian: My sister's written back. Four pages. She called me a name that I haven't heard since I was eleven. = Siostra odpisała. Cztery strony. Nazwała mnie tak, jak nikt od czasów, gdy miałem jedenaście lat.
+caspian: She has a little boy. He's seven. He tells people that his uncle fights barons. = Ma synka. Siedem lat. Opowiada wszystkim, że jego wujek walczy z baronami.
+caspian: [love]I'll have to put him right. I'll say that I met a farmer, and it was much more dangerous. = [love]Będę musiał to sprostować. Powiem, że zakochałem się na farmie, a to dużo groźniejsze.
+[date.caspian.3]
+caspian: I've written you a song. I'm not going to sing it. It's the first one that I don't want anybody to clap for. = Napisałem dla ciebie piosenkę. Nie zaśpiewam jej. To pierwsza, po której nie chcę oklasków.
+caspian: It's short. It just says what happened. You came in, and you had mud on your sleeve, and you listened. = Jest krótka. Mówi tylko, jak było. Ktoś wchodzi, ma błoto na rękawie i słucha.
+caspian: [love]...All right. Once. But look at the view, not at me. = [love]...No dobrze. Raz. Ale patrz na widoki, nie na mnie.
+[vow.caspian]
+caspian: [love]I have a reputation for going on. So I'll say this once, and I'll say it plainly. = [love]Mam opinię gaduły. Więc powiem to raz i po prostu.
+caspian: [love]I'm staying. = [love]Zostaję.
+[year.caspian]
+caspian: [love]A year in one house. I know which stair creaks. I know which neighbour does. I've never known a place so well. = [love]Rok w jednym domu. Wiem, który stopień skrzypi. Wiem, który sąsiad. Nigdy żadnego miejsca tak nie znałem.
+caspian: [love]I've added a verse. I add one every year. By the end it'll be longer than the one about the baron, and all of it true. = [love]Dopisałem zwrotkę. Co roku dopisuję jedną. W końcu będzie dłuższa niż ta o baronie, a wszystko w niej prawda.
+[help.caspian]
+*: Caspian sang at the inn until late, and the hat came back full. He's put it all by your plate. = Caspian śpiewał w gospodzie do późna i kapelusz wrócił pełny. Wszystko leży przy twoim talerzu.
+[sweet.caspian]
+any: I told Dot that I'm spoken for. She asked what it was you'd said. I told her, 'Not much. That's the beauty of it.' = Powiedziałem Dot, że jestem zajęty. Spytała czym. Kimś, mówię. Kimś.
+eve: [love]Ah, there you are. The evening can begin. I've been holding it up. = [love]O, jesteś. Wieczór może się zaczynać. Specjalnie go wstrzymywałem.
+any: I tried to write a sad one this morning, for practice. I got as far as the title, and I was grinning. = Próbowałem rano napisać coś smutnego, dla wprawy. Doszedłem do tytułu i już się uśmiechałem.
+[home.caspian]
+morn: I've seen six in the morning from the other side, often. It's much quieter from this one. = Szóstą rano widywałem często, ale od drugiej strony. Z tej jest o wiele ciszej.
+morn: There's a cockerel outside. We've been doing harmonies. He's flat, but he means it. = Za oknem jest kogut. Śpiewamy na dwa głosy. Fałszuje, ale z sercem.
+eve: [love]I used to have a room with a number on the door. You've no idea how much better this is without one. = [love]Kiedyś mój pokój miał na drzwiach numer. Nie masz pojęcia, o ile lepiej jest bez niego.
+eve: I did the washing-up. I'd like applause. ...A little more. Thank you, you're too kind. = Pozmywałem. Proszę o brawa. ...Jeszcze trochę. Dziękuję, za dużo dobroci.
+town: [happy]Ladies and gentlemen, the love of my life! They've got an onion in their pocket! = [happy]Panie i panowie, miłość mojego życia! Z cebulą w kieszeni!
+town: Someone asked me for the sad one about the road. I had to read the words. = Ktoś poprosił o tę smutną o drodze. Musiałem czytać słowa z kartki.
+rain: Listen to that. Rain on a roof, and it's my roof. I've never owned any of the percussion before. = Słuchaj. Deszcz bębni o dach, i to mój dach. Nigdy jeszcze nie miałem własnej perkusji.
+farm: I sang to the seedlings. They leaned away. I'm told that it's the light. = Śpiewałem sadzonkom. Odchyliły się. Podobno to przez światło.
+
+[at.linnea]
+linnea: I've brought a flask, a spare scarf and a small splint. I'm told that's not how one packs for this. = Wzięłam termos, zapasowy szalik i małą szynę. Podobno nie tak się człowiek pakuje na randkę.
+linnea: I know what every plant in here does to you. It's making it hard to sit down. Is this one all right? Good. = Wiem, co robi człowiekowi każda roślina w tym lesie. Trudno mi przez to usiąść. Tu można? Dobrze.
+linnea: My ears popped on the way up. So did my patience with the path. Then I saw you, and I forgot both. = Po drodze zatkało mi uszy. Cierpliwość do tej ścieżki też mi się skończyła. A potem zobaczyłam ciebie i zapomniałam o jednym i drugim.
+linnea: Two people have come in with coughs, and I haven't moved. I want you to know what that costs me. = Weszły już dwie osoby z kaszlem, a ja się nie ruszyłam. Musisz wiedzieć, ile mnie to kosztuje.
+linnea: I walk past here most evenings. I've always wondered what it's like on this side of the fence. = Prawie co wieczór tędy przechodzę. Zawsze byłam ciekawa, jak jest po tej stronie płotu.
+[date.linnea.1]
+linnea: I left a note on the clinic door. It says, 'Out.' I've never written that before. I had to look for the pen. = Zostawiłam na drzwiach przychodni kartkę: „Nie ma mnie”. Nigdy jeszcze tego nie pisałam. Musiałam szukać pióra.
+linnea: I keep thinking that somebody's going to come running up with a nosebleed. = Cały czas myślę, że zaraz ktoś przybiegnie z krwotokiem z nosa.
+linnea: [love]Nobody's coming, are they? It's just us. I'd forgotten that it can be just somebody. = [love]Nikt nie przybiegnie, prawda? Jesteśmy tylko my. Zapomniałam, że można być z kimś po prostu.
+[date.linnea.2]
+linnea: Magnus asked me to supper once. I took his blood pressure. I didn't understand until the next day. = Magnus zaprosił mnie kiedyś na kolację. Zmierzyłam mu ciśnienie. Zrozumiałam dopiero następnego dnia.
+linnea: I'm not quick at this. I notice a limp from across the square, but a person has to hold up a sign. = Wolno to do mnie dociera. Kulejącego zauważę przez cały plac, ale człowiek musi mi podnieść tabliczkę.
+linnea: [love]Yours was a bunch of flowers. That was very clear. Thank you for being so clear. = [love]Twoją tabliczką był bukiet. Bardzo czytelne. Dziękuję, że tak czytelnie.
+[date.linnea.3]
+linnea: They've written from the hospital in the city. They'd like me back. It's a good post, and there's a lift. = Napisali ze szpitala w mieście. Chcą mnie z powrotem. Dobra posada, a do tego winda.
+linnea: I read it standing at the window. Hesper was going by, and she waved, and she knew what day it was. = Czytałam to przy oknie. Przechodziła Hesper, pomachała mi i wiedziała, jaki jest dzień.
+linnea: [love]I've written back. I said that I can't be spared. Then I wrote the truth, that I don't want to be. = [love]Odpisałam. Że nie mogą się tu beze mnie obejść. A potem napisałam prawdę: że to ja nie chcę się obejść.
+[vow.linnea]
+linnea: [love]In sickness and in health. I've always thought that was my line of work. I'd never noticed the other half. = [love]W zdrowiu i w chorobie. Zawsze myślałam, że to mój zawód. Nie zauważyłam, że zdrowie też tam jest.
+linnea: [love]I'll look after you. And I'll let you look after me. The second part's the harder one, so that's the one I promise. = [love]Będę o ciebie dbać. I pozwolę, żeby ktoś dbał o mnie. To drugie jest trudniejsze, więc właśnie to przysięgam.
+[year.linnea]
+linnea: [love]Twelve months. I've taken every Sunday off but two, and one of those was a breech calf. = [love]Dwanaście miesięcy. Wzięłam wolne we wszystkie niedziele oprócz dwóch, a raz chodziło o cielaka.
+linnea: [love]Every year I check, and every year it's still ninety-four. I've stopped looking for a cause. = [love]Co roku sprawdzam i co roku wciąż dziewięćdziesiąt cztery. Przestałam szukać przyczyny.
+[help.linnea]
+*: Linnea has packed you a tonic, and written on it when to take it, and underlined it. = Linnea spakowała ci tonik, napisała, kiedy go wypić, i podkreśliła.
+[sweet.linnea]
+any: I told my first patient today that they're in perfect health, and it was the postman. He was only delivering a letter. = Powiedziałam dziś pierwszemu pacjentowi, że jest zupełnie zdrowy. To był listonosz. Przyniósł tylko list.
+morn: [love]Have you eaten? ...I know that I ask everybody. I mind about the answer more when it's you. = [love]{Jadłeś|Jadłaś} coś? ...Wiem, że pytam o to każdego. Przy tobie bardziej obchodzi mnie odpowiedź.
+any: Dot says that I'm glowing. I checked. It's nothing serious. = Dot mówi, że promienieję. Zbadałam się. To nic poważnego.
+[home.linnea]
+morn: I slept for eight hours. I didn't know it felt like this. I've been prescribing it for years. = Przespałam osiem godzin. Nie wiedziałam, że to takie uczucie. A od lat to przepisuję.
+morn: Sit down. Let me see that hand. ...There's nothing wrong with it. I'm just going to hold it for a while. = Usiądź. Pokaż tę rękę. ...Nic jej nie jest. Po prostu chwilę ją potrzymam.
+eve: [love]I hung my coat up next to yours. Then I stood in the hall and looked at them for longer than was reasonable. = [love]Powiesiłam swój płaszcz obok twojego. A potem stałam i patrzyłam na nie dłużej, niż wypada.
+eve: No one has knocked since seven. Is it always like this? It's extraordinary. What do people do? = Od siódmej nikt nie zapukał. Tu zawsze tak jest? Niesamowite. Co ludzie wtedy robią?
+town: I'm with a patient. ...All right, it's Gus, and he's only come for the chair. Hello, my love. = Mam pacjenta. ...No dobrze, to Gus, przyszedł tylko posiedzieć. Dzień dobry, kochanie.
+town: People have started telling me to get some rest. It's an epidemic. I think that you started it. = Ludzie zaczęli mi mówić, żebym odpoczęła. To jakaś epidemia. Podejrzewam, że od ciebie się zaczęła.
+rain: Boots off. Socks as well. I don't care how romantic it was out there. = Buty. Skarpetki też. Nie obchodzi mnie, jak romantycznie było na dworze.
+farm: I've bandaged your gatepost. It was splitting. I'm aware that it isn't a patient. It looked sorry for itself. = Zabandażowałam słupek przy furtce. Pękał. Wiem, że to nie pacjent. Ale tak smutno wyglądał.
+
+[at.emeric]
+emeric: Salt air. It'll rust everything you've got. ...It's pretty, though. = Słone powietrze. Wszystko od niego rdzewieje. ...Ale ładnie tu.
+emeric: Quiet in here. I can hear my own ears. = Cicho tu. Słyszę własne uszy.
+emeric: That's my chimney. The one with the smoke. I banked it before I came, so I wouldn't have to go back. = Tamten komin jest mój. Ten, co dymi. Dołożyłem przed wyjściem, żeby nie musieć wracać.
+emeric: I've got my hands under the table. I washed them three times. They don't come any cleaner than this. = Trzymam ręce pod stołem. Myłem je trzy razy. Czystsze już nie będą.
+emeric: Your hinges are good. I know, because I made them. I came early to have a look at them. = Dobre masz zawiasy. Wiem, bo sam je robiłem. Przyszedłem wcześniej, żeby na nie popatrzeć.
+[date.emeric.1]
+emeric: I don't know what we're meant to talk about. I asked Gran. She said, 'Not iron.' = Nie wiem, o czym się rozmawia. Pytałem babcię. Powiedziała: „Nie o żelazie”.
+emeric: So that's most of it gone. = No i prawie wszystko odpadło.
+emeric: [love]...I like your shirt. I like that you're in it. Was that all right? = [love]...Podoba mi się twoja koszula. I że ty w niej jesteś. Tak może być?
+[date.emeric.2]
+emeric: I hold my breath when I temper a blade. You've got to get the colour exactly. Straw, then bronze, and then out. = Kiedy hartuję ostrze, wstrzymuję oddech. Trzeba złapać kolor. Słoma, potem brąz i wyjmujesz.
+emeric: If you're late, it goes soft. If you're early, it snaps. = Za późno, to będzie miękkie. Za wcześnie, to pęknie.
+emeric: [love]I've been holding my breath since about the second time you came in. I think it's the right colour now. = [love]Wstrzymuję oddech, odkąd drugi raz {wszedłeś|weszłaś} do kuźni. Chyba kolor jest już dobry.
+[date.emeric.3]
+emeric: Gran gave me something. It was her mother's. It's only tin, so don't get excited. = Babcia mi coś dała. Po swojej mamie. To tylko cyna, nie ma się czym ekscytować.
+emeric: I said, 'I could make a better one.' She said, 'That's not what it's for, you lump.' = Mówię: „Zrobiłbym lepszy”. A ona: „Nie po to on jest, ty bryło”.
+emeric: [love]So I've just got it in my pocket. I don't need an answer. I thought you might like to know it's there. = [love]No więc noszę go w kieszeni. Nie musisz nic mówić. Chciałem tylko, żebyś wiedzia{ł|ła}, że tam jest.
+[vow.emeric]
+emeric: [love]I'm better with my hands. So. Here they are. They're yours. = [love]Lepiej mi idzie rękami niż słowami. No więc. Proszę. Są twoje.
+emeric: [love]If anything breaks, I'll mend it. If I break it, I'll say so. That's all I've got. = [love]Jak się coś zepsuje, naprawię. Jak sam zepsuję, powiem. Więcej nie mam.
+[year.emeric]
+emeric: [love]A year. Nothing's come loose. I checked. = [love]Rok. Nic się nie poluzowało. Sprawdziłem.
+emeric: [love]Made you a nail. One each year. They're in the beam over the door, in a row. You don't have to do anything. Just look up sometimes. = [love]Zrobiłem dla ciebie gwóźdź. Co rok jeden. Są w belce nad drzwiami, w rzędzie. Nic nie musisz robić. Tylko zerknij czasem w górę.
+[help.emeric]
+*: Emeric has been up at the forge already. There are two bars in your bag, still warm. = Emeric był już w kuźni. W plecaku masz dwie sztabki, jeszcze ciepłe.
+[sweet.emeric]
+any: I told Gran. She said, 'About time', and then she went out for a bit. She came back with a red nose. = Powiedziałem babci. Burknęła: „Najwyższy czas”, i na chwilę wyszła. Wróciła z czerwonym nosem.
+any: You're smiling. Is it my face? Has it got soot on? ...Oh. You're just smiling. = Uśmiechasz się. To przez moją twarz? Jest w sadzy? ...Aha. Tak po prostu.
+eve: [love]I shut the forge early. It sulked. It can sulk. = [love]Zamknąłem dziś kuźnię wcześniej. Obraziła się. Niech się obraża.
+[home.emeric]
+morn: Kettle's on. I made the kettle. = Woda się gotuje. Czajnik też moja robota.
+morn: You had the blanket. All of it. I didn't mind. I run hot. = Kołdra była cała u ciebie. Nie szkodzi. Ja jestem ciepły.
+eve: [love]I used to stay at the forge till late. Didn't see why not. I see why not now. = [love]Kiedyś siedziałem w kuźni do późna. Czemu nie. Teraz już wiem czemu.
+eve: Sit by the fire. I'll do your boots. I want to look at that heel, anyway. = Siadaj przy kominku. Zrobię ci buty. I tak chciałem obejrzeć ten obcas.
+town: Morning. Afternoon. I don't know, I've been at the anvil. You're a nice thing to look up at. = Dzień dobry. Albo dobry wieczór. Nie wiem, stoję przy kowadle. Miło podnieść głowę i zobaczyć ciebie.
+town: Gran says to bring you on Sunday. And to bring you a cushion, because of the bench. She's never said that about a cushion. = Babcia mówi, żeby przyjść w niedzielę. I żeby wziąć dla ciebie poduszkę na ławkę. O poduszkach nigdy nie mówiła.
+rain: I oiled everything. Hinges, hoe, and the weathervane. I've still got some oil left, if you think of anything. = Wszystko naoliwiłem. Zawiasy, motykę, kurek na dachu. Zostało mi trochę oliwy, jakby co.
+farm: I tried to milk something. It was the wrong one. We've agreed not to mention it. = Próbowałem coś wydoić. Nie to, co trzeba. Umówiliśmy się, że o tym nie mówimy.

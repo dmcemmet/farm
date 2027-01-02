@@ -311,6 +311,14 @@ pub struct World {
     pub known: BTreeSet<String>,
     pub p: Player,
     pub soil: BTreeMap<(i32, i32), Soil>,
+    /// The beds you aren't near: see `World::mind_beds`.
+    #[serde(default)]
+    pub beds: BTreeMap<(i32, i32), Soil>,
+    #[serde(default)]
+    pub in_glass: bool,
+    /// Buildings of your own, by what they are.
+    #[serde(default)]
+    pub plots: BTreeMap<String, crate::farm::Plot>,
     pub objs: BTreeMap<MapId, BTreeMap<(i32, i32), Obj>>,
     pub npcs: Vec<crate::npc::Npc>,
     pub animals: Vec<crate::farm::Animal>,
@@ -522,6 +530,9 @@ impl World {
                 along: false,
             },
             soil: BTreeMap::new(),
+            beds: BTreeMap::new(),
+            in_glass: false,
+            plots: BTreeMap::new(),
             objs: BTreeMap::new(),
             npcs: crate::npc::spawn_all(),
             animals: vec![],
@@ -878,6 +889,7 @@ impl World {
         } else {
             self.tick_player(dt, c);
         }
+        self.mind_beds();
         self.tick_fishing(dt, c);
         self.tick_npcs(dt);
         self.tick_lodger(dt);
@@ -927,11 +939,11 @@ impl World {
     fn run_machines(&mut self, minutes: f32) {
         for (id, m) in &mut self.objs {
             // it's cool and even under the house, and a keg likes that
-            let cool = if *id == MapId::Cellar { 1.25 } else { 1.0 };
+            let pace = World::pace_of(*id);
             for o in m.values_mut() {
                 if let Obj::Machine { id, input, left, .. } = o {
                     if input.is_some() && *left > 0.0 && id.key() != "cask" {
-                        *left -= minutes * cool
+                        *left -= minutes * pace
                     }
                 }
             }
@@ -953,6 +965,7 @@ impl World {
             self.sweep(48.0)
         }
         self.p.map = m;
+        self.mind_beds();
         self.p.x = tx as f32 * TILE + 8.0;
         self.p.y = ty as f32 * TILE + 13.0;
         self.p.act = None;

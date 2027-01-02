@@ -217,3 +217,7 @@ keepers_mantle|Keeper's Mantle|Quest|0|0|keepers_mantle|4c6478|e8c060|Alder wore
 anvil|Anvil|Machine|300|0|anvil|666474|a8a8b8|Make your own swords and armour on it.
 sluice_wheel|Tom's Wheel|Quest|0|0|handwheel|8c8478|c87840|Two halves, and a seam of new iron down the middle.
 chapel_bell|Chapel Bell|Quest|0|0|churchbell|b8903c|f0d890|It says REEDMERE round the rim.
+plan_workshed|Plan: Workshed|Quest|0|0|scroll|e8ecf0|a4684c|Hold it on your farm, choose a place, and use it. Bram will do the rest.
+plan_storehouse|Plan: Storehouse|Quest|0|0|scroll|e8ecf0|6c8070|Hold it on your farm, choose a place, and use it. Bram will do the rest.
+plan_fishpond|Plan: Fish Pond|Quest|0|0|scroll|e8ecf0|4c98a0|Hold it on your farm, choose a place, and use it. Bram will do the rest.
+plan_greenhouse|Plan: Greenhouse|Quest|0|0|scroll|e8ecf0|6cac58|Hold it on your farm, choose a place, and use it. Bram will do the rest.

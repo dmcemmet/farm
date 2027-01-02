@@ -2,6 +2,14 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.3.0
+
+- Bram has plans for a greenhouse, a storehouse, a workshed and a fish pond. They go wherever you like.
+- Anything grows in the greenhouse, all year round.
+- What's in the storehouse counts when you make something, or order it.
+- Put two fish in your pond, and there will be more.
+- A new farmer can start as a woman or a man with a look of their own. Change whatever you like.
+
 ## 1.2.0
 
 - Your house is yours to furnish. Use the plan on the kitchen wall to move anything, or put it away.

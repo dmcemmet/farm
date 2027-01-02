@@ -217,3 +217,7 @@ myrtle_ice: Lody z woskownicy | Smakują jak zimna kąpiel, ale przyjemna. Obron
 jam_cloudberry: Konfitura z moroszek | Jeden słoik. Dwa mokre buty. Szczęście +1, szybkość +1.
 sluice_wheel: Koło Toma | Dwie połówki i szew z nowego żelaza pośrodku.
 chapel_bell: Dzwon z kaplicy | Wokół brzegu ma napis REEDMERE.
+plan_workshed: Plan pracowni | Weź go do ręki na farmie, wybierz miejsce i użyj. Resztą zajmie się Bram.
+plan_storehouse: Plan magazynu | Weź go do ręki na farmie, wybierz miejsce i użyj. Resztą zajmie się Bram.
+plan_fishpond: Plan stawu rybnego | Weź go do ręki na farmie, wybierz miejsce i użyj. Resztą zajmie się Bram.
+plan_greenhouse: Plan szklarni | Weź go do ręki na farmie, wybierz miejsce i użyj. Resztą zajmie się Bram.

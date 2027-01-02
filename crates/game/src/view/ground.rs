@@ -157,7 +157,7 @@ impl View {
         });
         c.push(-29000, quad(sp, tx * 16, ty * 16));
         // which tiles this sprinkler would reach, or the one already standing there does
-        let held = w.p.held().filter(|_| id == MapId::Farm).map(|s| s.id.key()).filter(|k| k.starts_with("sprinkler"));
+        let held = w.p.held().filter(|_| id.tilled()).map(|s| s.id.key()).filter(|k| k.starts_with("sprinkler"));
         let there = match w.obj(id, tx, ty) {
             Some(Obj::Machine { id, .. }) if id.key().starts_with("sprinkler") => Some(id.key()),
             _ => None,

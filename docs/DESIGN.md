@@ -244,6 +244,8 @@ Bram makes eighteen or so kinds of furniture in five sets (`SUITES`), and a doze
 
 **The cellar** (`farm/cellar.rs`) is dug by Bram on the left of the house, if nothing stands there. Its casks take wine, juice and cheese in sixes and raise them one grade at a time, in 7, 14 and 28 nights. Nothing spoils if you forget it. Kegs run a quarter faster down there.
 
+**Farm buildings** (`farm/plots.rs`) are bought from Bram as a plan and marked out by the player, whenever and wherever they like. Everything is paid for with the plan, so nothing can be half bought, and moving a building is free and keeps what's inside. `plot_fits` is the one answer to "can it stand here?": the ground has to be clear, with a step of room all round, and a flood from the gate must still reach every door, exit and shrine. The greenhouse has its own beds: `World::soil` always holds the ones you can reach, `World::beds` the others, and `mind_beds` swaps them at the door, so digging, watering and harvesting need no second copy of the code. What's in the storehouse counts through `World::stock` and `World::spend`, which crafting, Bram, Emeric and the town works use instead of looking in the bag.
+
 ## The look
 
 - **World:** pixel art in the spirit of 16-bit consoles. One projection, a three-quarter view from the south, for everything from houses to parasols. Terrain edges are organic, never square, and dressed with grass, stones, flowers and leaves by season.

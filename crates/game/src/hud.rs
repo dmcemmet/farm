@@ -419,11 +419,14 @@ pub fn draw(
         }
         // what a press would do
         if let Some((h, k)) = hint {
-            let kw = cx.sprite("btn", &[key(k, &[]) as u32], || art::keys::icon(k)).w as i32;
+            // or what's wrong, with nothing to press
+            let kw = if k.is_empty() { -3 } else { cx.sprite("btn", &[key(k, &[]) as u32], || art::keys::icon(k)).w as i32 };
             let wd = kw + font::text_w(h) + 13;
             let (x, y) = ((hx + hw / 2) - wd / 2, hy - 28);
             cx.dark(r(x, y - 1, wd, 17));
-            cx.button_icon(x + 4, y + 1, k);
+            if !k.is_empty() {
+                cx.button_icon(x + 4, y + 1, k);
+            }
             cx.text(x + kw + 8, y + 3, h, CREAM);
         }
     }

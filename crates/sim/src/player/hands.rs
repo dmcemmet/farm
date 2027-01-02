@@ -87,7 +87,7 @@ impl World {
         }
         match cat {
             Cat::Seed if crop_by_seed(s.id).is_some() => {
-                if m != MapId::Farm {
+                if !m.tilled() {
                     return;
                 }
                 let ci = crop_by_seed(s.id).unwrap();
@@ -95,7 +95,7 @@ impl World {
                 let season = self.season();
                 match self.soil.get(&t) {
                     Some(so) if so.crop.is_none() => {
-                        if !def.seasons[season] {
+                        if m == MapId::Farm && !def.seasons[season] {
                             if pressed {
                                 self.toast(format!("{} won't grow in {}.", def.item.def().name, SEASONS[season]));
                                 self.sfx("deny")
@@ -126,7 +126,7 @@ impl World {
                 }
                 let g = static_map(m).at(x, y);
                 if self.obj(m, x, y).is_some()
-                    || self.soil.contains_key(&t) && m == MapId::Farm
+                    || self.soil.contains_key(&t) && m.tilled()
                     || self.tile_blocked(m, x, y, false)
                     || !matches!(g, G::Grass | G::Meadow)
                 {
@@ -145,7 +145,7 @@ impl World {
                 self.sfx("plant");
             }
             Cat::Fertilizer => {
-                if m != MapId::Farm {
+                if !m.tilled() {
                     return;
                 }
                 if let Some(so) = self.soil.get_mut(&t) {
@@ -158,7 +158,17 @@ impl World {
                 }
             }
             Cat::Machine | Cat::Decor if pressed => {
-                let ok = matches!(m, MapId::Farm | MapId::FarmHouse | MapId::Coop | MapId::Barn | MapId::Cellar);
+                let ok = matches!(
+                    m,
+                    MapId::Farm
+                        | MapId::FarmHouse
+                        | MapId::Coop
+                        | MapId::Barn
+                        | MapId::Cellar
+                        | MapId::Greenhouse
+                        | MapId::Storehouse
+                        | MapId::Workshed
+                );
                 if s.id.key() == "cask" && m != MapId::Cellar {
                     self.toast("It has to stand somewhere cool. Put it in the cellar.");
                     return self.sfx("deny");
@@ -168,7 +178,7 @@ impl World {
                     return self.sfx("deny");
                 }
                 let sprk = s.id.key().starts_with("sprinkler");
-                let on_soil = m == MapId::Farm && self.soil.get(&t).is_some_and(|z| z.crop.is_some() || !sprk);
+                let on_soil = m.tilled() && self.soil.get(&t).is_some_and(|z| z.crop.is_some() || !sprk);
                 let occupied = self.p.tile() == t || on_soil || self.obj(m, x, y).is_some() || self.tile_blocked(m, x, y, false);
                 if occupied || self.map(m).warp_at(x, y).is_some() || self.map(m).at(x, y) == G::Water {
                     return self.sfx("deny");
@@ -271,7 +281,7 @@ impl World {
         let (px, py) = self.p.tile();
         match s.as_str() {
             "dewfall" => {
-                if self.p.map != MapId::Farm {
+                if !self.p.map.tilled() {
                     return self.toast("There is nothing to water here.");
                 }
                 for y in py - 4..=py + 4 {
@@ -284,7 +294,7 @@ impl World {
                 }
             }
             "growth" => {
-                if self.p.map != MapId::Farm {
+                if !self.p.map.tilled() {
                     return self.toast("There is nothing growing here.");
                 }
                 let mut n = 0;

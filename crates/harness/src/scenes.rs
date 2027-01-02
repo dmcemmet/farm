@@ -19,6 +19,33 @@ fn done(mut r: Rig) -> Rig {
     r.settle();
     r
 }
+/// Everything you can put up yourself, standing round one yard. `left`: days until Bram is done.
+fn built_up(w: &mut World, left: u32) {
+    use sim::farm::Plot;
+    for (k, at) in [("greenhouse", (47, 30)), ("storehouse", (57, 31)), ("workshed", (66, 31)), ("fishpond", (49, 38))] {
+        let fish = (k == "fishpond").then(|| it("carp"));
+        w.plots.insert(k.into(), Plot { at: Some(at), ready: w.day + left, old: left == 0, fish, n: 6, ..Default::default() });
+    }
+    if let Some(o) = w.objs.get_mut(&Farm) {
+        o.retain(|t, _| !(44..75).contains(&t.0) || !(28..45).contains(&t.1))
+    }
+    w.clear_plots();
+    for x in [4, 6, 11, 13] {
+        w.put(Storehouse, x, 2, Obj::Chest(vec![Some(Stack::new(it("wood"), 99)); 36]))
+    }
+}
+/// With a plan in hand, looking for somewhere to put it.
+fn choosing(x: i32, y: i32) -> Rig {
+    let mut r = Rig::world(0, 9, 11.0).at(Farm, x, y, Dir::Up).with(|w| {
+        built_up(w, 0);
+        w.plots.get_mut("greenhouse").unwrap().at = None;
+        w.p.inv[0] = Some(Stack::new(it("plan_greenhouse"), 1));
+        w.p.sel = 0
+    });
+    r.settle();
+    r.run(20);
+    r
+}
 /// The fen, once the hurdle has been untied.
 fn fen(season: u32, hour: f32) -> Rig {
     let mut r = Rig::world(season, 9, hour);
@@ -595,6 +622,52 @@ pub const SCENES: &[Scene] = &[
             }
             for x in 5..8 {
                 w.put(Cellar, x, 6, Obj::Machine { id: it("keg"), input: Some(wine(0)), out: Some(wine(0)), left: 900.0 })
+            }
+        }))
+    }),
+    ("plots", || done(Rig::world(0, 9, 11.0).at(Farm, 57, 37, Dir::Down).with(|w| built_up(w, 0)))),
+    ("plots_autumn", || done(Rig::world(2, 9, 18.8).at(Farm, 57, 37, Dir::Down).with(|w| built_up(w, 0)))),
+    ("plots_snow", || done(Rig::world(3, 9, 11.0).at(Farm, 57, 37, Dir::Down).with(|w| built_up(w, 0)))),
+    ("plots_raising", || done(Rig::world(1, 9, 11.0).at(Farm, 57, 37, Dir::Down).with(|w| built_up(w, 2)))),
+    ("plots_choosing", || choosing(52, 37)),
+    ("plots_refused", || choosing(45, 31)),
+    ("bram_plots", || {
+        let mut r = Rig::world(0, 9, 11.0).at(Carpenter, 6, 6, Dir::Up).with(|w| {
+            w.p.gold = 20000;
+            w.add_renown(1400);
+            built_up(w, 0);
+            w.plots.remove("greenhouse");
+            w.plots.get_mut("workshed").unwrap().ready = w.day + 1;
+            w.plots.get_mut("fishpond").unwrap().at = None
+        });
+        r.open(Menu::Of(Ui::Build));
+        r.g.mem.sub = 4;
+        r.run(20);
+        r
+    }),
+    ("greenhouse", || {
+        done(Rig::world(3, 9, 11.0).at(Greenhouse, 13, 12, Dir::Down).with(|w| {
+            built_up(w, 0);
+            w.mind_beds();
+            for (i, (x, y)) in (4..28).flat_map(|x| (6..16).map(move |y| (x, y))).enumerate() {
+                if w.map(Greenhouse).at(x, y) != G::Dirt || x == 27 {
+                    continue;
+                }
+                let item = sim::data::DATA.crops[(y as usize * 2 + (x > 15) as usize) % 24].item;
+                let crop =
+                    (i % 11 != 3).then_some(Crop { item, stage: 2 + (i % 4) as u8, day: 0, regrowing: false, dead: false });
+                w.soil.insert((x, y), Soil { water: i % 3 > 0, crop, ..Default::default() });
+            }
+        }))
+    }),
+    ("storehouse", || done(Rig::world(0, 9, 11.0).at(Storehouse, 8, 5, Dir::Up).with(|w| built_up(w, 0)))),
+    ("workshed", || {
+        done(Rig::world(0, 9, 11.0).at(Workshed, 7, 5, Dir::Up).with(|w| {
+            built_up(w, 0);
+            for (x, k) in [(2, "furnace"), (4, "keg"), (6, "loom"), (10, "cheese_press"), (12, "mill")] {
+                if let Some(id) = sim::data::find(k) {
+                    w.put(Workshed, x, 3, Obj::Machine { id, input: None, out: None, left: 0.0 })
+                }
             }
         }))
     }),

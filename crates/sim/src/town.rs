@@ -405,7 +405,7 @@ impl World {
             self.toast("Bram is already busy with a job for you.");
             return false;
         }
-        if self.p.gold < g || m.iter().any(|(i, n)| self.p.count(it(i)) < *n) {
+        if self.p.gold < g || m.iter().any(|(i, n)| self.stock(it(i)) < *n) {
             self.toast("You don't have everything Bram needs.");
             self.sfx("deny");
             return false;
@@ -417,7 +417,7 @@ impl World {
         }
         self.p.gold -= g;
         for (i, n) in m {
-            self.p.take(it(i), n);
+            self.spend(it(i), n)
         }
         self.build_queue = Some((what.into(), self.day + d));
         self.toast(format!("Bram will be done in {d} days."));
@@ -438,7 +438,7 @@ impl World {
             return false;
         }
         let (b, n, g) = UPGRADES[t];
-        if self.p.gold < g || self.p.count(it(b)) < n {
+        if self.p.gold < g || self.stock(it(b)) < n {
             self.toast("You're short of bars or gold.");
             self.sfx("deny");
             return false;
@@ -448,7 +448,7 @@ impl World {
             return false;
         }
         self.p.gold -= g;
-        self.p.take(it(b), n);
+        self.spend(it(b), n);
         self.p.upgrading = Some((tool.into(), self.day + 1));
         self.toast("It'll be by your door in the morning.");
         self.sfx("clang");
@@ -489,13 +489,13 @@ impl World {
     }
     pub fn have(&self, i: &Ingr) -> (u32, u32) {
         match i {
-            Ingr::Item(id, n) => (self.p.count(*id), *n),
+            Ingr::Item(id, n) => (self.stock(*id), *n),
             Ingr::AnyFish(n) => (self.count_cat(Cat::Fish), *n),
             Ingr::AnyFruit(n) => (self.count_cat(Cat::Fruit), *n),
         }
     }
     fn count_cat(&self, c: Cat) -> u32 {
-        self.p.inv.iter().flatten().filter(|s| s.id.def().cat == c).map(|s| s.n).sum()
+        self.p.inv.iter().flatten().chain(self.shelves()).filter(|s| s.id.def().cat == c).map(|s| s.n).sum()
     }
     pub fn can_make(&self, r: &Recipe) -> bool {
         self.unlocked(r)
@@ -516,9 +516,7 @@ impl World {
         }
         for i in &r.needs {
             match i {
-                Ingr::Item(id, n) => {
-                    self.p.take(*id, *n);
-                }
+                Ingr::Item(id, n) => self.spend(*id, *n),
                 Ingr::AnyFish(n) => self.take_cat(Cat::Fish, *n),
                 Ingr::AnyFruit(n) => self.take_cat(Cat::Fruit, *n),
             }
@@ -550,11 +548,19 @@ impl World {
     fn take_cat(&mut self, c: Cat, mut n: u32) {
         // use up the cheapest first
         while n > 0 {
-            let Some(id) = self.p.inv.iter().flatten().filter(|s| s.id.def().cat == c).min_by_key(|s| s.price()).map(|s| s.id)
+            let Some(id) = self
+                .p
+                .inv
+                .iter()
+                .flatten()
+                .chain(self.shelves())
+                .filter(|s| s.id.def().cat == c)
+                .min_by_key(|s| s.price())
+                .map(|s| s.id)
             else {
                 return;
             };
-            self.p.take(id, 1);
+            self.spend(id, 1);
             n -= 1;
         }
     }

@@ -294,6 +294,8 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
             let (px, py) = (x % 16, y % 16);
             let i = (y * w + x) as usize;
             let c = match g {
+                _ if m.style == "greenhouse" && at(tx, ty) == G::Dirt => bed(m, x, y),
+                _ if m.style == "greenhouse" && at(tx, ty) == G::Floor => floor(m, x, y),
                 G::Grass => grass(x, y, p.grass, p.blade),
                 G::Meadow => grass(x, y, p.meadow, p.blade),
                 G::Dirt if m.style == "drain" => {
@@ -1279,11 +1281,40 @@ fn cave_wall(m: &Map, x: i32, y: i32, drop: i32, rise: i32, wall: &dyn Fn(i32, i
     }
 }
 /// Floors are darker where a wall stands over them, and a little warmer in the middle of the room.
+/// Sun through the panes: bright squares on the floor, with the shadows of the bars between them.
+fn sunny(x: i32, y: i32) -> f32 {
+    let (u, v) = ((x + y / 2).rem_euclid(24), (y - x / 6).rem_euclid(30));
+    if u < 3 || v < 3 {
+        -0.35
+    } else if noise(x as f32 / 50.0, y as f32 / 40.0, 95) > 0.4 {
+        0.55
+    } else {
+        0.1
+    }
+}
+/// A bed under glass: dark earth with a board round it.
+fn bed(m: &Map, x: i32, y: i32) -> u32 {
+    let (tx, ty, px, py) = (x / 16, y / 16, x % 16, y % 16);
+    let end = |a: i32, b: i32| m.at(tx + a, ty + b) != G::Dirt;
+    let rim = [(-1, 0, px), (1, 0, 15 - px), (0, -1, py), (0, 1, 15 - py)];
+    let wood = rgb(0x94704c);
+    for (a, b, d) in rim {
+        if end(a, b) && d < 3 {
+            // lit from above, with the grain along it
+            let along = if a == 0 { x } else { y };
+            let grain = (hf(along / 7, d, 97) - 0.5) * 0.7;
+            return tone(wood, [0.9, 0.1, -1.3][d as usize] + grain - (b == 1) as i32 as f32 * 0.5);
+        }
+    }
+    let l = sunny(x, y) * 0.6 + (noise(x as f32 / 9.0, y as f32 / 6.0, 98) - 0.5) * 1.1 + (hf(x / 2, y / 2, 99) - 0.5) * 0.7;
+    let shade = if end(0, -1) && py < 6 { -0.8 } else { 0.0 };
+    tone(rgb(0x7a5840), l + shade)
+}
 fn floor(m: &Map, x: i32, y: i32) -> u32 {
     let c = flat(m, x, y);
     let w = |a: i32, b: i32| m.at(a, b) == G::Wall;
     let (tx, ty, px, py) = (x / 16, y / 16, x % 16, y % 16);
-    let mut l = 0.0f32;
+    let mut l = if m.style == "greenhouse" { sunny(x, y) } else { 0.0f32 };
     if w(tx, ty - 1) {
         l -= (1.5 - py as f32 * 0.17).max(0.0)
     }
@@ -1461,12 +1492,14 @@ fn flat(m: &Map, x: i32, y: i32) -> u32 {
                     + (hash(x, y, 94) % 5) as f32 * 0.06,
             )
         }
-        "stone" | "vault" | "hollow" | "cellar" => {
+        "storehouse" => plank(0x9c7c58, 8),
+        "stone" | "vault" | "hollow" | "cellar" | "greenhouse" => {
             let (i, j) = ((x + y.div_euclid(12) % 2 * 9).div_euclid(18), y.div_euclid(12));
             let (kx, ky) = ((x + y.div_euclid(12) % 2 * 9).rem_euclid(18), y.rem_euclid(12));
             let b = rgb(match m.style.as_str() {
                 "vault" => 0x78767a,
                 "cellar" => 0x94866e,
+                "greenhouse" => 0xb4ac98,
                 "hollow" => 0x9c8c70,
                 _ => 0x8c8894,
             });
@@ -1520,6 +1553,8 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         "stone" => 0x4a4454,
         "vault" => 0x3a383e,
         "cellar" => 0x4c3e36,
+        "greenhouse" => 0x88988c,
+        "storehouse" => 0x4a3a2c,
         "hollow" => 0x54483a,
         "hull" => 0x332a28,
         "tent" => 0x6c6044,
@@ -1573,6 +1608,18 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
                 .iter()
                 .any(|(a, b)| !wall_top(m, x + a * r, y + b * r))
         });
+        if m.style == "greenhouse" && near.is_none_or(|n| n > 2) {
+            // the roof comes down all round: more glass, and the garden on the other side of it
+            let side = tx < 2 || tx >= m.w - 2;
+            let along = (if side { y } else { x }).rem_euclid(16);
+            let bar = rgb(0xdce8e0);
+            if along < 2 || (if side { x } else { y }).rem_euclid(32) == 15 {
+                return tone(bar, if along == 1 { -1.0 } else { 0.3 });
+            }
+            let green = noise(x as f32 / 13.0, y as f32 / 9.0, 96);
+            let c = mix(rgb(0x8cbcc0), rgb(0x6ca084), ((green - 0.45) * 3.0).clamp(0.0, 1.0));
+            return if (x - y).rem_euclid(53) < 4 { tone(c, 1.0) } else { c };
+        }
         return match near {
             Some(1) => tone(cap, -1.6),
             Some(_) => tone(cap, 1.3),
@@ -1595,6 +1642,7 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         "manor" => (0xc2cebe, 0x7a4e38),
         "witch" => (0x707658, 0x4a3a30),
         "barn" => (0xb86848, 0x8a4a34),
+        "storehouse" => (0xa4845c, 0x7c6044),
         _ => (0xf4dcae, 0xa87048),
     };
     if matches!(m.style.as_str(), "stone" | "vault" | "hollow" | "cellar") {
@@ -1639,7 +1687,30 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
             (hf(x.div_euclid(37), k / 5, 88) - 0.5) * 1.0 - (k % 5 == 0) as i32 as f32 * 1.6 - (k > 25) as i32 as f32,
         );
     }
-    if m.style == "barn" {
+    if m.style == "greenhouse" {
+        // panes in white bars, standing on a low wall of brick
+        if k < 9 {
+            let row = k / 3;
+            let (kx, c) = ((x + row * 5).rem_euclid(10), rgb(0xb4705a));
+            return tone(c, if kx == 0 || k % 3 == 0 { -1.5 } else { (hf((x + row * 5).div_euclid(10), row, 86) - 0.5) * 1.2 });
+        }
+        let bar = rgb(0xe8f0e8);
+        return if k == 9 || k == 10 || k > 26 {
+            tone(bar, if k == 9 { -1.4 } else { 0.6 })
+        } else if x.rem_euclid(16) < 2 {
+            tone(bar, if x.rem_euclid(16) == 0 { 0.5 } else { -0.8 })
+        } else if k == 19 {
+            tone(bar, -0.5)
+        } else {
+            let c = mix(rgb(0xa8d4d4), rgb(0xd4ecec), (k - 10) as f32 / 16.0);
+            if (x + k).rem_euclid(37) < 3 {
+                tone(c, 1.0)
+            } else {
+                c
+            }
+        };
+    }
+    if matches!(m.style.as_str(), "barn" | "storehouse") {
         let b = rgb(paper);
         let kx = x.rem_euclid(8);
         return if k < 2 {

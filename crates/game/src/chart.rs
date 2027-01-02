@@ -246,7 +246,9 @@ pub fn draw(w: &World, id: MapId) -> Img {
     }
     // tilled ground in furrows, green where something grows
     if id == MapId::Farm {
-        for (p, t) in &w.soil {
+        // not the beds under glass, when that's where you are
+        let field = if w.in_glass { &w.beds } else { &w.soil };
+        for (p, t) in field {
             let (x, y, x1, y1) = (q(p.0), q(p.1), q(p.0 + 1), q(p.1 + 1));
             im.rect(x, y, x1 - x, y1 - y, rgb(0xb89468));
             im.rect(x, y1 - 1, x1 - x, 1, rgb(0x94704c));
@@ -255,7 +257,7 @@ pub fn draw(w: &World, id: MapId) -> Img {
                 im.set(x, y, rgb(0x98ac60))
             }
             for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
-                if !w.soil.contains_key(&(p.0 + dx, p.1 + dy)) {
+                if !field.contains_key(&(p.0 + dx, p.1 + dy)) {
                     match (dx, dy) {
                         (-1, _) => im.rect(x - 1, y, 1, y1 - y, INK),
                         (1, _) => im.rect(x1, y, 1, y1 - y, INK),
@@ -329,6 +331,9 @@ pub fn draw(w: &World, id: MapId) -> Img {
     if id == MapId::Farm {
         for (lv, x, y, ww, h, n) in [(w.coop, 55, 13, 6, 4, "coop"), (w.barn, 63, 12, 8, 5, "barn")] {
             marks.push((y + h, x, Mark::Prop(if lv > 0 { n } else { "ruin" }.into(), ww)))
+        }
+        for (d, (x, y), done) in w.plotted() {
+            marks.push((y + d.h, x, Mark::Prop(if done { d.id } else { "plot" }.into(), d.w)))
         }
     }
     let rank = |m: &Mark| match m {
@@ -522,6 +527,21 @@ fn building(im: &mut Img, kind: &str, cx: i32, base: i32, wide: i32, s: usize, l
     match kind {
         "farmhouse" => house(im, 19, 6, 6, 0xb4584c, 0xf0e2c4, true),
         "coop" => house(im, 12, 5, 5, 0xc49858, 0xe8d8b8, false),
+        "greenhouse" => {
+            house(im, 17, 6, 6, 0xa8ccc8, 0xc8e0d8, false);
+            for i in [-6, -2, 3, 7] {
+                im.rect(cx + i, base - 11, 1, 10, rgb(0xf0f4ec))
+            }
+            im.rect(cx - 7, base - 3, 3, 2, rgb(0x6c9c54));
+            im.rect(cx + 4, base - 3, 3, 2, rgb(0x6c9c54))
+        }
+        "storehouse" => house(im, 14, 6, 5, 0x6c8070, 0xa08c70, false),
+        "workshed" => house(im, 12, 5, 5, 0xa4684c, 0x9cac98, true),
+        "fishpond" => {
+            im.ell(cx as f32, base as f32 - 5.0, 7.5, 5.0, INK);
+            im.ell(cx as f32, base as f32 - 5.0, 6.5, 4.0, rgb(0xa8a090));
+            im.ell(cx as f32, base as f32 - 5.0, 5.0, 2.9, rgb(0x6ca4b0))
+        }
         "barn" => {
             house(im, 17, 7, 6, 0x7c6c68, 0xb85c4c, false);
             im.rect(cx - 3, base - 6, 7, 6, INK);

@@ -71,7 +71,8 @@ impl World {
         use crate::player::*;
         let on = |a: (i32, i32, i32, i32)| (a.0..a.0 + a.2).contains(&x) && (a.1..a.1 + a.3).contains(&y);
         // the old coop and barn stand there from the start; only the doors depend on their being mended
-        self.cellar && on(CELLAR_PLOT) && y == CELLAR_PLOT.1
+        self.plot_blocks(x, y)
+            || self.cellar && on(CELLAR_PLOT) && y == CELLAR_PLOT.1
             || on(COOP_PLOT) && !(self.coop > 0 && (x, y) == COOP_DOOR)
             || on(BARN_PLOT) && !(self.barn > 0 && at_barn_door(x, y))
     }

@@ -15,6 +15,8 @@ pub struct Dressing {
     pub open: bool,
     /// Names that came up lately, so they don't come straight back.
     pub recent: Vec<&'static str>,
+    /// How the woman and the man were left, in the creator. Each starts as its preset.
+    pub kept: [Option<Avatar>; 2],
 }
 
 impl Dressing {
@@ -22,6 +24,16 @@ impl Dressing {
     fn roll(&mut self, luck: u64) -> u32 {
         self.seed = self.seed.wrapping_add(1);
         key(&format!("{luck}"), &[self.seed, self.seed ^ 0x5bd1]) as u32
+    }
+    /// You've said that you're the other one: change into that look, and keep this one in case you come back to it.
+    fn swap(&mut self, was: &Avatar, av: &mut Avatar) {
+        if let Some(k) = self.kept.get_mut(was.gender as usize) {
+            *k = Some(was.clone())
+        }
+        let to = av.gender;
+        if let Some(k) = self.kept.get(to as usize) {
+            *av = k.clone().unwrap_or_else(|| Avatar::preset(to))
+        }
     }
     fn name(&mut self, i: usize, she: Option<bool>, luck: u64) -> String {
         let mut v = crate::names::pool(i, she);
@@ -50,7 +62,7 @@ pub struct Naming<'a> {
 
 /// Everything but the buttons along the bottom, inside `b`. `she` is asked for only where it can't be told.
 pub fn pages(cx: &mut Cx, b: R, d: &mut Dressing, av: &mut Avatar, she: &mut bool, mut names: Option<Naming>) {
-    let l = av.look();
+    let (l, was, creating) = (av.look(), av.clone(), names.is_some());
     // the portrait, and the same person on foot
     hud::bust(cx, &l, "", b.x + 5, b.y + 2);
     let k = key(&format!("{l:?}"), &[]);
@@ -149,6 +161,9 @@ pub fn pages(cx: &mut Cx, b: R, d: &mut Dressing, av: &mut Avatar, she: &mut boo
             }
         }
         y += ROW
+    }
+    if creating && d.page == 0 && av.gender != was.gender {
+        d.swap(&was, av)
     }
     if d.page == 0
         && av.she().is_none()

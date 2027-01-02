@@ -61,6 +61,10 @@ pub enum MapId {
     Withys,
     /// Under your own house, once Bram has dug it.
     Cellar,
+    /// What you've had built on the farm: see `farm::plots`.
+    Greenhouse,
+    Storehouse,
+    Workshed,
 }
 
 use MapId::*;
@@ -74,10 +78,11 @@ pub use interior::{farmhouse_shell, interior_entry};
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 43] = [
+pub const STATIC_MAPS: [MapId; 46] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
-    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening, Fen, Stilts, BlueDoor, Withys, Cellar,
+    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening, Fen, Stilts, BlueDoor, Withys, Cellar, Greenhouse,
+    Storehouse, Workshed,
 ];
 
 impl MapId {
@@ -127,6 +132,9 @@ impl MapId {
             BlueDoor => "bluedoor",
             Withys => "withys",
             Cellar => "cellar",
+            Greenhouse => "greenhouse",
+            Storehouse => "storehouse",
+            Workshed => "workshed",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -178,6 +186,9 @@ impl MapId {
             BlueDoor => "The Blue Door",
             Withys => "The Withys' House",
             Cellar => "The Cellar",
+            Greenhouse => "The Greenhouse",
+            Storehouse => "The Storehouse",
+            Workshed => "The Workshed",
         }
     }
     /// Where something happens: `in the Whisperwood`.
@@ -425,6 +436,13 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
         let map = m.get_mut(&inside).unwrap();
         for i in 0..2 {
             map.warps.push(Warp { x: dx + i, y: dy, to: out, tx: x, ty: y });
+        }
+    }
+    // these stand wherever you've put them: `World::plot_step` knows where
+    for id in [Greenhouse, Storehouse, Workshed] {
+        let (dx, dy) = interior_door(id);
+        for i in 0..2 {
+            m.get_mut(&id).unwrap().warps.push(Warp { x: dx + i, y: dy, to: Farm, tx: 40, ty: 20 })
         }
     }
     // and the cellar has steps up to the hatch beside the farmhouse

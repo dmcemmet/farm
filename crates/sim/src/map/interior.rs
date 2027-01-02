@@ -37,6 +37,28 @@ pub(super) fn interior(id: MapId) -> Map {
     interior_from(id, interior_def(id))
 }
 
+/// The greenhouse: four beds round a pool, and pots wherever there's a wall to stand them against.
+fn fit_glass(m: &mut Map) {
+    for (x0, y0) in [(4, 6), (19, 6), (4, 12), (19, 12)] {
+        for (x, y) in (x0..x0 + 9).flat_map(|x| (y0..y0 + 4).map(move |y| (x, y))) {
+            m.set(x, y, G::Dirt)
+        }
+    }
+    m.prop("lilypool", 14, 10, 4, 2, true);
+    for (i, x) in [4, 10, 19, 25].into_iter().enumerate() {
+        m.prop("potstand", x, 4, 3, 1, true).var = i as u32
+    }
+    for x in [7, 22] {
+        m.prop("pottingbench", x, 4, 2, 1, true);
+    }
+    for (i, (x, y)) in [(2, 4), (29, 4), (13, 6), (18, 6), (13, 15), (18, 15), (2, 16), (29, 16)].into_iter().enumerate() {
+        m.prop("lemontree", x, y, 1, 1, true).var = i as u32
+    }
+    for (i, x) in [3, 13, 15, 16, 18, 28].into_iter().enumerate() {
+        m.prop("hangbasket", x, 3, 1, 1, false).var = i as u32
+    }
+}
+
 fn interior_from(id: MapId, d: &InteriorDef) -> Map {
     let w = d.rows.iter().map(|r| r.len()).max().unwrap() as i32;
     let h = d.rows.len() as i32;
@@ -252,6 +274,9 @@ fn interior_from(id: MapId, d: &InteriorDef) -> Map {
             let q = crate::life::SEATS.iter().find(|q| q.0 == who).unwrap();
             m.spot(n, q.1, q.2)
         }
+    }
+    if id == Greenhouse {
+        fit_glass(&mut m)
     }
     m
 }

@@ -253,7 +253,17 @@ fn blend(a: u32, b: u32, t: f32) -> u32 {
 impl Avatar {
     /// Somebody new, before anything has been changed.
     pub fn fresh() -> Avatar {
-        Avatar { gender: WOMAN, age: 0, ..Default::default() }
+        Avatar::preset(WOMAN)
+    }
+    /// A farmer ready to go: where the creator starts from when you say which you are.
+    pub fn preset(gender: u8) -> Avatar {
+        let robin = Avatar { gender, age: 0, ..Default::default() };
+        if gender == MAN {
+            // shirt and braces, sleeves up, and hair combed for the occasion
+            Avatar { manner: 1, hair: 23, haircol: 1, eye: 2, shape: 2, top: 9, topcol: 2, bottom: 1, shoes: 1, ..robin }
+        } else {
+            robin
+        }
     }
     /// Which words Polish uses for you, where you have said.
     pub fn she(&self) -> Option<bool> {
