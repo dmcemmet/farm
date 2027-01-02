@@ -428,7 +428,7 @@ pub struct World {
 }
 
 /// What saves look like now. `World::load` brings older ones up to date.
-const VERSION: u32 = 13;
+const VERSION: u32 = 14;
 
 /// Minutes since midnight as a clock shows them.
 pub fn time(m: u32) -> String {
@@ -646,6 +646,9 @@ impl World {
             if let Some(m) = &self.mine {
                 return &m.map;
             }
+        }
+        if id == MapId::Fen && self.flag("fen_low") {
+            return low_fen();
         }
         static_map(id)
     }
@@ -1000,6 +1003,9 @@ impl World {
         if w.version < 13 {
             w.scatter(&[MapId::Fen]);
             w.clear_ways()
+        }
+        if w.version < 14 {
+            w.clear_drain()
         }
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);

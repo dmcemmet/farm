@@ -432,11 +432,13 @@ pub fn draw(
         if w.p.map == MapId::Mine {
             let place = if m.kind == sim::mine::FloorKind::Under {
                 "Under the Mausoleum".to_string()
+            } else if m.kind == sim::mine::FloorKind::Sluice {
+                "The Undersluice".to_string()
             } else {
                 format!("Floor {}  {}", m.floor, sim::mine::BIOMES[sim::mine::biome(m.floor) as usize])
             };
             cx.text_out(8, 8, &place, CREAM);
-            if let Some(b) = m.mons.iter().find(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead) {
+            if let Some(b) = m.mons.iter().find(|b| b.looms((w.p.x, w.p.y))) {
                 let bw = 190;
                 // under her feet, and not over her face
                 let top = if b.k().id == "unsaid" { vh - 64 } else { 10 };
@@ -517,7 +519,7 @@ pub fn toasts(cx: &mut Cx, w: &World, toasts: &[Toast]) {
     // below the floor's number, and below the bar when something big is down there
     let mut y = match &w.mine {
         Some(m) if w.p.map == MapId::Mine => {
-            if m.mons.iter().any(|b| b.k().ai == sim::mine::Ai::Boss && !b.dead) {
+            if m.mons.iter().any(|b| b.looms((w.p.x, w.p.y))) {
                 36
             } else {
                 24

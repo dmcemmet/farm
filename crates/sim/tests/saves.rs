@@ -208,3 +208,29 @@ fn a_save_from_before_the_fen() {
     assert!(l.objs.get(&MapId::Fen).is_some_and(|o| !o.is_empty()));
     again(&l);
 }
+
+/// From 0.8: Reedmere has had its boat, nobody knows about the drains, and there's a willow where the grating is.
+#[test]
+fn a_save_from_before_the_drains() {
+    let mut w = world();
+    let (x, y) = sim::map::fen::CULVERT;
+    let trunk = (0..2).flat_map(|a| (0..2).map(move |b| (x + a, y + b)));
+    for p in trunk.clone() {
+        w.objs.entry(MapId::Fen).or_default().insert(p, Obj::Tree { kind: 4, stage: 4, hp: 14, fruit: 0, age: 0 });
+    }
+    w.version = 13;
+    w.flags.extend(["fen_open", "fen_done"].map(String::from));
+    for m in [MapId::Fen, MapId::Farm] {
+        w.p.map = m;
+        let l = World::load(&w.save().unwrap()).unwrap();
+        assert!(trunk.clone().all(|p| !static_map(MapId::Fen).is_solid(p.0, p.1) || l.obj(MapId::Fen, p.0, p.1).is_none()));
+        assert!(!l.in_drains() && !l.flag("fen_low"));
+        again(&l);
+    }
+    // and one that was written after the water went
+    w.flags.extend(["sluice_open", "sluice_shut", "fen_low"].map(String::from));
+    w.p.map = MapId::Fen;
+    let l = World::load(&w.save().unwrap()).unwrap();
+    assert_eq!(l.map(MapId::Fen).style, "low");
+    again(&l);
+}

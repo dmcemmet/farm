@@ -239,6 +239,7 @@ pub(super) fn mine() -> String {
             let floors = match m.biome {
                 b if b < 5 => format!("{} to {}", b * 20 + 1, b * 20 + 20),
                 _ if m.id == "unsaid" => "Under the Mausoleum".into(),
+                _ if m.id == "eel" || m.biome == sim::mine::DRAIN => "The Undersluice".into(),
                 _ => "100".into(),
             };
             format!(
@@ -252,6 +253,7 @@ pub(super) fn mine() -> String {
             )
         }),
     );
+    o.push_str(words::UNDERSLUICE);
     o.push_str("## Things left behind\n\nPacks, urns and strongboxes stand against the walls. Packs hold ore, coal, food and scraps of writing from the people who worked here, ten in all. Urns hold gems, coins and relics, or a beetle. Strongboxes hold a weapon or charm you haven't got, or gold, bars and a gem. There's always one the first time you reach every tenth floor, and floors 5, 85 and 95. On those floors it holds a weapon while there is one from that stretch still to find.\n\n![Packs, urns and strongboxes](../img/mine_loot.png)\n\n### Weapons\n\nOnly the plain sword can be [upgraded](@/tools.md); the others are as they were made. Skill, food, perks and charms add to all of them alike.\n\n");
     for s in [Style::Knife, Style::Sword, Style::Heavy, Style::Spear, Style::Staff] {
         let _ = writeln!(o, "#### {}\n\n{}\n", words::style(s).0, words::style(s).1);

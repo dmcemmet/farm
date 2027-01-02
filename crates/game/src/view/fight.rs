@@ -462,6 +462,11 @@ impl View {
                 self.strzyga(c, q, t);
                 continue;
             }
+            if k.id == "eel" {
+                self.eel(c, q, t);
+                continue;
+            }
+            let wet = k.ai == Ai::Lurk && m.map.at(q.x as i32 / 16, q.y as i32 / 16) == sim::map::G::Water;
             let boss = k.ai == Ai::Boss;
             let reeling = q.reel > 0.0;
             use art::beasts::{beast, FRAMES};
@@ -470,6 +475,7 @@ impl View {
             let (mood, f) = match q.state {
                 _ if q.dead || reeling => ("hurt", (t * 10.0) as u32 % FRAMES),
                 HID => ("hid", 0),
+                ROAM | WIND if wet => ("wet", cycle(8.0)),
                 WIND => ("wind", once(q.part())),
                 // a hop goes up once; everything else keeps moving for as long as it takes
                 STRIKE if k.ai == Ai::Hop && q.what == 9 => ("move", cycle(14.0)),

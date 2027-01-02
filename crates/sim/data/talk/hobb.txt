@@ -76,6 +76,10 @@ y10: Ten years since somebody held up a lamp. I've been counting it in boards.
 hot: It's good for the peat. It's very bad for everything else. Put your feet in, and don't talk.
 f.hunter_stays+f.fen_done: That big one with the swords came by. He bought an eel, and he sat and ate it, and he said nothing for an hour. I'd have him back.
 f.varley_over+f.fen_done: That lamp fellow asked me what I'd do with a light that never went out. I said, 'Try to get some sleep.'
+f.fen_low: I walked down the lane this morning. The LANE. I'd forgotten that it went round to the left.
+f.fen_low: There's a cup on a hook, at the Withys'. Thirty years under water, and it's still on its hook. I've left it there.
+b+f.fen_low: I've found the gap in the floor that I used to trip over. I tripped over it.
+b+f.fen_low: I keep wiping my feet when I go in. There's a foot of mud in the hall. I still wipe them.
 thx.like: Hm. That'll do very nicely.
 thx.like: [happy]You carried that all the way down here? Over the third board?
 thx.love: [happy]Well, now. I'll not say anything clever. I'd only spoil it.
@@ -129,10 +133,10 @@ thx.love: [happy]Well, now. I'll not say anything clever. I'd only spoil it.
 ? Have you asked her what she wants? > +45 +liss:15 > She'd say, 'I'm all right here, Grandad.' She'd say it so nicely. I said it to my own father. I was all right, too. But nobody'd asked me twice.
 ? She could do both. > +45 +liss:15 > Can you do that? Go off, and still be from somewhere? ...You did. Hm. You came here with a bag and a letter. I ought to have asked you first.
 == A Yard of Chimney :: The water in the fen is going down, and Hobb has noticed. :: 6
-- I cut a notch in the steeple, the year that it happened. Just at the water. It's been at that notch for thirty-five years, near enough.
+- I cut a notch in the steeple, the year that it happened. Just at the water. It was at that notch for thirty years, near enough.
 - Look at it now.
-* The notch is a hand's breadth above the water. Under it the stone is green. Hobb has hold of the rail.
-? It's going down. > +45 > It's finding its way out. I don't know how long it'll take. I don't suppose that I'll see the doorsteps. [happy]But somebody'll see the doorsteps.
+* The notch is well above the water. Under it the stone is green. Hobb has hold of the rail.
+? It's going down. > +45 > It's finding its way out. I don't suppose that I'll see the end of it. [happy]But somebody will.
 ? What'll you do if it goes? > +45 > I've thought about that. I'd have to sweep. Nine floors. I lay awake half the night, working out which one I'd start with. I haven't had a night as good as that in years.
 == Three, and a Rest :: Ten years on, Hobb gave you the bell rope.
 - It's six. I've got the soup in one hand and the spoon in the other. You'll have to do it.

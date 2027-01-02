@@ -100,9 +100,14 @@ fn he_only_takes_you_down_when_you_are_ready() {
 
 #[test]
 fn she_shows_everything_she_has() {
-    let mut w = below(9, 3, 3300);
     let mut seen = std::collections::BTreeSet::new();
+    let mut w = below(9, 3, 3300);
     for n in 0..60 * 200 {
+        if n % 900 == 0 {
+            // over to the other side of the room: some of it she only does from a distance
+            let side = if n % 1800 == 0 { 6.0 } else { 24.0 };
+            (w.p.x, w.p.y) = (side * 16.0, 14.0 * 16.0)
+        }
         w.p.health = w.p.max_health;
         w.tick(1.0 / 60.0, &Control::default());
         let m = &mut w.mine.as_mut().unwrap().mons[0];

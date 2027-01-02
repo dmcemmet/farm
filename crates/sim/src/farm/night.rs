@@ -48,6 +48,9 @@ impl World {
         let (old_season, late) = (self.season(), self.min >= 1440.0);
         let winter_before = old_season == 3;
         self.day += 1;
+        if self.flag("sluice_shut") {
+            self.flags.insert("fen_low".into());
+        }
         self.min = DAY_START;
         self.acc_min = 0.0;
         self.weather = self.tomorrow;

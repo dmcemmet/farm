@@ -229,6 +229,12 @@ impl World {
         if let Step::Bring(i, n, _) = e.legs[k as usize].step {
             self.p.take(i, n);
         }
+        // Emeric hands over the wheel, and Greta the key
+        match (id, k) {
+            ("sluice_way", 1) => self.give(Stack::new(it("sluice_wheel"), 1)),
+            ("sluice_way", 2) => _ = self.flags.insert("sluice_open".into()),
+            _ => {}
+        }
         if let Some(i) = e.with(k as usize) {
             self.add_points(i, 15);
             self.npcs[i].met = true

@@ -26,9 +26,9 @@ What comes next, and why. The reasons come from three towns played for ten years
 
 ## 0.9: The Undersluice
 
-- [ ] **A dungeon that is made by hand:** the old drains between the mine and the fen, in six rooms. Three wheels raise and lower the water, and where it stands decides where you can walk.
-- [ ] Five things that live down there, and something large that has been guarding a bell.
-- [ ] When the gate is down the fen drops a yard, and the roofs of Reedmere come up. The map changes for good.
+- [x] **A dungeon that is made by hand:** the old drains between the mine and the fen, in six rooms. Three wheels raise and lower the water, and where it stands decides where you can walk. `tests/drains.rs` walks every state of it, to prove that nobody can get stuck.
+- [x] Three things that live only down there, and something large that has been guarding a bell.
+- [x] When the gate is down the fen drops a yard, and the roofs of Reedmere come up. The map changes for good.
 
 ## 1.0: Nine Houses
 

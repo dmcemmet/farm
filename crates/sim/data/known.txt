@@ -105,6 +105,7 @@ emeric.7|One of his hinges broke, and a barn door came down right beside Hollis.
 emeric.8|He never used to put his mark on his work, in case it broke. Greta asked him, 'And if it doesn't?'
 emeric.9|His flowers were shown in the city. A man cried over the bee, and Emeric gave him his pie.
 emeric.10|He kept your first hoe for ten years, and engraved all the fields of your farm on its blade.
+emeric.f.fen_low|He mended his grandfather's wheel, and left the seam where everybody can see it.
 finn.1|Finn had one question before he let you into the flock: what would you do if a smaller gull wanted your chip?
 finn.2|He stands next to his dad and helps him look at the sea. He doesn't know what they're looking for, and didn't like to ask.
 finn.3|He went right up the lighthouse with Tamsin. He thought that it would make him feel big. It made him want to look after everything.
@@ -125,6 +126,7 @@ greta.7|After thirty-nine letters about the road, the Coast Council sent a man. 
 greta.8|Her heart is tired, the doctor says. Greta says that it has only been busy.
 greta.9|It took her eight years, but she stood behind Emeric and said, 'It's good.' And then she managed to stop there.
 greta.10|After ten years she laid her good hammer across your hands.
+greta.f.fen_low|She kept the key to the culvert behind the clock for thirty years, and dusted it on Saturdays.
 gus.1|Gus remembers nothing before the day Dot found him on the beach. Sometimes he smells tar and oranges, and then it's gone.
 gus.2|Nettie found a ship that was lost that winter, the Marigold, with oranges on board. Her cook was an A. Costa.
 gus.3|There were nine people on that ship, and he was the only one who reached the beach.
@@ -437,6 +439,7 @@ hobb.7|He walked the whole of his Friday round again, right down to the harbour.
 hobb.8|Nobody ever asked him twice what he wanted. He doesn't want it to be the same for Liss.
 hobb.9|The notch that he cut in the steeple is above the water now. He lay awake working out which floor he'd sweep first.
 hobb.10|He let you ring the bell. People came out of the mist with chairs.
+hobb.f.fen_low|When the water dropped he found out that his own front door was blue. He had been sure that it was green.
 liss.1|Liss makes pipes out of reeds. She didn't know what the notes were called, so she went by which bird turned up.
 liss.f.fen_open|She undid her grandad's thirty-year-old knot with one pull. She'd been practising.
 liss.2|On Fridays she used to lie by the hurdle and listen to the inn. She thought that it was very small, and didn't know that it had a door.
@@ -449,3 +452,4 @@ liss.7|It took her three years to find the note that the ice sings. It was in th
 liss.8|A music school in Saltreach wants to hear her. Caspian wrote to them without telling her.
 liss.9|She played to people on chairs, and couldn't begin, until her father did a very bad coot from the back row.
 liss.10|She finished the tune about you. It's called 'You Can Hear That?'
+liss.f.fen_low|She used to post letters to the drain. She'd like to know if it ever wrote back.

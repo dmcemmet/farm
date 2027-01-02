@@ -46,6 +46,8 @@ The main story, in order.
 | **The Frost Flame** | on offering <img src="img/items/snowdrop.png" alt="" width="24">&nbsp;[Snowdrop](items.md#snowdrop), <img src="img/items/frostkale.png" alt="" width="24">&nbsp;[Frost Kale](items.md#frostkale), <img src="img/items/diamond.png" alt="" width="24">&nbsp;[Diamond](items.md#diamond), <img src="img/items/cloth.png" alt="" width="24">&nbsp;[Cloth](items.md#cloth) | Alder remembers the seventeen, and who went back down. |
 | **The Hundredth Floor** | when the Gloam is beaten | The Gloam is beaten back, and Isolde is still holding the door. You tell her that it's morning. |
 | **Rekindling** | in [Wickmere Town](places.md#town), after *The Hundredth Floor*, 6 pm to 2 am | The whole town climbs Lantern Head, one lamp each, and lights the Long Lantern together. |
+| **A Brick from the Lambs'** | in [Reedmere](places.md#fen), after *Somebody Rang for a Boat*, not in Winter, 8 am to 8 pm | A chimney has come down in the thaw, and the water still isn't going anywhere. |
+| **They Go All the Way Down** | in [Reedmere](places.md#fen), the morning after *What the Fen Was Standing On*, 7 am to 8 pm | In the morning the roofs of Reedmere have walls under them. |
 
 ### The matter of Mr Varley
 

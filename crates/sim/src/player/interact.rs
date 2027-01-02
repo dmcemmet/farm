@@ -262,6 +262,11 @@ impl World {
             }
             "namepost" => self.read_post(x, y),
             "fenbell" => self.ring_fen(),
+            "culvert" => self.try_culvert(),
+            k @ ("drainwheel" | "drainlever" | "portcullis" | "waterstaff" | "drainmark" | "paddle" | "chapelbell" | "sluicegate") => {
+                let k = k.to_string();
+                self.drain_prop(&k, x, y)
+            }
             "hurdle" => self.toast(if self.flag("fen_open") {
                 "The hurdle stands open. The cord is still tied round the top, in a bow."
             } else if self.seen_events.contains("fen_bell") {
@@ -270,6 +275,13 @@ impl World {
                 "A hurdle across a path that goes down into the mist. You were just thinking of something else. What was it?"
             }),
             "steeple" => self.toast("The top of the chapel, with a wagtail's nest in it. There's a notch cut in the stone, just at the water."),
+            "mudhouse" => self.toast("The door's swollen shut. Through the window there's a table, and a chair pushed back from it."),
+            "mudchapel" => self.toast("The whole of the chapel. There's a green line round it, a yard above your head."),
+            "mudpump" => {
+                self.sfx("clang");
+                self.toast("You work the handle, in case. It coughs, and there's water. It was a good pump.")
+            }
+            "mudcart" => self.toast("A cart, up to its axles. There's a hen's nest in it, and the nest has a mussel in it."),
             "sunkroof" => self.toast("A roof, and a chimney, and under them a whole house. Something down there opens and shuts."),
             "punt" => self.toast("A flat boat, tarred black, with a pole as long as a house. 'BESS' is painted on the end of it."),
             "eeltrap" => self.toast("A basket with a way in and no way out. Something inside it turns over."),
@@ -476,8 +488,15 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "stall" => "Browse",
         "memorial" | "sign" | "fingerpost" | "grave" | "crypt" | "billboard" | "tablet" | "epitaph" | "margery" => "Read",
         "whisperbowl" => "Listen",
-        "namepost" => "Read",
-        "hurdle" | "fenbell" | "steeple" | "sunkroof" | "punt" | "eeltrap" | "peatcut" | "peatstack" | "reedstack" => "Look",
+        "namepost" | "drainmark" => "Read",
+        "drainwheel" => "Turn",
+        "drainlever" | "paddle" => "Pull",
+        "chapelbell" => "Lift",
+        "culvert" => "Go In",
+        "portcullis" | "waterstaff" | "sluicegate" => "Look",
+        "mudpump" => "Pump",
+        "hurdle" | "fenbell" | "mudhouse" | "mudchapel" | "mudcart" | "steeple" | "sunkroof" | "punt" | "eeltrap" | "peatcut"
+        | "peatstack" | "reedstack" => "Look",
         "mare" => "Stroke Minnow",
         "quietsign" | "briar" | "harker" | "waitseat" | "stairdown" | "niches" | "hearseat" | "tomb" | "hulk" | "cairn"
         | "seachest" | "chartpapers" | "bellshrine" | "quietbell" => "Look",

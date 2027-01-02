@@ -1107,7 +1107,7 @@ fn neighbours_jobs_can_all_be_finished() {
     w.pin_notices();
     // one each, and those that belong to somebody's story
     assert_eq!(ERRANDS.iter().filter(|e| e.board != "-").count(), DATA.npcs.len());
-    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 12);
+    assert_eq!(ERRANDS.iter().filter(|e| e.board == "-").count(), 13);
     for i in 0..DATA.npcs.len() {
         assert!(ERRANDS.iter().any(|e| e.giver == i), "{} asks for nothing", DATA.npcs[i].id)
     }
@@ -1363,6 +1363,15 @@ fn facing(kind: &str, far: f32, arm: &str) -> World {
     let at = (m.map.w as f32 * 8.0, m.map.h as f32 * 8.0);
     (m.mons[0].kind, m.mons[0].hp, m.mons[0].max) = (k, 9999, 9999);
     (m.mons[0].x, m.mons[0].y, m.mons[0].state, m.mons[0].t) = (at.0 + far, at.1, sim::mine::ROAM, 99.0);
+    if MONSTERS[k].ai == sim::mine::Ai::Lurk {
+        // it wants a pool to come out of
+        for y in -3..4 {
+            for x in 1..9 {
+                m.map.set((at.0 / 16.0) as i32 + x, (at.1 / 16.0) as i32 + y, G::Water)
+            }
+        }
+        m.mons[0].home = (m.mons[0].x, m.mons[0].y)
+    }
     (w.p.x, w.p.y, w.p.dir) = (at.0, at.1, Dir::Right);
     w.p.inv[0] = Some(Stack::new(it(arm), 1));
     w.p.sel = 0;
@@ -1410,6 +1419,12 @@ fn every_attack_is_announced_and_then_leaves_an_opening() {
     use sim::mine::*;
     for k in &MONSTERS {
         let mut w = facing(k.id, 44.0, "sword");
+        if k.id == "eel" {
+            // she won't come out of any pool but her own
+            w.enter_drains();
+            w.mine.as_mut().unwrap().mons.retain(|m| m.k().id == "eel");
+            (w.p.x, w.p.y) = (50.0 * 16.0, 19.0 * 16.0)
+        }
         w.mine.as_mut().unwrap().mons[0].t = 0.1;
         let (mut was, mut winding, mut struck, mut rested) = (ROAM, 0.0f32, 0, 0);
         for _ in 0..60 * 25 {

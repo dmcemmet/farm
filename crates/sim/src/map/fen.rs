@@ -16,6 +16,8 @@ pub const HOUSES: [((i32, i32), (i32, i32)); 9] = [
     ((40, 37), (42, 34)),
     ((32, 29), (37, 30)),
 ];
+/// The brick arch where the drains come out, in the bank under the wood.
+pub const CULVERT: (i32, i32) = (21, 3);
 /// Hobb's bell, at the end of the boards.
 pub const BELL: (i32, i32) = (36, 21);
 
@@ -64,6 +66,7 @@ pub(super) fn fen() -> Map {
         boards(&mut m, p)
     }
     m.building("stilthouse", 6, 17, 7, 4, 3, Stilts);
+    m.prop("culvert", CULVERT.0, CULVERT.1, 3, 2, true);
     m.prop("fenbell", BELL.0, BELL.1, 2, 1, true);
     m.prop("steeple", 45, 22, 3, 2, true);
     for (k, ((x, y), (px, py))) in HOUSES.into_iter().enumerate() {
@@ -124,5 +127,67 @@ pub(super) fn fen() -> Map {
     m.mark_wild(2, 2, 62, 46);
     m.sound(1, &[]);
     m.clear_spots();
+    m
+}
+
+/// The same place on the morning after: a yard less water, and everything that was standing in it.
+pub(super) fn low() -> Map {
+    let mut m = fen();
+    m.root_trees();
+    m.style = "low".into();
+    let keep: Vec<G> = m.g.clone();
+    let was = |x: i32, y: i32| keep.get((y * m.w + x) as usize).copied().unwrap_or(G::Water);
+    let mut mud = vec![];
+    for y in 1..m.h - 1 {
+        for x in 1..m.w - 1 {
+            if was(x, y) != G::Water {
+                continue;
+            }
+            // the green and the gardens round it, a beck through the middle of them, and a rim to every bank
+            let wob = (hash2(x / 3, y / 3, 64) % 100) as f32 / 100.0 * 0.16;
+            let far = ((x as f32 - 48.5) / 15.0).powi(2) + ((y as f32 - 24.0) / 18.0).powi(2);
+            let beck = {
+                let at = 31.0 + ((x as f32) * 0.35).sin() * 1.4 - (x as f32 - 44.0) * 0.25;
+                (y as f32 - at).abs() < 1.1 && x > 41
+            };
+            let pond = ((x as f32 - 43.5) / 2.6).powi(2) + ((y as f32 - 29.5) / 2.0).powi(2) < 1.0;
+            let bank = (-1..=1).any(|a| (-1..=1).any(|b| was(x + a, y + b) == G::Grass));
+            if far + wob < 1.0 && !beck && !pond || bank {
+                mud.push((x, y))
+            }
+        }
+    }
+    for (x, y) in mud {
+        m.set(x, y, G::Sand)
+    }
+    let dry = |m: &Map, x: i32, y: i32| m.at(x, y) == G::Sand;
+    let gone: Vec<(i32, i32)> = m.props.iter().filter(|p| p.kind == "lilypad" && dry(&m, p.x, p.y)).map(|p| (p.x, p.y)).collect();
+    m.props.retain(|p| p.kind != "lilypad" || !gone.contains(&(p.x, p.y)));
+    for p in &mut m.props {
+        match p.kind.as_str() {
+            "sunkroof" => p.kind = "mudhouse".into(),
+            "steeple" => p.kind = "mudchapel".into(),
+            _ => {}
+        }
+    }
+    for (k, x, y, w, solid) in [
+        ("mudpump", 50, 20, 1, true),
+        ("mudfence", 44, 19, 2, true),
+        ("mudfence", 52, 11, 2, true),
+        ("mudfence", 59, 26, 2, true),
+        ("mudfence", 45, 35, 2, true),
+        ("mudfence", 36, 32, 2, true),
+        ("mudcart", 50, 26, 2, true),
+        ("weedheap", 46, 15, 1, false),
+        ("weedheap", 42, 27, 1, false),
+        ("weedheap", 51, 31, 1, false),
+        ("weedheap", 58, 20, 1, false),
+        ("weedheap", 47, 27, 1, false),
+        ("weedheap", 52, 16, 1, false),
+    ] {
+        if (x..x + w).all(|x| dry(&m, x, y) && !m.is_solid(x, y)) {
+            m.prop(k, x, y, w, 1, solid);
+        }
+    }
     m
 }

@@ -214,3 +214,5 @@ bone_skates: Kościane łyżwy | Były Wila. Paski naprawiały już trzy osoby.
 smoked_eel: Wędzony węgorz | Kiedyś w Wickmere był co piątek. Łowienie +2.
 myrtle_ice: Lody z woskownicy | Smakują jak zimna kąpiel, ale przyjemna. Obrona +2.
 jam_cloudberry: Konfitura z moroszek | Jeden słoik. Dwa mokre buty. Szczęście +1, szybkość +1.
+sluice_wheel: Koło Toma | Dwie połówki i szew z nowego żelaza pośrodku.
+chapel_bell: Dzwon z kaplicy | Wokół brzegu ma napis REEDMERE.

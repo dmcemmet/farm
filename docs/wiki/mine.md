@@ -66,6 +66,36 @@ Each one hits harder towards the bottom of its stretch.
 | <img src="img/monsters/ghostbat.png" alt="" width="64"> | **Pale Flit** | 81 to 100 | 310 | 18 to 25 | <img src="img/items/gloam_wisp.png" alt="" width="24">&nbsp;[Gloam Wisp](items.md#gloam_wisp) | Very pale, and dives twice. |
 | <img src="img/monsters/gloam.png" alt="" width="64"> | **The Gloam** | 100 | 4500 | 18 | <img src="img/items/gloam_wisp.png" alt="" width="24">&nbsp;[Gloam Wisp](items.md#gloam_wisp) | On the hundredth floor, once. It can't be ended without the four flames. Watch the light in its chest: rings, fans of light, long charges, and Gloamlings. Below half its health it hurries. Lampfire hurts it twice as much. |
 | <img src="img/monsters/unsaid.png" alt="" width="64"> | **Morwen o' the Hush** | Under the Mausoleum | 6000 | 41 |  | A strzyga: born with two souls and two rows of teeth, and one of the souls never left. She's in the cellar of the Mausoleum, once. Torsten won't take you down below combat level 6, or without a gold sword and silver armour, or something as good. She has three tempers. Each one begins with a burst of feathers and brings more tricks. Most of a blow is lost on her feathers, unless she's getting her breath, reeling or eating. She rakes with her claws, throws quills, and screams in rings that have one gap in them. She flies up, and comes down where her shadow is, so jump. When she's hurt she eats from the bowls to mend: hit her hard, and she's left reeling. Bring food. If you faint, Torsten will be there again the next evening. |
+| <img src="img/monsters/silter.png" alt="" width="64"> | **Silter** | The Undersluice | 200 | 14 to 19 | <img src="img/items/clay.png" alt="" width="24">&nbsp;[Clay](items.md#clay) | A heap of silt with other people's spoons in it. It lies flat until you're close. When the water comes up it goes back to being the bottom. |
+| <img src="img/monsters/snapper.png" alt="" width="64"> | **Drain Pike** | The Undersluice | 230 | 15 to 21 | <img src="img/items/pike.png" alt="" width="24">&nbsp;[Reed Pike](items.md#pike) | Only its back shows. It leaps out of the water to bite and lies there afterwards, which is the time to hit it. Let the water out from under it, and all it can do is flop. |
+| <img src="img/monsters/rustball.png" alt="" width="64"> | **Rustball** | The Undersluice | 280 | 16 to 22 | <img src="img/items/iron_ore.png" alt="" width="24">&nbsp;[Iron Ore](items.md#iron_ore) | Nails, hoops and chain. It can't turn once it has started, so step to one side. |
+| <img src="img/monsters/eel.png" alt="" width="64"> | **The Bellkeeper** | The Undersluice | 3000 | 26 |  | A very old eel, curled round the chapel bell of Reedmere. She thinks that it's an egg. She has a pool in the last room and rises on whichever side of it you are. When she lunges, get out of the way: she's stretched out on the bricks afterwards, and that's the time to hit her. She spits fans of water, and slaps with her tail as far as the ring of marks. Two paddles on the north wall empty the pool for eight seconds and leave her aground, and take twenty to be ready again. She isn't killed. She has had enough, and goes home. |
+
+## The Undersluice
+
+The old drains between the mine and [Reedmere](places.md#fen). You get in by a brick arch near the landing, once *What the Fen Was Standing On* has got as far as Greta's key. It's the same every time, and it's all open from the first visit.
+
+![The drains, with the water down](../img/sluice_low.png)
+
+Three iron wheels stand against the walls, and each has its number on a plate. The water has three heights, and every wheel moves it between two of them:
+
+| Wheel | Moves the water between |
+| --- | --- |
+| I | half and high |
+| II | high and low |
+| III | low and half |
+
+- **Low:** you can walk along the bottom of the channels.
+- **Half:** the channels are full. The sloping way out of the first room is open, and the raft by the pump room lies level.
+- **High:** the rafts in the upper rooms come up to the edge.
+
+Turn to and fro as you like: there is always a way on, and always a way out. The white staffs on the walls show where the water stands. A lever in the pump room lifts the portcullis by the door, and that's the short way back. There are three chests.
+
+![The Bellkeeper](../img/eel_rise.png)
+
+Once the gate is shut the fen drops a yard overnight, and Reedmere comes up out of it for good.
+
+![Reedmere, the morning after](../img/fen_low.png)
 
 ## Things left behind
 

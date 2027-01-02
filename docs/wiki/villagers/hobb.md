@@ -55,6 +55,7 @@ Talks most about [Liss](../villagers/liss.md), [Greta](../villagers/greta.md).
 
 - [Nine Posts](../notices.md#fen_posts): Read the nine name posts along the boards in Reedmere.
 - [Two Pails](../notices.md#pails): Bring Emeric 2 iron bars, for a pair of pails.
+- [Tom Stone's Wheel](../notices.md#sluice_way): Ask Emeric about his grandfather's wheel.
 
 ### Teaches you
 

@@ -760,3 +760,20 @@ Osiem kieszonek i w żadnej nic. Wiesz, ile w tym nadziei? ...Pasek z lewej. Ona
 Zanieś Liss futerał.
 Ma GUZIK! Ma też... O. Jedna zostaje. Ja mam siedem, a ona zrobiła osiem i...
 Nie, nie zostaje. To na tę, która nie działa. | Pamiętała o NIEJ!
+[sluice_way]
+Koło Toma Stone'a
+Śluza pod wzgórzem od trzydziestu lat stoi otwarta, a domy w Reedmere nie będą stać w wodzie wiecznie.
+Zapytaj Emerica o koło jego dziadka.
+Złamało mu się w ręku. Jedna połówka leżała u nas na strychu, w skarpecie. Drugą znalazłem w rowie pod lasem.
+Czyli do TEGO to służy. A ja je powiesiłem na ścianie. Myślałem, że to sztuka.
+Da się to połączyć. Ładne nie będzie. Ma się obrócić jeden raz.
+Przynieś Emericowi 5 sztabek żelaza do naprawy koła.
+Rozgrzewa obie połówki, aż mają ten sam kolor. Potem bije w łączenie, i bije dużo dłużej, niż trzeba.
+Tę spoinę zawsze będzie widać. Mógłbym ją ukryć. Ale chyba nie powinienem.
+Pokaż je babci, zanim pójdziesz. Powie, że nie chce go widzieć.
+Pokaż Grecie koło.
+Nie chcę tego widzieć. ...Odwróć. W drugą stronę. O, za to trzymał.
+Tydzień mył tę rękę. Pytam: „Co ty na niej masz?”. A on, że rdzę. Żadnej rdzy tam nie było.
+Sięga za zegar i wraca z żelaznym kluczem. Na metce jest napisane „KANAŁ”.
+Trzydzieści lat ścieram z niego kurz co sobotę i ani razu się nie zastanowiłam, co otwiera. No idź. I uważaj na wodę. Nikt jej nie mówił, że ma być miła.
+Wejdź przez ceglany łuk w skarpie nad Reedmere i zamknij śluzę. Trzy koła na ścianach zmieniają poziom wody, a od niego zależy, którędy da się przejść.

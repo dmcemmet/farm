@@ -51,6 +51,7 @@ impl World {
         match kind {
             FloorKind::Temple => temple::hall(),
             FloorKind::Under => crate::hunter::undercroft(),
+            FloorKind::Sluice => self.drain_plan(),
             _ => digger::generate(self.floor_seed(), floor, kind),
         }
     }
@@ -461,6 +462,9 @@ impl World {
             }
             Obj::Treasure(s) => {
                 self.remove(MapId::Mine, x, y);
+                if self.in_drains() {
+                    self.open_drain_chest((x, y))
+                }
                 self.sfx("fanfare");
                 self.give(s);
                 if let Some(m) = &mut self.mine {
@@ -544,5 +548,7 @@ pub(crate) fn spawn(kind: usize, p: (i32, i32), floor: u32, r: &mut Rng) -> Mon 
         mood: 0,
         held: 0,
         fed: 0.0,
+        home: (0.0, 0.0),
+        cool: 0.0,
     }
 }

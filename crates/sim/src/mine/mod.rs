@@ -9,6 +9,7 @@ pub mod digger;
 mod fight;
 pub(crate) mod floors;
 mod minds;
+pub mod sluice;
 pub mod strzyga;
 mod temple;
 use floors::spawn;
@@ -22,6 +23,9 @@ pub enum Ai {
     Shoot,
     Chase,
     Shade,
+    /// In the water, and out of it only to bite.
+    Lurk,
+    Roll,
     Boss,
 }
 
@@ -61,7 +65,10 @@ macro_rules! mk {
     };
 }
 
-pub const MONSTERS: [MonKind; 17] = [
+/// What lives in the drains is found nowhere else.
+pub const DRAIN: u32 = 8;
+
+pub const MONSTERS: [MonKind; 21] = [
     mk!("slime", "Moss Slime", Hop, 24, 8, 78.0, 4, "slime_goo", 0, (0x68c860, 0xc0ffb0)),
     mk!("bat", "Cave Bat", Fly, 18, 9, 62.0, 5, "bat_wing", 0, (0x6e5860, 0xb89a98)),
     mk!("clod", "Rock Clod", Ambush, 36, 10, 48.0, 7, "clod_core", 0, (0x9aa0ac, 0xf0a870)),
@@ -79,6 +86,10 @@ pub const MONSTERS: [MonKind; 17] = [
     mk!("ghostbat", "Pale Flit", Fly, 310, 18, 88.0, 24, "gloam_wisp", 4, (0xb8c0c8, 0xffffff)),
     mk!("gloam", "The Gloam", Boss, 4500, 15, 40.0, 500, "gloam_wisp", 9, (0x443844, 0xf0b058)),
     mk!("unsaid", "Morwen o' the Hush", Boss, 6000, 34, 58.0, 400, "", 9, (0x74604e, 0xc4ac8c)),
+    mk!("silter", "Silter", Ambush, 200, 14, 50.0, 20, "clay", DRAIN, (0x5c5848, 0xd8c890)),
+    mk!("snapper", "Drain Pike", Lurk, 230, 15, 46.0, 22, "pike", DRAIN, (0x6c8068, 0xe0d8a8)),
+    mk!("rustball", "Rustball", Roll, 280, 16, 40.0, 22, "iron_ore", DRAIN, (0x98603c, 0xd8a070)),
+    mk!("eel", "The Bellkeeper", Boss, 3000, 22, 92.0, 350, "", 9, (0x485448, 0xb8b088)),
 ];
 
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -120,6 +131,11 @@ pub struct Mon {
     pub held: i32,
     #[serde(default)]
     pub fed: f32,
+    /// Where it belongs, and seconds until the thing that hurts it most can be done again.
+    #[serde(default)]
+    pub home: (f32, f32),
+    #[serde(default)]
+    pub cool: f32,
 }
 
 /// What a monster is doing.
@@ -143,8 +159,15 @@ impl Mon {
         !self.dead && self.state != GONE
     }
     /// How big it is, from the middle.
+    /// Near enough, or angry enough, to be what this is all about.
+    pub fn looms(&self, p: (f32, f32)) -> bool {
+        let near = (self.x - p.0).abs() < 190.0 && (self.y - p.1).abs() < 170.0;
+        self.k().ai == Ai::Boss && !self.dead && (near || self.k().id != "eel")
+    }
     pub fn girth(&self) -> f32 {
-        if self.k().ai == Ai::Boss {
+        if self.fed > 0.0 && self.k().id == "eel" {
+            30.0
+        } else if self.k().ai == Ai::Boss {
             18.0
         } else {
             6.0
@@ -217,6 +240,8 @@ pub enum FloorKind {
     Temple,
     /// The cellar of the Mausoleum.
     Under,
+    /// The drains between the mine and the fen.
+    Sluice,
 }
 
 pub struct Mine {

@@ -5,7 +5,7 @@ use crate::world::*;
 use crate::*;
 
 /// What each scene is called.
-pub const TITLES: [(&str, &str); 102] = [
+pub const TITLES: [(&str, &str); 104] = [
     ("arrival", "Arrival"),
     ("vesper_wakes", "Vesper Wakes"),
     ("works_begin", "The Argument in the Square"),
@@ -108,6 +108,8 @@ pub const TITLES: [(&str, &str); 102] = [
     ("fen_ice", "Friday Eels"),
     ("fen_lamps", "Somebody Rang for a Boat"),
     ("fen_inn", "The Other Half of the Tune"),
+    ("sluice_cracks", "A Brick from the Lambs'"),
+    ("sluice_low", "They Go All the Way Down"),
 ];
 pub fn title(id: &str) -> &'static str {
     TITLES.iter().find(|t| t.0 == id).unwrap_or_else(|| panic!("scene {id} has no name")).1

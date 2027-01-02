@@ -653,6 +653,24 @@ pub fn charm(id: &str) -> Option<Img> {
             im.line(3, 10, 13, 9, rgb(0xd0c09c));
             im.ball(10.0, 12.0, 2.4, 2.4, 0xa83c34)
         }
+        "handwheel" => {
+            // two halves, one of them newer, and a seam where they meet
+            for k in 0..60 {
+                let a = k as f32 / 60.0 * std::f32::consts::TAU;
+                let c = ramp(if a.cos() < 0.0 { 0x8c5c40 } else { 0x8c8890 });
+                for d in [0.0, 1.0] {
+                    let l = if a.sin() < -0.3 { 4 } else { 2 - d as usize };
+                    im.set((7.5 + a.cos() * (6.5 - d)).round() as i32, (7.5 + a.sin() * (6.5 - d)).round() as i32, c[l])
+                }
+            }
+            for (x, y) in [(2, 7), (7, 2)] {
+                im.line(x, y, 15 - x, 15 - y, rgb(0x6c6460))
+            }
+            im.rect(6, 6, 4, 4, rgb(0xb8b0a8));
+            im.rect(7, 7, 2, 2, rgb(0x342c2c));
+            im.set(7, 1, rgb(0xf0b070));
+            im.set(7, 14, rgb(0xf0b070))
+        }
         "quiet_bell" => {
             let c = ramp(0xb08c48);
             for (j, half) in [1, 2, 3, 3, 4, 4, 4, 5, 5, 6].into_iter().enumerate() {
@@ -673,6 +691,30 @@ pub fn charm(id: &str) -> Option<Img> {
             im.rect(2, 12, 13, 1, c[1]);
             im.ell(8.0, 3.0, 1.8, 1.8, c[2]);
             im.set(6, 7, rgb(0xfff4cc))
+        }
+        "churchbell" => {
+            // a big one, off its beam, and green from thirty years in the wet
+            let (c, g) = (ramp(0xa88438), ramp(0x5c8c74));
+            im.rect(6, 1, 5, 2, g[1]);
+            im.rect(7, 0, 3, 1, g[2]);
+            for (j, half) in [3, 4, 4, 4, 4, 5, 5, 5, 6, 7].into_iter().enumerate() {
+                let y = 3 + j as i32;
+                for i in -half..=half {
+                    let t = if i < -half / 3 {
+                        4
+                    } else if i > half / 2 {
+                        1
+                    } else {
+                        3
+                    };
+                    let old = (i * 7 + y * 5).rem_euclid(11) < 3 || i > 1 && (i + y) % 3 == 0;
+                    im.set(8 + i, y, if old { g[t] } else { c[t] })
+                }
+            }
+            im.rect(3, 9, 11, 1, c[1]);
+            im.rect(1, 13, 15, 1, c[1]);
+            im.rect(7, 14, 3, 1, g[0]);
+            im.rect(5, 4, 1, 4, rgb(0xfff0c0))
         }
         "recipe_card" => {
             im.poly(&[(2.0, 3.0), (12.0, 1.0), (14.0, 13.0), (4.0, 15.0)], rgb(0xf4e8c8));

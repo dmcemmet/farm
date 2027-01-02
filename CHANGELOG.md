@@ -2,6 +2,14 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 0.9.0
+
+- The Undersluice: old drains under the hill, built by hand, with three wheels that move the water.
+- Three new monsters down there, and something very large that's curled up round a bell.
+- A new story, once Reedmere has had its boat. It starts when a chimney falls.
+- When it's over, the water in the fen drops for good, and you can walk through Reedmere.
+- Your neighbours have things to say about it.
+
 ## 0.8.0
 
 - Reedmere, a fen past the Whisperwood: boardwalks, islands, and nine roofs in the water.

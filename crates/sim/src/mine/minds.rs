@@ -27,7 +27,7 @@ impl Out {
 
 /// One step of a monster's mind; how fast it means to go. `d` is the way to the player. `free` says that there is room
 /// for one more to attack.
-fn think(m: &mut Mon, d: (f32, f32), free: bool, r: &mut Rng, out: &mut Out) -> (f32, f32) {
+fn think(m: &mut Mon, d: (f32, f32), wet: bool, free: bool, r: &mut Rng, out: &mut Out) -> (f32, f32) {
     let k = m.k();
     let dist = (d.0 * d.0 + d.1 * d.1).sqrt().max(0.1);
     let u = (d.0 / dist, d.1 / dist);
@@ -261,6 +261,9 @@ fn think(m: &mut Mon, d: (f32, f32), free: bool, r: &mut Rng, out: &mut Out) -> 
                 _ => {}
             }
         }
+        Ai::Lurk => return sluice::lurk(m, d, wet, free, r, out),
+        Ai::Roll => return sluice::roll(m, d, free, r, out),
+        Ai::Boss if k.id == "eel" => return sluice::hunt(m, d, r, out),
         Ai::Boss if k.id == "unsaid" => return strzyga::hunt(m, d, r, out),
         Ai::Boss => {
             m.z = 6.0 + (m.anim * 2.0).sin() * 3.0;
@@ -337,6 +340,7 @@ impl World {
         }
         self.tick_bolts(dt);
         self.tick_friend(dt);
+        self.tick_drains(dt);
         let Some(mut mine) = self.mine.take() else { return };
         let (px, py, pz) = (self.p.x, self.p.y, self.p.z);
         let mut hits: Vec<(i32, (f32, f32))> = vec![];
@@ -364,7 +368,9 @@ impl World {
                 continue;
             }
             let k = m.k();
-            let fly = matches!(k.ai, Ai::Fly | Ai::Shade | Ai::Boss) || k.ai == Ai::Shoot && k.id != "sporeling";
+            let fly = matches!(k.ai, Ai::Fly | Ai::Shade | Ai::Boss)
+                || k.ai == Ai::Shoot && k.id != "sporeling"
+                || k.ai == Ai::Lurk && matches!(m.state, STRIKE | REST);
             m.slow = (m.slow - dt).max(0.0);
             let own = if m.slow > 0.0 { dt * 0.5 } else { dt };
             m.anim += own;
@@ -377,7 +383,14 @@ impl World {
                 let was = m.state;
                 m.t -= if hush && was == ROAM && k.ai != Ai::Boss { own * 0.6 } else { own };
                 let mut out = Out::default();
-                mv = think(m, (dx, dy), busy < room, &mut self.rng, &mut out);
+                let wet = mine.map.at((m.x / TILE) as i32, (m.y / TILE) as i32) == G::Water;
+                if wet && k.ai == Ai::Ambush {
+                    // silt lies at the bottom, and comes back when the water goes
+                    m.go(HID, 1.0);
+                    m.flash = 0.0;
+                    continue;
+                }
+                mv = think(m, (dx, dy), wet, busy < room, &mut self.rng, &mut out);
                 busy += (m.state == WIND && was != WIND) as usize;
                 for s in &mut out.shots {
                     s.dmg = k.bite(floor) * if k.id == "unsaid" { 7 } else { 10 } / 10
@@ -422,12 +435,19 @@ impl World {
                 m.x = nx.clamp(20.0, mine.map.w as f32 * TILE - 20.0);
                 m.y = ny.clamp(30.0, mine.map.h as f32 * TILE - 20.0);
             } else {
-                if !block(self, &mine.map, nx, m.y) {
+                let stop = |w: &World, x: f32, y: f32| {
+                    if k.ai == Ai::Lurk {
+                        mine.map.at((x / TILE) as i32, (y / TILE) as i32) != G::Water
+                    } else {
+                        block(w, &mine.map, x, y)
+                    }
+                };
+                if !stop(self, nx, m.y) {
                     m.x = nx
                 } else {
                     (m.vx, m.kick.0) = (-m.vx * 0.5, -m.kick.0 * 0.5)
                 }
-                if !block(self, &mine.map, m.x, ny) {
+                if !stop(self, m.x, ny) {
                     m.y = ny
                 } else {
                     (m.vy, m.kick.1) = (-m.vy * 0.5, -m.kick.1 * 0.5)
@@ -442,6 +462,8 @@ impl World {
             };
             let harm = m.reel <= 0.0
                 && !matches!(m.state, REST | HID | GONE)
+                && (k.id != "eel" || m.state == STRIKE && m.what == 0)
+                && (k.ai != Ai::Lurk || m.state == STRIKE && m.what != 9)
                 && (k.id != "unsaid" || m.state == STRIKE && m.what == strzyga::CLAWS);
             let high = m.z > 12.0 && k.ai != Ai::Boss;
             let (dx, dy) = (px - m.x, py - m.y);

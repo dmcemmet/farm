@@ -3041,3 +3041,78 @@ narrate They play until Dot puts the chairs up, and then they play to the chairs
 heart liss 100
 heart caspian 40
 end
+[sluice_cracks]
+when=map fen|flag fen_done|thaw|hour 8-20
+fade out
+scene fen 16 23
+place player 16 20 down
+place hobb 13 22 right
+place liss 18 23 left
+fade in
+narrate There's a brick on the deck, and it's wet. Hobb is holding the other half of it.
+say hobb That was the Lambs' chimney. It went over in the thaw. I heard it go.
+say liss It's the second one. The Cootes' went last year, only we didn't have anybody to tell.
+say hobb They were good houses. They've stood in it for thirty years, and I don't think that they'll stand in it for forty.
+choice hobb It should've drained off in a month. It never has. There's always more coming in behind it.|Where does it come from?=a|Can't somebody stop it?=b
+label a
+say hobb Out of the hill. Somebody opened a gate, to let those men out. And then everybody forgot that it was open.
+goto c
+label b
+say hobb It wants shutting, that's all. It's only a gate. It's been open for thirty years because nobody knew that it was there.
+label c
+look 22 5
+say liss There's a hole in the bank, up by the landing. It's got bars on it, and it BREATHES. I used to post it letters.
+look player
+say hobb That's the old drain. It goes right up under the hill. You'd want the wheel for the gate, and Tom Stone had that. Ask the smith.
+say liss If anything's written back, I'd like to SEE it.
+quest sluice
+errand sluice_way
+end
+[sluice_low]
+when=map fen|flag fen_low|hour 7-20
+fade out
+scene fen 48 22
+place player 48 25 right
+place hobb 50 24 right
+place liss 52 22 left
+place emeric 46 26 right
+place greta 48 27 right
+fade in
+narrate Everything is dripping. It sounds like a great many clocks.
+look 56 16
+wait 1.2
+narrate The roofs have got walls under them.
+say liss They go all the way DOWN! They've got DOORS!
+look 41 16
+wait 0.5
+say hobb ...Ours was blue. I'd have sworn that it was green.
+wait 0.8
+say emeric It held, then. The seam.
+say greta Of course it held. It's a Stone that made it, and a Stone that broke it.
+say greta [sad]You can take your boots off now, Tom.
+look player
+narrate You've still got the bell. It's heavier than it looks. You hold it out to Hobb.
+say hobb [surprised]That's out of the chapel. That's the real one. The one that I ring came off a cow.
+choice hobb It's cleaner than it was when we had it. Where's it been?|An eel was looking after it.=a|At the bottom of a pool.=b
+label a
+narrate You show him how big. You have to walk the last part of it.
+say hobb [happy]I had a hook out for that one, the year that I was married. She took the hook. She took the BOAT.
+goto c
+label b
+say hobb For thirty years? Somebody's been polishing that. Every day, I'd say.
+label c
+take chapel_bell 1
+say liss It smells AWFUL. Can I go in one? Can I go in ALL of them?
+say hobb Mind the floors.
+run liss 54 18
+wait 1.0
+say hobb [sad]Nobody could live in them. Not the way they are.
+say hobb You could stand in one, though. I think I'll go and do that.
+go hobb 51 19
+flag fen_seen
+renown 60
+heart hobb 100
+heart liss 60
+heart emeric 60
+heart greta 60
+end

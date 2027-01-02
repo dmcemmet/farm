@@ -72,6 +72,10 @@ y10: I'm twenty-four. I counted it, and then I counted it again. It didn't get a
 hot: The frogs have all gone under the boards. So have I, in a minute.
 f.hunter_stays+f.fen_done: There's a lady at the inn who's three hundred. She asked me how a tap works. I said, 'I was going to ask YOU.' We went and looked at it together.
 f.varley_over+f.fen_done: Mr Varley heard me play. He wanted to know if I'd thought of doing it louder. I said no. He looked as if he'd never heard of it.
+f.fen_low: I know where the pump is now! I've been rowing over it my whole LIFE. I said sorry to it.
+f.fen_low: The heron's furious. That was HIS chimney.
+b+f.fen_low: I found a marble in the Dunnocks' yard. Somebody my age dropped that. They're fifty now. I'm going to post it to them.
+b+f.fen_low: Did it write back? The hole? You'd tell me, wouldn't you, if it was something rude?
 thx.like: [happy]For me? To KEEP?
 thx.like: [happy]Oh! I'll put it with the others. There aren't any others. I'll START some others.
 thx.love: [love]I'm going to sleep with this under my pillow. I don't care if it's got corners.

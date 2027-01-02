@@ -197,6 +197,8 @@ fn sources(i: ItemId) -> Vec<String> {
             "heron_medal" => &["Torsten Vey, when he leaves"],
             "hatpin" => &["the seat behind the wall in [the Mausoleum](@/places.md#listening)"],
             "quiet_bell" => &["the altar in the [temple](@/places.md#temple)"],
+            "sluice_wheel" => &["Emeric, for [the Undersluice](@/mine.md)"],
+            "chapel_bell" => &["the last room of [the Undersluice](@/mine.md)"],
             _ if d.cat == Cat::Tool && blade(k).is_none() => &["yours from the first day"],
             _ => &[],
         }

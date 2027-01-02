@@ -95,7 +95,7 @@ pub const PLACES: [(&str, &str); 40] = [
 ];
 
 /// (event, what happens)
-pub const SCENES: [(&str, &str); 100] = [
+pub const SCENES: [(&str, &str); 102] = [
     ("arrival", "One wet evening at the Lost Property Office in Saltreach, a letter turns up in a sack, months late, with your name on it: your great-aunt Odile has left you a farm. Two trains and a slow cart later, Barnaby meets you at the gate, hands over the farm and Odile's letter, and tells you to be in bed by two."),
     ("vesper_wakes", "A very large moth is in your kitchen. Vesper tells you about the Long Lantern and its four lost flames, and teaches you your first spell, Dewfall."),
     ("works_begin", "Barnaby, Bram and Hesper explain why half the town is boarded up, and ask you to help mend it. The first notice goes up."),
@@ -196,6 +196,8 @@ pub const SCENES: [(&str, &str); 100] = [
     ("fen_ice", "Greta walks across the ice in a pair of man's boots."),
     ("fen_lamps", "Hobb takes hold of the bell rope, and then he lets go of it."),
     ("fen_inn", "Liss is inside the box with the party in it."),
+    ("sluice_cracks", "A chimney has come down in the thaw, and the water still isn't going anywhere."),
+    ("sluice_low", "In the morning the roofs of Reedmere have walls under them."),
 ];
 /// The rest of the scenes, which come late.
 pub const LATE: [(&str, &str); 2] = [
@@ -215,7 +217,7 @@ pub const FESTIVALS: [(&str, &str); 8] = [
     ("gifts", "Give one thing to a secret friend, who is somebody different each year. A loved gift counts for almost four ordinary ones. There's one for you, too."),
 ];
 
-pub const MONSTERS: [(&str, &str); 17] = [
+pub const MONSTERS: [(&str, &str); 21] = [
     ("slime", "Crouches, then jumps at the spot where you're standing. Don't be there."),
     ("bat", "Circles, rises, and dives in a straight line."),
     ("clod", "Looks exactly like a rock until you're close. Then it charges."),
@@ -233,7 +235,39 @@ pub const MONSTERS: [(&str, &str); 17] = [
     ("ghostbat", "Very pale, and dives twice."),
     ("gloam", "On the hundredth floor, once. It can't be ended without the four flames. Watch the light in its chest: rings, fans of light, long charges, and Gloamlings. Below half its health it hurries. Lampfire hurts it twice as much."),
     ("unsaid", "A strzyga: born with two souls and two rows of teeth, and one of the souls never left. She's in the cellar of the Mausoleum, once. Torsten won't take you down below combat level 6, or without a gold sword and silver armour, or something as good. She has three tempers. Each one begins with a burst of feathers and brings more tricks. Most of a blow is lost on her feathers, unless she's getting her breath, reeling or eating. She rakes with her claws, throws quills, and screams in rings that have one gap in them. She flies up, and comes down where her shadow is, so jump. When she's hurt she eats from the bowls to mend: hit her hard, and she's left reeling. Bring food. If you faint, Torsten will be there again the next evening."),
+    ("silter", "A heap of silt with other people's spoons in it. It lies flat until you're close. When the water comes up it goes back to being the bottom."),
+    ("snapper", "Only its back shows. It leaps out of the water to bite and lies there afterwards, which is the time to hit it. Let the water out from under it, and all it can do is flop."),
+    ("rustball", "Nails, hoops and chain. It can't turn once it has started, so step to one side."),
+    ("eel", "A very old eel, curled round the chapel bell of Reedmere. She thinks that it's an egg. She has a pool in the last room and rises on whichever side of it you are. When she lunges, get out of the way: she's stretched out on the bricks afterwards, and that's the time to hit her. She spits fans of water, and slaps with her tail as far as the ring of marks. Two paddles on the north wall empty the pool for eight seconds and leave her aground, and take twenty to be ready again. She isn't killed. She has had enough, and goes home."),
 ];
+
+pub const UNDERSLUICE: &str = "## The Undersluice
+
+The old drains between the mine and [Reedmere](@/places.md#fen). You get in by a brick arch near the landing, once *What the Fen Was Standing On* has got as far as Greta's key. It's the same every time, and it's all open from the first visit.
+
+![The drains, with the water down](../img/sluice_low.png)
+
+Three iron wheels stand against the walls, and each has its number on a plate. The water has three heights, and every wheel moves it between two of them:
+
+| Wheel | Moves the water between |
+| --- | --- |
+| I | half and high |
+| II | high and low |
+| III | low and half |
+
+- **Low:** you can walk along the bottom of the channels.
+- **Half:** the channels are full. The sloping way out of the first room is open, and the raft by the pump room lies level.
+- **High:** the rafts in the upper rooms come up to the edge.
+
+Turn to and fro as you like: there is always a way on, and always a way out. The white staffs on the walls show where the water stands. A lever in the pump room lifts the portcullis by the door, and that's the short way back. There are three chests.
+
+![The Bellkeeper](../img/eel_rise.png)
+
+Once the gate is shut the fen drops a yard overnight, and Reedmere comes up out of it for good.
+
+![Reedmere, the morning after](../img/fen_low.png)
+
+";
 
 pub const FIGHTING: &str = "## Fighting
 
