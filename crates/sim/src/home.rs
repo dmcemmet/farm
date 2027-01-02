@@ -88,6 +88,15 @@ kinds! {
     "easel" "Easel" "easel" Floor 1 1 900 4 false;
     "basket" "Cat Basket" "catbasket" Floor 1 1 1200 1 false;
     "scope" "Telescope" "parlourscope" Floor 1 1 5000 1 false;
+    // whoever you marry brings one thing with them; Bram doesn't sell these
+    "of_maren" "Maren's Ship Model" "shipmodel" Floor 1 1 0 1 false;
+    "of_rowan" "Rowan's Carvings" "carving" Floor 1 1 0 1 false;
+    "of_sable" "Sable's Star Chart" "starchart" Wall 1 1 0 1 false;
+    "of_toby" "Toby's Dough Table" "dough" Floor 2 1 0 1 false;
+    "of_juniper" "Juniper's Specimens" "specimens" Wall 2 1 0 1 false;
+    "of_caspian" "Caspian's Lute" "lute" Floor 1 1 0 1 false;
+    "of_linnea" "Linnea's Cabinet" "cabinet" Floor 1 1 0 1 false;
+    "of_emeric" "Emeric's Anvil" "anvil" Floor 1 1 0 1 false;
 }
 pub fn kind(id: &str) -> Option<&'static Kind> {
     KINDS.iter().find(|k| k.id == id)
@@ -295,7 +304,7 @@ impl Home {
         m.decor = self.decor.to_vec();
         m
     }
-    fn stow(&mut self, k: Owned) {
+    pub(crate) fn stow(&mut self, k: Owned) {
         match self.store.iter_mut().find(|s| s.0 == k) {
             Some(s) => s.1 += 1,
             None => self.store.push((k, 1)),
@@ -582,7 +591,7 @@ impl World {
     }
     /// The kinds on sale in a set, or the ones that come by themselves.
     pub fn catalogue(suited: bool) -> impl Iterator<Item = &'static Kind> {
-        KINDS.iter().filter(move |k| k.suited == suited)
+        KINDS.iter().filter(move |k| k.suited == suited && k.price > 0)
     }
     /// How many of each thing stands or waits in the house.
     pub fn pieces_owned(&self) -> BTreeMap<Owned, u32> {

@@ -65,7 +65,9 @@ Between floors 61 and 69 the mine breaks into a hall where women kept a light lo
 
 The [story map](wiki/threads.md) shows how all of it hangs together: what leads to what, who is in it and where.
 
-Eight neighbours can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding three days later.
+Eight neighbours can be courted, each with their own scenes at two and six hearts; a bouquet, then a pendant, then a wedding on the day you choose.
+
+Sweethearts can be asked out for the evening (`courting.rs`, with the words in `data/hearts.txt`): talk to them a second time in a day, choose one of five places, and they walk there and wait from six to eleven. Three evenings with each of them are written from beginning to end, and each has something to say about every place. The wedding never starts unless you are on the farm or in the town, and can be put off a week at a time. Whoever you marry brings one thing of their own, goes to work on four days out of seven, sees their own people on a Sunday, goes to the inn on Fridays and sleeps at home. Each morning they have done one job. Anniversaries wait until you are home in the evening. Nothing in any of this is lost by not turning up.
 
 ## The town
 

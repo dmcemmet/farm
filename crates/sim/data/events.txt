@@ -1603,28 +1603,61 @@ end
 [wedding]
 when=manual
 fade out
-scene town 58 44
-place player 57 44 right
-place spouse 59 44 left
-place barnaby 58 43 down
-place dot 54 45 right
-place hesper 55 48 up
-place pim 61 48 up
-place poppy 62 45 left
-place gus 53 45 right
-place greta 63 45 left
+scene farmhouse 9 7
+place player 8 7 right
+place hesper 10 7 left
 fade in
+wait 0.4
+say hesper Stand still, dear. You've got a flower on upside down. There.
+say hesper Cold hands? So were mine. It goes off as soon as you see who's waiting.
+fade out
+scene town 57 44
+place player 57 44 right
+place barnaby 58 43 down
+place spouse 59 46 up
+gather 58 47 aisle
+look 58 47
 music wedding
+fade in
+narrate Somebody at the back says 'Shh', and then the whole town turns round.
+move spouse 59 44
+face spouse left
+emote spouse ♥
 say barnaby [happy]Hello, everyone! We're all here because these two have been staring at each other for months, and at last we can do something about it.
-say spouse [love]I had a whole speech. It's gone. You looked at me and it just went.
+vows
+choice barnaby And you, @? Take your time.|I'll always come home to you.=w1|I'll always save you the last bun.=w1|Ask me again in fifty years.=w1
+label w1
+emote spouse ♥
 say barnaby Then by the river, the ridge and the lamp between: be married!
 sfx fanfare
 petals
+confetti
 say hesper [happy]Kiss, already! I'm not getting any younger!
+narrate You kiss. Every gull on the roof of the store goes up at once.
 fade out
-scene farm 40 24
+hide all
+look player
+scene inn 10 7
+place player 10 7 right
+place spouse 11 7 left
+company
+act spouse dance left
 fade in
+narrate Gus has cooked for three days. Nobody can find the end of the table.
+toast
+sfx fanfare
+act all cheer
+wait 1.2
+fade out
+scene farm 40 21
+hour 22
+place player 40 21 up
+place spouse 41 21 up
+fade in
+narrate It's dark when you get home, except for the kitchen window. Somebody has come up ahead of you and lit the lamp.
+corner
 flag married
+fade out
 end
 [meteor]
 when=map farm|flag vesper_met|season summer|day>= 15|hour 20-26

@@ -299,7 +299,9 @@ impl View {
             } else {
                 0
             };
-            c.push(e.y as i32 + 2, quad(sp, e.x as i32 - sp.w as i32 / 2, e.y as i32 + 3 - sp.h as i32 + bob));
+            // somebody may be sitting on it
+            let back = if e.kind == "bench" { 12 } else { -2 };
+            c.push(e.y as i32 - back, quad(sp, e.x as i32 - sp.w as i32 / 2, e.y as i32 + 3 - sp.h as i32 + bob));
             if e.kind == "mare" {
                 c.shadow(e.x as i32 - 2, e.y as i32, 44)
             }
@@ -398,7 +400,8 @@ impl View {
                 };
                 if let (Some((d, to)), false) = (a.act, a.moving) {
                     self.stir = true;
-                    let sit = w.seat_at(id, (a.x / 16.0) as i32, (a.y / 16.0) as i32).is_some();
+                    let at = ((a.x / 16.0) as i32, (a.y / 16.0) as i32);
+                    let sit = w.seat_at(id, at.0, at.1).is_some() || s.seat_at(at);
                     let me = if d == sim::life::Doing::Light {
                         w.lamps.climb
                     } else if matches!(d, sim::life::Doing::Dance | sim::life::Doing::Cheer) {

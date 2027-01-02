@@ -897,6 +897,8 @@ impl World {
         self.tick_lamps(dt);
         self.tick_post();
         self.tick_supper();
+        self.tick_date();
+        self.tick_anniversary();
         self.tick_banter(dt);
         self.tick_errands();
         self.tick_animals(dt);

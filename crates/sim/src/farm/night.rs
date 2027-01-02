@@ -5,6 +5,7 @@ impl World {
     /// Finish the day: ship goods, grow things, roll the weather, wake up.
     pub fn end_day(&mut self, passed_out: bool) {
         self.holes.clear();
+        self.miss_date();
         self.beds_for(false);
         let mut sum = Summary { passed_out, ..Default::default() };
         self.sell_shipped(&mut sum);
@@ -384,7 +385,7 @@ impl World {
         }
     }
 
-    pub(super) fn wet(&mut self, v: &[(i32, i32)]) {
+    pub(crate) fn wet(&mut self, v: &[(i32, i32)]) {
         for p in v {
             if let Some(s) = self.soil.get_mut(p) {
                 s.water = true
@@ -456,6 +457,7 @@ impl World {
         self.hunter_night();
         self.place_npcs_for_day();
         self.place_animals();
+        self.spouse_helps();
         self.roll_requests();
         self.pin_notices();
         if self.weather == Weather::Heat {

@@ -357,7 +357,7 @@ impl World {
         for i in 0..self.npcs.len() {
             // Before their first entry of the day people are at home.
             let home = if self.p.spouse == Some(i) {
-                "farmhouse.kitchen"
+                "farmhouse.bed_side"
             } else if DATA.npcs[i].id == "isolde" {
                 "lamphouse.table"
             } else if DATA.npcs[i].id == "toby" && !self.shut(MapId::Bakery) {
@@ -367,7 +367,7 @@ impl World {
             };
             let spot = self.sched_goal(i, self.min as u32).filter(|_| self.p.spouse != Some(i)).unwrap_or(home.to_string());
             let (m, x, y) =
-                if self.npc_hidden(i) { (MapId::Void, 1, 1) } else { resolve_spot(&spot).unwrap_or((MapId::Void, 1, 1)) };
+                if self.npc_hidden(i) { (MapId::Void, 1, 1) } else { self.spot_now(&spot).unwrap_or((MapId::Void, 1, 1)) };
             let n = &mut self.npcs[i];
             n.map = m;
             n.x = x as f32 * TILE + 8.0;
@@ -393,12 +393,13 @@ impl World {
             if self.npc_hidden(i) {
                 return;
             }
-            let mut goal = self.sched_goal(i, now);
-            if self.p.spouse == Some(i) {
-                goal = self.inn_goal(i, now).or(Some(
-                    if !(540..=1080).contains(&now) || self.raining() { "farmhouse.kitchen" } else { "farm.porch" }.to_string(),
-                ));
-            }
+            let mut goal = self.date_goal(i, now).or_else(|| {
+                if self.p.spouse == Some(i) {
+                    Some(self.spouse_goal(i, now))
+                } else {
+                    self.sched_goal(i, now)
+                }
+            });
             if let Some(f) = self.festival_today() {
                 if now + 90 >= f.from
                     && now < f.to
@@ -413,7 +414,7 @@ impl World {
                 return;
             }
             self.npcs[i].stroll = 0;
-            let to = resolve_spot(&goal).unwrap_or((MapId::Void, 1, 1));
+            let to = self.spot_now(&goal).unwrap_or((MapId::Void, 1, 1));
             let n = &self.npcs[i];
             let t = n.tile();
             if let Some(p) = self.find_path((n.map, t.0, t.1), to) {
@@ -532,8 +533,13 @@ impl World {
             self.check_quests();
             return;
         }
-        if !self.npcs[i].talked {
+        let again = self.npcs[i].talked;
+        if !again {
             self.npcs[i].talked = true;
+            if self.p.spouse == Some(i) {
+                self.heart_over(i);
+                self.p.stamina = (self.p.stamina + 15.0).min(self.p.max_stamina)
+            }
             self.add_points(i, if self.p.perk("charming") { 12 } else { 8 });
         }
         if self.hand_back(i) {
@@ -546,6 +552,9 @@ impl World {
         }
         if let Some(id) = self.errand_with(i).map(str::to_string) {
             return self.start_leg_chat(&id);
+        }
+        if let Some(q) = self.courting_talk(i, again) {
+            return self.start_quick(i, q);
         }
         if let Some(l) = self.thanks_for_card(i) {
             return self.say(i, l);
@@ -594,6 +603,10 @@ impl World {
                 if !d.romance {
                     return self.say(i, "[surprised]Oh! That's... I think you mean that for somebody else.");
                 }
+                let taken = self.p.spouse.map(|s| s as u32 + 1).or(self.flag("engaged").then(|| self.stat("fiance")));
+                if taken.is_some_and(|t| t != i as u32 + 1) {
+                    return self.say(i, "You're spoken for, @, and I'm glad for you both. Take these home.");
+                }
                 if self.npcs[i].dating {
                     return self.say(i, "[love]Another one? You do know I already said yes.");
                 }
@@ -623,8 +636,8 @@ impl World {
                 self.p.take_held(1);
                 self.stats.insert("fiance".into(), i as u32 + 1);
                 self.flags.insert("engaged".into());
-                self.stats.insert("wedding_day".into(), self.day + 3);
-                return self.say(i, "[love]Yes. A hundred times, yes! Three days. I'll need three days, or I'll burst.");
+                self.name_the_day(7);
+                return self.ask_the_day(i);
             }
             _ => {}
         }

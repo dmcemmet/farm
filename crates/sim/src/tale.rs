@@ -16,6 +16,10 @@ use std::sync::LazyLock;
 pub enum Effect {
     Points(Option<usize>, i32),
     Flag(String),
+    /// An evening out, at one of `courting::PLACES`.
+    Meet(usize),
+    /// The wedding is to be this many days from now.
+    Wed(u32),
 }
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Reply {
@@ -98,7 +102,7 @@ pub struct Bubble {
 pub const AFTER: [u32; 10] = [3, 24, 56, 90, 150, 260, 390, 540, 760, 1008];
 pub const CLOSE: [u32; 10] = [1, 2, 3, 4, 5, 5, 6, 6, 7, 7];
 
-fn hash(s: &str) -> u32 {
+pub(crate) fn hash(s: &str) -> u32 {
     s.bytes().fold(0x811c9dc5, |h, b| (h ^ b as u32).wrapping_mul(0x01000193))
 }
 fn effects(s: &str) -> Vec<Effect> {
@@ -331,6 +335,7 @@ impl World {
             "young" => self.year() <= 2,
             "dating" => i.is_some_and(|i| self.npcs[i].dating && self.p.spouse != Some(i)),
             "married" => i.is_some_and(|i| self.p.spouse == Some(i)),
+            t if t.starts_with("m.") => i.is_some_and(|i| self.wed_tag(i, &t[2..])),
             t if t.starts_with("f.") => self.flag(&t[2..]),
             t if t.starts_with("!f.") => !self.flag(&t[3..]),
             t if t.starts_with("act") => {
@@ -390,6 +395,7 @@ impl World {
             .map(|(t, x)| Quick { tags: vec![t.clone()], id: hash(x), text: x.clone(), replies: vec![], about: about(i, x) });
         let mut pool: Vec<(Quick, usize)> = old
             .chain(VOICES[i].quick.iter().cloned())
+            .chain(crate::courting::lines(i).iter().cloned())
             .filter(|q| {
                 q.tags.iter().all(|t| self.tag(Some(i), t))
                     && (q.about.iter().all(|j| !self.npc_hidden(*j))
@@ -513,6 +519,8 @@ impl World {
                     Effect::Flag(f) => {
                         self.flags.insert(f);
                     }
+                    Effect::Meet(k) => self.meet(i, k),
+                    Effect::Wed(n) => self.name_the_day(n),
                 }
             }
         }
@@ -530,7 +538,7 @@ impl World {
                 && now < o.to
                 && dry
                 && self.festival_today().is_none()
-                && o.who.iter().all(|w| !self.npc_hidden(*w) && self.p.spouse != Some(*w))
+                && o.who.iter().all(|w| !self.npc_hidden(*w) && self.date_tonight() != Some(*w))
                 && o.tags.iter().all(|t| self.tag(None, t)))
             .then_some((o, k))
         })

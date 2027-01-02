@@ -229,7 +229,7 @@ A few that belong to no one in particular.
 
 | Scene | When | What happens |
 |---|---|---|
-| **The Wedding** | when the day comes | Three days after the pendant, the whole town turns out. |
+| **The Wedding** | when the day comes | On the day you chose, the whole town turns out, and eats at the inn afterwards. |
 | **Falling Star** | in [Wickfield Farm](places.md#farm), after meeting Vesper, in Summer, from the 15th, 8 pm to 2 am | Something lands in your field. It's glimmerite. |
 | **Northern Lights** | in [Wickfield Farm](places.md#farm), in Winter, from the 16th, 7 pm to 2 am | The winter sky unrolls in green over the farm, and your mana comes back. |
 | **The Dark at the End of the Lane** | in [Wickfield Farm](places.md#farm), in Fall, from the 20th, 9 pm to 2 am, before the Lantern is lit, after meeting Vesper | The Gloam comes up as far as the windows and looks in. |

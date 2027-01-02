@@ -141,7 +141,7 @@ pub const SCENES: [(&str, &str); 109] = [
     ("linnea_6", "Linnea falls asleep at her desk, and you stay."),
     ("emeric_2", "You hold the tongs, and Emeric shows you a rose."),
     ("emeric_6", "Emeric says more than three sentences."),
-    ("wedding", "Three days after the pendant, the whole town turns out."),
+    ("wedding", "On the day you chose, the whole town turns out, and eats at the inn afterwards."),
     ("meteor", "Something lands in your field. It's glimmerite."),
     ("aurora", "The winter sky unrolls in green over the farm, and your mana comes back."),
     ("gloam_night", "The Gloam comes up as far as the windows and looks in."),

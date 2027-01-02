@@ -119,6 +119,10 @@ pub struct Scene {
 }
 
 impl Scene {
+    /// Has somebody brought a seat out to this tile?
+    pub fn seat_at(&self, t: (i32, i32)) -> bool {
+        self.extras.iter().any(|e| e.kind == "bench" && tile_at(e.x, e.y) == t)
+    }
     pub(crate) fn new(id: &str, script: Vec<String>) -> Scene {
         Scene {
             id: id.into(),
@@ -239,6 +243,9 @@ impl World {
             && self.day >= self.stat("wedding_day")
             && self.stat("fiance") > 0
             && self.p.spouse.is_none()
+            && matches!(self.p.map, MapId::Farm | MapId::FarmHouse | MapId::Town)
+            && (7.0..20.0).contains(&self.hour())
+            && self.festival_today().is_none()
         {
             self.start_event("wedding");
         }
@@ -248,7 +255,8 @@ impl World {
         self.seen_events.insert(id.into());
         self.p.act = None;
         self.fishing = None;
-        self.scene = Some(Scene::new(id, e.script.clone()));
+        let script = if id == "wedding" { self.wedding_script(&e.script) } else { e.script.clone() };
+        self.scene = Some(Scene::new(id, script));
     }
     fn who(&self, s: &str) -> String {
         if s == "spouse" {
@@ -429,6 +437,25 @@ impl World {
                         a.dir = to
                     }
                 }
+                // on whatever there is to sit on there, if there is anything
+                "sit" => {
+                    let (x, y) = if w[0] == "player" {
+                        (self.p.x, self.p.y)
+                    } else {
+                        s.actors.iter().find(|a| a.id == w[0]).map_or((0.0, 0.0), |a| (a.x, a.y))
+                    };
+                    let t = tile_at(x, y);
+                    let to = self.seat_at(self.p.map, t.0, t.1).or_else(|| s.seat_at(t).then_some(Dir::Down));
+                    if let Some(to) = to {
+                        if w[0] == "player" {
+                            self.p.dir = to;
+                            self.p.seat = Some((x, y))
+                        } else if let Some(a) = s.actors.iter_mut().find(|a| a.id == w[0]) {
+                            a.dir = to;
+                            a.act = Some((crate::life::Doing::named(w[1]).unwrap(), to))
+                        }
+                    }
+                }
                 "look" => s.look = if w[0] == "player" { None } else { Some((px(w[0]), py(w[1]))) },
                 "extra" => s.extras.push(Extra { kind: w[0].into(), x: px(w[1]), y: py(w[2]), to: None, speed: 0.0 }),
                 "sail" => {
@@ -475,6 +502,7 @@ impl World {
                     }
                 }
                 "hide" if w[0] == "player" => s.absent = true,
+                "hide" if w[0] == "all" => s.actors.clear(),
                 "hide" => s.actors.retain(|a| a.id != w[0]),
                 "night" => s.night = true,
                 "petals" => s.petals = true,
@@ -549,6 +577,7 @@ impl World {
                 // everybody who isn't on yet, in rows round a spot, looking up at it
                 "gather" => {
                     let (cx, cy): (i32, i32) = (w[0].parse().unwrap(), w[1].parse().unwrap());
+                    let aisle = w.get(2).is_some();
                     let mut k = 0i32;
                     for (i, n) in DATA.npcs.iter().enumerate() {
                         if self.npc_hidden(i) || s.actors.iter().any(|a| a.id == n.id) {
@@ -561,7 +590,11 @@ impl World {
                             let taken = s.actors.iter().any(|a| {
                                 (a.x - x as f32 * TILE - 8.0).abs() < 12.0 && (a.y - y as f32 * TILE - 13.0).abs() < 12.0
                             }) || self.p.tile() == (x, y);
-                            if taken || self.map(self.p.map).is_solid(x, y) || self.map(self.p.map).at(x, y) == G::Water {
+                            if taken
+                                || aisle && (x - cx - 1).abs() < 2
+                                || self.map(self.p.map).is_solid(x, y)
+                                || self.map(self.p.map).at(x, y) == G::Water
+                            {
                                 continue;
                             }
                             s.actors.push(Actor::at(n.id.clone(), x as f32 * TILE + 8.0, y as f32 * TILE + 13.0, Dir::Up));
@@ -594,7 +627,7 @@ impl World {
                 "take" => _ = self.p.take(it(w[0]), w[1].parse().unwrap()),
                 "flag" => {
                     if w[0] == "married" {
-                        self.p.spouse = Some(self.stat("fiance") as usize - 1)
+                        self.wed()
                     }
                     self.flags.insert(w[0].into());
                 }
@@ -635,6 +668,9 @@ impl World {
                     return;
                 }
                 "end" => {
+                    if matches!(s.id.as_str(), "date" | "anniversary") {
+                        self.p.seat = None
+                    }
                     self.check_quests();
                     if self.p.map == MapId::Mine && self.mine.is_none() {
                         self.p.map = MapId::FarmHouse

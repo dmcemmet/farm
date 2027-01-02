@@ -72,6 +72,7 @@ fn tags_flags_and_answers_make_sense() {
             for e in &r.effects {
                 match e {
                     Effect::Points(_, p) => assert!(*p > 0, "{who}: an answer that hurts: {}", r.label),
+                    Effect::Meet(_) | Effect::Wed(_) => panic!("{who}: only for sweethearts"),
                     Effect::Flag(f) => {
                         set.insert(f.clone());
                     }

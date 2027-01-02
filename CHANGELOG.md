@@ -9,6 +9,11 @@ One plain line for each thing a player would notice; the game shows them, so kee
 - What's in the storehouse counts when you make something, or order it.
 - Put two fish in your pond, and there will be more.
 - A new farmer can start as a woman or a man with a look of their own. Change whatever you like.
+- Ask your sweetheart out for the evening: talk to them twice in a day, and choose a place.
+- You choose the day of your wedding, and can put it off. The whole town comes, and then there's a feast.
+- Whoever you marry moves in, brings something of their own, and helps on the farm every morning.
+- They keep their job, their friends and their Fridays at the inn, and come home to you.
+- There are about 250 new things for the eight of them to say.
 
 ## 1.2.0
 

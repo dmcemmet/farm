@@ -3,9 +3,9 @@
 # one after another. vow, year: the wedding, and the same day later on. help: what they leave you of a morning.
 # sweet, home: something to say when you're sweethearts, and when you're married; here it's a tag before the colon.
 [place.pier]
-*: The tide is going out. Somebody has left two fishing stools and a lamp at the end of the pier. = Odpływ. Na końcu pomostu ktoś zostawił dwa wędkarskie stołki i lampę.
+*: The tide is going out. Somebody has left two old chairs and a lamp at the end of the pier. = Odpływ. Na końcu pomostu ktoś zostawił dwa stare krzesła i lampę.
 [place.clearing]
-*: It's still warm under the trees. There's a blanket over the stump, and a pie that has already been started on. = Pod drzewami jest jeszcze ciepło. Na pniu leży koc, a na kocu napoczęty placek.
+*: It's still warm under the trees. There's a blanket on the bench, and a pie that has already been started on. = Pod drzewami jest jeszcze ciepło. Na ławce leży koc, a na nim napoczęty placek.
 [place.ridge]
 *: From up here the whole town would fit in your hand. The windows come on, one after another. = Stąd całe miasteczko zmieściłoby się w dłoni. Okna zapalają się jedno po drugim.
 [place.tea]
@@ -63,7 +63,7 @@ farm: I showed your hens how to tie a bowline. One of them was really watching. 
 
 [at.rowan]
 rowan: It's a lot of sky, isn't it? I keep wanting to put a tree in it. = Strasznie dużo tu nieba, co? Ciągle mam ochotę wstawić w nie drzewo.
-rowan: This is my favourite stump. I've never shown it to anybody. It's... well, it's a stump. = To mój ulubiony pień. Jeszcze nikomu go nie pokazywałem. To... no, pień.
+rowan: I made this bench. It took three tries. I've never sat on it with anybody before. = Sam zrobiłem tę ławkę. Za trzecim razem wyszła. Jeszcze nigdy z nikim na niej nie siedziałem.
 rowan: I can see our roof from here. It's straight. I'll tell Dad. He'll pretend that he never wondered. = Widać stąd nasz dach. Jest prosty. Powiem tacie. Będzie udawał, że nigdy się nad tym nie zastanawiał.
 rowan: I mended this chair once. I'm trying not to look underneath it while you're talking. = Kiedyś naprawiałem to krzesło. Staram się nie zaglądać pod spód, kiedy mówisz.
 rowan: There's an owl in your barn roof. A real one. I've been hearing it since I came through the gate. = W dachu stodoły siedzi sowa. Prawdziwa. Słyszę ją, odkąd wszedłem przez furtkę.
@@ -148,7 +148,7 @@ toby: I ran up! I can't breathe! It's BEAUTIFUL! Let me just lie down here for a
 toby: I love it when somebody else has done the baking. I can taste everything they were thinking. Wren was thinking about cats. = Uwielbiam, kiedy piecze ktoś inny. Czuję w cieście wszystko, o czym myślał. Wren myślała o kotach.
 toby: Is that my wheat? I mean, is that the wheat that's going to be my wheat? Hello, wheat! = Czy to moja pszenica? To znaczy, czy to pszenica, która będzie moja? Cześć, pszenico!
 [date.toby.1]
-toby: I've told everybody that I'm not nervous. I told Mum, and Uncle Gus, and a man who was delivering coal. = Powiedziałem wszystkim, że się nie denerwuję. Mamie, Gusowi i panu, który przywiózł węgiel.
+toby: I've told everybody that I'm not nervous. I told Mum, and Dad, and a man who was delivering coal. = Powiedziałem wszystkim, że się nie denerwuję. Mamie, tacie i panu, który przywiózł węgiel.
 toby: The coal man said, 'Just be yourself.' So I've been trying to work out which one that is. = Pan od węgla powiedział: „Bądź sobą”. No i próbuję ustalić, który to ja.
 toby: [love]I think it's the one who's sitting here. He's having a really good time. = [love]To chyba ten, który tu siedzi. On się świetnie bawi.
 [date.toby.2]
@@ -286,7 +286,7 @@ linnea: [love]I'll look after you. And I'll let you look after me. The second pa
 linnea: [love]Twelve months. I've taken every Sunday off but two, and one of those was a breech calf. = [love]Dwanaście miesięcy. Wzięłam wolne we wszystkie niedziele oprócz dwóch, a raz chodziło o cielaka.
 linnea: [love]Every year I check, and every year it's still ninety-four. I've stopped looking for a cause. = [love]Co roku sprawdzam i co roku wciąż dziewięćdziesiąt cztery. Przestałam szukać przyczyny.
 [help.linnea]
-*: Linnea has packed you a tonic, and written on it when to take it, and underlined it. = Linnea spakowała ci tonik, napisała, kiedy go wypić, i podkreśliła.
+*: Linnea has packed you a flask of tea, and written on it when to drink it, and underlined it. = Linnea spakowała ci termos herbaty, napisała, kiedy go wypić, i podkreśliła.
 [sweet.linnea]
 any: I told my first patient today that they're in perfect health, and it was the postman. He was only delivering a letter. = Powiedziałam dziś pierwszemu pacjentowi, że jest zupełnie zdrowy. To był listonosz. Przyniósł tylko list.
 morn: [love]Have you eaten? ...I know that I ask everybody. I mind about the answer more when it's you. = [love]{Jadłeś|Jadłaś} coś? ...Wiem, że pytam o to każdego. Przy tobie bardziej obchodzi mnie odpowiedź.
@@ -340,3 +340,21 @@ town: Morning. Afternoon. I don't know, I've been at the anvil. You're a nice th
 town: Gran says to bring you on Sunday. And to bring you a cushion, because of the bench. She's never said that about a cushion. = Babcia mówi, żeby przyjść w niedzielę. I żeby wziąć dla ciebie poduszkę na ławkę. O poduszkach nigdy nie mówiła.
 rain: I oiled everything. Hinges, hoe, and the weathervane. I've still got some oil left, if you think of anything. = Wszystko naoliwiłem. Zawiasy, motykę, kurek na dachu. Zostało mi trochę oliwy, jakby co.
 farm: I tried to milk something. It was the wrong one. We've agreed not to mention it. = Próbowałem coś wydoić. Nie to, co trzeba. Umówiliśmy się, że o tym nie mówimy.
+
+# A few words at the feast, from whoever brought them up, or has put up with them longest.
+[toast.maren]
+nettie: I've launched a lot of boats. You never know, when you let go of the rope. I know this time. = Spuściłam na wodę sporo łodzi. Nigdy nie wiadomo, kiedy się puszcza linę. Tym razem wiem.
+[toast.rowan]
+bram: I'm not one for speeches. I made the table. Ilse would have liked today. That's all. Sit down, everybody. = Nie jestem od przemówień. Zrobiłem stół. Ilse spodobałby się ten dzień. To tyle. Siadajcie.
+[toast.sable]
+linnea: She asked me for something to calm her hands this morning. I gave her peppermint. Don't tell her that it was only peppermint. = Rano poprosiła mnie o coś na drżące ręce. Dałam jej miętę. Nie mówcie jej, że to była zwykła mięta.
+[toast.toby]
+dot: [happy]I said I wouldn't cry, and I've cried on the ham. Look after him, love. He'll forget to eat. I know! A baker! = [happy]Miałam nie płakać, a popłakałam się na szynkę. Dbaj o niego, kochanie. On zapomina jeść. Tak, wiem! Piekarz!
+[toast.juniper]
+barnaby: I've married forty couples, and my voice has never done that before. She used to sit under my desk. ...To the two of you. = Dałem ślub czterdziestu parom i głos nigdy mi się tak nie załamał. Ona kiedyś siadywała pod moim biurkiem. ...Wasze zdrowie.
+[toast.caspian]
+dot: He came in out of the rain and asked for one night. I've still got the page in the book. I'm going to sign him out of it now. = Wszedł prosto z deszczu i poprosił o jedną noc. Wciąż mam tę stronę w księdze. No to teraz go wymelduję.
+[toast.linnea]
+hesper: She's sat up with every one of us. It's time that somebody sat up with her. Drink up, dears, before she tells you not to. = Przy każdym z nas kiedyś czuwała. Najwyższy czas, żeby ktoś poczuwał przy niej. Pijcie, kochani, zanim wam zabroni.
+[toast.emeric]
+greta: I raised him on soup and shouting. He turned out soft anyway. Good. Don't you go hardening him up. = Wychowałam go na zupie i krzyku. I tak wyrósł miękki. I dobrze. Tylko mi go nie hartować.

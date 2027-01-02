@@ -402,7 +402,14 @@ pub(super) fn house() -> String {
     table(
         &mut o,
         "Piece | Tiles | Price",
-        KINDS.iter().filter(|k| !k.suited).map(|k| format!("{} | {} | {}", k.name, size(k), gold(commas(k.price)))),
+        KINDS.iter().filter(|k| !k.suited).map(|k| {
+            let price = if k.price > 0 {
+                gold(commas(k.price))
+            } else {
+                "moves in with [the one you marry](@/friendship.md#courting)".into()
+            };
+            format!("{} | {} | {price}", k.name, size(k))
+        }),
     );
     o.push_str("## Walls, floors and the outside\n\nYou pay once for a pattern or a colour. After that you can change as often as you like.\n\n");
     let names = |v: Vec<(&str, i64)>| {
