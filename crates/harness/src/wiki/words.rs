@@ -53,9 +53,10 @@ pub const PEOPLE: [(&str, &str); 45] = [
     ("joan", "She sang in Reedmere before the flood, and in a laundry in Saltreach after it. She comes home when her house is mended, with a piano."),
 ];
 
-pub const PLACES: [(&str, &str); 42] = [
+pub const PLACES: [(&str, &str); 43] = [
     ("farm", "Yours, and Odile's before you. Eighty tiles by fifty-six, with the house and yard along the north side, a wide clear field in the middle, a pond, and ruins of a coop and a barn. Vesper's shrine is here too. The road to the town leaves from the east side and the path to the Whisperwood from the south."),
     ("farmhouse", "A kitchen, a bedroom and a hole in the roof. It has four repairs of its own, and Bram can make it bigger twice."),
+    ("cellar", "Cool and dark, with a brick vault and room for two dozen casks. Bram digs it, and the hatch is on the left of the house. Wine and cheese get better down here if you leave them alone."),
     ("coop", "Chickens, ducks and rabbits sleep here, once you've mended it."),
     ("barn", "Cows, goats, sheep, alpacas and pigs, once there's a roof."),
     ("town", "Between the river and the sea. The square with its fountain is the middle of it, with the inn and a row of four townhouses along the north side: the shop, the clinic, the post office and the tea room. The market and quay are to the east, the school and museum on the north street, and the green in the south. The Long Lantern stands alone on Lantern Head, in the far south-east. The carpenter and the ranch are over the bridge."),

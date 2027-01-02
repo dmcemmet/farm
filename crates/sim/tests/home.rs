@@ -166,6 +166,15 @@ fn a_cellar_makes_wine_better() {
     assert!(!w.tile_blocked(MapId::Cellar, ex, ey, false));
     let up = w.map(MapId::Cellar).warp_at(ex, ey - 1).unwrap();
     assert!(up.to == MapId::Farm && !w.tile_blocked(MapId::Farm, up.tx, up.ty, false));
+    let walk = Control { my: -1.0, ..Default::default() };
+    for _ in 0..120 {
+        w.tick(1.0 / 60.0, &walk);
+        if w.p.map == MapId::Farm {
+            break;
+        }
+    }
+    assert!(w.p.map == MapId::Farm, "stuck at the foot of the steps");
+    w.warp(MapId::Cellar, ex, ey);
     // six bottles in one of Bram's casks
     let (c, _) = w.objs[&MapId::Cellar].iter().find(|o| matches!(o.1, Obj::Machine { .. })).map(|o| (*o.0, 0)).unwrap();
     let wine = Stack { of: Some(it("grape")), ..Stack::new(it("wine"), 8) };

@@ -398,7 +398,7 @@ fn sample(cx: &mut Cx, a: R, what: &str, k: usize) {
             d.paper = k as u8
         }
         m.decor = vec![d];
-        art::terrain::bake(&m, 0).crop(1 * 16 + 4, 2, 92, 74)
+        art::terrain::bake(&m, 0).crop(20, 2, 92, 74)
     });
     cx.put(s, a.x + (a.w - s.w as i32) / 2, a.y + 12)
 }

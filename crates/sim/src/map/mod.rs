@@ -433,6 +433,8 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
     cellar.prop("cellarsteps", x, y, 2, 1, false);
     for i in 0..2 {
         let (a, b, ..) = crate::player::CELLAR_PLOT;
+        // the steps go up through the wall, so there's a way into it
+        cellar.set(x + i, y, G::Floor);
         cellar.warps.push(Warp { x: x + i, y, to: Farm, tx: a + i, ty: b + 2 })
     }
     let (x, y) = crate::hunter::HOLE;

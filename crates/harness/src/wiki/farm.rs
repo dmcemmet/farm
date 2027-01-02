@@ -330,7 +330,7 @@ fn bites(m: &MonKind) -> String {
 pub(super) fn house() -> String {
     use sim::{farm::cellar::*, home::*};
     let mut o = String::from(
-        "You can move everything in the farmhouse except the kitchen and the chimney. Open the plan on the kitchen wall, point at a thing, and put it somewhere else or put it away. A piece won't go where it would shut you out of a door, a bed or the stairs. Nothing is lost by changing your mind.\n\nBram sells all of this at [his workshop](@/shops.md). What you buy waits in the cupboard at home.\n\n## Sets\n\nEvery piece in the next table comes in each of these.\n\n",
+        "![A big house, furnished](../img/home_grand.png)\n\nYou can move everything in the farmhouse except the kitchen and the chimney. Open the plan on the kitchen wall, point at a thing, and put it somewhere else or put it away. A piece won't go where it would shut you out of a door, a bed or the stairs. Nothing is lost by changing your mind.\n\nBram sells all of this at [his workshop](@/shops.md). What you buy waits in the cupboard at home.\n\n## Sets\n\nEvery piece in the next table comes in each of these.\n\n",
     );
     table(
         &mut o,
@@ -393,7 +393,7 @@ pub(super) fn house() -> String {
     let n = cost();
     let _ = write!(
         o,
-        "## The cellar\n\nOnce the farmhouse roof is mended and the town is at its third rank, Bram will dig a cellar for {}, {}. It takes him {} days, and the hatch goes on the left of the house, so keep that bit of ground clear. He leaves four casks behind, and more can be [made](@/crafting.md).\n\nA cask takes up to {CASKFUL} bottles or cheeses of one kind and makes them better by one grade: {} nights to silver, {} more to gold, and {} more to lucent. It takes {}. Casks only work in the cellar, and nothing goes off if you leave it. A {} down there is a quarter quicker.\n\n",
+        "## The cellar\n\n![The cellar](../img/cellar.png)\n\nOnce the farmhouse roof is mended and the town is at its third rank, Bram will dig a cellar for {}, {}. It takes him {} days, and the hatch goes on the left of the house, so keep that bit of ground clear. He leaves four casks behind, and more can be [made](@/crafting.md).\n\nA cask takes up to {CASKFUL} bottles or cheeses of one kind and makes them better by one grade: {} nights to silver, {} more to gold, and {} more to lucent. It takes {}. Casks only work in the cellar, and nothing goes off if you leave it. A {} down there is a quarter quicker.\n\n",
         gold(commas(n.0)),
         needs(&n.1),
         n.2,

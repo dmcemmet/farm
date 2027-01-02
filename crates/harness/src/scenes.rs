@@ -542,17 +542,17 @@ pub const SCENES: &[Scene] = &[
     ("farmhouse", || done(Rig::world(0, 9, 7.0).at(FarmHouse, 5, 6, Dir::Down))),
     // every room of the finest house done in a set of its own
     ("home_grand", || {
-        let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 30, 6, Dir::Down).with(|w| suited_home(w));
+        let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 30, 6, Dir::Down).with(suited_home);
         r.settle();
         r
     }),
     ("home_bedroom", || {
-        let mut r = Rig::world(0, 9, 20.5).at(FarmHouse, 20, 6, Dir::Down).with(|w| suited_home(w));
+        let mut r = Rig::world(0, 9, 20.5).at(FarmHouse, 20, 6, Dir::Down).with(suited_home);
         r.settle();
         r
     }),
     ("home_long", || {
-        let mut r = Rig::world(0, 9, 19.0).at(FarmHouse, 27, 15, Dir::Down).with(|w| suited_home(w));
+        let mut r = Rig::world(0, 9, 19.0).at(FarmHouse, 27, 15, Dir::Down).with(suited_home);
         r.settle();
         r
     }),
