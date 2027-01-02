@@ -16,7 +16,7 @@ pub mod swings;
 pub mod wiki;
 
 use art::canvas::Img;
-use game::{input::*, menus::*, settings::*, *};
+use game::{input::*, layout::*, menus::*, settings::*, *};
 use sim::*;
 
 /// A game plus the hands holding it.

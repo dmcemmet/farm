@@ -62,6 +62,15 @@ fn evening(day: u32, hour: f32, x: i32, y: i32) -> Rig {
     done(r)
 }
 
+/// The controls page for a controller, with one of the layouts chosen.
+fn laid_out(d: Device, layout: u8) -> Rig {
+    let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(d);
+    r.g.settings.layout = layout;
+    r.settle();
+    r.open(Menu::Controls);
+    r
+}
+
 fn done(mut r: Rig) -> Rig {
     r.settle();
     r
@@ -376,6 +385,19 @@ pub const SCENES: &[Scene] = &[
         let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::PlayStation);
         r.settle();
         r.open(Menu::Controls);
+        r
+    }),
+    ("controls_valley", || laid_out(Device::Nintendo, 1)),
+    ("controls_triggers", || laid_out(Device::Xbox, 2)),
+    ("controls_lefthanded", || laid_out(Device::PlayStation, 3)),
+    ("valley_pointer", || {
+        let mut r = Rig::world(1, 9, 11.0).at(Farm, 47, 23, Dir::Down).with(lived_in).device(Device::Nintendo);
+        r.g.settings.layout = 1;
+        r.settle();
+        r.i.point = (0.8, 0.5);
+        r.run(12);
+        r.i.point = (0.0, 0.0);
+        r.run(3);
         r
     }),
     ("deck_controls", || {

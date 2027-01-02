@@ -56,7 +56,9 @@ Pinch and double tap come from macOS. Windows and Linux report trackpad scrollin
 
 ## Controllers
 
-Xbox names; PlayStation pads show their own.
+There are four layouts, chosen at the bottom of the controller's page in Settings, Controls. The page and every prompt on screen change with them. They are in `crates/game/src/layout.rs`, and a test there checks that no layout leaves anything out of reach.
+
+**Standard.** Xbox names; PlayStation, Steam Deck and Nintendo pads show their own.
 
 | Button | In the world | In menus |
 |---|---|---|
@@ -64,12 +66,36 @@ Xbox names; PlayStation pads show their own.
 | A | talk, open, pick up | choose |
 | X, right trigger | use | half a stack, five at a time |
 | B | jump | back |
-| Y | bag | close |
+| Y | bag | close the bag |
 | LB, RB | hotbar | tabs |
 | Right stick, flick | hotbar | |
 | LT | cast; with L3 held, change spell | |
 | View, Menu | map, pause | map tab, back |
 | L3, R3 | walk slowly on or off, journal | |
+
+**Valley.** Close to Stardew Valley on a Switch. Switch names, with Xbox in brackets.
+
+| Button | In the world | In menus |
+|---|---|---|
+| Left stick, D-pad | walk | move the highlight |
+| Right stick | move a pointer, to choose the tile to work on; walking on puts it away | scroll |
+| A (A) | talk, open, pick up | choose |
+| Y (X) | use | half a stack, five at a time |
+| B (B) | bag | back |
+| X (Y) | crafting | back |
+| ZL, ZR (LT, RT) | hotbar | tabs |
+| L, R (LB, RB) | cast, jump | |
+| +, − (Menu, View) | bag, journal | close, journal tab |
+| Right stick, pressed | map | map tab |
+| Left stick, pressed | walk slowly on or off; held, L changes spell | |
+
+L and R turn to another row of the bag in Stardew. The hotbar here is one row, and there is jumping and casting to do, so they do that. Pausing is on the last tab of the bag.
+
+**Triggers.** As Standard, but the right trigger uses, the left trigger talks and picks up, and X casts. Both thumbs can stay where they are.
+
+**Left-handed.** The standard layout in a mirror. The right stick walks, and the D-pad does what the lettered buttons do: down chooses and talks, right uses, left jumps and goes back, up opens the bag. The lettered buttons move the highlight. The left trigger uses and the right one casts.
+
+**Nintendo controllers** have A on the right and B below. A is always yes, and B always back. If Steam's own *Use Nintendo Button Layout* is on, Steam swaps them as well: turn it off, or leave Button prompts on Automatic.
 
 Rumble marks hits, bites and falling trees, and can be turned off.
 

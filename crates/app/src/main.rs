@@ -80,7 +80,7 @@ impl App {
             self.inp.hz = m.map_or(0.0, |m| m as f32 / 1000.0)
         }
         self.inp.dt = if self.g.steady { game::pace::even(dt, self.inp.hz) } else { dt }.min(0.25);
-        self.pads.apply(&mut self.inp);
+        self.pads.apply(&mut self.inp, &self.g.settings);
         if let Some(s) = &mut self.smoke {
             s.ticks += 1;
             self.inp.focused = true;
@@ -138,7 +138,7 @@ impl App {
             self.full = self.g.settings.fullscreen;
             w.set_fullscreen(self.full.then_some(Fullscreen::Borderless(None)))
         }
-        let cur = self.g.focus.mouse || !self.inp.device.pad();
+        let cur = (self.g.focus.mouse || !self.inp.device.pad()) && self.g.hand.is_none();
         if cur != self.cursor {
             self.cursor = cur;
             w.set_cursor_visible(cur)
@@ -232,7 +232,7 @@ impl ApplicationHandler<pads::Event> for App {
         self.poke = true;
     }
     fn user_event(&mut self, _: &ActiveEventLoop, e: pads::Event) {
-        if let Some(d) = self.pads.event(e, &mut self.inp) {
+        if let Some(d) = self.pads.event(e, &mut self.inp, &self.g.settings) {
             self.used(d)
         } else {
             self.poke = true

@@ -250,7 +250,7 @@ pub enum FloorKind {
     Lift,
     /// The way down opens once nothing is left alive.
     Arena,
-    /// The way down is sealed until the lever is paid for.
+    /// The way down is sealed until the lever is pulled. On every twentieth floor that costs something: see `seal_cost`.
     Lever,
     Treasure,
     Fountain,

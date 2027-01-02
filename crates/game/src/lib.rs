@@ -6,6 +6,7 @@ pub mod chart;
 pub mod dress;
 pub mod hud;
 pub mod input;
+pub mod layout;
 pub mod menus;
 pub mod names;
 pub mod pace;
@@ -106,6 +107,8 @@ pub struct Game {
     /// The pointer says where to act, and how long since it last moved.
     pointing: bool,
     rested: f32,
+    /// Where a stick has taken the pointer, in physical pixels. It goes away when you walk on.
+    pub hand: Option<(f32, f32)>,
     /// The tile the button went down on, until the pointer leaves it.
     pressed_at: Option<(i32, i32)>,
     held_use: bool,
@@ -190,6 +193,7 @@ impl Game {
             errand: None,
             pointing: false,
             rested: 9.0,
+            hand: None,
             pressed_at: None,
             held_use: false,
             held_pick: false,
@@ -371,6 +375,37 @@ impl Game {
         self.menu.is_some() || self.talk.is_some()
     }
 
+    /// A stick that moves the pointer. In menus it scrolls instead, and the highlight does the pointing.
+    fn steer(&mut self, inp: &mut Input) {
+        let (x, y) = inp.point;
+        let far = (x * x + y * y).sqrt();
+        let out = matches!(self.screen, Screen::Play) && !self.blocked() && self.w.scene.is_none();
+        if !out && y.abs() > 0.3 {
+            inp.scroll += y * inp.dt * 14.0
+        }
+        let pushed = out && far > 0.25;
+        let walks = inp.dir() != (0.0, 0.0);
+        if self.hand.is_some() && (!out || walks && !pushed || inp.pointer_moved || !inp.device.pad()) {
+            self.hand = None;
+            self.pointing = inp.pointer_moved;
+            self.focus.mouse = inp.pointer_moved
+        }
+        if pushed && !inp.pointer_moved {
+            let (w, h) = (inp.screen.0 as f32, inp.screen.1 as f32);
+            // it sets out from the farmer, slowly for a light touch
+            let at = self.hand.unwrap_or_else(|| {
+                let p = self.view.world_to_screen(&self.frame, self.w.p.x, self.w.p.y - 8.0);
+                ((p.0 * self.scale) as f32, (p.1 * self.scale) as f32)
+            });
+            let k = h * 0.9 * far.min(1.0) * inp.dt;
+            self.hand = Some(((at.0 + x * k).clamp(0.0, w - 1.0), (at.1 + y * k).clamp(0.0, h - 1.0)));
+            inp.pointer_moved = true
+        }
+        if let Some(p) = self.hand {
+            inp.pointer = Some(p)
+        }
+    }
+
     /// Advance and draw. The result stays available as `self.frame`.
     pub fn update(&mut self, inp: &Input) {
         sim::lang::set(
@@ -387,13 +422,8 @@ impl Game {
             .unwrap_or(self.settings.she),
         );
         let mut inp = inp.clone();
-        match self.settings.prompts {
-            1 => inp.device = Device::Keys,
-            2 => inp.device = Device::Xbox,
-            3 => inp.device = Device::PlayStation,
-            4 => inp.device = Device::Deck,
-            _ => {}
-        }
+        inp.device = self.settings.device(inp.device);
+        inp.layout = self.settings.layout();
         let (sw, sh) = (inp.screen.0.max(320), inp.screen.1.max(180));
         if inp.pinch.abs() > 0.0 {
             self.title.pinch += inp.pinch;
@@ -417,14 +447,18 @@ impl Game {
         self.frame.clear(ww, wh);
         (self.frame.scale, self.frame.ui_scale) = (self.scale, self.ui_scale);
         (self.frame.uw, self.frame.uh) = (vw, vh);
+        self.steer(&mut inp);
         let under = |k: i32| inp.pointer.map(|p| ((p.0 / k as f32) as i32, (p.1 / k as f32) as i32));
         let ptr = under(self.ui_scale);
         self.spot = under(self.scale);
         self.clock += inp.dt;
         self.since += inp.dt;
         self.rumble = 0.0;
-        self.idle =
-            if inp.active() || inp.down != 0 || inp.stick.0.abs() + inp.stick.1.abs() > 0.2 { 0.0 } else { self.idle + inp.dt };
+        self.idle = if inp.active() || inp.down != 0 || inp.stick.0.abs() + inp.stick.1.abs() > 0.2 || self.hand.is_some() {
+            0.0
+        } else {
+            self.idle + inp.dt
+        };
         self.focus.begin(&inp, ptr, &mut self.sounds);
         if !self.blocked() && matches!(self.screen, Screen::Play) {
             self.sounds.retain(|s| *s != "ui_move")
@@ -451,6 +485,11 @@ impl Game {
             } else {
                 self.frame.ui.push(q)
             }
+        }
+        if let Some(p) = self.hand {
+            let s = self.atlas.get(key("hand", &[]), art::keys::pointer);
+            let k = self.ui_scale as f32;
+            self.frame.ui.push(quad(s, (p.0 / k) as i32, (p.1 / k) as i32))
         }
         // story scenes are watched through a wider, lower window
         let on = matches!(self.screen, Screen::Play) && self.w.scene.is_some();
@@ -544,7 +583,7 @@ impl Game {
             self.rested = if inp.pointer_moved { 0.0 } else { self.rested + inp.dt };
             if inp.pointer_moved || inp.left_pressed || inp.right_pressed {
                 self.pointing = true
-            } else if inp.hit(Act::Use) && self.rested > 1.0 {
+            } else if inp.hit(Act::Use) && self.rested > 1.0 && self.hand.is_none() {
                 self.pointing = false
             }
             if self.pointing {
@@ -571,7 +610,7 @@ impl Game {
         let target = if show {
             let near = self.near_aim(aim);
             let t = self.w.reach_tile(near);
-            hint = self.w.hint(t).map(|h| (h, self.hint_button(inp.device, near, t)));
+            hint = self.w.hint(t).map(|h| (h, self.hint_button(inp, near, t)));
             let t = self.w.work_tile(aim);
             let over = aim.map(tile).filter(|t| self.clickable(*t));
             if self.w.plan_in_hand().is_some() {
@@ -590,7 +629,7 @@ impl Game {
         self.view.lay_out(&self.w, aim.filter(|_| show));
         if let Some(l) = self.view.lay.as_ref().filter(|_| show) {
             hint = Some(match l.ok {
-                Ok(()) => ("Build It Here".into(), inp.device.icon(Act::Use)),
+                Ok(()) => ("Build It Here".into(), inp.icon(Act::Use)),
                 Err(e) => (e.into(), ""),
             })
         }
@@ -748,6 +787,8 @@ impl Game {
             Some(Tab::Map)
         } else if inp.hit(Act::Journal) {
             Some(Tab::Journal)
+        } else if inp.hit(Act::Craft) {
+            Some(Tab::Craft)
         } else if inp.hit(Act::Back) && !inp.hit(Act::Jump) {
             Some(Tab::System)
         } else {
@@ -1094,9 +1135,9 @@ impl Game {
         self.beside(t) && !gift && !self.fighting() && self.w.hint(t).is_some_and(|h| h != "Shake" && h != "Search the Water")
     }
     /// The button that does what the hint says. On a trackpad that is the fewest fingers that will.
-    fn hint_button(&self, device: Device, aim: Option<(f32, f32)>, t: (i32, i32)) -> &'static str {
+    fn hint_button(&self, inp: &Input, aim: Option<(f32, f32)>, t: (i32, i32)) -> &'static str {
         match aim {
-            _ if device != Device::Touchpad => device.icon(Act::Interact),
+            _ if inp.device != Device::Touchpad => inp.icon(Act::Interact),
             None => "E",
             Some(a) if ((a.0 / 16.0).floor() as i32, (a.1 / 16.0).floor() as i32) == t && self.plain(t) => "tap",
             _ => "tap2",

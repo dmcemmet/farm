@@ -224,7 +224,7 @@ The **[wiki](docs/wiki/README.md)** describes everything in the game: a page for
 | Zoom | + and − | pinch | |
 | Pause | Esc | | Menu |
 
-A plain left click also talks, opens and harvests when that is obviously what is under the pointer, so the game can be played with one button. Buttons on screen are drawn to match whatever you last touched, and Settings has a page of them. [Everything else, including the Steam Deck's two trackpads](docs/CONTROLS.md).
+A plain left click also talks, opens and harvests when that is obviously what is under the pointer, so the game can be played with one button. Buttons on screen are drawn to match whatever you last touched, and Settings has a page of them. Controllers have four layouts, one of them close to Stardew Valley on a Switch. [Everything else, including the Steam Deck's two trackpads](docs/CONTROLS.md).
 
 | Keyboard and mouse | Controller |
 |---|---|

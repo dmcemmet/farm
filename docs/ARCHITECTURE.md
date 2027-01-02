@@ -49,6 +49,7 @@
 | a monster | `sim::mine::Mon`, `World::tick_mine` |
 | a picture | `art::canvas::Img`, and any function that returns one |
 | a page of the menu | `game::ui::Cx`, `game::menus::run` |
+| what a button does | `app/src/keys.rs` for the keyboard, `game::layout::Layout` for controllers |
 | a frame | `Game::update`, `View::draw`, and the next section |
 
 What comments are for:

@@ -300,7 +300,7 @@ pub fn draw(
             let t = format!("Rewards: {}", w.rewards.len());
             let wd = font::text_w(&t) + 27;
             cx.dark(r(x2 - wd, y, wd, 15));
-            let k = cx.inp.device.icon(Act::Journal);
+            let k = cx.inp.icon(Act::Journal);
             cx.button_icon(x2 - wd + 4, y + 1, k);
             cx.text(x2 - wd + 21, y + 3, &t, GOLD);
             y += 18
@@ -415,7 +415,7 @@ pub fn draw(
         // spell
         if let Some(sp) = w.p.spells.get(spell) {
             let i = sim::player::spell_info(sp);
-            let k = cx.inp.device.icon(Act::Spell);
+            let k = cx.inp.icon(Act::Spell);
             let e = cx.button_icon(6, vh - 17, k);
             cx.text_out(e + 4, vh - 15, i.0, 0xffd8c8ff)
         }
@@ -501,7 +501,7 @@ pub fn draw(
         let x = a.x + 32;
         cx.text(x, a.y + 7, c.head, GREEN);
         cx.text(x, a.y + 18, &c.title, GOLD);
-        let e = if c.who.is_none() { cx.button_icon(x, a.y + 29, cx.inp.device.icon(Act::Journal)) + 4 } else { x };
+        let e = if c.who.is_none() { cx.button_icon(x, a.y + 29, cx.inp.icon(Act::Journal)) + 4 } else { x };
         cx.text(e, a.y + 31, c.line, INK);
     }
     if let Some(b) = banner {

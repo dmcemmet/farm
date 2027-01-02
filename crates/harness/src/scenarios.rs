@@ -1080,16 +1080,12 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         Ok(())
     }),
     ("prompts match what you hold", || {
-        let p: Vec<_> = [Device::Keys, Device::Touchpad, Device::Xbox, Device::PlayStation, Device::Deck]
-            .iter()
-            .map(|d| d.prompt(Act::Interact))
-            .collect();
-        want!(p == ["E", "2-tap", "A", "X", "A"], "{p:?}");
-        let v: Vec<_> = [Device::Keys, Device::Touchpad, Device::Xbox, Device::PlayStation, Device::Deck]
-            .iter()
-            .map(|d| d.icon(Act::Interact))
-            .collect();
-        want!(v == ["E", "tap2", "xa", "cross", "da"], "{v:?}");
+        let all = [Device::Keys, Device::Touchpad, Device::Xbox, Device::PlayStation, Device::Deck, Device::Nintendo];
+        let v = all.map(|device| Input { device, ..Input::new(640, 360) }.icon(Act::Interact));
+        want!(v == ["E", "tap2", "xa", "cross", "da", "da"], "{v:?}");
+        // and how it is laid out
+        let v = Layout::ALL.map(|layout| Input { device: Device::Xbox, layout, ..Input::new(640, 360) }.icon(Act::Jump));
+        want!(v == ["xb", "RB", "xb", "dpad_left"], "{v:?}");
         // settings lead to the controls page, and back leads to settings again
         let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 6, Dir::Down);
         r.settle();
@@ -1097,6 +1093,79 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         r.tap(Act::Back);
         r.run(3);
         want!(r.g.menu == Some(Menu::Bag(Tab::System)), "Back from the controls went to {:?}", r.g.menu);
+        Ok(())
+    }),
+    ("a controller laid out as on a Switch", || {
+        let (l, d) = (Layout::Valley, Device::Nintendo);
+        let mut r = spring().device(d);
+        r.g.settings.layout = 1;
+        let mut h = Hands::default();
+        let mut push = |r: &mut Rig, b: Btn| {
+            h.button(b, true, l, d, &mut r.i);
+            r.step();
+            h.button(b, false, l, d, &mut r.i);
+            r.run(3)
+        };
+        // B is the lower button there: it opens the bag, and puts it away again
+        push(&mut r, Btn::South);
+        want!(r.g.menu == Some(Menu::Bag(Tab::Items)), "B opened {:?}", r.g.menu);
+        push(&mut r, Btn::RT);
+        want!(r.g.menu.is_some() && r.g.menu != Some(Menu::Bag(Tab::Items)), "ZR should turn the tabs");
+        push(&mut r, Btn::South);
+        want!(r.g.menu.is_none(), "B should close the bag, not {:?}", r.g.menu);
+        for (b, t) in [(Btn::North, Tab::Craft), (Btn::Select, Tab::Journal), (Btn::R3, Tab::Map), (Btn::Start, Tab::Items)] {
+            push(&mut r, b);
+            want!(r.g.menu == Some(Menu::Bag(t)), "{b:?} opened {:?}", r.g.menu);
+            push(&mut r, b);
+            want!(r.g.menu.is_none(), "{b:?} should close it again")
+        }
+        let was = r.g.w.p.sel;
+        push(&mut r, Btn::RT);
+        want!(r.g.w.p.sel == was + 1, "ZR should turn the hotbar");
+        push(&mut r, Btn::LT);
+        push(&mut r, Btn::RB);
+        want!(r.g.w.p.z > 0.0, "R should jump");
+        r.run(60);
+        // the right stick points at a tile across a corner, and Y works it
+        pick(&mut r, "hoe");
+        let at = r.g.w.p.tile();
+        r.i.point = (0.6, 0.6);
+        for _ in 0..120 {
+            r.step();
+            let p = r.g.hand.expect("a pointer");
+            let k = r.g.scale as f32;
+            let t = r.g.view.screen_to_world(&r.g.frame, (p.0 / k) as i32, (p.1 / k) as i32);
+            if t.0 > (at.0 as f32 + 1.4) * 16.0 && t.1 > (at.1 as f32 + 1.4) * 16.0 {
+                break;
+            }
+        }
+        r.i.point = (0.0, 0.0);
+        r.run(90);
+        push(&mut r, Btn::West);
+        r.run(40);
+        want!(r.g.w.soil.contains_key(&(at.0 + 1, at.1 + 1)), "tilled {:?} from {at:?}", r.g.w.soil.keys().collect::<Vec<_>>());
+        r.i.stick = (-1.0, 0.0);
+        r.run(5);
+        want!(r.g.hand.is_none(), "walking on should put the pointer away");
+        Ok(())
+    }),
+    ("the layout is chosen on the controls page", || {
+        let mut r = Rig::world(0, 9, 11.0).at(FarmHouse, 5, 6, Dir::Down).device(Device::Xbox);
+        r.settle();
+        r.open(Menu::Controls);
+        for want in [1, 2, 3, 0] {
+            r.click_on("layout");
+            r.run(2);
+            want!(r.g.settings.layout == want, "layout {} instead of {want}", r.g.settings.layout);
+        }
+        // and without a pointer: down to it, and to the side
+        r.tap(Act::Back);
+        r.g.focus.mouse = false;
+        r.open(Menu::Controls);
+        r.run(2);
+        r.tap(Act::Down);
+        r.tap(Act::Right);
+        want!(r.g.settings.layout == 1, "the stick left it at {}", r.g.settings.layout);
         Ok(())
     }),
     ("keys and mouse both work in a shop", || {

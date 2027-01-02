@@ -119,10 +119,15 @@ pub fn run(cx: &mut Cx, w: &mut World, m: &Menu, mem: &mut Mem, st: &mut Setting
         Menu::Note(s) => note(cx, s),
         Menu::Controls => {
             let a = mid(cx, 404, 218);
-            if controls(cx, a, &mut mem.sub) {
+            let was = st.layout;
+            if controls(cx, a, &mut mem.sub, st) {
                 return Out::Go(Menu::Bag(Tab::System));
             }
-            Out::Stay
+            if st.layout != was {
+                Out::Save
+            } else {
+                Out::Stay
+            }
         }
         Menu::Updates => {
             let a = mid(cx, 380, 206);
@@ -304,7 +309,7 @@ fn bag(cx: &mut Cx, w: &mut World, tab: Tab, mem: &mut Mem, st: &mut Settings, u
     }
     cx.panel(a);
     if cx.inp.device.pad() || !cx.focus.mouse {
-        let k = (cx.inp.device.icon(Act::TabPrev), cx.inp.device.icon(Act::TabNext));
+        let k = (cx.inp.icon(Act::TabPrev), cx.inp.icon(Act::TabNext));
         cx.button_icon(a.x - 8, a.y - 14, k.0);
         cx.button_icon(a.x + 226, a.y - 14, k.1);
     }

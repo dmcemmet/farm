@@ -1,4 +1,5 @@
 //! Player preferences and where data is kept.
+use crate::{input::Device, layout::Layout};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -21,6 +22,8 @@ pub struct Settings {
     pub rumble: bool,
     pub text: u8,
     pub prompts: u8,
+    /// Which of `Layout::ALL` a controller follows.
+    pub layout: u8,
     /// Look for a newer version once a day.
     pub updates: bool,
     /// Fetch it too, without asking.
@@ -49,6 +52,7 @@ impl Default for Settings {
             version: String::new(),
             text: 1,
             prompts: 0,
+            layout: 0,
             lang: 0,
             she: false,
         }
@@ -78,6 +82,24 @@ pub fn sizes(screen: (i32, i32)) -> (i8, i8) {
     span(screen, 720)
 }
 impl Settings {
+    /// What the player says they hold, or else what they seem to.
+    pub fn device(&self, seen: Device) -> Device {
+        match self.prompts {
+            1 => Device::Keys,
+            2 => Device::Xbox,
+            3 => Device::PlayStation,
+            4 => Device::Deck,
+            5 => Device::Nintendo,
+            _ => seen,
+        }
+    }
+    /// The same for a controller that has just been used, whose buttons must do what the prompts say.
+    pub fn pad(&self, seen: Device) -> Device {
+        Some(self.device(seen)).filter(|d| d.pad()).unwrap_or(seen)
+    }
+    pub fn layout(&self) -> Layout {
+        Layout::of(self.layout)
+    }
     /// Screen pixels per pixel of the world, and of the interface.
     pub fn scales(&self, screen: (i32, i32)) -> (i32, i32) {
         let at = |d: i8, (lo, hi): (i8, i8)| auto(screen.1) + d.clamp(lo, hi) as i32;
