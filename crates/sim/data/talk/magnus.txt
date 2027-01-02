@@ -88,7 +88,7 @@ thx.love: [love]I tie a ribbon round everything that leaves here. And then someb
 ? It's a bit crooked. > +25 > So's every bunch that was ever picked by somebody who meant it. I can do you a straight one. You'd walk right past it.
 == The Wall :: Magnus told you that he used to fight at fairs.
 - You've been looking at my knuckles. It's all right. Everybody does, and then they ask me if it was an accident with a cart.
-- I fought at fairs, for money. Sixteen years. You paid a penny to come into the tent, and if you were still standing after three minutes with me, you got a pound. They called me the Wall.
+- I fought at fairs, for money. Sixteen years. You paid a penny to come into the tent, and if you were still standing after three minutes with me, you got ten gold. They called me the Wall.
 ? Were you good at it? > +25 > Sixty-one of them, and I never lost one. I used to think that that was something. Then I counted it up one night the other way round. It was sixty-one people that I'd knocked down.
 ? Did you like it? > +25 > I liked that it was the one thing nobody told me I was too big for. You'll do a lot, for that. ...Would you hand me the green string? Thanks.
 == White Lilies :: Magnus told you about the last man he ever hit.
@@ -128,7 +128,7 @@ thx.love: [love]I tie a ribbon round everything that leaves here. And then someb
 == Danny Takes the Good Chair :: Danny Crewe came to see Magnus.
 - He came on the Tuesday coach. I'd scrubbed the shop twice. I knew him straight away, and he walked right past me. He's only ever seen me from underneath.
 - He's deaf on one side. That was me. He told me so, and he said, 'It's my wife's side. She says that it saved the marriage.'
-? Did he forgive you? > +45 > I asked him. I'd practised it. He looked at me as if I'd asked him if he'd forgiven the weather. He said, 'Magnus, I'd a pound on me lasting three minutes. I've been cross about those thirty seconds for years. That's all I've been cross about.'
+? Did he forgive you? > +45 > I asked him. I'd practised it. He looked at me as if I'd asked him if he'd forgiven the weather. He said, 'Magnus, I'd ten gold on me lasting three minutes. I've been cross about those thirty seconds for years. That's all I've been cross about.'
 ? What did you do all day? > +45 > We did the buckets. He's got no idea how to hold a stem. I showed him. I had hold of his hand, to put his fingers right, and I thought, 'There. That's what it's for.'
 == The Seven-Year Lily :: Magnus gave you something that he'd been growing since you came.
 - Come round the back. Shut your eyes. No, open them, there's a step. Now shut them.

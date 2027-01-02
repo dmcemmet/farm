@@ -259,15 +259,20 @@ impl World {
                 _ => None,
             }
         }?;
-        // somebody indoors is behind a door, and that is what a map can show
-        let (mut at, mut hops) = (at, 0);
-        while !at.0.outdoor() && hops < 3 {
-            let w = static_map(at.0).warps.iter().min_by_key(|w| !w.to.outdoor())?;
-            at = tile(w.to, w.tx, w.ty)?;
-            hops += 1
-        }
-        Some(at)
+        at_the_door(at)
     }
+}
+
+/// Somebody indoors is behind a door, and that is what a map can show.
+pub fn at_the_door(mut at: (MapId, f32, f32)) -> Option<(MapId, f32, f32)> {
+    for _ in 0..3 {
+        if at.0.outdoor() {
+            break;
+        }
+        let w = static_map(at.0).warps.iter().min_by_key(|w| !w.to.outdoor())?;
+        at = (w.to, w.tx as f32 * TILE + 8.0, w.ty as f32 * TILE + 8.0)
+    }
+    Some(at)
 }
 
 pub fn date(d: u32) -> String {

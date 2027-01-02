@@ -87,7 +87,7 @@ thx.love: [love]Oh, now you've done it. I've gone right off the note.
 - I used to get them all in the one bath, and they'd be at it. Three songs, all at once. I'd say, 'Pick ONE!' And they'd each pick a different one.
 * She sings you a bit of all three, quickly, one after another. If you listen to them in the right way, they fit.
 ? They go together! > +25 > ...Do that again. No, you can't, it was me. WAIT. [surprised]They DO! Oh, the little MADAMS! Thirty years, and they never said!
-? Do they visit? > +25 > They say that it's a long way. It's nine miles. I've told them, there's a bath.
+? Do they visit? > +25 > They say that it's a long way. It's nine miles, by the canal. I've told them, there's a bath.
 == Bend Your Knees :: Joan taught a small boy to skate, and he forgot her.
 - He was nine. Round as a bun, with a scarf that his mother had tied at the back so that he couldn't get it off. He'd come down here to be by himself.
 - He fell over for two whole winters. I never saw anybody so cheerful about it. He used to apologise to the ice.
@@ -101,7 +101,7 @@ thx.love: [love]Oh, now you've done it. I've gone right off the note.
 ? You brought them back. > +35 > I carried them on my lap. Wil said that there was room in the hold. I said, 'They're a passenger.' He charged me for one.
 == The Other Side of the Wall :: Joan knew Bess Sallow for twenty years through a wall.
 - She'd laugh, and I'd bang on it. With a shoe. And she'd bang back. And then I'd have to go round, because you can't not know what it was.
-- I'd got a letter to her, half done. I was going to say that I was sorry we'd gone first. And then I had a card from Hobb. 'Bess died. All else well.'
+- I'd got a letter to her, half done. I was going to say that I was sorry we'd gone. And then I had a card from Hobb. 'Bess died. All else well.'
 * She picks up a shoe, and looks at it, and puts it down again.
 ? What would she say to you now? > +35 +hobb:15 > 'You took your TIME, Joan Withy.' And she'd have the kettle on before I'd got one foot in.
 ? Bang on it. > +35 +hobb:15 > - ...Shall I? // * She does, three times, as hard as she can. // * It's quiet. And then, a long way off across the green, somebody very carefully bangs back. // - [surprised]That's HOBB! He's found a shoe! [happy]Oh, she'd have laughed like a DRAIN!

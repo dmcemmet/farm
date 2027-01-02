@@ -128,7 +128,7 @@ greta.f.fen_low: Trzydzieści lat trzymała za zegarem klucz do kanału i w sobo
 gus.1: Gus nie pamięta niczego sprzed dnia, kiedy Dot znalazła go na plaży. Czasem czuje smołę i pomarańcze, a potem zapach znika.
 gus.2: Nettie odnalazła statek, który zaginął tamtej zimy: „Nagietek”, z ładunkiem pomarańczy. Kucharz nazywał się A. Costa.
 gus.3: Na tym statku było dziewięć osób, a na plażę dotarł tylko on.
-gus.4: Napisał do portu, z którego wypłynęła, czy ktoś nie zna głośnego kucharza na literę A.
+gus.4: Napisał do portu, z którego wypłynął „Nagietek”, czy ktoś nie zna głośnego kucharza na literę A.
 gus.5: Ma siostrę, Rosę. Ma na imię Augustin, a chochla z napisem „Gus” była jego.
 gus.6: Rosa przyjechała i ugotowała ryż ich matki. Przypomniały mu się niebieskie drzwi w słońcu i to wystarczyło.
 gus.7: Stracił smak i to dlatego gulasz był taki ostry.

@@ -60,6 +60,9 @@ A translation is a Polish person saying what the English person meant. Translate
 - Names follow a case table at the top of `ui.txt` (`@ Silas Silasa ...`). A new neighbour needs a row.
 - Names of places and powers are fixed: Szeptobór, Pomrok, Esencja, migot, Wysoka Latarnia, Zęby, Strażniczki z Dołu, tamta Noc.
 - A number that the game fills in agrees with its noun: `{0} {0?dzień|dni|dni}`.
+- Money is `g`, right after the number, in both languages: `200g`. Never „zł” or „korony”. In speech it can be „sztuk złota”. A test checks for „zł”.
+- The player's bag is always „plecak”. „Torba” is somebody else's, like the postman's.
+- An ending goes in braces only where the word stops: `przeczytał{em|am}`, never `przeczytałem{|am}`. A test checks it.
 - **One English sentence has one Polish one**, everywhere. A test checks it. If two people need different words for it, change the English.
 - Anything put together by the code is translated whole and filled in afterwards, never the other way round: `"Morning, {}."` has an entry, `"Morning, Greta."` has none.
 - Quotes are „…”, a dash is –, and nothing ends in a space.

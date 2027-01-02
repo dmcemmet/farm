@@ -85,7 +85,7 @@ hot: Walk on the shady side, dear. Nobody's in a hurry on the shady side.
 rare+!f.hush_open: Don't play near the thorns, dear. ...Now, why did I say that? You're a grown farmer.
 f.hush_done: I've been back to see her wall, dear. I told it about the soup. There's no need for it to be a big thing.
 f.hunter_done: I hope that somebody made that poor woman a cup of tea. Three hundred years, dear. I can't get through a morning.
-f.hunter_stays: She was under my grandmother's feet all that time, dear, and nobody offered her a biscuit. I've taken her a tin. I've taken her two.
+f.hunter_stays: She was under that lady's feet all that time, dear, and nobody offered her a biscuit. I've taken her a tin. I've taken her two.
 f.fen_done: Old Mrs Teal taught me to knit, dear. I'd been telling everybody that I picked it up by myself.
 f.fen_low: Mrs Teal's gate still squeaks, dear. I'd know it anywhere. I stood there and squeaked it until my arm got tired.
 f.built_reed_withy: Joan Withy came to ask me for the second verse. I sang it to her, dear. She went quite pink. I'd forgotten that she could.
