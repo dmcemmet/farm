@@ -292,7 +292,7 @@ impl World {
     }
     fn shut_gate(&mut self) {
         if self.flag("sluice_shut") {
-            return self.toast("It's shut. There's a drip, and then nothing, and then you notice that it's the same drip.");
+            return self.toast("It's shut. There's one more drip, and then it's quiet.");
         }
         if !self.flag("eel_gone") {
             return self.toast(

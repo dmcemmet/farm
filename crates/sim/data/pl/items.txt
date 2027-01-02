@@ -67,7 +67,7 @@ wild_strawberry: Poziomka | Wielka jak koralik, a warta dziesięciu truskawek.
 honeyberry: Jagoda kamczacka | Pierwszy owoc w roku. Ptaki też o tym wiedzą.
 field_poppy: Mak polny | Gubi płatki, gdy tylko zaczniesz być z niego dumny.
 foxglove: Naparstnica | Naparstek dla lisa. Patrzeć, nie lizać.
-bilberry: Borówka czarna | Kto je zbiera, wypiera się z granatowymi ustami.
+bilberry: Borówka czarna | Kto ją zbierał, wypiera się z granatowymi ustami.
 wild_cherry: Dzika czereśnia | Więcej pestki niż owocu, a i tak warto się wspinać.
 heather: Wrzos | Gałązka w kieszeni na szczęście. Dwie dla pszczół.
 aster: Aster | Kwitnie jeszcze, gdy wszystko rozsądne już się schowało.
@@ -75,7 +75,7 @@ crab_apple: Dzikie jabłko | Tak kwaśne, że prostuje włosy.
 rose_hip: Owoc dzikiej róży | To, co dzika róża robi po wakacjach.
 sloe: Tarnina | Poczekaj na pierwszy mróz, a potem jeszcze trochę.
 winter_aconite: Rannik zimowy | Żółty guzik na białym płaszczu.
-witch_hazel: Oczar | Kwitnie wstążkami w styczniu, z czystej przekory.
+witch_hazel: Oczar | Kwitnie wstążkami w środku zimy, z czystej przekory.
 rowan_berry: Jarzębina | Sadzona przy furtce, by zły los trzymał się z daleka.
 medlar: Nieszpułka | Dojrzała dopiero wtedy, gdy wygląda jak pomyłka.
 egg: Jajko | Jeszcze ciepłe.
@@ -95,7 +95,7 @@ cheese: Ser | Dojrzewał w piwnicy w Wickmere.
 goat_cheese: Kozi ser | Kruchy, świeży i dumny.
 mayo: Majonez | Tak gęsty, że łyżka stoi.
 duck_mayo: Kaczy majonez | Tak tłusty, że trzeba usiąść.
-cloth: Płótno | Utkane na domowym krośnie.
+cloth: Tkanina | Utkane na domowym krośnie.
 jam: Dżem | Lato pod pokrywką.
 wine: Wino | Daj mu czas, a odda go z nawiązką.
 juice: Sok | Wyciśnięty dziś rano.

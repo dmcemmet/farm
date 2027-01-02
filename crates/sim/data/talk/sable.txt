@@ -103,7 +103,7 @@ thx.love: [love]I was thinking about one of these this morning. You didn't hear 
 ? She's the doctor, Sable. > +10 +linnea:20 > ...Hm. A brave thing to say to a woman with this many jars. I shall consider it.
 == Opened :: Sable opened the letters. They weren't what she expected.
 - I opened them. All nineteen. I'd put it off for four years, and then I did it standing up, in my nightgown, with a toast fork.
-- The first eleven letters are awful. But the next seven are from my old teacher, and he believed me. All this time, he's been asking me to write back.
+- The first eleven letters are awful. But the last eight are from my old teacher, and he believed me. All this time, he's been asking me to write back.
 ? Write to him tonight. > +30 > I've begun. It says 'Dear Professor' and then there's a blot. It's an honest blot.
 ? How do you feel? > +35 > [sad]Loved, and very stupid. It's a horrid combination. Would you stay while I'm both?
 {sable_peace}- Linnea has offered to post it for me. We've discovered that we both hate the same marmalade. It's a beginning.
@@ -119,7 +119,7 @@ thx.love: [love]I was thinking about one of these this morning. You didn't hear 
 ? Are you scared now? > +35 > Now? No. It's odd. I put it on this morning purely because it's a good hat.
 ? It suits you. > +35 > [love]She'd have liked you. She'd have said something dreadful first, and then she'd have fed you.
 == An Apprentice, Regrettably :: Linnea and Sable are teaching the town first aid together.
-- Linnea wants us to teach a joint class, with her bandages and my herbs. I told her that I'd sooner eat the hat. ...It's on Thursday.
+- Linnea wants us to teach a joint class, with her bandages and my herbs. I told her that I'd sooner eat the hat. ...We held it on Thursday.
 - Nineteen people came to the class. NINETEEN! And one of them asked a good question. I felt something in my chest, and I believe it was joy. Ghastly.
 ? You're a good teacher. > +35 +linnea:20 > I'm frightening, and I'm accurate. It turns out that's most of teaching.
 ? What was the question? > +30 > 'How do you know when to stop worrying?' I said that I'd let them know when I found out, and Linnea laughed. She's got quite a nice laugh. Don't repeat that.
@@ -127,7 +127,7 @@ thx.love: [love]I was thinking about one of these this morning. You didn't hear 
 - The Professor's coming on Thursday. He's eighty-one, and he's coming all this way to see my house. I've cleaned it twice, and I've insulted it once.
 - What if he looks at all this and sees a waste? A clever girl, in a bog, with newts.
 ? He'll see you happy. > +40 > * On Friday you find them both asleep in the garden, in their chairs, with their faces turned to the sky. // - He said, 'So this is where you found it.' He didn't mean the star.
-? Show him the telescope first. > +35 > I did. He wept. Then he told me the lens was dirty. He hasn't changed a bit. I'm so very happy.
+? Show him the telescope first. > +35 > * You look in again on Friday, and she has been crying too. // - I did. He wept. Then he told me the lens was dirty. He hasn't changed a bit. I'm so very happy.
 == The Bad Night :: Sable had a night when the stars didn't help.
 - I couldn't sleep. I went up to look at the sky, and for the first time it only seemed large.
 - One gets so used to being clever. It's no help at all at four in the morning.

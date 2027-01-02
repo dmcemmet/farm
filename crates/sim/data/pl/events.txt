@@ -329,7 +329,7 @@ Dot prosiła, żebym z nią porozmawiał o bojlerze. Walczyłem z takimi, co mia
 Mają w muzeum mój grzebień. Leży w szklanym pudełku i świeci na niego lampka. Na karteczce jest napisane: „Chochla albo broń”.
 Dostałam go od ciotki. | Juniper o tym wie? | Chcesz go z powrotem?
 Tak. Zrobiła się całkiem biała. Potem prosiła, żebym powtórzyła wszystko jeszcze raz, powoli, bo chce zapisać. A potem zapytała, czego używaliśmy zamiast chochli.
-Powiedziałam, że chochli. Musiał usiąść.
+Powiedziałam, że chochli. Musiała usiąść.
 Długo się zastanawia.
 Nie. Ma swoją lampkę. Kiedy był mój, nikt mu nie świecił.
 Wisi tam też portret jej ojca. Opowiedziała mu o kranach.
@@ -545,7 +545,7 @@ Opiekuję się wszystkimi. Nie zauważyłam, że po drugiej stronie też ktoś j
 [emeric_2]
 Ty. Szczypce. Trzymaj to. Nie upuść.
 Spokojnie. Dobrze. Ręka ci nawet nie drgnęła. | W środku cały czas drżę. | A co robimy?
-Heh. To jest nas dwoje.
+Heh. To jest nas {dwóch|dwoje}.
 Zawias. ...Ozdobny zawias. Z taką małą różą. Nie mów babci.
 [emeric_6]
 Źródła są dobre na oparzenia. I do myślenia. W tym drugim nie jestem za dobry.
@@ -1292,7 +1292,7 @@ Ja bym chciał trzymać pędzel, jeśli można. Na wysokości mam pewną rękę.
 Do wieczora ma z powrotem swoją nazwę, wymalowaną na biało. Wypływa z odpływem. A gdy kapitan Wray kręci sterem, obraca się jak dziewczyna na zabawie.
 [hill_comes]
 Ze ścieżki na górnym końcu farmy dobiega czyjś głos. Uprzejmie prosi kogoś, żeby przestał jeść mapę.
-Och, jak to dobrze. Dzień dobry. Szukam winnicy. Powinna być dokładnie tutaj. „Jedenaście tarasów, owocujące”. Jest na to pieczątka.
+Och, jak to dobrze. Dzień dobry. Szukam winnicy. Powinna być dokładnie tutaj. „Jedenaście tarasów, owocujących”. Jest na to pieczątka.
 Patrzycie oboje w górę zbocza. Wznosi się stopniami, a na każdym stopniu są same jeżyny.
 Trochę mi głupio pytać. Ale jak wygląda winorośl? | Chyba tak. Tam, pod jeżynami. | Nie tak. To jest koza.
 Pod... a. Aha, rozumiem. Wszędzie?
@@ -1513,7 +1513,7 @@ Ile ja miałam lat za pierwszym razem? Dziewięć. Odile miała jedenaście i tr
 Nigdy nikogo nie pytałam. Nie wiem, kim trzeba być. | Trzeba chcieć. | Trzeba mieć kogoś, kto potrzyma za spódnicę.
 No tak. Stoi tu od czwartej.
 Ja mogę. Chwyt mam dobry. Robiłem w przewozach.
-Jest sto trzydzieści stopni. Przez całą drogę słychać, jak liczy na głos. Jej wychodzi sto dwadzieścia osiem.
+Jest sto dziewięć stopni. Przez całą drogę słychać, jak liczy na głos. Jej wychodzi sto siedem.
 Zapala się trochę za szybko, jakby ktoś kazał komuś robić to powoli, a ten ktoś nie mógł się doczekać. Światło idzie przez wodę, zawraca i przechodzi po wszystkich dachach.
 Zapalałam ją, bo mi kazali. Potem zapalałam, bo się bałam. A potem zapaliliście ją ze mną i byłam już taka zmęczona.
 Ale żeby ktoś ją zapalił i się przy tym ŚMIAŁ, tego jeszcze nie było. Słychać ją było aż tu?

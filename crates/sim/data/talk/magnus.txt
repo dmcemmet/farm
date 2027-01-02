@@ -112,7 +112,7 @@ thx.love: [love]I tie a ribbon round everything that leaves here. And then someb
 == The Man Who Wanted a Go :: Somebody came to the inn to fight Magnus.
 - There was a sailor in the inn, on Friday. He was a big lad. He'd heard about the Wall, from his dad. He put his money on the table, and he took his coat off, and everything went quiet.
 - I thought about it. I won't tell you that I didn't. My feet moved, all on their own. They went to where they used to go.
-? What did you say to him? > +40 > I said, 'What's your mother's favourite flower?' He hadn't got an answer ready for that. He stood there with his sleeves rolled up. Then he said, 'Sweet peas.' And then he said that he'd not written to her since March.
+? What did you say to him? > +40 > I said, 'What's your mother's favourite flower?' He hadn't got an answer ready for that. He stood there with his sleeves rolled up. Then he said, 'Sweet peas.' And then he said that he'd not written to her since the spring.
 ? I'm glad that you didn't. > +40 > So am I. Gus had picked up a ladle. Silas had got hold of a chair leg. Fifty-odd people in that room, and every one of them had moved to stand on my side. I've never had that. In the tent, they were always all on the other one.
 == The Graves That Nobody Does :: Magnus took you with him on a Sunday.
 * He has a bucket in each hand, with a bit of everything in them. He walks between the stones without having to look for the way.

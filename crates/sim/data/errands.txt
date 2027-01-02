@@ -451,7 +451,7 @@ notice: Wanted: somebody with a cloth and a bit of patience. I've a parcel here 
 - That's the very thing. The paper's gone to lace. It's been round and round the coast for years, this one. It's got 'NOT HERE' on it in four different hands.
 - All that I can read is 'Wickmere', and 'the one with the cold'. Bettany knows who's poorly before they do. Would you ask her?
 > talk bettany :: Ask Bettany who 'the one with the cold' is.
-- That could be anybody. It could be everybody, in February. How old is it?
+- That could be anybody. It could be everybody, in winter. How old is it?
 - ...As old as that? Then I wouldn't know, love. I wasn't here. But Cass would. Take it to Cass. And go gently. He had a cold once, and he's never quite got over it.
 > talk cass :: Take the parcel to Cass.
 - 'The one with the cold.' ...That's my brother's writing. He must've posted it from Saltreach. The same day.
@@ -736,7 +736,7 @@ notice: Hobb has written out everybody who was on the roofs. Somebody has to rea
 - [sad]Joan Withy taught me to skate. I've told people that nobody taught me. I was PROUD of it.
 - They rang for a boat, you say. Then they shall have a boat. Ask Nettie. I'll start on the lamps.
 > talk nettie :: Tell Nettie that somebody rang for a boat.
-- A boat? I HAD a boat. I had her out, that night. I was off the Head lookin' for the Margery, and there was a bell goin', behind me. Inland.
+- A boat? I HAD a boat. I sat in her half that night, tied up, with the rope in me hand. And there was a bell goin', behind me. Inland.
 - I thought, 'That's never a bell. There's no bell inland.' And then I thought nothin' at all.
 * She puts her hat on. She takes it off, looks into it, and puts it on again.
 - Right. What's thirty years? I'll row it. ...What d'ye mean, it's FROZEN?

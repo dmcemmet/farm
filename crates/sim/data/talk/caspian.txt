@@ -109,7 +109,7 @@ thx.love: [love]I had a joke ready, and it's gone. Look what you've done. Thank 
 ? What do you call it? > +35 > 'One Night in Wickmere.' It's my best joke. It'll take them years to notice.
 == His Sister's Visit :: Caspian's sister came to stay, and she told the true stories.
 - My sister came! She's been here for four days! She's told EVERYONE about the goat!
-- She has all of my faults, and none of my charm. I adore her. She's asked if the 'baron' was our Uncle Pell. He was. He was a grocer.
+- She has all of my faults, and none of my charm. I adore her. She's asked if the 'baron' was our Uncle Mortimer. He was. He was a grocer.
 ? So you did outwit someone. > +35 > I stole a pear. I was six. It got away from me rather, in the telling.
 ? Has she forgiven you? > +40 > She brought my old blanket. She'd washed it. I made a joke, and she waited until it was finished, and then she just held on to me.
 == The Broken String :: Caspian hurt his hand and is afraid he won't play again.

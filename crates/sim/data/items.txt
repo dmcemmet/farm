@@ -82,7 +82,7 @@ crab_apple|Crab Apple|Forage|50|10|fruit|d8a43c|7a9c48|Sour enough to straighten
 rose_hip|Rose Hip|Forage|56|18|berries|d84c30|f4a878|What the wild rose does after its holidays.
 sloe|Sloe|Forage|58|6|berries|3c4460|8490b0|Wait for the first frost, then wait a bit more.
 winter_aconite|Winter Aconite|Forage|58|-15|flower|f4cc3c|8cb050|A yellow button on a white coat.
-witch_hazel|Witch Hazel|Forage|70|0|flower|e8b43c|a04c34|It flowers in ribbons, in January, to be awkward.
+witch_hazel|Witch Hazel|Forage|70|0|flower|e8b43c|a04c34|It flowers in ribbons, in midwinter, to be awkward.
 rowan_berry|Rowan Berry|Forage|54|12|berries|e0542c|f8b080|Planted by the gate to keep bad luck out.
 medlar|Medlar|Forage|76|24|fruit|a8743c|6c5030|Not ripe until it looks like a mistake.
 egg|Egg|Animal|50|20|egg|fff4e4|e8d0b0|Still warm.

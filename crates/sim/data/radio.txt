@@ -19,7 +19,7 @@ A dry day tomorrow. Good for washing, hay, and saying you'll paint the gate. = J
 Tomorrow: sun, and not a cloud worth naming. = Jutro słońce i ani jednej chmury wartej wzmianki.
 Bright tomorrow. Nothing will water your field but you. = Jutro jasno. Pola nie podleje nikt poza wami.
 Fair skies tomorrow. If it rains, I was never here. = Jutro pogodnie. Jeśli spadnie deszcz, to mnie tu nie było.
-Tomorrow will be clear enough to see the mail boat being late. = Jutro będzie tak czysto, że zobaczycie, jak spóźnia się statek z pocztą.
+Tomorrow will be clear enough to see the mail boat being late. = Jutro powietrze będzie tak przejrzyste, że zobaczycie, jak spóźnia się statek z pocztą.
 Dry and settled tomorrow, which is more than I can say for my chair. = Jutro sucho i stabilnie, czego nie mogę powiedzieć o moim krześle.
 [sun.spring]
 A mild, clear day tomorrow. The frogs are already at it. = Jutro łagodnie i pogodnie. Żaby już zaczęły.
@@ -34,7 +34,7 @@ Low gold sun tomorrow, and a nip in the morning. = Jutro niskie, złote słońce
 Clear tomorrow. You'll hear every leaf land. = Jutro pogodnie. Usłyszycie każdy spadający liść.
 Fine tomorrow. A day to get things in before the weather remembers what month it is. = Jutro ładnie. Pora pozbierać, co trzeba, zanim pogoda przypomni sobie, jaki mamy miesiąc.
 [sun.winter]
-Cold and very clear tomorrow. The light's thin, but it's there. = Jutro mroźno i bardzo czysto. Światło jest liche, ale jest.
+Cold and very clear tomorrow. The light's thin, but it's there. = Jutro mroźno i bezchmurnie. Światło jest liche, ale jest.
 No snow tomorrow. Blue sky, white ground, red noses. = Jutro bez śniegu. Niebieskie niebo, biała ziemia, czerwone nosy.
 Bright tomorrow, for what there is of the day. Be home by lamplight. = Jutro jasno, przynajmniej dopóki trwa dzień. Wróćcie, nim zapalą lampy.
 [rain]
@@ -119,7 +119,7 @@ Winter's nearly through. Buy your spring seeds while you can still feel sensible
 A few more days of snow, then mud, then flowers. Hold on. = Jeszcze kilka dni śniegu, potem błoto, potem kwiaty. Wytrzymajcie.
 [fest.sprig]
 Straw dolls are being plaited all over Wickmere, and nobody will say where they'll be hidden. = W całym Wickmere plecie się słomiane laleczki i nikt nie chce zdradzić, gdzie będą schowane.
-Walk round the town before the Sprig Festival. It helps to know its corners. = Przed świętem przejdźcie się po miasteczku. Dobrze znać jej zakamarki.
+Walk round the town before the Sprig Festival. It helps to know its corners. = Przed świętem przejdźcie się po miasteczku. Dobrze znać jego zakamarki.
 Whoever finds enough dolls goes home with strawberry seeds. That's all I'm allowed to say. = Kto znajdzie dość laleczek, wraca z nasionami truskawek. Tyle mi wolno powiedzieć.
 [eve.sprig]
 It starts at nine in the morning. Run for the dolls, and wear shoes that agree with you. = Zaczyna się o dziewiątej rano. Po laleczki trzeba biec, więc włóżcie wygodne buty.
@@ -181,10 +181,10 @@ Silver, gold and lucent crops sell for more. Skill and compost are what make the
 Fruit trees need no water. Plant them in the open, wait three weeks, and then shake them. = Drzewa owocowe nie potrzebują podlewania. Posadźcie je na otwartej trawie, poczekajcie trzy tygodnie i potrząśnijcie.
 An old fruit tree gives better fruit than a young one. It's the only thing here that improves with age. = Stare drzewo daje lepsze owoce niż młode. Tylko ono z wiekiem zyskuje.
 Leave space between your beds. You'll want to walk there, and so will your sprinklers. = Zostawcie miejsce między grządkami. Przyda się na przejście i na zraszacze.
-Old paths in the way? A pickaxe lifts them, and a hoe goes straight through. = Stare ścieżki przeszkadzają? Kilof je zdejmie, a motyka przejdzie na wylot.
+Old paths in the way? A pickaxe lifts them, and a hoe goes straight through. = Stare ścieżki przeszkadzają? Kilof je zdejmie, a motyka od razu przekopie.
 A bed before midnight is worth two breakfasts. Stay up later and you'll wake up tired. = Łóżko przed północą jest warte dwóch śniadań. Kto siedzi dłużej, budzi się zmęczony.
 At two in the morning somebody will carry you home, and they'll take their fee from your purse. = O drugiej w nocy ktoś zaniesie was do domu i sam sobie zapłaci z waszej sakiewki.
-Food gives back strength and health. Keep a loaf in your bag, even if you aren't hungry. Especially then. = Jedzenie przywraca siły i zdrowie. Noście w torbie bochenek, nawet bez głodu. Zwłaszcza bez głodu.
+Food gives back strength and health. Keep a loaf in your bag, even if you aren't hungry. Especially then. = Jedzenie przywraca siły i zdrowie. Noście w plecaku bochenek, nawet bez głodu. Zwłaszcza bez głodu.
 Paving is quicker underfoot than grass. Lay a path to wherever you go most. = Po bruku chodzi się szybciej niż po trawie. Ułóżcie ścieżkę tam, dokąd chodzicie najczęściej.
 Whatever you put in the box by the house is paid for in the morning. No haggling, no queue. = Za wszystko ze skrzyni przy domu płacą rano. Bez targowania, bez kolejki.
 Shipping goods helps the town as well as you. Somebody has to keep a harbour open. = Wysyłka towarów pomaga i wam, i miasteczku. Ktoś musi utrzymać port.
@@ -256,7 +256,7 @@ A child of six asks who paints the lighthouse. The answer is Fergus, and he'd li
 Found on the shingle: a bottle with a letter in it. It says 'Please ignore the last bottle.' = Na żwirze znaleziono butelkę z listem. Napisano w nim: „Proszę nie zważać na poprzednią butelkę”.
 The Saltcote choir is looking for a tenor. They had one. He was here a minute ago. = Chór z Saltcote szuka tenora. Mieli jednego. Jeszcze przed chwilą tu był.
 A listener has grown a carrot in the shape of her uncle. Her uncle has asked us not to describe it. = Słuchaczka wyhodowała marchew w kształcie wujka. Wujek prosił, by jej nie opisywać.
-Hobday's Umbrellas: guaranteed against sunshine. = Parasole Hobdaya: gwarancja na słoneczną pogodę.
+Hobday's Umbrellas: guaranteed against sunshine. = Parasole Hobdaya: słońca nie przepuszczą, gwarantujemy.
 A correction. Yesterday we said the ferry had sunk. It had only sat down. = Sprostowanie. Wczoraj podaliśmy, że prom zatonął. On tylko usiadł.
 A listener asks how to stop a cat sitting on the newspaper. Buy two newspapers. Get two cats. = Słuchacz pyta, jak oduczyć kota siadania na gazecie. Kupić dwie gazety. Wziąć dwa koty.
 The bridge at Fold is closed for repairs. The river is open as usual. = Most w Fold zamknięty z powodu remontu. Rzeka czynna jak zwykle.

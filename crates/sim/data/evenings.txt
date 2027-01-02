@@ -4,7 +4,7 @@
 maren: [happy]I brought driftwood for the fire, because I can't cook. Smell it. It burns blue. = [happy]Gotować nie umiem, więc mam drewno do kominka. Wyrzucone przez morze. Pali się na niebiesko.
 maren: Nettie eats standing up, so that she can get to the boat. I've been sitting down for a whole quarter of an hour. I feel like a duchess. = Nettie je na stojąco, żeby mieć bliżej do łodzi. A ja siedzę już cały kwadrans. Czuję się jak księżna.
 [supper.rowan]
-rowan: I, um. I made you a spoon. It's for stirring. Most of them are. = Ja, no... mam dla was łyżkę. Do mieszania. Jak to łyżka.
+rowan: I, um. I made you a spoon. It's for stirring. Most of them are. = Ja, no... mam dla ciebie łyżkę. Do mieszania. Jak to łyżka.
 rowan: At home we don't talk at supper. We pass things. Dad passes me the salt when he's proud. I had a lot of salt last winter. = U nas przy kolacji się nie gada, tylko podaje. Jak tata jest ze mnie dumny, podaje mi sól. Zeszłej zimy było bardzo słono.
 [supper.sable]
 sable: Don't get up. I've brought a candle, and a jar. Don't open the jar. It's a present. = Nie wstawaj. Mam świecę i słoik. Słoika nie otwieraj. To prezent.
@@ -117,7 +117,7 @@ varley: I had intended to bring a lamp. And then I thought that, of all the hous
 varley: I had a cook in the city, and a long table. One can hear oneself chewing at a long table. Might I have the end of the bread? = W mieście miałem kucharza i długi stół. Przy długim stole słychać, jak człowiek żuje. Czy mogę dostać piętkę?
 [supper.silas]
 silas: I can't stop long. They're all lit, but I like to be near them. I'll stay till the kettle. = Na długo nie mogę. Wszystkie się palą, ale wolę być blisko. Posiedzę do herbaty.
-silas: Winnie would have asked you for the recipe, and never made it. She had a whole drawer of them. It was how she said thank you. = Winnie poprosiłaby o przepis i nigdy by tego nie zrobiła. Miała ich całą szufladę. Tak mówiła dziękuję.
+silas: Winnie would have asked you for the recipe, and never made it. She had a whole drawer of them. It was how she said thank you. = Winnie poprosiłaby o przepis i nigdy by tego nie zrobiła. Miała ich całą szufladę. Tak mówiła „dziękuję”.
 [supper.magnus]
 magnus: These are from the back of the shop. The front ones are for people who need cheering up. You get the good ones. = Te są z zaplecza. Z przodu stoją dla tych, których trzeba pocieszyć. Ty dostajesz te dobre.
 magnus: I talk to them while I water, and then I come home and I've nothing left to say. It's nice to be told something for once. Go on. What did you plant? = Mówię do nich przy podlewaniu, a potem wracam do domu i nie mam już o czym. Miło, gdy ktoś opowiada mnie. No, mów. Co tam posadzone?

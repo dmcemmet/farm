@@ -130,7 +130,7 @@ f.built_press: Whoever built that press house knew what he was at. All that I di
 ? Do you ever stay past ten? > +50 +ottilie:20 > [happy]That's between me, her, and the tide table.
 == A Bench for Two :: Rowan asked his father to do something difficult.
 - The boy came in, in his good shirt. He said, 'Dad, I'd like to use Mum's bench, for my pupils.' So there'd be children on it, with chisels.
-- I looked at that bench. There's not a scratch on it. I've kept it that way for nearly twenty years.
+- I looked at that bench. There's not a scratch on it. I've kept it that way all these years.
 ? What did you say? > +50 +rowan:20 > I took a chisel, and I put a dent in it. Right in the middle. I said, 'There. That's the first one. Now they won't be scared of it.' And then I went and I had a look at the woodpile, for a while.
 ? It's what she'd want. > +50 +rowan:20 > She'd have hated it clean. I always knew that. It wasn't clean for her. It was clean for me. ...It's got glue all over it now. It's never looked better.
 == Level :: Ten years on, Bram walks round your house.

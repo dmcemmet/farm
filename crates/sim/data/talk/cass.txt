@@ -81,7 +81,7 @@ thx.like: [happy]Yeah. Good.
 thx.like: [happy]You didn't have to. ...Don't take it back, though.
 thx.love: [love]I'll... just stand here a bit. If that's all right.
 == The Second Oar :: Cass rows a boat with one oar that nobody uses.
-- There's two oars in the boat, and I only need the one pair. You'll have seen the other one. It's got a D on it.
+- There's two oars in the boat, and I only need the one. You'll have seen the other. It's got a D on it.
 ? Who's D? > +25 > That's Davy, my brother. He rowed bow, and he was rubbish at it, because he'd stop to look at things. ...I still leave a gap, for when he'd stop.
 ? I can row. > +30 > * He looks at you for a long time. Then he hands you the oar with the D on it. You row out, and you row back, and neither of you says a thing. // - Mm. ...You stop to look at things.
 == What Happened to Davy :: Cass tells you about the last time he saw his brother.

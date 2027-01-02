@@ -1,7 +1,7 @@
 a: Sit down before you fall down, love. What are you having?
 a: House rules. Wipe your feet, mind your manners, and nobody goes to bed hungry. That's the lot.
 a: I've been on my feet since five. If I stop, I'll take root.
-a: You look like a pie person. | I am. > +5 > I knew it! After twenty-six years behind this bar, I can tell a pie person from the door. | More of a soup person. > +5 > [surprised]Soup? I'd have put money on you being a pie person. I must be losing my touch. Well, soup it is, love.
+a: You look like a pie person. | I am. > +5 > I knew it! After thirty years behind this bar, I can tell a pie person from the door. | More of a soup person. > +5 > [surprised]Soup? I'd have put money on you being a pie person. I must be losing my touch. Well, soup it is, love.
 a: That bell by the bar's for buying a round. Don't lean on it unless you mean it. The mayor leaned on it once.
 a: If you can't find somebody, ask me. If you don't want to be found, tip me.
 a: The beds upstairs are clean, the walls are thin, and Caspian hums. You've been warned.

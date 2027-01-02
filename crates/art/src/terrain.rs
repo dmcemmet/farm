@@ -135,6 +135,15 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
             plain[(ty * m.w + tx) as usize] = hard(c) || (-2..=2).all(|a| (-2..=2).all(|b| at(tx + a, ty + b) == c))
         }
     }
+    // a path runs true where it meets a flight of steps
+    let flights: Vec<_> = m.props.iter().filter(|p| outdoor && p.kind == "ladder").collect();
+    let calm = |x: i32, y: i32| {
+        let near = |p: &&sim::map::Prop| {
+            let (cx, cy) = (p.x * 16 + p.w * 8, p.y * 16 + 8);
+            ((x - cx).abs() - p.w * 8).max((y - cy).abs() - 12)
+        };
+        flights.iter().map(near).min().map_or(1.0, |d| (d as f32 / 36.0).clamp(0.08, 1.0))
+    };
     rows(&mut t, w, threads, |y, t| {
         for x in 0..w {
             let c = at(x / 16, y / 16);
@@ -165,7 +174,7 @@ fn bake_on(m: &Map, season: usize, threads: usize) -> Img {
             } else if trim {
                 0.3
             } else {
-                1.0
+                calm(x, y)
             };
             let (fx, fy) = ((x as f32 + 0.5 + wx * k) / 16.0, (y as f32 + 0.5 + wy * k) / 16.0);
             let (tx, ty) = (fx.floor() as i32, fy.floor() as i32);

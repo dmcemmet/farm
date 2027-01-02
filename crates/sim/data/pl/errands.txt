@@ -7,7 +7,7 @@ Tylko że to na nic, dopóki ktoś mi nie powie, co robię źle. Ottilie zna wsz
 Zapytaj Ottilie, o czym zapomniała Maren.
 Ona cię przysłała, tak? Mogła przyjść sama. To osiemdziesiąt kroków.
 Powiedz jej, że kadłub potrzebuje dwóch warstw, nie jednej, i czerpaka. Powie, że czerpak ma. Ma puszkę po zupie.
-Zanieś Maren 10 żywic na drugą warstwę.
+Zanieś Maren 10 porcji żywicy na drugą warstwę.
 To bardzo porządna puszka po zupie.
 ...Dwie warstwy. Mama zawsze mówiła, że jedna. Cały czas robię tak, jak ona kazała.
 No dobrze. Niech będą dwie. Kłóciłaby się, a potem położyłaby drugą, gdy nikt nie patrzy.
@@ -77,7 +77,7 @@ Nie da się skończyć na Wickmere. Oczywiście, że się nie da. To nie jest k�
 [stock]
 Najniższa półka
 W przychodni brakuje: mniszka lekarskiego (korzeń i liść). Proszę go umyć. Proszę umyć siebie. - dr L. Frost
-Przynieś Linnei 3 mniszki.
+Przynieś Linnei 3 mniszki lekarskie.
 Umyte. Umyte! Nie masz pojęcia, jakie to rzadkie.
 Potrzebuję dawnych proporcji tego toniku. Moje książki się ze sobą kłócą. Książki Sable nigdy, co jest irytujące. Zapytasz ją za mnie? Możesz powiedzieć, że to twój pomysł.
 Zapytaj Sable o proporcje.
@@ -101,7 +101,7 @@ Możesz jej powiedzieć, że czuję się dobrze.
 [beans]
 Sprawa publiczna (fasola)
 Pan na końcu grządki z fasolą będzie wdzięczny za radę i trochę nawozu. Głównie za to drugie. - B. Quill
-Przynieś Barnaby'emu 5 nawozów.
+Przynieś Barnaby'emu 5 porcji żyznego kompostu.
 Ach! Znakomicie. Czytałem, że trzeba go „wdeptać”. No to po nim chodziłem. Czy to dobrze?
 Przydałaby mi się druga opinia w sprawie kaczek. Hollis zna się na zwierzętach. Zapytasz go, czy kaczka potrafi chować urazę?
 Zapytaj Hollisa, czy kaczki chowają urazę.
@@ -113,7 +113,7 @@ Zrobię to dziś wieczorem. Włożę stare buty.
 [wool]
 Czerwona, jeśli jest
 Poproszę wełnę, kochani. Miałam trochę. Jest albo w kocie, albo w czajniku. - Hesper
-Przynieś Hesper 2 wełny.
+Przynieś Hesper 2 sztuki wełny.
 Jaka mięciutka! A czyja to owca? Chciałabym jej podziękować.
 Wiesz, Edda ma czerwoną farbę. Trzyma ją na lepsze okazje. Poproś ją o łyżkę. Powiedz, że na ten ładny koniec szalika.
 Poproś Eddę o łyżkę czerwonej farby.
@@ -196,7 +196,7 @@ Sprawa zamknięta. Ja też położę kamyk. Tego nie zapisuję. Nic nie widzia{�
 [pie]
 Drzwi do zrobienia
 Potrzebna glina. Do spoin w kominie. Nie do pogawędek. - B. Ashby
-Przynieś Bramowi 8 glin.
+Przynieś Bramowi 8 brył gliny.
 Ujdzie. ...To nie znaczy, że źle. To znaczy, że dobrze, tylko nie chcę ci przewrócić w głowie.
 Drzwi w porcie się zacinają. Dwa razy je heblowałem. Zapytaj Ottilie, z której strony. Będzie wiedziała co do cala.
 Zapytaj Ottilie, z której strony zacinają się drzwi.
@@ -208,7 +208,7 @@ Wschodni. Hm. Czyli to nie drzwi. To futryna.
 [cup]
 Złe żelazo, dobre żelazo
 Ruda żelaza. Porządna, nie okruchy. Kto przyniesie okruchy, ten usłyszy, co o tym myślę. - G. Stone
-Przynieś Grecie 10 rud żelaza.
+Przynieś Grecie 10 brył rudy żelaza.
 To nie są okruchy. Hm. To zupełnie nie są okruchy.
 W szopie jest kubek z wgnieceniem. Mojego Toma. Powinien trafić na górę, do Aldera. Zawsze miał na niego chrapkę. Mnie na nic. Ja kubek mam.
 Zanieś Alderowi kubek Toma.
@@ -220,7 +220,7 @@ To straszny dowcip. Opowiedział go na naszym weselu. Zapomniałam, jak się ko�
 [hay]
 Sąsiedzi na czterech nogach
 Czołem wszystkim! Mam tu mamuśkę, co nie chce jeść! Kto ma trochę słodkiego siana, zrobi dobry uczynek! Wpadajcie się przywitać! - Hollis
-Przynieś Hollisowi 15 siana.
+Przynieś Hollisowi 15 wiązek siana.
 No popatrz ty na nią! Pierwszy raz je od niedzieli! Masz w niej przyjaciółkę do końca życia! I to dużą!
 Ale kaszle. A doktor Frost mówi, że krów nie leczy. Zapytasz ją tak ładnie, ładnie? Ona leczy krowy. Tylko nie lubi się przyznawać.
 Zapytaj Linneę, bardzo ładnie, o pewną krowę.
@@ -232,7 +232,7 @@ Cielę nazwę Linnea. Nie mów pani doktor, dopóki nie usiądzie.
 [thread]
 Czym zacerować
 Potrzebna wełna z królika, na coś małego. Nie trzeba dużo. To nie jest dla nikogo konkretnego. - Edda
-Przynieś Eddzie 1 wełnę z królika.
+Przynieś Eddzie 1 kłębek angory.
 Dotknij. Jakby to było nic. Jakby się trzymało w rękach oddech.
 To na kocyk. Bardzo malutki. Jak zaczynałam, nie wiedziałam, dla kogo, ale Linnea mówi, że zmarznięte dziecko na twardej ławce to zmarznięte dziecko na twardej ławce. Zaniesiesz jej, jak będziesz przechodzić?
 Zanieś Linnei mały kocyk.
@@ -244,7 +244,7 @@ No. To lepiej się wezmę za następny.
 [candle]
 Światła na grani
 Poproszę o węgiel do małego piecyka. Mogę zapłacić opowieściami. Dobrą mam tylko jedną, ale jest długa. - Alder
-Przynieś Alderowi 12 węgli.
+Przynieś Alderowi 12 brył węgla.
 Starczy na całe mrozy. Dziękuję. Z zasady nie proszę. To zła zasada.
 Przy starym kamieniołomie zostawiam w pogodne noce światełko. Kolana mi dziś na to nie pozwolą. Pójdziesz sprawdzić, czy jeszcze stoi?
 Poszukaj światełka Aldera przy kamieniołomie.
@@ -306,8 +306,8 @@ Wciąż jest? Cała?
 Rano tam pójdę. Zdejmę buty i RZUCĘ nimi. Możesz iść ze mną i pomóc ich szukać.
 [berth]
 Regulamin, paragraf dziewiąty
-Zgodnie z § 9 wszystkie lampy na nabrzeżu mają mieć zapasowy knot. Żadna lampa na nabrzeżu nie ma. Potrzebne płótno. - O. Crane, kapitan portu
-Przynieś Ottilie 1 płótno na knoty.
+Zgodnie z § 9 wszystkie lampy na nabrzeżu mają mieć zapasowy knot. Żadna nie ma. Potrzebny kawałek tkaniny. - O. Crane, kapitan portu
+Przynieś Ottilie 1 kawałek tkaniny na knoty.
 Przyjęłam, dziękuję. Wypiszę pokwitowanie. Lubię pokwitowania.
 Ostatnia lampa na pomoście ma uchwyt, do którego nie sięgam. Mogłabym poprosić Jory'ego. Wpadłby do wody. Obejrzysz go?
 Obejrzyj lampę na końcu pomostu.
@@ -417,7 +417,7 @@ Tego właśnie brakowało. Kazałam mu stać w miejscu, biedactwu. Nic dziwnego,
 [steps]
 Sto dziewięć stopni
 Olej do lamp. Jakikolwiek. Schodami zajmuję się ja, więc wy nie musicie. Buty i tak wytrzyjcie. - T., latarnia
-Przynieś Tamsin 2 oleje.
+Przynieś Tamsin 2 butelki oleju.
 Dobry. To ten czysty. Nie okopci szkła.
 Potrzebuję liny do poręczy na galerii. Nie, nie dla mnie. Tak na wszelki wypadek. Najmocniejsze robi Bettany albo Nettie, jeśli ją najpierw złapiesz. Nettie zapyta po co. Nie mów jej.
 Poproś Nettie o mocną linę i nie mów, po co.
@@ -430,7 +430,7 @@ Zanieś linę Tamsin.
 [flour]
 Ciężki rodzaj
 Coś do zmielenia. Kukurydza, jeśli ktoś ma. Lubię, jak kamień ma zajęcie. Inaczej się dąsa. - Nell Fell
-Przynieś Nell 6 kukurydz.
+Przynieś Nell 6 kolb kukurydzy.
 Sucha, twarda i ładnie żółta. Wiesz, co robisz. Tylko niech ci to nie uderzy do głowy.
 Mam tu bochenek dla Hollisa, za cały ten owies. Pieniędzy nie weźmie. Bochenek weźmie, jak mu się go wciśnie w rękę i szybko odejdzie.
 Wciśnij Hollisowi bochenek do ręki i szybko odejdź.
@@ -442,12 +442,12 @@ No. To właśnie lubię w mące. Rozłazi się po całym świecie, a potem wszys
 
 [parcel]
 Adres nieznany
-Szukam kogoś z kawałkiem płótna i odrobiną cierpliwości. Mam paczkę, która zgubiła nalepkę. - R. Lark, Poczta
-Przynieś Rufusowi płótno, żeby owinąć paczkę od nowa.
+Szukam kogoś z kawałkiem tkaniny i odrobiną cierpliwości. Mam paczkę, która zgubiła nalepkę. - R. Lark, Poczta
+Przynieś Rufusowi tkaninę, żeby owinąć paczkę od nowa.
 Właśnie o to mi chodziło. Z papieru została koronka. Ta paczka od lat krąży po wybrzeżu. Ma na sobie „NIE TUTAJ” czterema różnymi charakterami pisma.
 Da się odczytać tylko „Wickmere” i „ten z katarem”. Bettany wie, kto choruje, zanim on sam się dowie. Zapytasz ją?
 Zapytaj Bettany, kto to jest „ten z katarem”.
-To może być każdy. W lutym to są wszyscy. Jaka ona stara?
+To może być każdy. Zimą to są wszyscy. Jaka ona stara?
 ...Aż tak? To nie wiem, kochanie. Mnie tu wtedy nie było. Ale Cass będzie wiedział. Zanieś mu ją. I delikatnie. Miał kiedyś katar i do dziś mu do końca nie przeszło.
 Zanieś paczkę Cassowi.
 „Ten z katarem”. ...To pismo mojego brata. Musiał ją nadać w Saltreach. Tego samego dnia.
@@ -732,7 +732,7 @@ Czytasz do końca. Przy Tealach burmistrz siedzi już na podłodze we własnym g
 Joan Withy nauczyła mnie jeździć na łyżwach. A ja wszystkim mówiłem, że sam się nauczyłem. CHWALIŁEM się tym.
 Mówisz, że dzwonili po łódź. No to dostaną łódź. Zapytaj Nettie. Ja się zajmę lampami.
 Powiedz Nettie, że ktoś dzwonił po łódź.
-Łódź? MIAŁAM łódź. Wypłynęłam tamtej nocy. Szukałam „Margery” koło Cypla i słyszę: dzwon bije, za plecami. Od lądu.
+Łódź? MIAŁAM łódź. Pół tamtej Nocy w niej przesiedziałam, przy nabrzeżu, z liną w ręku. I słyszę: dzwon bije, za plecami. Od lądu.
 Pomyślałam se: „Dyć na lądzie ni ma dzwonu”. A potem już nic nie pomyślałam.
 Wkłada kapelusz. Zdejmuje, zagląda do środka i wkłada z powrotem.
 Dobra. Co to jest trzydzieści lat? Powiosłuję. ...Jak to ZAMARZŁO?
@@ -751,8 +751,8 @@ PREZENT? Ja prosiłem o wiadra!
 ...Dał im rant. Czterdzieści lat marzyłem o wiadrze z rantem. No dobrze. Dostanie węgorza i też się może obrazić.
 [pipecase]
 Płaszczyk na siedem fujarek
-CZEŚĆ! Fujarki ciągle wypadają mi z rękawa. Edda mówi, że uszyje im futerał, jak przyniosę płótno. Nie mam płótna. A masz może płótno? - Liss
-Przynieś Eddzie 2 sztuki płótna na futerał dla Liss.
+CZEŚĆ! Fujarki ciągle wypadają mi z rękawa. Edda mówi, że uszyje im futerał, jak przyniosę tkaninę. Nie mam tkaniny. A masz może tkaninę? - Liss
+Przynieś Eddzie 2 kawałki tkaniny na futerał dla Liss.
 Siedem kieszonek, kochanie, i jedna na tę fujarkę, co nie działa. Przy tej się bardzo upierała.
 No, gotowe. Dałam guzik. Pokażesz to jeszcze Caspianowi? On wie, jak się taki futerał nosi.
 Pokaż Caspianowi futerał od Eddy.
@@ -806,7 +806,7 @@ Ktoś wykopał tę dziurę. Sama nie mogę wypytywać, bo jestem w komisji. - P.
 Spytaj Aldera, czy kopał ją górnik.
 Tak mówią? Nie. Górnik wykopałby o połowę węższą i by na nią naklął.
 Takie rogi robi stolarz. Ktoś to mierzył kątownikiem. Ale zapytaj Gretę, połowa łopat w tym miasteczku jest od niej.
-Spytaj Grety, czyja to była łopata.
+Spytaj Gretę, czyja to była łopata.
 To moja czwórka. Zobacz, jaki brzeg. Zrobiłam trzy. Jedna leży w morzu, jedna jest twoja, a jedna Brama Ashby'ego.
 Ale on z własnej woli by nie kopał. Ten człowiek bez papierka nawet nie kichnie.
 Spytaj Brama, czy to on wykopał dziurę.
@@ -877,7 +877,7 @@ Spytaj Silasa o „Guzik”.
 Miał jeden maszt i woził listy. Panna Margery lubiła go najbardziej. A potem jednej zimy dwoje dzieci zgubiło się po ciemku, między cmentarzem a mostem.
 Znaleźli je. Ale „Guzik” sprzedała jeszcze w tym samym tygodniu. Pan Penn mówił, że wyszło po lampie na każdy róg, co do grosza.
 Żelastwo sobie zostawiła. Nie wiem po co. Greta może wiedzieć.
-Spytaj Grety, co zrobiono z żelaza z „Guzika”.
+Spytaj Gretę, co zrobiono z żelaza z „Guzika”.
 Słupy do lamp odlewał ojciec mojego Toma. Brakowało mu żelaza. Przysłała mu kotwicę, czterdzieści metrów łańcucha i kartkę: „Weź to. Jest zapłacone”.
 Popatrz nisko. Na latarnię nikt nie patrzy nisko.
 Obejrzyj z dołu lampę przy bramie cmentarza.
