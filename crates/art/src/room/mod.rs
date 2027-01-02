@@ -8,6 +8,7 @@ mod byre;
 mod furniture;
 mod hearing;
 mod keepsakes;
+pub mod suite;
 pub use keepsakes::bunch;
 mod trades;
 mod vaults;
@@ -127,6 +128,7 @@ pub fn hung(k: &str) -> bool {
         k,
         "window"
             | "wallclock"
+            | "houseplan"
             | "calendar"
             | "epitaph"
             | "niches"
@@ -172,6 +174,9 @@ pub fn hung(k: &str) -> bool {
 fn cloth(style: &str) -> u32 {
     match style {
         "inn" => 0xb85850,
+        "meadow" => 0x88a27c,
+        "harbour" => 0x54809c,
+        "fenland" => 0xb07c44,
         "manor" => 0x5a7c80,
         "witch" => 0x6c7c50,
         "stone" | "vault" => 0x9a6448,
@@ -217,6 +222,9 @@ pub fn hearth(style: &str, stage: u8, f: u8) -> Img {
     let mut im = Img::new(40, 47);
     let (brick, trim) = match style {
         "stone" => (0x8c8880u32, 0xa8a49a),
+        "meadow" => (0xd4c8ac, 0xe8dec4),
+        "harbour" => (0xc4c8c4, 0xe0e2dc),
+        "fenland" => (0x7c6c5a, 0x9a8a70),
         "manor" => (0xc4b8a0, 0xdcd4c0),
         "clinic" => (0xd0d8d4, 0xe8ece8),
         "witch" => (0x6c6a5c, 0x8a8672),
@@ -906,7 +914,8 @@ fn glass(season: usize, lit: bool) -> (u32, u32) {
 /// Draw a piece of furniture, or `None` if it isn't kept here. `f` is one of four frames.
 pub fn piece(kind: &str, var: u32, season: usize, f: u8, lit: bool, style: &str) -> Option<Img> {
     let ask = Ask { kind, var, season, f, lit, style };
-    furniture::draw(&ask)
+    suite::draw(&ask)
+        .or_else(|| furniture::draw(&ask))
         .or_else(|| byre::draw(&ask))
         .or_else(|| walls::draw(&ask))
         .or_else(|| trades::draw(&ask))

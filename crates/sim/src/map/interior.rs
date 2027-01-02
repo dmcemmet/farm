@@ -2,7 +2,10 @@
 use super::*;
 
 pub(super) fn interior_def(id: MapId) -> &'static InteriorDef {
-    DATA.interiors.iter().find(|i| i.id == id.key()).unwrap_or_else(|| panic!("no interior {}", id.key()))
+    plan(id.key())
+}
+fn plan(key: &str) -> &'static InteriorDef {
+    DATA.interiors.iter().find(|i| i.id == key).unwrap_or_else(|| panic!("no interior {key}"))
 }
 
 pub(super) fn interior_door(id: MapId) -> (i32, i32) {
@@ -17,12 +20,24 @@ pub(super) fn interior_door(id: MapId) -> (i32, i32) {
 
 /// Where the player stands after entering.
 pub fn interior_entry(id: MapId) -> (i32, i32) {
+    if id == Cellar {
+        let (x, y) = crate::player::CELLAR_STEPS;
+        return (x, y + 1);
+    }
     let (x, y) = interior_door(id);
     (x, y - 1)
 }
 
+/// The farmhouse with nothing in it but what's built in, as it is after this many of Bram's extensions.
+pub fn farmhouse_shell(level: u8) -> Map {
+    interior_from(FarmHouse, plan(["farmhouse", "farmhouse_1", "farmhouse_2"][level.min(2) as usize]))
+}
+
 pub(super) fn interior(id: MapId) -> Map {
-    let d = interior_def(id);
+    interior_from(id, interior_def(id))
+}
+
+fn interior_from(id: MapId, d: &InteriorDef) -> Map {
     let w = d.rows.iter().map(|r| r.len()).max().unwrap() as i32;
     let h = d.rows.len() as i32;
     let mut m = Map::blank(id, w, h, G::Void);

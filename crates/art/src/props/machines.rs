@@ -172,6 +172,33 @@ pub fn machine(id: &str, frame: u8, on: bool) -> Img {
                 im.rect(6 + o * 3, 6, 1, 1, rgb(0xe8f4ff))
             }
         }
+        "cask" => {
+            // on its side in a cradle, the round end to the room
+            let r = ramp(0x8a5a34);
+            im.ell(8.5, 18.0, 7.6, 8.2, r[0]);
+            im.ell(8.5, 18.0, 6.8, 7.4, rgb(0x8c8a92));
+            im.ell(8.5, 18.0, 5.8, 6.4, r[2]);
+            for (i, x) in [3, 5, 7, 9, 11, 13].into_iter().enumerate() {
+                let h = [3, 5, 6, 6, 5, 3][i];
+                im.rect(x, 18 - h, 1, h * 2, r[if i < 3 { 3 } else { 1 }])
+            }
+            im.rect(3, 17, 11, 2, r[1]);
+            im.rect(3, 17, 11, 1, r[3]);
+            im.rect(8, 21, 2, 3, rgb(0xe0b048));
+            im.rect(7, 21, 4, 1, rgb(0xf0d078));
+            im.rect(1, 25, 15, 3, rgb(0x6a4430));
+            im.rect(1, 25, 15, 1, rgb(0x94643e));
+            if on {
+                // a bung in it, and a label: one mark for silver, two for gold, three for lucent
+                im.rect(7, 9, 3, 2, rgb(0xc8a074));
+                im.rect(4, 12, 9, 4, rgb(0xf0e8d4));
+                im.rect(4, 15, 9, 1, rgb(0xc0b49c));
+                let c = [0x8c9aa8, 0x8c9aa8, 0xc88a20, 0x4c9a94][frame as usize % 4];
+                for k in 0..frame as i32 % 4 {
+                    im.rect(5 + k * 3, 13, 2, 2, rgb(c))
+                }
+            }
+        }
         "cheese_press" => {
             // a screw press on a thick table: two posts, a crossbeam and a round of cheese under the plate
             im = Img::new(20, 32);

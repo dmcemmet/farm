@@ -7,6 +7,7 @@ mod farmstead;
 mod flowers;
 mod listening;
 mod outskirts;
+mod reed;
 pub mod signs;
 pub mod terrace;
 mod trim;
@@ -975,6 +976,37 @@ impl B {
     }
 }
 
+/// A blanket of snow over whatever in these columns comes up to somewhere in `rows`, thickest where it lies flat.
+pub fn drift(im: &mut Img, cols: (i32, i32), rows: std::ops::Range<i32>, depth: i32, seed: u32) {
+    let s = im.clone();
+    let top = |x: i32| rows.clone().take_while(|y| *y < s.h).find(|y| s.on(x, *y) && s.on(x, y + 3));
+    for x in cols.0..cols.1.min(s.w) {
+        let Some(y) = top(x) else { continue };
+        let steep = match (top(x - 4), top(x + 4)) {
+            (Some(a), Some(b)) => ((a - b).abs() as f32 / 8.0).min(1.5),
+            _ => 1.0,
+        };
+        // it ends in soft scallops
+        let n = (noise(x as f32 / 9.0, 3.0, seed) - 0.5) * 0.6;
+        let d = (depth as f32 * (1.0 + n) * (1.0 - steep * 0.3)) as i32;
+        for k in 0..d.max(2) {
+            if !s.on(x, y + k) {
+                break;
+            }
+            let c = if k >= d - 1 {
+                0xa8bce0
+            } else if k >= d - 3 {
+                0xd4e0f4
+            } else if k == 0 {
+                0xffffff
+            } else {
+                0xecf2fc
+            };
+            im.set(x, y + k, rgb(c))
+        }
+    }
+}
+
 /// Lay snow on every upward-facing edge.
 pub fn snow(im: &mut Img, depth: i32) {
     let s = im.clone();
@@ -1038,6 +1070,12 @@ pub fn chimney_at(kind: &str) -> Option<(i32, i32)> {
         "school" => (132, 14),
         _ => return None,
     })
+}
+
+/// The same for one of Reedmere's, from its middle and its foot.
+pub fn reed_smoke(var: u32) -> Option<(i32, i32)> {
+    let (w, h) = reed::size(var);
+    reed::smoke(var).map(|(x, y)| (x - w / 2, h - y))
 }
 
 /// Pixel height of building art.
@@ -1113,7 +1151,21 @@ fn heights_are_right() {
 
 /// `var`: house level for the farmhouse, building tier for coop and barn.
 pub fn building(kind: &str, var: u32, season: usize, lit: bool) -> Option<(Img, Vec<(i32, i32)>)> {
-    Some(build(kind, var, season, lit)?.finish())
+    let (mut im, lights) = build(kind, var, season, lit)?.finish();
+    if season == 3 {
+        // roofs that aren't roofs: a dome, canvas, and a cabin on a wreck
+        let w = im.w;
+        match kind {
+            "listening" => drift(&mut im, (39, 148), 0..62, 24, 741),
+            "tent" => drift(&mut im, (4, w - 4), 11..50, 15, 742),
+            "hulk" => {
+                drift(&mut im, (4, 62), 20..90, 9, 743);
+                drift(&mut im, (100, 168), 40..100, 7, 744)
+            }
+            _ => {}
+        }
+    }
+    Some((im, lights))
 }
 
 /// Where bare roof shows: not the gables, dormers and chimneys standing in front of it, and none of the walls.
@@ -1146,6 +1198,12 @@ struct Lot {
 }
 
 fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
+    if kind == "reedhouse" {
+        let (w, h) = reed::size(var);
+        let mut b = B::new(w, h, lit, season);
+        reed::reedhouse(&mut b, &Lot { w, h, dx: w / 2 - 8, x0: 8, iw: w - 16, var, lit });
+        return Some(b);
+    }
     // (footprint w, h, extra height, door offset)
     let (fw, fh, up, door) = match kind {
         "farmhouse" => (9, 5, 34, 4),
@@ -1213,4 +1271,86 @@ fn build(kind: &str, var: u32, season: usize, lit: bool) -> Option<B> {
     };
     raise(&mut b, &lot);
     Some(b)
+}
+
+/// The way into the cellar: two plank doors on a low slope of stone, against the side of the house, one of them thrown
+/// open. While it's being dug there's only the hole, with boards round it.
+pub fn hatch(done: bool, season: usize) -> Img {
+    let mut im = Img::new(27, 29);
+    let s = ramp(0x9a9488);
+    let (white, blue) = (rgb(0xf0f4fa), rgb(0xc4d2e8));
+    if !done {
+        im.ell(13.0, 21.0, 12.0, 6.5, rgb(0x7a5a3c));
+        im.ell(13.0, 21.0, 9.5, 4.6, rgb(0x3a2820));
+        // a ladder's top
+        for x in [10, 15] {
+            im.rect(x, 7, 2, 15, rgb(0xb88854))
+        }
+        for y in [9, 13, 17] {
+            im.rect(10, y, 7, 2, rgb(0xd8ac74))
+        }
+        for x in [2, 23] {
+            im.rect(x, 17, 2, 11, rgb(0xb08050));
+            im.rect(x, 17, 1, 11, rgb(0xd0a070))
+        }
+        im.rect(1, 20, 25, 2, rgb(0xc8965c));
+        im.rect(1, 20, 25, 1, rgb(0xe4b87c));
+        if season == 3 {
+            snow(&mut im, 2)
+        }
+        im.outline();
+        return im;
+    }
+    // the cheeks: stone, and a lintel across the back
+    for (x, lit) in [(1, 0.5f32), (22, -0.3)] {
+        for y in 7..28 {
+            for i in 0..4 {
+                let joint = y % 5 == 4 || (i + y / 5 % 2 * 2) % 5 == 0 && i > 0;
+                im.set(x + i, y, if joint { s[1] } else { tone(s[2], lit + (y / 5 % 3) as f32 * 0.25) })
+            }
+        }
+    }
+    im.rect(1, 5, 25, 3, s[3]);
+    im.rect(1, 5, 25, 1, s[4]);
+    im.rect(1, 7, 25, 1, s[1]);
+    // the left door lies shut
+    let w = ramp(0xa06c40);
+    for y in 8..26 {
+        for i in 0..8 {
+            im.set(5 + i, y, tone(if i % 4 == 3 { w[1] } else { w[2] }, 0.9 - (y - 8) as f32 / 16.0))
+        }
+    }
+    for y in [11, 21] {
+        im.rect(5, y, 8, 2, rgb(0x5c5a60));
+        im.rect(5, y, 8, 1, rgb(0x8c8a90))
+    }
+    im.rect(10, 16, 2, 2, rgb(0xd8b060));
+    // the right one is open: steps going down
+    im.rect(13, 8, 9, 18, rgb(0x241c1e));
+    for k in 0..4 {
+        let (y, l) = (23 - k * 4, -(k as f32) * 0.85);
+        im.rect(14, y, 7, 1, tone(rgb(0xb4aca0), l + 0.4));
+        im.rect(14, y + 1, 7, 2, tone(rgb(0x7c766e), l - 0.3))
+    }
+    im.rect(13, 8, 1, 18, w[0]);
+    im.rect(1, 26, 25, 2, s[2]);
+    im.rect(1, 26, 25, 1, s[4]);
+    if season == 3 {
+        // it lies on the stone and on the door that's shut, and has slid off the lower half
+        for x in 1..26 {
+            im.rect(x, 5, 1, 2 + (hash(x / 2, 3, 71) % 2) as i32, white)
+        }
+        for x in 5..13 {
+            let n = 7 + (hash(x / 2, 5, 72) % 4) as i32;
+            im.rect(x, 8, 1, n, white);
+            im.set(x, 7 + n, blue)
+        }
+        for x in [1, 22] {
+            im.rect(x, 7, 4, 2, white);
+            im.rect(x, 9, 4, 1, blue)
+        }
+        im.rect(1, 26, 25, 1, white)
+    }
+    im.outline();
+    im
 }

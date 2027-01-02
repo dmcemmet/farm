@@ -357,6 +357,7 @@ impl Avatar {
                 (b, _) => b,
             }
             .into(),
+            warm: None,
         }
     }
 }

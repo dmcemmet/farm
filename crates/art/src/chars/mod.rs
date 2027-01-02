@@ -143,6 +143,9 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     // red, unless it would be lost on what you have on
     let red = |c: u32| (c >> 16 & 255) > (c >> 8 & 255) * 2;
     let accent = ramp(if has("you") && red(l.topcol) { 0xd8a040 } else { 0xd84c48 });
+    // winter: a coat over everything, mittens, and a scarf of the same wool
+    let coat = l.warm.as_ref().filter(|w| w.cut != "scarf");
+    let (cloth, wool) = (ramp(coat.map_or(0, |w| w.coat)), ramp(l.warm.as_ref().map_or(0, |w| w.wool)));
     let robe = l.top == "robe" || l.top == "dress";
     let hs = l.hair.as_str();
 
@@ -653,6 +656,92 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     if (has("yarn")) && !back {
         im.ball(c as f32 - wl as f32, ly as f32 + 1.0, 2.4, 2.4, 0x60b0c8)
     }
+    if let Some(w) = coat {
+        let fur = ramp(w.trim);
+        let cloak = w.cut == "cloak";
+        let long = if sit {
+            3
+        } else if w.cut == "parka" {
+            if child {
+                2
+            } else {
+                4
+            }
+        } else {
+            (gy - ly) * 2 / 3
+        };
+        for y in ty..ly + long {
+            let d = y - ty;
+            let (mut a, mut b) = half(d.min(th - 1));
+            let skirted = if robe && y > ly - 3 { (y - ly + 2) * 3 / 10 + 1 } else { 0 };
+            let out = if cloak { d / 5 + if side { 1 } else { 0 } } else { (d > 1) as i32 + (y > ly + 4) as i32 };
+            if cloak && !side {
+                (a, b) = (a.max(sh), b.max(sh))
+            }
+            (a, b) = (a + out.max(skirted), b + out.max(skirted));
+            let sw = if step && y > ly + 3 {
+                if f == 1 {
+                    1
+                } else {
+                    -1
+                }
+            } else {
+                0
+            };
+            let hem = y == ly + long - 1;
+            for x in -a..b {
+                let k = if x >= b - 2 || (cloak && (x + 40) % 5 == 0 && d > 4) {
+                    1
+                } else if x == -a {
+                    3
+                } else {
+                    2
+                };
+                let furry = hem && w.cut != "long";
+                im.set(
+                    c + x + sw,
+                    y,
+                    if furry { fur[if (x + y) % 2 == 0 { k } else { k + 1 }] } else { cloth[if hem { 1 } else { k }] },
+                )
+            }
+            // where it closes
+            if !back && !hem {
+                im.set(fc + sw - 1, y, cloth[0]);
+                if cloak && d < 4 {
+                    im.set(fc - 1, y, fur[2])
+                } else if !cloak && d % 3 == 2 && y < ly + 3 {
+                    im.set(fc, y, fur[3]);
+                    if w.cut == "long" && !side {
+                        im.set(fc - 3, y, fur[2])
+                    }
+                }
+            } else if back && !hem && y > ly - 1 && !cloak {
+                im.set(c + sw, y, cloth[0])
+            }
+        }
+        if w.cut == "long" {
+            let (a, b) = half(th - 2);
+            im.rect(c - a - 1, ly - 1, a + b + 2, 1, cloth[0]);
+            if !back {
+                im.set(fc, ly - 1, fur[3])
+            }
+        } else if w.cut == "parka" && !side && !back && !child {
+            for x in [fc - wl, fc + 2] {
+                im.rect(x, ly, wl - 2, 1, cloth[0])
+            }
+        }
+        // the collar, turned up
+        let n = if side { 4 } else { sh - if w.cut == "long" { 1 } else { 0 } };
+        for y in 0..if w.cut == "long" { 1 } else { 2 } {
+            for x in -n..n {
+                im.set(
+                    c + x,
+                    ty + y,
+                    if w.cut == "long" { cloth[3] } else { fur[1 + ((x + y) % 2 == 0) as usize + (x < 1) as usize] },
+                )
+            }
+        }
+    }
     if cape && back {
         for y in ty..ty + th + 6 {
             let k = (y - ty) / 5;
@@ -744,8 +833,10 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
     } else {
         0.76
     };
+    let hand = if coat.is_some() { &wool } else { &skin };
     let wide = matches!(l.build.as_str(), "broad" | "stout" | "stocky") as i32;
     let slv = match l.top.as_str() {
+        _ if coat.is_some() => &cloth,
         "vest" | "overalls" | "apron" => &und,
         _ => &top,
     };
@@ -753,7 +844,7 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         for i in 0..=9 {
             let t = i as f32 / 9.0;
             let (x, y) = ((x0 + (x1 - x0) * t).round() as i32, (y0 + (y1 - y0) * t).round() as i32);
-            let r = if t > cut { &skin } else { slv };
+            let r = if t > cut { hand } else { slv };
             let k = 2 - dark as usize;
             let w = 2 + (wide > 0 && t < 0.75) as i32;
             im.rect(x, y, w, 2, r[k]);
@@ -793,12 +884,12 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
         Pose::Hold => {
             if side {
                 arm(&mut im, c as f32 + 1.0, ya, c as f32 + 10.0, ya - 9.0, false);
-                im.rect(c + 10, ty - 11, 2, 3, skin[2])
+                im.rect(c + 10, ty - 11, 2, 3, hand[2])
             } else {
                 arm(&mut im, xl, ya, c as f32 - 11.0, ya - 8.0, false);
                 arm(&mut im, xr, ya, c as f32 + 9.0, ya - 8.0, true);
                 for x in [c - 10, c + 8] {
-                    im.rect(x, ty - 11, 2, 4, skin[2])
+                    im.rect(x, ty - 11, 2, 4, hand[2])
                 }
             }
         }
@@ -854,7 +945,9 @@ pub fn sprite(l: &Look, dir: Dir, pose: Pose) -> Img {
             im.rect(fc - 1, ty + 1, 2, 2, r[3])
         }
     }
-    if has("scarf") {
+    let muffled = l.warm.as_ref().is_some_and(|w| w.cut != "cloak");
+    if has("scarf") || muffled {
+        let accent = if muffled { wool } else { accent };
         im.rect(c - 4, ty - 2, 8, 3, accent[2]);
         im.rect(c + 1, ty - 2, 3, 3, accent[1]);
         im.rect(c - 4, ty - 2, 5, 1, accent[3]);

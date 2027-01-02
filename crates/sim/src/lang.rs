@@ -405,7 +405,17 @@ fn units(kind: Kind, l: &str) -> Result<Vec<String>, String> {
                 let (k, v) = l.split_once('=').unwrap();
                 if matches!(
                     k,
-                    "name" | "first" | "birthday" | "romance" | "look" | "home" | "loves" | "likes" | "dislikes" | "hates"
+                    "name"
+                        | "first"
+                        | "birthday"
+                        | "romance"
+                        | "look"
+                        | "wrap"
+                        | "home"
+                        | "loves"
+                        | "likes"
+                        | "dislikes"
+                        | "hates"
                 ) || k.starts_with("sched ")
                 {
                     vec![]

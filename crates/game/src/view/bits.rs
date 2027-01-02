@@ -182,9 +182,15 @@ impl View {
                 if w.prop_stage(w.p.map, &p.kind) != sim::works::Stage::Done {
                     continue;
                 }
-                if let Some((cx, cy)) = art::build::chimney_at(&p.kind) {
-                    let Some(hh) = art::build::height(&p.kind) else { continue };
-                    let (x, y) = ((p.x * 16 - 8 + cx) as f32, ((p.y + p.h) * 16 - hh + cy) as f32);
+                let at = if p.kind == "reedhouse" {
+                    art::build::reed_smoke(p.var).map(|(x, y)| (p.x * 16 + p.w * 8 + x, (p.y + p.h) * 16 - y))
+                } else {
+                    art::build::chimney_at(&p.kind)
+                        .zip(art::build::height(&p.kind))
+                        .map(|((x, y), high)| (p.x * 16 - 8 + x, (p.y + p.h) * 16 - high + y))
+                };
+                if let Some((x, y)) = at {
+                    let (x, y) = (x as f32, y as f32);
                     if (x - self.cam.0).abs() < 300.0 && (y - self.cam.1).abs() < 200.0 && (w.season() != 1 || w.hour() > 17.0) {
                         let r = self.rnd();
                         self.bits.push(Bit {

@@ -104,14 +104,17 @@ fn choose(r: &mut Rng, floor: u32, kind: FloorKind) -> Plan {
 /// Dig one the way asked for. None if it came out cramped, or in pieces.
 pub fn dig(r: &mut Rng, floor: u32, kind: FloorKind, plan: Plan) -> Option<(Map, Spot)> {
     let small = floor < 3 || matches!(kind, FloorKind::Arena | FloorKind::Lift | FloorKind::Fountain);
+    // the first stretch starts close and opens out: a new arm is tired after fifteen stones
+    let t = ((floor as f32 - 3.0) / 17.0).clamp(0.0, 1.0);
+    let part = |n: i32| (n as f32 * (0.66 + 0.34 * t)).round() as i32;
     let (w, h) = if floor == 100 {
         (27, 20)
     } else if small {
         (30 + r.below(7) as i32, 23 + r.below(5) as i32)
     } else if plan == Warren {
-        (52 + r.below(11) as i32, 40 + r.below(9) as i32)
+        (part(52 + r.below(11) as i32), part(40 + r.below(9) as i32))
     } else {
-        (44 + r.below(13) as i32, 34 + r.below(9) as i32)
+        (part(44 + r.below(13) as i32), part(34 + r.below(9) as i32))
     };
     let mut m = Map::blank(MapId::Mine, w, h, G::CaveWall);
     m.biome = biome(floor);
@@ -143,7 +146,7 @@ pub fn dig(r: &mut Rng, floor: u32, kind: FloorKind, plan: Plan) -> Option<(Map,
         }
     }
     square_up(&mut m);
-    let least = if floor == 100 || small { 150 } else { 420 };
+    let least = if floor == 100 || small { 150 } else { 170 + (250.0 * t) as usize };
     join_up(&mut m, r)?;
     // the way in: wall above, room to stand, and as near the top as it comes
     let start = way_in(&m)?;

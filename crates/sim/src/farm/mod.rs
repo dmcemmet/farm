@@ -7,9 +7,11 @@ use crate::world::*;
 use serde::{Deserialize, Serialize};
 
 mod animals;
+pub mod cellar;
 mod land;
 mod night;
 pub use animals::*;
+pub use cellar::*;
 pub use land::*;
 
 /// Advance a crop by a day.
@@ -100,6 +102,9 @@ impl World {
         let key = id.key();
         if key == "anvil" {
             return self.ev.push(Ev::Open(Ui::Forge));
+        }
+        if key == "cask" {
+            return self.work_cask(x, y);
         }
         if let Some(o) = &out {
             if left <= 0.0 {
@@ -203,6 +208,7 @@ fn machine_help(k: &str) -> &'static str {
         "furnace" => "Hold 5 ore (and have 1 coal) to smelt a bar.",
         "preserves" => "Hold a fruit or vegetable to make jam.",
         "keg" => "Hold fruit for wine or vegetables for juice.",
+        "cask" => "Hold wine, juice or cheese to leave it here to age.",
         "cheese_press" => "Hold milk to make cheese.",
         "mayo_maker" => "Hold an egg to make mayonnaise.",
         "loom" => "Hold wool or fleece to weave cloth.",

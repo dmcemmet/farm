@@ -325,3 +325,83 @@ fn bites(m: &MonKind) -> String {
         format!("{a} to {b}")
     }
 }
+
+/// The farmhouse: what Bram makes for it, and what's under it.
+pub(super) fn house() -> String {
+    use sim::{farm::cellar::*, home::*};
+    let mut o = String::from(
+        "You can move everything in the farmhouse except the kitchen and the chimney. Open the plan on the kitchen wall, point at a thing, and put it somewhere else or put it away. A piece won't go where it would shut you out of a door, a bed or the stairs. Nothing is lost by changing your mind.\n\nBram sells all of this at [his workshop](@/shops.md). What you buy waits in the cupboard at home.\n\n## Sets\n\nEvery piece in the next table comes in each of these.\n\n",
+    );
+    table(
+        &mut o,
+        "Set | | Price | When",
+        SUITES.iter().map(|s| {
+            let when = match s.id {
+                "harbour" => "from the town's fourth rank, Taper",
+                "manor" => "from the second year, once Bram has enlarged the house",
+                "fenland" => "once Reedmere has its green back",
+                _ => "from the start",
+            };
+            format!(
+                "**{}.** {} | {} | ×{} | {when}",
+                s.name,
+                s.about,
+                img(&format!("suites/{}", s.id), s.name, 420),
+                s.price as f32 / 100.0
+            )
+        }),
+    );
+    let size = |k: &Kind| format!("{} by {}", k.w, k.h);
+    o.push_str("## Pieces\n\n");
+    table(
+        &mut o,
+        "Piece | Goes | Tiles | Cottage price",
+        KINDS.iter().filter(|k| k.suited).map(|k| {
+            let goes = match k.lies {
+                Lies::Floor => "on the floor",
+                Lies::Flat => "on the floor, under other things",
+                Lies::Wall => "on a wall",
+            };
+            format!("{} | {goes} | {} | {}", k.name, size(k), gold(commas(k.price)))
+        }),
+    );
+    o.push_str(
+        "## By themselves\n\nMost of these do something if you go up to them. A bath gives back 30 stamina, once a day.\n\n",
+    );
+    table(
+        &mut o,
+        "Piece | Tiles | Price",
+        KINDS.iter().filter(|k| !k.suited).map(|k| format!("{} | {} | {}", k.name, size(k), gold(commas(k.price)))),
+    );
+    o.push_str("## Walls, floors and the outside\n\nYou pay once for a pattern or a colour. After that you can change as often as you like.\n\n");
+    let names = |v: Vec<(&str, i64)>| {
+        let price = |n: i64| if n == 0 { "yours already".to_string() } else { gold(commas(n)) };
+        v.into_iter().map(|(n, p)| format!("{n} ({})", price(p))).collect::<Vec<_>>().join(", ")
+    };
+    table(
+        &mut o,
+        "What | To choose from",
+        [
+            ("Walls", names(PAPERS.iter().map(|p| (p.1, p.2)).collect())),
+            ("Floors", names(FLOORS.iter().map(|p| (p.1, p.2)).collect())),
+            ("Roof", names(ROOFS.to_vec())),
+            ("Outside walls", names(WALLS.to_vec())),
+            ("Doors and shutters", names(TRIMS.to_vec())),
+        ]
+        .map(|(a, b)| format!("{a} | {b}")),
+    );
+    let n = cost();
+    let _ = write!(
+        o,
+        "## The cellar\n\nOnce the farmhouse roof is mended and the town is at its third rank, Bram will dig a cellar for {}, {}. It takes him {} days, and the hatch goes on the left of the house, so keep that bit of ground clear. He leaves four casks behind, and more can be [made](@/crafting.md).\n\nA cask takes up to {CASKFUL} bottles or cheeses of one kind and makes them better by one grade: {} nights to silver, {} more to gold, and {} more to lucent. It takes {}. Casks only work in the cellar, and nothing goes off if you leave it. A {} down there is a quarter quicker.\n\n",
+        gold(commas(n.0)),
+        needs(&n.1),
+        n.2,
+        AGE[0],
+        AGE[1],
+        AGE[2],
+        list(AGES, |a| item(it(a))),
+        item(it("keg")),
+    );
+    o
+}

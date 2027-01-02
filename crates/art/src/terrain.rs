@@ -1329,6 +1329,61 @@ fn flat(m: &Map, x: i32, y: i32) -> u32 {
             tone(c, (hf(i, j, 79) - 0.5) * 0.5)
         }
     };
+    if let Some(d) = m.decor.get(sim::home::room_of(x / 16, y / 16)).filter(|d| d.floor > 0) {
+        return match sim::home::FLOORS[d.floor as usize % sim::home::FLOORS.len()].0 {
+            "pale" => plank(0xdcc8a0, 7),
+            "walnut" => plank(0x7c4e36, 6),
+            "parquet" => {
+                // blocks of four, laid across one another
+                let (i, j) = (x.div_euclid(12), y.div_euclid(12));
+                let (kx, ky) = (x.rem_euclid(12), y.rem_euclid(12));
+                let (a, b) = if (i + j) % 2 == 0 { (kx, ky) } else { (ky, kx) };
+                let v = hf(i * 3 + b / 3, j * 5, 95) - 0.5;
+                let c = rgb(0xb4804c);
+                if b % 3 == 0 || a == 0 {
+                    tone(c, -1.3)
+                } else {
+                    tone(c, v * 1.1 + if b % 3 == 1 { 0.5 } else { 0.0 })
+                }
+            }
+            "check" => tile(0xe8e0cc, 0x7c8c80, 12),
+            "brickf" => {
+                let row = y.div_euclid(6);
+                let q = x + row % 2 * 7;
+                let c = rgb(0xb07458);
+                if y.rem_euclid(6) == 0 || q.rem_euclid(14) == 0 {
+                    tone(rgb(0xbca890), -0.6)
+                } else {
+                    tone(c, (hf(q.div_euclid(14), row, 96) - 0.5) * 1.5 + if y.rem_euclid(6) == 1 { 0.6 } else { 0.0 })
+                }
+            }
+            "slate" => {
+                let (i, j) = ((x + y.div_euclid(14) % 2 * 9).div_euclid(20), y.div_euclid(14));
+                let (kx, ky) = ((x + y.div_euclid(14) % 2 * 9).rem_euclid(20), y.rem_euclid(14));
+                let b = rgb(0x7c8688);
+                if kx == 0 || ky == 0 {
+                    tone(b, -1.4)
+                } else if kx == 1 || ky == 1 {
+                    tone(b, 0.8)
+                } else {
+                    tone(b, (hf(i, j, 97) - 0.5) * 1.2)
+                }
+            }
+            _ => {
+                // rush, plaited over and under
+                let (a, b) = (x.div_euclid(4), y.div_euclid(3));
+                let c = rgb(0xc4ac74);
+                tone(
+                    c,
+                    if (a + b) % 2 == 0 {
+                        [0.9, 0.0, -0.5][y.rem_euclid(3) as usize]
+                    } else {
+                        [0.3, 0.0, -0.4, -1.1][x.rem_euclid(4) as usize]
+                    },
+                )
+            }
+        };
+    }
     if g == G::Rug {
         let same = |a: i32, b: i32| m.at(a, b) == G::Rug;
         let (tx, ty, px, py) = (x / 16, y / 16, x % 16, y % 16);
@@ -1406,11 +1461,12 @@ fn flat(m: &Map, x: i32, y: i32) -> u32 {
                     + (hash(x, y, 94) % 5) as f32 * 0.06,
             )
         }
-        "stone" | "vault" | "hollow" => {
+        "stone" | "vault" | "hollow" | "cellar" => {
             let (i, j) = ((x + y.div_euclid(12) % 2 * 9).div_euclid(18), y.div_euclid(12));
             let (kx, ky) = ((x + y.div_euclid(12) % 2 * 9).rem_euclid(18), y.rem_euclid(12));
             let b = rgb(match m.style.as_str() {
                 "vault" => 0x78767a,
+                "cellar" => 0x94866e,
                 "hollow" => 0x9c8c70,
                 _ => 0x8c8894,
             });
@@ -1463,6 +1519,7 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
     let cap = rgb(match m.style.as_str() {
         "stone" => 0x4a4454,
         "vault" => 0x3a383e,
+        "cellar" => 0x4c3e36,
         "hollow" => 0x54483a,
         "hull" => 0x332a28,
         "tent" => 0x6c6044,
@@ -1528,6 +1585,7 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         "shop" => (0xc8dcb0, 0xa87848),
         "stone" => (0x9a94a0, 0x6a6474),
         "vault" => (0x84807e, 0x5c5a5e),
+        "cellar" => (0xb0a088, 0x7a6c5a),
         "hollow" => (0xb4a488, 0x7c6c54),
         "hull" => (0x6c5846, 0x4c3e34),
         "tent" => (0xd8c69c, 0x8c6c48),
@@ -1539,7 +1597,7 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
         "barn" => (0xb86848, 0x8a4a34),
         _ => (0xf4dcae, 0xa87048),
     };
-    if matches!(m.style.as_str(), "stone" | "vault" | "hollow") {
+    if matches!(m.style.as_str(), "stone" | "vault" | "hollow" | "cellar") {
         let row = y.div_euclid(7);
         let q = x + row * 5;
         let (kx, ky) = (q.rem_euclid(12), y.rem_euclid(7));
@@ -1594,6 +1652,10 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
             tone(b, (hf(x.div_euclid(8), 1, 87) - 0.5) * 0.9 - (k > 25) as i32 as f32)
         };
     }
+    let decor = m.decor.get(sim::home::room_of(tx, ty)).filter(|d| d.paper > 0);
+    if let Some(d) = decor {
+        return papered(sim::home::PAPERS[d.paper as usize % sim::home::PAPERS.len()].0, x, k);
+    }
     if k < 11 {
         let b = rgb(wood);
         let kx = x.rem_euclid(16);
@@ -1644,6 +1706,151 @@ fn wall(m: &Map, tx: i32, ty: i32, px: i32, py: i32, x: i32, y: i32) -> u32 {
                 let (kx, ky) = (x.rem_euclid(10), (k + x.div_euclid(10) % 2 * 4).rem_euclid(8));
                 tone(b, shade + if kx == 5 && ky < 3 || ky == 1 && (4..7).contains(&kx) { -0.6 } else { 0.0 })
             }
+        }
+    }
+}
+
+/// What you have put on your own walls, `k` pixels above the floor.
+fn papered(id: &str, x: i32, k: i32) -> u32 {
+    let shade = if k > 26 {
+        -1.3
+    } else if k > 24 {
+        -0.6
+    } else {
+        0.0
+    };
+    // a skirting board, or a panelled dado, in the wood that goes with it
+    let (low, wood) = match id {
+        "lime" => (4, 0x9a7450u32),
+        "stripe" => (9, 0xe4dcc4),
+        "rose" => (9, 0xf0e6d4),
+        "sea" => (9, 0xe8ece4),
+        "boards" => (3, 0xb8c0b8),
+        "damask" => (11, 0x6a4030),
+        "moth" => (11, 0x5c4c3c),
+        "brick" => (3, 0x6a4c3c),
+        _ => (4, 0x5c4c3e),
+    };
+    if k < low {
+        let b = rgb(wood);
+        let kx = x.rem_euclid(16);
+        return if k == low - 1 {
+            tone(b, 1.4)
+        } else if k == low - 2 {
+            tone(b, -1.1)
+        } else if k == 0 {
+            tone(b, -1.4)
+        } else if low > 8 && (kx == 2 || kx == 13) && (3..low - 3).contains(&k) {
+            tone(b, if kx == 2 { -1.0 } else { 0.8 })
+        } else if low > 8 && (k == 3 || k == low - 4) && (2..14).contains(&kx) {
+            tone(b, if k == 3 { 0.8 } else { -1.0 })
+        } else {
+            b
+        };
+    }
+    let u = k - low;
+    match id {
+        "lime" => {
+            let n = noise(x as f32 / 9.0, k as f32 / 6.0, 98) - 0.5;
+            tone(rgb(0xf0e8d8), shade + (n * 3.0).round() * 0.3)
+        }
+        "stripe" => {
+            let kx = x.rem_euclid(8);
+            tone(rgb(if kx < 4 { 0xb4c4a4 } else { 0xe8e6d0 }), shade + if kx == 0 || kx == 4 { -0.3 } else { 0.0 })
+        }
+        "rose" => {
+            let b = tone(rgb(0xf0e4cc), shade);
+            // a stem that wanders up, with a flower every so often
+            let col = x.div_euclid(16);
+            let kx = x.rem_euclid(16);
+            let v = u + (col % 2) * 6;
+            let stem = 8 + ((v as f32 * 0.55).sin() * 2.6).round() as i32;
+            let (fx, fy) = if v.rem_euclid(12) < 6 { (5, 3) } else { (11, 9) };
+            let (dx, dy) = (kx - fx, v.rem_euclid(12) - fy);
+            if dx == 0 && dy == 0 {
+                rgb(0xf4d890)
+            } else if dx * dx + dy * dy <= 2 {
+                rgb(if dx + dy > 0 { 0xc88474 } else { 0xdca090 })
+            } else if kx == stem {
+                rgb(0x94a87c)
+            } else if (kx - stem).abs() == 1 && v.rem_euclid(5) == 1 {
+                rgb(0xa8b890)
+            } else {
+                b
+            }
+        }
+        "sea" => {
+            let b = tone(rgb(0xbcd0d0), shade);
+            let kx = x.rem_euclid(14);
+            let wave = ((kx as f32 / 14.0 * std::f32::consts::TAU).sin() * 1.3).round() as i32;
+            let gull = (x + u / 8 * 11).rem_euclid(22);
+            if u < 7 && (u - 3 == wave || u - 5 == wave) {
+                rgb(if u - 3 == wave { 0x7ca0ac } else { 0x94b4bc })
+            } else if u > 7 && (matches!((gull, u % 8), (3, 4) | (4, 5) | (5, 4) | (6, 5) | (7, 4))) {
+                rgb(0xf6f4ea)
+            } else {
+                b
+            }
+        }
+        "boards" => {
+            let kx = x.rem_euclid(7);
+            let v = hf(x.div_euclid(7), 2, 99) - 0.5;
+            tone(rgb(0xdce0d6), shade + v * 0.6 + [-1.3, 0.6, 0.0, 0.0, 0.0, 0.0, -0.2][kx as usize])
+        }
+        "damask" => {
+            let (kx, ky) = (x.rem_euclid(12) - 6, (u + x.div_euclid(12) % 2 * 6).rem_euclid(12) - 6);
+            let d = kx.abs() + ky.abs();
+            tone(
+                rgb(0x4c6c58),
+                shade
+                    + if d == 4 || d == 1 {
+                        1.1
+                    } else if d < 4 {
+                        0.5
+                    } else {
+                        0.0
+                    },
+            )
+        }
+        "moth" => {
+            let (i, j) = ((x + u / 11 * 9).div_euclid(18), u / 11);
+            let (kx, ky) = ((x + u / 11 * 9).rem_euclid(18) - 9, u % 11 - 5);
+            let wing = match (kx.abs(), ky) {
+                (0, -2..=1) => 2,
+                (1..=2, -1..=1) | (3, 0..=2) => 1,
+                _ => 0,
+            };
+            if wing > 0 {
+                rgb(if wing == 2 { 0x8a7450 } else { 0xd8c894 })
+            } else if hash(x, k + i + j, 100) % 53 == 0 {
+                rgb(0xb8b48c)
+            } else {
+                tone(rgb(0x46564f), shade)
+            }
+        }
+        "brick" => {
+            let row = k.div_euclid(5);
+            let q = x + row % 2 * 5;
+            if k.rem_euclid(5) == 0 || q.rem_euclid(11) == 0 {
+                tone(rgb(0xcbb8a0), shade - 0.4)
+            } else {
+                tone(
+                    rgb(0xb47860),
+                    shade + (hf(q.div_euclid(11), row, 101) - 0.5) * 1.6 + if k.rem_euclid(5) == 4 { 0.5 } else { 0.0 },
+                )
+            }
+        }
+        _ => {
+            let (a, b) = (x.div_euclid(5), k.div_euclid(3));
+            tone(
+                rgb(0xc4a870),
+                shade
+                    + if (a + b) % 2 == 0 {
+                        [-0.2, 0.3, 0.9][k.rem_euclid(3) as usize]
+                    } else {
+                        [-1.0, 0.0, 0.3, 0.0, -0.6][x.rem_euclid(5) as usize]
+                    },
+            )
         }
     }
 }

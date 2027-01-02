@@ -102,12 +102,21 @@ fn every_door_can_be_walked_to_at_every_step() {
         for (h, _) in HOUSES {
             assert!((h.0..h.0 + 4).any(|x| at(x, h.1 + 2)), "house {h:?} can't be reached at step {step}")
         }
-        // nobody asleep on their feet wakes up inside a wall
+        // nobody asleep on their feet wakes up inside a wall; what people put in their gardens goes up round whoever's there,
+        // and nobody is, overnight
+        let garden = |x: i32, y: i32| {
+            m.props.iter().any(|p| {
+                (p.x..p.x + p.w).contains(&x)
+                    && p.y == y
+                    && ["eeltrap", "laundry", "barrels", "planter", "birdbath", "hydrangea", "woodpile", "oaktree", "birchtree"]
+                        .contains(&p.kind.as_str())
+            })
+        };
         if step > 0 {
             let old = low_fen(step - 1);
             for y in 0..m.h {
                 for x in 0..m.w {
-                    assert!(old.is_solid(x, y) || !m.is_solid(x, y), "({x},{y}) filled in at step {step}")
+                    assert!(old.is_solid(x, y) || !m.is_solid(x, y) || garden(x, y), "({x},{y}) filled in at step {step}")
                 }
             }
         }

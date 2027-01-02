@@ -102,8 +102,9 @@ impl View {
                 _ => {}
             }
             let var = match k {
-                "farmhouse" => w.p.house as u32,
+                "farmhouse" => sim::home::house_look(w.p.house, w.home.outside),
                 "table" => (p.w * 100 + p.h) as u32 + if id == MapId::Inn && p.var == 1 { 0 } else { p.var % 4 * 10000 },
+                "rug" => (p.w * 100 + p.h) as u32,
                 "counter" | "doorway" => p.w as u32,
                 "hearth" => (p.y > 1) as u32,
                 "lantern_tower" => w.flag("lantern_lit") as u32,
@@ -232,7 +233,7 @@ impl View {
                 "hearth" | "bigforge" | "breadoven" | "bellows" | "cauldron" => (t * 6.0) as u32 % 4,
                 "mailbox" => (w.unread() > 0) as u32,
                 "wallclock" | "gclock" => (t * 2.0) as u32 % 4,
-                "stove" | "candles" | "frogtank" | "quench" => slow % 4,
+                "stove" | "candles" | "frogtank" | "fishtank" | "catbasket" | "quench" => slow % 4,
                 "spinwheel" => 0,
                 "mare" => (t * 0.22) as u32 % 2,
                 "waterfall" => (t * 8.0) as u32 % 4,
@@ -264,13 +265,16 @@ impl View {
                 || lit && (matches!(k, "campfire" | "hunterfire") || k == "camp_fire" && w.camp())
                 || k == "buffet" && w.inn_party()
                 || k == "table" && id == MapId::Inn && p.var == 1;
-            let st = key(&m.style, &[]) as u32;
+            // a piece of your own furniture is drawn in the manner of its set
+            let style = if p.suite > 0 { sim::home::SUITES[p.suite as usize].id } else { m.style.as_str() };
+            let st = key(style, &[]) as u32;
             let sp = c.get("prop", &[kh, var, season as u32, fr, plit as u32, st], || {
-                art::props::prop(k, var, season, fr as u8, plit, &m.style)
+                art::props::prop(k, var, season, fr as u8, plit, style)
             });
             let bob = if matches!(k, "boat" | "rowboat" | "ship" | "lilypad" | "buoy") { (slow / 2 % 2) as i32 } else { 0 };
             let z = match k {
-                "chair" | "armchair" => p.y * 16 + 2,
+                "chair" | "armchair" | "sofa" => p.y * 16 + 2,
+                "rug" => -26800,
                 "lilypad" | "kelp" | "waterfall" => -27000,
                 "puddle" | "rothole" | "chartpapers" => -26500,
                 "stairs" | "stairup" | "stairdown" | "mushring" | "toadstool" | "seaweed" | "mat" | "sill" | "tramway" => -26000,
@@ -384,8 +388,8 @@ impl View {
             match k {
                 "namepost" if lit && w.flag("fen_lit") => c.light(x + 4, y - 11, 46, 0xffc870, 220),
                 "reedhouse" if lit => {
-                    c.light(x - 20, y - 20, 34, 0xffc060, 150);
-                    c.light(x + 20, y - 20, 34, 0xffc060, 150)
+                    c.light(x - 24, y - 28, 34, 0xffc060, 150);
+                    c.light(x + 24, y - 28, 34, 0xffc060, 150)
                 }
                 "lamppost" if lit => c.light(x, y - 38, 62, 0xffc870, 230),
                 "hearth" => {
@@ -399,7 +403,7 @@ impl View {
                     c.light(x, y + 16, 60 + f, 0xff8838, 110)
                 }
                 "radio" if dusk => c.light(x, y - 18, 22, 0xffd890, 110),
-                "nightstand" | "sconce" if dusk => c.light(x, y - 26, 48, 0xffd890, 180),
+                "nightstand" | "sconce" if dusk || id == MapId::Cellar => c.light(x, y - 26, 48, 0xffd890, 180),
                 "candles" => c.light(x, y - 14, 34, 0xffc870, 150),
                 "greathearth" => {
                     self.stir = true;
@@ -469,6 +473,15 @@ impl View {
             self.shabby(w, c, t)
         }
         if id == MapId::Farm {
+            let (x, y, bw, bh) = sim::player::CELLAR_PLOT;
+            let digging = w.build_queue.as_ref().is_some_and(|q| q.0 == "cellar");
+            if w.cellar || digging {
+                let sp = c.get("hatch", &[w.cellar as u32, season as u32], || art::build::hatch(w.cellar, season));
+                c.stand(sp, x, y, bw, bh, (y + bh) * 16 - 2, 0xffff_ffff);
+                if lit && w.cellar {
+                    c.light(x * 16 + 16, (y + bh) * 16 - 12, 30, 0xffc060, 120)
+                }
+            }
             for (k, lv, x, y, bw, bh) in [("coop", w.coop, 55, 13, 6, 4), ("barn", w.barn, 63, 12, 8, 5)] {
                 if w.prop_stage(id, k) != sim::works::Stage::Done {
                     self.unmended(w, c, id, k, lv as u32, (x, y, bw, bh), season, lit, dusk);
@@ -889,7 +902,9 @@ impl View {
                 Obj::Machine { id: i, input, out, left } => {
                     // sprinklers run for the first hour and a half of the day
                     let spray = i.key().starts_with("sprinkler") && w.hour() < 7.5 && !w.raining();
-                    let on = spray || input.is_some() && *left > 0.0;
+                    let on = spray || input.is_some() && *left > 0.0 || i.key() == "cask" && input.is_some();
+                    // a cask has its age on its label
+                    let fr = if i.key() == "cask" { out.as_ref().map_or(0, |s| s.q as u32) } else { fr };
                     let sp = c.get("mach", &[i.0 as u32, if on { fr } else { 0 }, on as u32], || {
                         art::props::machine(i.key(), if on { fr as u8 } else { 0 }, on)
                     });

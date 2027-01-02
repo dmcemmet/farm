@@ -24,6 +24,10 @@ pub fn at_barn_door(x: i32, y: i32) -> bool {
 }
 
 /// x, y, width, height
+/// Where the cellar's hatch goes, against the side of the house. You go in over its lower edge.
+pub const CELLAR_PLOT: (i32, i32, i32, i32) = (34, 17, 2, 2);
+/// The foot of the steps, in the cellar.
+pub const CELLAR_STEPS: (i32, i32) = (6, 1);
 pub const COOP_PLOT: (i32, i32, i32, i32) = (55, 13, 6, 4);
 
 pub const BARN_PLOT: (i32, i32, i32, i32) = (63, 12, 8, 5);
@@ -319,6 +323,12 @@ impl World {
                     let e = interior_entry(MapId::Coop);
                     self.sfx("door");
                     return self.warp(MapId::Coop, e.0, e.1);
+                }
+                let (x, y, w, h) = CELLAR_PLOT;
+                if self.cellar && ty == y + h - 1 && (x..x + w).contains(&tx) {
+                    let e = interior_entry(MapId::Cellar);
+                    self.sfx("door");
+                    return self.warp(MapId::Cellar, e.0 + tx - x, e.1);
                 }
                 if self.barn > 0 && at_barn_door(tx, ty) {
                     let e = interior_entry(MapId::Barn);

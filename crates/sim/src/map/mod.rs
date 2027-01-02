@@ -59,6 +59,8 @@ pub enum MapId {
     Stilts,
     BlueDoor,
     Withys,
+    /// Under your own house, once Bram has dug it.
+    Cellar,
 }
 
 use MapId::*;
@@ -67,15 +69,15 @@ pub mod fen;
 mod interior;
 mod outdoors;
 mod paint;
-pub use interior::interior_entry;
 use interior::*;
+pub use interior::{farmhouse_shell, interior_entry};
 pub use outdoors::RING;
 use outdoors::*;
 
-pub const STATIC_MAPS: [MapId; 42] = [
+pub const STATIC_MAPS: [MapId; 43] = [
     Farm, FarmHouse, Coop, Barn, Town, Forest, Beach, Mountain, Inn, InnUp, Store, Smithy, Carpenter, Clinic, Museum, Manor,
     Ranch, BeachHut, WitchHut, Hermitage, Void, Tearoom, School, Harbour, NetLoft, GableHouse, LampHouse, Bakery, PostOffice,
-    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening, Fen, Stilts, BlueDoor, Withys,
+    LostOffice, Cove, Wreck, Crypt, Lodge, Florist, Tent, Hush, Listening, Fen, Stilts, BlueDoor, Withys, Cellar,
 ];
 
 impl MapId {
@@ -124,6 +126,7 @@ impl MapId {
             Stilts => "stilts",
             BlueDoor => "bluedoor",
             Withys => "withys",
+            Cellar => "cellar",
         }
     }
     pub fn from_key(s: &str) -> Option<MapId> {
@@ -174,6 +177,7 @@ impl MapId {
             Stilts => "The Sallows' House",
             BlueDoor => "The Blue Door",
             Withys => "The Withys' House",
+            Cellar => "The Cellar",
         }
     }
     /// Where something happens: `in the Whisperwood`.
@@ -240,6 +244,8 @@ pub struct Prop {
     pub h: i32,
     pub solid: bool,
     pub var: u32,
+    /// The set a piece of your own furniture belongs to, by its place in `home::SUITES`. Everything else is 0.
+    pub suite: u8,
 }
 
 impl Prop {
@@ -300,6 +306,8 @@ pub struct Map {
     pub style: String,
     /// Mine biome 0..4, otherwise 0
     pub biome: u32,
+    /// What you chose for the walls and the floors of your own house, room by room.
+    pub decor: Vec<crate::home::Decor>,
 }
 
 impl Map {
@@ -327,6 +335,7 @@ impl Map {
             warps: vec![],
             style: String::new(),
             biome: 0,
+            decor: vec![],
         }
     }
 
@@ -391,6 +400,7 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
                 Cove => cove(),
                 Hush => hush(),
                 Fen => fen::fen(),
+                FarmHouse => crate::home::Home::default().furnish(0),
                 _ => interior(id),
             },
         );
@@ -416,6 +426,14 @@ static MAPS: LazyLock<HashMap<MapId, Map>> = LazyLock::new(|| {
         for i in 0..2 {
             map.warps.push(Warp { x: dx + i, y: dy, to: out, tx: x, ty: y });
         }
+    }
+    // and the cellar has steps up to the hatch beside the farmhouse
+    let (x, y) = crate::player::CELLAR_STEPS;
+    let cellar = m.get_mut(&Cellar).unwrap();
+    cellar.prop("cellarsteps", x, y, 2, 1, false);
+    for i in 0..2 {
+        let (a, b, ..) = crate::player::CELLAR_PLOT;
+        cellar.warps.push(Warp { x: x + i, y, to: Farm, tx: a + i, ty: b + 2 })
     }
     let (x, y) = crate::hunter::HOLE;
     m.get_mut(&Listening).unwrap().prop("stairdown", x, y, 3, 2, false);

@@ -55,6 +55,15 @@ fn sunkroof(var: u32, season: usize, dry: bool, new: bool) -> Img {
                     c
                 }
             };
+            // and the snow lies on it down to a soft edge, with the last of the thatch showing
+            let edge = depth as f32 * 0.66 + (noise(x as f32 / 8.0, var as f32 * 2.0, 807) - 0.5) * 13.0;
+            let c = match (edge - t) as i32 {
+                _ if season != 3 || gone => c,
+                k if k > 2 => tone(rgb(0xe8eff8), if noise(x as f32 / 5.0, y as f32 / 3.0, 808) > 0.6 { 0.5 } else { 0.0 }),
+                1..=2 => rgb(0xcfdcf0),
+                0 => rgb(0xa8bce0),
+                _ => c,
+            };
             im.set(x, y, c)
         }
     }
@@ -62,9 +71,10 @@ fn sunkroof(var: u32, season: usize, dry: bool, new: bool) -> Img {
     for x in 9..w - 9 {
         let sag = if new { 0 } else { 1 } * (((x - 9) as f32 / (w - 18) as f32 * PI).sin() * (1.0 + (var % 3) as f32)) as i32;
         for k in 0..5 {
-            im.set(x, top - 2 + sag + k, tone(rgb(0x94825a), [1.5, 0.7, 0.0, -0.6, -1.4][k as usize]))
+            let c = if season == 3 { [0xffffff, 0xf4f8ff, 0xe8eff8, 0xdce6f4, 0xcfdcf0][k as usize] } else { 0x94825a };
+            im.set(x, top - 2 + sag + k, tone(rgb(c), if season == 3 { 0.0 } else { [1.5, 0.7, 0.0, -0.6, -1.4][k as usize] }))
         }
-        if x % 8 < 2 {
+        if x % 8 < 2 && season != 3 {
             im.rect(x, top - 1 + sag + (x % 8), 1, 2, rgb(0x5c4c38))
         }
     }
@@ -136,10 +146,17 @@ fn steeple(season: usize, dry: bool) -> Img {
         for x in (cx - half) as i32..=(cx + half) as i32 {
             let d = (x as f32 - cx) / half;
             let shingle = (y % 5 == 4) as i32 as f32 * -1.2 + if (x + y / 5 * 3) % 6 == 0 { -0.7 } else { 0.0 };
-            im.set(x, y, tone(rgb(0x74706c), 0.9 - d * 1.5 + shingle + (hf(x / 6, y / 5, 812) - 0.5) * 1.2))
+            // too steep to hold much: it has caught on the side the wind comes from, a course at a time
+            let drift = season == 3 && y % 5 < 4 && d < noise(x as f32 / 6.0, (y / 5) as f32 * 0.8, 813) * 1.9 - 0.75;
+            let c = if drift { rgb(if y % 5 == 3 { 0xc4d4ec } else { 0xeaf0f9 }) } else { rgb(0x74706c) };
+            let l = if drift { -d * 0.3 } else { 0.9 - d * 1.5 + shingle + (hf(x / 6, y / 5, 812) - 0.5) * 1.2 };
+            im.set(x, y, tone(c, l))
         }
     }
     im.rect(5, 47, 42, 2, rgb(0x54504e));
+    if season == 3 {
+        im.rect(5, 46, 42, 2, rgb(0xf0f4fa))
+    }
     // iron at the top, bent
     im.rect(28, 0, 1, 6, rgb(0x3c3a40));
     im.rect(26, 2, 6, 1, rgb(0x3c3a40));
@@ -782,7 +799,7 @@ pub(super) fn draw(a: &Ask) -> Option<Img> {
     let im = match a.kind {
         "sunkroof" => return Some(sunkroof(a.var, a.season, false, false)),
         "mudhouse" => return Some(mudhouse(a.var, a.season, false, false)),
-        "reedhouse" => return Some(mudhouse(a.var, a.season, true, a.lit)),
+        "reedhouse" => return crate::build::building("reedhouse", a.var, a.season, a.lit).map(|b| b.0),
         "raisehouse" => return Some(raising(mudhouse(a.var, a.season, false, false))),
         "mudchapel" => return Some(mudchapel(a.season, false)),
         "reedchapel" => return Some(mudchapel(a.season, true)),

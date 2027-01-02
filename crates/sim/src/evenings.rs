@@ -149,12 +149,14 @@ impl World {
         v.extend(["night", "fade in", "sfx door"].map(String::from));
         v.push(format!("move {} 8 9", n.id));
         told(&mut v, &said[..1]);
-        v.extend(["fade out", "place player 9 5 right"].map(String::from));
-        v.push(format!("place {} 12 5 left", n.id));
+        v.push("fade out".into());
+        let [mine, theirs, third] = self.table_places();
+        v.push(format!("place player {} {} right", mine.0, mine.1));
+        v.push(format!("place {} {} {} left", n.id, theirs.0, theirs.1));
         v.push(format!("act {} eat left", n.id));
         if let Some(s) = self.p.spouse {
             let s = &DATA.npcs[s].id;
-            v.push(format!("place {s} 9 4 right"));
+            v.push(format!("place {s} {} {} right", third.0, third.1));
             v.push(format!("act {s} eat right"))
         }
         v.extend([

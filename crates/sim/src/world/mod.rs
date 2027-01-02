@@ -257,6 +257,8 @@ pub enum Ui {
     Festival,
     Smith,
     Build,
+    /// Moving the furniture about, in your own house.
+    Arrange,
     Ranch,
     DaySummary,
 }
@@ -347,6 +349,9 @@ pub struct World {
     pub deepest: u32,
     pub fest_done: Option<String>,
     pub build_queue: Option<(String, u32)>,
+    /// There's a cellar under the house.
+    #[serde(default)]
+    pub cellar: bool,
     #[serde(default)]
     pub works: BTreeMap<String, crate::works::Work>,
     pub last_summary: Summary,
@@ -369,6 +374,14 @@ pub struct World {
     /// Where the farm's old paths have been taken up.
     #[serde(default)]
     pub lifted: BTreeSet<(i32, i32)>,
+    /// Your own house and what's in it.
+    #[serde(default)]
+    pub home: crate::home::Home,
+    /// The house as it stands, once it isn't as it was found; and how often it has changed.
+    #[serde(skip)]
+    pub rooms: Option<Box<Map>>,
+    #[serde(skip)]
+    pub home_stamp: u32,
     /// Cut in the ice on the fen today; the night closes them.
     #[serde(default)]
     pub holes: BTreeSet<(i32, i32)>,
@@ -538,6 +551,7 @@ impl World {
             works: BTreeMap::new(),
             reed: 0,
             build_queue: None,
+            cellar: false,
             last_summary: Summary::default(),
             ev: vec![],
             mine: None,
@@ -546,6 +560,9 @@ impl World {
             fest: None,
             heard: BTreeMap::new(),
             lifted: BTreeSet::new(),
+            home: Default::default(),
+            rooms: None,
+            home_stamp: 0,
             holes: BTreeSet::new(),
             cleared: BTreeSet::new(),
             unread: vec![],
@@ -649,6 +666,11 @@ impl World {
         if id == MapId::Mine {
             if let Some(m) = &self.mine {
                 return &m.map;
+            }
+        }
+        if id == MapId::FarmHouse {
+            if let Some(m) = &self.rooms {
+                return m;
             }
         }
         if id == MapId::Fen && self.flag("fen_low") {
@@ -904,11 +926,13 @@ impl World {
     }
 
     fn run_machines(&mut self, minutes: f32) {
-        for m in self.objs.values_mut() {
+        for (id, m) in &mut self.objs {
+            // it's cool and even under the house, and a keg likes that
+            let cool = if *id == MapId::Cellar { 1.25 } else { 1.0 };
             for o in m.values_mut() {
-                if let Obj::Machine { input, left, .. } = o {
-                    if input.is_some() && *left > 0.0 {
-                        *left -= minutes
+                if let Obj::Machine { id, input, left, .. } = o {
+                    if input.is_some() && *left > 0.0 && id.key() != "cask" {
+                        *left -= minutes * cool
                     }
                 }
             }
@@ -1016,6 +1040,7 @@ impl World {
             w.clear_drain()
         }
         w.reed = w.reed_step();
+        w.settle_home();
         w.p.avatar.settle();
         w.version = w.version.max(VERSION);
         // back to where the hour finds them, remembering who has been spoken to today

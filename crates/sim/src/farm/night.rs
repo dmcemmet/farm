@@ -209,10 +209,14 @@ impl World {
                 _ => {}
             }
         }
-        for m in self.objs.values_mut() {
+        self.age_casks();
+        for (id, m) in &mut self.objs {
+            let cool = if *id == MapId::Cellar { 1.25 } else { 1.0 };
             for o in m.values_mut() {
-                if let Obj::Machine { left, .. } = o {
-                    *left -= 480.0
+                if let Obj::Machine { id, left, .. } = o {
+                    if id.key() != "cask" {
+                        *left -= 480.0 * cool
+                    }
                 }
             }
         }
@@ -319,7 +323,11 @@ impl World {
                 match b.as_str() {
                     "coop" => self.coop += 1,
                     "barn" => self.barn += 1,
-                    _ => self.p.house += 1,
+                    "cellar" => self.dig_cellar(),
+                    _ => {
+                        self.p.house += 1;
+                        self.refit()
+                    }
                 }
                 self.build_queue = None;
                 sum.notes.push(format!("Bram finished work on your {b}."));
@@ -327,8 +335,9 @@ impl World {
         }
         self.roll_weather();
         self.p.map = MapId::FarmHouse;
-        self.p.x = 4.5 * TILE;
-        self.p.y = 5.8 * TILE;
+        let (x, y) = self.bedside();
+        self.p.x = x as f32 * TILE + 8.0;
+        self.p.y = y as f32 * TILE + 13.0;
         self.p.dir = Dir::Down;
         self.last_summary = sum;
         self.start_day();

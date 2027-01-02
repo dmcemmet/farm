@@ -12,8 +12,8 @@ pub const HOUSES: [((i32, i32), (i32, i32)); 9] = [
     ((56, 15), (55, 18)),
     ((57, 22), (55, 24)),
     ((56, 29), (55, 30)),
-    ((48, 36), (49, 34)),
-    ((40, 37), (42, 34)),
+    ((48, 38), (49, 34)),
+    ((40, 39), (42, 34)),
     ((32, 29), (37, 30)),
 ];
 /// The brick arch where the drains come out, in the bank under the wood.
@@ -24,6 +24,54 @@ pub const LIVED: [(usize, MapId); 2] = [(0, BlueDoor), (1, Withys)];
 pub const HATCH: usize = 2;
 /// Hobb's bell, at the end of the boards.
 pub const BELL: (i32, i32) = (36, 21);
+
+/// From each door to the boards, as rectangles of path: x, y, x, y.
+const LANES: [&[(i32, i32, i32, i32)]; 9] = [
+    &[(40, 19, 42, 19)],
+    &[(42, 11, 43, 11), (43, 12, 44, 12)],
+    &[(49, 11, 50, 11), (50, 12, 51, 12)],
+    &[(56, 17, 58, 17)],
+    &[(56, 24, 59, 24)],
+    &[(56, 31, 58, 31)],
+    &[(49, 40, 53, 40), (53, 35, 53, 40)],
+    &[(41, 41, 45, 41), (45, 35, 45, 41)],
+    &[(33, 31, 37, 31)],
+];
+type Piece = (&'static str, i32, i32, i32, bool);
+/// What stands about in front of each house once there's somebody in it.
+const YARDS: [&[Piece]; 9] = [
+    &[("eeltrap", 44, 18, 1, true), ("flowerbed", 43, 20, 2, false)],
+    &[("flowerbed", 40, 11, 2, false), ("laundry", 45, 10, 3, true)],
+    &[("vegbed", 52, 9, 3, false), ("barrels", 47, 11, 1, true)],
+    &[("laundry", 57, 19, 3, true), ("flowerbed", 59, 17, 2, false)],
+    &[("planter", 61, 23, 1, true), ("flowerbed", 57, 25, 3, false)],
+    &[("flowerbed", 59, 31, 2, false), ("birdbath", 60, 28, 1, true)],
+    &[("flowerbed", 47, 41, 2, false), ("flowerbed", 50, 41, 2, false), ("hydrangea", 47, 38, 1, true)],
+    &[("woodpile", 38, 41, 2, true), ("vegbed", 42, 43, 3, false)],
+    &[("flowerbed", 31, 32, 2, false), ("flowerbed", 34, 32, 2, false)],
+];
+/// And what's for everybody.
+const GREEN: [Piece; 7] = [
+    ("bench", 48, 17, 2, false),
+    ("bench", 42, 25, 2, false),
+    ("oaktree", 51, 25, 1, true),
+    ("birchtree", 52, 18, 1, true),
+    ("flowerbed", 49, 21, 1, false),
+    ("flowerbed", 48, 25, 2, false),
+    ("vegbed", 46, 36, 3, false),
+];
+/// On grass, out of everybody's way, or not at all.
+fn plant(m: &mut Map, kind: &str, x: i32, y: i32, w: i32, solid: bool) {
+    let free = |x: i32, y: i32| {
+        m.at(x, y) == G::Grass
+            && !m.is_solid(x, y)
+            && !m.props.iter().any(|p| (p.x..p.x + p.w).contains(&x) && p.y == y && !p.soft())
+    };
+    if (x..x + w).all(|x| free(x, y)) && !m.spots.values().any(|s| s.1 == y && (x..x + w).contains(&s.0)) {
+        m.props.retain(|p| !(p.soft() && p.y == y && (x..x + w).contains(&p.x)));
+        m.prop(kind, x, y, w, 1, solid);
+    }
+}
 
 /// A walk two planks wide, which turns into a path as soon as there's ground to put your feet on.
 fn boards(m: &mut Map, pts: &[(i32, i32)]) {
@@ -160,14 +208,16 @@ pub(super) fn low() -> Map {
             }
             // the green and the gardens round it, a beck through the middle of them, and a rim to every bank
             let wob = (hash2(x / 3, y / 3, 64) % 100) as f32 / 100.0 * 0.16;
-            let far = ((x as f32 - 48.5) / 15.0).powi(2) + ((y as f32 - 24.0) / 18.0).powi(2);
+            let far = ((x as f32 - 48.5) / 15.0).powi(2) + ((y as f32 - 25.0) / 19.0).powi(2);
             let beck = {
-                let at = 31.0 + ((x as f32) * 0.35).sin() * 1.4 - (x as f32 - 44.0) * 0.25;
+                // it goes round the Teals' by the south, and never under anybody's floor
+                let at = 30.0 + ((x as f32) * 0.35).sin() * 1.4 + (x as f32 - 48.0).max(0.0) * 0.5;
                 (y as f32 - at).abs() < 1.1 && x > 41
             };
             let pond = ((x as f32 - 43.5) / 2.6).powi(2) + ((y as f32 - 29.5) / 2.0).powi(2) < 1.0;
             let bank = (-1..=1).any(|a| (-1..=1).any(|b| was(x + a, y + b) == G::Grass));
-            if far + wob < 1.0 && !beck && !pond || bank {
+            let yard = HOUSES.iter().any(|((a, b), _)| (a - 2..a + 6).contains(&x) && (b - 1..b + 5).contains(&y));
+            if far + wob < 1.0 && !beck && !pond || bank || yard {
                 mud.push((x, y))
             }
         }
@@ -224,7 +274,10 @@ pub(super) fn mended(step: u8) -> Map {
     };
     let green: Vec<(i32, i32)> = (1..m.h - 1)
         .flat_map(|y| (1..m.w - 1).map(move |x| (x, y)))
-        .filter(|&(x, y)| x > 30 && m.at(x, y) == G::Sand && !wet(x, y))
+        .filter(|&(x, y)| {
+            let yard = HOUSES.iter().any(|((a, b), _)| (a - 1..a + 5).contains(&x) && (b - 1..b + 4).contains(&y));
+            m.at(x, y) == G::Sand && (x > 30 && !wet(x, y) || yard)
+        })
         .collect();
     for (x, y) in green {
         m.set(x, y, G::Grass)
@@ -255,6 +308,38 @@ pub(super) fn mended(step: u8) -> Map {
             p.kind = p.kind.replace("mud", "raise")
         }
     }
+    let home = |k: usize| DOES[..done].iter().any(|d| d.contains(&k));
+    // a path to every door that opens, and whatever they've each put out in front of it
+    for (k, tiles) in LANES.iter().enumerate().filter(|(k, _)| home(*k)) {
+        for (x0, y0, x1, y1) in *tiles {
+            for (x, y) in (*y0..=*y1).flat_map(|y| (*x0..=*x1).map(move |x| (x, y))) {
+                if matches!(m.at(x, y), G::Grass | G::Sand) {
+                    m.set(x, y, G::Dirt)
+                }
+            }
+        }
+        for &(kind, x, y, w, solid) in YARDS[k] {
+            plant(&mut m, kind, x, y, w, solid)
+        }
+    }
+    // the green itself: somewhere to sit, two trees to sit under, and the water's edge growing back
+    for (kind, x, y, w, solid) in GREEN {
+        plant(&mut m, kind, x, y, w, solid)
+    }
+    for y in 15..46 {
+        for x in 31..m.w - 1 {
+            let bank = (-1..=1).any(|a| m.at(x + a, y) == G::Sand || m.at(x, y + a) == G::Sand);
+            let boards = (-1..=1).any(|a| (-1..=1).any(|b| matches!(m.at(x + a, y + b), G::Plank | G::Dirt)));
+            if m.at(x, y) == G::Water && bank && !boards && !m.is_solid(x, y) && hash2(x / 2, y / 2, 65) % 5 < 2 {
+                m.prop("bulrush", x, y, 1, 1, false)
+            } else if m.at(x, y) == G::Water && hash2(x, y, 66) % 17 == 0 && !m.is_solid(x, y) {
+                m.prop("lilypad", x, y, 1, 1, false)
+            } else {
+                continue;
+            };
+        }
+    }
+    let w = m.w;
     for (k, _) in LIVED {
         let (x, y) = HOUSES[k].0;
         if DOES[..done].iter().any(|d| d.contains(&k)) {

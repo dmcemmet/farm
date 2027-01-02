@@ -55,3 +55,21 @@ So: something large to spend money on and to look at afterwards (1.0), and then 
 - [x] Small stories for the years when nothing happened, from the gaps above. Odile's journal, one page for each thing mended in the farmhouse; Margery's other four ships; how many people Nettie has pulled out of the sea; a comic one for the whole town.
 - [x] Rounds with Silas, a turn at the gate, supper for a neighbour.
 - [x] More of the school: sit in on a lesson, and the children from Reedmere at the empty desks.
+
+## 1.2: The House
+
+- [x] **Furniture**, from Bram's workshop, in five sets. You put it where you like, and the farmhouse is built to be rearranged.
+- [x] Papers, floors, fittings, and the colours of the outside.
+- [x] **A cellar**, with its own way in from beside the house, where wine, juice and cheese get better.
+- [x] Smaller floors at the top of the mine, and ladders that turn up sooner.
+- [x] Winter clothes for everybody, snow on every roof, and nine different houses in Reedmere.
+
+## 1.3: The Farm, and Two People on It
+
+- [ ] Plots on the farm for buildings that you choose: a greenhouse, a storehouse, a shed.
+- [ ] **Marriage in full:** going out together, a wedding worth the name, and somebody who lives with you, helps, and still has a job, friends and Friday evenings of their own. They never hurry you, and they never sulk.
+
+## 1.4: North of the Farm
+
+- [ ] A new piece of country joined to the east with Hollow Ridge, perhaps an old vineyard on the slope.
+- [ ] What's new in each later year, charted with `harness decade` and then spread out.

@@ -51,7 +51,7 @@ impl Map {
             }
         }
         let var = hash2(x, y, 99) % 1000;
-        self.props.push(Prop { kind: kind.into(), x, y, w, h, solid, var });
+        self.props.push(Prop { kind: kind.into(), x, y, w, h, solid, var, suite: 0 });
         self.props.last_mut().unwrap()
     }
 

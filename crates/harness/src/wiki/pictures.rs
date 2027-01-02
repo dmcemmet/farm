@@ -184,6 +184,19 @@ fn small(dir: &Path) -> std::io::Result<()> {
         }
         save(&im, format!("sprinklers/{}", d.id), 1)?
     }
+    for s in &sim::home::SUITES {
+        // a bedside, a table laid for one, and somewhere to read
+        let mut im = Img::new(214, 62);
+        let mut x = 2;
+        for (k, v) in
+            [("bigbed", 1), ("nightstand", 0), ("wardrobe", 0), ("dresser", 0), ("bookcase", 0), ("sofa", 0), ("lamp", 0)]
+        {
+            let p = art::props::prop(k, v, 0, 0, false, s.id);
+            im.blit(&p, x, im.h - 2 - p.h);
+            x += p.w + 2
+        }
+        save(&im, format!("suites/{}", s.id), TWICE)?
+    }
     for k in village::HOUSES {
         let (im, _) = art::build::building(k, 0, 1, false).unwrap_or_else(|| panic!("wiki: no drawing of the {k}"));
         save(&im, format!("houses/{k}"), TWICE)?

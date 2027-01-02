@@ -54,6 +54,10 @@ impl World {
             return Some(match o {
                 Obj::Forage(i) => format!("Pick {}", i.def().name),
                 Obj::Machine { out: Some(_), left, .. } if *left <= 0.0 => "Collect".into(),
+                Obj::Machine { id, out: Some(s), .. } if id.key() == "cask" => {
+                    format!("Take Out ({})", crate::lang::tr(["silver", "gold", "lucent"][s.q.clamp(1, 3) as usize - 1]))
+                }
+                Obj::Machine { id, input: Some(_), .. } if id.key() == "cask" => "See How Long".into(),
                 Obj::Machine { id, input: None, .. } if !id.key().starts_with("sprink") && id.key() != "scarecrow" => {
                     format!("Use {}", id.def().name)
                 }
@@ -90,7 +94,7 @@ impl World {
             return Some(format!("Buy a Round ({}g)", self.round_price()));
         }
         self.prop_at(m, t.0, t.1)
-            .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed" | "wardrobe"))
+            .filter(|p| m == MapId::FarmHouse || !matches!(p.kind.as_str(), "kitchen" | "stove" | "bigbed" | "bed" | "wardrobe"))
             .and_then(|p| if p.kind == "quietbell" && self.gate_turn() { Some("Take a Turn") } else { prop_hint(&p.kind) })
             .map(|s| s.into())
     }
@@ -168,6 +172,7 @@ impl World {
             "wardrobe" if self.p.map == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Wardrobe)),
             "mailbox" => self.ev.push(Ev::Open(Ui::Mail)),
             "calendar" => self.ev.push(Ev::Open(Ui::Calendar)),
+            "houseplan" => self.ev.push(Ev::Open(Ui::Arrange)),
             "postcards" => self.ev.push(Ev::Open(Ui::Cards)),
             "pigeonholes" => self.toast("A hole for everybody in Wickmere. Finn's has a crab in it."),
             "radio" => self.ev.push(Ev::Open(Ui::Radio)),
@@ -184,10 +189,61 @@ impl World {
                 }
             }
             "kitchen" | "stove" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Cook)),
-            "bigbed" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Sleep)),
+            "bigbed" | "bed" if m == MapId::FarmHouse => self.ev.push(Ev::Open(Ui::Sleep)),
             "mine_gate" => self.enter_mine_gate(),
             "counter" => self.use_counter(m),
-            "chair" | "bench" | "armchair" => self.sit(x, y),
+            "chair" | "bench" | "armchair" | "sofa" if self.seat_at(m, x, y).is_some() => self.sit(x, y),
+            "piano" => {
+                self.sfx("magic");
+                self.toast(
+                    [
+                        "You play the one tune you know, with both hands for most of it.",
+                        "You play what Gus sings on Fridays. It's kinder to the song.",
+                        "You play a chord, and then you look for the next one. It's a good chord.",
+                    ][self.min as usize / 7 % 3],
+                )
+            }
+            "parlourscope" => {
+                let s = if !(360.0..1140.0).contains(&self.min) {
+                    if self.raining() {
+                        "Cloud, from one side of the sky to the other."
+                    } else {
+                        "You find a star that you can't see without it. You don't tell anybody which."
+                    }
+                } else {
+                    "You can see right down to the harbour. Somebody there is waving, and not at you."
+                };
+                self.toast(s)
+            }
+            "bathtub" => {
+                let k = self.stat("bath_day");
+                if k == self.day + 1 {
+                    return self.toast("The water's cold. You've had one bath today.");
+                }
+                self.stats.insert("bath_day".into(), self.day + 1);
+                self.pass_time(30.0);
+                self.p.stamina = (self.p.stamina + 30.0).min(self.p.max_stamina);
+                self.sfx("swim");
+                self.toast("Half an hour in hot water. You feel much better: stamina +30.")
+            }
+            "fishtank" => {
+                self.sfx("bite");
+                self.toast("They come up, all three of them, and then they look at you until you go.")
+            }
+            "catbasket" => {
+                self.sfx("squeak");
+                self.toast("The cat doesn't wake up. It just gets louder.")
+            }
+            "globe" => {
+                self.sfx("ui_move");
+                self.toast(
+                    [
+                        "It stops with your finger on the sea. It's nearly all sea.",
+                        "It stops on a country that isn't called that any more.",
+                        "Wickmere isn't on it. Somebody has inked in a dot where it ought to be.",
+                    ][self.min as usize / 7 % 3],
+                )
+            }
             "inncat" => {
                 self.sfx("squeak");
                 self.toast(
@@ -499,8 +555,15 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "vesper_shrine" => "Commune",
         "flame_shrine" => "Make Offering",
         "kitchen" | "stove" => "Cook",
-        "bigbed" => "Sleep",
+        "bigbed" | "bed" => "Sleep",
         "wardrobe" => "Get Changed",
+        "houseplan" => "Arrange the House",
+        "piano" => "Play",
+        "parlourscope" => "Look Through",
+        "bathtub" => "Take a Bath",
+        "fishtank" => "Feed the Fish",
+        "catbasket" => "Stroke the Cat",
+        "globe" => "Spin",
         "radio" => "Listen",
         "mailbox" => "Check Post",
         "calendar" => "Read",
@@ -508,7 +571,7 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "pigeonholes" => "Look",
         "mine_gate" => "Enter Mine",
         "counter" => "Shop",
-        "chair" | "bench" | "armchair" => "Sit",
+        "chair" | "bench" | "armchair" | "sofa" => "Sit",
         "inncat" => "Stroke Ballast",
         "dartboard" | "bigfish" => "Look",
         "roundbell" => "Ring the Bell",
