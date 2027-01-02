@@ -1,0 +1,212 @@
+# Suppers, turns at the gate and lessons. `[what.who]`, then `who: English = Polish`; `*` is told and not said.
+# supper: as they come in, and then over the plates. gate: whoever turns up while you have the bell. school: one lesson each.
+[supper.maren]
+maren: [happy]I brought driftwood for the fire, because I can't cook. Smell it. It burns blue. = [happy]Gotować nie umiem, więc mam drewno do kominka. Wyrzucone przez morze. Pali się na niebiesko.
+maren: Nettie eats standing up, so that she can get to the boat. I've been sitting down for a whole quarter of an hour. I feel like a duchess. = Nettie je na stojąco, żeby mieć bliżej do łodzi. A ja siedzę już cały kwadrans. Czuję się jak księżna.
+[supper.rowan]
+rowan: I, um. I made you a spoon. It's for stirring. Most of them are. = Ja, no... mam dla was łyżkę. Do mieszania. Jak to łyżka.
+rowan: At home we don't talk at supper. We pass things. Dad passes me the salt when he's proud. I had a lot of salt last winter. = U nas przy kolacji się nie gada, tylko podaje. Jak tata jest ze mnie dumny, podaje mi sól. Zeszłej zimy było bardzo słono.
+[supper.sable]
+sable: Don't get up. I've brought a candle, and a jar. Don't open the jar. It's a present. = Nie wstawaj. Mam świecę i słoik. Słoika nie otwieraj. To prezent.
+sable: I usually eat with a book open. The book has never asked me to pass the butter. ...I find I don't mind. = Zwykle jem nad książką. Książka nigdy nie prosiła mnie o masło. ...Okazuje się, że to nawet miłe.
+[supper.toby]
+toby: [happy]I brought bread! And some more bread, in case you don't like that one! = [happy]Mam chleb! I jeszcze drugi chleb, gdyby tamten nie smakował!
+toby: Somebody else cooked. I keep listening for something burning. Nothing's burning! Is this what it's like for everybody? = Ktoś inny gotował, a ja ciągle nasłuchuję, czy się nie przypala. I nic! Wszyscy tak mają?
+[supper.juniper]
+juniper: I've brought you a plate. It's two hundred years old, so we'd better not eat off it. = Przyniosłam talerz. Ma dwieście lat, więc lepiej z niego nie jedzmy.
+juniper: This table has a date cut underneath. Did you know? I dropped my fork, and I've been down there for some time. = Pod tym stołem jest wyryta data. Nikt o tym nie mówił? Upadł mi widelec i trochę tam posiedziałam.
+[supper.caspian]
+caspian: [happy]I was going to make an entrance, but your door sticks. So here I am, sideways. = [happy]Miało być wielkie wejście, ale drzwi się zacinają. No to jestem. Bokiem.
+caspian: When you travel, people give you supper so that you'll sing. You haven't asked. I'm on my second helping, and you still haven't asked. = W drodze karmią cię po to, żebyś śpiewał. Tu nikt o nic nie prosi. Jem już drugą porcję, a wciąż nikt o nic nie prosi.
+[supper.linnea]
+linnea: I've washed my hands, and I've turned the sign on the door. If anybody breaks a leg, they'll have to do it here. = Ręce umyte, tabliczka na drzwiach odwrócona. Jak ktoś chce złamać nogę, musi przyjść tutaj.
+linnea: I tell people every day to eat a hot supper and sit down to it. I had toast last night, in the corridor. Don't tell my patients. = Codziennie powtarzam ludziom, żeby jedli ciepłą kolację i na siedząco. Wczoraj zjadłam grzankę na korytarzu. Nie mów moim pacjentom.
+[supper.emeric]
+emeric: Your gate squeaked. It doesn't now. = Furtka skrzypiała. Już nie skrzypi.
+emeric: ...This is good. I'm going to say so, because Gran never does. It's good. = ...Dobre. Mówię to na głos, bo babcia nigdy nie mówi. Dobre.
+[supper.barnaby]
+barnaby: [happy]Good evening! I've left the speech at home. Hesper searched my pockets. = [happy]Dobry wieczór! Przemówienie zostało w domu. Hesper sprawdziła mi kieszenie.
+barnaby: Odile asked me here once, for soup. I found a reason not to come. I was thinking about that, on the way up. Is there any more? = Odile zaprosiła mnie kiedyś na zupę. Znalazłem powód, żeby nie przyjść. Myślałem o tym po drodze. Jest jeszcze dokładka?
+[supper.hesper]
+hesper: [happy]I've come all the way up here on my own two feet, dear. And on Alder's. = [happy]Doszłam aż tutaj na własnych nogach, skarbie. I trochę na nogach Aldera.
+hesper: I used to be cross if anyone watched me eat. At my age it's nice to be looked at. Go on, you have the crust. = Kiedyś złościłam się, gdy ktoś patrzył, jak jem. W moim wieku miło, gdy ktoś w ogóle patrzy. No, piętka dla ciebie.
+[supper.dot]
+dot: [happy]I've locked the inn, love. Well, I've told Gus that it's locked. What can I carry? = [happy]Zamknęłam gospodę, kochanie. To znaczy, powiedziałam Gusowi, że jest zamknięta. Co mam nieść?
+dot: I got up twice to clear the plates, and you sat me down twice. Thirty years I've been on the other side of a table. It's low, isn't it? = Dwa razy wstałam sprzątać talerze i dwa razy trzeba mnie było posadzić. Trzydzieści lat po drugiej stronie stołu. Ale to niskie, co?
+[supper.gus]
+gus: [happy]I BROUGHT MY OWN SPOON! No, I trust you! It's just a VERY good spoon! = [happy]MAM WŁASNĄ ŁYŻKĘ! Nie, no, mam zaufanie! To po prostu BARDZO dobra łyżka!
+gus: Who taught you this? Nobody? It tastes like somebody did. You tell them from me that it wants pepper. And that it's perfect. = Kto cię tego nauczył? Nikt? Smakuje, jakby ktoś. Przekaż mu ode mnie, że brakuje pieprzu. I że jest idealne.
+[supper.pim]
+pim: Mum says I've got to be back by eight, and I've got to say thank you, and I've not got to ask for seconds. Can I have seconds? = Mama kazała wrócić na ósmą, powiedzieć dziękuję i nie prosić o dokładkę. Mogę dokładkę?
+pim: This house is HAUNTED, you know. By your aunt. But only nicely. She makes the floor go creak so you know where you are. = Ten dom jest NAWIEDZONY, wiesz? Przez twoją ciotkę. Ale tak miło. Skrzypi podłogą, żeby było wiadomo, gdzie jesteś.
+[supper.mina]
+mina: Good evening. I've brought a jar of plums, and I haven't written it down anywhere. = Dobry wieczór. Mam słoik śliwek i nigdzie go nie zapisałam.
+mina: This would be four-fifty at the inn, with bread. I'm sorry. I can't turn it off. What I mean is that it's worth more. = W gospodzie to by kosztowało cztery pięćdziesiąt, z chlebem. Przepraszam. Nie umiem przestać. Chodzi mi o to, że jest warte więcej.
+[supper.oswin]
+oswin: I walked round the house twice before I knocked. Not for any, um. It's a nice house. I brought honey. = Dwa razy obszedłem dom, zanim zapukałem. Nie żeby, hm. Ładny dom. Mam miód.
+oswin: I've told the bees where I am, so they won't worry. They did ask what we were having. = Powiedziałem pszczołom, gdzie jestem, żeby się nie martwiły. Pytały, co będzie na kolację.
+[supper.poppy]
+poppy: I have some questions about your kitchen. First of all, what's for supper? = Mam kilka pytań w sprawie twojej kuchni. Po pierwsze: co na kolację?
+poppy: There are two cups by the sink. So you had a visitor today, or else you don't wash up. I've written down both. = Przy zlewie stoją dwa kubki. Czyli ktoś tu dziś był albo nikt tu nie zmywa. Zapisałam obie wersje.
+[supper.bram]
+bram: Brought a wedge. For the table. It rocks. = Mam klin. Do stołu. Buja się.
+bram: Good roof, that. I don't mean because I did it. I mean, you've kept a fire under it. A roof wants a fire. = Dobry dach. Nie dlatego, że mój. Dlatego, że pod spodem się pali. Dach lubi, jak się pod nim pali.
+[supper.greta]
+greta: You'll not get up. I know where a chair is. I've sat on that one since before you were born. = Siedź. Wiem, gdzie jest krzesło. Siadałam na nim, kiedy ciebie jeszcze na świecie nie było.
+greta: Odile put too much salt in everything. I told her so every week for thirty years. You don't put in enough. ...Pass it here. = Odile przesalała wszystko. Mówiłam jej to co tydzień przez trzydzieści lat. Ty nie dosalasz. ...Daj no tu sól.
+[supper.hollis]
+hollis: [happy]Evenin', neighbour. I came by the field, and your cow says hello. Or else she wants somethin'. = [happy]Dobry wieczór, {sąsiedzie|sąsiadko}. Szedłem polem i twoja krowa się kłania. Albo czegoś chce.
+hollis: It's a funny thing. You can eat the same supper by yourself and it's only dinner. Put two chairs out and it's a party. = Dziwna rzecz. Zjesz to samo w pojedynkę i masz obiad. Wystawisz drugie krzesło i masz przyjęcie.
+[supper.edda]
+edda: I saw your curtains from the lane, so I've brought my needle. Don't mind me. I can talk and hem. = Zobaczyłam z drogi twoje zasłony, więc wzięłam igłę. Nie zwracaj na mnie uwagi. Umiem gadać i podszywać.
+edda: I do like a table with a mark on it. That ring's a cup, and that one's a hot pan, and somebody's been sorry about it. = Lubię, gdy stół ma ślady. Tu stał kubek, a tu gorący garnek, i ktoś potem żałował.
+[supper.alder]
+alder: I came down for this. It took an hour and a half. I shall take two going back, and think about the gravy. = Zszedłem na to specjalnie z góry. Półtorej godziny. Powrót zajmie mi dwie, bo będę rozmyślał o sosie.
+alder: People think that a hermit doesn't like company. I like it very much. I like it the way you like cake. = Ludzie myślą, że pustelnik nie lubi towarzystwa. Lubię, i to bardzo. Tak jak się lubi ciasto.
+[supper.nettie]
+nettie: Permission to come aboard. Ye keep a dry house. I'll say that for ye. = Proszę o zgodę na wejście na pokład. Sucho tu macie. To trzeba przyznać.
+nettie: Me first captain gave us biscuits with weevils in. Ye got to like the weevils. This hasn't got any. I'm tryin' not to be disappointed. = Mój pierwszy kapitan dawał nam suchary z robakami. Robaki szło polubić. Tu nie ma ani jednego. Staram się nie być zawiedziona.
+[supper.vesper]
+vesper: [happy]I came in by the window. Was there a door? There was! It's a lovely door! = [happy]Weszłam oknem. A były drzwi? Były! I to jakie ładne!
+vesper: I don't eat, you know. I like to sit where it's warm and hear the spoons. Odile always laid me a place, and she never asked me what for. = Ja nie jem, wiesz? Lubię siedzieć, gdzie ciepło, i słuchać łyżek. Odile zawsze stawiała mi talerz i nigdy nie pytała, po co.
+[supper.zephyrine]
+zephyrine: [happy]Darling! I have eaten with two kings and a bear. The bear had manners. I have high hopes of you. = [happy]Złotko! Jadałam z dwoma królami i z niedźwiedziem. Niedźwiedź umiał się zachować. Wiele sobie po tobie obiecuję.
+zephyrine: Do you know what I can't put on the cart? A kitchen with somebody in it. I've tried. It falls off at the first bend. = Wiesz, czego nie da się załadować na wóz? Kuchni, w której ktoś jest. Próbowałam. Spada na pierwszym zakręcie.
+[supper.isolde]
+isolde: [happy]You've moved the dresser. Good. I used to hit my hip on it every single morning. = [happy]Kredens stoi gdzie indziej. I dobrze. Co rano obijałam sobie o niego biodro.
+isolde: She sat there, where you are. She'd read at the table, and I'd read it back to her upside down. ...No, don't move. It's nice to see somebody in it. = Siedziała tam, gdzie teraz ty. Czytała przy stole, a ja jej to czytałam do góry nogami. ...Nie, nie wstawaj. Miło, że ktoś tam siedzi.
+[supper.ottilie]
+ottilie: Eighteen minutes from the harbour. I allowed twenty. I've been standing at your gate for two. = Osiemnaście minut z portu. Założyłam dwadzieścia. Dwie stałam pod furtką.
+ottilie: The spoons are in the wrong order. I haven't touched them. I want you to know that I haven't touched them. = Łyżki leżą w złej kolejności. Nie ruszyłam ich. Chcę, żeby to było jasne: nie ruszyłam ich.
+[supper.jory]
+jory: [happy]I only fell over ONE thing on the way! It was a hen! She's fine! She started it! = [happy]Po drodze przewróciłem się tylko o JEDNĄ rzecz! O kurę! Nic jej nie jest! Sama zaczęła!
+jory: My aunt says that you can tell a good ship by the soup. I've had two bowls. I'd sign on. = Ciotka mówi, że dobry statek poznaje się po zupie. Zjadłem dwie miski. Zaciągam się.
+[supper.wren]
+wren: I've brought you a book. It's the sort that you read in the bath, so somebody already has. = Mam dla ciebie książkę. Taką do czytania w wannie. Ktoś już ją tam czytał.
+wren: In books they never say what was for supper. 'They dined.' On WHAT? This is why I don't trust novels. = W książkach nigdy nie piszą, co było na kolację. „Spożyli wieczerzę”. ALE JAKĄ? Dlatego nie ufam powieściom.
+[supper.percival]
+percival: Good evening. I'm early. Or I'm very late for yesterday. I've brought an apple. It's a habit. = Dobry wieczór. Jestem za wcześnie. Albo bardzo spóźniony na wczoraj. Mam jabłko. Przyzwyczajenie.
+percival: All day long people ask me things, and I have to know. Nobody has asked me anything for ten minutes. It's like putting down a piano. = Cały dzień ktoś mnie o coś pyta, a ja muszę wiedzieć. Od dziesięciu minut nikt o nic nie pyta. Jakbym odstawił fortepian.
+[supper.bettany]
+bettany: Finn's had his tea, Cass is mending, and I've got one hour that isn't anybody's. I walked up here fast, before they noticed. = Finn po kolacji, Cass naprawia sieć, a ja mam godzinę, która nie jest niczyja. Szłam szybko, żeby się nie połapali.
+bettany: I keep cutting things up small. Look at that. I've cut up your carrots. I'm sorry, lovey. Shall I do the rest? = Ciągle wszystko kroję na małe kawałki. Patrz, pokroiłam ci marchewkę. Przepraszam, słonko. Dokroić resztę?
+[supper.cass]
+cass: Brought a fish. = Mam rybę.
+*: He hangs up his coat, and sits down, and for a while there's only the fire. = Wiesza kurtkę, siada i przez jakiś czas słychać tylko ogień.
+cass: Good talk. = Fajnie się gada.
+[supper.finn]
+finn: Gulls don't use plates. I've decided to use a plate. Mum said that it was up to me but that she'd hear about it. = Mewy nie używają talerzy. Ja postanowiłem użyć. Mama mówi, że to moja decyzja, ale że ona się dowie.
+finn: Can I put a bit in my pocket? It's for somebody. He's on your roof. He came with me. = Mogę schować kawałek do kieszeni? To dla kogoś. Siedzi na dachu. Przyszedł ze mną.
+[supper.ambrose]
+ambrose: Seven o'clock exactly. Your kitchen clock says four minutes past. I shan't mention it again until the pudding. = Punktualnie siódma. Zegar w kuchni twierdzi, że cztery po. Wrócę do tego dopiero przy deserze.
+ambrose: Most things that go wrong go wrong slowly, and nobody is told. It's the same with clocks and friends. So it's good to be asked to supper. = Większość rzeczy psuje się powoli i nikt nikomu nie mówi. Z zegarami i przyjaciółmi jest tak samo. Więc dobrze, że są zaproszenia na kolację.
+[supper.sunniva]
+sunniva: Don't tell me what it is! Let me smell it. ...Brown. It's a good warm brown, with a bit of orange round the edge. = Nie mów, co to! Daj powąchać. ...Brąz. Dobry, ciepły brąz, z odrobiną pomarańczu na brzegu.
+sunniva: What colour's the window now? Dark blue? Good. Then we've got time for another cup. = Jakiego koloru jest teraz okno? Granatowe? Dobrze. To zdążymy jeszcze na herbatę.
+[supper.tamsin]
+tamsin: A hundred and nine steps down, and then none at all up to your door! I didn't know what to do with my knees. = Sto dziewięć schodów w dół, a do ciebie ani jednego w górę! Nie wiedziałam, co zrobić z kolanami.
+tamsin: I can see your window from the tower. It's the last one to go out. I always say good night to it. I hope you don't mind. = Z wieży widać twoje okno. Gaśnie ostatnie. Zawsze mówię mu dobranoc. Mam nadzieję, że to nie przeszkadza.
+[supper.nell]
+nell: I've been up since three, so if I fall asleep in this, turn my head to the side. = Jestem na nogach od trzeciej. Jak zasnę w talerzu, przekręć mi głowę na bok.
+nell: You grew this and I milled it and you cooked it. We could have left out the whole world, and still had supper. = Ty to masz z pola, ja zmełłam, a tu ugotowane. Świata mogłoby nie być, a kolacja i tak by była.
+[supper.rufus]
+rufus: I've had my hand on that gate every day, and I've never been further than the box. So this is where they go. = Codziennie trzymam rękę na tej furtce, a nigdy nie byłem dalej niż przy skrzynce. Więc to tutaj trafiają.
+rufus: You learn a lot about a house from its letters. I always thought that yours would have a cat in it. = Po listach można sporo powiedzieć o domu. Zawsze myślałem, że w tym będzie kot.
+[supper.varley]
+varley: I had intended to bring a lamp. And then I thought that, of all the houses in Wickmere, this one has enough. = Miałem przynieść lampę. A potem pomyślałem, że ze wszystkich domów w Wickmere ten akurat ma dość światła.
+varley: I had a cook in the city, and a long table. One can hear oneself chewing at a long table. Might I have the end of the bread? = W mieście miałem kucharza i długi stół. Przy długim stole słychać, jak człowiek żuje. Czy mogę dostać piętkę?
+[supper.silas]
+silas: I can't stop long. They're all lit, but I like to be near them. I'll stay till the kettle. = Na długo nie mogę. Wszystkie się palą, ale wolę być blisko. Posiedzę do herbaty.
+silas: Winnie would have asked you for the recipe, and never made it. She had a whole drawer of them. It was how she said thank you. = Winnie poprosiłaby o przepis i nigdy by tego nie zrobiła. Miała ich całą szufladę. Tak mówiła dziękuję.
+[supper.magnus]
+magnus: These are from the back of the shop. The front ones are for people who need cheering up. You get the good ones. = Te są z zaplecza. Z przodu stoją dla tych, których trzeba pocieszyć. Ty dostajesz te dobre.
+magnus: I talk to them while I water, and then I come home and I've nothing left to say. It's nice to be told something for once. Go on. What did you plant? = Mówię do nich przy podlewaniu, a potem wracam do domu i nie mam już o czym. Miło, gdy ktoś opowiada mnie. No, mów. Co tam posadzone?
+[supper.gideon]
+gideon: May I? I've slept in four barns and a bell this month. I'd forgotten that chairs have backs. = Mogę? W tym miesiącu spałem w czterech stodołach i w jednym dzwonie. Zapomniałem, że krzesła mają oparcia.
+gideon: There's something living under your floor. It's quite small, and it's humming. I shouldn't worry. It only does that when it likes the house. = Coś mieszka pod tą podłogą. Jest małe i nuci. Bez obaw. Nuci tylko wtedy, gdy lubi dom.
+[supper.hobb]
+hobb: I wiped my boots, and then I wiped the step. I've thirty years of fen on me. = Wytarłem buty, a potem wytarłem próg. Mam na sobie trzydzieści lat moczarów.
+hobb: Bess always put a lid on everything. 'Steam's half the supper,' she said. You've let yours out. ...It's good, mind. It's only that I wish she was here. = Bess wszystko przykrywała pokrywką. „Para to pół kolacji”, mówiła. A tu uciekła. ...Ale dobre. Po prostu szkoda, że jej tu nie ma.
+[supper.liss]
+liss: [happy]You've got a DOORSTEP! And it isn't wet! = [happy]Masz PRÓG! I nie jest mokry!
+liss: At ours you can hear the water under the floor. Here it's just floor. I put my ear on it, to make sure. = U nas pod podłogą słychać wodę. A tu jest tylko podłoga. Przyłożyłam ucho, żeby sprawdzić.
+[supper.wil]
+wil: ...Evening. I've brought coal. = ...Dobry wieczór. Mam węgiel.
+*: It's a whole sack. He puts it down by the hearth as if it might wake up. = Cały worek. Stawia go przy palenisku tak, jakby mógł się obudzić.
+wil: On the barge I eat with one hand. I don't know what to do with the other one. = Na barce jem jedną ręką. Nie wiem, co robić z drugą.
+[supper.joan]
+joan: [happy]Bend your knees and take the other handle. I've brought the whole pot. You do the talking, I've sung all day. = [happy]Ugnij kolana i łap za drugie ucho. Przyniosłam cały garnek. Gadaj ty, ja śpiewałam od rana.
+joan: There were five of us, and one table, and whoever spoke lost their potato. I still eat with an elbow out. Mind yourself. = Było nas pięcioro przy jednym stole. Kto się odezwał, tracił ziemniaka. Do dziś jem z łokciem na zewnątrz. Uważaj.
+
+[gate.1]
+*: The list says that it's your night. There's a lamp, and a blanket that smells of somebody's dog. = Na liście wypadła twoja noc. Jest lampa i koc, który pachnie czyimś psem.
+alder: I know. It isn't my turn. I came to see if you wanted a cup of something. = Wiem. To nie moja kolej. Przyszedłem zapytać, czy nie chcesz czegoś ciepłego.
+alder: For thirty years I thought that I had to stand here. Nobody had asked me to. I'd have been very glad if somebody had asked me to stop. = Przez trzydzieści lat myślałem, że muszę tu stać. Nikt mnie o to nie prosił. Byłbym szczęśliwy, gdyby ktoś poprosił, żebym przestał.
+[gate.2]
+*: It's so quiet that you can hear the snails. Then boots, and a cough that isn't a cough at all. = Jest tak cicho, że słychać ślimaki. Potem buty i kaszel, który wcale nie jest kaszlem.
+greta: You're sitting wrong. You'll be stiff as a gate by morning. Put that behind you. = Źle siedzisz. Do rana będziesz jak deska. Wsadź to sobie pod plecy.
+*: It's a cushion. She's gone before you can say anything about it. = To poduszka. Zanim zdążysz coś powiedzieć, już jej nie ma.
+[gate.3]
+*: Nothing comes up the steps. Nothing has for a long while. You say good evening to it, all the same. = Po schodach nic nie wchodzi. Od dawna nic nie wchodziło. Mimo to mówisz w dół dobry wieczór.
+isolde: [happy]Good. I always used to say that as well. It's only manners. = [happy]I słusznie. Ja też zawsze tak mówiłam. Trzeba mieć maniery.
+isolde: I can't come here on my own night. I can come on yours. Move up. = W swoją noc nie umiem tu przyjść. W twoją umiem. Posuń się.
+[gate.4]
+*: You put your hand on the bell. It's warm. You've stopped wondering why. = Kładziesz dłoń na dzwonie. Jest ciepły. Przestało cię dziwić dlaczego.
+pim: I'm not scared. I've just brought you my sword, in case YOU are. = Ja się nie boję. Przyniosłem ci tylko miecz, gdybyś TY się bał{|a}.
+*: It's two spoons and some string. You keep it beside you until morning. = To dwie łyżki i sznurek. Leży obok ciebie do rana.
+[gate.5]
+*: The wind drops. Somewhere down in the dark, a long way off, there's water falling into water. = Wiatr cichnie. Gdzieś w dole, w ciemności, bardzo daleko, woda kapie do wody.
+emeric: My grandfather sat here. Before. He whittled pegs. You can find them in the grass. = Dziadek tu siadywał. Przedtem. Strugał kołki. Można je jeszcze znaleźć w trawie.
+*: He finds one. He looks at it for some time, and then he puts it back. = Znajduje jeden. Ogląda go długo, a potem odkłada na miejsce.
+[gate.6]
+*: Somebody has left a book on the chair, with a note in it: 'Skip chapter nine. W.' = Na krześle ktoś zostawił książkę z kartką w środku: „Rozdział dziewiąty pomiń. W.”
+*: You read chapter nine. It's the one where the dog dies. You ought to have listened. = Czytasz rozdział dziewiąty. Ten, w którym umiera pies. Trzeba było posłuchać.
+[gate.7]
+*: There are more stars than you remember. One of them is moving, and it turns out to be a lamp on a ladder. = Gwiazd jest więcej, niż pamiętasz. Jedna się rusza i okazuje się lampą na drabinie.
+silas: I saw there was a light up here. I like to go and look at a light, if it isn't one of mine. = Zobaczyłem, że się tu świeci. Lubię popatrzeć na światło, zwłaszcza nie swoje.
+silas: You want to trim that wick, though. May I? = Tylko knot trzeba by przyciąć. Mogę?
+[gate.8]
+*: Towards midnight it gets heavy, the way that it used to. It sits down beside you like somebody tired. = Koło północy robi się ciężko, jak dawniej. Siada obok ciebie, jak ktoś zmęczony.
+*: You don't say anything to it. You move the blanket over. After a while there's only the blanket. = Nic do tego nie mówisz. Przesuwasz koc. Po chwili jest już tylko koc.
+
+[school.1]
+percival: Today, maps. A map is a picture of a place that's been drawn by somebody who wanted to get home. = Dziś mapy. Mapa to obrazek miejsca, który narysował ktoś, kto chciał wrócić do domu.
+finn: Why's the sea blue on it? It's grey. I've got it in my drawing book. It's grey. = Czemu morze jest niebieskie? Ono jest szare. Mam je w zeszycie. Jest szare.
+percival: ...That's a very good question. Who has a grey pencil? = ...Bardzo dobre pytanie. Kto ma szarą kredkę?
+[school.2]
+percival: If Hollis has nine sheep, and four of them get out, how many are left? = Jeśli Hollis ma dziewięć owiec i cztery uciekną, ile zostanie?
+pim: None! When one goes they all go! You've got to know about SHEEP, sir! = Zero! Jak jedna pójdzie, to idą wszystkie! Trzeba się znać na OWCACH, proszę pana!
+percival: He's right, you know. I'll have to write a new book. = Wiecie, że ma rację? Będę musiał napisać nowy podręcznik.
+[school.3]
+percival: Spelling. 'Rhubarb.' Take your time over the middle. = Ortografia. „Gżegżółka”. Nie śpieszcie się w środku.
+poppy: I've finished. I've also written down who copied. = Skończyłam. Zapisałam też, kto ściągał.
+percival: Thank you, Poppy. You've spelled it beautifully. All of their names, too. = Dziękuję, Poppy. Pięknie napisane. Nazwiska też bez jednego błędu.
+[school.4]
+percival: Everybody choose one thing from outside the window, and write down what it's doing. = Niech każdy wybierze jedną rzecz za oknem i napisze, co ona robi.
+*: You choose a cloud. It isn't doing anything. It takes you a whole page to say so. = Wybierasz chmurę. Chmura nic nie robi. Opisanie tego zajmuje ci całą stronę.
+percival: I like this one. It isn't in a hurry. I'll put it on the wall. = To mi się podoba. Nigdzie się nie śpieszy. Zawieszę na ścianie.
+[school.5]
+percival: We've a farmer in the room. So I'm going to sit down, and somebody else can teach. = Mamy w klasie kogoś z farmy. Więc ja siadam, a uczyć będzie ktoś inny.
+*: You tell them about rotation: beans after wheat, and a year of nothing at all. Nobody has ever listened to you so hard. = Opowiadasz o płodozmianie: fasola po pszenicy i rok bez niczego. Nikt cię nigdy tak nie słuchał.
+pim: So the field has a HOLIDAY? = To pole ma WAKACJE?
+[school.6]
+percival: This is a tooth from something that used to live where the store is. It was as long as this room. = To jest ząb czegoś, co kiedyś mieszkało tam, gdzie teraz jest sklep. Było długie jak ta klasa.
+poppy: Did it have an alibi? = Miało alibi?
+percival: It had a very small brain, and it ate ferns. I think we can let it go. = Miało bardzo mały mózg i jadło paprocie. Możemy je chyba zwolnić.
+[school.7]
+percival: No talking for a whole minute. I want you to write down everything that you can hear. = Przez minutę nikt nic nie mówi. Zapiszcie wszystko, co słychać.
+*: Chalk dust. A boot on a chair leg. The stove. Somebody's stomach, and then somebody trying not to laugh. = Kreda. But o nogę krzesła. Piec. Czyjś brzuch, a potem ktoś, kto próbuje się nie śmiać.
+finn: I heard the sea. You always can. You just stop noticing. = Ja słyszałem morze. Zawsze je słychać. Tylko się przestaje zwracać uwagę.
+[school.8]
+percival: What would you take, if you had to leave and you could only carry one thing? = Co byście wzięli, gdyby trzeba było wyjechać i można by było zabrać tylko jedną rzecz?
+poppy: My notebook. = Zeszyt.
+pim: My dad. He can carry me. = Tatę. On mnie poniesie.
+percival: I always hope that somebody will say 'the register'. Nobody ever does. = Zawsze mam nadzieję, że ktoś powie „dziennik”. Jeszcze nikt nie powiedział.
+[school.9]
+percival: A hard one. Somebody did something wrong a long time ago, and he was sorry, and nobody knew. Ought he to say so? = Teraz trudne. Ktoś dawno temu zrobił coś złego, żałował i nikt o tym nie wiedział. Powinien się przyznać?
+*: Nobody puts up a hand. It's the longest that this class has ever been quiet by itself. = Nikt nie podnosi ręki. Ta klasa jeszcze nigdy tak długo nie była cicho sama z siebie.
+finn: Yes. But somebody should go with him. = Tak. Ale ktoś powinien z nim pójść.
+[school.10]
+percival: Last thing. Write down something that you can do now and couldn't do a year ago. = Na koniec: napiszcie, co umiecie teraz, a czego rok temu nie umieliście.
+*: 'Whistle.' 'Joined-up writing.' 'Sleep with the door shut.' You look at your own slate for a while, and then you have to ask for a second one. = „Gwizdać”. „Pisać bez odrywania”. „Spać przy zamkniętych drzwiach”. Patrzysz chwilę na swoją tabliczkę, a potem musisz poprosić o drugą.
+percival: [happy]There are plenty. Take two. = [happy]Mamy dużo. Weź dwie.

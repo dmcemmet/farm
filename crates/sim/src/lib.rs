@@ -18,6 +18,7 @@ pub mod data;
 pub mod drill;
 pub mod duel;
 pub mod errand;
+pub mod evenings;
 pub mod event;
 pub mod everlight;
 pub mod farm;

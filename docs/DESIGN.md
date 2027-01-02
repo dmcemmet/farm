@@ -137,6 +137,14 @@ The Bellkeeper's mind is `sluice::hunt`. The simulation only knows where her hea
 
 Wil and Joan are `folk` of their jobs, so they're hidden until those are finished. The other families are never met: they're lamps, boots on a step, and a plate through a hatch. Thirty-one people lived in Reedmere before the Night. At the end Hobb counts thirty, and the player.
 
+### The long middle
+
+`evenings.rs`, `data/evenings.txt`. Ten-year runs had whole seasons in which nothing new was said to the player, mostly in the second, third and fifth years. Small stories fill them (`page_*`, `silas_rounds`, `hole_*`, `nettie_count`, `ship1` to `ship4`), and four things can be done over and over: a guest to supper, a turn by the bell, eight of Silas's lamps, and a lesson.
+
+Those four use scenes put together on the spot (`Scene::new`) from who is there and what's in the bag, so they aren't in `events.txt` or in the cutscene viewer. Each comes once a week at most, and missing one costs nothing. A test gives all the neighbours their supper.
+
+Lottie and Wilf aren't villagers. They're drawn at their desks while Percival is at his, and can be asked what they think.
+
 ### The man with two swords
 
 Three weeks after the Mausoleum is found (`since hush_day:21`), Torsten Vey rides into town. His first scene opens at the player's own gate the next time they are on the farm by day, so it can't be missed. He is an homage to the monster hunters of fantasy, and the joke and the point are the same: he would rather read about a thing than kill it. He camps in the Whisperwood while his quest runs (`hunter.rs`), reads three signs with you, and brews one of three things with Sable: an oil (harder blows), a ward (softer ones) or a draught (slow healing). After eight in the evening he waits in the Mausoleum. He goes down at midnight, whenever you come (`wait_until`, which leaves what you have eaten alone), and the clock stands still below, so nobody is sent to bed in the middle of it. The scene afterwards ends the day (`rest`) as if the player had gone to bed. What waits below is Morwen o' the Hush, a strzyga from Polish folklore: somebody born with two souls, one of which stays behind and is hungry. She eats words. The book has her down as the first Listener, and the book is wrong: she was a king's daughter, cursed by a man who had told her a secret, and the Listeners built their house on top of her without knowing. He won't take anybody down below combat level 6, or without a weapon that does as much harm in a second as a gold sword (`World::not_yet`).
@@ -246,19 +254,8 @@ Reading that shaped the art: Slynyrd on [projection](https://www.slynyrd.com/blo
 
 Thought about, in order of how much they would add for the work. None of it is promised.
 
-**To the story**
-
-1. **A turn of your own.** Once the bell hangs by the gate, Alder's list could be real: one evening in a fortnight is yours, half an hour at the gate, and whoever is next comes to relieve you. It would turn the theme of the game into something you do.
-2. **Margery's ships.** She had five. The Margery is on the Teeth; the other four could be told in letters found in the sea, and end with one that is still sailing.
-3. **What the town owes.** Nobody has ever asked Nettie how many people she has pulled out of the sea. A chapter in the later years where the town finds out the number.
-4. **Odile's voice.** She is the one person who knew everything, and she is only in other people's memories. A journal hidden in the farmhouse repairs, one page to each, would let her speak.
-5. **Year two needs a middle.** The ships come back, and then it is quiet until the flood. A small comic story for the whole town (a missing cat, a rival fair, a play) would carry it.
-
 **To the days**
 
-1. **Rounds with Silas.** Carry the ladder for an evening: four lamps, a minute each, and he talks between them. It uses what is there.
-2. **A tide.** Low water twice a day uncovers the sandbar, the wreck and things to gather, and gives the beach a clock.
-3. **The temple as a floor of your own.** After the bell is taken it stays quiet; it could be swept, lit lamp by lamp, and give a place to plant what grows in the dark.
-4. **Cooking for somebody.** Invite a neighbour to supper; what you serve and who else is there decides what they talk about.
-5. **A busier winter.** (In hand: the [roadmap](ROADMAP.md).) A player who plays by themselves (`harness live`) earns almost nothing in winter and goes down the mine instead. Mushrooms in the cellar, ice to cut, or something to mend indoors would give farmers a reason to get up.
-6. **Shorter early floors.** The same player gets through about twenty floors in a year, because breaking rock uses up the day's strength by the fifteenth stone. Either more ladders above floor 10, or a cheaper swing.
+1. **A tide.** Low water twice a day uncovers the sandbar, the wreck and things to gather, and gives the beach a clock.
+2. **The temple as a floor of your own.** After the bell is taken it stays quiet; it could be swept, lit lamp by lamp, and give a place to plant what grows in the dark.
+3. **Shorter early floors.** The same player gets through about twenty floors in a year, because breaking rock uses up the day's strength by the fifteenth stone. Either more ladders above floor 10, or a cheaper swing.

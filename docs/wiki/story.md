@@ -154,6 +154,24 @@ The town's own story goes on for ten years after you arrive.
 | **One and One** | in [Wickmere Museum](places.md#museum), from year 5, after 8 chapters with [Wren](villagers/wren.md), after 5 chapters with [Percival](villagers/percival.md), 9 am to 7 pm | Wren and Percival are married in the museum, with footnotes. |
 | **The Roll, Again** | in [Wickmere Town](places.md#town), after *Barnaby's Letter*, from Summer 5, year 10, 4 pm to 12 am | Ten years on, Barnaby reads the names. Isolde answers to hers. |
 
+### The long middle
+
+Small ones, for the years when nothing much happens. Odile left a page behind for each thing you mend in the farmhouse; Margery had four other ships; Nettie has been keeping count; and somebody has dug a hole in the square. Silas's leads to [something you can do any evening](company.md).
+
+| Scene | When | What happens |
+|---|---|---|
+| **A Bucket for Company** | in [Farmhouse](places.md#farmhouse), once *The Farmhouse Roof* is finished, 6 am to 2 am | Bram has found a biscuit tin under your slates. |
+| **The Soft Place by the Door** | in [Farmhouse](places.md#farmhouse), after *A Bucket for Company*, six weeks later, once *The Rotten Floor* is finished, 6 am to 2 am | There's a knot in one of the new boards, and it lifts out. |
+| **The Window That Looks at the Tower** | in [Farmhouse](places.md#farmhouse), after *The Soft Place by the Door*, six weeks later, once *Boarded Windows* is finished, 6 am to 8 pm | Why Odile boarded up the window that looks at the tower. |
+| **Too Big a Fire for One** | in [Farmhouse](places.md#farmhouse), after *The Window That Looks at the Tower*, six weeks later, once *The Cold Hearth* is finished, 6 am to 2 am | Something rattles in the ashes. |
+| **What She Told the Hen** | in [Farmhouse](places.md#farmhouse), after *Too Big a Fire for One*, six weeks later, once *The Old Coop* is finished, 6 am to 2 am | What Odile told the hen, and nobody else. |
+| **Six Things to Do** | in [Farmhouse](places.md#farmhouse), after *What She Told the Hen*, six weeks later, once *The Old Barn* is finished, 6 am to 2 am | The last page, from inside the barn door. |
+| **Mr Penn's Pole** | in [Wickmere Town](places.md#town), once *Lamps in the Lanes* is finished, from year 3, 4 hearts with [Silas](villagers/silas.md), 4 pm to 6 pm | Silas looks at your arms, and gives you Mr Penn's pole. |
+| **A Committee for the Hole** | in [Wickmere Town](places.md#town), from year 3, not in Winter, from day 9, 8 am to 5 pm | There's a hole in the square. Nobody knows whose it is, and it's very well made. |
+| **Mind the Hole** | in [Wickmere Town](places.md#town), after *Case Number Thirty-One*, a week after it was dug, 9 am to 6 pm | Somebody asks Bram. |
+| **Sixty-Two and a Dog** | in [Wickmere Town](places.md#town), after *How Many*, 6 pm to 1 am | There are lamps all along the quay, one for each. |
+| **Not Lost** | in [Wickmere Town](places.md#town), after *The Other Patience*, not in Winter, 9 am to 6 pm | Captain Wray is asked to look behind her own wheel. |
+
 ### People
 
 At so many hearts.
@@ -203,6 +221,7 @@ One for each job, the next time you pass by day.
 | **E Flat** | in [Reedmere](places.md#fen), once *A Bell Off a Cow* is finished, 7 am to 9 pm | The chapel bell is hung, and somebody has to ring it first. |
 | **The Hatch** | in [Reedmere](places.md#fen), once *The Best Cook in Reedmere* is finished, 8 am to 8 pm | Nobody has seen the cook, but there are four plates. |
 | **Thirty-One of Us** | in [Reedmere](places.md#fen), once *Five More Lamps* is finished, 6 pm to 2 am | Every house in Reedmere has a lamp in the window, and Hobb counts. |
+| **Five at Their Desks** | in [Wickmere School](places.md#school), once *Five More Lamps* is finished, 8 am to 1 pm | Liss brings two children who have never been to a school, and there's room on the roll for both. |
 
 ### Now and then
 

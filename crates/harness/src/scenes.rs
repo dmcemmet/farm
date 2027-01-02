@@ -562,6 +562,51 @@ pub const SCENES: &[Scene] = &[
     ("town_south", || done(Rig::world(1, 9, 15.0).at(Town, 58, 74, Dir::Down))),
     ("town_shore", || done(Rig::world(1, 9, 11.0).at(Town, 97, 18, Dir::Down))),
     ("tearoom", || done(Rig::world(2, 9, 14.0).at(Tearoom, 8, 18, Dir::Up))),
+    ("school_five", || {
+        let mut r = reedmere(12, 1, (40, 20), 10.5);
+        r.g.w.flags.insert("reed_pupils".into());
+        r.g.w.place_npcs_for_day();
+        done(r.at(School, 9, 12, Dir::Up))
+    }),
+    ("lesson", || {
+        let mut r = reedmere(12, 1, (40, 20), 10.5);
+        r.g.w.flags.insert("reed_pupils".into());
+        r.g.w.stats.insert("lessons".into(), 1);
+        r.g.w.place_npcs_for_day();
+        let mut r = r.at(School, 14, 10, Dir::Up);
+        r.run(60);
+        r.g.w.interact((14, 9));
+        reading(r, "None!")
+    }),
+    ("supper_bram", || supper("bram", "Good roof")),
+    ("supper_sunniva", || supper("sunniva", "What colour")),
+    ("supper_door", || supper("gus", "I BROUGHT")),
+    ("gate_turn", || {
+        let mut r = Rig::world(2, 9, 21.5);
+        r.g.w.flags.insert("quiet_bell".into());
+        r.g.w.stats.insert("gate_turns".into(), 6);
+        let mut r = r.at(Mountain, 35, 11, Dir::Up);
+        r.g.w.interact((35, 10));
+        reading(r, "I saw there was")
+    }),
+    ("rounds", || {
+        let mut r = Rig::world(1, 9, 17.3);
+        r.g.w.flags.insert("rounds".into());
+        let (x, y) = sim::lamps::ROUTE[14];
+        let mut r = r.at(Town, x, y + 1, Dir::Up);
+        r.run(30);
+        r
+    }),
+    ("square_hole", || {
+        let mut r = Rig::world(0, 9, 11.0);
+        r.g.w.flags.insert("hole_dug".into());
+        done(r.at(Town, 56, 55, Dir::Right))
+    }),
+    ("square_sign", || {
+        let mut r = Rig::world(0, 9, 11.0);
+        r.g.w.flags.extend(["hole_dug", "hole_sign"].map(String::from));
+        done(r.at(Town, 56, 55, Dir::Right))
+    }),
     ("school_singing", || {
         let mut r = reedmere(12, 1, (40, 20), 10.5);
         let w = &mut r.g.w;
@@ -669,6 +714,13 @@ pub const SCENES: &[Scene] = &[
     ("camp_night", || done(Rig::world(6, 9, 19.0).at(Town, 45, 65, Dir::Up))),
     ("camp_before", || done(Rig::world(0, 9, 11.0).at(Town, 45, 65, Dir::Up))),
     ("scene_wood", || upto("wood_quiet", 11.0, "This wood has talked")),
+    ("scene_page", || upto("page_6", 20.0, "'And then I thought")),
+    ("scene_pole", || upto("silas_rounds", 17.0, "That was Mr Penn's")),
+    ("scene_pupils", || upto("reed_school", 9.0, "...That's GRANDAD")),
+    ("scene_hole", || upto("hole_begins", 11.0, "It's beautifully done")),
+    ("scene_hole_end", || upto("hole_ends", 11.0, "Then there's no hole")),
+    ("scene_count", || upto("nettie_count", 20.5, "That one's mine")),
+    ("scene_fifth", || upto("fifth_ship", 11.0, "She never would")),
     ("scene_thorns", || upto("hush_opens", 11.0, "'Bring them")),
     ("scene_hush", || upto("hush_found", 11.0, "There isn't a lock")),
     ("scene_hat", || upto("hush_hat", 15.0, "And there was this HAT")),
@@ -1321,6 +1373,34 @@ fn letters(w: &mut World) {
     }
 }
 
+/// On through whatever is being said, up to the line that starts like this.
+fn reading(mut r: Rig, line: &str) -> Rig {
+    for _ in 0..12000 {
+        if r.g.w.scene.is_none() || r.g.talk.as_ref().is_some_and(|t| t.text.starts_with(line)) {
+            break;
+        }
+        if r.g.talk.is_some() {
+            r.tap(Act::Interact)
+        }
+        r.step();
+    }
+    r.run(90);
+    r
+}
+/// Somebody has come to supper.
+fn supper(who: &str, line: &str) -> Rig {
+    let mut r = Rig::world(2, 9, 18.5).with(lived_in);
+    let w = &mut r.g.w;
+    w.stats.insert("supper_guest".into(), sim::data::npc_ix(who).unwrap() as u32);
+    w.stats.insert("supper_day".into(), w.day + 1);
+    w.p.inv[9] = Some(sim::Stack::new(sim::data::it("pumpkin_soup"), 2));
+    let mut r = r.at(FarmHouse, 8, 7, Dir::Down);
+    for _ in 0..10 {
+        r.step()
+    }
+    reading(r, line)
+}
+
 /// A scene from its beginning to the line that starts like this.
 fn upto(id: &str, hour: f32, line: &str) -> Rig {
     let season = match id {
@@ -1329,6 +1409,9 @@ fn upto(id: &str, hour: f32, line: &str) -> Rig {
         _ => 0,
     };
     let mut r = Rig::world(season, 20, hour);
+    if id == "hole_ends" {
+        r.g.w.flags.insert("hole_dug".into());
+    }
     if id == "sluice_low" {
         r.g.w.flags.insert("fen_low".into());
     }

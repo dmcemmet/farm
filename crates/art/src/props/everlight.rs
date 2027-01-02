@@ -133,10 +133,75 @@ fn mast(lit: bool) -> Img {
     im
 }
 
+/// A hole in the paving of the square, three feet by two, with a rope round it on four pegs.
+fn square_hole() -> Img {
+    let mut im = Img::new(40, 30);
+    let (stone, earth) = (rgb(0xa8a08c), rgb(0x6a4c34));
+    // the cut edge of the slabs, and then straight down
+    im.rect(4, 10, 32, 17, tone(stone, -0.9));
+    im.rect(5, 11, 30, 15, tone(earth, -0.2));
+    for y in 11..26 {
+        for x in 5..35 {
+            let side = (x - 5).min(34 - x);
+            let d = if y < 18 { (y - 11) as f32 * 0.34 } else { 2.6 };
+            let d = if side < 2 && y >= 13 { d.min(1.7) } else { d };
+            let speck = hash(x, y, 71) % 7 == 0;
+            im.set(x, y, tone(earth, 0.3 - d + if speck { 0.45 } else { 0.0 }))
+        }
+    }
+    im.rect(4, 26, 32, 1, tone(stone, 0.9));
+    im.rect(4, 10, 32, 1, tone(stone, 0.5));
+    // somebody's biscuit
+    im.rect(23, 21, 3, 2, rgb(0xc89450));
+    im.set(24, 21, rgb(0xe0b878));
+    let (wood, rope) = (rgb(0x9a744a), rgb(0xd8c49a));
+    for x0 in [1, 37] {
+        for y in 4..28 {
+            if (4..11).contains(&y) || y >= 20 {
+                im.set(x0, y, tone(wood, 0.6));
+                im.set(x0 + 1, y, tone(wood, -0.8))
+            }
+        }
+    }
+    for (y0, sag) in [(5, 3.0f32), (21, 3.0)] {
+        for x in 3..37 {
+            let u = (x as f32 - 20.0) / 17.0;
+            let y = y0 + (sag * (1.0 - u * u)) as i32;
+            im.set(x, y, tone(rope, if x % 3 == 0 { -0.9 } else { 0.2 }));
+            im.set(x, y + 1, tone(rope, -1.4))
+        }
+    }
+    im
+}
+/// The sign that it was dug for.
+fn hole_sign() -> Img {
+    let mut im = Img::new(34, 34);
+    let (oak, ink) = (rgb(0x9a7044), rgb(0x3a2c20));
+    im.rect(15, 16, 4, 16, oak);
+    im.rect(15, 16, 1, 16, tone(oak, 0.9));
+    im.rect(18, 16, 1, 16, tone(oak, -1.2));
+    im.rect(2, 3, 30, 15, tone(oak, 0.3));
+    im.rect(2, 3, 30, 1, tone(oak, 1.5));
+    im.rect(2, 17, 30, 1, tone(oak, -1.5));
+    im.rect(4, 5, 26, 11, rgb(0xe8dcbc));
+    // two lines of good lettering, and a small oblong
+    for (x, w) in [(6, 2), (9, 3), (13, 3), (17, 2)] {
+        im.rect(x, 7, w, 2, ink)
+    }
+    for (x, w) in [(6, 3), (10, 2), (13, 4)] {
+        im.rect(x, 11, w, 2, ink)
+    }
+    im.rect(21, 7, 7, 7, tone(ink, 0.6));
+    im.rect(22, 8, 5, 5, ink);
+    im
+}
+
 pub(super) fn draw(a: &Ask) -> Option<Img> {
     let im = match a.kind {
         "peg" => peg(a.var),
         "billboard" => billboard(),
+        "squarehole" => square_hole(),
+        "holesign" => hole_sign(),
         "mast" => mast(a.lit),
         _ => return None,
     };

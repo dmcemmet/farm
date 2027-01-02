@@ -94,6 +94,18 @@ impl World {
         self.lamps.lit.extend(&all[..due]);
         self.lamps.last = self.min
     }
+    /// The one that he always does himself.
+    pub(crate) fn last_of_round(&self) -> Option<usize> {
+        self.round().last().copied()
+    }
+    /// Somebody else has lit this one. If he was on his way to it he goes on to the next.
+    pub(crate) fn lit_by_hand(&mut self, k: usize) {
+        self.lamps.lit.insert(k);
+        if let Some(i) = npc_ix("silas").filter(|i| self.npcs[*i].goal == format!("town.lamp{k}")) {
+            self.lamps.climb = 0.0;
+            self.schedule_npc(i)
+        }
+    }
     pub(crate) fn tick_lamps(&mut self, dt: f32) {
         if self.lamps.day != self.day || (self.min - self.lamps.last).abs() > 30.0 {
             self.light_up()

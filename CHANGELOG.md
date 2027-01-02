@@ -2,6 +2,16 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.1.0
+
+- Supper: from the second year, neighbours ask themselves over. Have something cooked in your bag.
+- All of them have their own things to say at your table.
+- Odile left a page for each thing that you mend in the farmhouse.
+- Sit at a free desk at the school, and you're in the lesson. Ten of them, one a week.
+- Two children from Reedmere start school, once their street has been rebuilt.
+- Light the street lamps with Silas, and sit by the bell at the mine for an evening.
+- Margery's other four ships, how many people Nettie has saved, and a hole in the square.
+
 ## 1.0.0
 
 - Reedmere can be rebuilt: six big jobs, one after another, for a farm that's done well.

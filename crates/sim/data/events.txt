@@ -3336,3 +3336,318 @@ heart barnaby 60
 give smoked_eel 9
 look player
 end
+[page_1]
+when=map farmhouse|flag built_roof|hour 6-26
+narrate There's a biscuit tin on the kitchen table, with a note on it from Bram: 'This was under your slates.'
+narrate Inside there's one page, folded small. It's Odile's writing.
+narrate 'To whoever it is. The roof's going. I could have it seen to, but it would mean ladders, and people being cheerful. I've put a bucket down.'
+narrate 'It's not bad company, a drip. If you've mended it, well done. Keep the bucket.'
+choice player She never put a date on it. It's only got a number in the corner. One.|I've still got the bucket.=a|So there are more of these.=b
+label a
+narrate You look at the bucket. It looks like any other bucket. You move it nearer to the stove, where it's warm.
+goto c
+label b
+narrate She never threw a tin away in her life, and there's a lot of this house that you haven't taken apart yet.
+label c
+mark page_day
+end
+[page_2]
+when=map farmhouse|seen page_1|since page_day:42|flag built_floor|hour 6-26
+narrate One of the new boards has a knot in it that lifts out. Somebody has been putting things down there for years. Two buttons, a hairpin, and a page.
+narrate 'There's a soft place inside the door. I step over it. I've done it for so long that I step over it in other people's houses, and Greta wants to know if it's my hip.'
+narrate 'Two of us used to come in by this door, and one of us always stamped. I like to think that it was her boots that did it. So you'll see why I haven't called anyone.'
+narrate You go out, and come in again, and stamp. It's a good solid floor.
+mark page_day
+end
+[page_3]
+when=map farmhouse|seen page_2|since page_day:42|flag built_windows|hour 6-20
+narrate There's a page pushed in behind the window frame, on the side that looks towards the headland.
+narrate 'I've boarded this one up. You can see the tower from it. I'm not hiding. I only got tired of looking at it before I'd had my breakfast.'
+narrate 'If you've taken the boards down, then there must be something up there worth looking at. Have your breakfast here. I'd like that.'
+narrate You move the table, by about a foot. You can't think why it wasn't always there.
+give fried_egg 1
+mark page_day
+end
+[page_4]
+when=map farmhouse|seen page_3|since page_day:42|flag built_hearth|hour 6-26
+narrate When you rake out the ashes, something rattles. It's a mustard tin, black all over, and the page inside is brown at the edges.
+narrate 'It isn't broken. I told Barnaby that it was, so that he'd stop sending wood. I've let it go out.'
+narrate 'It's too big a fire for one. You'll want somebody on the other side of it. I don't mind who. You could start with Greta. Ask her three times. She only means the third one.'
+narrate There are two armchairs. You've only ever worn out one of them.
+mark page_day
+end
+[page_5]
+when=map farmhouse|seen page_4|since page_day:42|flag built_coop|hour 6-26
+narrate It was in the old nest boxes, under the straw. It's been sat on.
+narrate 'Pip died in the night. She was the last of them. I've paid for a stone, with her name on it, and people will think that I've gone cracked.'
+narrate 'I told that hen everything. I told her about the light, and the door, and who was behind it. I had to tell somebody, and she never once said that she was sorry for me.'
+narrate 'If you've got hens, talk to them. They don't tell.'
+choice player It's the only page with a blot on it.|Put it with the others.=a|Go and say good night to the hens.=b
+label a
+narrate It goes in the biscuit tin with the other four. You don't shut the lid all the way.
+goto c
+label b
+narrate They look at you, first with one eye and then with the other. You tell them about your day. It takes longer than you'd thought.
+label c
+mark page_day
+end
+[page_6]
+when=map farmhouse|seen page_5|since page_day:42|flag built_barn|hour 6-26
+narrate Bram has sent it over with Rowan, in an envelope. It was nailed up inside the barn door, with the writing to the wall.
+narrate 'This is the last one. I can't lift the barn door any more. So I've made a list of everything that I've let go. Roof, floor, window, fire, hens, barn. I was ashamed of it, for about an hour.'
+narrate 'And then I thought, no. That's six things to do. Nobody ever stayed at a place because it was finished.'
+narrate 'So I've saved them for you. I hope you were cross with me for at least two. Your loving aunt, O.V.'
+choice player You've read it standing up, with your coat on.|It was three, Aunt Odile.=a|Thank you.=b
+label a
+narrate The house doesn't say anything. But the bucket by the stove goes 'tink', all by itself, and the roof's as dry as a bone.
+goto c
+label b
+narrate You say it out loud, in the kitchen. It turns out that it's a good kitchen for saying things out loud in.
+label c
+give stamina_fruit 1
+end
+[silas_rounds]
+when=map town|flag built_lamps|year>= 3|hearts silas:4|hour 16-18
+fade out
+scene town 54 46
+place player 53 46 right
+place silas 55 46 left
+fade in
+say silas There are more of them lit than there used to be. I don't mean that I'm complaining. It's the knees that are complaining.
+say silas It's a funny thing. When only one in five worked, I was round by supper. Now the town's all lit up, and I have mine cold.
+choice silas You've got long arms. I've noticed them.|I could do a few for you.=a|I'd only break one.=b
+label a
+say silas [happy]Could you? I wasn't asking. I was standing near you and hoping.
+goto c
+label b
+say silas I've broken thirty-one. I've got them written down. It's how you learn where the edge is.
+label c
+narrate He gives you a long pole with a hook at one end and a taper at the other. It's worn smooth in two places, and your hands go there by themselves.
+say silas That was Mr Penn's, when he couldn't manage the ladder. Any evening, once I've started. Take whichever street you like.
+say silas Only leave me the last one. I like to do the last one.
+flag rounds
+heart silas 40
+look player
+wait 0.6
+end
+[reed_school]
+when=map school|flag built_reed_rest|hour 8-13
+fade out
+scene school 9 10
+place percival 9 3 down
+place pim 3 6 up
+place poppy 8 6 up
+place finn 13 6 up
+place liss 9 11 up
+place lottie 8 11 up
+place wilf 10 11 up
+place player 14 11 left
+act pim learn up
+act poppy learn up
+act finn learn up
+fade in
+narrate Liss is standing in the doorway with a small girl by one hand and a smaller boy by the other. She's washed their faces. You can see where she stopped.
+say liss These are the Teals' and the Cootes'. They've never been to one. I said that it doesn't hurt.
+say percival Good morning! What are your names?
+say lottie Lottie Teal. I can gut an eel.
+say wilf ...I'm with her.
+emote percival !
+narrate Percival opens the roll. It's the old one, with the long gaps in it. He turns to the page for the fen, and it's been empty for so long that it creaks.
+say percival There was a Teal in the front row, once. And a Coote behind him, who put a frog down his neck.
+say wilf [surprised]...That's GRANDAD.
+choice percival I seem to have something in my eye. Would you ask them where they'd like to sit?|Anywhere you like.=a|There's a good one by the stove.=b
+label a
+say lottie There. So that we can see the door.
+goto c
+label b
+say lottie Is it always lit? Even if nobody's wet?
+label c
+move lottie 8 9
+move wilf 13 9
+act lottie learn up
+act wilf learn up
+say pim Have you still GOT the frog?
+say wilf [happy]We've got a different one.
+narrate Percival reads the roll that morning all the way to the end. He leaves a gap after every name, the way he always does, and five of them are filled.
+flag reed_pupils
+heart percival 60
+heart liss 30
+renown 20
+end
+[hole_begins]
+when=map town|year>= 3|thaw|day>= 9|hour 8-17
+fade out
+scene town 58 53
+flag hole_dug
+place player 57 56 up
+place barnaby 55 54 right
+place mina 61 53 left
+place pim 59 56 up
+place hesper 61 55 left
+place poppy 55 56 up
+fade in
+look 58 57
+narrate There's a hole in the square. It wasn't there last night. It's a very good one, with straight sides and square corners.
+say barnaby Nobody touch it! It may be historical!
+say mina It's since last night, Barnaby.
+say pim It wasn't me. I'm only saying it now because everybody's about to look at me.
+say hesper It's beautifully done, dear. Somebody was brought up properly.
+say poppy Case number thirty-one. No footprints, and the earth's been swept. We're looking for somebody tidy, who was up early, and who's proud of it.
+choice barnaby What do YOU think that it's for?|A pond, I'd say.=a|It's for planting a tree.=b|For falling into.=c
+label a
+say barnaby [happy]A pond! With a duck! Mina, write down 'duck'.
+goto on
+label b
+say hesper Then it's a very square tree.
+goto on
+label c
+say pim It's REALLY good for that.
+label on
+say barnaby We can't simply fill it in. We don't know whose it is. There will have to be a committee.
+narrate By the evening the Committee for the Hole has nine members, a jar of biscuits and a song. Gus has sold eleven bowls of 'hole stew'. Somebody has put a rope round it, and somebody else has fallen over the rope.
+mark hole_day
+errand hole
+look player
+wait 0.6
+end
+[hole_ends]
+when=map town|flag did_hole|since hole_day:7|hour 9-18
+fade out
+scene town 58 53
+place player 57 56 up
+place bram 58 52 down
+place barnaby 55 54 right
+place mina 61 53 left
+place hesper 61 55 left
+place pim 59 56 up
+place poppy 55 56 up
+place gus 54 53 right
+fade in
+look 58 57
+narrate Bram has brought the sign. It's oak. It's been in his workshop for eight days, wrapped up in a blanket.
+say bram One hole, for a post. One post. It was all on the same bit of paper.
+say barnaby That's my writing. I remember that! Hesper had caught her foot, just here, where there was a slab missing. I said that there ought to be a sign.
+say bram I put the slab back in the spring. That was on another bit of paper.
+say mina ...What does it say, Bram?
+narrate He takes off the blanket and turns it round. The letters are beautiful. 'MIND THE HOLE.'
+wait 1.6
+say pim So the hole's for the sign. And the sign's for the hole.
+say poppy And if you put the sign in the hole...
+say bram Then there's no hole. Aye. I did wonder.
+choice mina Nobody asked him. Nine of us, for a week, and nobody asked him. What shall we do with it?|Put it up. It's a lovely sign.=a|Leave the hole. I've got used to it.=b
+label a
+say hesper Yes, do. I've lived here for a long time, and it's the first sign that I've ever agreed with.
+goto on
+label b
+say gus [sad]The STEW was going so WELL!
+say mina It's going in, Gus.
+label on
+sfx clang
+flag hole_sign
+wait 0.8
+act all cheer
+narrate So there's a sign in the square that says 'MIND THE HOLE', and there isn't one. People stop and read it, and look down. And then they go on, rather pleased, as if they'd been missed by something.
+renown 30
+look player
+wait 0.6
+end
+[nettie_count]
+when=map town|flag did_count|hour 18-25
+fade out
+scene town 90 57
+place player 89 59 right
+place nettie 91 58 right
+place maren 90 54 down
+place cass 91 60 up
+place ottilie 89 57 right
+place dot 90 61 up
+place gus 88 61 up
+place juniper 88 55 right
+extra handlamp 92 49
+extra handlamp 92 50
+extra handlamp 92 51
+extra handlamp 92 52
+extra handlamp 92 53
+extra handlamp 92 54
+extra handlamp 92 55
+extra handlamp 92 56
+extra handlamp 92 58
+extra handlamp 92 59
+extra handlamp 92 60
+extra handlamp 92 61
+extra handlamp 92 62
+extra handlamp 92 63
+extra handlamp 87 53
+extra handlamp 91 52
+extra handlamp 88 63
+extra handlamp 90 64
+night
+fade in
+narrate It gets about. You only told Juniper. But when Nettie comes down to look at the boats, there are lamps all along the quay. They're on the bollards, and the steps, and the upturned boats.
+say nettie What's all this? Is it somebody's birthday?
+say juniper It's sixty-two. I've checked it twice.
+say cass Mine's the one by the ladder.
+say dot That's my mother's, love. She never told you, so I'm telling you.
+say ottilie And there's a small one for the dog. I put it in the log.
+narrate Nettie walks along them, slowly, with her hands behind her back. She gets to the end. There's a space there, and she stops in front of it.
+say nettie [sad]It's all right. Ye needn't have left it. I know who it is.
+move maren 91 56
+say maren It isn't for her.
+narrate Maren has got a lamp under her coat. It's a tin one, with a dent in it. She puts it down in the gap.
+extra handlamp 92 57
+say maren That one's mine.
+say nettie Ye daft girl. Ye were never in the water.
+say maren I was four, and my mum was gone, and I was sitting on those steps. You came and got me.
+wait 1.6
+face nettie right
+narrate Nettie looks at the sea for a good long time. Nobody says anything. The lamps go on burning, and not one of them blows out.
+say nettie [love]...Sixty-three, then.
+say nettie Somebody put the kettle on. I've got something in me eye, and I think that it's a fish.
+heart nettie 150
+heart maren 100
+heart cass 40
+heart dot 40
+renown 40
+look player
+wait 0.6
+end
+[fifth_ship]
+when=map town|flag did_ship4|thaw|hour 9-18
+fade out
+scene town 90 57
+place nettie 91 55 right
+place ottilie 90 58 right
+place juniper 89 56 right
+place varley 88 58 right
+place silas 88 54 right
+place barnaby 87 56 right
+place player 91 60 right
+extra ship 98 61
+fade in
+look 96 58
+narrate She comes in on Friday, the way that she always does. This time half the town's on the quay.
+place captain 92 58 left
+say captain What have I done?
+say juniper Captain Wray, would you look behind the wheel for me? There's a brass plate. It's under the paint.
+say captain I know that there is. I've painted it myself, twice. I thought that it was the maker's.
+narrate Jory has scraped it clean. It's gone green at the edges. 'THE OTHER PATIENCE. M. QUILL, WICKMERE.' And under that, very small, 'Mind how you go.'
+say captain [surprised]She never would answer to the other name. I'd put the wheel over, and she'd think about it first.
+say varley She'd have been my father's next. He wrote so, in the log. 'If the old lady lets me have the Other Patience.'
+say nettie All this time she's been comin' in and out of here, and not a word. That's Margery all over.
+choice juniper I had a line ready for the ledger, to go next to her name. It was going to say 'Lost'. What shall I put?|'Not lost. Only out.'=a|'Home on Fridays.'=b
+label a
+say ottilie [happy]That's correct. That's the proper word for it. Out.
+goto on
+label b
+say barnaby [happy]Aunt Margery would say that it's three words more than it needed. And then she'd have read it again when nobody was looking.
+label on
+say silas I'd like to hold the brush, if it's all the same. I've a steady hand, for high up.
+narrate By the evening she has her name on again, in white. She goes out on the tide. And when Captain Wray puts the wheel over, she goes round like a girl at a dance.
+heart juniper 80
+heart varley 60
+heart ottilie 40
+heart silas 40
+renown 40
+look player
+wait 0.6
+end

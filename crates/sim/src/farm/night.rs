@@ -417,7 +417,11 @@ impl World {
             self.hear_of(&f.id);
             self.last_summary.notes.push(format!("Today: the {}, {}!", f.name, MapId::from_key(&f.map).unwrap().whereabouts()));
         }
+        self.supper_post();
         self.postman();
+        if let Some(i) = self.guest_tonight() {
+            self.last_summary.notes.push(format!("{} is coming to supper tonight.", DATA.npcs[i].first))
+        }
         let today = (self.season(), self.dom());
         for n in &DATA.npcs {
             if n.birthday == today && n.id != "isolde" && !self.not_arrived(&n.id) {

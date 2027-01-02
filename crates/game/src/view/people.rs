@@ -286,6 +286,13 @@ impl View {
         self.horror(c, s, t);
         for e in &s.extras {
             let k = key(&e.kind, &[]) as u32;
+            if e.kind == "handlamp" {
+                let sp = c.get("handlamp", &[], art::props::handlamp);
+                let (x, y) = (e.x as i32, e.y as i32);
+                c.push(y - 4, quad(sp, x - sp.w as i32 / 2, y - sp.h as i32));
+                c.light(x, y - 6, 34, 0xffc870, 190);
+                continue;
+            }
             let sp = c.get("prop", &[k, 0, season as u32, fr, 1, 0], || art::props::prop(&e.kind, 0, season, fr as u8, true, ""));
             let bob = if matches!(e.kind.as_str(), "boat" | "rowboat" | "ship") && !w.frozen(w.p.map) {
                 ((t * 1.3).sin() * 1.4).round() as i32
@@ -436,6 +443,14 @@ impl View {
                     Self::act(c, &l, n.x, n.y, &doing, n.dir)
                 } else {
                     Self::person(c, &l, hash_look(&l), n.x, n.y, 0.0, n.dir, pose, false, None, None)
+                }
+            }
+            if id == MapId::School {
+                for (k, who, (x, y)) in w.pupils() {
+                    let l = look_of(w, who);
+                    self.stir = true;
+                    let doing = art::life::act(sim::life::Doing::Learn, Dir::Up, true, t + k as f32 * 2.1);
+                    Self::act(c, &l, x as f32 * 16.0 + 8.0, y as f32 * 16.0 + 13.0, &doing, Dir::Up)
                 }
             }
             if w.lodger().is_some() {

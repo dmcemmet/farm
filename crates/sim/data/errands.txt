@@ -801,3 +801,101 @@ notice: WANTED! Somebody to see to a piano! It's been in with the coal, and ever
 * She puts them in herself, singing. Then she plays a G. It's a perfectly good G.
 - [sad]Oh.
 - I'd written the cough in. [happy]Never mind! I'll do it myself!
+[hole] poppy - | day:1 | Case Number Thirty-One | g:600,apple_pie:1
+notice: Somebody dug that hole. I can't ask questions myself, because I'm on the committee. - P.
+> talk alder :: Ask Alder if it was dug by a miner.
+- Is that what they're saying? No. A miner would have dug it half as wide, and sworn at it.
+- Those are a joiner's corners. Somebody held a square to them. But ask Greta, she sold half of the spades in this town.
+> talk greta :: Ask Greta whose spade it was.
+- That's one of my number fours. Look at the edge on it. I made three. One's in the sea, one's yours, and one's Bram Ashby's.
+- But he'd not do it by himself. That man doesn't sneeze without a bit of paper.
+> talk bram :: Ask Bram if he dug the hole.
+- The one in the square? Aye. Tuesday.
+- It was on the list. I'd have finished the job, only there's been a committee standing round it ever since. I didn't like to interrupt.
+* He finds the paper for you, on a nail. 'To Ashby and Son. One hole in the square, for a signpost. Then one sign, as below. B. Quill.' The bit below has been used to light a pipe.
+> talk poppy :: Tell Poppy who dug the hole.
+- Mister Ashby? He's ON the committee. He's the TREASURER.
+- [happy]He sat there for a week, and he let them vote on a duck. I think that he's my favourite criminal ever.
+[count] juniper town | day:336 | How Many | g:1500,aquamarine:2
+notice: For my chapter on the harbour: how many people has Nettie Crabbe pulled out of the sea? I've asked her. She told me to mind my ink. - J. Quill
+> talk nettie :: Ask Nettie how many people she's pulled out of the sea.
+- Who wants to know? Tell the lass that I never counted.
+- Ye don't count 'em. If ye start, ye end up countin' the other sort.
+> talk ottilie :: Ask Ottilie if it's in the harbour log.
+- It's all in here. First in my mother's hand, and then in mine. 'N.C., one, off the Teeth. N.C., two, and a dog.' I make it fifty-eight.
+- That's only the ones who were reported. People don't always like to be reported. I should ask the fishermen.
+> talk cass :: Ask Cass if he knows of any that aren't in the log.
+- I know of one.
+* He coils a whole rope before he goes on.
+- Me. I was nine. She said that she wouldn't tell my dad, and she never has.
+> talk dot :: Ask Dot who has come in by her back door, wet.
+- Oh, love. They all come here afterwards. She brings them in by the yard, and she says, 'This one fell in a puddle.'
+- There were three who asked me not to say. I can tell you about one. It was my mother.
+- [sad]She hadn't fallen in, love.
+> talk nettie :: Tell Nettie that it's sixty-two.
+- Sixty-two. ...Is that all? Me arms feel like it was more.
+- [sad]It isn't sixty-three, though. I've always known what it wasn't.
+- Go on. Tell the lass that she can write it down. In pencil.
+> talk juniper :: Take the number to Juniper.
+- In pencil? No. I've got a pen for this.
+- ...Sixty-two. It isn't a big town. Nearly everybody here must be somebody's 'one, off the Teeth'. I think that she ought to see what it looks like.
+[ship1] juniper town | f.vault_done day:224 | The Patience | g:900,sashimi:2
+notice: Margery Quill had five ships. I know what became of one. Somebody must remember the other four. - J. Quill
+> talk ottilie :: Ask Ottilie to look up the Patience.
+- The Patience. Berth two. 'Broken up for timber, and sold to', and then there's a stain.
+- It's gravy. Nobody has ever brought gravy into this office. So somebody must have written it up at the inn.
+> talk dot :: Ask Dot if her family ever bought a ship.
+- A SHIP? We've never bought a ship, love. Grandmother only bought timber once, when the snow brought the roof down. She always said that it came from a church.
+- I've told everybody that it came from a church. I've told WEDDINGS.
+> talk bram :: Ask Bram about the beams at the inn.
+- Those aren't from a church. Those are ship's knees. You can tell by the curve. I knew it the first time that I went up there.
+- I never said. I thought that Dot liked the church.
+> talk juniper :: Tell Juniper where the Patience is.
+- So every Friday we all sit inside her, and sing.
+- [happy]I'm going to go and look at the ceiling. I may be some time.
+[ship2] ottilie harbour | f.did_ship1 day:308 | The Good Receipt | g:900,glass_float:1
+notice: The third step of the jetty is to be mended. Before anybody nails anything, I want to know what's underneath it. - O. Crane
+> talk jory :: Ask Jory what he's seen under the jetty. He's been there often enough.
+- RIBS! Huge ones! I thought that it was a whale. I didn't tell anybody, because I'd told everybody that I'd stopped falling in.
+> talk maren :: Ask Maren to look at Jory's whale.
+- Jory's whale has got copper nails in it.
+- It's a hull. She's standing upright, and she's full of stones, packed by hand. She didn't sink. Somebody put her there.
+> talk nettie :: Ask Nettie who would sink a good ship on purpose.
+- Margery Quill would. There was no jetty then. The sea came straight in at the fish market, and took it, every other winter.
+- She'd no money left for a wall. So she filled up the Good Receipt with stones, and had 'em pull the bung. I was a girl. I held her hat.
+- She watched her go down, and she said, 'I shall want that in writing.'
+> bring hardwood:5 ottilie :: Bring Ottilie 5 hardwood for the step.
+- That step's always been lower than the others. I've complained about it for twenty years. It's her rail, isn't it?
+- We'll leave it low. ...I've been sweeping a deck all this time. Nobody could tell me why I liked it so much.
+[ship3] silas town | f.did_ship2 day:392 | The Button | g:900,honey:2
+notice: The young lady at the museum asked where the smallest one went. I know. I've been meaning to say. - S. Garrow
+> talk silas :: Ask Silas about the Button.
+- She'd one mast, and she carried the letters. Miss Margery liked her the best. And then one winter two children were lost in the dark, between the graveyard and the bridge.
+- They found them. But she sold the Button that same week. Mr Penn told me that it came to a street lamp for every corner, and not a penny over.
+- She kept back the ironwork. I don't know what for. Greta might.
+> talk greta :: Ask Greta what was made out of the Button's iron.
+- My Tom's father cast the lamp posts. He was short of iron. And she sent him an anchor and forty yards of chain, and a note. 'Use this. It's paid for.'
+- Look low down. Nobody ever looks low down on a lamp post.
+> go town.deadlamp :: Look low down on the lamp by the graveyard gate.
+* You scrape off the moss with your thumb. There's a little anchor cast into the iron, no longer than a fingernail. Under it there's a button, with four holes.
+* You go and look at the next one along, and the one after that. They've all got it.
+> talk silas :: Tell Silas what he's been climbing.
+- A button? What would anybody put a button on a... Oh. Oh, I see.
+- So it's her mast. Fifty-six years I've been going up and down her mast.
+- [happy]I always did like it up there. I thought that it was only the quiet.
+[ship4] juniper town | f.did_ship3 day:448 | The Other Patience | g:1500,aquamarine:1
+notice: There's one ship left on my list. Margery called her the Other Patience. She wrote, 'I've run out of the first.' After that there's nothing. - J. Quill
+> talk ottilie :: Ask Ottilie when the Other Patience was last seen.
+- She went out in the spring before the Night, for a cargo of slates. She isn't in the book as lost. She isn't in it as sold. She's simply not in it.
+- If she came back that winter, there was no light to come in by. She'd have gone to some other port, and waited. Ask Mr Varley. He reads lists for pleasure.
+> talk varley :: Ask Mr Varley if he can find a ship.
+- I have a register of every hull on this coast. It was for insurance. Now I find that it's rather good reading.
+- Here. Eighty tons, built at Wickmere. Nobody claimed her, so they sold her for the harbour dues, and they changed her name. She's had three since. And she's still working.
+- I've had my tea aboard her. She's the boat that brings the post from Saltreach. She ties up at berth three, every Friday.
+> talk jory :: Ask Jory to scrape some paint, quietly.
+- Is it a SECRET? I'm really good at those! I've got one about a whale!
+* On Friday night he comes to find you. There's green paint in his hair, and blue, and some white.
+- There's a plate, behind the wheel. I've got through nine coats. It starts with THE OTH.
+> talk juniper :: Tell Juniper that the Other Patience comes in every Friday.
+- I've posted letters on her. I've WAVED at her.
+- She's the only one of the five who's still doing what she was built for. Somebody ought to tell her captain. I think that we should all go.

@@ -58,7 +58,7 @@ pub struct Extra {
 }
 
 /// People who pass through a story without moving in.
-pub const STRANGERS: [(&str, &str, &str); 11] = [
+pub const STRANGERS: [(&str, &str, &str); 13] = [
     ("pell", "Mrs Pell", "skin:e4bc9c hair:bun haircol:b8b0a8 eye:5a6a5a top:vest topcol:9a6a44 under:f0e8d4 bottom:4a4644 acc:glasses,square,wrinkles,pencil,tilt-2,soft build:stout"),
     ("captain", "Captain Wray", "skin:a8704c hair:braid haircol:c8c4bc eye:4a6a6a top:coat topcol:6a3a34 under:f0e8d8 bottom:3a3a3c acc:hat_captain,earrings,square,keen,wrinkles,tilt2,smirk build:tall"),
     ("surveyor", "Mr Plimm", "skin:f0d0b4 hair:swept haircol:6a5a4a eye:5a6a6a top:coat topcol:6a6e68 under:f4f0e4 bottom:4a4a48 acc:glasses,bowtie,pencil,long,tilt-2,shy build:lanky"),
@@ -71,6 +71,9 @@ pub const STRANGERS: [(&str, &str, &str); 11] = [
     ("princess", "Morwen", "skin:f0d2bc hair:flow haircol:a86a3c eye:4a8a66 top:dress topcol:2e6a50 under:e0c070 bottom:2e6a50 acc:circlet,gown,pearls,long,roundeyes,freckles,tilt-3,wistful,fem build:adult"),
     ("morwen", "Morwen", "skin:f0d2bc hair:braid haircol:a86a3c eye:4a8a66 top:sweater topcol:c08a48 under:f0e6d0 bottom:5c5648 acc:skirt,tallboots,long,roundeyes,freckles,tilt-3,soft,fem build:adult"),
     ("tom", "Tom Stone", "skin:d0a078 hair:crew haircol:5a4638 eye:5a5a4a top:vest topcol:7a5a40 under:e8dcc4 bottom:4a4440 acc:hat_flat,neckerchief,round,thickbrow,rosy,tilt-3,grin build:broad"),
+    // from the new houses in Reedmere, and at school every morning
+    ("lottie", "Lottie Teal", "skin:f0ccb0 hair:bob haircol:c8a468 eye:5a7a8a top:dress topcol:4a7a74 under:f4ecd8 bottom:4a7a74 acc:freckles,roundeyes,round,tilt-3,soft build:child"),
+    ("wilf", "Wilf Coote", "skin:9a6a48 hair:curly haircol:4a342a eye:5a4a34 top:sweater topcol:5e8a8c under:f0e6d0 bottom:4e5a5e acc:gaptooth,roundeyes,round,tilt2,grin build:child"),
 ];
 pub fn stranger(id: &str) -> Option<&'static (&'static str, &'static str, &'static str)> {
     STRANGERS.iter().find(|s| s.0 == id)
@@ -113,6 +116,35 @@ pub struct Scene {
     /** The player is only watching. */
     pub absent: bool,
     pub duel: crate::duel::Duel,
+}
+
+impl Scene {
+    pub(crate) fn new(id: &str, script: Vec<String>) -> Scene {
+        Scene {
+            id: id.into(),
+            script,
+            pc: 0,
+            wait: 0.0,
+            actors: vec![],
+            line: None,
+            fade: 0.0,
+            fade_to: 0.0,
+            night: false,
+            petals: false,
+            music: None,
+            extras: vec![],
+            look: None,
+            walk: None,
+            sky: None,
+            hour: None,
+            flood: None,
+            confetti: false,
+            fireworks: false,
+            past: false,
+            absent: false,
+            duel: Default::default(),
+        }
+    }
 }
 
 fn dir(s: Option<&str>) -> Dir {
@@ -216,30 +248,7 @@ impl World {
         self.seen_events.insert(id.into());
         self.p.act = None;
         self.fishing = None;
-        self.scene = Some(Scene {
-            id: id.into(),
-            script: e.script.clone(),
-            pc: 0,
-            wait: 0.0,
-            actors: vec![],
-            line: None,
-            fade: 0.0,
-            fade_to: 0.0,
-            night: false,
-            petals: false,
-            music: None,
-            extras: vec![],
-            look: None,
-            walk: None,
-            sky: None,
-            hour: None,
-            flood: None,
-            confetti: false,
-            fireworks: false,
-            past: false,
-            absent: false,
-            duel: Default::default(),
-        });
+        self.scene = Some(Scene::new(id, e.script.clone()));
     }
     fn who(&self, s: &str) -> String {
         if s == "spouse" {

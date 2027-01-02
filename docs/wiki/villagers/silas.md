@@ -50,8 +50,15 @@ Talks most about [Hesper](../villagers/hesper.md), [Pim](../villagers/pim.md), [
 | 9 | **The New Ladder** | The town gave Silas a new ladder. | Winter 5, year 7 | 7 |
 | 10 | **The Last Lamp of the Evening** | Ten years on, Silas gave you his matches. | Spring 1, year 10 | 7 |
 
+### Scenes
+
+| Scene | When | What happens |
+|---|---|---|
+| **Mr Penn's Pole** | in [Wickmere Town](../places.md#town), once *Lamps in the Lanes* is finished, from year 3, 4 hearts with [Silas](../villagers/silas.md), 4 pm to 6 pm | Silas looks at your arms, and gives you Mr Penn's pole. |
+
 ### Notices
 
 - [Wicks Wanted](../notices.md#wicks): Bring Silas 15 fiber for his lamp wicks.
 - [The Lamp by the Gate](../notices.md#vault_key): Ask Juniper who Margery Quill was.
 - [There Is Still Room](../notices.md#testament): Give Margery's will to Barnaby.
+- [The Button](../notices.md#ship3): Ask Silas about the Button.

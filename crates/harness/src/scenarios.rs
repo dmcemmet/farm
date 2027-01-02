@@ -913,6 +913,33 @@ pub const ALL: &[(&str, fn() -> Res)] = &[
         let _ = std::fs::remove_dir_all(dir);
         Ok(())
     }),
+    ("a neighbour comes to supper, and goes home", || {
+        let mut r = Rig::world(2, 9, 17.0);
+        let bram = sim::data::npc_ix("bram").unwrap();
+        r.g.w.stats.insert("supper_guest".into(), bram as u32);
+        r.g.w.stats.insert("supper_day".into(), r.g.w.day + 1);
+        r.g.w.p.inv.iter_mut().for_each(|s| *s = None);
+        r.g.w.p.inv[9] = Some(Stack::new(it("pumpkin_soup"), 1));
+        let mut r = r.at(FarmHouse, 8, 7, Dir::Down);
+        r.run(20);
+        want!(r.g.w.scene.is_none(), "they came an hour early");
+        r.g.w.min = 1085.0;
+        let liked = r.g.w.npcs[bram].points;
+        r.run(20);
+        want!(r.g.w.scene.is_some(), "nobody came");
+        for _ in 0..6000 {
+            if r.g.w.scene.is_none() && r.g.talk.is_none() {
+                break;
+            }
+            r.tap(Act::Interact)
+        }
+        want!(r.g.w.scene.is_none(), "supper never ends");
+        want!(r.g.w.npcs[bram].points > liked && r.g.w.p.count(it("pumpkin_soup")) == 0, "nobody ate anything");
+        let (x, y) = (r.g.w.p.x, r.g.w.p.y);
+        r.hold(Act::Down, 20);
+        want!((r.g.w.p.x, r.g.w.p.y) != (x, y), "stuck after supper");
+        Ok(())
+    }),
     ("the day ends in bed", || {
         let mut r = Rig::world(0, 9, 22.0).at(FarmHouse, 5, 6, Dir::Up);
         r.settle();

@@ -55,6 +55,7 @@ bram.7|His hands are stiff in the mornings. Rowan pretends that he can't manage 
 bram.8|He and Ottilie never set a wedding day. They sit in two chairs of an evening, and at ten he walks home.
 bram.9|Rowan asked if his pupils could use Ilse's bench. There are children at it now, and it has scratches at last.
 bram.10|He came to check the step that he had put in at your house ten years before. It hadn't moved.
+bram.f.hole_sign|Bram sat on the Committee for the Hole for a whole week before anybody asked him if he had dug it.
 caspian.1|Caspian has a song about Wickmere with two verses and a hole. He always means to be gone by autumn.
 caspian.2|He found out that Dot had never charged him. For two years she had been writing his room off as 'Entertainment'.
 caspian.3|He had his bag packed for the morning coach. His rule is to leave while people are still clapping, so that he never hears them stop.
@@ -190,6 +191,7 @@ juniper.7|Somebody wrote, without signing it, that page two hundred was wrong. S
 juniper.8|In the pocket of her father's old coat there was a drawing that she had made when she was five. He has nine fingers on each hand in it.
 juniper.9|One case in her museum has always been empty. She was keeping it for something important, and she doesn't think now that it will come out of the ground.
 juniper.10|The book is printed. She was miserable for a whole day, and then she bought a new notebook.
+juniper.f.did_ship1|The Lantern Rest is roofed with a ship. Juniper lay on the floor for an hour to look at her.
 linnea.1|Linnea's grey notebook is about one patient, a boy in the city. She did everything correctly, and it wasn't enough.
 linnea.2|She had Sable's tonic analysed, and it was honey and thyme. It bothered her that it works.
 linnea.3|The city hospital offered her a ward with sixty beds, and she couldn't find anything wrong with the sum.
@@ -240,6 +242,7 @@ nettie.7|She went to the memorial for the first time, and told Ingrid that her g
 nettie.8|The true story of the whale is that she was nineteen, with no water left, and had given up. It stayed beside her all night, and in the morning there was wind.
 nettie.9|Maren took her out past the head once more. She wouldn't take the wheel. She wanted to see where Maren would go.
 nettie.10|She can't see the horizon any more. She gave you her telescope, and you tell her what's out there.
+nettie.f.did_count|Nettie has pulled sixty-two people out of the sea, and a dog. She has always known what the number isn't.
 oswin.1|Oswin tells his bees everything, except that he's afraid Mina is tired of him.
 oswin.2|He had a good honey for the fair. But when they call your name everybody looks at you, and last year he went home and lay on the floor.
 oswin.3|Mina hadn't been hiding anything terrible. She had put him in her book, with a cape, and said that she only wrote down what she saw.
@@ -260,6 +263,7 @@ ottilie.7|She tested him for eleven hours, and then stamped his book 'Fit for se
 ottilie.8|Her mother used to sing at that desk, until the night that everything stopped. An old sailor taught Ottilie the tune.
 ottilie.9|She was ill for four days, and the harbour ran without her. It took her a while to see that it was good news.
 ottilie.10|There is a boat in berth number four that half the town built. It's yours.
+ottilie.f.did_ship2|The jetty that Ottilie sweeps is a ship, filled with stones and sunk on purpose. She says that it explains a good deal.
 percival.1|Once a year Percival reads out the old school roll to empty chairs, and leaves a gap after each name, in case somebody answers.
 percival.2|It was he who was putting flowers in the library books, in the poetry section.
 percival.3|Wren wrote 'Page ninety-one' in a margin. It was a poem about a kettle, so he walked eleven miles to buy her one. She has four.
@@ -270,6 +274,7 @@ percival.7|One year, when he got to Thomas Marlow on the old roll, a voice at th
 percival.8|He was offered a school with six hundred pupils. He wouldn't have been able to count them in the morning, so he stayed.
 percival.9|Poppy, Pim and Finn have left. He kept their first slates, and never corrected 'I AM A GUL'.
 percival.10|After ten years his whole class asked you what the most important thing is that you've learned, and then he left a gap.
+percival.f.reed_pupils|Percival has five at their desks now. The page for the fen had been empty for so long that it creaked.
 pim.1|Pim has a very small slime called Derek in a jam jar. It came up the drain, and nobody had asked it if it was bad.
 pim.2|He has a friend who is scared of the dark, he says. It's when the dark is looking at you.
 pim.3|He gave Gordon, his blanket, to a new boy off the boats who had nothing.
@@ -332,6 +337,8 @@ silas.7|He asked you to supper, and took down Winnie's bowl for the first time i
 silas.8|Isolde said that her shoulder was sore, and asked him to light the Long Lantern for one night. There was nothing wrong with her shoulder.
 silas.9|The town made him a new ladder. Everybody's name is under the rungs, where only he can see them.
 silas.10|At the end of his round he gave you Mr Penn's matches, and let you light the last lamp.
+silas.f.rounds|Silas lent you old Mr Penn's pole, so that he can have his supper hot. He still does the last lamp himself.
+silas.f.did_ship3|The street lamps are cast from the iron of Margery Quill's smallest ship. He has been climbing her mast all his life.
 sunniva.1|Sunniva has an old painting with a patch of gold in the sky above Lantern Head. She couldn't say what was making it.
 sunniva.2|She is losing her sight, from the edges in. She put salt in Ambrose's tea, and he drank it, and she knew that he knew.
 sunniva.3|She made a list of things to look at while she still could: the harbour, the frost, and Ambrose asleep.

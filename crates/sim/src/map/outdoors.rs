@@ -175,6 +175,8 @@ pub(super) fn town() -> Map {
     m.prop("bandstand", 51, 77, 5, 3, true);
     m.prop("lantern_tower", 104, 74, 5, 3, true);
     m.prop("fountain", 57, 49, 3, 2, true);
+    m.prop("squarehole", 57, 54, 2, 1, false);
+    m.prop("holesign", 57, 54, 1, 1, false);
     m.prop("board", 65, 40, 2, 1, true);
     m.prop("board", 85, 47, 2, 1, true);
     m.prop("board_chest", 68, 40, 1, 1, true);

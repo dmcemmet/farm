@@ -73,6 +73,9 @@ pub struct Friend {
 /// Seconds from the end of a fight until he puts his sword away.
 pub const OUT: f32 = 2.0;
 
+/// Two tiles of the square that turn up missing one morning.
+pub const SQUARE_HOLE: (i32, i32) = (57, 54);
+
 impl World {
     /// The silver sword is in his hand, and so it isn't on his back.
     pub fn sword_out(&self) -> bool {
@@ -125,13 +128,19 @@ impl World {
             }
             "quietsign" => self.hunter_leg() != Some(2) || self.flag(&format!("sign{var}")),
             "briar" => self.flag("hush_open"),
+            "squarehole" => !self.flag("hole_dug") || self.flag("hole_sign"),
+            "holesign" => !self.flag("hole_sign"),
             _ => false,
         }
     }
+    /// Things that are only there for part of a story, and get in the way while they are.
     pub(crate) fn camp_blocks(&self, m: MapId, t: (i32, i32)) -> bool {
         let in_hole = (HOLE.0..HOLE.0 + 3).contains(&t.0) && (HOLE.1..HOLE.1 + 2).contains(&t.1);
         if m == MapId::Listening && in_hole {
             return !self.unseen("stairdown", 0);
+        }
+        if m == MapId::Town && t.1 == SQUARE_HOLE.1 && (t.0 == SQUARE_HOLE.0 || t.0 == SQUARE_HOLE.0 + 1) {
+            return !self.unseen("squarehole", 0) || t == SQUARE_HOLE && !self.unseen("holesign", 0);
         }
         m == MapId::Forest && self.camped() && (t == FIRE || t.1 == MARE.1 && (MARE.0..MARE.0 + 2).contains(&t.0))
     }

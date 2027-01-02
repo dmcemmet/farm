@@ -501,6 +501,27 @@ pub(super) fn inn() -> String {
     o
 }
 
+pub(super) fn company() -> String {
+    let day = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][sim::evenings::SUPPER];
+    format!(
+        "Four things to do with somebody else, once the days are in order. None of them has to be done, and nobody minds if you don't.\n\n\
+        ## Supper\n\n![Bram at the table](../img/supper_bram.png)\n\n\
+        From the second year on, once the hearth is mended, a letter comes every other Monday. Somebody with at least four hearts would like to come to supper on {day}. Everybody gets a turn before anybody comes twice.\n\n\
+        - **Be at home after six** on {day} with something cooked in your bag. They get what they love, if you have it, and otherwise the best dish there is.\n\
+        - **Any dish at all** and they like you better for it: most of all for one they love. You get some of your strength back, too.\n\
+        - **Each of them has their own things to say**, and it's half past eight when they go.\n\
+        - **If you're out**, nothing happens. There'll be another letter.\n\n\
+        ## A turn at the gate\n\n![Sitting by the bell](../img/gate_turn.png)\n\n\
+        When the bell from [the temple](@/story.md) hangs by the mine, the town takes turns to sit by it. Once a week, after eight in the evening, you can take yours. It lasts an hour and a half, somebody usually comes by, and you go home with a little magic.\n\n\
+        ## Silas's round\n\n![A lamp of your own](../img/rounds.png)\n\n\
+        In the third year, at four hearts, Silas gives you Mr Penn's pole. From then on you can light any street lamp at dusk that he hasn't got to. He goes on to the next dark one. **{} lamps** in an evening earn you 200g, and Silas likes you better for it. The last one of the round is always his.\n\n\
+        ## The school\n\n![Five at their desks](../img/school_five.png)\n\n\
+        Percival teaches on weekday mornings, until half past one. He lives in the rooms behind the classroom. Pim, Poppy and Finn are there from the day the school has its slates, and two more come over once [Reedmere](@/rebuilding.md) has been rebuilt: Lottie Teal and Wilf Coote.\n\n\
+        **Sit down at a free desk** while the children are there, and you're in the lesson. There are ten of them, one a week, and each teaches you a little of one skill.\n",
+        sim::evenings::SHARE
+    )
+}
+
 pub(super) fn festivals() -> String {
     let mut o = String::from("Eight a year, two each season. Come to the place during those hours, and talk to the host when you're ready. The clock stands still while you compete, and with everybody there, no shop has anyone behind the counter.\n\n");
     for f in &DATA.fests {

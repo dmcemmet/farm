@@ -211,7 +211,19 @@ pub const SCENES: [(&str, &str); 109] = [
     ("built_reed_rest", "Every house in Reedmere has a lamp in the window, and Hobb counts."),
 ];
 /// The rest of the scenes, which come late.
-pub const LATE: [(&str, &str); 2] = [
+pub const LATE: [(&str, &str); 14] = [
+    ("page_1", "Bram has found a biscuit tin under your slates."),
+    ("page_2", "There's a knot in one of the new boards, and it lifts out."),
+    ("page_3", "Why Odile boarded up the window that looks at the tower."),
+    ("page_4", "Something rattles in the ashes."),
+    ("page_5", "What Odile told the hen, and nobody else."),
+    ("page_6", "The last page, from inside the barn door."),
+    ("silas_rounds", "Silas looks at your arms, and gives you Mr Penn's pole."),
+    ("reed_school", "Liss brings two children who have never been to a school, and there's room on the roll for both."),
+    ("hole_begins", "There's a hole in the square. Nobody knows whose it is, and it's very well made."),
+    ("hole_ends", "Somebody asks Bram."),
+    ("nettie_count", "There are lamps all along the quay, one for each."),
+    ("fifth_ship", "Captain Wray is asked to look behind her own wheel."),
     ("wren_percival", "Wren and Percival are married in the museum, with footnotes."),
     ("roll_again", "Ten years on, Barnaby reads the names. Isolde answers to hers."),
 ];
