@@ -2,6 +2,12 @@
 
 One plain line for each thing a player would notice; the game shows them, so keep them short.
 
+## 1.8.0
+
+- There's a dish for each of the five forgotten crops. Somebody in the town knows how to make it.
+- Show the forgotten crops to your neighbours. Some of them have a story to tell.
+- The museum has a shelf for them, by the desk, and a present for whoever fills it.
+
 ## 1.7.0
 
 - Old packs, urns and strongboxes in the mine sometimes have seeds in them. Plant them and see.

@@ -255,6 +255,11 @@ impl World {
                 self.sfx("squeak");
                 self.toast("The cat doesn't wake up. It just gets louder.")
             }
+            "seedshelf" => match self.old_shelf().count_ones() {
+                0 => self.toast("Five empty stands, and five labels. Juniper has left room for what people used to grow here."),
+                5 => self.toast("All five of them, side by side. It hasn't been like this since there were gardens by the harbour."),
+                n => self.toast(format!("What people used to grow here: {n} of 5.")),
+            },
             "globe" => {
                 self.sfx("ui_move");
                 self.toast(
@@ -589,6 +594,7 @@ pub fn prop_hint(k: &str) -> Option<&'static str> {
         "fishtank" => "Feed the Fish",
         "catbasket" => "Stroke the Cat",
         "globe" => "Spin",
+        "seedshelf" => "Look",
         "radio" => "Listen",
         "mailbox" => "Check Post",
         "calendar" => "Read",

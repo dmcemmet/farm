@@ -17,6 +17,8 @@ pub fn boxed() -> impl Iterator<Item = (&'static str, u32)> + Clone {
 
 /// Seeds of what people grew here once and nobody does any more, one kind to each stretch of the mine.
 pub const OLD_SEEDS: [&str; 5] = ["lampbean_seeds", "saltmelon_seeds", "kingroot_seeds", "cindercorn_seeds", "ancient_seed"];
+/// What those seeds grow into, in the same order.
+pub const OLD_CROPS: [&str; 5] = ["lampbean", "saltmelon", "kingroot", "cindercorn", "firstberry"];
 /// How they were put away, and what was written on it. Read the first time you find each.
 pub const LABELS: [&str; 5] = [
     "A twist of brown paper with beans in it.\n\n'For by the gate. They shine when they're ripe, so you can pick them after your shift. A. HOLT.'",

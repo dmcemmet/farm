@@ -1732,6 +1732,10 @@ fn recipes_are_told_or_bought() {
     assert!(w.shop_stock("store").iter().all(|s| s.0.of != Some(it("crab_jelly"))));
     // everyone who has something to teach has something to say about it
     for r in &DATA.recipes {
+        if let sim::data::Unlock::Gift(n, k) = r.unlock {
+            let l = format!("{} {}", DATA.npcs[n].id, k.key());
+            assert!(sim::lessons::lesson(&l).is_some(), "{l} is handed over in silence")
+        }
         if matches!(r.unlock, sim::data::Unlock::Heart(..)) {
             assert!(sim::lessons::lesson(r.out.key()).is_some(), "{} is handed over in silence", r.out.key())
         }
@@ -2697,4 +2701,45 @@ fn the_seed_maker_takes_fruit_too() {
     w.p.inv[0] = Some(Stack::new(it("peach"), 9));
     w.work_machine(46, 24);
     assert_eq!(w.p.inv[0].as_ref().unwrap().n, 9, "nine aren't enough")
+}
+
+#[test]
+fn old_crops_bring_back_dishes_and_stories() {
+    let mut w = World::new(5, "Robin", "Wickfield", Default::default());
+    w.min = 720.0;
+    let said = |w: &mut World| {
+        let t = w.ev.drain(..).filter_map(|e| if let Ev::Say { text, .. } = e { Some(text) } else { None }).next_back();
+        t.expect("not a word")
+    };
+    for r in &DATA.recipes {
+        let sim::data::Unlock::Gift(n, crop) = r.unlock else { continue };
+        assert!(!w.unlocked(r));
+        w.p.inv[0] = Some(Stack::new(crop, 2));
+        w.p.sel = 0;
+        w.ev.clear();
+        w.gift(n);
+        let first = said(&mut w);
+        assert!(w.unlocked(r), "{} kept it to themselves", DATA.npcs[n].id);
+        assert_eq!(w.taste(n, crop), 2);
+        // the story is told once
+        w.npcs[n].gifted = false;
+        w.gift(n);
+        assert_ne!(said(&mut w), first);
+    }
+    assert_eq!(w.known.len(), 5);
+    assert!((0..DATA.npcs.len()).all(|i| w.taste(i, it("firstberry")) > 0), "somebody turns one down");
+}
+
+#[test]
+fn the_museum_has_a_shelf_for_old_crops() {
+    let mut w = World::new(5, "Robin", "Wickfield", Default::default());
+    for (k, c) in sim::loot::OLD_CROPS.iter().enumerate() {
+        w.p.inv[3] = Some(Stack::new(it(c), 2));
+        assert!(w.donate(3) && !w.donate(3), "one of each is enough");
+        assert_eq!(w.old_shelf(), (2 << k) - 1);
+        assert_eq!(w.p.count(it("stamina_fruit")), (k == 4) as u32);
+        w.p.inv[3] = None;
+    }
+    w.p.inv[3] = Some(Stack::new(it("turnip"), 1));
+    assert!(!w.donate(3), "it isn't a greengrocer's")
 }

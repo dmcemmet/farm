@@ -234,3 +234,8 @@ plan_workshed|Plan: Workshed|Quest|0|0|scroll|e8ecf0|a4684c|Hold it on your farm
 plan_storehouse|Plan: Storehouse|Quest|0|0|scroll|e8ecf0|6c8070|Hold it on your farm, choose a place, and use it. Bram will do the rest.
 plan_fishpond|Plan: Fish Pond|Quest|0|0|scroll|e8ecf0|4c98a0|Hold it on your farm, choose a place, and use it. Bram will do the rest.
 plan_greenhouse|Plan: Greenhouse|Quest|0|0|scroll|e8ecf0|6cac58|Hold it on your farm, choose a place, and use it. Bram will do the rest.
+lampbean_soup|Lamp Bean Soup|Dish|430|130|bowl|e8c860|fff0a8|You can find the spoon in the dark.
+salt_melon_plate|Melon and Goat's Cheese|Dish|980|190|plate|6cb4a4|fbf6e8|Nobody has had to pass the salt.
+kingroot_roast|Roast Kingroot|Dish|720|210|plate|b8603c|f0c060|It comes to the table whole, and it leaves in everybody.
+cinder_popcorn|Cinder Popcorn|Dish|420|110|bowl|fff0d8|e05838|Keep the lid on until it stops arguing.
+firstberry_tart|Firstberry Tart|Dish|1480|180|pie|f0c880|f0b848|The last time anyone made this, they didn't write it down.

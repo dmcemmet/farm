@@ -1336,6 +1336,19 @@ pub const SCENES: &[Scene] = &[
     ("store", || done(Rig::world(0, 9, 11.0).at(Store, 6, 17, Dir::Up))),
     ("smithy", || done(Rig::world(0, 9, 11.0).at(Smithy, 16, 14, Dir::Up))),
     ("museum", || done(Rig::world(0, 9, 11.0).at(Museum, 7, 7, Dir::Up))),
+    ("museum_shelf", || {
+        done(Rig::world(0, 9, 11.0).at(Museum, 20, 13, Dir::Up).with(|w| {
+            w.museum.extend(sim::loot::OLD_CROPS.map(String::from));
+        }))
+    }),
+    ("talk_lampbean", || {
+        let mut r = Rig::world(1, 20, 11.0).at(Town, 60, 40, Dir::Down);
+        r.g.w.p.inv[0] = Some(Stack::new(it("lampbean"), 1));
+        r.g.w.p.sel = 0;
+        r.g.w.gift(sim::data::npc_ix("greta").unwrap());
+        r.settle();
+        r
+    }),
     ("manor", || done(Rig::world(0, 9, 11.0).at(Manor, 7, 7, Dir::Up))),
     ("clinic", || done(Rig::world(0, 9, 11.0).at(Clinic, 4, 17, Dir::Up))),
     ("witchhut", || done(Rig::world(0, 9, 11.0).at(WitchHut, 5, 6, Dir::Up))),

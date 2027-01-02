@@ -262,7 +262,7 @@ pub(super) fn museum(cx: &mut Cx, w: &mut World) -> Out {
         b.x + 4,
         b.y + 20,
         b.w - 8,
-        "Juniper would love artefacts, gems, minerals and fish she hasn't catalogued. The next reward is never far away.",
+        "Juniper would love artefacts, gems, minerals, fish and forgotten crops she hasn't catalogued. The next reward is never far away.",
         SOFT,
     );
     let next = [5, 10, 15, 20, 30, 40].into_iter().find(|k| *k > n);
@@ -270,12 +270,15 @@ pub(super) fn museum(cx: &mut Cx, w: &mut World) -> Out {
         cx.text(b.x + 4, b.y + 44, &format!("{} more for a gift from Juniper.", k - n), GREEN);
     }
     let x = b.x + (b.w - 252) / 2;
-    let dim = {
-        let m = w.museum.clone();
-        move |s: &Stack| {
-            !(matches!(s.id.def().cat, Cat::Artifact | Cat::Gem | Cat::Fish | Cat::Mineral) && !m.contains(s.id.key()))
+    for (k, c) in sim::loot::OLD_CROPS.iter().enumerate() {
+        let (ix, iy) = (b.x2() - 92 + k as i32 * 18, b.y + 40);
+        cx.icon(it(c), ix, iy);
+        if w.old_shelf() >> k & 1 == 0 {
+            cx.fill(r(ix, iy, 16, 16), 0xb0342f2b)
         }
-    };
+    }
+    let wanted: Vec<_> = w.p.inv.iter().flatten().filter(|s| w.donatable(s)).map(|s| s.id).collect();
+    let dim = |s: &Stack| !wanted.contains(&s.id);
     if let Some((i, _)) = inv_grid(cx, w, x, b.y + 60, &dim) {
         w.donate(i);
     }

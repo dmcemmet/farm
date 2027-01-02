@@ -1,5 +1,6 @@
 //! Shops, crafting, upgrades, requests, quests, museum, perks.
 use crate::data::*;
+use crate::loot::OLD_CROPS;
 use crate::rng::Rng;
 use crate::world::*;
 
@@ -487,7 +488,7 @@ impl World {
         match r.unlock {
             Unlock::Start => true,
             Unlock::Skill(s, l) => self.p.level(s) >= l,
-            Unlock::Heart(..) | Unlock::Card(..) => self.known.contains(r.out.key()),
+            Unlock::Heart(..) | Unlock::Card(..) | Unlock::Gift(..) => self.known.contains(r.out.key()),
             Unlock::Rank(k) => self.rank() >= k,
         }
     }
@@ -499,6 +500,7 @@ impl World {
             Unlock::Heart(n, h) if self.npcs[n].hearts() >= h => format!("a word with {}", DATA.npcs[n].first),
             Unlock::Card(ref s, _) => format!("a recipe card from {}", shop_name(s)),
             Unlock::Heart(n, h) => format!("{} hearts with {}", h, DATA.npcs[n].first),
+            Unlock::Gift(n, i) => format!("one {} for {}", i.def().name, DATA.npcs[n].first),
             Unlock::Rank(k) => format!("Town Rank {k}"),
         }
     }
@@ -620,10 +622,18 @@ impl World {
 
     // ---- museum ----
     pub fn donatable(&self, s: &Stack) -> bool {
-        matches!(s.id.def().cat, Cat::Artifact | Cat::Gem | Cat::Fish | Cat::Mineral) && !self.museum.contains(s.id.key())
+        World::belongs(s.id.def()) && !self.museum.contains(s.id.key())
+    }
+    /// The sort of thing that the museum has a place for.
+    fn belongs(d: &ItemDef) -> bool {
+        matches!(d.cat, Cat::Artifact | Cat::Gem | Cat::Fish | Cat::Mineral) || OLD_CROPS.contains(&d.id.as_str())
     }
     pub fn museum_total() -> usize {
-        DATA.items.iter().filter(|d| matches!(d.cat, Cat::Artifact | Cat::Gem | Cat::Fish | Cat::Mineral)).count()
+        DATA.items.iter().filter(|d| World::belongs(d)).count()
+    }
+    /// The forgotten crops that are on their shelf in the museum, a bit to each.
+    pub fn old_shelf(&self) -> u32 {
+        OLD_CROPS.iter().enumerate().map(|(k, c)| (self.museum.contains(*c) as u32) << k).sum()
     }
     /// Gives the museum what is in this slot, if it hasn't got one.
     pub fn donate(&mut self, slot: usize) -> bool {
@@ -648,6 +658,10 @@ impl World {
                     self.toast("Juniper found funding: +1500g")
                 }
             }
+        }
+        if OLD_CROPS.contains(&s.id.key()) && self.old_shelf() == 31 {
+            self.give(Stack::new(it("stamina_fruit"), 1));
+            self.say(npc_ix("juniper").unwrap(), crate::lessons::lesson("old shelf").unwrap())
         }
         self.check_quests();
         true

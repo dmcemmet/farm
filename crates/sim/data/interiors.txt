@@ -255,11 +255,11 @@ style=museum
 #.L..L.....rrrrrrrrr....ttt....####
 #..........rrrrrrrrr...2tttc...####
 #.L..L........0................####
-#...........CCCCCC......S......####
+#...........CCCCCC.k....S......####
 #p............................p####
 #P.............................####
 #..............DD..............####
-use L=library*2 g=banner b=banner:1 P=pedestal F=fossil*4 S=globe $=privy
+use L=library*2 g=banner b=banner:1 P=pedestal F=fossil*4 S=globe $=privy k=seedshelf*3
 spots 0=desk 1=shelf 2=reading:c @=wc
 [manor]
 style=manor

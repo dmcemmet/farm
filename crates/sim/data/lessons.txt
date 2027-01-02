@@ -55,3 +55,46 @@ Violets, dipped in sugar. They cost nothing, and people pay for them. I tell you
 There's a shortbread in chapter nine of a very sad novel. I left the novel. I kept the shortbread. = W rozdziale dziewiątym bardzo smutnej powieści jest przepis na kruche ciastka. Powieść odłożyłam. Ciastka zostały.
 [rowan_relish]
 Rowan and garlic. My gran hung the one over the door and fed us the other. We never did have bad luck, or company. = Jarzębina i czosnek. Jedno babcia wieszała nad drzwiami, drugim nas karmiła. Pecha nie mieliśmy nigdy. Gości też nie.
+# What some people say the first time they are given a crop that nobody grows any more: [who crop].
+[greta lampbean]
+Lamp beans. Well, I never. There were two rows by the mine gate, and you could see them from the bottom of the road. Garlic, salt, and don't boil them long or they go out. Have a bowl before a shift. You'll see further. = Lampowa fasola. A niech mnie. Przy bramie kopalni rosły dwa rzędy, było je widać z samego dołu drogi. Czosnek, sól i nie gotuj za długo, bo zgasną. Zjedz miskę przed szychtą, będziesz widzieć dalej.
+[alder lampbean]
+[sad]These grew by the gate when I still worked below. After a late shift we'd each pick a handful, and walk home by the light of it. I'd forgotten that there were good evenings too. Thank you, @. = [sad]Rosły przy bramie, kiedy jeszcze pracowałem na dole. Po późnej zmianie każdy zrywał garść i przy tym świetle szliśmy do domu. Zapomniałem, że bywały też dobre wieczory. Dziękuję, @.
+[ambrose lampbean]
+It glows. What does it run on? ...Soil. Hm. I'll need an afternoon with this. = Świeci. A na co to chodzi? ...Na ziemię. Hm. Muszę nad tym posiedzieć całe popołudnie.
+[pim lampbean]
+[surprised]It GLOWS? If I eat it, will I glow? Don't tell anyone I asked. And if I'm glowing tomorrow, you don't know why. = [surprised]To ŚWIECI? A jak to zjem, też będę świecić? Nie mów nikomu, że pytałem. A jak jutro będę świecić, to nic nie wiesz.
+[nettie saltmelon]
+Salt melon! Me gran had 'em off the harbour gardens, 'fore the sea took the gardens back. Slice it thin, crumble goat's cheese on it, and don't ye DARE add salt. The fish come to ye after a plate o' that. Don't ask me why. = Słony melon! Babka miała takie z ogrodów przy porcie, nim je morze zabrało. Pokrój cienko, pokrusz na to koziego sera i ani mi się waż solić. Po takim talerzu ryba sama do człowieka idzie. Nie pytaj czemu.
+[ottilie saltmelon]
+From the harbour gardens? There's a wall under the water by the third berth. I always took it for an old quay. I'll correct the log. = Z ogrodów przy porcie? Przy trzecim stanowisku jest pod wodą mur. Zawsze brałam go za stare nabrzeże. Poprawię wpis w dzienniku.
+[gus saltmelon]
+[surprised]It's salted already? Straight out of the ground? Then what does it need ME for? = [surprised]Już posolony? Prosto z grządki? To po co mu JA?
+[mina saltmelon]
+I've never sold the seed for this, dear, and neither did my mother. It's not in any catalogue. You look after it. I wouldn't know what to charge. = Takich nasion nigdy nie sprzedawałam, skarbie, i moja matka też nie. Nie ma ich w żadnym katalogu. Pilnuj ich. Nawet bym nie wiedziała, ile za nie brać.
+[hollis kingroot]
+[happy]Well, I'll be. A kingroot! Granddad hitched two oxen to one of these, and the oxen lost. Rub it with oil and honey, and leave it in the oven till the neighbours come to see what smells so good. You'll work like an ox after. = [happy]No nie wierzę. Królewski korzeń! Dziadek zaprzągł do takiego dwa woły i woły przegrały. Natrzyj go olejem i miodem i trzymaj w piecu, aż sąsiedzi przyjdą zapytać, co tak pachnie. Potem robota idzie jak za trzech.
+[edda kingroot]
+So they're real. Hollis has been telling me about these for thirty years, and I thought he'd made them up. Don't let on. I'd like to hear it once more. = Czyli one istnieją. Hollis opowiada mi o nich od trzydziestu lat i myślałam, że zmyśla. Nic mu nie mów. Chcę to usłyszeć jeszcze raz.
+[nell kingroot]
+Give it here. ...Oh, that's a good weight. Toby's lighter. = Daj no. ...O, to już coś waży. Toby jest lżejszy.
+[dot kingroot]
+[happy]One of these would feed the whole of Friday night. Two, and I'd never get them to go home. = [happy]Jeden taki wykarmiłby cały piątkowy wieczór. Przy dwóch nikt by mi nie poszedł do domu.
+[gus cindercorn]
+[happy]Cinder corn! I've only ever seen it in an old cookbook, and that page was burnt! Hot oil, lid on, and stand well back. Eat a bowl and you'll want to fight a cupboard! = [happy]Żarowa kukurydza! Znam ją tylko ze starej książki kucharskiej, i to z przypalonej strony! Gorący olej, pokrywka i odsuń się porządnie. Zjesz miskę i masz ochotę bić się z szafą!
+[emeric cindercorn]
+It's warm. Picked, and it's still warm. Leave it by the furnace. I want to see which of them cools first. = Ciepła. Zerwana, a dalej ciepła. Połóż koło pieca. Zobaczymy, co pierwsze wystygnie.
+[juniper cindercorn]
+There's a box in the store room marked 'Do not shake'. I shook it once, and something in there went bang. So that's what it was! One mystery fewer. = W magazynie jest pudełko z napisem „Nie potrząsać”. Raz potrząsnęłam i coś w środku strzeliło. Więc to było to! Jedna zagadka mniej.
+[percival cindercorn]
+Thank you. I shan't be taking it into the schoolroom. I know exactly what would happen, and so does Pim. = Dziękuję. Do klasy jej nie wniosę. Wiem dokładnie, co by się stało. Pim też wie.
+[hesper firstberry]
+[surprised]Oh. Oh, my dear. My gran used to tell me about these at bedtime. I thought it was only a story. Two of them in a tart, with a little sugar, and whoever eats it is lucky until supper. Bring me a slice, and I'll tell you the rest. = [surprised]Och. Skarbie drogi. Babcia opowiadała mi o nich przed snem. Myślałam, że to tylko bajka. Dwie do tarty, trochę cukru i kto ją zje, ten ma szczęście aż do kolacji. Przynieś mi kawałek, a opowiem ci resztę.
+[vesper firstberry]
+[happy]I remember these! Moths slept under the leaves, in rows. And you planted one without knowing what would come up. I like that about you. = [happy]Pamiętam je! Ćmy spały pod liśćmi, rzędami. A ty po prostu sadzisz ziarenko i czekasz, co wyrośnie. Lubię to w tobie.
+[juniper firstberry]
+[happy]It's a fruit! I had it down as an exhibit, and it's a FRUIT. I'll have to cross out 'extinct'. I've never been so glad to be wrong. = [happy]To owoc! Miałam to w katalogu jako eksponat, a to OWOC. Muszę skreślić „gatunek wymarły”. Jeszcze nigdy tak mnie nie ucieszyła własna pomyłka.
+[magnus firstberry]
+I won't say much. I'd like to see one in flower. May I come by some time? = Dużo nie powiem. Chciałbym zobaczyć, jak kwitnie. Mogę kiedyś zajrzeć?
+[old shelf]
+[happy]That's the last one! The whole shelf! I've never had a shelf that smelled nice before. Take this, please. It was behind the bookcase when I made room, and it ought to go to somebody who grows things. = [happy]To już ostatni okaz! Cała półka! Nigdy jeszcze nie miałam półki, która ładnie pachnie. Weź to, proszę. Leżało za regałem, kiedy robiłam miejsce, a powinno trafić do kogoś, kto umie sadzić.

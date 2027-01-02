@@ -4,7 +4,7 @@
 
 ![The museum](../img/museum.png)
 
-[Juniper](villagers/juniper.md) would like one of each of these 57 things. Everything you give earns 6 renown, a little of Juniper's friendship, and experience in Archaeology.
+[Juniper](villagers/juniper.md) would like one of each of these 62 things. Everything you give earns 6 renown, a little of Juniper's friendship, and experience in Archaeology.
 
 | Given | Juniper finds you |
 |---|---|
@@ -91,5 +91,11 @@
 | <img src="img/items/garfish.png" alt="" width="24">&nbsp;[Green-bone Garfish](items.md#garfish) | Its bones are green. Nobody knows who to ask. |
 | <img src="img/items/cod.png" alt="" width="24">&nbsp;[Harbour Cod](items.md#cod) | Keeps half the coast alive until spring. |
 | <img src="img/items/thornback.png" alt="" width="24">&nbsp;[Thornback Ray](items.md#thornback) | Flat, cross, and covered in reasons to let go. |
+
+## What people used to grow
+
+![The shelf by the desk](../img/museum_shelf.png)
+
+There's a shelf by the desk with five stands, for the [forgotten crops](crops.md): <img src="img/items/lampbean.png" alt="" width="24">&nbsp;[Lamp Bean](items.md#lampbean), <img src="img/items/saltmelon.png" alt="" width="24">&nbsp;[Salt Melon](items.md#saltmelon), <img src="img/items/kingroot.png" alt="" width="24">&nbsp;[Kingroot](items.md#kingroot), <img src="img/items/cindercorn.png" alt="" width="24">&nbsp;[Cinder Corn](items.md#cindercorn), <img src="img/items/firstberry.png" alt="" width="24">&nbsp;[Firstberry](items.md#firstberry). When the fifth is in its place, Juniper has a <img src="img/items/stamina_fruit.png" alt="" width="24">&nbsp;[Emberplum](items.md#stamina_fruit) for you.
 
 Relics come out of cracked patches of ground, urns and packs in the mine, and the water. The ground offers something new half the time, for as long as there is anything new.

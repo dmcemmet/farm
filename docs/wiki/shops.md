@@ -127,45 +127,49 @@ One dish of the day changes every morning. In the evenings there's [more going o
 | <img src="img/items/grilled_fish.png" alt="" width="24">&nbsp;[Grilled Fish](items.md#grilled_fish) | 220g | All year |
 | <img src="img/items/omelette.png" alt="" width="24">&nbsp;[Farm Omelette](items.md#omelette) | 260g | All year |
 | <img src="img/items/recipe_card.png" alt="" width="24">&nbsp;[Recipe](items.md#recipe_card) | 300g | All year |
-| <img src="img/items/wild_tart.png" alt="" width="24">&nbsp;[Wild Strawberry Tart](items.md#wild_tart) | 800g | Some days in Spring, Summer, Fall |
-| <img src="img/items/crab_jelly.png" alt="" width="24">&nbsp;[Crab Apple Jelly](items.md#crab_jelly) | 530g | Some days in Spring, Summer |
-| <img src="img/items/mulled_wine.png" alt="" width="24">&nbsp;[Mulled Wine](items.md#mulled_wine) | 720g | Some days |
-| <img src="img/items/fish_pie.png" alt="" width="24">&nbsp;[Fish Pie](items.md#fish_pie) | 520g | Some days in Spring, Summer, Winter |
-| <img src="img/items/pumpkin_pie.png" alt="" width="24">&nbsp;[Pumpkin Pie](items.md#pumpkin_pie) | 840g | Some days in Spring, Winter |
-| <img src="img/items/spiced_cider.png" alt="" width="24">&nbsp;[Spiced Cider](items.md#spiced_cider) | 700g | Some days |
-| <img src="img/items/asparagus_eggs.png" alt="" width="24">&nbsp;[Eggs and Asparagus](items.md#asparagus_eggs) | 380g | Some days in Spring, Summer, Fall |
-| <img src="img/items/smoked_eel.png" alt="" width="24">&nbsp;[Smoked Eel](items.md#smoked_eel) | 840g | Some days in Spring, Summer, Fall |
-| <img src="img/items/chowder.png" alt="" width="24">&nbsp;[Harbour Chowder](items.md#chowder) | 360g | Some days in Spring, Summer, Fall |
-| <img src="img/items/myrtle_ice.png" alt="" width="24">&nbsp;[Myrtle Ice](items.md#myrtle_ice) | 720g | Some days in Spring, Winter |
-| <img src="img/items/lavender_shortbread.png" alt="" width="24">&nbsp;[Lavender Shortbread](items.md#lavender_shortbread) | 480g | Some days in Spring, Summer, Fall |
-| <img src="img/items/yam_roast.png" alt="" width="24">&nbsp;[Honeyed Yams](items.md#yam_roast) | 600g | Some days in Spring, Summer, Fall |
-| <img src="img/items/pressed_apple.png" alt="" width="24">&nbsp;[Pressed Apple Juice](items.md#pressed_apple) | 480g | Some days in Spring |
-| <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake) | 640g | Some days in Spring, Summer, Winter |
-| <img src="img/items/dandelion_wine.png" alt="" width="24">&nbsp;[Dandelion Wine](items.md#dandelion_wine) | 780g | Some days in Spring, Summer, Winter |
-| <img src="img/items/rhubarb_pie.png" alt="" width="24">&nbsp;[Rhubarb Pie](items.md#rhubarb_pie) | 800g | Some days in Spring, Fall |
-| <img src="img/items/pumpkin_soup.png" alt="" width="24">&nbsp;[Pumpkin Soup](items.md#pumpkin_soup) | 680g | Some days in Spring |
-| <img src="img/items/pepper_poppers.png" alt="" width="24">&nbsp;[Pepper Poppers](items.md#pepper_poppers) | 420g | Some days in Spring |
-| <img src="img/items/spicy_eel.png" alt="" width="24">&nbsp;[Spicy Eel](items.md#spicy_eel) | 520g | Some days |
-| <img src="img/items/grape_juice.png" alt="" width="24">&nbsp;[Fox Grape Juice](items.md#grape_juice) | 460g | Some days in Spring |
-| <img src="img/items/miners_lunch.png" alt="" width="24">&nbsp;[Miner's Lunch](items.md#miners_lunch) | 420g | Some days in Summer, Fall |
-| <img src="img/items/jam_cloudberry.png" alt="" width="24">&nbsp;[Cloudberry Jam](items.md#jam_cloudberry) | 960g | Some days in Summer, Fall |
-| <img src="img/items/medlar_cheese.png" alt="" width="24">&nbsp;[Medlar Cheese](items.md#medlar_cheese) | 560g | Some days in Summer |
-| <img src="img/items/broccoli_bake.png" alt="" width="24">&nbsp;[Broccoli Bake](items.md#broccoli_bake) | 720g | Some days in Summer, Winter |
-| <img src="img/items/winter_hash.png" alt="" width="24">&nbsp;[Winter Hash](items.md#winter_hash) | 520g | Some days in Summer, Fall |
-| <img src="img/items/rosehip_syrup.png" alt="" width="24">&nbsp;[Rosehip Syrup](items.md#rosehip_syrup) | 580g | Some days in Fall |
-| <img src="img/items/fruit_tart.png" alt="" width="24">&nbsp;[Fruit Tart](items.md#fruit_tart) | 720g | Some days in Fall, Winter |
-| <img src="img/items/roast_roots.png" alt="" width="24">&nbsp;[Roast Roots](items.md#roast_roots) | 560g | Some days in Fall |
-| <img src="img/items/cheese_board.png" alt="" width="24">&nbsp;[Cheese Board](items.md#cheese_board) | 1040g | Some days in Fall, Winter |
+| <img src="img/items/wild_tart.png" alt="" width="24">&nbsp;[Wild Strawberry Tart](items.md#wild_tart) | 800g | Some days in Spring, Winter |
+| <img src="img/items/candied_violets.png" alt="" width="24">&nbsp;[Candied Violets](items.md#candied_violets) | 440g | Some days in Spring, Summer, Winter |
+| <img src="img/items/spicy_eel.png" alt="" width="24">&nbsp;[Spicy Eel](items.md#spicy_eel) | 520g | Some days in Spring, Summer, Fall |
+| <img src="img/items/rosehip_syrup.png" alt="" width="24">&nbsp;[Rosehip Syrup](items.md#rosehip_syrup) | 580g | Some days in Spring, Summer |
+| <img src="img/items/frost_sorbet.png" alt="" width="24">&nbsp;[Frost Berry Sorbet](items.md#frost_sorbet) | 940g | Some days in Spring, Winter |
+| <img src="img/items/pumpkin_soup.png" alt="" width="24">&nbsp;[Pumpkin Soup](items.md#pumpkin_soup) | 680g | Some days in Spring, Summer |
+| <img src="img/items/pressed_apple.png" alt="" width="24">&nbsp;[Pressed Apple Juice](items.md#pressed_apple) | 480g | Some days in Spring, Winter |
+| <img src="img/items/cheese_board.png" alt="" width="24">&nbsp;[Cheese Board](items.md#cheese_board) | 1040g | Some days in Spring, Fall |
+| <img src="img/items/strawberry_cake.png" alt="" width="24">&nbsp;[Strawberry Cake](items.md#strawberry_cake) | 640g | Some days in Spring, Summer, Fall |
+| <img src="img/items/berry_crumble.png" alt="" width="24">&nbsp;[Hedgerow Crumble](items.md#berry_crumble) | 620g | Some days in Spring |
+| <img src="img/items/pumpkin_pie.png" alt="" width="24">&nbsp;[Pumpkin Pie](items.md#pumpkin_pie) | 840g | Some days in Spring, Summer |
+| <img src="img/items/corn_chowder.png" alt="" width="24">&nbsp;[Corn Chowder](items.md#corn_chowder) | 380g | Some days in Spring |
+| <img src="img/items/salt_melon_plate.png" alt="" width="24">&nbsp;[Melon and Goat's Cheese](items.md#salt_melon_plate) | 1960g | Some days in Spring, Fall |
+| <img src="img/items/crab_jelly.png" alt="" width="24">&nbsp;[Crab Apple Jelly](items.md#crab_jelly) | 530g | Some days in Spring |
+| <img src="img/items/rowan_relish.png" alt="" width="24">&nbsp;[Rowan Relish](items.md#rowan_relish) | 500g | Some days in Spring, Summer, Winter |
+| <img src="img/items/chowder.png" alt="" width="24">&nbsp;[Harbour Chowder](items.md#chowder) | 360g | Some days |
+| <img src="img/items/miners_lunch.png" alt="" width="24">&nbsp;[Miner's Lunch](items.md#miners_lunch) | 420g | Some days in Spring, Fall, Winter |
+| <img src="img/items/winter_hash.png" alt="" width="24">&nbsp;[Winter Hash](items.md#winter_hash) | 520g | Some days in Spring, Summer |
+| <img src="img/items/sloe_cordial.png" alt="" width="24">&nbsp;[Sloe Cordial](items.md#sloe_cordial) | 700g | Some days in Spring, Fall |
+| <img src="img/items/firstberry_tart.png" alt="" width="24">&nbsp;[Firstberry Tart](items.md#firstberry_tart) | 2960g | Some days in Spring, Summer, Winter |
+| <img src="img/items/kingroot_roast.png" alt="" width="24">&nbsp;[Roast Kingroot](items.md#kingroot_roast) | 1440g | Some days in Spring, Winter |
+| <img src="img/items/cinder_popcorn.png" alt="" width="24">&nbsp;[Cinder Popcorn](items.md#cinder_popcorn) | 840g | Some days in Spring, Winter |
+| <img src="img/items/broccoli_bake.png" alt="" width="24">&nbsp;[Broccoli Bake](items.md#broccoli_bake) | 720g | Some days in Summer, Fall, Winter |
+| <img src="img/items/raspberry_fool.png" alt="" width="24">&nbsp;[Raspberry Fool](items.md#raspberry_fool) | 580g | Some days in Summer, Fall |
+| <img src="img/items/mulled_wine.png" alt="" width="24">&nbsp;[Mulled Wine](items.md#mulled_wine) | 720g | Some days in Summer, Fall, Winter |
+| <img src="img/items/lavender_shortbread.png" alt="" width="24">&nbsp;[Lavender Shortbread](items.md#lavender_shortbread) | 480g | Some days in Summer, Winter |
+| <img src="img/items/cherry_compote.png" alt="" width="24">&nbsp;[Cherry Compote](items.md#cherry_compote) | 600g | Some days in Summer, Fall, Winter |
+| <img src="img/items/lampbean_soup.png" alt="" width="24">&nbsp;[Lamp Bean Soup](items.md#lampbean_soup) | 860g | Some days in Summer |
+| <img src="img/items/medlar_cheese.png" alt="" width="24">&nbsp;[Medlar Cheese](items.md#medlar_cheese) | 560g | Some days in Summer, Fall |
+| <img src="img/items/tomato_stew.png" alt="" width="24">&nbsp;[Tomato Stew](items.md#tomato_stew) | 400g | Some days in Summer, Winter |
+| <img src="img/items/fish_pie.png" alt="" width="24">&nbsp;[Fish Pie](items.md#fish_pie) | 520g | Some days in Summer, Winter |
 | <img src="img/items/bilberry_jam.png" alt="" width="24">&nbsp;[Bilberry Jam](items.md#bilberry_jam) | 540g | Some days in Fall, Winter |
-| <img src="img/items/corn_chowder.png" alt="" width="24">&nbsp;[Corn Chowder](items.md#corn_chowder) | 380g | Some days in Fall, Winter |
-| <img src="img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](items.md#apple_pie) | 760g | Some days in Fall |
-| <img src="img/items/raspberry_fool.png" alt="" width="24">&nbsp;[Raspberry Fool](items.md#raspberry_fool) | 580g | Some days in Fall, Winter |
-| <img src="img/items/sloe_cordial.png" alt="" width="24">&nbsp;[Sloe Cordial](items.md#sloe_cordial) | 700g | Some days in Fall, Winter |
-| <img src="img/items/hazelnut_loaf.png" alt="" width="24">&nbsp;[Hazelnut Loaf](items.md#hazelnut_loaf) | 860g | Some days in Fall, Winter |
-| <img src="img/items/frost_sorbet.png" alt="" width="24">&nbsp;[Frost Berry Sorbet](items.md#frost_sorbet) | 940g | Some days in Winter |
-| <img src="img/items/rowan_relish.png" alt="" width="24">&nbsp;[Rowan Relish](items.md#rowan_relish) | 500g | Some days in Winter |
-| <img src="img/items/cherry_compote.png" alt="" width="24">&nbsp;[Cherry Compote](items.md#cherry_compote) | 600g | Some days in Winter |
-| <img src="img/items/mushroom_risotto.png" alt="" width="24">&nbsp;[Mushroom Risotto](items.md#mushroom_risotto) | 580g | Some days in Winter |
+| <img src="img/items/jam_cloudberry.png" alt="" width="24">&nbsp;[Cloudberry Jam](items.md#jam_cloudberry) | 960g | Some days in Fall |
+| <img src="img/items/myrtle_ice.png" alt="" width="24">&nbsp;[Myrtle Ice](items.md#myrtle_ice) | 720g | Some days in Fall, Winter |
+| <img src="img/items/rhubarb_pie.png" alt="" width="24">&nbsp;[Rhubarb Pie](items.md#rhubarb_pie) | 800g | Some days in Fall |
+| <img src="img/items/grape_juice.png" alt="" width="24">&nbsp;[Fox Grape Juice](items.md#grape_juice) | 460g | Some days in Fall |
+| <img src="img/items/hazelnut_loaf.png" alt="" width="24">&nbsp;[Hazelnut Loaf](items.md#hazelnut_loaf) | 860g | Some days in Fall |
+| <img src="img/items/mushroom_risotto.png" alt="" width="24">&nbsp;[Mushroom Risotto](items.md#mushroom_risotto) | 580g | Some days in Fall, Winter |
+| <img src="img/items/pepper_poppers.png" alt="" width="24">&nbsp;[Pepper Poppers](items.md#pepper_poppers) | 420g | Some days in Winter |
+| <img src="img/items/smoked_eel.png" alt="" width="24">&nbsp;[Smoked Eel](items.md#smoked_eel) | 840g | Some days in Winter |
+| <img src="img/items/asparagus_eggs.png" alt="" width="24">&nbsp;[Eggs and Asparagus](items.md#asparagus_eggs) | 380g | Some days in Winter |
+| <img src="img/items/apple_pie.png" alt="" width="24">&nbsp;[Apple Pie](items.md#apple_pie) | 760g | Some days in Winter |
+| <img src="img/items/yam_roast.png" alt="" width="24">&nbsp;[Honeyed Yams](items.md#yam_roast) | 600g | Some days in Winter |
 
 ## <a id="clinic"></a>Wickmere Clinic
 

@@ -604,6 +604,8 @@ impl World {
             return -1;
         }
         match s.def().cat {
+            // nobody has seen one in their lives
+            _ if crate::loot::OLD_CROPS.contains(&s.key()) => 1,
             Cat::Dish | Cat::Artisan | Cat::Flower | Cat::Fruit | Cat::Gem => 1,
             Cat::Monster | Cat::Ore | Cat::Fertilizer | Cat::Resource => -1,
             _ => 0,
@@ -699,11 +701,18 @@ impl World {
         } else {
             l
         };
+        // the first time, some of them have something to say about what it is
+        let l = crate::lessons::lesson(&format!("{} {}", d.id, s.id.key()))
+            .filter(|_| self.flags.insert(format!("shown_{}_{}", d.id, s.id.key())))
+            .map_or(l, String::from);
         self.sfx(if t > 0 { "heart" } else { "talk" });
         if t > 0 {
             self.heart_over(i)
         }
         self.say(i, &l);
+        if let Some(r) = DATA.recipes.iter().find(|r| matches!(r.unlock, Unlock::Gift(n, k) if n == i && k == s.id)) {
+            self.learn(r.out)
+        }
         self.check_quests();
     }
 }

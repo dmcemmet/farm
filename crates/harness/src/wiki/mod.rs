@@ -197,6 +197,7 @@ fn unlock(u: &Unlock) -> String {
         Unlock::Start => "From the start".into(),
         Unlock::Skill(s, l) => format!("[{}](@/skills.md) {l}", SKILLS[*s]),
         Unlock::Heart(n, h) => format!("From {}, at {h} hearts", who(*n)),
+        Unlock::Gift(n, i) => format!("From {}, for {}", who(*n), item(*i)),
         Unlock::Card(s, p) => format!("A card from {}, {p}g", sim::town::shop_name(s)),
         Unlock::Rank(r) => format!("[Town rank](@/rebuilding.md) {r}"),
     }

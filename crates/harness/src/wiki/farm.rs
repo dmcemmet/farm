@@ -42,7 +42,7 @@ pub(super) fn crops() -> String {
             format!("{} | {} to {} | {} | {when}", pic(it(s)), b * 20 + 1, (b * 20 + 20).min(99), pic(c.item))
         }),
     );
-    o.push_str("An ancient seed can go to the museum or into the ground. Firstberries are slow to start, and then bear every week until the winter.\n\n");
+    o.push_str("An ancient seed can go to the museum or into the ground. Firstberries are slow to start, and then bear every week until the winter.\n\nTake one of each around the town. Everybody likes being given one, some people know a story about it, and one person for each crop knows how to cook it: see [cooking](@/cooking.md). The [museum](@/museum.md) has a shelf for them too.\n\n");
     o.push_str("## Quality\n\nA harvest can be plain, silver, gold or lucent, worth 1, 1.25, 1.5 and 2 times as much. Your farming skill and the compost in the soil decide the odds. Lucent needs Moonlit Compost.\n\n");
     o.push_str("## Compost\n\nOne to a tile, before or after planting. It stays until the soil goes back to grass.\n\n");
     table(
